@@ -1,0 +1,135 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light dark"><title>Cómo leer un mensaje de error · Fundamentos de programación · Ingeniería desde cero</title><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="apple-touch-icon" href="/icono-180.png"><link rel="manifest" href="/manifest.webmanifest"><meta name="theme-color" content="#0b5d66"><meta name="description" content="Cómo leer de abajo hacia arriba el mensaje que muestra Python cuando un programa falla, y qué significan los tres errores más comunes al empezar."><link rel="canonical" href="https://ingenieriadesdecero.com/fundamentos-de-programacion/mensajes-de-error/"><meta property="og:type" content="article"><meta property="og:site_name" content="Ingeniería desde cero"><meta property="og:locale" content="es_EC"><meta property="og:title" content="Cómo leer un mensaje de error · Fundamentos de programación · Ingeniería desde cero"><meta property="og:description" content="Cómo leer de abajo hacia arriba el mensaje que muestra Python cuando un programa falla, y qué significan los tres errores más comunes al empezar."><meta property="og:url" content="https://ingenieriadesdecero.com/fundamentos-de-programacion/mensajes-de-error/"><meta property="og:image" content="https://ingenieriadesdecero.com/compartir.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Ingeniería desde cero"><meta name="twitter:card" content="summary_large_image"><script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Cómo leer un mensaje de error","description":"Cómo leer de abajo hacia arriba el mensaje que muestra Python cuando un programa falla, y qué significan los tres errores más comunes al empezar.","url":"https://ingenieriadesdecero.com/fundamentos-de-programacion/mensajes-de-error/","inLanguage":"es","learningResourceType":"Lección","educationalLevel":"Dificultad 2 de 3","timeRequired":"PT6M","isAccessibleForFree":true,"license":"https://creativecommons.org/licenses/by-nc-sa/4.0/deed.es","publisher":{"@type":"Organization","name":"Ingeniería desde cero","url":"https://ingenieriadesdecero.com/"},"isPartOf":{"@type":"Course","name":"Fundamentos de programación","courseCode":"CCPG1043","url":"https://ingenieriadesdecero.com/fundamentos-de-programacion/","provider":{"@type":"Organization","name":"Ingeniería desde cero","url":"https://ingenieriadesdecero.com/"}}}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Ingeniería desde cero","item":"https://ingenieriadesdecero.com/"},{"@type":"ListItem","position":2,"name":"Fundamentos de programación","item":"https://ingenieriadesdecero.com/fundamentos-de-programacion/"},{"@type":"ListItem","position":3,"name":"Unidad 1. Introducción a la programación","item":"https://ingenieriadesdecero.com/fundamentos-de-programacion/unidad-1/"},{"@type":"ListItem","position":4,"name":"Cómo leer un mensaje de error","item":"https://ingenieriadesdecero.com/fundamentos-de-programacion/mensajes-de-error/"}]}</script><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon="{&quot;token&quot;:&quot;4147e74ac7964f18bd04e91539ef2ebf&quot;}"></script><link rel="stylesheet" href="/_astro/_leccion_.Cp-YI5mj.css"><link rel="stylesheet" href="/_astro/entorno.CvVtMmBF.css"><link rel="stylesheet" href="/_astro/Base.CObX--es.css"></head><body><a class="saltar" href="#contenido">Saltar al contenido</a><header class="cabecera"><div class="contenedor"><a class="cabecera-nombre" href="/">Ingeniería desde cero</a></div></header><main id="contenido" class="contenedor"><article><nav class="migas" aria-label="Dónde estás"><a href="/fundamentos-de-programacion/">Fundamentos de programación</a><span aria-hidden="true"> › </span><a href="/fundamentos-de-programacion/unidad-1/">Unidad 1</a></nav><h1>Cómo leer un mensaje de error</h1><ul class="datos-leccion"><li>6 min de lectura</li><li>Dificultad 2 de 3<span class="puntos" aria-hidden="true">●●○</span></li></ul><div class="requisitos"><p>Antes de esta lección conviene leer:</p><ul><li><a href="/fundamentos-de-programacion/ambiente-de-programacion/">Tu ambiente de programación: instalar Python y ejecutar un programa</a></li></ul></div><p>Todo programador, desde el primer día hasta el último, ve mensajes de error. La diferencia está en saber leerlos. En esta lección aprendes a leer el mensaje completo que muestra Python y a encontrar en segundos la línea que falla.</p>
+<h2 id="la-idea">La idea</h2>
+<p>Un mensaje de error no es un regaño: es Python diciéndote qué pasó y dónde mirar. Parece largo y en inglés, pero tiene siempre las mismas partes, y la más útil está al final. Por eso se lee <strong>de abajo hacia arriba</strong>.</p>
+<aside class="caja caja-analogia"><p class="caja-titulo">Piénsalo así</p><p>Es como el informe de un mecánico. La última línea es el diagnóstico ("se quemó el fusible"); las de arriba dicen dónde estaba la pieza. Primero lees el diagnóstico y después vas a buscar la pieza.</p></aside>
+<h2 id="cómo-se-escribe">Cómo se escribe</h2>
+<p>Cuando una instrucción falla al ejecutarse, Python muestra un mensaje como este, que en inglés se llama <em>traceback</em> (rastreo):</p>
+<figure class="figura"><div class="figura-dibujo" tabindex="0"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 442 160" style="--ancho:442" role="img" aria-labelledby="fig-mensajes-de-error-01-titulo" font-family="'Source Sans 3 Variable', 'Source Sans 3', system-ui, sans-serif">
+<title id="fig-mensajes-de-error-01-titulo">Las partes de un mensaje de error de Python</title>
+<g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+<rect x="6" y="8" width="280" height="116" rx="4"/><text x="14" y="28" font-size="11" font-family="'Source Code Pro Variable', 'Source Code Pro', ui-monospace, Consolas, monospace" fill="currentColor" stroke="none" xml:space="preserve">Traceback (most recent call last):</text><text x="14" y="45" font-size="11" font-family="'Source Code Pro Variable', 'Source Code Pro', ui-monospace, Consolas, monospace" fill="currentColor" stroke="none" xml:space="preserve">  File "programa.py", line 3, in &lt;module&gt;</text><text x="14" y="62" font-size="11" font-family="'Source Code Pro Variable', 'Source Code Pro', ui-monospace, Consolas, monospace" fill="currentColor" stroke="none" xml:space="preserve">    pirnt("Fin")</text><text x="14" y="79" font-size="11" font-family="'Source Code Pro Variable', 'Source Code Pro', ui-monospace, Consolas, monospace" fill="currentColor" stroke="none" xml:space="preserve">    ^^^^^</text><text x="14" y="96" font-size="11" font-family="'Source Code Pro Variable', 'Source Code Pro', ui-monospace, Consolas, monospace" fill="currentColor" stroke="none" xml:space="preserve">NameError: name 'pirnt' is not defined.</text><text x="14" y="113" font-size="11" font-family="'Source Code Pro Variable', 'Source Code Pro', ui-monospace, Consolas, monospace" fill="currentColor" stroke="none" xml:space="preserve">Did you mean: 'print'?</text><path d="M292 35 L297 35 L297 47 L292 47"/><path d="M292 52 L297 52 L297 81 L292 81"/><path d="M292 86 L297 86 L297 115 L292 115"/><path d="M322 41 L301 41"/><path d="M0 0 L-5.6 -3.5 M0 0 L-5.6 3.5" transform="translate(301 41) rotate(180)"/><text x="326" y="45.5" text-anchor="start" font-size="12" fill="currentColor" stroke="none">3. en qué línea</text><path d="M322 66.5 L301 66.5"/><path d="M0 0 L-5.6 -3.5 M0 0 L-5.6 3.5" transform="translate(301 66.5) rotate(180)"/><text x="326" y="71" text-anchor="start" font-size="12" fill="currentColor" stroke="none">2. qué instrucción</text><path d="M322 100.5 L301 100.5"/><path d="M0 0 L-5.6 -3.5 M0 0 L-5.6 3.5" transform="translate(301 100.5) rotate(180)"/><text x="326" y="105" text-anchor="start" font-size="12" fill="currentColor" stroke="none">1. qué pasó</text><text x="146" y="146" text-anchor="middle" font-size="13" fill="currentColor" stroke="none">se lee de abajo hacia arriba</text>
+</g>
+</svg></div><p class="figura-desliza" aria-hidden="true">Desliza la figura para verla completa</p></figure>
+<ul>
+<li><strong>La última línea dice qué pasó:</strong> el tipo de error, como <code>NameError</code>, y un mensaje que lo explica.</li>
+<li><strong>Las líneas de arriba dicen dónde:</strong> el archivo (<code>File "programa.py"</code>), el número de línea (<code>line 3</code>) y la instrucción que falló, con marcas <code>^</code> debajo de la parte exacta.</li>
+<li><strong>La primera línea</strong>, <code>Traceback (most recent call last):</code>, solo avisa que empieza el mensaje.</li>
+</ul>
+<p>En esta lección el programa se llama siempre <code>programa.py</code>. En tu pantalla verás la ruta completa del archivo, con todas sus carpetas: es la misma información.</p>
+<p>Tres errores que vas a ver mucho al empezar:</p>
+<div class="tabla" role="region" aria-label="Tabla con desplazamiento horizontal" tabindex="0">
+<table>
+<thead>
+<tr>
+<th>Tipo</th>
+<th>Qué significa</th>
+<th>Causa típica</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>SyntaxError</code></td>
+<td>El programa está mal escrito</td>
+<td>Falta un paréntesis o una comilla</td>
+</tr>
+<tr>
+<td><code>NameError</code></td>
+<td>Usas un nombre que no existe</td>
+<td>Una palabra mal escrita o sin comillas</td>
+</tr>
+<tr>
+<td><code>ZeroDivisionError</code></td>
+<td>Divides entre cero</td>
+<td>Un divisor que vale 0</td>
+</tr>
+</tbody>
+</table>
+</div>
+<h3 id="el-error-de-escritura-no-tiene-traceback">El error de escritura no tiene "Traceback"</h3>
+<p>Un <code>SyntaxError</code> se encuentra antes de ejecutar nada, al revisar el archivo, así que su mensaje no tiene la primera línea. Tiene el archivo y la línea, la instrucción con una marca <code>^</code> donde Python se dio cuenta del problema, y el tipo con su mensaje. Ojo: la marca señala dónde lo notó Python, que a veces está un poco después del error real.</p>
+<aside class="caja caja-idea"><p class="caja-titulo">Idea clave</p><p>Un mensaje de error se lee de abajo hacia arriba: la última línea dice qué pasó, y las de arriba dicen en qué línea y en qué instrucción.</p></aside>
+<h2 id="ejemplo-guiado">Ejemplo guiado</h2>
+<p><strong>Enunciado.</strong> Este programa tiene un error a propósito. Lee el mensaje y corrígelo.</p>
+<div class="codigo codigo-python"><p class="codigo-rotulo" aria-hidden="true">Python</p><pre tabindex="0" role="region" aria-label="Python"><code><span class="line"><span style="color:var(--codigo-token-function)">print</span><span style="color:var(--codigo-token-punctuation)">(</span><span style="color:var(--codigo-token-string-expression)">"Inicio"</span><span style="color:var(--codigo-token-punctuation)">)</span></span>
+<span class="line"><span style="color:var(--codigo-token-function)">print</span><span style="color:var(--codigo-token-punctuation)">(</span><span style="color:var(--codigo-token-constant)">10</span><span style="color:var(--codigo-token-keyword)"> /</span><span style="color:var(--codigo-token-constant)"> 2</span><span style="color:var(--codigo-token-punctuation)">)</span></span>
+<span class="line"><span style="color:var(--codigo-token-function)">pirnt</span><span style="color:var(--codigo-token-punctuation)">(</span><span style="color:var(--codigo-token-string-expression)">"Fin"</span><span style="color:var(--codigo-token-punctuation)">)</span></span></code></pre></div>
+<div class="codigo codigo-salida"><p class="codigo-rotulo" aria-hidden="true">Salida</p><pre tabindex="0" role="region" aria-label="Salida"><code>Inicio
+5.0
+Traceback (most recent call last):
+  File "programa.py", line 3, in &#x3C;module>
+    pirnt("Fin")
+    ^^^^^
+NameError: name 'pirnt' is not defined. Did you mean: 'print'?</code></pre></div>
+<p><strong>Paso 1. La última línea.</strong> <code>NameError</code>: un nombre que no existe. El nombre es <code>pirnt</code>, y Python sugiere: "¿Quisiste decir <code>print</code>?".</p>
+<p><strong>Paso 2. Dónde.</strong> <code>line 3</code>, en la instrucción <code>pirnt("Fin")</code>, con las marcas debajo de <code>pirnt</code>.</p>
+<p><strong>Paso 3. Antes del error.</strong> Las dos primeras líneas se ejecutaron: por eso salieron <code>Inicio</code> y <code>5.0</code> antes del mensaje.</p>
+<p><strong>Paso 4. Corrige.</strong> Se cambia <code>pirnt</code> por <code>print</code> en la línea 3.</p>
+<p><strong>Comprobación.</strong> El programa corregido muestra sus tres líneas sin error:</p>
+<div class="codigo codigo-python"><p class="codigo-rotulo" aria-hidden="true">Python</p><pre tabindex="0" role="region" aria-label="Python"><code><span class="line"><span style="color:var(--codigo-token-function)">print</span><span style="color:var(--codigo-token-punctuation)">(</span><span style="color:var(--codigo-token-string-expression)">"Inicio"</span><span style="color:var(--codigo-token-punctuation)">)</span></span>
+<span class="line"><span style="color:var(--codigo-token-function)">print</span><span style="color:var(--codigo-token-punctuation)">(</span><span style="color:var(--codigo-token-constant)">10</span><span style="color:var(--codigo-token-keyword)"> /</span><span style="color:var(--codigo-token-constant)"> 2</span><span style="color:var(--codigo-token-punctuation)">)</span></span>
+<span class="line"><span style="color:var(--codigo-token-function)">print</span><span style="color:var(--codigo-token-punctuation)">(</span><span style="color:var(--codigo-token-string-expression)">"Fin"</span><span style="color:var(--codigo-token-punctuation)">)</span></span></code></pre></div>
+<div class="codigo codigo-salida"><p class="codigo-rotulo" aria-hidden="true">Salida</p><pre tabindex="0" role="region" aria-label="Salida"><code>Inicio
+5.0
+Fin</code></pre></div>
+<p><strong>Respuesta:</strong> el error es <code>pirnt</code> mal escrito en la línea 3; se corrige escribiendo <code>print</code>.</p>
+<h2 id="errores-comunes">Errores comunes</h2>
+<aside class="caja caja-cuidado"><p class="caja-titulo">Cuidado</p><ul>
+<li><strong>Leer de arriba hacia abajo.</strong> La primera línea no dice nada útil. Empieza por la última.</li>
+<li><strong>Buscar el error solo en la línea que marca.</strong> En un <code>SyntaxError</code>, el problema puede estar en la línea anterior, como un paréntesis que no se cerró.</li>
+<li><strong>Asustarse por el inglés.</strong> Los mensajes usan siempre las mismas palabras: "is not defined" es "no está definido", "never closed" es "nunca se cerró".</li>
+<li><strong>Cambiar cosas al azar.</strong> Lee el mensaje, cambia solo lo que señala y vuelve a ejecutar.</li>
+</ul></aside>
+<h2 id="en-la-práctica">En la práctica</h2>
+<aside class="caja caja-practica"><p class="caja-titulo">En la práctica</p><p>Cuando un mensaje no te queda claro, copia su última línea y búscala en internet: casi seguro alguien ya tuvo el mismo error. En la Unidad 4 aprendes a depurar paso a paso, para los errores que no producen mensaje, como un resultado equivocado.</p></aside>
+<h2 id="ejercicios">Ejercicios</h2>
+<h3 id="ejercicio-1-nivel-1">Ejercicio 1 <span class="etiqueta-nivel">Nivel 1</span></h3>
+<p>Al ejecutar este programa sale el mensaje de abajo. ¿En qué línea está el error y qué falta?</p>
+<div class="codigo codigo-python"><p class="codigo-rotulo" aria-hidden="true">Python</p><pre tabindex="0" role="region" aria-label="Python"><code><span class="line"><span style="color:var(--codigo-token-function)">print</span><span style="color:var(--codigo-token-punctuation)">(</span><span style="color:var(--codigo-token-string-expression)">"Hola)</span></span></code></pre></div>
+<div class="codigo codigo-salida"><p class="codigo-rotulo" aria-hidden="true">Salida</p><pre tabindex="0" role="region" aria-label="Salida"><code>  File "programa.py", line 1
+    print("Hola)
+          ^
+SyntaxError: unterminated string literal (detected at line 1)</code></pre></div>
+<details class="caja caja-solucion"><summary>Ver solución</summary><p><strong>Paso 1.</strong> La última línea dice <code>SyntaxError</code>: el programa está mal escrito. "Unterminated string literal" quiere decir "texto sin terminar".</p><p><strong>Paso 2.</strong> Está en la línea 1, y la marca <code>^</code> señala la comilla que abre el texto. A ese texto le falta la comilla de cierre.</p><p><strong>Comprobación.</strong> Con <code>print("Hola")</code> el programa muestra <code>Hola</code>.</p><p><strong>Respuesta:</strong> en la línea 1 falta la comilla que cierra el texto: <code>print("Hola")</code>.</p></details>
+<h3 id="ejercicio-2-nivel-2">Ejercicio 2 <span class="etiqueta-nivel">Nivel 2</span></h3>
+<p>¿Qué muestra este programa, completo, y en qué línea se detiene?</p>
+<div class="codigo codigo-python"><p class="codigo-rotulo" aria-hidden="true">Python</p><pre tabindex="0" role="region" aria-label="Python"><code><span class="line"><span style="color:var(--codigo-token-function)">print</span><span style="color:var(--codigo-token-punctuation)">(</span><span style="color:var(--codigo-token-string-expression)">"Antes"</span><span style="color:var(--codigo-token-punctuation)">)</span></span>
+<span class="line"><span style="color:var(--codigo-token-function)">print</span><span style="color:var(--codigo-token-punctuation)">(</span><span style="color:var(--codigo-token-constant)">8</span><span style="color:var(--codigo-token-keyword)"> /</span><span style="color:var(--codigo-token-constant)"> 0</span><span style="color:var(--codigo-token-punctuation)">)</span></span>
+<span class="line"><span style="color:var(--codigo-token-function)">print</span><span style="color:var(--codigo-token-punctuation)">(</span><span style="color:var(--codigo-token-string-expression)">"Después"</span><span style="color:var(--codigo-token-punctuation)">)</span></span></code></pre></div>
+<details class="caja caja-solucion"><summary>Ver solución</summary><p><strong>Paso 1.</strong> El archivo está bien escrito, así que se ejecuta. La línea 1 muestra <code>Antes</code>.</p><p><strong>Paso 2.</strong> La línea 2 divide entre cero: Python se detiene y muestra el mensaje. La línea 3 no se ejecuta.</p><p><strong>Comprobación.</strong> La última línea del mensaje es <code>ZeroDivisionError</code> y la línea que señala es la 2, con las marcas bajo la división.</p><p><strong>Respuesta:</strong> se detiene en la línea 2:</p><div class="codigo codigo-salida"><p class="codigo-rotulo" aria-hidden="true">Salida</p><pre tabindex="0" role="region" aria-label="Salida"><code>Antes
+Traceback (most recent call last):
+  File "programa.py", line 2, in &#x3C;module>
+    print(8 / 0)
+          ~~^~~
+ZeroDivisionError: division by zero</code></pre></div></details>
+<h3 id="ejercicio-3-nivel-3">Ejercicio 3 <span class="etiqueta-nivel">Nivel 3</span></h3>
+<p>Este programa tiene dos errores.</p>
+<div class="codigo codigo-python"><p class="codigo-rotulo" aria-hidden="true">Python</p><pre tabindex="0" role="region" aria-label="Python"><code><span class="line"><span style="color:var(--codigo-token-function)">print</span><span style="color:var(--codigo-token-punctuation)">(</span><span style="color:var(--codigo-token-string-expression)">"a"</span></span>
+<span class="line"><span style="color:var(--codigo-token-function)">print</span><span style="color:var(--codigo-token-punctuation)">(</span><span style="color:var(--codigo-token-string-expression)">"b"</span><span style="color:var(--codigo-token-punctuation)">)</span></span>
+<span class="line"><span style="color:var(--codigo-token-function)">pirnt</span><span style="color:var(--codigo-token-punctuation)">(</span><span style="color:var(--codigo-token-string-expression)">"c"</span><span style="color:var(--codigo-token-punctuation)">)</span></span></code></pre></div>
+<p>a) ¿Cuál de los dos errores aparece al ejecutarlo, y por qué no aparece el otro?</p>
+<p>b) Corrige solo ese error. ¿Qué muestra ahora?</p>
+<p>c) Corrige el segundo. ¿Qué muestra?</p>
+<details class="caja caja-solucion"><summary>Ver solución</summary><p><strong>Paso 1 (literal a).</strong> Python revisa todo el archivo antes de ejecutar. En la línea 1 falta el paréntesis de cierre: es un error de escritura y sale primero, sin ejecutar nada.</p><div class="codigo codigo-salida"><p class="codigo-rotulo" aria-hidden="true">Salida</p><pre tabindex="0" role="region" aria-label="Salida"><code>  File "programa.py", line 1
+    print("a"
+         ^
+SyntaxError: '(' was never closed</code></pre></div><p>El <code>pirnt</code> de la línea 3 es un error que solo se nota al ejecutar esa línea, y Python no llegó a ejecutar nada.</p><p><strong>Paso 2 (literal b).</strong> Con el paréntesis cerrado, el archivo está bien escrito. Se ejecutan las líneas 1 y 2, y la 3 falla:</p><div class="codigo codigo-python"><p class="codigo-rotulo" aria-hidden="true">Python</p><pre tabindex="0" role="region" aria-label="Python"><code><span class="line"><span style="color:var(--codigo-token-function)">print</span><span style="color:var(--codigo-token-punctuation)">(</span><span style="color:var(--codigo-token-string-expression)">"a"</span><span style="color:var(--codigo-token-punctuation)">)</span></span>
+<span class="line"><span style="color:var(--codigo-token-function)">print</span><span style="color:var(--codigo-token-punctuation)">(</span><span style="color:var(--codigo-token-string-expression)">"b"</span><span style="color:var(--codigo-token-punctuation)">)</span></span>
+<span class="line"><span style="color:var(--codigo-token-function)">pirnt</span><span style="color:var(--codigo-token-punctuation)">(</span><span style="color:var(--codigo-token-string-expression)">"c"</span><span style="color:var(--codigo-token-punctuation)">)</span></span></code></pre></div><div class="codigo codigo-salida"><p class="codigo-rotulo" aria-hidden="true">Salida</p><pre tabindex="0" role="region" aria-label="Salida"><code>a
+b
+Traceback (most recent call last):
+  File "programa.py", line 3, in &#x3C;module>
+    pirnt("c")
+    ^^^^^
+NameError: name 'pirnt' is not defined. Did you mean: 'print'?</code></pre></div><p><strong>Paso 3 (literal c).</strong> Con <code>print</code> en la línea 3:</p><div class="codigo codigo-python"><p class="codigo-rotulo" aria-hidden="true">Python</p><pre tabindex="0" role="region" aria-label="Python"><code><span class="line"><span style="color:var(--codigo-token-function)">print</span><span style="color:var(--codigo-token-punctuation)">(</span><span style="color:var(--codigo-token-string-expression)">"a"</span><span style="color:var(--codigo-token-punctuation)">)</span></span>
+<span class="line"><span style="color:var(--codigo-token-function)">print</span><span style="color:var(--codigo-token-punctuation)">(</span><span style="color:var(--codigo-token-string-expression)">"b"</span><span style="color:var(--codigo-token-punctuation)">)</span></span>
+<span class="line"><span style="color:var(--codigo-token-function)">print</span><span style="color:var(--codigo-token-punctuation)">(</span><span style="color:var(--codigo-token-string-expression)">"c"</span><span style="color:var(--codigo-token-punctuation)">)</span></span></code></pre></div><div class="codigo codigo-salida"><p class="codigo-rotulo" aria-hidden="true">Salida</p><pre tabindex="0" role="region" aria-label="Salida"><code>a
+b
+c</code></pre></div><p><strong>Comprobación.</strong> Cada mensaje señala un error distinto, y cada corrección cambió solo la línea que señalaba.</p><p><strong>Respuesta:</strong> a) sale primero el <code>SyntaxError</code> de la línea 1, porque los errores de escritura se encuentran antes de ejecutar. b) muestra <code>a</code>, <code>b</code> y el <code>NameError</code> de la línea 3. c) muestra <code>a</code>, <code>b</code> y <code>c</code>.</p></details>
+<h2 id="resumen">Resumen</h2>
+<ul>
+<li>Un mensaje de error se lee de abajo hacia arriba.</li>
+<li>La última línea dice el tipo de error y qué pasó; las de arriba, el archivo, la línea y la instrucción.</li>
+<li><code>SyntaxError</code> es un error de escritura, se encuentra antes de ejecutar y su mensaje no lleva "Traceback".</li>
+<li><code>NameError</code> es un nombre que no existe y <code>ZeroDivisionError</code>, una división entre cero.</li>
+<li>Lo que se ejecutó antes del error ya se mostró.</li>
+</ul><p class="actualizado">Actualizado el <time datetime="2026-12-10">10 de diciembre de 2026</time></p><p class="invitacion"><span class="invitacion-pregunta">¿Viste un error o se te ocurre un ejercicio?</span> <a href="https://tally.so/r/BEX9JN?pagina=%2Ffundamentos-de-programacion%2Fmensajes-de-error%2F" target="_blank" rel="noopener noreferrer">Envía una corrección o sugerencia</a></p></article><nav class="nav-leccion" aria-label="Lección anterior y siguiente"><a class="nav-anterior" href="/fundamentos-de-programacion/diagramas-de-flujo/" rel="prev"><span class="nav-rotulo">← Anterior</span><span class="nav-titulo">Diagramas de flujo</span></a><a class="nav-siguiente" href="/fundamentos-de-programacion/variables-y-asignacion/" rel="next"><span class="nav-rotulo">Siguiente →</span><span class="nav-titulo">Variables y asignación</span></a></nav></main><footer class="pie"><div class="contenedor"><p>Este sitio es independiente: no es oficial de ESPOL ni cuenta con su respaldo.</p><p>Contenido bajo licencia <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.es" rel="license">CC BY-NC-SA 4.0</a>, por Ingeniería desde cero.</p><p><a href="https://tally.so/r/BEX9JN?pagina=%2Ffundamentos-de-programacion%2Fmensajes-de-error%2F" target="_blank" rel="noopener noreferrer">Envía una corrección o sugerencia</a></p></div></footer></body></html>

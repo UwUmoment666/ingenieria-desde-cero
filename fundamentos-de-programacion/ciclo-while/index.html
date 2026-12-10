@@ -1,0 +1,217 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light dark"><title>El ciclo while · Fundamentos de programación · Ingeniería desde cero</title><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="apple-touch-icon" href="/icono-180.png"><link rel="manifest" href="/manifest.webmanifest"><meta name="theme-color" content="#0b5d66"><meta name="description" content="Cómo repetir un bloque mientras se cumpla una condición con while, cómo seguir un ciclo con una tabla de seguimiento y cómo evitar un ciclo infinito."><link rel="canonical" href="https://ingenieriadesdecero.com/fundamentos-de-programacion/ciclo-while/"><meta property="og:type" content="article"><meta property="og:site_name" content="Ingeniería desde cero"><meta property="og:locale" content="es_EC"><meta property="og:title" content="El ciclo while · Fundamentos de programación · Ingeniería desde cero"><meta property="og:description" content="Cómo repetir un bloque mientras se cumpla una condición con while, cómo seguir un ciclo con una tabla de seguimiento y cómo evitar un ciclo infinito."><meta property="og:url" content="https://ingenieriadesdecero.com/fundamentos-de-programacion/ciclo-while/"><meta property="og:image" content="https://ingenieriadesdecero.com/compartir.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Ingeniería desde cero"><meta name="twitter:card" content="summary_large_image"><script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"El ciclo while","description":"Cómo repetir un bloque mientras se cumpla una condición con while, cómo seguir un ciclo con una tabla de seguimiento y cómo evitar un ciclo infinito.","url":"https://ingenieriadesdecero.com/fundamentos-de-programacion/ciclo-while/","inLanguage":"es","learningResourceType":"Lección","educationalLevel":"Dificultad 2 de 3","timeRequired":"PT6M","isAccessibleForFree":true,"license":"https://creativecommons.org/licenses/by-nc-sa/4.0/deed.es","publisher":{"@type":"Organization","name":"Ingeniería desde cero","url":"https://ingenieriadesdecero.com/"},"isPartOf":{"@type":"Course","name":"Fundamentos de programación","courseCode":"CCPG1043","url":"https://ingenieriadesdecero.com/fundamentos-de-programacion/","provider":{"@type":"Organization","name":"Ingeniería desde cero","url":"https://ingenieriadesdecero.com/"}}}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Ingeniería desde cero","item":"https://ingenieriadesdecero.com/"},{"@type":"ListItem","position":2,"name":"Fundamentos de programación","item":"https://ingenieriadesdecero.com/fundamentos-de-programacion/"},{"@type":"ListItem","position":3,"name":"Unidad 4. Estructuras de control","item":"https://ingenieriadesdecero.com/fundamentos-de-programacion/unidad-4/"},{"@type":"ListItem","position":4,"name":"El ciclo while","item":"https://ingenieriadesdecero.com/fundamentos-de-programacion/ciclo-while/"}]}</script><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon="{&quot;token&quot;:&quot;4147e74ac7964f18bd04e91539ef2ebf&quot;}"></script><link rel="stylesheet" href="/_astro/_leccion_.Cp-YI5mj.css"><link rel="stylesheet" href="/_astro/entorno.CvVtMmBF.css"><link rel="stylesheet" href="/_astro/Base.CObX--es.css"></head><body><a class="saltar" href="#contenido">Saltar al contenido</a><header class="cabecera"><div class="contenedor"><a class="cabecera-nombre" href="/">Ingeniería desde cero</a></div></header><main id="contenido" class="contenedor"><article><nav class="migas" aria-label="Dónde estás"><a href="/fundamentos-de-programacion/">Fundamentos de programación</a><span aria-hidden="true"> › </span><a href="/fundamentos-de-programacion/unidad-4/">Unidad 4</a></nav><h1>El ciclo while</h1><ul class="datos-leccion"><li>6 min de lectura</li><li>Dificultad 2 de 3<span class="puntos" aria-hidden="true">●●○</span></li></ul><div class="requisitos"><p>Antes de esta lección conviene leer:</p><ul><li><a href="/fundamentos-de-programacion/operadores-logicos/">Condiciones compuestas: and, or y not</a></li></ul></div><p>Una pelota rebota y cada vez sube menos. ¿Cuántos rebotes da antes de quedar casi quieta? No sabes de antemano cuántas cuentas hay que hacer: hay que repetir hasta que se cumpla algo. En esta lección aprendes a repetir con <code>while</code>.</p>
+<h2 id="la-idea">La idea</h2>
+<p>Un <strong>ciclo</strong> repite un bloque de instrucciones. <code>while</code> ("mientras") repite su bloque <strong>mientras</strong> una condición sea verdadera. Antes de cada vuelta revisa la condición: si es <code>True</code>, ejecuta el bloque entero y vuelve a revisar; si es <code>False</code>, sale del ciclo y sigue con lo que viene después.</p>
+<p>Para que el ciclo termine, algo dentro del bloque tiene que ir cambiando la condición hasta volverla falsa. Si nada la cambia, el ciclo no termina nunca: es un <strong>ciclo infinito</strong>.</p>
+<figure class="figura"><div class="figura-dibujo"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 312" role="img" aria-labelledby="fig-ciclo-while-01-titulo" font-family="'Source Sans 3 Variable', 'Source Sans 3', system-ui, sans-serif">
+<title id="fig-ciclo-while-01-titulo">Diagrama de flujo de un ciclo while</title>
+<g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+<rect x="102" y="6" width="72" height="32" rx="16"/><text x="138" y="26.55" text-anchor="middle" font-size="13" fill="currentColor" stroke="none">inicio</text><rect x="27" y="58" width="222" height="32"/><text x="138" y="78.55" text-anchor="middle" font-size="13" fill="currentColor" stroke="none"><tspan font-family="'Source Code Pro Variable', 'Source Code Pro', ui-monospace, Consolas, monospace">altura = 2.0, rebotes = 0</tspan></text><path d="M138 122 L216 150 L138 178 L60 150 Z"/><text x="138" y="154.55" text-anchor="middle" font-size="13" fill="currentColor" stroke="none"><tspan font-family="'Source Code Pro Variable', 'Source Code Pro', ui-monospace, Consolas, monospace">altura &gt;= 0.1</tspan></text><rect x="45.1" y="210" width="185.8" height="32"/><text x="138" y="230.55" text-anchor="middle" font-size="13" fill="currentColor" stroke="none"><tspan font-family="'Source Code Pro Variable', 'Source Code Pro', ui-monospace, Consolas, monospace">altura = altura * 0.6</tspan></text><rect x="45.1" y="264" width="185.8" height="32"/><text x="138" y="284.55" text-anchor="middle" font-size="13" fill="currentColor" stroke="none"><tspan font-family="'Source Code Pro Variable', 'Source Code Pro', ui-monospace, Consolas, monospace">rebotes = rebotes + 1</tspan></text><path d="M264 129 L338 129 L320 171 L246 171 Z"/><text x="292" y="146.05" text-anchor="middle" font-size="13" fill="currentColor" stroke="none">mostrar</text><text x="292" y="163.05" text-anchor="middle" font-size="13" fill="currentColor" stroke="none"><tspan font-family="'Source Code Pro Variable', 'Source Code Pro', ui-monospace, Consolas, monospace">rebotes</tspan></text><rect x="261" y="206" width="62" height="32" rx="16"/><text x="292" y="226.55" text-anchor="middle" font-size="13" fill="currentColor" stroke="none">fin</text><path d="M138 38 L138 58"/><path d="M0 0 L-7.2 -4.5 M0 0 L-7.2 4.5" transform="translate(138 58) rotate(90)"/><path d="M138 90 L138 122"/><path d="M0 0 L-7.2 -4.5 M0 0 L-7.2 4.5" transform="translate(138 122) rotate(90)"/><path d="M138 178 L138 210"/><path d="M0 0 L-7.2 -4.5 M0 0 L-7.2 4.5" transform="translate(138 210) rotate(90)"/><text x="146" y="192" text-anchor="start" font-size="13" fill="currentColor" stroke="none">sí</text><path d="M138 242 L138 264"/><path d="M0 0 L-7.2 -4.5 M0 0 L-7.2 4.5" transform="translate(138 264) rotate(90)"/><path d="M216 150 L250.5 150"/><path d="M0 0 L-7.2 -4.5 M0 0 L-7.2 4.5" transform="translate(250.5 150) rotate(0)"/><text x="233.25" y="143" text-anchor="middle" font-size="13" fill="currentColor" stroke="none">no</text><path d="M292 171 L292 206"/><path d="M0 0 L-7.2 -4.5 M0 0 L-7.2 4.5" transform="translate(292 206) rotate(90)"/><path d="M138 296 L138 310 L16 310 L16 106 L137 106"/><path d="M0 0 L-7.2 -4.5 M0 0 L-7.2 4.5" transform="translate(137 106) rotate(0)"/>
+</g>
+</svg></div></figure>
+<aside class="caja caja-analogia"><p class="caja-titulo">Piénsalo así</p><p>Es como llenar un balde con una jarra: "mientras el balde no esté lleno, echa otra jarra". No sabes cuántas jarras van a ser; revisas antes de cada una. Si la jarra tuviera un hueco y nunca echara agua, estarías ahí para siempre.</p></aside>
+<h2 id="cómo-se-escribe">Cómo se escribe</h2>
+<div class="codigo codigo-python"><p class="codigo-rotulo" aria-hidden="true">Python</p><pre tabindex="0" role="region" aria-label="Python"><code><span class="line"><span style="color:var(--codigo-token-keyword)">while</span><span style="color:var(--codigo-foreground)"> condicion</span><span style="color:var(--codigo-token-punctuation)">:</span></span>
+<span class="line"><span style="color:var(--codigo-foreground)">    instrucciones</span></span>
+<span class="line"><span style="color:var(--codigo-foreground)">instruccion_despues_del_ciclo</span></span></code></pre></div>
+<ul>
+<li><code>while</code>, la condición y los dos puntos; el bloque sangrado es el <strong>cuerpo</strong> del ciclo.</li>
+<li>La condición se revisa <strong>antes</strong> de cada vuelta. Si es falsa desde el principio, el cuerpo no se ejecuta ni una vez.</li>
+<li>Dentro del cuerpo, alguna variable de la condición tiene que cambiar.</li>
+</ul>
+<p>Para seguir un ciclo a mano se usa una <strong>tabla de seguimiento</strong>: una fila por vuelta, con el valor de las variables que importan al terminar esa vuelta.</p>
+<p>Si un programa se queda en un ciclo infinito, en IDLE se detiene con Ctrl+C. Python muestra <code>KeyboardInterrupt</code>, que no es un error del programa: es el aviso de que lo paraste tú.</p>
+<aside class="caja caja-idea"><p class="caja-titulo">Idea clave</p><p><code>while condicion:</code> repite su cuerpo mientras la condición sea verdadera, y la revisa antes de cada vuelta. Algo en el cuerpo tiene que volverla falsa; si no, el ciclo es infinito. Una tabla de seguimiento muestra las variables en cada vuelta.</p></aside>
+<h2 id="ejemplo-guiado">Ejemplo guiado</h2>
+<p><strong>Enunciado.</strong> Una pelota cae desde 2 m y en cada rebote sube al 60 % de la altura anterior. ¿Cuántos rebotes da hasta que la altura del rebote baja de 0.1 m? Muestra la altura de cada rebote con cuatro decimales.</p>
+<p><strong>Paso 1. Qué cambia y hasta cuándo.</strong> Cambian la altura, que se multiplica por 0.6, y el número de rebotes, que sube de 1 en 1. Se repite mientras la altura sea de 0.1 m o más.</p>
+<p><strong>Paso 2. El programa.</strong></p>
+<div class="codigo codigo-python"><p class="codigo-rotulo" aria-hidden="true">Python</p><pre tabindex="0" role="region" aria-label="Python"><code><span class="line"><span style="color:var(--codigo-foreground)">altura </span><span style="color:var(--codigo-token-keyword)">=</span><span style="color:var(--codigo-token-constant)"> 2.0</span><span style="color:var(--codigo-token-comment)">  # m</span></span>
+<span class="line"><span style="color:var(--codigo-foreground)">rebotes </span><span style="color:var(--codigo-token-keyword)">=</span><span style="color:var(--codigo-token-constant)"> 0</span></span>
+<span class="line"><span style="color:var(--codigo-token-keyword)">while</span><span style="color:var(--codigo-foreground)"> altura </span><span style="color:var(--codigo-token-keyword)">>=</span><span style="color:var(--codigo-token-constant)"> 0.1</span><span style="color:var(--codigo-token-punctuation)">:</span></span>
+<span class="line"><span style="color:var(--codigo-foreground)">    altura </span><span style="color:var(--codigo-token-keyword)">=</span><span style="color:var(--codigo-foreground)"> altura </span><span style="color:var(--codigo-token-keyword)">*</span><span style="color:var(--codigo-token-constant)"> 0.6</span></span>
+<span class="line"><span style="color:var(--codigo-foreground)">    rebotes </span><span style="color:var(--codigo-token-keyword)">=</span><span style="color:var(--codigo-foreground)"> rebotes </span><span style="color:var(--codigo-token-keyword)">+</span><span style="color:var(--codigo-token-constant)"> 1</span></span>
+<span class="line"><span style="color:var(--codigo-token-function)">    print</span><span style="color:var(--codigo-token-punctuation)">(</span><span style="color:var(--codigo-token-keyword)">f</span><span style="color:var(--codigo-token-string-expression)">"</span><span style="color:var(--codigo-token-constant)">{</span><span style="color:var(--codigo-token-punctuation)">rebotes</span><span style="color:var(--codigo-token-constant)">}</span><span style="color:var(--codigo-token-constant)"> {</span><span style="color:var(--codigo-token-punctuation)">altura</span><span style="color:var(--codigo-token-keyword)">:.4f</span><span style="color:var(--codigo-token-constant)">}</span><span style="color:var(--codigo-token-string-expression)">"</span><span style="color:var(--codigo-token-punctuation)">)</span></span>
+<span class="line"><span style="color:var(--codigo-token-function)">print</span><span style="color:var(--codigo-token-punctuation)">(</span><span style="color:var(--codigo-token-keyword)">f</span><span style="color:var(--codigo-token-string-expression)">"Rebotes: </span><span style="color:var(--codigo-token-constant)">{</span><span style="color:var(--codigo-token-punctuation)">rebotes</span><span style="color:var(--codigo-token-constant)">}</span><span style="color:var(--codigo-token-string-expression)">"</span><span style="color:var(--codigo-token-punctuation)">)</span></span></code></pre></div>
+<div class="codigo codigo-salida"><p class="codigo-rotulo" aria-hidden="true">Salida</p><pre tabindex="0" role="region" aria-label="Salida"><code>1 1.2000
+2 0.7200
+3 0.4320
+4 0.2592
+5 0.1555
+6 0.0933
+Rebotes: 6</code></pre></div>
+<p><strong>Paso 3. La tabla de seguimiento.</strong> Cada fila es una vuelta, con las variables al final de la vuelta:</p>
+<div class="tabla" role="region" aria-label="Tabla con desplazamiento horizontal" tabindex="0">
+<table>
+<thead>
+<tr>
+<th>Vuelta</th>
+<th><code>altura</code> (m)</th>
+<th>¿<code>altura >= 0.1</code>?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>1.2</td>
+<td>sí, sigue</td>
+</tr>
+<tr>
+<td>2</td>
+<td>0.72</td>
+<td>sí, sigue</td>
+</tr>
+<tr>
+<td>3</td>
+<td>0.432</td>
+<td>sí, sigue</td>
+</tr>
+<tr>
+<td>4</td>
+<td>0.2592</td>
+<td>sí, sigue</td>
+</tr>
+<tr>
+<td>5</td>
+<td>0.1555</td>
+<td>sí, sigue</td>
+</tr>
+<tr>
+<td>6</td>
+<td>0.0933</td>
+<td>no, sale</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Después de la sexta vuelta la condición es falsa y el ciclo termina.</p>
+<p><strong>Comprobación.</strong> La altura después de <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi></mrow><annotation encoding="application/x-tex">n</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">n</span></span></span></span> rebotes es <span class="formula-con-signo"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mo>⋅</mo><msup><mn>0.6</mn><mi>n</mi></msup></mrow><annotation encoding="application/x-tex">2 \cdot 0.6^n</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">2</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6644em;"></span><span class="mord">0.</span><span class="mord"><span class="mord">6</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.6644em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">n</span></span></span></span></span></span></span></span></span></span></span>:</span> <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mo>⋅</mo><msup><mn>0.6</mn><mn>5</mn></msup><mo>=</mo><mn>0.1555</mn></mrow><annotation encoding="application/x-tex">2 \cdot 0.6^5 = 0.1555</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">2</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8141em;"></span><span class="mord">0.</span><span class="mord"><span class="mord">6</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">5</span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">0.1555</span></span></span></span> todavía no baja de 0.1, y <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mo>⋅</mo><msup><mn>0.6</mn><mn>6</mn></msup><mo>=</mo><mn>0.0933</mn></mrow><annotation encoding="application/x-tex">2 \cdot 0.6^6 = 0.0933</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">2</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8141em;"></span><span class="mord">0.</span><span class="mord"><span class="mord">6</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">6</span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">0.0933</span></span></span></span> sí.</p>
+<p><strong>Respuesta:</strong> 6 rebotes.</p>
+<h2 id="errores-comunes">Errores comunes</h2>
+<aside class="caja caja-cuidado"><p class="caja-titulo">Cuidado</p><ul>
+<li><strong>Olvidar cambiar la variable de la condición.</strong> Sin <code>altura = altura * 0.6</code>, la altura es siempre 2.0 y el ciclo no termina.</li>
+<li><strong>Escribir la condición al revés.</strong> <code>while altura &#x3C; 0.1:</code> es falsa desde el principio y el cuerpo no se ejecuta nunca.</li>
+<li><strong><code>&#x3C;</code> donde va <code>&#x3C;=</code>, o al revés.</strong> El ciclo da una vuelta de más o de menos. Revisa el último valor con la tabla de seguimiento.</li>
+<li><strong>Sangrar mal una línea.</strong> Si el <code>print</code> final queda dentro del cuerpo, se repite en cada vuelta.</li>
+</ul></aside>
+<h2 id="en-la-práctica">En la práctica</h2>
+<aside class="caja caja-practica"><p class="caja-titulo">En la práctica</p><p><code>while</code> es el ciclo de "no sé cuántas veces": repetir hasta que un cálculo converja, hasta que el usuario escriba un dato válido, hasta que se acabe el saldo. Cuando sí sabes cuántas vueltas son, o tienes una lista que recorrer, hay un ciclo más cómodo, <code>for</code>, que es el de la lección siguiente.</p></aside>
+<h2 id="ejercicios">Ejercicios</h2>
+<h3 id="ejercicio-1-nivel-1">Ejercicio 1 <span class="etiqueta-nivel">Nivel 1</span></h3>
+<p>¿Qué muestra este programa?</p>
+<div class="codigo codigo-python"><p class="codigo-rotulo" aria-hidden="true">Python</p><pre tabindex="0" role="region" aria-label="Python"><code><span class="line"><span style="color:var(--codigo-foreground)">n </span><span style="color:var(--codigo-token-keyword)">=</span><span style="color:var(--codigo-token-constant)"> 3</span></span>
+<span class="line"><span style="color:var(--codigo-token-keyword)">while</span><span style="color:var(--codigo-foreground)"> n </span><span style="color:var(--codigo-token-keyword)">></span><span style="color:var(--codigo-token-constant)"> 0</span><span style="color:var(--codigo-token-punctuation)">:</span></span>
+<span class="line"><span style="color:var(--codigo-token-function)">    print</span><span style="color:var(--codigo-token-punctuation)">(n)</span></span>
+<span class="line"><span style="color:var(--codigo-foreground)">    n </span><span style="color:var(--codigo-token-keyword)">=</span><span style="color:var(--codigo-foreground)"> n </span><span style="color:var(--codigo-token-keyword)">-</span><span style="color:var(--codigo-token-constant)"> 1</span></span>
+<span class="line"><span style="color:var(--codigo-token-function)">print</span><span style="color:var(--codigo-token-punctuation)">(</span><span style="color:var(--codigo-token-string-expression)">"¡Ya!"</span><span style="color:var(--codigo-token-punctuation)">)</span></span></code></pre></div>
+<details class="caja caja-solucion"><summary>Ver solución</summary><p><strong>Paso 1.</strong> <code>n</code> empieza en 3. En cada vuelta se muestra y baja 1: 3, 2, 1.</p><p><strong>Paso 2.</strong> Cuando <code>n</code> llega a 0, <code>0 > 0</code> es falso y el ciclo termina. Se muestra el mensaje final.</p><p><strong>Comprobación.</strong> El 0 no se muestra, porque la condición se revisa antes de la vuelta.</p><p><strong>Respuesta:</strong></p><div class="codigo codigo-salida"><p class="codigo-rotulo" aria-hidden="true">Salida</p><pre tabindex="0" role="region" aria-label="Salida"><code>3
+2
+1
+¡Ya!</code></pre></div></details>
+<h3 id="ejercicio-2-nivel-2">Ejercicio 2 <span class="etiqueta-nivel">Nivel 2</span></h3>
+<p>Haz la tabla de seguimiento de este programa y di qué muestra.</p>
+<div class="codigo codigo-python"><p class="codigo-rotulo" aria-hidden="true">Python</p><pre tabindex="0" role="region" aria-label="Python"><code><span class="line"><span style="color:var(--codigo-foreground)">n </span><span style="color:var(--codigo-token-keyword)">=</span><span style="color:var(--codigo-token-constant)"> 3</span></span>
+<span class="line"><span style="color:var(--codigo-token-keyword)">while</span><span style="color:var(--codigo-foreground)"> n </span><span style="color:var(--codigo-token-keyword)">&#x3C;=</span><span style="color:var(--codigo-token-constant)"> 100</span><span style="color:var(--codigo-token-punctuation)">:</span></span>
+<span class="line"><span style="color:var(--codigo-token-function)">    print</span><span style="color:var(--codigo-token-punctuation)">(n)</span></span>
+<span class="line"><span style="color:var(--codigo-foreground)">    n </span><span style="color:var(--codigo-token-keyword)">=</span><span style="color:var(--codigo-foreground)"> n </span><span style="color:var(--codigo-token-keyword)">*</span><span style="color:var(--codigo-token-constant)"> 2</span></span>
+<span class="line"><span style="color:var(--codigo-token-function)">print</span><span style="color:var(--codigo-token-punctuation)">(</span><span style="color:var(--codigo-token-keyword)">f</span><span style="color:var(--codigo-token-string-expression)">"Final: </span><span style="color:var(--codigo-token-constant)">{</span><span style="color:var(--codigo-token-punctuation)">n</span><span style="color:var(--codigo-token-constant)">}</span><span style="color:var(--codigo-token-string-expression)">"</span><span style="color:var(--codigo-token-punctuation)">)</span></span></code></pre></div>
+<details class="caja caja-solucion"><summary>Ver solución</summary><p><strong>Paso 1.</strong> La tabla, con <code>n</code> al empezar y al terminar cada vuelta:</p><div class="tabla" role="region" aria-label="Tabla con desplazamiento horizontal" tabindex="0">
+<table>
+<thead>
+<tr>
+<th>Vuelta</th>
+<th><code>n</code> que se muestra</th>
+<th><code>n</code> al terminar</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>3</td>
+<td>6</td>
+</tr>
+<tr>
+<td>2</td>
+<td>6</td>
+<td>12</td>
+</tr>
+<tr>
+<td>3</td>
+<td>12</td>
+<td>24</td>
+</tr>
+<tr>
+<td>4</td>
+<td>24</td>
+<td>48</td>
+</tr>
+<tr>
+<td>5</td>
+<td>48</td>
+<td>96</td>
+</tr>
+<tr>
+<td>6</td>
+<td>96</td>
+<td>192</td>
+</tr>
+</tbody>
+</table>
+</div><p><strong>Paso 2.</strong> Con 192, <code>192 &#x3C;= 100</code> es falso: el ciclo termina y se muestra el final.</p><p><strong>Comprobación.</strong> <span class="formula-con-signo"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn><mo>⋅</mo><msup><mn>2</mn><mn>6</mn></msup><mo>=</mo><mn>192</mn></mrow><annotation encoding="application/x-tex">3 \cdot 2^6 = 192</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">3</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8141em;"></span><span class="mord"><span class="mord">2</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">6</span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">192</span></span></span></span>,</span> el primer valor de la serie que pasa de 100.</p><p><strong>Respuesta:</strong></p><div class="codigo codigo-salida"><p class="codigo-rotulo" aria-hidden="true">Salida</p><pre tabindex="0" role="region" aria-label="Salida"><code>3
+6
+12
+24
+48
+96
+Final: 192</code></pre></div></details>
+<h3 id="ejercicio-3-nivel-2">Ejercicio 3 <span class="etiqueta-nivel">Nivel 2</span></h3>
+<p>Este programa no termina nunca. ¿Por qué? Arréglalo para que muestre los números del 1 al 5.</p>
+<div class="codigo codigo-python"><p class="codigo-rotulo" aria-hidden="true">Python</p><pre tabindex="0" role="region" aria-label="Python"><code><span class="line"><span style="color:var(--codigo-foreground)">i </span><span style="color:var(--codigo-token-keyword)">=</span><span style="color:var(--codigo-token-constant)"> 1</span></span>
+<span class="line"><span style="color:var(--codigo-token-keyword)">while</span><span style="color:var(--codigo-foreground)"> i </span><span style="color:var(--codigo-token-keyword)">&#x3C;=</span><span style="color:var(--codigo-token-constant)"> 5</span><span style="color:var(--codigo-token-punctuation)">:</span></span>
+<span class="line"><span style="color:var(--codigo-token-function)">    print</span><span style="color:var(--codigo-token-punctuation)">(i)</span></span></code></pre></div>
+<details class="caja caja-solucion"><summary>Ver solución</summary><p><strong>Paso 1.</strong> <code>i</code> vale 1 siempre: nada en el cuerpo lo cambia, así que <code>1 &#x3C;= 5</code> es verdadero en cada vuelta. El programa muestra 1 sin parar hasta que lo detienes con Ctrl+C.</p><p><strong>Paso 2.</strong> Falta avanzar <code>i</code> dentro del cuerpo:</p><div class="codigo codigo-python"><p class="codigo-rotulo" aria-hidden="true">Python</p><pre tabindex="0" role="region" aria-label="Python"><code><span class="line"><span style="color:var(--codigo-foreground)">i </span><span style="color:var(--codigo-token-keyword)">=</span><span style="color:var(--codigo-token-constant)"> 1</span></span>
+<span class="line"><span style="color:var(--codigo-token-keyword)">while</span><span style="color:var(--codigo-foreground)"> i </span><span style="color:var(--codigo-token-keyword)">&#x3C;=</span><span style="color:var(--codigo-token-constant)"> 5</span><span style="color:var(--codigo-token-punctuation)">:</span></span>
+<span class="line"><span style="color:var(--codigo-token-function)">    print</span><span style="color:var(--codigo-token-punctuation)">(i)</span></span>
+<span class="line"><span style="color:var(--codigo-foreground)">    i </span><span style="color:var(--codigo-token-keyword)">=</span><span style="color:var(--codigo-foreground)"> i </span><span style="color:var(--codigo-token-keyword)">+</span><span style="color:var(--codigo-token-constant)"> 1</span></span></code></pre></div><div class="codigo codigo-salida"><p class="codigo-rotulo" aria-hidden="true">Salida</p><pre tabindex="0" role="region" aria-label="Salida"><code>1
+2
+3
+4
+5</code></pre></div><p><strong>Comprobación.</strong> Después de mostrar 5, <code>i</code> pasa a 6 y <code>6 &#x3C;= 5</code> es falso.</p><p><strong>Respuesta:</strong> falta <code>i = i + 1</code> en el cuerpo del ciclo.</p></details>
+<h3 id="ejercicio-4-nivel-2">Ejercicio 4 <span class="etiqueta-nivel">Nivel 2</span></h3>
+<p>Escribe un programa que pida una nota hasta que esté entre 0 y 100, y luego la muestre. Si escribes 120, luego −5 y luego 85, debe verse así:</p>
+<div class="codigo codigo-salida"><p class="codigo-rotulo" aria-hidden="true">Salida</p><pre tabindex="0" role="region" aria-label="Salida"><code>Nota: 120
+Fuera de rango
+Nota: -5
+Fuera de rango
+Nota: 85
+Nota guardada: 85.0</code></pre></div>
+<details class="caja caja-solucion"><summary>Ver solución</summary><p><strong>Paso 1.</strong> Se pide una vez antes del ciclo, y se vuelve a pedir mientras la nota esté fuera del rango: <code>nota &#x3C; 0 or nota > 100</code>.</p><div class="codigo codigo-python"><p class="codigo-rotulo" aria-hidden="true">Python</p><pre tabindex="0" role="region" aria-label="Python"><code><span class="line"><span style="color:var(--codigo-foreground)">nota </span><span style="color:var(--codigo-token-keyword)">=</span><span style="color:var(--codigo-token-constant)"> float</span><span style="color:var(--codigo-token-punctuation)">(</span><span style="color:var(--codigo-token-function)">input</span><span style="color:var(--codigo-token-punctuation)">(</span><span style="color:var(--codigo-token-string-expression)">"Nota: "</span><span style="color:var(--codigo-token-punctuation)">))</span></span>
+<span class="line"><span style="color:var(--codigo-token-keyword)">while</span><span style="color:var(--codigo-foreground)"> nota </span><span style="color:var(--codigo-token-keyword)">&#x3C;</span><span style="color:var(--codigo-token-constant)"> 0</span><span style="color:var(--codigo-token-keyword)"> or</span><span style="color:var(--codigo-foreground)"> nota </span><span style="color:var(--codigo-token-keyword)">></span><span style="color:var(--codigo-token-constant)"> 100</span><span style="color:var(--codigo-token-punctuation)">:</span></span>
+<span class="line"><span style="color:var(--codigo-token-function)">    print</span><span style="color:var(--codigo-token-punctuation)">(</span><span style="color:var(--codigo-token-string-expression)">"Fuera de rango"</span><span style="color:var(--codigo-token-punctuation)">)</span></span>
+<span class="line"><span style="color:var(--codigo-foreground)">    nota </span><span style="color:var(--codigo-token-keyword)">=</span><span style="color:var(--codigo-token-constant)"> float</span><span style="color:var(--codigo-token-punctuation)">(</span><span style="color:var(--codigo-token-function)">input</span><span style="color:var(--codigo-token-punctuation)">(</span><span style="color:var(--codigo-token-string-expression)">"Nota: "</span><span style="color:var(--codigo-token-punctuation)">))</span></span>
+<span class="line"><span style="color:var(--codigo-token-function)">print</span><span style="color:var(--codigo-token-punctuation)">(</span><span style="color:var(--codigo-token-keyword)">f</span><span style="color:var(--codigo-token-string-expression)">"Nota guardada: </span><span style="color:var(--codigo-token-constant)">{</span><span style="color:var(--codigo-token-punctuation)">nota</span><span style="color:var(--codigo-token-constant)">}</span><span style="color:var(--codigo-token-string-expression)">"</span><span style="color:var(--codigo-token-punctuation)">)</span></span></code></pre></div><div class="codigo codigo-salida"><p class="codigo-rotulo" aria-hidden="true">Salida</p><pre tabindex="0" role="region" aria-label="Salida"><code>Nota: 120
+Fuera de rango
+Nota: -5
+Fuera de rango
+Nota: 85
+Nota guardada: 85.0</code></pre></div><p><strong>Paso 2.</strong> Lo que cambia la condición es el <code>input</code> dentro del cuerpo: cada vuelta trae una nota nueva.</p><p><strong>Comprobación.</strong> Con 85 desde el principio, la condición es falsa y el cuerpo no se ejecuta ni una vez: no sale ningún "Fuera de rango".</p><p><strong>Respuesta:</strong> el programa de arriba.</p></details>
+<h3 id="ejercicio-5-nivel-3">Ejercicio 5 <span class="etiqueta-nivel">Nivel 3</span></h3>
+<p>En este ejemplo, un depósito de 1000 dólares gana 5 % al año: cada año el saldo se multiplica por 1.05. Escribe una función <code>calcular_tiempo_para_superar(saldo, meta)</code> que devuelva cuántos años hacen falta para que el saldo pase de la meta, y muestra el resultado para una meta de 1500 dólares. Debe mostrar:</p>
+<div class="codigo codigo-salida"><p class="codigo-rotulo" aria-hidden="true">Salida</p><pre tabindex="0" role="region" aria-label="Salida"><code>Años: 9</code></pre></div>
+<details class="caja caja-solucion"><summary>Ver solución</summary><p><strong>Paso 1.</strong> Dentro de la función, el saldo crece y un contador cuenta los años, mientras el saldo no pase de la meta:</p><div class="codigo codigo-python"><p class="codigo-rotulo" aria-hidden="true">Python</p><pre tabindex="0" role="region" aria-label="Python"><code><span class="line"><span style="color:var(--codigo-token-keyword)">def</span><span style="color:var(--codigo-token-function)"> calcular_tiempo_para_superar</span><span style="color:var(--codigo-foreground)">(</span><span style="color:var(--codigo-token-parameter)">saldo</span><span style="color:var(--codigo-token-punctuation)">,</span><span style="color:var(--codigo-token-parameter)"> meta</span><span style="color:var(--codigo-foreground)">):</span></span>
+<span class="line"><span style="color:var(--codigo-token-comment)">    """Años hasta que el saldo (5 % anual) pase la meta."""</span></span>
+<span class="line"><span style="color:var(--codigo-foreground)">    tiempo </span><span style="color:var(--codigo-token-keyword)">=</span><span style="color:var(--codigo-token-constant)"> 0</span></span>
+<span class="line"><span style="color:var(--codigo-token-keyword)">    while</span><span style="color:var(--codigo-foreground)"> saldo </span><span style="color:var(--codigo-token-keyword)">&#x3C;=</span><span style="color:var(--codigo-foreground)"> meta</span><span style="color:var(--codigo-token-punctuation)">:</span></span>
+<span class="line"><span style="color:var(--codigo-foreground)">        saldo </span><span style="color:var(--codigo-token-keyword)">=</span><span style="color:var(--codigo-foreground)"> saldo </span><span style="color:var(--codigo-token-keyword)">*</span><span style="color:var(--codigo-token-constant)"> 1.05</span></span>
+<span class="line"><span style="color:var(--codigo-foreground)">        tiempo </span><span style="color:var(--codigo-token-keyword)">=</span><span style="color:var(--codigo-foreground)"> tiempo </span><span style="color:var(--codigo-token-keyword)">+</span><span style="color:var(--codigo-token-constant)"> 1</span></span>
+<span class="line"><span style="color:var(--codigo-token-keyword)">    return</span><span style="color:var(--codigo-foreground)"> tiempo</span></span>
+<span class="line"></span>
+<span class="line"></span>
+<span class="line"><span style="color:var(--codigo-token-function)">print</span><span style="color:var(--codigo-token-punctuation)">(</span><span style="color:var(--codigo-token-keyword)">f</span><span style="color:var(--codigo-token-string-expression)">"Años: </span><span style="color:var(--codigo-token-constant)">{</span><span style="color:var(--codigo-token-function)">calcular_tiempo_para_superar</span><span style="color:var(--codigo-token-punctuation)">(</span><span style="color:var(--codigo-token-constant)">1000</span><span style="color:var(--codigo-token-punctuation)">, </span><span style="color:var(--codigo-token-constant)">1500</span><span style="color:var(--codigo-token-punctuation)">)</span><span style="color:var(--codigo-token-constant)">}</span><span style="color:var(--codigo-token-string-expression)">"</span><span style="color:var(--codigo-token-punctuation)">)</span></span></code></pre></div><div class="codigo codigo-salida"><p class="codigo-rotulo" aria-hidden="true">Salida</p><pre tabindex="0" role="region" aria-label="Salida"><code>Años: 9</code></pre></div><p><strong>Paso 2.</strong> El <code>return</code> va después del ciclo, fuera del cuerpo: si estuviera dentro, la función devolvería 1 en la primera vuelta.</p><p><strong>Comprobación.</strong> <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1000</mn><mo>⋅</mo><msup><mn>1.05</mn><mn>8</mn></msup><mo>=</mo><mn>1477.46</mn></mrow><annotation encoding="application/x-tex">1000 \cdot 1.05^8 = 1477.46</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">1000</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8141em;"></span><span class="mord">1.0</span><span class="mord"><span class="mord">5</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">8</span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">1477.46</span></span></span></span> todavía no pasa de 1500, y <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1000</mn><mo>⋅</mo><msup><mn>1.05</mn><mn>9</mn></msup><mo>=</mo><mn>1551.33</mn></mrow><annotation encoding="application/x-tex">1000 \cdot 1.05^9 = 1551.33</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">1000</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8141em;"></span><span class="mord">1.0</span><span class="mord"><span class="mord">5</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">9</span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">1551.33</span></span></span></span> sí.</p><p><strong>Respuesta:</strong> 9 años.</p></details>
+<h2 id="resumen">Resumen</h2>
+<ul>
+<li><code>while condicion:</code> repite el cuerpo mientras la condición sea verdadera.</li>
+<li>La condición se revisa antes de cada vuelta; si es falsa desde el principio, el cuerpo no se ejecuta.</li>
+<li>Algo en el cuerpo tiene que acercar la condición a falsa; si no, el ciclo es infinito y se detiene con Ctrl+C.</li>
+<li>La tabla de seguimiento muestra el valor de las variables en cada vuelta.</li>
+<li><code>while</code> sirve cuando no sabes cuántas vueltas hacen falta.</li>
+</ul><p class="actualizado">Actualizado el <time datetime="2026-12-10">10 de diciembre de 2026</time></p><p class="invitacion"><span class="invitacion-pregunta">¿Viste un error o se te ocurre un ejercicio?</span> <a href="https://tally.so/r/BEX9JN?pagina=%2Ffundamentos-de-programacion%2Fciclo-while%2F" target="_blank" rel="noopener noreferrer">Envía una corrección o sugerencia</a></p></article><nav class="nav-leccion" aria-label="Lección anterior y siguiente"><a class="nav-anterior" href="/fundamentos-de-programacion/operadores-logicos/" rel="prev"><span class="nav-rotulo">← Anterior</span><span class="nav-titulo">Condiciones compuestas: and, or y not</span></a><a class="nav-siguiente" href="/fundamentos-de-programacion/ciclo-for/" rel="next"><span class="nav-rotulo">Siguiente →</span><span class="nav-titulo">El ciclo for y range</span></a></nav></main><footer class="pie"><div class="contenedor"><p>Este sitio es independiente: no es oficial de ESPOL ni cuenta con su respaldo.</p><p>Contenido bajo licencia <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.es" rel="license">CC BY-NC-SA 4.0</a>, por Ingeniería desde cero.</p><p><a href="https://tally.so/r/BEX9JN?pagina=%2Ffundamentos-de-programacion%2Fciclo-while%2F" target="_blank" rel="noopener noreferrer">Envía una corrección o sugerencia</a></p></div></footer></body></html>
