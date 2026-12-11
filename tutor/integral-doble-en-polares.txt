@@ -1,0 +1,164 @@
+# Integral doble en coordenadas polares
+
+Integrar sobre un disco en $x$ e $y$ obliga a usar límites como $\pm\sqrt{4 - x^2}$, que dejan integrales largas. En esta lección aprendes a cortar las regiones redondas de otra forma, con las coordenadas polares, donde un disco tiene límites que son números.
+
+## La idea
+
+En la lección "Área en coordenadas polares" de Cálculo de una variable, un punto del plano se describe con $r$, su distancia al origen, y $\theta$, su ángulo desde el eje $x$: $x = r\cos\theta$, $y = r\sin\theta$. En polares, el disco de radio 2 es simplemente $0 \le r \le 2$, $0 \le \theta \le 2\pi$: un "rectángulo" en $r$ y $\theta$.
+
+Para integrar hay que partir la región en trozos. En polares no se usan cuadros sino trozos de corona: entre dos circunferencias, de radios $r$ y $r + dr$, y entre dos rayos, de ángulos $\theta$ y $\theta + d\theta$. Ese trozo es casi un rectángulo. Un lado mide $dr$. El otro es un arco de radio $r$ y ángulo $d\theta$, que mide $r\,d\theta$. Su área es
+
+$$ dA = r\,dr\,d\theta $$
+
+Esa $r$ es la que no se puede olvidar: los trozos lejos del origen son más grandes que los de cerca, aunque tengan el mismo $dr$ y el mismo $d\theta$.
+
+:::analogia
+Piensa en una pizza cortada en porciones y en anillos. Un trozo de la orilla es mucho más grande que uno del centro, aunque tengan el mismo ancho de anillo y el mismo ángulo. La $r$ de $r\,dr\,d\theta$ mide esa diferencia.
+:::
+
+## La fórmula
+
+Si $R$ es la región $\alpha \le \theta \le \beta$, $r_1(\theta) \le r \le r_2(\theta)$,
+
+$$ \iint_R f(x, y)\,dA = \int_\alpha^\beta \int_{r_1(\theta)}^{r_2(\theta)} f(r\cos\theta, r\sin\theta)\,r\,dr\,d\theta $$
+
+Tres cosas que ayudan:
+
+- $x^2 + y^2 = r^2$. Por eso las funciones con $x^2 + y^2$ se vuelven fáciles.
+- Un disco de radio $a$ centrado en el origen: $0 \le r \le a$, $0 \le \theta \le 2\pi$. Una corona: $a \le r \le b$. Medio disco de arriba: $0 \le \theta \le \pi$.
+- Con $f = 1$, la integral da el área, como en la lección "Área en coordenadas polares": $\int_\alpha^\beta \int_0^{r_2} r\,dr\,d\theta = \int_\alpha^\beta \dfrac{r_2^2}{2}\,d\theta$.
+
+![Un trozo de corona entre dos circunferencias y dos rayos](fig-integral-doble-en-polares-01.svg)
+<!-- FIGURA:
+Tipo: gráfica, ancho 340, con la misma escala en los dos ejes.
+Elementos: eje x de −0.3 a 2.8 con marcas en 1 y 2. Eje y de −0.3 a 2.8 con marcas en 1 y 2. Dos rayos punteados desde el origen: uno con ángulo π/6, hasta (2.38, 1.375), y otro con ángulo π/4, hasta (1.945, 1.945). El trozo de corona entre r = 2 y r = 2.5 y entre θ = π/6 y θ = π/4 en doble línea: el arco de radio 2 de (1.732, 1) a (1.414, 1.414), el arco de radio 2.5 de (2.165, 1.25) a (1.768, 1.768), y los dos segmentos rectos que los unen sobre los rayos.
+Valores: las marcas llevan sus números.
+Flechas: ninguna.
+Etiquetas: "x" y "y" junto a la punta de cada eje. "dr" junto al lado recto de abajo, sobre el rayo de π/6, por fuera del trozo. "r dθ" junto al arco de radio 2.5, por fuera del trozo.
+-->
+
+En la figura, el trozo de corona tiene un lado recto de largo $dr$ y un lado curvo de largo $r\,d\theta$.
+
+:::idea
+En polares, $dA = r\,dr\,d\theta$. Se cambia $x$ por $r\cos\theta$, $y$ por $r\sin\theta$, se pone la $r$ de más, y las regiones redondas quedan con límites sencillos.
+:::
+
+## Ejemplo guiado
+
+### Ejemplo 1. Un disco
+
+**Enunciado.** Calcula $\iint_R (x^2 + y^2)\,dA$, donde $R$ es el disco $x^2 + y^2 \le 4$.
+
+**Paso 1. Región en polares.** $0 \le r \le 2$, $0 \le \theta \le 2\pi$.
+
+**Paso 2. Función.** $x^2 + y^2 = r^2$. Con la $r$ de $dA$: $r^2 \cdot r = r^3$.
+
+**Paso 3. Integrar.**
+
+$$ \int_0^{2\pi} \int_0^2 r^3\,dr\,d\theta = \int_0^{2\pi} \frac{r^4}{4}\Big|_0^2\,d\theta = \int_0^{2\pi} 4\,d\theta = 8\pi $$
+
+**Comprobación.** Con anillos: el anillo de radio $r$ y ancho $dr$ mide $2\pi r\,dr$, y en él $f = r^2$. Sumando, $\int_0^2 r^2 \cdot 2\pi r\,dr = 2\pi \cdot 4 = 8\pi$. Además, el promedio de $f$ en el disco, $\dfrac{8\pi}{4\pi} = 2$, queda entre 0 y 4, sus valores en el centro y en el borde.
+
+**Respuesta:** $\boxed{8\pi}$
+
+### Ejemplo 2. El volumen de un cono
+
+**Enunciado.** Halla el volumen del sólido que queda bajo el cono $z = 4 - \sqrt{x^2 + y^2}$ y sobre el plano $z = 0$.
+
+**Paso 1. Región.** El cono toca el plano $z = 0$ donde $\sqrt{x^2 + y^2} = 4$: el disco de radio 4. En polares, $0 \le r \le 4$, $0 \le \theta \le 2\pi$, y la altura es $4 - r$.
+
+**Paso 2. Integrar.**
+
+$$ V = \int_0^{2\pi} \int_0^4 (4 - r)\,r\,dr\,d\theta = 2\pi\left(2r^2 - \frac{r^3}{3}\right)\Big|_0^4 = 2\pi\left(32 - \frac{64}{3}\right) = \frac{64\pi}{3} $$
+
+**Comprobación.** Es un cono de radio 4 y altura 4: $\dfrac{1}{3}\pi r^2 h = \dfrac{1}{3}\pi \cdot 16 \cdot 4 = \dfrac{64\pi}{3}$.
+
+**Respuesta:** $\boxed{V = \dfrac{64\pi}{3}}$
+
+## Errores comunes
+
+:::cuidado
+- **Olvidar la $r$ de $dA$.** Es el error más común. En el ejemplo 1, sin ella saldría $\int_0^{2\pi} \int_0^2 r^2\,dr\,d\theta = \dfrac{16\pi}{3}$, que está mal.
+- **Límites de $\theta$ que no corresponden.** El primer cuadrante es $0 \le \theta \le \dfrac{\pi}{2}$; el medio disco de arriba, $0 \le \theta \le \pi$. Dibuja antes de escribirlos.
+- **Usar polares donde no conviene.** En un rectángulo o un triángulo, los límites en polares son peores que en $x$ e $y$.
+:::
+
+## En la práctica
+
+:::practica
+Las piezas redondas están en todas partes: tubos, discos de freno, tapas, antenas parabólicas. Sus áreas, masas y momentos de inercia se calculan en polares. Y en estadística, la integral de $e^{-(x^2 + y^2)}$ en polares es el paso clave para calcular el área bajo la campana de Gauss.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+Calcula $\iint_R \sqrt{x^2 + y^2}\,dA$ en el disco de radio 2 centrado en el origen.
+
+:::solucion
+**Paso 1.** $\sqrt{x^2 + y^2} = r$, y con la $r$ de $dA$ queda $r^2$.
+
+**Paso 2.** $\int_0^{2\pi} \int_0^2 r^2\,dr\,d\theta = 2\pi \cdot \dfrac{8}{3} = \dfrac{16\pi}{3}$.
+
+**Respuesta:** $\boxed{\dfrac{16\pi}{3}}$
+:::
+
+### Ejercicio 2 (nivel 2)
+
+Calcula $\iint_R e^{-(x^2 + y^2)}\,dA$ en el disco de radio 2 centrado en el origen.
+
+:::solucion
+**Paso 1.** $e^{-(x^2 + y^2)} = e^{-r^2}$, y queda $\int_0^{2\pi} \int_0^2 e^{-r^2}\,r\,dr\,d\theta$.
+
+**Paso 2.** Con $u = r^2$, $du = 2r\,dr$: $\int_0^2 e^{-r^2}\,r\,dr = -\dfrac{1}{2}e^{-r^2}\Big|_0^2 = \dfrac{1 - e^{-4}}{2}$.
+
+**Paso 3.** Por $2\pi$: $\pi(1 - e^{-4})$.
+
+**Comprobación.** En $x$ e $y$ esta integral no sale con funciones conocidas; la $r$ de $dA$ es la que la deja hacer.
+
+**Respuesta:** $\boxed{\pi(1 - e^{-4})}$
+:::
+
+### Ejercicio 3 (nivel 2)
+
+Calcula $\iint_R x\,dA$, donde $R$ es el cuarto de disco de radio 3 del primer cuadrante.
+
+:::solucion
+**Paso 1.** $0 \le r \le 3$, $0 \le \theta \le \dfrac{\pi}{2}$, y $x = r\cos\theta$.
+
+**Paso 2.** $\int_0^{\pi/2} \int_0^3 r\cos\theta \cdot r\,dr\,d\theta = \left(\int_0^{\pi/2} \cos\theta\,d\theta\right)\left(\int_0^3 r^2\,dr\right) = 1 \cdot 9 = 9$.
+
+**Respuesta:** $\boxed{9}$
+:::
+
+### Ejercicio 4 (nivel 2)
+
+Halla el área de la región dentro de la curva $r = 2\cos\theta$.
+
+:::solucion
+**Paso 1.** La curva se recorre una vez con $-\dfrac{\pi}{2} \le \theta \le \dfrac{\pi}{2}$, y para cada $\theta$, $r$ va de 0 a $2\cos\theta$.
+
+**Paso 2.** $\int_{-\pi/2}^{\pi/2} \int_0^{2\cos\theta} r\,dr\,d\theta = \int_{-\pi/2}^{\pi/2} 2\cos^2\theta\,d\theta = 2 \cdot \dfrac{\pi}{2} = \pi$.
+
+**Comprobación.** Multiplicando por $r$: $r^2 = 2r\cos\theta$, o sea $x^2 + y^2 = 2x$, que es $(x - 1)^2 + y^2 = 1$: un círculo de radio 1, de área $\pi$.
+
+**Respuesta:** $\boxed{\pi}$
+:::
+
+### Ejercicio 5 (nivel 3)
+
+Calcula $\iint_R \dfrac{1}{x^2 + y^2}\,dA$ en la corona $1 \le x^2 + y^2 \le 4$.
+
+:::solucion
+**Paso 1.** $1 \le r \le 2$, $0 \le \theta \le 2\pi$, y $\dfrac{1}{r^2} \cdot r = \dfrac{1}{r}$.
+
+**Paso 2.** $\int_0^{2\pi} \int_1^2 \dfrac{1}{r}\,dr\,d\theta = 2\pi\ln 2$.
+
+**Respuesta:** $\boxed{2\pi\ln 2}$
+:::
+
+## Resumen
+
+- En polares, $x = r\cos\theta$, $y = r\sin\theta$ y $dA = r\,dr\,d\theta$.
+- Discos, coronas y sectores quedan con límites que son números.
+- La $r$ de $dA$ no se olvida.

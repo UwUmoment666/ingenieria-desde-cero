@@ -1,0 +1,179 @@
+# Problemas de valor inicial y existencia de la solución
+
+Una ecuación diferencial suele tener infinitas soluciones. Un problema real casi siempre trae un dato más, como dónde empezó el movimiento o cuánta carga tenía el capacitor, y ese dato elige una. En esta lección ves cómo se usa el dato y cuándo puedes estar seguro de que la solución existe y es única.
+
+## La idea
+
+La familia $y = x^2 + c$ son parábolas, todas con la misma forma, una encima de otra. Si te dicen que la curva pasa por el punto $(1, 4)$, solo una de ellas sirve. Ese dato se llama condición inicial.
+
+:::analogia
+Saber la velocidad de un carro en todo momento no te dice dónde está; saber además dónde estaba a las 8:00 sí.
+:::
+
+## Cómo se escribe
+
+Un **problema de valor inicial** (PVI) de primer orden es
+
+$$ y' = f(x, y), \qquad y(x_0) = y_0 $$
+
+La **condición inicial** $y(x_0) = y_0$ dice que la solución pasa por el punto $(x_0, y_0)$. Una ecuación de segundo orden tiene dos constantes y necesita dos datos en el mismo punto: $y(x_0) = y_0$ y $y'(x_0) = y_1$.
+
+La familia con todas sus constantes se llama **solución general**; la que cumple los datos, **solución particular**.
+
+¿Siempre hay una solución, y una sola? Para $y' = f(x, y)$ hay un teorema que lo garantiza:
+
+:::idea
+**Existencia y unicidad.** Si $f$ y su derivada parcial $\dfrac{\partial f}{\partial y}$ son continuas en un rectángulo alrededor de $(x_0, y_0)$, entonces hay una sola solución del PVI que pasa por ese punto, al menos en algún intervalo alrededor de $x_0$.
+:::
+
+El teorema no dice qué tan largo es ese intervalo. El **intervalo de definición** de una solución es el intervalo más grande, que contiene a $x_0$, en el que la función existe y cumple la ecuación.
+
+## Ejemplo guiado
+
+### Ejemplo 1. Una constante
+
+**Enunciado.** La solución general de $y' = 2x$ es $y = x^2 + c$. Halla la que cumple $y(1) = 4$.
+
+**Paso 1.** Sustituye $x = 1$, $y = 4$: $4 = 1 + c$.
+
+**Paso 2.** $c = 3$.
+
+**Comprobación.** $y = x^2 + 3$ da $y' = 2x$ y $y(1) = 4$.
+
+**Respuesta:** $\boxed{y = x^2 + 3}$
+
+### Ejemplo 2. Dos constantes
+
+**Enunciado.** La solución general de $y'' - y = 0$ es $y = c_1 e^x + c_2 e^{-x}$. Halla la que cumple $y(0) = 1$, $y'(0) = 3$.
+
+**Paso 1.** $y' = c_1 e^x - c_2 e^{-x}$.
+
+**Paso 2.** En $x = 0$: $c_1 + c_2 = 1$ y $c_1 - c_2 = 3$.
+
+**Paso 3.** Sumando, $2c_1 = 4$: $c_1 = 2$ y $c_2 = -1$.
+
+**Comprobación.** $y(0) = 2 - 1 = 1$ y $y'(0) = 2 + 1 = 3$.
+
+**Respuesta:** $\boxed{y = 2e^x - e^{-x}}$
+
+### Ejemplo 3. Cuando el teorema no se cumple
+
+**Enunciado.** Muestra que $y' = 3y^{2/3}$, $y(0) = 0$ tiene más de una solución.
+
+**Paso 1.** $y = 0$ cumple: $y' = 0$ y $3 \cdot 0^{2/3} = 0$.
+
+**Paso 2.** $y = x^3$ también: $y' = 3x^2$ y $3(x^3)^{2/3} = 3x^2$. Además $y(0) = 0$.
+
+**Paso 3. Qué falla.** $f(x, y) = 3y^{2/3}$ es continua, pero $\dfrac{\partial f}{\partial y} = 2y^{-1/3}$ no existe en $y = 0$. El teorema no se aplica en el punto $(0, 0)$.
+
+**Respuesta:** $\boxed{y = 0 \ \text{y}\ y = x^3 \text{ son dos soluciones}}$
+
+![Dos soluciones por el mismo punto](fig-problemas-de-valor-inicial-01.svg)
+<!-- FIGURA:
+Tipo: gráfica, ancho 340. Eje horizontal x de -1.5 a 1.5, eje vertical y de -1 a 3.5, sin unidad. Marcas en x = -1, 1 y en y = 1, 2, 3, con números.
+Elementos: la recta y = 0 en línea continua negra, de x = -1.5 a x = 1.5, sobre el eje horizontal. La curva y = x³ para 0 ≤ x ≤ 1.5 (llega a 3.375), en línea discontinua negra del mismo grosor, que sale del origen. Punto relleno en (0, 0).
+Valores: ninguno aparte del punto.
+Flechas: ninguna.
+Etiquetas: "x" junto al extremo derecho del eje horizontal; "y" encima del extremo superior del eje vertical. "y(0) = 0" debajo y a la izquierda del punto. "y = 0" encima de la recta, cerca de x = -1. "y = x³" a la derecha de la curva discontinua, cerca de x = 1.3.
+-->
+
+La figura muestra las dos soluciones del ejemplo 3: las dos pasan por el mismo punto y después se separan.
+
+## Errores comunes
+
+:::cuidado
+- **Usar el dato antes de tener la solución general.** Primero se resuelve con la constante y después se sustituye el dato. Si sustituyes antes, pierdes la constante.
+- **Pensar que el teorema dice dónde vive la solución.** Solo asegura un intervalo alrededor de $x_0$, que puede ser corto.
+- **Concluir que sin el teorema no hay solución.** Si las hipótesis fallan, puede haber una, varias o ninguna: el teorema simplemente no dice nada.
+:::
+
+## En la práctica
+
+:::practica
+Los datos iniciales son lo que se mide al empezar: la carga del capacitor al cerrar el interruptor, la posición y la velocidad de una masa al soltarla. Que la solución sea única es lo que permite predecir: con los mismos datos, el sistema hace siempre lo mismo.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+La solución general de $y' = 3x^2$ es $y = x^3 + c$. Halla la que cumple $y(2) = 5$.
+
+:::solucion
+**Paso 1.** $5 = 2^3 + c = 8 + c$.
+
+**Paso 2.** $c = -3$.
+
+**Comprobación.** $y(2) = 8 - 3 = 5$ y $y' = 3x^2$.
+
+**Respuesta:** $\boxed{y = x^3 - 3}$
+:::
+
+### Ejercicio 2 (nivel 1)
+
+La solución general de $y'' + 4y = 0$ es $y = c_1\cos 2x + c_2\sin 2x$. Halla la que cumple $y(0) = 1$, $y'(0) = 4$.
+
+:::solucion
+**Paso 1.** $y(0) = c_1 = 1$.
+
+**Paso 2.** $y' = -2c_1\sin 2x + 2c_2\cos 2x$, así que $y'(0) = 2c_2 = 4$ y $c_2 = 2$.
+
+**Comprobación.** $y = \cos 2x + 2\sin 2x$: $y(0) = 1$, $y'(0) = 0 + 4 = 4$.
+
+**Respuesta:** $\boxed{y = \cos 2x + 2\sin 2x}$
+:::
+
+### Ejercicio 3 (nivel 2)
+
+¿En qué puntos $(x_0, y_0)$ garantiza el teorema una única solución de $y' = \dfrac{x}{y - 2}$?
+
+:::solucion
+**Paso 1.** $f(x, y) = \dfrac{x}{y - 2}$ es continua salvo donde $y = 2$.
+
+**Paso 2.** $\dfrac{\partial f}{\partial y} = -\dfrac{x}{(y - 2)^2}$, continua también salvo en $y = 2$.
+
+**Paso 3.** Las dos son continuas en un rectángulo alrededor de cualquier punto con $y_0 \neq 2$.
+
+**Comprobación.** En $(1, 3)$: $f = 1$ y $\dfrac{\partial f}{\partial y} = -1$, sin problema. En $(1, 2)$ hay división entre cero.
+
+**Respuesta:** $\boxed{\text{En todo punto con } y_0 \neq 2}$
+:::
+
+### Ejercicio 4 (nivel 2)
+
+Verdadero o falso. Justifica. "El problema $y' = \sqrt{y}$, $y(0) = 0$ tiene una sola solución."
+
+:::solucion
+**Paso 1.** $y = 0$ es solución: $0 = \sqrt0$.
+
+**Paso 2.** Prueba $y = \dfrac{x^2}{4}$ para $x \ge 0$: $y' = \dfrac{x}{2}$ y $\sqrt{x^2/4} = \dfrac{x}{2}$. Además $y(0) = 0$.
+
+**Paso 3.** Hay dos soluciones. El teorema no se aplica porque $\dfrac{\partial f}{\partial y} = \dfrac{1}{2\sqrt y}$ no existe en $y = 0$.
+
+**Comprobación.** En $x = 2$: $y = 1$, $y' = 1$ y $\sqrt1 = 1$.
+
+**Respuesta:** $\boxed{\text{Falso}}$
+:::
+
+### Ejercicio 5 (nivel 3)
+
+Comprueba que $y = \dfrac{1}{1 - x}$ resuelve $y' = y^2$, $y(0) = 1$. ¿Cuál es su intervalo de definición? ¿Qué pasa al acercarte a $x = 1$?
+
+:::solucion
+**Paso 1.** $y' = \dfrac{1}{(1 - x)^2} = y^2$, y $y(0) = \dfrac11 = 1$.
+
+**Paso 2.** La función no existe en $x = 1$. El intervalo más grande que contiene a $x_0 = 0$ y no toca $x = 1$ es $(-\infty, 1)$.
+
+**Paso 3.** Si $x \to 1$ por la izquierda, $1 - x \to 0^+$ y $y \to +\infty$. La solución se dispara, aunque $f(x, y) = y^2$ es continua en todo el plano.
+
+**Comprobación.** En $x = 0.9$: $y = 10$; en $x = 0.99$: $y = 100$.
+
+**Respuesta:** $\boxed{(-\infty, 1);\ y \to \infty \text{ cuando } x \to 1^-}$
+:::
+
+## Resumen
+
+- Un problema de valor inicial es una ecuación diferencial más un dato: $y(x_0) = y_0$. Uno de segundo orden necesita dos datos.
+- Primero se halla la solución general y después el dato fija las constantes.
+- Si $f$ y $\partial f/\partial y$ son continuas cerca de $(x_0, y_0)$, hay una sola solución por ese punto.
+- Si fallan, puede haber varias, como en $y' = 3y^{2/3}$ con $y(0) = 0$.

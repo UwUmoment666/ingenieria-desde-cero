@@ -1,0 +1,176 @@
+# Funciones polinómicas y racionales
+
+En esta lección conoces dos familias de funciones que vas a ver en casi todos los ejercicios de cálculo: los polinomios y los cocientes de polinomios, llamados funciones racionales. Vas a aprender a leer un polinomio por sus raíces y a encontrar dónde una racional no está definida.
+
+## La idea
+
+Un polinomio como $x^3 - 4x$ parece difícil de dibujar. Pero si lo factorizas, $x(x - 2)(x + 2)$, aparece su esqueleto: la gráfica cruza el eje $x$ justo donde algún factor vale cero, en $-2$, $0$ y $2$. Entre esos cruces la función no cambia de signo, así que basta un punto de prueba en cada trozo para saber si va por arriba o por abajo del eje.
+
+Una función racional es una fracción de polinomios. Tiene lo mismo que un polinomio, más una cosa: los puntos donde el denominador vale cero, donde la función no existe.
+
+:::analogia
+Las raíces de un polinomio son como los postes de una cerca: si sabes dónde están los postes, ya sabes por dónde pasa la cerca, aunque no veas el alambre.
+:::
+
+## Cómo se escribe
+
+### Polinomios
+
+Una **función polinómica** es una suma de potencias enteras de $x$ con coeficientes:
+
+$$ p(x) = a_n x^n + a_{n-1} x^{n-1} + \cdots + a_1 x + a_0 $$
+
+- El **grado** es la potencia más alta, $n$.
+- El **coeficiente principal** es $a_n$, el que acompaña a esa potencia.
+- Una **raíz** es un número $r$ con $p(r) = 0$. Si $r$ es raíz, $x - r$ es un factor del polinomio, como viste en la división sintética.
+
+Un polinomio de grado $n$ tiene como mucho $n$ raíces reales. Su dominio son todos los reales.
+
+Para saber dónde es positivo o negativo, se usa la tabla de signos de la lección de intervalos: las raíces parten la recta y en cada trozo el signo no cambia.
+
+![Gráfica de y = x³ − 4x con sus tres raíces](fig-funciones-polinomicas-y-racionales-01.svg)
+<!-- FIGURA:
+Tipo: gráfica, ancho 340.
+Elementos: eje x de −3 a 3 con marcas en −2, −1, 1 y 2. Eje y de −6 a 6 con marcas en −4, −2, 2 y 4. La curva y = x³ − 4x en línea continua, de x = −2.4 a x = 2.4 (ahí vale ±4.22, dentro de la ventana). Puntos marcados en (−2, 0), (0, 0) y (2, 0). Comprobación: la curva pasa por (−1, 3) y (1, −3).
+Valores: las marcas de los ejes llevan sus números.
+Flechas: ninguna, salvo las puntas de los ejes.
+Etiquetas: "y = x³ − 4x" junto a la curva, arriba a la derecha. Ejes con su letra junto a la punta.
+-->
+
+### Funciones racionales
+
+Una **función racional** es un cociente de dos polinomios:
+
+$$ r(x) = \frac{p(x)}{q(x)} $$
+
+No está definida donde $q(x) = 0$. Su dominio son todos los reales menos esos puntos.
+
+Si al factorizar aparece un factor que está arriba y abajo, se cancela, pero el punto donde ese factor vale cero sigue fuera del dominio. En la gráfica, ese punto es un **hueco**: la curva pasa por ahí, pero le falta justo ese punto. El valor de $y$ del hueco se calcula en la fracción ya simplificada.
+
+Los puntos donde el denominador vale cero y no hay cancelación son distintos: cerca de ellos la gráfica se dispara hacia arriba o hacia abajo. Qué pasa exactamente ahí lo verás en la Unidad 1.
+
+:::idea
+Un polinomio se lee por sus raíces, que son los cruces con el eje $x$. Una función racional, además, no existe donde se anula el denominador: si el factor se cancela, ahí hay un hueco; si no, la gráfica se dispara.
+:::
+
+## Ejemplo guiado
+
+### Ejemplo 1. Un polinomio
+
+**Enunciado.** Encuentra las raíces de $p(x) = x^3 - 4x$ y di en qué trozos es positivo.
+
+**Paso 1. Factoriza.** Factor común $x$, y luego diferencia de cuadrados:
+
+$$ x^3 - 4x = x(x^2 - 4) = x(x - 2)(x + 2) $$
+
+**Paso 2. Raíces.** Cada factor vale cero en un punto: $x = 0$, $x = 2$ y $x = -2$.
+
+**Paso 3. Signos.** Prueba un número en cada trozo: $p(-3) = -27 + 12 = -15$; $p(-1) = -1 + 4 = 3$; $p(1) = 1 - 4 = -3$; $p(3) = 27 - 12 = 15$.
+
+**Comprobación.** Es de grado 3 y salieron 3 raíces, el máximo posible. Los signos se alternan en cada raíz, como se ve en la figura.
+
+**Respuesta:** raíces $\boxed{-2,\ 0,\ 2}$; positivo en $(-2, 0) \cup (2, \infty)$.
+
+### Ejemplo 2. Una racional con hueco
+
+**Enunciado.** Sea $r(x) = \dfrac{x^2 - 1}{x^2 - x - 2}$. Di dónde no está definida y si tiene algún hueco.
+
+**Paso 1. Factoriza arriba y abajo.**
+
+$$ r(x) = \frac{(x - 1)(x + 1)}{(x - 2)(x + 1)} $$
+
+**Paso 2. Dónde no está definida.** El denominador vale cero en $x = 2$ y en $x = -1$.
+
+**Paso 3. Cancela.** El factor $x + 1$ está arriba y abajo:
+
+$$ r(x) = \frac{x - 1}{x - 2} \qquad \text{para } x \ne -1 $$
+
+**Paso 4. El hueco.** En $x = -1$ el factor se canceló: hay un hueco. Su altura sale de la forma simplificada: $\dfrac{-1 - 1}{-1 - 2} = \dfrac{-2}{-3} = \dfrac{2}{3}$. En $x = 2$ no se canceló nada: ahí la gráfica se dispara.
+
+![Gráfica de la racional con su hueco y la recta donde no está definida](fig-funciones-polinomicas-y-racionales-02.svg)
+<!-- FIGURA:
+Tipo: gráfica, ancho 340.
+Elementos: eje x de −4 a 6 con marcas en −2, −1, 1, 2, 3 y 4. Eje y de −5 a 5 con marcas en −4, −2, 2 y 4. La curva y = (x − 1)/(x − 2) en línea continua, en dos tramos: de x = −4 a x = 1.8 y de x = 2.2 a x = 6, recortada donde sale de la ventana. Hueco en (−1, 2/3). Una recta vertical punteada en x = 2. Comprobación: la curva pasa por (0, 0.5), (1, 0), (3, 2) y (4, 1.5).
+Valores: las marcas de los ejes llevan sus números.
+Flechas: ninguna, salvo las puntas de los ejes.
+Etiquetas: junto al hueco, "hueco"; junto a la recta punteada, arriba, "x = 2, no definida". Ejes con su letra junto a la punta.
+-->
+
+**Comprobación.** En la original, con $x = 0$: $\dfrac{-1}{-2} = \dfrac{1}{2}$. En la simplificada: $\dfrac{-1}{-2} = \dfrac{1}{2}$. Coinciden, como deben, en todo punto que no sea $-1$.
+
+**Respuesta:** no está definida en $\boxed{x = 2}$ ni en $\boxed{x = -1}$; en $x = -1$ hay un hueco en $\left(-1, \dfrac{2}{3}\right)$.
+
+## Errores comunes
+
+:::cuidado
+- **Olvidar el punto cancelado.** Aunque el factor se cancele, la función original no existe ahí. Es un hueco, no un punto de la gráfica.
+- **Calcular la altura del hueco en la fracción original.** Ahí da $\dfrac{0}{0}$. Se calcula en la forma simplificada.
+- **Buscar raíces de una racional en el denominador.** Las raíces son donde el numerador vale cero (y el denominador no).
+- **Pensar que todo polinomio de grado 3 tiene 3 raíces reales.** Tiene como mucho 3; $x^3 + x$ solo tiene una.
+:::
+
+## En la práctica
+
+:::practica
+Los huecos de esta lección son el primer ejemplo de algo que la Unidad 1 estudia con cuidado: una función que no existe en un punto, pero que cerca de ese punto se acerca a un valor muy concreto. Ese valor, la altura del hueco, será un límite. Y los puntos donde la gráfica se dispara serán las asíntotas verticales.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+Da el grado y las raíces de $p(x) = 2x^2 - 8$.
+
+:::solucion
+**Paso 1.** La potencia más alta es $x^2$: grado 2.
+
+**Paso 2.** $2x^2 - 8 = 2(x^2 - 4) = 2(x - 2)(x + 2)$. Las raíces son 2 y $-2$.
+
+**Comprobación.** $p(2) = 8 - 8 = 0$ y $p(-2) = 8 - 8 = 0$.
+
+**Respuesta:** grado $\boxed{2}$, raíces $\boxed{2 \text{ y } -2}$
+:::
+
+### Ejercicio 2 (nivel 2)
+
+Sea $f(x) = \dfrac{x + 3}{x^2 - 9}$. Di dónde no está definida y simplifícala.
+
+:::solucion
+**Paso 1.** $x^2 - 9 = (x - 3)(x + 3)$, que vale cero en 3 y en $-3$.
+
+**Paso 2.** Cancela el factor $x + 3$:
+
+$$ f(x) = \frac{x + 3}{(x - 3)(x + 3)} = \frac{1}{x - 3} \qquad \text{para } x \ne -3 $$
+
+En $x = -3$ hay un hueco, a la altura $\dfrac{1}{-6} = -\dfrac{1}{6}$. En $x = 3$ la gráfica se dispara.
+
+**Comprobación.** Con $x = 4$: la original da $\dfrac{7}{7} = 1$ y la simplificada $\dfrac{1}{1} = 1$.
+
+**Respuesta:** no definida en $\boxed{x = 3}$ ni en $\boxed{x = -3}$; $\boxed{f(x) = \dfrac{1}{x - 3}}$ para $x \ne -3$.
+:::
+
+### Ejercicio 3 (nivel 3)
+
+Encuentra el polinomio de grado 3 que tiene raíces $-1$, 2 y 3 y cumple $p(0) = 12$.
+
+:::solucion
+**Paso 1.** Cada raíz da un factor, y puede haber un número delante:
+
+$$ p(x) = a(x + 1)(x - 2)(x - 3) $$
+
+**Paso 2.** Usa $p(0) = 12$:
+
+$$ a(0 + 1)(0 - 2)(0 - 3) = 6a = 12 \qquad \text{y} \qquad a = 2 $$
+
+**Comprobación.** $p(0) = 2 \cdot 1 \cdot (-2) \cdot (-3) = 12$, y $p(-1) = p(2) = p(3) = 0$ porque en cada caso un factor vale cero.
+
+**Respuesta:** $\boxed{p(x) = 2(x + 1)(x - 2)(x - 3)}$
+:::
+
+## Resumen
+
+- Un polinomio tiene grado, coeficiente principal y raíces; si $r$ es raíz, $x - r$ es factor.
+- Entre dos raíces seguidas el polinomio no cambia de signo.
+- Una función racional no está definida donde se anula su denominador.
+- Si un factor se cancela, ahí hay un hueco, con altura calculada en la forma simplificada.
+- Si no se cancela, la gráfica se dispara cerca de ese punto.

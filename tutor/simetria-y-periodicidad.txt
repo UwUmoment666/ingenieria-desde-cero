@@ -1,0 +1,145 @@
+# Simetría y periodicidad
+
+En esta lección aprendes dos atajos que ahorran muchas cuentas. Si el intervalo es simétrico respecto de 0 y la función es par o impar, la integral sale casi sin calcular. Y si la función se repite, basta integrar un período y multiplicar.
+
+## La idea
+
+En "Transformaciones de gráficas" viste que una función **impar** es simétrica respecto del origen: lo que sube a la derecha baja igual a la izquierda. Entre $-a$ y $a$, el área con signo de un lado cancela la del otro. Una función **par** es simétrica respecto del eje $y$: los dos lados tienen la misma área, y basta calcular uno y duplicar.
+
+![y = x³ entre −1.5 y 1.5: las dos regiones se cancelan](fig-simetria-y-periodicidad-01.svg)
+<!-- FIGURA:
+Tipo: gráfica, ancho 340.
+Elementos: eje x de −2 a 2 con marcas en −1.5, −1, 1 y 1.5. Eje y de −3.6 a 3.6 con marcas en −3, −2, −1, 1, 2 y 3. La curva y = x³ en línea continua, de x = −1.53 a x = 1.53. Región con rayado diagonal entre la curva y el eje x, de x = 0 a x = 1.5 (sobre el eje). Región con rayado diagonal entre la curva y el eje x, de x = −1.5 a x = 0 (bajo el eje).
+Valores: las marcas de los ejes llevan sus números.
+Flechas: solo las puntas de los ejes.
+Etiquetas: "+" dentro de la región de arriba. "−" dentro de la región de abajo. "y = x³" junto a la curva, arriba a la derecha. Ejes con su letra junto a la punta.
+-->
+
+:::analogia
+Es como una balanza con pesos iguales a los dos lados del centro. Si uno empuja hacia arriba y el otro hacia abajo con la misma fuerza, el total es cero. Si los dos empujan hacia el mismo lado, el total es el doble de uno.
+:::
+
+## Cómo se escribe
+
+### Simetría
+
+Si $f$ es continua en $[-a, a]$:
+
+- Si $f$ es **impar** ($f(-x) = -f(x)$): $\int_{-a}^{a} f(x)\,dx = 0$.
+- Si $f$ es **par** ($f(-x) = f(x)$): $\int_{-a}^{a} f(x)\,dx = 2\int_0^a f(x)\,dx$.
+
+Para reconocerlas: las potencias impares de $x$, $\sin x$ y $\tan x$ son impares; las potencias pares, $\cos x$ y las constantes son pares. Al multiplicar, los signos se combinan como en los números: par por par es par, impar por impar es par, par por impar es impar.
+
+### Periodicidad
+
+Si $f$ tiene período $p$, es decir, $f(x + p) = f(x)$ para todo $x$, la integral sobre cualquier tramo de largo $p$ vale lo mismo. Sobre $n$ períodos seguidos:
+
+$$ \int_a^{a + np} f(x)\,dx = n\int_0^p f(x)\,dx $$
+
+:::idea
+En $[-a, a]$: impar da 0, par da $2\int_0^a$. Una función de período $p$ aporta lo mismo en cada período: $n$ períodos dan $n$ veces la integral de uno.
+:::
+
+## Ejemplo guiado
+
+**Enunciado.** Calcula $\int_{-2}^{2}(x^3 + 3x^2)\,dx$.
+
+**Paso 1. Partir.** $\int_{-2}^{2}x^3\,dx + \int_{-2}^{2}3x^2\,dx$.
+
+**Paso 2. La impar.** $x^3$ es impar: su integral es 0.
+
+**Paso 3. La par.** $3x^2$ es par: $2\int_0^2 3x^2\,dx = 2 \cdot x^3\Big|_0^2 = 2 \cdot 8 = 16$.
+
+**Comprobación.** Sin atajos: $\dfrac{x^4}{4} + x^3\Big|_{-2}^{2} = (4 + 8) - (4 - 8) = 16$.
+
+**Respuesta:** $\boxed{16}$
+
+## Errores comunes
+
+:::cuidado
+- **Usar el atajo en un intervalo no simétrico.** $\int_{-1}^{2}x^3\,dx$ no es 0.
+- **Decidir par o impar a ojo.** Calcula $f(-x)$: $x^2 + x$ no es ni par ni impar, aunque cada término sí lo sea.
+- **Confundir "da 0" con "no hay área".** La integral de una impar da 0 porque se cancelan áreas con signo, no porque la región no exista.
+:::
+
+## En la práctica
+
+:::practica
+En señales, la simetría ahorra la mitad del trabajo: una señal impar no tiene valor promedio en un período simétrico, y por eso un seno puro tiene promedio cero. La periodicidad permite calcular la energía de una hora de corriente alterna integrando un solo ciclo y multiplicando.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+Calcula $\int_{-1}^{1}x^5\,dx$.
+
+:::solucion
+**Paso 1.** $(-x)^5 = -x^5$: es impar, y el intervalo es simétrico.
+
+**Comprobación.** $\dfrac{x^6}{6}\Big|_{-1}^{1} = \dfrac{1}{6} - \dfrac{1}{6} = 0$.
+
+**Respuesta:** $\boxed{0}$
+:::
+
+### Ejercicio 2 (nivel 2)
+
+Calcula $\int_{-\pi}^{\pi}x^2\sin x\,dx$ sin integrar por partes.
+
+:::solucion
+**Paso 1.** $x^2$ es par y $\sin x$ es impar: el producto es impar. Comprobando: $(-x)^2\sin(-x) = -x^2\sin x$.
+
+**Paso 2.** El intervalo es simétrico: la integral es 0.
+
+**Comprobación.** Por partes habría que hacer dos pasos; el atajo los evita. En $x = 1$ y $x = -1$ el integrando vale $\approx 0.841$ y $\approx -0.841$: se cancelan.
+
+**Respuesta:** $\boxed{0}$
+:::
+
+### Ejercicio 3 (nivel 2)
+
+Calcula $\int_{-1}^{1}(x^4 + x)\,dx$.
+
+:::solucion
+**Paso 1.** $x$ es impar: aporta 0. $x^4$ es par: aporta $2\int_0^1 x^4\,dx = 2 \cdot \dfrac{1}{5}$.
+
+**Comprobación.** $\dfrac{x^5}{5} + \dfrac{x^2}{2}\Big|_{-1}^{1} = \left(\dfrac{1}{5} + \dfrac{1}{2}\right) - \left(-\dfrac{1}{5} + \dfrac{1}{2}\right) = \dfrac{2}{5}$.
+
+**Respuesta:** $\boxed{\dfrac{2}{5}}$
+:::
+
+### Ejercicio 4 (nivel 2)
+
+Calcula $\int_0^{10\pi}\sin^2 x\,dx$.
+
+:::solucion
+**Paso 1. Período.** $\sin^2 x = \dfrac{1}{2} - \dfrac{\cos 2x}{2}$ se repite cada $\pi$. En $[0, 10\pi]$ caben diez períodos.
+
+**Paso 2. Un período.** $\int_0^\pi \left(\dfrac{1}{2} - \dfrac{\cos 2x}{2}\right)dx = \dfrac{x}{2} - \dfrac{\sin 2x}{4}\Big|_0^\pi = \dfrac{\pi}{2}$.
+
+**Paso 3.** Diez períodos: $10 \cdot \dfrac{\pi}{2} = 5\pi$.
+
+**Comprobación.** El promedio de $\sin^2 x$ es $\dfrac{1}{2}$ ("Teorema del valor medio para integrales"); por un ancho de $10\pi$ da $5\pi$.
+
+**Respuesta:** $\boxed{5\pi}$
+:::
+
+### Ejercicio 5 (nivel 3)
+
+Calcula $\int_{-\pi/2}^{\pi/2}(x\cos x + \cos x)\,dx$.
+
+:::solucion
+**Paso 1. Partir.** $x\cos x$ es impar por par, impar: aporta 0.
+
+**Paso 2. La par.** $\cos x$ es par: $2\int_0^{\pi/2}\cos x\,dx = 2\sin x\Big|_0^{\pi/2} = 2$.
+
+**Comprobación.** Por partes, una antiderivada de $x\cos x$ es $x\sin x + \cos x$; de $-\dfrac{\pi}{2}$ a $\dfrac{\pi}{2}$ da $\left(\dfrac{\pi}{2} + 0\right) - \left(\dfrac{\pi}{2} + 0\right) = 0$, como dice el atajo.
+
+**Respuesta:** $\boxed{2}$
+:::
+
+## Resumen
+
+- En $[-a, a]$, una impar integra 0 y una par integra $2\int_0^a$.
+- Par por impar es impar; par por par e impar por impar son pares.
+- Una función de período $p$ aporta lo mismo en cada período.

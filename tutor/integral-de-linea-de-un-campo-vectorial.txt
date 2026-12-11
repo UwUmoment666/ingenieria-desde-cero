@@ -1,0 +1,187 @@
+# Integral de línea de un campo vectorial y trabajo
+
+En la lección "Integral de línea de un campo escalar" sumaste una función a lo largo de una curva. Ahora lo que hay en cada punto es un vector: una fuerza, una velocidad del viento. En esta lección aprendes a calcular el trabajo que hace un campo vectorial sobre algo que recorre una curva.
+
+## La idea
+
+Caminas por un sendero curvo con viento. En cada punto, el viento empuja en alguna dirección. La parte del viento que va a lo largo del sendero te ayuda (o te frena); la parte que va de lado no te hace avanzar ni retroceder.
+
+En la lección "Producto punto" viste que la parte de un vector $\vec{F}$ en la dirección de un unitario $\hat{T}$ es $\vec{F} \cdot \hat{T}$. Si $\hat{T}$ es el vector tangente unitario de la curva, apuntando en el sentido en que se recorre, en un trozo de largo $ds$ el trabajo es $\vec{F} \cdot \hat{T}\,ds$. Sumando todos los trozos:
+
+$$ W = \int_C \vec{F} \cdot \hat{T}\,ds $$
+
+Es una integral de línea del campo escalar $\vec{F} \cdot \hat{T}$. Como $\hat{T}\,ds = \dfrac{\vec{r}\,'(t)}{\lvert \vec{r}\,'(t) \rvert}\,\lvert \vec{r}\,'(t) \rvert\,dt = \vec{r}\,'(t)\,dt$, que se escribe $d\vec{r}$, la misma integral se escribe más corta:
+
+$$ \int_C \vec{F} \cdot d\vec{r} $$
+
+:::analogia
+Piensa en empujar un vagón que va sobre rieles curvos. Si empujas de lado, contra los rieles, te cansas pero el vagón no avanza. Solo cuenta la parte del empujón que va en el sentido de los rieles.
+:::
+
+## Cómo se calcula
+
+Con una parametrización $\vec{r}(t)$, $a \le t \le b$, que recorre la curva en el sentido pedido:
+
+$$ \int_C \vec{F} \cdot d\vec{r} = \int_a^b \vec{F}(\vec{r}(t)) \cdot \vec{r}\,'(t)\,dt $$
+
+Aquí ya no aparece $\lvert \vec{r}\,'(t) \rvert$: se fue al juntar $\hat{T}$ con $ds$.
+
+**El sentido importa.** Si recorres la curva al revés, $\hat{T}$ apunta al revés y cada $\vec{F} \cdot \hat{T}$ cambia de signo. Por eso, si $-C$ es la misma curva en sentido contrario,
+
+$$ \int_{-C} \vec{F} \cdot d\vec{r} = -\int_C \vec{F} \cdot d\vec{r} $$
+
+Una curva con sentido se llama **curva orientada**. Cuando la curva es cerrada (empieza y termina en el mismo punto), la integral se escribe con un círculo en el signo: $\oint_C \vec{F} \cdot d\vec{r}$.
+
+![Una parábola recorrida de (0, 0) a (1, 1) y el campo en tres de sus puntos](fig-integral-de-linea-de-un-campo-vectorial-01.svg)
+<!-- FIGURA:
+Tipo: gráfica, ancho 340, con la misma escala en los dos ejes.
+Elementos: eje x de −0.3 a 2.3 con marcas en 1 y 2. Eje y de −0.3 a 2.3 con marcas en 1 y 2. La parábola y = x², de (0, 0) a (1, 1), en línea continua, con una punta de flecha a media curva, cerca de (0.6, 0.36), que apunta hacia (1, 1). Tres puntos negros sobre la parábola: (0.5, 0.25), (0.75, 0.5625) y (1, 1). Desde cada uno, un vector en línea continua con punta: de (0.5, 0.25) a (0.75, 0.375); de (0.75, 0.5625) a (1.3125, 0.984); de (1, 1) a (2, 2). Son los valores del campo x² x̂ + xy ŷ en esos puntos.
+Valores: las marcas llevan sus números.
+Flechas: la punta de orientación sobre la parábola y los tres vectores del campo.
+Etiquetas: "x" y "y" junto a la punta de cada eje. "C" junto a la parábola, a la izquierda, cerca de (0.3, 0.4). "F" junto a la punta del vector que sale de (1, 1).
+-->
+
+En la figura, el campo $\vec{F} = x^2\,\hat{x} + xy\,\hat{y}$ del ejemplo 1 apunta casi en el sentido del recorrido, así que su trabajo sobre la parábola es positivo.
+
+:::idea
+$\int_C \vec{F} \cdot d\vec{r} = \int_a^b \vec{F}(\vec{r}(t)) \cdot \vec{r}\,'(t)\,dt$ suma la parte del campo que va a lo largo de la curva. Es el trabajo del campo. Al recorrer la curva al revés, cambia de signo.
+:::
+
+## Ejemplo guiado
+
+### Ejemplo 1. Dos caminos con los mismos extremos
+
+**Enunciado.** Sea $\vec{F} = x^2\,\hat{x} + xy\,\hat{y}$. Calcula $\int_C \vec{F} \cdot d\vec{r}$ de $(0, 0)$ a $(1, 1)$: (a) por la parábola $y = x^2$; (b) por la recta $y = x$.
+
+**Paso 1. Parábola.** $\vec{r}(t) = t\,\hat{x} + t^2\,\hat{y}$, $0 \le t \le 1$, y $\vec{r}\,'(t) = \hat{x} + 2t\,\hat{y}$. Sobre la curva, $\vec{F} = t^2\,\hat{x} + t^3\,\hat{y}$.
+
+**Paso 2. Producto punto e integral.** $\vec{F} \cdot \vec{r}\,' = t^2 + 2t^4$:
+
+$$ \int_0^1 (t^2 + 2t^4)\,dt = \frac{1}{3} + \frac{2}{5} = \frac{11}{15} $$
+
+**Paso 3. Recta.** $\vec{r}(t) = t\,\hat{x} + t\,\hat{y}$ y $\vec{r}\,' = \hat{x} + \hat{y}$. Sobre la recta, $\vec{F} = t^2\,\hat{x} + t^2\,\hat{y}$ y $\vec{F} \cdot \vec{r}\,' = 2t^2$:
+
+$$ \int_0^1 2t^2\,dt = \frac{2}{3} $$
+
+**Comprobación.** $\dfrac{11}{15} \approx 0.733$ y $\dfrac{2}{3} \approx 0.667$. Los dos son positivos, como se ve en la figura: el campo empuja a favor del recorrido.
+
+**Respuesta:** $\boxed{\text{(a) } \dfrac{11}{15}, \quad \text{(b) } \dfrac{2}{3}}$
+
+Mismos extremos, distinto valor. Con este campo, el trabajo depende del camino. En las dos lecciones que siguen verás campos para los que no depende.
+
+### Ejemplo 2. Trabajo sobre un arco, en los dos sentidos
+
+**Enunciado.** La fuerza $\vec{F} = -y\,\hat{x} + x\,\hat{y}$, en N, con $x$ e $y$ en m, mueve un objeto por el cuarto de circunferencia de radio 2 m de $(2, 0)$ a $(0, 2)$. Halla el trabajo. ¿Y si el objeto va de $(0, 2)$ a $(2, 0)$ por el mismo arco?
+
+**Paso 1. Parametrizar.** $\vec{r}(t) = 2\cos t\,\hat{x} + 2\sin t\,\hat{y}$, $0 \le t \le \dfrac{\pi}{2}$, que va de $(2, 0)$ a $(0, 2)$. $\vec{r}\,'(t) = -2\sin t\,\hat{x} + 2\cos t\,\hat{y}$.
+
+**Paso 2. Campo sobre la curva.** $\vec{F} = -2\sin t\,\hat{x} + 2\cos t\,\hat{y}$. Es igual a $\vec{r}\,'(t)$: el campo va justo a lo largo del arco.
+
+**Paso 3. Integrar.** $\vec{F} \cdot \vec{r}\,' = 4\sin^2 t + 4\cos^2 t = 4$, y
+
+$$ W = \int_0^{\pi/2} 4\,dt = 2\pi \approx 6.28 \text{ J} $$
+
+**Paso 4. Al revés.** Recorrido de $(0, 2)$ a $(2, 0)$, el trabajo cambia de signo: $-2\pi$ J.
+
+**Comprobación.** $\lvert \vec{F} \rvert = 2$ N en todo el arco y apunta en el sentido del recorrido; el arco mide $\pi$ m. Fuerza por distancia: $2 \cdot \pi = 2\pi$ J.
+
+**Respuesta:** $\boxed{W = 2\pi \approx 6.28 \text{ J}; \ \text{al revés, } -2\pi \text{ J}}$
+
+## Errores comunes
+
+:::cuidado
+- **Poner $\lvert \vec{r}\,'(t) \rvert$.** En la integral de un campo vectorial va $\vec{r}\,'(t)$ completo, con un producto punto, y sin su magnitud.
+- **Recorrer la curva en el sentido que no es.** Si el enunciado dice "de A a B", la parametrización tiene que empezar en A. Si sale al revés, cambia el signo del resultado.
+- **Multiplicar componente por componente sin sumar.** $\vec{F} \cdot \vec{r}\,'$ es un número: la suma de los productos de las componentes.
+- **Creer que el trabajo es fuerza por distancia siempre.** Solo vale si la fuerza tiene tamaño fijo y va a lo largo del camino, como en el ejemplo 2.
+:::
+
+## En la práctica
+
+:::practica
+El trabajo de una fuerza que cambia de punto a punto, como la de un resorte o la de un campo eléctrico sobre una carga, es una integral de línea de este tipo. En Física: Mecánica lo ves en una dimensión en la lección "Trabajo de una fuerza variable y trabajo neto"; si quieres comparar, léela. La circulación $\oint_C \vec{F} \cdot d\vec{r}$ de la velocidad de un fluido mide cuánto gira el fluido alrededor de la curva.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+Calcula $\int_C \vec{F} \cdot d\vec{r}$ para $\vec{F} = x\,\hat{x} + y\,\hat{y}$ en el segmento de $(0, 0)$ a $(2, 1)$.
+
+:::solucion
+**Paso 1.** $\vec{r}(t) = 2t\,\hat{x} + t\,\hat{y}$, $0 \le t \le 1$, y $\vec{r}\,' = 2\,\hat{x} + \hat{y}$.
+
+**Paso 2.** $\vec{F} = 2t\,\hat{x} + t\,\hat{y}$ y $\vec{F} \cdot \vec{r}\,' = 4t + t = 5t$. $\int_0^1 5t\,dt = \dfrac{5}{2}$.
+
+**Comprobación.** El campo apunta en la misma dirección que el segmento, y su tamaño crece de 0 a $\sqrt{5}$ a lo largo de un segmento de largo $\sqrt{5}$: promedio $\dfrac{\sqrt{5}}{2}$ por $\sqrt{5}$ da $\dfrac{5}{2}$.
+
+**Respuesta:** $\boxed{\dfrac{5}{2}}$
+:::
+
+### Ejercicio 2 (nivel 2)
+
+Repite el ejemplo 1 (b) con la forma $\int_C \vec{F} \cdot \hat{T}\,ds$: parametriza la recta $y = x$ con la longitud de arco $s$ y comprueba que da lo mismo.
+
+:::solucion
+**Paso 1.** La recta mide $\sqrt{2}$. Con $s$ de 0 a $\sqrt{2}$, el punto es $\left(\dfrac{s}{\sqrt{2}}, \dfrac{s}{\sqrt{2}}\right)$ y $\hat{T} = \dfrac{1}{\sqrt{2}}\,\hat{x} + \dfrac{1}{\sqrt{2}}\,\hat{y}$.
+
+**Paso 2.** Sobre la recta, $\vec{F} = x^2\,\hat{x} + x^2\,\hat{y}$ y $\vec{F} \cdot \hat{T} = \dfrac{2x^2}{\sqrt{2}} = \sqrt{2}\,x^2 = \sqrt{2} \cdot \dfrac{s^2}{2} = \dfrac{s^2}{\sqrt{2}}$.
+
+**Paso 3.** $\int_0^{\sqrt{2}} \dfrac{s^2}{\sqrt{2}}\,ds = \dfrac{1}{\sqrt{2}} \cdot \dfrac{(\sqrt{2})^3}{3} = \dfrac{2}{3}$.
+
+**Respuesta:** $\boxed{\dfrac{2}{3}, \text{ igual que en el ejemplo 1}}$
+:::
+
+### Ejercicio 3 (nivel 2)
+
+Calcula $\int_C \vec{F} \cdot d\vec{r}$ para $\vec{F} = z\,\hat{x} + x\,\hat{y} + y\,\hat{z}$ en la hélice $\vec{r}(t) = \cos t\,\hat{x} + \sin t\,\hat{y} + t\,\hat{z}$, con $0 \le t \le 2\pi$.
+
+:::solucion
+**Paso 1.** $\vec{r}\,' = -\sin t\,\hat{x} + \cos t\,\hat{y} + \hat{z}$ y, sobre la hélice, $\vec{F} = t\,\hat{x} + \cos t\,\hat{y} + \sin t\,\hat{z}$.
+
+**Paso 2.** $\vec{F} \cdot \vec{r}\,' = -t\sin t + \cos^2 t + \sin t$.
+
+**Paso 3.** Por partes, $\int_0^{2\pi} -t\sin t\,dt = \left(t\cos t - \sin t\right)\Big|_0^{2\pi} = 2\pi$. Además $\int_0^{2\pi} \cos^2 t\,dt = \pi$ y $\int_0^{2\pi} \sin t\,dt = 0$.
+
+**Paso 4.** Total: $2\pi + \pi + 0 = 3\pi$.
+
+**Respuesta:** $\boxed{3\pi}$
+:::
+
+### Ejercicio 4 (nivel 2)
+
+Calcula $\oint_C (-y\,\hat{x} + x\,\hat{y}) \cdot d\vec{r}$ en la circunferencia de radio 3 centrada en el origen, recorrida en sentido antihorario. ¿Y en sentido horario?
+
+:::solucion
+**Paso 1.** $\vec{r}(t) = 3\cos t\,\hat{x} + 3\sin t\,\hat{y}$, $0 \le t \le 2\pi$, va en sentido antihorario. $\vec{r}\,' = -3\sin t\,\hat{x} + 3\cos t\,\hat{y}$.
+
+**Paso 2.** $\vec{F} = -3\sin t\,\hat{x} + 3\cos t\,\hat{y}$ y $\vec{F} \cdot \vec{r}\,' = 9$. $\int_0^{2\pi} 9\,dt = 18\pi$.
+
+**Paso 3.** En sentido horario, el signo cambia: $-18\pi$.
+
+**Comprobación.** El campo mide 3 y va a lo largo de la circunferencia, que mide $6\pi$: $3 \cdot 6\pi = 18\pi$.
+
+**Respuesta:** $\boxed{18\pi \text{ en sentido antihorario}, \ -18\pi \text{ en horario}}$
+:::
+
+### Ejercicio 5 (nivel 3)
+
+La fuerza $\vec{F} = 2y\,\hat{x} + x\,\hat{y}$, en N, con $x$ e $y$ en m, mueve un objeto de $(0, 0)$ a $(2, 2)$. Halla el trabajo: (a) yendo primero en línea recta a $(2, 0)$ y después a $(2, 2)$; (b) por la recta $y = x$.
+
+:::solucion
+**Paso 1. Primer tramo de (a).** $\vec{r} = t\,\hat{x}$, $0 \le t \le 2$, $\vec{r}\,' = \hat{x}$. Con $y = 0$, $\vec{F} = t\,\hat{y}$ y $\vec{F} \cdot \vec{r}\,' = 0$: trabajo 0.
+
+**Paso 2. Segundo tramo de (a).** $\vec{r} = 2\,\hat{x} + t\,\hat{y}$, $0 \le t \le 2$, $\vec{r}\,' = \hat{y}$. $\vec{F} = 2t\,\hat{x} + 2\,\hat{y}$ y $\vec{F} \cdot \vec{r}\,' = 2$: $\int_0^2 2\,dt = 4$ J.
+
+**Paso 3. (b).** $\vec{r} = t\,\hat{x} + t\,\hat{y}$, $0 \le t \le 2$. $\vec{F} = 2t\,\hat{x} + t\,\hat{y}$ y $\vec{F} \cdot \vec{r}\,' = 3t$: $\int_0^2 3t\,dt = 6$ J.
+
+El trabajo depende del camino. En la lección "Campos conservativos e independencia de la trayectoria" verás por qué con este campo pasa eso.
+
+**Respuesta:** $\boxed{\text{(a) } 4 \text{ J}, \quad \text{(b) } 6 \text{ J}}$
+:::
+
+## Resumen
+
+- $\int_C \vec{F} \cdot d\vec{r} = \int_a^b \vec{F}(\vec{r}(t)) \cdot \vec{r}\,'(t)\,dt = \int_C \vec{F} \cdot \hat{T}\,ds$: el trabajo del campo sobre la curva.
+- Recorrida al revés, la integral cambia de signo.
+- En una curva cerrada se escribe $\oint_C$. En general, el resultado depende del camino.

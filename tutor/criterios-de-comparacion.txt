@@ -1,0 +1,157 @@
+# Criterios de comparación
+
+Muchas series se parecen a una geométrica o a una serie p, pero no son exactamente ninguna de las dos. En esta lección aprendes a aprovechar ese parecido: si sabes qué hace la serie conocida, sabes qué hace la tuya.
+
+## La idea
+
+Si todos los términos de tu serie son positivos y más chicos que los de una serie que converge, tu suma está por debajo de un total finito, y como solo crece, converge. Al revés, si tus términos son más grandes que los de una serie que diverge, tu suma crece sin tope.
+
+:::analogia
+Si gastas cada mes menos que un amigo cuyo gasto total en la vida es finito, tu gasto total también es finito. Si gastas más que alguien cuyo gasto total crece sin tope, el tuyo tampoco tiene tope.
+:::
+
+## Cómo se escribe
+
+Las dos series tienen términos positivos (desde algún $n$).
+
+**Comparación directa.** Si $0 \le a_n \le b_n$ desde algún $n$:
+
+- si $\sum b_n$ converge, $\sum a_n$ converge;
+- si $\sum a_n$ diverge, $\sum b_n$ diverge.
+
+**Comparación en el límite.** Muchas veces la desigualdad es incómoda de probar. Si
+
+$$ \lim_{n \to \infty} \frac{a_n}{b_n} = c, \quad \text{con } 0 < c < \infty $$
+
+entonces las dos series convergen o las dos divergen. A la larga, $a_n$ es más o menos $c$ veces $b_n$.
+
+:::idea
+Compara con una geométrica o una serie p. Para elegir $b_n$, quédate con la potencia más alta de arriba y la más alta de abajo: $\dfrac{2n + 1}{n^3 + n}$ se porta como $\dfrac{2n}{n^3} = \dfrac{2}{n^2}$.
+:::
+
+## Ejemplo guiado
+
+### Ejemplo 1. Comparación directa
+
+**Enunciado.** ¿Converge $\displaystyle\sum_{n=1}^{\infty} \frac{1}{3^n + 2}$?
+
+**Paso 1. Elige con qué comparar.** El denominador es mayor que $3^n$, así que $\dfrac{1}{3^n + 2} < \dfrac{1}{3^n} = \left(\dfrac13\right)^n$.
+
+**Paso 2.** $\sum \left(\tfrac13\right)^n$ es geométrica con $r = \tfrac13$: converge.
+
+**Paso 3.** Tu serie es más chica término a término: converge.
+
+**Comprobación.** $n = 1$: $\tfrac15 < \tfrac13$; $n = 2$: $\tfrac1{11} < \tfrac19$.
+
+**Respuesta:** $\boxed{\text{Converge}}$
+
+### Ejemplo 2. Comparación en el límite
+
+**Enunciado.** ¿Converge $\displaystyle\sum_{n=1}^{\infty} \frac{2n + 1}{n^3 + n}$?
+
+**Paso 1. Elige $b_n$.** Potencias más altas: $\dfrac{2n}{n^3}$, así que $b_n = \dfrac{1}{n^2}$ (la constante no importa).
+
+**Paso 2. Límite.** $\dfrac{a_n}{b_n} = \dfrac{(2n + 1)n^2}{n^3 + n} = \dfrac{2n^3 + n^2}{n^3 + n} \to 2$.
+
+**Paso 3.** $0 < 2 < \infty$ y $\sum 1/n^2$ converge (serie p, $p = 2$): converge.
+
+**Comprobación.** $a_{100} = \tfrac{201}{1000100} \approx 0.000201$ y $2b_{100} = 0.0002$.
+
+**Respuesta:** $\boxed{\text{Converge}}$
+
+## Errores comunes
+
+:::cuidado
+- **Comparar en el sentido que no sirve.** Ser menor que una serie que diverge no dice nada, ni ser mayor que una que converge.
+- **Usar la comparación con términos negativos.** Los dos criterios piden términos positivos. Para signos alternados hay otras lecciones.
+- **Elegir $b_n$ con la potencia equivocada.** Con $\dfrac{2n + 1}{n^3 + n}$, comparar con $\dfrac1n$ da límite 0, que no decide nada.
+:::
+
+## En la práctica
+
+:::practica
+En ingeniería pocas veces se suma una serie exacta: se quiere saber si un proceso que se repite queda acotado y cuánto se acerca. La comparación hace eso, acotando lo desconocido con algo que sabes sumar, como una geométrica.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+¿Converge $\displaystyle\sum_{n=1}^{\infty} \frac{1}{n^2 + 5}$?
+
+:::solucion
+**Paso 1.** $\dfrac{1}{n^2 + 5} < \dfrac{1}{n^2}$.
+
+**Paso 2.** $\sum 1/n^2$ converge (serie p, $p = 2$), así que la tuya converge.
+
+**Comprobación.** $n = 1$: $\tfrac16 < 1$; $n = 2$: $\tfrac19 < \tfrac14$.
+
+**Respuesta:** $\boxed{\text{Converge}}$
+:::
+
+### Ejercicio 2 (nivel 1)
+
+¿Converge $\displaystyle\sum_{n=1}^{\infty} \frac{\ln n}{n}$?
+
+:::solucion
+**Paso 1.** Desde $n = 3$, $\ln n > 1$, así que $\dfrac{\ln n}{n} > \dfrac{1}{n}$.
+
+**Paso 2.** La armónica diverge, y tu serie es mayor desde $n = 3$: diverge.
+
+**Comprobación.** $\ln 3 \approx 1.099 > 1$.
+
+**Respuesta:** $\boxed{\text{Diverge}}$
+:::
+
+### Ejercicio 3 (nivel 2)
+
+¿Converge $\displaystyle\sum_{n=1}^{\infty} \frac{n + 4}{n^2\sqrt n}$?
+
+:::solucion
+**Paso 1.** Potencias más altas: $\dfrac{n}{n^{5/2}} = \dfrac{1}{n^{3/2}}$. Toma $b_n = \dfrac{1}{n^{3/2}}$.
+
+**Paso 2.** $\dfrac{a_n}{b_n} = \dfrac{(n + 4)n^{3/2}}{n^{5/2}} = \dfrac{n + 4}{n} \to 1$.
+
+**Paso 3.** $\sum 1/n^{3/2}$ converge ($p = \tfrac32$): la tuya converge.
+
+**Comprobación.** $a_{100} = \tfrac{104}{100000} = 0.00104$ y $b_{100} = 0.001$.
+
+**Respuesta:** $\boxed{\text{Converge}}$
+:::
+
+### Ejercicio 4 (nivel 2)
+
+¿Converge $\displaystyle\sum_{n=1}^{\infty} \frac{1}{2n - 1}$?
+
+:::solucion
+**Paso 1.** Compara con $b_n = \dfrac1n$: $\dfrac{a_n}{b_n} = \dfrac{n}{2n - 1} \to \dfrac12$.
+
+**Paso 2.** $0 < \tfrac12 < \infty$ y la armónica diverge: la tuya diverge.
+
+**Comprobación.** Por comparación directa sale lo mismo: $\dfrac{1}{2n - 1} > \dfrac{1}{2n}$, y $\sum \dfrac{1}{2n} = \dfrac12 \sum \dfrac1n$ diverge.
+
+**Respuesta:** $\boxed{\text{Diverge}}$
+:::
+
+### Ejercicio 5 (nivel 3)
+
+¿Converge $\displaystyle\sum_{n=1}^{\infty} \sin\frac1n$?
+
+:::solucion
+**Paso 1.** Para $n \ge 1$, $\dfrac1n$ está entre 0 y 1, así que $\sin\dfrac1n > 0$: términos positivos.
+
+**Paso 2.** Compara con $b_n = \dfrac1n$. Con $u = \dfrac1n \to 0$: $\dfrac{\sin(1/n)}{1/n} = \dfrac{\sin u}{u} \to 1$, por la lección "Límites trigonométricos".
+
+**Paso 3.** $0 < 1 < \infty$ y la armónica diverge: diverge.
+
+**Comprobación.** $\sin(0.01) \approx 0.0099998$, casi igual a $0.01$.
+
+**Respuesta:** $\boxed{\text{Diverge}}$
+:::
+
+## Resumen
+
+- Directa: si $0 \le a_n \le b_n$ y $\sum b_n$ converge, $\sum a_n$ converge; si $\sum a_n$ diverge, $\sum b_n$ diverge.
+- En el límite: si $a_n/b_n \to c$ con $0 < c < \infty$, las dos hacen lo mismo.
+- Compara con geométricas o series p, eligiendo $b_n$ con las potencias más altas.
+- Los dos criterios piden términos positivos.

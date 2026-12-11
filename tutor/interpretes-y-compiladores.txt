@@ -1,0 +1,179 @@
+# Lenguajes, intérpretes y compiladores
+
+Tu programa está escrito en Python, pero el procesador de la computadora no entiende Python. En esta lección ves quién hace la traducción, las dos maneras de hacerla y por qué eso cambia lo que pasa cuando tu programa tiene un error.
+
+## La idea
+
+El procesador solo entiende **lenguaje de máquina**: instrucciones muy simples escritas con ceros y unos, como "suma estos dos números" o "guarda este valor aquí". Escribir así sería lentísimo y casi imposible de leer.
+
+Por eso existen los **lenguajes de alto nivel**, como Python o C, que se parecen más a como piensa una persona. Pero alguien tiene que traducir el programa a lenguaje de máquina, y hay dos maneras de hacerlo.
+
+:::analogia
+Piensa en un libro en inglés que quieres leer en español. Puedes esperar a que un traductor lo traduzca entero y lo publique: tardas en empezar, pero después lees de corrido. O puedes sentarte con un intérprete que te traduce frase por frase mientras lees: empiezas enseguida, pero cada frase pasa por él.
+:::
+
+## Cómo se escribe
+
+Un **compilador** traduce el programa completo antes de ejecutarlo y deja un archivo nuevo, el ejecutable, que ya está en lenguaje de máquina. Un **intérprete** lee el programa y lo va ejecutando instrucción por instrucción, sin dejar un archivo aparte.
+
+![Camino de un programa con un compilador y con un intérprete](fig-interpretes-y-compiladores-01.svg)
+<!-- FIGURA:
+Tipo: ilustración de dos filas, una encima de la otra, ancho 340.
+Elementos: fila de arriba, con el título "compilador" encima, a la izquierda: cuatro rectángulos en línea, de izquierda a derecha, con estos textos dentro, cada uno en dos renglones si hace falta: "programa" / "compilador" / "ejecutable" / "resultado". Fila de abajo, con el título "intérprete" encima, a la izquierda: tres rectángulos en línea: "programa" / "intérprete" / "resultado". Debajo del rectángulo "intérprete", en dos renglones: "traduce y ejecuta" / "línea por línea".
+Valores: ninguno.
+Flechas: entre cada dos rectángulos vecinos de una misma fila, una flecha de línea continua con punta, hacia la derecha.
+Etiquetas: solo los títulos y los textos dichos.
+-->
+
+| | Compilador | Intérprete |
+|---|---|---|
+| Cuándo traduce | Todo, antes de ejecutar | Cada instrucción, al ejecutarla |
+| Archivo aparte | Sí, el ejecutable | No |
+| Un error al ejecutar | Lo ves al llegar a esa parte | Lo ves al llegar a esa parte, con lo de antes ya hecho |
+
+C y C++ son lenguajes que se compilan. **Python se interpreta**: el intérprete de Python lee tu programa y ejecuta la primera instrucción, después la segunda, y así. Si una instrucción falla, se detiene ahí, y lo que ya se había hecho queda hecho.
+
+Para dividir, Python usa `/`. Dividir entre cero no tiene sentido, y es la manera más fácil de provocar un error a propósito.
+
+:::idea
+La computadora solo entiende lenguaje de máquina. Un compilador traduce todo el programa antes; un intérprete, como el de Python, ejecuta instrucción por instrucción y se detiene en la que falla.
+:::
+
+### Antes de empezar, Python lee todo el archivo
+
+Hay un matiz. Antes de ejecutar la primera instrucción, Python revisa que todo el archivo esté bien escrito: que cada paréntesis abierto se cierre, que cada comilla tenga su pareja. Si encuentra un **error de escritura**, que Python llama `SyntaxError`, no ejecuta ninguna línea, ni siquiera las que estaban bien. Los errores que solo se notan al hacer la cuenta, como dividir entre cero, sí dejan ejecutar todo lo anterior.
+
+## Ejemplo guiado
+
+**Enunciado.** ¿Qué muestra este programa? Fíjate en la tercera línea.
+
+```python
+print("Línea 1")
+print("Línea 2")
+print(5 / 0)
+print("Línea 4")
+```
+
+**Paso 1. ¿Está bien escrito?** Todos los paréntesis y comillas cierran, así que Python empieza a ejecutar.
+
+**Paso 2. Primeras dos líneas.** Muestran `Línea 1` y `Línea 2`.
+
+**Paso 3. La división.** 5 entre 0 no se puede calcular. Python se detiene y muestra un mensaje de error. Su última línea dice qué pasó: `ZeroDivisionError: division by zero`, que significa "error de división entre cero". La cuarta línea nunca se ejecuta.
+
+```salida
+Línea 1
+Línea 2
+ZeroDivisionError: division by zero
+```
+
+En tu pantalla el mensaje tiene más líneas, antes de esa. La lección "Cómo leer un mensaje de error" te enseña a leerlas todas; aquí solo mostramos la última.
+
+**Comprobación.** Si cambias la tercera línea por `print(5 / 1)`, no hay error y salen las cuatro líneas. El `.0` de `5.0` lo explica la lección de números enteros y flotantes.
+
+```python
+print("Línea 1")
+print("Línea 2")
+print(5 / 1)
+print("Línea 4")
+```
+
+```salida
+Línea 1
+Línea 2
+5.0
+Línea 4
+```
+
+**Respuesta:** muestra `Línea 1` y `Línea 2`, y se detiene con `ZeroDivisionError` en la tercera línea.
+
+## Errores comunes
+
+:::cuidado
+- **Pensar que un error borra todo.** Con un error al hacer una cuenta, lo que se ejecutó antes ya se hizo y ya se mostró.
+- **Pensar que siempre se ejecuta lo de antes.** Con un error de escritura, Python no ejecuta nada, porque revisa el archivo entero antes de empezar.
+- **Creer que "interpretado" quiere decir que no se traduce.** Se traduce igual, solo que mientras se ejecuta.
+:::
+
+## En la práctica
+
+:::practica
+En realidad Python hace un paso intermedio: antes de ejecutar, convierte tu programa a un código más simple, llamado bytecode, que después ejecuta su intérprete. Para ti el efecto es el mismo que el de un intérprete. Los programas que necesitan la máxima velocidad, como el sistema operativo o el control de un motor, suelen escribirse en lenguajes que se compilan, como C. Muchas bibliotecas de Python para ingeniería, como NumPy, que ves en la Unidad 6, están hechas por dentro en C.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+¿Qué muestra este programa?
+
+```python
+print("A")
+print(1 / 0)
+print("B")
+```
+
+:::solucion
+**Paso 1.** El archivo está bien escrito, así que Python empieza.
+
+**Paso 2.** La primera línea muestra `A`. La segunda divide entre cero: Python se detiene y la `B` nunca sale.
+
+**Comprobación.** El error es de los que se notan al hacer la cuenta, así que lo de antes sí se ejecutó.
+
+**Respuesta:**
+
+```salida
+A
+ZeroDivisionError: division by zero
+```
+:::
+
+### Ejercicio 2 (nivel 2)
+
+A este programa le falta un paréntesis al final. ¿Qué muestra? ¿Por qué no aparecen la `A` ni la `B`?
+
+```python
+print("A")
+print("B")
+print("C"
+```
+
+:::solucion
+**Paso 1.** Antes de ejecutar, Python revisa todo el archivo. En la tercera línea hay un paréntesis que se abre y nunca se cierra.
+
+**Paso 2.** Es un error de escritura, así que Python no ejecuta ninguna línea. El mensaje dice, en inglés, que el paréntesis nunca se cerró.
+
+**Comprobación.** Si añades el `)` que falta, salen `A`, `B` y `C`.
+
+**Respuesta:** solo muestra el error:
+
+```salida
+SyntaxError: '(' was never closed
+```
+
+No aparecen la `A` ni la `B` porque un error de escritura detiene todo antes de empezar.
+:::
+
+### Ejercicio 3 (nivel 3)
+
+Un programa de Python tiene 1000 instrucciones `print`, una por línea, y todo el archivo está bien escrito. En la línea 900 hay una división entre cero.
+
+a) ¿Cuántas líneas se ejecutan bien antes del error?
+
+b) Si en vez de la división, la línea 900 tuviera un paréntesis sin cerrar, ¿cuántas se ejecutarían? ¿Y si el programa estuviera escrito en un lenguaje que se compila?
+
+:::solucion
+**Paso 1 (literal a).** El intérprete ejecuta en orden. Las líneas 1 a 899 se ejecutan bien, y en la 900 se detiene.
+
+**Paso 2 (literal b).** Un paréntesis sin cerrar es un error de escritura. Python lo encuentra al revisar el archivo, antes de ejecutar la primera línea. Un compilador también lo encuentra antes: no puede traducir un programa mal escrito, así que no llega a haber ejecutable.
+
+**Comprobación.** En el ejemplo guiado, con la división en la tercera línea, se ejecutaron 3 − 1 = 2 líneas; aquí, 900 − 1 = 899. En el ejercicio 2, con el error de escritura, no salió nada.
+
+**Respuesta:** a) $\boxed{899}$ líneas. b) $\boxed{0}$, ninguna, tanto en Python como en un lenguaje que se compila.
+:::
+
+## Resumen
+
+- El procesador solo entiende lenguaje de máquina, y un programa en Python o en C hay que traducirlo.
+- Un compilador traduce todo antes de ejecutar y deja un ejecutable. Un intérprete ejecuta instrucción por instrucción.
+- Python se interpreta: si una cuenta falla, se detiene ahí y lo anterior ya se hizo.
+- Un error de escritura (`SyntaxError`) no deja ejecutar ninguna línea, porque Python revisa el archivo entero antes de empezar.

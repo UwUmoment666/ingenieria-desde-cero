@@ -1,0 +1,121 @@
+# Fuerza y gradiente de la energía potencial
+
+En esta lección haces el camino de vuelta: si conoces la energía potencial, sacas la fuerza derivando. Con eso, mirando solo la gráfica de $U$, sabes dónde un cuerpo puede quedarse quieto y hasta dónde puede llegar.
+
+## La idea
+
+Una bola en un terreno con lomas siempre tiende a rodar cuesta abajo, hacia donde la altura, y con ella $U_{\text{g}}$, disminuye. Y mientras más empinada la ladera, más fuerte la empuja. La fuerza apunta hacia donde $U$ baja, y es grande donde $U$ cambia rápido.
+
+:::analogia
+Imagina la gráfica de $U$ como el perfil de una montaña rusa, y al cuerpo como un carrito que rueda por encima. El carrito acelera cuesta abajo, frena cuesta arriba, puede quedarse quieto en el fondo de un valle o, con mucho cuidado, en la punta de una loma.
+:::
+
+## Cómo se escribe
+
+En una dimensión, la fuerza conservativa es:
+
+$$ F_x = -\frac{dU}{dx} $$
+
+Joules por metro da newtons. El signo menos dice que la fuerza apunta hacia donde $U$ disminuye. En tres dimensiones es el gradiente, que se estudia en la lección "Gradiente y superficies equipotenciales" de Teoría Electromagnética, con la misma idea.
+
+En la gráfica de $U$ contra $x$:
+
+- **Equilibrio** donde la pendiente es cero, $\dfrac{dU}{dx} = 0$: ahí $F_x = 0$.
+- **Equilibrio estable** en un mínimo de $U$ (un valle): si el cuerpo se aparta un poco, la fuerza lo devuelve.
+- **Equilibrio inestable** en un máximo (una loma): si se aparta un poco, la fuerza lo aleja más.
+- **Puntos de retorno**: la suma $E = K + U$ se llama energía mecánica, y si solo actúa esta fuerza no cambia, como verás en la lección siguiente. Con esa $E$, el cuerpo solo puede estar donde $U \le E$, porque $K$ no puede ser negativa. Donde $U = E$, se detiene y se da la vuelta.
+
+![Energía potencial con un valle y una loma](fig-fuerza-y-energia-potencial-01.svg)
+<!-- FIGURA:
+Tipo: gráfica, ancho 340.
+Elementos: eje horizontal "x (m)" de −2.2 a 3; eje vertical "U (J)" de −3 a 3. La curva U = x³ − 3x de x = −2.10 a x = 2.10. La recta E = 0 coincide con el eje horizontal, así que no se dibuja aparte.
+Valores: puntos rellenos en (−1, 2) y en (1, −2). Marcas en el eje horizontal en −1, 1 y 1.73.
+Flechas: ninguna.
+Etiquetas: "inestable" junto al punto (−1, 2), encima; "estable" junto al punto (1, −2), debajo. "E = 0" sobre el eje horizontal, a la derecha de la curva.
+-->
+
+:::idea
+$F_x = -\dfrac{dU}{dx}$: la fuerza apunta hacia donde $U$ baja. Mínimos de $U$, equilibrio estable; máximos, inestable. Un cuerpo con energía $E$ solo llega hasta donde $U = E$.
+:::
+
+## Ejemplo guiado
+
+**Enunciado.** Supón que la energía potencial de una partícula es $U = x^3 - 3x$, en joules con $x$ en metros. Halla la fuerza, los puntos de equilibrio y de qué tipo es cada uno.
+
+**Paso 1. Fuerza.** $F_x = -\dfrac{d}{dx}\left(x^3 - 3x\right) = -(3x^2 - 3) = 3 - 3x^2$.
+
+**Paso 2. Equilibrios.** $3 - 3x^2 = 0$ da $x = 1$ y $x = -1$.
+
+**Paso 3. En $x = 1$.** $U = 1 - 3 = -2$ J. Un poco a la derecha, en $x = 1.1$: $F_x = 3 - 3.63 = -0.63$ N, hacia la izquierda. Un poco a la izquierda, en $x = 0.9$: $F_x = 0.57$ N, hacia la derecha. Lo devuelve: estable. Es el valle de la figura.
+
+**Paso 4. En $x = -1$.** $U = -1 + 3 = 2$ J. En $x = -0.9$: $F_x = 0.57$ N, hacia la derecha, alejándolo. Inestable: es la loma.
+
+**Comprobación.** Mínimo en $x = 1$ y máximo en $x = -1$, como en la figura.
+
+**Respuesta:** $\boxed{F_x = 3 - 3x^2;\ x = 1 \text{ estable},\ x = -1 \text{ inestable}}$
+
+## Errores comunes
+
+:::cuidado
+- **Olvidar el signo menos.** La fuerza apunta cuesta abajo en la gráfica de $U$, no cuesta arriba.
+- **Creer que donde $F = 0$ el cuerpo está quieto.** Puede pasar por ahí con rapidez; equilibrio quiere decir que, si está quieto ahí, se queda.
+- **Leer la gráfica de $U$ como la trayectoria.** El cuerpo se mueve a lo largo de $x$; la curva solo dice cuánta energía potencial tiene en cada punto.
+:::
+
+## En la práctica
+
+:::practica
+Las moléculas de un sólido están en el fondo de un valle de energía potencial: si una se aparta un poco, sus vecinas la devuelven. Al calentar el sólido, las moléculas ganan energía y se alejan cada vez más del fondo, hasta que dejan de estar atadas a un sitio fijo y el sólido se derrite.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+Supón que $U = 100x^2$, en joules con $x$ en metros. ¿Qué fuerza corresponde?
+
+:::solucion
+**Paso 1.** $F_x = -\dfrac{d}{dx}(100x^2) = -200x$.
+
+**Paso 2.** Es la ley de Hooke con $k = 200$ N/m.
+
+**Comprobación.** $U_{\text{el}} = \dfrac{1}{2}kx^2 = \dfrac{1}{2} \cdot 200\,x^2 = 100x^2$.
+
+**Respuesta:** $\boxed{F_x = -200x}$
+:::
+
+### Ejercicio 2 (nivel 2)
+
+Supón que $U = \dfrac{4}{x}$, en joules con $x$ en metros, para $x > 0$. ¿Cuánto vale la fuerza en $x = 2$ m y hacia dónde apunta?
+
+:::solucion
+**Paso 1.** $\dfrac{dU}{dx} = -\dfrac{4}{x^2}$, así que $F_x = \dfrac{4}{x^2}$.
+
+**Paso 2.** En $x = 2$: $F_x = \dfrac{4}{4} = 1$ N, positiva, hacia $+x$.
+
+**Comprobación.** $U$ baja cuando $x$ crece, así que la fuerza debe empujar hacia $+x$: repulsión.
+
+**Respuesta:** $\boxed{F_x = 1\ \text{N, hacia } +x}$
+:::
+
+### Ejercicio 3 (nivel 3)
+
+Con la energía potencial del ejemplo, $U = x^3 - 3x$, una partícula pasa por $x = 1$ m con energía cinética de 2 J. ¿Entre qué puntos se mueve?
+
+:::solucion
+**Paso 1. Energía.** En $x = 1$, $U = -2$ J y $K = 2$ J: $E = 0$. Está en el punto de equilibrio, pero moviéndose.
+
+**Paso 2. Puntos de retorno.** Donde $U = E = 0$: $x^3 - 3x = x(x^2 - 3) = 0$, es decir, $x = 0$, $x = \sqrt{3}$ y $x = -\sqrt{3}$.
+
+**Paso 3. Cuáles le tocan.** Parte de $x = 1$. Entre $x = 0$ y $x = \sqrt{3} = 1.73$ m, $U$ es negativa, menor que $E$: puede estar ahí. Fuera de ese tramo, cerca de él, $U$ pasa de 0. Se mueve de ida y vuelta entre 0 y 1.73 m.
+
+**Comprobación.** En $x = 0$ y $x = 1.73$, $U = 0 = E$, así que $K = 0$: se detiene y se da la vuelta. En la figura, es el tramo del valle bajo la recta $E = 0$.
+
+**Respuesta:** $\boxed{\text{Entre } x = 0 \text{ y } x = 1.73\ \text{m}}$
+:::
+
+## Resumen
+
+- $F_x = -\dfrac{dU}{dx}$: la fuerza apunta hacia donde $U$ disminuye.
+- Equilibrio donde $\dfrac{dU}{dx} = 0$: estable en un mínimo, inestable en un máximo.
+- Con energía $E$, el cuerpo solo está donde $U \le E$; los puntos con $U = E$ son de retorno.

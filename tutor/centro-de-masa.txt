@@ -1,0 +1,114 @@
+# Centro de masa de un sistema de partículas
+
+En esta lección aprendes a encontrar un punto que representa a todo un sistema de cuerpos: el centro de masa. En las próximas lecciones verás que ese punto se mueve de una forma muy sencilla, aunque los cuerpos hagan cosas complicadas.
+
+## La idea
+
+Si un balancín tiene a un niño en cada extremo y los dos pesan igual, se equilibra apoyándolo en la mitad. Si uno pesa más, hay que correr el apoyo hacia él. El **centro de masa** es ese punto de equilibrio: el promedio de las posiciones, donde cada cuerpo cuenta según su masa.
+
+:::analogia
+Piensa en la nota final de un curso, donde el examen vale más que los deberes. No es el promedio simple de las notas: cada nota pesa según cuánto vale. El centro de masa es un promedio de posiciones donde cada cuerpo pesa según su masa.
+:::
+
+![Dos masas y su centro de masa](fig-centro-de-masa-01.svg)
+<!-- FIGURA:
+Tipo: ilustración, ancho 340.
+Elementos: un eje horizontal x con marcas cada metro de 0 a 5. Un círculo relleno pequeño en x = 0 y uno más grande en x = 5, unidos por una línea delgada continua que es una varilla sin masa. En x = 3, un círculo sin relleno con una cruz dentro: el centro de masa.
+Valores: marcas del eje con sus números 0, 1, 2, 3, 4 y 5.
+Flechas: ninguna.
+Etiquetas: "2 kg" encima del círculo pequeño, "3 kg" encima del grande y "cm" debajo del círculo con cruz.
+-->
+
+## Cómo se escribe
+
+Para cuerpos pequeños de masas $m_1, m_2, \dots$ en posiciones $x_1, x_2, \dots$ a lo largo de una recta:
+
+$$ x_{\text{cm}} = \frac{m_1 x_1 + m_2 x_2 + \dots}{m_1 + m_2 + \dots} = \frac{\sum m_i x_i}{M} $$
+
+Kilogramos por metros entre kilogramos da metros. $M$ es la masa total. En el plano se hace lo mismo con cada coordenada: $y_{\text{cm}} = \dfrac{\sum m_i y_i}{M}$.
+
+- El centro de masa queda entre los cuerpos, más cerca de los de más masa.
+- Puede caer en un punto donde no hay ningún cuerpo, como la mitad de una varilla con una masa en cada punta.
+- Su posición no depende de dónde pongas el origen: si lo mueves, $x_{\text{cm}}$ se mueve igual que todas las $x_i$.
+
+:::idea
+El centro de masa es el promedio de las posiciones pesado por las masas: $x_{\text{cm}} = \dfrac{\sum m_i x_i}{M}$, y lo mismo en $y$.
+:::
+
+## Ejemplo guiado
+
+**Enunciado.** Una masa de 2 kg está en $x = 0$ y otra de 3 kg en $x = 5$ m, unidas por una varilla sin masa. ¿Dónde está el centro de masa?
+
+**Paso 1. Fórmula.** $x_{\text{cm}} = \dfrac{2 \cdot 0 + 3 \cdot 5}{2 + 3}$.
+
+**Paso 2.** $x_{\text{cm}} = \dfrac{15}{5} = 3$ m.
+
+**Comprobación.** Queda a 3 m de la masa de 2 kg y a 2 m de la de 3 kg: $2 \cdot 3 = 3 \cdot 2$. Las distancias van al revés que las masas, como en un balancín equilibrado.
+
+**Respuesta:** $\boxed{x_{\text{cm}} = 3\ \text{m}}$
+
+## Errores comunes
+
+:::cuidado
+- **Hacer el promedio simple.** $\dfrac{0 + 5}{2} = 2.5$ m no toma en cuenta que una masa es mayor.
+- **Olvidar dividir entre la masa total.** Sin dividir, el resultado ni siquiera tiene unidades de longitud.
+- **Mezclar orígenes.** Todas las posiciones se miden desde el mismo origen.
+:::
+
+## En la práctica
+
+:::practica
+En los aviones, la carga y los pasajeros se reparten para que el centro de masa quede dentro de un rango fijo. Si queda muy atrás o muy adelante, el avión se vuelve difícil de controlar. Por eso en vuelos con pocos pasajeros a veces piden que algunos cambien de asiento.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+Supón que la Luna tiene $\dfrac{1}{81}$ de la masa de la Tierra y que sus centros están a $3.84 \times 10^8$ m. ¿A qué distancia del centro de la Tierra está el centro de masa de las dos? ¿Queda dentro de la Tierra, cuyo radio es $6.37 \times 10^6$ m?
+
+:::solucion
+**Paso 1. Origen en el centro de la Tierra.** $x_{\text{cm}} = \dfrac{M_{\text{T}} \cdot 0 + \dfrac{M_{\text{T}}}{81} \cdot 3.84 \times 10^8}{M_{\text{T}} + \dfrac{M_{\text{T}}}{81}}$.
+
+**Paso 2. Simplificar.** $M_{\text{T}}$ se cancela: $x_{\text{cm}} = \dfrac{3.84 \times 10^8}{82} = 4.68 \times 10^6$ m.
+
+**Paso 3.** $4.68 \times 10^6$ m es menos que $6.37 \times 10^6$ m: dentro de la Tierra.
+
+**Comprobación.** Las distancias van al revés que las masas: $4.683 \times 10^6 \cdot 81 = 3.79 \times 10^8$ m, lo que falta hasta la Luna.
+
+**Respuesta:** $\boxed{x_{\text{cm}} = 4.68 \times 10^6\ \text{m, dentro de la Tierra}}$
+:::
+
+### Ejercicio 2 (nivel 2)
+
+Tres cuerpos: 1 kg en (0, 0), 2 kg en (4, 0) y 1 kg en (0, 4), en metros. ¿Dónde está el centro de masa?
+
+:::solucion
+**Paso 1. En x.** $x_{\text{cm}} = \dfrac{1 \cdot 0 + 2 \cdot 4 + 1 \cdot 0}{4} = 2$ m.
+
+**Paso 2. En y.** $y_{\text{cm}} = \dfrac{1 \cdot 0 + 2 \cdot 0 + 1 \cdot 4}{4} = 1$ m.
+
+**Comprobación.** Queda más cerca del cuerpo de 2 kg, y por encima del eje $x$ por el cuerpo de arriba.
+
+**Respuesta:** $\boxed{(2,\ 1)\ \text{m}}$
+:::
+
+### Ejercicio 3 (nivel 3)
+
+Hay 2 kg en $x = 0$ y 1 kg en $x = 6$ m. ¿Dónde hay que poner un cuerpo de 3 kg para que el centro de masa de los tres quede en $x = 4$ m?
+
+:::solucion
+**Paso 1. Ecuación.** $4 = \dfrac{2 \cdot 0 + 1 \cdot 6 + 3x}{6}$.
+
+**Paso 2. Despejar.** $24 = 6 + 3x$, así que $x = 6$ m.
+
+**Comprobación.** Con los 3 kg en 6 m, hay 4 kg en 6 m y 2 kg en 0: $\dfrac{24}{6} = 4$ m.
+
+**Respuesta:** $\boxed{x = 6\ \text{m}}$
+:::
+
+## Resumen
+
+- Centro de masa: $x_{\text{cm}} = \dfrac{\sum m_i x_i}{M}$, y lo mismo en $y$.
+- Queda más cerca de los cuerpos con más masa.
+- Puede estar donde no hay ningún cuerpo.

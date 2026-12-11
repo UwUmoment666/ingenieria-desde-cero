@@ -1,0 +1,284 @@
+# Mostrar resultados con formato
+
+Un resultado como `0.025531914893617023` es correcto, pero nadie quiere leerlo. En esta lección aprendes a mostrar los resultados como los escribirías a mano: con los decimales justos, con su unidad y alineados en columnas.
+
+## La idea
+
+Una **f-string** es un texto con huecos. En cada hueco va un valor, y además puedes decir cómo mostrarlo: cuántos decimales, qué ancho ocupa y a qué lado se alinea. Python arma el texto final con los valores ya formateados.
+
+:::analogia
+Es como un formulario impreso con espacios en blanco: "Nombre: ____ Nota: ____". El formulario fija dónde va cada dato y cuánto espacio tiene; tú solo lo llenas.
+:::
+
+## Cómo se escribe
+
+Una f-string es una cadena con una `f` justo antes de las comillas. Cada valor va entre llaves:
+
+```python
+f"texto {expresion:formato} texto"
+```
+
+Dentro de las llaves puede ir una variable o una cuenta completa. Después de los dos puntos, opcional, va el formato:
+
+| Formato | Qué hace | Ejemplo con 3.14159 |
+|---|---|---|
+| `.2f` | 2 decimales | `3.14` |
+| `8.2f` | 2 decimales, ancho 8 | `    3.14` |
+| `>8` | alinea a la derecha en 8 | un espacio y `3.14159` |
+| `<8` | alinea a la izquierda en 8 | `3.14159` y un espacio |
+| `.2e` | notación científica, 2 decimales | `3.14e+00` |
+| `.0%` | porcentaje sin decimales | con 0.25 da `25%` |
+
+El ancho cuenta todos los caracteres, también el punto y el signo; si el valor no cabe, se muestra entero igual. El formato `.2f` redondea al mostrar, pero no cambia la variable.
+
+Existen otras dos maneras de dar formato en Python, el método `format` y el operador `%`, que verás en programas viejos. En esta materia se usan solo las f-strings.
+
+:::idea
+Una f-string, `f"... {valor:formato} ..."`, mete valores en un texto. `.2f` fija dos decimales, un número antes del punto fija el ancho, y `<` y `>` alinean.
+:::
+
+## Ejemplo guiado
+
+**Enunciado.** Una batería de 12 V alimenta un resistor de 470 Ω. Muestra la corriente en amperios con 4 decimales y en miliamperios con 1 decimal.
+
+**Paso 1. La cuenta.** Con la ley de Ohm, $I = V/R$, en unidades sin prefijo:
+
+```python
+voltaje = 12  # V
+resistencia = 470  # Ω
+corriente = voltaje / resistencia  # A
+```
+
+**Paso 2. Mostrar.** En amperios, `.4f`. En miliamperios, la cuenta se hace dentro de las llaves: `corriente * 1000`. El programa completo:
+
+```python
+voltaje = 12  # V
+resistencia = 470  # Ω
+corriente = voltaje / resistencia  # A
+print(f"I = {corriente:.4f} A")
+print(f"I = {corriente * 1000:.1f} mA")
+```
+
+```salida
+I = 0.0255 A
+I = 25.5 mA
+```
+
+**Comprobación.** $12/470 = 0.025532$ A, que con 4 decimales es 0.0255 A y, multiplicado por 1000, 25.5 mA.
+
+**Respuesta:** $\boxed{I \approx 25.5\ \text{mA}}$, mostrada como `I = 0.0255 A` y `I = 25.5 mA`.
+
+## Errores comunes
+
+:::cuidado
+- **Olvidar la `f`.** Sin ella, las llaves se muestran tal cual: `{corriente:.2f}`.
+- **Poner el formato fuera de las llaves.** `{corriente}:.2f` muestra el número completo seguido de `:.2f`.
+- **Creer que `.2f` cambia la variable.** Solo cambia cómo se muestra; la variable sigue con todos sus decimales.
+- **Usar comillas iguales dentro y fuera.** Si la f-string va entre comillas dobles, un texto dentro de las llaves va entre comillas simples.
+:::
+
+## En la práctica
+
+:::practica
+Un informe de laboratorio o una tabla de resultados se arma con f-strings: cada columna con su ancho, los números con las cifras que tiene sentido mostrar y la unidad al lado. Desde aquí, todos los programas de la materia muestran sus resultados con f-strings.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+¿Qué muestra este programa?
+
+```python
+pi = 3.14159
+print(f"{pi:.2f}")
+print(f"{pi:.0f}")
+```
+
+:::solucion
+**Paso 1.** `.2f` deja dos decimales: 3.14.
+
+**Paso 2.** `.0f` no deja decimales y redondea: 3.
+
+**Comprobación.** La variable `pi` no cambia; solo cambia cómo se muestra en cada línea.
+
+**Respuesta:**
+
+```salida
+3.14
+3
+```
+:::
+
+### Ejercicio 2 (nivel 1)
+
+¿Qué muestra este programa?
+
+```python
+print(f"{0.25:.0%}")
+print(f"{0.000481:.2e}")
+```
+
+:::solucion
+**Paso 1.** `%` multiplica por 100 y añade el signo: 25 %, sin decimales.
+
+**Paso 2.** $0.000481 = 4.81 \times 10^{-4}$, que con dos decimales se escribe `4.81e-04`.
+
+**Comprobación.** $4.81 \times 10^{-4} = 0.000481$.
+
+**Respuesta:**
+
+```salida
+25%
+4.81e-04
+```
+:::
+
+### Ejercicio 3 (nivel 2)
+
+Completa el programa para que muestre esta tabla, con los nombres alineados a la izquierda en un ancho de 6 y los valores a la derecha en un ancho de 8, con un decimal:
+
+```salida
+R1       220.0
+R2      4700.0
+```
+
+```python
+r1 = 220  # Ω
+r2 = 4700  # Ω
+print(f"{'R1':___}{r1:___}")
+print(f"{'R2':___}{r2:___}")
+```
+
+:::solucion
+**Paso 1.** El nombre, a la izquierda en 6: `<6`.
+
+**Paso 2.** El valor, a la derecha en 8 con un decimal: `>8.1f`. Los números ya se alinean a la derecha por defecto, pero escribirlo deja claro el formato.
+
+```python
+r1 = 220  # Ω
+r2 = 4700  # Ω
+print(f"{'R1':<6}{r1:>8.1f}")
+print(f"{'R2':<6}{r2:>8.1f}")
+```
+
+```salida
+R1       220.0
+R2      4700.0
+```
+
+**Comprobación.** `R1` ocupa 2 caracteres y se rellena con 4 espacios hasta 6; `220.0` ocupa 5 y se rellena con 3 espacios a la izquierda hasta 8. Los puntos decimales quedan en la misma columna.
+
+**Respuesta:** `{'R1':<6}` y `{r1:>8.1f}`, y lo mismo en la segunda línea.
+:::
+
+### Ejercicio 4 (nivel 2)
+
+Este programa debía mostrar `Potencia: 1.44 W`, pero no lo hace. ¿Qué muestra y qué falta?
+
+```python
+potencia = 1.44
+print("Potencia: {potencia:.2f} W")
+```
+
+:::solucion
+**Paso 1.** Le falta la `f` antes de las comillas, así que es una cadena normal y las llaves se muestran tal cual:
+
+```salida
+Potencia: {potencia:.2f} W
+```
+
+**Paso 2.** Con la `f`:
+
+```python
+potencia = 1.44
+print(f"Potencia: {potencia:.2f} W")
+```
+
+```salida
+Potencia: 1.44 W
+```
+
+**Comprobación.** No hay ningún mensaje de error: el programa "funciona", pero muestra otra cosa. Por eso hay que mirar siempre la salida.
+
+**Respuesta:** muestra el texto con las llaves; falta la `f`.
+:::
+
+### Ejercicio 5 (nivel 3)
+
+Escribe un programa que pida el precio de un producto y cuántas unidades se compran, y muestre el subtotal, el IVA y el total con dos decimales. Supón un IVA del 15 % (dato del ejemplo). Con 12.40 y 3 debe mostrar:
+
+```salida
+Precio: 12.40
+Unidades: 3
+Subtotal: 37.20
+IVA: 5.58
+Total: 42.78
+```
+
+Y con 2.50 y 4:
+
+```salida
+Precio: 2.50
+Unidades: 4
+Subtotal: 10.00
+IVA: 1.50
+Total: 11.50
+```
+
+:::solucion
+**Paso 1.** El precio puede tener decimales (`float`) y las unidades son un entero (`int`).
+
+**Paso 2.** Las cuentas y la salida con `.2f`:
+
+```python
+precio = float(input("Precio: "))
+unidades = int(input("Unidades: "))
+subtotal = precio * unidades
+iva = subtotal * 0.15
+total = subtotal + iva
+print(f"Subtotal: {subtotal:.2f}")
+print(f"IVA: {iva:.2f}")
+print(f"Total: {total:.2f}")
+```
+
+```salida
+Precio: 12.40
+Unidades: 3
+Subtotal: 37.20
+IVA: 5.58
+Total: 42.78
+```
+
+**Comprobación.** $12.40 \cdot 3 = 37.20$; $37.20 \cdot 0.15 = 5.58$; $37.20 + 5.58 = 42.78$. Con el segundo caso:
+
+```python
+precio = float(input("Precio: "))
+unidades = int(input("Unidades: "))
+subtotal = precio * unidades
+iva = subtotal * 0.15
+total = subtotal + iva
+print(f"Subtotal: {subtotal:.2f}")
+print(f"IVA: {iva:.2f}")
+print(f"Total: {total:.2f}")
+```
+
+```salida
+Precio: 2.50
+Unidades: 4
+Subtotal: 10.00
+IVA: 1.50
+Total: 11.50
+```
+
+A mano: $2.50 \cdot 4 = 10$, el IVA es 1.50 y el total 11.50.
+
+**Respuesta:** el programa de arriba.
+:::
+
+## Resumen
+
+- Una f-string lleva una `f` antes de las comillas y los valores entre llaves.
+- Después de los dos puntos va el formato: `.2f` para dos decimales, un número para el ancho, `<` y `>` para alinear, `e` para notación científica y `%` para porcentaje.
+- El formato cambia cómo se muestra el valor, no la variable.
+- Sin la `f`, las llaves se muestran tal cual y no hay mensaje de error.

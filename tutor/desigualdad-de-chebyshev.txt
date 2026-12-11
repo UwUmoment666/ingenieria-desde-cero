@@ -1,0 +1,123 @@
+# Desigualdad de Chebyshev
+
+A veces solo sabes la media y la desviación estándar de una variable, y nada de la forma de su distribución. ¿Se puede decir algo de qué tan probable es que un valor caiga cerca de la media? Sí: la **desigualdad de Chebyshev** da un mínimo que vale para cualquier distribución. Es una garantía modesta, pero segura.
+
+## La idea
+
+La desviación estándar mide cuánto se alejan los valores de la media. Si fuera muy probable alejarse mucho, la varianza saldría grande. Por eso, con una $\sigma$ dada, no puede haber demasiada probabilidad lejos de la media: tiene que quedar bastante cerca.
+
+Chebyshev pone número a eso. Dentro de 2 desviaciones estándar de la media queda al menos el 75 % de la probabilidad; dentro de 3, al menos el 88.9 %. Sea la distribución simétrica, sesgada o rara.
+
+![Una densidad sesgada con la media y dos desviaciones estándar a cada lado](fig-desigualdad-de-chebyshev-01.svg)
+
+<!-- FIGURA:
+Tipo: gráfica de una densidad continua, ancho 340.
+Elementos: eje horizontal sin números, con tres marcas rotuladas debajo, de izquierda a derecha: "μ − 2σ", "μ", "μ + 2σ". Una curva continua sesgada a la derecha: sube rápido desde el eje, tiene su punto más alto un poco a la izquierda de μ y baja despacio con una cola larga hacia la derecha que pasa más allá de μ + 2σ. Una línea vertical discontinua en μ − 2σ, otra en μ y otra en μ + 2σ, cada una desde el eje hasta la curva. La región bajo la curva entre μ − 2σ y μ + 2σ va con rayado diagonal de un solo color.
+Valores: ninguno.
+Flechas: ninguna.
+Etiquetas: encima de la región rayada, centrado: "al menos 0.75".
+-->
+
+:::analogia
+Es como saber que el promedio de edad de un grupo es 20 años con poca dispersión. Sin conocer a nadie, ya sabes que no puede haber muchos de 60: si los hubiera, la dispersión sería grande.
+:::
+
+## Cómo se escribe
+
+Si $X$ tiene media $\mu$ y desviación estándar $\sigma$, entonces, para cualquier $k > 1$:
+
+$$ P(\mu - k\sigma < X < \mu + k\sigma) \ge 1 - \frac{1}{k^2} $$
+
+Dicho al revés: la probabilidad de alejarse $k$ desviaciones o más es como mucho $1/k^2$.
+
+| $k$ | 1.5 | 2 | 3 | 5 |
+|---|---|---|---|---|
+| al menos | 0.5556 | 0.75 | 0.8889 | 0.96 |
+
+Es un **mínimo**: la probabilidad real casi siempre es mayor. Para una distribución concreta, como la normal que verás en "Distribución normal y normal estándar", se puede calcular la cifra exacta, y sale más alta.
+
+:::idea
+Para cualquier distribución, la probabilidad de quedar a menos de $k$ desviaciones de la media es al menos $1 - 1/k^2$. Es una garantía mínima: lo real suele ser más.
+:::
+
+## Ejemplo guiado
+
+**Enunciado.** El tiempo que tarda una máquina en llenar un envase tiene media 50 s y desviación estándar 4 s. No se sabe nada más de su distribución. ¿Qué se puede asegurar sobre la probabilidad de que un llenado tarde entre 42 s y 58 s?
+
+**Paso 1. Cuántas desviaciones.** $58 - 50 = 8 = 2 \cdot 4$ y $50 - 42 = 8$: el intervalo es $\mu \pm 2\sigma$, con $k = 2$.
+
+**Paso 2. Chebyshev.** $1 - \dfrac{1}{2^2} = 1 - 0.25 = 0.75$.
+
+**Paso 3. Lectura.** Al menos el 75 % de los llenados tarda entre 42 s y 58 s, y como mucho el 25 % se sale de ese rango.
+
+**Comprobación.** Si el tiempo tuviera distribución normal, la probabilidad exacta sería 0.9545, que cumple ser al menos 0.75. Chebyshev no se equivoca; solo es prudente.
+
+**Respuesta:** $\boxed{P(42 < X < 58) \ge 0.75}$
+
+## Errores comunes
+
+:::cuidado
+- **Leer el resultado como una igualdad.** Chebyshev dice "al menos 0.75", no "0.75".
+- **Usarla con $k \le 1$.** Con $k = 1$ da $1 - 1 = 0$, que no dice nada.
+- **Olvidar que el intervalo es simétrico.** Hay que poner los extremos a la misma distancia de la media.
+- **Usarla cuando conoces la distribución.** Si sabes que es normal, calcula la probabilidad exacta: es mucho más útil.
+:::
+
+## En la práctica
+
+:::practica
+Chebyshev sirve cuando un proveedor solo informa la media y la desviación estándar de una medida, sin la forma de su distribución. Con ellas puedes asegurar un mínimo de piezas dentro de una tolerancia, aunque sea un mínimo pesimista. Si después tienes datos y ves que la distribución es normal, la cuenta exacta da un porcentaje más alto.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+Una variable tiene media 100 y desviación estándar 5. ¿Qué se puede asegurar sobre la probabilidad de que caiga entre 85 y 115?
+
+:::solucion
+**Paso 1.** $115 - 100 = 15 = 3 \cdot 5$: es $\mu \pm 3\sigma$, con $k = 3$.
+
+**Paso 2.** $1 - \dfrac{1}{9} = \dfrac{8}{9} \approx 0.8889$.
+
+**Comprobación.** Como mucho $1/9 \approx 0.1111$ queda fuera, y $0.8889 + 0.1111 = 1$.
+
+**Respuesta:** $\boxed{P(85 < X < 115) \ge 0.8889}$
+:::
+
+### Ejercicio 2 (nivel 2)
+
+La resistencia de un lote de resistores tiene media 220 Ω y desviación estándar 3 Ω. ¿Qué intervalo alrededor de la media asegura que al menos el 96 % de los resistores está dentro?
+
+:::solucion
+**Paso 1.** $1 - \dfrac{1}{k^2} = 0.96$ da $\dfrac{1}{k^2} = 0.04$, así que $k^2 = 25$ y $k = 5$.
+
+**Paso 2.** $\mu \pm 5\sigma = 220 \pm 15$: de 205 Ω a 235 Ω.
+
+**Comprobación.** Con $k = 5$: $1 - 1/25 = 0.96$.
+
+**Respuesta:** $\boxed{\text{de } 205 \ \Omega \text{ a } 235 \ \Omega}$
+:::
+
+### Ejercicio 3 (nivel 3)
+
+El tiempo de respuesta de "Función de densidad de una variable continua" tiene densidad $f(x) = 3x^2/8$ en $[0, 2]$ s, con $\mu = 1.5$ s y $\sigma = \sqrt{0.15} \approx 0.3873$ s. Calcula la probabilidad exacta de quedar a menos de 2 desviaciones de la media y compárala con lo que garantiza Chebyshev.
+
+:::solucion
+**Paso 1.** El intervalo es $1.5 \pm 2 \cdot 0.3873$: de 0.7254 s a 2.2746 s. La densidad vale 0 después de 2, así que basta llegar hasta 2.
+
+**Paso 2.** Con $F(x) = x^3/8$: $P(0.7254 < X < 2) = 1 - \dfrac{0.7254^3}{8} \approx 1 - 0.0477 = 0.9523$.
+
+**Paso 3.** Chebyshev garantiza al menos 0.75. Lo exacto, 0.9523, cumple y es bastante más.
+
+**Comprobación.** Fuera del intervalo queda $0.0477$, menos que el máximo de 0.25 que permite Chebyshev.
+
+**Respuesta:** exacta $\boxed{0.9523}$, contra al menos 0.75 de Chebyshev.
+:::
+
+## Resumen
+
+- $P(\mu - k\sigma < X < \mu + k\sigma) \ge 1 - 1/k^2$, para cualquier distribución y $k > 1$.
+- $k = 2$: al menos 0.75; $k = 3$: al menos 0.8889.
+- Es un mínimo seguro, no el valor exacto.
+- Si conoces la distribución, la cuenta exacta es mejor.

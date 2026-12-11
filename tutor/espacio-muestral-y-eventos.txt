@@ -1,0 +1,148 @@
+# Experimento, espacio muestral y eventos
+
+La Unidad 1 resumía datos que ya tenías. La probabilidad mira hacia adelante: antes de probar tres fusibles, ¿qué puede pasar y qué tan posible es cada cosa? Para responder hace falta, primero, escribir con orden todo lo que puede pasar. En esta lección aprendes a hacerlo con el espacio muestral y a nombrar lo que te interesa con un evento.
+
+## La idea
+
+Un **experimento aleatorio** es una acción que puedes repetir en las mismas condiciones y cuyo resultado no sabes de antemano: lanzar un dado, probar un fusible, medir cuánto dura una batería. Cada cosa que puede salir es un **resultado**.
+
+El **espacio muestral**, $S$, es la lista de todos los resultados posibles. Un **evento** es un grupo de resultados que te interesa, como "sale un número par" o "al menos un fusible está defectuoso". Se dice que el evento **ocurre** si sale cualquiera de sus resultados.
+
+Los espacios muestrales son de tres clases:
+
+- **Finitos**, con una lista que se acaba: las seis caras de un dado.
+- **Infinitos numerables**, con una lista que no se acaba pero se puede contar: cuántas llamadas hacen falta hasta que alguien conteste (1, 2, 3, ...).
+- **Continuos**, que llenan un intervalo: el tiempo que dura una batería, cualquier número de horas desde 0.
+
+:::analogia
+El espacio muestral es el menú completo de un restaurante y un evento es un pedido como "algo con pollo": un grupo de platos del menú. Si llega cualquiera de esos platos, el pedido se cumplió.
+:::
+
+## Cómo se escribe
+
+El espacio muestral y los eventos se escriben con llaves, con los resultados separados por comas:
+
+$$ S = \{1, 2, 3, 4, 5, 6\} \qquad A = \{2, 4, 6\} $$
+
+Los eventos llevan letra mayúscula ($A$, $B$, $C$). El número de resultados de un evento se escribe $n(A)$; aquí, $n(A) = 3$ y $n(S) = 6$. Un espacio continuo se escribe como un intervalo: $S = [0, \infty)$ para un tiempo en horas.
+
+Cuando el experimento tiene varias etapas, un **diagrama de árbol** ayuda a no olvidar ningún resultado: cada etapa abre una rama por cada cosa que puede pasar, y cada camino de la raíz a una punta es un resultado.
+
+![Árbol de tres fusibles](fig-espacio-muestral-y-eventos-01.svg)
+<!-- FIGURA:
+Tipo: diagrama de árbol, de izquierda a derecha, ancho 340.
+Elementos: un punto de partida a la izquierda, a media altura. Tres niveles de ramas rectas de línea continua, sin punta. Primer nivel: dos ramas que terminan en "B" (arriba) y "D" (abajo). Segundo nivel: de cada uno salen dos ramas, a "B" (arriba) y "D" (abajo), cuatro nodos en total. Tercer nivel: de cada uno de esos cuatro salen dos ramas, a "B" (arriba) y "D" (abajo), ocho puntas en total, en una columna con la misma separación vertical.
+Valores: ninguno en las ramas. A la derecha de cada punta, en una columna fija y en la misma línea, el resultado de tres letras, de arriba hacia abajo: BBB, BBD, BDB, BDD, DBB, DBD, DDB, DDD.
+Flechas: ninguna.
+Etiquetas: encima de cada columna de nodos, centrado: "fusible 1", "fusible 2" y "fusible 3". Si no caben en un renglón, "fusible" arriba y el número debajo.
+-->
+
+:::idea
+El espacio muestral $S$ es la lista de todos los resultados posibles de un experimento aleatorio, y un evento es un grupo de esos resultados. En experimentos de varias etapas, un árbol los lista sin olvidar ninguno.
+:::
+
+## Ejemplo guiado
+
+**Enunciado.** Se prueban tres fusibles y cada uno puede salir bueno (B) o defectuoso (D). Escribe el espacio muestral y los eventos $A$ = "exactamente un fusible defectuoso" y $C$ = "ningún fusible defectuoso".
+
+**Paso 1. Las etapas.** Hay tres etapas, una por fusible, y en cada una dos opciones. El árbol de la figura las recorre.
+
+**Paso 2. El espacio muestral.** Leyendo las puntas del árbol de arriba hacia abajo:
+
+$$ S = \{BBB, BBD, BDB, BDD, DBB, DBD, DDB, DDD\} $$
+
+con $n(S) = 8$. Cada resultado dice, en orden, cómo salió cada fusible.
+
+**Paso 3. Los eventos.** Exactamente una D: $A = \{BBD, BDB, DBB\}$, con $n(A) = 3$. Ninguna D: $C = \{BBB\}$, con $n(C) = 1$.
+
+**Comprobación.** Hay $2 \cdot 2 \cdot 2 = 8$ caminos en el árbol. Y contando los resultados por número de D: uno con 0, tres con 1, tres con 2 y uno con 3, que suman 8.
+
+**Respuesta:** $S$ tiene 8 resultados; $A = \{BBD, BDB, DBB\}$ y $C = \{BBB\}$.
+
+## Errores comunes
+
+:::cuidado
+- **Juntar resultados distintos.** BBD y DBB tienen los dos una D, pero son resultados distintos: el defectuoso es otro fusible.
+- **Confundir el evento con un resultado.** "Exactamente uno defectuoso" no es un resultado, es un grupo de tres.
+- **Olvidar ramas.** Sin árbol es fácil saltarse un caso; con tres etapas de dos opciones tienen que salir $2 \cdot 2 \cdot 2 = 8$.
+- **Tratar un tiempo como lista.** La duración de una batería no tiene una lista de valores: su espacio muestral es un intervalo.
+:::
+
+## En la práctica
+
+:::practica
+En R, `expand.grid` arma todas las combinaciones de varias etapas, una por fila, como las puntas de un árbol (en otro orden: la primera columna cambia más rápido), y `nrow` las cuenta. Sirve para listar espacios muestrales pequeños y comprobar un conteo. En las lecciones que siguen, el espacio muestral es el punto de partida para calcular probabilidades.
+:::
+
+```r
+fusibles <- expand.grid(f1 = c("B", "D"), f2 = c("B", "D"),
+                        f3 = c("B", "D"))
+fusibles
+nrow(fusibles)
+```
+
+```salida
+  f1 f2 f3
+1  B  B  B
+2  D  B  B
+3  B  D  B
+4  D  D  B
+5  B  B  D
+6  D  B  D
+7  B  D  D
+8  D  D  D
+[1] 8
+```
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+Se lanza una moneda y después un dado. Escribe el espacio muestral, di cuántos resultados tiene y escribe el evento "sale cara y un número par".
+
+:::solucion
+**Paso 1.** Con cara (C) o sello (X) y las seis caras del dado: $S = \{C1, C2, C3, C4, C5, C6, X1, X2, X3, X4, X5, X6\}$.
+
+**Paso 2.** $n(S) = 12$. El evento es $\{C2, C4, C6\}$.
+
+**Comprobación.** Un árbol de dos etapas tiene $2 \cdot 6 = 12$ caminos.
+
+**Respuesta:** $n(S) = 12$ y el evento es $\{C2, C4, C6\}$, con 3 resultados.
+:::
+
+### Ejercicio 2 (nivel 2)
+
+Se lanzan dos dados, uno rojo y uno azul. ¿Cuántos resultados tiene el espacio muestral? Escribe los eventos $A$ = "la suma es 7" y $B$ = "la suma es mayor que 10".
+
+:::solucion
+**Paso 1.** Cada resultado es un par (rojo, azul): $6 \cdot 6 = 36$ resultados.
+
+**Paso 2.** Suma 7: $A = \{(1, 6), (2, 5), (3, 4), (4, 3), (5, 2), (6, 1)\}$, con 6 resultados.
+
+**Paso 3.** Suma 11 o 12: $B = \{(5, 6), (6, 5), (6, 6)\}$, con 3 resultados.
+
+**Comprobación.** $(3, 4)$ y $(4, 3)$ son distintos porque los dados se distinguen por su color; por eso $A$ tiene 6 y no 3.
+
+**Respuesta:** $n(S) = 36$, $n(A) = 6$ y $n(B) = 3$.
+:::
+
+### Ejercicio 3 (nivel 3)
+
+Para cada experimento, di de qué clase es su espacio muestral y escribe un evento: (a) se llama a una central hasta que alguien contesta y se cuenta el número de llamadas; (b) se mide cuántas horas dura un foco.
+
+:::solucion
+**Paso 1 (a).** Pueden hacer falta 1, 2, 3 o más llamadas, sin un tope: $S = \{1, 2, 3, \dots\}$, infinito numerable. Un evento: "contestan en la primera o la segunda llamada" $= \{1, 2\}$.
+
+**Paso 2 (b).** La duración puede ser cualquier número de horas desde 0: $S = [0, \infty)$, continuo. Un evento: "dura más de 1000 horas" $= (1000, \infty)$.
+
+**Comprobación.** En (a) se pueden enumerar los resultados uno por uno aunque no se acaben; en (b) entre dos duraciones siempre hay otra, así que no hay lista.
+
+**Respuesta:** (a) infinito numerable, $\{1, 2\}$; (b) continuo, $(1000, \infty)$.
+:::
+
+## Resumen
+
+- Un experimento aleatorio se repite en las mismas condiciones y su resultado no se sabe de antemano.
+- El espacio muestral $S$ reúne todos los resultados; puede ser finito, infinito numerable o continuo.
+- Un evento es un grupo de resultados y ocurre si sale cualquiera de ellos; $n(A)$ cuenta sus resultados.
+- El diagrama de árbol lista los resultados de un experimento de varias etapas.

@@ -1,0 +1,177 @@
+# Aplicaciones del teorema de Green
+
+Un topógrafo camina alrededor de un terreno, anota las coordenadas de las esquinas y, sin entrar, sabe su área. Es el teorema de Green usado al revés. En esta lección aprendes a medir áreas con una integral de línea y a usar Green cuando la región tiene un hueco.
+
+## La idea
+
+En la lección "Teorema de Green" la integral de línea por el borde se cambió por una integral doble. Si escoges $P$ y $Q$ con $Q_x - P_y = 1$, la integral doble es $\iint_R 1\,dA$: el área. Así el área sale de un recorrido por el borde.
+
+Hay varias parejas que sirven: $P = 0$, $Q = x$; $P = -y$, $Q = 0$; o la mitad de cada una.
+
+:::analogia
+Es como medir cuánta agua hay en una piscina mirando solo lo que pasa por el borde. Green dice que el borde ya sabe todo lo que hay dentro.
+:::
+
+## La fórmula
+
+$$ A = \oint_C x\,dy = -\oint_C y\,dx = \frac{1}{2}\oint_C x\,dy - y\,dx $$
+
+con $C$ el borde de la región, recorrido en sentido antihorario.
+
+**Polígonos.** Si $C$ es un polígono de vértices $(x_1, y_1), (x_2, y_2), \ldots, (x_n, y_n)$ en sentido antihorario, en cada lado recto la integral de $x\,dy - y\,dx$ vale $x_i y_{i+1} - x_{i+1} y_i$, y
+
+$$ A = \frac{1}{2}\left[(x_1 y_2 - x_2 y_1) + (x_2 y_3 - x_3 y_2) + \cdots + (x_n y_1 - x_1 y_n)\right] $$
+
+donde el último término vuelve del vértice $n$ al primero.
+
+**Regiones con huecos.** Si $R$ tiene un hueco, su borde tiene dos partes: la de afuera, $C_1$, en sentido antihorario, y la del hueco, $C_2$, en sentido **horario**. Con ese sentido, la región queda siempre a la izquierda, y Green vale:
+
+$$ \oint_{C_1} P\,dx + Q\,dy + \oint_{C_2} P\,dx + Q\,dy = \iint_R (Q_x - P_y)\,dA $$
+
+![Un cuadrilátero con su borde recorrido en sentido antihorario](fig-aplicaciones-del-teorema-de-green-01.svg)
+<!-- FIGURA:
+Tipo: gráfica, ancho 340.
+Elementos: eje x de −0.5 a 4.6 con marcas en 1, 2, 3 y 4; eje y de −0.5 a 3.6 con marcas en 1, 2 y 3. El cuadrilátero de vértices (0, 0), (4, 0), (3, 2) y (1, 3), en línea continua, con rayado diagonal. Un punto negro en cada vértice.
+Valores: las marcas llevan sus números; el rayado deja un hueco bajo los números de los ejes.
+Flechas: una punta de flecha a media curva en el lado de (0, 0) a (4, 0), en (2, 0), apuntando hacia la derecha, y otra en el lado de (3, 2) a (1, 3), en (2, 2.5), apuntando hacia (1, 3).
+Etiquetas: "x" y "y" junto a la punta de cada eje. "(4, 0)" debajo de su punto, bajo el 4 del eje. "(3, 2)" a la derecha de su punto. "(1, 3)" encima de su punto.
+-->
+
+En la figura, el cuadrilátero del ejemplo 1, con su borde en sentido antihorario.
+
+:::idea
+Con $Q_x - P_y = 1$, Green da el área: $A = \dfrac{1}{2}\oint_C x\,dy - y\,dx$. En una región con hueco, el borde de afuera va en sentido antihorario y el del hueco en sentido horario.
+:::
+
+## Ejemplo guiado
+
+### Ejemplo 1. El área de un cuadrilátero
+
+**Enunciado.** Halla el área del cuadrilátero de vértices $(0, 0)$, $(4, 0)$, $(3, 2)$ y $(1, 3)$.
+
+**Paso 1. Orden.** En ese orden se recorre en sentido antihorario, como muestra la figura.
+
+**Paso 2. Un término por lado.**
+
+- De $(0, 0)$ a $(4, 0)$: $0 \cdot 0 - 4 \cdot 0 = 0$.
+- De $(4, 0)$ a $(3, 2)$: $4 \cdot 2 - 3 \cdot 0 = 8$.
+- De $(3, 2)$ a $(1, 3)$: $3 \cdot 3 - 1 \cdot 2 = 7$.
+- De $(1, 3)$ a $(0, 0)$: $1 \cdot 0 - 0 \cdot 3 = 0$.
+
+**Paso 3.** $A = \dfrac{1}{2}(0 + 8 + 7 + 0) = \dfrac{15}{2}$.
+
+**Comprobación.** La diagonal de $(0, 0)$ a $(3, 2)$ parte el cuadrilátero en dos triángulos. Con la mitad del producto cruz de dos lados: el de $(4, 0)$ y $(3, 2)$ mide $\dfrac{1}{2}\lvert 4 \cdot 2 - 0 \cdot 3 \rvert = 4$, y el de $(3, 2)$ y $(1, 3)$ mide $\dfrac{1}{2}\lvert 3 \cdot 3 - 2 \cdot 1 \rvert = \dfrac{7}{2}$. Suman $\dfrac{15}{2}$.
+
+**Respuesta:** $\boxed{A = \dfrac{15}{2}}$
+
+### Ejemplo 2. Un campo con un hueco
+
+**Enunciado.** El campo $\vec{F} = \dfrac{-y\,\hat{x} + x\,\hat{y}}{x^2 + y^2}$ de la lección "Campos conservativos e independencia de la trayectoria" no está definido en el origen. Muestra que su circulación en sentido antihorario es la misma por la circunferencia de radio 2 que por la de radio 1.
+
+**Paso 1. El giro.** Con $P = \dfrac{-y}{x^2 + y^2}$ y $Q = \dfrac{x}{x^2 + y^2}$, se tiene $Q_x - P_y = 0$ en todo punto salvo el origen, como en esa lección.
+
+**Paso 2. Green en la corona.** La corona $1 \le r \le 2$ no contiene el origen. Su borde es la circunferencia de radio 2 en sentido antihorario y la de radio 1 en sentido horario. Green da:
+
+$$ \oint_{r = 2,\ \text{antihoraria}} + \oint_{r = 1,\ \text{horaria}} = \iint_R 0\,dA = 0 $$
+
+Al dar la vuelta a la segunda, cambia de signo: la circulación antihoraria por $r = 2$ es igual a la antihoraria por $r = 1$.
+
+**Comprobación.** En la circunferencia de radio $a$, con $x = a\cos t$, $y = a\sin t$: $\dfrac{-y\,dx + x\,dy}{x^2 + y^2} = \dfrac{a^2\sin^2 t + a^2\cos^2 t}{a^2}\,dt = dt$. Para cualquier radio, la integral es $\int_0^{2\pi} dt = 2\pi$.
+
+**Respuesta:** $\boxed{\text{las dos valen } 2\pi}$
+
+Con el mismo argumento, cualquier curva cerrada simple que rodee el origen una vez en sentido antihorario da $2\pi$, y una que no lo rodee da 0.
+
+## Errores comunes
+
+:::cuidado
+- **Recorrer el polígono en sentido horario.** La fórmula da el área con signo menos. Si te sale negativa, revisa el orden de los vértices.
+- **Olvidar el último lado del polígono.** El término $x_n y_1 - x_1 y_n$ cierra el recorrido.
+- **Recorrer el hueco en el mismo sentido que el borde de afuera.** El borde del hueco va en sentido horario, para que la región quede a la izquierda.
+:::
+
+## En la práctica
+
+:::practica
+Los programas de topografía y de dibujo calculan el área de un terreno o de una pieza con la fórmula del polígono, a partir de las coordenadas de las esquinas. Los planímetros, aparatos mecánicos que miden áreas en un mapa siguiendo el borde con una punta, funcionan con esta misma idea.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+Halla el área del triángulo de vértices $(1, 1)$, $(5, 2)$ y $(2, 4)$ con la fórmula del polígono.
+
+:::solucion
+**Paso 1.** En ese orden va en sentido antihorario. Términos: $1 \cdot 2 - 5 \cdot 1 = -3$; $5 \cdot 4 - 2 \cdot 2 = 16$; $2 \cdot 1 - 1 \cdot 4 = -2$.
+
+**Paso 2.** $A = \dfrac{1}{2}(-3 + 16 - 2) = \dfrac{11}{2}$.
+
+**Comprobación.** Con los lados desde $(1, 1)$: $(4, 1)$ y $(1, 3)$. $\dfrac{1}{2}\lvert 4 \cdot 3 - 1 \cdot 1 \rvert = \dfrac{11}{2}$.
+
+**Respuesta:** $\boxed{A = \dfrac{11}{2}}$
+:::
+
+### Ejercicio 2 (nivel 2)
+
+Halla el área de la elipse $\dfrac{x^2}{9} + \dfrac{y^2}{4} \le 1$ con $x = 3\cos t$, $y = 2\sin t$.
+
+:::solucion
+**Paso 1.** $x\,dy - y\,dx = (3\cos t)(2\cos t)\,dt - (2\sin t)(-3\sin t)\,dt = 6\,dt$.
+
+**Paso 2.** $A = \dfrac{1}{2}\int_0^{2\pi} 6\,dt = 6\pi$.
+
+**Comprobación.** El área de una elipse de semiejes 3 y 2 es $\pi \cdot 3 \cdot 2 = 6\pi$.
+
+**Respuesta:** $\boxed{A = 6\pi}$
+:::
+
+### Ejercicio 3 (nivel 2)
+
+Halla la circulación en sentido antihorario del campo del ejemplo 2 por el borde del cuadrado $\lvert x \rvert \le 1$, $\lvert y \rvert \le 1$.
+
+:::solucion
+**Paso 1.** El cuadrado rodea el origen una vez. Entre el cuadrado y la circunferencia de radio 0.5, que cabe dentro, no hay origen y $Q_x - P_y = 0$.
+
+**Paso 2.** Como en el ejemplo 2, la circulación por el cuadrado es igual a la de la circunferencia: $2\pi$.
+
+**Comprobación.** Parametrizando los cuatro lados, cada uno da $\dfrac{\pi}{2}$. Por ejemplo, el de la derecha, $(1, t)$ con $t$ de $-1$ a 1: $\int_{-1}^1 \dfrac{dt}{1 + t^2} = \arctan 1 - \arctan(-1) = \dfrac{\pi}{2}$. Cuatro lados: $2\pi$.
+
+**Respuesta:** $\boxed{2\pi}$
+:::
+
+### Ejercicio 4 (nivel 2)
+
+Calcula $\oint -x^2 y\,dx + xy^2\,dy$ por el borde de la corona $1 \le r \le 2$, orientado positivamente (afuera en sentido antihorario, adentro en sentido horario).
+
+:::solucion
+**Paso 1.** $Q_x - P_y = x^2 + y^2 = r^2$, como en el ejemplo 2 de la lección "Teorema de Green".
+
+**Paso 2.** $\int_0^{2\pi} \int_1^2 r^2 \cdot r\,dr\,d\theta = 2\pi \cdot \dfrac{16 - 1}{4} = \dfrac{15\pi}{2}$.
+
+**Comprobación.** La circunferencia de radio 2 da $8\pi$ (ejemplo 2 de esa lección) y la de radio 1, en sentido antihorario, $2\pi \cdot \dfrac{1}{4} = \dfrac{\pi}{2}$. Con la de adentro en sentido horario: $8\pi - \dfrac{\pi}{2} = \dfrac{15\pi}{2}$.
+
+**Respuesta:** $\boxed{\dfrac{15\pi}{2}}$
+:::
+
+### Ejercicio 5 (nivel 3)
+
+La curva $\vec{r}(t) = (t^2 - 1)\,\hat{x} + (t^3 - t)\,\hat{y}$, con $-1 \le t \le 1$, sale del origen y vuelve a él formando un lazo. Halla el área que encierra.
+
+:::solucion
+**Paso 1. Sentido.** En $t = -1$ y $t = 1$ está en el origen. En $t = -0.5$ está en $(-0.75, 0.375)$, arriba a la izquierda; en $t = 0$, en $(-1, 0)$; y en $t = 0.5$, en $(-0.75, -0.375)$, abajo. Sale del origen, sube a la izquierda y vuelve por abajo: sentido antihorario.
+
+**Paso 2.** $A = \oint_C x\,dy = \int_{-1}^1 (t^2 - 1)(3t^2 - 1)\,dt = \int_{-1}^1 (3t^4 - 4t^2 + 1)\,dt$.
+
+**Paso 3.** $= \dfrac{6}{5} - \dfrac{8}{3} + 2 = \dfrac{18 - 40 + 30}{15} = \dfrac{8}{15}$.
+
+**Comprobación.** Con $-\oint_C y\,dx = -\int_{-1}^1 (t^3 - t)(2t)\,dt = \int_{-1}^1 (2t^2 - 2t^4)\,dt = \dfrac{4}{3} - \dfrac{4}{5} = \dfrac{8}{15}$.
+
+**Respuesta:** $\boxed{A = \dfrac{8}{15}}$
+:::
+
+## Resumen
+
+- $A = \oint_C x\,dy = -\oint_C y\,dx = \dfrac{1}{2}\oint_C x\,dy - y\,dx$, con $C$ en sentido antihorario.
+- Polígono: $A = \dfrac{1}{2}\sum (x_i y_{i+1} - x_{i+1} y_i)$, cerrando con el último lado.
+- Con un hueco, el borde de afuera va en sentido antihorario y el del hueco en sentido horario.

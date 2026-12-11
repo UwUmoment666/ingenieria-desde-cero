@@ -1,0 +1,178 @@
+# Rotacional
+
+En la lección "Divergencia" escribiste la ley de Gauss para un punto: cuánto campo nace en cada punto. Aquí haces lo mismo con la ley de Ampère: cuánto gira el campo alrededor de cada punto. Esa medida se llama rotacional, y con ella sabes, mirando solo el campo, dónde hay corriente.
+
+## La idea
+
+Pon una ruedita con paletas, muy pequeña, en un punto del campo, como si el campo fuera una corriente de agua. Si el campo empuja más fuerte las paletas de un lado que las del otro, la ruedita gira. Si empuja parejo, o no empuja, no gira.
+
+El rotacional mide cuánto gira esa ruedita y alrededor de qué eje. La divergencia te decía cuánto sale de un punto; el rotacional, cuánto da vueltas a su alrededor.
+
+Un campo puede dar vueltas en grande sin que la ruedita gire en ningún punto, como el campo fuera de un hilo. Y un campo que va en línea recta puede hacer girar la ruedita, si es más fuerte de un lado que del otro.
+
+:::analogia
+Piensa en un río que corre más rápido en el centro que en las orillas. Una hoja que flota cerca de la orilla gira, porque el agua la empuja más por el lado del centro, aunque el río vaya recto.
+:::
+
+## Cómo se escribe
+
+### El rotacional en cartesianas
+
+Toma un camino pequeño, un rectángulo de lados $dx$ y $dy$ en el plano $xy$. Recorrido en sentido antihorario, la integral de $\vec{B}$ en ese camino depende de cuánto cambia $B_y$ entre los lados verticales y cuánto cambia $B_x$ entre los horizontales:
+
+$$ \oint \vec{B} \cdot d\vec{\ell} = \left( \frac{\partial B_y}{\partial x} - \frac{\partial B_x}{\partial y} \right) dx\,dy $$
+
+Dividiendo entre el área del rectángulo queda la componente $z$ del rotacional: la circulación por cada metro cuadrado, alrededor del eje $z$. Con rectángulos en los otros dos planos salen las otras dos componentes:
+
+$$ \nabla \times \vec{B} = \left( \frac{\partial B_z}{\partial y} - \frac{\partial B_y}{\partial z} \right) \hat{x} + \left( \frac{\partial B_x}{\partial z} - \frac{\partial B_z}{\partial x} \right) \hat{y} + \left( \frac{\partial B_y}{\partial x} - \frac{\partial B_x}{\partial y} \right) \hat{z} $$
+
+Se escribe como un producto cruz de $\nabla$ con el campo, y el resultado es un vector. Si el campo está en teslas y las distancias en metros, el rotacional está en T/m.
+
+![Ruedita y camino pequeño](fig-rotacional-01.svg)
+<!-- FIGURA:
+Tipo: ilustración en dos dimensiones, plano xy.
+Elementos: cuatro flechas horizontales de línea continua hacia la derecha, una encima de otra, cada una más larga que la de abajo: la de abajo es corta y la de arriba es la más larga. En el centro, un cuadrado pequeño de línea punteada: el camino. El cuadrado lleva una punta en su lado de abajo hacia la derecha, que indica que se recorre en sentido antihorario. Junto al cuadrado, a su derecha, un círculo pequeño con cuatro paletas cortas en cruz: la ruedita, con una flecha curva corta encima que indica que gira en sentido horario.
+Valores: ninguno.
+Flechas: las cuatro horizontales, hacia la derecha. La punta del camino, hacia la derecha en el lado de abajo. La flecha curva de la ruedita, en sentido horario.
+Etiquetas: junto a la flecha de arriba, "B" con flecha encima. Bajo el lado de abajo del cuadrado, "dx"; a la izquierda de su lado izquierdo, "dy". Ejes x hacia la derecha e y hacia arriba en una esquina de la figura, con su letra.
+-->
+
+### En cilíndricas
+
+Se da como dato:
+
+$$ \nabla \times \vec{B} = \left( \frac{1}{r}\frac{\partial B_z}{\partial \phi} - \frac{\partial B_\phi}{\partial z} \right) \hat{r} + \left( \frac{\partial B_r}{\partial z} - \frac{\partial B_z}{\partial r} \right) \hat{\phi} + \frac{1}{r} \left( \frac{\partial (r\,B_\phi)}{\partial r} - \frac{\partial B_r}{\partial \phi} \right) \hat{z} $$
+
+En los casos de esta materia, el campo de un hilo o de un cable tiene solo la parte en $\hat{\phi}$, que depende solo de $r$, y queda solo $\dfrac{1}{r}\dfrac{d(r\,B_\phi)}{dr}\,\hat{z}$. Para derivar $r\,B_\phi$, primero multiplica y después deriva.
+
+### La ley de Ampère en un punto
+
+La integral en el camino pequeño es $\mu_0$ por la corriente que lo atraviesa, que es $J_z$ por el área del rectángulo. Dividiendo entre el área, y haciendo lo mismo en los otros dos planos:
+
+$$ \nabla \times \vec{B} = \mu_0\,\vec{J} $$
+
+Es la ley de Ampère escrita para un punto. Si conoces el campo, te dice la densidad de corriente en cada punto; donde no hay corriente, el rotacional es cero.
+
+### El teorema de Stokes
+
+Sumar el rotacional en una superficie es lo mismo que calcular la integral del campo en el camino que la bordea:
+
+$$ \oint \vec{B} \cdot d\vec{\ell} = \int_S (\nabla \times \vec{B}) \cdot d\vec{S} $$
+
+Se llama **teorema de Stokes**. Vale para cualquier campo y aquí solo se enuncia: es la razón por la que la ley de Ampère para caminos y la ley de Ampère para puntos dicen lo mismo.
+
+:::idea
+El rotacional, $\nabla \times \vec{B}$, mide cuánto gira el campo alrededor de un punto, en T/m. La ley de Ampère en un punto dice que vale $\mu_0\,\vec{J}$: donde no hay corriente, el rotacional del campo magnético es cero.
+:::
+
+## Ejemplo guiado
+
+### Ejemplo 1. Un campo que crece de lado
+
+**Enunciado.** En una región, $\vec{B} = 0.003\,y\,\hat{x}$ T, con $y$ en metros. Calcula el rotacional y la densidad de corriente.
+
+**Paso 1. Las derivadas.** Solo hay $B_x$, y solo depende de $y$: $\dfrac{\partial B_x}{\partial y} = 0.003$ T/m. Las demás derivadas son cero.
+
+**Paso 2. El rotacional.** De la fórmula, solo sobrevive el término $-\dfrac{\partial B_x}{\partial y}$ en $\hat{z}$:
+
+$$ \nabla \times \vec{B} = -0.003\,\hat{z}\ \text{T/m} $$
+
+**Paso 3. La densidad de corriente:**
+
+$$ \vec{J} = \frac{\nabla \times \vec{B}}{\mu_0} = \frac{-0.003}{1.257 \times 10^{-6}}\,\hat{z}\ \text{A/m}^2 \approx -2387\,\hat{z}\ \text{A/m}^2 $$
+
+**Comprobación.** Es el caso de la figura 01: el campo es más fuerte arriba, la ruedita gira en sentido horario, y con la mano derecha eso es un giro alrededor de $-\hat{z}$.
+
+**Respuesta:** $\boxed{\nabla \times \vec{B} = -0.003\,\hat{z}\ \text{T/m}}$ y $\boxed{\vec{J} = -2387\,\hat{z}\ \text{A/m}^2}$
+
+### Ejemplo 2. El hilo grueso
+
+**Enunciado.** El hilo de radio 2 mm con 20 A de la lección anterior tiene, dentro, $B_\phi = \dfrac{\mu_0\,I\,r}{2\pi a^2}$, y fuera, $B_\phi = \dfrac{\mu_0\,I}{2\pi r}$. Calcula el rotacional dentro y fuera, y la densidad de corriente.
+
+**Paso 1. Dentro.** Multiplica primero: $r\,B_\phi = \dfrac{\mu_0\,I\,r^2}{2\pi a^2}$. Deriva: $\dfrac{\mu_0\,I\,r}{\pi a^2}$. Divide entre $r$:
+
+$$ \nabla \times \vec{B} = \frac{\mu_0\,I}{\pi a^2}\,\hat{z} $$
+
+**Paso 2. La densidad de corriente** dentro:
+
+$$ J = \frac{I}{\pi a^2} = \frac{20}{\pi \cdot 4 \times 10^{-6}}\ \text{A/m}^2 \approx 1.59 \times 10^{6}\ \text{A/m}^2 = 1.59\ \text{MA/m}^2 $$
+
+**Paso 3. Fuera.** $r\,B_\phi = \dfrac{\mu_0\,I}{2\pi}$ no depende de $r$: su derivada es cero, y el rotacional también.
+
+**Comprobación.** $\dfrac{I}{\pi a^2}$ es la corriente entre el área de la sección: es la densidad de corriente de una corriente repartida pareja, como en la lección "Densidad de corriente".
+
+**Respuesta:** $\boxed{\vec{J} = 1.59\,\hat{z}\ \text{MA/m}^2}$ dentro y $\boxed{\nabla \times \vec{B} = 0}$ fuera.
+
+## Errores comunes
+
+:::cuidado
+- **Pensar que un campo que da vueltas tiene rotacional.** Fuera de un hilo, el campo da vueltas pero el rotacional es cero: ahí no hay corriente.
+- **Pensar que un campo recto no tiene rotacional.** Si es más fuerte de un lado que del otro, la ruedita gira, como en el ejemplo 1.
+- **Cambiar el orden de las derivadas.** En la componente $z$ va $\dfrac{\partial B_y}{\partial x} - \dfrac{\partial B_x}{\partial y}$. Al revés, sale con el signo cambiado.
+- **Confundir rotacional y divergencia.** La divergencia es un escalar y mide lo que sale; el rotacional es un vector y mide lo que gira.
+:::
+
+## En la práctica
+
+:::practica
+Los programas que calculan campos en motores y transformadores trabajan con la ley de Ampère en un punto, no con caminos: parten el aparato en millones de trocitos y en cada uno exigen que $\nabla \times \vec{B} = \mu_0\,\vec{J}$, con las correcciones para materiales que verás en la Unidad 5.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+Un campo uniforme vale $\vec{B} = (0.2\,\hat{x} + 0.1\,\hat{z})$ T en una región. Calcula su rotacional. ¿Hay corriente en la región?
+
+:::solucion
+**Paso 1.** Las componentes no dependen de $x$, $y$ ni $z$: todas las derivadas son cero.
+
+**Paso 2.** $\nabla \times \vec{B} = 0$, así que $\vec{J} = 0$.
+
+**Comprobación.** En un campo uniforme, la ruedita recibe el mismo empujón por todos lados y no gira.
+
+**Respuesta:** $\boxed{\nabla \times \vec{B} = 0}$: no hay corriente en la región.
+:::
+
+### Ejercicio 2 (nivel 2)
+
+Alguien propone dos campos para una región: $\vec{B}_1 = 0.004\,x\,\hat{y}$ T y $\vec{B}_2 = 0.004\,x\,\hat{x}$ T, con $x$ en metros. ¿Cuál puede ser un campo magnético? Para ese, calcula la densidad de corriente.
+
+:::solucion
+**Paso 1. La divergencia.** Por la lección "Flujo magnético", el flujo de $\vec{B}$ por cualquier superficie cerrada es cero. Con el teorema de la divergencia, eso quiere decir que en cada punto $\nabla \cdot \vec{B} = 0$. Para $\vec{B}_1$: $\dfrac{\partial B_y}{\partial y} = 0$. Para $\vec{B}_2$: $\dfrac{\partial B_x}{\partial x} = 0.004$ T/m, que no es cero. Solo $\vec{B}_1$ puede ser magnético.
+
+**Paso 2. El rotacional de $\vec{B}_1$.** Solo sobrevive $\dfrac{\partial B_y}{\partial x} = 0.004$ T/m, en $\hat{z}$.
+
+**Paso 3. La corriente:**
+
+$$ \vec{J} = \frac{0.004}{1.257 \times 10^{-6}}\,\hat{z}\ \text{A/m}^2 \approx 3182\,\hat{z}\ \text{A/m}^2 $$
+
+**Comprobación.** $\vec{B}_1$ crece hacia la derecha y apunta hacia arriba: la ruedita recibe más empujón por la derecha y gira en sentido antihorario, alrededor de $+\hat{z}$.
+
+**Respuesta:** Solo $\vec{B}_1$ puede ser magnético, con $\boxed{\vec{J} = 3182\,\hat{z}\ \text{A/m}^2}$.
+:::
+
+### Ejercicio 3 (nivel 3)
+
+Para el hilo del ejemplo 2, comprueba el teorema de Stokes con un círculo de 10 mm de radio: calcula $\oint \vec{B} \cdot d\vec{\ell}$ con el campo de fuera y $\int_S (\nabla \times \vec{B}) \cdot d\vec{S}$ en el disco que bordea.
+
+:::solucion
+**Paso 1. El camino.** A 10 mm, $B = 0.400$ mT (lección anterior), y la longitud es $2\pi \cdot 0.01 \approx 0.06283$ m:
+
+$$ \oint \vec{B} \cdot d\vec{\ell} = 4.001 \times 10^{-4} \cdot 0.06283\ \text{T·m} \approx 2.51 \times 10^{-5}\ \text{T·m} $$
+
+**Paso 2. El disco.** Fuera del hilo el rotacional es cero, así que solo cuenta la sección del hilo, de radio 2 mm, donde vale $\dfrac{\mu_0\,I}{\pi a^2}$ parejo:
+
+$$ \int_S (\nabla \times \vec{B}) \cdot d\vec{S} = \frac{\mu_0\,I}{\pi a^2} \cdot \pi a^2 = \mu_0\,I = 1.257 \times 10^{-6} \cdot 20\ \text{T·m} \approx 2.51 \times 10^{-5}\ \text{T·m} $$
+
+**Comprobación.** Los dos lados dan lo mismo, como dice el teorema. El campo da vueltas en todo el disco, pero solo gira la ruedita donde hay corriente.
+
+**Respuesta:** $\boxed{25.1\ \mu\text{T·m}}$ por los dos caminos.
+:::
+
+## Resumen
+
+- El rotacional $\nabla \times \vec{B}$ mide cuánto gira el campo alrededor de un punto. Es un vector, en T/m.
+- En cartesianas, la componente $z$ es $\dfrac{\partial B_y}{\partial x} - \dfrac{\partial B_x}{\partial y}$, y las otras salen igual en los otros planos.
+- La ley de Ampère en un punto: $\nabla \times \vec{B} = \mu_0\,\vec{J}$. Donde no hay corriente, el rotacional es cero.
+- Teorema de Stokes: $\oint \vec{B} \cdot d\vec{\ell} = \int_S (\nabla \times \vec{B}) \cdot d\vec{S}$.

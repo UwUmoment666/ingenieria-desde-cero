@@ -1,0 +1,174 @@
+# Coordenadas esféricas
+
+En esta lección aprendes el tercer sistema de coordenadas del espacio: una distancia y dos ángulos. Es el sistema natural para esferas y conos con vértice en el origen, que en esféricas tienen ecuaciones de una sola letra.
+
+## La idea
+
+Un punto de la Tierra se ubica con dos ángulos: latitud y longitud. Si además dices a qué distancia del centro de la Tierra está, puedes ubicar cualquier cosa: un avión, un satélite o una mina bajo tierra. Las coordenadas esféricas hacen eso con cualquier punto del espacio.
+
+:::analogia
+Piensa en una linterna en el centro de un cuarto oscuro. Para iluminar un punto, giras la linterna alrededor de la vertical (un ángulo), la inclinas desde el techo hacia abajo (otro ángulo) y el punto está a cierta distancia en esa dirección.
+:::
+
+## Cómo se escribe
+
+Un punto en **coordenadas esféricas** es $(\rho, \theta, \phi)$:
+
+- $\rho$ es la distancia al origen. Nunca es negativa.
+- $\theta$ es el mismo ángulo de las cilíndricas: alrededor del eje $z$, desde el eje $x$, entre $0$ y $2\pi$.
+- $\phi$ es el ángulo medido desde la parte positiva del eje $z$ hasta el segmento que une el origen con el punto, entre $0$ y $\pi$. Con $\phi = 0$ el punto está sobre el eje $z$ hacia arriba; con $\phi = \dfrac{\pi}{2}$, en el plano $xy$; con $\phi = \pi$, sobre el eje $z$ hacia abajo.
+
+![Coordenadas esféricas de un punto](fig-coordenadas-esfericas-01.svg)
+<!-- FIGURA:
+Tipo: ilustración, ancho 340. Ejes en perspectiva y un punto con sus coordenadas esféricas.
+Elementos: tres ejes como en la lección "El espacio tridimensional: puntos, distancia y esferas". Un punto negro pequeño P en el primer octante, arriba. Un segmento continuo desde el origen hasta P. La sombra de P en el plano xy, otro punto pequeño, unida a P por una línea punteada vertical, y un segmento punteado desde el origen hasta la sombra. Un arco pequeño en el plano xy, centrado en el origen, desde el eje x hasta el segmento punteado, con punta en el extremo que toca el segmento. Otro arco pequeño en el plano vertical que contiene al eje z y a P, centrado en el origen, desde el eje z hasta el segmento de P, con punta en el extremo que toca el segmento.
+Valores: ninguno.
+Flechas: las puntas de los dos arcos.
+Etiquetas: "x", "y", "z" junto a las puntas de los ejes. "P(ρ, θ, φ)" junto a P. "ρ" junto al segmento continuo del origen a P. "θ" junto al arco del piso. "φ" junto al arco que sale del eje z. "r = ρ sin φ" junto al segmento punteado del piso.
+-->
+
+La sombra del punto en el piso está a distancia $r = \rho\sin\phi$ del origen, y la altura es $z = \rho\cos\phi$. Con eso y las cilíndricas:
+
+$$ x = \rho\sin\phi\cos\theta, \qquad y = \rho\sin\phi\sin\theta, \qquad z = \rho\cos\phi $$
+
+De vuelta:
+
+$$ \rho = \sqrt{x^2 + y^2 + z^2}, \qquad \cos\phi = \frac{z}{\rho} $$
+
+y $\theta$ igual que en cilíndricas, mirando el cuadrante de $(x, y)$. Como $\phi$ va de $0$ a $\pi$, $\arccos$ lo da sin ambigüedad.
+
+En una ecuación, $x^2 + y^2 + z^2$ se cambia por $\rho^2$ y $z$ por $\rho\cos\phi$.
+
+:::idea
+Las esféricas $(\rho, \theta, \phi)$ son la distancia al origen, el ángulo alrededor del eje $z$ y el ángulo desde el eje $z$: $x = \rho\sin\phi\cos\theta$, $y = \rho\sin\phi\sin\theta$, $z = \rho\cos\phi$. En ellas, $x^2 + y^2 + z^2$ es $\rho^2$.
+:::
+
+## Ejemplo guiado
+
+### Ejemplo 1. De esféricas a cartesianas
+
+**Enunciado.** Pasa $\left(4, \dfrac{\pi}{4}, \dfrac{\pi}{6}\right)$ a cartesianas.
+
+**Paso 1. Sombra.** $\rho\sin\phi = 4 \cdot \dfrac{1}{2} = 2$.
+
+**Paso 2.** $x = 2\cos\dfrac{\pi}{4} = \sqrt{2}$, $y = 2\sin\dfrac{\pi}{4} = \sqrt{2}$, $z = 4\cos\dfrac{\pi}{6} = 2\sqrt{3}$.
+
+**Comprobación.** $2 + 2 + 12 = 16 = 4^2$.
+
+**Respuesta:** $\boxed{(\sqrt{2}, \sqrt{2}, 2\sqrt{3})}$
+
+### Ejemplo 2. De cartesianas a esféricas, y una superficie
+
+**Enunciado.** a) Pasa $(0, 2\sqrt{3}, -2)$ a esféricas. b) Escribe $x^2 + y^2 + z^2 = 2z$ en esféricas.
+
+**Paso 1. a), $\rho$.** $\sqrt{0 + 12 + 4} = 4$.
+
+**Paso 2. a), $\phi$.** $\cos\phi = \dfrac{-2}{4} = -\dfrac{1}{2}$, así que $\phi = \dfrac{2\pi}{3}$: el punto está debajo del plano $xy$.
+
+**Paso 3. a), $\theta$.** La sombra $(0, 2\sqrt{3})$ está sobre la parte positiva del eje $y$: $\theta = \dfrac{\pi}{2}$. Como en cilíndricas, el cuadrante se decide con los signos de $x$ e $y$; aquí $\tan\theta$ ni siquiera existe, porque $x = 0$.
+
+**Paso 4. b).** $\rho^2 = 2\rho\cos\phi$. Dividiendo entre $\rho$: $\rho = 2\cos\phi$.
+
+**Comprobación.** a) $4\sin\dfrac{2\pi}{3}\cos\dfrac{\pi}{2} = 0$, $4\sin\dfrac{2\pi}{3}\sin\dfrac{\pi}{2} = 2\sqrt{3}$, $4\cos\dfrac{2\pi}{3} = -2$. b) En cartesianas es $x^2 + y^2 + (z - 1)^2 = 1$, la esfera de centro $(0, 0, 1)$ y radio 1, que toca el origen.
+
+**Respuesta:** a) $\boxed{\left(4, \dfrac{\pi}{2}, \dfrac{2\pi}{3}\right)}$; b) $\boxed{\rho = 2\cos\phi}$
+
+## Errores comunes
+
+:::cuidado
+- **Mezclar los nombres de Teoría Electromagnética.** En la lección "Coordenadas cartesianas, cilíndricas y esféricas" de esa materia, la distancia se llama $r$, el ángulo desde el eje $z$ se llama $\theta$ y el de alrededor, $\phi$: al revés que aquí. Aquí $\phi$ siempre se mide desde el eje $z$.
+- **Medir $\phi$ desde el piso.** Se mide desde el eje $z$; la latitud de la Tierra se mide desde el ecuador y no es lo mismo.
+- **Olvidar el $\sin\phi$ en $x$ e $y$.** La sombra en el piso mide $\rho\sin\phi$, no $\rho$.
+- **Dar $\phi$ mayor que $\pi$.** Va de $0$ a $\pi$; lo que pasa del otro lado lo cubre $\theta$.
+:::
+
+## En la práctica
+
+:::practica
+Los radares de los aeropuertos y los telescopios apuntan con dos ángulos y miden una distancia: son coordenadas esféricas. En la Unidad 4, el volumen de una esfera o de un cono de helado sale casi sin esfuerzo en esféricas.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+Pasa $\left(2, 0, \dfrac{\pi}{2}\right)$ a cartesianas.
+
+:::solucion
+**Paso 1.** $\phi = \dfrac{\pi}{2}$: el punto está en el piso. $\theta = 0$: sobre el eje $x$.
+
+**Paso 2.** $x = 2 \cdot 1 \cdot 1 = 2$, $y = 2 \cdot 1 \cdot 0 = 0$, $z = 2 \cdot 0 = 0$.
+
+**Comprobación.** Está a 2 del origen, sobre la parte positiva del eje $x$.
+
+**Respuesta:** $\boxed{(2, 0, 0)}$
+:::
+
+### Ejercicio 2 (nivel 1)
+
+Pasa $(1, 1, \sqrt{2})$ a esféricas.
+
+:::solucion
+**Paso 1.** $\rho = \sqrt{1 + 1 + 2} = 2$.
+
+**Paso 2.** $\cos\phi = \dfrac{\sqrt{2}}{2}$: $\phi = \dfrac{\pi}{4}$.
+
+**Paso 3.** La sombra $(1, 1)$ está en el primer cuadrante: $\theta = \dfrac{\pi}{4}$.
+
+**Comprobación.** $x = 2 \cdot \dfrac{\sqrt{2}}{2} \cdot \dfrac{\sqrt{2}}{2} = 1$, igual $y$, y $z = 2 \cdot \dfrac{\sqrt{2}}{2} = \sqrt{2}$.
+
+**Respuesta:** $\boxed{\left(2, \dfrac{\pi}{4}, \dfrac{\pi}{4}\right)}$
+:::
+
+### Ejercicio 3 (nivel 2)
+
+Pasa $\left(6, \dfrac{\pi}{3}, \dfrac{\pi}{2}\right)$ a cartesianas.
+
+:::solucion
+**Paso 1.** $\sin\dfrac{\pi}{2} = 1$ y $\cos\dfrac{\pi}{2} = 0$: el punto está en el piso, a 6 del origen.
+
+**Paso 2.** $x = 6\cos\dfrac{\pi}{3} = 3$, $y = 6\sin\dfrac{\pi}{3} = 3\sqrt{3}$, $z = 0$.
+
+**Comprobación.** $9 + 27 + 0 = 36 = 6^2$.
+
+**Respuesta:** $\boxed{(3, 3\sqrt{3}, 0)}$
+:::
+
+### Ejercicio 4 (nivel 2)
+
+Escribe el cono $z = \sqrt{x^2 + y^2}$ en esféricas.
+
+:::solucion
+**Paso 1.** $\rho\cos\phi = \sqrt{\rho^2\sin^2\phi} = \rho\sin\phi$, porque $\sin\phi \ge 0$ entre $0$ y $\pi$.
+
+**Paso 2.** Dividiendo entre $\rho$: $\cos\phi = \sin\phi$, es decir, $\tan\phi = 1$.
+
+**Paso 3.** $\phi = \dfrac{\pi}{4}$.
+
+**Comprobación.** El punto $(1, 0, 1)$ del cono forma $\dfrac{\pi}{4}$ con el eje $z$: $\cos\phi = \dfrac{1}{\sqrt{2}}$.
+
+**Respuesta:** $\boxed{\phi = \dfrac{\pi}{4}}$
+:::
+
+### Ejercicio 5 (nivel 3)
+
+¿Qué superficie es $\rho\sin\phi = 3$?
+
+:::solucion
+**Paso 1.** $\rho\sin\phi$ es la distancia de la sombra al origen, es decir, la $r$ de cilíndricas: $r = 3$.
+
+**Paso 2.** En cartesianas: $\sqrt{x^2 + y^2} = 3$, o $x^2 + y^2 = 9$.
+
+**Paso 3.** Falta $z$: es un cilindro de radio 3 y eje $z$. No es una esfera, aunque la ecuación tenga $\rho$.
+
+**Comprobación.** El punto $(3, 0, 5)$ tiene $\rho = \sqrt{34}$ y $\sin\phi = \dfrac{3}{\sqrt{34}}$: el producto es 3.
+
+**Respuesta:** $\boxed{\text{el cilindro } x^2 + y^2 = 9}$
+:::
+
+## Resumen
+
+- Esféricas $(\rho, \theta, \phi)$: distancia al origen, ángulo alrededor del eje $z$ y ángulo desde el eje $z$.
+- $x = \rho\sin\phi\cos\theta$, $y = \rho\sin\phi\sin\theta$, $z = \rho\cos\phi$; $\rho = \sqrt{x^2 + y^2 + z^2}$.
+- $\phi$ va de $0$ a $\pi$ y sale con $\arccos\dfrac{z}{\rho}$; $\theta$, según el cuadrante de $(x, y)$.
+- Esferas centradas en el origen son $\rho = $ constante; conos con vértice en el origen, $\phi = $ constante.

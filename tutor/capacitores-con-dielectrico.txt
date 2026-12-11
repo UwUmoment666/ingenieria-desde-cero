@@ -1,0 +1,188 @@
+# Capacitores con dieléctrico
+
+En esta lección calculas la capacitancia de un capacitor con un dieléctrico entre sus conductores, primero con un solo material y después con dos, puestos en capas o lado a lado.
+
+## La idea
+
+En la lección "Cálculo de capacitancia" los capacitores tenían vacío entre sus conductores. Si pones un dieléctrico, sus átomos rodean la carga de cada placa con carga de polarización del signo contrario, como viste en la lección "Ley de Gauss generalizada". El campo entre las placas queda más débil y, con la misma carga, la diferencia de potencial baja. Como $C = \dfrac{Q}{V}$, la capacitancia sube.
+
+:::analogia
+Piensa en un vaso que llenas de agua: la capacitancia es cuánta agua cabe por cada milímetro de altura. Un dieléctrico es como cambiar el vaso por uno más ancho: con la misma altura, que sería el voltaje, cabe más agua, que sería la carga.
+:::
+
+## Cómo se escribe
+
+### Un solo dieléctrico
+
+La receta es la de la lección "Cálculo de capacitancia", con un cambio: el campo sale de $\vec{D}$.
+
+1. Pon $+Q$ en un conductor y $-Q$ en el otro.
+2. Saca $D$ con la ley de Gauss generalizada. Solo cuenta la carga libre, la de los conductores, así que $D$ es el mismo que daría $\varepsilon_0 E$ en el vacío.
+3. Divide: $E = \dfrac{D}{\varepsilon}$.
+4. Integra el campo para sacar $V$ y divide: $C = \dfrac{Q}{V}$.
+
+Si el dieléctrico llena todo el espacio entre los conductores, el campo de cada punto queda dividido entre $\varepsilon_r$, el voltaje también, y la capacitancia queda multiplicada por $\varepsilon_r$. En las tres formas de la lección anterior, basta cambiar $\varepsilon_0$ por $\varepsilon$:
+
+$$ C = \frac{\varepsilon S}{d} \ (\text{placas}) \qquad C = \frac{2\pi\varepsilon\,\ell}{\ln(b/a)} \ (\text{coaxial}) \qquad C = \frac{4\pi\varepsilon\,a\,b}{b - a} \ (\text{esférico}) $$
+
+### Dos dieléctricos en capas
+
+Pon entre las placas, de área $S$, una capa de grosor $d_1$ con permitividad $\varepsilon_1$ y otra de grosor $d_2$ con $\varepsilon_2$, una encima de la otra.
+
+- **$D$ es el mismo en las dos capas.** Con la caja de Gauss de la lección "Aplicaciones de la ley de Gauss", $D = \dfrac{Q}{S}$ en cualquier punto entre las placas, porque la única carga libre encerrada es la de la placa.
+- **$E$ cambia de capa a capa:** $E_1 = \dfrac{D}{\varepsilon_1}$ y $E_2 = \dfrac{D}{\varepsilon_2}$.
+- **Los voltajes de las capas se suman:** $V = E_1\,d_1 + E_2\,d_2$.
+
+Junta todo:
+
+$$ V = \frac{Q}{S} \left( \frac{d_1}{\varepsilon_1} + \frac{d_2}{\varepsilon_2} \right) \qquad \text{así que} \qquad C = \frac{S}{\dfrac{d_1}{\varepsilon_1} + \dfrac{d_2}{\varepsilon_2}} $$
+
+Si llamas $C_1 = \dfrac{\varepsilon_1 S}{d_1}$ y $C_2 = \dfrac{\varepsilon_2 S}{d_2}$ a las capacitancias de cada capa sola, lo de abajo es $\dfrac{S}{C_1} + \dfrac{S}{C_2}$, y queda
+
+$$ \frac{1}{C} = \frac{1}{C_1} + \frac{1}{C_2} $$
+
+Es lo que en circuitos se llama **capacitores en serie**: la misma carga y voltajes que se suman.
+
+### Dos dieléctricos lado a lado
+
+Ahora llena la mitad del área, $S_1$, con $\varepsilon_1$ y la otra parte, $S_2$, con $\varepsilon_2$, los dos de placa a placa.
+
+- **$E$ es el mismo en los dos lados.** Las placas son conductores y cada una tiene un solo potencial. Así, entre ellas el voltaje es $V$ por los dos lados, y $E = \dfrac{V}{d}$ en los dos.
+- **$D$ cambia de lado a lado:** $D_1 = \varepsilon_1 E$ y $D_2 = \varepsilon_2 E$. La carga libre de cada parte de la placa es $D$ por su área, así que la placa guarda más carga del lado de mayor permitividad.
+- **Las cargas se suman:** $Q = D_1 S_1 + D_2 S_2$.
+
+Junta todo:
+
+$$ Q = \frac{V}{d} \left( \varepsilon_1 S_1 + \varepsilon_2 S_2 \right) \qquad \text{así que} \qquad C = \frac{\varepsilon_1 S_1}{d} + \frac{\varepsilon_2 S_2}{d} = C_1 + C_2 $$
+
+Es lo que en circuitos se llama **capacitores en paralelo**: el mismo voltaje y cargas que se suman.
+
+![Dos dieléctricos en capas y lado a lado](fig-capacitores-con-dielectrico-01.svg)
+<!-- FIGURA:
+Tipo: ilustración en dos dimensiones. Dos capacitores de placas, vistos de canto, uno al lado del otro.
+Elementos: a la izquierda, dos rectángulos horizontales delgados, uno arriba y otro abajo, del mismo largo, con su sección rayada en diagonal: son las placas. Entre ellas, el espacio está partido por una línea horizontal continua a media altura, que va de un extremo de las placas al otro: arriba queda la capa 1 y abajo la capa 2, las dos sin relleno. A la derecha, otro par de placas igual. Entre ellas, el espacio está partido por una línea vertical continua en medio, que va de la placa de arriba a la de abajo: a la izquierda queda el lado 1 y a la derecha el lado 2, los dos sin relleno. En el capacitor de la izquierda, tres flechas verticales hacia abajo que cruzan las dos capas, del mismo largo en las dos. En el de la derecha, en cada lado, dos flechas verticales hacia abajo del mismo largo en los dos lados.
+Valores: ninguno.
+Flechas: las verticales ya dichas, todas hacia abajo.
+Etiquetas: dentro de la capa 1, "ε₁"; dentro de la capa 2, "ε₂"; lo mismo en los lados 1 y 2 del capacitor de la derecha. Debajo del capacitor de la izquierda, "en capas: el mismo D". Debajo del de la derecha, "lado a lado: el mismo E". Junto a una flecha de la izquierda, "D" con flecha encima; junto a una flecha de la derecha, "E" con flecha encima.
+-->
+
+:::idea
+Un dieléctrico que llena el capacitor multiplica su capacitancia por $\varepsilon_r$: se cambia $\varepsilon_0$ por $\varepsilon$. Con dos materiales:
+
+- En capas, el mismo $D$ y voltajes que se suman: $\dfrac{1}{C} = \dfrac{1}{C_1} + \dfrac{1}{C_2}$.
+- Lado a lado, el mismo $E$ y cargas que se suman: $C = C_1 + C_2$.
+:::
+
+## Ejemplo guiado
+
+### Ejemplo 1. Llenar el capacitor
+
+**Enunciado.** El capacitor de placas del ejemplo 1 de la lección "Cálculo de capacitancia", de 0.01 m² y 1 mm, tenía 88.5 pF con vacío. Lo llenas con un material de $\varepsilon_r = 4$. ¿Cuánto vale ahora su capacitancia?
+
+**Paso 1. Usa la fórmula con $\varepsilon$.**
+
+$$ C = \frac{\varepsilon_r\,\varepsilon_0\,S}{d} = \frac{4 \cdot 8.854 \times 10^{-12} \cdot 0.01}{0.001}\ \text{F} = 3.542 \times 10^{-10}\ \text{F} \approx 354\ \text{pF} $$
+
+**Comprobación.** Cuatro veces la de vacío: $4 \cdot 88.54 \approx 354$ pF.
+
+**Respuesta:** $\boxed{C = 354\ \text{pF}}$
+
+### Ejemplo 2. Dos materiales, en capas y lado a lado
+
+**Enunciado.** El mismo par de placas se llena con dos materiales, uno con $\varepsilon_r = 2$ y otro con $\varepsilon_r = 6$. Calcula la capacitancia: a) en dos capas de 0.5 mm cada una; b) lado a lado, cada uno en la mitad del área y de placa a placa.
+
+**Paso 1. En capas.** Usa la fórmula de las capas con $d_1 = d_2 = 0.0005\ \text{m}$:
+
+$$ \frac{d_1}{\varepsilon_1} + \frac{d_2}{\varepsilon_2} = \frac{0.0005}{2\,\varepsilon_0} + \frac{0.0005}{6\,\varepsilon_0} = \frac{0.00025 + 0.0000833}{\varepsilon_0} = \frac{3.333 \times 10^{-4}}{\varepsilon_0} $$
+
+$$ C = \frac{\varepsilon_0 \cdot 0.01}{3.333 \times 10^{-4}} = \frac{8.854 \times 10^{-14}}{3.333 \times 10^{-4}}\ \text{F} \approx 2.66 \times 10^{-10}\ \text{F} = 266\ \text{pF} $$
+
+**Paso 2. Comprueba con cada capa sola.** $C_1 = \dfrac{2\,\varepsilon_0 \cdot 0.01}{0.0005} \approx 354$ pF y $C_2 = \dfrac{6\,\varepsilon_0 \cdot 0.01}{0.0005} \approx 1063$ pF. Con $\dfrac{1}{C} = \dfrac{1}{354} + \dfrac{1}{1063}$, sale $C \approx 266$ pF.
+
+**Paso 3. Lado a lado.** Cada material ocupa $S = 0.005\ \text{m}^2$ y toda la separación, $d = 0.001\ \text{m}$:
+
+$$ C = \frac{2\,\varepsilon_0 \cdot 0.005}{0.001} + \frac{6\,\varepsilon_0 \cdot 0.005}{0.001} = \frac{8\,\varepsilon_0 \cdot 0.005}{0.001} = 40 \cdot 8.854 \times 10^{-12}\ \text{F} \approx 354\ \text{pF} $$
+
+**Comprobación.** Lado a lado, la capacitancia es la que daría el promedio de las dos permitividades, 4, en toda el área: 354 pF, como en el ejemplo 1. En capas sale menos, porque la capa de $\varepsilon_r = 2$ se lleva tres cuartas partes del voltaje.
+
+**Respuesta:** a) $\boxed{C = 266\ \text{pF}}$ en capas. b) $\boxed{C = 354\ \text{pF}}$ lado a lado.
+
+## Errores comunes
+
+:::cuidado
+- **Usar el mismo $E$ en las dos capas.** En capas lo que se conserva es $D$. El campo es mayor en la capa de menor permitividad.
+- **Usar el mismo $D$ lado a lado.** Lado a lado lo que se conserva es $E$, porque las placas tienen un solo potencial. La carga se acumula más del lado de mayor permitividad.
+- **Promediar las permitividades en capas.** El promedio solo funciona lado a lado y con áreas iguales. En capas se suman los $\dfrac{d}{\varepsilon}$.
+- **Olvidar que $Q$ o $V$ quedan fijos según el caso.** Si el capacitor está aislado, la carga no cambia y meter el dieléctrico baja el voltaje. Si sigue conectado a una fuente, el voltaje no cambia y la carga sube.
+:::
+
+## En la práctica
+
+:::practica
+Los capacitores reales se fabrican con un dieléctrico entre sus conductores, a veces en capas muy delgadas: así se consigue mucha capacitancia en poco espacio. Los cables coaxiales llevan un aislante entre el conductor de dentro y la malla, y su capacitancia por metro depende de él.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+Un capacitor de placas de 0.02 m², separadas 2 mm, se llena con un material de $\varepsilon_r = 5$. Calcula su capacitancia.
+
+:::solucion
+**Paso 1.** Con los datos sin prefijo, $S = 0.02\ \text{m}^2$ y $d = 0.002\ \text{m}$.
+
+**Paso 2.** Usa $C = \dfrac{\varepsilon_r\,\varepsilon_0\,S}{d}$.
+
+$$ C = \frac{5 \cdot 8.854 \times 10^{-12} \cdot 0.02}{0.002}\ \text{F} = 4.427 \times 10^{-10}\ \text{F} \approx 443\ \text{pF} $$
+
+**Comprobación.** Con vacío serían 88.5 pF, porque el área y la separación son el doble de las del ejemplo 1. Por 5 da 443 pF.
+
+**Respuesta:** $\boxed{C = 443\ \text{pF}}$
+:::
+
+### Ejercicio 2 (nivel 2)
+
+Supón que un cable coaxial tiene un conductor de dentro de radio 1 mm, una malla de radio 3.5 mm y entre los dos un aislante con $\varepsilon_r = 2.3$. Calcula su capacitancia por metro.
+
+:::solucion
+**Paso 1.** El cociente de radios: $\dfrac{3.5}{1} = 3.5$, y $\ln 3.5 \approx 1.253$.
+
+**Paso 2.** Usa la fórmula del coaxial con $\varepsilon$, para $\ell = 1\ \text{m}$:
+
+$$ C = \frac{2\pi \cdot 2.3 \cdot 8.854 \times 10^{-12} \cdot 1}{1.253}\ \text{F} \approx \frac{1.280 \times 10^{-10}}{1.253}\ \text{F} \approx 1.02 \times 10^{-10}\ \text{F} $$
+
+**Comprobación.** Con vacío daría $\dfrac{5.563 \times 10^{-11}}{1.253} \approx 44.4$ pF por metro, y por 2.3 da 102 pF.
+
+**Respuesta:** $\boxed{C = 102\ \text{pF}}$ por metro.
+:::
+
+### Ejercicio 3 (nivel 3)
+
+El capacitor del ejemplo 1, de 0.01 m² y 1 mm, tiene una capa de 0.5 mm de un material con $\varepsilon_r = 4$ pegada a una placa, y el resto es aire, que se trata como vacío. Lo conectas a 100 V. Calcula la capacitancia, la carga y el campo en cada capa.
+
+:::solucion
+**Paso 1. La capacitancia,** con la fórmula de las capas:
+
+$$ \frac{d_1}{\varepsilon_1} + \frac{d_2}{\varepsilon_2} = \frac{0.0005}{4\,\varepsilon_0} + \frac{0.0005}{\varepsilon_0} = \frac{6.25 \times 10^{-4}}{\varepsilon_0} $$
+
+$$ C = \frac{8.854 \times 10^{-14}}{6.25 \times 10^{-4}}\ \text{F} \approx 1.417 \times 10^{-10}\ \text{F} \approx 142\ \text{pF} $$
+
+**Paso 2. La carga:** $Q = C\,V = 1.417 \times 10^{-10} \cdot 100\ \text{C} \approx 1.417 \times 10^{-8}\ \text{C} = 14.2\ \text{nC}$.
+
+**Paso 3. Los campos.** $D = \dfrac{Q}{S} = 1.417 \times 10^{-6}$ C/m², el mismo en las dos capas:
+
+$$ E_{\text{aire}} = \frac{1.417 \times 10^{-6}}{8.854 \times 10^{-12}}\ \text{V/m} \approx 160\ \text{kV/m} $$
+
+$$ E_{\text{material}} = \frac{1.417 \times 10^{-6}}{4 \cdot 8.854 \times 10^{-12}}\ \text{V/m} \approx 40.0\ \text{kV/m} $$
+
+**Comprobación.** Los voltajes de las capas suman el total: $160\,000 \cdot 0.0005 + 40\,000 \cdot 0.0005 = 80 + 20 = 100$ V. El aire, con la mitad del grosor, se lleva el 80 % del voltaje.
+
+**Respuesta:** $\boxed{C = 142\ \text{pF}}$, $\boxed{Q = 14.2\ \text{nC}}$, $\boxed{E_{\text{aire}} = 160\ \text{kV/m}}$ y $\boxed{E_{\text{material}} = 40.0\ \text{kV/m}}$
+:::
+
+## Resumen
+
+- Un dieléctrico que llena el capacitor multiplica su capacitancia por $\varepsilon_r$. En las fórmulas, $\varepsilon_0$ se cambia por $\varepsilon$.
+- En capas, $D$ es el mismo y los voltajes se suman: $\dfrac{1}{C} = \dfrac{1}{C_1} + \dfrac{1}{C_2}$, como capacitores en serie.
+- Lado a lado, $E$ es el mismo y las cargas se suman: $C = C_1 + C_2$, como capacitores en paralelo.
+- En capas, la de menor permitividad se lleva más campo.

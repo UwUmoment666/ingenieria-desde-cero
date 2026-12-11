@@ -1,0 +1,170 @@
+# Transformación inversa e isomorfismo
+
+En esta lección aprendes cuándo una transformación lineal se puede deshacer, cómo se calcula la que la deshace y qué quiere decir que dos espacios vectoriales sean "el mismo" aunque sus vectores se vean distintos.
+
+## La idea
+
+Si una transformación no pierde información, porque es inyectiva, y llega a todo, porque es sobreyectiva, entonces cada resultado viene de un único vector. Se puede ir hacia atrás: hay una transformación que la deshace.
+
+Y si se puede ir y volver entre dos espacios sin perder nada, los dos espacios son el mismo con otros nombres. El polinomio $2 - x + 3x^2$ y el vector $(2, -1, 3)$ guardan exactamente la misma información.
+
+## Cómo se escribe
+
+Una transformación lineal $T: V \to W$ que es biyectiva se llama **isomorfismo**. Entonces existe su **inversa**, $T^{-1}: W \to V$, que deshace lo que hace $T$:
+
+$$ T^{-1}(T(\vec{v})) = \vec{v} \quad \text{y} \quad T(T^{-1}(\vec{w})) = \vec{w} $$
+
+La inversa también es lineal. Para $T: \mathbb{R}^n \to \mathbb{R}^n$, $T$ es isomorfismo si y solo si $[T]$ es invertible, y entonces
+
+$$ [T^{-1}] = [T]^{-1} $$
+
+**Espacios isomorfos.** Dos espacios son **isomorfos** si hay un isomorfismo entre ellos. Para espacios de dimensión finita hay una regla simple: son isomorfos si y solo si tienen la misma dimensión. Por ejemplo, $P_n$ es isomorfo a $\mathbb{R}^{n+1}$: a cada polinomio le corresponde la lista de sus coeficientes. Eso explica por qué todo lo de $\mathbb{R}^n$ sirvió para los polinomios en la Unidad 2.
+
+:::idea
+Un isomorfismo es una transformación lineal biyectiva, y se deshace con $T^{-1}$, de matriz $[T]^{-1}$. Dos espacios de dimensión finita son isomorfos si y solo si tienen la misma dimensión.
+:::
+
+## Ejemplo guiado
+
+### Ejemplo 1. La inversa de una transformación
+
+**Enunciado.** Sea $T(x, y) = (2x + y,\ x + y)$. Muestra que es un isomorfismo y halla $T^{-1}$.
+
+**Paso 1. La matriz.** $[T] = \begin{bmatrix} 2 & 1 \\ 1 & 1 \end{bmatrix}$, con determinante $2 - 1 = 1 \neq 0$: es invertible, y $T$ es isomorfismo.
+
+**Paso 2. La inversa.** Con la fórmula de $2 \times 2$: $[T]^{-1} = \dfrac{1}{1}\begin{bmatrix} 1 & -1 \\ -1 & 2 \end{bmatrix}$.
+
+**Paso 3.** $T^{-1}(x, y) = (x - y,\ -x + 2y)$.
+
+**Comprobación.** $T(1, 2) = (4, 3)$ y $T^{-1}(4, 3) = (4 - 3,\ -4 + 6) = (1, 2)$: vuelve al de partida.
+
+**Respuesta:** $\boxed{T^{-1}(x, y) = (x - y,\ -x + 2y)}$
+
+### Ejemplo 2. Polinomios y vectores
+
+**Enunciado.** Muestra que $T: P_2 \to \mathbb{R}^3$, $T(a + bx + cx^2) = (a, b, c)$, es un isomorfismo.
+
+**Paso 1. Lineal.** Sumar polinomios suma sus coeficientes, y multiplicar por $k$ los multiplica: es lineal.
+
+**Paso 2. Inyectiva.** Si $T(p) = (0, 0, 0)$, todos los coeficientes son 0 y $p$ es el polinomio cero.
+
+**Paso 3. Sobreyectiva.** Las dimensiones son iguales, 3 y 3, así que inyectiva ya basta.
+
+**Comprobación.** $T^{-1}(2, -1, 3) = 2 - x + 3x^2$.
+
+**Respuesta:** $\boxed{P_2 \text{ y } \mathbb{R}^3 \text{ son isomorfos}}$
+
+## Todo lo que ya sabes de una matriz invertible
+
+En la lección "Espacio nulo y nulidad de una matriz" la lista llegó a diez frases. Con las transformaciones se suman tres. Para una matriz cuadrada $A$ de $n \times n$ y la transformación $T(\vec{x}) = A\vec{x}$ de $\mathbb{R}^n$ en $\mathbb{R}^n$, las trece dicen lo mismo:
+
+1. $A$ tiene inversa.
+2. $\det(A)$ es distinto de 0.
+3. La forma escalonada reducida de $A$ es $I$.
+4. $\operatorname{rango}(A) = n$.
+5. $A\vec{x} = \vec{b}$ tiene una sola solución para cualquier $\vec{b}$.
+6. $A\vec{x} = \vec{0}$ solo tiene la solución trivial.
+7. $\operatorname{nulidad}(A) = 0$, es decir, $N(A) = \{\vec{0}\}$.
+8. Las columnas de $A$ son linealmente independientes.
+9. Las columnas de $A$ generan $\mathbb{R}^n$.
+10. Las columnas de $A$ son una base de $\mathbb{R}^n$.
+11. $T$ es inyectiva.
+12. $T$ es sobreyectiva.
+13. $T$ es un isomorfismo.
+
+La lista crece por última vez en la Unidad 5.
+
+## Errores comunes
+
+:::cuidado
+- **Buscar la inversa de una $T$ entre espacios de distinta dimensión.** Si las dimensiones no son iguales, no puede ser biyectiva y no hay inversa.
+- **Invertir la fórmula componente por componente.** La inversa de $(2x + y,\ x + y)$ no es $\left(\frac{x}{2} + y,\ \dots\right)$: se invierte la matriz entera.
+- **Confundir isomorfos con iguales.** $P_2$ y $\mathbb{R}^3$ son isomorfos, pero un polinomio no es una lista de números: a cada polinomio le corresponde una lista, y a cada lista un polinomio.
+:::
+
+## En la práctica
+
+:::practica
+Cuando un programa guarda un polinomio, una foto o una señal, guarda una lista de números. Eso funciona porque la traducción entre el objeto y sus números es un isomorfismo: no se pierde nada al ir ni al volver.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+¿Cuál es la inversa de la rotación de 90°? Da su matriz.
+
+:::solucion
+**Paso 1.** Deshacer un giro de 90° es girar −90°.
+
+**Paso 2.** Con $\cos(-90°) = 0$ y $\sin(-90°) = -1$: $\begin{bmatrix} 0 & 1 \\ -1 & 0 \end{bmatrix}$.
+
+**Comprobación.** $\begin{bmatrix} 0 & 1 \\ -1 & 0 \end{bmatrix}\begin{bmatrix} 0 & -1 \\ 1 & 0 \end{bmatrix} = \begin{bmatrix} 1 & 0 \\ 0 & 1 \end{bmatrix}$.
+
+**Respuesta:** $\boxed{\begin{bmatrix} 0 & 1 \\ -1 & 0 \end{bmatrix}}$
+:::
+
+### Ejercicio 2 (nivel 2)
+
+Sea $[T] = \begin{bmatrix} 1 & 2 \\ 3 & 5 \end{bmatrix}$. Halla $[T^{-1}]$.
+
+:::solucion
+**Paso 1.** $\det = 5 - 6 = -1$.
+
+**Paso 2.** $[T]^{-1} = \dfrac{1}{-1}\begin{bmatrix} 5 & -2 \\ -3 & 1 \end{bmatrix} = \begin{bmatrix} -5 & 2 \\ 3 & -1 \end{bmatrix}$.
+
+**Comprobación.** $\begin{bmatrix} 1 & 2 \\ 3 & 5 \end{bmatrix}\begin{bmatrix} -5 & 2 \\ 3 & -1 \end{bmatrix} = \begin{bmatrix} -5 + 6 & 2 - 2 \\ -15 + 15 & 6 - 5 \end{bmatrix} = I$.
+
+**Respuesta:** $\boxed{[T^{-1}] = \begin{bmatrix} -5 & 2 \\ 3 & -1 \end{bmatrix}}$
+:::
+
+### Ejercicio 3 (nivel 2)
+
+¿Cuáles de estos espacios son isomorfos entre sí: $\mathbb{R}^4$, $P_3$, $M_{2 \times 2}$ y $P_4$?
+
+:::solucion
+**Paso 1.** Dimensiones: $\dim \mathbb{R}^4 = 4$, $\dim P_3 = 4$, $\dim M_{2 \times 2} = 4$ y $\dim P_4 = 5$.
+
+**Paso 2.** Los tres primeros tienen dimensión 4 y son isomorfos entre sí. $P_4$ no lo es a ninguno.
+
+**Comprobación.** $\begin{bmatrix} a & b \\ c & d \end{bmatrix} \mapsto a + bx + cx^2 + dx^3$ es un isomorfismo de $M_{2 \times 2}$ en $P_3$.
+
+**Respuesta:** $\boxed{\mathbb{R}^4,\ P_3 \text{ y } M_{2 \times 2} \text{ sí};\ P_4 \text{ no}}$
+:::
+
+### Ejercicio 4 (nivel 2)
+
+Sea $T: P_1 \to P_1$, $T(a + bx) = (a + b) + bx$, de la lección "La matriz de una transformación en otras bases". Muestra que es un isomorfismo y halla $T^{-1}$.
+
+:::solucion
+**Paso 1.** Su matriz en $\{1, x\}$ es $\begin{bmatrix} 1 & 1 \\ 0 & 1 \end{bmatrix}$, con determinante 1: invertible.
+
+**Paso 2.** La inversa es $\begin{bmatrix} 1 & -1 \\ 0 & 1 \end{bmatrix}$, así que $T^{-1}(a + bx) = (a - b) + bx$.
+
+**Comprobación.** $T(T^{-1}(a + bx)) = T((a - b) + bx) = (a - b + b) + bx = a + bx$.
+
+**Respuesta:** $\boxed{T^{-1}(a + bx) = (a - b) + bx}$
+:::
+
+### Ejercicio 5 (nivel 3)
+
+Sea $[T] = \begin{bmatrix} 1 & 2 & 0 \\ 0 & 1 & k \\ 1 & 0 & 1 \end{bmatrix}$. ¿Para qué valores de $k$ es $T$ un isomorfismo? Con $k = 0$, halla $[T^{-1}]$.
+
+:::solucion
+**Paso 1.** Desarrollando por la primera fila: $\det = 1(1 - 0) - 2(0 - k) + 0 = 1 + 2k$. Es isomorfismo si $k \neq -\frac{1}{2}$.
+
+**Paso 2.** Con $k = 0$, Gauss-Jordan sobre $[\,[T] \mid I\,]$. Con $F_3 \to F_3 - F_1$, la fila 3 queda $(0, -2, 1 \mid -1, 0, 1)$. Con $F_3 \to F_3 + 2F_2$, queda $(0, 0, 1 \mid -1, 2, 1)$.
+
+**Paso 3.** Con $F_1 \to F_1 - 2F_2$, la fila 1 queda $(1, 0, 0 \mid 1, -2, 0)$. La fila 2 ya es $(0, 1, 0 \mid 0, 1, 0)$.
+
+**Comprobación.** $\begin{bmatrix} 1 & 2 & 0 \\ 0 & 1 & 0 \\ 1 & 0 & 1 \end{bmatrix}\begin{bmatrix} 1 & -2 & 0 \\ 0 & 1 & 0 \\ -1 & 2 & 1 \end{bmatrix} = \begin{bmatrix} 1 & 0 & 0 \\ 0 & 1 & 0 \\ 0 & 0 & 1 \end{bmatrix}$.
+
+**Respuesta:** $\boxed{k \neq -\tfrac{1}{2};\ [T^{-1}] = \begin{bmatrix} 1 & -2 & 0 \\ 0 & 1 & 0 \\ -1 & 2 & 1 \end{bmatrix}}$
+:::
+
+## Resumen
+
+- Un isomorfismo es una transformación lineal biyectiva, y su inversa también es lineal.
+- En $\mathbb{R}^n$, $T$ es isomorfismo si y solo si $[T]$ es invertible, y $[T^{-1}] = [T]^{-1}$.
+- Dos espacios de dimensión finita son isomorfos si y solo si tienen la misma dimensión.
+- La lista de "matriz invertible" tiene ya trece frases equivalentes.

@@ -1,0 +1,152 @@
+# Energía guardada en un capacitor
+
+Un capacitor cargado puede soltar su energía de golpe: así funciona el flash de una cámara. En esta lección calculas cuánta energía guarda, con una integral corta, y descubres dónde está guardada: en el campo eléctrico entre las placas.
+
+## La idea
+
+Cargar un capacitor es pasar carga, poco a poco, de una placa a la otra. Al principio cuesta poco, porque las placas casi no tienen carga y no hay voltaje que vencer. Pero cada pedacito de carga que pasas sube el voltaje, y el siguiente cuesta más. El trabajo total queda guardado como energía potencial eléctrica, y se recupera al descargar el capacitor.
+
+¿Dónde está esa energía? En el espacio entre las placas, donde está el campo. Cada metro cúbico de campo eléctrico guarda energía.
+
+:::analogia
+Es como inflar un globo. El primer soplo entra fácil, pero cada soplo sube la presión y el siguiente cuesta más. Todo lo que soplaste queda guardado en el aire comprimido, y sale de golpe si lo sueltas.
+:::
+
+![Voltaje contra carga al cargar un capacitor](fig-energia-en-un-capacitor-01.svg)
+<!-- FIGURA:
+Tipo: gráfica, ancho 340.
+Elementos: eje horizontal q y eje vertical "voltaje", sin números. Una recta continua desde el origen hasta el punto (Q, V). El triángulo bajo la recta, entre el origen, (Q, 0) y (Q, V), sin relleno: lo cierran la recta, el eje y una línea punteada vertical en Q. Una franja vertical delgada dentro del triángulo, de ancho dq, dibujada con línea continua, a la mitad del eje horizontal. Líneas punteadas desde el punto (Q, V) hasta los dos ejes.
+Valores: marcas "Q" en el eje horizontal y "V" en el vertical.
+Flechas: ninguna.
+Etiquetas: "q" al final del eje horizontal, "voltaje" al final del vertical. "pendiente 1/C" junto a la recta. "dq" bajo la franja. "área = U" dentro del triángulo.
+-->
+
+## Cómo se escribe
+
+Cuando el capacitor ya tiene una carga $q$, el voltaje entre sus placas es $q/C$. Pasar un pedacito más $dq$ cuesta un trabajo $\dfrac{q}{C}\,dq$. Desde descargado hasta la carga final $Q$:
+
+$$ U = \int_0^Q \frac{q}{C}\,dq = \frac{Q^2}{2C} $$
+
+Con $Q = CV$ se escribe de tres formas, que dan lo mismo:
+
+$$ U = \frac{Q^2}{2C} = \frac{1}{2}CV^2 = \frac{1}{2}QV $$
+
+Es el área del triángulo de la figura 01: base $Q$, altura $V$.
+
+### La energía está en el campo
+
+En un capacitor de placas paralelas, $C = \varepsilon_0A/d$ y $V = Ed$. Con eso, $U = \dfrac{1}{2}\dfrac{\varepsilon_0A}{d}(Ed)^2 = \dfrac{1}{2}\varepsilon_0E^2\,(Ad)$. El volumen entre las placas es $Ad$, así que la energía por metro cúbico, la **densidad de energía** del campo, es
+
+$$ u_E = \frac{1}{2}\varepsilon_0E^2 $$
+
+en J/m³. Se dedujo con un capacitor, pero vale para cualquier campo eléctrico, en cualquier lugar.
+
+:::idea
+Un capacitor cargado guarda $U = \dfrac{Q^2}{2C} = \dfrac{1}{2}CV^2$, el trabajo que costó cargarlo. Esa energía está en el campo, con densidad $u_E = \dfrac{1}{2}\varepsilon_0E^2$.
+:::
+
+## Ejemplo guiado
+
+**Enunciado.** ¿Cuánta energía guarda un capacitor de 100 μF a 12 V? Y el capacitor de placas de la lección "Capacitores y capacitancia" (0.01 m², 1 mm, 88.54 pF), también a 12 V: ¿cuánta energía guarda? Calcúlalo de las dos formas, con $C$ y con la densidad.
+
+**Paso 1. El de 100 μF.** $U = \dfrac{1}{2}(100 \times 10^{-6})(12)^2 = 7.2 \times 10^{-3}$ J.
+
+**Paso 2. El de placas, con $C$.** $U = \dfrac{1}{2}(8.854 \times 10^{-11})(144) = 6.375 \times 10^{-9}$ J.
+
+**Paso 3. El de placas, con la densidad.** $E = \dfrac{12}{0.001} = 1.2 \times 10^4$ V/m, y $u_E = \dfrac{1}{2}(8.854 \times 10^{-12})(1.2 \times 10^4)^2 = 6.375 \times 10^{-4}$ J/m³. El volumen es $(0.01)(0.001) = 10^{-5}$ m³: $U = 6.375 \times 10^{-9}$ J.
+
+**Comprobación.** Los pasos 2 y 3 dan lo mismo por dos caminos distintos: con el capacitor y con el campo.
+
+**Respuesta:** $\boxed{7.2\ \text{mJ};\ \text{el de placas, } 6.37 \times 10^{-9}\ \text{J, con } u_E = 6.37 \times 10^{-4}\ \text{J/m}^3}$
+
+## Errores comunes
+
+:::cuidado
+- **Olvidar el $\dfrac{1}{2}$.** La energía no es $QV$: el voltaje fue subiendo desde cero mientras se cargaba, y el promedio es la mitad.
+- **Usar la fórmula que no conviene.** Si la carga es fija, $\dfrac{Q^2}{2C}$ es la cómoda; si el voltaje es fijo, $\dfrac{1}{2}CV^2$.
+- **Pensar que la energía crece igual que el voltaje.** Crece con el cuadrado: el doble de voltaje es el cuádruple de energía.
+- **Creer que la energía está en las placas.** Está en el campo, en el espacio entre ellas.
+:::
+
+## En la práctica
+
+:::practica
+Un desfibrilador carga un capacitor grande a unos miles de voltios y lo descarga en el pecho del paciente en unos milisegundos. Los capacitores sirven para eso: soltar en poco tiempo energía que se juntó despacio. En la lección "Energía en el campo eléctrico" de Teoría Electromagnética se usa la densidad $u_E$ para campos que no son uniformes; es una buena lectura para profundizar.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+¿Cuánta energía guarda un capacitor de 2 μF a 100 V?
+
+:::solucion
+**Paso 1.** $U = \dfrac{1}{2}(2 \times 10^{-6})(100)^2 = 0.01$ J.
+
+**Comprobación.** Con la carga: $Q = 200\ \mu$C y $\dfrac{1}{2}QV = \dfrac{1}{2}(200 \times 10^{-6})(100) = 0.01$ J.
+
+**Respuesta:** $\boxed{U = 10\ \text{mJ}}$
+:::
+
+### Ejercicio 2 (nivel 1)
+
+Un capacitor de 3 μF tiene una carga de 6 μC. ¿Cuánta energía guarda?
+
+:::solucion
+**Paso 1.** $U = \dfrac{Q^2}{2C} = \dfrac{(6 \times 10^{-6})^2}{2(3 \times 10^{-6})} = 6 \times 10^{-6}$ J.
+
+**Comprobación.** $V = Q/C = 2$ V, y $\dfrac{1}{2}CV^2 = \dfrac{1}{2}(3 \times 10^{-6})(4) = 6 \times 10^{-6}$ J.
+
+**Respuesta:** $\boxed{U = 6\ \mu\text{J}}$
+:::
+
+### Ejercicio 3 (nivel 2)
+
+Un capacitor de 2 μF y otro de 3 μF están en serie con una fuente de 12 V. ¿Cuánta energía guardan en total? Calcúlalo con el equivalente y sumando cada uno.
+
+:::solucion
+**Paso 1. Con el equivalente.** $C_{\text{eq}} = 1.2$ μF (lección "Capacitores en serie y en paralelo"): $U = \dfrac{1}{2}(1.2 \times 10^{-6})(144) = 86.4\ \mu$J.
+
+**Paso 2. Cada uno.** Los dos tienen 14.4 μC: $\dfrac{(14.4)^2}{2(2)} = 51.84\ \mu$J y $\dfrac{(14.4)^2}{2(3)} = 34.56\ \mu$J.
+
+**Comprobación.** $51.84 + 34.56 = 86.40\ \mu$J. Iguales.
+
+**Respuesta:** $\boxed{U = 86.4\ \mu\text{J}}$
+:::
+
+### Ejercicio 4 (nivel 2)
+
+Si un capacitor pasa de 6 V a 12 V, ¿cuántas veces cambia su energía?
+
+:::solucion
+**Paso 1.** $U = \dfrac{1}{2}CV^2$: con $C$ fijo, la energía va con el cuadrado del voltaje.
+
+**Paso 2.** $\left(\dfrac{12}{6}\right)^2 = 4$.
+
+**Comprobación.** Con 1 μF: a 6 V, 18 μJ; a 12 V, 72 μJ; y $72/18 = 4$.
+
+**Respuesta:** $\boxed{\text{Se cuadruplica}}$
+:::
+
+### Ejercicio 5 (nivel 3)
+
+En el ejercicio 5 de la lección "Capacitores en serie y en paralelo", un capacitor de 2 μF a 12 V se conectaba a otro de 4 μF descargado, y los dos quedaban a 4 V. ¿Cuánta energía había antes y cuánta después? ¿Dónde fue la diferencia?
+
+:::solucion
+**Paso 1. Antes.** Solo el de 2 μF: $\dfrac{1}{2}(2)(12)^2 = 144\ \mu$J.
+
+**Paso 2. Después.** Los dos a 4 V, como 6 μF: $\dfrac{1}{2}(6)(4)^2 = 48\ \mu$J.
+
+**Paso 3. La diferencia.** $144 - 48 = 96\ \mu$J, dos tercios de la energía. Al conectarlos pasa una corriente por los cables, que se calientan, y una parte sale como radiación. Si los cables tienen más resistencia, la corriente es más pequeña y dura más, pero el calor total es el mismo: la pérdida no depende de la resistencia de los cables.
+
+**Comprobación.** Por capacitor: el de 2 μF queda con $\dfrac{1}{2}(2)(16) = 16\ \mu$J y el de 4 μF con $\dfrac{1}{2}(4)(16) = 32\ \mu$J; $16 + 32 = 48\ \mu$J.
+
+**Respuesta:** $\boxed{144\ \mu\text{J antes y } 48\ \mu\text{J después: se pierden dos tercios en calor en los cables}}$
+:::
+
+## Resumen
+
+- Energía de un capacitor: $U = \dfrac{Q^2}{2C} = \dfrac{1}{2}CV^2 = \dfrac{1}{2}QV$.
+- Sale de sumar el trabajo de pasar la carga poco a poco.
+- La energía va con el cuadrado del voltaje.
+- Está en el campo: $u_E = \dfrac{1}{2}\varepsilon_0E^2$, en J/m³.

@@ -1,0 +1,259 @@
+# Escalares y vectores
+
+En esta lección aprendes qué es un vector y cómo se escribe para poder hacer cuentas con él. Casi todo en física es un vector: la posición, la velocidad, la fuerza. Sin esto no se puede leer ni la primera fórmula del movimiento en el plano.
+
+## La idea
+
+Hay cantidades que quedan completas con un número y su unidad. Si te digo que una clase dura 2 horas, o que un cable mide 3 m, no te falta nada. A esas cantidades se les llama **escalares**.
+
+Otras cantidades no quedan completas solo con el número. Si te digo "camina 500 m", lo primero que preguntas es hacia dónde. Un empujón, un desplazamiento o el viento necesitan dos cosas: cuánto y hacia dónde. A esas cantidades se les llama **vectores**.
+
+Un vector se dibuja como una flecha. El largo de la flecha dice cuánto, y se llama **magnitud**. Hacia dónde apunta la flecha es su dirección.
+
+:::analogia
+Piensa en cómo le explicas a alguien dónde queda una tienda. No le dices "está a 500 m en diagonal". Le dices "camina 3 cuadras hacia el este y 4 hacia el norte". Partiste un movimiento en diagonal en dos movimientos rectos, uno por cada calle. Eso mismo se hace con un vector: se parte en trozos rectos, uno por cada eje.
+:::
+
+Esos trozos se llaman **componentes**. La ventaja es grande: con las componentes, un vector deja de ser un dibujo y pasa a ser una lista corta de números, y con números sí se puede calcular.
+
+![Un vector en el plano con sus dos componentes](fig-escalares-y-vectores-01.svg)
+<!-- FIGURA:
+Tipo: ilustración. Un plano con dos ejes y un vector dibujado desde el origen.
+Elementos: eje horizontal y eje vertical que se cruzan en el origen, abajo a la izquierda de la figura, cada uno terminado en punta. Solo se dibuja el primer cuadrante. El eje horizontal tiene marcas en 1, 2, 3 y 4. El eje vertical tiene marcas en 1, 2, 3, 4 y 5. Las dos escalas son iguales. Un vector de línea continua con punta, del origen al punto (3, 4). Dos líneas auxiliares punteadas: una vertical desde la punta del vector hasta el eje horizontal, en la marca 3, y otra horizontal desde la punta hasta el eje vertical, en la marca 4.
+Valores: las marcas de los ejes llevan sus números.
+Flechas: ninguna flecha de corriente. La única flecha es el vector, del punto (0, 0) al punto (3, 4).
+Etiquetas: letra "x" junto a la punta del eje horizontal, debajo. Letra "y" encima de la punta del eje vertical. Junto a la punta del vector, arriba a la derecha, la letra "A" con una flecha pequeña encima. Debajo del eje horizontal, centrado bajo el tramo de 0 a 3, el texto "A_x = 3", con la x como subíndice. A la izquierda del eje vertical, a la altura del centro del tramo de 0 a 4, el texto "A_y = 4", con la y como subíndice.
+-->
+
+## Cómo se escribe
+
+Un vector se escribe con una flecha encima de la letra: $\vec{A}$. Su magnitud se escribe con la misma letra sin flecha, $A$. La magnitud es un largo, así que nunca es negativa.
+
+### Componentes y vectores unitarios
+
+Para decir hacia dónde va cada componente se usan tres vectores especiales, uno por eje:
+
+- $\hat{x}$ apunta en el sentido en que crece $x$.
+- $\hat{y}$ apunta en el sentido en que crece $y$.
+- $\hat{z}$ apunta en el sentido en que crece $z$.
+
+Se llaman **vectores unitarios**, porque su magnitud es 1 y no tienen unidad. Solo sirven para señalar. El gorro encima de la letra es la marca de un vector unitario.
+
+El vector de la figura avanza 3 en $x$ y 4 en $y$. Se escribe como la suma de sus dos trozos:
+
+$$ \vec{A} = 3\,\hat{x} + 4\,\hat{y} $$
+
+Los números 3 y 4 son las componentes, $A_x = 3$ y $A_y = 4$. En tres dimensiones hay una componente más:
+
+$$ \vec{A} = A_x\,\hat{x} + A_y\,\hat{y} + A_z\,\hat{z} $$
+
+Una componente sí puede ser negativa. $A_x = -2$ quiere decir que el vector avanza 2 en contra de $\hat{x}$.
+
+Si el vector tiene unidad, se escribe una sola vez al final, con paréntesis: $\vec{A} = (3\,\hat{x} + 4\,\hat{y})\ \text{m}$.
+
+![Ejes en tres dimensiones con un vector y sus tres componentes](fig-escalares-y-vectores-02.svg)
+<!-- FIGURA:
+Tipo: ilustración. Tres ejes en perspectiva y un vector desde el origen.
+Elementos: tres ejes que salen del mismo origen, cada uno terminado en punta: el eje z hacia arriba, el eje y hacia la derecha y el eje x en diagonal hacia abajo a la izquierda, a 45 grados y más corto que los otros dos. Un vector de línea continua con punta, del origen al punto de coordenadas x = 2, y = 3, z = 4. Líneas auxiliares punteadas que forman la caja del vector: sobre el suelo (el plano de los ejes x e y), una línea desde la marca 2 del eje x paralela al eje y, y otra desde la marca 3 del eje y paralela al eje x, que se cruzan en el punto (2, 3, 0); una línea vertical desde ese cruce hasta la punta del vector; y una línea desde el origen hasta ese cruce.
+Valores: una marca en el eje x con el número 2, una marca en el eje y con el número 3 y una marca en el eje z con el número 4.
+Flechas: ninguna flecha de corriente. La única flecha es el vector.
+Etiquetas: letras "x", "y" y "z" junto a la punta de cada eje. Junto a la punta del vector, la letra "A" con una flecha pequeña encima.
+-->
+
+### La magnitud
+
+Las componentes de un vector en el plano son los dos catetos de un triángulo rectángulo, y el vector es la hipotenusa. La magnitud sale entonces del teorema de Pitágoras: la hipotenusa al cuadrado es la suma de los catetos al cuadrado.
+
+$$ A = \sqrt{A_x^2 + A_y^2} $$
+
+En tres dimensiones se añade la tercera componente dentro de la raíz:
+
+$$ A = \sqrt{A_x^2 + A_y^2 + A_z^2} $$
+
+### Suma y resta
+
+Dos vectores se suman componente a componente: las $x$ con las $x$, las $y$ con las $y$ y las $z$ con las $z$. La resta funciona igual.
+
+En el dibujo, sumar dos vectores es ponerlos uno a continuación del otro. La suma va desde el inicio del primero hasta la punta del segundo.
+
+![Suma de dos vectores, con el segundo trasladado a la punta del primero](fig-escalares-y-vectores-03.svg)
+<!-- FIGURA:
+Tipo: ilustración. Un plano con dos ejes y tres vectores.
+Elementos: eje horizontal y eje vertical que se cruzan en el origen, abajo a la izquierda, cada uno terminado en punta, con la misma escala. El eje horizontal tiene marcas de 1 a 5 y el vertical de 1 a 4. Vector A, de línea continua con punta, del punto (0, 0) al punto (4, 1). Vector B, de línea discontinua con punta, del punto (4, 1) al punto (5, 4): es el segundo vector trasladado a la punta del primero. Vector suma, de línea continua con punta, del punto (0, 0) al punto (5, 4).
+Valores: las marcas de los ejes llevan sus números.
+Flechas: ninguna flecha de corriente. Los tres vectores, con los puntos de inicio y de punta ya dichos.
+Etiquetas: letra "x" junto a la punta del eje horizontal, debajo, y letra "y" encima de la punta del eje vertical. Debajo del centro del vector A, la letra "A" con flecha pequeña encima. A la derecha del centro del vector B, la letra "B" con flecha pequeña encima. Encima del centro del vector suma, a su izquierda, el texto "A + B", con una flecha pequeña encima de cada letra.
+-->
+
+### El vector unitario de un vector
+
+A veces solo interesa la dirección de un vector y no su tamaño. Para quedarte con la dirección, divides el vector entre su magnitud. Lo que sale es un vector unitario que apunta hacia donde apuntaba el original:
+
+$$ \hat{A} = \frac{\vec{A}}{A} $$
+
+Dividir un vector entre un número es dividir cada componente entre ese número.
+
+### El vector que va de un punto a otro
+
+Un punto se da con sus coordenadas entre paréntesis, como $(1, 2, 0)\ \text{m}$. El vector que va de un punto a otro se obtiene restando las coordenadas: las del punto de llegada menos las del punto de salida. Aquí ese vector se llama $\vec{R}$. Si es lo que se movió un cuerpo, en Física se llama desplazamiento y se escribe $\Delta\vec{r}$.
+
+:::idea
+Un vector se guarda como sus componentes, una por eje. De ellas sale todo lo demás: la magnitud con Pitágoras, la suma componente a componente y la dirección dividiendo entre la magnitud.
+:::
+
+## Ejemplo guiado
+
+### Ejemplo 1. Magnitud y dirección en el plano
+
+**Enunciado.** Para el vector $\vec{A} = 3\,\hat{x} + 4\,\hat{y}$, calcula su magnitud y su vector unitario.
+
+**Paso 1. Anota las componentes.** $A_x = 3$ y $A_y = 4$. No hay componente en $z$.
+
+**Paso 2. Calcula la magnitud.**
+
+$$ A = \sqrt{3^2 + 4^2} = \sqrt{9 + 16} = \sqrt{25} = 5 $$
+
+**Paso 3. Divide el vector entre su magnitud.** Cada componente se divide entre 5:
+
+$$ \hat{A} = \frac{3\,\hat{x} + 4\,\hat{y}}{5} = 0.6\,\hat{x} + 0.8\,\hat{y} $$
+
+**Comprobación.** Un vector unitario tiene que medir 1:
+
+$$ \sqrt{0.6^2 + 0.8^2} = \sqrt{0.36 + 0.64} = \sqrt{1} = 1 $$
+
+**Respuesta:** $\boxed{A = 5}$ y $\boxed{\hat{A} = 0.6\,\hat{x} + 0.8\,\hat{y}}$
+
+### Ejemplo 2. Una suma en tres dimensiones
+
+**Enunciado.** Dados $\vec{A} = 2\,\hat{x} - 3\,\hat{y} + 6\,\hat{z}$ y $\vec{B} = \hat{x} + 2\,\hat{y} - 2\,\hat{z}$, calcula $\vec{A} + \vec{B}$ y su magnitud.
+
+**Paso 1. Suma componente a componente.**
+
+$$ \vec{A} + \vec{B} = (2 + 1)\,\hat{x} + (-3 + 2)\,\hat{y} + (6 - 2)\,\hat{z} = 3\,\hat{x} - \hat{y} + 4\,\hat{z} $$
+
+**Paso 2. Calcula la magnitud de la suma.**
+
+$$ |\vec{A} + \vec{B}| = \sqrt{3^2 + (-1)^2 + 4^2} = \sqrt{26} \approx 5.099 \approx 5.10 $$
+
+**Comprobación.** Calcula las magnitudes de los dos vectores por separado:
+
+$$ A = \sqrt{2^2 + (-3)^2 + 6^2} = \sqrt{49} = 7 \qquad B = \sqrt{1^2 + 2^2 + (-2)^2} = \sqrt{9} = 3 $$
+
+La suma no puede medir más que $7 + 3 = 10$, que es lo que mediría si los dos apuntaran hacia el mismo lado, ni menos que $7 - 3 = 4$, que es lo que mediría si apuntaran en sentidos opuestos. El resultado, 5.10, queda entre los dos.
+
+**Respuesta:** $\boxed{\vec{A} + \vec{B} = 3\,\hat{x} - \hat{y} + 4\,\hat{z}}$, con magnitud $\boxed{5.10}$
+
+## Errores comunes
+
+:::cuidado
+- **Sumar las magnitudes.** La magnitud de una suma no es la suma de las magnitudes. En el ejemplo 2, los vectores miden 7 y 3 y su suma mide 5.10, no 10. Primero se suman las componentes y después se saca la magnitud.
+- **Perder el signo de una componente.** $-3\,\hat{y}$ avanza en contra de $\hat{y}$. Al elevarla al cuadrado el signo desaparece, pero al sumar o restar vectores hay que llevarlo.
+- **Restar los puntos al revés.** El vector que va de un punto a otro es llegada menos salida. Si lo haces al revés, obtienes el vector que apunta en sentido contrario.
+- **Confundir $A$ con $\vec{A}$.** $A$ es un número, la magnitud. $\vec{A}$ es el vector completo, con sus componentes. Una igualdad no puede tener un vector de un lado y un número del otro.
+- **Darle unidad a un vector unitario.** Al dividir un vector en metros entre su magnitud en metros, la unidad se cancela. Un vector unitario solo señala una dirección.
+:::
+
+## En la práctica
+
+:::practica
+La posición, la velocidad y la fuerza son vectores. Cuando un cuerpo pasa de un punto a otro, el primer paso es siempre el del ejercicio 3 de esta lección: sacar el vector que va de un punto al otro, su magnitud y su vector unitario. Más adelante, en electricidad, la fuerza entre dos cargas empieza igual.
+
+Fuera de la física pasa lo mismo. Un programa de navegación guarda cada tramo de una ruta como sus componentes hacia el este y hacia el norte, y los suma para saber dónde estás.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+Para el vector $\vec{A} = (6\,\hat{x} - 8\,\hat{y})\ \text{m}$, calcula su magnitud y su vector unitario.
+
+:::solucion
+**Paso 1.** Anota las componentes: $A_x = 6\ \text{m}$ y $A_y = -8\ \text{m}$.
+
+**Paso 2.** Calcula la magnitud.
+
+$$ A = \sqrt{(6\ \text{m})^{2} + (-8\ \text{m})^{2}} = \sqrt{36\ \text{m}^2 + 64\ \text{m}^2} = \sqrt{100\ \text{m}^2} = 10\ \text{m} $$
+
+**Paso 3.** Divide el vector entre su magnitud. Metros entre metros no deja unidad.
+
+$$ \hat{A} = \frac{(6\,\hat{x} - 8\,\hat{y})\ \text{m}}{10\ \text{m}} = 0.6\,\hat{x} - 0.8\,\hat{y} $$
+
+**Comprobación.** El vector unitario mide $\sqrt{0.6^2 + (-0.8)^2} = \sqrt{1} = 1$. Y al multiplicarlo por la magnitud vuelve el vector original: $10\ \text{m} \cdot (0.6\,\hat{x} - 0.8\,\hat{y}) = (6\,\hat{x} - 8\,\hat{y})\ \text{m}$.
+
+**Respuesta:** $\boxed{A = 10\ \text{m}}$ y $\boxed{\hat{A} = 0.6\,\hat{x} - 0.8\,\hat{y}}$
+:::
+
+### Ejercicio 2 (nivel 2)
+
+Dados $\vec{A} = 4\,\hat{x} + 4\,\hat{y} - 2\,\hat{z}$ y $\vec{B} = -\hat{x} + 2\,\hat{y} + 2\,\hat{z}$:
+
+a) Calcula $\vec{A} - \vec{B}$ y su magnitud.
+
+b) Calcula el vector unitario de $\vec{A}$.
+
+:::solucion
+**Paso 1.** Para el literal a), resta componente a componente. Cuidado con el signo en $x$: restar $-1$ es sumar 1.
+
+$$ \vec{A} - \vec{B} = (4 - (-1))\,\hat{x} + (4 - 2)\,\hat{y} + (-2 - 2)\,\hat{z} = 5\,\hat{x} + 2\,\hat{y} - 4\,\hat{z} $$
+
+**Paso 2.** Calcula su magnitud.
+
+$$ |\vec{A} - \vec{B}| = \sqrt{5^2 + 2^2 + (-4)^2} = \sqrt{45} \approx 6.708 \approx 6.71 $$
+
+**Paso 3.** Para el literal b), calcula primero la magnitud de $\vec{A}$.
+
+$$ A = \sqrt{4^2 + 4^2 + (-2)^2} = \sqrt{36} = 6 $$
+
+**Paso 4.** Divide cada componente entre 6.
+
+$$ \hat{A} = \frac{4}{6}\,\hat{x} + \frac{4}{6}\,\hat{y} - \frac{2}{6}\,\hat{z} \approx 0.667\,\hat{x} + 0.667\,\hat{y} - 0.333\,\hat{z} $$
+
+**Comprobación.** Para el literal a), suma $\vec{B}$ al resultado y tiene que volver $\vec{A}$: $(5 - 1)\,\hat{x} + (2 + 2)\,\hat{y} + (-4 + 2)\,\hat{z} = 4\,\hat{x} + 4\,\hat{y} - 2\,\hat{z}$. Para el literal b), con las fracciones exactas el vector unitario mide $\sqrt{\dfrac{16 + 16 + 4}{36}} = 1$.
+
+**Respuesta:** a) $\boxed{\vec{A} - \vec{B} = 5\,\hat{x} + 2\,\hat{y} - 4\,\hat{z}}$, con magnitud $\boxed{6.71}$. b) $\boxed{\hat{A} = 0.667\,\hat{x} + 0.667\,\hat{y} - 0.333\,\hat{z}}$
+:::
+
+### Ejercicio 3 (nivel 3)
+
+Un punto de salida está en $(1, 2, 0)\ \text{m}$ y un punto de llegada en $(4, -2, 12)\ \text{m}$.
+
+a) Calcula el vector $\vec{R}$ que va del punto de salida al de llegada.
+
+b) Calcula la distancia entre los dos puntos.
+
+c) Calcula el vector unitario $\hat{R}$.
+
+![Dos puntos en el espacio y el vector que va del primero al segundo](fig-escalares-y-vectores-e3.svg)
+<!-- FIGURA:
+Tipo: ilustración. Tres ejes en perspectiva, dos puntos y un vector entre ellos. No está a escala.
+Elementos: tres ejes que salen del mismo origen, cada uno terminado en punta: el eje z hacia arriba, el eje y hacia la derecha y el eje x en diagonal hacia abajo a la izquierda, a 45 grados y más corto. Un punto negro pequeño cerca del origen, un poco a la derecha y abajo: es el punto de salida. Otro punto negro pequeño arriba, a la izquierda del eje z: es el punto de llegada. Un vector de línea continua con punta, del punto de salida al punto de llegada.
+Valores: ninguno sobre los ejes.
+Flechas: ninguna flecha de corriente. La única flecha es el vector, que va del punto de salida al punto de llegada.
+Etiquetas: letras "x", "y" y "z" junto a la punta de cada eje. Junto al punto de salida, debajo, el texto "(1, 2, 0) m". Junto al punto de llegada, encima, el texto "(4, −2, 12) m". Junto al centro del vector, a su derecha, la letra "R" con una flecha pequeña encima.
+-->
+
+:::solucion
+**Paso 1.** Para el literal a), resta las coordenadas: llegada menos salida.
+
+$$ \vec{R} = [(4 - 1)\,\hat{x} + (-2 - 2)\,\hat{y} + (12 - 0)\,\hat{z}]\ \text{m} = (3\,\hat{x} - 4\,\hat{y} + 12\,\hat{z})\ \text{m} $$
+
+**Paso 2.** Para el literal b), la distancia entre los puntos es la magnitud de $\vec{R}$.
+
+$$ R = \sqrt{3^2 + (-4)^2 + 12^2}\ \text{m} = \sqrt{169}\ \text{m} = 13\ \text{m} $$
+
+**Paso 3.** Para el literal c), divide cada componente entre 13 m.
+
+$$ \hat{R} = \frac{3}{13}\,\hat{x} - \frac{4}{13}\,\hat{y} + \frac{12}{13}\,\hat{z} \approx 0.231\,\hat{x} - 0.308\,\hat{y} + 0.923\,\hat{z} $$
+
+**Comprobación.** Sal del punto de salida y avanza $\vec{R}$: $(1 + 3,\ 2 - 4,\ 0 + 12)\ \text{m} = (4, -2, 12)\ \text{m}$, que es el punto de llegada. El vector unitario mide $\sqrt{0.231^2 + 0.308^2 + 0.923^2} = \sqrt{1.000} \approx 1.00$.
+
+**Respuesta:** a) $\boxed{\vec{R} = (3\,\hat{x} - 4\,\hat{y} + 12\,\hat{z})\ \text{m}}$. b) $\boxed{R = 13\ \text{m}}$. c) $\boxed{\hat{R} = 0.231\,\hat{x} - 0.308\,\hat{y} + 0.923\,\hat{z}}$
+:::
+
+## Resumen
+
+- Un escalar es un número con su unidad. Un vector tiene además dirección.
+- Un vector se escribe con sus componentes y los vectores unitarios $\hat{x}$, $\hat{y}$ y $\hat{z}$: $\vec{A} = A_x\,\hat{x} + A_y\,\hat{y} + A_z\,\hat{z}$.
+- La magnitud es $A = \sqrt{A_x^2 + A_y^2 + A_z^2}$ y nunca es negativa.
+- Los vectores se suman y se restan componente a componente.
+- El vector unitario de un vector es el vector entre su magnitud. El vector que va de un punto a otro es llegada menos salida.

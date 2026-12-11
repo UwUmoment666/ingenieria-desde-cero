@@ -1,0 +1,266 @@
+# Teorema de Norton
+
+El equivalente de Thévenin tiene un gemelo con fuente de corriente. Casi no hay nada nuevo que aprender, porque sale de transformar el que ya conoces. Lo que sí es nuevo es la corriente de cortocircuito, que te da un camino para hallar la resistencia cuando hay fuentes dependientes.
+
+## La idea
+
+El equivalente de Thévenin es una fuente de voltaje en serie con un resistor: una forma en serie. En "Transformación de fuentes" viste que toda forma en serie se puede cambiar por una forma en paralelo, con una fuente de corriente y el mismo resistor. Si haces eso con el equivalente de Thévenin, lo que queda es el equivalente de Norton.
+
+Son el mismo circuito visto desde $a$ y $b$, dibujado de dos maneras.
+
+:::analogia
+Vuelve a la caja cerrada con dos cables. Puedes describirla diciendo qué voltaje hay entre los cables cuando no les conectas nada. O puedes describirla diciendo qué corriente pasa si unes un cable con el otro. Son dos datos distintos de la misma caja. El primero hace el papel del voltaje de Thévenin, y el segundo hace el papel de la corriente de Norton.
+:::
+
+## Cómo se escribe
+
+### El teorema
+
+:::idea
+Desde dos terminales $a$ y $b$, un circuito lineal equivale a una fuente de corriente $I_{\text{N}}$ en paralelo con un resistor $R_{\text{N}}$. Es el equivalente de Thévenin transformado: $R_{\text{N}}$ es la misma $R_{\text{Th}}$, y $V_{\text{Th}} = R_{\text{Th}} \cdot I_{\text{N}}$.
+:::
+
+![Arriba, el equivalente de Thévenin; abajo, el equivalente de Norton; los dos con terminales a y b](fig-teorema-de-norton-01.svg)
+<!-- FIGURA:
+Tipo: dos diagramas apilados, uno debajo del otro, con el signo "=" grande entre los dos, como fija el 04 para un circuito y su equivalente. Mide 340 unidades de ancho. Cada diagrama termina a la derecha en dos terminales sueltos. No lleva flechas encima de los cables ni símbolo del nodo de referencia.
+Elementos: diagrama de arriba, el equivalente de Thévenin: a la izquierda, una fuente de voltaje independiente vertical (círculo con el signo + dentro, en su mitad superior, y el signo − dentro, en su mitad inferior). Del extremo superior de la fuente sube un cable corto, gira a la derecha y llega al extremo izquierdo de un resistor horizontal (zigzag). Del extremo derecho del resistor sale un cable horizontal que termina en un círculo pequeño sin relleno: el terminal a. Del extremo inferior de la fuente baja un cable corto, gira a la derecha y sigue en horizontal hasta otro círculo pequeño sin relleno, en la misma vertical que el terminal a: el terminal b. Entre a y b no hay nada. Diagrama de abajo, el equivalente de Norton: a la izquierda, una fuente de corriente independiente vertical (círculo con una flecha dentro). A su derecha, un resistor vertical (zigzag). Un cable superior une el extremo superior de la fuente con el extremo superior del resistor y sigue hacia la derecha hasta un círculo pequeño sin relleno: el terminal a. Un cable inferior une el extremo inferior de la fuente con el extremo inferior del resistor y sigue hacia la derecha hasta otro círculo pequeño sin relleno: el terminal b. Hay un punto negro de unión donde el resistor toca el cable superior y otro donde toca el cable inferior. Entre a y b no hay nada. Los terminales a y b quedan en la misma vertical en los dos diagramas.
+Valores: en el diagrama de arriba, la fuente lleva a su izquierda el rótulo "V_Th" y el resistor lleva debajo el rótulo "R_Th". En el diagrama de abajo, la fuente lleva a su izquierda el rótulo "I_N" y el resistor lleva a su derecha el rótulo "R_N". En los cuatro, la primera letra es una letra de cantidad, y "Th" y "N" son subíndices en texto recto. Ningún elemento lleva valor con número.
+Flechas: solo la que va dentro del círculo de la fuente de corriente. Es vertical y apunta hacia arriba, hacia el cable del terminal a.
+Etiquetas: todas en horizontal. En cada diagrama, la letra "a" a la derecha del terminal de arriba y la letra "b" a la derecha del terminal de abajo. El signo "=" grande va centrado entre los dos diagramas.
+-->
+
+### La corriente de Norton
+
+$I_{\text{N}}$ es la corriente que pasa por un cable puesto entre $a$ y $b$. Se llama también corriente de cortocircuito. Se toma con la flecha de $a$ hacia $b$ por ese cable.
+
+Por eso, en el equivalente, la flecha de la fuente apunta hacia $a$: la corriente sale de la fuente hacia $a$, baja por el cable hasta $b$ y vuelve. El cable está en paralelo con $R_{\text{N}}$ y lo deja sin voltaje, así que por $R_{\text{N}}$ no pasa nada y por el cable pasa toda $I_{\text{N}}$.
+
+### La resistencia de Norton
+
+$R_{\text{N}}$ es la misma resistencia de Thévenin. Se halla igual: la resistencia vista desde $a$ y $b$ con las fuentes independientes apagadas.
+
+### La relación entre los dos
+
+Es la de "Transformación de fuentes":
+
+$$ V_{\text{Th}} = R_{\text{Th}} \cdot I_{\text{N}} $$
+
+- $V_{\text{Th}}$ es el voltaje de Thévenin, en voltios (V).
+- $R_{\text{Th}}$ es la resistencia de Thévenin y de Norton, en ohmios (Ω).
+- $I_{\text{N}}$ es la corriente de Norton, en amperios (A).
+
+Con dos de los tres datos sacas el tercero. En particular:
+
+$$ R_{\text{Th}} = \frac{V_{\text{Th}}}{I_{\text{N}}} $$
+
+Este camino no pide apagar nada: calculas el voltaje con los terminales abiertos, la corriente con los terminales en cortocircuito, y divides. Vale en los circuitos de estas lecciones.
+
+### Con fuentes dependientes
+
+Una fuente dependiente no se apaga, así que no puedes hallar la resistencia apagando y combinando resistores. Usas el camino anterior. En cada uno de los dos casos, abierto y en cortocircuito, escribes la ecuación de control, porque la cantidad de control no vale lo mismo en uno que en otro.
+
+### Usar el equivalente
+
+Cuando conectas un resistor $R$ entre $a$ y $b$, queda en paralelo con $R_{\text{N}}$, y los dos forman un divisor de corriente. Al resistor conectado le toca la resistencia del otro en el numerador:
+
+$$ I = I_{\text{N}} \cdot \frac{R_{\text{N}}}{R_{\text{N}} + R} $$
+
+## Ejemplo guiado
+
+### Ejemplo 1. El mismo circuito, con Norton
+
+**Enunciado.** El circuito de la figura es el del Ejemplo 1 de "Teorema de Thévenin": $R_1$ es de 4 kΩ y $R_2$ es de 12 kΩ. Allí salió $V_{\text{Th}} = 9\ \text{V}$ y $R_{\text{Th}} = 3\ \text{k}\Omega$. Calcula su equivalente de Norton desde $a$ y $b$ y la corriente de un resistor de 6 kΩ conectado entre $a$ y $b$.
+
+![El circuito de una fuente de 12 V y dos resistores, con un cable entre los terminales a y b y la flecha de la corriente I_N en ese cable](fig-teorema-de-norton-02.svg)
+<!-- FIGURA:
+Tipo: circuito de un lazo rectangular con dos terminales a la derecha, unidos por un cable. Mide 340 unidades de ancho. No lleva símbolo del nodo de referencia ni signos de polaridad fuera de la fuente.
+Elementos: tres elementos y un cable de cortocircuito. En el lado izquierdo, una fuente de voltaje independiente vertical (círculo con el signo + dentro, en su mitad superior, y el signo − dentro, en su mitad inferior). En el lado superior, un resistor horizontal (zigzag), R_1. En el lado derecho, un resistor vertical, R_2. El lado inferior es un cable recto. El extremo superior de la fuente se une, pasando por la esquina superior izquierda, al extremo izquierdo de R_1; el extremo derecho de R_1 llega a la esquina superior derecha, de donde baja el cable hasta el extremo superior de R_2; el extremo inferior de R_2 llega a la esquina inferior derecha y vuelve por el cable inferior al extremo inferior de la fuente. En la esquina superior derecha hay un punto negro de unión, del que sale un cable horizontal hacia la derecha que termina en un círculo pequeño sin relleno: el terminal a. En la esquina inferior derecha hay otro punto negro de unión, del que sale un cable horizontal hacia la derecha que termina en otro círculo pequeño sin relleno: el terminal b. Un cable recto vertical une el terminal a con el terminal b: es el cortocircuito. No lleva ningún símbolo.
+Valores: la fuente lleva a su izquierda el rótulo "12 V". "R_1" debajo de su resistor. "R_2" a la izquierda de su resistor, a la altura de la mitad del resistor. En los dos, el número es un subíndice. Ningún resistor lleva su valor en ohmios en la figura: los valores están en el enunciado.
+Flechas: una. Va encima del cable vertical que une a con b, a media altura, y apunta hacia abajo, de a hacia b. Lleva a su derecha el rótulo "I_N", con la N como subíndice en texto recto.
+Etiquetas: todas en horizontal. La letra "a" encima del terminal de arriba y la letra "b" debajo del terminal de abajo.
+-->
+
+**Paso 1. Calcula la corriente de Norton.** Pon un cable entre $a$ y $b$. El cable queda en paralelo con $R_2$: el resistor tiene 0 V y no lleva corriente. Toda la corriente de la fuente pasa por $R_1$ y por el cable. Voltios entre kiloohmios da miliamperios.
+
+$$ I_{\text{N}} = \frac{12\ \text{V}}{4\ \text{k}\Omega} = 3\ \text{mA} $$
+
+**Paso 2. Calcula la resistencia de Norton.** Es la de Thévenin: con la fuente apagada, $R_1$ y $R_2$ en paralelo desde $a$ y $b$.
+
+$$ R_{\text{N}} = \frac{4 \cdot 12}{4 + 12}\ \text{k}\Omega = 3\ \text{k}\Omega $$
+
+**Paso 3. Conecta el resistor de 6 kΩ.** Queda en paralelo con los 3 kΩ del equivalente.
+
+$$ I = 3\ \text{mA} \cdot \frac{3}{3 + 6} = 1\ \text{mA} $$
+
+**Comprobación.** Dos cosas. La relación entre los equivalentes: $3\ \text{k}\Omega \cdot 3\ \text{mA} = 9\ \text{V}$, que es el $V_{\text{Th}}$ de la lección anterior. Y la corriente del resistor de 6 kΩ, que allí también salió 1 mA.
+
+**Respuesta:** $\boxed{I_{\text{N}} = 3\ \text{mA}}$, $\boxed{R_{\text{N}} = 3\ \text{k}\Omega}$ y $\boxed{I = 1\ \text{mA}}$
+
+### Ejemplo 2. La resistencia sin apagar nada
+
+**Enunciado.** El circuito de la figura es el del Ejemplo 2 de "Teorema de Thévenin": $R_1$ es de 3 kΩ, $R_2$ es de 6 kΩ y $R_3$ es de 4 kΩ. Calcula $R_{\text{Th}}$ con el voltaje de circuito abierto y la corriente de cortocircuito.
+
+![El circuito de una fuente de 18 V y tres resistores, con un cable entre los terminales a y b y la flecha de la corriente I_N en ese cable](fig-teorema-de-norton-03.svg)
+<!-- FIGURA:
+Tipo: circuito rectangular con dos ventanas, cerrado a la derecha por un cable de cortocircuito entre dos terminales. Mide 340 unidades de ancho. No lleva letras de nodos distintas de a y b, símbolo del nodo de referencia ni signos de polaridad fuera de la fuente.
+Elementos: cuatro elementos y un cable de cortocircuito. A la izquierda, una fuente de voltaje independiente vertical (círculo con el signo + dentro, en su mitad superior, y el signo − dentro, en su mitad inferior). En la línea superior hay dos resistores horizontales (zigzag): R_1 en la mitad izquierda y R_3 en la mitad derecha. En el centro, un resistor vertical, R_2, que va de la línea superior a la línea inferior. La línea inferior es un cable recto, sin elementos. Uniones: el extremo superior de la fuente se une, pasando por la esquina superior izquierda, al extremo izquierdo de R_1. El extremo derecho de R_1 llega a un punto negro de unión en la línea superior, en la misma vertical que R_2. De ese punto sale un tramo hacia abajo, hasta el extremo superior de R_2, y otro hacia la derecha, hasta el extremo izquierdo de R_3. Del extremo derecho de R_3 sale un cable horizontal que termina en un círculo pequeño sin relleno: el terminal a. El extremo inferior de la fuente se une, pasando por la esquina inferior izquierda, al cable inferior, que tiene un punto negro de unión donde llega el extremo inferior de R_2 y sigue hacia la derecha hasta otro círculo pequeño sin relleno, en la misma vertical que el terminal a: el terminal b. Un cable recto vertical une el terminal a con el terminal b: es el cortocircuito. No lleva ningún símbolo. Hay dos puntos negros en total, los dos en la misma vertical que R_2.
+Valores: la fuente lleva a su izquierda el rótulo "18 V". "R_1" debajo de su resistor. "R_3" debajo de su resistor. "R_2" a la derecha de su resistor, a la altura de la mitad del resistor. En los tres, el número es un subíndice. Ningún resistor lleva su valor en ohmios en la figura: los valores están en el enunciado.
+Flechas: una. Va encima del cable vertical que une a con b, a media altura, y apunta hacia abajo, de a hacia b. Lleva a su derecha el rótulo "I_N", con la N como subíndice en texto recto.
+Etiquetas: todas en horizontal. La letra "a" encima del terminal de arriba y la letra "b" debajo del terminal de abajo.
+-->
+
+**Paso 1. Calcula el voltaje de circuito abierto.** Sin el cable, $R_3$ no lleva corriente y el voltaje entre $a$ y $b$ es el de $R_2$ en el divisor, como en la lección anterior.
+
+$$ V_{\text{Th}} = 18\ \text{V} \cdot \frac{6}{3 + 6} = 12\ \text{V} $$
+
+**Paso 2. Calcula la corriente de cortocircuito.** Con el cable, el extremo derecho de $R_3$ queda unido al nodo de abajo, y $R_3$ sí lleva corriente. Usa el análisis nodal, con el nodo de abajo como nodo de referencia. El nodo de arriba de $R_2$ es la única incógnita, $V$. Llegan $R_1$, que tiene al otro lado los 18 V, $R_2$ y $R_3$.
+
+$$ \frac{V - 18\ \text{V}}{3\ \text{k}\Omega} + \frac{V}{6\ \text{k}\Omega} + \frac{V}{4\ \text{k}\Omega} = 0\ \text{mA} $$
+
+Solo con los números, multiplica todo por 12:
+
+$$ 4 \cdot (V - 18) + 2\,V + 3\,V = 0 \qquad 9\,V = 72 \qquad V = 8\ \text{V} $$
+
+La corriente de $R_3$ es la que sigue por el cable, de $a$ hacia $b$.
+
+$$ I_{\text{N}} = \frac{8\ \text{V}}{4\ \text{k}\Omega} = 2\ \text{mA} $$
+
+**Paso 3. Divide.** Voltios entre miliamperios da kiloohmios.
+
+$$ R_{\text{Th}} = \frac{12\ \text{V}}{2\ \text{mA}} = 6\ \text{k}\Omega $$
+
+**Comprobación.** En la lección anterior, apagando la fuente, salió $R_1$ en paralelo con $R_2$, 2 kΩ, en serie con $R_3$: $2\ \text{k}\Omega + 4\ \text{k}\Omega = 6\ \text{k}\Omega$. Coincide.
+
+**Respuesta:** $\boxed{R_{\text{Th}} = 6\ \text{k}\Omega}$
+
+## Errores comunes
+
+:::cuidado
+- **Seguir contando un resistor que quedó en cortocircuito.** Un resistor en paralelo con el cable tiene 0 V y no lleva corriente.
+- **Dibujar la flecha de $I_{\text{N}}$ al revés.** En el equivalente apunta hacia $a$, si la corriente de cortocircuito va de $a$ hacia $b$ por el cable.
+- **Calcular otra resistencia para Norton.** $R_{\text{N}}$ y $R_{\text{Th}}$ son la misma.
+- **Apagar una fuente dependiente para hallar la resistencia.** Con dependientes se divide $V_{\text{Th}}$ entre $I_{\text{N}}$.
+- **Usar el mismo valor de la cantidad de control en los dos casos.** Con los terminales abiertos vale una cosa y en cortocircuito vale otra.
+:::
+
+## En la práctica
+
+:::practica
+Thévenin y Norton describen lo mismo, así que eliges por comodidad. Si lo que conectas queda en paralelo con otras ramas, Norton te deja sumar corrientes. Si queda en serie, Thévenin te deja sumar voltajes.
+
+El cortocircuito de esta lección es una cuenta sobre el papel. En un circuito de verdad, unir dos terminales con un cable puede dañar el circuito o el cable. No lo hagas para medir.
+
+En la lección siguiente verás la máxima transferencia de potencia: qué resistor conectar para sacarle a un circuito toda la potencia posible.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+a) El equivalente de Thévenin de un circuito es de 10 V y 2 kΩ. Calcula su equivalente de Norton.
+
+b) El equivalente de Norton de otro circuito es de 4 mA y 3 kΩ. Calcula su equivalente de Thévenin.
+
+:::solucion
+**Paso 1.** Para el literal a), divide el voltaje entre la resistencia. Voltios entre kiloohmios da miliamperios.
+
+$$ I_{\text{N}} = \frac{10\ \text{V}}{2\ \text{k}\Omega} = 5\ \text{mA} $$
+
+La resistencia es la misma: 2 kΩ.
+
+**Paso 2.** Para el literal b), multiplica la resistencia por la corriente. Kiloohmios por miliamperios da voltios.
+
+$$ V_{\text{Th}} = 3\ \text{k}\Omega \cdot 4\ \text{mA} = 12\ \text{V} $$
+
+La resistencia es la misma: 3 kΩ.
+
+**Comprobación.** Haz el camino al revés. En a), $2\ \text{k}\Omega \cdot 5\ \text{mA} = 10\ \text{V}$. En b), $\dfrac{12\ \text{V}}{3\ \text{k}\Omega} = 4\ \text{mA}$. Se recuperan los datos.
+
+**Respuesta:** a) $\boxed{I_{\text{N}} = 5\ \text{mA}}$ en paralelo con 2 kΩ b) $\boxed{V_{\text{Th}} = 12\ \text{V}}$ en serie con 3 kΩ
+:::
+
+### Ejercicio 2 (nivel 2)
+
+En el circuito de la figura, la fuente es de 24 V, $R_1$ es de 6 kΩ y $R_2$ es de 3 kΩ. Calcula el equivalente de Norton desde $a$ y $b$, y la corriente y el voltaje de un resistor de 2 kΩ conectado entre $a$ y $b$.
+
+![Una fuente de voltaje de 24 V con dos resistores y terminales a y b en los extremos del segundo](fig-teorema-de-norton-e2.svg)
+<!-- FIGURA:
+Tipo: circuito de un lazo rectangular con dos terminales sueltos a la derecha. Mide 340 unidades de ancho. No lleva flechas, símbolo del nodo de referencia ni signos de polaridad fuera de la fuente. No se dibuja el cable de cortocircuito: ponerlo es parte del ejercicio.
+Elementos: tres elementos. En el lado izquierdo, una fuente de voltaje independiente vertical (círculo con el signo + dentro, en su mitad superior, y el signo − dentro, en su mitad inferior). En el lado superior, un resistor horizontal (zigzag), R_1. En el lado derecho, un resistor vertical, R_2. El lado inferior es un cable recto. El extremo superior de la fuente se une, pasando por la esquina superior izquierda, al extremo izquierdo de R_1; el extremo derecho de R_1 llega a la esquina superior derecha, de donde baja el cable hasta el extremo superior de R_2; el extremo inferior de R_2 llega a la esquina inferior derecha y vuelve por el cable inferior al extremo inferior de la fuente. En la esquina superior derecha hay un punto negro de unión, del que sale un cable horizontal hacia la derecha que termina en un círculo pequeño sin relleno: el terminal a. En la esquina inferior derecha hay otro punto negro de unión, del que sale un cable horizontal hacia la derecha que termina en otro círculo pequeño sin relleno: el terminal b. Entre a y b no hay nada.
+Valores: la fuente lleva a su izquierda el rótulo "24 V". "R_1" debajo de su resistor. "R_2" a la izquierda de su resistor, a la altura de la mitad del resistor. En los dos, el número es un subíndice. Ningún resistor lleva su valor en ohmios en la figura: los valores están en el enunciado.
+Flechas: ninguna.
+Etiquetas: todas en horizontal. La letra "a" a la derecha del terminal de arriba y la letra "b" a la derecha del terminal de abajo.
+-->
+
+:::solucion
+**Paso 1.** Calcula la corriente de Norton. Con un cable entre $a$ y $b$, $R_2$ queda en cortocircuito y no lleva corriente.
+
+$$ I_{\text{N}} = \frac{24\ \text{V}}{6\ \text{k}\Omega} = 4\ \text{mA} $$
+
+**Paso 2.** Calcula la resistencia de Norton. Con la fuente apagada, $R_1$ y $R_2$ quedan en paralelo desde $a$ y $b$.
+
+$$ R_{\text{N}} = \frac{6 \cdot 3}{6 + 3}\ \text{k}\Omega = 2\ \text{k}\Omega $$
+
+**Paso 3.** Conecta el resistor de 2 kΩ. Forma un divisor de corriente con los 2 kΩ del equivalente.
+
+$$ I = 4\ \text{mA} \cdot \frac{2}{2 + 2} = 2\ \text{mA} \qquad V = 2\ \text{k}\Omega \cdot 2\ \text{mA} = 4\ \text{V} $$
+
+**Comprobación.** En el circuito original, el resistor de 2 kΩ queda en paralelo con $R_2$: $\dfrac{3 \cdot 2}{3 + 2}\ \text{k}\Omega = 1.2\ \text{k}\Omega$. El divisor de voltaje con $R_1$ da $24\ \text{V} \cdot \dfrac{1.2}{6 + 1.2} = 4\ \text{V}$. Coincide.
+
+**Respuesta:** $\boxed{I_{\text{N}} = 4\ \text{mA}}$ y $\boxed{R_{\text{N}} = 2\ \text{k}\Omega}$. Con 2 kΩ: $\boxed{2\ \text{mA}}$ y $\boxed{4\ \text{V}}$
+:::
+
+### Ejercicio 3 (nivel 3)
+
+En el circuito de la figura, la fuente de voltaje es de 16 V, $R_1$ es de 4 kΩ y $R_2$ es de 4 kΩ. La fuente dependiente es una fuente de corriente controlada por una corriente, y vale $2\,I_x$. Calcula $V_{\text{Th}}$, $I_{\text{N}}$ y $R_{\text{Th}}$ desde $a$ y $b$.
+
+![Un circuito con una fuente de voltaje de 16 V, dos resistores y una fuente de corriente dependiente que vale dos veces la corriente I_x de R_1, con terminales a y b a la derecha](fig-teorema-de-norton-e3.svg)
+<!-- FIGURA:
+Tipo: circuito rectangular con dos ventanas y dos terminales sueltos a la derecha. Mide 340 unidades de ancho. No lleva arcos de corriente de malla, símbolo del nodo de referencia ni signos de polaridad fuera de la fuente de voltaje. No se dibuja el cable de cortocircuito.
+Elementos: cuatro elementos. En el lado izquierdo del rectángulo, una fuente de voltaje independiente vertical (círculo con el signo + dentro, en su mitad superior, y el signo − dentro, en su mitad inferior). En el lado superior, un solo resistor horizontal (zigzag), R_1, en la mitad izquierda, colocado hacia la derecha de esa mitad, de modo que entre la esquina superior izquierda y el extremo izquierdo de R_1 queda un tramo de cable con largo suficiente para una flecha; la mitad derecha del lado superior es cable recto, sin elementos. En el centro, un resistor vertical, R_2, que va del lado superior al lado inferior y divide el rectángulo en dos ventanas. En el lado derecho del rectángulo, una fuente de corriente dependiente vertical (rombo con una flecha dentro). El lado inferior es un cable recto, sin elementos. Uniones: el extremo superior de la fuente de voltaje se une, pasando por la esquina superior izquierda, al extremo izquierdo de R_1. El extremo derecho de R_1 llega a un punto negro de unión en el lado superior, en la misma vertical que R_2. De ese punto sale un tramo hacia abajo, hasta el extremo superior de R_2, y otro hacia la derecha, hasta la esquina superior derecha, de donde baja el cable hasta el extremo superior de la fuente dependiente. Los extremos inferiores de las dos fuentes y de R_2 se unen por el cable inferior, que tiene un punto negro de unión donde llega R_2. En la esquina superior derecha hay un punto negro de unión, del que sale un cable horizontal hacia la derecha que termina en un círculo pequeño sin relleno: el terminal a. En la esquina inferior derecha hay otro punto negro de unión, del que sale un cable horizontal hacia la derecha que termina en otro círculo pequeño sin relleno: el terminal b. Entre a y b no hay nada. Hay cuatro puntos negros en total: dos en la misma vertical que R_2 y dos en las esquinas del lado derecho.
+Valores: la fuente de voltaje lleva a su izquierda el rótulo "16 V". La fuente dependiente lleva a su izquierda, dentro de la ventana derecha, el rótulo "2 I_x": el 2 es la ganancia, la I es una letra de cantidad y la x es un subíndice. "R_1" debajo de su resistor. "R_2" a la izquierda de su resistor, a la altura de la mitad del resistor. En los dos resistores, el número es un subíndice. Ningún resistor lleva su valor en ohmios en la figura: los valores están en el enunciado.
+Flechas: dos. La de la fuente dependiente va dentro de su rombo: es vertical y apunta hacia arriba. La otra es la flecha de la corriente de control: va encima del tramo del cable superior que hay entre la esquina superior izquierda y el extremo izquierdo de R_1, y apunta hacia la derecha, hacia R_1. Lleva encima el rótulo "I_x", donde la I es una letra de cantidad y la x es un subíndice.
+Etiquetas: todas en horizontal. La letra "a" a la derecha del terminal de arriba y la letra "b" a la derecha del terminal de abajo.
+-->
+
+:::solucion
+**Paso 1.** Calcula $V_{\text{Th}}$, con los terminales abiertos. Usa el análisis nodal, con el nodo de abajo como nodo de referencia. El nodo de arriba de $R_2$ es la única incógnita, $V$, y $V_{\text{Th}}$ es ese voltaje. Llegan $R_1$, que tiene al otro lado los 16 V, $R_2$ y la fuente dependiente, cuya flecha entra.
+
+$$ \frac{V - 16\ \text{V}}{4\ \text{k}\Omega} + \frac{V}{4\ \text{k}\Omega} - 2\,I_x = 0\ \text{mA} $$
+
+La ecuación de control. $I_x$ es la corriente de $R_1$ y su flecha va hacia el nodo de arriba de $R_2$: primero el voltaje del lado de la fuente.
+
+$$ I_x = \frac{16\ \text{V} - V}{4\ \text{k}\Omega} $$
+
+Sustituye y, solo con los números, multiplica todo por 4:
+
+$$ (V - 16) + V - 2 \cdot (16 - V) = 0 \qquad 4\,V = 48 \qquad V = 12\ \text{V} $$
+
+Entonces $V_{\text{Th}} = 12\ \text{V}$. En este caso $I_x = \dfrac{16\ \text{V} - 12\ \text{V}}{4\ \text{k}\Omega} = 1\ \text{mA}$ y la fuente vale $2\,I_x = 2\ \text{mA}$.
+
+**Paso 2.** Calcula $I_{\text{N}}$, con un cable entre $a$ y $b$. El cable une el nodo de arriba con el de abajo: ahora $V = 0\ \text{V}$. $R_2$ queda en cortocircuito y no lleva corriente. La ecuación de control da otro valor:
+
+$$ I_x = \frac{16\ \text{V} - 0\ \text{V}}{4\ \text{k}\Omega} = 4\ \text{mA} $$
+
+La fuente vale $2\,I_x = 8\ \text{mA}$. Al nodo de arriba entran $I_x$ y la corriente de la fuente, y todo sale por el cable, de $a$ hacia $b$.
+
+$$ I_{\text{N}} = 4\ \text{mA} + 8\ \text{mA} = 12\ \text{mA} $$
+
+**Paso 3.** Divide.
+
+$$ R_{\text{Th}} = \frac{12\ \text{V}}{12\ \text{mA}} = 1\ \text{k}\Omega $$
+
+Fíjate en lo que habría pasado por el otro camino. Si apagaras la fuente de 16 V y quitaras la dependiente como si fuera independiente, verías $R_1$ y $R_2$ en paralelo: 2 kΩ. Está mal. La fuente dependiente sigue actuando y cambia la resistencia que se ve desde $a$ y $b$.
+
+**Comprobación.** Conecta un resistor de 2 kΩ entre $a$ y $b$. El equivalente de Thévenin dice que lleva $\dfrac{12\ \text{V}}{1\ \text{k}\Omega + 2\ \text{k}\Omega} = 4\ \text{mA}$ y tiene $2\ \text{k}\Omega \cdot 4\ \text{mA} = 8\ \text{V}$. Mira el circuito original con $V = 8\ \text{V}$: $I_x = \dfrac{16\ \text{V} - 8\ \text{V}}{4\ \text{k}\Omega} = 2\ \text{mA}$ y la fuente da 4 mA, así que al nodo entran 6 mA. Salen $\dfrac{8\ \text{V}}{4\ \text{k}\Omega} = 2\ \text{mA}$ por $R_2$ y 4 mA por el resistor conectado: 6 mA. Se cumple.
+
+**Respuesta:** $\boxed{V_{\text{Th}} = 12\ \text{V}}$, $\boxed{I_{\text{N}} = 12\ \text{mA}}$ y $\boxed{R_{\text{Th}} = 1\ \text{k}\Omega}$
+:::
+
+## Resumen
+
+- El equivalente de Norton es una fuente de corriente $I_{\text{N}}$ en paralelo con $R_{\text{N}}$. Es el de Thévenin transformado.
+- $I_{\text{N}}$ es la corriente de cortocircuito: la que pasa por un cable puesto entre $a$ y $b$.
+- $R_{\text{N}}$ es la misma $R_{\text{Th}}$, y $V_{\text{Th}} = R_{\text{Th}} \cdot I_{\text{N}}$.
+- La resistencia también sale de dividir $V_{\text{Th}}$ entre $I_{\text{N}}$. Con fuentes dependientes es el camino que vale.
+- Un resistor en paralelo con un cable no lleva corriente.

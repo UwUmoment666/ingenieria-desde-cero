@@ -1,0 +1,157 @@
+# Intersección y suma de subespacios
+
+En esta lección aprendes a combinar dos subespacios. La intersección, lo que tienen en común, siempre es un subespacio. La unión casi nunca lo es, y por eso se usa la suma, que junta los dos. También ves cuándo esa suma es directa.
+
+## La idea
+
+Dos planos que pasan por el origen se cortan en una recta que también pasa por el origen. Esa recta es un subespacio: lo que está en los dos planos a la vez cumple las condiciones de los dos.
+
+Juntar dos rectas es otra historia. Si tomas un vector de cada recta y los sumas, el resultado no está en ninguna de las dos. La unión no es cerrada para la suma. Para tener un subespacio hay que agregar todas esas sumas, y con dos rectas distintas eso llena un plano.
+
+![Dos planos por el origen y la recta donde se cortan](fig-operaciones-entre-subespacios-01.svg)
+<!-- FIGURA:
+Tipo: gráfica en tres dimensiones, ancho 340, con las convenciones del 04e §6.
+Elementos: ejes x, y, z. Dos trozos de plano con forma de paralelogramo, centrados en el origen: el plano x + y + z = 0 con rayado diagonal en un sentido y el plano x − y = 0 con rayado en el otro sentido. La recta donde se cortan, continua, pasa por el origen y por (1, 1, −2) y (−1, −1, 2), y se dibuja de (−1, −1, 2) a (1, 1, −2).
+Valores: la recta pasa por (1, 1, −2).
+Flechas: ninguna.
+Etiquetas: "x + y + z = 0" y "x − y = 0" junto a un borde de cada plano. "t(1, 1, −2)" junto a la recta.
+-->
+
+## Cómo se escribe
+
+Sean $U$ y $W$ subespacios de $V$.
+
+La **intersección** $U \cap W$ son los vectores que están en $U$ y en $W$ a la vez. Siempre es un subespacio: el cero está en los dos, y si dos vectores están en los dos, su suma y sus múltiplos también.
+
+La **unión** $U \cup W$ son los vectores que están en uno o en otro. Casi nunca es un subespacio: solo cuando uno de los dos está dentro del otro.
+
+La **suma** $U + W$ son todos los vectores de la forma $\vec{u} + \vec{w}$, con $\vec{u}$ en $U$ y $\vec{w}$ en $W$. Siempre es un subespacio, y es el más pequeño que contiene a los dos.
+
+La suma es **directa**, y se escribe $U \oplus W$, cuando $U \cap W = \{\vec{0}\}$, es decir, cuando los dos solo comparten el cero. Entonces cada vector de la suma se parte de una sola manera en un pedazo de $U$ y uno de $W$.
+
+:::idea
+$U \cap W$ siempre es subespacio; $U \cup W$ casi nunca. La suma $U + W$ reúne todas las sumas $\vec{u} + \vec{w}$ y es directa, $U \oplus W$, cuando $U$ y $W$ solo comparten el cero.
+:::
+
+## Ejemplo guiado
+
+### Ejemplo 1. La intersección de dos planos
+
+**Enunciado.** Halla $U \cap W$ si $U = \{(x, y, z) \mid x + y + z = 0\}$ y $W = \{(x, y, z) \mid x - y = 0\}$.
+
+**Paso 1.** Los vectores de la intersección cumplen las dos ecuaciones: es un sistema homogéneo.
+
+**Paso 2.** De la segunda, $y = x$. En la primera, $2x + z = 0$, así que $z = -2x$. Con $x = t$: $(t, t, -2t)$.
+
+**Comprobación.** $(1, 1, -2)$: $1 + 1 - 2 = 0$ y $1 - 1 = 0$.
+
+**Respuesta:** $\boxed{U \cap W = \{t(1, 1, -2)\}, \text{ una recta por el origen}}$
+
+### Ejemplo 2. La unión y la suma de dos rectas
+
+**Enunciado.** Sean $U = \{t(1, 0, 1)\}$ y $W = \{t(0, 1, 1)\}$, dos rectas de $\mathbb{R}^3$. ¿Es $U \cup W$ un subespacio? Describe $U + W$ y di si la suma es directa.
+
+**Paso 1. La unión.** $(1, 0, 1) \in U$ y $(0, 1, 1) \in W$, pero su suma $(1, 1, 2)$ no es múltiplo de ninguno de los dos. La unión no es subespacio.
+
+**Paso 2. La suma.** $U + W$ son los $a(1, 0, 1) + b(0, 1, 1) = (a, b, a + b)$: un plano por el origen. Su normal es el producto cruz de los dos, como en la lección "Ecuación del plano":
+
+$$ (1, 0, 1) \times (0, 1, 1) = (0 - 1,\ 0 - 1,\ 1 - 0) = (-1, -1, 1) $$
+
+El plano es $-x - y + z = 0$, o sea, $x + y - z = 0$.
+
+**Paso 3. ¿Directa?** Las dos rectas solo se cortan en el origen, porque sus vectores no son múltiplos uno del otro. La suma es directa.
+
+**Comprobación.** $(a, b, a + b)$ cumple $a + b - (a + b) = 0$.
+
+**Respuesta:** $\boxed{U \cup W \text{ no es subespacio};\ U \oplus W \text{ es el plano } x + y - z = 0}$
+
+## Errores comunes
+
+:::cuidado
+- **Confundir la unión con la suma.** La unión solo junta los vectores; la suma agrega todas las combinaciones $\vec{u} + \vec{w}$.
+- **Llamar directa a una suma sin revisar la intersección.** Si $U$ y $W$ comparten algo más que el cero, no es directa.
+- **Olvidar que la intersección también es un sistema.** Las ecuaciones de los dos subespacios van juntas en un solo sistema homogéneo.
+:::
+
+## En la práctica
+
+:::practica
+Cuando un problema tiene dos tipos de condiciones, como las de equilibrio de fuerzas y las de una restricción geométrica, las soluciones que cumplen todo son la intersección de dos subespacios. Plantearlo así ordena el problema: un solo sistema con todas las ecuaciones.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+Halla la intersección de los planos $x = 0$ e $y = 0$ de $\mathbb{R}^3$.
+
+:::solucion
+**Paso 1.** Los vectores con $x = 0$ e $y = 0$ son $(0, 0, z)$.
+
+**Comprobación.** Es una recta por el origen: el eje $z$.
+
+**Respuesta:** $\boxed{\text{El eje } z}$
+:::
+
+### Ejercicio 2 (nivel 2)
+
+¿Es un subespacio de $\mathbb{R}^2$ la unión de las rectas $y = x$ e $y = -x$?
+
+:::solucion
+**Paso 1.** $(1, 1)$ está en la primera y $(1, -1)$ en la segunda.
+
+**Paso 2.** Su suma, $(2, 0)$, no cumple $y = x$ ($0 \ne 2$) ni $y = -x$ ($0 \ne -2$).
+
+**Comprobación.** Ninguna de las dos rectas está dentro de la otra, así que la unión no podía ser subespacio.
+
+**Respuesta:** $\boxed{\text{No}}$
+:::
+
+### Ejercicio 3 (nivel 2)
+
+Sean $U = \{(x, y, z) \mid z = 0\}$ y $W = \{(x, y, z) \mid x = 0\}$. Halla $U + W$. ¿Es directa la suma?
+
+:::solucion
+**Paso 1.** Cualquier $(a, b, c)$ se parte como $(a, b, 0) + (0, 0, c)$, con el primero en $U$ y el segundo en $W$. Entonces $U + W = \mathbb{R}^3$.
+
+**Paso 2.** $U \cap W$ son los vectores con $z = 0$ y $x = 0$: $(0, y, 0)$, el eje $y$. No es solo el cero.
+
+**Comprobación.** $(0, 1, 0)$ está en los dos, y $(1, 1, 1)$ se parte de dos maneras: $(1, 1, 0) + (0, 0, 1)$ y $(1, 0, 0) + (0, 1, 1)$.
+
+**Respuesta:** $\boxed{U + W = \mathbb{R}^3, \text{ y no es directa}}$
+:::
+
+### Ejercicio 4 (nivel 2)
+
+Sean $U = \{(t, 0, 0)\}$ y $W = \{(0, t, t)\}$. Describe $U + W$ y di si la suma es directa.
+
+:::solucion
+**Paso 1.** $U + W$ son los $(a, 0, 0) + (0, b, b) = (a, b, b)$: el plano $y = z$.
+
+**Paso 2.** Un vector de los dos tendría la forma $(t, 0, 0)$ y $(0, s, s)$ a la vez: solo el cero.
+
+**Comprobación.** $(3, 2, 2) = (3, 0, 0) + (0, 2, 2)$, y cumple $y = z$.
+
+**Respuesta:** $\boxed{U \oplus W = \{(a, b, b)\}, \text{ el plano } y = z}$
+:::
+
+### Ejercicio 5 (nivel 3)
+
+Halla la intersección de los planos $x + y + z = 0$ y $2x - y + z = 0$, y compruébala con el producto cruz.
+
+:::solucion
+**Paso 1.** Restando la primera de la segunda: $x - 2y = 0$, así que $x = 2y$. En la primera, $3y + z = 0$, así que $z = -3y$. Con $y = t$: $(2t, t, -3t)$.
+
+**Paso 2.** La recta de corte es perpendicular a las dos normales, así que va en la dirección de su producto cruz: $(1, 1, 1) \times (2, -1, 1) = (1 + 1,\ 2 - 1,\ -1 - 2) = (2, 1, -3)$.
+
+**Comprobación.** $(2, 1, -3)$: $2 + 1 - 3 = 0$ y $4 - 1 - 3 = 0$.
+
+**Respuesta:** $\boxed{\{t(2, 1, -3)\}}$
+:::
+
+## Resumen
+
+- La intersección $U \cap W$ siempre es un subespacio, y se halla con el sistema de todas las ecuaciones juntas.
+- La unión casi nunca es subespacio.
+- La suma $U + W$ reúne todas las sumas $\vec{u} + \vec{w}$ y es el subespacio más pequeño que contiene a los dos.
+- La suma es directa, $U \oplus W$, cuando la intersección es solo el cero.

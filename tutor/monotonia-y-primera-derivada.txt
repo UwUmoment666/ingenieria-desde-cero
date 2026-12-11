@@ -1,0 +1,180 @@
+# Monotonía y criterio de la primera derivada
+
+En esta lección aprendes a saber dónde sube y dónde baja una función mirando solo el signo de su derivada, y a decidir si cada punto crítico es un máximo local, un mínimo local o ninguno de los dos.
+
+## La idea
+
+La derivada es la pendiente de la tangente. Si en todo un tramo la pendiente es positiva, la curva sube en todo ese tramo; si es negativa, baja. Donde la curva pasa de subir a bajar hay una cima: un máximo local. Donde pasa de bajar a subir, un valle: un mínimo local.
+
+:::analogia
+Es como leer el perfil de una etapa de ciclismo. No hace falta conocer cada altura: basta saber dónde el camino sube y dónde baja para encontrar las cimas y los valles.
+:::
+
+## Cómo se escribe
+
+### Creciente y decreciente
+
+$f$ es **creciente** en un intervalo si, para $x_1 < x_2$ del intervalo, $f(x_1) < f(x_2)$. Es **decreciente** si $f(x_1) > f(x_2)$.
+
+**Criterio.** Si $f'(x) > 0$ en todo un intervalo, $f$ es creciente ahí. Si $f'(x) < 0$, decreciente.
+
+**Por qué.** Con $x_1 < x_2$, el teorema de Lagrange da $f(x_2) - f(x_1) = f'(c)(x_2 - x_1)$. Si $f'(c) > 0$, la diferencia es positiva.
+
+### Tabla de signos
+
+1. Halla los puntos críticos y los puntos fuera del dominio. Parten la recta en intervalos.
+2. En cada intervalo, el signo de $f'$ no cambia. Se averigua con el signo de cada factor, o evaluando $f'$ en un punto de prueba.
+3. Escribe "crece" donde $f' > 0$ y "decrece" donde $f' < 0$.
+
+### Criterio de la primera derivada
+
+Sea $c$ un punto crítico de una $f$ continua en $c$.
+
+- Si $f'$ pasa de positiva a negativa en $c$, $f(c)$ es un **máximo local**.
+- Si $f'$ pasa de negativa a positiva en $c$, $f(c)$ es un **mínimo local**.
+- Si $f'$ no cambia de signo en $c$, no hay extremo.
+
+:::idea
+$f' > 0$: la función crece; $f' < 0$: decrece. En un punto crítico, si $f'$ cambia de $+$ a $-$ hay un máximo local; de $-$ a $+$, un mínimo local; si no cambia, no hay extremo.
+:::
+
+## Ejemplo guiado
+
+**Enunciado.** Para $f(x) = x^3 - 3x$, di dónde crece y dónde decrece, y halla sus extremos locales.
+
+**Paso 1. Derivada factorizada.** $f'(x) = 3x^2 - 3 = 3(x - 1)(x + 1)$.
+
+**Paso 2. Puntos críticos.** $x = -1$ y $x = 1$. Parten la recta en tres intervalos.
+
+**Paso 3. Tabla de signos.**
+
+| Intervalo | Signo de $f'$ | $f$ |
+|---|---|---|
+| $x < -1$ | $(+)(-)(-) = +$ | crece |
+| $-1 < x < 1$ | $(+)(-)(+) = -$ | decrece |
+| $x > 1$ | $(+)(+)(+) = +$ | crece |
+
+Los signos son, en orden, los de 3, $x - 1$ y $x + 1$.
+
+**Paso 4. Clasificar.** En $-1$, $f'$ pasa de $+$ a $-$: máximo local $f(-1) = -1 + 3 = 2$. En 1, pasa de $-$ a $+$: mínimo local $f(1) = 1 - 3 = -2$.
+
+![La gráfica de x³ − 3x con su máximo local y su mínimo local](fig-monotonia-y-primera-derivada-01.svg)
+<!-- FIGURA:
+Tipo: gráfica, ancho 340.
+Elementos: eje x de −2.5 a 2.5 con marcas en −2, −1, 1 y 2. Eje y de −3 a 3 con marcas en −2, −1, 1 y 2. La curva y = x³ − 3x en línea continua, de x = −2.1 a x = 2.1 (ahí vale −2.96 y 2.96). Puntos marcados en (−1, 2) y (1, −2). Comprobación: la curva pasa por (−2, −2), (0, 0) y (2, 2).
+Valores: las marcas de los ejes llevan sus números.
+Flechas: solo las puntas de los ejes.
+Etiquetas: "máximo local (−1, 2)" arriba de su punto. "mínimo local (1, −2)" debajo de su punto. Ejes con su letra junto a la punta.
+-->
+
+**Comprobación.** $f'(-2) = 9 > 0$, $f'(0) = -3 < 0$ y $f'(2) = 9 > 0$, como dice la tabla.
+
+**Respuesta:** crece en $x < -1$ y en $x > 1$, decrece en $-1 < x < 1$; máximo local $\boxed{2}$ en $x = -1$ y mínimo local $\boxed{-2}$ en $x = 1$.
+
+## Errores comunes
+
+:::cuidado
+- **Creer que todo punto crítico es un extremo.** Si $f'$ no cambia de signo, no lo es (ejercicio 2).
+- **Olvidar los puntos fuera del dominio en la tabla.** En $x + \dfrac{1}{x}$, el 0 también parte la recta, aunque no sea punto crítico.
+- **Confundir local con absoluto.** Un máximo local puede ser menor que un mínimo local (ejercicio 4).
+- **Decir "crece en $(-\infty, -1) \cup (1, \infty)$".** Se dice "crece en cada uno de esos intervalos": entre ellos baja.
+:::
+
+## En la práctica
+
+:::practica
+Cuando una empresa estudia sus ganancias en función del precio de un producto, la derivada dice si subir el precio aumenta o reduce la ganancia. El precio donde la derivada pasa de positiva a negativa es el de la ganancia más alta. El mismo análisis de signos sirve para cualquier cantidad que dependa de una sola variable.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+Halla los extremos locales de $f(x) = x^2 - 6x$.
+
+:::solucion
+**Paso 1.** $f'(x) = 2x - 6 = 0$ en $x = 3$.
+
+**Paso 2.** Para $x < 3$, $f' < 0$; para $x > 3$, $f' > 0$. Pasa de $-$ a $+$: mínimo local.
+
+**Paso 3.** $f(3) = 9 - 18 = -9$.
+
+**Comprobación.** Es una parábola que abre hacia arriba, con vértice en $x = \dfrac{6}{2} = 3$.
+
+**Respuesta:** mínimo local $\boxed{-9}$ en $x = 3$.
+:::
+
+### Ejercicio 2 (nivel 2)
+
+Halla los extremos locales de $f(x) = x^4 - 4x^3$.
+
+:::solucion
+**Paso 1.** $f'(x) = 4x^3 - 12x^2 = 4x^2(x - 3)$. Puntos críticos: 0 y 3.
+
+**Paso 2. Signos.** $4x^2$ es positivo salvo en 0. Para $x < 0$: $(+)(-) = -$. Para $0 < x < 3$: $(+)(-) = -$. Para $x > 3$: $(+)(+) = +$.
+
+**Paso 3. Clasificar.** En 0, $f'$ no cambia de signo: no hay extremo. En 3, pasa de $-$ a $+$: mínimo local $f(3) = 81 - 108 = -27$.
+
+**Comprobación.** $f(-1) = 1 + 4 = 5$ y $f(1) = 1 - 4 = -3$: la función baja al pasar por 0, donde vale 0.
+
+**Respuesta:** mínimo local $\boxed{-27}$ en $x = 3$; en $x = 0$ no hay extremo.
+:::
+
+### Ejercicio 3 (nivel 2)
+
+Halla los extremos locales de $f(x) = xe^{-x}$.
+
+:::solucion
+**Paso 1. Producto.** $f'(x) = e^{-x} - xe^{-x} = e^{-x}(1 - x)$.
+
+**Paso 2.** $e^{-x}$ siempre es positivo, así que el signo es el de $1 - x$: positivo antes de 1 y negativo después.
+
+**Paso 3.** Pasa de $+$ a $-$: máximo local $f(1) = e^{-1} = \dfrac{1}{e}$.
+
+**Comprobación.** $\dfrac{1}{e} \approx 0.368$. $f(0.9) \approx 0.366$ y $f(1.1) \approx 0.366$, los dos menores.
+
+**Respuesta:** máximo local $\boxed{\dfrac{1}{e}}$ en $x = 1$.
+:::
+
+### Ejercicio 4 (nivel 2)
+
+Halla los extremos locales de $f(x) = x + \dfrac{1}{x}$.
+
+:::solucion
+**Paso 1.** $f'(x) = 1 - \dfrac{1}{x^2} = \dfrac{x^2 - 1}{x^2}$. Puntos críticos: $\pm 1$. Además, 0 está fuera del dominio.
+
+**Paso 2. Signos.** $x^2$ es positivo. El signo es el de $x^2 - 1$: positivo si $x < -1$, negativo en $-1 < x < 0$ y en $0 < x < 1$, positivo si $x > 1$.
+
+**Paso 3. Clasificar.** En $-1$: de $+$ a $-$, máximo local $f(-1) = -2$. En 1: de $-$ a $+$, mínimo local $f(1) = 2$.
+
+**Comprobación.** El máximo local, $-2$, es menor que el mínimo local, 2. No es contradicción: están en ramas distintas de la gráfica, separadas por la asíntota $x = 0$.
+
+**Respuesta:** máximo local $\boxed{-2}$ en $x = -1$; mínimo local $\boxed{2}$ en $x = 1$.
+:::
+
+### Ejercicio 5 (nivel 3)
+
+Halla los extremos locales de $f(x) = x^{2/3}(x - 5)$.
+
+:::solucion
+**Paso 1. Desarrollar.** $f(x) = x^{5/3} - 5x^{2/3}$.
+
+**Paso 2. Derivar.** $f'(x) = \dfrac{5}{3}x^{2/3} - \dfrac{10}{3}x^{-1/3} = \dfrac{5x - 10}{3x^{1/3}}$, multiplicando arriba y abajo por $x^{1/3}$.
+
+**Paso 3. Puntos críticos.** $f' = 0$ en $x = 2$. $f'$ no existe en $x = 0$, que está en el dominio.
+
+**Paso 4. Signos.** Para $x < 0$: numerador $-$, denominador $-$, cociente $+$. Para $0 < x < 2$: $-$ entre $+$, cociente $-$. Para $x > 2$: $+$.
+
+**Paso 5. Clasificar.** En 0: de $+$ a $-$, máximo local $f(0) = 0$, en un pico. En 2: de $-$ a $+$, mínimo local $f(2) = 2^{2/3}(-3) = -3\sqrt[3]{4}$.
+
+**Comprobación.** $\sqrt[3]{4} \approx 1.587$, así que $f(2) \approx -4.76$. Con la calculadora, $f(1) = -4$ y $f(3) \approx -4.16$, los dos mayores.
+
+**Respuesta:** máximo local $\boxed{0}$ en $x = 0$; mínimo local $\boxed{-3\sqrt[3]{4} \approx -4.76}$ en $x = 2$.
+:::
+
+## Resumen
+
+- $f' > 0$ en un intervalo: $f$ crece; $f' < 0$: decrece. Se prueba con el teorema de Lagrange.
+- La tabla de signos se arma con los puntos críticos y los puntos fuera del dominio.
+- De $+$ a $-$: máximo local. De $-$ a $+$: mínimo local. Sin cambio: no hay extremo.
+- Un extremo local no tiene por qué ser absoluto.

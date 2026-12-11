@@ -1,0 +1,157 @@
+# Derivación logarítmica
+
+En esta lección aprendes un atajo: tomar el logaritmo de una función antes de derivarla. El logaritmo convierte productos en sumas, cocientes en restas y potencias en productos, y todo eso es más fácil de derivar. Además, es la forma más cómoda de derivar funciones como $x^x$, y la que prueba la regla de la potencia para cualquier exponente.
+
+## La idea
+
+$x^x$ no es una potencia $x^n$, porque el exponente cambia, ni una exponencial $a^x$, porque la base cambia. Ninguna regla sirve. Pero su logaritmo, $\ln(x^x) = x\ln x$, es un producto sencillo. Se deriva eso y se vuelve atrás.
+
+:::analogia
+Es como cruzar un río por un puente que está más abajo. El camino directo no existe, pero bajas al puente (tomas el logaritmo), cruzas por donde es fácil (derivas) y subes al otro lado (despejas la derivada).
+:::
+
+## Cómo se escribe
+
+Para derivar $y = f(x)$:
+
+1. **Toma $\ln\lvert y \rvert$** de los dos lados y usa las leyes de los logaritmos para separar productos, cocientes y potencias. El valor absoluto hace que funcione aunque $y$ sea negativa; si $y > 0$, basta $\ln y$.
+2. **Deriva implícitamente.** Por "Derivadas exponenciales y logarítmicas", $\dfrac{d}{dx}\big[\ln\lvert y \rvert\big] = \dfrac{1}{y}\dfrac{dy}{dx}$.
+3. **Despeja** multiplicando por $y$, y escribe $y$ con su fórmula.
+
+Las leyes que más se usan: $\ln\lvert AB \rvert = \ln\lvert A \rvert + \ln\lvert B \rvert$, $\ln\left\lvert \dfrac{A}{B} \right\rvert = \ln\lvert A \rvert - \ln\lvert B \rvert$ y $\ln\lvert A^k \rvert = k\ln\lvert A \rvert$.
+
+### La regla de la potencia, para cualquier exponente
+
+Sea $y = x^r$ con $r$ cualquier número real. $\ln\lvert y \rvert = r\ln\lvert x \rvert$. Derivando: $\dfrac{1}{y}\dfrac{dy}{dx} = \dfrac{r}{x}$, así que $\dfrac{dy}{dx} = \dfrac{r}{x} \cdot x^r = r x^{r-1}$. Es la prueba que quedó pendiente en "Reglas básicas de derivación".
+
+:::idea
+Para derivar productos largos o funciones con la variable en la base y en el exponente, toma $\ln\lvert y \rvert$, separa con las leyes de los logaritmos, deriva ($\dfrac{1}{y}\dfrac{dy}{dx}$ a la izquierda) y multiplica por $y$.
+:::
+
+## Ejemplo guiado
+
+**Enunciado.** a) Deriva $y = x^x$, con $x > 0$. b) Para $y = \dfrac{(x + 1)^2(x - 2)^3}{x^2 + 1}$, calcula $y(0)$ y $\dfrac{dy}{dx}$ en $x = 0$.
+
+**Paso 1. a), logaritmo.** $\ln y = x\ln x$.
+
+**Paso 2. a), derivar.** $\dfrac{1}{y}\dfrac{dy}{dx} = \ln x + x \cdot \dfrac{1}{x} = \ln x + 1$.
+
+**Paso 3. a), despejar.** $\dfrac{dy}{dx} = x^x(\ln x + 1)$.
+
+**Paso 4. b), valor.** $y(0) = \dfrac{1 \cdot (-8)}{1} = -8$. Es negativa: hace falta el valor absoluto.
+
+**Paso 5. b), logaritmo.** $\ln\lvert y \rvert = 2\ln\lvert x + 1 \rvert + 3\ln\lvert x - 2 \rvert - \ln(x^2 + 1)$.
+
+**Paso 6. b), derivar.** $\dfrac{1}{y}\dfrac{dy}{dx} = \dfrac{2}{x + 1} + \dfrac{3}{x - 2} - \dfrac{2x}{x^2 + 1}$.
+
+**Paso 7. b), en 0.** $2 - \dfrac{3}{2} - 0 = \dfrac{1}{2}$, así que $\dfrac{dy}{dx} = -8 \cdot \dfrac{1}{2} = -4$.
+
+**Comprobación.** a) En $x = 1$: $1 \cdot (0 + 1) = 1$; con $h = 0.001$, $\dfrac{1.001^{1.001} - 1}{0.001} \approx 1.0010$. b) $\dfrac{y(0.001) - y(0)}{0.001} \approx -3.98$.
+
+**Respuesta:** a) $\boxed{x^x(\ln x + 1)}$. b) $\boxed{y(0) = -8,\ \dfrac{dy}{dx}\Big|_{x=0} = -4}$
+
+## Errores comunes
+
+:::cuidado
+- **Derivar $x^x$ como $x \cdot x^{x-1}$** (regla de la potencia) **o como $x^x\ln x$** (regla de la exponencial). Las dos están mal: el exponente y la base cambian.
+- **Olvidar multiplicar por $y$ al final.** Lo que sale de derivar es $\dfrac{1}{y}\dfrac{dy}{dx}$, no $\dfrac{dy}{dx}$.
+- **Tomar $\ln y$ con $y$ negativa.** No existe: usa $\ln\lvert y \rvert$, que se deriva igual.
+- **Separar el logaritmo de una suma.** $\ln(x^2 + 1)$ se queda entero.
+:::
+
+## En la práctica
+
+:::practica
+En ingeniería, cuando una cantidad es un producto de muchos factores medidos, como una potencia que depende de voltaje, corriente y rendimiento, el logaritmo convierte el producto en suma. Así se ve cuánto aporta cada factor al cambio total, y es la base de cómo se estiman los errores relativos en "Diferenciales y aproximaciones".
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+Deriva $y = x^{\sin x}$, con $x > 0$.
+
+:::solucion
+**Paso 1.** $\ln y = \sin x\ln x$.
+
+**Paso 2.** $\dfrac{1}{y}\dfrac{dy}{dx} = \cos x\ln x + \dfrac{\sin x}{x}$.
+
+**Paso 3.** Multiplicar por $y$.
+
+**Comprobación.** En $x = \dfrac{\pi}{2}$, $\cos x = 0$ y queda $\left(\dfrac{\pi}{2}\right)^1 \cdot \dfrac{1}{\pi/2} = 1$.
+
+**Respuesta:** $\boxed{x^{\sin x}\left(\cos x\ln x + \dfrac{\sin x}{x}\right)}$
+:::
+
+### Ejercicio 2 (nivel 2)
+
+Para $y = (2x + 1)^x$, calcula $\dfrac{dy}{dx}$ en $x = 1$.
+
+:::solucion
+**Paso 1.** $\ln y = x\ln(2x + 1)$.
+
+**Paso 2.** $\dfrac{1}{y}\dfrac{dy}{dx} = \ln(2x + 1) + \dfrac{2x}{2x + 1}$.
+
+**Paso 3. En 1.** $y = 3$, así que $\dfrac{dy}{dx} = 3\left(\ln 3 + \dfrac{2}{3}\right) = 3\ln 3 + 2$.
+
+**Comprobación.** $3\ln 3 + 2 \approx 5.296$. Con $h = 0.001$: $\dfrac{3.002^{1.001} - 3}{0.001} \approx 5.302$.
+
+**Respuesta:** $\boxed{3\ln 3 + 2}$
+:::
+
+### Ejercicio 3 (nivel 2)
+
+Deriva $y = x^{1/x}$, con $x > 0$.
+
+:::solucion
+**Paso 1.** $\ln y = \dfrac{\ln x}{x}$.
+
+**Paso 2. Cociente.** $\dfrac{1}{y}\dfrac{dy}{dx} = \dfrac{\dfrac{1}{x} \cdot x - \ln x}{x^2} = \dfrac{1 - \ln x}{x^2}$.
+
+**Paso 3.** Multiplicar por $y$.
+
+**Comprobación.** La derivada vale 0 en $x = e$: ahí $x^{1/x}$ tiene su valor más alto, $e^{1/e} \approx 1.445$.
+
+**Respuesta:** $\boxed{x^{1/x} \cdot \dfrac{1 - \ln x}{x^2}}$
+:::
+
+### Ejercicio 4 (nivel 2)
+
+Para $y = (x^2 + 1)^4(x - 1)^3$, calcula $\dfrac{dy}{dx}$ en $x = 0$ con derivación logarítmica.
+
+:::solucion
+**Paso 1. Valor.** $y(0) = 1 \cdot (-1) = -1$: negativa, con valor absoluto.
+
+**Paso 2.** $\ln\lvert y \rvert = 4\ln(x^2 + 1) + 3\ln\lvert x - 1 \rvert$.
+
+**Paso 3.** $\dfrac{1}{y}\dfrac{dy}{dx} = \dfrac{8x}{x^2 + 1} + \dfrac{3}{x - 1}$. En 0: $0 - 3 = -3$.
+
+**Paso 4.** $\dfrac{dy}{dx} = -1 \cdot (-3) = 3$.
+
+**Comprobación.** Con el producto: $8x(x^2 + 1)^3(x - 1)^3 + (x^2 + 1)^4 \cdot 3(x - 1)^2$, que en 0 da $0 + 3 = 3$.
+
+**Respuesta:** $\boxed{3}$
+:::
+
+### Ejercicio 5 (nivel 3)
+
+Para $y = (\ln x)^x$, con $x > 1$, calcula $\dfrac{dy}{dx}$ en $x = e$.
+
+:::solucion
+**Paso 1.** $\ln y = x\ln(\ln x)$.
+
+**Paso 2. Producto y cadena.** $\dfrac{1}{y}\dfrac{dy}{dx} = \ln(\ln x) + x \cdot \dfrac{1}{\ln x} \cdot \dfrac{1}{x} = \ln(\ln x) + \dfrac{1}{\ln x}$.
+
+**Paso 3. En $e$.** $\ln e = 1$: $\ln 1 + 1 = 1$, y $y = 1^e = 1$. La derivada es 1.
+
+**Comprobación.** Con $h = 0.001$: $\dfrac{(\ln 2.719282)^{2.719282} - 1}{0.001} \approx 1.0005$.
+
+**Respuesta:** $\boxed{1}$
+:::
+
+## Resumen
+
+- Se toma $\ln\lvert y \rvert$, se separa con las leyes de los logaritmos y se deriva.
+- A la izquierda queda $\dfrac{1}{y}\dfrac{dy}{dx}$: al final se multiplica por $y$.
+- Sirve para $x^x$, $x^{\sin x}$ y productos o cocientes largos.
+- Prueba la regla de la potencia para cualquier exponente real.

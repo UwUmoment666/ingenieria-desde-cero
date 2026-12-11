@@ -1,0 +1,173 @@
+# Límites exponenciales y logarítmicos
+
+En esta lección ves de dónde sale el número $e$, que en "Funciones exponenciales y logarítmicas" se dio como dato. Es el valor de un límite. Con ese límite y dos más que se deducen de él, calculas límites con $e^x$ y con $\ln x$ que dan formas indeterminadas.
+
+## La idea
+
+Mira $(1 + x)^{1/x}$ cuando $x$ se acerca a 0. La base, $1 + x$, se acerca a 1, y el exponente, $\dfrac{1}{x}$, crece sin tope. Un número cercano a 1 elevado a algo enorme: ¿da 1, da infinito, o algo en medio? Una tabla responde:
+
+| $x$ | $(1 + x)^{1/x}$ |
+|---|---|
+| 0.1 | 2.5937 |
+| 0.01 | 2.7048 |
+| 0.001 | 2.7169 |
+| $-0.01$ | 2.7320 |
+
+Por los dos lados se acerca a un mismo número, 2.71828..., que es $e$.
+
+![Gráfica de y = (1 + x)^(1/x), con un hueco en (0, e)](fig-limites-exponenciales-y-logaritmicos-01.svg)
+<!-- FIGURA:
+Tipo: gráfica, ancho 340.
+Elementos: eje x de −0.5 a 2 con marcas en −0.5, 0.5, 1, 1.5 y 2. Eje y de 0 a 4.5 con marcas en 1, 2, 3 y 4, y una marca más en 2.718 con el rótulo "e". La curva y = (1 + x)^(1/x) en línea continua, de x = −0.5 a x = 2, con un hueco (círculo vacío) en (0, 2.718). La curva baja de izquierda a derecha. Recta punteada horizontal y = 2.718, de x = −0.5 a x = 2. Comprobación: la curva pasa por (−0.5, 4), (1, 2) y (2, 1.732).
+Valores: las marcas de los ejes llevan sus números.
+Flechas: ninguna, salvo las puntas de los ejes.
+Etiquetas: "(0, e)" junto al hueco, arriba a la derecha. "y = e" junto a la recta punteada, en su extremo derecho, encima. Ejes con su letra junto a la punta.
+-->
+
+:::analogia
+Es como un banco que paga intereses. Con 100 % al año cobrado una vez, 1 dólar se vuelve 2. Si lo cobras cada mes, con $\dfrac{1}{12}$ del interés cada vez, se vuelve un poco más. Si lo cobras cada día, un poco más todavía. Pero no crece sin tope: por muy seguido que cobres, nunca pasa de $e \approx 2.718$ dólares.
+:::
+
+## Cómo se escribe
+
+**El número $e$:**
+
+$$ e = \lim_{x \to 0} (1 + x)^{1/x} $$
+
+Esta es la forma indeterminada "$1^\infty$": la base va a 1 y el exponente crece sin tope. No da 1: depende de cómo se acerquen.
+
+**Dos límites que salen de $e$.** Se dan como dato. Se justifican en "Límite de una composición", donde verás cómo meter un límite dentro de un $\ln$:
+
+$$ \lim_{x \to 0} \frac{e^x - 1}{x} = 1 \qquad \lim_{x \to 0} \frac{\ln(1 + x)}{x} = 1 $$
+
+Los dos son formas $\dfrac{0}{0}$.
+
+**Cómo se usan.** Como en la lección anterior, los tres valen con cualquier expresión que vaya a 0 en lugar de $x$, siempre que sea la misma en todos los lugares:
+
+$$ \lim_{x \to 0} (1 + kx)^{1/(kx)} = e \qquad \lim_{x \to 0} \frac{e^{kx} - 1}{kx} = 1 \qquad \lim_{x \to 0} \frac{\ln(1 + kx)}{kx} = 1 $$
+
+Para llegar a esa forma se completa lo que falta y se usan las leyes de los exponentes, como $a^{mn} = (a^m)^n$.
+
+:::idea
+$e = \lim_{x \to 0}(1 + x)^{1/x}$. Además, $\dfrac{e^x - 1}{x} \to 1$ y $\dfrac{\ln(1 + x)}{x} \to 1$ cuando $x \to 0$. Con $kx$ en lugar de $x$ valen igual, si la misma expresión aparece en todos los lugares.
+:::
+
+## Ejemplo guiado
+
+**Enunciado.** Calcula $\lim_{x \to 0}(1 + 3x)^{1/x}$.
+
+**Paso 1. ¿Qué forma es?** La base va a 1 y el exponente crece sin tope: forma $1^\infty$.
+
+**Paso 2. Completar el exponente.** Para usar el límite de $e$, el exponente tiene que ser $\dfrac{1}{3x}$. Como $\dfrac{1}{x} = \dfrac{1}{3x} \cdot 3$:
+
+$$ (1 + 3x)^{1/x} = \left[(1 + 3x)^{1/(3x)}\right]^3 $$
+
+**Paso 3.** Cuando $x \to 0$, $3x \to 0$, y lo de dentro del corchete va a $e$. Por la propiedad de la potencia, el total va a $e^3$.
+
+**Comprobación.** Con $x = 0.001$: $1.003^{1000} \approx 19.996$, y $e^3 \approx 20.086$. Con $x$ más pequeño se acerca más.
+
+**Respuesta:** $\boxed{\lim_{x \to 0}(1 + 3x)^{1/x} = e^3}$
+
+## Errores comunes
+
+:::cuidado
+- **Decir que $1^\infty$ es 1.** Una base cercana a 1 elevada a algo enorme puede dar cualquier cosa. Es una forma indeterminada.
+- **Completar solo una parte.** En $\dfrac{e^{4x} - 1}{x}$, el exponente es $4x$, así que abajo tiene que ir $4x$: se multiplica y divide entre 4.
+- **Escribir $\ln(1 + 5x) = \ln 1 + \ln 5x$.** El logaritmo de una suma no se separa.
+- **Usar $\log$ sin base.** En cálculo se usa $\ln$, y los otros logaritmos llevan su base escrita.
+:::
+
+## En la práctica
+
+:::practica
+El interés compuesto continuo, la descarga de un capacitor y el crecimiento de una población son procesos donde el cambio se aplica en pasos cada vez más pequeños. El límite de esta lección es lo que convierte esos pasos en una exponencial con base $e$. Por eso $e$, y no 10, es la base natural del cálculo.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+Calcula $\lim_{x \to 0}(1 + 2x)^{1/x}$.
+
+:::solucion
+**Paso 1.** $(1 + 2x)^{1/x} = \left[(1 + 2x)^{1/(2x)}\right]^2$.
+
+**Paso 2.** Lo de dentro va a $e$, y el total a $e^2$.
+
+**Comprobación.** Con $x = 0.001$: $1.002^{1000} \approx 7.374$, y $e^2 \approx 7.389$.
+
+**Respuesta:** $\boxed{e^2}$
+:::
+
+### Ejercicio 2 (nivel 1)
+
+Calcula $\lim_{x \to 0} \dfrac{e^{4x} - 1}{x}$.
+
+:::solucion
+**Paso 1. Completar.** $\dfrac{e^{4x} - 1}{x} = 4 \cdot \dfrac{e^{4x} - 1}{4x}$.
+
+**Paso 2.** Cuando $x \to 0$, $4x \to 0$, y la fracción va a 1. El total va a 4.
+
+**Comprobación.** Con $x = 0.001$: $\dfrac{e^{0.004} - 1}{0.001} \approx 4.008$.
+
+**Respuesta:** $\boxed{4}$
+:::
+
+### Ejercicio 3 (nivel 2)
+
+Calcula $\lim_{x \to 0} \dfrac{\ln(1 + 5x)}{x}$.
+
+:::solucion
+**Paso 1. Completar.** $\dfrac{\ln(1 + 5x)}{x} = 5 \cdot \dfrac{\ln(1 + 5x)}{5x}$.
+
+**Paso 2.** Cuando $x \to 0$, $5x \to 0$, y la fracción va a 1. El total va a 5.
+
+**Comprobación.** Con $x = 0.001$: $\dfrac{\ln 1.005}{0.001} \approx 4.988$.
+
+**Respuesta:** $\boxed{5}$
+:::
+
+### Ejercicio 4 (nivel 2)
+
+Calcula $\lim_{x \to 0}(1 - x)^{2/x}$.
+
+:::solucion
+**Paso 1. Escribir la base como $1 + (\text{algo})$.** $1 - x = 1 + (-x)$, y $-x \to 0$.
+
+**Paso 2. Completar el exponente** con $\dfrac{1}{-x}$: como $\dfrac{2}{x} = \dfrac{1}{-x} \cdot (-2)$,
+
+$$ (1 - x)^{2/x} = \left[(1 + (-x))^{1/(-x)}\right]^{-2} $$
+
+**Paso 3.** Lo de dentro va a $e$. Como el exponente $-2$ es negativo, escríbelo como $\dfrac{1}{[\ldots]^2}$: el cuadrado va a $e^2$ (regla de la potencia) y el cociente, a $\dfrac{1}{e^2} = e^{-2}$ (regla del cociente).
+
+**Comprobación.** Con $x = 0.001$: $0.999^{2000} \approx 0.1352$, y $e^{-2} \approx 0.1353$.
+
+**Respuesta:** $\boxed{e^{-2}}$
+:::
+
+### Ejercicio 5 (nivel 3)
+
+Calcula $\lim_{x \to 0} \dfrac{e^{2x} - e^x}{x}$.
+
+:::solucion
+**Paso 1. Sumar y restar 1** para que aparezcan las dos formas conocidas:
+
+$$ \frac{e^{2x} - e^x}{x} = \frac{(e^{2x} - 1) - (e^x - 1)}{x} = \frac{e^{2x} - 1}{x} - \frac{e^x - 1}{x} $$
+
+**Paso 2. El primero.** $2 \cdot \dfrac{e^{2x} - 1}{2x} \to 2$.
+
+**Paso 3. El segundo.** $\dfrac{e^x - 1}{x} \to 1$.
+
+**Paso 4. Resta.** Los dos límites existen, así que $2 - 1 = 1$.
+
+**Comprobación.** Con $x = 0.001$: $\dfrac{e^{0.002} - e^{0.001}}{0.001} \approx 1.0015$.
+
+**Respuesta:** $\boxed{1}$
+:::
+
+## Resumen
+
+- $e = \lim_{x \to 0}(1 + x)^{1/x} \approx 2.718$: es la forma indeterminada $1^\infty$.
+- Dato: $\dfrac{e^x - 1}{x} \to 1$ y $\dfrac{\ln(1 + x)}{x} \to 1$ cuando $x \to 0$.
+- Con $kx$ en lugar de $x$, se completa lo que falta multiplicando y dividiendo.
+- En una forma $1^\infty$, se escribe la base como $1 + (\text{algo})$ y se ajusta el exponente.

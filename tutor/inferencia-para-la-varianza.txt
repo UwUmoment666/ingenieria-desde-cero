@@ -1,0 +1,187 @@
+# Varianza de una población normal
+
+En producción, que la media esté bien no basta: si las fuentes varían mucho, algunas saldrán fuera de tolerancia aunque el promedio dé 5 V. Por eso también se estima y se pone a prueba la **varianza**. La herramienta ya la tienes: en "Distribución de la varianza muestral" viste que $(n - 1)S^2/\sigma^2$ sigue una ji-cuadrado con $n - 1$ grados de libertad.
+
+## La idea
+
+Se hace lo mismo que con la media: se toma la cantidad que tiene distribución conocida, se encierra entre los dos valores que dejan $\alpha/2$ en cada cola, y se despeja el parámetro. La diferencia es que la ji-cuadrado no es simétrica: tiene cola larga a la derecha. Por eso el intervalo no queda centrado en $s^2$; se estira más hacia arriba que hacia abajo.
+
+Esto solo vale si la población es normal. La ji-cuadrado es mucho más sensible a esa condición que la t, y no mejora con más datos.
+
+:::analogia
+Es como estimar cuánto se mueve un péndulo viendo pocas oscilaciones. Que oscile poco puede ser casualidad, así que el rango plausible para "cuánto se mueve de verdad" se estira más hacia arriba que hacia abajo, porque no puede bajar de cero.
+:::
+
+## Cómo se escribe
+
+Con una muestra de tamaño $n$ de una población normal y varianza muestral $s^2$:
+
+**Intervalo** de nivel $1 - \alpha$ para $\sigma^2$:
+
+$$ \frac{(n - 1)s^2}{\chi^2_{\alpha/2,\,n-1}} < \sigma^2 < \frac{(n - 1)s^2}{\chi^2_{1-\alpha/2,\,n-1}} $$
+
+El valor grande de la tabla va en el denominador del extremo **izquierdo**. Para $\sigma$, se saca raíz a los dos extremos.
+
+**Prueba** de $H_0\!: \sigma^2 = \sigma_0^2$, con estadístico
+
+$$ \chi^2_0 = \frac{(n - 1)s^2}{\sigma_0^2} $$
+
+| $H_1$ | Se rechaza $H_0$ si |
+|---|---|
+| $\sigma^2 > \sigma_0^2$ | $\chi^2_0 > \chi^2_{\alpha,\,n-1}$ |
+| $\sigma^2 < \sigma_0^2$ | $\chi^2_0 < \chi^2_{1-\alpha,\,n-1}$ |
+| $\sigma^2 \ne \sigma_0^2$ | $\chi^2_0 > \chi^2_{\alpha/2,\,n-1}$ o $\chi^2_0 < \chi^2_{1-\alpha/2,\,n-1}$ |
+
+Como siempre, $\chi^2_{\alpha,\,\nu}$ deja un área $\alpha$ a su derecha.
+
+![Valores críticos de la ji-cuadrado con 7 grados de libertad](fig-inferencia-para-la-varianza-01.svg)
+
+<!-- FIGURA:
+Tipo: curva de densidad continua, ancho 340.
+Elementos: curva ji-cuadrado con 7 grados de libertad de x = 0 a 22, que empieza en 0, sube hasta su máximo cerca de x = 5 y baja con cola larga a la derecha. Eje horizontal "χ²" con marcas en 0, 1.690, 7, 16.013 y 20. Líneas verticales discontinuas en 1.690 y en 16.013, desde el eje hasta la curva. Área bajo la curva a la izquierda de 1.690 y a la derecha de 16.013 con rayado diagonal.
+Valores: cada área rayada vale 0.025; la central, 0.95.
+Flechas: ninguna.
+Etiquetas: "0.025" junto a cada área rayada; "0.95" en el centro, bajo la curva; "ν = 7" arriba a la derecha.
+-->
+
+:::idea
+Intervalo para $\sigma^2$: $(n - 1)s^2/\chi^2_{\alpha/2}$ a $(n - 1)s^2/\chi^2_{1-\alpha/2}$, con $n - 1$ grados de libertad; no es simétrico. Prueba con $\chi^2_0 = (n - 1)s^2/\sigma_0^2$. Solo con población normal.
+:::
+
+## Ejemplo guiado
+
+**Enunciado.** Los 8 voltajes de "Media de una población normal con t" dieron $s^2 = 0.06$ V². Con población normal: a) calcula un intervalo de 95 % para $\sigma^2$; b) la especificación pide $\sigma^2 \le 0.04$ V². Con $\alpha = 0.05$, ¿hay pruebas de que la varianza pasa de ese valor?
+
+**Paso 1.** $\nu = 7$ y $(n - 1)s^2 = 7 \cdot 0.06 = 0.42$. De la tabla: $\chi^2_{0.025,\,7} = 16.013$ y $\chi^2_{0.975,\,7} = 1.690$.
+
+**Paso 2.** Extremos: $0.42/16.013 = 0.0262$ y $0.42/1.690 = 0.2485$.
+
+**Paso 3.** $H_0\!: \sigma^2 = 0.04$ contra $H_1\!: \sigma^2 > 0.04$. $\chi^2_0 = 0.42/0.04 = 10.5$.
+
+**Paso 4.** Región: $\chi^2_0 > \chi^2_{0.05,\,7} = 14.067$. Como $10.5 < 14.067$, no se rechaza $H_0$: con 8 datos no hay pruebas de que la varianza pase de 0.04 V².
+
+**Comprobación.** $s^2 = 0.06$ queda dentro del intervalo pero no en su centro (que sería 0.1374): más cerca del extremo izquierdo. En la fila 7, $10.5 < \chi^2_{0.10,\,7} = 12.017$, así que el valor p es mayor que 0.10; R da 0.1619645.
+
+**Respuesta:** a) $\boxed{0.0262 < \sigma^2 < 0.2485 \text{ V}^2}$; b) $\chi^2_0 = 10.5 < 14.067$: no se rechaza $H_0$.
+
+## Errores comunes
+
+:::cuidado
+- **Poner los valores de la tabla al revés.** El extremo izquierdo divide entre el valor grande ($\chi^2_{\alpha/2}$); si sale un extremo izquierdo mayor que el derecho, los cambiaste.
+- **Dar el intervalo como $s^2 \pm$ algo.** No es simétrico.
+- **Mezclar $\sigma$ y $\sigma^2$.** La fórmula da $\sigma^2$; para $\sigma$, raíz a los dos extremos, no al final de otra cuenta.
+- **Usarlo con datos que no son normales.** Este método falla aunque la muestra sea grande.
+:::
+
+## En la práctica
+
+:::practica
+R base no trae una función para una sola varianza, pero la cuenta cabe en una línea: `qchisq(..., lower.tail = FALSE)` da los $\chi^2_{\alpha,\,\nu}$ con la misma convención de la tabla. En control de calidad se vigila así la variabilidad de un proceso, y muchas veces se informa $\sigma$, que tiene las unidades de los datos.
+:::
+
+```r
+x <- c(4.8, 5.1, 5.3, 4.9, 5.2, 5.0, 4.7, 5.4)
+7 * var(x) / qchisq(c(0.025, 0.975), df = 7,
+                    lower.tail = FALSE)
+pchisq(10.5, df = 7, lower.tail = FALSE)
+```
+
+```salida
+[1] 0.02622908 0.24853995
+[1] 0.1619645
+```
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+Con el intervalo del ejemplo, da el intervalo de 95 % para la desviación estándar $\sigma$.
+
+:::solucion
+**Paso 1.** Raíz a cada extremo: $\sqrt{0.02623} = 0.1620$ y $\sqrt{0.2485} = 0.4985$.
+
+**Paso 2.** El intervalo para $\sigma$ es de 0.1620 a 0.4985 V.
+
+**Comprobación.** $s = 0.2449$ V queda dentro.
+
+**Respuesta:** $\boxed{0.1620 < \sigma < 0.4985 \text{ V}}$
+:::
+
+### Ejercicio 2 (nivel 2)
+
+Con los mismos voltajes, un proveedor dice que su proceso tiene $\sigma^2 = 0.1$ V² y quieres mostrar que el tuyo varía menos. Prueba $H_1\!: \sigma^2 < 0.1$ con $\alpha = 0.05$.
+
+:::solucion
+**Paso 1.** $H_0\!: \sigma^2 = 0.1$ contra $H_1\!: \sigma^2 < 0.1$. $\chi^2_0 = 0.42/0.1 = 4.2$.
+
+**Paso 2.** Región, cola izquierda: $\chi^2_0 < \chi^2_{0.95,\,7} = 2.167$.
+
+**Paso 3.** $4.2 > 2.167$: no se rechaza $H_0$. Con 8 datos no se puede afirmar que tu proceso varíe menos.
+
+**Comprobación.** La cota superior de una cola de 95 % es $0.42/\chi^2_{0.95,\,7} = 0.42/2.167 = 0.1938$, mayor que 0.1: coherente con no rechazar. R da `pchisq(4.2, 7)` = 0.2435253, mayor que 0.05.
+
+**Respuesta:** $\boxed{\chi^2_0 = 4.2 > 2.167}$: no se rechaza $H_0$.
+:::
+
+### Ejercicio 3 (nivel 2)
+
+En el ejemplo, $s^2 = 0.06$ y el intervalo va de 0.0262 a 0.2485. ¿Por qué $s^2$ no queda en el centro? ¿Está mal la cuenta?
+
+:::solucion
+**Paso 1.** La cuenta está bien. Las distancias son $0.06 - 0.0262 = 0.0338$ hacia abajo y $0.2485 - 0.06 = 0.1885$ hacia arriba.
+
+**Paso 2.** La ji-cuadrado es torcida a la derecha: sus dos valores críticos (1.690 y 16.013) no quedan a igual distancia de su media, 7. Al dividir, el valor pequeño da el extremo derecho lejano.
+
+**Comprobación.** Una varianza no puede ser negativa; la incertidumbre se reparte con cola larga hacia arriba, igual que la ji-cuadrado.
+
+**Respuesta:** $\boxed{\text{porque la ji-cuadrado no es simétrica}}$; la cuenta está bien.
+:::
+
+### Ejercicio 4 (nivel 2)
+
+Di qué calcula este programa y por qué el primer número de la salida es el extremo izquierdo.
+
+```r
+x <- c(4.8, 5.1, 5.3, 4.9, 5.2, 5.0, 4.7, 5.4)
+7 * var(x) / qchisq(c(0.025, 0.975), df = 7,
+                    lower.tail = FALSE)
+```
+
+```salida
+[1] 0.02622908 0.24853995
+```
+
+:::solucion
+**Paso 1.** `7 * var(x)` es $(n - 1)s^2 = 0.42$. `qchisq(c(0.025, 0.975), df = 7, lower.tail = FALSE)` da $\chi^2_{0.025,\,7} = 16.013$ y $\chi^2_{0.975,\,7} = 1.690$.
+
+**Paso 2.** Divide 0.42 entre cada uno: es el intervalo de 95 % para $\sigma^2$ del ejemplo.
+
+**Paso 3.** El primero divide entre el valor grande, 16.013, así que da el número pequeño: el extremo izquierdo.
+
+**Comprobación.** Con la tabla salió de 0.0262 a 0.2485: coincide.
+
+**Respuesta:** el intervalo de 95 % para $\sigma^2$, $\boxed{0.0262 < \sigma^2 < 0.2485}$.
+:::
+
+### Ejercicio 5 (nivel 3)
+
+Supón que con 20 voltajes se obtuviera la misma $s^2 = 0.06$ V². Calcula el intervalo de 95 % para $\sigma^2$ y compáralo con el del ejemplo.
+
+:::solucion
+**Paso 1.** $\nu = 19$ y $(n - 1)s^2 = 19 \cdot 0.06 = 1.14$. De la tabla: $\chi^2_{0.025,\,19} = 32.852$ y $\chi^2_{0.975,\,19} = 8.907$.
+
+**Paso 2.** Extremos: $1.14/32.852 = 0.0347$ y $1.14/8.907 = 0.1280$.
+
+**Paso 3.** El ancho baja de $0.2223$ a $0.0933$: con más datos el intervalo se angosta, sobre todo por arriba.
+
+**Comprobación.** Sigue sin ser simétrico ($0.06 - 0.0347 = 0.0253$ frente a $0.1280 - 0.06 = 0.0680$), pero menos que con 8 datos.
+
+**Respuesta:** $\boxed{0.0347 < \sigma^2 < 0.1280 \text{ V}^2}$, menos de la mitad de ancho.
+:::
+
+## Resumen
+
+- Intervalo para $\sigma^2$: $(n - 1)s^2/\chi^2_{\alpha/2,\,n-1}$ a $(n - 1)s^2/\chi^2_{1-\alpha/2,\,n-1}$; para $\sigma$, raíz a los extremos.
+- No es simétrico alrededor de $s^2$: la ji-cuadrado tiene cola larga a la derecha.
+- Prueba con $\chi^2_0 = (n - 1)s^2/\sigma_0^2$ y $n - 1$ grados de libertad.
+- Exige población normal, aunque la muestra sea grande.

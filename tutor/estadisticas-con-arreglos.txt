@@ -1,0 +1,229 @@
+# Estadísticas con arreglos y el parámetro axis
+
+Con una tabla de datos casi siempre quieres resúmenes: el total, el promedio, el máximo y dónde está. En la Unidad 4 eso pedía un acumulador o la receta del máximo; con NumPy es una sola palabra. Y en una tabla puedes pedir el resumen de todo, de cada fila o de cada columna. En esta lección aprendes las funciones de resumen y el parámetro `axis`, que elige en qué dirección se resume.
+
+## La idea
+
+Un arreglo tiene métodos que lo resumen en un número:
+
+- `a.sum()`, la suma; `a.mean()`, el promedio.
+- `a.max()` y `a.min()`, el mayor y el menor.
+- `a.argmax()` y `a.argmin()`, la **posición** del mayor y del menor (la primera, si hay empate).
+- `a.std()`, la desviación estándar poblacional, la que divide entre $n$.
+
+En una tabla, sin nada más, resumen **todos** los elementos. Con `axis` resumen en una dirección:
+
+- `axis=0` recorre **hacia abajo**: da un resultado por **columna**.
+- `axis=1` recorre **hacia la derecha**: da un resultado por **fila**.
+
+Una forma de recordarlo: el `axis` que pones es la dimensión que desaparece. Una tabla de forma `(3, 4)` resumida con `axis=0` da forma `(4,)`; con `axis=1`, forma `(3,)`.
+
+:::analogia
+Piensa en una planilla de notas, con un estudiante por fila y un parcial por columna. Sumar "hacia abajo" (axis 0) da el total de cada parcial; sumar "hacia la derecha" (axis 1) da el total de cada estudiante.
+:::
+
+## Cómo se escribe
+
+```python
+a.sum()          # todo el arreglo
+a.sum(axis=0)    # una suma por columna
+a.sum(axis=1)    # una suma por fila
+a.mean(axis=1)   # un promedio por fila
+a.argmax()       # posición del mayor
+```
+
+- `axis` va como argumento con nombre, igual que `dtype` en `np.zeros`.
+- `mean`, `max`, `min`, `std`, `argmax` y `argmin` aceptan `axis` igual que `sum`.
+- Un resultado suelto se imprime como un número normal. Si lo vas a mostrar con decimales, usa una f-string: `mean` de flotantes puede dar `4.999999999999999` en vez de 5.
+
+:::idea
+`sum`, `mean`, `max`, `min`, `std` y `argmax` resumen un arreglo. En una tabla, `axis=0` da un resultado por columna y `axis=1` uno por fila.
+:::
+
+## Ejemplo guiado
+
+**Enunciado.** Tres casas anotaron su consumo eléctrico de cuatro semanas, en kWh (los datos de "Colecciones anidadas"), una fila por casa. Calcula el consumo de cada casa, el de cada semana, el promedio de todos los datos, el mayor consumo semanal y, para cada casa, en qué semana consumió más.
+
+**Paso 1. Elegir el axis.** Cada casa es una fila: su total es una suma hacia la derecha, `axis=1`. Cada semana es una columna: `axis=0`.
+
+**Paso 2. Calcular.**
+
+```python
+import numpy as np
+
+consumo = np.array([[12, 15, 11, 14],
+                    [20, 18, 22, 19],
+                    [8, 9, 7, 10]])  # kWh
+print(consumo.sum(axis=1))
+print(consumo.sum(axis=0))
+print(consumo.mean())
+print(consumo.max())
+print(consumo.argmax(axis=1))
+```
+
+```salida
+[52 79 34]
+[40 42 40 43]
+13.75
+22
+[1 2 3]
+```
+
+**Paso 3. Leer `argmax`.** Con `axis=1` da, para cada fila, la columna del mayor: la casa 0 consumió más en la semana 1 (15), la casa 1 en la semana 2 (22) y la casa 2 en la semana 3 (10).
+
+**Comprobación.** $52 + 79 + 34 = 165$ y $40 + 42 + 40 + 43 = 165$: las dos formas de sumar dan el mismo total. Promedio: $165/12 = 13.75$ kWh.
+
+**Respuesta:** casas `[52 79 34]` kWh, semanas `[40 42 40 43]` kWh, promedio 13.75 kWh, máximo 22 kWh y semanas del máximo `[1 2 3]`.
+
+## Errores comunes
+
+:::cuidado
+- **Confundir los axis.** `axis=0` no es "por fila": recorre las filas y da un resultado por columna. Si dudas, mira la forma del resultado.
+- **Confundir `max` con `argmax`.** `max` da el valor; `argmax`, la posición.
+- **Esperar la desviación muestral.** `std()` divide entre $n$. La muestral, que divide entre $n - 1$, se pide con `std(ddof=1)`; la verás en Estadística.
+- **Mostrar un promedio sin formato.** `mean` puede dar `4.999999999999999`. Al mostrarlo, usa una f-string con los decimales que necesites.
+:::
+
+## En la práctica
+
+:::practica
+Los resúmenes por filas o por columnas son el primer paso de cualquier análisis: el consumo de cada mes, la nota promedio de cada parcial, el valor máximo de cada canal de un osciloscopio. En la Unidad 8, pandas hace lo mismo con tablas que tienen nombres de columnas.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+Con las lecturas 20, 22, 25, 24, 21 y 19 °C, muestra la mayor, en qué posición está, la menor y su posición.
+
+:::solucion
+**Paso 1.** `max` y `min` dan los valores; `argmax` y `argmin`, las posiciones:
+
+```python
+import numpy as np
+
+t = np.array([20, 22, 25, 24, 21, 19])  # °C
+print(t.max(), t.argmax())
+print(t.min(), t.argmin())
+```
+
+```salida
+25 2
+19 5
+```
+
+**Comprobación.** El 25 está en la posición 2 y el 19 en la 5, la última.
+
+**Respuesta:** máxima 25 °C en la posición 2; mínima 19 °C en la posición 5.
+:::
+
+### Ejercicio 2 (nivel 1)
+
+Con las lecturas de voltaje 4.8, 5.1, 5.0, 4.9 y 5.2 V, muestra la media y la desviación estándar con cuatro decimales. Compáralas con las del ejercicio 2 de "Ejercicios tipo examen: Unidad 5", que se calcularon con un ciclo.
+
+:::solucion
+**Paso 1.** Dos métodos, y una f-string para los decimales:
+
+```python
+import numpy as np
+
+v = np.array([4.8, 5.1, 5.0, 4.9, 5.2])  # V
+print(f"Media: {v.mean():.4f} V")
+print(f"Desviación: {v.std():.4f} V")
+```
+
+```salida
+Media: 5.0000 V
+Desviación: 0.1414 V
+```
+
+**Paso 2.** Son los mismos valores que daba la función `calcular_media_y_desviacion` del examen de la Unidad 5, porque `std` también divide entre $n$.
+
+**Comprobación.** $\sqrt{0.10/5} = \sqrt{0.02} = 0.1414$ V.
+
+**Respuesta:** media 5.0000 V y desviación 0.1414 V, iguales a las del examen.
+:::
+
+### Ejercicio 3 (nivel 2)
+
+En la tabla de consumos del ejemplo, ¿qué forma tienen `consumo.mean(axis=0)` y `consumo.mean(axis=1)`? ¿Qué significa cada uno? No hace falta calcularlos.
+
+:::solucion
+**Paso 1.** La tabla es de forma `(3, 4)`. El `axis` que se pone es la dimensión que desaparece.
+
+**Paso 2.** Con `axis=0` desaparecen las 3 filas: forma `(4,)`, el promedio de cada semana entre las tres casas. Con `axis=1` desaparecen las 4 columnas: forma `(3,)`, el promedio semanal de cada casa.
+
+**Comprobación.** Con `print(consumo.mean(axis=0).shape)` sale `(4,)`, y con `axis=1`, `(3,)`.
+
+**Respuesta:** `(4,)`, un promedio por semana; `(3,)`, un promedio por casa.
+:::
+
+### Ejercicio 4 (nivel 2)
+
+Las notas de cuatro estudiantes en tres parciales, una fila por estudiante, son las de "Arreglos de dos dimensiones: filas, columnas y bloques". Muestra el promedio de cada estudiante, el de cada parcial y la nota más baja de cada parcial.
+
+:::solucion
+**Paso 1.** Por estudiante es por fila, `axis=1`; por parcial es por columna, `axis=0`:
+
+```python
+import numpy as np
+
+notas = np.array([[80, 70, 90],
+                  [60, 75, 66],
+                  [95, 85, 90],
+                  [70, 72, 80]])
+print(notas.mean(axis=1))
+print(notas.mean(axis=0))
+print(notas.min(axis=0))
+```
+
+```salida
+[80. 67. 90. 74.]
+[76.25 75.5  81.5 ]
+[60 70 66]
+```
+
+**Paso 2.** `mean` siempre da flotantes, aunque las notas sean enteras; `min` conserva los enteros.
+
+**Comprobación.** Primer estudiante: $(80 + 70 + 90)/3 = 80$. Primer parcial: $(80 + 60 + 95 + 70)/4 = 305/4 = 76.25$.
+
+**Respuesta:** estudiantes `[80. 67. 90. 74.]`, parciales `[76.25 75.5  81.5 ]` y mínimos `[60 70 66]`.
+:::
+
+### Ejercicio 5 (nivel 3)
+
+Con la tabla de consumos, ¿qué casa tuvo el mayor consumo total y en qué semana hubo el mayor consumo entre las tres casas juntas? Muestra la posición y el valor de cada uno.
+
+:::solucion
+**Paso 1.** Primero los totales (por casa con `axis=1`, por semana con `axis=0`), y después `argmax` de cada resultado:
+
+```python
+import numpy as np
+
+consumo = np.array([[12, 15, 11, 14],
+                    [20, 18, 22, 19],
+                    [8, 9, 7, 10]])  # kWh
+por_casa = consumo.sum(axis=1)
+por_semana = consumo.sum(axis=0)
+print(por_casa.argmax(), por_casa.max())
+print(por_semana.argmax(), por_semana.max())
+```
+
+```salida
+1 79
+3 43
+```
+
+**Paso 2.** `argmax` de un arreglo de una dimensión da una sola posición.
+
+**Comprobación.** Los totales por casa son 52, 79 y 34: el mayor es 79, de la casa 1. Por semana, 40, 42, 40 y 43: el mayor es 43, de la semana 3.
+
+**Respuesta:** la casa 1, con 79 kWh; la semana 3, con 43 kWh.
+:::
+
+## Resumen
+
+- `sum`, `mean`, `max`, `min` y `std` resumen un arreglo; `argmax` y `argmin` dan posiciones.
+- En una tabla, `axis=0` da un resultado por columna y `axis=1` uno por fila.
+- El `axis` que pones es la dimensión que desaparece.
+- `std()` es la desviación poblacional, que divide entre $n$.

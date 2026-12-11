@@ -1,0 +1,170 @@
+# Segunda ley de Newton en la rotación
+
+En esta lección aprendes la ley que manda en la rotación. Es la segunda ley de Newton con otras letras: torque en vez de fuerza, momento de inercia en vez de masa, aceleración angular en vez de aceleración. Con ella dejas de suponer poleas sin masa.
+
+## La idea
+
+Una fuerza neta hace acelerar a un cuerpo, y cuesta más si el cuerpo tiene más masa. En la rotación pasa lo mismo: un torque neto hace que el giro se acelere, y cuesta más si el momento de inercia es mayor.
+
+:::analogia
+Piensa en empujar un carrusel vacío y luego uno lleno de niños sentados en el borde. Con el mismo empujón, el lleno tarda mucho más en tomar velocidad. Tiene más momento de inercia, igual que un carro cargado tiene más masa.
+:::
+
+![Polea con masa y un bloque colgado](fig-segunda-ley-de-newton-en-la-rotacion-01.svg)
+<!-- FIGURA:
+Tipo: ilustración en dos paneles lado a lado, ancho 340.
+Elementos: panel izquierdo: un techo horizontal con rayado corto diagonal por encima. Un soporte recto baja del techo hasta el eje de una polea, un círculo con un punto en su centro. Una cuerda enrollada en la polea baja vertical desde su borde derecho hasta un bloque rectangular sin relleno. Panel derecho: dos diagramas de cuerpo libre, uno encima del otro. Arriba, la polea sola como un círculo con su eje. Abajo, el bloque solo como un rectángulo pequeño.
+Valores: ninguno aparte de las etiquetas.
+Flechas: en el panel derecho, sobre la polea: una flecha continua vertical hacia abajo desde su borde derecho, la tensión. En la polea se dibuja solo la fuerza que hace torque: su peso y la fuerza del soporte actúan en el eje y no hacen torque. Sobre el bloque: una flecha continua vertical hacia arriba y otra vertical hacia abajo, más larga. Junto a la polea, un arco con punta discontinua en sentido horario.
+Etiquetas: en el panel izquierdo, "M, R" junto a la polea y "m" dentro del bloque. En el derecho, "T" junto a la flecha de la polea y junto a la de arriba del bloque, "w" junto a la de abajo del bloque, "α" junto al arco y "solo las fuerzas que hacen torque" debajo de la polea.
+-->
+
+## Cómo se escribe
+
+Para un cuerpo que gira alrededor de un eje fijo:
+
+$$ \sum \tau = I\alpha $$
+
+Newtons por metros es igual a kilogramos por metros al cuadrado por radianes sobre segundo al cuadrado. Los torques y $I$ se calculan respecto del mismo eje, y los torques llevan signo según el sentido que elijas como positivo.
+
+Para resolver un problema con poleas con masa:
+
+- Haz un diagrama de cuerpo libre de cada cuerpo, también de la polea.
+- Para cada bloque, $\sum F = ma$. Para la polea, $\sum \tau = I\alpha$.
+- Si la cuerda no resbala sobre la polea, $a = R\alpha$, de la lección "Relación entre variables lineales y angulares".
+- Con polea con masa, las tensiones a cada lado ya no son iguales: su diferencia es lo que hace girar la polea. Se numeran como los cuerpos: $T_1$, $T_2$.
+
+:::idea
+$\sum \tau = I\alpha$ alrededor de un eje fijo; con poleas con masa, una ecuación por cuerpo y $a = R\alpha$.
+:::
+
+## Ejemplo guiado
+
+**Enunciado.** Un bloque de 2 kg cuelga de una cuerda enrollada en una polea con forma de disco, de 4 kg y 0.1 m de radio, que gira sin fricción en su eje. Se suelta desde el reposo. ¿Con qué aceleración baja el bloque? ¿Cuál es la tensión de la cuerda?
+
+**Paso 1. Bloque.** Positivo hacia abajo: $2 \cdot 9.8 - T = 2a$.
+
+**Paso 2. Polea.** Momento de inercia $I = \dfrac{1}{2} \cdot 4 \cdot 0.1^2 = 0.02$ kg·m². La tensión tira en el borde: $T \cdot 0.1 = 0.02\,\alpha$.
+
+**Paso 3. Sin resbalar.** $\alpha = \dfrac{a}{0.1}$, así que $T \cdot 0.1 = 0.02 \cdot \dfrac{a}{0.1}$, es decir, $T = 2a$.
+
+**Paso 4. Resolver.** $19.6 - 2a = 2a$, así que $a = 4.9$ m/s² y $T = 9.8$ N. La polea gira con $\alpha = \dfrac{4.9}{0.1} = 49$ rad/s².
+
+**Comprobación.** La aceleración es menor que $g$ porque la cuerda frena al bloque, y la tensión es menor que el peso, 19.6 N, porque el bloque acelera hacia abajo. Para la polea, la masa efectiva es $\dfrac{M}{2}$: $a = \dfrac{mg}{m + M/2} = \dfrac{19.6}{4} = 4.9$ m/s².
+
+**Respuesta:** $\boxed{a = 4.9\ \text{m/s}^2;\ T = 9.8\ \text{N}}$
+
+## Errores comunes
+
+:::cuidado
+- **Poner la misma tensión a los dos lados de una polea con masa.** Si fueran iguales, la polea no aceleraría su giro.
+- **Mezclar ejes.** Los torques y el momento de inercia van respecto del mismo eje.
+- **Olvidar $a = R\alpha$.** Sin esa condición sobran incógnitas.
+:::
+
+## En la práctica
+
+:::practica
+En un ascensor, el cable pasa por una polea grande movida por un motor. Para arrancar, el motor tiene que acelerar a la vez la cabina, el contrapeso y la polea. Esta última, por su momento de inercia, también pide su parte del torque.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+Un disco uniforme de 3 kg y 0.2 m de radio puede girar sin fricción alrededor de su eje. Un motor le aplica un torque de 1.2 N·m. ¿Cuál es su aceleración angular?
+
+:::solucion
+**Paso 1.** $I = \dfrac{1}{2} \cdot 3 \cdot 0.2^2 = 0.06$ kg·m².
+
+**Paso 2.** $\alpha = \dfrac{1.2}{0.06} = 20$ rad/s².
+
+**Comprobación.** $0.06 \cdot 20 = 1.2$ N·m.
+
+**Respuesta:** $\boxed{\alpha = 20\ \text{rad/s}^2}$
+:::
+
+### Ejercicio 2 (nivel 2)
+
+Una rueda con $I = 0.5$ kg·m² gira a 20 rad/s. La fricción en su eje hace un torque constante de 2 N·m en contra del giro. ¿Cuánto tarda en detenerse y qué ángulo gira?
+
+:::solucion
+**Paso 1.** $\alpha = -\dfrac{2}{0.5} = -4$ rad/s².
+
+**Paso 2. Tiempo.** $0 = 20 - 4t$, así que $t = 5$ s.
+
+**Paso 3. Ángulo.** $0 = 20^2 - 2 \cdot 4\,\theta$, así que $\theta = 50$ rad.
+
+**Comprobación.** Velocidad angular media por tiempo: $10 \cdot 5 = 50$ rad.
+
+**Respuesta:** $\boxed{t = 5\ \text{s};\ \theta = 50\ \text{rad}}$
+:::
+
+### Ejercicio 3 (nivel 2)
+
+Dos bloques de 3 kg y 5 kg cuelgan de los extremos de una cuerda que pasa por una polea con forma de disco, de 2 kg y 0.1 m de radio. La cuerda no resbala y el eje no tiene fricción. ¿Con qué aceleración se mueven? ¿Cuánto vale la tensión de cada lado?
+
+![Dos bloques colgados de una polea con masa](fig-segunda-ley-de-newton-en-la-rotacion-e3.svg)
+<!-- FIGURA:
+Tipo: ilustración, ancho 340.
+Elementos: un techo horizontal con rayado corto diagonal por encima. Un soporte recto baja del techo hasta el eje de una polea, un círculo con un punto en su centro. Una cuerda pasa por encima de la polea y baja vertical por los dos lados. A la izquierda cuelga un bloque rectangular sin relleno pequeño; a la derecha, uno más grande, a la misma altura.
+Valores: ninguno aparte de las etiquetas.
+Flechas: ninguna.
+Etiquetas: "3 kg" dentro del bloque izquierdo, "5 kg" dentro del derecho y "2 kg, 0.1 m" junto a la polea.
+-->
+
+:::solucion
+**Paso 1. Bloques.** El de 5 kg baja. Positivo en el sentido del movimiento: $T_1 - 3 \cdot 9.8 = 3a$ y $5 \cdot 9.8 - T_2 = 5a$.
+
+**Paso 2. Polea.** $I = \dfrac{1}{2} \cdot 2 \cdot 0.1^2 = 0.01$ kg·m². $(T_2 - T_1) \cdot 0.1 = 0.01 \cdot \dfrac{a}{0.1}$, así que $T_2 - T_1 = 1 \cdot a$.
+
+**Paso 3. Sumar las tres.** $5 \cdot 9.8 - 3 \cdot 9.8 = (3 + 5 + 1)\,a$, así que $a = \dfrac{19.6}{9} = 2.18$ m/s².
+
+**Paso 4. Tensiones.** $T_1 = 3(9.8 + 2.178) = 35.9$ N y $T_2 = 5(9.8 - 2.178) = 38.1$ N.
+
+**Comprobación.** $T_2 - T_1 = 2.18$ N, igual a $1 \cdot a$. Con polea sin masa saldría $a = \dfrac{19.6}{8} = 2.45$ m/s²: la polea con masa frena el sistema.
+
+**Respuesta:** $\boxed{a = 2.18\ \text{m/s}^2;\ T_1 = 35.9\ \text{N},\ T_2 = 38.1\ \text{N}}$
+:::
+
+### Ejercicio 4 (nivel 3)
+
+Una varilla uniforme de 1.2 m puede girar sin fricción alrededor de un eje en una punta. Se suelta desde el reposo en posición horizontal. ¿Cuál es su aceleración angular al soltarla? ¿Y la aceleración de la punta libre?
+
+:::solucion
+**Paso 1. Torque del peso.** Actúa en el centro, a $\dfrac{L}{2}$, perpendicular a la varilla: $\tau = mg\dfrac{L}{2}$.
+
+**Paso 2. Momento de inercia.** Por la punta, $I = \dfrac{1}{3}mL^2$.
+
+**Paso 3.** $\alpha = \dfrac{mgL/2}{mL^2/3} = \dfrac{3g}{2L} = \dfrac{3 \cdot 9.8}{2 \cdot 1.2} = 12.25$ rad/s².
+
+**Paso 4. Punta.** $a_{\text{t}} = L\alpha = \dfrac{3g}{2} = 14.7$ m/s².
+
+**Comprobación.** La punta arranca con más aceleración que $g$. Si pones una moneda sobre la punta, la varilla se le adelanta y la moneda se queda atrás.
+
+**Respuesta:** $\boxed{\alpha = 12.25\ \text{rad/s}^2;\ a = 14.7\ \text{m/s}^2}$
+:::
+
+### Ejercicio 5 (nivel 3)
+
+Un bloque de 4 kg está sobre una mesa; supón que entre ellos $\mu_{\text{k}} = 0.2$. Una cuerda horizontal lo une, pasando por una polea con forma de disco de 2 kg y 0.1 m de radio en el borde de la mesa, a un bloque de 2 kg que cuelga. La cuerda no resbala. ¿Con qué aceleración se mueven? ¿Cuánto vale cada tensión?
+
+:::solucion
+**Paso 1. Bloques.** Positivo en el sentido del movimiento. Colgado: $2 \cdot 9.8 - T_2 = 2a$. Sobre la mesa: $T_1 - 0.2 \cdot 4 \cdot 9.8 = 4a$, con fricción $0.2 \cdot 39.2 = 7.84$ N.
+
+**Paso 2. Polea.** $I = 0.01$ kg·m², y como en el ejercicio 3, $T_2 - T_1 = 1 \cdot a$.
+
+**Paso 3. Sumar.** $19.6 - 7.84 = (2 + 4 + 1)\,a$, así que $a = \dfrac{11.76}{7} = 1.68$ m/s².
+
+**Paso 4. Tensiones.** $T_2 = 2(9.8 - 1.68) = 16.2$ N y $T_1 = 4 \cdot 1.68 + 7.84 = 14.6$ N.
+
+**Comprobación.** $16.24 - 14.56 = 1.68$ N, igual a $1 \cdot a$.
+
+**Respuesta:** $\boxed{a = 1.68\ \text{m/s}^2;\ T_1 = 14.6\ \text{N (horizontal)},\ T_2 = 16.2\ \text{N (vertical)}}$
+:::
+
+## Resumen
+
+- $\sum \tau = I\alpha$, con torques e $I$ respecto del mismo eje.
+- En poleas con masa: $\sum F = ma$ por bloque, $\sum \tau = I\alpha$ por polea y $a = R\alpha$.
+- Con polea con masa, las tensiones a cada lado son distintas.

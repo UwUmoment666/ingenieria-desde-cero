@@ -1,0 +1,223 @@
+# Ejercicios tipo examen: Unidad 2
+
+En las lecciones de la Unidad 2, cada ejercicio venía con su método. En un examen tienes que reconocerlo tú, revisar si la solución existe y es única, y plantear la ecuación a partir de un enunciado de pocas líneas. Son ocho problemas y están hechos para que cueste.
+
+## Cómo usar esta página
+
+- Resuelve cada ejercicio en papel antes de abrir su solución. Si te atascas más de veinte minutos en un literal, abre la solución, lee solo ese paso y sigue por tu cuenta.
+- Los literales están encadenados: casi siempre necesitas el resultado de uno para el siguiente.
+- Antes de resolver, di en una frase de qué tipo es la ecuación y qué método vas a usar.
+- Comprueba cada solución sustituyéndola en la ecuación y en el dato inicial.
+- En los de verdadero o falso, un contraejemplo basta para "falso". Para "verdadero" hace falta una razón que valga siempre.
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 3)
+
+a) Di de qué tipo es cada ecuación y qué harías para resolverla, sin resolverla: (i) $y' = e^{x + y}$; (ii) $(y + 2x)\,dx + (x + 3y^2)\,dy = 0$; (iii) $y' = \dfrac yx + e^{y/x}$; (iv) $y' + \dfrac yx = x\,y^3$.
+
+b) Resuelve $x\,y' + 2y = x^3$ para $x > 0$.
+
+c) Verdadero o falso. Justifica. "Toda ecuación lineal de primer orden es también separable."
+
+:::solucion
+**Paso 1 (a, i).** $e^{x + y} = e^x e^y$: separable. Se hace $e^{-y}\,dy = e^x\,dx$.
+
+**Paso 2 (a, ii).** $\dfrac{\partial M}{\partial y} = 1 = \dfrac{\partial N}{\partial x}$: exacta. Se halla $F$ con $F = c$.
+
+**Paso 3 (a, iii).** La derecha depende solo de $\dfrac yx$: homogénea. Se usa $y = ux$.
+
+**Paso 4 (a, iv).** Tiene $y^3$ a la derecha: Bernoulli con $n = 3$. Se usa $u = y^{-2}$.
+
+**Paso 5 (b).** Forma estándar: $y' + \dfrac2x\,y = x^2$. $\mu = e^{2\ln x} = x^2$, así que $(x^2 y)' = x^4$, $x^2 y = \dfrac{x^5}{5} + c$ y $y = \dfrac{x^3}{5} + \dfrac{c}{x^2}$.
+
+**Paso 6 (c).** $y' + y = x$ es lineal, pero $y' = x - y$ no se escribe como "algo de $x$ por algo de $y$". Falso.
+
+**Comprobación.** En (b): $y' = \dfrac{3x^2}{5} - \dfrac{2c}{x^3}$, y $x\,y' + 2y = \dfrac{3x^3}{5} - \dfrac{2c}{x^2} + \dfrac{2x^3}{5} + \dfrac{2c}{x^2} = x^3$.
+
+**Respuesta:** a) separable, exacta, homogénea, Bernoulli b) $\boxed{y = \dfrac{x^3}{5} + \dfrac{c}{x^2}}$ c) $\boxed{\text{Falso}}$
+:::
+
+### Ejercicio 2 (nivel 3)
+
+Considera $y' = 2x\sqrt{y - 1}$, con $y \ge 1$.
+
+a) Con $y(0) = 1$, muestra que $y = 1$ y $y = 1 + \dfrac{x^4}{4}$ son soluciones.
+
+b) Explica por qué eso no contradice el teorema de existencia y unicidad.
+
+c) Resuelve el problema con $y(0) = 2$. ¿Garantiza el teorema que es la única?
+
+d) Verdadero o falso. Justifica. "Si $f(x, y)$ es continua en todo el plano, la solución de $y' = f(x, y)$, $y(x_0) = y_0$ existe para todo $x$."
+
+:::solucion
+**Paso 1 (a).** $y = 1$: $y' = 0$ y $2x\sqrt0 = 0$. $y = 1 + \dfrac{x^4}{4}$: $y' = x^3$ y $2x\sqrt{x^4/4} = 2x \cdot \dfrac{x^2}{2} = x^3$. Las dos valen 1 en $x = 0$.
+
+**Paso 2 (b).** $\dfrac{\partial f}{\partial y} = \dfrac{x}{\sqrt{y - 1}}$ no existe en $y = 1$. El teorema no se aplica en $(0, 1)$, así que no promete unicidad ahí.
+
+**Paso 3 (c).** Separa: $\dfrac{dy}{\sqrt{y - 1}} = 2x\,dx$, así que $2\sqrt{y - 1} = x^2 + C$. Con $y(0) = 2$: $C = 2$, $\sqrt{y - 1} = \dfrac{x^2 + 2}{2}$ y $y = 1 + \dfrac{(x^2 + 2)^2}{4}$.
+
+**Paso 4 (c).** En $(0, 2)$, $f$ y $\dfrac{\partial f}{\partial y}$ son continuas: la solución es única cerca de $x = 0$.
+
+**Paso 5 (d).** $y' = y^2$, $y(0) = 1$ tiene $f$ continua en todo el plano, y su solución $y = \dfrac{1}{1 - x}$ se dispara en $x = 1$. Falso.
+
+**Comprobación.** En (c): $y' = x(x^2 + 2)$ y $2x\sqrt{y - 1} = 2x \cdot \dfrac{x^2 + 2}{2}$; $y(0) = 1 + 1 = 2$.
+
+**Respuesta:** b) $\partial f/\partial y$ no existe en $y = 1$ c) $\boxed{y = 1 + \dfrac{(x^2 + 2)^2}{4}}$, única cerca de $x = 0$ d) $\boxed{\text{Falso}}$
+:::
+
+### Ejercicio 3 (nivel 3)
+
+Sea $(2y^2 + 3x)\,dx + 2xy\,dy = 0$.
+
+a) Muestra que no es exacta.
+
+b) Halla un factor integrante que dependa solo de $x$ y resuelve con $y(1) = 1$.
+
+c) ¿Qué pasaría si buscaras un factor que dependa solo de $y$?
+
+:::solucion
+**Paso 1 (a).** $\dfrac{\partial M}{\partial y} = 4y$ y $\dfrac{\partial N}{\partial x} = 2y$: distintas.
+
+**Paso 2 (b).** $\dfrac{M_y - N_x}{N} = \dfrac{2y}{2xy} = \dfrac1x$, así que $\mu = x$.
+
+**Paso 3 (b).** $(2xy^2 + 3x^2)\,dx + 2x^2 y\,dy = 0$, exacta. $F = x^2 y^2 + x^3 + g(y)$, con $g' = 0$.
+
+**Paso 4 (b).** En $(1, 1)$: $F = 2$. La solución es $x^2 y^2 + x^3 = 2$.
+
+**Paso 5 (c).** $\dfrac{N_x - M_y}{M} = \dfrac{-2y}{2y^2 + 3x}$ tiene $x$: no hay factor de ese tipo.
+
+**Comprobación.** $\dfrac{\partial F}{\partial x} = 2xy^2 + 3x^2$ y $\dfrac{\partial F}{\partial y} = 2x^2 y$, los coeficientes multiplicados por $x$.
+
+**Respuesta:** b) $\boxed{x^2 y^2 + x^3 = 2}$ c) el cociente depende también de $x$: no sirve
+:::
+
+### Ejercicio 4 (nivel 3)
+
+Sea $y' + y = e^x y^2$ con $y(0) = \tfrac12$.
+
+a) Di $n$ y la sustitución.
+
+b) Resuelve el problema.
+
+c) ¿Cuál es el intervalo de definición de la solución?
+
+d) ¿Qué pasaría si el dato fuera $y(0) = \tfrac13$?
+
+:::solucion
+**Paso 1 (a).** $n = 2$, $u = y^{-1}$.
+
+**Paso 2 (b).** $u' - u = -e^x$. $\mu = e^{-x}$: $(e^{-x}u)' = -1$, así que $e^{-x}u = -x + c$ y $u = (c - x)\,e^x$.
+
+**Paso 3 (b).** $u(0) = 2$: $c = 2$. Entonces $y = \dfrac{e^{-x}}{2 - x}$.
+
+**Paso 4 (c).** La solución no existe en $x = 2$. El intervalo que contiene a $x_0 = 0$ es $(-\infty, 2)$.
+
+**Paso 5 (d).** $u(0) = 3$: $c = 3$, $y = \dfrac{e^{-x}}{3 - x}$, que se dispara en $x = 3$. Un dato más pequeño aleja la explosión.
+
+**Comprobación.** Con $y = \dfrac{e^{-x}}{2 - x}$: $y' = \dfrac{-e^{-x}(2 - x) + e^{-x}}{(2 - x)^2}$, así que $y' + y = \dfrac{e^{-x}}{(2 - x)^2}$, y $e^x y^2 = \dfrac{e^{-x}}{(2 - x)^2}$.
+
+**Respuesta:** b) $\boxed{y = \dfrac{e^{-x}}{2 - x}}$ c) $\boxed{(-\infty, 2)}$ d) $y = \dfrac{e^{-x}}{3 - x}$, definida en $(-\infty, 3)$
+:::
+
+### Ejercicio 5 (nivel 3)
+
+En un pueblo de 5000 habitantes, una gripe sigue el modelo logístico con $P_{\max} = 5000$. Al empezar hay 100 enfermos y a los 5 días, 500.
+
+a) Halla $k$.
+
+b) ¿Cuándo está enferma la mitad del pueblo?
+
+c) ¿Qué pasaría si al empezar hubiera solo 50 enfermos, con el mismo $k$?
+
+:::solucion
+**Paso 1 (a).** $c = \dfrac{5000 - 100}{100} = 49$. $\dfrac{5000}{1 + 49e^{-5k}} = 500$: $49e^{-5k} = 9$, así que $k = \tfrac15\ln\dfrac{49}{9} = 0.3389$ por día.
+
+**Paso 2 (b).** La mitad cuando $49e^{-kt} = 1$: $t = \dfrac{\ln 49}{0.3389} = 11.5$ días.
+
+**Paso 3 (c).** $c = 99$: $t = \dfrac{\ln 99}{0.3389} = 13.6$ días. Reducir los enfermos iniciales a la mitad solo retrasa unos 2 días el momento de contagio más rápido.
+
+**Comprobación.** $5000/(1 + 49e^{-0.3389 \cdot 5}) = 5000/(1 + 49 \cdot 0.1837) = 5000/10.0 = 500$.
+
+**Respuesta:** a) $\boxed{k = 0.3389 \text{ día}^{-1}}$ b) $\boxed{11.5 \text{ días}}$ c) $\boxed{13.6 \text{ días}}$
+:::
+
+### Ejercicio 6 (nivel 3)
+
+Sacas un termómetro de un cuarto a 22 °C a la calle. Al minuto marca 14 °C y a los dos minutos, 10 °C.
+
+a) Halla la temperatura de la calle.
+
+b) Halla $k$.
+
+c) ¿Qué marca a los 5 min? ¿Cuándo marca 7 °C?
+
+:::solucion
+**Paso 1 (a).** Las diferencias con la calle se multiplican por lo mismo cada minuto: $(14 - T_a)^2 = (22 - T_a)(10 - T_a)$.
+
+**Paso 2 (a).** $196 - 28T_a = 220 - 32T_a$, así que $T_a = 6$ °C.
+
+**Paso 3 (b).** La diferencia pasa de 16 °C a 8 °C en un minuto: $e^k = \tfrac12$, $k = -\ln 2 = -0.693$ por minuto.
+
+**Paso 4 (c).** $T = 6 + 16\left(\tfrac12\right)^t$. A los 5 min: $6 + \tfrac{16}{32} = 6.5$ °C. Marca 7 °C cuando $16\left(\tfrac12\right)^t = 1$: $t = 4$ min.
+
+**Comprobación.** Diferencias 16, 8 y 4 °C a los 0, 1 y 2 min: $22$, $14$ y $10$ °C.
+
+**Respuesta:** a) $\boxed{6 \text{ °C}}$ b) $\boxed{k = -\ln 2}$ c) $\boxed{6.5 \text{ °C};\ 4 \text{ min}}$
+:::
+
+### Ejercicio 7 (nivel 3)
+
+Un tanque tiene 100 L de agua pura. Entra 1 L/min de salmuera con 1 kg/L y salen 2 L/min de mezcla.
+
+a) Halla $V(t)$ y plantea la ecuación de la sal.
+
+b) Halla $A(t)$.
+
+c) ¿Cuándo hay más sal en el tanque, cuánta, y qué concentración tiene en ese momento?
+
+d) ¿A qué concentración se acerca cuando el tanque está por vaciarse?
+
+:::solucion
+**Paso 1 (a).** $V = 100 - t$, hasta $t = 100$ min. $\dfrac{dA}{dt} = 1 - \dfrac{2A}{100 - t}$.
+
+**Paso 2 (b).** $\mu = e^{-2\ln(100 - t)} = (100 - t)^{-2}$: $\left(\dfrac{A}{(100 - t)^2}\right)' = \dfrac{1}{(100 - t)^2}$, así que $\dfrac{A}{(100 - t)^2} = \dfrac{1}{100 - t} + c$.
+
+**Paso 3 (b).** $A = (100 - t) + c\,(100 - t)^2$. Con $A(0) = 0$: $c = -\tfrac{1}{100}$, y $A = \dfrac{t\,(100 - t)}{100}$.
+
+**Paso 4 (c).** $\dfrac{dA}{dt} = \dfrac{100 - 2t}{100} = 0$ en $t = 50$ min: $A = 25$ kg, en 50 L, es decir, 0.5 kg/L.
+
+**Paso 5 (d).** La concentración es $\dfrac{A}{V} = \dfrac{t}{100}$, que se acerca a 1 kg/L, la de entrada.
+
+**Comprobación.** $\dfrac{dA}{dt} = 1 - \dfrac{2t}{100}$ y $1 - \dfrac{2A}{100 - t} = 1 - \dfrac{2t}{100}$.
+
+**Respuesta:** b) $\boxed{A = \dfrac{t\,(100 - t)}{100} \text{ kg}}$ c) $\boxed{t = 50 \text{ min},\ 25 \text{ kg},\ 0.5 \text{ kg/L}}$ d) $\boxed{1 \text{ kg/L}}$
+:::
+
+### Ejercicio 8 (nivel 3)
+
+Un circuito RL tiene $L = 0.5$ H, $R = 50$ Ω y $\mathcal{E}(t) = 20\cos 100t$ V. La corriente es cero al cerrar el interruptor.
+
+a) Plantea la ecuación y halla $i(t)$.
+
+b) Separa el transitorio y el estado estable, y da la amplitud del estado estable.
+
+c) ¿Cuándo cae el transitorio al 1 % de su valor inicial? ¿Qué pasaría si $R$ fuera 100 Ω?
+
+d) Verdadero o falso. Justifica. "El estado estable depende de la corriente inicial."
+
+:::solucion
+**Paso 1 (a).** $0.5\,\dfrac{di}{dt} + 50\,i = 20\cos 100t$, es decir, $\dfrac{di}{dt} + 100\,i = 40\cos 100t$.
+
+**Paso 2 (a).** $\left(e^{100t}i\right)' = 40\,e^{100t}\cos 100t$. Con $\theta = 100t$: $\displaystyle\int 0.4\,e^{\theta}\cos\theta\,d\theta = 0.2\,e^{\theta}(\cos\theta + \sin\theta)$. Entonces $i = 0.2(\cos 100t + \sin 100t) + c_1 e^{-100t}$, y con $i(0) = 0$, $c_1 = -0.2$.
+
+**Paso 3 (b).** Transitorio $-0.2\,e^{-100t}$; estado estable $0.2(\cos 100t + \sin 100t)$, de amplitud $0.2\sqrt2 = 0.283$ A.
+
+**Paso 4 (c).** $e^{-100t} = 0.01$: $t = \dfrac{\ln 100}{100} = 46.1$ ms. Con $R = 100$ Ω, $\tau = \dfrac{L}{R} = 5$ ms, la mitad: el transitorio cae al 1 % en 23.0 ms.
+
+**Paso 5 (d).** La corriente inicial solo fija $c_1$, que multiplica al transitorio. El estado estable sale de la fuente y del circuito. Falso.
+
+**Comprobación.** $\dfrac{di}{dt} = 20(-\sin 100t + \cos 100t) + 20\,e^{-100t}$ y $100\,i = 20(\cos 100t + \sin 100t) - 20\,e^{-100t}$; la suma es $40\cos 100t$.
+
+**Respuesta:** a) $\boxed{i = 0.2(\cos 100t + \sin 100t) - 0.2\,e^{-100t} \text{ A}}$ b) $\boxed{0.283 \text{ A}}$ c) $\boxed{46.1 \text{ ms};\ 23.0 \text{ ms}}$ d) $\boxed{\text{Falso}}$
+:::

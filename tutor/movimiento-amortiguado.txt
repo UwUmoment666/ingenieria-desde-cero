@@ -1,0 +1,164 @@
+# Movimiento amortiguado
+
+En "Resorte y masa: movimiento libre" la masa oscilaba para siempre. Si la sumerges en aceite, o le pones un amortiguador como el de un carro, el movimiento se apaga. Según cuánto roce haya, la masa puede oscilar cada vez menos o volver al equilibrio sin cruzarlo nunca.
+
+## La idea
+
+El roce del aceite empuja contra la velocidad: más rápido se mueve la masa, más la frena. Eso añade a la ecuación un término con la primera derivada. Las raíces de la ecuación característica pasan de ser imaginarias puras a tener parte real negativa, y esa parte real es la que apaga el movimiento. Si el roce es grande, las raíces dejan de ser complejas y la masa ya no oscila.
+
+:::analogia
+Es como empujar un columpio dentro de una piscina: con un poco de agua se mece cada vez menos; con el agua hasta el cuello, apenas vuelve al centro y se queda ahí.
+:::
+
+## Cómo se escribe
+
+La fuerza de roce es $-\beta\dfrac{dx}{dt}$, con $\beta > 0$ en kg/s. La ecuación es
+
+$$ m\frac{d^2x}{dt^2} + \beta\frac{dx}{dt} + kx = 0 $$
+
+Dividiendo entre $m$, con $\lambda = \dfrac{\beta}{2m}$ y $\omega_0 = \sqrt{k/m}$:
+
+$$ \frac{d^2x}{dt^2} + 2\lambda\frac{dx}{dt} + \omega_0^2x = 0, \qquad r = -\lambda \pm \sqrt{\lambda^2 - \omega_0^2} $$
+
+| Caso | Raíces | $x(t)$ |
+|---|---|---|
+| Sobreamortiguado, $\lambda > \omega_0$ | dos reales negativas $r_1$, $r_2$ | $c_1e^{r_1t} + c_2e^{r_2t}$ |
+| Crítico, $\lambda = \omega_0$ | $-\lambda$ doble | $(c_1 + c_2t)e^{-\lambda t}$ |
+| Subamortiguado, $\lambda < \omega_0$ | $-\lambda \pm \omega_1 i$ | $e^{-\lambda t}(c_1\cos\omega_1t + c_2\sin\omega_1t)$ |
+
+En el último caso, $\omega_1 = \sqrt{\omega_0^2 - \lambda^2}$ es la frecuencia con que oscila la masa, algo menor que $\omega_0$. La velocidad es $v = \dfrac{dx}{dt}$.
+
+![Las tres respuestas de una masa de 1 kg con k = 4 N/m, soltada desde x = 1 en reposo](fig-movimiento-amortiguado-01.svg)
+<!-- FIGURA:
+Tipo: gráfica, ancho 340. Eje horizontal t de 0 a 6, eje vertical x de −0.6 a 1.1, sin unidad. Marcas en t = 1, 2, 3, 4, 5, 6 y en x = −0.5, 0.5 y 1, con números.
+Elementos: tres curvas continuas y suaves, todas con x(0) = 1 y pendiente horizontal en t = 0. (a) Sobreamortiguada, x = (4e^(−t) − e^(−4t))/3, en línea continua: pasa por (0.5, 0.76), (1, 0.48), (2, 0.18), (3, 0.07), (6, 0.00); nunca cruza el eje. (b) Críticamente amortiguada, x = (1 + 2t)e^(−2t), en línea discontinua: pasa por (0.5, 0.74), (1, 0.41), (1.5, 0.20), (2, 0.09), (3, 0.02); nunca cruza el eje y llega a cero antes que la (a). (c) Subamortiguada, x = e^(−t/2)(cos(1.936t) + 0.258 sin(1.936t)), en línea de trazo y punto (tercera línea de datos, excepción del 04h §6): pasa por (0.5, 0.61), (1, −0.07), (1.5, −0.43), (2, −0.34), (3, 0.17), (4, 0.05), (5, −0.08), (6, 0.02); oscila alrededor de cero con oscilaciones que se apagan.
+Valores: ninguno.
+Flechas: ninguna.
+Etiquetas: junto a cada curva, a su derecha cerca de t = 2.5, su nombre en dos líneas cuando haga falta: "sobre-" / "amortiguado", "crítico", "sub-" / "amortiguado". Letra t junto al extremo derecho del eje horizontal y x encima del extremo superior del vertical.
+-->
+
+La figura muestra la misma masa con tres valores de $\beta$: 5, 4 y 1 kg/s. Con 4 kg/s el amortiguamiento es crítico, y es la que vuelve al equilibrio más rápido sin cruzarlo.
+
+:::idea
+Compara $\lambda = \beta/(2m)$ con $\omega_0 = \sqrt{k/m}$. Si $\lambda < \omega_0$, la masa oscila con amplitud que se apaga como $e^{-\lambda t}$; si $\lambda \geq \omega_0$, vuelve al equilibrio sin oscilar.
+:::
+
+## Ejemplo guiado
+
+### Ejemplo 1. Sobreamortiguado
+
+**Enunciado.** $m = 1$ kg, $\beta = 5$ kg/s, $k = 4$ N/m, $x(0) = 1$ m, $v(0) = 0$. Halla $x(t)$.
+
+**Paso 1.** $\lambda = 2.5$, $\omega_0 = 2$: sobreamortiguado. $r = -2.5 \pm \sqrt{6.25 - 4} = -2.5 \pm 1.5$, es decir, $-1$ y $-4$.
+
+**Paso 2.** $x = c_1e^{-t} + c_2e^{-4t}$. $c_1 + c_2 = 1$ y $-c_1 - 4c_2 = 0$: $c_2 = -\tfrac13$, $c_1 = \tfrac43$.
+
+**Comprobación.** $v(0) = -\tfrac43 + \tfrac43 = 0$ y $x(0) = \tfrac43 - \tfrac13 = 1$.
+
+**Respuesta:** $\boxed{x = \tfrac13\left(4e^{-t} - e^{-4t}\right)\ \text{m}}$
+
+### Ejemplo 2. Subamortiguado
+
+**Enunciado.** La misma masa y resorte con $\beta = 1$ kg/s y los mismos datos.
+
+**Paso 1.** $\lambda = 0.5 < 2$: subamortiguado. $\omega_1 = \sqrt{4 - 0.25} = 1.936$ rad/s.
+
+**Paso 2.** $x = e^{-0.5t}(c_1\cos 1.936t + c_2\sin 1.936t)$. $x(0) = c_1 = 1$. $v(0) = -0.5c_1 + 1.936c_2 = 0$, así que $c_2 = \dfrac{0.5}{1.936} = 0.258$.
+
+**Comprobación.** $-0.5(1) + 1.936(0.258) = -0.500 + 0.499 \approx 0$; la diferencia viene del redondeo.
+
+**Respuesta:** $\boxed{x = e^{-t/2}\left(\cos 1.936t + 0.258\sin 1.936t\right)\ \text{m}}$
+
+## Errores comunes
+
+:::cuidado
+- **Usar $\lambda = \beta/m$.** Es $\beta/(2m)$; el 2 viene de escribir el término como $2\lambda\dfrac{dx}{dt}$.
+- **Oscilar con $\omega_0$.** Con roce la masa oscila con $\omega_1$, que es menor.
+- **Pensar que el sobreamortiguado vuelve más rápido.** Más roce no es más rapidez: el crítico llega antes que cualquier sobreamortiguado.
+- **Comparar $\beta$ con $k$.** Se comparan $\lambda$ y $\omega_0$, o, lo que es igual, $\beta^2$ con $4mk$.
+:::
+
+## En la práctica
+
+:::practica
+Los amortiguadores de un carro se diseñan cerca del caso crítico, algo por debajo: el carro vuelve rápido tras un bache, con apenas una oscilación pequeña. Una puerta con cierre automático está más bien sobreamortiguada, para que no rebote contra el marco.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+$m = 2$ kg, $\beta = 8$ kg/s, $k = 8$ N/m. ¿Qué caso es?
+
+:::solucion
+**Paso 1.** $\lambda = \dfrac{8}{4} = 2$ y $\omega_0 = \sqrt{8/2} = 2$.
+
+**Comprobación.** $\beta^2 = 64$ y $4mk = 64$.
+
+**Respuesta:** $\boxed{\text{crítico}}$, con $\lambda = \omega_0 = 2$.
+:::
+
+### Ejercicio 2 (nivel 2)
+
+$m = 1$ kg, $\beta = 6$ kg/s, $k = 5$ N/m, $x(0) = 0$, $v(0) = 4$ m/s. Halla $x(t)$ y el instante en que la masa llega más abajo.
+
+:::solucion
+**Paso 1.** $\lambda = 3$, $\omega_0 = \sqrt5$: sobreamortiguado. $r = -3 \pm 2$, es decir, $-1$ y $-5$.
+
+**Paso 2.** $c_1 + c_2 = 0$ y $-c_1 - 5c_2 = 4$: $c_2 = -1$, $c_1 = 1$.
+
+**Paso 3.** $v = -e^{-t} + 5e^{-5t} = 0$ cuando $e^{4t} = 5$: $t = \tfrac14\ln 5 = 0.402$ s. Ahí $x = 0.535$ m.
+
+**Comprobación.** $v(0) = -1 + 5 = 4$.
+
+**Respuesta:** $\boxed{x = e^{-t} - e^{-5t}\ \text{m}}$, más abajo en $\boxed{t = 0.402\ \text{s}}$
+:::
+
+### Ejercicio 3 (nivel 2)
+
+$m = 1$ kg, $\beta = 2$ kg/s, $k = 10$ N/m, $x(0) = 1$ m, $v(0) = -1$ m/s. Halla $x(t)$.
+
+:::solucion
+**Paso 1.** $\lambda = 1$, $\omega_0 = \sqrt{10}$: subamortiguado, $\omega_1 = \sqrt{10 - 1} = 3$ rad/s.
+
+**Paso 2.** $x = e^{-t}(c_1\cos 3t + c_2\sin 3t)$. $c_1 = 1$ y $v(0) = -c_1 + 3c_2 = -1$, así que $c_2 = 0$.
+
+**Comprobación.** $\dfrac{d^2x}{dt^2} = e^{-t}(-8\cos 3t + 6\sin 3t)$ y $2\dfrac{dx}{dt} = e^{-t}(-2\cos 3t - 6\sin 3t)$; con $10x$ suman 0.
+
+**Respuesta:** $\boxed{x = e^{-t}\cos 3t\ \text{m}}$
+:::
+
+### Ejercicio 4 (nivel 2)
+
+¿Qué $\beta$ da amortiguamiento crítico para $m = 0.5$ kg y $k = 50$ N/m?
+
+:::solucion
+**Paso 1.** $\lambda = \omega_0$ es $\dfrac{\beta}{2m} = \sqrt{\dfrac km}$, así que $\beta = 2\sqrt{mk}$.
+
+**Paso 2.** $\beta = 2\sqrt{25} = 10$ kg/s.
+
+**Comprobación.** $\lambda = 10/1 = 10$ y $\omega_0 = \sqrt{100} = 10$.
+
+**Respuesta:** $\boxed{\beta = 10\ \text{kg/s}}$
+:::
+
+### Ejercicio 5 (nivel 3)
+
+Con $m = 1$ kg y $k = 4$ N/m, soltada desde $x = 1$ m en reposo, compara el caso crítico, $x = (1 + 2t)e^{-2t}$, con el sobreamortiguado del ejemplo 1. ¿Cuál baja antes a 0.01 m?
+
+:::solucion
+**Paso 1.** Crítico: $(1 + 2t)e^{-2t} = 0.01$. Con la calculadora, $t = 3.32$ s.
+
+**Paso 2.** Sobreamortiguado: $\tfrac13(4e^{-t} - e^{-4t}) = 0.01$. Desde $t = 2$ el término $e^{-4t}$ ya no pesa, y $\tfrac43e^{-t} = 0.01$ da $t = \ln 133.3 = 4.89$ s.
+
+**Comprobación.** $(1 + 6.64)e^{-6.64} = 7.64(0.001306) = 0.00998 \approx 0.01$; la diferencia viene del redondeo de $t$.
+
+**Respuesta:** $\boxed{\text{el crítico, en 3.32 s frente a 4.89 s}}$; vuelve antes y sin oscilar, aunque tiene menos roce.
+:::
+
+## Resumen
+
+- Con roce, $m\dfrac{d^2x}{dt^2} + \beta\dfrac{dx}{dt} + kx = 0$; con $\lambda = \beta/(2m)$, las raíces son $-\lambda \pm \sqrt{\lambda^2 - \omega_0^2}$.
+- $\lambda > \omega_0$: sobreamortiguado. $\lambda = \omega_0$: crítico. $\lambda < \omega_0$: oscila con $\omega_1 = \sqrt{\omega_0^2 - \lambda^2}$.
+- El caso crítico es el que vuelve más rápido sin oscilar.
+- La amplitud del subamortiguado se apaga como $e^{-\lambda t}$.

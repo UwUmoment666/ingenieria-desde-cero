@@ -1,0 +1,158 @@
+# Derivadas exponenciales y logarítmicas
+
+En esta lección aprendes a derivar $e^x$, $\ln x$ y sus parientes con otras bases. Las dos primeras salen de la definición con los límites de "Límites exponenciales y logarítmicos". Las demás se reducen a esas dos con un cambio de base y la regla de la cadena.
+
+## La idea
+
+En "Funciones exponenciales y logarítmicas" se adelantó que $e^x$ es igual a su propia derivada. Ahora vas a ver por qué: la pendiente de $e^x$ en cada punto es la altura de la gráfica en ese punto. Cuanto más alta, más empinada. Por eso crece tan rápido.
+
+:::analogia
+Es como una cuenta de ahorros con interés continuo: lo que gana cada día es proporcional a lo que ya tiene. Con $e^x$ la proporción es exactamente 1: el ritmo de crecimiento es igual a la cantidad.
+:::
+
+## Cómo se escribe
+
+### La exponencial natural
+
+$$ \frac{d}{dx}[e^x] = e^x $$
+
+**Por qué.** $\dfrac{e^{x + h} - e^x}{h} = e^x \cdot \dfrac{e^h - 1}{h}$, y el segundo factor va a 1 por "Límites exponenciales y logarítmicos".
+
+### El logaritmo natural
+
+$$ \frac{d}{dx}[\ln x] = \frac{1}{x} \qquad (x > 0) $$
+
+**Por qué.** Con las leyes de los logaritmos, $\ln(x + h) - \ln x = \ln\left(1 + \dfrac{h}{x}\right)$. Sea $u = \dfrac{h}{x}$, que va a 0 con $h$:
+
+$$ \frac{\ln(1 + u)}{h} = \frac{1}{x} \cdot \frac{\ln(1 + u)}{u} \to \frac{1}{x} \cdot 1 $$
+
+### Con valor absoluto
+
+$$ \frac{d}{dx}\big[\ln\lvert x \rvert\big] = \frac{1}{x} \qquad (x \ne 0) $$
+
+Para $x > 0$ es lo de arriba. Para $x < 0$, $\ln\lvert x \rvert = \ln(-x)$, y con la cadena: $\dfrac{1}{-x} \cdot (-1) = \dfrac{1}{x}$. Esta forma se usa en "Derivación logarítmica" y en la Unidad 3.
+
+### Otras bases
+
+Con $a > 0$: $a^x = e^{x\ln a}$ y $\log_b x = \dfrac{\ln x}{\ln b}$. Con la cadena:
+
+$$ \frac{d}{dx}[a^x] = a^x \ln a \qquad \frac{d}{dx}[\log_b x] = \frac{1}{x\ln b} $$
+
+### Con la cadena
+
+$$ \frac{d}{dx}\left[e^{g(x)}\right] = e^{g(x)} \cdot g'(x) \qquad \frac{d}{dx}\big[\ln g(x)\big] = \frac{g'(x)}{g(x)} $$
+
+:::idea
+$(e^x)' = e^x$ y $(\ln x)' = \dfrac{1}{x}$; también $(\ln\lvert x \rvert)' = \dfrac{1}{x}$ para $x \ne 0$. Con otras bases aparece un $\ln$: $(a^x)' = a^x\ln a$ y $(\log_b x)' = \dfrac{1}{x\ln b}$. Con la cadena, $(e^{g})' = e^{g}g'$ y $(\ln g)' = \dfrac{g'}{g}$.
+:::
+
+## Ejemplo guiado
+
+**Enunciado.** Deriva $xe^{2x}$ y $\ln(x^2 + 1)$.
+
+**Paso 1. Primera, producto.** $(x)'e^{2x} + x(e^{2x})'$.
+
+**Paso 2. Primera, cadena en $e^{2x}$.** $(e^{2x})' = e^{2x} \cdot 2$. Queda $e^{2x} + 2xe^{2x} = e^{2x}(1 + 2x)$.
+
+**Paso 3. Segunda, cadena.** $\dfrac{(x^2 + 1)'}{x^2 + 1} = \dfrac{2x}{x^2 + 1}$.
+
+![La curva y = e^x con su tangente en (0, 1)](fig-derivadas-exponenciales-y-logaritmicas-01.svg)
+<!-- FIGURA:
+Tipo: gráfica, ancho 340.
+Elementos: eje x de −3 a 2 con marcas en −2, −1 y 1. Eje y de −1 a 6 con marcas en 1, 2, 3, 4 y 5. La curva y = e^x en línea continua, de x = −3 a x = 1.79 (ahí vale 6, el tope del eje y). La tangente y = x + 1 en línea discontinua, de x = −2 a x = 2. Punto marcado en (0, 1). Comprobación: la curva pasa por (1, 2.718) y (−1, 0.368); la tangente corta el eje x en (−1, 0) y queda siempre por debajo de la curva, salvo en (0, 1).
+Valores: las marcas de los ejes llevan sus números.
+Flechas: ninguna, salvo las puntas de los ejes.
+Etiquetas: "(0, 1)" junto al punto, a su izquierda y arriba. "y = e^x" junto a la curva, cerca de (1.5, 4.8). "y = x + 1" debajo de la tangente, cerca de (1.8, 1.75). Ejes con su letra junto a la punta.
+-->
+
+**Comprobación.** En $x = 0$ la primera derivada da 1: la figura muestra que $e^x$ tiene pendiente 1 en el origen, y $xe^{2x}$ se parece ahí a $x$. En $x = 1$ la segunda da 1; con $h = 0.001$, $\dfrac{\ln 2.002001 - \ln 2}{0.001} \approx 1.0000$.
+
+**Respuesta:** $\boxed{e^{2x}(1 + 2x)}$ y $\boxed{\dfrac{2x}{x^2 + 1}}$
+
+## Errores comunes
+
+:::cuidado
+- **Usar la regla de la potencia con $e^x$ o $2^x$.** $(e^x)' \ne xe^{x-1}$: la variable está en el exponente.
+- **Olvidar la cadena:** $(e^{2x})' = 2e^{2x}$, no $e^{2x}$.
+- **Escribir $(\ln x^2)' = \dfrac{1}{x^2}$.** Con la cadena es $\dfrac{2x}{x^2} = \dfrac{2}{x}$.
+- **Olvidar el $\ln a$ con otras bases.** $(2^x)' = 2^x\ln 2$; solo con base $e$ el factor es $\ln e = 1$.
+:::
+
+## En la práctica
+
+:::practica
+La descarga de un capacitor, el enfriamiento de un objeto o la desintegración de un material siguen funciones como $Ae^{-kt}$. Su derivada, $-kAe^{-kt}$, es proporcional a la función: el ritmo de descarga depende de cuánta carga queda. Esa propiedad, que solo tiene la exponencial, es lo que la hace aparecer en todos esos fenómenos.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+Deriva $e^{-3x}$.
+
+:::solucion
+**Paso 1. Cadena.** $e^{-3x} \cdot (-3)$.
+
+**Comprobación.** La función baja, y la derivada es negativa para todo $x$.
+
+**Respuesta:** $\boxed{-3e^{-3x}}$
+:::
+
+### Ejercicio 2 (nivel 1)
+
+Deriva $2^x$.
+
+:::solucion
+**Paso 1.** $2^x = e^{x\ln 2}$. Cadena: $e^{x\ln 2} \cdot \ln 2 = 2^x\ln 2$.
+
+**Comprobación.** En $x = 0$: $\ln 2 \approx 0.693$. Con $h = 0.001$: $\dfrac{2^{0.001} - 1}{0.001} \approx 0.6934$.
+
+**Respuesta:** $\boxed{2^x\ln 2}$
+:::
+
+### Ejercicio 3 (nivel 2)
+
+Deriva $\ln(\cos x)$.
+
+:::solucion
+**Paso 1. Cadena.** $\dfrac{(\cos x)'}{\cos x} = \dfrac{-\sin x}{\cos x}$.
+
+**Comprobación.** En $x = 0$ da 0: $\cos x$ tiene ahí su cima, 1, y $\ln 1 = 0$ es también la cima de $\ln(\cos x)$.
+
+**Respuesta:** $\boxed{-\tan x}$
+:::
+
+### Ejercicio 4 (nivel 2)
+
+Deriva $\log_3(x^2)$.
+
+:::solucion
+**Paso 1. Cambio de base.** $\log_3(x^2) = \dfrac{\ln(x^2)}{\ln 3}$.
+
+**Paso 2. Cadena.** $\dfrac{1}{\ln 3} \cdot \dfrac{2x}{x^2} = \dfrac{2}{x\ln 3}$.
+
+**Comprobación.** Por las leyes de los logaritmos, para $x > 0$, $\log_3(x^2) = 2\log_3 x$, de derivada $\dfrac{2}{x\ln 3}$. Coincide.
+
+**Respuesta:** $\boxed{\dfrac{2}{x\ln 3}}$
+:::
+
+### Ejercicio 5 (nivel 3)
+
+Deriva $x^2\ln x$ y halla la pendiente de su gráfica en $x = 1$.
+
+:::solucion
+**Paso 1. Producto.** $2x\ln x + x^2 \cdot \dfrac{1}{x} = 2x\ln x + x$.
+
+**Paso 2. En 1.** $2 \cdot 1 \cdot 0 + 1 = 1$.
+
+**Comprobación.** Con $h = 0.001$: $\dfrac{1.001^2\ln 1.001}{0.001} \approx 1.0015$.
+
+**Respuesta:** $\boxed{2x\ln x + x}$; pendiente $\boxed{1}$ en $x = 1$.
+:::
+
+## Resumen
+
+- $(e^x)' = e^x$ y $(\ln x)' = \dfrac{1}{x}$, por definición con los límites de la Unidad 1.
+- $(\ln\lvert x \rvert)' = \dfrac{1}{x}$ para $x \ne 0$.
+- $(a^x)' = a^x\ln a$ y $(\log_b x)' = \dfrac{1}{x\ln b}$.
+- Con la cadena: $(e^g)' = e^g g'$ y $(\ln g)' = \dfrac{g'}{g}$.

@@ -1,0 +1,185 @@
+# Método de Gauss-Jordan y forma escalonada reducida
+
+En esta lección aprendes el método de Gauss-Jordan, que sigue la eliminación de Gauss hasta la forma escalonada reducida. Ahí la solución se lee directamente. También ves qué hacer cuando sobran incógnitas: las variables libres y la solución con parámetros.
+
+## La idea
+
+Con Gauss llegas a una escalera y todavía tienes que despejar de abajo hacia arriba. Si sigues un poco más, haciendo que cada pivote valga 1 y que sea el único número distinto de 0 de su columna, cada fila dice directamente cuánto vale una incógnita.
+
+A veces el sistema tiene más incógnitas que pivotes. Las incógnitas sin pivote pueden tomar cualquier valor, y las demás se calculan a partir de ellas. Así salen las infinitas soluciones.
+
+## Cómo se escribe
+
+Una matriz está en **forma escalonada reducida** si está en forma escalonada y además:
+
+- cada pivote vale 1;
+- cada pivote es el único número distinto de 0 de su columna.
+
+El **método de Gauss-Jordan** tiene estos pasos:
+
+1. Lleva la matriz a forma escalonada, como en Gauss.
+2. Divide cada fila por su pivote para que valga 1.
+3. Empezando por el pivote de más abajo y subiendo, haz ceros encima de cada pivote.
+
+Cada matriz tiene una sola forma escalonada reducida, sin importar el orden de las operaciones. La escalonada, en cambio, puede salir distinta.
+
+Las incógnitas de las columnas con pivote son **variables pivote**. Las de las columnas sin pivote son **variables libres**. A cada variable libre se le da un parámetro ($t$, $s$) y las variables pivote se despejan en función de ellos.
+
+La solución se escribe como una columna fija más el parámetro por otra columna:
+
+$$ \vec{x} = \vec{p} + t\,\vec{v} $$
+
+Con $t = 0$ sale la solución $\vec{p}$, y cada valor de $t$ da otra.
+
+:::idea
+En la forma escalonada reducida cada pivote vale 1 y es el único número de su columna. Las columnas sin pivote son variables libres: cada una lleva un parámetro, y la solución se escribe $\vec{x} = \vec{p} + t\,\vec{v}$.
+:::
+
+## Ejemplo guiado
+
+### Ejemplo 1. Un sistema con infinitas soluciones
+
+**Enunciado.** Resuelve
+
+$$ \begin{cases} x + y + 2z = 4 \\ 2x + 3y + 3z = 9 \\ x + 2y + z = 5 \end{cases} $$
+
+**Paso 1. Escalonada.** Con $F_2 \to F_2 - 2F_1$ y $F_3 \to F_3 - F_1$, las filas 2 y 3 quedan $(0, 1, -1, 1)$ y $(0, 1, -1, 1)$. Con $F_3 \to F_3 - F_2$, la fila 3 queda de ceros:
+
+$$ \left[\begin{array}{ccc|c} 1 & 1 & 2 & 4 \\ 0 & 1 & -1 & 1 \\ 0 & 0 & 0 & 0 \end{array}\right] $$
+
+**Paso 2. Ceros encima del pivote de la fila 2.** Los dos pivotes ya valen 1. Con $F_1 \to F_1 - F_2$: $(1, 1, 2, 4) - (0, 1, -1, 1) = (1, 0, 3, 3)$.
+
+$$ \left[\begin{array}{ccc|c} 1 & 0 & 3 & 3 \\ 0 & 1 & -1 & 1 \\ 0 & 0 & 0 & 0 \end{array}\right] $$
+
+**Paso 3. Variables.** Las columnas de $x$ y de $y$ tienen pivote. La de $z$ no: $z$ es libre, y $z = t$.
+
+**Paso 4. Despeja.** Fila 1: $x + 3z = 3$, así que $x = 3 - 3t$. Fila 2: $y - z = 1$, así que $y = 1 + t$.
+
+**Paso 5. Como columna.**
+
+$$ \begin{bmatrix} x \\ y \\ z \end{bmatrix} = \begin{bmatrix} 3 - 3t \\ 1 + t \\ t \end{bmatrix} = \begin{bmatrix} 3 \\ 1 \\ 0 \end{bmatrix} + t \begin{bmatrix} -3 \\ 1 \\ 1 \end{bmatrix} $$
+
+**Comprobación.** Con $t = 1$ sale $(0, 2, 1)$: $0 + 2 + 2 = 4$; $0 + 6 + 3 = 9$; $0 + 4 + 1 = 5$.
+
+**Respuesta:** $\boxed{(x, y, z) = (3 - 3t,\ 1 + t,\ t),\ t \text{ cualquier número}}$
+
+### Ejemplo 2. Un sistema con una solución
+
+**Enunciado.** Lleva a la forma escalonada reducida el sistema del ejemplo 1 de "Eliminación de Gauss y forma escalonada", cuya escalonada era $\left[\begin{array}{ccc|c} 1 & 2 & -1 & -1 \\ 0 & 1 & 3 & 2 \\ 0 & 0 & -6 & -6 \end{array}\right]$.
+
+**Paso 1. Pivote 3 en 1.** Con $F_3 \to -\frac{1}{6}F_3$, la fila 3 queda $(0, 0, 1, 1)$.
+
+**Paso 2. Ceros encima del tercer pivote.** Con $F_2 \to F_2 - 3F_3$ queda $(0, 1, 0, -1)$. Con $F_1 \to F_1 + F_3$ queda $(1, 2, 0, 0)$.
+
+**Paso 3. Ceros encima del segundo pivote.** Con $F_1 \to F_1 - 2F_2$: $(1, 2, 0, 0) - (0, 2, 0, -2) = (1, 0, 0, 2)$.
+
+$$ \left[\begin{array}{ccc|c} 1 & 0 & 0 & 2 \\ 0 & 1 & 0 & -1 \\ 0 & 0 & 1 & 1 \end{array}\right] $$
+
+**Comprobación.** Es la misma solución que dio Gauss: $(2, -1, 1)$. A la izquierda quedó la identidad $I_3$.
+
+**Respuesta:** $\boxed{(x, y, z) = (2, -1, 1)}$
+
+## Errores comunes
+
+:::cuidado
+- **Hacer ceros encima antes de terminar la escalera.** Primero ceros debajo de todos los pivotes, después arriba. Si mezclas el orden, una operación puede deshacer un cero que ya tenías.
+- **Elegir mal la variable libre.** Las libres son las de las columnas sin pivote, no la que tú prefieras.
+- **Dar una sola solución cuando hay parámetros.** $(3, 1, 0)$ es una solución del ejemplo 1, pero no todas. La respuesta completa lleva $t$.
+:::
+
+## En la práctica
+
+:::practica
+En las calculadoras científicas y los programas de matemática, esta forma aparece con la sigla en inglés rref. Cuando un sistema tiene infinitas soluciones, la máquina no te las da todas: te devuelve la reducida, y la lectura de las variables libres la haces tú.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+Lee la solución de $\left[\begin{array}{ccc|c} 1 & 0 & 0 & 4 \\ 0 & 1 & 0 & -2 \\ 0 & 0 & 1 & 1 \end{array}\right]$.
+
+:::solucion
+**Paso 1.** Cada fila dice cuánto vale una incógnita: $x = 4$, $y = -2$, $z = 1$.
+
+**Comprobación.** No hay columnas sin pivote, así que no hay parámetros: la solución es única.
+
+**Respuesta:** $\boxed{(4, -2, 1)}$
+:::
+
+### Ejercicio 2 (nivel 1)
+
+Lee la solución de $\left[\begin{array}{ccc|c} 1 & 0 & 2 & 3 \\ 0 & 1 & -1 & 5 \\ 0 & 0 & 0 & 0 \end{array}\right]$.
+
+:::solucion
+**Paso 1.** La columna de $z$ no tiene pivote: $z = t$.
+
+**Paso 2.** Fila 1: $x + 2t = 3$, así que $x = 3 - 2t$. Fila 2: $y - t = 5$, así que $y = 5 + t$.
+
+**Comprobación.** Con $t = 1$, $(1, 6, 1)$: $1 + 2 = 3$ y $6 - 1 = 5$.
+
+**Respuesta:** $\boxed{(3 - 2t,\ 5 + t,\ t)}$
+:::
+
+### Ejercicio 3 (nivel 2)
+
+Resuelve $2x + y = 7$, $x - y = 2$ con Gauss-Jordan.
+
+:::solucion
+**Paso 1.** Con $F_1 \leftrightarrow F_2$ el pivote es 1: $\left[\begin{array}{cc|c} 1 & -1 & 2 \\ 2 & 1 & 7 \end{array}\right]$.
+
+**Paso 2.** Con $F_2 \to F_2 - 2F_1$ queda $(0, 3, 3)$, y con $F_2 \to \frac{1}{3}F_2$, $(0, 1, 1)$.
+
+**Paso 3.** Con $F_1 \to F_1 + F_2$ queda $(1, 0, 3)$.
+
+**Comprobación.** $6 + 1 = 7$ y $3 - 1 = 2$.
+
+**Respuesta:** $\boxed{(3, 1)}$
+:::
+
+### Ejercicio 4 (nivel 2)
+
+Resuelve $x + y + 4z = 5$, $2x + 3y + 9z = 12$.
+
+:::solucion
+**Paso 1.** Con $F_2 \to F_2 - 2F_1$ la fila 2 queda $(0, 1, 1, 2)$.
+
+**Paso 2.** Con $F_1 \to F_1 - F_2$ la fila 1 queda $(1, 0, 3, 3)$:
+
+$$ \left[\begin{array}{ccc|c} 1 & 0 & 3 & 3 \\ 0 & 1 & 1 & 2 \end{array}\right] $$
+
+**Paso 3.** $z = t$ es libre; $x = 3 - 3t$ e $y = 2 - t$.
+
+**Comprobación.** Con $t = 1$, $(0, 1, 1)$: $0 + 1 + 4 = 5$ y $0 + 3 + 9 = 12$.
+
+**Respuesta:** $\boxed{(3 - 3t,\ 2 - t,\ t)}$
+:::
+
+### Ejercicio 5 (nivel 3)
+
+Resuelve
+
+$$ \begin{cases} x_1 + x_2 + x_3 = 3 \\ 2x_1 + 2x_2 + x_3 + x_4 = 5 \\ x_1 + x_2 - x_3 + 2x_4 = 1 \end{cases} $$
+
+:::solucion
+**Paso 1.** Con $F_2 \to F_2 - 2F_1$ y $F_3 \to F_3 - F_1$, las filas 2 y 3 quedan $(0, 0, -1, 1, -1)$ y $(0, 0, -2, 2, -2)$.
+
+**Paso 2.** Con $F_3 \to F_3 - 2F_2$ la fila 3 queda de ceros. Con $F_2 \to -F_2$ queda $(0, 0, 1, -1, 1)$, y con $F_1 \to F_1 - F_2$, $(1, 1, 0, 1, 2)$:
+
+$$ \left[\begin{array}{cccc|c} 1 & 1 & 0 & 1 & 2 \\ 0 & 0 & 1 & -1 & 1 \\ 0 & 0 & 0 & 0 & 0 \end{array}\right] $$
+
+**Paso 3.** Los pivotes están en las columnas de $x_1$ y $x_3$. Las libres son $x_2 = s$ y $x_4 = t$.
+
+**Paso 4.** $x_1 = 2 - s - t$ y $x_3 = 1 + t$.
+
+**Comprobación.** Con $s = 1$, $t = 1$ sale $(0, 1, 2, 1)$: $0 + 1 + 2 = 3$; $0 + 2 + 2 + 1 = 5$; $0 + 1 - 2 + 2 = 1$.
+
+**Respuesta:** $\boxed{(x_1, x_2, x_3, x_4) = (2 - s - t,\ s,\ 1 + t,\ t)}$
+:::
+
+## Resumen
+
+- En la forma escalonada reducida cada pivote vale 1 y es el único número distinto de 0 de su columna.
+- Gauss-Jordan hace primero ceros debajo de los pivotes y después encima.
+- Las columnas con pivote son variables pivote, y las que no lo tienen son variables libres, con un parámetro cada una.
+- Con parámetros, la solución se escribe $\vec{x} = \vec{p} + t\,\vec{v}$.

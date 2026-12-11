@@ -1,0 +1,121 @@
+# Amperímetro y voltímetro
+
+Para saber qué pasa en un circuito real hay que medir. En esta lección ves cómo se conecta cada medidor y por qué un medidor mal elegido cambia justo lo que querías medir.
+
+## La idea
+
+Un **amperímetro** mide la corriente que pasa por él. Para medir la corriente de un resistor, la corriente tiene que atravesar el medidor: se abre el circuito y se pone **en serie**. Un **voltímetro** mide el voltaje entre sus dos puntas. Para medir el voltaje de un resistor, se tocan sus dos extremos: va **en paralelo**.
+
+El problema es que los dos medidores son, por dentro, resistores. Un amperímetro en serie suma su resistencia al circuito y baja la corriente. Un voltímetro en paralelo abre un camino nuevo y le quita corriente al resistor. Por eso un buen amperímetro tiene una resistencia muy pequeña y un buen voltímetro, una muy grande.
+
+:::analogia
+Es como medir la temperatura de una taza de café con un termómetro frío. El termómetro le roba calor al café y marca un poco menos de lo que había. Si el termómetro es pequeño comparado con la taza, el error casi no se nota.
+:::
+
+![Circuito con un amperímetro en serie y un voltímetro en paralelo con un resistor](fig-amperimetro-y-voltimetro-01.svg)
+<!-- FIGURA:
+Tipo: circuito, ancho 340.
+Elementos: tres ramas verticales entre un cable de arriba y uno de abajo. Rama izquierda: una fuente de voltaje con el + arriba. Rama central: un resistor vertical, con un punto de unión donde toca el cable de arriba y otro donde toca el de abajo. Rama derecha: un voltímetro (círculo con V, del 04f). En el cable de arriba, entre la rama izquierda y la central, un amperímetro (círculo con A, del 04f).
+Valores: ninguno.
+Flechas: flecha de corriente sobre el cable de arriba, antes del amperímetro, hacia la derecha.
+Etiquetas: "R" a la izquierda del resistor. "I" junto a la flecha. "en serie" bajo el amperímetro y "en paralelo" a la derecha del voltímetro.
+-->
+
+## Cómo se escribe
+
+Un amperímetro de resistencia $R_A$ en serie se suma a la resistencia de su rama. Un voltímetro de resistencia $R_V$ en paralelo con un resistor $R$ forma con él un equivalente:
+
+$$ R_{\text{par}} = \frac{RR_V}{R + R_V} $$
+
+que es casi $R$ cuando $R_V$ es mucho mayor que $R$. El error de la medida se calcula con la diferencia entre lo que hay sin medidor y lo que marca:
+
+$$ \text{error} = \frac{\text{sin medidor} - \text{medido}}{\text{sin medidor}} \times 100\ \% $$
+
+:::idea
+El amperímetro va en serie y debe tener una resistencia mucho menor que la del circuito. El voltímetro va en paralelo y debe tener una resistencia mucho mayor que la del resistor que mide.
+:::
+
+## Ejemplo guiado
+
+**Enunciado.** Dos resistores de 10 kΩ están en serie con una fuente de 12 V. ¿Qué voltaje tiene el de abajo? ¿Qué marca un voltímetro de 10 kΩ conectado a ese resistor?
+
+**Paso 1. Sin voltímetro.** $I = \dfrac{12}{20\ \text{k}\Omega} = 0.6$ mA y el de abajo tiene $(0.6\ \text{mA})(10\ \text{k}\Omega) = 6$ V.
+
+**Paso 2. Con voltímetro.** Abajo quedan 10 kΩ en paralelo con 10 kΩ: $R_{\text{par}} = \dfrac{(10)(10)}{10 + 10} = 5$ kΩ.
+
+**Paso 3. Nueva corriente.** $I = \dfrac{12}{10 + 5\ \text{k}\Omega} = \dfrac{12}{15\ \text{k}\Omega} = 0.8$ mA.
+
+**Paso 4. Lo que marca.** $(0.8\ \text{mA})(5\ \text{k}\Omega) = 4$ V.
+
+**Comprobación.** El de arriba tiene $(0.8)(10) = 8$ V, y $8 + 4 = 12$ V.
+
+**Respuesta:** $\boxed{\text{sin voltímetro},\ 6\ \text{V};\ \text{el voltímetro marca}\ 4\ \text{V}}$
+
+El voltímetro tiene la misma resistencia que el resistor que mide, y el error es enorme: un tercio.
+
+## Errores comunes
+
+:::cuidado
+- **Poner un amperímetro en paralelo.** Con su resistencia tan pequeña, se lleva casi toda la corriente, como un cable que une los dos extremos, y puede quemarse.
+- **Poner un voltímetro en serie.** Con su resistencia tan grande, casi corta la corriente del circuito: marca casi el voltaje de la fuente y el circuito deja de funcionar.
+- **Creer que el medidor no cambia nada.** Siempre cambia algo. Lo que importa es si el cambio es pequeño comparado con lo que mides.
+:::
+
+## En la práctica
+
+:::practica
+Un multímetro hace las dos cosas, y se elige con la perilla y con el agujero donde va la punta roja. Para medir corriente hay que abrir el circuito y meter el multímetro en el camino; para voltaje basta con tocar los dos puntos. Por eso medir voltaje es mucho más común: no hay que desarmar nada.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+Quieres medir la corriente de un foco y el voltaje entre sus terminales. ¿Cómo conectas cada medidor?
+
+:::solucion
+**Paso 1. Corriente.** El amperímetro va en serie con el foco: se abre uno de sus cables y el medidor se pone en el hueco, para que la misma corriente pase por los dos.
+
+**Paso 2. Voltaje.** El voltímetro va en paralelo con el foco: una punta en cada terminal, sin abrir nada.
+
+**Comprobación.** El amperímetro mide lo que pasa por él, y en serie pasa la corriente del foco. El voltímetro mide entre sus puntas, y en paralelo tiene el voltaje del foco.
+
+**Respuesta:** $\boxed{\text{amperímetro en serie;\ voltímetro en paralelo}}$
+:::
+
+### Ejercicio 2 (nivel 2)
+
+Una fuente de 10 V alimenta un resistor de 4.5 Ω. Para medir la corriente se pone en serie un amperímetro de 0.5 Ω. ¿Qué corriente había sin el amperímetro y cuál marca?
+
+:::solucion
+**Paso 1. Sin amperímetro.** $I = \dfrac{10}{4.5} = 2.222$ A.
+
+**Paso 2. Con amperímetro.** $I = \dfrac{10}{4.5 + 0.5} = \dfrac{10}{5} = 2$ A.
+
+**Comprobación.** El error es $\dfrac{2.222 - 2}{2.222} \times 100\ \% = 10\ \%$, el mismo que la parte de la resistencia que pone el medidor: $\dfrac{0.5}{5} = 0.1$.
+
+**Respuesta:** $\boxed{\text{sin amperímetro},\ 2.22\ \text{A};\ \text{marca}\ 2\ \text{A}}$
+:::
+
+### Ejercicio 3 (nivel 3)
+
+Repite el ejemplo guiado con un voltímetro de 10 MΩ. ¿Qué marca y cuánto es el error?
+
+:::solucion
+**Paso 1. Paralelo.** $R_{\text{par}} = \dfrac{(1 \times 10^4)(1 \times 10^7)}{1 \times 10^4 + 1 \times 10^7} = \dfrac{1 \times 10^{11}}{1.001 \times 10^7} = 9990$ Ω.
+
+**Paso 2. Lo que marca.** El de abajo es ahora 9990 Ω en serie con 10 kΩ: $V = 12 \cdot \dfrac{9990}{1 \times 10^4 + 9990} = 12 \cdot \dfrac{9990}{1.999 \times 10^4} = 5.997$ V.
+
+**Paso 3. Error.** $\dfrac{6 - 5.997}{6} \times 100\ \% = 0.05\ \%$.
+
+**Comprobación.** $R_V$ es mil veces $R$, y el error es del orden de una parte en dos mil: la caída se nota solo en la cuarta cifra.
+
+**Respuesta:** $\boxed{\text{marca}\ 5.997\ \text{V};\ \text{error de}\ 0.05\ \%}$
+:::
+
+## Resumen
+
+- Amperímetro: en serie, con resistencia muy pequeña.
+- Voltímetro: en paralelo, con resistencia muy grande.
+- Un medidor siempre altera un poco el circuito; el error es pequeño si su resistencia es la adecuada.
+- Para calcular lo que marca, se incluye el medidor como un resistor más.

@@ -1,0 +1,151 @@
+# Colisiones elásticas
+
+En esta lección aprendes a resolver un choque en una recta en el que no se pierde energía cinética. Con dos conservaciones tienes dos ecuaciones, y con ellas sales con las dos velocidades finales.
+
+## La idea
+
+Dos bolas de billar duras chocan y rebotan casi sin perder energía: no se abollan ni se calientan de forma apreciable. Una **colisión elástica** es la que conserva la energía cinética. Como todo choque, conserva además la cantidad de movimiento. Son dos condiciones, y alcanzan para saber cómo sale cada cuerpo.
+
+:::analogia
+Piensa en una pelota de goma muy dura que rebota contra otra. El golpe la comprime un instante y luego se estira de vuelta, devolviendo toda la energía, como un resorte que se aprieta y se suelta. En la colisión inelástica, en cambio, el resorte se queda aplastado.
+:::
+
+![Dos cuerpos antes y después de una colisión elástica](fig-colisiones-elasticas-01.svg)
+<!-- FIGURA:
+Tipo: ilustración en dos filas, ancho 340.
+Elementos: fila de arriba: un círculo pequeño a la izquierda y uno grande a la derecha, separados, sobre una línea horizontal que es el piso. Fila de abajo: los mismos dos círculos, más separados entre sí que arriba: el pequeño más a la izquierda que en la fila de arriba y el grande más a la derecha.
+Valores: ninguno aparte de las etiquetas.
+Flechas: fila de arriba: una flecha discontinua horizontal hacia la derecha junto al círculo pequeño; el grande no lleva flecha. Fila de abajo: una flecha discontinua horizontal hacia la izquierda junto al círculo pequeño, de un tercio del largo de la de arriba, y una flecha discontinua horizontal hacia la derecha junto al círculo grande, de dos tercios del largo de la de arriba.
+Etiquetas: "antes" a la izquierda de la fila de arriba y "después" a la izquierda de la de abajo. "A" dentro del círculo pequeño y "B" dentro del grande, en las dos filas. "6 m/s" junto a la flecha de arriba, "en reposo" debajo de B en la fila de arriba, "2 m/s" junto a la flecha de A abajo y "4 m/s" junto a la flecha de B abajo.
+-->
+
+## Cómo se escribe
+
+Las dos conservaciones, para A y B en una recta:
+
+$$ m_{\text{A}} v_{\text{A,i}} + m_{\text{B}} v_{\text{B,i}} = m_{\text{A}} v_{\text{A,f}} + m_{\text{B}} v_{\text{B,f}} $$
+
+$$ \frac{1}{2} m_{\text{A}} v_{\text{A,i}}^2 + \frac{1}{2} m_{\text{B}} v_{\text{B,i}}^2 = \frac{1}{2} m_{\text{A}} v_{\text{A,f}}^2 + \frac{1}{2} m_{\text{B}} v_{\text{B,f}}^2 $$
+
+La segunda tiene cuadrados, pero se puede cambiar por una ecuación sin ellos. Pasa lo de A a un lado y lo de B al otro en las dos. Queda $m_{\text{A}}(v_{\text{A,i}} - v_{\text{A,f}}) = m_{\text{B}}(v_{\text{B,f}} - v_{\text{B,i}})$ y, sin el $\dfrac{1}{2}$, $m_{\text{A}}(v_{\text{A,i}}^2 - v_{\text{A,f}}^2) = m_{\text{B}}(v_{\text{B,f}}^2 - v_{\text{B,i}}^2)$. Si divides la segunda entre la primera, usando que una diferencia de cuadrados es la suma por la resta, sale $v_{\text{A,i}} + v_{\text{A,f}} = v_{\text{B,f}} + v_{\text{B,i}}$. Ordenada:
+
+$$ v_{\text{B,f}} - v_{\text{A,f}} = -(v_{\text{B,i}} - v_{\text{A,i}}) $$
+
+Metros sobre segundo a los dos lados. La velocidad de B respecto de A se invierte: si se acercaban a 6 m/s, se alejan a 6 m/s.
+
+- **Si B está quieto**, al resolver las dos ecuaciones sale $v_{\text{A,f}} = \dfrac{m_{\text{A}} - m_{\text{B}}}{m_{\text{A}} + m_{\text{B}}}\, v_{\text{A,i}}$ y $v_{\text{B,f}} = \dfrac{2 m_{\text{A}}}{m_{\text{A}} + m_{\text{B}}}\, v_{\text{A,i}}$.
+- **Si los dos se mueven**, hay un atajo. En una colisión elástica, cada cuerpo sale con $v_{\text{f}} = 2 v_{\text{cm}} - v_{\text{i}}$, con $v_{\text{cm}} = \dfrac{m_{\text{A}} v_{\text{A,i}} + m_{\text{B}} v_{\text{B,i}}}{m_{\text{A}} + m_{\text{B}}}$, que no cambia en el choque. Es la regla de la velocidad relativa vista desde el centro de masa: ahí cada cuerpo solo invierte su velocidad.
+
+:::idea
+En un choque elástico se conservan la cantidad de movimiento y la energía cinética; en una recta, eso equivale a que la velocidad relativa se invierte: $v_{\text{B,f}} - v_{\text{A,f}} = -(v_{\text{B,i}} - v_{\text{A,i}})$.
+:::
+
+## Ejemplo guiado
+
+**Enunciado.** Un cuerpo A de 2 kg va a 6 m/s y choca de forma elástica con un cuerpo B de 4 kg que está quieto. ¿Con qué velocidad sale cada uno?
+
+**Paso 1. Cantidad de movimiento.** $2 \cdot 6 = 2\, v_{\text{A,f}} + 4\, v_{\text{B,f}}$, es decir, $12 = 2\, v_{\text{A,f}} + 4\, v_{\text{B,f}}$.
+
+**Paso 2. Velocidad relativa.** $v_{\text{B,f}} - v_{\text{A,f}} = -(0 - 6) = 6$, así que $v_{\text{B,f}} = v_{\text{A,f}} + 6$.
+
+**Paso 3. Resolver.** $12 = 2\, v_{\text{A,f}} + 4(v_{\text{A,f}} + 6) = 6\, v_{\text{A,f}} + 24$, así que $v_{\text{A,f}} = -2$ m/s y $v_{\text{B,f}} = 4$ m/s.
+
+**Comprobación.** Energía antes: $\dfrac{1}{2} \cdot 2 \cdot 6^2 = 36$ J. Después: $\dfrac{1}{2} \cdot 2 \cdot 2^2 + \dfrac{1}{2} \cdot 4 \cdot 4^2 = 4 + 32 = 36$ J. Con las fórmulas de blanco quieto: $\dfrac{2 - 4}{6} \cdot 6 = -2$ y $\dfrac{4}{6} \cdot 6 = 4$.
+
+**Respuesta:** $\boxed{v_{\text{A,f}} = -2\ \text{m/s},\ v_{\text{B,f}} = 4\ \text{m/s}}$
+
+El signo negativo dice que A rebota: el cuerpo liviano que golpea a uno más pesado se devuelve.
+
+## Errores comunes
+
+:::cuidado
+- **Usar solo la energía.** Con una sola ecuación no se hallan dos incógnitas. Siempre van las dos conservaciones, o una conservación y la regla de la velocidad relativa.
+- **Usar la regla de la velocidad relativa en un choque inelástico.** Solo vale si se conserva la energía cinética.
+- **Perder los signos.** La regla y las fórmulas funcionan con velocidades con signo, no con rapideces.
+:::
+
+## En la práctica
+
+:::practica
+En el billar, cuando una bola golpea de frente a otra quieta, la primera se detiene y la segunda sale con su velocidad. Es casi una colisión elástica entre masas iguales. No es exacta: el golpe suena y la bola gira, así que un poco de energía se pierde.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+Un cuerpo de 1 kg a 3 m/s choca de forma elástica con otro de 1 kg quieto. ¿Con qué velocidad sale cada uno?
+
+:::solucion
+**Paso 1. Fórmulas de blanco quieto, con masas iguales.** $v_{\text{A,f}} = \dfrac{1 - 1}{2} \cdot 3 = 0$ y $v_{\text{B,f}} = \dfrac{2 \cdot 1}{2} \cdot 3 = 3$ m/s.
+
+**Comprobación.** Antes, $\dfrac{1}{2} \cdot 1 \cdot 3^2 = 4.5$ J; después, lo mismo en B. Intercambian velocidades.
+
+**Respuesta:** $\boxed{v_{\text{A,f}} = 0,\ v_{\text{B,f}} = 3\ \text{m/s}}$
+:::
+
+### Ejercicio 2 (nivel 1)
+
+Una pelota choca de forma elástica contra una pared quieta que tiene muchísima más masa que ella. ¿Con qué velocidad rebota?
+
+:::solucion
+**Paso 1. Límite.** En $v_{\text{A,f}} = \dfrac{m_{\text{A}} - m_{\text{B}}}{m_{\text{A}} + m_{\text{B}}}\, v_{\text{A,i}}$, si $m_{\text{B}}$ es mucho mayor que $m_{\text{A}}$, la fracción se acerca a $\dfrac{-m_{\text{B}}}{m_{\text{B}}} = -1$.
+
+**Paso 2.** $v_{\text{A,f}} = -v_{\text{A,i}}$, y la pared casi no se mueve: $v_{\text{B,f}}$ se acerca a 0.
+
+**Comprobación.** Con la regla de la velocidad relativa y la pared quieta antes y después: $0 - v_{\text{A,f}} = -(0 - v_{\text{A,i}})$, así que $v_{\text{A,f}} = -v_{\text{A,i}}$.
+
+**Respuesta:** $\boxed{\text{rebota con la misma rapidez, en sentido contrario}}$
+:::
+
+### Ejercicio 3 (nivel 2)
+
+Un neutrón choca de frente y de forma elástica con un núcleo de carbono quieto, que tiene 12 veces su masa. ¿Qué fracción de su energía cinética conserva el neutrón y cuánta pierde?
+
+:::solucion
+**Paso 1. Velocidad final del neutrón.** Con $m_{\text{A}} = m$ y $m_{\text{B}} = 12m$: $v_{\text{A,f}} = \dfrac{m - 12m}{13m}\, v_{\text{A,i}} = -\dfrac{11}{13}\, v_{\text{A,i}}$.
+
+**Paso 2. Fracción de energía.** $\dfrac{K_{\text{A,f}}}{K_{\text{A,i}}} = \left(\dfrac{11}{13}\right)^2 = \dfrac{121}{169} = 0.716$.
+
+**Paso 3.** Conserva el 71.6 % y pierde el 28.4 %, que se lleva el carbono.
+
+**Comprobación.** El carbono sale con $\dfrac{2}{13}\, v_{\text{A,i}}$ y su energía es $\dfrac{1}{2} \cdot 12m \cdot \dfrac{4}{169}\, v_{\text{A,i}}^2$, que es $\dfrac{48}{169} = 0.284$ de la inicial.
+
+**Respuesta:** $\boxed{\text{conserva el } 71.6\ \%,\ \text{pierde el } 28.4\ \%}$
+
+Por eso se usa carbono para frenar neutrones: núcleos livianos, cercanos a la masa del neutrón, le quitan mucha energía en cada choque. Contra un núcleo muy pesado, el neutrón rebotaría casi sin perder nada, como la pelota contra la pared.
+:::
+
+### Ejercicio 4 (nivel 2)
+
+Un cuerpo A de 1 kg va a 4 m/s y uno B de 3 kg va a $-2$ m/s. Chocan de frente y de forma elástica. ¿Con qué velocidad sale cada uno?
+
+:::solucion
+**Paso 1. Velocidad del centro de masa.** $v_{\text{cm}} = \dfrac{1 \cdot 4 + 3 \cdot (-2)}{4} = -0.5$ m/s.
+
+**Paso 2. Atajo.** $v_{\text{A,f}} = 2(-0.5) - 4 = -5$ m/s y $v_{\text{B,f}} = 2(-0.5) - (-2) = 1$ m/s.
+
+**Comprobación.** Cantidad de movimiento: antes $4 - 6 = -2$; después $-5 + 3 = -2$. Energía: antes $8 + 6 = 14$ J; después $12.5 + 1.5 = 14$ J.
+
+**Respuesta:** $\boxed{v_{\text{A,f}} = -5\ \text{m/s},\ v_{\text{B,f}} = 1\ \text{m/s}}$
+:::
+
+### Ejercicio 5 (nivel 3)
+
+Un cuerpo de 3 kg a 4 m/s choca de forma elástica con uno de 1 kg quieto. Después, el de 1 kg sube por una rampa sin fricción. ¿Con qué velocidad sale del choque y hasta qué altura sube?
+
+:::solucion
+**Paso 1. Choque.** $v_{\text{B,f}} = \dfrac{2 \cdot 3}{4} \cdot 4 = 6$ m/s.
+
+**Paso 2. Rampa, energía.** El cuerpo de 1 kg y la Tierra; la normal no hace trabajo. $\dfrac{1}{2} v^2 = g h$, así que $h = \dfrac{6^2}{2 \cdot 9.8} = 1.84$ m.
+
+**Comprobación.** El de 3 kg sale con $\dfrac{3 - 1}{4} \cdot 4 = 2$ m/s. Energía antes: $\dfrac{1}{2} \cdot 3 \cdot 16 = 24$ J; después: $6 + 18 = 24$ J.
+
+**Respuesta:** $\boxed{v_{\text{B,f}} = 6\ \text{m/s},\ h = 1.84\ \text{m}}$
+:::
+
+## Resumen
+
+- Elástica: se conservan la cantidad de movimiento y la energía cinética.
+- En una recta, la velocidad relativa se invierte: $v_{\text{B,f}} - v_{\text{A,f}} = -(v_{\text{B,i}} - v_{\text{A,i}})$.
+- Con B quieto: $v_{\text{A,f}} = \dfrac{m_{\text{A}} - m_{\text{B}}}{m_{\text{A}} + m_{\text{B}}}\, v_{\text{A,i}}$ y $v_{\text{B,f}} = \dfrac{2 m_{\text{A}}}{m_{\text{A}} + m_{\text{B}}}\, v_{\text{A,i}}$. Con los dos en movimiento: $v_{\text{f}} = 2 v_{\text{cm}} - v_{\text{i}}$.

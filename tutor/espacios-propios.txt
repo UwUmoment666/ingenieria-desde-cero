@@ -1,0 +1,163 @@
+# Espacios propios y multiplicidad geométrica
+
+En esta lección aprendes a hallar todos los vectores propios de un valor propio de una vez: forman un subespacio, el espacio propio. Su dimensión es la multiplicidad geométrica, y no siempre coincide con la que da el polinomio.
+
+## La idea
+
+Un valor propio puede tener una sola dirección propia, como una recta, o un plano entero de vectores que la matriz solo estira. Para saber cuál es el caso, no basta el polinomio: hay que resolver el sistema.
+
+Y aquí aparece una sorpresa. Un valor propio que sale dos veces en el polinomio puede tener solo una recta de vectores propios. Esa falta va a importar en la próxima lección.
+
+## Cómo se escribe
+
+Para un valor propio $\lambda$ de $A$, el **espacio propio** es
+
+$$ E_\lambda = N(A - \lambda I) $$
+
+Son todos los vectores propios de $\lambda$ más el vector cero. Es un subespacio, porque es un espacio nulo, y su base se halla con Gauss-Jordan como en "Espacio nulo y nulidad de una matriz".
+
+- **Multiplicidad geométrica** de $\lambda$: la dimensión de $E_\lambda$, es decir, cuántos vectores propios independientes tiene.
+- Siempre está entre 1 y la multiplicidad algebraica:
+
+$$ 1 \le \dim E_\lambda \le \text{multiplicidad algebraica de } \lambda $$
+
+- Si la multiplicidad algebraica es 1, la geométrica también es 1.
+
+:::idea
+$E_\lambda = N(A - \lambda I)$. Su dimensión, la multiplicidad geométrica, va de 1 hasta la multiplicidad algebraica.
+:::
+
+## Ejemplo guiado
+
+### Ejemplo 1. Tres valores distintos
+
+**Enunciado.** Halla los espacios propios de $A = \begin{bmatrix} 1 & 1 & 0 \\ 1 & 2 & 1 \\ 0 & 1 & 1 \end{bmatrix}$, con valores propios 0, 1 y 3 ("Polinomio característico y multiplicidad algebraica", ejemplo 2).
+
+**Paso 1. $\lambda = 0$.** $A\vec{v} = \vec{0}$ con $\vec{v} = (x, y, z)$: $x + y = 0$ y $y + z = 0$. Con $y = -1$: $(1, -1, 1)$.
+
+**Paso 2. $\lambda = 1$.** $A - I = \begin{bmatrix} 0 & 1 & 0 \\ 1 & 1 & 1 \\ 0 & 1 & 0 \end{bmatrix}$: $y = 0$ y $x + z = 0$. Base: $(1, 0, -1)$.
+
+**Paso 3. $\lambda = 3$.** $A - 3I = \begin{bmatrix} -2 & 1 & 0 \\ 1 & -1 & 1 \\ 0 & 1 & -2 \end{bmatrix}$: de la primera fila $y = 2x$ y de la tercera $y = 2z$. Con $x = 1$: $(1, 2, 1)$.
+
+**Comprobación.** $A(1, 2, 1) = (3, 6, 3) = 3(1, 2, 1)$.
+
+**Respuesta:** $\boxed{E_0 = \operatorname{gen}\{(1, -1, 1)\},\ E_1 = \operatorname{gen}\{(1, 0, -1)\},\ E_3 = \operatorname{gen}\{(1, 2, 1)\}}$
+
+### Ejemplo 2. Un valor doble con un plano
+
+**Enunciado.** Halla los espacios propios de $A = \begin{bmatrix} 2 & 1 & 1 \\ 1 & 2 & 1 \\ 1 & 1 & 2 \end{bmatrix}$, con valores 1 (doble) y 4.
+
+**Paso 1. $\lambda = 1$.** $A - I$ tiene las tres filas iguales a $(1, 1, 1)$: queda $x + y + z = 0$, un plano. Con $y$ y $z$ libres: $(-1, 1, 0)$ y $(-1, 0, 1)$. Multiplicidad geométrica 2, igual a la algebraica.
+
+**Paso 2. $\lambda = 4$.** $A - 4I = \begin{bmatrix} -2 & 1 & 1 \\ 1 & -2 & 1 \\ 1 & 1 & -2 \end{bmatrix}$. Cada fila suma 0, así que $(1, 1, 1)$ es solución, y el rango es 2: $E_4 = \operatorname{gen}\{(1, 1, 1)\}$.
+
+**Comprobación.** $A(-1, 1, 0) = (-1, 1, 0)$ y $A(1, 1, 1) = (4, 4, 4)$.
+
+**Respuesta:** $\boxed{E_1 = \operatorname{gen}\{(-1, 1, 0), (-1, 0, 1)\},\ E_4 = \operatorname{gen}\{(1, 1, 1)\}}$
+
+### Ejemplo 3. Un valor doble con una sola recta
+
+**Enunciado.** Halla las dos multiplicidades del valor propio de $\begin{bmatrix} 2 & 1 \\ 0 & 2 \end{bmatrix}$.
+
+**Paso 1.** Es triangular: $\lambda = 2$ con multiplicidad algebraica 2.
+
+**Paso 2.** $A - 2I = \begin{bmatrix} 0 & 1 \\ 0 & 0 \end{bmatrix}$: $y = 0$. $E_2 = \operatorname{gen}\{(1, 0)\}$, de dimensión 1.
+
+**Comprobación.** $A(0, 1) = (1, 2)$, que no es múltiplo de $(0, 1)$: no hay una segunda dirección propia.
+
+**Respuesta:** $\boxed{\text{algebraica } 2,\ \text{geométrica } 1}$
+
+## Errores comunes
+
+:::cuidado
+- **Resolver $A\vec{v} = \vec{0}$ en vez de $(A - \lambda I)\vec{v} = \vec{0}$.** Eso solo da el espacio propio de $\lambda = 0$.
+- **Dar un solo vector cuando el espacio es un plano.** Cuenta las variables libres: cada una aporta un vector de la base.
+- **Suponer que una raíz doble trae dos direcciones.** El ejemplo 3 muestra que no siempre.
+:::
+
+## En la práctica
+
+:::practica
+En una estructura simétrica, como una torre de planta cuadrada, dos formas de vibrar pueden tener la misma frecuencia: una de lado a lado y otra de adelante hacia atrás. Es un valor propio con un espacio propio de dimensión 2.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+Halla los espacios propios de $\begin{bmatrix} 3 & 1 \\ 2 & 2 \end{bmatrix}$, con valores 1 y 4.
+
+:::solucion
+**Paso 1. $\lambda = 1$.** $A - I = \begin{bmatrix} 2 & 1 \\ 2 & 1 \end{bmatrix}$: $2x + y = 0$. Base: $(1, -2)$.
+
+**Paso 2. $\lambda = 4$.** $A - 4I = \begin{bmatrix} -1 & 1 \\ 2 & -2 \end{bmatrix}$: $x = y$. Base: $(1, 1)$.
+
+**Comprobación.** $A(1, -2) = (1, -2)$ y $A(1, 1) = (4, 4)$.
+
+**Respuesta:** $\boxed{E_1 = \operatorname{gen}\{(1, -2)\},\ E_4 = \operatorname{gen}\{(1, 1)\}}$
+:::
+
+### Ejercicio 2 (nivel 1)
+
+Halla los espacios propios de $\begin{bmatrix} 1 & 4 \\ 2 & 3 \end{bmatrix}$, con valores 5 y $-1$.
+
+:::solucion
+**Paso 1. $\lambda = 5$.** $A - 5I = \begin{bmatrix} -4 & 4 \\ 2 & -2 \end{bmatrix}$: $x = y$. Base: $(1, 1)$.
+
+**Paso 2. $\lambda = -1$.** $A + I = \begin{bmatrix} 2 & 4 \\ 2 & 4 \end{bmatrix}$: $x + 2y = 0$. Base: $(2, -1)$.
+
+**Comprobación.** $A(2, -1) = (2 - 4,\ 4 - 3) = (-2, 1) = -(2, -1)$.
+
+**Respuesta:** $\boxed{E_5 = \operatorname{gen}\{(1, 1)\},\ E_{-1} = \operatorname{gen}\{(2, -1)\}}$
+:::
+
+### Ejercicio 3 (nivel 2)
+
+Halla los espacios propios de $\begin{bmatrix} 3 & 0 & 0 \\ 2 & 3 & 0 \\ 1 & 4 & -1 \end{bmatrix}$ y compara las multiplicidades del 3.
+
+:::solucion
+**Paso 1. $\lambda = 3$.** $A - 3I = \begin{bmatrix} 0 & 0 & 0 \\ 2 & 0 & 0 \\ 1 & 4 & -4 \end{bmatrix}$: $x = 0$ y $4y - 4z = 0$. Base: $(0, 1, 1)$.
+
+**Paso 2. $\lambda = -1$.** $A + I = \begin{bmatrix} 4 & 0 & 0 \\ 2 & 4 & 0 \\ 1 & 4 & 0 \end{bmatrix}$: $x = 0$ y $y = 0$. Base: $(0, 0, 1)$.
+
+**Paso 3.** El 3 tiene multiplicidad algebraica 2 ("Polinomio característico y multiplicidad algebraica", ejercicio 3) y geométrica 1.
+
+**Comprobación.** $A(0, 1, 1) = (0, 3, 4 - 1) = (0, 3, 3)$.
+
+**Respuesta:** $\boxed{E_3 = \operatorname{gen}\{(0, 1, 1)\},\ E_{-1} = \operatorname{gen}\{(0, 0, 1)\};\ \text{el 3: algebraica } 2,\ \text{geométrica } 1}$
+:::
+
+### Ejercicio 4 (nivel 2)
+
+¿Qué dimensión tiene $E_5$ para la matriz diagonal con diagonal $5, 5, 2$?
+
+:::solucion
+**Paso 1.** $A - 5I$ es diagonal con $0, 0, -3$: solo queda $z = 0$.
+
+**Paso 2.** $x$ e $y$ son libres: base $(1, 0, 0)$, $(0, 1, 0)$.
+
+**Comprobación.** La multiplicidad algebraica del 5 también es 2.
+
+**Respuesta:** $\boxed{\dim E_5 = 2}$
+:::
+
+### Ejercicio 5 (nivel 3)
+
+Para $A = \begin{bmatrix} 2 & k \\ 0 & 2 \end{bmatrix}$, ¿para qué valores de $k$ tiene el 2 multiplicidad geométrica 2?
+
+:::solucion
+**Paso 1.** $A - 2I = \begin{bmatrix} 0 & k \\ 0 & 0 \end{bmatrix}$.
+
+**Paso 2.** Si $k \neq 0$, queda $ky = 0$, es decir $y = 0$: dimensión 1. Si $k = 0$, $A - 2I$ es la matriz cero y todo $\mathbb{R}^2$ es solución: dimensión 2.
+
+**Comprobación.** Con $k = 1$ es la matriz del ejemplo 3.
+
+**Respuesta:** $\boxed{k = 0}$
+:::
+
+## Resumen
+
+- El espacio propio de $\lambda$ es $E_\lambda = N(A - \lambda I)$: los vectores propios de $\lambda$ más el cero.
+- La multiplicidad geométrica es $\dim E_\lambda$.
+- $1 \le$ multiplicidad geométrica $\le$ multiplicidad algebraica.
+- Una raíz repetida puede tener menos direcciones propias que veces repetida.

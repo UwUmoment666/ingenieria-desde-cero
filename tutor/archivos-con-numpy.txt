@@ -1,0 +1,272 @@
+# Leer y guardar arreglos
+
+Cuando un archivo tiene solo números, como `carga.csv` de "Archivos CSV", recorrerlo fila por fila y convertir cada celda es mucho trabajo para algo tan común. NumPy lo hace en una línea: lee la tabla entera a un arreglo de dos dimensiones, y guarda un arreglo en un archivo con la misma facilidad.
+
+## La idea
+
+`np.loadtxt` abre el archivo, salta lo que le digas, corta cada línea por el separador, convierte cada celda en flotante y arma el arreglo: una fila del archivo es una fila del arreglo. `np.savetxt` hace el camino contrario. En medio, trabajas con todo lo de la Unidad 6: columnas con `[:, k]`, `max`, `argmax`, `mean` con `axis`.
+
+La condición es que la tabla sea **solo de números**, salvo el encabezado, que se salta. Una columna de nombres no cabe en un arreglo de flotantes; para tablas que mezclan texto y números está pandas, en la Unidad 8.
+
+:::analogia
+Recorrer el CSV con el módulo `csv` es pasar los datos a mano, celda por celda, de una hoja a otra. `loadtxt` es fotocopiar la hoja entera: sale igual, de una vez, si la hoja es de números.
+:::
+
+## Cómo se escribe
+
+```python
+datos = np.loadtxt(nombre, delimiter=",", skiprows=1)
+```
+
+- `delimiter=","` es el separador de las columnas. Sin él, NumPy separa por espacios.
+- `skiprows=1` salta la primera línea, el encabezado. Si el archivo no tiene encabezado, se omite.
+- `usecols=1` lee solo la columna 1, y da un arreglo de una dimensión. Es opcional.
+- Devuelve un arreglo de flotantes con una fila por línea de datos.
+
+```python
+np.savetxt(nombre, arreglo, delimiter=",", fmt="%.2f",
+           header="col1,col2", comments="")
+```
+
+- `arreglo` es lo que se guarda, de una o de dos dimensiones.
+- `fmt="%.2f"` es el formato de cada número. Es la única vez que el sitio usa la forma antigua de formato con `%`, que nombra "Mostrar resultados con formato", porque `savetxt` solo la entiende a ella: `"%.2f"` significa lo mismo que `:.2f` en una f-string, dos decimales. Sin `fmt`, los números se guardan con 18 decimales en notación científica.
+- `header` es la línea de encabezado. Escríbela sin tildes: `savetxt` no guarda en UTF-8 si no se lo pides.
+- `comments=""` evita que `savetxt` ponga `# ` antes del encabezado, que es lo que hace si no se lo pides.
+
+:::idea
+`np.loadtxt(nombre, delimiter=",", skiprows=1)` lee una tabla de números a un arreglo de dos dimensiones; `np.savetxt(nombre, arreglo, delimiter=",", fmt="%.2f", header=..., comments="")` la guarda.
+:::
+
+## Ejemplo guiado
+
+**Enunciado.** Lee `carga.csv` con NumPy, di la forma del arreglo y encuentra el voltaje máximo y su instante.
+
+**Paso 1. El archivo.** El mismo de "Archivos CSV", guardado como `carga.csv`:
+
+```texto
+tiempo,voltaje
+0.0,0.00
+0.5,3.93
+1.0,6.32
+1.5,7.77
+2.0,8.65
+```
+
+**Paso 2. Leer y separar las columnas.** `datos[:, 0]` es la columna del tiempo y `datos[:, 1]` la del voltaje, como en "Arreglos de dos dimensiones: filas, columnas y bloques".
+
+**Paso 3. El programa completo.**
+
+```python
+import numpy as np
+
+datos = np.loadtxt("carga.csv", delimiter=",", skiprows=1)
+print(datos.shape)
+tiempo = datos[:, 0]  # s
+voltaje = datos[:, 1]  # V
+k = voltaje.argmax()
+print(f"Máximo: {voltaje[k]:.2f} V a los {tiempo[k]} s")
+```
+
+```salida
+(5, 2)
+Máximo: 8.65 V a los 2.0 s
+```
+
+**Comprobación.** Es el mismo resultado de "Archivos CSV", que necesitó un ciclo, dos conversiones y un `if`. La forma $(5, 2)$ cuadra con las 5 filas de datos y 2 columnas del archivo.
+
+**Respuesta:** arreglo de forma $(5, 2)$; máximo de 8.65 V a los 2.0 s.
+
+## Errores comunes
+
+:::cuidado
+- **Olvidar `skiprows=1`.** NumPy intenta convertir `tiempo` en número y da `ValueError: could not convert string 'tiempo' to float64 at row 0, column 1.`
+- **Olvidar `delimiter=","`.** NumPy separa por espacios, ve `0.0,0.00` como una sola celda y no la puede convertir.
+- **Una columna de texto.** `loadtxt` solo lee números. Lee solo las columnas numéricas con `usecols`, o usa pandas.
+- **Guardar sin `fmt`.** El archivo queda con números como `3.930000000000000160e+00`. Pon `fmt`.
+- **El `# ` del encabezado.** Sin `comments=""`, la primera línea queda `# tiempo,voltaje`.
+:::
+
+## En la práctica
+
+:::practica
+En el laboratorio, el osciloscopio guarda una señal como un CSV de miles de filas de tiempo y voltaje. Con `loadtxt` la tienes en un arreglo en una línea y puedes sacar su máximo, su promedio o su valor eficaz como en la Unidad 6. `savetxt` sirve para guardar una tabla de valores calculada, para graficarla en otro programa o adjuntarla a un informe.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+Con el `carga.csv` del ejemplo, este programa tiene un error a propósito. Encuéntralo y corrígelo.
+
+```python
+import numpy as np
+
+datos = np.loadtxt("carga.csv", delimiter=",")
+print(datos.shape)
+```
+
+```salida
+ValueError: could not convert string 'tiempo' to float64 at row 0, column 1.
+```
+
+:::solucion
+**Paso 1.** El mensaje dice que NumPy no pudo convertir `'tiempo'` en número, en la fila 0: es el encabezado.
+
+**Paso 2.** Se salta con `skiprows=1`:
+
+```python
+import numpy as np
+
+datos = np.loadtxt("carga.csv", delimiter=",", skiprows=1)
+print(datos.shape)
+```
+
+```salida
+(5, 2)
+```
+
+**Comprobación.** El archivo tiene 6 líneas; sin el encabezado quedan 5 filas de 2 columnas.
+
+**Respuesta:** falta `skiprows=1`; con él, la forma es $(5, 2)$.
+:::
+
+### Ejercicio 2 (nivel 2)
+
+Guarda en `tabla.csv` una tabla de dos columnas, con encabezado `celsius,fahrenheit`, para 0, 25, 50, 75 y 100 °C, con un decimal. Después muestra el archivo.
+
+:::solucion
+**Paso 1.** Las dos columnas se calculan como arreglos y se juntan en un arreglo de 2 × 5 con `np.array`. Su transpuesta `.T`, de "Cambiar la forma de un arreglo", tiene 5 filas y 2 columnas, como la tabla.
+
+**Paso 2.** `fmt="%.1f"` da un decimal:
+
+```python
+import numpy as np
+
+celsius = np.linspace(0, 100, 5)
+fahrenheit = celsius * 9 / 5 + 32
+tabla = np.array([celsius, fahrenheit]).T
+np.savetxt("tabla.csv", tabla, delimiter=",", fmt="%.1f",
+           header="celsius,fahrenheit", comments="")
+
+with open("tabla.csv", encoding="utf-8") as archivo:
+    print(archivo.read(), end="")
+```
+
+```salida
+celsius,fahrenheit
+0.0,32.0
+25.0,77.0
+50.0,122.0
+75.0,167.0
+100.0,212.0
+```
+
+**Comprobación.** $\frac{9}{5} \cdot 25 + 32 = 45 + 32 = 77$ °F y $\frac{9}{5} \cdot 100 + 32 = 212$ °F.
+
+**Respuesta:** el archivo queda con el encabezado y las cinco filas de arriba.
+:::
+
+### Ejercicio 3 (nivel 2)
+
+Las notas de un curso están en `notas.csv`, una fila por estudiante:
+
+```texto
+parcial,deberes,final
+7.0,9.0,6.5
+8.5,8.0,7.0
+6.0,10.0,8.0
+9.5,7.0,9.5
+```
+
+Escribe un programa que muestre el promedio de cada columna.
+
+:::solucion
+**Paso 1.** Se lee la tabla, de forma $(4, 3)$. El promedio de cada columna es `mean(axis=0)`, como en "Estadísticas con arreglos y el parámetro axis": recorre hacia abajo, a lo largo de las filas.
+
+**Paso 2.** El programa:
+
+```python
+import numpy as np
+
+notas = np.loadtxt("notas.csv", delimiter=",", skiprows=1)
+print(notas.mean(axis=0))
+```
+
+```salida
+[7.75 8.5  7.75]
+```
+
+**Comprobación.** Parcial: $(7.0 + 8.5 + 6.0 + 9.5)/4 = 31/4 = 7.75$. Deberes: $34/4 = 8.5$. Final: $31/4 = 7.75$.
+
+**Respuesta:** parcial 7.75, deberes 8.5 y final 7.75.
+:::
+
+### Ejercicio 4 (nivel 2)
+
+Con `carga.csv`, lee solo la columna del voltaje con `usecols` y muestra, para cada instante, qué porcentaje de los 10 V de la fuente tiene el capacitor.
+
+:::solucion
+**Paso 1.** `usecols=1` da un arreglo de una dimensión con los cinco voltajes.
+
+**Paso 2.** El porcentaje es $v / 10 \cdot 100$, elemento a elemento:
+
+```python
+import numpy as np
+
+voltaje = np.loadtxt("carga.csv", delimiter=",",
+                     skiprows=1, usecols=1)  # V
+print(voltaje.shape)
+print(voltaje / 10 * 100)
+```
+
+```salida
+(5,)
+[ 0.  39.3 63.2 77.7 86.5]
+```
+
+**Comprobación.** A los 1.0 s, $6.32/10 = 0.632$, el 63.2 %: después de una constante de tiempo, el capacitor tiene el 63.2 % de la fuente, como dice "Circuito RC: carga y descarga".
+
+**Respuesta:** 0, 39.3, 63.2, 77.7 y 86.5 %.
+:::
+
+### Ejercicio 5 (nivel 3)
+
+El voltaje $v(t) = 10 \sin(2\pi \cdot 50\,t)$ V de "Tablas de valores de una función" se evalúa en 8 puntos de un periodo, cada 2.5 ms. Guarda la tabla de tiempo y voltaje en `senoide.csv`, con cuatro decimales y encabezado `t,v`. Después léela otra vez desde el archivo y muestra el voltaje máximo y su instante.
+
+:::solucion
+**Paso 1.** La tabla se arma con `np.array([t, v]).T`, como en el ejercicio 2, y se guarda con `fmt="%.4f"`.
+
+**Paso 2.** Para comprobar que el archivo quedó bien, se lee con `loadtxt` y se busca el máximo en lo leído, no en los arreglos originales:
+
+```python
+import numpy as np
+
+t = np.linspace(0, 0.0175, 8)  # s
+v = 10 * np.sin(2 * np.pi * 50 * t)  # V
+tabla = np.array([t, v]).T
+np.savetxt("senoide.csv", tabla, delimiter=",", fmt="%.4f",
+           header="t,v", comments="")
+
+leido = np.loadtxt("senoide.csv", delimiter=",", skiprows=1)
+print(leido.shape)
+k = leido[:, 1].argmax()
+print(f"Máximo: {leido[k, 1]} V a los {leido[k, 0]} s")
+```
+
+```salida
+(8, 2)
+Máximo: 10.0 V a los 0.005 s
+```
+
+**Comprobación.** Es el mismo máximo de "Tablas de valores de una función": 10 V a los 5 ms, un cuarto de periodo. Con cuatro decimales, 0.0025 s y 0.0175 s se guardan sin perder cifras.
+
+**Respuesta:** `senoide.csv` tiene 8 filas de 2 columnas, y el máximo leído es 10 V a los 0.005 s.
+:::
+
+## Resumen
+
+- `np.loadtxt(nombre, delimiter=",", skiprows=1)` lee una tabla de números a un arreglo, una fila por línea.
+- `usecols` lee solo una columna; el resultado es de una dimensión.
+- `np.savetxt(nombre, arreglo, delimiter=",", fmt="%.2f", header=..., comments="")` guarda un arreglo como tabla de texto.
+- `fmt` usa la forma antigua con `%`: `"%.2f"` es dos decimales, como `:.2f`.
+- Solo sirven para tablas de números; para tablas con texto, pandas, en la Unidad 8.

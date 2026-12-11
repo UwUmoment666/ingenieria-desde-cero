@@ -1,0 +1,183 @@
+# Contraste de hipótesis: la idea
+
+El fabricante dice que sus fuentes dan 5 V de media. Mediste 36 y la media salió 5.08 V. ¿Mintió, o 0.08 V de diferencia es lo que cabe esperar del azar de la muestra? Un **contraste de hipótesis** responde eso con una regla fija, decidida antes de mirar los datos.
+
+## La idea
+
+Se parte de suponer que la afirmación es cierta y se pregunta: si lo fuera, ¿qué tan raro sería ver una muestra como la mía? Si sería muy raro, la afirmación pierde crédito y se rechaza. Si no sería raro, no hay pruebas contra ella y se mantiene.
+
+Para medir qué tan raro, se convierte la diferencia entre $\bar{x}$ y el valor afirmado en errores estándar. Una diferencia de 0.3 errores estándar pasa todo el tiempo; una de 2.4 pasa pocas veces. La frontera entre "normal" y "raro" la fijas tú antes de medir.
+
+:::analogia
+Es como un juicio. El acusado es inocente hasta que se pruebe lo contrario. Si las pruebas son fuertes, se le declara culpable; si no, se le declara "no culpable", que no es lo mismo que demostrar que es inocente.
+:::
+
+## Cómo se escribe
+
+**Hipótesis.** La **hipótesis nula** $H_0$ es la afirmación que se pone a prueba, siempre con igualdad: $H_0\!: \mu = 5$. La **hipótesis alternativa** $H_1$ es lo que se concluye si se rechaza $H_0$. Puede ser de **dos colas**, $H_1\!: \mu \ne 5$, o de **una cola**, $H_1\!: \mu > 5$ o $H_1\!: \mu < 5$. Cuál usar lo dice la pregunta, no los datos.
+
+**Estadístico de prueba.** Con $\sigma$ conocida, o $n \ge 30$ usando $s$, como en "Intervalo de confianza para la media":
+
+$$ z_0 = \frac{\bar{x} - \mu_0}{\sigma/\sqrt{n}} $$
+
+donde $\mu_0$ es el valor de $H_0$. Si $H_0$ es cierta, $z_0$ sale de una normal estándar.
+
+**Nivel de significancia.** $\alpha$ es la probabilidad que aceptas de rechazar $H_0$ siendo cierta; lo usual es 0.05 o 0.01.
+
+**Región de rechazo.** Son los valores de $z_0$ tan lejanos que, con $H_0$ cierta, solo salen con probabilidad $\alpha$:
+
+| $H_1$ | Se rechaza $H_0$ si |
+|---|---|
+| $\mu \ne \mu_0$ | $z_0 > z_{\alpha/2}$ o $z_0 < -z_{\alpha/2}$ |
+| $\mu > \mu_0$ | $z_0 > z_{\alpha}$ |
+| $\mu < \mu_0$ | $z_0 < -z_{\alpha}$ |
+
+Con $\alpha = 0.05$: dos colas, $\pm 1.960$; una cola, $1.645$.
+
+![Región de rechazo de dos colas con α = 0.05](fig-contraste-de-hipotesis-01.svg)
+
+<!-- FIGURA:
+Tipo: curva de densidad continua, ancho 340.
+Elementos: curva normal estándar de z = −3.5 a 3.5. Eje horizontal "z" con marcas en −1.96, 0, 1.96 y 2.40. Líneas verticales discontinuas en −1.96 y en 1.96, desde el eje hasta la curva. Área bajo la curva a la izquierda de −1.96 y a la derecha de 1.96 con rayado diagonal. Un punto lleno sobre el eje en z = 2.40.
+Valores: cada cola rayada vale 0.025; el centro sin rayar vale 0.95.
+Flechas: ninguna.
+Etiquetas: "0.025" encima de cada cola rayada; "rechazo" debajo del eje en cada cola; "no se rechaza" debajo del eje en el centro; "z₀ = 2.40" encima del punto.
+-->
+
+**Conclusión.** Dos frases fijas: "se rechaza $H_0$" o "no se rechaza $H_0$", y después lo que significa en el problema. Nunca "se acepta $H_0$": no rechazar solo dice que los datos no alcanzan para descartarla.
+
+:::idea
+Supón $H_0$ cierta, calcula $z_0 = (\bar{x} - \mu_0)/(\sigma/\sqrt{n})$ y mira si cae en la región de rechazo fijada por $\alpha$. Si cae, se rechaza $H_0$; si no, no se rechaza.
+:::
+
+## Ejemplo guiado
+
+**Enunciado.** El fabricante afirma que la media es 5 V. Se sabe que $\sigma = 0.2$ V. Una muestra de 36 fuentes dio $\bar{x} = 5.08$ V. Con $\alpha = 0.05$, ¿la media es distinta de 5 V?
+
+**Paso 1.** Hipótesis: $H_0\!: \mu = 5$ contra $H_1\!: \mu \ne 5$. Dos colas, porque la pregunta es "distinta".
+
+**Paso 2.** Estadístico: $z_0 = \dfrac{5.08 - 5}{0.2/\sqrt{36}} = \dfrac{0.08}{0.03333} = 2.40$.
+
+**Paso 3.** Región de rechazo: $|z_0| > 1.960$. Como $2.40 > 1.960$, $z_0$ cae en la cola derecha.
+
+**Paso 4.** Se rechaza $H_0$: con $\alpha = 0.05$, los datos indican que la media de la línea no es 5 V.
+
+**Comprobación.** El intervalo de 95 % de "Intervalo de confianza para la media", $5.0147 < \mu < 5.1453$, deja fuera al 5: rechazar a dos colas con $\alpha = 0.05$ y que el 5 quede fuera del intervalo de 95 % son lo mismo.
+
+**Respuesta:** $\boxed{z_0 = 2.40 > 1.960}$: se rechaza $H_0$; la media de la línea es distinta de 5 V.
+
+## Errores comunes
+
+:::cuidado
+- **Poner la desigualdad en $H_0$.** La igualdad va siempre en $H_0$; lo que quieres mostrar va en $H_1$.
+- **Elegir una o dos colas después de ver los datos.** Se decide con la pregunta, antes de calcular.
+- **Decir "se acepta $H_0$".** Solo "no se rechaza": la falta de pruebas no demuestra que sea cierta.
+- **Usar $1.645$ en una prueba de dos colas.** Con dos colas el $\alpha$ se reparte: $0.025$ en cada una, frontera $1.960$.
+:::
+
+## En la práctica
+
+:::practica
+En control de calidad, una prueba así decide si se para una línea o se rechaza un lote. La regla (hipótesis, $\alpha$ y región) se escribe antes de tomar la muestra, para que nadie la acomode a los datos. Los programas dan además el valor p, que verás en "Valor p".
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+Plantea $H_0$ y $H_1$ en cada caso.
+
+a) Un cable debe resistir en promedio 500 N; se quiere saber si resiste menos.
+
+b) Un proceso llenaba botellas con 1 L de media; se quiere saber si se desajustó.
+
+c) Un nuevo diseño promete durar más de 2000 h de media; se quiere comprobarlo.
+
+:::solucion
+**Paso 1.** a) Preocupa que resista menos: $H_0\!: \mu = 500$ contra $H_1\!: \mu < 500$.
+
+**Paso 2.** b) Desajustarse puede ser hacia arriba o hacia abajo: $H_0\!: \mu = 1$ contra $H_1\!: \mu \ne 1$.
+
+**Paso 3.** c) Lo que se quiere mostrar va en $H_1$: $H_0\!: \mu = 2000$ contra $H_1\!: \mu > 2000$.
+
+**Comprobación.** En los tres, la igualdad está en $H_0$ y la sospecha en $H_1$.
+
+**Respuesta:** a) $\mu < 500$; b) $\mu \ne 1$; c) $\boxed{H_0\!: \mu = 2000,\ H_1\!: \mu > 2000}$.
+:::
+
+### Ejercicio 2 (nivel 2)
+
+Con los datos del ejemplo, prueba ahora $H_1\!: \mu > 5$ con $\alpha = 0.05$.
+
+:::solucion
+**Paso 1.** $H_0\!: \mu = 5$ contra $H_1\!: \mu > 5$. Una cola, derecha.
+
+**Paso 2.** $z_0 = 2.40$, igual que antes. Región: $z_0 > 1.645$.
+
+**Paso 3.** $2.40 > 1.645$: se rechaza $H_0$; la media de la línea es mayor que 5 V.
+
+**Comprobación.** Si se rechaza con la frontera de dos colas (1.960), con la de una cola (1.645), más baja, también.
+
+**Respuesta:** $\boxed{2.40 > 1.645}$: se rechaza $H_0$.
+:::
+
+### Ejercicio 3 (nivel 2)
+
+Repite el ejemplo (dos colas, $\alpha = 0.05$) con una media muestral de 5.05 V.
+
+:::solucion
+**Paso 1.** $z_0 = (5.05 - 5)/0.03333 = 1.50$.
+
+**Paso 2.** $|1.50| < 1.960$: no cae en la región de rechazo.
+
+**Paso 3.** No se rechaza $H_0$: con estos datos no hay pruebas de que la media sea distinta de 5 V.
+
+**Comprobación.** El intervalo de 95 % sería $5.05 \pm 0.0653$, de 4.9847 a 5.1153, y contiene al 5: coherente con no rechazar.
+
+**Respuesta:** $\boxed{z_0 = 1.50}$: no se rechaza $H_0$.
+:::
+
+### Ejercicio 4 (nivel 2)
+
+Di si cada frase es verdadera o falsa y justifica.
+
+a) Si no se rechaza $H_0\!: \mu = 5$, queda demostrado que $\mu = 5$.
+
+b) La hipótesis nula siempre lleva el signo igual.
+
+c) Con los mismos datos, una prueba de una cola puede rechazar $H_0$ cuando la de dos colas no la rechaza.
+
+:::solucion
+**Paso 1.** a) Falsa: no rechazar solo dice que los datos no alcanzan; $\mu$ podría ser 5.01 y la muestra no notarlo.
+
+**Paso 2.** b) Verdadera: la igualdad va en $H_0$.
+
+**Paso 3.** c) Verdadera: con $z_0 = 1.80$ y $\alpha = 0.05$, se pasa de 1.645 pero no de 1.960.
+
+**Comprobación.** (c) es la razón por la que las colas se eligen antes de ver los datos.
+
+**Respuesta:** a) falsa; b) verdadera; c) $\boxed{\text{verdadera}}$.
+:::
+
+### Ejercicio 5 (nivel 3)
+
+Sin calcular $z_0$, usa solo el intervalo de 95 % del ejemplo, $5.0147 < \mu < 5.1453$ V, para decidir a dos colas con $\alpha = 0.05$: a) $H_0\!: \mu = 5$; b) $H_0\!: \mu = 5.1$. Comprueba (b) con $z_0$.
+
+:::solucion
+**Paso 1.** La regla: con $\alpha = 0.05$ a dos colas, se rechaza $H_0$ si y solo si $\mu_0$ queda fuera del intervalo de 95 %.
+
+**Paso 2.** a) 5 está fuera: se rechaza. b) 5.1 está dentro: no se rechaza.
+
+**Paso 3.** Comprobación de (b): $z_0 = (5.08 - 5.1)/0.03333 = -0.60$; $|-0.60| < 1.960$, no se rechaza.
+
+**Comprobación.** Los dos caminos dicen lo mismo para 5.1, y (a) coincide con el ejemplo.
+
+**Respuesta:** a) se rechaza; b) $\boxed{\text{no se rechaza, } z_0 = -0.60}$.
+:::
+
+## Resumen
+
+- $H_0$ con igualdad; $H_1$ de dos colas ($\ne$) o de una ($>$ o $<$), según la pregunta.
+- Estadístico $z_0 = (\bar{x} - \mu_0)/(\sigma/\sqrt{n})$; con $\alpha = 0.05$, fronteras $\pm 1.960$ (dos colas) o $1.645$ (una).
+- Conclusión: "se rechaza $H_0$" o "no se rechaza $H_0$", nunca "se acepta".
+- A dos colas, rechazar con $\alpha$ equivale a que $\mu_0$ quede fuera del intervalo de nivel $1 - \alpha$.

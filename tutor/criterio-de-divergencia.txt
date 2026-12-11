@@ -1,0 +1,122 @@
+# Criterio de divergencia
+
+La mayoría de las series no se pueden sumar con una fórmula, así que lo primero es saber si convergen. En esta lección aprendes el criterio más rápido de todos, que descarta muchas series con un solo límite, y su gran limitación.
+
+## La idea
+
+Si sumas infinitas veces algo que no se achica, por ejemplo números que se acercan a $\tfrac12$, cada término añade casi medio a la suma. La suma crece sin tope. Para que una serie tenga alguna posibilidad de converger, sus términos tienen que irse a cero.
+
+Pero que se vayan a cero no alcanza. Pueden achicarse tan despacio que la suma igual crezca sin tope.
+
+:::analogia
+Es como ahorrar: si cada mes guardas al menos un dólar, a la larga juntas cualquier cantidad. Para que tus ahorros se queden bajo un tope, lo que guardas cada mes tiene que bajar a cero. Pero si baja muy lento, aun así puedes juntar cualquier cantidad.
+:::
+
+## Cómo se escribe
+
+Si una serie converge, sus sumas parciales $S_n$ y $S_{n-1}$ se acercan al mismo número $S$, así que $a_n = S_n - S_{n-1} \to S - S = 0$. Dicho al revés:
+
+:::idea
+**Criterio de divergencia.** Si $\lim_{n \to \infty} a_n \neq 0$, o el límite no existe, la serie $\sum a_n$ diverge.
+:::
+
+Lo que el criterio **no** dice: si $a_n \to 0$, la serie puede converger o diverger. El ejemplo clásico es la **serie armónica**:
+
+$$ \sum_{n=1}^{\infty} \frac1n = 1 + \frac12 + \frac13 + \frac14 + \cdots $$
+
+Sus términos van a 0, pero diverge. Para verlo, agrupa:
+
+$$ 1 + \frac12 + \underbrace{\left(\frac13 + \frac14\right)}_{> \frac12} + \underbrace{\left(\frac15 + \cdots + \frac18\right)}_{> \frac12} + \underbrace{\left(\frac19 + \cdots + \frac1{16}\right)}_{> \frac12} + \cdots $$
+
+En cada grupo hay tantos términos como el último denominador del grupo anterior, y cada uno es al menos el último del grupo, así que el grupo suma más de $\tfrac12$. Hay infinitos grupos, así que la suma crece sin tope.
+
+## Ejemplo guiado
+
+### Ejemplo 1. Términos que no van a cero
+
+**Enunciado.** ¿Converge $\displaystyle\sum_{n=1}^{\infty} \frac{n}{2n + 1}$?
+
+**Paso 1. Límite del término.** $\dfrac{n}{2n + 1} = \dfrac{1}{2 + 1/n} \to \dfrac12$.
+
+**Paso 2.** El límite no es 0: por el criterio de divergencia, diverge.
+
+**Comprobación.** $a_{100} = \tfrac{100}{201} \approx 0.498$: los términos se quedan cerca de $\tfrac12$.
+
+**Respuesta:** $\boxed{\text{Diverge}}$
+
+### Ejemplo 2. Cuando el criterio no decide
+
+**Enunciado.** ¿Qué dice el criterio de divergencia de la serie armónica?
+
+**Paso 1.** $\dfrac1n \to 0$: el criterio no se cumple y no decide nada.
+
+**Paso 2.** La agrupación de arriba muestra que diverge: hasta $n = 2^k$ la suma es al menos $1 + \dfrac{k}{2}$, y eso crece sin tope.
+
+**Comprobación.** Con $k = 2$ ($n = 4$): $S_4 = 1 + \tfrac12 + \tfrac13 + \tfrac14 = \tfrac{25}{12} \approx 2.083$, mayor que $1 + 1 = 2$.
+
+**Respuesta:** $\boxed{\text{El criterio no decide; la armónica diverge}}$
+
+## Errores comunes
+
+:::cuidado
+- **Concluir que converge porque $a_n \to 0$.** El criterio solo sirve para mostrar que diverge. Con $a_n \to 0$ hay que usar otro criterio.
+- **Calcular el límite de $S_n$ en vez del de $a_n$.** Este criterio mira solo los términos.
+- **Olvidar el caso en que el límite no existe.** $\sum (-1)^n$ diverge porque $(-1)^n$ no tiene límite.
+:::
+
+## En la práctica
+
+:::practica
+Antes de cualquier otro criterio, mira si los términos van a cero: cuesta un límite y descarta muchas series. La armónica, por su parte, aparece en problemas de reparto y de apilar bloques, y crece tan despacio que con un millón de términos la suma apenas pasa de 14.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+¿Converge $\displaystyle\sum_{n=1}^{\infty} \frac{n^2 + 1}{3n^2}$?
+
+:::solucion
+**Paso 1.** $\dfrac{n^2 + 1}{3n^2} = \dfrac13 + \dfrac{1}{3n^2} \to \dfrac13$.
+
+**Paso 2.** El límite no es 0: diverge.
+
+**Comprobación.** $a_{10} = \tfrac{101}{300} \approx 0.337$, cerca de $\tfrac13$.
+
+**Respuesta:** $\boxed{\text{Diverge}}$
+:::
+
+### Ejercicio 2 (nivel 2)
+
+¿Converge $\displaystyle\sum_{n=1}^{\infty} \left(1 + \frac1n\right)^n$?
+
+:::solucion
+**Paso 1.** El término tiene límite $e$: es el límite de $(1 + x)^{1/x}$ cuando $x \to 0$ de la lección "Límites exponenciales y logarítmicos", con $x = \dfrac1n$.
+
+**Paso 2.** $e \neq 0$: diverge.
+
+**Comprobación.** $a_{100} = 1.01^{100} \approx 2.705$, cerca de $e \approx 2.718$.
+
+**Respuesta:** $\boxed{\text{Diverge}}$
+:::
+
+### Ejercicio 3 (nivel 3)
+
+Verdadero o falso. Justifica: "Si $a_n \to 0$, entonces $\sum a_n$ converge".
+
+:::solucion
+**Paso 1.** Busca una serie con términos que van a 0 y que diverja: la armónica, $\sum \dfrac1n$.
+
+**Paso 2.** $\dfrac1n \to 0$, y agrupando sus términos cada grupo suma más de $\tfrac12$: diverge.
+
+**Comprobación.** $S_8 = 1 + \tfrac12 + \tfrac13 + \cdots + \tfrac18 \approx 2.718$, mayor que $1 + \tfrac32 = 2.5$, como dice la agrupación con $k = 3$.
+
+**Respuesta:** $\boxed{\text{Falso}}$
+:::
+
+## Resumen
+
+- Si $a_n$ no va a 0 (o no tiene límite), $\sum a_n$ diverge.
+- Si $a_n \to 0$, el criterio no dice nada.
+- La serie armónica $\sum 1/n$ diverge aunque sus términos van a 0.
+- Es el primer criterio que conviene probar: cuesta un solo límite.

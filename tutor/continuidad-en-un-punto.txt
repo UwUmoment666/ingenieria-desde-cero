@@ -1,0 +1,140 @@
+# Continuidad en un punto
+
+En esta lección aprendes qué quiere decir que una función sea continua en un punto: que su gráfica pase por ahí sin romperse. La definición junta lo que ya sabes de límites con el valor de la función, y sirve para clasificar las formas en que una gráfica se puede romper.
+
+## La idea
+
+Una función es continua en un punto si puedes dibujar su gráfica por ese punto sin levantar el lápiz. En términos de límites: hacia donde va la función ($\lim f(x)$) tiene que ser justo donde está ($f(a)$).
+
+:::analogia
+Es como un puente. Para cruzar sin caerte hacen falta tres cosas: que haya un tablón en el centro ($f(a)$ existe), que los dos lados del puente lleguen a la misma altura (el límite existe) y que el tablón esté a esa altura (son iguales). Si falta cualquiera, te caes.
+:::
+
+## Cómo se escribe
+
+$f$ es **continua en $a$** si se cumplen las tres condiciones:
+
+1. $f(a)$ existe.
+2. $\lim_{x \to a} f(x)$ existe.
+3. $\lim_{x \to a} f(x) = f(a)$.
+
+Si falla alguna, $f$ es **discontinua** en $a$, y $a$ es un punto de discontinuidad.
+
+### Tipos de discontinuidad
+
+| Tipo | Qué pasa | Cómo se ve |
+|---|---|---|
+| Evitable | el límite existe, pero $f(a)$ no existe o es distinto | un hueco, quizá con un punto suelto |
+| De salto | los dos laterales existen y son distintos | un escalón |
+| Infinita | algún lateral es $\infty$ o $-\infty$ | una asíntota vertical |
+
+La evitable se llama así porque se **arregla** cambiando un solo valor: si se define $f(a)$ igual al límite, la función queda continua. Las otras dos no tienen arreglo.
+
+![Los tres tipos de discontinuidad en tres paneles](fig-continuidad-en-un-punto-01.svg)
+<!-- FIGURA:
+Tipo: gráfica, tres paneles lado a lado, ancho 520.
+Elementos: cada panel con ejes x e y cortos, con punta, y una marca en x = 1 con su número. Panel 1: la recta y = x + 1 en línea continua, de x = −0.5 a x = 2.5, con un hueco (círculo vacío) en (1, 2) y un punto marcado (círculo relleno) suelto en (1, 1). Panel 2: la recta horizontal y = 1 en línea continua, de x = −0.5 a x = 1, terminada en un hueco en (1, 1); la recta horizontal y = 2.5 en línea continua, de x = 1 a x = 2.5, que empieza en un punto marcado en (1, 2.5). Panel 3: la curva y = 1/(x − 1) en línea continua, en dos ramas, de x = −0.5 a x = 0.75 y de x = 1.25 a x = 2.5, con y recortada entre −3 y 3, y la recta punteada vertical x = 1.
+Valores: la marca de x = 1 lleva su número en cada panel.
+Flechas: ninguna, salvo las puntas de los ejes.
+Etiquetas: bajo cada panel, centrado: "evitable", "de salto", "infinita". Ejes con su letra junto a la punta.
+-->
+
+:::idea
+$f$ es continua en $a$ si $f(a)$ existe, el límite existe y son iguales. Si no, la discontinuidad es evitable (hay límite: se arregla redefiniendo $f(a)$), de salto (laterales distintos) o infinita (algún lateral es $\pm\infty$).
+:::
+
+## Ejemplo guiado
+
+**Enunciado.** Sea
+
+$$ f(x) = \begin{cases} \frac{x^2 - 4}{x - 2} & \text{si } x \ne 2 \\ 3 & \text{si } x = 2 \end{cases} $$
+
+¿Es continua en $x = 2$? Si no, di de qué tipo es la discontinuidad y cómo se arregla.
+
+**Paso 1. Condición 1.** $f(2) = 3$: existe.
+
+**Paso 2. Condición 2.** Para $x \ne 2$, $\dfrac{(x - 2)(x + 2)}{x - 2} = x + 2$, que va a 4. El límite existe y vale 4.
+
+**Paso 3. Condición 3.** $4 \ne 3$: falla.
+
+**Paso 4. Tipo.** Hay límite, así que es evitable. Se arregla definiendo $f(2) = 4$: entonces $f$ es la recta $x + 2$ entera.
+
+**Comprobación.** $f(1.99) = 3.99$ y $f(2.01) = 4.01$: la gráfica va hacia la altura 4 y el punto está en 3.
+
+**Respuesta:** $\boxed{\text{no es continua en } x = 2}$; la discontinuidad es evitable y se arregla con $f(2) = 4$.
+
+## Errores comunes
+
+:::cuidado
+- **Revisar solo que $f(a)$ exista.** En el ejemplo $f(2)$ existe y la función no es continua.
+- **Llamar evitable a un salto.** Si los laterales son distintos, ningún valor de $f(a)$ arregla la gráfica.
+- **Decir que $\dfrac{1}{x}$ es discontinua en 5.** Es continua en todo punto de su dominio; su única discontinuidad está en 0.
+- **Confundir "no está definida" con "discontinuidad infinita".** $\dfrac{x^2 - 4}{x - 2}$ no está definida en 2, pero allí tiene un hueco, no una asíntota.
+:::
+
+## En la práctica
+
+:::practica
+Casi todos los modelos físicos son continuos: la posición de un objeto no salta de un lugar a otro. Por eso una discontinuidad en un modelo llama la atención. Un salto suele ser una idealización de un cambio muy rápido, como cerrar un interruptor, y una discontinuidad infinita avisa de un valor donde el modelo deja de valer.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+¿Es continua $f(x) = \dfrac{1}{x - 1}$ en $x = 1$? Si no, ¿de qué tipo es la discontinuidad?
+
+:::solucion
+**Paso 1.** $f(1) = \dfrac{1}{0}$: no existe. Ya falla la condición 1.
+
+**Paso 2. Tipo.** Por la derecha, positivo entre positivo pequeño: $\infty$. Por la izquierda, $-\infty$.
+
+**Comprobación.** $f(1.001) = 1000$ y $f(0.999) = -1000$.
+
+**Respuesta:** $\boxed{\text{no es continua; discontinuidad infinita}}$
+:::
+
+### Ejercicio 2 (nivel 2)
+
+Sea
+
+$$ g(x) = \begin{cases} 2 & \text{si } x < 1 \\ x^2 & \text{si } 1 \le x \le 2 \\ 6 - x & \text{si } x > 2 \end{cases} $$
+
+Estudia la continuidad de $g$ en $x = 1$ y en $x = 2$.
+
+:::solucion
+**Paso 1. En $x = 1$.** $g(1) = 1^2 = 1$. Por la izquierda, $2 \to 2$. Por la derecha, $x^2 \to 1$. Laterales distintos: el límite no existe.
+
+**Paso 2. Tipo en 1.** Laterales finitos y distintos: de salto.
+
+**Paso 3. En $x = 2$.** $g(2) = 4$. Por la izquierda, $x^2 \to 4$. Por la derecha, $6 - x \to 4$. El límite es 4 e igual a $g(2)$.
+
+**Comprobación.** Es la función del ejercicio 3 de "Funciones definidas por partes": allí ya se vio que la gráfica salta en 1 y no en 2.
+
+**Respuesta:** en $x = 1$, $\boxed{\text{discontinuidad de salto}}$; en $x = 2$, $\boxed{\text{continua}}$.
+:::
+
+### Ejercicio 3 (nivel 3)
+
+Halla y clasifica las discontinuidades de $f(x) = \dfrac{x^2 - x}{x^2 - 1}$.
+
+:::solucion
+**Paso 1. Dónde no está definida.** $x^2 - 1 = 0$ en $x = 1$ y $x = -1$. En el resto es un cociente de polinomios con denominador distinto de 0: continua.
+
+**Paso 2. Simplificar.** $\dfrac{x(x - 1)}{(x - 1)(x + 1)} = \dfrac{x}{x + 1}$, para $x \ne 1$.
+
+**Paso 3. En $x = 1$.** El límite es $\dfrac{1}{1 + 1} = \dfrac{1}{2}$: existe. $f(1)$ no. Evitable.
+
+**Paso 4. En $x = -1$.** $\dfrac{x}{x + 1}$ da $\dfrac{-1}{0}$: un lateral es infinito. Infinita.
+
+**Comprobación.** $f(0.99) = \dfrac{0.99}{1.99} \approx 0.4975$, cerca de 0.5. $f(-0.99) = \dfrac{-0.99}{0.01} = -99$, enorme.
+
+**Respuesta:** en $x = 1$, $\boxed{\text{evitable, con límite } \dfrac{1}{2}}$; en $x = -1$, $\boxed{\text{infinita}}$.
+:::
+
+## Resumen
+
+- Continua en $a$: $f(a)$ existe, $\lim_{x \to a} f(x)$ existe y son iguales.
+- Evitable: hay límite pero no coincide con $f(a)$ o $f(a)$ no existe. Se arregla redefiniendo $f(a)$.
+- De salto: laterales finitos y distintos.
+- Infinita: algún lateral es $\pm\infty$; hay asíntota vertical.

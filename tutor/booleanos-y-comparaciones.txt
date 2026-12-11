@@ -1,0 +1,179 @@
+# Booleanos y comparaciones
+
+Muchas preguntas de un programa se responden con sí o no: ¿la corriente pasa del límite?, ¿la nota alcanza para aprobar? En esta lección ves el tipo de dato que guarda esas respuestas y cómo se hacen las preguntas.
+
+## La idea
+
+Una comparación entre dos valores tiene solo dos respuestas posibles: es verdad o es mentira. Python las guarda en un tipo de dato propio, el **booleano**, con dos valores: `True` (verdadero) y `False` (falso).
+
+:::analogia
+Es como un interruptor de luz: está encendido o apagado, sin puntos intermedios. Una comparación pone el interruptor en una de las dos posiciones.
+:::
+
+## Cómo se escribe
+
+Los seis **operadores de comparación** dan siempre un booleano:
+
+| Operador | Pregunta | Ejemplo y resultado |
+|---|---|---|
+| `==` | ¿son iguales? | `5 == 5` da `True` |
+| `!=` | ¿son distintos? | `5 != 5` da `False` |
+| `<` | ¿menor que? | `3 < 7` da `True` |
+| `>` | ¿mayor que? | `3 > 7` da `False` |
+| `<=` | ¿menor o igual que? | `7 <= 7` da `True` |
+| `>=` | ¿mayor o igual que? | `2 >= 7` da `False` |
+
+`True` y `False` se escriben con la primera letra en mayúscula y sin comillas. El resultado de una comparación se puede guardar en una variable, como cualquier otro valor. Un `==` pregunta; un solo `=` asigna.
+
+### Dos flotantes no se comparan con ==
+
+Como los flotantes son aproximaciones, dos cuentas que en papel dan lo mismo pueden diferir en la última cifra, y `==` da `False`. Para preguntar si dos flotantes son iguales se mira si su diferencia es muy pequeña, con `abs`, que da el valor absoluto:
+
+```python
+abs(a - b) < 1e-9
+```
+
+El `1e-9` es la **tolerancia**: cuánto pueden diferir para considerarlos iguales. $10^{-9}$ sirve para números de tamaño normal.
+
+:::idea
+Una comparación da un booleano, `True` o `False`. `==` pregunta si dos valores son iguales; para dos flotantes se pregunta si su diferencia es menor que una tolerancia.
+:::
+
+## Ejemplo guiado
+
+**Enunciado.** Un fusible aguanta hasta 0.5 A. Escribe un programa que diga si una corriente de 0.35 A es aceptable, es decir, si es menor o igual que el límite. Pruébalo también con 0.62 A.
+
+**Paso 1. Los datos.** El límite y la corriente, en amperios.
+
+**Paso 2. La pregunta.** "Menor o igual que" es `<=`. El programa completo, con las dos corrientes:
+
+```python
+limite = 0.5  # A
+corriente = 0.35  # A
+print(corriente <= limite)
+corriente = 0.62  # A
+print(corriente <= limite)
+```
+
+```salida
+True
+False
+```
+
+**Comprobación.** El caso borde: con exactamente 0.5 A, `0.5 <= 0.5` da `True`, porque `<=` incluye el igual. El fusible aguanta su límite.
+
+```python
+limite = 0.5  # A
+corriente = 0.5  # A
+print(corriente <= limite)
+```
+
+```salida
+True
+```
+
+**Respuesta:** 0.35 A es aceptable (`True`) y 0.62 A no (`False`).
+
+## Errores comunes
+
+:::cuidado
+- **Usar `=` para comparar.** `corriente = limite` asigna; la pregunta es `corriente == limite`.
+- **Comparar flotantes con `==`.** Dos cuentas que deberían dar lo mismo pueden diferir en la última cifra. Usa una tolerancia.
+- **Escribir `true` o `"True"`.** El booleano es `True`, con mayúscula y sin comillas. `"True"` es un texto.
+- **Confundir `<` con `<=`.** Revisa siempre qué pasa en el caso borde, cuando los dos valores son iguales.
+:::
+
+## En la práctica
+
+:::practica
+Los booleanos son la base de las decisiones: en la Unidad 4, un programa hará una cosa u otra según una comparación dé `True` o `False`, y ahí también aprenderás a juntar varias comparaciones en una sola pregunta. La tolerancia para comparar flotantes es lo normal en los programas de ingeniería, donde casi ningún resultado sale exacto.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+¿Qué muestra este programa?
+
+```python
+print(5 == 5.0)
+print(3 != 3)
+print("a" == "A")
+```
+
+:::solucion
+**Paso 1.** 5 y 5.0 son de tipos distintos, pero valen lo mismo: `True`.
+
+**Paso 2.** 3 no es distinto de 3: `False`.
+
+**Paso 3.** Python distingue mayúsculas: `"a"` y `"A"` son textos distintos, `False`.
+
+**Comprobación.** Las tres líneas dan un booleano, porque son comparaciones.
+
+**Respuesta:**
+
+```salida
+True
+False
+False
+```
+:::
+
+### Ejercicio 2 (nivel 2)
+
+¿Qué muestra este programa? Explica la diferencia entre las dos líneas.
+
+```python
+print(0.1 + 0.2 == 0.3)
+print(abs(0.1 + 0.2 - 0.3) < 1e-9)
+```
+
+:::solucion
+**Paso 1.** `0.1 + 0.2` da `0.30000000000000004`, que no es exactamente `0.3`: el `==` da `False`.
+
+**Paso 2.** La diferencia es de unos $5.6 \times 10^{-17}$ (0.3 tampoco se guarda exacto), mucho menor que la tolerancia de $10^{-9}$: la segunda línea da `True`.
+
+**Comprobación.** $5.6 \times 10^{-17} < 10^{-9}$, porque $-17$ es menor que $-9$.
+
+**Respuesta:**
+
+```salida
+False
+True
+```
+
+La primera compara exacto y falla por la aproximación; la segunda acepta una diferencia diminuta.
+:::
+
+### Ejercicio 3 (nivel 2)
+
+Supón que en una elección se puede votar desde los 16 años (dato del ejemplo). Escribe un programa con `edad = 17` que muestre si esa persona puede votar. Pruébalo también con 15.
+
+:::solucion
+**Paso 1.** "Desde los 16" incluye el 16: la pregunta es `edad >= 16`.
+
+**Paso 2.** El programa con las dos edades:
+
+```python
+edad = 17
+print(edad >= 16)
+edad = 15
+print(edad >= 16)
+```
+
+```salida
+True
+False
+```
+
+**Comprobación.** Con 16, `16 >= 16` da `True`: el caso borde puede votar, como dice el enunciado.
+
+**Respuesta:** con 17 muestra `True` y con 15, `False`.
+:::
+
+## Resumen
+
+- Un booleano tiene dos valores: `True` y `False`, con mayúscula y sin comillas.
+- Las comparaciones son `==`, `!=`, `<`, `>`, `<=` y `>=`, y dan siempre un booleano.
+- `==` compara; `=` asigna.
+- Dos flotantes se comparan con una tolerancia: `abs(a - b) < 1e-9`.

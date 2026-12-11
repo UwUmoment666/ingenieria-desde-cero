@@ -1,0 +1,174 @@
+# Área entre curvas
+
+En esta lección aprendes a calcular el área de una región limitada por dos curvas. Es la primera aplicación de la integral definida: ya no el área bajo una curva, sino la que queda encerrada entre dos.
+
+## La idea
+
+Corta la región en tiras verticales delgadas. Cada tira va desde la curva de abajo hasta la de arriba: su altura es "arriba menos abajo" y su ancho es $dx$. Sumar todas las tiras es integrar esa diferencia. Como la resta es de alturas, no importa si las curvas están sobre o bajo el eje $x$.
+
+![La región entre y = x + 2 e y = x², de −1 a 2](fig-area-entre-curvas-01.svg)
+<!-- FIGURA:
+Tipo: gráfica, ancho 340, con la misma escala en los dos ejes.
+Elementos: eje x de −2 a 3 con marcas en −1, 1 y 2. Eje y de −0.5 a 5 con marcas en 1, 2, 3 y 4. La recta y = x + 2 en línea continua, de x = −1.6 a x = 2.5. La parábola y = x² en línea discontinua, de x = −1.6 a x = 2.2. Región con rayado diagonal entre las dos, de x = −1 a x = 2. Puntos marcados en (−1, 1) y en (2, 4). Una tira vertical punteada en x = 0.5, de (0.5, 0.25) a (0.5, 2.5).
+Valores: las marcas de los ejes llevan sus números.
+Flechas: solo las puntas de los ejes.
+Etiquetas: "y = x + 2" junto a la recta, arriba a la derecha. "y = x²" junto a la parábola, a la izquierda, cerca de (−1.5, 2.6). "(−1, 1)" a la izquierda de su punto. "(2, 4)" a la derecha de su punto. Ejes con su letra junto a la punta.
+-->
+
+:::analogia
+Es como medir el agua que cabe entre el fondo de un río y la superficie. En cada punto mides la profundidad, superficie menos fondo, y sumas. No importa a qué altura sobre el mar esté el río.
+:::
+
+## Cómo se escribe
+
+### En $x$
+
+Si $f(x) \ge g(x)$ en $[a, b]$:
+
+$$ A = \int_a^b \left[f(x) - g(x)\right]dx $$
+
+### Los pasos
+
+1. **Dibuja** las dos curvas, aunque sea a mano.
+2. **Halla los cortes** igualando $f(x) = g(x)$. Si el problema no da los límites, son ellos.
+3. **Decide cuál va arriba** probando un número entre los cortes.
+4. **Integra** arriba menos abajo.
+
+Si las curvas se cruzan dentro del intervalo, la de arriba cambia: se parte en cada cruce y se suman las áreas.
+
+### En $y$
+
+Si la región se describe mejor de lado, con curvas $x = f(y)$, se usan tiras horizontales:
+
+$$ A = \int_c^d \left[x_{\text{derecha}} - x_{\text{izquierda}}\right]dy $$
+
+Conviene cuando, en $x$, la curva de abajo o la de arriba cambia a mitad de camino.
+
+![La región entre x = y²/2 y x = y + 4, con una tira horizontal](fig-area-entre-curvas-02.svg)
+<!-- FIGURA:
+Tipo: gráfica, ancho 340, con la misma escala en los dos ejes.
+Elementos: eje x de −1 a 9 con marcas en 2, 4, 6 y 8. Eje y de −3 a 5 con marcas en −2, 2 y 4. La parábola x = y²/2 en línea discontinua, para y de −2.8 a 4.2 (pasa por (0, 0), (2, −2), (2, 2) y (8, 4)). La recta x = y + 4 en línea continua, para y de −2.8 a 4.6 (pasa por (2, −2) y (8, 4)). Región con rayado diagonal entre las dos, de y = −2 a y = 4. Puntos marcados en (2, −2) y en (8, 4). Una tira horizontal punteada en y = 1, de (0.5, 1) a (5, 1).
+Valores: las marcas de los ejes llevan sus números.
+Flechas: solo las puntas de los ejes.
+Etiquetas: "x = y + 4" junto a la recta, abajo a la derecha. "x = y²/2" junto a la parábola, arriba a la izquierda, cerca de (3.5, 3.4). "(2, −2)" a la izquierda de su punto. "(8, 4)" a la derecha de su punto. Ejes con su letra junto a la punta.
+-->
+
+:::idea
+Área entre curvas: $\int$ (arriba − abajo) $dx$ entre los cortes, o $\int$ (derecha − izquierda) $dy$. Si las curvas se cruzan, se parte en cada cruce.
+:::
+
+## Ejemplo guiado
+
+**Enunciado.** Halla el área entre $y = x + 2$ y $y = x^2$.
+
+**Paso 1. Cortes.** $x^2 = x + 2$, o $x^2 - x - 2 = 0$, o $(x - 2)(x + 1) = 0$: $x = -1$ y $x = 2$.
+
+**Paso 2. Arriba.** Con $x = 0$: la recta vale 2 y la parábola 0. Arriba va la recta.
+
+**Paso 3. Integrar.**
+
+$$ \int_{-1}^{2}\left(x + 2 - x^2\right)dx = \frac{x^2}{2} + 2x - \frac{x^3}{3}\Big|_{-1}^{2} = \left(2 + 4 - \frac{8}{3}\right) - \left(\frac{1}{2} - 2 + \frac{1}{3}\right) = \frac{10}{3} + \frac{7}{6} = \frac{9}{2} $$
+
+**Comprobación.** La región cabe en un rectángulo de 3 de ancho por 4 de alto, de área 12, y ocupa menos de la mitad: 4.5 es razonable.
+
+**Respuesta:** $\boxed{\dfrac{9}{2}}$
+
+## Errores comunes
+
+:::cuidado
+- **Restar al revés.** Abajo menos arriba da el área con signo menos.
+- **No partir en un cruce.** Si las curvas se cruzan, una sola integral resta áreas en vez de sumarlas.
+- **Usar $x$ con curvas en $y$.** Si integras en $y$, los límites son valores de $y$ y las curvas se escriben como $x = \ldots$
+:::
+
+## En la práctica
+
+:::practica
+En economía, el área entre la curva de demanda y el precio es la ganancia de los compradores. En ingeniería, el área entre la curva de una pieza y su molde dice cuánto material sobra. Siempre es lo mismo: la diferencia de dos alturas, sumada.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+Halla el área entre $y = x$ y $y = x^2$.
+
+:::solucion
+**Paso 1.** Cortes: $x^2 = x$ da $x = 0$ y $x = 1$. Con $x = 0.5$, la recta vale 0.5 y la parábola 0.25: arriba la recta.
+
+**Paso 2.** $\int_0^1 (x - x^2)\,dx = \dfrac{1}{2} - \dfrac{1}{3} = \dfrac{1}{6}$.
+
+**Comprobación.** Es el triángulo bajo la recta, $\dfrac{1}{2}$, menos el área bajo la parábola, $\dfrac{1}{3}$.
+
+**Respuesta:** $\boxed{\dfrac{1}{6}}$
+:::
+
+### Ejercicio 2 (nivel 2)
+
+Halla el área entre $y = \cos x$ y $y = \sin x$ para $0 \le x \le \dfrac{\pi}{4}$.
+
+:::solucion
+**Paso 1.** En ese tramo, $\cos x \ge \sin x$ (se cortan en $\dfrac{\pi}{4}$).
+
+**Paso 2.** $\int_0^{\pi/4}(\cos x - \sin x)\,dx = \sin x + \cos x\Big|_0^{\pi/4} = \sqrt{2} - 1$.
+
+**Comprobación.** $\sqrt{2} - 1 \approx 0.414$. En $x = 0$ la distancia entre las curvas es 1 y en $\dfrac{\pi}{4}$ es 0; un triángulo con esa altura y base $\dfrac{\pi}{4}$ mediría $\approx 0.39$. Las curvas se separan algo más que una recta, así que 0.414 tiene sentido.
+
+**Respuesta:** $\boxed{\sqrt{2} - 1}$
+:::
+
+### Ejercicio 3 (nivel 2)
+
+Halla el área entre $x = y^2$ y $x = 2 - y^2$.
+
+:::solucion
+**Paso 1. Cortes en $y$.** $y^2 = 2 - y^2$ da $y^2 = 1$: $y = -1$ y $y = 1$.
+
+**Paso 2. Derecha.** Con $y = 0$: $2 - y^2 = 2$ y $y^2 = 0$. A la derecha va $x = 2 - y^2$.
+
+**Paso 3.** $\int_{-1}^{1}(2 - 2y^2)\,dy = 2y - \dfrac{2y^3}{3}\Big|_{-1}^{1} = \dfrac{4}{3} - \left(-\dfrac{4}{3}\right) = \dfrac{8}{3}$.
+
+**Comprobación.** El integrando es par: $2\int_0^1 (2 - 2y^2)\,dy = 2 \cdot \dfrac{4}{3}$.
+
+**Respuesta:** $\boxed{\dfrac{8}{3}}$
+:::
+
+### Ejercicio 4 (nivel 2)
+
+Halla el área entre $y = x^3$ y $y = x$ para $-1 \le x \le 1$.
+
+:::solucion
+**Paso 1. Cruces.** $x^3 = x$ en $-1$, 0 y 1. Entre $-1$ y 0, con $x = -0.5$: $x^3 = -0.125$ está arriba de $x = -0.5$. Entre 0 y 1, la recta está arriba.
+
+**Paso 2. Partir.** $\int_{-1}^{0}(x^3 - x)\,dx + \int_0^1 (x - x^3)\,dx = \dfrac{1}{4} + \dfrac{1}{4}$.
+
+**Comprobación.** Sin partir, $\int_{-1}^{1}(x - x^3)\,dx = 0$, porque es impar: la resta de dos áreas iguales. Por eso hay que partir.
+
+**Respuesta:** $\boxed{\dfrac{1}{2}}$
+:::
+
+### Ejercicio 5 (nivel 3)
+
+Halla el área entre la parábola $y^2 = 2x$ y la recta $y = x - 4$ (la figura 02).
+
+:::solucion
+**Paso 1. En $y$.** La parábola es $x = \dfrac{y^2}{2}$ y la recta, $x = y + 4$.
+
+**Paso 2. Cortes.** $\dfrac{y^2}{2} = y + 4$ da $y^2 - 2y - 8 = 0$, o $(y - 4)(y + 2) = 0$: $y = -2$ y $y = 4$.
+
+**Paso 3. Derecha.** Con $y = 0$: la recta da 4 y la parábola 0. A la derecha, la recta.
+
+**Paso 4.**
+
+$$ \int_{-2}^{4}\left(y + 4 - \frac{y^2}{2}\right)dy = \frac{y^2}{2} + 4y - \frac{y^3}{6}\Big|_{-2}^{4} = \frac{40}{3} - \left(-\frac{14}{3}\right) = 18 $$
+
+**Comprobación.** En $x$, la curva de abajo es la parábola de 0 a 2 y la recta de 2 a 8: harían falta dos integrales. En $y$ basta una.
+
+**Respuesta:** $\boxed{18}$
+:::
+
+## Resumen
+
+- $A = \int_a^b$ (arriba − abajo) $dx$, con los cortes como límites.
+- Si las curvas se cruzan, se parte en cada cruce.
+- En $y$: $\int_c^d$ (derecha − izquierda) $dy$, cuando así basta una sola integral.

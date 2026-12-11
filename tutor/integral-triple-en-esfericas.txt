@@ -1,0 +1,167 @@
+# Integral triple en coordenadas esféricas
+
+Una bola no tiene un eje preferido: es igual en todas las direcciones. En cilíndricas, sus límites todavía llevan raíces. En esta lección aprendes a integrar en sólidos redondos de verdad, como bolas, cascarones y conos con tapa esférica, usando coordenadas esféricas.
+
+## La idea
+
+En la lección "Coordenadas esféricas" un punto se describe con $(\rho, \theta, \phi)$: $\rho$ es la distancia al origen, $\theta$ el ángulo alrededor del eje $z$ (el mismo de las cilíndricas) y $\phi$ el ángulo medido desde el eje $z$, entre 0 y $\pi$.
+
+$$ x = \rho\sin\phi\cos\theta, \qquad y = \rho\sin\phi\sin\theta, \qquad z = \rho\cos\phi $$
+
+En esféricas, la bola de radio $a$ es simplemente $0 \le \rho \le a$, $0 \le \theta \le 2\pi$, $0 \le \phi \le \pi$.
+
+Para integrar hace falta el volumen de una cajita esférica: la que queda entre $\rho$ y $\rho + d\rho$, entre $\phi$ y $\phi + d\phi$, y entre $\theta$ y $\theta + d\theta$. Es casi una caja, y sus tres lados miden:
+
+- $d\rho$, hacia afuera;
+- $\rho\,d\phi$, un arco de radio $\rho$ al cambiar $\phi$;
+- $\rho\sin\phi\,d\theta$, un arco al girar alrededor del eje $z$, cuyo radio es la distancia al eje, $\rho\sin\phi$.
+
+Multiplicando:
+
+$$ dV = \rho^2\sin\phi\,d\rho\,d\phi\,d\theta $$
+
+:::analogia
+Piensa en la Tierra cortada por meridianos (ángulo $\theta$), paralelos (ángulo $\phi$) y capas a distintas profundidades ($\rho$). Un trozo cerca del ecuador es más ancho que uno cerca del polo, aunque los ángulos sean los mismos: eso es el $\sin\phi$. Y un trozo cerca de la superficie es más grande que uno cerca del centro: eso es el $\rho^2$.
+:::
+
+## La fórmula
+
+$$ \iiint_E f\,dV = \int \int \int f(\rho\sin\phi\cos\theta, \rho\sin\phi\sin\theta, \rho\cos\phi)\,\rho^2\sin\phi\,d\rho\,d\phi\,d\theta $$
+
+con los límites de $\rho$, $\phi$ y $\theta$ que describen el sólido. Dos ayudas:
+
+- $x^2 + y^2 + z^2 = \rho^2$. La esfera $x^2 + y^2 + z^2 = 4$ es $\rho = 2$.
+- El cono $z = \sqrt{x^2 + y^2}$ forma 45 grados con el eje $z$: es $\phi = \dfrac{\pi}{4}$. El plano $z = 0$ es $\phi = \dfrac{\pi}{2}$.
+
+![Corte vertical de un cono con tapa esférica](fig-integral-triple-en-esfericas-01.svg)
+<!-- FIGURA:
+Tipo: gráfica, ancho 340, con la misma escala en los dos ejes. Corte del espacio con el plano x = 0, del lado y ≥ 0.
+Elementos: eje y de −0.3 a 2.6 con marcas en 1 y 2. Eje z de −0.3 a 2.6 con marcas en 1 y 2. El arco de la circunferencia y² + z² = 4 de (0, 2) a (2, 0), en línea continua. La recta z = y desde el origen hasta (1.414, 1.414), en línea continua. La región entre el eje z, la recta z = y y el arco, con rayado diagonal. Un arco pequeño de radio 0.6 con centro en el origen, desde el eje z, en (0, 0.6), hasta la recta, en (0.424, 0.424), en línea continua, que marca el ángulo φ.
+Valores: las marcas llevan sus números.
+Flechas: ninguna.
+Etiquetas: "y" y "z" junto a la punta de cada eje. "ρ = 2" junto al arco grande, por fuera, cerca de (1.7, 1.4). "φ = π/4" junto a la recta, a la derecha, cerca de (1.1, 0.8). "φ" junto al arco pequeño, por dentro, cerca de (0.15, 0.4).
+-->
+
+En la figura, el corte del sólido del ejemplo 2 con un plano que contiene al eje $z$. El ángulo $\phi$ se mide desde el eje $z$: el sólido es $0 \le \phi \le \dfrac{\pi}{4}$ y $0 \le \rho \le 2$. Girando el corte alrededor del eje $z$ se obtiene el sólido entero.
+
+:::idea
+En esféricas, $dV = \rho^2\sin\phi\,d\rho\,d\phi\,d\theta$. Bolas, cascarones y conos con vértice en el origen quedan con límites que son números.
+:::
+
+## Ejemplo guiado
+
+### Ejemplo 1. El volumen de una bola
+
+**Enunciado.** Halla el volumen de la bola de radio 3 centrada en el origen.
+
+**Paso 1. Límites.** $0 \le \rho \le 3$, $0 \le \phi \le \pi$, $0 \le \theta \le 2\pi$.
+
+**Paso 2. Integrar.** Los límites son números y el integrando es un producto, así que la integral se separa:
+
+$$ V = \int_0^{2\pi} d\theta \int_0^\pi \sin\phi\,d\phi \int_0^3 \rho^2\,d\rho = 2\pi \cdot 2 \cdot 9 = 36\pi $$
+
+donde $\int_0^\pi \sin\phi\,d\phi = -\cos\phi\Big|_0^\pi = 2$.
+
+**Comprobación.** $\dfrac{4}{3}\pi \cdot 3^3 = 36\pi$.
+
+**Respuesta:** $\boxed{V = 36\pi}$
+
+### Ejemplo 2. Un cono con tapa esférica
+
+**Enunciado.** Halla el volumen del sólido que está dentro del cono $z = \sqrt{x^2 + y^2}$ y dentro de la esfera $x^2 + y^2 + z^2 = 4$.
+
+**Paso 1. Límites.** El cono es $\phi = \dfrac{\pi}{4}$ y el sólido queda entre el eje $z$ y el cono: $0 \le \phi \le \dfrac{\pi}{4}$. La esfera es $\rho = 2$: $0 \le \rho \le 2$. Alrededor del eje, completo: $0 \le \theta \le 2\pi$.
+
+**Paso 2. Integrar.**
+
+$$ V = \int_0^{2\pi} d\theta \int_0^{\pi/4} \sin\phi\,d\phi \int_0^2 \rho^2\,d\rho = 2\pi\left(1 - \frac{\sqrt{2}}{2}\right)\frac{8}{3} = \frac{8\pi(2 - \sqrt{2})}{3} \approx 4.91 $$
+
+**Comprobación.** En cilíndricas: $z$ va del cono, $z = r$, a la esfera, $z = \sqrt{4 - r^2}$, con $r$ de 0 a $\sqrt{2}$. $2\pi\int_0^{\sqrt{2}} \left(\sqrt{4 - r^2} - r\right) r\,dr = 2\pi\left(\dfrac{8 - 2\sqrt{2}}{3} - \dfrac{2\sqrt{2}}{3}\right) = \dfrac{2\pi(8 - 4\sqrt{2})}{3}$, que es lo mismo.
+
+**Respuesta:** $\boxed{V = \dfrac{8\pi(2 - \sqrt{2})}{3} \approx 4.91}$
+
+## Errores comunes
+
+:::cuidado
+- **Mezclar los nombres de Teoría Electromagnética.** En la lección "Coordenadas cartesianas, cilíndricas y esféricas" de Teoría Electromagnética, la distancia al origen se llama $r$, el ángulo desde el eje $z$ se llama $\theta$ y el de alrededor, $\phi$: al revés que aquí. Allí el factor de volumen se escribe $r^2\sin\theta$. Aquí es $\rho^2\sin\phi$, con $\phi$ medido desde el eje $z$.
+- **Olvidar el $\sin\phi$.** Sin él, la bola del ejemplo 1 daría $2\pi \cdot \pi \cdot 9 = 18\pi^2$, que no es el volumen de una bola.
+- **Poner $\phi$ de 0 a $2\pi$.** $\phi$ va de 0 a $\pi$; el que da la vuelta completa es $\theta$.
+:::
+
+## En la práctica
+
+:::practica
+Los campos que salen de un punto, como la gravedad de un planeta o el campo eléctrico de una carga, y los objetos redondos, como tanques esféricos o cáscaras, se estudian en esféricas. En Teoría Electromagnética se usan todo el tiempo, con la otra convención de nombres.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+Calcula $\iiint_E (x^2 + y^2 + z^2)\,dV$ en la bola de radio 1 centrada en el origen.
+
+:::solucion
+**Paso 1.** $x^2 + y^2 + z^2 = \rho^2$, y con $dV$ queda $\rho^4\sin\phi$.
+
+**Paso 2.** $2\pi \cdot 2 \cdot \int_0^1 \rho^4\,d\rho = 4\pi \cdot \dfrac{1}{5} = \dfrac{4\pi}{5}$.
+
+**Respuesta:** $\boxed{\dfrac{4\pi}{5}}$
+:::
+
+### Ejercicio 2 (nivel 2)
+
+Halla el volumen de la media bola $x^2 + y^2 + z^2 \le 4$, $z \ge 0$.
+
+:::solucion
+**Paso 1.** $z \ge 0$ es $0 \le \phi \le \dfrac{\pi}{2}$.
+
+**Paso 2.** $2\pi \cdot \int_0^{\pi/2} \sin\phi\,d\phi \cdot \int_0^2 \rho^2\,d\rho = 2\pi \cdot 1 \cdot \dfrac{8}{3} = \dfrac{16\pi}{3}$.
+
+**Comprobación.** La mitad de $\dfrac{4}{3}\pi \cdot 8 = \dfrac{32\pi}{3}$.
+
+**Respuesta:** $\boxed{\dfrac{16\pi}{3}}$
+:::
+
+### Ejercicio 3 (nivel 2)
+
+Calcula $\iiint_E z\,dV$ en la media bola $x^2 + y^2 + z^2 \le 1$, $z \ge 0$.
+
+:::solucion
+**Paso 1.** $z = \rho\cos\phi$, y con $dV$ queda $\rho^3\cos\phi\sin\phi$.
+
+**Paso 2.** $\int_0^{2\pi} d\theta \int_0^{\pi/2} \cos\phi\sin\phi\,d\phi \int_0^1 \rho^3\,d\rho = 2\pi \cdot \dfrac{1}{2} \cdot \dfrac{1}{4} = \dfrac{\pi}{4}$.
+
+**Respuesta:** $\boxed{\dfrac{\pi}{4}}$
+:::
+
+### Ejercicio 4 (nivel 2)
+
+Halla el volumen del cascarón entre las esferas de radio 1 y 2 centradas en el origen.
+
+:::solucion
+**Paso 1.** $1 \le \rho \le 2$, con $\phi$ y $\theta$ completos.
+
+**Paso 2.** $2\pi \cdot 2 \cdot \int_1^2 \rho^2\,d\rho = 4\pi \cdot \dfrac{8 - 1}{3} = \dfrac{28\pi}{3}$.
+
+**Comprobación.** La resta de las dos bolas: $\dfrac{4}{3}\pi(8 - 1) = \dfrac{28\pi}{3}$.
+
+**Respuesta:** $\boxed{\dfrac{28\pi}{3}}$
+:::
+
+### Ejercicio 5 (nivel 3)
+
+Calcula $\iiint_E \dfrac{1}{\sqrt{x^2 + y^2 + z^2}}\,dV$ en la bola de radio 2 centrada en el origen.
+
+:::solucion
+**Paso 1.** $\dfrac{1}{\sqrt{x^2 + y^2 + z^2}} = \dfrac{1}{\rho}$. La función no está definida en el origen, pero con $dV$ queda $\rho\sin\phi$, que no tiene problema.
+
+**Paso 2.** $2\pi \cdot 2 \cdot \int_0^2 \rho\,d\rho = 4\pi \cdot 2 = 8\pi$.
+
+**Respuesta:** $\boxed{8\pi}$
+:::
+
+## Resumen
+
+- Esféricas: $x = \rho\sin\phi\cos\theta$, $y = \rho\sin\phi\sin\theta$, $z = \rho\cos\phi$, con $\phi$ desde el eje $z$.
+- $dV = \rho^2\sin\phi\,d\rho\,d\phi\,d\theta$: los lados de la cajita son $d\rho$, $\rho\,d\phi$ y $\rho\sin\phi\,d\theta$.
+- Bolas, cascarones y conos con vértice en el origen quedan con límites que son números.

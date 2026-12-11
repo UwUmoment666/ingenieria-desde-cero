@@ -1,0 +1,178 @@
+# Distribución exponencial
+
+¿Cuánto falta para que llegue el próximo cliente, para que falle un componente o para que entre la siguiente llamada? Cuando los eventos ocurren al azar y a un ritmo constante, el tiempo de espera sigue la **distribución exponencial**. Es el caso más sencillo de la gamma y uno de los modelos más usados en confiabilidad.
+
+## La idea
+
+La exponencial es la gamma con $\alpha = 1$. Su densidad empieza en su valor más alto en $x = 0$ y baja sin parar: los tiempos cortos son los más probables y los largos cada vez menos.
+
+Va de la mano con la Poisson. Si los eventos llegan con un promedio de $\lambda$ por unidad de tiempo, el número de eventos en un intervalo es Poisson y el tiempo entre un evento y el siguiente es exponencial con media $\beta = 1/\lambda$.
+
+Tiene una propiedad que ninguna otra densidad continua tiene: **no tiene memoria**. Si un componente con vida exponencial ya funcionó 1000 h, la probabilidad de que dure 500 h más es la misma que tenía de nuevo. El tiempo que ya pasó no cambia lo que falta.
+
+![Densidad exponencial con β = 1000 h y la cola desde 500 h rayada](fig-distribucion-exponencial-01.svg)
+
+<!-- FIGURA:
+Tipo: gráfica de una densidad continua con un área rayada, ancho 340.
+Elementos: eje horizontal "x (h)" de 0 a 4000 con marcas cada 1000. Eje vertical "f(x)" de 0 a 0.001 con marcas cada 0.0002. Curva continua f(x) = 0.001 e^(−x/1000), que empieza en 0.001 sobre x = 0 y baja hasta casi 0 en x = 4000. Línea vertical discontinua en x = 500 desde el eje hasta la curva. El área bajo la curva desde x = 500 hasta el borde derecho, con rayado diagonal.
+Valores: f(500) ≈ 0.00061.
+Flechas: ninguna.
+Etiquetas: "0.6065" dentro del área rayada; "500" bajo la línea discontinua.
+-->
+
+:::analogia
+Es como un foco que no se desgasta: no importa cuántas horas lleva prendido, falla por un accidente que puede pasar en cualquier momento con la misma probabilidad. Por eso uno viejo vale lo mismo que uno nuevo.
+:::
+
+## Cómo se escribe
+
+$X$ tiene **distribución exponencial** con media $\beta > 0$ si
+
+$$ f(x) = \frac{1}{\beta}\,e^{-x/\beta}, \quad x > 0 $$
+
+y 0 si $x \le 0$. Es la gamma con $\alpha = 1$, así que
+
+$$ \mu = \beta \qquad \sigma^2 = \beta^2 \qquad \sigma = \beta $$
+
+Integrando la densidad salen las probabilidades, sin tabla:
+
+$$ P(X \le x) = 1 - e^{-x/\beta} \qquad P(X > x) = e^{-x/\beta} $$
+
+**Falta de memoria.** Para $s, t > 0$:
+
+$$ P(X > s + t \mid X > s) = \frac{e^{-(s+t)/\beta}}{e^{-s/\beta}} = e^{-t/\beta} = P(X > t) $$
+
+Muchos libros y R usan la **tasa** $\lambda = 1/\beta$ en lugar de la media: $f(x) = \lambda e^{-\lambda x}$. Es la misma distribución.
+
+:::idea
+Exponencial con media $\beta$: $f(x) = e^{-x/\beta}/\beta$ para $x > 0$, con $\mu = \sigma = \beta$, $P(X > x) = e^{-x/\beta}$ y sin memoria. Es el tiempo entre eventos de una Poisson con tasa $1/\beta$.
+:::
+
+## Ejemplo guiado
+
+**Enunciado.** La vida de un componente es exponencial con media 1000 h. Calcula la probabilidad de que dure más de 500 h, la de que falle antes de 2000 h y la de que, si ya funcionó 1000 h, dure más de 1500 h en total.
+
+**Paso 1.** $\beta = 1000$ h. $P(X > 500) = e^{-500/1000} = e^{-0.5} \approx 0.6065$.
+
+**Paso 2.** $P(X \le 2000) = 1 - e^{-2} \approx 1 - 0.1353 = 0.8647$.
+
+**Paso 3.** Por la falta de memoria, durar 500 h más después de 1000 h tiene la misma probabilidad que durar 500 h de nuevo:
+
+$$ P(X > 1500 \mid X > 1000) = \frac{e^{-1.5}}{e^{-1}} = e^{-0.5} \approx 0.6065 $$
+
+**Comprobación.** R da `1 - pexp(500, rate = 1 / 1000)` = 0.6065307 y `pexp(2000, rate = 1 / 1000)` = 0.8646647.
+
+**Respuesta:** $\boxed{P(X > 500) \approx 0.6065}$, $\boxed{P(X \le 2000) \approx 0.8647}$ y $\boxed{P(X > 1500 \mid X > 1000) \approx 0.6065}$.
+
+## Errores comunes
+
+:::cuidado
+- **Confundir media con tasa.** Si llegan 6 clientes por hora, la media entre llegadas es $\beta = 1/6$ h = 10 min, no 6.
+- **Restar mal en la falta de memoria.** La condición "ya pasó $s$" se cuenta desde $s$: lo que importa es cuánto falta, $t$.
+- **Usar la exponencial para algo que se desgasta.** Si la probabilidad de fallar crece con la edad (un rodamiento, una batería), la falta de memoria no se cumple y el modelo no sirve.
+- **Pensar que la mediana es la media.** La mitad de los tiempos queda por debajo de $\beta\ln 2 \approx 0.693\beta$, no de $\beta$.
+:::
+
+## En la práctica
+
+:::practica
+En R, `pexp(x, rate = 1 / b)` da $P(X \le x)$ y `qexp(p, rate = 1 / b)` da el valor que deja el área `p` a la izquierda. R pide la tasa, no la media: escribe siempre `rate = 1 / b`. La exponencial se usa para la vida de componentes electrónicos sin desgaste, tiempos entre llamadas o entre llegadas a una cola.
+:::
+
+```r
+1 - pexp(500, rate = 1 / 1000)
+pexp(2000, rate = 1 / 1000)
+```
+
+```salida
+[1] 0.6065307
+[1] 0.8646647
+```
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+El tiempo de atención en una ventanilla es exponencial con media 5 min. Calcula la probabilidad de que una atención dure menos de 2 min.
+
+:::solucion
+**Paso 1.** $\beta = 5$ min.
+
+**Paso 2.** $P(X < 2) = 1 - e^{-2/5} = 1 - e^{-0.4} \approx 1 - 0.6703 = 0.3297$.
+
+**Comprobación.** Con R, `pexp(2, rate = 1 / 5)` da 0.32968.
+
+**Respuesta:** $\boxed{0.3297}$
+:::
+
+### Ejercicio 2 (nivel 2)
+
+A una estación llegan en promedio 6 autos por hora, al azar (Poisson). Calcula la probabilidad de que entre un auto y el siguiente pasen más de 15 min.
+
+:::solucion
+**Paso 1.** La tasa es 6 por hora, así que $\beta = 1/6$ h = 10 min.
+
+**Paso 2.** $P(X > 15) = e^{-15/10} = e^{-1.5} \approx 0.2231$.
+
+**Comprobación.** Con la Poisson: en 15 min se esperan $\lambda = 1.5$ autos, y que no llegue ninguno tiene probabilidad $e^{-1.5}$. Coincide.
+
+**Respuesta:** $\boxed{0.2231}$
+:::
+
+### Ejercicio 3 (nivel 2)
+
+La vida de un módulo es exponencial con media 200 h. Halla la mediana: el tiempo antes del cual falla la mitad de los módulos.
+
+:::solucion
+**Paso 1.** La mediana $m$ cumple $1 - e^{-m/200} = 0.5$, así que $e^{-m/200} = 0.5$.
+
+**Paso 2.** $m = 200 \ln 2 \approx 200 \cdot 0.693147 \approx 138.63$ h.
+
+**Comprobación.** Con R, `qexp(0.5, rate = 1 / 200)` da 138.6294. Es menor que la media, por la cola larga a la derecha.
+
+**Respuesta:** $\boxed{m \approx 138.63 \text{ h}}$
+:::
+
+### Ejercicio 4 (nivel 2)
+
+Con los módulos del ejercicio 3, este programa calcula una probabilidad. Di cuál es y compruébala con la fórmula.
+
+```r
+pexp(100, rate = 1 / 200)
+```
+
+```salida
+[1] 0.3934693
+```
+
+:::solucion
+**Paso 1.** Es $P(X \le 100) \approx 0.3935$: la probabilidad de que un módulo falle en sus primeras 100 h.
+
+**Paso 2.** Con la fórmula, $1 - e^{-100/200} = 1 - e^{-0.5} \approx 1 - 0.6065 = 0.3935$.
+
+**Comprobación.** Es menor que 0.5 porque 100 h está por debajo de la mediana, 138.63 h.
+
+**Respuesta:** $\boxed{P(X \le 100) \approx 0.3935}$
+:::
+
+### Ejercicio 5 (nivel 3)
+
+Demuestra que, para cualquier exponencial, la probabilidad de pasar de la media es la misma, y calcúlala.
+
+:::solucion
+**Paso 1.** La media es $\beta$, así que $P(X > \mu) = e^{-\beta/\beta} = e^{-1}$.
+
+**Paso 2.** $e^{-1} \approx 0.3679$, sin importar $\beta$.
+
+**Comprobación.** Con $\beta = 1000$ h del ejemplo, $P(X > 1000) = e^{-1}$; con $\beta = 5$ min, $P(X > 5) = e^{-1}$. Menos de la mitad de los valores pasa la media, otra vez por la cola larga.
+
+**Respuesta:** $\boxed{P(X > \mu) = e^{-1} \approx 0.3679}$
+:::
+
+## Resumen
+
+- Exponencial: $f(x) = e^{-x/\beta}/\beta$, $x > 0$; es la gamma con $\alpha = 1$.
+- $\mu = \sigma = \beta$; $P(X > x) = e^{-x/\beta}$.
+- Tiempo entre eventos de una Poisson con tasa $\lambda = 1/\beta$.
+- Sin memoria: $P(X > s + t \mid X > s) = P(X > t)$.
+- En R, `pexp(x, rate = 1 / b)` y `qexp(p, rate = 1 / b)`.

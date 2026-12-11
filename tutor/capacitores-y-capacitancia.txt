@@ -1,0 +1,163 @@
+# Capacitores y capacitancia
+
+Un capacitor guarda carga, y con ella energía, para soltarla cuando hace falta: en el flash de una cámara, en la fuente de un computador, en un desfibrilador. En esta lección aprendes qué es, qué mide su capacitancia y cómo se calcula para tres formas: placas, cilindros y esferas.
+
+## La idea
+
+Toma dos conductores separados por aire y conéctalos a una batería. La batería pasa electrones de uno al otro: uno queda con $+Q$ y el otro con $-Q$. Entre ellos aparece un campo y una diferencia de potencial, que sube hasta igualar la de la batería, y ahí se detiene.
+
+Si usas una batería con el doble de voltaje, se pasa el doble de carga. La carga es proporcional a la diferencia de potencial. La constante de proporción depende solo de la forma y el tamaño de los conductores y de lo que hay entre ellos: es la **capacitancia**. Un par de conductores así es un **capacitor**. En muchos libros se le llama condensador.
+
+:::analogia
+Un capacitor es como un tanque de aire comprimido. La carga es el aire que metes y el voltaje, la presión. Un tanque más grande acepta más aire con la misma presión: tiene más capacidad.
+:::
+
+![Capacitor de placas paralelas conectado a una fuente](fig-capacitores-y-capacitancia-01.svg)
+<!-- FIGURA:
+Tipo: ilustración con circuito, ancho 340.
+Elementos: dos placas verticales de canto, de 160 unidades, separadas 60 unidades: la izquierda con signos + cada 20 unidades a su lado derecho y la derecha con signos − cada 20 unidades a su lado izquierdo. Entre ellas, una cuadrícula de 4 filas por 1 columna de flechas discontinuas horizontales de 20 unidades, hacia la derecha. Desde el centro del borde de afuera de cada placa sale un cable: el de la izquierda va hacia la izquierda y baja; el de la derecha va hacia la derecha y baja; abajo se unen en una fuente de voltaje (círculo con + y −), con el + hacia el cable que viene de la placa izquierda. Una cota punteada sobre las placas, de una a la otra, con marcas cortas.
+Valores: "d" sobre la cota.
+Flechas: las de la cuadrícula, descritas en Elementos.
+Etiquetas: "+Q" sobre la placa izquierda y "−Q" sobre la derecha. "E" con flecha encima junto a la cuadrícula. "V" junto a la fuente.
+-->
+
+## Cómo se escribe
+
+La **capacitancia** es la carga de cada conductor dividida entre la diferencia de potencial que hay entre ellos:
+
+$$ C = \frac{Q}{V_{ab}} $$
+
+Se mide en **faradios**: 1 F = 1 C/V. Un faradio es enorme; lo normal son pF, nF y μF. $Q$ es el tamaño de la carga de una de las placas, no la suma (que es cero).
+
+### Placas paralelas
+
+Dos placas de área $A$ a una distancia $d$, pequeña comparada con su tamaño. Entre ellas el campo es el de dos placas con cargas opuestas, de la lección "Ley de Gauss con simetría cilíndrica y plana": $E = \dfrac{\rho_S}{\varepsilon_0} = \dfrac{Q}{\varepsilon_0 A}$. Es uniforme, así que $V_{ab} = Ed = \dfrac{Qd}{\varepsilon_0 A}$, y
+
+$$ C = \frac{\varepsilon_0 A}{d} $$
+
+Más área, más capacitancia; más separación, menos.
+
+### Cilindros y esferas
+
+El método es siempre el mismo: suponer $+Q$ y $-Q$, sacar el campo con Gauss, sacar $V_{ab}$ con la integral de la lección "El potencial a partir del campo", y dividir. Así salen el capacitor **cilíndrico**, un hilo o cilindro de radio $a$ dentro de un tubo de radio $b$, de largo $\ell$, y el **esférico**, una esfera de radio $a$ dentro de otra de radio $b$:
+
+$$ C_{\text{cil}} = \frac{2\pi\varepsilon_0\,\ell}{\ln(b/a)} \qquad\qquad C_{\text{esf}} = 4\pi\varepsilon_0\,\frac{ab}{b - a} $$
+
+![Capacitor cilíndrico y capacitor esférico vistos en corte](fig-capacitores-y-capacitancia-02.svg)
+<!-- FIGURA:
+Tipo: ilustración en dos paneles lado a lado, ancho 340.
+Elementos: panel izquierdo, el cilíndrico visto en corte perpendicular al eje: un círculo pequeño de radio 15 con rayado diagonal en el centro (el cilindro de dentro) y una circunferencia continua de radio 55 alrededor (el tubo). Signos + sobre el borde del círculo pequeño y signos − por dentro de la circunferencia grande. Dos cotas punteadas desde el centro: una hasta el círculo pequeño, hacia la derecha, y otra hasta la circunferencia, hacia abajo a la izquierda. Panel derecho, el esférico en corte: el mismo dibujo, con un círculo de radio 25 y una circunferencia de radio 55.
+Valores: ninguno aparte de las etiquetas.
+Flechas: ninguna.
+Etiquetas: "a" junto a la cota corta y "b" junto a la larga, en los dos paneles. Debajo del panel izquierdo, "cilíndrico (largo ℓ)"; debajo del derecho, "esférico".
+-->
+
+:::idea
+Un capacitor son dos conductores con $+Q$ y $-Q$, y su capacitancia es $C = Q/V_{ab}$, que depende solo de la forma, el tamaño y lo que hay entre ellos. Placas paralelas: $C = \varepsilon_0 A/d$.
+:::
+
+## Ejemplo guiado
+
+**Enunciado.** Un capacitor tiene dos placas de 0.01 m² separadas 1 mm por aire. ¿Cuánto vale su capacitancia? ¿Qué carga guarda conectado a 12 V?
+
+**Paso 1. Capacitancia.** $C = \dfrac{(8.854 \times 10^{-12})(0.01)}{0.001} = 8.854 \times 10^{-11}$ F.
+
+**Paso 2. Carga.** $Q = CV = (8.854 \times 10^{-11})(12) = 1.062 \times 10^{-9}$ C.
+
+**Comprobación.** Con el campo: $E = \dfrac{12}{0.001} = 1.2 \times 10^4$ V/m, y $\rho_S = \varepsilon_0 E = (8.854 \times 10^{-12})(1.2 \times 10^4) = 1.062 \times 10^{-7}$ C/m². Por 0.01 m²: $1.062 \times 10^{-9}$ C.
+
+**Respuesta:** $\boxed{C = 88.5\ \text{pF};\ Q = 1.06\ \text{nC}}$
+
+## Errores comunes
+
+:::cuidado
+- **Creer que la capacitancia depende del voltaje.** Es fija para un capacitor dado. Si sube el voltaje, sube la carga, y $C$ no cambia.
+- **Sumar las cargas de las dos placas.** Suman cero. $Q$ es la carga de una de ellas.
+- **Olvidar pasar a metros.** Área en m² y distancia en m: 1 mm son 0.001 m y 1 cm² son $10^{-4}$ m².
+- **Usar $\ln(a/b)$.** Es $\ln(b/a)$, con el radio grande arriba, para que salga positiva.
+:::
+
+## En la práctica
+
+:::practica
+En los circuitos, los capacitores van de unos pocos pF, en los de radio, a miles de μF, en las fuentes de poder. Su capacitancia viene impresa en el cuerpo. En la lección "Capacitancia e inductancia" de Circuitos Eléctricos se usan como elementos de circuito, y en la lección "Cálculo de capacitancia" de Teoría Electromagnética se hacen estos mismos cálculos con más detalle; las dos son buena lectura para profundizar.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+¿Qué área necesitan dos placas separadas 0.1 mm por aire para tener 1 nF?
+
+:::solucion
+**Paso 1.** $A = \dfrac{Cd}{\varepsilon_0} = \dfrac{(10^{-9})(10^{-4})}{8.854 \times 10^{-12}} = 0.01129$ m².
+
+**Comprobación.** $\dfrac{(8.854 \times 10^{-12})(0.01129)}{10^{-4}} = 9.996 \times 10^{-10}$ F, que es 1 nF.
+
+**Respuesta:** $\boxed{A = 0.0113\ \text{m}^2}$, un cuadrado de unos 10.6 cm de lado.
+:::
+
+### Ejercicio 2 (nivel 1)
+
+Si se duplica el voltaje de un capacitor, ¿cambia su capacitancia? ¿Qué pasa con su carga?
+
+:::solucion
+**Paso 1.** La capacitancia depende de la forma, el tamaño y lo de en medio, y nada de eso cambió: $C$ sigue igual.
+
+**Paso 2.** $Q = CV$: con el doble de voltaje, el doble de carga.
+
+**Comprobación.** Con el ejemplo: a 24 V, $Q = (88.54 \text{ pF})(24) = 2.125$ nC, el doble de 1.062 nC.
+
+**Respuesta:** $\boxed{C \text{ no cambia};\ Q \text{ se duplica}}$
+:::
+
+### Ejercicio 3 (nivel 2)
+
+Un capacitor cilíndrico de 1 m de largo tiene un hilo de 1 mm de radio dentro de un tubo de 3 mm de radio, con aire entre ellos. ¿Cuánto vale su capacitancia?
+
+:::solucion
+**Paso 1.** $2\pi\varepsilon_0\ell = 2\pi(8.854 \times 10^{-12})(1) = 5.563 \times 10^{-11}$ F, y $\ln 3 = 1.0986$.
+
+**Paso 2.** $C = \dfrac{5.563 \times 10^{-11}}{1.0986} = 5.064 \times 10^{-11}$ F.
+
+**Comprobación.** Con el ejercicio 5 de esta lección, $V_{ab} = \dfrac{\rho_\ell}{2\pi\varepsilon_0}\ln 3$; con 1 nC en el metro, $\rho_\ell = 10^{-9}$ C/m y $V_{ab} = (17.98)(1.0986) = 19.75$ V. $C = \dfrac{10^{-9}}{19.75} = 5.063 \times 10^{-11}$ F, que también es 50.6 pF.
+
+**Respuesta:** $\boxed{C = 50.6\ \text{pF}}$
+:::
+
+### Ejercicio 4 (nivel 2)
+
+Un capacitor esférico tiene una esfera de 5 cm de radio dentro de otra de 10 cm. ¿Cuánto vale su capacitancia?
+
+:::solucion
+**Paso 1.** $4\pi\varepsilon_0 = \dfrac{1}{8.988 \times 10^9} = 1.113 \times 10^{-10}$ F/m.
+
+**Paso 2.** $C = (1.113 \times 10^{-10})\dfrac{(0.05)(0.1)}{0.1 - 0.05} = (1.113 \times 10^{-10})(0.1) = 1.113 \times 10^{-11}$ F.
+
+**Comprobación.** Con 1 nC: $V_{ab} = (8.988 \times 10^9)(10^{-9})\left(\dfrac{1}{0.05} - \dfrac{1}{0.1}\right) = 89.88$ V, y $\dfrac{10^{-9}}{89.88} = 1.113 \times 10^{-11}$ F.
+
+**Respuesta:** $\boxed{C = 11.1\ \text{pF}}$
+:::
+
+### Ejercicio 5 (nivel 3)
+
+Deduce la capacitancia del capacitor cilíndrico: radios $a$ y $b$, largo $\ell$, con $+Q$ en el de dentro y $-Q$ en el de fuera.
+
+:::solucion
+**Paso 1. El campo.** Entre los dos, un cilindro gaussiano de radio $r$ encierra la carga del de dentro, $\rho_\ell = Q/\ell$ por metro: $E = \dfrac{\rho_\ell}{2\pi\varepsilon_0 r}$, de la lección "Ley de Gauss con simetría cilíndrica y plana".
+
+**Paso 2. La diferencia de potencial.** Del de dentro al de fuera, como en el ejemplo de la lección "El potencial a partir del campo": $V_{ab} = \dfrac{\rho_\ell}{2\pi\varepsilon_0}\ln\dfrac{b}{a} = \dfrac{Q}{2\pi\varepsilon_0\ell}\ln\dfrac{b}{a}$.
+
+**Paso 3. Dividir.** $C = \dfrac{Q}{V_{ab}} = \dfrac{2\pi\varepsilon_0\ell}{\ln(b/a)}$.
+
+**Comprobación.** $Q$ se canceló: la capacitancia no depende de la carga, como debe ser. Y si $b$ se acerca a $a$, $\ln(b/a)$ se acerca a cero y $C$ crece, como en las placas cuando $d$ se achica.
+
+**Respuesta:** $\boxed{C = \dfrac{2\pi\varepsilon_0\ell}{\ln(b/a)}}$
+:::
+
+## Resumen
+
+- Capacitor: dos conductores con $+Q$ y $-Q$.
+- Capacitancia: $C = Q/V_{ab}$, en faradios; no depende del voltaje.
+- Placas paralelas: $C = \varepsilon_0 A/d$.
+- Cilíndrico: $\dfrac{2\pi\varepsilon_0\ell}{\ln(b/a)}$; esférico: $4\pi\varepsilon_0\dfrac{ab}{b - a}$.

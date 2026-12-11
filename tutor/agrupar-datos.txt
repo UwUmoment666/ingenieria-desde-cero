@@ -1,0 +1,312 @@
+# Agrupar y resumir datos
+
+"¿Cuál es la temperatura promedio de cada sensor?" "¿Cuánto consumió cada laboratorio?" Son preguntas por grupo: la misma cuenta, repetida para cada valor de una columna. Con un filtro por grupo tendrías que escribir una línea por sensor. En esta lección lo haces para todos a la vez con `groupby`.
+
+## La idea
+
+Agrupar tiene tres pasos:
+
+1. **Separar** las filas según el valor de una columna: todas las del sensor A juntas, todas las del B, todas las del C.
+2. **Resumir** cada grupo con una cuenta: el promedio, la suma, el máximo, la cantidad de filas.
+3. **Juntar** los resultados en una tabla nueva, con una fila por grupo.
+
+Con `lecturas.csv`, la tabla de "Seleccionar y filtrar datos", agrupar por sensor y promediar la temperatura se ve así:
+
+| Grupo | Temperaturas | Promedio |
+|---|---|---|
+| A | 22.4, 25.3, 27.9, 26.5 | 25.525 |
+| B | 24.1, 26.8, 29.5, 28.7 | 27.275 |
+| C | 23.0, 24.6, 26.2, 25.8 | 24.9 |
+
+:::analogia
+Es como contar los votos de una elección por mesa: primero separas las papeletas en montones, uno por mesa; después cuentas cada montón; al final anotas en una hoja una línea por mesa.
+:::
+
+## Cómo se escribe
+
+```python
+tabla.groupby("grupo")["dato"].mean()
+tabla.groupby("grupo")["dato"].agg(["mean", "max", "count"])
+tabla["grupo"].value_counts()
+```
+
+- `groupby("grupo")` separa las filas según la columna `grupo`. Solo, no muestra nada útil: falta decir qué columna resumir y cómo.
+- `["dato"]` elige la columna que se resume.
+- `.mean()` (o `.sum()`, `.max()`, `.min()`, `.count()`) da el resumen de cada grupo. El resultado es una columna cuyo índice ya no es 0, 1, 2…, sino el nombre de cada grupo, ordenados alfabéticamente.
+- `agg([...])` aplica varios resúmenes a la vez, con sus nombres en una lista de cadenas, y da una tabla con una columna por resumen.
+- `value_counts()` cuenta cuántas filas tiene cada valor de una columna, de la más frecuente a la menos.
+- `idxmax()`, de un resultado agrupado, da el nombre del grupo con el valor más alto, como `argmax` pero con el nombre en vez de la posición. `idxmin()`, el del más bajo.
+
+:::idea
+`tabla.groupby("grupo")["dato"].mean()` separa las filas por la columna `grupo`, promedia `dato` en cada grupo y da una fila por grupo. `agg` da varios resúmenes y `value_counts` cuenta las filas de cada valor.
+:::
+
+## Ejemplo guiado
+
+**Enunciado.** Con `lecturas.csv`, calcula para cada sensor el promedio, el máximo y la cantidad de lecturas, y di cuál es el sensor más caliente en promedio.
+
+**Paso 1. El archivo.** Es el de "Seleccionar y filtrar datos", guardado como `lecturas.csv`:
+
+```texto
+sensor,hora,temperatura
+A,08:00,22.4
+B,08:00,24.1
+C,08:00,23.0
+A,10:00,25.3
+B,10:00,26.8
+C,10:00,24.6
+A,12:00,27.9
+B,12:00,29.5
+C,12:00,26.2
+A,14:00,26.5
+B,14:00,28.7
+C,14:00,25.8
+```
+
+**Paso 2. Agrupar y resumir.** Se agrupa por `sensor`, se elige `temperatura` y se piden los tres resúmenes con `agg`.
+
+**Paso 3. El sensor más caliente.** Con el promedio por sensor, `idxmax` da su nombre.
+
+```python
+import pandas as pd
+
+lecturas = pd.read_csv("lecturas.csv")
+grupos = lecturas.groupby("sensor")["temperatura"]
+print(grupos.agg(["mean", "max", "count"]))
+promedios = grupos.mean()
+print(f"Más caliente: {promedios.idxmax()}")
+```
+
+```salida
+          mean   max  count
+sensor                     
+A       25.525  27.9      4
+B       27.275  29.5      4
+C       24.900  26.2      4
+Más caliente: B
+```
+
+La palabra `sensor` debajo de los nombres de las columnas dice que las filas son los grupos de esa columna.
+
+**Comprobación.** Sensor B: $(24.1 + 26.8 + 29.5 + 28.7)/4 = 109.1/4 = 27.275$ °C, el mayor de los tres. Su máximo, 29.5 °C, es también el máximo de toda la tabla.
+
+**Respuesta:** A 25.525 °C, B 27.275 °C y C 24.9 °C de promedio, con 4 lecturas cada uno; el más caliente es el sensor B.
+
+## Errores comunes
+
+:::cuidado
+- **El nombre de la columna mal escrito.** `groupby("Sensor")` da `KeyError: 'Sensor'`, igual que al pedir una columna.
+- **Olvidar el resumen.** `tabla.groupby("sensor")["temperatura"]` solo, con `print`, muestra un objeto de pandas, no números. Le falta `.mean()` u otro resumen.
+- **Promediar una columna de texto.** `mean` sobre una columna de cadenas da `TypeError`. Elige la columna de números con `["dato"]`.
+- **Confundir `count` con `sum`.** `count` dice cuántas filas tiene el grupo; `sum` suma sus valores.
+- **Esperar el orden del archivo.** Los grupos salen ordenados alfabéticamente, no en el orden en que aparecen.
+:::
+
+## En la práctica
+
+:::practica
+Así se hacen los resúmenes de casi cualquier informe: el consumo de energía por mes, la nota promedio por paralelo, el número de fallas por tipo de equipo. En una hoja de cálculo es lo que hace una tabla dinámica. Lo normal es agrupar, guardar el resumen en un archivo, como en "Exportar datos", y graficarlo con barras, como en "Histogramas y gráficas de barras".
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+El archivo `fallas.csv` registra las fallas de tres transformadores, T1, T2 y T3:
+
+```texto
+equipo,falla
+T1,fusible
+T2,breaker
+T1,fusible
+T3,cable
+T2,fusible
+T3,breaker
+```
+
+¿Qué muestra este programa?
+
+```python
+import pandas as pd
+
+fallas = pd.read_csv("fallas.csv")
+print(fallas["falla"].value_counts())
+```
+
+:::solucion
+**Paso 1.** `value_counts` cuenta las filas de cada tipo de falla: 3 de fusible, 2 de breaker y 1 de cable.
+
+**Paso 2.** Las muestra de la más frecuente a la menos:
+
+```salida
+falla
+fusible    3
+breaker    2
+cable      1
+Name: count, dtype: int64
+```
+
+**Comprobación.** $3 + 2 + 1 = 6$, las seis filas del archivo.
+
+**Respuesta:** fusible 3, breaker 2 y cable 1.
+:::
+
+### Ejercicio 2 (nivel 1)
+
+Este programa tiene un error a propósito. Encuéntralo y corrígelo.
+
+```python
+import pandas as pd
+
+lecturas = pd.read_csv("lecturas.csv")
+print(lecturas.groupby("Sensor")["temperatura"].max())
+```
+
+```salida
+KeyError: 'Sensor'
+```
+
+:::solucion
+**Paso 1.** `KeyError` con `'Sensor'`: no hay una columna con ese nombre. La columna es `sensor`, con minúscula.
+
+**Paso 2.** Corregido:
+
+```python
+import pandas as pd
+
+lecturas = pd.read_csv("lecturas.csv")
+print(lecturas.groupby("sensor")["temperatura"].max())
+```
+
+```salida
+sensor
+A    27.9
+B    29.5
+C    26.2
+Name: temperatura, dtype: float64
+```
+
+**Comprobación.** Son los máximos de la tabla del ejemplo guiado.
+
+**Respuesta:** `groupby("sensor")`, con minúscula.
+:::
+
+### Ejercicio 3 (nivel 2)
+
+Con `lecturas.csv`, calcula la temperatura promedio a cada hora, entre los tres sensores, con dos decimales. ¿A qué hora hace más calor?
+
+:::solucion
+**Paso 1.** Se agrupa por `hora` en lugar de por `sensor`. `round(2)` redondea el resultado para mostrarlo.
+
+**Paso 2.** El programa:
+
+```python
+import pandas as pd
+
+lecturas = pd.read_csv("lecturas.csv")
+por_hora = lecturas.groupby("hora")["temperatura"].mean()
+print(por_hora.round(2))
+print(por_hora.idxmax())
+```
+
+```salida
+hora
+08:00    23.17
+10:00    25.57
+12:00    27.87
+14:00    27.00
+Name: temperatura, dtype: float64
+12:00
+```
+
+**Comprobación.** A las 12:00: $(27.9 + 29.5 + 26.2)/3 = 83.6/3 = 27.87$ °C, la más alta de las cuatro.
+
+**Respuesta:** 23.17, 25.57, 27.87 y 27.0 °C; el mayor calor es a las 12:00.
+:::
+
+### Ejercicio 4 (nivel 2)
+
+El consumo diario de dos laboratorios, en kWh, está en `consumo_semana.csv`:
+
+```texto
+dia,laboratorio,energia
+lunes,L1,12.5
+lunes,L2,8.0
+martes,L1,14.0
+martes,L2,7.5
+jueves,L1,11.0
+jueves,L2,9.5
+```
+
+Escribe un programa que muestre la energía total de cada laboratorio y la de cada día.
+
+:::solucion
+**Paso 1.** Dos agrupaciones distintas sobre la misma tabla, las dos con `sum`.
+
+**Paso 2.** El programa:
+
+```python
+import pandas as pd
+
+consumo = pd.read_csv("consumo_semana.csv")
+print(consumo.groupby("laboratorio")["energia"].sum())
+print(consumo.groupby("dia")["energia"].sum())
+```
+
+```salida
+laboratorio
+L1    37.5
+L2    25.0
+Name: energia, dtype: float64
+dia
+jueves    20.5
+lunes     20.5
+martes    21.5
+Name: energia, dtype: float64
+```
+
+**Paso 3.** Los días salen en orden alfabético (jueves, lunes, martes), no en el de la semana.
+
+**Comprobación.** L1: $12.5 + 14.0 + 11.0 = 37.5$ kWh. Martes: $14.0 + 7.5 = 21.5$ kWh. El total de los dos agrupamientos es el mismo: $37.5 + 25.0 = 62.5$ y $20.5 + 20.5 + 21.5 = 62.5$ kWh.
+
+**Respuesta:** L1 37.5 kWh y L2 25.0 kWh; jueves 20.5, lunes 20.5 y martes 21.5 kWh.
+:::
+
+### Ejercicio 5 (nivel 3)
+
+Con `consumo_semana.csv` del ejercicio 4, escribe un programa que diga qué laboratorio consumió más en promedio por día y cuánto, y en qué día se consumió menos en total.
+
+:::solucion
+**Paso 1.** El promedio por laboratorio con `mean`, y su máximo con `idxmax` y `max`. El total por día con `sum`, y su mínimo con `idxmin`.
+
+**Paso 2.** El programa:
+
+```python
+import pandas as pd
+
+consumo = pd.read_csv("consumo_semana.csv")
+promedio = consumo.groupby("laboratorio")["energia"].mean()
+mayor = promedio.idxmax()
+print(f"Mayor promedio: {mayor}, {promedio.max():.2f} kWh")
+por_dia = consumo.groupby("dia")["energia"].sum()
+print(f"Menor consumo: {por_dia.idxmin()}")
+```
+
+```salida
+Mayor promedio: L1, 12.50 kWh
+Menor consumo: jueves
+```
+
+**Paso 3.** El jueves y el lunes empatan con 20.5 kWh. `idxmin` da el primero de los empatados en el orden del resultado, que es el alfabético: jueves.
+
+**Comprobación.** L1: $37.5/3 = 12.5$ kWh por día; L2: $25.0/3 = 8.33$ kWh.
+
+**Respuesta:** L1, con $\boxed{12.50\ \text{kWh}}$ por día; el menor consumo es de 20.5 kWh, empatado entre el lunes y el jueves, y `idxmin` da el jueves.
+:::
+
+## Resumen
+
+- `groupby("grupo")["dato"]` separa las filas por grupo y elige la columna que se resume.
+- `.mean()`, `.sum()`, `.max()`, `.min()` y `.count()` dan un resumen por grupo, con el nombre del grupo como índice, en orden alfabético.
+- `agg(["mean", "max", "count"])` da varios resúmenes en una tabla.
+- `value_counts()` cuenta las filas de cada valor; `idxmax()` e `idxmin()` dan el nombre del grupo con el valor más alto o más bajo.

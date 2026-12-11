@@ -1,0 +1,129 @@
+# Valores propios complejos
+
+En esta lección aprendes qué pasa cuando una matriz no tiene direcciones que solo se estiren: sus valores propios son números complejos. Primero ves lo mínimo de complejos que hace falta y después cómo se hallan esos valores y sus vectores.
+
+## La idea
+
+Una rotación de 90° gira todo vector del plano: ninguno se queda en su recta. Así que no tiene vectores propios reales, y su polinomio característico, $\lambda^2 + 1$, no tiene raíces reales.
+
+Si se aceptan números cuyo cuadrado es negativo, como $i$, el polinomio sí tiene raíces. Esos valores propios complejos no se dibujan como direcciones, pero dicen mucho: en la siguiente materia, Ecuaciones diferenciales, son los que hacen que un sistema oscile.
+
+## Cómo se escribe
+
+**Lo mínimo de complejos.**
+
+- $i$ es un número con $i^2 = -1$.
+- Un **número complejo** es $z = a + bi$, con $a$ y $b$ reales. A $a$ se le llama la parte real y a $b$, la parte imaginaria.
+- Se suman y se multiplican como polinomios en $i$, cambiando $i^2$ por $-1$: $(2 + i)(1 - i) = 2 - 2i + i - i^2 = 3 - i$.
+- El **conjugado** de $z = a + bi$ es $\overline{z} = a - bi$.
+- **Raíces de una cuadrática.** Si $b^2 - 4ac < 0$, la fórmula de siempre da dos raíces complejas conjugadas, usando $\sqrt{-d} = i\sqrt{d}$ para $d > 0$. Por ejemplo $\sqrt{-4} = 2i$.
+
+En Circuitos eléctricos este número se escribe $j$, porque la $i$ ya es la corriente. Para profundizar, está "Números complejos" de Circuitos eléctricos.
+
+**Valores propios complejos.** Se hallan igual que los reales: raíces de $p(\lambda) = \det(A - \lambda I)$, y vectores en $N(A - \lambda I)$, ahora con entradas complejas.
+
+- Si $A$ es real y $\lambda = a + bi$ es valor propio con vector $\vec{v}$, también lo es $\overline{\lambda} = a - bi$, con el vector conjugado $\overline{\vec{v}}$ (cada entrada conjugada). Vienen en pares.
+- En $2 \times 2$, basta hallar el vector de uno: el del otro sale conjugando.
+
+:::idea
+Si $p(\lambda)$ no tiene raíces reales, los valores propios son complejos $a \pm bi$, y sus vectores propios son conjugados entre sí.
+:::
+
+## Ejemplo guiado
+
+### Ejemplo 1. La rotación de 90°
+
+**Enunciado.** Halla los valores y vectores propios de $A = \begin{bmatrix} 0 & -1 \\ 1 & 0 \end{bmatrix}$.
+
+**Paso 1.** $p(\lambda) = \lambda^2 + 1$. Las raíces son $\lambda = \pm i$.
+
+**Paso 2. Para $\lambda = i$.** $A - iI = \begin{bmatrix} -i & -1 \\ 1 & -i \end{bmatrix}$. La primera fila da $-ix - y = 0$, es decir $y = -ix$. Con $x = 1$: $\vec{v} = (1, -i)$.
+
+**Paso 3. Para $\lambda = -i$.** Conjugando: $(1, i)$.
+
+**Comprobación.** $A(1, -i) = (0 \cdot 1 - 1 \cdot (-i),\ 1 \cdot 1 + 0) = (i, 1)$, e $i(1, -i) = (i, -i^2) = (i, 1)$.
+
+**Respuesta:** $\boxed{\lambda = i \text{ con } (1, -i);\ \lambda = -i \text{ con } (1, i)}$
+
+### Ejemplo 2. Con parte real
+
+**Enunciado.** Halla los valores propios de $A = \begin{bmatrix} 1 & -2 \\ 1 & 3 \end{bmatrix}$ y un vector propio para cada uno.
+
+**Paso 1.** Traza 4 y determinante $3 + 2 = 5$: $p(\lambda) = \lambda^2 - 4\lambda + 5$.
+
+**Paso 2.** $\lambda = \dfrac{4 \pm \sqrt{16 - 20}}{2} = \dfrac{4 \pm 2i}{2} = 2 \pm i$.
+
+**Paso 3. Para $2 + i$.** La primera fila de $A - (2 + i)I$ es $(-1 - i,\ -2)$: $(-1 - i)x - 2y = 0$. Con $x = 2$: $y = -1 - i$, y $\vec{v} = (2, -1 - i)$.
+
+**Paso 4. Para $2 - i$.** Conjugando: $(2, -1 + i)$.
+
+**Comprobación.** $A(2, -1 - i) = (2 + 2 + 2i,\ 2 - 3 - 3i) = (4 + 2i,\ -1 - 3i)$. Y $(2 + i)(2, -1 - i) = (4 + 2i,\ -2 - 2i - i - i^2) = (4 + 2i,\ -1 - 3i)$.
+
+**Respuesta:** $\boxed{2 + i \text{ con } (2, -1 - i);\ 2 - i \text{ con } (2, -1 + i)}$
+
+## Errores comunes
+
+:::cuidado
+- **Decir que no tiene valores propios.** No tiene valores propios reales; complejos sí tiene, siempre.
+- **Olvidar que $i^2 = -1$ al comprobar.** En el ejemplo 1, $-i^2$ es $+1$.
+- **Quedarse con una fila que sale toda cero.** En $2 \times 2$ las dos filas de $A - \lambda I$ dan la misma condición; si con una sale todo cero, usa la otra.
+:::
+
+## En la práctica
+
+:::practica
+En un circuito con un inductor y un capacitor, o en un resorte con una masa, la energía va y viene. En las ecuaciones que lo describen aparecen valores propios complejos: la parte imaginaria marca qué tan rápido oscila y la parte real, si la oscilación crece o se apaga.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+Halla los valores propios de $\begin{bmatrix} 0 & -4 \\ 1 & 0 \end{bmatrix}$.
+
+:::solucion
+**Paso 1.** Traza 0 y determinante 4: $p(\lambda) = \lambda^2 + 4$.
+
+**Paso 2.** $\lambda^2 = -4$, así que $\lambda = \pm\sqrt{-4} = \pm 2i$.
+
+**Comprobación.** $(2i)^2 + 4 = 4i^2 + 4 = -4 + 4 = 0$.
+
+**Respuesta:** $\boxed{\lambda = \pm 2i}$
+:::
+
+### Ejercicio 2 (nivel 2)
+
+Halla los valores propios de $\begin{bmatrix} 1 & -1 \\ 1 & 1 \end{bmatrix}$ y un vector propio para $1 + i$.
+
+:::solucion
+**Paso 1.** Traza 2 y determinante 2: $\lambda = \dfrac{2 \pm \sqrt{4 - 8}}{2} = 1 \pm i$.
+
+**Paso 2.** La primera fila de $A - (1 + i)I$ es $(-i, -1)$: $-ix - y = 0$. Con $x = 1$: $(1, -i)$.
+
+**Comprobación.** $A(1, -i) = (1 + i,\ 1 - i)$ y $(1 + i)(1, -i) = (1 + i,\ -i - i^2) = (1 + i,\ 1 - i)$.
+
+**Respuesta:** $\boxed{1 \pm i;\ (1, -i) \text{ para } 1 + i}$
+:::
+
+### Ejercicio 3 (nivel 3)
+
+Muestra que $(1, -i)$ es vector propio de $A = \begin{bmatrix} 3 & -2 \\ 2 & 3 \end{bmatrix}$ con $\lambda = 3 + 2i$. Sin hacer cuentas, da el otro valor propio y su vector.
+
+:::solucion
+**Paso 1.** $A(1, -i) = (3 + 2i,\ 2 - 3i)$.
+
+**Paso 2.** $(3 + 2i)(1, -i) = (3 + 2i,\ -3i - 2i^2) = (3 + 2i,\ 2 - 3i)$. Coinciden.
+
+**Paso 3.** $A$ es real, así que el conjugado $3 - 2i$ también es valor propio, con el vector conjugado $(1, i)$.
+
+**Comprobación.** Los dos suman $6$, la traza, y su producto es $9 + 4 = 13$, el determinante.
+
+**Respuesta:** $\boxed{3 - 2i \text{ con } (1, i)}$
+:::
+
+## Resumen
+
+- $i^2 = -1$; un complejo es $a + bi$ y su conjugado es $a - bi$.
+- Si $p(\lambda)$ no tiene raíces reales, los valores propios son complejos y se hallan igual que los reales.
+- En una matriz real vienen en pares conjugados, con vectores propios conjugados.
+- En Circuitos eléctricos se escribe $j$ en vez de $i$.

@@ -1,0 +1,162 @@
+# La matriz de una transformación en otras bases
+
+En esta lección aprendes a escribir la matriz de una transformación lineal usando bases que no son las canónicas. Así también tienen matriz las transformaciones entre polinomios, y a veces una base bien elegida da una matriz mucho más simple.
+
+## La idea
+
+La matriz estándar $[T]$ mide todo con los canónicos. Pero en la lección "Coordenadas de un vector en una base" viste que un vector se puede describir con cualquier base. Si describes lo que entra con una base y lo que sale con otra, la misma transformación tiene otra matriz.
+
+Esto sirve para dos cosas. Una, darle matriz a transformaciones entre espacios que no son $\mathbb{R}^n$, como la derivada. Otra, buscar la base en la que la transformación se ve más sencilla.
+
+## Cómo se escribe
+
+Sea $T: V \to W$ lineal, con una base $B = \{\vec{b}_1, \dots, \vec{b}_n\}$ de $V$ y una base $B'$ de $W$. La **matriz de $T$ respecto de $B$ y $B'$** tiene por columnas las coordenadas en $B'$ de las imágenes de los vectores de $B$:
+
+$$ [T]_{B' B} = \Big[\ [T(\vec{b}_1)]_{B'} \ \ \cdots \ \ [T(\vec{b}_n)]_{B'}\ \Big] $$
+
+y cumple
+
+$$ [T(\vec{v})]_{B'} = [T]_{B' B}\,[\vec{v}]_B $$
+
+Le das las coordenadas de $\vec{v}$ en $B$ y te devuelve las de $T(\vec{v})$ en $B'$. La base de salida va a la derecha del subíndice, igual que en $P_{B' \leftarrow B}$.
+
+**Misma base a la salida y a la llegada.** Si $T: \mathbb{R}^n \to \mathbb{R}^n$ y se usa $B$ en los dos lados, se escribe $[T]_{BB}$, y con las matrices de cambio de base de la lección "Matriz de cambio de base", donde $E$ es la base canónica:
+
+$$ [T]_{BB} = P_{B \leftarrow E}\,[T]\,P_{E \leftarrow B} $$
+
+Se lee de derecha a izquierda: pasar de coordenadas en $B$ a componentes, aplicar $T$ y volver a coordenadas en $B$.
+
+:::idea
+La columna $i$ de $[T]_{B' B}$ es $T(\vec{b}_i)$ escrito en la base $B'$, y $[T(\vec{v})]_{B'} = [T]_{B' B}[\vec{v}]_B$.
+:::
+
+## Ejemplo guiado
+
+### Ejemplo 1. La derivada como matriz
+
+**Enunciado.** Halla la matriz de $D: P_2 \to P_1$, $D(p) = p'(x)$, con las bases canónicas $B = \{1, x, x^2\}$ y $B' = \{1, x\}$. Úsala con $p = 3 + 2x - x^2$.
+
+**Paso 1. Las imágenes.** $D(1) = 0$, $D(x) = 1$ y $D(x^2) = 2x$.
+
+**Paso 2. En la base $B'$.** $[0]_{B'} = (0, 0)$, $[1]_{B'} = (1, 0)$ y $[2x]_{B'} = (0, 2)$. Son las columnas:
+
+$$ [D]_{B' B} = \begin{bmatrix} 0 & 1 & 0 \\ 0 & 0 & 2 \end{bmatrix} $$
+
+**Paso 3. Usarla.** $[p]_B = (3, 2, -1)$, y $\begin{bmatrix} 0 & 1 & 0 \\ 0 & 0 & 2 \end{bmatrix}\begin{bmatrix} 3 \\ 2 \\ -1 \end{bmatrix} = \begin{bmatrix} 2 \\ -2 \end{bmatrix}$, que es el polinomio $2 - 2x$.
+
+**Comprobación.** En "Transformación lineal: la definición" salió $D(3 + 2x - x^2) = 2 - 2x$.
+
+**Respuesta:** $\boxed{[D]_{B' B} = \begin{bmatrix} 0 & 1 & 0 \\ 0 & 0 & 2 \end{bmatrix}}$
+
+### Ejemplo 2. Una base que simplifica
+
+**Enunciado.** Sea $T: \mathbb{R}^2 \to \mathbb{R}^2$ con $[T] = \begin{bmatrix} 3 & 1 \\ 1 & 3 \end{bmatrix}$ y la base $B = \{(1, 1), (1, -1)\}$. Halla $[T]_{BB}$.
+
+**Paso 1. Las imágenes.** $T(1, 1) = (4, 4) = 4(1, 1)$ y $T(1, -1) = (2, -2) = 2(1, -1)$.
+
+**Paso 2. En la base $B$.** $[T(1, 1)]_B = (4, 0)$ y $[T(1, -1)]_B = (0, 2)$.
+
+**Paso 3.**
+
+$$ [T]_{BB} = \begin{bmatrix} 4 & 0 \\ 0 & 2 \end{bmatrix} $$
+
+**Comprobación.** Con la fórmula: $P_{E \leftarrow B} = \begin{bmatrix} 1 & 1 \\ 1 & -1 \end{bmatrix}$ y $P_{B \leftarrow E} = \frac{1}{2}\begin{bmatrix} 1 & 1 \\ 1 & -1 \end{bmatrix}$. Entonces $\frac{1}{2}\begin{bmatrix} 1 & 1 \\ 1 & -1 \end{bmatrix}\begin{bmatrix} 3 & 1 \\ 1 & 3 \end{bmatrix} = \begin{bmatrix} 2 & 2 \\ 1 & -1 \end{bmatrix}$, y $\begin{bmatrix} 2 & 2 \\ 1 & -1 \end{bmatrix}\begin{bmatrix} 1 & 1 \\ 1 & -1 \end{bmatrix} = \begin{bmatrix} 4 & 0 \\ 0 & 2 \end{bmatrix}$.
+
+**Respuesta:** $\boxed{[T]_{BB} = \begin{bmatrix} 4 & 0 \\ 0 & 2 \end{bmatrix}}$
+
+En esta base, $T$ solo estira: el primer vector por 4 y el segundo por 2. Encontrar bases así es el tema de la Unidad 5.
+
+## Errores comunes
+
+:::cuidado
+- **Escribir las imágenes sin pasarlas a la base de llegada.** En el ejemplo 2, la columna 1 es $(4, 0)$, las coordenadas de $T(1, 1)$ en $B$, y no $(4, 4)$.
+- **Invertir el orden de las bases.** En $[T]_{B' B}$, la base de salida es $B$ y va a la derecha.
+- **Multiplicar por componentes en vez de coordenadas.** $[T]_{B' B}$ recibe $[\vec{v}]_B$.
+:::
+
+## En la práctica
+
+:::practica
+En ingeniería se elige la base según el problema: para analizar las vibraciones de una estructura se usan las direcciones en que vibra sola, y en ellas la matriz del sistema queda diagonal. Cada dirección se estudia entonces por separado, como un problema de una sola variable.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+Halla la matriz de $D: P_3 \to P_2$, $D(p) = p'(x)$, con las bases canónicas $\{1, x, x^2, x^3\}$ y $\{1, x, x^2\}$.
+
+:::solucion
+**Paso 1.** $D(1) = 0$, $D(x) = 1$, $D(x^2) = 2x$ y $D(x^3) = 3x^2$.
+
+**Paso 2.** Sus coordenadas en $\{1, x, x^2\}$: $(0, 0, 0)$, $(1, 0, 0)$, $(0, 2, 0)$ y $(0, 0, 3)$.
+
+**Comprobación.** Con $1 + x + x^2 + x^3$: la matriz da $(1, 2, 3)$, que es $1 + 2x + 3x^2$, su derivada.
+
+**Respuesta:** $\boxed{\begin{bmatrix} 0 & 1 & 0 & 0 \\ 0 & 0 & 2 & 0 \\ 0 & 0 & 0 & 3 \end{bmatrix}}$
+:::
+
+### Ejercicio 2 (nivel 2)
+
+Sea $T: P_1 \to P_1$, $T(p) = p(x + 1)$, que cambia $x$ por $x + 1$. Halla su matriz en la base $\{1, x\}$.
+
+:::solucion
+**Paso 1.** $T(1) = 1$ y $T(x) = x + 1$.
+
+**Paso 2.** En $\{1, x\}$: $(1, 0)$ y $(1, 1)$.
+
+**Comprobación.** $T(a + bx) = a + b(x + 1) = (a + b) + bx$, y $\begin{bmatrix} 1 & 1 \\ 0 & 1 \end{bmatrix}\begin{bmatrix} a \\ b \end{bmatrix} = \begin{bmatrix} a + b \\ b \end{bmatrix}$.
+
+**Respuesta:** $\boxed{\begin{bmatrix} 1 & 1 \\ 0 & 1 \end{bmatrix}}$
+:::
+
+### Ejercicio 3 (nivel 2)
+
+Sea $[T] = \begin{bmatrix} 1 & 2 \\ 0 & 3 \end{bmatrix}$ y $B = \{(1, 0), (1, 1)\}$. Halla $[T]_{BB}$.
+
+:::solucion
+**Paso 1.** $T(1, 0) = (1, 0) = 1 \cdot (1, 0) + 0 \cdot (1, 1)$.
+
+**Paso 2.** $T(1, 1) = (3, 3) = 0 \cdot (1, 0) + 3(1, 1)$.
+
+**Comprobación.** $[T]\begin{bmatrix} 1 \\ 1 \end{bmatrix} = \begin{bmatrix} 1 + 2 \\ 0 + 3 \end{bmatrix} = \begin{bmatrix} 3 \\ 3 \end{bmatrix}$.
+
+**Respuesta:** $\boxed{[T]_{BB} = \begin{bmatrix} 1 & 0 \\ 0 & 3 \end{bmatrix}}$
+:::
+
+### Ejercicio 4 (nivel 2)
+
+Usa la matriz del ejemplo 1 para derivar $1 + x + x^2$ con coordenadas.
+
+:::solucion
+**Paso 1.** $[p]_B = (1, 1, 1)$.
+
+**Paso 2.** $\begin{bmatrix} 0 & 1 & 0 \\ 0 & 0 & 2 \end{bmatrix}\begin{bmatrix} 1 \\ 1 \\ 1 \end{bmatrix} = \begin{bmatrix} 1 \\ 2 \end{bmatrix}$, que es $1 + 2x$.
+
+**Comprobación.** Derivando directo: $(1 + x + x^2)' = 1 + 2x$.
+
+**Respuesta:** $\boxed{1 + 2x}$
+:::
+
+### Ejercicio 5 (nivel 3)
+
+Sea $T: M_{2 \times 2} \to M_{2 \times 2}$, $T(A) = A^T$. Halla su matriz en la base canónica de $M_{2 \times 2}$, en el orden de la lección "Base de un espacio vectorial": $\begin{bmatrix} 1 & 0 \\ 0 & 0 \end{bmatrix}$, $\begin{bmatrix} 0 & 1 \\ 0 & 0 \end{bmatrix}$, $\begin{bmatrix} 0 & 0 \\ 1 & 0 \end{bmatrix}$, $\begin{bmatrix} 0 & 0 \\ 0 & 1 \end{bmatrix}$.
+
+:::solucion
+**Paso 1.** La primera y la cuarta matriz son simétricas: $T$ las deja iguales.
+
+**Paso 2.** La segunda y la tercera se intercambian al transponer.
+
+**Paso 3.** Columnas: $(1, 0, 0, 0)$, $(0, 0, 1, 0)$, $(0, 1, 0, 0)$ y $(0, 0, 0, 1)$.
+
+**Comprobación.** $\begin{bmatrix} 1 & 2 \\ 3 & 4 \end{bmatrix}$ tiene coordenadas $(1, 2, 3, 4)$; la matriz da $(1, 3, 2, 4)$, que es $\begin{bmatrix} 1 & 3 \\ 2 & 4 \end{bmatrix}$, su transpuesta.
+
+**Respuesta:** $\boxed{\begin{bmatrix} 1 & 0 & 0 & 0 \\ 0 & 0 & 1 & 0 \\ 0 & 1 & 0 & 0 \\ 0 & 0 & 0 & 1 \end{bmatrix}}$
+:::
+
+## Resumen
+
+- $[T]_{B' B}$ tiene por columnas a $T(\vec{b}_i)$ escritos en la base $B'$.
+- $[T(\vec{v})]_{B'} = [T]_{B' B}[\vec{v}]_B$.
+- Con polinomios y matrices se usan sus bases canónicas, y la transformación queda como una matriz de números.
+- Con la misma base a la salida y a la llegada, $[T]_{BB} = P_{B \leftarrow E}[T]P_{E \leftarrow B}$, y una buena base puede dejarla diagonal.

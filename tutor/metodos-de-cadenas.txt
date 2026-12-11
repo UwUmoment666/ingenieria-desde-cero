@@ -1,0 +1,261 @@
+# Métodos de las cadenas
+
+Contar posiciones a mano para cortar un texto funciona cuando el formato es fijo. Para todo lo demás, las cadenas traen herramientas propias: los métodos. En esta lección ves los que más vas a usar, para limpiar y desarmar los textos que escribe un usuario o que vienen en un archivo.
+
+## La idea
+
+Un **método** es una acción que un valor sabe hacer consigo mismo. Las cadenas saben pasarse a mayúsculas, quitarse los espacios de los bordes, reemplazar un trozo o partirse en pedazos. Como una cadena no se puede cambiar, cada método **devuelve una cadena nueva** y deja la original como estaba.
+
+:::analogia
+Es como sacar una fotocopia y escribir sobre la copia: el original queda intacto. Si quieres quedarte con la versión corregida, tienes que guardar la copia.
+:::
+
+## Cómo se escribe
+
+Un método se llama con un punto entre la cadena y el nombre del método:
+
+```python
+cadena.metodo(argumentos)
+```
+
+| Método | Qué devuelve | Ejemplo y resultado |
+|---|---|---|
+| `upper()`, `lower()` | todo en mayúsculas o en minúsculas | `"Ohm".upper()` da `OHM` |
+| `strip()` | sin espacios en los bordes | `"  5 V ".strip()` da `5 V` |
+| `replace(viejo, nuevo)` | cada `viejo` cambiado por `nuevo` | `"1,5".replace(",", ".")` da `1.5` |
+| `split(separador)` | los trozos que quedan entre separadores | `"a;b".split(";")` da `['a', 'b']` |
+| `find(texto)` | el índice donde empieza `texto`, o -1 si no está | `"voltaje".find("t")` da `3` |
+| `count(texto)` | cuántas veces aparece `texto` | `"banana".count("a")` da `3` |
+| `startswith(texto)` | `True` si empieza con `texto` | `"ELEG1030".startswith("EL")` da `True` |
+
+`split` sin argumento parte por los espacios. Lo que devuelve, con sus corchetes, es una **lista**: una colección de valores en orden, que es el tema de la lección siguiente.
+
+Los métodos se pueden encadenar: `texto.strip().upper()` quita los espacios y al resultado lo pasa a mayúsculas.
+
+:::idea
+Un método se llama con un punto: `cadena.metodo()`. Los métodos de las cadenas devuelven una cadena nueva y no cambian la original; para quedarte con el resultado, guárdalo en una variable.
+:::
+
+## Ejemplo guiado
+
+**Enunciado.** Un usuario escribió el dato `"  voltaje = 12 V  "`, con espacios de sobra. Límpialo para que quede `voltaje=12V`, y después pártelo en el nombre y el valor.
+
+**Paso 1. Los bordes.** `strip()` quita los espacios del principio y del final: queda `voltaje = 12 V`.
+
+**Paso 2. Los espacios de dentro.** `replace(" ", "")` cambia cada espacio por nada: queda `voltaje=12V`.
+
+**Paso 3. Partir.** `split("=")` corta donde está el `=`. El programa completo:
+
+```python
+dato = "  voltaje = 12 V  "
+limpio = dato.strip().replace(" ", "")
+partes = limpio.split("=")
+print(limpio)
+print(partes)
+print(f"[{dato}]")
+```
+
+```salida
+voltaje=12V
+['voltaje', '12V']
+[  voltaje = 12 V  ]
+```
+
+La última línea muestra que `dato` no cambió: sigue con todos sus espacios, que se ven gracias a los corchetes puestos alrededor.
+
+**Comprobación.** `limpio` tiene 11 caracteres: los 7 de `voltaje`, el `=`, los 2 de `12` y la `V`. `len(limpio)` daría 11.
+
+**Respuesta:** `voltaje=12V`, que se parte en `['voltaje', '12V']`.
+
+## Errores comunes
+
+:::cuidado
+- **Llamar al método y no guardar el resultado.** `nombre.upper()` sola no cambia `nombre`. Hay que escribir `nombre = nombre.upper()`.
+- **Olvidar los paréntesis.** `texto.upper` sin `()` no ejecuta el método.
+- **Usar `find` como si dijera sí o no.** `find` da un índice, y 0 es un índice válido. Que no encontró nada se sabe porque da -1.
+- **Esperar que `replace` cambie solo la primera aparición.** Cambia todas.
+:::
+
+## En la práctica
+
+:::practica
+Antes de usar un dato que escribió una persona hay que limpiarlo: quitarle espacios, unificar mayúsculas, cambiar la coma decimal por punto. `"3,5".replace(",", ".")` es el primer paso para que `float` acepte un número escrito al estilo de muchos países. En la Unidad 7, `split` te va a servir para leer las líneas de un archivo de datos.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+¿Qué muestra este programa?
+
+```python
+texto = " Hola Mundo "
+print(texto.strip().upper())
+```
+
+:::solucion
+**Paso 1.** `strip()` quita los espacios de los bordes: `Hola Mundo`.
+
+**Paso 2.** `upper()` lo pasa a mayúsculas. El espacio del medio se queda.
+
+**Comprobación.** `strip` solo quita espacios de los bordes, nunca los de dentro.
+
+**Respuesta:**
+
+```salida
+HOLA MUNDO
+```
+:::
+
+### Ejercicio 2 (nivel 1)
+
+¿Qué muestra este programa?
+
+```python
+fruta = "banana"
+print(fruta.count("a"))
+print(fruta.find("n"))
+print(fruta.find("x"))
+```
+
+:::solucion
+**Paso 1.** "banana" tiene tres letras `a`.
+
+**Paso 2.** La primera `n` está en el índice 2 (b es 0, a es 1, n es 2).
+
+**Paso 3.** No hay `x`: `find` da -1.
+
+**Comprobación.** `fruta[2]` es `n`.
+
+**Respuesta:**
+
+```salida
+3
+2
+-1
+```
+:::
+
+### Ejercicio 3 (nivel 2)
+
+¿Qué muestra este programa?
+
+```python
+print("a,b,c".split(","))
+print("12.5 13.1  12.9".split())
+```
+
+:::solucion
+**Paso 1.** La primera parte en cada coma: tres trozos.
+
+**Paso 2.** `split()` sin argumento parte por los espacios, y trata dos espacios seguidos como uno solo.
+
+**Comprobación.** Los trozos son cadenas, por eso salen entre comillas.
+
+**Respuesta:**
+
+```salida
+['a', 'b', 'c']
+['12.5', '13.1', '12.9']
+```
+:::
+
+### Ejercicio 4 (nivel 2)
+
+Este programa debía mostrar el nombre en mayúsculas, pero no lo hace. ¿Qué muestra y cómo se arregla?
+
+```python
+nombre = "ana"
+nombre.upper()
+print(nombre)
+```
+
+:::solucion
+**Paso 1.** `nombre.upper()` crea la cadena `ANA`, pero nadie la guarda, y `nombre` sigue siendo `ana`:
+
+```salida
+ana
+```
+
+**Paso 2.** Hay que guardar el resultado:
+
+```python
+nombre = "ana"
+nombre = nombre.upper()
+print(nombre)
+```
+
+```salida
+ANA
+```
+
+**Comprobación.** No sale ningún mensaje de error: el programa hace algo, pero no lo que se quería.
+
+**Respuesta:** muestra `ana`; se arregla con `nombre = nombre.upper()`.
+:::
+
+### Ejercicio 5 (nivel 3)
+
+Escribe un programa que pida un correo y muestre por separado el usuario (lo que va antes de `@`) y el dominio (lo que va después). Usa `find` y rebanadas. Debe funcionar así:
+
+```salida
+Correo: ana.perez@ejemplo.com
+Usuario: ana.perez
+Dominio: ejemplo.com
+```
+
+```salida
+Correo: lab3@sitio.ec
+Usuario: lab3
+Dominio: sitio.ec
+```
+
+:::solucion
+**Paso 1.** `find("@")` da el índice de la arroba. El usuario es todo lo de antes, `[:posicion]`, y el dominio, lo de después, `[posicion + 1:]`.
+
+**Paso 2.** El programa:
+
+```python
+correo = input("Correo: ")
+posicion = correo.find("@")
+usuario = correo[:posicion]
+dominio = correo[posicion + 1:]
+print(f"Usuario: {usuario}")
+print(f"Dominio: {dominio}")
+```
+
+```salida
+Correo: ana.perez@ejemplo.com
+Usuario: ana.perez
+Dominio: ejemplo.com
+```
+
+**Comprobación.** Con el segundo correo:
+
+```python
+correo = input("Correo: ")
+posicion = correo.find("@")
+usuario = correo[:posicion]
+dominio = correo[posicion + 1:]
+print(f"Usuario: {usuario}")
+print(f"Dominio: {dominio}")
+```
+
+```salida
+Correo: lab3@sitio.ec
+Usuario: lab3
+Dominio: sitio.ec
+```
+
+En `ana.perez@ejemplo.com` la arroba está en el índice 9, así que el usuario son los 9 primeros caracteres. El `+ 1` evita que la arroba quede en el dominio. Los correos son datos inventados.
+
+**Respuesta:** el programa de arriba.
+:::
+
+## Resumen
+
+- Un método se llama con un punto: `cadena.metodo()`.
+- `upper`, `lower`, `strip`, `replace`, `split`, `find`, `count` y `startswith` son los más usados.
+- Los métodos de las cadenas devuelven una cadena nueva: para quedarte con el resultado, guárdalo.
+- `split` devuelve una lista con los trozos; `find` da -1 si no encuentra el texto.
+- Los métodos se pueden encadenar: `texto.strip().upper()`.

@@ -1,0 +1,181 @@
+# Multiplicadores de Lagrange
+
+En la lección "Teorema del valor extremo y extremos en regiones cerradas" buscaste extremos sobre el borde de una región, despejando una variable o parametrizando la curva. A veces eso es imposible o muy largo. En esta lección aprendes un método que no despeja nada: compara dos gradientes.
+
+## La idea
+
+Quieres el mayor valor de $f(x, y)$, pero solo sobre los puntos de una curva $g(x, y) = k$: la **restricción**. Recorre la curva y mira las curvas de nivel de $f$ que vas cruzando. Mientras cruzas curvas de nivel, $f$ sigue cambiando: puedes avanzar hacia valores mayores. El máximo llega cuando la restricción toca una curva de nivel sin cruzarla, rozándola. Ahí las dos curvas son tangentes.
+
+Por la lección "Vector gradiente", el gradiente es perpendicular a la curva de nivel. Si dos curvas son tangentes en un punto, sus perpendiculares son paralelas: $\nabla f$ y $\nabla g$ apuntan en la misma dirección o en direcciones opuestas.
+
+:::analogia
+Piensa en un camino de montaña que no sube a la cima. Mientras caminas, a ratos subes y a ratos bajas. El punto más alto del camino está donde el camino corre justo a lo largo de una curva de nivel del mapa, sin cortarla: un paso más en cualquier sentido y empiezas a bajar.
+:::
+
+## Cómo se escribe
+
+Para hallar los extremos de $f(x, y)$ sujeta a $g(x, y) = k$, con $\nabla g$ distinto de cero sobre la curva, se buscan los puntos y los números $\lambda$ que cumplen
+
+$$ \nabla f = \lambda\,\nabla g, \qquad g(x, y) = k $$
+
+Escrito por componentes, son tres ecuaciones con tres incógnitas, $x$, $y$ y $\lambda$:
+
+$$ f_x = \lambda\,g_x, \qquad f_y = \lambda\,g_y, \qquad g(x, y) = k $$
+
+El número $\lambda$ se llama **multiplicador de Lagrange**. Con tres variables, $f(x, y, z)$ sujeta a $g(x, y, z) = k$, es igual con una ecuación más: $f_z = \lambda\,g_z$.
+
+El método da **candidatos**. Se evalúa $f$ en todos y se comparan. Si la restricción es una curva o superficie cerrada y acotada, como un círculo o una esfera, el teorema del valor extremo asegura que el mayor de esos valores es el máximo y el menor, el mínimo.
+
+Para resolver el sistema, lo habitual es despejar $\lambda$ de dos ecuaciones e igualar, o dividir una ecuación entre otra, con cuidado de no dividir entre cero.
+
+![Un círculo y una recta de nivel que lo toca en un punto](fig-multiplicadores-de-lagrange-01.svg)
+<!-- FIGURA:
+Tipo: gráfica, ancho 340, con la misma escala en los dos ejes.
+Elementos: eje x de −6 a 9 con marcas en −5, 5. Eje y de −6 a 9 con marcas en −5, 5. La circunferencia x² + y² = 25 en línea continua. La recta 4x + 3y = 25 en línea discontinua, de (−0.5, 9) a (8.5, −3), tangente a la circunferencia en (4, 3). Un punto negro en (4, 3). Desde (4, 3), un vector en línea continua con punta hasta (6, 4.5).
+Valores: las marcas llevan sus números.
+Flechas: el vector desde (4, 3).
+Etiquetas: "x" y "y" junto a la punta de cada eje. "x² + y² = 25" junto a la circunferencia, abajo a la izquierda, cerca de (−3.5, −4.5). "4x + 3y = 25" junto a la recta, cerca de su extremo de arriba, a la derecha. "(4, 3)" junto al punto, abajo a la izquierda. "dirección de ∇f y ∇g" junto a la punta del vector.
+-->
+
+En la figura, la recta $4x + 3y = 25$ es una curva de nivel de $f = 4x + 3y$ (ejemplo 1). Toca la circunferencia en $(4, 3)$ sin cruzarla, y ahí $\nabla f = 4\,\hat{x} + 3\,\hat{y}$ y $\nabla g = 8\,\hat{x} + 6\,\hat{y}$ apuntan igual.
+
+:::idea
+Los extremos de $f$ sobre $g = k$ están entre las soluciones de $\nabla f = \lambda \nabla g$ con $g = k$. Ahí la curva de nivel de $f$ y la restricción son tangentes. Se evalúa $f$ en cada candidato y se comparan.
+:::
+
+## Ejemplo guiado
+
+### Ejemplo 1. Una función lineal sobre un círculo
+
+**Enunciado.** Halla el máximo y el mínimo de $f(x, y) = 4x + 3y$ sobre la circunferencia $x^2 + y^2 = 25$.
+
+**Paso 1. Plantear.** $g = x^2 + y^2$, $\nabla f = 4\,\hat{x} + 3\,\hat{y}$ y $\nabla g = 2x\,\hat{x} + 2y\,\hat{y}$. El sistema: $4 = 2\lambda x$, $3 = 2\lambda y$, $x^2 + y^2 = 25$.
+
+**Paso 2. Despejar.** $\lambda$ no puede ser 0 (la primera daría $4 = 0$). Entonces $x = \dfrac{2}{\lambda}$ e $y = \dfrac{3}{2\lambda}$, y $\dfrac{x}{y} = \dfrac{4}{3}$: $x = \dfrac{4y}{3}$.
+
+**Paso 3. En la restricción.** $\dfrac{16y^2}{9} + y^2 = 25$ da $\dfrac{25y^2}{9} = 25$, $y^2 = 9$, $y = \pm 3$. Los candidatos: $(4, 3)$ y $(-4, -3)$.
+
+**Paso 4. Evaluar.** $f(4, 3) = 16 + 9 = 25$ y $f(-4, -3) = -25$.
+
+**Comprobación.** Con $x = 5\cos t$, $y = 5\sin t$: $f = 20\cos t + 15\sin t$, cuya amplitud es $\sqrt{400 + 225} = 25$. El máximo es 25.
+
+**Respuesta:** $\boxed{\text{máximo } 25 \text{ en } (4, 3), \ \text{mínimo } -25 \text{ en } (-4, -3)}$
+
+### Ejemplo 2. Distancia a un plano
+
+**Enunciado.** Halla el punto del plano $x + 2y + 3z = 14$ más cercano al origen.
+
+**Paso 1. Qué minimizar.** La distancia al origen es $\sqrt{x^2 + y^2 + z^2}$; es más cómodo minimizar su cuadrado, $f = x^2 + y^2 + z^2$, que tiene el mínimo en el mismo punto.
+
+**Paso 2. Plantear.** $2x = \lambda$, $2y = 2\lambda$, $2z = 3\lambda$, con $x + 2y + 3z = 14$.
+
+**Paso 3. Despejar.** $x = \dfrac{\lambda}{2}$, $y = \lambda$, $z = \dfrac{3\lambda}{2}$. En el plano: $\dfrac{\lambda}{2} + 2\lambda + \dfrac{9\lambda}{2} = 7\lambda = 14$, así que $\lambda = 2$.
+
+**Paso 4. Punto.** $(1, 2, 3)$, con $f = 14$ y distancia $\sqrt{14}$.
+
+**Comprobación.** Con la fórmula de la lección "Distancia de un punto a un plano y a una recta": $\dfrac{\lvert 0 - 14 \rvert}{\sqrt{1 + 4 + 9}} = \dfrac{14}{\sqrt{14}} = \sqrt{14}$. Y $(1, 2, 3)$ es múltiplo de la normal del plano, como debe ser.
+
+**Respuesta:** $\boxed{(1, 2, 3), \text{ a distancia } \sqrt{14}}$
+
+## Errores comunes
+
+:::cuidado
+- **Olvidar la restricción.** $\nabla f = \lambda \nabla g$ da dos ecuaciones (o tres) con una incógnita de más; la ecuación $g = k$ es la que cierra el sistema.
+- **Dividir entre algo que puede ser cero.** Si divides entre $x$, revisa aparte el caso $x = 0$ (ejercicio 4).
+- **Quedarse con un solo candidato.** Hay que evaluar $f$ en todos: el sistema da a la vez los máximos, los mínimos y otros puntos.
+- **Dar $\lambda$ como respuesta.** $\lambda$ es una ayuda para resolver; la respuesta son los puntos y los valores de $f$.
+:::
+
+## En la práctica
+
+:::practica
+En economía, una empresa quiere producir lo más posible con un presupuesto fijo: la producción es $f$ y el presupuesto, la restricción. El multiplicador $\lambda$ tiene un significado propio: dice cuánto aumentaría la producción máxima por cada dólar más de presupuesto.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+Halla el máximo de $f(x, y) = xy$ sobre la recta $x + 2y = 8$.
+
+:::solucion
+**Paso 1.** $y = \lambda$ y $x = 2\lambda$.
+
+**Paso 2.** En la recta: $2\lambda + 2\lambda = 8$, $\lambda = 2$: el punto $(4, 2)$, con $f = 8$.
+
+**Comprobación.** Despejando $x = 8 - 2y$: $f = 8y - 2y^2$, con máximo en $y = 2$, valor 8.
+
+**Respuesta:** $\boxed{\text{máximo } 8 \text{ en } (4, 2)}$
+:::
+
+### Ejercicio 2 (nivel 2)
+
+Halla el máximo y el mínimo de $f(x, y) = 2x + y$ sobre la circunferencia $x^2 + y^2 = 4$.
+
+:::solucion
+**Paso 1.** $2 = 2\lambda x$ y $1 = 2\lambda y$. $\lambda$ no es cero, y dividiendo, $\dfrac{x}{y} = 2$: $x = 2y$.
+
+**Paso 2.** $4y^2 + y^2 = 4$ da $y = \pm\dfrac{2}{\sqrt{5}} = \pm\dfrac{2\sqrt{5}}{5}$ y $x = \pm\dfrac{4\sqrt{5}}{5}$, con el mismo signo.
+
+**Paso 3.** $f = 2x + y = \pm\left(\dfrac{8\sqrt{5}}{5} + \dfrac{2\sqrt{5}}{5}\right) = \pm 2\sqrt{5}$.
+
+**Comprobación.** Es el mismo resultado del ejercicio 3 de la lección "Teorema del valor extremo y extremos en regiones cerradas", donde se parametrizó la circunferencia.
+
+**Respuesta:** $\boxed{\text{máximo } 2\sqrt{5} \text{ en } \left(\dfrac{4\sqrt{5}}{5}, \dfrac{2\sqrt{5}}{5}\right), \ \text{mínimo } -2\sqrt{5}}$
+:::
+
+### Ejercicio 3 (nivel 2)
+
+Halla el máximo y el mínimo de $f(x, y) = x + y$ sobre la elipse $x^2 + 4y^2 = 20$.
+
+:::solucion
+**Paso 1.** $1 = 2\lambda x$ y $1 = 8\lambda y$. Igualando, $2\lambda x = 8\lambda y$, y como $\lambda$ no es cero, $x = 4y$.
+
+**Paso 2.** $16y^2 + 4y^2 = 20$ da $y = \pm 1$: los puntos $(4, 1)$ y $(-4, -1)$.
+
+**Paso 3.** $f(4, 1) = 5$ y $f(-4, -1) = -5$.
+
+**Comprobación.** $(4, 1)$ está en la elipse: $16 + 4 = 20$.
+
+**Respuesta:** $\boxed{\text{máximo } 5 \text{ en } (4, 1), \ \text{mínimo } -5 \text{ en } (-4, -1)}$
+:::
+
+### Ejercicio 4 (nivel 3)
+
+Halla el máximo y el mínimo de $f(x, y) = x^2 y$ sobre la elipse $x^2 + 2y^2 = 6$.
+
+:::solucion
+**Paso 1.** $2xy = 2\lambda x$, $x^2 = 4\lambda y$ y $x^2 + 2y^2 = 6$.
+
+**Paso 2. Caso $x = 0$.** La primera ecuación se cumple. La restricción da $y = \pm\sqrt{3}$, y $f = 0$.
+
+**Paso 3. Caso $x$ distinto de cero.** Dividiendo la primera entre $2x$: $y = \lambda$. En la segunda: $x^2 = 4y^2$. En la restricción: $4y^2 + 2y^2 = 6$, $y = \pm 1$, y $x = \pm 2$. Los puntos $(\pm 2, 1)$ dan $f = 4$, y los puntos $(\pm 2, -1)$ dan $f = -4$.
+
+**Paso 4. Comparar.** Candidatos con $f = 0$, $4$ y $-4$. La elipse es cerrada y acotada: el máximo es 4 y el mínimo, $-4$.
+
+**Comprobación.** $(2, 1)$ está en la elipse: $4 + 2 = 6$, y $f = 4 \cdot 1 = 4$.
+
+**Respuesta:** $\boxed{\text{máximo } 4 \text{ en } (\pm 2, 1), \ \text{mínimo } -4 \text{ en } (\pm 2, -1)}$
+:::
+
+### Ejercicio 5 (nivel 3)
+
+Halla el máximo de $f(x, y, z) = xyz$ sobre la esfera $x^2 + y^2 + z^2 = 3$, con $x$, $y$ y $z$ positivos.
+
+:::solucion
+**Paso 1.** $yz = 2\lambda x$, $xz = 2\lambda y$, $xy = 2\lambda z$.
+
+**Paso 2.** Multiplica la primera por $x$, la segunda por $y$ y la tercera por $z$: las tres izquierdas valen $xyz$. Entonces $2\lambda x^2 = 2\lambda y^2 = 2\lambda z^2$. Como $xyz$ no es cero, $\lambda$ tampoco, y $x^2 = y^2 = z^2$.
+
+**Paso 3.** Positivos: $x = y = z$. En la esfera, $3x^2 = 3$, $x = 1$. El punto $(1, 1, 1)$, con $f = 1$.
+
+**Comprobación.** Cerca, sobre la esfera: $(1.1, 1.1, \sqrt{3 - 2.42})$, con $z \approx 0.762$, da $f \approx 0.922$, menos que 1.
+
+**Respuesta:** $\boxed{\text{máximo } 1 \text{ en } (1, 1, 1)}$
+:::
+
+## Resumen
+
+- Extremos de $f$ sobre $g = k$: resolver $\nabla f = \lambda \nabla g$ junto con $g = k$.
+- Ahí la curva de nivel de $f$ y la restricción son tangentes.
+- El método da candidatos: se evalúa $f$ y se comparan.

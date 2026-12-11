@@ -1,0 +1,185 @@
+# Circuitos RL y RC con fuente variable
+
+En "Circuito RC: carga y descarga" y en "Circuito RL" la fuente era constante y la respuesta se acercaba a un valor final. Si la fuente cambia en el tiempo, como una señal que se apaga o una alterna, la ecuación del circuito sigue siendo lineal de primer orden. Con el factor integrante la resuelves igual.
+
+## La idea
+
+Al cerrar el interruptor, el circuito hace dos cosas a la vez. Una parte de la respuesta es propia del circuito y se apaga con su constante de tiempo, como en las lecciones de Física. La otra la impone la fuente y se queda mientras la fuente siga. Pasado un rato, solo queda la segunda.
+
+:::analogia
+Si empujas un columpio a tu ritmo, al principio se mueve un poco a su manera y un poco a la tuya. Pasados unos segundos solo sigue tu ritmo: la parte propia ya se apagó.
+:::
+
+## Cómo se escribe
+
+Las ecuaciones de las lecciones de Física, con una fuente $\mathcal{E}(t)$:
+
+$$ \text{RL:}\quad L\,\frac{di}{dt} + R\,i = \mathcal{E}(t) \qquad\qquad \text{RC:}\quad R\,\frac{dq}{dt} + \frac{q}{C} = \mathcal{E}(t) $$
+
+Divididas entre $L$ o entre $R$, son lineales en forma estándar con $P = \dfrac1\tau$ constante, donde $\tau = \dfrac LR$ o $\tau = RC$. El factor integrante es $e^{t/\tau}$. La solución tiene dos partes:
+
+- El **transitorio**, la parte con $e^{-t/\tau}$, que se apaga.
+- El **estado estable**, la parte que queda, con la forma de la fuente.
+
+La constante de la solución se escribe $c_1$, porque $C$ es la capacitancia.
+
+:::idea
+Con fuente variable, el RL y el RC son ecuaciones lineales con factor integrante $e^{t/\tau}$. La respuesta es un transitorio, que se apaga con $e^{-t/\tau}$, más un estado estable con la forma de la fuente.
+:::
+
+![Circuito RL con fuente variable](fig-circuitos-rl-y-rc-con-ecuaciones-diferenciales-01.svg)
+<!-- FIGURA:
+Tipo: circuito, ancho 340.
+Elementos: un solo lazo rectangular. En el lado izquierdo, una fuente de voltaje: el círculo con + y − dentro, con el + arriba (04, fila "Fuente sinusoidal": no se usa el círculo con una onda dentro). En el cable de arriba, de izquierda a derecha, un interruptor abierto (del 04f) y un resistor horizontal. En el lado derecho, un inductor vertical del 04 (cuatro semicírculos seguidos). Formato de fig-circuito-rl-01.
+Valores: "10 Ω" debajo del resistor. "0.1 H" a la izquierda del inductor.
+Flechas: flecha de corriente sobre el cable de arriba, entre el interruptor y el resistor, hacia la derecha.
+Etiquetas: "ℰ(t)" a la izquierda de la fuente. "R" sobre el resistor. "L" a la derecha del inductor. "i(t)" junto a la flecha. "t = 0" sobre el interruptor.
+-->
+
+## Ejemplo guiado
+
+### Ejemplo 1. RC con una fuente que se apaga
+
+**Enunciado.** Un circuito RC tiene $R = 100$ Ω, $C = 10$ mF y $\mathcal{E}(t) = 10\,e^{-2t}$ V, con el capacitor descargado en $t = 0$. Halla $q(t)$ y la carga máxima.
+
+**Paso 1. Ecuación.** $100\,\dfrac{dq}{dt} + \dfrac{q}{0.01} = 10\,e^{-2t}$, es decir, $\dfrac{dq}{dt} + q = 0.1\,e^{-2t}$. Aquí $\tau = RC = 1$ s.
+
+**Paso 2. Factor integrante.** $\mu = e^t$: $\left(e^t q\right)' = 0.1\,e^{-t}$, así que $e^t q = -0.1\,e^{-t} + c_1$ y $q = -0.1\,e^{-2t} + c_1 e^{-t}$.
+
+**Paso 3. Dato.** $q(0) = 0$: $c_1 = 0.1$. Entonces $q = 0.1\left(e^{-t} - e^{-2t}\right)$ C.
+
+**Paso 4. Máximo.** $\dfrac{dq}{dt} = 0.1\left(-e^{-t} + 2e^{-2t}\right) = 0$ cuando $e^{-t} = \tfrac12$, es decir, $t = \ln 2 = 0.693$ s. Ahí $q = 0.1\left(\tfrac12 - \tfrac14\right) = 0.025$ C.
+
+**Comprobación.** $\dfrac{dq}{dt} + q = 0.1(-e^{-t} + 2e^{-2t}) + 0.1(e^{-t} - e^{-2t}) = 0.1\,e^{-2t}$. Aquí la fuente también se apaga, así que no queda estado estable: la carga sube y vuelve a cero.
+
+**Respuesta:** $\boxed{q = 0.1\left(e^{-t} - e^{-2t}\right) \text{ C};\ \text{máximo } 25 \text{ mC en } t = 0.693 \text{ s}}$
+
+### Ejemplo 2. RL con fuente sinusoidal
+
+**Enunciado.** En el circuito de la figura, $\mathcal{E}(t) = 10\sin 100t$ V y la corriente es cero en $t = 0$. Halla $i(t)$ y la amplitud del estado estable.
+
+**Paso 1. Ecuación.** $0.1\,\dfrac{di}{dt} + 10\,i = 10\sin 100t$, es decir, $\dfrac{di}{dt} + 100\,i = 100\sin 100t$. Aquí $\tau = \dfrac{L}{R} = 0.01$ s.
+
+**Paso 2. Factor integrante.** $\left(e^{100t}i\right)' = 100\,e^{100t}\sin 100t$. Con $\theta = 100t$, la integral es $\displaystyle\int e^{\theta}\sin\theta\,d\theta = \tfrac12 e^{\theta}(\sin\theta - \cos\theta)$, el caso que se hace por partes dos veces en "Integración por partes".
+
+**Paso 3.** $e^{100t}i = \tfrac12 e^{100t}(\sin 100t - \cos 100t) + c_1$, así que $i = 0.5(\sin 100t - \cos 100t) + c_1 e^{-100t}$.
+
+**Paso 4. Dato.** $i(0) = -0.5 + c_1 = 0$: $c_1 = 0.5$.
+
+$$ i(t) = \underbrace{0.5\,e^{-100t}}_{\text{transitorio}} + \underbrace{0.5(\sin 100t - \cos 100t)}_{\text{estado estable}} \ \text{A} $$
+
+**Paso 5. Amplitud.** $\sin\theta - \cos\theta = \sqrt2\,\sin\left(\theta - \tfrac{\pi}{4}\right)$, así que la amplitud es $0.5\sqrt2 = 0.707$ A.
+
+**Comprobación.** $\dfrac{di}{dt} = -50\,e^{-100t} + 50(\cos 100t + \sin 100t)$; sumando $100\,i = 50\,e^{-100t} + 50(\sin 100t - \cos 100t)$ queda $100\sin 100t$.
+
+**Respuesta:** $\boxed{i = 0.5\,e^{-100t} + 0.5(\sin 100t - \cos 100t) \text{ A};\ \text{amplitud } 0.707 \text{ A}}$
+
+![Corriente del ejemplo 2 con su transitorio y su estado estable](fig-circuitos-rl-y-rc-con-ecuaciones-diferenciales-02.svg)
+<!-- FIGURA:
+Tipo: gráfica, ancho 340. Eje horizontal t de 0 a 120 ms, eje vertical i de −0.8 a 0.8 A. Marcas en t = 20, 40, 60, 80, 100, 120 y en i = −0.5 y 0.5, con números.
+Elementos: tres curvas suaves. (a) La corriente total i = 0.5e^(−100t) + 0.5(sin 100t − cos 100t), con t en segundos, en línea continua negra: pasa por (0, 0), (10, 0.33), (20, 0.73), (30, 0.59), (40, −0.04), (50, −0.62), (60, −0.62), (80, 0.57), (100, 0.15), (120, −0.69), con t en ms. (b) El estado estable 0.5(sin 100t − cos 100t), en línea discontinua negra del mismo grosor: pasa por (0, −0.5), (10, 0.15), (20, 0.66), (30, 0.57), (40, −0.05) y desde ahí coincide con la (a) a la vista. (c) El transitorio 0.5e^(−100t), en línea de trazo y punto (tercera línea de datos, 04h §6): pasa por (0, 0.5), (10, 0.18), (20, 0.07), (40, 0.01) y se pega al eje.
+Valores: ninguno aparte de los dados.
+Flechas: ninguna.
+Etiquetas: "t (ms)" junto al extremo derecho del eje horizontal; "i (A)" encima del extremo superior del eje vertical. "total" junto a la curva (a) cerca de su primer máximo, arriba. "estado estable" junto a la curva (b) cerca de t = 5, abajo. "transitorio" junto a la curva (c) cerca de t = 8, encima.
+-->
+
+En la figura, la corriente total empieza en cero, sigue al principio un camino propio y a partir de unos 40 ms ya no se distingue del estado estable.
+
+## Errores comunes
+
+:::cuidado
+- **Usar $C$ como constante de integración.** En un circuito, $C$ es la capacitancia; la constante es $c_1$.
+- **Olvidar dividir entre $L$ o $R$.** El factor integrante sale de la forma estándar, con coeficiente 1 en la derivada.
+- **Confundir la amplitud con el coeficiente.** En $0.5(\sin 100t - \cos 100t)$ la amplitud no es 0.5 sino $0.5\sqrt2$.
+:::
+
+## En la práctica
+
+:::practica
+En un circuito de alterna real, el transitorio dura milisegundos y lo que se mide es el estado estable. Hay una forma de hallarlo sin resolver la ecuación, con fasores, que verás en "Fórmula de Euler y excitación compleja" de Circuitos Eléctricos; para profundizar en la respuesta de redes completas, Análisis de redes.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+Un circuito RL tiene $L = 2$ H, $R = 4$ Ω y $\mathcal{E} = 12$ V constante, con $i(0) = 0$. Halla $i(t)$ con el factor integrante.
+
+:::solucion
+**Paso 1.** $2\,\dfrac{di}{dt} + 4i = 12$, es decir, $\dfrac{di}{dt} + 2i = 6$.
+
+**Paso 2.** $\left(e^{2t}i\right)' = 6\,e^{2t}$, así que $i = 3 + c_1 e^{-2t}$. Con $i(0) = 0$: $c_1 = -3$.
+
+**Comprobación.** Es la fórmula de "Circuito RL": $\dfrac{\mathcal{E}}{R}\left(1 - e^{-t/\tau}\right)$ con $\dfrac{12}{4} = 3$ A y $\tau = 0.5$ s.
+
+**Respuesta:** $\boxed{i = 3\left(1 - e^{-2t}\right) \text{ A}}$
+:::
+
+### Ejercicio 2 (nivel 2)
+
+Un circuito RC tiene $R = 1$ kΩ, $C = 1$ mF y una fuente en rampa $\mathcal{E}(t) = 2t$ V, con $q(0) = 0$. Halla $q(t)$.
+
+:::solucion
+**Paso 1.** $1000\,\dfrac{dq}{dt} + 1000\,q = 2t$, es decir, $\dfrac{dq}{dt} + q = 0.002\,t$.
+
+**Paso 2.** $\left(e^t q\right)' = 0.002\,t\,e^t$. Por partes, $\displaystyle\int t\,e^t\,dt = (t - 1)e^t$, así que $q = 0.002(t - 1) + c_1 e^{-t}$.
+
+**Paso 3.** $q(0) = -0.002 + c_1 = 0$: $c_1 = 0.002$.
+
+**Comprobación.** $\dfrac{dq}{dt} + q = 0.002(1 - e^{-t}) + 0.002(t - 1 + e^{-t}) = 0.002\,t$.
+
+**Respuesta:** $\boxed{q = 2\left(t - 1 + e^{-t}\right) \text{ mC}}$
+:::
+
+### Ejercicio 3 (nivel 2)
+
+Un circuito RL tiene $L = 1$ H, $R = 5$ Ω y $\mathcal{E}(t) = 10\,e^{-5t}$ V, con $i(0) = 0$. Halla $i(t)$ y su valor máximo.
+
+:::solucion
+**Paso 1.** $\dfrac{di}{dt} + 5i = 10\,e^{-5t}$; $\mu = e^{5t}$: $\left(e^{5t}i\right)' = 10$.
+
+**Paso 2.** $e^{5t}i = 10t + c_1$; con $i(0) = 0$, $c_1 = 0$. Entonces $i = 10t\,e^{-5t}$. La fuente se apaga al mismo ritmo que el circuito; por eso aparece $t$.
+
+**Paso 3.** $\dfrac{di}{dt} = 10\,e^{-5t}(1 - 5t) = 0$ en $t = 0.2$ s: $i = 2\,e^{-1} = 0.736$ A.
+
+**Comprobación.** $\dfrac{di}{dt} + 5i = 10\,e^{-5t} - 50t\,e^{-5t} + 50t\,e^{-5t} = 10\,e^{-5t}$.
+
+**Respuesta:** $\boxed{i = 10t\,e^{-5t} \text{ A};\ \text{máximo } 0.736 \text{ A en } t = 0.2 \text{ s}}$
+:::
+
+### Ejercicio 4 (nivel 2)
+
+En el ejemplo 2, ¿en qué momento el transitorio cae al 1 % de su valor inicial?
+
+:::solucion
+**Paso 1.** El transitorio es $0.5\,e^{-100t}$; vale 0.5 A en $t = 0$.
+
+**Paso 2.** $e^{-100t} = 0.01$: $t = \dfrac{\ln 100}{100} = 0.0461$ s.
+
+**Comprobación.** Son $4.6\,\tau$, con $\tau = 10$ ms, y la figura muestra el transitorio casi pegado al eje en 40 ms.
+
+**Respuesta:** $\boxed{46.1 \text{ ms}}$
+:::
+
+### Ejercicio 5 (nivel 3)
+
+Un circuito RC tiene $R = 1$ kΩ, $C = 1$ μF y $\mathcal{E}(t) = 5\cos 1000t$ V, con $q(0) = 0$. Halla $q(t)$.
+
+:::solucion
+**Paso 1.** $1000\,\dfrac{dq}{dt} + 10^6\,q = 5\cos 1000t$, es decir, $\dfrac{dq}{dt} + 1000\,q = 0.005\cos 1000t$. Aquí $\tau = 1$ ms.
+
+**Paso 2.** $\left(e^{1000t}q\right)' = 0.005\,e^{1000t}\cos 1000t$. Con $\theta = 1000t$: $\displaystyle\int e^{\theta}\cos\theta\,d\theta = \tfrac12 e^{\theta}(\cos\theta + \sin\theta)$, así que $e^{1000t}q = 2.5 \times 10^{-6}\,e^{1000t}(\cos 1000t + \sin 1000t) + c_1$.
+
+**Paso 3.** $q = 2.5 \times 10^{-6}(\cos 1000t + \sin 1000t) + c_1 e^{-1000t}$. Con $q(0) = 0$: $c_1 = -2.5 \times 10^{-6}$.
+
+**Comprobación.** $q(0) = 2.5(1 + 0 - 1) = 0$. Derivando: $\dfrac{dq}{dt} = 2.5 \times 10^{-3}(-\sin 1000t + \cos 1000t + e^{-1000t})$, y $1000\,q = 2.5 \times 10^{-3}(\cos 1000t + \sin 1000t - e^{-1000t})$; la suma es $5 \times 10^{-3}\cos 1000t$.
+
+**Respuesta:** $\boxed{q = 2.5\left(\cos 1000t + \sin 1000t - e^{-1000t}\right)\ \mu\text{C}}$
+:::
+
+## Resumen
+
+- Con fuente $\mathcal{E}(t)$, el RL y el RC son ecuaciones lineales de primer orden.
+- El factor integrante es $e^{t/\tau}$, con $\tau = L/R$ o $\tau = RC$.
+- La respuesta es un transitorio, que se apaga como $e^{-t/\tau}$, más un estado estable con la forma de la fuente.
+- La constante de la solución se llama $c_1$ porque $C$ es la capacitancia.

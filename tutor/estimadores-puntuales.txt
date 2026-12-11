@@ -1,0 +1,141 @@
+# Estimadores puntuales e insesgados
+
+No conoces la media del voltaje de toda la producción, pero mediste 8 fuentes. Tu mejor apuesta por ese número desconocido es la media de las 8. Esa apuesta de un solo número es una **estimación puntual**. Aquí ves cuáles se usan y por qué la corrección $n - 1$ de "Varianza, desviación estándar y coeficiente de variación" es exacta.
+
+## La idea
+
+Un **estimador** es una regla para calcular, con la muestra, un valor que se acerque al parámetro. Como depende de la muestra, es un estadístico y tiene distribución muestral. El valor que da con tus datos concretos es la **estimación**.
+
+Una buena regla no se equivoca sistemáticamente hacia un lado: si repitieras el muestreo muchas veces, sus valores tendrían que centrarse en el parámetro. Eso es ser **insesgado**. Y entre dos reglas insesgadas, conviene la que varía menos, porque sus valores caen más cerca del parámetro.
+
+:::analogia
+Es como un tirador. Uno insesgado reparte sus tiros alrededor del centro del blanco; uno sesgado los agrupa a un lado. Entre dos tiradores insesgados, el mejor es el que deja los tiros más juntos.
+:::
+
+## Cómo se escribe
+
+Un estimador del parámetro $\theta$ se escribe $\hat{\theta}$. Es **insesgado** si
+
+$$ E(\hat{\theta}) = \theta $$
+
+Los estimadores de esta materia:
+
+$$ \bar{X} = \frac{1}{n}\sum_{i=1}^{n} X_i \qquad S^2 = \frac{1}{n - 1}\sum_{i=1}^{n} (X_i - \bar{X})^2 \qquad \hat{p} = \frac{X}{n} $$
+
+para $\mu$, $\sigma^2$ y $p$, donde en $\hat{p}$, $X$ es el número de éxitos en la muestra. Los tres son insesgados. Si $S^2$ dividiera entre $n$, su valor esperado sería $\frac{n - 1}{n}\sigma^2$: se quedaría corto. La razón es que las desviaciones se miden desde $\bar{X}$, que está siempre en medio de los datos, y no desde $\mu$; eso las hace un poco más chicas, y dividir entre $n - 1$ lo compensa.
+
+Entre dos estimadores insesgados, se prefiere el de **menor varianza**.
+
+:::idea
+$\bar{X}$, $S^2$ (dividiendo entre $n - 1$) y $\hat{p}$ son estimadores insesgados de $\mu$, $\sigma^2$ y $p$: $E(\hat{\theta}) = \theta$. De dos insesgados, el de menor varianza.
+:::
+
+## Ejemplo guiado
+
+**Enunciado.** Se midieron 8 fuentes de 5 V: 4.8, 5.1, 5.3, 4.9, 5.2, 5.0, 4.7 y 5.4 V. Estima $\mu$, $\sigma^2$, $\sigma$ y la proporción de fuentes que pasan de 5.15 V. Después comprueba, con la población {1, 3, 5} de "Estadísticos y distribuciones muestrales", que $S^2$ es insesgado.
+
+**Paso 1.** $\bar{x} = 40.4/8 = 5.05$ V.
+
+**Paso 2.** Desviaciones: −0.25, 0.05, 0.25, −0.15, 0.15, −0.05, −0.35, 0.35. Sus cuadrados suman 0.42. $s^2 = 0.42/7 = 0.06$ V² y $s \approx 0.2449$ V.
+
+**Paso 3.** Pasan de 5.15 V: 5.3, 5.2 y 5.4. $\hat{p} = 3/8 = 0.375$.
+
+**Paso 4.** En la población {1, 3, 5}, con $n = 2$, $s^2 = (x_1 - x_2)^2/2$. De las 9 muestras, 3 dan 0, 4 dan $4/2 = 2$ y 2 dan $16/2 = 8$: $E(S^2) = (0 + 8 + 16)/9 = 8/3 = \sigma^2$. Si se dividiera entre $n = 2$, cada valor sería la mitad y saldría $4/3$.
+
+**Comprobación.** $\frac{n - 1}{n}\sigma^2 = \frac{1}{2} \cdot \frac{8}{3} = \frac{4}{3}$, lo mismo que el paso 4.
+
+**Respuesta:** $\bar{x} = 5.05$ V, $s^2 = 0.06$ V², $\boxed{s \approx 0.2449 \text{ V}}$, $\hat{p} = 0.375$; y $E(S^2) = 8/3 = \sigma^2$.
+
+## Errores comunes
+
+:::cuidado
+- **Dividir entre $n$ la varianza muestral.** Subestima $\sigma^2$, sobre todo con muestras pequeñas.
+- **Pensar que insesgado es "siempre acierta".** Una estimación concreta casi nunca da el parámetro exacto; insesgado habla del promedio sobre muchas muestras.
+- **Creer que $S$ es insesgado para $\sigma$.** $S^2$ lo es para $\sigma^2$; la raíz introduce un sesgo pequeño, que en la práctica se acepta.
+- **Confundir estimador y estimación.** El estimador es la regla ($\bar{X}$); la estimación es el número (5.05 V).
+:::
+
+## En la práctica
+
+:::practica
+En R, `var()` y `sd()` ya dividen entre $n - 1$. La fórmula que divide entre $n$ se escribe a mano con `mean((x - mean(x))^2)`. `mean(x > 5.15)` da la proporción de datos que cumplen la condición. Hay otros métodos para construir estimadores, como el de máxima verosimilitud, que verás si sigues un curso más avanzado.
+:::
+
+```r
+x <- c(4.8, 5.1, 5.3, 4.9, 5.2, 5.0, 4.7, 5.4)
+mean(x)
+var(x)
+sd(x)
+mean(x > 5.15)
+```
+
+```salida
+[1] 5.05
+[1] 0.06
+[1] 0.244949
+[1] 0.375
+```
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+Cinco piezas pesan 12, 15, 11, 14 y 13 g. Estima $\mu$, $\sigma^2$ y la proporción de piezas de más de 12.5 g.
+
+:::solucion
+**Paso 1.** $\bar{x} = 65/5 = 13$ g.
+
+**Paso 2.** Desviaciones −1, 2, −2, 1, 0; cuadrados suman 10. $s^2 = 10/4 = 2.5$ g².
+
+**Paso 3.** Pasan de 12.5 g: 15, 14 y 13. $\hat{p} = 3/5 = 0.6$.
+
+**Comprobación.** Las desviaciones suman 0, como debe ser.
+
+**Respuesta:** $\bar{x} = 13$ g, $\boxed{s^2 = 2.5 \text{ g}^2}$, $\hat{p} = 0.6$.
+:::
+
+### Ejercicio 2 (nivel 2)
+
+Con los voltajes del ejemplo, este programa da dos números. Di cuál es $s^2$, qué es el otro y por qué sale menor.
+
+```r
+x <- c(4.8, 5.1, 5.3, 4.9, 5.2, 5.0, 4.7, 5.4)
+var(x)
+mean((x - mean(x))^2)
+```
+
+```salida
+[1] 0.06
+[1] 0.0525
+```
+
+:::solucion
+**Paso 1.** `var(x)` = 0.06 es $s^2$: divide la suma de cuadrados, 0.42, entre $n - 1 = 7$.
+
+**Paso 2.** El segundo divide la misma suma entre $n = 8$: $0.42/8 = 0.0525$.
+
+**Comprobación.** $0.06 \cdot 7/8 = 0.0525$. Es el estimador que se queda corto en promedio, por el factor $(n - 1)/n$.
+
+**Respuesta:** $\boxed{s^2 = 0.06}$; el otro divide entre $n$ y es sesgado.
+:::
+
+### Ejercicio 3 (nivel 3)
+
+De una muestra aleatoria $X_1, X_2, X_3, X_4$ con media $\mu$ y varianza $\sigma^2$, se proponen dos estimadores de $\mu$: $\bar{X} = (X_1 + X_2 + X_3 + X_4)/4$ y $\hat{\mu}_2 = (X_1 + X_2)/2$. ¿Son insesgados? ¿Cuál conviene?
+
+:::solucion
+**Paso 1.** $E(\bar{X}) = 4\mu/4 = \mu$ y $E(\hat{\mu}_2) = 2\mu/2 = \mu$: los dos son insesgados.
+
+**Paso 2.** Con "Media y varianza de una combinación lineal": $\operatorname{Var}(\bar{X}) = 4\sigma^2/16 = \sigma^2/4$ y $\operatorname{Var}(\hat{\mu}_2) = 2\sigma^2/4 = \sigma^2/2$.
+
+**Comprobación.** $\hat{\mu}_2$ desperdicia dos datos, así que es lógico que varíe más.
+
+**Respuesta:** los dos son insesgados; conviene $\boxed{\bar{X}}$, con la mitad de varianza.
+:::
+
+## Resumen
+
+- Estimador $\hat{\theta}$: regla; estimación: el número que da con tus datos.
+- Insesgado: $E(\hat{\theta}) = \theta$. $\bar{X}$, $S^2$ y $\hat{p}$ lo son.
+- $S^2$ divide entre $n - 1$; entre $n$ daría en promedio $\frac{n - 1}{n}\sigma^2$.
+- De dos insesgados, el de menor varianza.

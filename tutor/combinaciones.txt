@@ -1,0 +1,165 @@
+# Combinaciones
+
+En control de calidad casi nunca importa en qué orden sacas las piezas de un lote: importa cuáles sacaste. En esta lección aprendes a contar esas selecciones sin orden, las **combinaciones**, y a contar selecciones con condiciones, como "exactamente una defectuosa". Es la herramienta que más vas a usar para calcular probabilidades en un lote.
+
+## La idea
+
+Elegir 3 piezas de un lote de 10 para inspeccionarlas da el mismo grupo si las sacas en el orden 1, 2, 3 o en el orden 3, 1, 2. Las permutaciones de "Principio de conteo y permutaciones" cuentan esos dos órdenes por separado; las combinaciones los cuentan una sola vez.
+
+Por eso se cuenta con orden y después se divide: cada grupo de 3 piezas aparece en ${}_{10}P_3 = 720$ ordenamientos repartidos en $3! = 6$ órdenes por grupo, así que hay $720/6 = 120$ grupos distintos.
+
+La pregunta que decide es: **¿si cambio el orden, obtengo algo distinto?** Si sí (cargos, códigos, filas), son permutaciones. Si no (grupos, comités, muestras), son combinaciones.
+
+:::analogia
+Con 4 sabores de helado, un vaso de dos sabores "fresa y chocolate" es el mismo que "chocolate y fresa": eso es una combinación. Pero si los sabores van en un cono, uno arriba y otro abajo, el orden sí cambia el helado: eso es una permutación.
+:::
+
+## Cómo se escribe
+
+El número de grupos de $k$ objetos que se eligen de $n$ distintos, sin importar el orden, es el **coeficiente binomial**:
+
+$$ \binom{n}{k} = \frac{n!}{k!\,(n - k)!} $$
+
+Se lee "$n$ en $k$" o "combinaciones de $n$ en $k$". En la calculadora es la tecla nCr. Dos propiedades útiles: $\dbinom{n}{0} = \dbinom{n}{n} = 1$ y $\dbinom{n}{k} = \dbinom{n}{n - k}$, porque elegir los $k$ que entran es lo mismo que elegir los $n - k$ que quedan fuera.
+
+**Selecciones con condiciones.** Si el lote tiene dos tipos de objetos y pides cuántos de cada tipo entran, eliges cada tipo por separado y multiplicas (principio multiplicativo):
+
+$$ \binom{\text{defectuosas}}{\text{cuántas}} \cdot \binom{\text{buenas}}{\text{cuántas}} $$
+
+:::idea
+Si el orden no importa, se cuenta con $\binom{n}{k} = \dfrac{n!}{k!\,(n - k)!}$. Con condiciones sobre cuántos de cada tipo, se eligen los tipos por separado y se multiplica.
+:::
+
+## Ejemplo guiado
+
+**Enunciado.** Un lote tiene 10 piezas, de las cuales 2 son defectuosas. Se eligen 3 para inspección. (a) ¿Cuántas muestras distintas de 3 piezas hay? (b) ¿En cuántas sale exactamente una defectuosa?
+
+**Paso 1 (a).** El orden no importa: $\dbinom{10}{3} = \dfrac{10!}{3!\,7!} = \dfrac{10 \cdot 9 \cdot 8}{3 \cdot 2 \cdot 1} = 120$.
+
+**Paso 2 (b).** Exactamente una defectuosa quiere decir una de las 2 defectuosas y dos de las 8 buenas: $\dbinom{2}{1} \cdot \dbinom{8}{2} = 2 \cdot 28 = 56$.
+
+**Comprobación.** Las muestras con 0, 1 y 2 defectuosas tienen que sumar 120: con ninguna, $\binom{8}{3} = 56$; con una, 56; con dos, $\binom{2}{2}\binom{8}{1} = 8$. $56 + 56 + 8 = 120$.
+
+**Respuesta:** (a) 120 muestras; (b) $\boxed{56}$ con exactamente una defectuosa.
+
+## Errores comunes
+
+:::cuidado
+- **Usar permutaciones para un grupo.** En una muestra o un comité el orden no importa: es $\binom{n}{k}$, no ${}_nP_k$.
+- **Sumar en vez de multiplicar las partes de una condición.** "Una defectuosa y dos buenas" son dos elecciones a la vez: se multiplican.
+- **Olvidar el resto del lote.** "Exactamente una defectuosa" exige que las otras sean buenas: $\binom{2}{1}\binom{8}{2}$, no solo $\binom{2}{1}$.
+- **Calcular "al menos una" sumando muchos casos.** Suele ser más corto restar del total los casos con ninguna.
+:::
+
+## En la práctica
+
+:::practica
+En R, `choose(n, k)` da $\binom{n}{k}$ y `combn(n, k)` lista todos los grupos, uno por columna. Las combinaciones son la base de la distribución binomial y de la hipergeométrica, que verás en la Unidad 3 para calcular la probabilidad de encontrar cierto número de defectuosas en una muestra.
+:::
+
+```r
+choose(10, 3)
+choose(2, 1) * choose(8, 2)
+combn(4, 2)
+```
+
+```salida
+[1] 120
+[1] 56
+     [,1] [,2] [,3] [,4] [,5] [,6]
+[1,]    1    1    1    2    2    3
+[2,]    2    3    4    3    4    4
+```
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+Hay 8 equipos y se van a probar de dos en dos. ¿Cuántas parejas distintas se pueden formar?
+
+:::solucion
+**Paso 1.** Una pareja no tiene orden: $\dbinom{8}{2} = \dfrac{8 \cdot 7}{2} = 28$.
+
+**Comprobación.** Cada equipo forma pareja con los otros 7: $8 \cdot 7 = 56$, pero así cada pareja se cuenta dos veces, y $56/2 = 28$.
+
+**Respuesta:** $\boxed{28}$ parejas.
+:::
+
+### Ejercicio 2 (nivel 1)
+
+De 6 técnicos se eligen 2. ¿Cuántas maneras hay si forman un equipo de dos? ¿Y si uno será jefe y el otro asistente?
+
+:::solucion
+**Paso 1.** Equipo, sin orden: $\dbinom{6}{2} = 15$.
+
+**Paso 2.** Jefe y asistente, con orden: ${}_6P_2 = 6 \cdot 5 = 30$.
+
+**Comprobación.** Cada equipo de dos se puede repartir en $2! = 2$ maneras como jefe y asistente: $15 \cdot 2 = 30$.
+
+**Respuesta:** 15 equipos y $\boxed{30}$ maneras con cargos.
+:::
+
+### Ejercicio 3 (nivel 2)
+
+Un lote tiene 12 piezas, 3 de ellas defectuosas. Se eligen 4 al azar. ¿Cuántas muestras hay en total y en cuántas salen exactamente 2 defectuosas?
+
+:::solucion
+**Paso 1.** Total: $\dbinom{12}{4} = \dfrac{12 \cdot 11 \cdot 10 \cdot 9}{4 \cdot 3 \cdot 2 \cdot 1} = 495$.
+
+**Paso 2.** Dos de las 3 defectuosas y dos de las 9 buenas: $\dbinom{3}{2} \cdot \dbinom{9}{2} = 3 \cdot 36 = 108$.
+
+**Comprobación.** Por número de defectuosas: 0 da $\binom{9}{4} = 126$; 1 da $3 \cdot \binom{9}{3} = 3 \cdot 84 = 252$; 2 da 108; 3 da $1 \cdot 9 = 9$. Suman $126 + 252 + 108 + 9 = 495$.
+
+**Respuesta:** 495 muestras, y en $\boxed{108}$ salen exactamente 2 defectuosas.
+:::
+
+### Ejercicio 4 (nivel 2)
+
+De 5 sensores numerados del 1 al 5 se eligen 2 para calibrarlos. Con la salida, di cuántos pares hay, en cuántos está el sensor 3 y por qué `choose(5, 3)` da el mismo número que `choose(5, 2)`.
+
+```r
+choose(5, 2)
+combn(5, 2)
+choose(5, 3)
+```
+
+```salida
+[1] 10
+     [,1] [,2] [,3] [,4] [,5] [,6] [,7] [,8] [,9] [,10]
+[1,]    1    1    1    1    2    2    2    3    3     4
+[2,]    2    3    4    5    3    4    5    4    5     5
+[1] 10
+```
+
+:::solucion
+**Paso 1.** La primera línea da $\binom{5}{2} = 10$ pares, y `combn` los muestra uno por columna.
+
+**Paso 2.** El 3 aparece en las columnas 2, 5, 8 y 9: 4 pares. Es lo esperado: el 3 va acompañado de cualquiera de los otros 4.
+
+**Paso 3.** Elegir 3 sensores es lo mismo que elegir los 2 que quedan fuera: $\binom{5}{3} = \binom{5}{2}$.
+
+**Comprobación.** $\dbinom{5}{2} = \dfrac{5 \cdot 4}{2} = 10$ y $\dbinom{5}{3} = \dfrac{5 \cdot 4 \cdot 3}{6} = 10$.
+
+**Respuesta:** 10 pares; el sensor 3 está en $\boxed{4}$; y $\binom{5}{3} = \binom{5}{2}$ porque cada grupo de 3 deja fuera un grupo de 2.
+:::
+
+### Ejercicio 5 (nivel 3)
+
+Con el lote del ejercicio 3 (12 piezas, 3 defectuosas, se eligen 4), ¿en cuántas muestras sale al menos una defectuosa? Resuélvelo por complemento y compruébalo sumando casos.
+
+:::solucion
+**Paso 1.** "Al menos una" es lo contrario de "ninguna". Muestras sin defectuosas: las 4 de las 9 buenas, $\dbinom{9}{4} = 126$.
+
+**Paso 2.** $495 - 126 = 369$.
+
+**Comprobación.** Sumando los casos con 1, 2 y 3 defectuosas del ejercicio 3: $252 + 108 + 9 = 369$.
+
+**Respuesta:** $\boxed{369}$ muestras con al menos una defectuosa.
+:::
+
+## Resumen
+
+- Combinación: un grupo sin orden. $\binom{n}{k} = \dfrac{n!}{k!\,(n - k)!}$, tecla nCr.
+- Si cambiar el orden da algo distinto, son permutaciones; si no, combinaciones.
+- $\binom{n}{k} = \binom{n}{n - k}$.
+- Con condiciones por tipo: se elige cada tipo por separado y se multiplica; "al menos uno" sale por complemento.

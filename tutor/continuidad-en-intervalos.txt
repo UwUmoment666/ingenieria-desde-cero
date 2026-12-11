@@ -1,0 +1,169 @@
+# Continuidad lateral y en intervalos
+
+En esta lección pasas de la continuidad en un punto a la continuidad en un intervalo entero. Para los bordes de un intervalo cerrado hace falta una versión de un solo lado, la continuidad lateral. Al final tienes una lista de las funciones que ya conoces y dónde son continuas, y aprendes a elegir constantes para que una función por partes no se rompa.
+
+## La idea
+
+$\sqrt{x}$ empieza en $x = 0$. A la izquierda de 0 no hay función, así que el límite en 0 solo se puede tomar por la derecha. Aun así, la gráfica sale de 0 sin romperse. Para no llamarla discontinua por eso, se usa la continuidad por un solo lado.
+
+:::analogia
+Es como una carretera que empieza en un pueblo. No tiene sentido preguntar si continúa hacia atrás del pueblo, porque ahí no hay carretera. Lo que importa es que, desde el pueblo hacia adelante, no tenga cortes.
+:::
+
+## Cómo se escribe
+
+### Continuidad lateral
+
+- $f$ es **continua por la derecha** en $a$ si $\lim_{x \to a^+} f(x) = f(a)$.
+- $f$ es **continua por la izquierda** en $a$ si $\lim_{x \to a^-} f(x) = f(a)$.
+
+$f$ es continua en $a$ si es continua por los dos lados.
+
+### Continuidad en un intervalo
+
+- En un intervalo abierto $(a, b)$: continua en cada punto del intervalo.
+- En un intervalo cerrado $[a, b]$: continua en cada punto de $(a, b)$, continua por la derecha en $a$ y por la izquierda en $b$.
+
+Con intervalos semiabiertos o con $\infty$ se hace lo mismo: en cada borde que entra, el lado que mira hacia dentro.
+
+### Funciones continuas que ya conoces
+
+Por las propiedades de los límites, si $f$ y $g$ son continuas en $a$, también lo son $f + g$, $f - g$, $cf$, $fg$ y, si $g(a) \ne 0$, $\dfrac{f}{g}$. Con eso, y con lo que muestran sus gráficas:
+
+| Función | Continua en |
+|---|---|
+| polinomios, $\sin x$, $\cos x$, $e^x$, $\arctan x$ | toda la recta |
+| racionales, $\tan x$ | todo su dominio |
+| $\sqrt{x}$, $\ln x$ | $[0, \infty)$ y $(0, \infty)$ |
+
+En resumen, los polinomios, las racionales, las raíces, las trigonométricas, las exponenciales, los logaritmos y sus inversas son continuos en su dominio. Las funciones por partes son otra historia: pueden saltar en un punto de su dominio, como la $g$ de "Funciones definidas por partes", que salta en 1. Los puntos que vigilar son los que no están en el dominio y los puntos donde cambia la fórmula de una función por partes.
+
+### Elegir constantes
+
+Si una función por partes tiene una constante desconocida, se elige para que los laterales en el punto de cambio coincidan con el valor de la función. Cada punto de cambio da una ecuación.
+
+:::idea
+Continua en $[a, b]$: continua en cada punto de dentro, por la derecha en $a$ y por la izquierda en $b$. Polinomios, racionales, raíces, trigonométricas, exponenciales y logaritmos son continuos en su dominio. En una función por partes, cada punto de cambio da una ecuación para las constantes.
+:::
+
+## Ejemplo guiado
+
+**Enunciado.** Halla $k$ para que sea continua en toda la recta:
+
+$$ f(x) = \begin{cases} kx^2 & \text{si } x \le 2 \\ 2x + k & \text{si } x > 2 \end{cases} $$
+
+**Paso 1. Lejos de 2.** Cada renglón es un polinomio: continua.
+
+**Paso 2. En $x = 2$.** $f(2) = 4k$, y es también el lateral izquierdo, porque el primer renglón incluye el 2. El lateral derecho es $2 \cdot 2 + k = 4 + k$.
+
+**Paso 3. Igualar.** $4k = 4 + k$, así que $3k = 4$ y $k = \dfrac{4}{3}$.
+
+**Comprobación.** Con $k = \dfrac{4}{3}$: por la izquierda, $\dfrac{4}{3} \cdot 4 = \dfrac{16}{3}$; por la derecha, $4 + \dfrac{4}{3} = \dfrac{16}{3}$.
+
+**Respuesta:** $\boxed{k = \dfrac{4}{3}}$
+
+## Errores comunes
+
+:::cuidado
+- **Exigir los dos laterales en un borde.** En $[1, \infty)$, la función $\sqrt{x - 1}$ solo necesita continuidad por la derecha en 1.
+- **Llamar continua en toda la recta a una función con huecos en el dominio.** $\dfrac{1}{x}$ es continua en su dominio, pero no en toda la recta.
+- **Usar una sola ecuación con dos constantes.** Cada punto de cambio da una ecuación; dos constantes necesitan dos puntos.
+- **Olvidar que $f(a)$ tiene que coincidir.** No basta que los laterales sean iguales entre sí.
+:::
+
+## En la práctica
+
+:::practica
+Cuando se arma una curva a trozos, como el perfil de una carretera o la trayectoria de un brazo robótico, se eligen las constantes de cada trozo para que la curva no se rompa en las uniones. Es el mismo cálculo del ejemplo, con más trozos. En la Unidad 2 se pedirá además que la curva no tenga esquinas.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+Muestra que $\sqrt{x - 1}$ es continua en $[1, \infty)$.
+
+:::solucion
+**Paso 1. Dominio.** $x - 1 \ge 0$: $x \ge 1$.
+
+**Paso 2. Dentro, $x > 1$.** Es la raíz de un polinomio positivo: continua.
+
+**Paso 3. En el borde, $x = 1$.** $f(1) = 0$ y $\lim_{x \to 1^+} \sqrt{x - 1} = 0$. Es continua por la derecha.
+
+**Comprobación.** $\sqrt{1.0001 - 1} = 0.01$, cerca de 0.
+
+**Respuesta:** $\boxed{\text{continua en } [1, \infty)}$, con continuidad por la derecha en 1.
+:::
+
+### Ejercicio 2 (nivel 1)
+
+¿En qué intervalos es continua $\dfrac{1}{x^2 - 9}$?
+
+:::solucion
+**Paso 1.** Es racional: continua salvo donde se anula el denominador.
+
+**Paso 2.** $x^2 - 9 = 0$ en $x = -3$ y $x = 3$.
+
+**Comprobación.** En $x = 0$ vale $-\dfrac{1}{9}$, sin problema.
+
+**Respuesta:** $\boxed{(-\infty, -3),\ (-3, 3)\ \text{y}\ (3, \infty)}$
+:::
+
+### Ejercicio 3 (nivel 2)
+
+Halla $p$ y $q$ para que sea continua en toda la recta:
+
+$$ f(x) = \begin{cases} x + p & \text{si } x < 0 \\ x^2 + 1 & \text{si } 0 \le x \le 1 \\ qx & \text{si } x > 1 \end{cases} $$
+
+:::solucion
+**Paso 1. En $x = 0$.** $f(0) = 1$. Izquierda: $0 + p = p$. Derecha: 1. Así $p = 1$.
+
+**Paso 2. En $x = 1$.** $f(1) = 2$. Izquierda: 2. Derecha: $q$. Así $q = 2$.
+
+**Comprobación.** Con $p = 1$ y $q = 2$: $f(-0.01) = 0.99$, $f(0) = 1$; $f(1) = 2$, $f(1.01) = 2.02$.
+
+**Respuesta:** $\boxed{p = 1,\ q = 2}$
+:::
+
+### Ejercicio 4 (nivel 2)
+
+Halla $c$ para que sea continua en $x = 0$:
+
+$$ f(x) = \begin{cases} \frac{\sin x}{x} & \text{si } x \ne 0 \\ c & \text{si } x = 0 \end{cases} $$
+
+:::solucion
+**Paso 1.** $\lim_{x \to 0} \dfrac{\sin x}{x} = 1$ (de "Límites trigonométricos").
+
+**Paso 2.** Para que sea continua, $f(0) = c$ tiene que ser igual al límite.
+
+**Comprobación.** Con $c = 1$, la discontinuidad evitable queda arreglada.
+
+**Respuesta:** $\boxed{c = 1}$
+:::
+
+### Ejercicio 5 (nivel 3)
+
+Halla $c$ para que sea continua en $x = 2$:
+
+$$ f(x) = \begin{cases} \frac{x - 2}{\sqrt{x + 2} - 2} & \text{si } x \ne 2 \\ c & \text{si } x = 2 \end{cases} $$
+
+:::solucion
+**Paso 1.** Sustituir da $\dfrac{0}{0}$.
+
+**Paso 2. Conjugado.** Abajo: $(\sqrt{x + 2} - 2)(\sqrt{x + 2} + 2) = x + 2 - 4 = x - 2$.
+
+$$ \frac{(x - 2)(\sqrt{x + 2} + 2)}{x - 2} = \sqrt{x + 2} + 2 $$
+
+**Paso 3.** El límite es $\sqrt{4} + 2 = 4$, así que $c = 4$.
+
+**Comprobación.** Con $x = 2.01$: $\sqrt{4.01} - 2 \approx 0.0024984$, y $\dfrac{0.01}{0.0024984} \approx 4.0025$.
+
+**Respuesta:** $\boxed{c = 4}$
+:::
+
+## Resumen
+
+- Continua por la derecha en $a$: $\lim_{x \to a^+} f(x) = f(a)$; por la izquierda, igual con $a^-$.
+- Continua en $[a, b]$: en cada punto de dentro, y por el lado de dentro en cada borde.
+- Polinomios, racionales, raíces, trigonométricas, exponenciales, logaritmos y sus inversas son continuos en su dominio, y también sus sumas, productos y cocientes. Una función por partes puede saltar donde cambia la fórmula.
+- En una función por partes, cada punto de cambio da una ecuación para las constantes.

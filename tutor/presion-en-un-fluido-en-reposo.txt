@@ -1,0 +1,133 @@
+# Presión en un fluido en reposo
+
+Cuando te sumerges en una piscina, sientes la presión en los oídos, y la sientes más cuanto más bajas. En esta lección deduces cuánto crece la presión con la profundidad, a partir de una capa de agua en equilibrio.
+
+## La idea
+
+Cada capa de agua tiene que sostener el peso de toda el agua que tiene encima. Cuanto más abajo está, más agua hay encima, y más fuerte tiene que empujar hacia arriba la capa de abajo. Por eso la presión crece con la profundidad.
+
+:::analogia
+Piensa en una pila de colchones. El de arriba casi no se aplasta; el de abajo carga con todos los demás y queda aplastado. Un fluido es como una pila de capas delgadas: la de abajo soporta el peso de todas.
+:::
+
+![Capa delgada de fluido en equilibrio](fig-presion-en-un-fluido-en-reposo-01.svg)
+<!-- FIGURA:
+Tipo: ilustración, ancho 340.
+Elementos: un recipiente rectangular grande con líquido: líneas horizontales cortas y un triángulo pequeño invertido en la superficie libre. Dentro, a media profundidad, una capa delgada dibujada como un rectángulo sin relleno de 120 de ancho y 24 de alto, sin líneas de líquido dentro. A la izquierda del recipiente, un eje vertical y con punta hacia arriba.
+Valores: a la derecha de la capa, una cota vertical de su grosor: línea punteada con una marca corta en cada extremo.
+Flechas: tres flechas continuas desde el centro de la capa: una hacia arriba que nace en la cara de abajo de la capa, larga; una hacia abajo que nace en la cara de arriba, un poco más corta; y una hacia abajo desde el centro, corta.
+Etiquetas: "pA" junto a la flecha hacia arriba, "(p + dp)A" junto a la flecha hacia abajo de la cara de arriba, "ρgA dy" junto a la flecha corta del centro, "dy" junto a la cota, "A" dentro de la capa e "y" junto al eje.
+-->
+
+## Cómo se escribe
+
+Toma una capa horizontal de fluido de área $A$ y grosor $dy$, con $y$ hacia arriba. Su masa es $\rho A\,dy$. Sobre ella actúan tres fuerzas verticales:
+
+- Desde abajo, el fluido la empuja hacia arriba con $pA$.
+- Desde arriba, el fluido la empuja hacia abajo con $(p + dp)A$, donde $dp$ es lo que cambia la presión al subir $dy$.
+- Su peso, $\rho g A\,dy$, hacia abajo.
+
+Las fuerzas horizontales se anulan por simetría. Como la capa está quieta, por la lección "Condiciones de equilibrio" la suma vertical es cero: $pA - (p + dp)A - \rho g A\,dy = 0$. Se simplifica $A$ y queda:
+
+$$ \frac{dp}{dy} = -\rho g $$
+
+La presión baja al subir y sube al bajar. Si $\rho$ es constante, como en un líquido, la antiderivada es $p = -\rho g y + C$. En la superficie, a la altura $y_s$, la presión es la del aire, $p_0$, así que $C = p_0 + \rho g y_s$ y $p = p_0 + \rho g\,(y_s - y)$. Con la **profundidad** $h = y_s - y$, medida hacia abajo desde la superficie:
+
+$$ p = p_0 + \rho g h $$
+
+Pa más kg/m³ por m/s² por m: kg/(m·s²), que es N/m², Pa.
+
+- La presión depende solo de la profundidad, no de la forma del recipiente ni de cuánto líquido hay en total.
+- Todos los puntos a la misma profundidad de un mismo líquido en reposo tienen la misma presión.
+- En un gas la densidad cambia con la presión, y $p = p_0 + \rho g h$ solo vale para alturas pequeñas.
+
+:::idea
+De una capa en equilibrio, $\dfrac{dp}{dy} = -\rho g$; con $\rho$ constante, $p = p_0 + \rho g h$, con $h$ la profundidad.
+:::
+
+## Ejemplo guiado
+
+**Enunciado.** ¿Cuál es la presión a 10 m bajo la superficie de un lago de agua dulce?
+
+**Paso 1. Lo que agrega el agua.** $\rho g h = 1000 \cdot 9.8 \cdot 10 = 9.8 \times 10^{4}$ Pa.
+
+**Paso 2. Presión total.** $p = 1.013 \times 10^{5} + 0.98 \times 10^{5} = 1.993 \times 10^{5}$ Pa.
+
+**Comprobación.** Diez metros de agua agregan casi lo mismo que toda la atmósfera encima del lago: a 10 m la presión es casi el doble que en la superficie.
+
+**Respuesta:** $\boxed{p = 199\ \text{kPa}}$
+
+## Errores comunes
+
+:::cuidado
+- **Medir $h$ desde el fondo.** $h$ es la profundidad, medida hacia abajo desde la superficie libre.
+- **Olvidar $p_0$.** Sobre la superficie está el aire, que empuja con $p_0$: la presión dentro del líquido es $p_0$ más lo que agrega el líquido.
+- **Pensar que más agua da más presión.** A la misma profundidad, un vaso y un lago tienen la misma presión.
+:::
+
+## En la práctica
+
+:::practica
+Las represas son mucho más gruesas abajo que arriba, porque la presión del agua crece con la profundidad. Y los buzos suben despacio: el cuerpo necesita tiempo para acomodarse a una presión que baja casi una atmósfera por cada diez metros.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+¿A qué profundidad en agua dulce la presión es el doble de la atmosférica?
+
+:::solucion
+**Paso 1. Condición.** $p_0 + \rho g h = 2p_0$, así que $\rho g h = p_0$.
+
+**Paso 2.** $h = \dfrac{1.013 \times 10^{5}}{1000 \cdot 9.8} = 10.3$ m.
+
+**Comprobación.** Coincide con el ejemplo: a 10 m la presión ya era casi el doble.
+
+**Respuesta:** $\boxed{h = 10.3\ \text{m}}$
+:::
+
+### Ejercicio 2 (nivel 2)
+
+Un recipiente tiene 0.3 m de agua y, flotando encima sin mezclarse, 0.2 m de aceite. Supón que la densidad del aceite es 800 kg/m³. ¿Cuánto más alta es la presión en el fondo que en la superficie del aceite?
+
+:::solucion
+**Paso 1. La capa de aceite.** Al pasar el aceite, la presión sube $800 \cdot 9.8 \cdot 0.2 = 1568$ Pa.
+
+**Paso 2. La capa de agua.** Desde ahí hasta el fondo sube $1000 \cdot 9.8 \cdot 0.3 = 2940$ Pa más.
+
+**Paso 3. Total.** $1568 + 2940 = 4508$ Pa.
+
+**Comprobación.** Si los 0.5 m fueran de agua, serían $9800 \cdot 0.5 = 4900$ Pa. Da algo menos, porque el aceite es más liviano que el agua.
+
+**Respuesta:** $\boxed{4.51\ \text{kPa más que en la superficie}}$
+:::
+
+### Ejercicio 3 (nivel 2)
+
+Tres recipientes de formas distintas, uno ancho, uno angosto y uno que se abre hacia arriba, están llenos de agua hasta 0.4 m de alto. ¿En cuál es mayor la presión en el fondo?
+
+![Tres recipientes de formas distintas con agua a la misma altura](fig-presion-en-un-fluido-en-reposo-e3.svg)
+<!-- FIGURA:
+Tipo: ilustración, ancho 340.
+Elementos: tres recipientes uno al lado del otro, con el fondo a la misma altura, dibujados con sus paredes: a la izquierda uno rectangular ancho; en el medio uno rectangular angosto; a la derecha uno con el fondo angosto y las paredes abiertas hacia arriba, como un embudo al revés. Los tres llenos de agua hasta la misma altura: líneas horizontales cortas dentro y un triángulo pequeño invertido en cada superficie libre. Una línea punteada horizontal une las tres superficies.
+Valores: una cota vertical a la izquierda del primer recipiente, del fondo a la superficie: línea punteada con una marca corta en cada extremo.
+Flechas: ninguna.
+Etiquetas: "0.4 m" junto a la cota.
+-->
+
+:::solucion
+**Paso 1.** En los tres, el fondo está a 0.4 m de profundidad. La presión depende solo de la profundidad: $\rho g h = 1000 \cdot 9.8 \cdot 0.4 = 3920$ Pa más que $p_0$.
+
+**Paso 2. Por qué no importa la forma.** En el recipiente que se abre, el agua de los costados se apoya en las paredes inclinadas, que la sostienen; no carga sobre el fondo.
+
+**Comprobación.** $\dfrac{dp}{dy} = -\rho g$ no tiene nada de la forma del recipiente: solo la densidad y $g$.
+
+**Respuesta:** $\boxed{\text{en los tres es igual: } 3.92\ \text{kPa más que } p_0}$
+:::
+
+## Resumen
+
+- En un fluido en reposo, $\dfrac{dp}{dy} = -\rho g$.
+- Con densidad constante, $p = p_0 + \rho g h$, con $h$ la profundidad.
+- La presión depende solo de la profundidad, no de la forma del recipiente.

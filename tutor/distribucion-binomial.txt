@@ -1,0 +1,184 @@
+# Ensayos de Bernoulli y distribución binomial
+
+Revisas 10 resistores de una línea donde el 5 % sale defectuoso. ¿Cuál es la probabilidad de que ninguno falle? ¿Y de que fallen dos o más? Esta pregunta, contar cuántos "éxitos" hay en un número fijo de intentos iguales, aparece en todas partes, y su modelo es la **distribución binomial**.
+
+## La idea
+
+Un **ensayo de Bernoulli** es un experimento con solo dos resultados: éxito o fracaso. "Éxito" es solo el nombre del resultado que cuentas, aunque sea algo malo, como un resistor defectuoso.
+
+Si repites el mismo ensayo $n$ veces, de forma independiente, y cuentas los éxitos, ese número sigue una binomial. La fórmula sale de lo que ya sabes: la probabilidad de una secuencia con $x$ éxitos es $p^x q^{n - x}$ por independencia, y hay $\binom{n}{x}$ maneras de elegir en qué ensayos caen los éxitos, como en "Combinaciones".
+
+:::analogia
+Es como lanzar una moneda cargada $n$ veces y contar las caras. Cada lanzamiento es igual al anterior y no se acuerda de él.
+:::
+
+## Cómo se escribe
+
+Un experimento es **binomial** si cumple cuatro condiciones:
+
+1. Hay un número fijo $n$ de ensayos.
+2. Cada ensayo tiene dos resultados: éxito o fracaso.
+3. La probabilidad de éxito $p$ es la misma en todos los ensayos.
+4. Los ensayos son independientes.
+
+$X$, el número de éxitos, tiene función de probabilidad
+
+$$ f(x) = \binom{n}{x} p^x q^{n - x}, \quad x = 0, 1, \dots, n $$
+
+con $q = 1 - p$. Su media y su varianza son
+
+$$ \mu = np \qquad \sigma^2 = npq $$
+
+Para "como mucho" o "al menos" se suman varias $f$, o se usa el complemento: $P(X \ge 2) = 1 - f(0) - f(1)$.
+
+:::idea
+Con $n$ ensayos independientes de probabilidad de éxito $p$, el número de éxitos tiene $f(x) = \binom{n}{x}p^x q^{n - x}$, media $np$ y varianza $npq$.
+:::
+
+## Ejemplo guiado
+
+**Enunciado.** El 5 % de los resistores de una línea sale defectuoso, de forma independiente. Se revisan 10. Calcula la probabilidad de que no haya ninguno defectuoso, de que haya exactamente uno y de que haya dos o más, y da la media y la varianza del número de defectuosos.
+
+**Paso 1. Las condiciones.** $n = 10$ fijo; cada resistor es defectuoso (éxito) o no; $p = 0.05$ igual para todos; independientes. Es binomial con $n = 10$, $p = 0.05$, $q = 0.95$.
+
+**Paso 2.** $f(0) = \dbinom{10}{0}0.05^0\,0.95^{10} = 0.95^{10} \approx 0.5987$.
+
+**Paso 3.** $f(1) = \dbinom{10}{1}0.05\cdot 0.95^{9} = 10 \cdot 0.05 \cdot 0.6302 \approx 0.3151$.
+
+**Paso 4.** $P(X \ge 2) = 1 - 0.5987 - 0.3151 = 0.0862$. Sin redondear en el paso intermedio: $1 - 0.598737 - 0.315125 \approx 0.0861$.
+
+**Paso 5.** $\mu = 10 \cdot 0.05 = 0.5$ y $\sigma^2 = 10 \cdot 0.05 \cdot 0.95 = 0.475$.
+
+![Función de probabilidad binomial con n = 10 y p = 0.05](fig-distribucion-binomial-01.svg)
+
+<!-- FIGURA:
+Tipo: gráfica de función de probabilidad, ancho 340.
+Elementos: eje horizontal "x" con marcas de 0 a 10. Eje vertical "f(x)" de 0 a 0.7 con marcas cada 0.1. En cada x de 0 a 10, un segmento vertical de línea continua desde el eje hasta su altura, con un punto lleno arriba; desde x = 5 la altura es prácticamente 0 y el punto queda sobre el eje.
+Valores: x = 0: 0.5987; x = 1: 0.3151; x = 2: 0.0746; x = 3: 0.0105; x = 4: 0.0010; x = 5 a 10: menos de 0.0001.
+Flechas: ninguna.
+Etiquetas: encima de los tres primeros puntos, su valor: "0.5987", "0.3151", "0.0746". Arriba a la derecha: "n = 10, p = 0.05".
+-->
+
+**Comprobación.** Con R, `1 - pbinom(1, size = 10, prob = 0.05)` da 0.08613836, que redondea a 0.0861.
+
+**Respuesta:** $P(X = 0) \approx 0.5987$, $P(X = 1) \approx 0.3151$, $\boxed{P(X \ge 2) \approx 0.0861}$; $\mu = 0.5$ y $\sigma^2 = 0.475$.
+
+## Errores comunes
+
+:::cuidado
+- **Usar la binomial sin reemplazo en un lote pequeño.** Si sacas sin devolver, $p$ cambia en cada extracción y no es binomial (es la hipergeométrica, que verás pronto).
+- **Olvidar $\binom{n}{x}$.** $p^x q^{n - x}$ es una sola secuencia; hay $\binom{n}{x}$ con el mismo número de éxitos.
+- **Confundir "al menos" con "más de".** $P(X \ge 2)$ incluye el 2; $P(X > 2)$ no.
+- **Redondear antes de restar.** Restar valores ya redondeados puede mover la última cifra, como en el paso 4.
+:::
+
+## En la práctica
+
+:::practica
+En R, `dbinom(x, size = n, prob = p)` da $f(x)$ y `pbinom(x, size = n, prob = p)` da $F(x) = P(X \le x)$. Para "al menos", se usa el complemento con `pbinom`. Se usan para decidir cuántas piezas revisar en un muestreo de aceptación o cuántos componentes de respaldo hacen falta.
+:::
+
+```r
+dbinom(0:1, size = 10, prob = 0.05)
+pbinom(1, size = 10, prob = 0.05)
+1 - pbinom(1, size = 10, prob = 0.05)
+```
+
+```salida
+[1] 0.5987369 0.3151247
+[1] 0.9138616
+[1] 0.08613836
+```
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+Se lanza una moneda 5 veces. ¿Cuál es la probabilidad de que salgan exactamente 2 caras?
+
+:::solucion
+**Paso 1.** Binomial con $n = 5$, $p = 0.5$.
+
+**Paso 2.** $f(2) = \dbinom{5}{2}0.5^2\,0.5^3 = 10 \cdot 0.5^5 = \dfrac{10}{32} = 0.3125$.
+
+**Comprobación.** Por simetría, $f(3) = f(2)$, y $f(0) + \dots + f(5) = (1 + 5 + 10 + 10 + 5 + 1)/32 = 1$.
+
+**Respuesta:** $\boxed{0.3125}$
+:::
+
+### Ejercicio 2 (nivel 2)
+
+El 20 % de las llamadas a una central no se atiende al primer intento. De 8 llamadas independientes, ¿cuál es la probabilidad de que como mucho una no se atienda al primer intento?
+
+:::solucion
+**Paso 1.** Binomial con $n = 8$, $p = 0.2$, $q = 0.8$.
+
+**Paso 2.** $f(0) = 0.8^8 \approx 0.16777$ y $f(1) = 8 \cdot 0.2 \cdot 0.8^7 \approx 0.33554$.
+
+**Paso 3.** $P(X \le 1) \approx 0.16777 + 0.33554 = 0.50331 \approx 0.5033$.
+
+**Comprobación.** $f(1)/f(0) = 8 \cdot 0.2/0.8 = 2$, y $0.33554/0.16777 = 2$.
+
+**Respuesta:** $\boxed{0.5033}$
+:::
+
+### Ejercicio 3 (nivel 2)
+
+En un proceso, el 10 % de las soldaduras necesita retoque. Se revisan 20. Calcula la media y la desviación estándar del número que necesita retoque, y la probabilidad de que sean exactamente 3.
+
+:::solucion
+**Paso 1.** $\mu = 20 \cdot 0.1 = 2$ y $\sigma = \sqrt{20 \cdot 0.1 \cdot 0.9} = \sqrt{1.8} \approx 1.3416$.
+
+**Paso 2.** $f(3) = \dbinom{20}{3}0.1^3\,0.9^{17} = 1140 \cdot 0.001 \cdot 0.16677 \approx 0.1901$.
+
+**Comprobación.** Con R, `dbinom(3, size = 20, prob = 0.1)` da 0.1901199.
+
+**Respuesta:** $\mu = 2$, $\sigma \approx 1.3416$ y $\boxed{P(X = 3) \approx 0.1901}$.
+:::
+
+### Ejercicio 4 (nivel 2)
+
+Con las soldaduras del ejercicio 3, este programa calcula dos probabilidades. Di qué significa cada línea de la salida y cuál es la probabilidad de que más de 4 soldaduras necesiten retoque.
+
+```r
+pbinom(4, size = 20, prob = 0.1)
+1 - pbinom(4, size = 20, prob = 0.1)
+```
+
+```salida
+[1] 0.9568255
+[1] 0.0431745
+```
+
+:::solucion
+**Paso 1.** La primera línea es $P(X \le 4) \approx 0.9568$: como mucho 4 necesitan retoque.
+
+**Paso 2.** La segunda es su complemento, $P(X > 4) = P(X \ge 5) \approx 0.0432$.
+
+**Comprobación.** $0.9568255 + 0.0431745 = 1$.
+
+**Respuesta:** $\boxed{P(X > 4) \approx 0.0432}$
+:::
+
+### Ejercicio 5 (nivel 3)
+
+Cada resistor es defectuoso con probabilidad 0.05, de forma independiente. ¿Cuántos hay que revisar, como mínimo, para que la probabilidad de encontrar al menos uno defectuoso sea de 0.9 o más?
+
+:::solucion
+**Paso 1.** $P(X \ge 1) = 1 - f(0) = 1 - 0.95^n$. Se pide $1 - 0.95^n \ge 0.9$, es decir, $0.95^n \le 0.1$.
+
+**Paso 2.** Con logaritmos, que cambian el sentido al dividir entre $\ln 0.95 < 0$: $n \ge \dfrac{\ln 0.1}{\ln 0.95} \approx 44.89$.
+
+**Paso 3.** $n$ entero: 45.
+
+**Comprobación.** Con 44: $1 - 0.95^{44} \approx 0.8953$, no llega. Con 45: $1 - 0.95^{45} \approx 0.9006$, sí.
+
+**Respuesta:** $\boxed{45 \text{ resistores}}$
+:::
+
+## Resumen
+
+- Binomial: $n$ ensayos fijos, éxito o fracaso, $p$ constante, independientes.
+- $f(x) = \binom{n}{x}p^x q^{n - x}$, $\mu = np$, $\sigma^2 = npq$.
+- "Al menos" por complemento.
+- En R, `dbinom` y `pbinom`.

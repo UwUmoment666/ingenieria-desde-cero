@@ -1,0 +1,168 @@
+# Desplazamiento eléctrico y permitividad
+
+En esta lección conoces el desplazamiento eléctrico, un vector que junta el campo y la polarización, y la permitividad, el número que describe a un dieléctrico lineal. Con ellos, en la lección que sigue podrás calcular campos dentro de materiales sin tener que contar las cargas de polarización.
+
+## La idea
+
+Dentro de un dieléctrico hay dos clases de carga. Una es la que pones tú: la de las placas de un capacitor o la de una esfera que cargaste. Esa carga se puede mover, quitar o cambiar de sitio, y se llama **carga libre**. La otra es la carga de polarización de la lección anterior: la pone el material, está atada a sus átomos y aparece sola cuando hay campo.
+
+El campo $\vec{E}$ lo producen las dos. Eso es incómodo, porque la carga de polarización depende del campo, y el campo depende de ella: es como perseguirse la cola. La salida es un vector nuevo que solo dependa de la carga libre, la que sí conoces.
+
+:::analogia
+Piensa en un sueldo. El sueldo lo fija el contrato; lo que llega al banco es menos, por impuestos que dependen del sueldo. $\vec{D}$ es el sueldo: lo fija la carga libre. $\vec{E}$ es lo que llega después de que el material se lleva su parte.
+:::
+
+## Cómo se escribe
+
+### El desplazamiento eléctrico
+
+El **desplazamiento eléctrico** es
+
+$$ \vec{D} = \varepsilon_0\,\vec{E} + \vec{P} $$
+
+Se mide en C/m², igual que $\vec{P}$: $\varepsilon_0$ por V/m da C/m². En el vacío no hay polarización y $\vec{D} = \varepsilon_0\,\vec{E}$.
+
+La gracia de $\vec{D}$ es que su fuente es solo la carga libre. La carga de polarización que aparece en un sitio la pone $\vec{P}$, y al sumarle $\vec{P}$ al campo se descuenta. Lo verás con detalle en la lección "Ley de Gauss generalizada".
+
+![Un dieléctrico entre dos placas, con las dos clases de carga](fig-desplazamiento-electrico-y-permitividad-01.svg)
+<!-- FIGURA:
+Tipo: ilustración en dos dimensiones. Un capacitor de placas con un dieléctrico, visto de canto.
+Elementos: dos rectángulos horizontales delgados, uno arriba y otro abajo, del mismo largo, con su sección rayada en diagonal: son las placas. Debajo de la placa de arriba, pegada a su cara de abajo, una fila de ocho signos + grandes. Encima de la placa de abajo, pegada a su cara de arriba, una fila de ocho signos − grandes. Entre las dos filas de signos grandes, sin tocarlas, un rectángulo horizontal de línea continua sin rayado, un poco más corto que las placas: es el dieléctrico. Dentro del dieléctrico, pegada a su borde de arriba, una fila de cinco signos − pequeños; pegada a su borde de abajo, una fila de cinco signos + pequeños. A la derecha de las placas, fuera de ellas, tres flechas verticales de línea continua hacia abajo, una al lado de otra, con sus colas a la misma altura: la primera mide tres unidades de largo, la del medio una y la tercera dos, para que la primera sea la suma de las otras dos.
+Valores: ninguno.
+Flechas: las tres verticales de la derecha, hacia abajo.
+Etiquetas: a la izquierda de la fila de signos + grandes, "carga libre". A la izquierda del dieléctrico, "carga de polarización", con una línea punteada corta hasta la fila de signos − pequeños. Junto a la primera flecha de la derecha, "D" con flecha encima; junto a la del medio, la más corta, "ε₀E" con flecha sobre la E; junto a la tercera, "P" con flecha encima.
+-->
+
+### Permitividad
+
+En un material lineal, $\vec{P} = \varepsilon_0\,\chi_e\,\vec{E}$, de la lección "Polarización de un dieléctrico". Sustituye:
+
+$$ \vec{D} = \varepsilon_0\,\vec{E} + \varepsilon_0\,\chi_e\,\vec{E} = \varepsilon_0\,(1 + \chi_e)\,\vec{E} $$
+
+Al número $1 + \chi_e$ se le llama **permitividad relativa**, $\varepsilon_r$. No tiene unidad. En algunos libros se le llama **constante dieléctrica**. El producto $\varepsilon_r\,\varepsilon_0$ es la **permitividad** del material, $\varepsilon$, en F/m. Con eso:
+
+$$ \vec{D} = \varepsilon\,\vec{E} \qquad \text{con} \qquad \varepsilon = \varepsilon_r\,\varepsilon_0 \qquad \text{y} \qquad \varepsilon_r = 1 + \chi_e $$
+
+Tres cosas para tener en cuenta:
+
+- En el vacío $\chi_e = 0$, así que $\varepsilon_r = 1$ y $\varepsilon = \varepsilon_0$.
+- En un material, $\chi_e$ es positivo, así que $\varepsilon_r$ es mayor que 1.
+- $\vec{D}$, $\vec{E}$ y $\vec{P}$ apuntan hacia el mismo lado.
+
+:::idea
+El desplazamiento eléctrico es $\vec{D} = \varepsilon_0\,\vec{E} + \vec{P}$, en C/m², y su fuente es solo la carga libre. En un material lineal, $\vec{D} = \varepsilon\,\vec{E}$, con $\varepsilon = \varepsilon_r\,\varepsilon_0$ y $\varepsilon_r = 1 + \chi_e$. En el vacío, $\varepsilon_r = 1$.
+:::
+
+## Ejemplo guiado
+
+### Ejemplo 1. Del campo al desplazamiento
+
+**Enunciado.** Dentro de un material con $\varepsilon_r = 3$ el campo es de 50 kV/m. Calcula el desplazamiento y la polarización.
+
+**Paso 1. Pasa el campo a unidades sin prefijo:** $E = 5 \times 10^{4}\ \text{V/m}$.
+
+**Paso 2. El desplazamiento.**
+
+$$ D = \varepsilon_r\,\varepsilon_0\,E = 3 \cdot 8.854 \times 10^{-12} \cdot 5 \times 10^{4}\ \text{C/m}^2 = 1.328 \times 10^{-6}\ \text{C/m}^2 \approx 1.33\ \mu\text{C/m}^2 $$
+
+**Paso 3. La polarización.** Despeja de $\vec{D} = \varepsilon_0\,\vec{E} + \vec{P}$:
+
+$$ P = D - \varepsilon_0\,E = 1.328 \times 10^{-6} - 4.427 \times 10^{-7}\ \text{C/m}^2 = 8.854 \times 10^{-7}\ \text{C/m}^2 \approx 885\ \text{nC/m}^2 $$
+
+**Comprobación.** Con $\chi_e = \varepsilon_r - 1 = 2$, la fórmula de la lección "Polarización de un dieléctrico" da $8.854 \times 10^{-12} \cdot 2 \cdot 5 \times 10^{4} = 8.854 \times 10^{-7}$ C/m². Es el mismo material del ejemplo 1 de esa lección.
+
+**Respuesta:** $\boxed{D = 1.33\ \mu\text{C/m}^2}$ y $\boxed{P = 885\ \text{nC/m}^2}$
+
+### Ejemplo 2. Del desplazamiento al campo
+
+**Enunciado.** En un material con $\varepsilon_r = 4$ el desplazamiento es de 2 μC/m². ¿Cuánto vale el campo?
+
+**Paso 1. Despeja $E$ de $D = \varepsilon_r\,\varepsilon_0\,E$,** con $D = 2 \times 10^{-6}\ \text{C/m}^2$:
+
+$$ E = \frac{D}{\varepsilon_r\,\varepsilon_0} = \frac{2 \times 10^{-6}}{4 \cdot 8.854 \times 10^{-12}}\ \text{V/m} = \frac{2 \times 10^{-6}}{3.542 \times 10^{-11}}\ \text{V/m} \approx 5.65 \times 10^{4}\ \text{V/m} $$
+
+**Comprobación.** En el vacío, con el mismo $D$, el campo sería $\dfrac{2 \times 10^{-6}}{8.854 \times 10^{-12}} \approx 226$ kV/m. En el material es la cuarta parte.
+
+**Respuesta:** $\boxed{E = 56.5\ \text{kV/m}}$
+
+## Errores comunes
+
+:::cuidado
+- **Dar $\vec{D}$ en V/m.** Se mide en C/m², como una densidad de carga. El campo $\vec{E}$ es el que va en V/m.
+- **Olvidar el $\varepsilon_0$.** $\varepsilon_r$ no tiene unidad: la permitividad es $\varepsilon = \varepsilon_r\,\varepsilon_0$, y es esa la que va en $\vec{D} = \varepsilon\,\vec{E}$.
+- **Confundir $\varepsilon_r$ con $\chi_e$.** $\varepsilon_r = 1 + \chi_e$. Un material con $\chi_e = 2$ tiene $\varepsilon_r = 3$.
+- **Creer que $\varepsilon_r$ puede ser menor que 1 en un dieléctrico.** El vacío ya tiene 1, y polarizar un material solo lo sube.
+:::
+
+## En la práctica
+
+:::practica
+Los fabricantes de capacitores y de cables dan la permitividad relativa de los aislantes que usan, porque de ella depende la capacitancia.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+Un material lineal tiene $\chi_e = 1.5$. ¿Cuánto valen su permitividad relativa y su permitividad?
+
+:::solucion
+**Paso 1.** La permitividad relativa es $\varepsilon_r = 1 + \chi_e = 2.5$.
+
+**Paso 2.** La permitividad es
+
+$$ \varepsilon = \varepsilon_r\,\varepsilon_0 = 2.5 \cdot 8.854 \times 10^{-12}\ \text{F/m} \approx 2.21 \times 10^{-11}\ \text{F/m} $$
+
+**Comprobación.** $\varepsilon_r$ es mayor que 1, como en todo material.
+
+**Respuesta:** $\boxed{\varepsilon_r = 2.5}$ y $\boxed{\varepsilon = 2.21 \times 10^{-11}\ \text{F/m}}$
+:::
+
+### Ejercicio 2 (nivel 2)
+
+Dentro de un material lineal, el desplazamiento es de 3 μC/m² y el campo, de 100 kV/m. Calcula la polarización y la permitividad relativa.
+
+:::solucion
+**Paso 1.** Con los datos sin prefijo, $\varepsilon_0\,E = 8.854 \times 10^{-12} \cdot 10^{5} = 8.854 \times 10^{-7}\ \text{C/m}^2$.
+
+**Paso 2.** La polarización:
+
+$$ P = D - \varepsilon_0\,E = 3 \times 10^{-6} - 8.854 \times 10^{-7}\ \text{C/m}^2 = 2.115 \times 10^{-6}\ \text{C/m}^2 \approx 2.11\ \mu\text{C/m}^2 $$
+
+**Paso 3.** La permitividad relativa:
+
+$$ \varepsilon_r = \frac{D}{\varepsilon_0\,E} = \frac{3 \times 10^{-6}}{8.854 \times 10^{-7}} \approx 3.39 $$
+
+**Comprobación.** $\chi_e = \dfrac{P}{\varepsilon_0\,E} = \dfrac{2.115}{0.8854} \approx 2.39$, y $1 + 2.39 = 3.39$.
+
+**Respuesta:** $\boxed{P = 2.11\ \mu\text{C/m}^2}$ y $\boxed{\varepsilon_r = 3.39}$
+:::
+
+### Ejercicio 3 (nivel 3)
+
+El mismo campo de 30 kV/m está en el vacío y dentro de un material con $\varepsilon_r = 6$. Calcula el desplazamiento en los dos casos y la polarización del material. ¿Cuántas veces es mayor el desplazamiento en el material?
+
+:::solucion
+**Paso 1.** Con $E = 3 \times 10^{4}\ \text{V/m}$, en el vacío:
+
+$$ D_{\text{vacío}} = \varepsilon_0\,E = 8.854 \times 10^{-12} \cdot 3 \times 10^{4}\ \text{C/m}^2 = 2.656 \times 10^{-7}\ \text{C/m}^2 \approx 266\ \text{nC/m}^2 $$
+
+**Paso 2.** En el material, seis veces eso:
+
+$$ D = 6 \cdot 2.656 \times 10^{-7}\ \text{C/m}^2 = 1.594 \times 10^{-6}\ \text{C/m}^2 \approx 1.59\ \mu\text{C/m}^2 $$
+
+**Paso 3.** La polarización es lo que el material añade:
+
+$$ P = D - \varepsilon_0\,E = 1.594 \times 10^{-6} - 2.656 \times 10^{-7}\ \text{C/m}^2 = 1.328 \times 10^{-6}\ \text{C/m}^2 \approx 1.33\ \mu\text{C/m}^2 $$
+
+**Comprobación.** Con $\chi_e = 5$: $5 \cdot 2.656 \times 10^{-7} = 1.328 \times 10^{-6}$. El desplazamiento es $\varepsilon_r = 6$ veces mayor en el material.
+
+**Respuesta:** $\boxed{D_{\text{vacío}} = 266\ \text{nC/m}^2}$, $\boxed{D = 1.59\ \mu\text{C/m}^2}$ en el material, 6 veces más, y $\boxed{P = 1.33\ \mu\text{C/m}^2}$
+:::
+
+## Resumen
+
+- Hay dos clases de carga: la libre, que pones tú, y la de polarización, que pone el material.
+- El desplazamiento eléctrico es $\vec{D} = \varepsilon_0\,\vec{E} + \vec{P}$, en C/m², y su fuente es solo la carga libre.
+- En un material lineal, $\vec{D} = \varepsilon\,\vec{E}$, con $\varepsilon = \varepsilon_r\,\varepsilon_0$ en F/m y $\varepsilon_r = 1 + \chi_e$ sin unidad.
+- En el vacío, $\varepsilon_r = 1$; en un material, $\varepsilon_r$ es mayor que 1.

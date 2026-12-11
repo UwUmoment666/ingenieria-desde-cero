@@ -1,0 +1,191 @@
+# Distribución normal y normal estándar
+
+Mide muchas resistencias "de 100 Ω", muchos diámetros de ejes o muchos errores de un sensor, y el histograma sale casi siempre con la misma forma: alto en el centro, simétrico y con colas que bajan rápido. Esa forma es la **distribución normal**, la más importante de la estadística. En esta lección la conoces y aprendes a leer su tabla.
+
+## La idea
+
+La normal tiene forma de campana. Su centro está en la media $\mu$, que también es la mediana y la moda, porque la curva es simétrica. Su ancho lo da la desviación estándar $\sigma$: con $\sigma$ chica la campana es alta y angosta; con $\sigma$ grande, baja y ancha. El área total siempre es 1.
+
+![Tres normales de la misma media y distinta desviación estándar](fig-distribucion-normal-01.svg)
+
+<!-- FIGURA:
+Tipo: gráfica de tres densidades continuas superpuestas, ancho 340.
+Elementos: eje horizontal "x" de −6 a 6 con marcas en −6, −4, −2, 0, 2, 4 y 6. Eje vertical "f(x)" de 0 a 0.85 con marcas cada 0.2. Tres curvas normales con media 0, todas del mismo grosor: σ = 0.5 con línea continua (altura máxima 0.798), σ = 1 con línea discontinua (altura máxima 0.399) y σ = 2 con línea de trazo y punto (altura máxima 0.199).
+Valores: los de Elementos.
+Flechas: ninguna.
+Etiquetas: junto a cada curva, cerca de su lado derecho: "σ = 0.5", "σ = 1", "σ = 2".
+-->
+
+Lo que pasa con muchos efectos pequeños e independientes que se suman, como las imperfecciones de un proceso, tiende a dar una normal. Por eso aparece tanto.
+
+:::analogia
+Es como las estaturas de un curso grande. La mayoría anda cerca del promedio, hay algunos bastante más altos o más bajos, y casi nadie extremadamente alto o bajo, en la misma proporción a cada lado.
+:::
+
+## Cómo se escribe
+
+$X$ tiene **distribución normal** con media $\mu$ y varianza $\sigma^2$, y se escribe $X \sim N(\mu, \sigma^2)$, si su densidad es
+
+$$ f(x) = \frac{1}{\sigma\sqrt{2\pi}}\,e^{-(x - \mu)^2/(2\sigma^2)} $$
+
+Ojo: aquí el segundo número es la varianza; otros libros ponen $\sigma$.
+
+Esa densidad no tiene una primitiva que se pueda escribir con funciones conocidas, así que sus áreas se leen en una tabla. La tabla es de la **normal estándar**, $Z \sim N(0, 1)$, con media 0 y desviación estándar 1, y da
+
+$$ \Phi(z) = P(Z \le z) $$
+
+el área a la izquierda de $z$. Está en la página de tablas: la fila es $z$ con un decimal y la columna la segunda cifra decimal. Para usarla:
+
+- $P(Z \le z) = \Phi(z)$, directo.
+- $P(Z > z) = 1 - \Phi(z)$.
+- $P(a < Z < b) = \Phi(b) - \Phi(a)$.
+
+$z$ se redondea a dos decimales antes de leer, y no se interpola. Por la simetría, $\Phi(-z) = 1 - \Phi(z)$.
+
+**Regla 68-95-99.7.** En cualquier normal, a menos de 1, 2 y 3 desviaciones estándar de la media queda alrededor del 68 %, el 95 % y el 99.7 % de la probabilidad. Compara con "Desigualdad de Chebyshev": para cualquier distribución solo se garantizaba al menos 75 % a 2 desviaciones. La normal da mucho más porque sus colas bajan muy rápido.
+
+:::idea
+La normal $N(\mu, \sigma^2)$ es una campana simétrica centrada en $\mu$ y de ancho $\sigma$. La normal estándar $Z$ tiene $\mu = 0$ y $\sigma = 1$, y la tabla da $\Phi(z) = P(Z \le z)$.
+:::
+
+## Ejemplo guiado
+
+**Enunciado.** Con la tabla de la normal estándar, calcula $P(Z < 1.25)$, $P(Z > -0.8)$ y $P(-1 < Z < 2)$.
+
+**Paso 1.** $P(Z < 1.25) = \Phi(1.25)$: fila 1.2, columna 0.05: $0.8944$.
+
+**Paso 2.** $P(Z > -0.8) = 1 - \Phi(-0.80) = 1 - 0.2119 = 0.7881$.
+
+**Paso 3.** $P(-1 < Z < 2) = \Phi(2.00) - \Phi(-1.00) = 0.9772 - 0.1587 = 0.8185$.
+
+![Normal estándar con el área entre −1 y 2 rayada](fig-distribucion-normal-02.svg)
+
+<!-- FIGURA:
+Tipo: gráfica, ancho 340.
+Elementos: la curva de la normal estándar, continua, para z de −3.5 a 3.5. Eje horizontal con punta, rótulo "z" junto a la punta, marcas en −3, −2, −1, 0, 1, 2 y 3. Sin eje vertical: la curva se apoya en el eje horizontal. Escala vertical de 0 a 0.45. La región bajo la curva entre z = −1 y z = 2 va con rayado diagonal de un solo color. Líneas verticales discontinuas en z = −1 y z = 2, desde el eje hasta la curva.
+Valores: altura de la curva en z = −1: 0.242; en z = 2: 0.054.
+Flechas: ninguna.
+Etiquetas: "0.8185" dentro de la región rayada, un poco a la derecha de z = 0.
+-->
+
+**Comprobación.** Paso 2 por simetría: $P(Z > -0.8) = P(Z < 0.8) = \Phi(0.80) = 0.7881$. En el paso 3, un programa da 0.8186: la diferencia de la última cifra viene de que la tabla ya redondeó cada $\Phi$ a cuatro decimales.
+
+**Respuesta:** $P(Z < 1.25) = 0.8944$, $P(Z > -0.8) = 0.7881$ y $\boxed{P(-1 < Z < 2) = 0.8185}$ (con la tabla).
+
+## Errores comunes
+
+:::cuidado
+- **Leer $\Phi(z)$ como el área a la derecha.** La tabla da el área a la izquierda; para la derecha, $1 - \Phi(z)$.
+- **Confundir fila y columna.** Para 1.25, la fila es 1.2 y la columna 0.05.
+- **Escribir $N(\mu, \sigma)$ con la desviación.** Aquí el segundo número es la varianza.
+- **Pensar que todo es normal.** Tiempos de espera o conteos pequeños suelen ser muy sesgados; antes de usar la normal, mira el histograma.
+:::
+
+## En la práctica
+
+:::practica
+En R, `pnorm(z)` da $\Phi(z)$ sin tabla, y con un vector da varias a la vez. Como R no redondea $z$ ni $\Phi$, puede diferir de la tabla en la última cifra. En control de calidad, la regla 68-95-99.7 está detrás de los límites de "tres sigmas": un valor a más de 3 desviaciones de la media es tan raro en una normal que se toma como señal de que algo cambió en el proceso.
+:::
+
+```r
+pnorm(1.25)
+1 - pnorm(-0.8)
+pnorm(2) - pnorm(-1)
+```
+
+```salida
+[1] 0.8943502
+[1] 0.7881446
+[1] 0.8185946
+```
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+Calcula $P(Z < -1.5)$.
+
+:::solucion
+**Paso 1.** Fila −1.5, columna 0.00: $\Phi(-1.50) = 0.0668$.
+
+**Comprobación.** Por simetría, $1 - \Phi(1.50) = 1 - 0.9332 = 0.0668$.
+
+**Respuesta:** $\boxed{0.0668}$
+:::
+
+### Ejercicio 2 (nivel 1)
+
+Calcula $P(Z > 2.33)$.
+
+:::solucion
+**Paso 1.** Fila 2.3, columna 0.03: $\Phi(2.33) = 0.9901$.
+
+**Paso 2.** $P(Z > 2.33) = 1 - 0.9901 = 0.0099$.
+
+**Comprobación.** Es menos del 1 %: 2.33 está más allá de 2 desviaciones, donde la regla 68-95-99.7 deja solo un 2.5 % en cada cola.
+
+**Respuesta:** $\boxed{0.0099}$
+:::
+
+### Ejercicio 3 (nivel 2)
+
+Calcula $P(-0.5 < Z < 1.5)$.
+
+:::solucion
+**Paso 1.** $\Phi(1.50) = 0.9332$ y $\Phi(-0.50) = 0.3085$.
+
+**Paso 2.** $0.9332 - 0.3085 = 0.6247$.
+
+**Comprobación.** Por partes: de −0.5 a 0 hay $0.5 - 0.3085 = 0.1915$ y de 0 a 1.5 hay $0.9332 - 0.5 = 0.4332$; suman 0.6247.
+
+**Respuesta:** $\boxed{0.6247}$
+:::
+
+### Ejercicio 4 (nivel 2)
+
+Con la salida de este programa, da $\Phi(-1)$, $\Phi(0)$, $\Phi(1.96)$ y la probabilidad de que $Z$ pase de 1.96. ¿Qué probabilidad queda entre −1.96 y 1.96?
+
+```r
+pnorm(c(-1, 0, 1.96))
+1 - pnorm(1.96)
+```
+
+```salida
+[1] 0.1586553 0.5000000 0.9750021
+[1] 0.0249979
+```
+
+:::solucion
+**Paso 1.** $\Phi(-1) \approx 0.1587$, $\Phi(0) = 0.5$ y $\Phi(1.96) \approx 0.9750$.
+
+**Paso 2.** $P(Z > 1.96) \approx 0.0250$.
+
+**Paso 3.** Por simetría, también 0.0250 queda a la izquierda de −1.96, así que entre los dos queda $1 - 2 \cdot 0.0250 = 0.95$.
+
+**Comprobación.** En la tabla, $\Phi(1.96) = 0.9750$ y $\Phi(-1.96) = 0.0250$: $0.9750 - 0.0250 = 0.95$.
+
+**Respuesta:** $\boxed{0.95}$ entre −1.96 y 1.96.
+:::
+
+### Ejercicio 5 (nivel 3)
+
+Calcula con la tabla la probabilidad de que $Z$ quede a menos de 2 desviaciones de la media, y a menos de 1.5. Compáralas con lo que garantiza Chebyshev.
+
+:::solucion
+**Paso 1.** $P(-2 < Z < 2) = \Phi(2.00) - \Phi(-2.00) = 0.9772 - 0.0228 = 0.9544$.
+
+**Paso 2.** $P(-1.5 < Z < 1.5) = 0.9332 - 0.0668 = 0.8664$.
+
+**Paso 3.** Chebyshev garantiza al menos $1 - 1/4 = 0.75$ con $k = 2$ y $1 - 1/2.25 \approx 0.5556$ con $k = 1.5$.
+
+**Comprobación.** Las dos de la normal cumplen la garantía y la pasan de largo. Un programa da 0.9545 en el paso 1, la cifra de la regla 68-95-99.7; la diferencia viene del redondeo de la tabla.
+
+**Respuesta:** $\boxed{0.9544}$ y $\boxed{0.8664}$, contra al menos 0.75 y 0.5556 de Chebyshev.
+:::
+
+## Resumen
+
+- $N(\mu, \sigma^2)$: campana simétrica, centro $\mu$, ancho $\sigma$.
+- $Z \sim N(0, 1)$; la tabla da $\Phi(z) = P(Z \le z)$, con $z$ a dos decimales.
+- $P(Z > z) = 1 - \Phi(z)$, $P(a < Z < b) = \Phi(b) - \Phi(a)$, $\Phi(-z) = 1 - \Phi(z)$.
+- 68-95-99.7 a 1, 2 y 3 desviaciones; mucho más que lo que garantiza Chebyshev.

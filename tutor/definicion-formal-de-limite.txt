@@ -1,0 +1,143 @@
+# Definición formal de límite
+
+En esta lección aprendes la definición exacta de límite, la que usan los matemáticos para probar que un límite vale lo que vale. Usa las bolas abiertas de la lección anterior y dos letras griegas: $\varepsilon$ (épsilon) y $\delta$ (delta). Con ella vas a probar límites de rectas y de $x^2$. En el resto de la unidad, los límites se calculan con reglas que salen de esta definición.
+
+## La idea
+
+"$f(x)$ se acerca a $L$" es una frase vaga. La versión precisa es un desafío entre dos personas:
+
+- Una pide: "quiero que $f(x)$ esté a menos de $\varepsilon$ de $L$". Esa es la **tolerancia** de salida, y puede ser tan pequeña como quiera.
+- La otra responde: "entonces toma $x$ a menos de $\delta$ de $a$, sin ser $a$". Ese $\delta$ es la **precisión** que hace falta en la entrada.
+
+Si la segunda persona siempre puede responder, para cualquier $\varepsilon$, el límite es $L$.
+
+:::analogia
+Es como un control de calidad en una fábrica de piezas. El cliente dice "las piezas tienen que medir 5 mm con un error menor que 0.06 mm". El fabricante responde "entonces tengo que cortar con un error menor que 0.02 mm". Si para cualquier error que pida el cliente el fabricante encuentra una precisión de corte que lo cumple, el proceso funciona.
+:::
+
+## Cómo se escribe
+
+Sea $a$ un punto de acumulación del dominio de $f$. Se dice que $\lim_{x \to a} f(x) = L$ si:
+
+**Para todo $\varepsilon > 0$ existe un $\delta > 0$ tal que, si $x$ está en el dominio y $0 < \lvert x - a \rvert < \delta$, entonces $\lvert f(x) - L \rvert < \varepsilon$.**
+
+Con bolas: para cada bola $B(L; \varepsilon)$ hay una bola $B(a; \delta)$ cuyos puntos, quitando el centro, van a parar dentro de $B(L; \varepsilon)$.
+
+Cada pieza tiene su papel:
+
+- $0 < \lvert x - a \rvert$ quita el centro: es la bola reducida. Por eso $f(a)$ no cuenta.
+- $\delta$ depende de $\varepsilon$. Si $\varepsilon$ se achica, normalmente $\delta$ también.
+- Probar un límite es dar una fórmula de $\delta$ en función de $\varepsilon$ y comprobar que funciona.
+
+### Cómo se busca el $\delta$
+
+1. Escribe $\lvert f(x) - L \rvert$ y simplifica hasta que aparezca $\lvert x - a \rvert$.
+2. Si queda $\lvert f(x) - L \rvert = k \lvert x - a \rvert$, toma $\delta = \dfrac{\varepsilon}{k}$.
+3. Si queda otro factor que depende de $x$, acótalo primero pidiendo $\delta \le 1$ (el ejercicio 3 lo muestra).
+
+### Un límite no puede valer dos cosas
+
+Si $f$ tuviera dos límites distintos $L_1$ y $L_2$ en $a$, podrías elegir $\varepsilon$ menor que la mitad de la distancia entre ellos. Las dos franjas, una alrededor de $L_1$ y otra alrededor de $L_2$, no se tocarían, y $f(x)$ tendría que estar en las dos a la vez. Eso no puede ser: el límite, si existe, es único.
+
+:::idea
+$\lim_{x \to a} f(x) = L$ quiere decir: para toda tolerancia $\varepsilon > 0$ hay una precisión $\delta > 0$ tal que $0 < \lvert x - a \rvert < \delta$ garantiza $\lvert f(x) - L \rvert < \varepsilon$. Probar un límite es encontrar $\delta$ en función de $\varepsilon$.
+:::
+
+## Ejemplo guiado
+
+**Enunciado.** Prueba que $\lim_{x \to 2}(3x - 1) = 5$. Después di qué $\delta$ sirve si $\varepsilon = 0.06$.
+
+**Paso 1. Escribir la distancia a $L$.** $\lvert (3x - 1) - 5 \rvert = \lvert 3x - 6 \rvert = 3 \lvert x - 2 \rvert$.
+
+**Paso 2. Elegir $\delta$.** Queremos $3 \lvert x - 2 \rvert < \varepsilon$, es decir, $\lvert x - 2 \rvert < \dfrac{\varepsilon}{3}$. Se toma $\delta = \dfrac{\varepsilon}{3}$.
+
+**Paso 3. Comprobar.** Si $0 < \lvert x - 2 \rvert < \dfrac{\varepsilon}{3}$, entonces $\lvert (3x - 1) - 5 \rvert = 3 \lvert x - 2 \rvert < 3 \cdot \dfrac{\varepsilon}{3} = \varepsilon$. Funciona para cualquier $\varepsilon > 0$.
+
+**Paso 4. Con números.** Si $\varepsilon = 0.06$, $\delta = \dfrac{0.06}{3} = 0.02$.
+
+![La recta y = 3x − 1 con la franja de tolerancia alrededor de 5 y la de precisión alrededor de 2](fig-definicion-formal-de-limite-01.svg)
+<!-- FIGURA:
+Tipo: gráfica, ancho 340.
+Elementos: eje x de 0 a 3 con marcas en 1, 2 − δ, 2, 2 + δ. Eje y de 0 a 7 con marcas en 5 − ε, 5, 5 + ε. La recta y = 3x − 1 en línea continua, de x = 0.5 a x = 2.6. Franja horizontal: dos rectas punteadas horizontales en y = 5 − ε y y = 5 + ε, de x = 0 a x = 2.6. Franja vertical: dos rectas punteadas verticales en x = 2 − δ y x = 2 + δ, de y = 0 a y = 6. Para que se vean, dibujar con ε = 0.6 y δ = 0.2 (las marcas llevan las letras, no estos números). Punto marcado en (2, 5). Comprobación: la recta pasa por (1, 2) y (2, 5); corta y = 5.6 en x = 2.2.
+Valores: las marcas llevan los rótulos simbólicos indicados.
+Flechas: ninguna, salvo las puntas de los ejes.
+Etiquetas: "y = 3x − 1" junto a la recta, cerca de (2.4, 6.5). "(2, 5)" junto al punto marcado, a su izquierda. Ejes con su letra junto a la punta.
+-->
+
+**Comprobación.** Con $x = 2.019$, que está a menos de 0.02 de 2: $3 \cdot 2.019 - 1 = 5.057$, que está a 0.057 de 5, menos que 0.06.
+
+**Respuesta:** $\boxed{\delta = \dfrac{\varepsilon}{3}}$ prueba el límite; con $\varepsilon = 0.06$, $\boxed{\delta = 0.02}$.
+
+## Errores comunes
+
+:::cuidado
+- **Dar un $\delta$ que depende de $x$.** $\delta$ puede depender de $\varepsilon$ y de $a$, pero no de $x$: tiene que servir para todos los $x$ de la bola.
+- **Probar con un solo $\varepsilon$.** Mostrar que funciona con $\varepsilon = 0.06$ no prueba el límite. Hay que dar $\delta$ para todo $\varepsilon$.
+- **Olvidar el $0 <$.** Sin él, la definición miraría $f(a)$, y el límite no tiene que ver con $f(a)$.
+- **Cambiar el orden.** Primero se da $\varepsilon$ y luego se busca $\delta$, nunca al revés.
+:::
+
+## En la práctica
+
+:::practica
+Esta definición casi nunca se usa para calcular, pero es la que garantiza que las reglas de las lecciones siguientes funcionan. Su forma, una tolerancia de salida y una precisión de entrada, es la misma de un problema de ingeniería: si un sensor tiene que dar la temperatura con error menor que 0.5 grados, ¿con qué precisión hay que medir el voltaje que la produce?
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+Para $\lim_{x \to 1}(2x + 3) = 5$, halla un $\delta$ que funcione con $\varepsilon = 0.1$.
+
+:::solucion
+**Paso 1.** $\lvert (2x + 3) - 5 \rvert = \lvert 2x - 2 \rvert = 2 \lvert x - 1 \rvert$.
+
+**Paso 2.** Queremos $2 \lvert x - 1 \rvert < 0.1$, es decir, $\lvert x - 1 \rvert < 0.05$.
+
+**Comprobación.** Con $x = 1.04$: $2 \cdot 1.04 + 3 = 5.08$, a 0.08 de 5, menos que 0.1.
+
+**Respuesta:** $\boxed{\delta = 0.05}$ (o cualquier número positivo más pequeño).
+:::
+
+### Ejercicio 2 (nivel 2)
+
+Prueba que $\lim_{x \to 4}\left(5 - \dfrac{x}{2}\right) = 3$.
+
+:::solucion
+**Paso 1.** $\left\lvert 5 - \dfrac{x}{2} - 3 \right\rvert = \left\lvert 2 - \dfrac{x}{2} \right\rvert = \dfrac{1}{2} \lvert 4 - x \rvert = \dfrac{1}{2} \lvert x - 4 \rvert$.
+
+**Paso 2.** Queremos $\dfrac{1}{2} \lvert x - 4 \rvert < \varepsilon$, es decir, $\lvert x - 4 \rvert < 2\varepsilon$. Se toma $\delta = 2\varepsilon$.
+
+**Paso 3.** Si $0 < \lvert x - 4 \rvert < 2\varepsilon$, entonces $\left\lvert 5 - \dfrac{x}{2} - 3 \right\rvert = \dfrac{1}{2}\lvert x - 4 \rvert < \dfrac{1}{2} \cdot 2\varepsilon = \varepsilon$.
+
+**Comprobación.** La pendiente es $-\dfrac{1}{2}$: la función cambia la mitad de lo que cambia $x$. Por eso $\delta$ puede ser el doble de $\varepsilon$.
+
+**Respuesta:** $\boxed{\delta = 2\varepsilon}$
+:::
+
+### Ejercicio 3 (nivel 3)
+
+Prueba que $\lim_{x \to 3} x^2 = 9$ y di qué $\delta$ sirve con $\varepsilon = 0.07$.
+
+:::solucion
+**Paso 1.** $\lvert x^2 - 9 \rvert = \lvert x - 3 \rvert \, \lvert x + 3 \rvert$. Aparece $\lvert x - 3 \rvert$, pero multiplicado por $\lvert x + 3 \rvert$, que depende de $x$.
+
+**Paso 2. Acotar el factor que estorba.** Pide primero $\delta \le 1$. Si $\lvert x - 3 \rvert < 1$, entonces $2 < x < 4$, y $5 < x + 3 < 7$. Así $\lvert x + 3 \rvert < 7$.
+
+**Paso 3.** Con eso, $\lvert x^2 - 9 \rvert < 7 \lvert x - 3 \rvert$. Basta $\lvert x - 3 \rvert < \dfrac{\varepsilon}{7}$.
+
+**Paso 4. Juntar las dos condiciones.** $\delta$ tiene que cumplir las dos, $\delta \le 1$ y $\delta \le \dfrac{\varepsilon}{7}$: se toma la menor, $\delta = \min\left(1, \dfrac{\varepsilon}{7}\right)$. Si $0 < \lvert x - 3 \rvert < \delta$, entonces $\lvert x + 3 \rvert < 7$ y $\lvert x^2 - 9 \rvert < 7 \cdot \dfrac{\varepsilon}{7} = \varepsilon$.
+
+**Paso 5. Con números.** $\varepsilon = 0.07$: $\dfrac{0.07}{7} = 0.01$, y $\min(1, 0.01) = 0.01$.
+
+**Comprobación.** Con $x = 3.01$: $3.01^2 = 9.0601$, a 0.0601 de 9, menos que 0.07. Con $x = 2.99$: $8.9401$, a 0.0599.
+
+**Respuesta:** $\boxed{\delta = \min\left(1, \dfrac{\varepsilon}{7}\right)}$; con $\varepsilon = 0.07$, $\boxed{\delta = 0.01}$.
+:::
+
+## Resumen
+
+- $\lim_{x \to a} f(x) = L$: para todo $\varepsilon > 0$ existe $\delta > 0$ tal que $0 < \lvert x - a \rvert < \delta$ da $\lvert f(x) - L \rvert < \varepsilon$.
+- Para una recta, $\lvert f(x) - L \rvert = k \lvert x - a \rvert$ y $\delta = \dfrac{\varepsilon}{k}$.
+- Si sobra un factor con $x$, se acota pidiendo $\delta \le 1$ y se toma el mínimo.
+- Un límite, si existe, es único.

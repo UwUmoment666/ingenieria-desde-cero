@@ -1,0 +1,170 @@
+# Distribución de Poisson
+
+Un servidor recibe en promedio 4 fallas por hora. ¿Cuál es la probabilidad de que en la próxima hora haya solo 2? ¿Y de que en media hora no haya ninguna? Aquí no hay un número fijo de ensayos: los eventos llegan en cualquier momento, y lo único que se conoce es su ritmo promedio. Ese conteo sigue la **distribución de Poisson**.
+
+## La idea
+
+Piensa en la hora partida en muchísimos pedacitos, tan cortos que en cada uno cabe a lo sumo una falla. Cada pedacito es un ensayo de Bernoulli con una probabilidad de falla diminuta, y el número de fallas en la hora es una binomial con $n$ enorme y $p$ pequeñísima. Cuando $n$ crece sin límite con $np$ fijo, esa binomial se vuelve la Poisson.
+
+Por eso la Poisson sirve para eventos raros e independientes que pasan a un ritmo estable: llamadas a una central, fallas de un equipo, defectos por metro de cable, partículas que llegan a un detector.
+
+:::analogia
+Es como contar cuántas gotas de lluvia caen en una baldosa en un minuto. Cada gota es independiente de las otras y no sabes cuándo caerá la siguiente, pero sí sabes cuántas caen en promedio.
+:::
+
+## Cómo se escribe
+
+Si los eventos ocurren de forma independiente a un ritmo promedio estable, y $\lambda$ es el **número promedio de eventos en el intervalo de la pregunta**, el número de eventos $X$ en ese intervalo tiene
+
+$$ f(x) = \frac{e^{-\lambda}\lambda^x}{x!}, \quad x = 0, 1, 2, \dots $$
+
+$$ \mu = \lambda \qquad \sigma^2 = \lambda $$
+
+Que las $f$ sumen 1 sale de la serie de $e^x$: $\sum_{x=0}^{\infty} \lambda^x/x! = e^{\lambda}$.
+
+**El intervalo manda.** Si la tasa es de 4 por hora y la pregunta es por media hora, $\lambda = 4 \cdot 0.5 = 2$. En general, con una tasa por unidad de tiempo y un intervalo $t$, $\lambda$ es la tasa por $t$.
+
+**Aproximación a la binomial.** Una binomial con $n$ grande y $p$ pequeño se parece a una Poisson con $\lambda = np$. Una regla práctica: $n \ge 20$ y $p \le 0.05$.
+
+:::idea
+Eventos independientes a ritmo estable: $f(x) = e^{-\lambda}\lambda^x/x!$, con $\lambda$ el promedio en el intervalo de la pregunta. Media y varianza valen $\lambda$.
+:::
+
+## Ejemplo guiado
+
+**Enunciado.** Un servidor tiene en promedio 4 fallas por hora. (a) ¿Cuál es la probabilidad de exactamente 2 fallas en una hora? (b) ¿Y de 2 o menos? (c) ¿De ninguna en media hora? (d) Para comparar con la binomial: con $n = 200$ y $p = 0.01$, ¿cuánto da $P(X = 3)$ con cada modelo?
+
+**Paso 1 (a).** $\lambda = 4$: $f(2) = \dfrac{e^{-4}4^2}{2!} = 8e^{-4} \approx 0.1465$.
+
+**Paso 2 (b).** $f(0) = e^{-4} \approx 0.0183$ y $f(1) = 4e^{-4} \approx 0.0733$. $P(X \le 2) = 13e^{-4} \approx 0.2381$.
+
+**Paso 3 (c).** En media hora, $\lambda = 4 \cdot 0.5 = 2$: $f(0) = e^{-2} \approx 0.1353$.
+
+**Paso 4 (d).** Poisson con $\lambda = 200 \cdot 0.01 = 2$: $P(X = 3) = \dfrac{e^{-2}2^3}{3!} \approx 0.1804$. Binomial: $\dbinom{200}{3}0.01^3\,0.99^{197} \approx 0.1814$.
+
+![Función de probabilidad de Poisson con λ = 4](fig-distribucion-de-poisson-01.svg)
+
+<!-- FIGURA:
+Tipo: gráfica de función de probabilidad, ancho 340.
+Elementos: eje horizontal "x" con marcas de 0 a 12. Eje vertical "f(x)" de 0 a 0.25 con marcas cada 0.05. En cada x de 0 a 12, un segmento vertical de línea continua desde el eje hasta su altura, con un punto lleno arriba.
+Valores: x = 0: 0.0183; 1: 0.0733; 2: 0.1465; 3: 0.1954; 4: 0.1954; 5: 0.1563; 6: 0.1042; 7: 0.0595; 8: 0.0298; 9: 0.0132; 10: 0.0053; 11: 0.0019; 12: 0.0006.
+Flechas: ninguna.
+Etiquetas: encima de los puntos de x = 3 y x = 4: "0.1954". Arriba a la derecha: "λ = 4".
+-->
+
+**Comprobación.** (b) $e^{-4}(1 + 4 + 8) = 13e^{-4}$. (d) Con $n = 200 \ge 20$ y $p = 0.01 \le 0.05$, la aproximación debía ser buena, y difiere en 0.001.
+
+**Respuesta:** (a) 0.1465; (b) $\boxed{0.2381}$; (c) 0.1353; (d) $P(X = 3)$: 0.1804 con Poisson y 0.1814 con binomial.
+
+## Errores comunes
+
+:::cuidado
+- **No ajustar $\lambda$ al intervalo.** Si la tasa es por hora y preguntan por 30 minutos, $\lambda$ se divide a la mitad.
+- **Usar Poisson cuando hay un máximo de eventos fijo y pequeño.** Si hay 10 piezas, no puede haber 11 defectuosas: eso es binomial.
+- **Olvidar $x = 0$ en "como mucho".** $P(X \le 2)$ empieza en $f(0)$.
+- **Creer que la media y la varianza son distintas.** En la Poisson las dos valen $\lambda$; si unos datos tienen varianza muy distinta de su media, la Poisson no les queda bien.
+:::
+
+## En la práctica
+
+:::practica
+En R, `dpois(x, lambda = l)` da $f(x)$ y `ppois(x, lambda = l)` da $P(X \le x)$. Se usa para dimensionar: cuántas líneas necesita una central para que casi nunca se sature, o cuántos repuestos guardar si las fallas llegan a un ritmo conocido. Si quieres ver de dónde sale la serie de $e^x$, la lección "Series de Taylor y de Maclaurin" de Ecuaciones diferenciales es una buena lectura para profundizar.
+:::
+
+```r
+dpois(2, lambda = 4)
+ppois(2, lambda = 4)
+dpois(0, lambda = 2)
+```
+
+```salida
+[1] 0.1465251
+[1] 0.2381033
+[1] 0.1353353
+```
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+Un cable tiene en promedio 2 defectos por cada 100 m. ¿Cuál es la probabilidad de encontrar exactamente un defecto en 100 m?
+
+:::solucion
+**Paso 1.** $\lambda = 2$: $f(1) = 2e^{-2} \approx 0.2707$.
+
+**Comprobación.** $f(0) = e^{-2} \approx 0.1353$ y $f(1)/f(0) = \lambda = 2$.
+
+**Respuesta:** $\boxed{0.2707}$
+:::
+
+### Ejercicio 2 (nivel 1)
+
+Una central recibe en promedio 3 llamadas por minuto. ¿Cuál es la probabilidad de que en un minuto llegue al menos una?
+
+:::solucion
+**Paso 1.** $P(X \ge 1) = 1 - f(0) = 1 - e^{-3} \approx 0.9502$.
+
+**Comprobación.** $e^{-3} \approx 0.0498$, y $0.0498 + 0.9502 = 1$.
+
+**Respuesta:** $\boxed{0.9502}$
+:::
+
+### Ejercicio 3 (nivel 2)
+
+Una máquina tiene en promedio 0.5 paradas por hora. ¿Cuál es la probabilidad de que en un turno de 6 horas tenga como mucho 2 paradas?
+
+:::solucion
+**Paso 1.** $\lambda = 0.5 \cdot 6 = 3$ paradas por turno.
+
+**Paso 2.** $P(X \le 2) = e^{-3}\left(1 + 3 + \dfrac{9}{2}\right) = 8.5e^{-3} \approx 0.4232$.
+
+**Comprobación.** $e^{-3} \approx 0.049787$, $f(1) \approx 0.149361$, $f(2) \approx 0.224042$: suman $0.42319$.
+
+**Respuesta:** $\boxed{0.4232}$
+:::
+
+### Ejercicio 4 (nivel 2)
+
+Con la central del ejercicio 2 ($\lambda = 3$ por minuto), este programa calcula varias probabilidades. Di qué es cada número y cuál es la probabilidad de que en un minuto lleguen más de 3 llamadas.
+
+```r
+x <- 0:3
+round(dpois(x, lambda = 3), 4)
+1 - ppois(3, lambda = 3)
+```
+
+```salida
+[1] 0.0498 0.1494 0.2240 0.2240
+[1] 0.3527681
+```
+
+:::solucion
+**Paso 1.** La primera línea da $f(0)$ a $f(3)$: 0.0498, 0.1494, 0.2240 y 0.2240.
+
+**Paso 2.** La segunda es $1 - P(X \le 3) = P(X > 3) \approx 0.3528$.
+
+**Comprobación.** $0.0498 + 0.1494 + 0.2240 + 0.2240 = 0.6472$, y $1 - 0.6472 = 0.3528$. Que $f(2) = f(3)$ pasa siempre que $\lambda$ es entero: $f(\lambda - 1) = f(\lambda)$.
+
+**Respuesta:** $\boxed{P(X > 3) \approx 0.3528}$
+:::
+
+### Ejercicio 5 (nivel 3)
+
+El 0.2 % de los chips de un lote muy grande es defectuoso, y se revisan 1000. Calcula la probabilidad de encontrar como mucho uno defectuoso con la aproximación de Poisson, y di si la aproximación es razonable.
+
+:::solucion
+**Paso 1.** Binomial con $n = 1000$ y $p = 0.002$. Como $n \ge 20$ y $p \le 0.05$, se aproxima con Poisson de $\lambda = 1000 \cdot 0.002 = 2$.
+
+**Paso 2.** $P(X \le 1) \approx e^{-2}(1 + 2) = 3e^{-2} \approx 0.4060$.
+
+**Comprobación.** La binomial exacta: $0.998^{1000} + 1000 \cdot 0.002 \cdot 0.998^{999} \approx 0.1351 + 0.2707 = 0.4057$. La diferencia es de 0.0003.
+
+**Respuesta:** $\boxed{P(X \le 1) \approx 0.4060}$; la aproximación es muy buena (la exacta es 0.4057).
+:::
+
+## Resumen
+
+- Eventos independientes a ritmo estable: $f(x) = e^{-\lambda}\lambda^x/x!$, $x = 0, 1, 2, \dots$
+- $\lambda$ = promedio en el intervalo de la pregunta. Media y varianza: $\lambda$.
+- Aproxima a la binomial con $\lambda = np$ si $n \ge 20$ y $p \le 0.05$.
+- En R, `dpois` y `ppois`.

@@ -1,0 +1,326 @@
+# Ley de voltajes de Kirchhoff
+
+Varias lecciones dejaron esto anunciado. El voltaje es siempre entre dos puntos, y el terminal + es el de mayor nivel. El voltaje de un resistor casi nunca es el de la fuente cuando el circuito tiene más elementos. Y la ley de corrientes de Kirchhoff (LCK) tiene una pareja, que se escribe alrededor de un lazo. Esa pareja es la ley de voltajes de Kirchhoff. En esta lección aprendes a escribirla y a usarla para encontrar los voltajes que no conoces.
+
+## La idea
+
+Piensa en cada nodo de un circuito como un lugar que está a cierto nivel. El voltaje de un elemento dice cuánto cambia el nivel entre sus dos terminales: el terminal + está más arriba que el terminal −.
+
+Ahora recorre un lazo. Sales de un nodo, pasas por un elemento tras otro y vuelves al mismo nodo. En unos elementos el nivel sube y en otros baja. Pero terminas donde empezaste, así que terminas al mismo nivel. Todo lo que subiste lo tuviste que bajar.
+
+:::analogia
+Sales a caminar por un cerro y vuelves al punto de partida. No importa qué camino tomaste ni cuántas cuestas tenía: los metros que subiste son los mismos que bajaste, porque estás otra vez a la altura de la que saliste. En un lazo pasa lo mismo con el voltaje.
+:::
+
+![Un lazo con una fuente y dos resistores, con sus voltajes marcados y el sentido del recorrido](fig-ley-de-voltajes-de-kirchhoff-01.svg)
+<!-- FIGURA:
+Tipo: circuito rectangular con una sola ventana, con las polaridades de dos resistores, un arco que indica el sentido del recorrido y una fórmula debajo. Mide 340 unidades de ancho.
+Elementos: tres elementos. En el lado izquierdo del rectángulo, una fuente de voltaje independiente vertical (círculo con el signo + dentro, en su mitad superior, y el signo − dentro, en su mitad inferior). En el lado superior, un resistor horizontal (zigzag), que es R_1. En el lado derecho, un resistor vertical (zigzag), que es R_2. El lado inferior es un cable recto, sin elementos. Uniones: el extremo superior de la fuente se une con un cable, pasando por la esquina superior izquierda, al extremo izquierdo de R_1. El extremo derecho de R_1 se une con un cable, pasando por la esquina superior derecha, al extremo superior de R_2. El extremo inferior de R_2 se une por el cable inferior, pasando por las dos esquinas de abajo, al extremo inferior de la fuente. No hay ningún punto negro de unión, porque en ningún punto se juntan tres cables. Dentro de la ventana, centrado, un arco punteado con punta, que es una línea auxiliar: gira en sentido horario y no toca ningún elemento ni ningún signo. No es una flecha de corriente y no lleva rótulo.
+Valores: la fuente lleva a su izquierda el rótulo "V_s". "R_1" debajo de su resistor. "R_2" a la derecha del suyo. En V_s, la s es un subíndice; en R_1 y R_2, el número es un subíndice. Ningún resistor lleva valor en ohmios.
+Flechas: ninguna flecha de corriente. El único trazo con punta es el arco del recorrido, descrito en Elementos.
+Etiquetas: todas en horizontal. Encima de R_1, el signo + sobre su terminal izquierdo y el signo − sobre su terminal derecho, con "V_1" entre ambos. A la izquierda de R_2, dentro de la ventana, el signo + junto a su extremo superior y el signo − junto a su extremo inferior, con "V_2" entre ambos. En V_1 y V_2, la V es una letra de cantidad y el número es un subíndice. Debajo del circuito, centrada, la fórmula "V_s = V_1 + V_2" en seminegrita, con la s y los números como subíndices.
+-->
+
+## Cómo se escribe
+
+La ley de voltajes de Kirchhoff (LVK) dice que, al recorrer un lazo completo, la suma de los voltajes que suben es igual a la suma de los voltajes que bajan:
+
+$$ \text{suma de los voltajes que suben} = \text{suma de los voltajes que bajan} $$
+
+Si un voltaje sube o baja lo decide el terminal por donde el recorrido entra al elemento:
+
+- Si entras por el terminal +, sales por el terminal −: el voltaje baja.
+- Si entras por el terminal −, sales por el terminal +: el voltaje sube.
+
+En otros textos, a un voltaje que baja se le llama "caída de voltaje".
+
+Para escribir la ley haces siempre lo mismo:
+
+- Eliges un lazo y un nodo de salida.
+- Eliges un sentido de recorrido. En este sitio, si no se dice otra cosa, es el sentido horario.
+- Pasas por cada elemento del lazo, sin dejar ninguno, y miras por qué terminal entras.
+- Pones los voltajes que suben a un lado de la igualdad y los que bajan al otro.
+
+En el lazo de la figura, recorrido en sentido horario, entras a la fuente por abajo, que es su terminal −, así que $V_s$ sube. A $R_1$ entras por la izquierda y a $R_2$ por arriba, que son sus terminales +, así que $V_1$ y $V_2$ bajan:
+
+$$ V_s = V_1 + V_2 $$
+
+La ley vale para cualquier lazo del circuito, sea una malla o no. Si lo recorres en el otro sentido, los voltajes que subían ahora bajan, y sale la misma ecuación con los lados cambiados.
+
+### La misma ley con signos
+
+Si pasas todo a un lado de la igualdad, la ley queda como una suma igual a cero. El acuerdo de signos de este sitio es este: los voltajes que bajan cuentan como positivos y los que suben como negativos. Dicho más corto, cada voltaje lleva el signo del terminal por donde entras.
+
+| Entras por | El voltaje | En la suma va con |
+|---|---|---|
+| El terminal + | Baja | Signo + |
+| El terminal − | Sube | Signo − |
+
+Para el lazo de la figura:
+
+$$ -V_s + V_1 + V_2 = 0 $$
+
+Es la ecuación de antes, ordenada de otra manera, y da siempre el mismo resultado. Esta forma es la que vas a usar más adelante, cuando resuelvas circuitos completos lazo por lazo.
+
+### Si un voltaje sale negativo
+
+Antes de resolver un lazo casi nunca sabes qué terminal de cada elemento está a mayor nivel. No importa. Marcas cada polaridad como quieras y escribes la ley con las polaridades tal como están.
+
+Si al resolver un voltaje da negativo, no hay ningún error y la polaridad no se cambia. El signo dice que el terminal de mayor nivel es el que marcaste con el signo −.
+
+:::idea
+Ley de voltajes de Kirchhoff (LVK): al recorrer un lazo completo, la suma de los voltajes que suben es igual a la suma de los voltajes que bajan. Si un voltaje sube o baja lo decide el terminal por donde entras al elemento.
+:::
+
+### Un lazo con solo dos elementos
+
+Si un lazo tiene solo dos elementos, la LVK tiene un solo voltaje a cada lado: lo que sube en uno es lo que baja en el otro. Por eso dos elementos conectados directamente tienen el mismo voltaje, como ya sabías.
+
+### Ganancias con unidad
+
+Quedaban pendientes dos clases de fuente dependiente, las que tienen una ganancia con unidad:
+
+- En la fuente de voltaje dependiente, controlada por una corriente, la ganancia va en ohmios. Una fuente $2\ \text{k}\Omega \cdot I_x$ con $I_x = 3\ \text{mA}$ vale 6 V: miliamperios por kiloohmios da voltios.
+- En la fuente de corriente dependiente, controlada por un voltaje, la ganancia va en siemens. Una fuente $2\ \text{mS} \cdot V_x$ con $V_x = 3\ \text{V}$ vale 6 mA: milisiemens por voltios da miliamperios.
+
+En un lazo, una fuente de voltaje dependiente cuenta como cualquier otro voltaje: primero calculas cuánto vale y después miras por qué terminal entras.
+
+## Ejemplo guiado
+
+### Ejemplo 1. Voltajes que salen positivos
+
+**Enunciado.** En el circuito de la figura, la fuente es de 12 V, $V_1 = 4\ \text{V}$ y $V_3 = 5\ \text{V}$. Calcula $V_2$ y $V_4$.
+
+![Un circuito con una fuente de 12 V y cuatro resistores, con el voltaje de cada resistor marcado](fig-ley-de-voltajes-de-kirchhoff-02.svg)
+<!-- FIGURA:
+Tipo: circuito rectangular con dos ventanas, con la polaridad de los cuatro resistores y las letras de los cuatro nodos. Mide 340 unidades de ancho. No lleva arco de recorrido.
+Elementos: cinco elementos. En el lado izquierdo del rectángulo, una fuente de voltaje independiente vertical (círculo con el signo + dentro, en su mitad superior, y el signo − dentro, en su mitad inferior). En el lado superior, dos resistores horizontales (zigzag): R_1 en la mitad izquierda y R_3 en la mitad derecha. En el lado derecho, un resistor vertical, R_4. En el centro, un resistor vertical, R_2, que va del lado superior al lado inferior y divide el rectángulo en dos ventanas. El lado inferior es un cable recto, sin elementos. Uniones: el extremo superior de la fuente se une con un cable, pasando por la esquina superior izquierda, al extremo izquierdo de R_1. El extremo derecho de R_1, el extremo izquierdo de R_3 y el extremo superior de R_2 se unen en un punto negro de unión, situado en el lado superior, entre R_1 y R_3. El extremo derecho de R_3 se une con un cable, pasando por la esquina superior derecha, al extremo superior de R_4. El extremo inferior de R_4, el extremo inferior de R_2 y el extremo inferior de la fuente se unen por el cable inferior, que va de la esquina inferior izquierda a la esquina inferior derecha y tiene un punto negro de unión donde llega R_2. Hay dos puntos negros en total: el de arriba y el de abajo, los dos en la misma vertical que R_2.
+Valores: la fuente lleva a su izquierda el rótulo "12 V". "R_1" debajo de su resistor y "R_3" debajo del suyo. "R_2" a la derecha de su resistor y "R_4" a la derecha del suyo. En los cuatro resistores, el número es un subíndice. Ningún resistor lleva valor en ohmios.
+Flechas: ninguna.
+Etiquetas: todas en horizontal. Encima de R_1, el signo + sobre su terminal izquierdo y el signo − sobre su terminal derecho, con "V_1" entre ambos. Encima de R_3, el signo + sobre su terminal izquierdo y el signo − sobre su terminal derecho, con "V_3" entre ambos. A la izquierda de R_2, dentro de la ventana izquierda, el signo + junto a su extremo superior y el signo − junto a su extremo inferior, con "V_2" entre ambos. A la izquierda de R_4, dentro de la ventana derecha, el signo + junto a su extremo superior y el signo − junto a su extremo inferior, con "V_4" entre ambos. En los cuatro voltajes, la V es una letra de cantidad y el número es un subíndice. Las letras de los cuatro nodos: "a" junto a la esquina superior izquierda, "b" encima del punto negro de arriba, "c" junto a la esquina superior derecha y "d" debajo del punto negro de abajo. La letra "b" va un renglón más arriba que los signos de V_1 y V_3, para que no se lea junto a ellos.
+-->
+
+**Paso 1. Recorre el lazo a-b-d-a.** Sales de $a$. A $R_1$ entras por la izquierda, su terminal +: $V_1$ baja. A $R_2$ entras por arriba, su terminal +: $V_2$ baja. A la fuente entras por abajo, su terminal −: sus 12 V suben.
+
+$$ 12\ \text{V} = V_1 + V_2 $$
+
+**Paso 2. Sustituye y despeja $V_2$.**
+
+$$ 12\ \text{V} = 4\ \text{V} + V_2 \qquad V_2 = 12\ \text{V} - 4\ \text{V} = 8\ \text{V} $$
+
+**Paso 3. Recorre el lazo b-c-d-b.** Sales de $b$. A $R_3$ entras por la izquierda, su terminal +: $V_3$ baja. A $R_4$ entras por arriba, su terminal +: $V_4$ baja. A $R_2$ ahora entras por abajo, su terminal −: $V_2$ sube.
+
+$$ V_2 = V_3 + V_4 $$
+
+**Paso 4. Sustituye y despeja $V_4$.**
+
+$$ 8\ \text{V} = 5\ \text{V} + V_4 \qquad V_4 = 8\ \text{V} - 5\ \text{V} = 3\ \text{V} $$
+
+Los dos son positivos: en $R_2$ y en $R_4$ el terminal de mayor nivel es el marcado con +.
+
+**Comprobación.** Usa el lazo que no usaste, el exterior, a-b-c-d-a. Bajan $V_1$, $V_3$ y $V_4$, y suben los 12 V de la fuente:
+
+$$ 12\ \text{V} = 4\ \text{V} + 5\ \text{V} + 3\ \text{V} $$
+
+Se cumple. Además, la forma con signos da cero en los dos lazos que recorriste:
+
+$$ 4\ \text{V} + 8\ \text{V} - 12\ \text{V} = 0\ \text{V} \qquad 5\ \text{V} + 3\ \text{V} - 8\ \text{V} = 0\ \text{V} $$
+
+**Respuesta:** $\boxed{V_2 = 8\ \text{V}}$ y $\boxed{V_4 = 3\ \text{V}}$
+
+### Ejemplo 2. Un voltaje que sale negativo
+
+**Enunciado.** En el lazo de la figura, la fuente es de 9 V y $V_1 = 6\ \text{V}$. El voltaje $V_2$ está marcado con el signo + abajo. Calcula $V_2$.
+
+![Un lazo con una fuente de 9 V y dos resistores, con el voltaje del segundo resistor marcado con el signo + abajo](fig-ley-de-voltajes-de-kirchhoff-03.svg)
+<!-- FIGURA:
+Tipo: circuito rectangular con una sola ventana, con las polaridades de dos resistores y un arco que indica el sentido del recorrido. Mide 340 unidades de ancho.
+Elementos: tres elementos. En el lado izquierdo del rectángulo, una fuente de voltaje independiente vertical (círculo con el signo + dentro, en su mitad superior, y el signo − dentro, en su mitad inferior). En el lado superior, un resistor horizontal (zigzag), que es R_1. En el lado derecho, un resistor vertical (zigzag), que es R_2. El lado inferior es un cable recto, sin elementos. Uniones: el extremo superior de la fuente se une con un cable, pasando por la esquina superior izquierda, al extremo izquierdo de R_1. El extremo derecho de R_1 se une con un cable, pasando por la esquina superior derecha, al extremo superior de R_2. El extremo inferior de R_2 se une por el cable inferior, pasando por las dos esquinas de abajo, al extremo inferior de la fuente. No hay ningún punto negro de unión. Dentro de la ventana, centrado, un arco punteado con punta, que es una línea auxiliar: gira en sentido horario y no toca ningún elemento ni ningún signo. No es una flecha de corriente y no lleva rótulo.
+Valores: la fuente lleva a su izquierda el rótulo "9 V". "R_1" debajo de su resistor. "R_2" a la derecha del suyo. En R_1 y R_2, el número es un subíndice. Ningún resistor lleva valor en ohmios.
+Flechas: ninguna flecha de corriente. El único trazo con punta es el arco del recorrido, descrito en Elementos.
+Etiquetas: todas en horizontal. Encima de R_1, el signo + sobre su terminal izquierdo y el signo − sobre su terminal derecho, con "V_1" entre ambos. A la izquierda de R_2, dentro de la ventana, el signo − junto a su extremo superior y el signo + junto a su extremo inferior, con "V_2" entre ambos. Aquí el + de V_2 va abajo a propósito. En V_1 y V_2, la V es una letra de cantidad y el número es un subíndice.
+-->
+
+**Paso 1. Recorre el lazo en sentido horario.** Empiezas en la esquina inferior izquierda. A la fuente entras por abajo, su terminal −: sus 9 V suben. A $R_1$ entras por la izquierda, su terminal +: $V_1$ baja. A $R_2$ entras por arriba, que aquí es su terminal −: $V_2$ sube.
+
+**Paso 2. Escribe la LVK.** Suben los 9 V y $V_2$. Baja $V_1$.
+
+$$ 9\ \text{V} + V_2 = V_1 $$
+
+**Paso 3. Sustituye y despeja.**
+
+$$ 9\ \text{V} + V_2 = 6\ \text{V} \qquad V_2 = 6\ \text{V} - 9\ \text{V} = -3\ \text{V} $$
+
+**Paso 4. Lee el signo.** El resultado es negativo, así que en $R_2$ el terminal de mayor nivel es el marcado con −, el de arriba. Tiene sentido: la fuente sube 9 V y en $R_1$ solo bajan 6 V, así que los 3 V que faltan tienen que bajar en $R_2$, de arriba hacia abajo.
+
+**Comprobación.** Con signos, cada voltaje lleva el signo del terminal por donde entras: − en la fuente, + en $R_1$ y − en $R_2$.
+
+$$ -9\ \text{V} + 6\ \text{V} - (-3\ \text{V}) = 0\ \text{V} $$
+
+La suma da cero.
+
+**Respuesta:** $\boxed{V_2 = -3\ \text{V}}$, el terminal de mayor nivel de $R_2$ es el de arriba
+
+## Errores comunes
+
+:::cuidado
+- **Decidir si un voltaje sube o baja por su signo.** Lo decide el terminal por donde entras. Un voltaje de −3 V al que entras por el terminal − va del lado de los que suben, con su −3.
+- **Cambiar de sentido a mitad del recorrido.** Eliges un sentido al empezar y lo mantienes hasta volver al nodo de salida.
+- **Dejar un elemento fuera.** La ley solo vale si pasas por todos los elementos del lazo, también por las fuentes.
+- **Cambiar la polaridad al ver un resultado negativo.** El signo ya dice cuál es el terminal de mayor nivel. Si inviertes los signos y dejas el mismo número, la respuesta queda mal.
+- **Dar por hecho que el voltaje de un resistor es el de la fuente.** Solo lo es si están conectados directamente. En cualquier otro caso lo dice la LVK.
+- **Marcar la polaridad de un resistor al revés de su flecha y usar $V = I \cdot R$ sin signo menos.** La fórmula va sin signo solo si la flecha de la corriente entra al resistor por el terminal +. Si además recorres el lazo en el sentido de esa flecha, el recorrido entra al resistor por ese mismo terminal +, y su voltaje baja.
+:::
+
+## En la práctica
+
+:::practica
+Una linterna de dos pilas las lleva una tras otra, con el terminal + de la primera tocando el terminal − de la segunda. Si las recorres de un extremo al otro, entras a cada una por su terminal −, así que el voltaje sube dos veces. Con pilas de 1.5 V, entre los dos extremos hay 3 V. Eso es la LVK.
+
+Con esta ley, la de corrientes y la ley de Ohm ya tienes todo lo necesario para resolver un circuito completo. Los métodos de la unidad siguiente, como el análisis de mallas, son formas ordenadas de escribir estas mismas ecuaciones.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+En el lazo de la figura, la fuente es de 10 V, $V_1 = 3\ \text{V}$ y $V_2 = 5\ \text{V}$. Calcula $V_3$.
+
+![Un lazo con una fuente de 10 V y tres resistores, con el voltaje de cada resistor marcado](fig-ley-de-voltajes-de-kirchhoff-e1.svg)
+<!-- FIGURA:
+Tipo: circuito rectangular con una sola ventana, con un elemento en cada lado, las polaridades de los tres resistores y un arco que indica el sentido del recorrido. Mide 340 unidades de ancho.
+Elementos: cuatro elementos. En el lado izquierdo del rectángulo, una fuente de voltaje independiente vertical (círculo con el signo + dentro, en su mitad superior, y el signo − dentro, en su mitad inferior). En el lado superior, un resistor horizontal (zigzag), que es R_1. En el lado derecho, un resistor vertical (zigzag), que es R_2. En el lado inferior, un resistor horizontal (zigzag), que es R_3. Uniones: el extremo superior de la fuente se une con un cable, pasando por la esquina superior izquierda, al extremo izquierdo de R_1. El extremo derecho de R_1 se une con un cable, pasando por la esquina superior derecha, al extremo superior de R_2. El extremo inferior de R_2 se une con un cable, pasando por la esquina inferior derecha, al extremo derecho de R_3. El extremo izquierdo de R_3 se une con un cable, pasando por la esquina inferior izquierda, al extremo inferior de la fuente. No hay ningún punto negro de unión. Dentro de la ventana, centrado, un arco punteado con punta, que es una línea auxiliar: gira en sentido horario y no toca ningún elemento ni ningún signo. No es una flecha de corriente y no lleva rótulo.
+Valores: la fuente lleva a su izquierda el rótulo "10 V". "R_1" debajo de su resistor, dentro de la ventana. "R_2" a la derecha del suyo. "R_3" debajo del suyo, fuera del rectángulo. En los tres resistores, el número es un subíndice. Ningún resistor lleva valor en ohmios.
+Flechas: ninguna flecha de corriente. El único trazo con punta es el arco del recorrido, descrito en Elementos.
+Etiquetas: todas en horizontal. Encima de R_1, fuera del rectángulo, el signo + sobre su terminal izquierdo y el signo − sobre su terminal derecho, con "V_1" entre ambos. A la izquierda de R_2, dentro de la ventana, el signo + junto a su extremo superior y el signo − junto a su extremo inferior, con "V_2" entre ambos. Encima de R_3, dentro de la ventana, el signo + sobre su terminal derecho y el signo − sobre su terminal izquierdo, con "V_3" entre ambos: en R_3 el + va a la derecha. En los tres voltajes, la V es una letra de cantidad y el número es un subíndice.
+-->
+
+:::solucion
+**Paso 1.** Recorre el lazo en sentido horario, empezando en la esquina inferior izquierda. A la fuente entras por abajo, su terminal −: sus 10 V suben. A $R_1$ entras por la izquierda, a $R_2$ por arriba y a $R_3$ por la derecha. En los tres es el terminal +, así que $V_1$, $V_2$ y $V_3$ bajan.
+
+**Paso 2.** Escribe la LVK.
+
+$$ 10\ \text{V} = V_1 + V_2 + V_3 $$
+
+**Paso 3.** Sustituye y despeja.
+
+$$ 10\ \text{V} = 3\ \text{V} + 5\ \text{V} + V_3 \qquad V_3 = 10\ \text{V} - 3\ \text{V} - 5\ \text{V} = 2\ \text{V} $$
+
+Es positivo: en $R_3$ el terminal de mayor nivel es el marcado con +.
+
+**Comprobación.** Con signos, el voltaje de la fuente como negativo y los tres que bajan como positivos:
+
+$$ -10\ \text{V} + 3\ \text{V} + 5\ \text{V} + 2\ \text{V} = 0\ \text{V} $$
+
+La suma da cero.
+
+**Respuesta:** $\boxed{V_3 = 2\ \text{V}}$
+:::
+
+### Ejercicio 2 (nivel 2)
+
+En el lazo de la figura, la fuente es de 15 V, $R_1$ es de 1 kΩ y $R_2$ es de 4 kΩ.
+
+a) Calcula $I$.
+
+b) Calcula $V_1$ y $V_2$.
+
+![Un lazo con una fuente de 15 V y dos resistores, con la corriente I y el voltaje de cada resistor marcados](fig-ley-de-voltajes-de-kirchhoff-e2.svg)
+<!-- FIGURA:
+Tipo: circuito rectangular con una sola ventana, con una flecha de corriente, las polaridades de dos resistores y un arco que indica el sentido del recorrido. Mide 340 unidades de ancho.
+Elementos: tres elementos. En el lado izquierdo del rectángulo, una fuente de voltaje independiente vertical (círculo con el signo + dentro, en su mitad superior, y el signo − dentro, en su mitad inferior). En el lado superior, un resistor horizontal (zigzag), que es R_1, colocado hacia la derecha del lado superior, de modo que entre la esquina superior izquierda y el extremo izquierdo de R_1 queda un tramo de cable con largo suficiente para una flecha. En el lado derecho, un resistor vertical (zigzag), que es R_2. El lado inferior es un cable recto, sin elementos. Uniones: el extremo superior de la fuente se une con un cable, pasando por la esquina superior izquierda, al extremo izquierdo de R_1. El extremo derecho de R_1 se une con un cable, pasando por la esquina superior derecha, al extremo superior de R_2. El extremo inferior de R_2 se une por el cable inferior, pasando por las dos esquinas de abajo, al extremo inferior de la fuente. No hay ningún punto negro de unión. Dentro de la ventana, centrado, un arco punteado con punta, que es una línea auxiliar: gira en sentido horario y no toca ningún elemento ni ningún signo. No es una flecha de corriente y no lleva rótulo.
+Valores: la fuente lleva a su izquierda el rótulo "15 V". "R_1" debajo de su resistor. "R_2" a la derecha del suyo. En R_1 y R_2, el número es un subíndice. Ningún resistor lleva su valor en ohmios en la figura: los valores están en el enunciado.
+Flechas: una sola flecha de corriente, encima del tramo del cable superior que va de la esquina superior izquierda al extremo izquierdo de R_1; apunta hacia la derecha (sentido horario: sale de la fuente por arriba y entra a R_1 por la izquierda); lleva encima el rótulo "I". La I es una letra de cantidad, sin subíndice.
+Etiquetas: todas en horizontal. Encima de R_1, el signo + sobre su terminal izquierdo y el signo − sobre su terminal derecho, con "V_1" entre ambos. A la izquierda de R_2, dentro de la ventana, el signo + junto a su extremo superior y el signo − junto a su extremo inferior, con "V_2" entre ambos. En V_1 y V_2, la V es una letra de cantidad y el número es un subíndice.
+-->
+
+:::solucion
+**Paso 1.** Mira los nodos. En cada uno de los tres se unen solo dos elementos, así que, por la LCK, por la fuente, por $R_1$ y por $R_2$ pasa la misma corriente, $I$.
+
+**Paso 2.** Escribe el voltaje de cada resistor con la ley de Ohm. La corriente $I$ entra a $R_1$ por la izquierda y a $R_2$ por arriba, que son sus terminales +, así que las dos fórmulas van sin signo menos.
+
+$$ V_1 = I \cdot R_1 \qquad V_2 = I \cdot R_2 $$
+
+**Paso 3.** Recorre el lazo en sentido horario y escribe la LVK. A la fuente entras por abajo, su terminal −: sus 15 V suben. A $R_1$ entras por la izquierda y a $R_2$ por arriba, sus terminales +: $V_1$ y $V_2$ bajan.
+
+$$ 15\ \text{V} = V_1 + V_2 $$
+
+**Paso 4.** Para el literal a), sustituye los voltajes del paso 2. Queda una ecuación con una sola incógnita.
+
+$$ 15\ \text{V} = I \cdot 1\ \text{k}\Omega + I \cdot 4\ \text{k}\Omega $$
+
+**Paso 5.** Despeja $I$. Los dos términos llevan $I$, así que juntos son $I \cdot 5\ \text{k}\Omega$. Voltios entre kiloohmios da miliamperios.
+
+$$ 15\ \text{V} = I \cdot 5\ \text{k}\Omega \qquad I = \frac{15\ \text{V}}{5\ \text{k}\Omega} = 3\ \text{mA} $$
+
+**Paso 6.** Para el literal b), vuelve a las fórmulas del paso 2. Miliamperios por kiloohmios da voltios.
+
+$$ V_1 = 3\ \text{mA} \cdot 1\ \text{k}\Omega = 3\ \text{V} \qquad V_2 = 3\ \text{mA} \cdot 4\ \text{k}\Omega = 12\ \text{V} $$
+
+**Comprobación.** Sustituye en la forma con signos, con el voltaje de la fuente como negativo y los dos que bajan como positivos:
+
+$$ -15\ \text{V} + 3\ \text{V} + 12\ \text{V} = 0\ \text{V} $$
+
+La suma da cero. Las potencias también cuadran. La corriente sale de la fuente por su terminal +, así que la fuente absorbe $-15\ \text{V} \cdot 3\ \text{mA} = -45\ \text{mW}$: entrega 45 mW. Los resistores absorben $3\ \text{V} \cdot 3\ \text{mA} = 9\ \text{mW}$ y $12\ \text{V} \cdot 3\ \text{mA} = 36\ \text{mW}$, que suman 45 mW.
+
+**Respuesta:** a) $\boxed{I = 3\ \text{mA}}$ b) $\boxed{V_1 = 3\ \text{V}}$ y $\boxed{V_2 = 12\ \text{V}}$
+:::
+
+### Ejercicio 3 (nivel 3)
+
+El circuito de la figura tiene una fuente de 12 V, tres resistores y una fuente de voltaje dependiente, controlada por una corriente, que vale $2\ \text{k}\Omega \cdot I_x$. La corriente de control $I_x$ es la de $R_2$, que es de 4 kΩ. Se conoce $V_1 = 4\ \text{V}$.
+
+a) Calcula $V_2$.
+
+b) Calcula $I_x$.
+
+c) Calcula $V$, el voltaje de la fuente dependiente.
+
+d) Calcula $V_3$.
+
+![Un circuito con una fuente de 12 V, tres resistores y una fuente de voltaje dependiente, con la corriente de control marcada](fig-ley-de-voltajes-de-kirchhoff-e3.svg)
+<!-- FIGURA:
+Tipo: circuito rectangular con dos ventanas, con una fuente de voltaje dependiente en el lado derecho, la polaridad de los tres resistores, la flecha de la corriente de control y las letras de los cuatro nodos. Mide 340 unidades de ancho. No lleva arco de recorrido. El rectángulo deja espacio a su derecha para el rótulo de la fuente dependiente.
+Elementos: cinco elementos. En el lado izquierdo del rectángulo, una fuente de voltaje independiente vertical (círculo con el signo + dentro, en su mitad superior, y el signo − dentro, en su mitad inferior). En el lado superior, dos resistores horizontales (zigzag): R_1 en la mitad izquierda y R_3 en la mitad derecha. En el centro, un resistor vertical, R_2, que va del lado superior al lado inferior y divide el rectángulo en dos ventanas. En el lado derecho, una fuente de voltaje dependiente vertical (rombo con el signo + dentro, en su mitad superior, y el signo − dentro, en su mitad inferior). El lado inferior es un cable recto, sin elementos. Uniones: el extremo superior de la fuente independiente se une con un cable, pasando por la esquina superior izquierda, al extremo izquierdo de R_1. El extremo derecho de R_1, el extremo izquierdo de R_3 y el extremo superior de R_2 se unen en un punto negro de unión, situado en el lado superior, entre R_1 y R_3. Del punto negro baja un tramo de cable vertical hasta el extremo superior de R_2, con largo suficiente para llevar una flecha. El extremo derecho de R_3 se une con un cable, pasando por la esquina superior derecha, al vértice superior del rombo. El vértice inferior del rombo, el extremo inferior de R_2 y el extremo inferior de la fuente independiente se unen por el cable inferior, que va de la esquina inferior izquierda a la esquina inferior derecha y tiene un punto negro de unión donde llega R_2. Hay dos puntos negros en total: el de arriba y el de abajo, los dos en la misma vertical que R_2.
+Valores: la fuente independiente lleva a su izquierda el rótulo "12 V". La fuente dependiente lleva a su derecha el rótulo "2 kΩ · I_x": el 2 kΩ es la ganancia con su unidad, después va un punto de multiplicar, la I es una letra de cantidad y la x es un subíndice. "R_1" debajo de su resistor y "R_3" debajo del suyo. "R_2" a la derecha de su resistor. En los tres resistores, el número es un subíndice. Ningún resistor lleva su valor en ohmios en la figura: el de R_2 está en el enunciado.
+Flechas: una sola flecha de corriente, en el tramo de cable que pertenece solo a R_2: sobre el tramo vertical que va del punto negro de arriba al extremo superior de R_2; apunta hacia abajo (sale del nodo b y entra a R_2 por arriba); lleva a su derecha el rótulo "I_x", donde la I es una letra de cantidad y la x es un subíndice. Es la corriente de control de la fuente dependiente. No hay más flechas.
+Etiquetas: todas en horizontal. Encima de R_1, el signo + sobre su terminal izquierdo y el signo − sobre su terminal derecho, con "V_1" entre ambos. Encima de R_3, el signo + sobre su terminal izquierdo y el signo − sobre su terminal derecho, con "V_3" entre ambos. A la izquierda de R_2, dentro de la ventana izquierda, el signo + junto a su extremo superior y el signo − junto a su extremo inferior, con "V_2" entre ambos. En los tres voltajes, la V es una letra de cantidad y el número es un subíndice. Las letras de los cuatro nodos: "a" junto a la esquina superior izquierda, "b" encima del punto negro de arriba, "c" junto a la esquina superior derecha y "d" debajo del punto negro de abajo. La letra "b" va un renglón más arriba que los signos de V_1 y V_3, para que no se lea junto a ellos.
+-->
+
+:::solucion
+**Paso 1.** Para el literal a), recorre el lazo a-b-d-a. Sales de $a$. A $R_1$ entras por la izquierda, su terminal +: $V_1$ baja. A $R_2$ entras por arriba, su terminal +: $V_2$ baja. A la fuente de 12 V entras por abajo, su terminal −: sus 12 V suben.
+
+$$ 12\ \text{V} = V_1 + V_2 \qquad 12\ \text{V} = 4\ \text{V} + V_2 \qquad V_2 = 8\ \text{V} $$
+
+**Paso 2.** Para el literal b), usa la ley de Ohm en $R_2$. La flecha de $I_x$ entra a $R_2$ por arriba, que es su terminal +, así que la fórmula va sin signo menos. Voltios entre kiloohmios da miliamperios.
+
+$$ I_x = \frac{V_2}{R_2} = \frac{8\ \text{V}}{4\ \text{k}\Omega} = 2\ \text{mA} $$
+
+**Paso 3.** Para el literal c), sustituye la cantidad de control en la expresión de la fuente. Miliamperios por kiloohmios da voltios.
+
+$$ V = 2\ \text{k}\Omega \cdot I_x = 2\ \text{k}\Omega \cdot 2\ \text{mA} = 4\ \text{V} $$
+
+Es positivo: el terminal de mayor nivel de la fuente dependiente es el de arriba, el marcado con +.
+
+**Paso 4.** Para el literal d), recorre el lazo b-c-d-b. Sales de $b$. A $R_3$ entras por la izquierda, su terminal +: $V_3$ baja. A la fuente dependiente entras por arriba, su terminal +: sus 4 V bajan. A $R_2$ entras por abajo, su terminal −: $V_2$ sube.
+
+$$ V_2 = V_3 + V \qquad 8\ \text{V} = V_3 + 4\ \text{V} \qquad V_3 = 4\ \text{V} $$
+
+**Comprobación.** Usa el lazo que no usaste, el exterior, a-b-c-d-a. Bajan $V_1$, $V_3$ y el voltaje de la fuente dependiente, y suben los 12 V:
+
+$$ 12\ \text{V} = 4\ \text{V} + 4\ \text{V} + 4\ \text{V} $$
+
+Se cumple. Además, la forma con signos da cero en los dos lazos que recorriste:
+
+$$ 4\ \text{V} + 8\ \text{V} - 12\ \text{V} = 0\ \text{V} \qquad 4\ \text{V} + 4\ \text{V} - 8\ \text{V} = 0\ \text{V} $$
+
+**Respuesta:** a) $\boxed{V_2 = 8\ \text{V}}$ b) $\boxed{I_x = 2\ \text{mA}}$ c) $\boxed{V = 4\ \text{V}}$ d) $\boxed{V_3 = 4\ \text{V}}$
+:::
+
+## Resumen
+
+- Ley de voltajes de Kirchhoff (LVK): al recorrer un lazo completo, la suma de los voltajes que suben es igual a la suma de los que bajan.
+- Un voltaje baja si entras al elemento por el terminal + y sube si entras por el terminal −. No lo decide su signo.
+- La misma ley con signos: la suma da cero si cada voltaje lleva el signo del terminal por donde entras.
+- Un resultado negativo dice que el terminal de mayor nivel es el marcado con −. La polaridad no se cambia.
+- La ganancia de una fuente dependiente lleva unidad cuando convierte una corriente en un voltaje, en ohmios, o un voltaje en una corriente, en siemens.

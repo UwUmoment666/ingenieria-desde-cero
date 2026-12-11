@@ -1,0 +1,117 @@
+# Giróscopos y precesión
+
+En esta lección aprendes por qué un trompo inclinado no se cae mientras gira rápido. Su peso hace un torque, pero ese torque no lo tumba: hace que su eje dé vueltas despacio. Ese movimiento se llama **precesión**.
+
+## La idea
+
+Un trompo quieto e inclinado se cae: el peso hace un torque y lo tumba. Pero si gira rápido, tiene una cantidad de movimiento angular grande a lo largo de su eje. El torque del peso es horizontal, perpendicular a esa $\vec{L}$. Un cambio perpendicular no agranda ni achica $\vec{L}$: solo cambia su dirección. El eje del trompo empieza a dar vueltas alrededor de la vertical.
+
+:::analogia
+Piensa en una piedra que gira atada a una cuerda. La cuerda tira siempre perpendicular a la velocidad, y por eso la piedra no va más rápido ni más lento: solo cambia de dirección y da vueltas. Con el trompo pasa lo mismo, pero con el torque y $\vec{L}$ en vez de la fuerza y la velocidad.
+:::
+
+![Trompo que precesa](fig-giroscopos-y-precesion-01.svg)
+<!-- FIGURA:
+Tipo: ilustración, ancho 340.
+Elementos: un piso horizontal con rayado corto diagonal por debajo. Un trompo apoyado en su punta, con su eje inclinado unos 30° respecto de la vertical, hacia la derecha. El eje del trompo como una línea punteada que sale de la punta y pasa por el centro del trompo. El centro de masa marcado con un punto sobre ese eje. Una línea punteada vertical que sale de la punta. Arriba, una elipse punteada horizontal con centro en esa vertical, que pasa por la punta de la flecha de L: el camino que recorre.
+Valores: ninguno aparte de las etiquetas.
+Flechas: una flecha discontinua a lo largo del eje del trompo, desde la punta hacia arriba, más allá del trompo, que llega a la elipse. Una flecha continua vertical hacia abajo desde el centro de masa. Desde la punta de la flecha de L, una flecha discontinua corta, horizontal, tangente a la elipse, que apunta hacia abajo a la izquierda, en perspectiva hacia el frente. Un arco pequeño con punta discontinua sobre la elipse, en su parte de delante a la izquierda, en sentido antihorario visto desde arriba.
+Etiquetas: "L" junto a la flecha del eje, por encima del trompo, "w" a la derecha de la punta de la flecha del peso, "dL" junto a la flecha corta y "Ω" junto al arco.
+-->
+
+## Cómo se escribe
+
+De $\sum \vec{\tau} = \dfrac{d\vec{L}}{dt}$, en un tiempo $dt$ el cambio de $\vec{L}$ es $d\vec{L} = \vec{\tau}\,dt$. Si $\vec{\tau}$ es perpendicular a $\vec{L}$, la punta de $\vec{L}$ se corre de lado, sin cambiar su largo. Gira un ángulo $\dfrac{\tau\,dt}{L}$, así que la **velocidad angular de precesión** es:
+
+$$ \Omega = \frac{\tau}{L} = \frac{m g r}{I\omega} $$
+
+Newtons por metro entre kilogramos por metros al cuadrado sobre segundo: radianes por segundo. $r$ es la distancia de la punta de apoyo al centro de masa, $I$ el momento de inercia del trompo alrededor de su eje y $\omega$ su velocidad angular de giro.
+
+- La inclinación del trompo no cambia $\Omega$: el torque y la parte horizontal de $\vec{L}$ crecen igual con el ángulo, y se cancela.
+- Cuanto más rápido gira el trompo, más lenta es la precesión.
+- La fórmula vale si el trompo gira mucho más rápido de lo que precesa. Cuando se frena, deja de valer y el trompo cae.
+- Esta lección deja fuera el cabeceo que a veces se suma a la precesión, llamado nutación.
+
+:::idea
+Un torque perpendicular a $\vec{L}$ no la agranda: la hace girar. El trompo precesa con $\Omega = \dfrac{\tau}{L}$.
+:::
+
+## Ejemplo guiado
+
+**Enunciado.** Un trompo de 0.2 kg tiene su centro de masa a 0.04 m de la punta. Su momento de inercia alrededor de su eje es $2 \times 10^{-4}$ kg·m² y gira a 150 rad/s. ¿Con qué velocidad angular precesa?
+
+**Paso 1. Cantidad de movimiento angular.** $L = 2 \times 10^{-4} \cdot 150 = 0.03$ kg·m²/s.
+
+**Paso 2. Torque del peso.** $\tau = 0.2 \cdot 9.8 \cdot 0.04 = 0.0784$ N·m. El factor de inclinación está en $\tau$ y en la parte horizontal de $L$, y se cancela: basta con $\tau = mgr$ y $L = I\omega$.
+
+**Paso 3.** $\Omega = \dfrac{0.0784}{0.03} = 2.61$ rad/s.
+
+**Comprobación.** Da una vuelta de precesión en $\dfrac{2\pi}{2.61} = 2.4$ s, mientras gira sobre su eje 150 rad/s, unas 24 vueltas por segundo: gira mucho más rápido de lo que precesa, y la fórmula vale.
+
+**Respuesta:** $\boxed{\Omega = 2.61\ \text{rad/s}}$
+
+## Errores comunes
+
+:::cuidado
+- **Esperar que el trompo caiga hacia donde apunta el torque.** El torque cambia la dirección de $\vec{L}$, no la tumba hacia abajo.
+- **Confundir $\omega$ con $\Omega$.** $\omega$ es el giro del trompo sobre su eje; $\Omega$, el giro lento de su eje alrededor de la vertical.
+- **Usar la fórmula con un trompo casi detenido.** Solo vale si $\omega$ es mucho mayor que $\Omega$.
+:::
+
+## En la práctica
+
+:::practica
+El eje de la Tierra precesa, por el torque que hacen el Sol y la Luna sobre su abultamiento en el ecuador. Da una vuelta en unos 26 mil años, y por eso la estrella que hoy marca el norte no será siempre la misma.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+El trompo del ejemplo guiado precesa en sentido antihorario visto desde arriba. Si lo lanzaras para que gire sobre su eje en el sentido contrario, ¿hacia dónde precesaría?
+
+:::solucion
+**Paso 1.** Al invertir el giro, $\vec{L}$ apunta al revés a lo largo del eje, hacia la punta de apoyo.
+
+**Paso 2.** El torque del peso sigue igual. Ahora empuja la punta de $\vec{L}$ hacia el otro lado respecto de ella: la precesión se invierte.
+
+**Comprobación.** $\Omega = \dfrac{\tau}{L}$ cambia de signo si $L$ cambia de signo y $\tau$ no.
+
+**Respuesta:** $\boxed{\text{en sentido horario visto desde arriba}}$
+:::
+
+### Ejercicio 2 (nivel 2)
+
+Si el trompo del ejemplo girara al doble de rapidez sobre su eje, ¿qué pasaría con su precesión? ¿Por qué un trompo que se va frenando termina cayendo?
+
+:::solucion
+**Paso 1.** $\Omega = \dfrac{mgr}{I\omega}$: con $\omega$ al doble, $\Omega$ queda a la mitad, 1.31 rad/s.
+
+**Paso 2.** Al frenarse, $\omega$ baja y $\Omega$ sube. Cuando $\Omega$ deja de ser pequeña frente a $\omega$, la fórmula ya no vale: $\vec{L}$ es tan pequeña que el torque sí la tumba, y el trompo cae.
+
+**Comprobación.** $\dfrac{0.0784}{2 \times 10^{-4} \cdot 300} = 1.31$ rad/s, la mitad de 2.61.
+
+**Respuesta:** $\boxed{\Omega\ \text{se reduce a la mitad};\ \text{al frenarse, la precesión crece hasta que cae}}$
+:::
+
+### Ejercicio 3 (nivel 2)
+
+Una rueda con forma de disco, de 0.5 kg y 0.05 m de radio, gira a 200 rad/s en un eje horizontal. El eje se apoya en un soporte a 0.1 m del centro de la rueda, y el otro extremo queda libre. ¿Con qué velocidad angular precesa el eje? ¿Cuánto tarda en dar una vuelta?
+
+:::solucion
+**Paso 1. Momento de inercia.** $I = \dfrac{1}{2} \cdot 0.5 \cdot 0.05^2 = 6.25 \times 10^{-4}$ kg·m².
+
+**Paso 2. L y torque.** $L = 6.25 \times 10^{-4} \cdot 200 = 0.125$ kg·m²/s y $\tau = 0.5 \cdot 9.8 \cdot 0.1 = 0.49$ N·m.
+
+**Paso 3.** $\Omega = \dfrac{0.49}{0.125} = 3.92$ rad/s, y una vuelta tarda $\dfrac{2\pi}{3.92} = 1.60$ s.
+
+**Comprobación.** La rueda gira 200 rad/s, unas 50 veces más rápido que la precesión: la fórmula vale.
+
+**Respuesta:** $\boxed{\Omega = 3.92\ \text{rad/s};\ 1.60\ \text{s por vuelta}}$
+:::
+
+## Resumen
+
+- Un torque perpendicular a $\vec{L}$ cambia su dirección, no su tamaño.
+- Precesión: $\Omega = \dfrac{\tau}{L} = \dfrac{mgr}{I\omega}$, más lenta cuanto más rápido gira el cuerpo.
+- Vale si el giro es mucho más rápido que la precesión; sin nutación.

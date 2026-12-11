@@ -1,0 +1,165 @@
+# Circuito RLC en serie en alterna
+
+En la lección anterior cada elemento estaba solo con la fuente. Ahora van los tres en serie: un resistor, un inductor y un capacitor, con la misma corriente. Cada uno tiene su voltaje, pero corridos en el tiempo: el del resistor va con la corriente, el del inductor adelantado y el del capacitor atrasado. Por eso no se suman como números, sino con un triángulo.
+
+## La idea
+
+Por los tres pasa la misma corriente, $i = I_m\sin\omega t$. El voltaje del resistor va en fase con ella. El del inductor va 90° adelante y el del capacitor, 90° atrás: van en sentidos opuestos, y en cada instante uno resta al otro. Lo que queda de los dos es una reactancia neta, $X_L - X_C$.
+
+El resistor y la reactancia neta están corridos 90°, y se combinan como los dos catetos de un triángulo rectángulo: la hipotenusa es la impedancia $Z$, que hace de "resistencia total" del circuito. El ángulo del triángulo, $\phi$, dice cuánto va adelantado el voltaje de la fuente respecto a la corriente.
+
+:::analogia
+Piensa en caminar 40 m al este y luego 22 m al norte. No te alejaste 62 m del punto de partida, sino la hipotenusa, unos 46 m. Los voltajes del resistor y de la reactancia se combinan igual, porque apuntan "en direcciones" distintas en el tiempo.
+:::
+
+![Circuito RLC en serie con una fuente alterna](fig-circuito-rlc-serie-en-alterna-01.svg)
+<!-- FIGURA:
+Tipo: circuito, ancho 340.
+Elementos: un solo lazo rectangular. En el lado izquierdo, una fuente de voltaje del 04 (círculo con + y −), vertical, con el + arriba. En el cable de arriba, de izquierda a derecha, un resistor horizontal y un inductor horizontal del 04. En el lado derecho, un capacitor vertical del 04.
+Valores: ninguno.
+Flechas: flecha de corriente sobre el cable de arriba, a la izquierda del resistor, hacia la derecha.
+Etiquetas: "v(t)" a la izquierda de la fuente, "R" sobre el resistor, "L" sobre el inductor, "C" a la derecha del capacitor, "i" junto a la flecha.
+-->
+
+## Cómo se escribe
+
+### Impedancia y ángulo de fase
+
+$$ Z = \sqrt{R^2 + (X_L - X_C)^2} \qquad \tan\phi = \frac{X_L - X_C}{R} $$
+
+$Z$ va en ohmios. Si $X_L > X_C$, $\phi$ es positivo: el circuito es inductivo y el voltaje va adelantado a la corriente. Si $X_C > X_L$, $\phi$ es negativo: el circuito es capacitivo y el voltaje va atrasado.
+
+### Corriente
+
+$$ I_{\text{ef}} = \frac{V_{\text{ef}}}{Z} $$
+
+Igual con amplitudes: $I_m = \dfrac{V_m}{Z}$.
+
+### Voltajes de cada elemento
+
+$V_R = IR$, $V_L = IX_L$, $V_C = IX_C$, en eficaces. No suman el voltaje de la fuente como números, porque están corridos. Se combinan con el mismo triángulo:
+
+$$ V = \sqrt{V_R^2 + (V_L - V_C)^2} $$
+
+:::idea
+En un RLC en serie en alterna, la impedancia es $Z = \sqrt{R^2 + (X_L - X_C)^2}$ y el ángulo de fase cumple $\tan\phi = \dfrac{X_L - X_C}{R}$. La corriente es $I_{\text{ef}} = \dfrac{V_{\text{ef}}}{Z}$, y los voltajes se combinan con el triángulo, no con una suma.
+:::
+
+![Triángulo de impedancia con R, X_L − X_C, Z y φ](fig-circuito-rlc-serie-en-alterna-02.svg)
+<!-- FIGURA:
+Tipo: ilustración, ancho 340.
+Elementos: un triángulo rectángulo continuo. Cateto horizontal de 200 unidades, abajo, de izquierda a derecha. Cateto vertical de 110 unidades, en el extremo derecho del horizontal, hacia arriba. La hipotenusa, del vértice izquierdo al de arriba a la derecha. Un cuadrito en el ángulo recto. Un arco en el vértice izquierdo, entre el cateto horizontal y la hipotenusa.
+Valores: ninguno.
+Flechas: ninguna.
+Etiquetas: "R" bajo el cateto horizontal, "X_L − X_C" a la derecha del cateto vertical, con L y C como subíndices, "Z" sobre la hipotenusa, "φ" junto al arco.
+-->
+
+## Ejemplo guiado
+
+**Enunciado.** Un resistor de 40 Ω, un inductor de 0.2 H y un capacitor de 50 μF están en serie con una fuente de 120 V eficaces y 60 Hz. Halla las reactancias, la impedancia, el ángulo de fase, la corriente y el voltaje de cada elemento.
+
+**Paso 1. Reactancias.** $\omega = 377.0$ rad/s. $X_L = (377.0)(0.2) = 75.40\ \Omega$ y $X_C = \dfrac{1}{(377.0)(5 \times 10^{-5})} = 53.05\ \Omega$.
+
+**Paso 2. Impedancia.** $X_L - X_C = 22.35\ \Omega$. $Z = \sqrt{(40)^2 + (22.35)^2} = \sqrt{1600 + 499.5} = \sqrt{2099.5} = 45.82\ \Omega$.
+
+**Paso 3. Ángulo.** $\tan\phi = \dfrac{22.35}{40} = 0.5588$, así que $\phi = 29.19^\circ$. Es positivo: el circuito es inductivo.
+
+**Paso 4. Corriente.** $I_{\text{ef}} = \dfrac{120}{45.82} = 2.619$ A.
+
+**Paso 5. Voltajes.** $V_R = (2.619)(40) = 104.8$ V, $V_L = (2.619)(75.40) = 197.5$ V y $V_C = (2.619)(53.05) = 138.9$ V.
+
+**Comprobación.** $V_R + V_L + V_C$ da 441 V, mucho más que la fuente, porque no se suman así. Con el triángulo se recupera la fuente, como en el ejercicio 4.
+
+**Respuesta:** $\boxed{X_L = 75.4\ \Omega,\ X_C = 53.1\ \Omega,\ Z = 45.8\ \Omega,\ \phi = 29.2^\circ,\ I_{\text{ef}} = 2.62\ \text{A};\ V_R = 105\ \text{V},\ V_L = 197\ \text{V},\ V_C = 139\ \text{V}}$
+
+## Errores comunes
+
+:::cuidado
+- **Sumar las tres resistencias y reactancias.** $Z$ no es $R + X_L + X_C$: va con el triángulo y con la resta $X_L - X_C$.
+- **Sumar los voltajes como números.** El del inductor y el del capacitor pueden ser mayores que la fuente; se combinan con el triángulo.
+- **Perder el signo de $\phi$.** Si $X_C > X_L$, el ángulo es negativo y el circuito es capacitivo.
+- **Dar el resultado en forma rectangular.** En esta materia la impedancia se da como tamaño y ángulo, $Z$ y $\phi$, sin números complejos.
+:::
+
+## En la práctica
+
+:::practica
+Un motor de una lavadora o de un refrigerador se comporta como un resistor en serie con un inductor: tiene un ángulo de fase positivo. Las empresas de electricidad prefieren ángulos pequeños, y en fábricas con muchos motores se conectan capacitores para que su reactancia compense la de los motores. La lección "Impedancia y admitancia" de Circuitos Eléctricos hace estas cuentas con números complejos; es una buena lectura para profundizar.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+Un circuito en serie tiene $R = 30\ \Omega$ y $X_L = 40\ \Omega$, sin capacitor. Halla $Z$ y $\phi$.
+
+:::solucion
+**Paso 1.** $Z = \sqrt{(30)^2 + (40)^2} = \sqrt{900 + 1600} = \sqrt{2500} = 50\ \Omega$.
+
+**Paso 2.** $\tan\phi = \dfrac{40}{30} = 1.333$, así que $\phi = 53.13^\circ$.
+
+**Comprobación.** Es el triángulo 3, 4, 5 multiplicado por 10.
+
+**Respuesta:** $\boxed{Z = 50\ \Omega,\ \phi = 53.1^\circ}$
+:::
+
+### Ejercicio 2 (nivel 1)
+
+Ahora $R = 30\ \Omega$ y $X_C = 40\ \Omega$, sin inductor. Halla $Z$ y $\phi$.
+
+:::solucion
+**Paso 1.** $Z = \sqrt{(30)^2 + (0 - 40)^2} = 50\ \Omega$.
+
+**Paso 2.** $\tan\phi = \dfrac{-40}{30} = -1.333$, así que $\phi = -53.13^\circ$.
+
+**Comprobación.** El mismo tamaño que el ejercicio 1, con el ángulo al revés: el circuito es capacitivo.
+
+**Respuesta:** $\boxed{Z = 50\ \Omega,\ \phi = -53.1^\circ}$
+:::
+
+### Ejercicio 3 (nivel 2)
+
+El circuito del ejercicio 1 se conecta a 100 V eficaces. ¿Qué corriente eficaz pasa?
+
+:::solucion
+**Paso 1.** $I_{\text{ef}} = \dfrac{100}{50} = 2$ A.
+
+**Comprobación.** El resistor tiene $(2)(30) = 60$ V y el inductor $(2)(40) = 80$ V; con el triángulo, $\sqrt{60^2 + 80^2} = 100$ V.
+
+**Respuesta:** $\boxed{I_{\text{ef}} = 2\ \text{A}}$
+:::
+
+### Ejercicio 4 (nivel 2)
+
+Comprueba en el ejemplo que los voltajes de los tres elementos, combinados con el triángulo, dan los 120 V de la fuente.
+
+:::solucion
+**Paso 1.** $V_L - V_C = I_{\text{ef}}(X_L - X_C) = (2.619)(22.35) = 58.53$ V. Restar 197.5 − 138.9 daría 58.6, con una cifra menos.
+
+**Paso 2.** $\sqrt{V_R^2 + (V_L - V_C)^2} = \sqrt{(104.8)^2 + (58.53)^2} = \sqrt{1.098 \times 10^{4} + 3426} = \sqrt{1.441 \times 10^{4}} = 120.0$ V.
+
+**Comprobación.** Es lo mismo que $I_{\text{ef}}Z = (2.619)(45.82) = 120.0$ V.
+
+**Respuesta:** $\boxed{V = 120\ \text{V}}$
+:::
+
+### Ejercicio 5 (nivel 3)
+
+Con el inductor de 0.2 H del ejemplo, ¿qué capacitor hace que $\phi = 0$ a 60 Hz?
+
+:::solucion
+**Paso 1.** $\phi = 0$ pide $X_L = X_C$: $\omega L = \dfrac{1}{\omega C}$.
+
+**Paso 2.** $C = \dfrac{1}{\omega^2 L} = \dfrac{1}{(377.0)^2(0.2)} = \dfrac{1}{(1.421 \times 10^{5})(0.2)} = \dfrac{1}{2.843 \times 10^{4}} = 3.518 \times 10^{-5}$ F.
+
+**Comprobación.** $X_C = \dfrac{1}{(377.0)(3.518 \times 10^{-5})} = 75.40\ \Omega = X_L$. Entonces $Z = R$ y la corriente queda en fase con la fuente.
+
+**Respuesta:** $\boxed{C = 35.2\ \mu\text{F}}$
+:::
+
+## Resumen
+
+- En serie, la reactancia neta es $X_L - X_C$.
+- Impedancia: $Z = \sqrt{R^2 + (X_L - X_C)^2}$; ángulo: $\tan\phi = \dfrac{X_L - X_C}{R}$.
+- Corriente: $I_{\text{ef}} = \dfrac{V_{\text{ef}}}{Z}$.
+- Los voltajes se combinan con el triángulo: $V = \sqrt{V_R^2 + (V_L - V_C)^2}$.

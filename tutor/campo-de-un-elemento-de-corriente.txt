@@ -1,0 +1,125 @@
+# El campo de un trozo de corriente
+
+Hasta aquí el campo magnético venía de un imán y actuaba sobre cargas y corrientes. Ahora das la vuelta: una corriente también crea campo magnético. En esta lección ves el campo que crea un trozo pequeño de alambre, el ladrillo con el que en las lecciones siguientes se arma el campo de alambres, espiras y solenoides.
+
+## La idea
+
+Si pones una brújula junto a un alambre y haces pasar corriente, la aguja se mueve. La corriente crea un campo magnético a su alrededor, aunque no haya ningún imán cerca.
+
+Para calcularlo se parte el alambre en trozos pequeños y se mira el campo de uno solo. Ese campo se parece al de una carga puntual en una cosa: baja con el cuadrado de la distancia. Pero en lo demás es distinto. No apunta hacia el trozo ni se aleja de él: da vueltas a su alrededor, perpendicular a la corriente y a la recta que va del trozo al punto. Y en la propia recta del trozo, delante o detrás, es cero.
+
+:::analogia
+Piensa en un tornillo que entra en la madera. El tornillo avanza en una dirección, la de la corriente, y la cabeza gira alrededor de él. El campo de un trozo de corriente gira así alrededor de la dirección de la corriente.
+:::
+
+![Un trozo de corriente, el punto P y el campo que crea ahí](fig-campo-de-un-elemento-de-corriente-01.svg)
+<!-- FIGURA:
+Tipo: ilustración, ancho 340.
+Elementos: un segmento recto corto y horizontal a la izquierda, para el trozo de alambre. Un punto negro pequeño P arriba a la derecha. Una recta punteada desde el centro del trozo hasta P. Un arco pequeño con punta entre la dirección del trozo (prolongada con una línea punteada corta hacia la derecha) y la recta punteada, para el ángulo. En P, un círculo pequeño con un punto dentro, para el campo que sale del papel.
+Valores: ninguno.
+Flechas: flecha de corriente sobre el trozo, hacia la derecha.
+Etiquetas: "I Δℓ" junto al trozo, "P" junto al punto, "r" junto a la recta punteada, "θ" junto al arco, "ΔB saliendo" junto al círculo con punto.
+-->
+
+## Cómo se escribe
+
+### Tamaño
+
+Un trozo de largo $\Delta\ell$ con corriente $I$ crea, en un punto a distancia $r$, un campo de tamaño
+
+$$ \Delta B = \frac{\mu_0}{4\pi}\,\frac{I\,\Delta\ell\,\sin\theta}{r^2} $$
+
+$\theta$ es el ángulo entre la corriente y la recta que va del trozo al punto. $\mu_0$ es la **permeabilidad del vacío**:
+
+$$ \mu_0 = 4\pi \times 10^{-7}\ \text{T·m/A} = 1.257 \times 10^{-6}\ \text{T·m/A}, \qquad \frac{\mu_0}{4\pi} = 10^{-7}\ \text{T·m/A} $$
+
+### Dirección
+
+Con vectores, si $\hat{r}$ es el unitario que va del trozo al punto:
+
+$$ \Delta\vec{B} = \frac{\mu_0}{4\pi}\,\frac{I\,\Delta\vec{\ell} \times \hat{r}}{r^2} $$
+
+En la práctica, la regla de la mano derecha: el pulgar en el sentido de la corriente, y los dedos doblados dan el sentido en que el campo gira alrededor del trozo.
+
+Para un alambre entero se suman los campos de todos sus trozos. Cuando los trozos se hacen infinitamente pequeños la suma es una integral, como en la lección "Campo de una varilla cargada". Eso es lo que hace la lección siguiente.
+
+:::idea
+Un trozo $\Delta\ell$ con corriente $I$ crea un campo $\Delta B = \dfrac{\mu_0}{4\pi}\dfrac{I\,\Delta\ell\,\sin\theta}{r^2}$, que gira alrededor del trozo según la mano derecha y es cero en la recta del trozo.
+:::
+
+## Ejemplo guiado
+
+**Enunciado.** Un trozo de alambre de 1 mm lleva 10 A. ¿Qué campo crea en un punto a 5 cm, en la perpendicular al trozo que pasa por su centro?
+
+**Paso 1. Ángulo.** En la perpendicular, $\theta = 90^\circ$ y $\sin\theta = 1$.
+
+**Paso 2. Campo.** $\Delta B = 10^{-7} \cdot \dfrac{(10)(10^{-3})(1)}{(0.05)^2} = 10^{-7} \cdot \dfrac{10^{-2}}{2.5 \times 10^{-3}} = 4 \times 10^{-7}$ T.
+
+**Comprobación.** Con $\mu_0$: $\dfrac{1.257 \times 10^{-6}}{4\pi} = 1.000 \times 10^{-7}$, y el resto da lo mismo.
+
+**Respuesta:** $\boxed{\Delta B = 400\ \text{nT}}$
+
+## Errores comunes
+
+:::cuidado
+- **Poner el campo apuntando hacia el trozo.** El campo magnético gira alrededor de la corriente; no apunta hacia ella ni se aleja.
+- **Olvidar el $\sin\theta$.** En la recta del trozo el campo es cero, aunque el punto esté muy cerca.
+- **Usar $r$ en lugar de $r^2$.** Un trozo pequeño baja con el cuadrado de la distancia; un alambre largo, ya sumado, baja con $r$, como se ve en la lección siguiente.
+:::
+
+## En la práctica
+
+:::practica
+El experimento de la brújula junto a un alambre con corriente fue el primero que mostró que electricidad y magnetismo están unidos. La fórmula de esta lección se llama ley de Biot-Savart, y en la lección "Ley de Biot-Savart" de Teoría Electromagnética se usa con integrales más generales; es una buena lectura para profundizar.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+El trozo del ejemplo guiado está sobre el eje $x$. ¿Qué campo crea en un punto del mismo eje, a 5 cm delante de él?
+
+:::solucion
+**Paso 1.** En la recta del trozo, $\theta = 0$ y $\sin\theta = 0$.
+
+**Paso 2.** $\Delta B = 0$.
+
+**Comprobación.** Con vectores, $\Delta\vec{\ell}$ y $\hat{r}$ son paralelos, y el producto cruz de dos vectores paralelos es cero.
+
+**Respuesta:** $\boxed{\Delta B = 0}$
+:::
+
+### Ejercicio 2 (nivel 2)
+
+Con el mismo trozo, ¿qué campo crea en un punto a 5 cm cuya recta forma 45° con la corriente?
+
+:::solucion
+**Paso 1.** La distancia no cambia; solo el ángulo: $\Delta B = 10^{-7} \cdot \dfrac{(10)(10^{-3})\sin 45^\circ}{(0.05)^2}$.
+
+**Paso 2.** $\Delta B = (4 \times 10^{-7})(0.7071) = 2.828 \times 10^{-7}$ T.
+
+**Comprobación.** Es el resultado del ejemplo por $\sin 45^\circ$: $400 \cdot 0.7071 = 282.8$ nT.
+
+**Respuesta:** $\boxed{\Delta B = 283\ \text{nT}}$
+:::
+
+### Ejercicio 3 (nivel 2)
+
+Un trozo de corriente está en el origen y la corriente va hacia $+x$. ¿Hacia dónde apunta su campo en un punto del eje $+y$? ¿Y en un punto del eje $-y$?
+
+:::solucion
+**Paso 1. Punto en $+y$.** $\hat{r} = \hat{y}$ y $\hat{x} \times \hat{y} = \hat{z}$: sale del papel.
+
+**Paso 2. Punto en $-y$.** $\hat{r} = -\hat{y}$ y $\hat{x} \times (-\hat{y}) = -\hat{z}$: entra en el papel.
+
+**Comprobación.** Con la mano derecha: pulgar hacia $+x$, los dedos salen del papel por arriba del alambre y entran por abajo. El campo gira alrededor de la corriente.
+
+**Respuesta:** $\boxed{+y:\ \text{saliendo del papel};\ -y:\ \text{entrando}}$
+:::
+
+## Resumen
+
+- Una corriente crea campo magnético a su alrededor.
+- Un trozo pequeño crea $\Delta B = \dfrac{\mu_0}{4\pi}\dfrac{I\,\Delta\ell\,\sin\theta}{r^2}$, con $\dfrac{\mu_0}{4\pi} = 10^{-7}$ T·m/A.
+- Con vectores: $\Delta\vec{B} = \dfrac{\mu_0}{4\pi}\dfrac{I\,\Delta\vec{\ell} \times \hat{r}}{r^2}$.
+- El campo gira alrededor de la corriente según la mano derecha y es cero en la recta del trozo.

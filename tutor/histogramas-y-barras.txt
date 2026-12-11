@@ -1,0 +1,280 @@
+# Histogramas y gráficas de barras
+
+Las gráficas de líneas muestran cómo cambia algo. Hay otras dos preguntas muy comunes: ¿cómo se reparten los datos? (cuántos estudiantes sacaron entre 6 y 8) y ¿cómo se comparan unos grupos con otros? (qué sensor marca más). Para la primera está el histograma; para la segunda, la gráfica de barras.
+
+## La idea
+
+Un **histograma** reparte los datos en **intervalos** y dibuja una barra por intervalo, tan alta como la cantidad de datos que caen en él. Los intervalos están pegados uno al otro sobre el eje horizontal, que es el de los valores de los datos. Así se ve dónde se juntan los datos, si están parejos o si hay alguno muy lejos de los demás.
+
+Una **gráfica de barras** tiene una barra por **categoría** (un sensor, un mes, un laboratorio), separadas entre sí, y la altura de cada una es un número que ya calculaste: un promedio, una suma, un total. Es la forma natural de dibujar el resultado de un `groupby`.
+
+La diferencia: en el histograma, matplotlib **cuenta** los datos; en la de barras, tú le das las alturas.
+
+:::analogia
+Un histograma es como ordenar las pruebas de un curso en cajas según la nota (de 0 a 2, de 2 a 4...) y apilar cada caja: la pila más alta es donde está la mayoría. Una gráfica de barras es poner lado a lado la nota promedio de cada paralelo.
+:::
+
+## Cómo se escribe
+
+```python
+plt.hist(datos, bins=bordes, edgecolor="black")
+conteos, bordes = np.histogram(datos, bins=bordes)
+plt.bar(categorias, alturas)
+```
+
+- `plt.hist(datos, bins=...)` dibuja el histograma. `bins` puede ser un número, la cantidad de intervalos iguales entre el dato menor y el mayor, o una lista con los **bordes** de los intervalos: `[0, 2, 4, 6, 8, 10]` son 5 intervalos de 2 de ancho. Con bordes elegidos por ti, los intervalos son números redondos y fáciles de leer.
+- Cada intervalo incluye su borde izquierdo y no el derecho, salvo el último, que incluye los dos: un 8.0 cuenta en el intervalo de 8 a 10, y un 10.0 también.
+- `edgecolor="black"` dibuja el borde de cada barra, para que se distingan las barras pegadas.
+- `np.histogram(datos, bins=...)` hace la misma cuenta sin dibujar: devuelve los conteos y los bordes, dos arreglos que se desempaquetan como en "Tuplas". Sirve para ver los números del histograma.
+- `plt.bar(categorias, alturas)` dibuja una barra por categoría. `categorias` es una lista de cadenas o números, y `alturas`, una lista o una columna del mismo largo. Con el resultado de un `groupby`, `resumen.index` son los nombres de los grupos y `resumen.values`, los valores.
+
+Los rótulos, el título, la cuadrícula, `savefig` y `show` son los de "Gráficas de líneas y de puntos".
+
+:::idea
+`plt.hist(datos, bins=bordes)` cuenta cuántos datos caen en cada intervalo y dibuja esas cantidades; `np.histogram` da los mismos conteos como números. `plt.bar(categorias, alturas)` dibuja valores que ya calculaste, uno por categoría.
+:::
+
+## Ejemplo guiado
+
+**Enunciado.** Las notas de 20 estudiantes de un curso, inventadas para el ejemplo, son: 6.5, 7.0, 8.5, 5.0, 9.0, 7.5, 6.0, 8.0, 4.5, 7.0, 9.5, 6.5, 7.5, 8.0, 3.0, 7.0, 8.5, 6.0, 10.0 y 7.5. Cuenta cuántas hay en cada intervalo de 2 puntos, de 0 a 10, y dibuja el histograma.
+
+**Paso 1. Los conteos.** Con `np.histogram` y los bordes 0, 2, 4, 6, 8 y 10:
+
+```python
+import numpy as np
+
+notas = [6.5, 7.0, 8.5, 5.0, 9.0, 7.5, 6.0, 8.0, 4.5, 7.0,
+         9.5, 6.5, 7.5, 8.0, 3.0, 7.0, 8.5, 6.0, 10.0, 7.5]
+bordes = [0, 2, 4, 6, 8, 10]
+conteos, bordes = np.histogram(notas, bins=bordes)
+print(conteos)
+print(conteos.sum())
+```
+
+```salida
+[ 0  1  2 10  7]
+20
+```
+
+**Paso 2. El histograma.** Las mismas notas y los mismos bordes, con `plt.hist`:
+
+```python
+import matplotlib.pyplot as plt
+
+notas = [6.5, 7.0, 8.5, 5.0, 9.0, 7.5, 6.0, 8.0, 4.5, 7.0,
+         9.5, 6.5, 7.5, 8.0, 3.0, 7.0, 8.5, 6.0, 10.0, 7.5]
+plt.hist(notas, bins=[0, 2, 4, 6, 8, 10], edgecolor="black")
+plt.xlabel("nota")
+plt.ylabel("estudiantes")
+plt.title("Notas del curso")
+plt.show()
+```
+
+![Histograma de las notas de 20 estudiantes en intervalos de 2 puntos](fig-histogramas-y-barras-01.svg)
+<!-- FIGURA:
+Tipo: histograma, ancho 340. Es la gráfica que produce el programa del paso 2 del ejemplo guiado, dibujada con el estilo del sitio.
+Elementos: eje horizontal "nota" de 0 a 10, con marcas en 0, 2, 4, 6, 8 y 10. Eje vertical "estudiantes" de 0 a 10, con marcas en 0, 2, 4, 6, 8 y 10. Cinco barras rectangulares pegadas, sin espacio entre ellas, cada una de 2 unidades de ancho, con borde de línea continua: de 0 a 2, altura 0 (no se dibuja, queda el espacio vacío); de 2 a 4, altura 1; de 4 a 6, altura 2; de 6 a 8, altura 10; de 8 a 10, altura 7. Relleno uniforme claro, igual en todas.
+Valores: los números de las marcas de los ejes. Encima de cada barra, centrado, su altura: "1", "2", "10" y "7" (los añade el sitio).
+Flechas: ninguna.
+Etiquetas: "nota" debajo del eje horizontal, centrado. "estudiantes" encima del eje vertical, en horizontal. Título "Notas del curso" arriba, centrado.
+-->
+
+**Comprobación.** De 6 a 8 (sin el 8) hay 6.5, 7.0, 7.5, 6.0, 7.0, 6.5, 7.5, 7.0, 6.0 y 7.5: diez notas. De 8 a 10, con el 10: 8.5, 9.0, 8.0, 9.5, 8.0, 8.5 y 10.0: siete. $0 + 1 + 2 + 10 + 7 = 20$, todas.
+
+**Respuesta:** conteos 0, 1, 2, 10 y 7; la mitad del curso, $\boxed{10}$ estudiantes, sacó entre 6 y 8.
+
+## Errores comunes
+
+:::cuidado
+- **Confundir histograma con barras.** A `plt.hist` le das los datos sueltos y él cuenta; a `plt.bar`, las alturas ya calculadas. Darle a `hist` unos promedios ya calculados dibuja cuántos promedios caen en cada intervalo, que no es lo que querías.
+- **Dejar `bins` al azar.** Con `bins=5`, los bordes salen del dato menor al mayor (3.0, 4.4, 5.8...) y la gráfica cuesta leerla. Da los bordes tú.
+- **Pocos o demasiados intervalos.** Con 2, todo cae en dos barras; con 50, la mayoría tiene 0 o 1 dato. Para unas decenas de datos, entre 5 y 10 intervalos.
+- **Categorías y alturas de distinto largo.** `plt.bar(["A", "B", "C"], [1, 2])` da `ValueError` con el mensaje "shape mismatch": tres categorías y dos alturas.
+- **Olvidar que el último intervalo incluye su borde derecho.** Un 10.0 cuenta en el intervalo de 8 a 10, y no queda fuera.
+:::
+
+## En la práctica
+
+:::practica
+El histograma es la primera gráfica que se hace con datos repetidos: las resistencias de un lote, para ver si cumplen la tolerancia; los tiempos de respuesta de un sistema; las notas de un examen. La de barras es la del informe: consumo por mes, fallas por equipo, producción por turno. En Estadística vas a usar el histograma para describir cómo se reparten los datos.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+En el histograma del ejemplo guiado, ¿qué significa la altura de la barra de 4 a 6? ¿Por qué no se ve ninguna barra de 0 a 2?
+
+:::solucion
+**Paso 1.** La barra de 4 a 6 mide 2: hay dos notas de 4 o más y menos de 6, que son 5.0 y 4.5.
+
+**Paso 2.** Ninguna nota es menor que 2, así que ese intervalo tiene altura 0 y la barra no se ve, aunque el intervalo sigue ahí.
+
+**Comprobación.** `conteos` empieza con `0` y sigue con `1` (el 3.0) y `2`.
+
+**Respuesta:** dos estudiantes sacaron entre 4 y 6; ninguno sacó menos de 2.
+:::
+
+### Ejercicio 2 (nivel 1)
+
+Este programa tiene un error a propósito. ¿Qué falla y cómo se corrige?
+
+```python
+import matplotlib.pyplot as plt
+
+meses = ["enero", "febrero", "marzo"]
+consumo = [132, 118]  # kWh
+plt.bar(meses, consumo)
+plt.show()
+```
+
+:::solucion
+**Paso 1.** Hay tres meses y dos consumos. `plt.bar` necesita una altura por categoría y se detiene con un `ValueError` cuyo mensaje empieza con "shape mismatch" ("las formas no coinciden") y dice que una lista tiene forma `(3,)` y la otra `(2,)`.
+
+**Paso 2.** Se completa la lista con el consumo de marzo, por ejemplo `consumo = [132, 118, 141]`, o se quita marzo de `meses`.
+
+**Comprobación.** Con `len(meses) == len(consumo)`, la gráfica se dibuja con tres barras.
+
+**Respuesta:** las listas tienen distinto largo; hay que dar una altura por cada mes.
+:::
+### Ejercicio 3 (nivel 2)
+
+Con `lecturas.csv`, el archivo de "Agrupar y resumir datos", dibuja una gráfica de barras con la temperatura promedio de cada sensor.
+
+```texto
+sensor,hora,temperatura
+A,08:00,22.4
+B,08:00,24.1
+C,08:00,23.0
+A,10:00,25.3
+B,10:00,26.8
+C,10:00,24.6
+A,12:00,27.9
+B,12:00,29.5
+C,12:00,26.2
+A,14:00,26.5
+B,14:00,28.7
+C,14:00,25.8
+```
+
+:::solucion
+**Paso 1.** El promedio por sensor sale de `groupby`; sus nombres son `promedios.index` y sus valores, `promedios.values`.
+
+**Paso 2.** El programa:
+
+```python
+import matplotlib.pyplot as plt
+import pandas as pd
+
+lecturas = pd.read_csv("lecturas.csv")
+promedios = lecturas.groupby("sensor")["temperatura"].mean()
+plt.bar(promedios.index, promedios.values)
+plt.xlabel("sensor")
+plt.ylabel("temperatura promedio (°C)")
+plt.show()
+```
+
+![Barras de la temperatura promedio de los sensores A, B y C](fig-histogramas-y-barras-e3.svg)
+<!-- FIGURA:
+Tipo: gráfica de barras, ancho 340. Es la gráfica que produce el programa del ejercicio 3, dibujada con el estilo del sitio.
+Elementos: eje horizontal "sensor" con tres categorías, A, B y C, igualmente espaciadas. Eje vertical "temperatura promedio (°C)" de 0 a 30, con marcas en 0, 5, 10, 15, 20, 25 y 30. Tres barras verticales separadas entre sí por un espacio igual a un cuarto de su ancho, con relleno uniforme claro y borde de línea continua: A, altura 25.525; B, altura 27.275; C, altura 24.9.
+Valores: los números de las marcas del eje vertical. Encima de cada barra, centrado: "25.5", "27.3" y "24.9" (los añade el sitio; el programa no los dibuja).
+Flechas: ninguna.
+Etiquetas: "A", "B" y "C" debajo de cada barra. "sensor" debajo del eje horizontal, centrado. "temperatura promedio (°C)" encima del eje vertical, en horizontal.
+-->
+
+**Comprobación.** Las alturas son los promedios de "Agrupar y resumir datos": 25.525, 27.275 y 24.9 °C. La barra más alta es la de B.
+
+**Respuesta:** la gráfica de la figura, con la barra de B como la más alta.
+:::
+
+### Ejercicio 4 (nivel 2)
+
+Cuenta las notas del ejemplo guiado en intervalos de 1 punto, de 0 a 10, con `np.histogram`. ¿En qué intervalo hay más notas? ¿Qué se ve con intervalos de 1 que no se veía con los de 2?
+
+:::solucion
+**Paso 1.** Los bordes son 0, 1, 2… 10, que se arman con `list(range(11))`:
+
+```python
+import numpy as np
+
+notas = [6.5, 7.0, 8.5, 5.0, 9.0, 7.5, 6.0, 8.0, 4.5, 7.0,
+         9.5, 6.5, 7.5, 8.0, 3.0, 7.0, 8.5, 6.0, 10.0, 7.5]
+conteos, bordes = np.histogram(notas, bins=list(range(11)))
+print(conteos)
+print(bordes[conteos.argmax()])
+```
+
+```salida
+[0 0 0 1 1 1 4 6 4 3]
+7
+```
+
+**Paso 2.** El intervalo con más notas empieza en 7: de 7 a 8 hay seis. Con intervalos de 2, el de 6 a 8 juntaba diez notas y no se sabía si estaban más cerca del 6 o del 8; ahora se ve que hay 4 de 6 a 7 y 6 de 7 a 8.
+
+**Comprobación.** De 7 a 8 (sin el 8): 7.0, 7.5, 7.0, 7.5, 7.0 y 7.5, seis. Y $4 + 6 = 10$, el conteo de 6 a 8 del ejemplo.
+
+**Respuesta:** el intervalo de 7 a 8, con $\boxed{6}$ notas; los intervalos más finos muestran que, dentro de 6 a 8, la mayoría está en la mitad de arriba.
+:::
+
+### Ejercicio 5 (nivel 2)
+
+Un lote de 200 resistores de 1 kΩ con tolerancia de 5 % puede tener cualquier valor entre 950 Ω y 1050 Ω. Simula el lote con `random.randint(950, 1050)` y la semilla 7, cuenta cuántos caen en intervalos de 20 Ω de 950 a 1050 y dibuja el histograma.
+
+:::solucion
+**Paso 1.** La semilla fija hace que el lote sea el mismo en cada ejecución, como en "Usar módulos: math y random". La lista se arma con una lista por comprensión.
+
+**Paso 2.** Los conteos:
+
+```python
+import random
+
+import numpy as np
+
+random.seed(7)
+lote = [random.randint(950, 1050) for k in range(200)]  # Ω
+bordes = [950, 970, 990, 1010, 1030, 1050]
+conteos, bordes = np.histogram(lote, bins=bordes)
+print(conteos, conteos.sum())
+```
+
+```salida
+[45 33 42 46 34] 200
+```
+
+**Paso 3.** El histograma, con el mismo lote:
+
+```python
+import random
+
+import matplotlib.pyplot as plt
+
+random.seed(7)
+lote = [random.randint(950, 1050) for k in range(200)]  # Ω
+bordes = [950, 970, 990, 1010, 1030, 1050]
+plt.hist(lote, bins=bordes, edgecolor="black")
+plt.xlabel("resistencia (Ω)")
+plt.ylabel("resistores")
+plt.show()
+```
+
+![Histograma de 200 resistencias entre 950 y 1050 ohmios en intervalos de 20](fig-histogramas-y-barras-e5.svg)
+<!-- FIGURA:
+Tipo: histograma, ancho 340. Es la gráfica que produce el programa del paso 3 del ejercicio 5, dibujada con el estilo del sitio.
+Elementos: eje horizontal "resistencia (Ω)" de 950 a 1050, con marcas en 950, 970, 990, 1010, 1030 y 1050. Eje vertical "resistores" de 0 a 50, con marcas en 0, 10, 20, 30, 40 y 50. Cinco barras pegadas, de 20 de ancho, con borde de línea continua y relleno uniforme claro: de 950 a 970, altura 45; de 970 a 990, altura 33; de 990 a 1010, altura 42; de 1010 a 1030, altura 46; de 1030 a 1050, altura 34.
+Valores: los números de las marcas de los ejes. Encima de cada barra, centrado, su altura: "45", "33", "42", "46" y "34" (los añade el sitio).
+Flechas: ninguna.
+Etiquetas: "resistencia (Ω)" debajo del eje horizontal, centrado. "resistores" encima del eje vertical, en horizontal.
+-->
+
+**Comprobación.** $45 + 33 + 42 + 46 + 34 = 200$. Como `randint` da cualquier valor con la misma probabilidad, las barras tienen alturas parecidas, cerca de $200/5 = 40$.
+
+**Respuesta:** conteos 45, 33, 42, 46 y 34; el histograma es casi plano, porque cada valor es igual de probable.
+:::
+
+## Resumen
+
+- Un histograma cuenta cuántos datos caen en cada intervalo: `plt.hist(datos, bins=bordes)`.
+- Los bordes elegidos por ti dan intervalos fáciles de leer; cada intervalo incluye su borde izquierdo, y el último, también el derecho.
+- `np.histogram(datos, bins=bordes)` da los conteos como números.
+- Una gráfica de barras dibuja valores ya calculados, uno por categoría: `plt.bar(categorias, alturas)`, ideal para el resultado de un `groupby`.

@@ -1,0 +1,157 @@
+# Continuidad en varias variables
+
+En esta lección juntas los límites de las tres lecciones anteriores con la idea de continuidad de Cálculo. Al final sabrás decir dónde es continua una función de dos variables y cómo arreglar el valor de una función definida por partes.
+
+## La idea
+
+Una función es continua en un punto si su gráfica no se rompe ahí: los valores cercanos se parecen al valor del punto. En dos variables la gráfica es una superficie, y "no romperse" quiere decir que no tiene agujeros, saltos ni picos sueltos en ese punto.
+
+:::analogia
+Piensa en una sábana tendida. Si no tiene agujeros ni cortes, puedes poner el dedo en cualquier punto y los puntos de alrededor están a una altura parecida. Un agujero con un botón cosido justo encima, a otra altura, es una discontinuidad: hay valor, pero no coincide con lo que hay alrededor.
+:::
+
+## Cómo se escribe
+
+$f$ es **continua** en $(a, b)$ si se cumplen las tres condiciones de la lección "Continuidad en un punto":
+
+1. $f(a, b)$ existe.
+2. $\lim_{(x, y) \to (a, b)} f(x, y)$ existe.
+3. Los dos son iguales.
+
+$f$ es continua en una región si lo es en cada punto de ella.
+
+Las reglas que ahorran trabajo son las de Cálculo, ahora con dos variables:
+
+- Los polinomios en $x$ e $y$ son continuos en todo el plano.
+- Sumas, restas y productos de continuas son continuos; un cociente lo es donde el denominador no vale cero.
+- Una composición de continuas es continua: si $g(x, y)$ es continua y $h$ es continua en los valores de $g$, entonces $h(g(x, y))$ es continua. Por ejemplo, $e^{xy}$ y $\sin(x^2 + y)$ son continuas en todo el plano, y $\ln(x - y)$ lo es donde $x - y > 0$.
+
+La revisión cuidadosa solo hace falta en los puntos donde la fórmula cambia o donde hay un cociente que se anula. Ahí se calcula el límite con las lecciones anteriores.
+
+:::idea
+Continua en un punto: el valor existe, el límite existe y coinciden. Las funciones armadas con polinomios, exponenciales, senos y logaritmos son continuas en todo su dominio; los puntos que hay que revisar a mano son los que la fórmula deja fuera.
+:::
+
+## Ejemplo guiado
+
+### Ejemplo 1. Una función por partes continua
+
+**Enunciado.** ¿Es continua en el origen la función $f(x, y) = \dfrac{x^2 y}{x^2 + y^2}$ si $(x, y) \neq (0, 0)$, con $f(0, 0) = 0$?
+
+**Paso 1. Valor.** $f(0, 0) = 0$.
+
+**Paso 2. Límite.** Por el ejemplo 1 de la lección "Límites con polares y con el emparedado", el límite es 0.
+
+**Paso 3. Comparar.** Valor y límite valen 0: es continua en el origen. En los demás puntos es un cociente con denominador distinto de cero: también es continua.
+
+**Comprobación.** $f(0.01, 0.01) = 0.005$, cerca de $f(0, 0) = 0$.
+
+**Respuesta:** $\boxed{\text{continua en todo el plano}}$
+
+### Ejemplo 2. Hallar la constante
+
+**Enunciado.** Sea $f(x, y) = \dfrac{\sin(x^2 + y^2)}{x^2 + y^2}$ si $(x, y) \neq (0, 0)$, y $f(0, 0) = c$. ¿Para qué $c$ es continua en el origen?
+
+**Paso 1. Límite.** En polares queda $\dfrac{\sin r^2}{r^2} \to 1$, como en el ejercicio 3 de la lección anterior.
+
+**Paso 2. Igualar.** Hace falta $c = 1$. Con otro valor de $c$, el límite existe pero no coincide: la discontinuidad es evitable.
+
+**Comprobación.** Con $x^2 + y^2 = 0.0001$: $\dfrac{\sin 0.0001}{0.0001} \approx 1.0000$.
+
+**Respuesta:** $\boxed{c = 1}$
+
+## Errores comunes
+
+:::cuidado
+- **Revisar solo que $f(a, b)$ exista.** Hace falta también el límite, y que coincidan.
+- **Dar por continua una función por partes porque cada parte lo es.** El punto donde se pegan las partes se revisa aparte, con un límite.
+- **Calcular el límite por una sola recta.** Para continuidad hace falta el límite de verdad, con la lección anterior.
+:::
+
+## En la práctica
+
+:::practica
+Casi todas las funciones que vas a derivar e integrar en la materia son continuas en su dominio por las reglas de arriba. Las funciones por partes con un punto especial aparecen sobre todo en examen, para ver si sabes calcular el límite en ese punto.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+¿Dónde es continua $f(x, y) = \ln(x - y)$?
+
+:::solucion
+**Paso 1.** $x - y$ es un polinomio, continuo en todo el plano.
+
+**Paso 2.** El logaritmo es continuo donde su argumento es positivo: $x - y > 0$.
+
+**Comprobación.** $(3, 1)$ cumple $3 - 1 > 0$ y $\ln 2$ existe; $(1, 3)$ no.
+
+**Respuesta:** $\boxed{\{ (x, y) \mid x > y \}}$
+:::
+
+### Ejercicio 2 (nivel 2)
+
+Sea $f(x, y) = \dfrac{xy}{x^2 + y^2}$ si $(x, y) \neq (0, 0)$, y $f(0, 0) = 0$. ¿Es continua en el origen?
+
+:::solucion
+**Paso 1.** El valor existe: $f(0, 0) = 0$.
+
+**Paso 2.** El límite no existe: por la recta $y = x$ da $\dfrac{1}{2}$ y por el eje $x$ da 0 (lección "Límites por trayectorias: cuándo no existe").
+
+**Comprobación.** $f(0.001, 0.001) = 0.5$, lejos de $f(0, 0) = 0$.
+
+**Respuesta:** $\boxed{\text{no es continua en el origen}}$
+:::
+
+### Ejercicio 3 (nivel 2)
+
+Sea $f(x, y) = \dfrac{e^{x^2 + y^2} - 1}{x^2 + y^2}$ si $(x, y) \neq (0, 0)$, y $f(0, 0) = c$. Halla $c$ para que sea continua.
+
+:::solucion
+**Paso 1.** Con $u = x^2 + y^2 \to 0$: $\dfrac{e^u - 1}{u} \to 1$, de la lección "Límites exponenciales y logarítmicos".
+
+**Paso 2.** Hace falta $c = 1$.
+
+**Comprobación.** Con $u = 0.001$: $\dfrac{e^{0.001} - 1}{0.001} \approx 1.0005$.
+
+**Respuesta:** $\boxed{c = 1}$
+:::
+
+### Ejercicio 4 (nivel 3)
+
+Sea $f(x, y) = \dfrac{3x^2 y}{x^2 + y^2}$ si $(x, y) \neq (0, 0)$, y $f(0, 0) = c$. Halla $c$ para que sea continua en todo el plano.
+
+:::solucion
+**Paso 1.** Fuera del origen es un cociente con denominador distinto de cero: continua.
+
+**Paso 2.** En el origen, por el ejemplo 2 de la lección anterior, $\lvert f \rvert \le 3\lvert y \rvert \to 0$: el límite es 0.
+
+**Paso 3.** Hace falta $c = 0$.
+
+**Comprobación.** $f(0.01, 0.01) = \dfrac{3 \cdot 10^{-6}}{2 \cdot 10^{-4}} = 0.015$, cerca de 0.
+
+**Respuesta:** $\boxed{c = 0}$
+:::
+
+### Ejercicio 5 (nivel 3)
+
+¿Dónde es continua $f(x, y) = \dfrac{x + y}{x^2 + y^2 - 4}$?
+
+:::solucion
+**Paso 1.** Arriba y abajo hay polinomios, continuos en todo el plano.
+
+**Paso 2.** El cociente falla donde el denominador vale cero: $x^2 + y^2 = 4$, la circunferencia de radio 2.
+
+**Paso 3.** En esos puntos $f$ ni siquiera tiene valor: no es continua ahí. En el resto, sí.
+
+**Comprobación.** En $(0, 0)$: $\dfrac{0}{-4} = 0$, existe. En $(2, 0)$: $\dfrac{2}{0}$, no existe.
+
+**Respuesta:** $\boxed{\text{en todo el plano menos la circunferencia } x^2 + y^2 = 4}$
+:::
+
+## Resumen
+
+- Continua en un punto: valor, límite e igualdad entre los dos.
+- Polinomios, sumas, productos y composiciones de continuas son continuas; un cociente, donde el denominador no es cero.
+- Los puntos especiales de una función por partes se revisan con un límite, y la constante que la arregla es el valor de ese límite.

@@ -1,0 +1,357 @@
+# Ejercicios tipo examen: Unidad 3
+
+En las lecciones de la Unidad 3 cada ejercicio usaba una sola idea: una densidad de corriente, una resistencia, una frontera. Aquí se juntan. La corriente se reparte dispareja, cruza de un material a otro, se escapa por el aislante de un cable y se mete en el suelo. Son ocho problemas, del más llevadero al más difícil.
+
+## Cómo usar esta página
+
+- Resuelve cada ejercicio en papel antes de abrir su solución. Si te atascas más de veinte minutos en un literal, lee solo ese paso de la solución y sigue por tu cuenta.
+- Los literales están encadenados: casi siempre necesitas el resultado de uno para el siguiente.
+- Pasa todo a unidades sin prefijo antes de calcular. Los resultados se dan con tres cifras.
+- Antes de calcular, decide si los materiales están uno a continuación del otro (la misma corriente, voltajes que se suman) o lado a lado (el mismo voltaje, corrientes que se suman).
+- Haz siempre la comprobación. Casi todos los resultados se pueden sacar por dos caminos.
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 3)
+
+Un cable de radio 2 mm lleva una corriente que se reparte dispareja: a lo largo del cable, $J = J_0 \left(1 - \dfrac{r^2}{a^2}\right)$, con $J_0 = 4$ MA/m² y $a = 2$ mm. Supón que el metal tiene $\sigma = 5.8 \times 10^{7}$ S/m y $8.5 \times 10^{28}$ electrones libres por metro cúbico.
+
+![Un cable con la densidad de corriente mayor en el centro](fig-examen-teoria-electromagnetica-unidad-3-e1.svg)
+<!-- FIGURA:
+Tipo: gráfica de una curva junto a un corte del cable.
+Elementos: a la izquierda, un círculo de línea continua, sin relleno: es el corte del cable, con un círculo de línea punteada concéntrico de la mitad del radio. A la derecha, una gráfica con eje horizontal de 0 a 2, con marcas en 0, 1 y 2, y eje vertical de 0 a 4, con marcas en 0, 1, 2, 3 y 4. Una curva de línea continua, una parábola que baja, de (0, 4) a (2, 0), pasando por (1, 3).
+Valores: las marcas de los ejes llevan sus números.
+Flechas: ninguna.
+Etiquetas: junto al círculo de línea continua, "a = 2 mm"; junto al punteado, "1 mm". Debajo del eje horizontal, "r (mm)". Encima del eje vertical, en horizontal, "J (MA/m²)".
+-->
+
+a) Calcula la corriente total.
+
+b) ¿Cuánta corriente pasa por el centro, a menos de 1 mm del eje?
+
+c) Calcula la velocidad media de los electrones y el campo en el eje.
+
+d) Calcula la potencia que se convierte en calor por metro de cable. ¿Cuánto sería si la misma corriente fuera pareja?
+
+:::solucion
+**Paso 1. La corriente total,** con anillos de área $2\pi r\,dr$:
+
+$$ I = \int_0^{a} J_0 \left(1 - \frac{r^2}{a^2}\right) 2\pi r\,dr = 2\pi J_0 \left( \frac{a^2}{2} - \frac{a^2}{4} \right) = \frac{\pi J_0 a^2}{2} = \frac{\pi \cdot 4 \times 10^{6} \cdot 0.002^2}{2}\ \text{A} \approx 25.1\ \text{A} $$
+
+**Paso 2. Por el centro,** integrando hasta $b = 0.001$ m:
+
+$$ I_{\text{centro}} = 2\pi J_0 \left( \frac{b^2}{2} - \frac{b^4}{4a^2} \right) = 2\pi \cdot 4 \times 10^{6} \cdot (5 \times 10^{-7} - 6.25 \times 10^{-8})\ \text{A} \approx 11.0\ \text{A} $$
+
+Es el 43.75 % del total. La trampa es pensar que, con más densidad en el centro, la mitad del radio lleva más de la mitad de la corriente: el centro tiene solo la cuarta parte del área.
+
+**Paso 3. En el eje,** $J = J_0$. Con $\rho_v = -1.602 \times 10^{-19} \cdot 8.5 \times 10^{28} \approx -1.362 \times 10^{10}$ C/m³:
+
+$$ u = \frac{4 \times 10^{6}}{1.362 \times 10^{10}}\ \text{m/s} \approx 294\ \mu\text{m/s} \qquad E = \frac{4 \times 10^{6}}{5.8 \times 10^{7}}\ \text{V/m} \approx 69.0\ \text{mV/m} $$
+
+La velocidad va al revés de $\vec{J}$.
+
+**Paso 4. La potencia por metro,** con $\dfrac{J^2}{\sigma}$ y tubos de volumen $2\pi r\,dr$ por metro:
+
+$$ P = \frac{J_0^2}{\sigma} \int_0^{a} \left(1 - \frac{r^2}{a^2}\right)^2 2\pi r\,dr = \frac{J_0^2}{\sigma} \cdot \frac{2\pi a^2}{6} = \frac{1.6 \times 10^{13}}{5.8 \times 10^{7}} \cdot 4.189 \times 10^{-6}\ \text{W} \approx 1.16\ \text{W} $$
+
+**Paso 5. Pareja.** Un metro de cable tiene $R = \dfrac{1}{5.8 \times 10^{7} \cdot \pi \cdot 0.002^2} \approx 1.372 \times 10^{-3}\ \Omega$, y $I^2 R = 25.13^2 \cdot 1.372 \times 10^{-3} \approx 0.867$ W.
+
+**Comprobación.** $\dfrac{1.16}{0.867} \approx 1.33$: la corriente dispareja calienta un tercio más, porque el calor va con el cuadrado de la densidad.
+
+**Respuesta:** a) $\boxed{I = 25.1\ \text{A}}$. b) $\boxed{11.0\ \text{A}}$. c) $\boxed{u = 294\ \mu\text{m/s}}$ y $\boxed{E = 69.0\ \text{mV/m}}$. d) $\boxed{1.16\ \text{W}}$ por metro, contra $\boxed{0.867\ \text{W}}$ pareja.
+:::
+
+### Ejercicio 2 (nivel 3)
+
+En una región la densidad de corriente es $\vec{J} = (2x^2\,\hat{x} + 3y\,\hat{y})$ A/m², con $x$ e $y$ en metros.
+
+![Un cubo con una esquina en el origen](fig-examen-teoria-electromagnetica-unidad-3-e2.svg)
+<!-- FIGURA:
+Tipo: ilustración en tres dimensiones. Un cubo con una esquina en el origen de unos ejes.
+Elementos: tres ejes de línea continua desde el origen, con punta: x hacia abajo a la izquierda, y hacia la derecha, z hacia arriba. Un cubo de línea continua con una esquina en el origen y tres aristas sobre los tres ejes; esas tres aristas y las de atrás, de línea punteada. Sobre la cara del cubo en x = 1, una flecha de línea continua que sale de ella, perpendicular, hacia abajo a la izquierda. Sobre la cara en y = 1, una flecha de línea continua que sale de ella hacia la derecha.
+Valores: ninguno.
+Flechas: las dos que salen de las caras.
+Etiquetas: "x", "y" y "z" junto a las puntas de los ejes. "1 m" junto a las tres aristas que están sobre los ejes. Junto a la flecha de la cara x = 1, "2 A"; junto a la de y = 1, "3 A".
+-->
+
+a) ¿Cuánto cambia cada segundo la densidad de carga en el punto $(1, 2, 0)$ m?
+
+b) Calcula la corriente que sale del cubo de 1 m de lado con una esquina en el origen y sus aristas sobre los ejes positivos, de dos maneras: con la divergencia y cara por cara.
+
+c) ¿Cuánto cambia cada segundo la carga del cubo?
+
+d) Si se cambia a $\vec{J} = (2x^2\,\hat{x} + a\,x\,y\,\hat{y})$ A/m², ¿qué valor de $a$ hace estacionaria la corriente en todas partes?
+
+:::solucion
+**Paso 1. La divergencia:** $\nabla \cdot \vec{J} = 4x + 3$ A/m³. En $(1, 2, 0)$ vale 7, así que la densidad de carga cambia $-7$ C/m³ por segundo.
+
+**Paso 2. Con la divergencia,** integrada en el cubo. No depende de $y$ ni de $z$:
+
+$$ I = \int_0^1 (4x + 3)\,dx = 2 + 3 = 5\ \text{A} $$
+
+**Paso 3. Cara por cara.** En la cara $x = 1$, $J_x = 2$ A/m² y sale: 2 A. En la cara $x = 0$, $J_x = 0$. En la cara $y = 1$, $J_y = 3$ A/m² y sale: 3 A. En $y = 0$, $J_y = 0$. Por las caras $z = 0$ y $z = 1$ no pasa nada, porque $\vec{J}$ no tiene parte en $\hat{z}$. Total: 5 A.
+
+**Paso 4. La carga del cubo** baja 5 C por segundo.
+
+**Paso 5. Corriente estacionaria.** Ahora $\nabla \cdot \vec{J} = 4x + a\,x = (4 + a)\,x$. Es cero en todas partes solo si $a = -4$.
+
+**Comprobación.** Las dos maneras del literal b) dan 5 A, como dice el teorema de la divergencia.
+
+**Respuesta:** a) $\boxed{-7\ \text{C/m}^3}$ por segundo. b) $\boxed{I = 5\ \text{A}}$. c) Baja $\boxed{5\ \text{C}}$ cada segundo. d) $\boxed{a = -4}$
+:::
+
+### Ejercicio 3 (nivel 3)
+
+Un conductor tiene dos tramos, uno a continuación del otro. Tramo 1: 200 mm de largo, radio 1 mm, $\sigma_1 = 10^{7}$ S/m. Tramo 2: 100 mm de largo, radio 0.5 mm, $\sigma_2 = 5 \times 10^{6}$ S/m. Lleva 3 A.
+
+![Dos tramos de conductor de distinto grosor](fig-examen-teoria-electromagnetica-unidad-3-e3.svg)
+<!-- FIGURA:
+Tipo: ilustración en dos dimensiones. Un conductor de dos tramos visto de lado.
+Elementos: un rectángulo horizontal largo de línea continua a la izquierda, sin relleno, y pegado a su lado derecho, centrado en altura, un rectángulo de la mitad de alto y la mitad de largo: son los dos tramos. Encima del conductor, a la izquierda, una flecha de corriente hacia la derecha.
+Valores: ninguno.
+Flechas: la de corriente, hacia la derecha.
+Etiquetas: junto a la flecha, "3 A". Dentro del tramo 1, "σ₁"; dentro del 2, "σ₂". Debajo de cada tramo, una cota horizontal de línea punteada con marcas cortas en sus extremos: "200 mm" y "100 mm". A la izquierda del tramo 1, una cota vertical de línea punteada con "radio 1 mm"; a la derecha del tramo 2, otra con "radio 0.5 mm".
+-->
+
+a) Calcula la resistencia de cada tramo, la total y el voltaje entre los extremos.
+
+b) Calcula la densidad de corriente y el campo en cada tramo.
+
+c) Calcula la potencia que se convierte en calor en cada tramo.
+
+d) ¿Cuánto valdría la resistencia total si el tramo 2 fuera del material del tramo 1?
+
+:::solucion
+**Paso 1. Las resistencias,** con $R = \dfrac{\ell}{\sigma S}$:
+
+$$ R_1 = \frac{0.2}{10^{7} \cdot \pi \cdot 0.001^2}\ \Omega \approx 6.37\ \text{m}\Omega \qquad R_2 = \frac{0.1}{5 \times 10^{6} \cdot \pi \cdot 0.0005^2}\ \Omega \approx 25.5\ \text{m}\Omega $$
+
+Van uno a continuación del otro, con la misma corriente: $R = 31.8$ mΩ y $V = 3 \cdot 0.03183 \approx 95.5$ mV.
+
+**Paso 2. Densidades y campos.** $J_1 = \dfrac{3}{3.142 \times 10^{-6}} \approx 0.955$ MA/m² y $J_2 = \dfrac{3}{7.854 \times 10^{-7}} \approx 3.82$ MA/m². Con $E = \dfrac{J}{\sigma}$: $E_1 \approx 95.5$ mV/m y $E_2 \approx 764$ mV/m.
+
+**Paso 3. Las potencias,** con $I^2 R$: $P_1 = 9 \cdot 0.006366 \approx 57.3$ mW y $P_2 = 9 \cdot 0.02546 \approx 229$ mW. El tramo 2, con la mitad de largo, se calienta cuatro veces más.
+
+**Paso 4. Con el mismo material,** $R_2 = \dfrac{0.1}{10^{7} \cdot 7.854 \times 10^{-7}} \approx 12.7$ mΩ, y el total, $6.37 + 12.7 \approx 19.1$ mΩ.
+
+**Comprobación.** Con los campos: $0.0955 \cdot 0.2 + 0.764 \cdot 0.1 \approx 0.0191 + 0.0764 = 0.0955$ V.
+
+**Respuesta:** a) $\boxed{6.37\ \text{m}\Omega}$, $\boxed{25.5\ \text{m}\Omega}$, $\boxed{31.8\ \text{m}\Omega}$ y $\boxed{95.5\ \text{mV}}$. b) $\boxed{0.955}$ y $\boxed{3.82\ \text{MA/m}^2}$; $\boxed{95.5}$ y $\boxed{764\ \text{mV/m}}$. c) $\boxed{57.3\ \text{mW}}$ y $\boxed{229\ \text{mW}}$. d) $\boxed{19.1\ \text{m}\Omega}$
+:::
+
+### Ejercicio 4 (nivel 3)
+
+Un cable tiene un núcleo de radio 1 mm con $\sigma_1 = 5.8 \times 10^{7}$ S/m, cubierto por un forro de otro metal, de 1 a 2 mm, con $\sigma_2 = 10^{7}$ S/m. Los dos están unidos en los extremos y llevan 20 A en total.
+
+![Un cable con núcleo y forro](fig-examen-teoria-electromagnetica-unidad-3-e4.svg)
+<!-- FIGURA:
+Tipo: ilustración en dos dimensiones. Corte de un cable con núcleo y forro.
+Elementos: un círculo pequeño de línea continua en el centro: es el núcleo. Un círculo de línea continua concéntrico, del doble de radio: es el borde del forro. Los dos sin relleno. En el centro del núcleo, un círculo pequeño con un punto dentro, y en el forro, a la derecha, otro igual: la corriente sale hacia el lector.
+Valores: ninguno.
+Flechas: ninguna.
+Etiquetas: dentro del núcleo, abajo, "σ₁"; en el forro, abajo, "σ₂". Dos cotas de línea punteada desde el centro, con marcas cortas en sus extremos, hasta cada círculo, con "1 mm" y "2 mm". Debajo de la figura, "20 A en total".
+-->
+
+a) Explica por qué el campo es el mismo en el núcleo y en el forro, y calcula la resistencia por metro y el campo.
+
+b) Calcula la corriente y la densidad de corriente en cada parte.
+
+c) Calcula la potencia que se convierte en calor por metro.
+
+d) ¿Qué pasa si se quita el forro y los 20 A van solo por el núcleo?
+
+:::solucion
+**Paso 1. El mismo campo.** Los extremos del núcleo y del forro están unidos, así que entre dos cortes del cable a la misma distancia el voltaje es el mismo por los dos: están lado a lado, como los dieléctricos lado a lado de la lección "Capacitores con dieléctrico". Además, el campo va a lo largo del cable, tangencial a la frontera entre núcleo y forro, y la parte tangencial de $\vec{E}$ pasa igual.
+
+**Paso 2. La resistencia por metro.** Lado a lado, las conductancias se suman:
+
+$$ \frac{1}{R} = 5.8 \times 10^{7} \cdot \pi \cdot 0.001^2 + 10^{7} \cdot \pi \cdot (0.002^2 - 0.001^2) \approx 182.2 + 94.2 = 276.5\ \text{S} $$
+
+$R \approx 3.62$ mΩ por metro, y $E = I\,R = 20 \cdot 0.003617 \approx 72.3$ mV/m.
+
+**Paso 3. Cada parte.** $J_1 = \sigma_1 E \approx 4.20$ MA/m² e $I_1 = J_1 \cdot \pi \cdot 0.001^2 \approx 13.2$ A. $J_2 = \sigma_2 E \approx 0.723$ MA/m² e $I_2 = J_2 \cdot \pi \cdot 3 \times 10^{-6} \approx 6.82$ A.
+
+**Paso 4. La potencia:** $I^2 R = 400 \cdot 0.003617 \approx 1.45$ W por metro.
+
+**Paso 5. Sin forro,** $R = \dfrac{1}{182.2} \approx 5.49$ mΩ por metro y $I^2 R \approx 2.20$ W. El forro, aunque conduce peor, le quita corriente al núcleo y baja el calor total.
+
+**Comprobación.** $13.2 + 6.82 \approx 20$ A.
+
+**Respuesta:** a) $\boxed{3.62\ \text{m}\Omega}$ por metro y $\boxed{E = 72.3\ \text{mV/m}}$. b) $\boxed{13.2\ \text{A}}$ y $\boxed{4.20\ \text{MA/m}^2}$ en el núcleo; $\boxed{6.82\ \text{A}}$ y $\boxed{0.723\ \text{MA/m}^2}$ en el forro. c) $\boxed{1.45\ \text{W}}$ por metro. d) $\boxed{5.49\ \text{m}\Omega}$ y $\boxed{2.20\ \text{W}}$ por metro.
+:::
+
+### Ejercicio 5 (nivel 3)
+
+Un cable coaxial de 100 m tiene un conductor de dentro de radio 1 mm y una malla de radio 4 mm. Entre los dos hay dos capas de aislante que dejan pasar un poco de corriente: de 1 a 2 mm, $\sigma_1 = 10^{-10}$ S/m; de 2 a 4 mm, $\sigma_2 = 4 \times 10^{-10}$ S/m. Entre el conductor y la malla hay 10 kV.
+
+![Un coaxial con dos capas de aislante con fugas](fig-examen-teoria-electromagnetica-unidad-3-e5.svg)
+<!-- FIGURA:
+Tipo: ilustración en dos dimensiones. Corte de un cable coaxial con dos capas.
+Elementos: un círculo pequeño con su sección rayada en diagonal en el centro: el conductor de dentro. Un círculo de línea continua concéntrico, del doble de radio: la frontera entre las capas. Un anillo delgado con su sección rayada, con radio de dentro cuatro veces el del círculo pequeño: la malla. Las dos capas sin relleno. Ocho flechas radiales cortas de línea continua, cada 45°, cruzando las dos capas, con la punta hacia fuera.
+Valores: ninguno.
+Flechas: las ocho radiales, hacia fuera.
+Etiquetas: "1 mm", "2 mm" y "4 mm" junto a tres cotas de línea punteada desde el centro. En la capa de dentro, "σ₁"; en la de fuera, "σ₂". Junto a una flecha radial, "J" con flecha encima. Debajo, "10 kV entre el conductor y la malla".
+-->
+
+a) Calcula la resistencia de fugas del cable.
+
+b) Calcula la corriente de fugas y la potencia que se pierde.
+
+c) Calcula el voltaje en la capa de dentro y el campo máximo en cada capa.
+
+d) ¿Qué pasa si se intercambian las dos capas?
+
+:::solucion
+**Paso 1. La resistencia.** Las dos capas van una a continuación de la otra, con la misma corriente: se suman. Cada una con la fórmula del coaxial, con $\ln 2 \approx 0.6931$ y $2\pi \cdot 100 \approx 628.3$:
+
+$$ R = \frac{1}{628.3} \left( \frac{0.6931}{10^{-10}} + \frac{0.6931}{4 \times 10^{-10}} \right)\ \Omega \approx \frac{6.931 \times 10^{9} + 1.733 \times 10^{9}}{628.3}\ \Omega \approx 13.8\ \text{M}\Omega $$
+
+**Paso 2. Corriente y potencia:** $I = \dfrac{10^{4}}{1.379 \times 10^{7}} \approx 0.725$ mA y $P = V\,I \approx 7.25$ W.
+
+**Paso 3. El voltaje de cada capa** sigue a su resistencia: la de dentro tiene $\dfrac{6.931}{8.664} = 0.8$ del total, 8 kV.
+
+**Paso 4. El campo máximo** de cada capa está en su borde de dentro, donde $J$ es mayor:
+
+- Dentro, en 1 mm: $J = \dfrac{7.252 \times 10^{-4}}{2\pi \cdot 0.001 \cdot 100} \approx 1.154 \times 10^{-3}$ A/m², y $E = \dfrac{J}{10^{-10}} \approx 11.5$ MV/m.
+- Fuera, en 2 mm: $J \approx 5.77 \times 10^{-4}$ A/m², y $E = \dfrac{J}{4 \times 10^{-10}} \approx 1.44$ MV/m.
+
+**Paso 5. Con las capas intercambiadas,** las dos tienen la misma razón de radios, 2, así que la suma $\dfrac{\ln 2}{\sigma_1} + \dfrac{\ln 2}{\sigma_2}$ no cambia: la resistencia, la corriente y la potencia quedan iguales. Esa es la trampa: el reparto sí cambia. La capa de dentro ahora es la que conduce más y se queda con 2 kV; su campo máximo baja a $\dfrac{1.154 \times 10^{-3}}{4 \times 10^{-10}} \approx 2.89$ MV/m, y el de la capa de fuera sube a $\dfrac{5.77 \times 10^{-4}}{10^{-10}} \approx 5.77$ MV/m.
+
+**Comprobación.** Con los campos: el voltaje de la capa de dentro es $\dfrac{I}{2\pi\sigma_1 \cdot 100} \ln 2 \approx 8000$ V, como en el paso 3.
+
+**Respuesta:** a) $\boxed{R = 13.8\ \text{M}\Omega}$. b) $\boxed{I = 0.725\ \text{mA}}$ y $\boxed{P = 7.25\ \text{W}}$. c) $\boxed{8\ \text{kV}}$; $\boxed{11.5\ \text{MV/m}}$ dentro y $\boxed{1.44\ \text{MV/m}}$ fuera. d) La misma resistencia; la capa de dentro baja a 2 kV y 2.89 MV/m, y la de fuera sube a 5.77 MV/m.
+:::
+
+### Ejercicio 6 (nivel 3)
+
+Entre una esfera conductora de radio 50 mm y una cáscara conductora concéntrica de radio 150 mm hay un material con $\sigma = 2$ mS/m y $\varepsilon_r = 5$. Entre las dos hay 100 V.
+
+![Dos esferas concéntricas con un material entre ellas](fig-examen-teoria-electromagnetica-unidad-3-e6.svg)
+<!-- FIGURA:
+Tipo: ilustración en dos dimensiones. Corte de una esfera y una cáscara concéntricas.
+Elementos: un círculo con su sección rayada en diagonal en el centro: la esfera. Un anillo delgado con su sección rayada, concéntrico, con radio de dentro tres veces el de la esfera: la cáscara. Entre los dos, sin relleno. Dos cotas de línea punteada desde el centro, con marcas cortas en sus extremos, una hasta la esfera y otra hasta la cáscara.
+Valores: ninguno.
+Flechas: ninguna.
+Etiquetas: "50 mm" y "150 mm" junto a las cotas. En el material, "σ = 2 mS/m, ε_r = 5", con la r como subíndice. Junto a la esfera, "100 V"; junto a la cáscara, "0 V".
+-->
+
+a) Calcula la resistencia entre las dos.
+
+b) Calcula la capacitancia y comprueba que $RC = \dfrac{\varepsilon}{\sigma}$.
+
+c) Calcula la corriente, la potencia, y la densidad de corriente y el campo junto a la esfera.
+
+d) Calcula la carga de la esfera. ¿Qué pasa con $R$, $C$ y $RC$ si se cambia el material por uno de $\varepsilon_r = 10$ con la misma conductividad?
+
+:::solucion
+**Paso 1. La resistencia,** con la de la cáscara esférica:
+
+$$ R = \frac{1}{4\pi \cdot 0.002} \left( \frac{1}{0.05} - \frac{1}{0.15} \right)\ \Omega = \frac{13.33}{0.02513}\ \Omega \approx 531\ \Omega $$
+
+**Paso 2. La capacitancia,** con la del capacitor esférico y $\varepsilon = 5\varepsilon_0$:
+
+$$ C = \frac{4\pi \cdot 5 \cdot 8.854 \times 10^{-12} \cdot 0.05 \cdot 0.15}{0.1}\ \text{F} \approx 41.7\ \text{pF} $$
+
+$R\,C \approx 530.5 \cdot 4.172 \times 10^{-11} \approx 22.1$ ns, y $\dfrac{\varepsilon}{\sigma} = \dfrac{4.427 \times 10^{-11}}{0.002} \approx 22.1$ ns.
+
+**Paso 3. Corriente y potencia:** $I = \dfrac{100}{530.5} \approx 188$ mA y $P = 100 \cdot 0.1885 \approx 18.8$ W. Junto a la esfera, $J = \dfrac{0.1885}{4\pi \cdot 0.05^2} \approx 6.00$ A/m² y $E = \dfrac{6}{0.002} = 3$ kV/m.
+
+**Paso 4. La carga de la esfera:** $Q = C\,V \approx 4.17$ nC.
+
+**Paso 5. Con $\varepsilon_r = 10$,** la resistencia no cambia, porque solo depende de $\sigma$: 531 Ω y la misma corriente. La capacitancia se duplica, 83.4 pF, y $RC$ también, 44.3 ns. La carga de la esfera se duplica, aunque la corriente no cambie.
+
+**Comprobación.** Con la ley de Gauss generalizada junto a la esfera: $D = 5 \cdot 8.854 \times 10^{-12} \cdot 3000 \approx 1.328 \times 10^{-7}$ C/m², y por el área $4\pi \cdot 0.05^2$ da 4.17 nC. Coincide.
+
+**Respuesta:** a) $\boxed{R = 531\ \Omega}$. b) $\boxed{C = 41.7\ \text{pF}}$ y $\boxed{RC = 22.1\ \text{ns}}$. c) $\boxed{188\ \text{mA}}$, $\boxed{18.8\ \text{W}}$, $\boxed{6.00\ \text{A/m}^2}$ y $\boxed{3\ \text{kV/m}}$. d) $\boxed{Q = 4.17\ \text{nC}}$; con $\varepsilon_r = 10$, la misma $R$, $C = 83.4$ pF y $RC = 44.3$ ns.
+:::
+
+### Ejercicio 7 (nivel 3)
+
+El plano $y = 0$ separa dos conductores: abajo, con $\sigma_1 = 2$ MS/m; arriba, con $\sigma_2 = 0.5$ MS/m. Abajo, justo en la frontera, $\vec{J}_1 = (0.4\,\hat{x} + 0.3\,\hat{y})$ MA/m². Supón $\varepsilon = \varepsilon_0$ en los dos.
+
+![La corriente que cruza una frontera inclinada](fig-examen-teoria-electromagnetica-unidad-3-e7.svg)
+<!-- FIGURA:
+Tipo: diagrama en dos dimensiones. La frontera entre dos conductores y la corriente que llega.
+Elementos: una línea horizontal de línea continua que cruza la figura por la mitad: la frontera. Las dos mitades sin relleno. Una línea vertical de línea punteada que la cruza en el centro: la normal. Un vector de línea continua que llega desde abajo a la izquierda al cruce, a 53.1° de la normal.
+Valores: ninguno.
+Flechas: el vector, con la punta en el cruce.
+Etiquetas: junto al vector, "J₁" con flecha sobre la J. En el margen derecho, "σ₁ = 2 MS/m" abajo y "σ₂ = 0.5 MS/m" arriba. Junto al extremo de arriba de la línea punteada, "y".
+-->
+
+a) Calcula $\vec{J}_2$, su tamaño y los ángulos con la normal a los dos lados.
+
+b) Calcula el campo a los dos lados.
+
+c) Calcula la carga por metro cuadrado que queda en la frontera.
+
+d) Calcula la potencia por metro cúbico a los dos lados.
+
+:::solucion
+**Paso 1. $\vec{J}_2$.** La normal pasa igual, 0.3 MA/m². La tangencial de $\vec{E}$ pasa igual, así que la de $\vec{J}$ se multiplica por $\dfrac{\sigma_2}{\sigma_1} = 0.25$: 0.1 MA/m².
+
+$$ \vec{J}_2 = (0.1\,\hat{x} + 0.3\,\hat{y})\ \text{MA/m}^2 \qquad J_2 = \sqrt{0.1^2 + 0.3^2}\ \text{MA/m}^2 \approx 316\ \text{kA/m}^2 $$
+
+Ángulos: $\tan^{-1}\dfrac{0.4}{0.3} \approx 53.1°$ abajo y $\tan^{-1}\dfrac{0.1}{0.3} \approx 18.4°$ arriba. En el de menor conductividad, la corriente se endereza hacia la normal.
+
+**Paso 2. Los campos,** con $\vec{E} = \dfrac{\vec{J}}{\sigma}$:
+
+$$ \vec{E}_1 = (0.2\,\hat{x} + 0.15\,\hat{y})\ \text{V/m} \qquad \vec{E}_2 = (0.2\,\hat{x} + 0.6\,\hat{y})\ \text{V/m} $$
+
+La tangencial, 0.2 V/m, es la misma a los dos lados.
+
+**Paso 3. La carga de la frontera,** con $\hat{n} = \hat{y}$: $\rho_S = \varepsilon_0\,(0.6 - 0.15) \approx 3.98 \times 10^{-12}$ C/m² $= 3.98$ pC/m².
+
+**Paso 4. La potencia por metro cúbico,** con $\vec{J} \cdot \vec{E}$:
+
+$$ \text{abajo:}\ \ 0.4 \times 10^{6} \cdot 0.2 + 0.3 \times 10^{6} \cdot 0.15 = 125\ \text{kW/m}^3 \qquad \text{arriba:}\ \ 0.1 \times 10^{6} \cdot 0.2 + 0.3 \times 10^{6} \cdot 0.6 = 200\ \text{kW/m}^3 $$
+
+**Comprobación.** $\dfrac{\tan 53.1°}{\tan 18.4°} = \dfrac{1.333}{0.333} = 4 = \dfrac{\sigma_1}{\sigma_2}$. Y con $\dfrac{J^2}{\sigma}$ arriba: $\dfrac{(3.162 \times 10^{5})^2}{5 \times 10^{5}} = 2 \times 10^{5}$ W/m³.
+
+**Respuesta:** a) $\boxed{\vec{J}_2 = (0.1\,\hat{x} + 0.3\,\hat{y})\ \text{MA/m}^2}$, de 316 kA/m², con 53.1° y 18.4°. b) $\boxed{\vec{E}_1 = (0.2\,\hat{x} + 0.15\,\hat{y})\ \text{V/m}}$ y $\boxed{\vec{E}_2 = (0.2\,\hat{x} + 0.6\,\hat{y})\ \text{V/m}}$. c) $\boxed{3.98\ \text{pC/m}^2}$. d) $\boxed{125\ \text{kW/m}^3}$ abajo y $\boxed{200\ \text{kW/m}^3}$ arriba.
+:::
+
+### Ejercicio 8 (nivel 3)
+
+Un electrodo semiesférico de radio 0.3 m está enterrado con su cara plana en la superficie. Supón que el suelo tiene $\sigma = 0.02$ S/m. Durante una falla entran 50 A.
+
+![Un electrodo enterrado y dos puntos del suelo](fig-examen-teoria-electromagnetica-unidad-3-e8.svg)
+<!-- FIGURA:
+Tipo: ilustración en dos dimensiones. Un electrodo semiesférico enterrado visto en corte.
+Elementos: una línea horizontal de línea continua en el tercio de arriba: la superficie del suelo. Debajo, centrada, una semicircunferencia hacia abajo con su sección rayada en diagonal: el electrodo. Un segmento vertical corto que sube desde su centro y pasa la superficie. Sobre la superficie, a la derecha del electrodo, dos marcas cortas: la primera a 1 m del centro y la segunda a 1.8 m.
+Valores: ninguno.
+Flechas: junto al segmento vertical, una flecha de corriente hacia abajo.
+Etiquetas: "50 A" junto a la flecha. "0.3 m" junto a una cota de línea punteada del centro al borde del electrodo. "1 m" y "1.8 m" junto a dos cotas horizontales de línea punteada desde el centro hasta cada marca, encima de la superficie. Debajo del electrodo, "suelo, σ = 0.02 S/m".
+-->
+
+a) Calcula la resistencia del electrodo y su potencial respecto de muy lejos.
+
+b) Calcula el voltaje entre los dos puntos de la superficie a 1 m y a 1.8 m del centro, en la misma línea.
+
+c) ¿A qué distancia del centro el potencial del suelo baja de 50 V?
+
+d) ¿Qué pasa si el electrodo tiene 0.6 m de radio?
+
+:::solucion
+**Paso 1. Resistencia y potencial:** $R = \dfrac{1}{2\pi \cdot 0.02 \cdot 0.3} \approx 26.5\ \Omega$, y $V = 50 \cdot 26.53 \approx 1.33$ kV.
+
+**Paso 2. El potencial en el suelo,** como en la lección "Cálculo de resistencia": $V(r) = \dfrac{I}{2\pi\sigma\,r} = \dfrac{50}{0.1257}\,\dfrac{1}{r} \approx \dfrac{397.9}{r}$ V, con $r$ en metros.
+
+**Paso 3. Entre 1 m y 1.8 m:** $397.9 \cdot \left(1 - \dfrac{1}{1.8}\right) \approx 397.9 \cdot 0.4444 \approx 177$ V.
+
+**Paso 4. Por debajo de 50 V:** $\dfrac{397.9}{r} = 50$ da $r \approx 7.96$ m.
+
+**Paso 5. Con 0.6 m de radio,** $R \approx 13.3\ \Omega$ y el electrodo queda a $\approx 663$ V. Pero el voltaje entre 1 m y 1.8 m sigue en 177 V, y el potencial baja de 50 V a la misma distancia. Esa es la trampa: fuera del electrodo, $V(r) = \dfrac{I}{2\pi\sigma\,r}$ no depende de su radio. Un electrodo más grande baja su propio potencial, pero no el voltaje entre dos puntos del suelo que están fuera de él.
+
+![El potencial del suelo con los dos electrodos](fig-examen-teoria-electromagnetica-unidad-3-e8-s1.svg)
+<!-- FIGURA:
+Tipo: gráfica de dos curvas.
+Elementos: eje horizontal de 0 a 2, con marcas en 0.3, 0.6, 1, 1.8 y 2, y eje vertical de 0 a 1400, con marcas en 0, 400, 800 y 1200. Una curva de línea continua que empieza en (0.3, 1326) con un punto negro y baja como 1/r hasta (2, 199), pasando por (0.6, 663), (1, 398) y (1.8, 221). Un tramo horizontal de línea discontinua de (0, 1326) a (0.3, 1326). Otro tramo horizontal de línea discontinua de (0, 663) a (0.6, 663), con un punto negro en (0.6, 663). Dos líneas verticales de línea punteada en 1 y en 1.8, desde el eje hasta la curva.
+Valores: las marcas de los ejes llevan sus números.
+Flechas: ninguna.
+Etiquetas: debajo del eje horizontal, "r (m)". Encima del eje vertical, en horizontal, "V (V)". Junto al tramo discontinuo de arriba, "electrodo de 0.3 m"; junto al de abajo, "electrodo de 0.6 m". Entre las dos verticales punteadas, "177 V con los dos".
+-->
+
+**Comprobación.** Con $r = 0.3$ m en $V(r)$ sale 1326 V, el potencial del electrodo del paso 1.
+
+**Respuesta:** a) $\boxed{R = 26.5\ \Omega}$ y $\boxed{V = 1.33\ \text{kV}}$. b) $\boxed{177\ \text{V}}$. c) $\boxed{7.96\ \text{m}}$. d) $\boxed{13.3\ \Omega}$ y $\boxed{663\ \text{V}}$ en el electrodo, pero los mismos 177 V entre 1 m y 1.8 m.
+:::

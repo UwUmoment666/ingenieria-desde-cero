@@ -1,0 +1,152 @@
+# Reducción de orden con una solución conocida
+
+Una ecuación lineal homogénea de segundo orden necesita dos soluciones independientes. A veces encuentras una probando, o te la dan, y la otra no aparece. Con la que tienes puedes fabricar la segunda.
+
+## La idea
+
+Si $y_1$ es solución, $c\,y_1$ también lo es, pero no es independiente. La idea es dejar que la constante varíe: probar $y_2 = u(x)\,y_1$. Al sustituir, los términos con $u$ sin derivar se cancelan porque $y_1$ ya es solución, y queda una ecuación en $u'$ de primer orden.
+
+:::analogia
+Es como tener una llave que abre la mitad de una cerradura doble. No necesitas otra llave desde cero: le haces una muesca a la que tienes.
+:::
+
+## Cómo se escribe
+
+Pon la ecuación en forma estándar,
+
+$$ y'' + P(x)\,y' + Q(x)\,y = 0 $$
+
+y prueba $y = u\,y_1$. Al sustituir queda $y_1u'' + (2y_1' + P\,y_1)\,u' = 0$, que es lineal de primer orden en $w = u'$. Su solución lleva a la fórmula
+
+$$ y_2 = y_1\int \frac{e^{-\int P\,dx}}{y_1^2}\,dx $$
+
+sin constantes, porque basta una segunda solución.
+
+:::idea
+Con una solución $y_1$ de $y'' + P\,y' + Q\,y = 0$, la segunda es $y_2 = y_1\displaystyle\int \frac{e^{-\int P\,dx}}{y_1^2}\,dx$. Sale de probar $y = u\,y_1$, que baja la ecuación a primer orden en $u'$.
+:::
+
+## Ejemplo guiado
+
+### Ejemplo 1. A mano
+
+**Enunciado.** $y_1 = e^{2x}$ resuelve $y'' - 4y' + 4y = 0$. Halla otra solución independiente.
+
+**Paso 1.** $y = u\,e^{2x}$: $y' = (u' + 2u)\,e^{2x}$ y $y'' = (u'' + 4u' + 4u)\,e^{2x}$.
+
+**Paso 2.** Sustituye: $e^{2x}\left[u'' + 4u' + 4u - 4u' - 8u + 4u\right] = e^{2x}u'' = 0$.
+
+**Paso 3.** $u'' = 0$, así que $u = c_1x + c_2$. Tomando $u = x$: $y_2 = x\,e^{2x}$.
+
+**Comprobación.** $W(e^{2x}, x\,e^{2x}) = e^{4x} \neq 0$: son independientes.
+
+**Respuesta:** $\boxed{y_2 = x\,e^{2x}}$
+
+### Ejemplo 2. Con la fórmula
+
+**Enunciado.** $y_1 = x^2$ resuelve $x^2y'' - 3xy' + 4y = 0$ para $x > 0$. Halla $y_2$.
+
+**Paso 1. Forma estándar.** $y'' - \dfrac3x\,y' + \dfrac{4}{x^2}\,y = 0$: $P = -\dfrac3x$.
+
+**Paso 2.** $e^{-\int P\,dx} = e^{3\ln x} = x^3$, y $\dfrac{x^3}{y_1^2} = \dfrac{x^3}{x^4} = \dfrac1x$.
+
+**Paso 3.** $y_2 = x^2\displaystyle\int \frac{dx}{x} = x^2\ln x$.
+
+**Comprobación.** $y_2' = 2x\ln x + x$, $y_2'' = 2\ln x + 3$; $x^2y_2'' - 3xy_2' + 4y_2 = (2\ln x + 3)x^2 - (6\ln x + 3)x^2 + 4x^2\ln x = 0$.
+
+**Respuesta:** $\boxed{y_2 = x^2\ln x}$
+
+## Errores comunes
+
+:::cuidado
+- **Usar $P$ sin la forma estándar.** En el ejemplo 2, $P$ es $-\dfrac3x$, no $-3x$: primero se divide entre $x^2$.
+- **Olvidar el signo menos del exponente.** Es $e^{-\int P\,dx}$.
+- **Dejar en $y_2$ un múltiplo de $y_1$.** Si la integral te da $\text{algo} + c$, el $c\,y_1$ ya está en $y_1$; tómalo como cero.
+:::
+
+## En la práctica
+
+:::practica
+Este método explica de dónde sale el $x\,e^{rx}$ de la raíz repetida en la lección siguiente, y el $\ln x$ de las ecuaciones de Cauchy-Euler. También se usa cuando una solución sale de una serie y la otra no.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+$y_1 = e^x$ resuelve $y'' - 2y' + y = 0$. Halla $y_2$.
+
+:::solucion
+**Paso 1.** $P = -2$: $e^{2x}$, y $\dfrac{e^{2x}}{e^{2x}} = 1$.
+
+**Paso 2.** $y_2 = e^x\displaystyle\int dx = x\,e^x$.
+
+**Comprobación.** $y_2' = (x + 1)e^x$, $y_2'' = (x + 2)e^x$; $(x + 2) - 2(x + 1) + x = 0$.
+
+**Respuesta:** $\boxed{y_2 = x\,e^x}$
+:::
+
+### Ejercicio 2 (nivel 1)
+
+$y_1 = e^x$ resuelve $y'' - y = 0$. Halla $y_2$.
+
+:::solucion
+**Paso 1.** $P = 0$: $\dfrac{1}{e^{2x}} = e^{-2x}$.
+
+**Paso 2.** $y_2 = e^x\displaystyle\int e^{-2x}dx = e^x\left(-\tfrac12e^{-2x}\right) = -\tfrac12e^{-x}$. Como cualquier múltiplo sirve, $y_2 = e^{-x}$.
+
+**Comprobación.** $(e^{-x})'' - e^{-x} = 0$.
+
+**Respuesta:** $\boxed{y_2 = e^{-x}}$
+:::
+
+### Ejercicio 3 (nivel 2)
+
+$y_1 = x$ resuelve $x^2y'' + xy' - y = 0$ para $x > 0$. Halla $y_2$.
+
+:::solucion
+**Paso 1.** Forma estándar: $P = \dfrac1x$, $e^{-\ln x} = \dfrac1x$, y $\dfrac{1/x}{x^2} = x^{-3}$.
+
+**Paso 2.** $y_2 = x\displaystyle\int x^{-3}dx = x\left(-\dfrac{1}{2x^2}\right) = -\dfrac{1}{2x}$. Tomamos $y_2 = \dfrac1x$.
+
+**Comprobación.** $y_2' = -\dfrac{1}{x^2}$, $y_2'' = \dfrac{2}{x^3}$; $\dfrac2x - \dfrac1x - \dfrac1x = 0$.
+
+**Respuesta:** $\boxed{y_2 = \dfrac1x}$
+:::
+
+### Ejercicio 4 (nivel 2)
+
+$y_1 = \cos 3x$ resuelve $y'' + 9y = 0$. Halla $y_2$ en un intervalo donde $\cos 3x \neq 0$.
+
+:::solucion
+**Paso 1.** $P = 0$: $\dfrac{1}{\cos^2 3x} = \sec^2 3x$.
+
+**Paso 2.** $y_2 = \cos 3x\displaystyle\int \sec^2 3x\,dx = \cos 3x \cdot \tfrac13\tan 3x = \tfrac13\sin 3x$.
+
+**Comprobación.** $\left(\tfrac13\sin 3x\right)'' = -3\sin 3x = -9 \cdot \tfrac13\sin 3x$.
+
+**Respuesta:** $\boxed{y_2 = \tfrac13\sin 3x}$
+:::
+
+### Ejercicio 5 (nivel 3)
+
+$y_1 = x^4$ resuelve $x^2y'' - 7xy' + 16y = 0$ para $x > 0$. Halla $y_2$ y resuelve el problema con $y(1) = 1$, $y'(1) = 0$.
+
+:::solucion
+**Paso 1.** $P = -\dfrac7x$: $e^{7\ln x} = x^7$, y $\dfrac{x^7}{x^8} = \dfrac1x$. Entonces $y_2 = x^4\ln x$.
+
+**Paso 2.** $y = c_1x^4 + c_2x^4\ln x$. $y(1) = c_1 = 1$.
+
+**Paso 3.** $y' = 4c_1x^3 + c_2(4x^3\ln x + x^3)$; $y'(1) = 4 + c_2 = 0$, así que $c_2 = -4$.
+
+**Comprobación.** $y = x^4 - 4x^4\ln x$: $y' = -16x^3\ln x$, $y'' = -48x^2\ln x - 16x^2$; $x^2y'' - 7xy' + 16y = -48x^4\ln x - 16x^4 + 112x^4\ln x + 16x^4 - 64x^4\ln x = 0$.
+
+**Respuesta:** $\boxed{y = x^4 - 4x^4\ln x}$
+:::
+
+## Resumen
+
+- Con una solución $y_1$, se prueba $y = u\,y_1$ y la ecuación baja a primer orden en $u'$.
+- La fórmula es $y_2 = y_1\displaystyle\int \frac{e^{-\int P\,dx}}{y_1^2}\,dx$, con $P$ de la forma estándar.
+- Cualquier múltiplo de $y_2$ sirve, y lo que sea múltiplo de $y_1$ se descarta.
+- Es el origen de $x\,e^{rx}$ y de $\ln x$ en las lecciones que siguen.

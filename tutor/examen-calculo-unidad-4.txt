@@ -1,0 +1,283 @@
+# Ejercicios tipo examen: Unidad 4
+
+En las lecciones de la Unidad 4, cada ejercicio pedía una fórmula: un área, un volumen, una longitud. En un examen, el mismo problema pide decidir cuál fórmula, dibujar la región, hallar los cortes, ver si la integral es impropia y comprobar el resultado por otro camino. Aquí hay ocho problemas, del más llevadero al más difícil, con varias trampas: áreas con signo que se cancelan, asíntotas escondidas dentro del intervalo y curvas que hay que recorrer una sola vez.
+
+## Cómo usar esta página
+
+- Resuelve cada ejercicio en papel antes de abrir su solución. Si te atascas más de veinte minutos en un literal, abre la solución, lee solo ese paso y sigue por tu cuenta.
+- Dibuja siempre la región o la curva. La mitad de los errores de esta unidad son límites mal puestos.
+- Antes de usar $F(b) - F(a)$, revisa que la función sea continua en todo el intervalo.
+- Comprueba cada resultado con una cota: un rectángulo, un cilindro o un segmento que lo contenga.
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 3)
+
+Sea $f(x) = x^2 - 2x$ en $[0, 3]$.
+
+a) Calcula $\int_0^3 f(x)\,dx$ con la definición, como límite de sumas de Riemann por la derecha.
+
+b) Comprueba el resultado con el segundo teorema fundamental.
+
+c) El resultado de a) no es el área entre la curva y el eje $x$. Explica por qué y calcula esa área.
+
+:::solucion
+**Paso 1. a), los tramos.** $\Delta x = \dfrac{3}{n}$ y $x_i = \dfrac{3i}{n}$. Entonces $f(x_i) = \dfrac{9i^2}{n^2} - \dfrac{6i}{n}$.
+
+**Paso 2. a), la suma.**
+
+$$ \sum_{i=1}^{n}\left(\frac{9i^2}{n^2} - \frac{6i}{n}\right)\frac{3}{n} = \frac{27}{n^3}\cdot\frac{n(n + 1)(2n + 1)}{6} - \frac{18}{n^2}\cdot\frac{n(n + 1)}{2} $$
+
+**Paso 3. a), el límite.** El primer término tiende a $\dfrac{27 \cdot 2}{6} = 9$ y el segundo a $\dfrac{18}{2} = 9$. La integral es $9 - 9 = 0$.
+
+**Paso 4. b).** $\dfrac{x^3}{3} - x^2\Big|_0^3 = 9 - 9 = 0$.
+
+**Paso 5. c), el signo.** $f(x) = x(x - 2)$ es negativa entre 0 y 2 y positiva entre 2 y 3. La integral resta el área de abajo de la de arriba, y aquí son iguales.
+
+**Paso 6. c), el área.** Se parte en 2 y se suma cada parte con su signo corregido:
+
+$$ \int_0^2 (2x - x^2)\,dx + \int_2^3 (x^2 - 2x)\,dx = \frac{4}{3} + \frac{4}{3} = \frac{8}{3} $$
+
+**Comprobación.** $\int_2^3 (x^2 - 2x)\,dx = (9 - 9) - \left(\dfrac{8}{3} - 4\right) = \dfrac{4}{3}$, igual a la parte de abajo: por eso la integral da 0.
+
+**Respuesta:** a) y b) $\boxed{0}$. c) Porque la parte bajo el eje cuenta negativa; el área es $\boxed{\dfrac{8}{3}}$.
+:::
+
+### Ejercicio 2 (nivel 3)
+
+Sea $F(x) = \int_0^x (t - 2)e^{-t}\,dt$ para $x \ge 0$.
+
+a) Calcula $F'(x)$ y $F''(x)$ sin calcular la integral.
+
+b) Halla dónde $F$ crece, dónde decrece y su mínimo.
+
+c) Halla dónde $F$ es cóncava hacia arriba y hacia abajo, y su punto de inflexión.
+
+d) Calcula $F(x)$ con una antiderivada, y el valor mínimo.
+
+e) Calcula $\lim_{x \to \infty} F(x)$. ¿Qué integral impropia es?
+
+f) Dibuja la gráfica de $F$.
+
+:::solucion
+**Paso 1. a).** Por el primer teorema, $F'(x) = (x - 2)e^{-x}$. Con la regla del producto, $F''(x) = e^{-x} - (x - 2)e^{-x} = (3 - x)e^{-x}$.
+
+**Paso 2. b).** $e^{-x} > 0$, así que el signo de $F'$ es el de $x - 2$: $F$ decrece en $[0, 2]$ y crece desde 2. Hay un mínimo en $x = 2$.
+
+**Paso 3. c).** El signo de $F''$ es el de $3 - x$: cóncava hacia arriba en $[0, 3)$ y hacia abajo desde 3. Inflexión en $x = 3$.
+
+**Paso 4. d), la antiderivada.** Por partes, derivando $t - 2$ e integrando $e^{-t}$: $\int (t - 2)e^{-t}\,dt = -(t - 2)e^{-t} - e^{-t} = (1 - t)e^{-t}$. Entonces
+
+$$ F(x) = (1 - t)e^{-t}\Big|_0^x = (1 - x)e^{-x} - 1 $$
+
+El mínimo: $F(2) = -e^{-2} - 1 \approx -1.135$.
+
+**Paso 5. e).** $\lim_{x \to \infty}F(x) = \int_0^\infty (t - 2)e^{-t}\,dt$. Como $xe^{-x} \to 0$ y $e^{-x} \to 0$, $F(x) \to -1$. La integral impropia converge a $-1$, y $y = -1$ es una asíntota horizontal.
+
+**Paso 6. f).** $F(0) = 0$, $F(1) = -1$, $F(2) \approx -1.135$, $F(3) = -2e^{-3} - 1 \approx -1.100$.
+
+![La gráfica de F(x) = (1 − x)e^(−x) − 1 con su mínimo y su asíntota](fig-examen-calculo-unidad-4-e2-s1.svg)
+<!-- FIGURA:
+Tipo: gráfica, ancho 340.
+Elementos: eje x de −0.3 a 7 con marcas en 1, 2, 3, 4, 5 y 6. Eje y de −1.4 a 0.3 con marcas en −1.2, −1, −0.5 y 0. La curva y = (1 − x)e^(−x) − 1 en línea continua, de x = 0 a x = 6.8: empieza en (0, 0), baja cruzando (1, −1), llega a su punto más bajo en (2, −1.135), sube pasando por (3, −1.100) y (5, −1.027) y se acerca a −1 por debajo. Una recta horizontal punteada y = −1, de x = 0 a x = 7. Puntos marcados en (0, 0), (2, −1.135) y (3, −1.100).
+Valores: las marcas de los ejes llevan sus números.
+Flechas: solo las puntas de los ejes.
+Etiquetas: "y = −1" junto a la recta punteada, arriba, a la derecha. "mínimo" debajo de (2, −1.135). "inflexión" debajo de (3, −1.100), a la derecha. Ejes con su letra junto a la punta.
+-->
+
+**Comprobación.** Derivando la $F$ de d): $-e^{-x} - (1 - x)e^{-x} = (x - 2)e^{-x}$, que es el integrando. Y $F(0) = 1 - 1 = 0$.
+
+**Respuesta:** a) $F'(x) = (x - 2)e^{-x}$, $F''(x) = (3 - x)e^{-x}$. b) Mínimo en $\boxed{x = 2}$. c) Inflexión en $\boxed{x = 3}$. d) $\boxed{F(x) = (1 - x)e^{-x} - 1}$, mínimo $\boxed{-1 - e^{-2}}$. e) $\boxed{-1}$, es $\int_0^\infty (t - 2)e^{-t}\,dt$.
+:::
+
+### Ejercicio 3 (nivel 3)
+
+Decide si cada integral converge y, si converge, calcúlala.
+
+a) $\int_0^\infty e^{-x}\sin x\,dx$
+
+b) $\int_0^{1/2}\dfrac{dx}{x(1 - x)}$
+
+c) $\int_2^\infty \dfrac{dx}{x(\ln x)^2}$
+
+d) $\int_0^\infty \dfrac{dx}{(x + 1)\sqrt{x}}$. Pista: tiene los dos problemas a la vez.
+
+:::solucion
+**Paso 1. a), la antiderivada.** Por partes dos veces, como en "Integración por partes" (el caso que vuelve a la integral original): $\int e^{-x}\sin x\,dx = -\dfrac{e^{-x}(\sin x + \cos x)}{2}$.
+
+**Paso 2. a), el límite.** Hasta $b$: $-\dfrac{e^{-b}(\sin b + \cos b)}{2} + \dfrac{1}{2}$. El paréntesis está entre $-2$ y 2, y $e^{-b} \to 0$, así que el primer término tiende a 0 (emparedado). Converge a $\dfrac{1}{2}$.
+
+**Paso 3. b).** El integrando se va al infinito en 0. Con fracciones parciales, $\dfrac{1}{x(1 - x)} = \dfrac{1}{x} + \dfrac{1}{1 - x}$, y su antiderivada es $\ln x - \ln(1 - x)$ en $(0, 1)$. De $c$ a $\dfrac{1}{2}$: $0 - \ln c + \ln(1 - c)$. Con $c \to 0^+$, $-\ln c \to \infty$: diverge.
+
+**Paso 4. c).** Con $u = \ln x$, $du = \dfrac{dx}{x}$; los límites pasan a $\ln 2$ y $\infty$: $\int_{\ln 2}^{\infty}\dfrac{du}{u^2} = \lim_{b \to \infty}\left(\dfrac{1}{\ln 2} - \dfrac{1}{b}\right) = \dfrac{1}{\ln 2}$. Converge.
+
+**Paso 5. d), los dos problemas.** El integrando se va al infinito en 0, y el intervalo no termina. Con $u = \sqrt{x}$: $x = u^2$, $dx = 2u\,du$, y los límites siguen siendo 0 e $\infty$:
+
+$$ \int_0^\infty \frac{2u\,du}{(u^2 + 1)u} = 2\int_0^\infty \frac{du}{1 + u^2} = 2\lim_{b \to \infty}\arctan b = \pi $$
+
+Después del cambio, el integrando ya no se va al infinito en 0: solo queda el límite en $\infty$.
+
+**Comprobación.** a) Con $b = 20$, el término que se va es menor que $e^{-20}$: el valor es 0.5. c) $\dfrac{1}{\ln 2} \approx 1.443$.
+
+**Respuesta:** a) $\boxed{\dfrac{1}{2}}$. b) $\boxed{\text{diverge}}$. c) $\boxed{\dfrac{1}{\ln 2}}$. d) $\boxed{\pi}$
+:::
+
+### Ejercicio 4 (nivel 3)
+
+Sea $R$ la región entre $y = \sqrt{x}$ y $y = \dfrac{x}{2}$.
+
+a) Halla los cortes y el área de $R$.
+
+b) Halla el volumen al girar $R$ alrededor del eje $x$.
+
+c) Halla el volumen al girar $R$ alrededor del eje $y$, con capas. Comprueba con arandelas.
+
+d) Halla el volumen al girar $R$ alrededor de la recta $y = 2$.
+
+:::solucion
+**Paso 1. a), cortes.** $\sqrt{x} = \dfrac{x}{2}$ da $x = \dfrac{x^2}{4}$: $x = 0$ y $x = 4$. Con $x = 1$, $\sqrt{1} = 1 > 0.5$: arriba va la raíz.
+
+**Paso 2. a), área.** $\int_0^4 \left(\sqrt{x} - \dfrac{x}{2}\right)dx = \dfrac{2}{3} \cdot 8 - 4 = \dfrac{4}{3}$.
+
+![La región entre y = √x e y = x/2, y la recta y = 2](fig-examen-calculo-unidad-4-e4-s1.svg)
+<!-- FIGURA:
+Tipo: gráfica, ancho 340, con la misma escala en los dos ejes.
+Elementos: eje x de −0.5 a 5 con marcas en 1, 2, 3 y 4. Eje y de −0.5 a 2.8 con marcas en 1 y 2. La curva y = √x en línea continua, de x = 0 a x = 4.6. La recta y = x/2 en línea discontinua, de x = 0 a x = 4.6. Región con rayado diagonal entre las dos, de x = 0 a x = 4. Puntos marcados en (0, 0) y (4, 2). Una recta horizontal punteada y = 2, de x = 0 a x = 4.8.
+Valores: las marcas de los ejes llevan sus números.
+Flechas: solo las puntas de los ejes.
+Etiquetas: "y = √x" junto a la curva, arriba a la izquierda, cerca de (1.2, 1.4). "y = x/2" junto a la recta, abajo a la derecha, cerca de (3, 1.2). "(4, 2)" a la derecha de su punto, debajo de la recta punteada. "y = 2" junto a la recta punteada, a la izquierda, arriba. Ejes con su letra junto a la punta.
+-->
+
+**Paso 3. b), arandelas en $x$.** Radio exterior $\sqrt{x}$, interior $\dfrac{x}{2}$: $\pi\int_0^4 \left(x - \dfrac{x^2}{4}\right)dx = \pi\left(8 - \dfrac{16}{3}\right) = \dfrac{8\pi}{3}$.
+
+**Paso 4. c), capas.** Radio $x$, altura $\sqrt{x} - \dfrac{x}{2}$: $2\pi\int_0^4 \left(x^{3/2} - \dfrac{x^2}{2}\right)dx = 2\pi\left(\dfrac{64}{5} - \dfrac{32}{3}\right) = \dfrac{64\pi}{15}$.
+
+**Paso 5. c), arandelas en $y$.** De lado: la recta es $x = 2y$ y la curva, $x = y^2$, con $y$ de 0 a 2. Más lejos del eje $y$ está la recta: $\pi\int_0^2 (4y^2 - y^4)\,dy = \pi\left(\dfrac{32}{3} - \dfrac{32}{5}\right) = \dfrac{64\pi}{15}$.
+
+**Paso 6. d), arandelas en $x$.** Desde $y = 2$, la recta $y = \dfrac{x}{2}$ queda más lejos: radio exterior $2 - \dfrac{x}{2}$, interior $2 - \sqrt{x}$.
+
+$$ \pi\int_0^4 \left[\left(2 - \frac{x}{2}\right)^2 - \left(2 - \sqrt{x}\right)^2\right]dx = \pi\int_0^4 \left(4\sqrt{x} - 3x + \frac{x^2}{4}\right)dx = \pi\left(\frac{64}{3} - 24 + \frac{16}{3}\right) = \frac{8\pi}{3} $$
+
+**Comprobación.** d) con capas en $y$: radio $2 - y$, altura $2y - y^2$; $2\pi\int_0^2 (2 - y)(2y - y^2)\,dy = \dfrac{8\pi}{3}$. Que b) y d) den lo mismo es una coincidencia de esta región; por eso conviene comprobar d) por otro camino.
+
+**Respuesta:** a) cortes en $x = 0$ y $x = 4$, área $\boxed{\dfrac{4}{3}}$. b) $\boxed{\dfrac{8\pi}{3}}$. c) $\boxed{\dfrac{64\pi}{15}}$. d) $\boxed{\dfrac{8\pi}{3}}$
+:::
+
+### Ejercicio 5 (nivel 3)
+
+a) Halla dónde se cortan los círculos $r = 2\sin\theta$ y $r = 2\cos\theta$, y el área de la región que está dentro de los dos.
+
+b) Halla el área dentro de la cardioide $r = 1 + \cos\theta$ y fuera del círculo $r = 1$.
+
+c) Halla el área dentro del círculo $r = 1$ y fuera de la cardioide.
+
+d) Comprueba b) y c) con el área de la cardioide, $\dfrac{3\pi}{2}$, y la del círculo, $\pi$.
+
+:::solucion
+**Paso 1. a), cortes.** $2\sin\theta = 2\cos\theta$ da $\tan\theta = 1$: $\theta = \dfrac{\pi}{4}$. Los dos círculos pasan además por el polo, pero con ángulos distintos ($\theta = 0$ en uno y $\theta = \dfrac{\pi}{2}$ en el otro).
+
+**Paso 2. a), área.** La región común es simétrica respecto de la recta $\theta = \dfrac{\pi}{4}$. De 0 a $\dfrac{\pi}{4}$ la limita $r = 2\sin\theta$:
+
+$$ 2 \cdot \frac{1}{2}\int_0^{\pi/4} 4\sin^2\theta\,d\theta = 4\left(\frac{\theta}{2} - \frac{\sin 2\theta}{4}\right)\Big|_0^{\pi/4} = 4\left(\frac{\pi}{8} - \frac{1}{4}\right) = \frac{\pi}{2} - 1 $$
+
+**Paso 3. b), cortes.** $1 + \cos\theta = 1$ da $\cos\theta = 0$: $\theta = \pm\dfrac{\pi}{2}$. Entre ellos la cardioide queda afuera.
+
+**Paso 4. b), área.** $\dfrac{1}{2}\int_{-\pi/2}^{\pi/2}\left[(1 + \cos\theta)^2 - 1\right]d\theta = \dfrac{1}{2}\int_{-\pi/2}^{\pi/2}\left(2\cos\theta + \cos^2\theta\right)d\theta = \dfrac{1}{2}\left(4 + \dfrac{\pi}{2}\right) = 2 + \dfrac{\pi}{4}$.
+
+**Paso 5. c), área.** Ahora de $\dfrac{\pi}{2}$ a $\dfrac{3\pi}{2}$, donde el círculo queda afuera: $\dfrac{1}{2}\int_{\pi/2}^{3\pi/2}\left(-2\cos\theta - \cos^2\theta\right)d\theta = \dfrac{1}{2}\left(4 - \dfrac{\pi}{2}\right) = 2 - \dfrac{\pi}{4}$.
+
+![El círculo r = 1 y la cardioide r = 1 + cos θ](fig-examen-calculo-unidad-4-e5-s1.svg)
+<!-- FIGURA:
+Tipo: gráfica, ancho 340, con la misma escala en los dos ejes.
+Elementos: eje x de −1.4 a 2.4 con marcas en −1, 1 y 2. Eje y de −1.6 a 1.6 con marcas en −1 y 1. El círculo de centro (0, 0) y radio 1 en línea discontinua. La cardioide x = (1 + cos θ)cos θ, y = (1 + cos θ)sin θ, con θ de 0 a 2π, en línea continua: pasa por (2, 0), (0, 1), (0, 0) y (0, −1). Puntos marcados en (0, 1) y (0, −1), donde se cortan.
+Valores: las marcas de los ejes llevan sus números.
+Flechas: solo las puntas de los ejes.
+Etiquetas: "r = 1 + cos θ" arriba a la derecha de la cardioide, cerca de (1.6, 1.2). "r = 1" a la izquierda del círculo, cerca de (−1.2, 0.7). Ejes con su letra junto a la punta.
+-->
+
+**Paso 6. d).** Cardioide menos círculo es lo que solo tiene la cardioide menos lo que solo tiene el círculo, es decir, b) − c). Por un lado, $\dfrac{3\pi}{2} - \pi = \dfrac{\pi}{2}$; por el otro, $\left(2 + \dfrac{\pi}{4}\right) - \left(2 - \dfrac{\pi}{4}\right) = \dfrac{\pi}{2}$. Cuadra.
+
+**Comprobación.** a) $\dfrac{\pi}{2} - 1 \approx 0.571$: cabe en el cuadrado de lado 1 entre $(0, 0)$ y $(1, 1)$, que es donde se cruzan los dos círculos. c) $2 - \dfrac{\pi}{4} \approx 1.215$, menos que el semicírculo de la izquierda, $\dfrac{\pi}{2} \approx 1.571$.
+
+**Respuesta:** a) en $\theta = \dfrac{\pi}{4}$ (y en el polo); área $\boxed{\dfrac{\pi}{2} - 1}$. b) $\boxed{2 + \dfrac{\pi}{4}}$. c) $\boxed{2 - \dfrac{\pi}{4}}$. d) Las dos diferencias valen $\dfrac{\pi}{2}$.
+:::
+
+### Ejercicio 6 (nivel 3)
+
+a) Halla la longitud del astroide $x = \cos^3 t$, $y = \sin^3 t$, con $0 \le t \le 2\pi$.
+
+b) Un cable cuelga entre dos postes con la forma $y = \dfrac{e^x + e^{-x}}{2}$, de $x = -1$ a $x = 1$ (en decenas de metros). ¿Cuánto cable hace falta?
+
+c) Comprueba con la fórmula polar que el círculo $r = 2\sin\theta$, recorrido con $0 \le \theta \le \pi$, mide $2\pi$. ¿Qué pasa si usas $0 \le \theta \le 2\pi$?
+
+:::solucion
+**Paso 1. a), derivadas.** $\dfrac{dx}{dt} = -3\cos^2 t\sin t$, $\dfrac{dy}{dt} = 3\sin^2 t\cos t$. La suma de cuadrados es $9\sin^2 t\cos^2 t(\cos^2 t + \sin^2 t) = 9\sin^2 t\cos^2 t$.
+
+**Paso 2. a), el signo.** La raíz es $3\lvert\sin t\cos t\rvert$, que cambia de fórmula en cada cuarto de vuelta. Por simetría, se mide el primer cuarto, donde los dos son positivos, y se multiplica por 4:
+
+$$ 4\int_0^{\pi/2} 3\sin t\cos t\,dt = 12 \cdot \frac{\sin^2 t}{2}\Big|_0^{\pi/2} = 6 $$
+
+**Paso 3. b), el cuadrado perfecto.** $\dfrac{dy}{dx} = \dfrac{e^x - e^{-x}}{2}$. Entonces $1 + \left(\dfrac{dy}{dx}\right)^2 = \dfrac{4 + e^{2x} - 2 + e^{-2x}}{4} = \left(\dfrac{e^x + e^{-x}}{2}\right)^2$.
+
+**Paso 4. b), integrar.** $\int_{-1}^{1}\dfrac{e^x + e^{-x}}{2}\,dx = \dfrac{e^x - e^{-x}}{2}\Big|_{-1}^{1} = e - e^{-1} \approx 2.350$ decenas de metros, unos 23.5 m.
+
+**Paso 5. c).** $r^2 + \left(\dfrac{dr}{d\theta}\right)^2 = 4\sin^2\theta + 4\cos^2\theta = 4$: $\int_0^\pi 2\,d\theta = 2\pi$, el perímetro de un círculo de radio 1. Con $\theta$ de 0 a $2\pi$, el círculo se recorre dos veces y sale $4\pi$.
+
+**Comprobación.** a) El astroide pasa por $(1, 0)$, $(0, 1)$, $(-1, 0)$ y $(0, -1)$, así que mide más que el cuadrado que une esos cuatro puntos, $4\sqrt{2} \approx 5.66$; 6 lo cumple. b) Los postes están en $(\pm 1, 1.543)$ y el punto más bajo es $(0, 1)$; dos segmentos rectos del centro a los postes miden $2\sqrt{1 + 0.543^2} \approx 2.276$, un poco menos que el cable.
+
+**Respuesta:** a) $\boxed{6}$. b) $\boxed{e - e^{-1}}$ decenas de metros, $\approx 23.5$ m. c) $\boxed{2\pi}$; con $0 \le \theta \le 2\pi$ se cuenta dos veces.
+:::
+
+### Ejercicio 7 (nivel 3)
+
+a) Halla el valor promedio de $\lvert\sin x\rvert$ en $[0, 10\pi]$.
+
+b) Calcula $\int_{-2}^{2}\left(x^3\cos x + \sqrt{4 - x^2}\right)dx$ sin integrar por partes ni sustituir.
+
+c) Halla el valor promedio de $\dfrac{1}{x^2}$ en $[1, 3]$ y el punto $c$ donde se alcanza.
+
+d) Calcula $\int_0^{2\pi}\sin^2(3x)\,dx$ usando el período.
+
+:::solucion
+**Paso 1. a).** $\lvert\sin x\rvert$ tiene período $\pi$, y en $[0, \pi]$ integra $\int_0^\pi \sin x\,dx = 2$. En $[0, 10\pi]$ hay diez períodos: 20. El promedio es $\dfrac{20}{10\pi} = \dfrac{2}{\pi}$.
+
+**Paso 2. b), la parte impar.** $x^3$ es impar y $\cos x$ es par: el producto es impar e integra 0 en $[-2, 2]$.
+
+**Paso 3. b), la parte geométrica.** $y = \sqrt{4 - x^2}$ es la mitad de arriba del círculo de radio 2. Su área es $\dfrac{1}{2}\pi \cdot 4 = 2\pi$.
+
+**Paso 4. c).** $\int_1^3 x^{-2}\,dx = -\dfrac{1}{x}\Big|_1^3 = 1 - \dfrac{1}{3} = \dfrac{2}{3}$. Promedio: $\dfrac{2/3}{2} = \dfrac{1}{3}$. Y $\dfrac{1}{c^2} = \dfrac{1}{3}$ da $c = \sqrt{3} \approx 1.732$, que está en $[1, 3]$.
+
+**Paso 5. d).** $\sin^2(3x) = \dfrac{1}{2} - \dfrac{\cos 6x}{2}$ tiene período $\dfrac{\pi}{3}$, y su promedio es $\dfrac{1}{2}$. En $[0, 2\pi]$, la integral es $\dfrac{1}{2} \cdot 2\pi = \pi$.
+
+**Comprobación.** a) $\dfrac{2}{\pi} \approx 0.637$, igual que el promedio de $\sin x$ en $[0, \pi]$: el valor absoluto repite ese arco. c) $\dfrac{1}{x^2}$ va de 1 a $\dfrac{1}{9}$; el promedio $\dfrac{1}{3}$ está entre los dos.
+
+**Respuesta:** a) $\boxed{\dfrac{2}{\pi}}$. b) $\boxed{2\pi}$. c) promedio $\boxed{\dfrac{1}{3}}$, en $\boxed{c = \sqrt{3}}$. d) $\boxed{\pi}$
+:::
+
+### Ejercicio 8 (nivel 3)
+
+a) Un compañero escribe $\int_0^{3\pi/4}\sec^2 x\,dx = \tan\dfrac{3\pi}{4} - \tan 0 = -1$. ¿Por qué el resultado no puede ser correcto? ¿Cuánto vale la integral?
+
+b) $\int_{-1}^{1}x^{-2/3}\,dx$ también tiene un punto malo en 0. ¿Converge?
+
+c) Otro compañero dice que $\int_{-\infty}^{\infty}x\,dx = 0$, porque $\int_{-b}^{b}x\,dx = 0$ para todo $b$. ¿Tiene razón?
+
+d) Sea $G(x) = \int_{\sin x}^{1}\sqrt{1 - t^2}\,dt$, con $0 \le x \le \dfrac{\pi}{2}$. Calcula $G(0)$ sin integrar, $G\left(\dfrac{\pi}{2}\right)$ y $G'(x)$. ¿$G$ crece o decrece?
+
+:::solucion
+**Paso 1. a), la señal.** $\sec^2 x > 0$, así que la integral no puede ser negativa.
+
+**Paso 2. a), el punto malo.** $\sec^2 x$ se va al infinito en $x = \dfrac{\pi}{2}$, que está dentro del intervalo. La mitad izquierda es $\lim_{c \to \pi/2^-}\tan c = \infty$: la integral diverge.
+
+**Paso 3. b).** Se parte en 0. $\int_c^1 x^{-2/3}\,dx = 3 - 3c^{1/3} \to 3$, y la otra mitad, por simetría (el integrando es par), también da 3. Converge a 6. Un punto malo no siempre hace divergir: depende de lo rápido que crezca.
+
+**Paso 4. c).** No. Con los dos extremos infinitos, las dos mitades van por separado, y $\int_0^\infty x\,dx = \lim_{b \to \infty}\dfrac{b^2}{2} = \infty$ ya diverge. El límite simétrico da 0 porque las dos mitades infinitas se cancelan, y eso no está permitido.
+
+**Paso 5. d), $G(0)$.** $G(0) = \int_0^1 \sqrt{1 - t^2}\,dt$ es un cuarto del círculo de radio 1: $\dfrac{\pi}{4}$. Y $G\left(\dfrac{\pi}{2}\right) = \int_1^1 = 0$.
+
+**Paso 6. d), $G'$.** La $x$ está en el límite de abajo, dentro de $\sin x$: $G'(x) = -\sqrt{1 - \sin^2 x}\cdot\cos x = -\cos x\cdot\cos x = -\cos^2 x$, porque $\cos x \ge 0$ en el intervalo. Como $G' \le 0$, $G$ decrece, de $\dfrac{\pi}{4}$ a 0.
+
+**Comprobación.** d) Integrando $G'$: $\int_0^{\pi/2}(-\cos^2 x)\,dx = -\dfrac{\pi}{4}$, y $G\left(\dfrac{\pi}{2}\right) - G(0) = 0 - \dfrac{\pi}{4}$. Cuadra.
+
+**Respuesta:** a) Es positiva; $\boxed{\text{diverge}}$ por la asíntota en $\dfrac{\pi}{2}$. b) $\boxed{\text{converge a } 6}$. c) No: $\boxed{\text{diverge}}$. d) $G(0) = \boxed{\dfrac{\pi}{4}}$, $G\left(\dfrac{\pi}{2}\right) = 0$, $G'(x) = \boxed{-\cos^2 x}$; decrece.
+:::

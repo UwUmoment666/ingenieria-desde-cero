@@ -1,0 +1,166 @@
+# Cálculo de la inductancia mutua
+
+En la lección "Inductancia mutua" de Circuitos, $M$ era un dato de la pareja de inductores, y en "Coeficiente de acoplamiento" se medía qué tan bien acoplados estaban con $k$. Aquí calculas los dos a partir de las vueltas, el núcleo y la forma, igual que hiciste con $L$ en la lección anterior.
+
+## La idea
+
+La corriente del inductor 1 crea un flujo. Una parte de ese flujo atraviesa también las vueltas del inductor 2. Si la corriente cambia, ese flujo cambia, y por la ley de Faraday aparece una fuerza electromotriz (fem) en el inductor 2. La inductancia mutua mide cuánto flujo le llega al inductor 2 por cada amperio del inductor 1.
+
+:::analogia
+Piensa en dos jardines vecinos y un aspersor en el primero. Parte del agua cae en el jardín de al lado. Cuánta agua le llega al vecino depende de qué tan cerca están y de si hay un muro entre los dos. El núcleo de hierro es como un canal que lleva toda el agua al otro jardín.
+:::
+
+## Cómo se escribe
+
+### La definición
+
+Llama $\Phi_{21}$ al flujo que la corriente $I_1$ del inductor 1 hace pasar por cada vuelta del inductor 2. Con $N_2$ vueltas:
+
+$$ M = \frac{N_2\,\Phi_{21}}{I_1} $$
+
+en henrios. Si la corriente cambia, la fem en el inductor 2 tiene tamaño $M\,\dfrac{di_1}{dt}$, que es la ley de "Inductancia mutua".
+
+### Da lo mismo en los dos sentidos
+
+Si la corriente pasa por el inductor 2 y se mira el flujo en el 1, $M = \dfrac{N_1\,\Phi_{12}}{I_2}$, y sale el mismo número. Circuitos lo daba como regla; se puede demostrar con la energía del campo, pero aquí no se hace. Sirve para elegir el sentido más fácil de calcular.
+
+### En un núcleo común
+
+Si los dos inductores abrazan el mismo núcleo, de reluctancia $\mathcal{R}$, y todo el flujo pasa por los dos, el inductor 1 crea $\Phi = \dfrac{N_1\,I_1}{\mathcal{R}}$ y todo ese flujo cruza las $N_2$ vueltas:
+
+$$ M = \frac{N_1\,N_2}{\mathcal{R}} $$
+
+Con $L_1 = \dfrac{N_1^2}{\mathcal{R}}$ y $L_2 = \dfrac{N_2^2}{\mathcal{R}}$, resulta $M = \sqrt{L_1 L_2}$: el coeficiente de acoplamiento
+
+$$ k = \frac{M}{\sqrt{L_1 L_2}} $$
+
+vale 1. Es el caso del transformador ideal.
+
+### Con fugas
+
+Si solo una parte del flujo de cada inductor cruza al otro, el resto se fuga por el aire y $M$ baja. Cuando esa parte es la misma fracción en los dos sentidos, $k$ es justo esa fracción.
+
+![Dos inductores en el mismo núcleo](fig-calculo-de-inductancia-mutua-01.svg)
+<!-- FIGURA:
+Tipo: ilustración de un núcleo magnético. Mide 340 unidades de ancho.
+Elementos: el mismo dibujo de `fig-fem-por-flujo-variable-02.svg`: un marco rectangular de doble línea, con un inductor de cuatro trazos en la columna izquierda y otro de dos trazos en la columna derecha, cada uno con dos cables horizontales hacia fuera terminados en círculos pequeños sin relleno, y una línea auxiliar punteada cerrada por el centro de la banda con una punta de flecha en su tramo superior hacia la derecha. Además, junto a la columna izquierda, por fuera del marco, un arco auxiliar punteado que sale de la parte de arriba de la columna, se curva por el aire hacia la izquierda y vuelve a la parte de abajo de la columna, sin pasar por la columna derecha: el flujo que se fuga.
+Valores: a la izquierda del inductor izquierdo, "N1"; a la derecha del derecho, "N2", con la N en cursiva y el número como subíndice.
+Flechas: una flecha de corriente encima del cable de arriba del inductor izquierdo, hacia la derecha, hacia el núcleo, con "I1". En el arco de fuga, una punta de flecha que apunta hacia abajo en su punto más a la izquierda.
+Etiquetas: dentro del hueco del núcleo, junto al tramo superior de la línea punteada, "Φ21". Junto al arco de fuga, "fuga".
+-->
+
+:::idea
+La inductancia mutua es el flujo que un inductor hace pasar por las vueltas del otro, por amperio:
+
+$$ M = \frac{N_2\,\Phi_{21}}{I_1} = \frac{N_1\,\Phi_{12}}{I_2} $$
+
+En un núcleo común sin fugas, $M = \dfrac{N_1 N_2}{\mathcal{R}}$ y $k = 1$. Con fugas, $k < 1$.
+:::
+
+## Ejemplo guiado
+
+### Ejemplo 1. Dos inductores en un núcleo
+
+**Enunciado.** El núcleo de 200 kAv/Wb de la lección anterior lleva dos inductores, de 500 y de 100 vueltas, y todo el flujo pasa por los dos. Calcula $L_1$, $L_2$, $M$ y $k$.
+
+**Paso 1. Las autoinductancias:** $L_1 = \dfrac{500^2}{2 \times 10^{5}} = 1.25$ H y $L_2 = \dfrac{100^2}{2 \times 10^{5}} = 0.05$ H.
+
+**Paso 2. La mutua:** $M = \dfrac{500 \cdot 100}{2 \times 10^{5}} = 0.25$ H.
+
+**Paso 3. El coeficiente:** $\sqrt{1.25 \cdot 0.05} = 0.25$ H, así que $k = 1$.
+
+**Comprobación.** Con 1 A en el inductor 1, $\Phi = \dfrac{500}{2 \times 10^{5}} = 2.5$ mWb, y $\dfrac{100 \cdot 0.0025}{1} = 0.25$ H.
+
+**Respuesta:** $\boxed{L_1 = 1.25\ \text{H}}$, $\boxed{L_2 = 50\ \text{mH}}$, $\boxed{M = 0.25\ \text{H}}$ y $\boxed{k = 1}$.
+
+### Ejemplo 2. Un inductor pequeño dentro de un solenoide
+
+**Enunciado.** Un solenoide de aire de 1000 vueltas y 0.5 m de largo tiene dentro, en su centro y con el mismo eje, un inductor pequeño de 50 vueltas y radio 5 mm. Calcula $M$.
+
+**Paso 1. El sentido fácil.** El campo del solenoide grande se conoce, y es uniforme dentro: con $I_1$, $B = \mu_0\,\dfrac{N_1}{\ell}\,I_1$. El del inductor pequeño en las vueltas del grande sería difícil. Se calcula $\Phi_{21}$.
+
+**Paso 2. El flujo por cada vuelta pequeña:** $\Phi_{21} = \mu_0\,\dfrac{N_1}{\ell}\,I_1 \cdot \pi \cdot 0.005^2$.
+
+**Paso 3. La mutua:**
+
+$$ M = \frac{N_2\,\Phi_{21}}{I_1} = 1.257 \times 10^{-6} \cdot \frac{1000}{0.5} \cdot 50 \cdot \pi \cdot 0.005^2\ \text{H} \approx 9.87\ \mu\text{H} $$
+
+**Comprobación.** Con 1 A, $B = 2.514$ mT, el flujo por vuelta pequeña es $2.514 \times 10^{-3} \cdot 7.854 \times 10^{-5} \approx 0.197$ μWb, y por 50 vueltas, 9.87 μWb por cada amperio, que son 9.87 μH.
+
+**Respuesta:** $\boxed{M = 9.87\ \mu\text{H}}$. Por la regla de los dos sentidos, una corriente en el inductor pequeño induce lo mismo en el grande.
+
+## Errores comunes
+
+:::cuidado
+- **Contar el flujo que se fuga.** Solo cuenta el que atraviesa las vueltas del otro inductor.
+- **Multiplicar por las vueltas equivocadas.** En $\dfrac{N_2\,\Phi_{21}}{I_1}$, el flujo se cuenta en el inductor 2 y se multiplica por sus vueltas.
+- **Calcular en el sentido difícil.** $M$ es la misma en los dos sentidos: elige aquel en el que conoces el campo.
+- **Esperar $k = 1$ sin núcleo.** Dos inductores separados en el aire casi siempre tienen $k$ mucho menor que 1.
+:::
+
+## En la práctica
+
+:::practica
+En un transformador de potencia, los dos inductores van enrollados uno encima del otro sobre la misma columna de hierro para que casi todo el flujo pase por los dos. En cambio, en el cargador inalámbrico de la lección "Ley de Faraday", los inductores están separados por el aire y la carcasa, y solo una parte del flujo cruza: por eso pierde más energía.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+Dos inductores de 300 y 200 vueltas abrazan un núcleo de 150 kAv/Wb, sin fugas. Calcula $M$.
+
+:::solucion
+**Paso 1.** $M = \dfrac{300 \cdot 200}{1.5 \times 10^{5}} = 0.4$ H.
+
+**Comprobación.** $L_1 = 0.6$ H, $L_2 \approx 0.267$ H y $\sqrt{0.6 \cdot 0.2667} = 0.4$ H: $k = 1$.
+
+**Respuesta:** $\boxed{M = 0.4\ \text{H}}$
+:::
+
+### Ejercicio 2 (nivel 2)
+
+Un hilo recto muy largo y una espira rectangular de una vuelta están en el mismo plano. La espira tiene lados de 100 mm paralelos al hilo y va de 50 mm a 100 mm del hilo. Calcula $M$. El hilo cuenta como un inductor de una vuelta que se cierra muy lejos.
+
+:::solucion
+**Paso 1. El sentido fácil:** la corriente en el hilo, porque su campo es $B = \dfrac{\mu_0\,I}{2\pi r}$.
+
+**Paso 2. El flujo por la espira,** por franjas paralelas al hilo, como en la lección "Flujo magnético":
+
+$$ \Phi_{21} = \frac{\mu_0\,I \cdot 0.1}{2\pi}\ln\frac{0.1}{0.05} $$
+
+**Paso 3.** $M = \dfrac{\Phi_{21}}{I} = 2.000 \times 10^{-7} \cdot 0.1 \cdot \ln 2\ \text{H} \approx 1.39 \times 10^{-8}$ H.
+
+**Comprobación.** Con 20 A: $\Phi = 20 \cdot 1.386 \times 10^{-8} \approx 0.277$ μWb.
+
+**Respuesta:** $\boxed{M = 13.9\ \text{nH}}$
+:::
+
+### Ejercicio 3 (nivel 3)
+
+Dos inductores de 400 y 200 vueltas están en un núcleo de 250 kAv/Wb. Solo el 80 % del flujo de cada uno pasa por las vueltas del otro; el resto se fuga. Toma las autoinductancias como si no hubiera fuga.
+
+a) Calcula $L_1$, $L_2$ y $M$.
+
+b) Calcula $k$.
+
+:::solucion
+**Paso 1. Las autoinductancias:** $L_1 = \dfrac{400^2}{2.5 \times 10^{5}} = 0.64$ H y $L_2 = \dfrac{200^2}{2.5 \times 10^{5}} = 0.16$ H.
+
+**Paso 2. La mutua.** Con $I_1$, el flujo es $\dfrac{400\,I_1}{2.5 \times 10^{5}}$, y solo el 80 % cruza las 200 vueltas:
+
+$$ M = 0.8 \cdot \frac{400 \cdot 200}{2.5 \times 10^{5}}\ \text{H} = 0.256\ \text{H} $$
+
+**Paso 3. El coeficiente:** $\sqrt{0.64 \cdot 0.16} = 0.32$ H y $k = \dfrac{0.256}{0.32} = 0.8$.
+
+**Comprobación.** En el otro sentido: el flujo de $I_2$ es $\dfrac{200\,I_2}{2.5 \times 10^{5}}$, el 80 % cruza 400 vueltas, y $M = 0.8 \cdot \dfrac{200 \cdot 400}{2.5 \times 10^{5}} = 0.256$ H.
+
+**Respuesta:** a) $\boxed{L_1 = 0.64\ \text{H}}$, $\boxed{L_2 = 0.16\ \text{H}}$, $\boxed{M = 0.256\ \text{H}}$; b) $\boxed{k = 0.8}$, la fracción de flujo que cruza.
+:::
+
+## Resumen
+
+- La inductancia mutua es el flujo que un inductor hace pasar por las vueltas del otro, por amperio: $M = \dfrac{N_2\,\Phi_{21}}{I_1}$.
+- Da lo mismo en los dos sentidos: se calcula en el que el campo es conocido.
+- En un núcleo común sin fugas, $M = \dfrac{N_1 N_2}{\mathcal{R}} = \sqrt{L_1 L_2}$ y $k = 1$.
+- Con fugas, $M$ baja, y si la misma fracción cruza en los dos sentidos, $k$ es esa fracción.

@@ -1,0 +1,213 @@
+# Variables y asignación
+
+Hasta aquí tus programas mostraban textos y cuentas sueltas. Para resolver problemas de verdad hace falta guardar un dato y usarlo después. En esta lección aprendes a hacerlo con variables, que vas a usar en todos los programas de aquí en adelante.
+
+## La idea
+
+Una **variable** es un nombre que guarda un valor. Le das el valor una vez y después usas el nombre en lugar del número. Así un programa se lee mejor y, si el dato cambia, lo cambias en un solo lugar.
+
+:::analogia
+Piensa en una etiqueta pegada a una caja. La etiqueta dice `corriente` y dentro de la caja está el número 2. Cuando el programa dice `corriente`, mira dentro de la caja. Si cambias lo que hay en la caja, la etiqueta sigue siendo la misma.
+:::
+
+![Dos variables, cada una con una flecha a su valor](fig-variables-y-asignacion-01.svg)
+<!-- FIGURA:
+Tipo: ilustración, diagrama de memoria, ancho 340.
+Elementos: a la izquierda, en una columna, dos nombres en letra monoespaciada, uno debajo del otro: "corriente" arriba y "resistencia" abajo. A la derecha, a la altura de cada nombre, una caja rectangular con su valor centrado, en letra monoespaciada: "2" frente a corriente y "6" frente a resistencia.
+Valores: los de las cajas.
+Flechas: de línea continua con punta, una desde cada nombre hasta el borde izquierdo de su caja.
+Etiquetas: debajo de la figura, centrado, en dos renglones y letra monoespaciada: "corriente = 2" / "resistencia = 6".
+-->
+
+## Cómo se escribe
+
+```python
+nombre = valor
+```
+
+El signo `=` **asigna**: pone el valor de la derecha en la variable de la izquierda. No es el igual de las matemáticas. Por eso `n = n + 1` tiene sentido en Python: se lee "n pasa a valer n más 1". Primero se calcula la derecha con el valor viejo de `n`, y después el resultado se guarda en `n`.
+
+A la derecha puede ir un número, un texto o una cuenta con otras variables. Si la variable ya existía, la asignación cambia su valor por el nuevo: eso es **reasignar**.
+
+**Reglas de los nombres.** Un nombre tiene letras, números y el guion bajo `_`, no empieza con un número y no lleva espacios. Python distingue mayúsculas: `Corriente` y `corriente` son dos variables distintas. Además, la guía de estilo oficial de Python, llamada PEP 8, pide nombres en minúsculas con las palabras unidas por `_`: `resistencia_total`, no `ResistenciaTotal`. En esta materia los nombres van en español, sin tildes ni ñ: `tiempo_de_servicio`, no `años`.
+
+Si una variable guarda una cantidad física, se guarda en su unidad del SI sin prefijo (amperios, no miliamperios) y la unidad se escribe en un comentario, después de `#`. Python ignora todo lo que va detrás de `#` en una línea:
+
+```python
+corriente = 0.002  # A
+```
+
+:::idea
+Una variable es un nombre que guarda un valor. `=` asigna: calcula lo de la derecha y lo guarda en la variable de la izquierda. Reasignar una variable no cambia las que se calcularon antes con ella.
+:::
+
+## Ejemplo guiado
+
+**Enunciado.** Por un resistor de 6 Ω pasan 2 A. Guarda los datos en variables, calcula el voltaje con la ley de Ohm, $V = I \cdot R$, y muéstralo. Después cambia la corriente a 3 A y vuelve a mostrar el voltaje. ¿Qué pasa?
+
+**Paso 1. Los datos.**
+
+```python
+corriente = 2  # A
+resistencia = 6  # Ω
+```
+
+**Paso 2. El cálculo.** El voltaje se calcula con las variables y se guarda en otra:
+
+```python
+voltaje = corriente * resistencia  # V
+```
+
+**Paso 3. Cambiar la corriente.** Se reasigna `corriente` y se muestra `voltaje` otra vez. El programa completo:
+
+```python
+corriente = 2  # A
+resistencia = 6  # Ω
+voltaje = corriente * resistencia  # V
+print(voltaje)
+corriente = 3  # A
+print(voltaje)
+```
+
+```salida
+12
+12
+```
+
+El voltaje sigue en 12. La línea `voltaje = corriente * resistencia` se ejecutó una vez, cuando la corriente valía 2, y guardó el resultado. Cambiar `corriente` después no la vuelve a ejecutar.
+
+**Comprobación.** Si después de cambiar la corriente se vuelve a calcular el voltaje, sale el valor nuevo, $3 \cdot 6 = 18$:
+
+```python
+corriente = 2  # A
+resistencia = 6  # Ω
+voltaje = corriente * resistencia  # V
+corriente = 3  # A
+voltaje = corriente * resistencia  # V
+print(voltaje)
+```
+
+```salida
+18
+```
+
+**Respuesta:** el programa muestra `12` las dos veces: una variable calculada no se actualiza sola. Para tener el voltaje nuevo hay que volver a calcularlo.
+
+## Errores comunes
+
+:::cuidado
+- **Usar una variable antes de darle valor.** Si escribes `print(voltaje)` antes de la línea que lo asigna, sale `NameError`: para Python, ese nombre todavía no existe.
+- **Escribir la asignación al revés.** `6 = resistencia` es un error: a la izquierda va siempre el nombre.
+- **Esperar que una variable se actualice sola.** Una cuenta guarda su resultado en el momento en que se ejecuta.
+- **Usar como nombre una palabra que Python ya usa.** Si llamas `print` o `sum` a una variable, esa instrucción deja de funcionar en el resto del programa.
+- **Cambiar una letra.** `Voltaje` y `voltaje` son variables distintas.
+:::
+
+## En la práctica
+
+:::practica
+En un programa de ingeniería, los datos van al principio, en variables con nombres claros y su unidad en un comentario. Así, quien lo lee sabe qué representa cada número, y si cambia un dato, se cambia una sola línea. La ley de Ohm que usamos aquí se explica en la lección "Ley de Ohm" de Circuitos Eléctricos.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+¿Qué muestra este programa?
+
+```python
+a = 4
+b = a
+a = 10
+print(a)
+print(b)
+```
+
+:::solucion
+**Paso 1.** `a` vale 4. En la segunda línea, `b` toma el valor que tiene `a` en ese momento: 4.
+
+**Paso 2.** `a` pasa a valer 10. `b` no cambia: guardó un 4.
+
+**Comprobación.** Igual que el voltaje del ejemplo, `b` se asignó una vez y no sigue a `a`.
+
+**Respuesta:**
+
+```salida
+10
+4
+```
+:::
+
+### Ejercicio 2 (nivel 2)
+
+Este programa tiene un error a propósito. ¿Qué dice el mensaje y cómo se arregla?
+
+```python
+2do_intento = 5
+print(2do_intento)
+```
+
+```salida
+SyntaxError: invalid decimal literal
+```
+
+:::solucion
+**Paso 1.** Es un `SyntaxError`, un error de escritura. Python ve un `2` al principio y espera un número; "invalid decimal literal" quiere decir "número mal escrito".
+
+**Paso 2.** Un nombre no puede empezar con un número. Se cambia por uno que empiece con letra:
+
+```python
+segundo_intento = 5
+print(segundo_intento)
+```
+
+```salida
+5
+```
+
+**Comprobación.** El nombre nuevo cumple las reglas: letras y `_`, empieza con letra.
+
+**Respuesta:** el nombre empieza con un número; se arregla con `segundo_intento`.
+:::
+
+### Ejercicio 3 (nivel 3)
+
+Tienes `x = 3` e `y = 8`. Escribe un programa que intercambie sus valores, para que `x` valga 8 e `y` valga 3, y los muestre. Debe mostrar:
+
+```salida
+8
+3
+```
+
+:::solucion
+**Paso 1. Lo que no funciona.** Con `x = y` se pierde el 3: las dos variables quedan en 8, y ya no hay de dónde sacar el 3 para `y`.
+
+**Paso 2. Una variable auxiliar.** Antes de pisar `x`, se guarda su valor:
+
+```python
+x = 3
+y = 8
+auxiliar = x
+x = y
+y = auxiliar
+print(x)
+print(y)
+```
+
+```salida
+8
+3
+```
+
+**Comprobación.** Se sigue línea por línea: `auxiliar` toma 3, `x` toma 8 y `y` toma lo que guardó `auxiliar`, 3.
+
+**Respuesta:** el programa de arriba, con la variable `auxiliar`.
+:::
+
+## Resumen
+
+- Una variable es un nombre que guarda un valor; `=` asigna el valor de la derecha a la variable de la izquierda.
+- `n = n + 1` se lee "n pasa a valer n más 1".
+- Reasignar una variable cambia su valor, pero no recalcula las que se calcularon antes con ella.
+- Los nombres llevan letras, números y `_`, no empiezan con número y van en minúsculas, en español y sin tildes ni ñ.
+- Las cantidades físicas van en unidades del SI sin prefijo, con la unidad en un comentario después de `#`.

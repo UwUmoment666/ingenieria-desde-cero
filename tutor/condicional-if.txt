@@ -1,0 +1,208 @@
+# La decisión: if
+
+Hasta ahora tus programas hacían siempre lo mismo, línea por línea, fueran cuales fueran los datos. Un programa útil reacciona: si la corriente pasa del límite, avisa; si no, sigue. En esta lección aprendes a escribir esa decisión con `if`.
+
+## La idea
+
+En la Unidad 1 dibujaste decisiones en los diagramas de flujo: un rombo con una pregunta y dos salidas, "sí" y "no". `if` es ese rombo escrito en Python. Tiene una **condición**, que es una expresión que da `True` o `False`, como las comparaciones de la Unidad 2, y un **bloque** de instrucciones que se ejecuta solo si la condición es `True`. Si es `False`, el bloque se salta y el programa sigue después de él.
+
+![Diagrama de flujo de la revisión del fusible](fig-condicional-if-01.svg)
+<!-- FIGURA:
+Tipo: diagrama de flujo, de arriba hacia abajo, ancho 340.
+Elementos: en una columna centrada, de arriba hacia abajo: óvalo "inicio"; paralelogramo "leer corriente"; rombo "corriente > 0.5"; paralelogramo "mostrar Fin de la revisión"; óvalo "fin". A la derecha del rombo, un paralelogramo "mostrar El fusible se abre". Los textos de código, en letra monoespaciada.
+Valores: ninguno.
+Flechas: flechas de línea continua con punta entre las figuras de la columna, hacia abajo. Del vértice derecho del rombo sale una flecha horizontal hasta el paralelogramo de la derecha, con el rótulo "sí" junto a su salida. Del vértice inferior del rombo sale la flecha hacia abajo, con el rótulo "no" junto a su salida. Del borde inferior del paralelogramo de la derecha sale una flecha que baja y luego va a la izquierda hasta entrar por un lado a la flecha que llega a "mostrar Fin de la revisión".
+Etiquetas: solo los rótulos "sí" y "no".
+-->
+
+:::analogia
+Es como el aviso de combustible de un carro: si queda poco, se enciende la luz; si no, no pasa nada. En los dos casos el carro sigue andando.
+:::
+
+## Cómo se escribe
+
+```python
+if condicion:
+    instrucciones_si_es_verdadera
+instruccion_que_sigue
+```
+
+- `if`, la condición y los dos puntos, igual que en un `def`.
+- El bloque va con sangría de 4 espacios. Todo lo sangrado depende de la condición.
+- La primera línea que vuelve al borde ya no depende del `if`: se ejecuta siempre.
+- La condición puede ser una comparación (`corriente > 0.5`), una variable booleana o una función que devuelva `True` o `False`, como `es_par(n)`.
+
+:::idea
+`if condicion:` ejecuta el bloque sangrado solo si la condición es `True`; si es `False`, lo salta. Lo que vuelve al borde se ejecuta siempre. Es el rombo del diagrama de flujo.
+:::
+
+## Ejemplo guiado
+
+**Enunciado.** Un fusible de 0.5 A se abre si la corriente pasa de ese valor. Escribe un programa que pida la corriente, avise `El fusible se abre` si pasa de 0.5 A, y siempre muestre `Fin de la revisión`.
+
+**Paso 1. La condición.** "Pasa de 0.5" es `corriente > 0.5`. La pregunta del rombo de la figura 01.
+
+**Paso 2. El programa.** El aviso va sangrado dentro del `if`; el mensaje final, en el borde. Si escribes 0.62:
+
+```python
+corriente = float(input("Corriente en A: "))
+if corriente > 0.5:
+    print("El fusible se abre")
+print("Fin de la revisión")
+```
+
+```salida
+Corriente en A: 0.62
+El fusible se abre
+Fin de la revisión
+```
+
+**Paso 3. El otro camino.** Con 0.35 la condición es `False`, el aviso se salta y solo sale el mensaje final:
+
+```python
+corriente = float(input("Corriente en A: "))
+if corriente > 0.5:
+    print("El fusible se abre")
+print("Fin de la revisión")
+```
+
+```salida
+Corriente en A: 0.35
+Fin de la revisión
+```
+
+**Comprobación.** El caso borde es 0.5 exacto: `0.5 > 0.5` es `False`, así que no avisa. Si el fusible también se abriera justo en 0.5 A, la condición sería `>=`.
+
+**Respuesta:** el programa de arriba; con 0.62 A avisa y con 0.35 A no.
+
+## Errores comunes
+
+:::cuidado
+- **Olvidar los dos puntos.** `if corriente > 0.5` sin `:` da `SyntaxError: expected ':'`.
+- **Escribir `=` en lugar de `==`.** `if x = 3:` es un error de escritura: `=` asigna, `==` compara.
+- **Sangrar mal la línea que va siempre.** Si `print("Fin de la revisión")` queda sangrada, solo se muestra cuando la condición es verdadera.
+- **Comparar flotantes con `==`.** Vale lo mismo que en la Unidad 2: `if abs(a - b) < 1e-9:`.
+:::
+
+## En la práctica
+
+:::practica
+Vas a ver mucho esta línea al final de los programas de otras personas: `if __name__ == "__main__":`, con la llamada a `main()` dentro. `__name__` vale `"__main__"` cuando ejecutas el archivo, y vale el nombre del módulo cuando otro programa lo importa. Así un mismo archivo sirve de programa y de módulo, sin que el `import` ejecute nada. En este sitio los programas son cortos y se ejecutan solos, así que no la usan.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+¿Qué muestra este programa?
+
+```python
+x = 7
+if x > 5:
+    print("mayor que 5")
+if x > 10:
+    print("mayor que 10")
+print("listo")
+```
+
+:::solucion
+**Paso 1.** `7 > 5` es `True`: se muestra el primer mensaje.
+
+**Paso 2.** `7 > 10` es `False`: el segundo se salta.
+
+**Paso 3.** `listo` está en el borde y sale siempre.
+
+**Comprobación.** Son dos `if` separados: cada uno se revisa por su cuenta.
+
+**Respuesta:**
+
+```salida
+mayor que 5
+listo
+```
+:::
+
+### Ejercicio 2 (nivel 2)
+
+Este programa tiene un error a propósito. ¿Qué dice el mensaje y cómo se arregla?
+
+```python
+x = 3
+if x > 2
+    print("x es mayor que 2")
+```
+
+```salida
+SyntaxError: expected ':'
+```
+
+:::solucion
+**Paso 1.** El mensaje dice que Python esperaba los dos puntos. Faltan al final de la línea del `if`.
+
+**Paso 2.** Con los dos puntos:
+
+```python
+x = 3
+if x > 2:
+    print("x es mayor que 2")
+```
+
+```salida
+x es mayor que 2
+```
+
+**Comprobación.** Como el error es de escritura, el programa no llegó a ejecutarse: ni siquiera se asignó `x`.
+
+**Respuesta:** faltan los dos puntos después de la condición.
+:::
+
+### Ejercicio 3 (nivel 3)
+
+En este ejemplo, se considera fiebre una temperatura de más de 38.0 °C. Escribe una función `hay_fiebre(temperatura)` que devuelva `True` o `False`, y un programa que pida la temperatura, muestre `Tienes fiebre` solo si la hay y al final muestre siempre `Gracias`. Pruébalo con estos dos casos:
+
+```salida
+Temperatura en °C: 38.6
+Tienes fiebre
+Gracias
+```
+
+```salida
+Temperatura en °C: 36.9
+Gracias
+```
+
+:::solucion
+**Paso 1.** La función devuelve la comparación, que ya es `True` o `False`. Su nombre empieza con `hay_`, como los de las funciones que devuelven un booleano.
+
+**Paso 2.** El programa usa la función como condición:
+
+```python
+def hay_fiebre(temperatura):
+    """Dice si una temperatura en °C pasa de 38.0."""
+    return temperatura > 38.0
+
+
+temperatura = float(input("Temperatura en °C: "))
+if hay_fiebre(temperatura):
+    print("Tienes fiebre")
+print("Gracias")
+```
+
+```salida
+Temperatura en °C: 38.6
+Tienes fiebre
+Gracias
+```
+
+**Comprobación.** $38.6 > 38.0$ es verdadero y $36.9 > 38.0$ es falso. No hace falta escribir `if hay_fiebre(temperatura) == True:`: la función ya da el booleano.
+
+**Respuesta:** el programa de arriba.
+:::
+
+## Resumen
+
+- `if condicion:` ejecuta su bloque sangrado solo si la condición es `True`.
+- Si es `False`, el bloque se salta y el programa sigue.
+- La línea que vuelve al borde se ejecuta siempre.
+- La condición puede ser una comparación, un booleano o una función que devuelva `True` o `False`.
+- Es el rombo de los diagramas de flujo.

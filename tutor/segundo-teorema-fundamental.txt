@@ -1,0 +1,142 @@
+# Segundo teorema fundamental del cálculo
+
+En esta lección aprendes la forma práctica de calcular integrales definidas. En "Suma de Riemann e integral definida", $\int_0^2 x^2\,dx$ tomó una sumatoria y un límite. Con este teorema toma una línea: buscas una antiderivada, la evalúas en los dos extremos y restas.
+
+## La idea
+
+Si $F$ es la posición de un auto y $f$ su velocidad, $\int_a^b f$ suma la velocidad por cada pedacito de tiempo: es cuánto avanzó entre $a$ y $b$, que es la distancia recorrida si el auto nunca retrocede. Pero ese avance también es "posición al final menos posición al inicio", $F(b) - F(a)$. Las dos cosas son lo mismo.
+
+:::analogia
+Es como saber cuánto subiste en una caminata. Puedes sumar lo que subiste en cada paso, o mirar el altímetro al llegar y al salir y restar. Los dos caminos dan el mismo número, pero el segundo es mucho más corto.
+:::
+
+## Cómo se escribe
+
+**Segundo teorema fundamental.** Si $f$ es continua en $[a, b]$ y $F$ es cualquier antiderivada de $f$:
+
+$$ \int_a^b f(x)\,dx = F(x)\Big|_a^b = F(b) - F(a) $$
+
+La barra $F(x)\Big|_a^b$ se lee "$F$ evaluada de $a$ a $b$".
+
+**Por qué vale.** Por el primer teorema, $G(x) = \int_a^x f(t)\,dt$ es una antiderivada de $f$. Dos antiderivadas difieren en una constante ("Antiderivada e integral indefinida"): $G(x) = F(x) + C$. Con $x = a$, $G(a) = 0$, así que $C = -F(a)$. Con $x = b$, $\int_a^b f = F(b) - F(a)$.
+
+La constante $C$ de la antiderivada no hace falta: aparece en $F(b)$ y en $F(a)$ y se cancela al restar.
+
+:::idea
+$\int_a^b f(x)\,dx = F(b) - F(a)$, con $F$ cualquier antiderivada de $f$. Primero se integra, después se evalúa arriba, se evalúa abajo y se resta.
+:::
+
+## Ejemplo guiado
+
+**Enunciado.** Calcula a) $\int_0^2 x^2\,dx$ y b) $\int_0^\pi \sin x\,dx$.
+
+**Paso 1. a).** Una antiderivada de $x^2$ es $\dfrac{x^3}{3}$. Entonces $\dfrac{x^3}{3}\Big|_0^2 = \dfrac{8}{3} - 0 = \dfrac{8}{3}$.
+
+**Paso 2. b).** Una antiderivada de $\sin x$ es $-\cos x$. Entonces $-\cos x\Big|_0^\pi = -\cos\pi - (-\cos 0) = 1 + 1 = 2$.
+
+![El área bajo un arco de y = sin x, entre 0 y π, que vale 2](fig-segundo-teorema-fundamental-01.svg)
+<!-- FIGURA:
+Tipo: gráfica, ancho 340.
+Elementos: eje x de −0.3 a 3.6 con marcas en 1, 2, 3 y en π ≈ 3.14. Eje y de −0.3 a 1.4 con marcas en 0.5 y 1. La curva y = sin x en línea continua, de x = 0 a x = π: empieza en (0, 0), sube a (1.57, 1) y baja a (3.14, 0). Región con rayado diagonal entre la curva y el eje x, de 0 a π.
+Valores: las marcas de los ejes llevan sus números.
+Flechas: solo las puntas de los ejes.
+Etiquetas: "área = 2" dentro de la región. "y = sin x" arriba a la derecha de la curva. "π" debajo de su marca. Ejes con su letra junto a la punta.
+-->
+
+**Comprobación.** a) Es el mismo $\dfrac{8}{3}$ que salió con la definición. b) El arco cabe en un rectángulo de $\pi$ por 1, de área $\approx 3.14$, y ocupa un poco más de la mitad: 2 es razonable.
+
+**Respuesta:** a) $\boxed{\dfrac{8}{3}}$; b) $\boxed{2}$
+
+## Errores comunes
+
+:::cuidado
+- **Restar al revés.** Es $F(b) - F(a)$: arriba menos abajo.
+- **Perder un signo al evaluar.** $-\cos x\Big|_0^\pi$ es $(-\cos\pi) - (-\cos 0)$; usa paréntesis.
+- **Poner $+ C$ en la respuesta.** Una integral definida es un número.
+- **Integrar sobre un punto donde $f$ no es continua.** $\int_{-1}^{1}\dfrac{dx}{x^2}$ no se calcula así: eso se ve en "Integrales impropias con integrando infinito".
+:::
+
+## En la práctica
+
+:::practica
+Si un auto va a $v(t)$ metros por segundo, $\int_a^b v(t)\,dt$ es cuánto avanzó entre $a$ y $b$. Y vuelve al ejercicio 5 de la lección anterior: ahora sí puedes calcular los valores. Con $F(x) = \dfrac{x^3}{3} - 2x^2 + 3x$, que es la antiderivada de $(x - 1)(x - 3)$ que vale 0 en 0, el máximo local es $F(1) = \dfrac{1}{3} - 2 + 3 = \dfrac{4}{3}$ y el mínimo local es $F(3) = 9 - 18 + 9 = 0$.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+Calcula $\int_1^4 \sqrt{x}\,dx$.
+
+:::solucion
+**Paso 1.** Una antiderivada de $x^{1/2}$ es $\dfrac{2}{3}x^{3/2}$.
+
+**Paso 2.** $\dfrac{2}{3}\left(4^{3/2} - 1^{3/2}\right) = \dfrac{2}{3}(8 - 1) = \dfrac{14}{3}$.
+
+**Comprobación.** $\sqrt{x}$ va de 1 a 2 en $[1, 4]$, así que la integral está entre $1 \cdot 3$ y $2 \cdot 3$; $\dfrac{14}{3} \approx 4.67$ lo cumple.
+
+**Respuesta:** $\boxed{\dfrac{14}{3}}$
+:::
+
+### Ejercicio 2 (nivel 1)
+
+Calcula $\int_0^1 e^x\,dx$.
+
+:::solucion
+**Paso 1.** $e^x\Big|_0^1 = e - 1$.
+
+**Comprobación.** $e - 1 \approx 1.718$, entre $e^0 = 1$ y $e^1 \approx 2.718$, los valores mínimo y máximo del integrando por un ancho de 1.
+
+**Respuesta:** $\boxed{e - 1}$
+:::
+
+### Ejercicio 3 (nivel 2)
+
+Calcula $\int_1^e \dfrac{dx}{x}$. Después calcula $\int_1^3 \dfrac{dx}{x}$ y compáralo con el ejercicio 2 de "Área bajo una curva con rectángulos".
+
+:::solucion
+**Paso 1.** $\ln\lvert x\rvert\Big|_1^e = \ln e - \ln 1 = 1 - 0 = 1$.
+
+**Paso 2.** $\ln\lvert x\rvert\Big|_1^3 = \ln 3 - 0 = \ln 3 \approx 1.0986$.
+
+**Comprobación.** Con cuatro rectángulos en el punto medio había salido $\approx 1.0898$. Ahora sabes de dónde salía el $\ln 3$.
+
+**Respuesta:** $\boxed{1}$ y $\boxed{\ln 3}$
+:::
+
+### Ejercicio 4 (nivel 2)
+
+Calcula $\int_0^{\pi/4}\sec^2 x\,dx$.
+
+:::solucion
+**Paso 1.** Una antiderivada de $\sec^2 x$ es $\tan x$.
+
+**Paso 2.** $\tan\dfrac{\pi}{4} - \tan 0 = 1 - 0 = 1$.
+
+**Comprobación.** $\sec^2 x$ va de 1 a 2 en el intervalo, de ancho $\dfrac{\pi}{4} \approx 0.785$: la integral está entre 0.785 y 1.57.
+
+**Respuesta:** $\boxed{1}$
+:::
+
+### Ejercicio 5 (nivel 3)
+
+Calcula $\int_{-1}^{2}\lvert x\rvert\,dx$.
+
+:::solucion
+**Paso 1. Partir en 0.** Donde $x < 0$, $\lvert x\rvert = -x$; donde $x \ge 0$, $\lvert x\rvert = x$. Por la propiedad aditiva:
+
+$$ \int_{-1}^{2}\lvert x\rvert\,dx = \int_{-1}^{0}(-x)\,dx + \int_0^2 x\,dx $$
+
+**Paso 2. Cada parte.** $-\dfrac{x^2}{2}\Big|_{-1}^0 = 0 - \left(-\dfrac{1}{2}\right) = \dfrac{1}{2}$, y $\dfrac{x^2}{2}\Big|_0^2 = 2$.
+
+**Comprobación.** Son dos triángulos: uno de base 1 y altura 1, de área $\dfrac{1}{2}$, y otro de base 2 y altura 2, de área 2.
+
+**Respuesta:** $\boxed{\dfrac{5}{2}}$
+:::
+
+## Resumen
+
+- $\int_a^b f(x)\,dx = F(x)\Big|_a^b = F(b) - F(a)$, con $F$ cualquier antiderivada.
+- La $C$ se cancela al restar; el resultado es un número.
+- Con valor absoluto o funciones por partes, se parte el intervalo donde cambia la fórmula.
+- El teorema exige que $f$ sea continua en todo $[a, b]$.

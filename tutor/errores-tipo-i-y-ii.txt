@@ -1,0 +1,171 @@
+# Errores tipo I y tipo II
+
+En "Contraste de hipótesis: la idea" decidiste con una muestra. Una muestra puede engañar, así que toda decisión puede salir mal. Hay dos maneras de equivocarse, y bajar una de ellas sube la otra. Saber cuánto vale cada una es lo que permite elegir $\alpha$ y $n$ con cabeza.
+
+## La idea
+
+La verdad sobre $H_0$ no la conoces, pero solo hay dos posibilidades: es cierta o es falsa. Tu decisión también tiene dos: rechazarla o no. Se cruzan en cuatro casillas, dos buenas y dos malas:
+
+| | $H_0$ cierta | $H_0$ falsa |
+|---|---|---|
+| Se rechaza $H_0$ | error tipo I | decisión correcta |
+| No se rechaza $H_0$ | decisión correcta | error tipo II |
+
+El **error tipo I** es una falsa alarma: paras una línea que estaba bien. El **error tipo II** es no ver un problema real: dejas pasar una línea desajustada. Si mueves la frontera para dar menos falsas alarmas, se te escapan más problemas, y al revés.
+
+:::analogia
+Es una alarma contra incendios. Muy sensible, suena cuando alguien tuesta pan (tipo I). Poco sensible, se queda callada con un incendio de verdad (tipo II). Ajustar la sensibilidad cambia un error por el otro; para bajar los dos a la vez necesitas un detector mejor, y en estadística eso es más datos.
+:::
+
+## Cómo se escribe
+
+$$ \alpha = P(\text{rechazar } H_0 \mid H_0 \text{ cierta}) \qquad \beta = P(\text{no rechazar } H_0 \mid H_0 \text{ falsa}) $$
+
+El $\alpha$ es el nivel de significancia que ya fijabas. La $\beta$ no es un solo número: depende de **cuál** es el valor verdadero de $\mu$. Por eso se calcula para un valor alternativo concreto, como $\mu = 5.1$. La **potencia** es $1 - \beta$, la probabilidad de rechazar $H_0$ cuando es falsa.
+
+Esta $\beta$ no es la escala de la gamma de la Unidad 3; en la materia la letra tiene varios usos y cada unidad aclara cuál es.
+
+**Cómo calcular $\beta$** en una prueba para $\mu$ con $\sigma$ conocida:
+
+1. Pasa la región de rechazo a valores de $\bar{x}$: con dos colas, $\mu_0 \pm z_{\alpha/2}\,\sigma/\sqrt{n}$.
+2. Supón que el valor verdadero es $\mu_1$. Entonces $\bar{X}$ es normal con media $\mu_1$ y el mismo error estándar.
+3. $\beta$ es la probabilidad de que $\bar{X}$ caiga en la zona donde **no** se rechaza.
+
+![Las áreas α y β con μ₀ = 5 y μ₁ = 5.1](fig-errores-tipo-i-y-ii-01.svg)
+
+<!-- FIGURA:
+Tipo: dos curvas de densidad continuas sobre el mismo eje, ancho 340.
+Elementos: eje horizontal "x̄ (V)" de 4.85 a 5.25 con marcas en 4.9347, 5.0, 5.0653 y 5.1. Curva de la izquierda: normal con media 5.0 y desviación 0.0333, en línea continua. Curva de la derecha: normal con media 5.1 y la misma desviación, en línea discontinua; las dos de la misma altura. Líneas verticales discontinuas en 4.9347 y en 5.0653, desde el eje hasta la curva más alta en ese punto. Primera área (α): bajo la curva de la izquierda, a la izquierda de 4.9347 y a la derecha de 5.0653, con rayado diagonal. Segunda área (β): bajo la curva de la derecha, entre 4.9347 y 5.0653, con rayado diagonal en sentido contrario. Las dos áreas no se superponen: β queda entre las dos líneas verticales y α fuera de ellas.
+Valores: α = 0.05 en total (0.025 en cada cola de la curva de la izquierda); β = 0.1492.
+Flechas: ninguna.
+Etiquetas: "H₀: μ = 5" encima del máximo de la curva de la izquierda; "μ = 5.1" encima del máximo de la curva de la derecha; "α/2" junto a cada cola rayada de la curva de la izquierda; "β = 0.1492" junto al área rayada de la curva de la derecha, a la izquierda de 5.0653.
+-->
+
+:::idea
+$\alpha$: rechazar $H_0$ siendo cierta. $\beta$: no rechazarla siendo falsa, calculada para un valor alternativo. Potencia $= 1 - \beta$. Con $n$ fijo, bajar $\alpha$ sube $\beta$; con más datos bajan las dos.
+:::
+
+## Ejemplo guiado
+
+**Enunciado.** Fuentes con $\sigma = 0.2$ V y $n = 36$. Se prueba $H_0\!: \mu = 5$ contra $H_1\!: \mu \ne 5$ con $\alpha = 0.05$. Si en realidad $\mu = 5.1$ V, ¿cuál es la probabilidad de no detectarlo? ¿Cuál es la potencia?
+
+**Paso 1.** Error estándar: $0.2/6 = 0.03333$. No se rechaza si $5 - 0.0653 < \bar{x} < 5 + 0.0653$, es decir, $4.9347 < \bar{x} < 5.0653$.
+
+**Paso 2.** Con $\mu = 5.1$, estandariza los dos extremos con esa media:
+$$ \frac{5.0653 - 5.1}{0.03333} = -1.04 \qquad \frac{4.9347 - 5.1}{0.03333} = -4.96 $$
+
+**Paso 3.** $\beta = \Phi(-1.04) - \Phi(-4.96)$. $\Phi(-4.96)$ es menor que 0.0003 (la tabla no llega tan lejos) y se toma como 0, así que $\beta = \Phi(-1.04) = 0.1492$.
+
+**Paso 4.** Potencia: $1 - 0.1492 = 0.8508$.
+
+**Comprobación.** Sin redondear los $z$, la cuenta da 0.14916, que redondea a la misma $\beta$.
+
+**Respuesta:** $\boxed{\beta = 0.1492}$ y potencia $0.8508$: si la media real es 5.1 V, la prueba lo detecta unas 85 de cada 100 veces.
+
+## Errores comunes
+
+:::cuidado
+- **Calcular $\beta$ con la media de $H_0$.** La región se arma con $\mu_0$, pero la probabilidad se calcula con el valor alternativo $\mu_1$.
+- **Creer que $\alpha + \beta = 1$.** Se calculan bajo supuestos distintos ($H_0$ cierta o falsa); no suman nada en particular.
+- **Dar una sola $\beta$ para "$H_0$ falsa".** Hay una $\beta$ para cada valor alternativo.
+- **Pensar que bajar $\alpha$ es gratis.** Con el mismo $n$, la región de rechazo se encoge y $\beta$ sube.
+:::
+
+## En la práctica
+
+:::practica
+Antes de un estudio se suele fijar no solo $\alpha$ sino también la potencia deseada (por ejemplo 0.80 o 0.90) para el cambio más pequeño que importa en la práctica, y con eso se elige $n$. En una línea de producción, el costo de cada error decide: si parar la línea es caro, se baja $\alpha$; si dejar pasar fuentes malas es peor, se busca más potencia.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+Una máquina llena bolsas de 1 kg. Se prueba $H_0\!: \mu = 1$ contra $H_1\!: \mu \ne 1$ y, si se rechaza, se para la máquina para ajustarla. Di qué error se comete en cada caso.
+
+a) La máquina estaba bien y se paró.
+
+b) La máquina estaba desajustada y no se paró.
+
+:::solucion
+**Paso 1.** a) $H_0$ era cierta y se rechazó: error tipo I.
+
+**Paso 2.** b) $H_0$ era falsa y no se rechazó: error tipo II.
+
+**Comprobación.** Tipo I es la falsa alarma; tipo II, el problema que se escapa.
+
+**Respuesta:** a) $\boxed{\text{tipo I}}$; b) tipo II.
+:::
+
+### Ejercicio 2 (nivel 2)
+
+Con los datos del ejemplo, la prueba es ahora de una cola, $H_1\!: \mu > 5$, con $\alpha = 0.05$. Calcula $\beta$ si $\mu = 5.1$.
+
+:::solucion
+**Paso 1.** Se rechaza si $\bar{x} > 5 + 1.645 \cdot 0.03333 = 5.0548$.
+
+**Paso 2.** No se rechaza si $\bar{x} < 5.0548$. Con $\mu = 5.1$: $z = (5.0548 - 5.1)/0.03333 = -1.36$.
+
+**Paso 3.** $\beta = \Phi(-1.36) = 0.0869$.
+
+**Comprobación.** Sale menor que la del ejemplo (0.1492): una cola pone todo el $\alpha$ del lado donde está $\mu = 5.1$, y detecta mejor ese desvío.
+
+**Respuesta:** $\boxed{\beta = 0.0869}$
+:::
+
+### Ejercicio 3 (nivel 2)
+
+En el ejemplo (dos colas, $\mu = 5.1$), baja $\alpha$ a 0.01. ¿Qué pasa con $\beta$?
+
+:::solucion
+**Paso 1.** Con $z_{0.005} = 2.576$: no se rechaza si $5 \pm 0.0859$, de 4.9141 a 5.0859.
+
+**Paso 2.** Con $\mu = 5.1$: $(5.0859 - 5.1)/0.03333 = -0.42$; el extremo izquierdo queda a más de 5 errores estándar, con probabilidad prácticamente 0.
+
+**Paso 3.** $\beta = \Phi(-0.42) = 0.3372$.
+
+**Comprobación.** Pasa de 0.1492 a 0.3372: menos falsas alarmas a cambio de más problemas sin detectar.
+
+**Respuesta:** $\boxed{\beta = 0.3372}$, mayor que con $\alpha = 0.05$.
+:::
+
+### Ejercicio 4 (nivel 2)
+
+En el ejemplo (dos colas, $\alpha = 0.05$, $\mu = 5.1$), se miden 64 fuentes en lugar de 36. Calcula $\beta$.
+
+:::solucion
+**Paso 1.** Error estándar $0.2/8 = 0.025$. No se rechaza si $5 \pm 1.960 \cdot 0.025$, de 4.951 a 5.049.
+
+**Paso 2.** Con $\mu = 5.1$: $(5.049 - 5.1)/0.025 = -2.04$; el extremo izquierdo da probabilidad prácticamente 0.
+
+**Paso 3.** $\beta = \Phi(-2.04) = 0.0207$.
+
+**Comprobación.** Con $\alpha$ igual, más datos bajaron $\beta$ de 0.1492 a 0.0207: la única manera de bajar los dos errores a la vez.
+
+**Respuesta:** $\boxed{\beta = 0.0207}$, potencia 0.9793.
+:::
+
+### Ejercicio 5 (nivel 3)
+
+En el ejemplo (dos colas, $\alpha = 0.05$, $n = 36$), calcula $\beta$ si la media real es $\mu = 5.05$ V. Compárala con la de $\mu = 5.1$ y explica.
+
+:::solucion
+**Paso 1.** La zona de no rechazo sigue siendo de 4.9347 a 5.0653.
+
+**Paso 2.** Con $\mu = 5.05$: $(5.0653 - 5.05)/0.03333 = 0.46$ y $(4.9347 - 5.05)/0.03333 = -3.46$.
+
+**Paso 3.** $\beta = \Phi(0.46) - \Phi(-3.46) = 0.6772 - 0.0003 = 0.6769$.
+
+**Paso 4.** Es mucho mayor que 0.1492: un desvío de 0.05 V queda a solo 1.5 errores estándar de 5, y la muestra lo confunde a menudo con el azar.
+
+**Comprobación.** Sin redondear los $z$ sale 0.6770, que difiere en la cuarta cifra por el redondeo de la tabla.
+
+**Respuesta:** $\boxed{\beta = 0.6769}$: cuanto más cerca está el valor real de $\mu_0$, más difícil es detectarlo.
+:::
+
+## Resumen
+
+- Error tipo I: rechazar $H_0$ cierta, con probabilidad $\alpha$. Error tipo II: no rechazar $H_0$ falsa, con probabilidad $\beta$.
+- $\beta$ se calcula para un valor alternativo: región armada con $\mu_0$, probabilidad calculada con $\mu_1$.
+- Potencia $= 1 - \beta$.
+- Con $n$ fijo, bajar $\alpha$ sube $\beta$; más datos bajan $\beta$; un valor real más cercano a $\mu_0$ da $\beta$ mayor.

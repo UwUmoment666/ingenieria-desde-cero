@@ -1,0 +1,189 @@
+# Circuito RL
+
+En la lección "Circuito RC: carga y descarga" viste que un capacitor no se carga de golpe. Un inductor tiene algo parecido, pero con la corriente: como se opone a que su corriente cambie, al cerrar un interruptor la corriente no salta a su valor final, sino que sube poco a poco. En esta lección ves cómo empieza, cómo termina y qué pasa en medio.
+
+## La idea
+
+Conecta una fuente, un resistor y un inductor en serie, y cierra el interruptor. Justo antes la corriente era cero, y el inductor no la deja cambiar de golpe: justo después sigue siendo cero. Toda la fuente queda en el inductor, que se comporta como un circuito abierto. Su fuerza electromotriz (fem) se opone a la fuente.
+
+La corriente empieza a subir, el resistor toma cada vez más voltaje y al inductor le queda menos, así que la corriente sube cada vez más despacio. Al final la corriente ya no cambia, el voltaje del inductor es cero y se comporta como un cable: la corriente es la que fija el resistor, $\dfrac{\mathcal{E}}{R}$.
+
+Si después sacas la fuente y dejas al inductor solo con el resistor, el inductor empuja la corriente y la va apagando poco a poco, mientras gasta en el resistor la energía que tenía guardada.
+
+:::analogia
+Es como empujar un carrito pesado por una calle con fricción. Al principio no se mueve, aunque empujes fuerte; poco a poco toma velocidad, hasta que la fricción iguala tu empuje y sigue a rapidez constante. Si dejas de empujar, no se detiene de golpe: se va frenando.
+:::
+
+![Fuente, interruptor, resistor e inductor en serie](fig-circuito-rl-01.svg)
+<!-- FIGURA:
+Tipo: circuito, ancho 340.
+Elementos: un solo lazo rectangular. En el lado izquierdo, una fuente de voltaje con el + arriba. En el cable de arriba, de izquierda a derecha, un interruptor abierto (del 04f) y un resistor horizontal. En el lado derecho, un inductor vertical del 04 (cuatro semicírculos seguidos).
+Valores: ninguno.
+Flechas: flecha de corriente sobre el cable de arriba, entre el interruptor y el resistor, hacia la derecha.
+Etiquetas: "ℰ" a la izquierda de la fuente. "R" sobre el resistor. "L" a la derecha del inductor. "i" junto a la flecha. "t = 0" sobre el interruptor.
+-->
+
+## Cómo se escribe
+
+### Valores inicial y final al subir
+
+Con la corriente en cero y el interruptor recién cerrado:
+
+$$ i(0) = 0 \qquad v_L(0) = \mathcal{E} $$
+
+Mucho tiempo después:
+
+$$ v_L = 0 \qquad i = \frac{\mathcal{E}}{R} $$
+
+### Constante de tiempo
+
+El ritmo lo fija la constante de tiempo:
+
+$$ \tau = \frac{L}{R} $$
+
+En segundos: henrios entre ohmios da $\dfrac{\text{V·s/A}}{\text{V/A}} = \text{s}$. Un inductor más grande hace todo más lento; un resistor más grande, más rápido, al revés que en el circuito RC.
+
+### La exponencial
+
+Al subir:
+
+$$ i(t) = \frac{\mathcal{E}}{R}\left(1 - e^{-t/\tau}\right) \qquad v_L(t) = \mathcal{E}e^{-t/\tau} $$
+
+Al bajar, desde una corriente $I_0$, con el inductor solo en un lazo con el resistor:
+
+$$ i(t) = I_0\,e^{-t/\tau} $$
+
+En $t = \tau$, al subir la corriente ya tiene el 63.2 % de su valor final; al bajar, le queda el 36.8 %.
+
+### De dónde sale la exponencial
+
+La regla de los lazos, recorriendo el circuito en el sentido de $i$, da $\mathcal{E} - iR - L\dfrac{di}{dt} = 0$:
+
+$$ \frac{di}{dt} = \frac{\dfrac{\mathcal{E}}{R} - i}{\tau} $$
+
+Se separa como la del circuito RC:
+
+$$ \int \frac{di}{\dfrac{\mathcal{E}}{R} - i} = \int \frac{dt}{\tau} \qquad -\ln\left(\frac{\mathcal{E}}{R} - i\right) = \frac{t}{\tau} + A $$
+
+En $t = 0$, $i = 0$, así que $A = -\ln\dfrac{\mathcal{E}}{R}$. Juntando los logaritmos y aplicando la exponencial sale $i(t)$. El voltaje del inductor es lo que le queda de la fuente: $v_L = \mathcal{E} - iR = \mathcal{E}e^{-t/\tau}$.
+
+:::idea
+Al cerrar, la corriente de un RL empieza en cero y termina en $\dfrac{\mathcal{E}}{R}$; el voltaje del inductor empieza en $\mathcal{E}$ y termina en cero. En medio, todo cambia con $e^{-t/\tau}$, con $\tau = \dfrac{L}{R}$.
+:::
+
+![Corriente de un circuito RL al subir y al bajar](fig-circuito-rl-02.svg)
+<!-- FIGURA:
+Tipo: gráfica, ancho 340, dos paneles uno al lado del otro.
+Elementos: en cada panel, eje horizontal t y eje vertical i, sin números. Panel izquierdo ("sube"): una curva continua que sale del origen subiendo empinada y se dobla hasta quedar casi horizontal, acercándose a una línea punteada horizontal a la altura ℰ/R sin tocarla. Panel derecho ("baja"): una curva continua que sale de la altura I_0 en el eje vertical bajando empinada y se dobla hasta quedar casi horizontal, acercándose al eje horizontal sin tocarlo. En cada panel, una línea punteada vertical en t = τ, desde el eje hasta la curva, y una punteada horizontal desde ese punto de la curva hasta el eje vertical.
+Valores: panel izquierdo: marca "ℰ/R" en el eje vertical, marca "0.632ℰ/R" a la altura del punto en τ, marca "τ" en el eje horizontal. Panel derecho: marca "I_0" en el eje vertical, marca "0.368I_0" a la altura del punto en τ, marca "τ" en el eje horizontal.
+Flechas: ninguna.
+Etiquetas: "sube" sobre el panel izquierdo y "baja" sobre el derecho. "t" al final de cada eje horizontal y "i" al final de cada eje vertical. I_0 con 0 como subíndice.
+-->
+
+## Ejemplo guiado
+
+**Enunciado.** Una fuente de 12 V, un resistor de 6 Ω y un inductor de 0.3 H están en serie, con un interruptor. Halla la constante de tiempo, la corriente final, la corriente y el voltaje del inductor justo al cerrar, y la corriente 0.1 s después de cerrar.
+
+**Paso 1. Constante de tiempo.** $\tau = \dfrac{L}{R} = \dfrac{0.3}{6} = 0.05$ s.
+
+**Paso 2. Final.** $i = \dfrac{\mathcal{E}}{R} = \dfrac{12}{6} = 2$ A.
+
+**Paso 3. Al cerrar.** $i(0) = 0$ y $v_L(0) = 12$ V.
+
+**Paso 4. En 0.1 s.** $\dfrac{t}{\tau} = \dfrac{0.1}{0.05} = 2$: $i = 2\left(1 - e^{-2}\right) = 2(1 - 0.1353) = 2(0.8647) = 1.729$ A.
+
+**Comprobación.** En ese instante, $v_L = 12e^{-2} = 1.624$ V y el resistor tiene $(1.729)(6) = 10.37$ V. Suman $1.624 + 10.37 = 12.0$ V, la fuente.
+
+**Respuesta:** $\boxed{\tau = 0.05\ \text{s},\ \text{final } 2\ \text{A};\ \text{al cerrar } i = 0,\ v_L = 12\ \text{V};\ i(0.1\ \text{s}) = 1.73\ \text{A}}$
+
+## Errores comunes
+
+:::cuidado
+- **Poner $\tau = LR$.** Es $\dfrac{L}{R}$: con más resistencia la corriente llega antes a su valor final, que además es menor.
+- **Pensar que al cerrar la corriente salta a $\mathcal{E}/R$.** El inductor no la deja: empieza en cero.
+- **Confundir los papeles con el RC.** Al cerrar, el capacitor descargado es como un cable y el inductor, como un circuito abierto. Al final es al revés.
+- **Creer que en $t = \tau$ ya terminó.** Solo va el 63.2 %; hacen falta unas cinco constantes de tiempo para llegar casi al final.
+:::
+
+## En la práctica
+
+:::practica
+Los relés, los motores y las válvulas de solenoide son inductores. Cuando se encienden, su corriente tarda unas cuantas constantes de tiempo en llegar a su valor final, y por eso un relé tarda unos milisegundos en cerrar. Al apagarlos, la corriente quiere seguir, y por eso llevan un camino para que baje, como un diodo en paralelo.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+¿Cuál es la constante de tiempo de un inductor de 50 mH en serie con un resistor de 10 Ω?
+
+:::solucion
+**Paso 1.** $\tau = \dfrac{L}{R} = \dfrac{0.05}{10} = 5 \times 10^{-3}$ s.
+
+**Comprobación.** Unidades: H/Ω = s.
+
+**Respuesta:** $\boxed{\tau = 5\ \text{ms}}$
+:::
+
+### Ejercicio 2 (nivel 2)
+
+En el circuito del ejemplo, ¿cuánto tarda la corriente en llegar al 90 % de su valor final?
+
+:::solucion
+**Paso 1.** $1 - e^{-t/\tau} = 0.9$, así que $e^{-t/\tau} = 0.1$.
+
+**Paso 2.** $\dfrac{t}{\tau} = \ln 10 = 2.303$, y $t = (0.05)(2.303) = 0.1151$ s.
+
+**Comprobación.** $2\left(1 - e^{-2.303}\right) = 2(1 - 0.1000) = 1.800$ A, el 90 % de 2 A.
+
+**Respuesta:** $\boxed{t = 0.115\ \text{s}}$
+:::
+
+### Ejercicio 3 (nivel 2)
+
+Con la corriente del ejemplo ya en 2 A, sacas la fuente y dejas el inductor y el resistor solos en un lazo. ¿Qué corriente hay 0.05 s después?
+
+:::solucion
+**Paso 1.** Al bajar: $i(t) = I_0\,e^{-t/\tau}$, con $I_0 = 2$ A y $\tau = 0.05$ s.
+
+**Paso 2.** En $t = 0.05$ s $= \tau$: $i = 2e^{-1} = 2(0.3679) = 0.7358$ A.
+
+**Comprobación.** Le queda el 36.8 % de la corriente, como dice la regla de $t = \tau$.
+
+**Respuesta:** $\boxed{i = 0.736\ \text{A}}$
+:::
+
+### Ejercicio 4 (nivel 1)
+
+En el circuito del ejemplo, ¿cuánta energía guarda el inductor al final?
+
+:::solucion
+**Paso 1.** Con la lección "Energía guardada en un inductor": $U = \dfrac{1}{2}LI^2 = \dfrac{1}{2}(0.3)(2)^2 = 0.6$ J, con la corriente final de 2 A.
+
+**Comprobación.** Es la energía que gasta el resistor cuando el inductor se descarga, como en el ejercicio 3.
+
+**Respuesta:** $\boxed{U = 0.6\ \text{J}}$
+:::
+
+### Ejercicio 5 (nivel 3)
+
+En el circuito del ejemplo, en el instante $t = \tau$ después de cerrar, halla la corriente, el voltaje del inductor y la potencia que está entrando al inductor.
+
+:::solucion
+**Paso 1. Corriente.** $i = 2\left(1 - e^{-1}\right) = 2(1 - 0.3679) = 2(0.6321) = 1.264$ A.
+
+**Paso 2. Voltaje del inductor.** $v_L = 12e^{-1} = 12(0.3679) = 4.415$ V.
+
+**Paso 3. Potencia.** $p = v_L\,i = (4.415)(1.264) = 5.581$ W.
+
+**Comprobación.** La fuente entrega $(12)(1.264) = 15.17$ W, el resistor gasta $(1.264)^2(6) = 9.586$ W y el resto, $15.17 - 9.586 = 5.58$ W, entra al inductor y queda guardado.
+
+**Respuesta:** $\boxed{i = 1.26\ \text{A},\ v_L = 4.41\ \text{V},\ p = 5.58\ \text{W}}$
+:::
+
+## Resumen
+
+- Al cerrar, la corriente del inductor empieza en cero: el inductor es como un circuito abierto.
+- Al final, el inductor es como un cable y la corriente es $\dfrac{\mathcal{E}}{R}$.
+- En medio: $i(t) = \dfrac{\mathcal{E}}{R}\left(1 - e^{-t/\tau}\right)$, con $\tau = \dfrac{L}{R}$. Al bajar, $i(t) = I_0\,e^{-t/\tau}$.
+- En $t = \tau$ va el 63.2 % del camino; en unas cinco $\tau$, casi todo.

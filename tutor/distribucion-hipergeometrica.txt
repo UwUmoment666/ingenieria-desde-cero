@@ -1,0 +1,164 @@
+# Distribución hipergeométrica
+
+Un lote de 20 piezas trae 4 defectuosas, y se sacan 5 para inspeccionarlas, sin devolverlas. ¿Cuántas defectuosas saldrán? Parece una binomial, pero no lo es: cada pieza que sacas cambia lo que queda en el lote, así que $p$ no se mantiene. El modelo correcto es la **distribución hipergeométrica**.
+
+## La idea
+
+Ya hiciste esta cuenta en la Unidad 2, en "Combinaciones" y "Probabilidad: definición clásica y axiomas": todas las muestras de 5 son igual de probables, y las que tienen exactamente $x$ defectuosas se cuentan eligiendo $x$ de las defectuosas y el resto de las buenas. La hipergeométrica es esa misma cuenta, escrita como modelo.
+
+La diferencia con la binomial es el reemplazo. Con reemplazo, cada extracción tiene la misma $p$ y son independientes: binomial. Sin reemplazo, las extracciones dependen unas de otras: hipergeométrica. Si el lote es enorme frente a la muestra, sacar unas pocas piezas casi no cambia $p$, y las dos dan casi lo mismo.
+
+:::analogia
+Es como sacar caramelos de una funda con 4 de fresa y 16 de limón, comiéndotelos. Cada uno que te comes cambia lo que queda, y por eso la chance del siguiente no es la misma.
+:::
+
+## Cómo se escribe
+
+Un lote tiene $N$ objetos, de los cuales $k$ son éxitos. Se sacan $n$ sin reemplazo, y $X$ es el número de éxitos en la muestra:
+
+$$ f(x) = \frac{\dbinom{k}{x}\dbinom{N - k}{n - x}}{\dbinom{N}{n}} $$
+
+para los $x$ que tienen sentido: no más que $k$ ni que $n$, y con $n - x$ no mayor que $N - k$. Su media y su varianza son
+
+$$ \mu = n\,\frac{k}{N} \qquad \sigma^2 = n\,\frac{k}{N}\left(1 - \frac{k}{N}\right)\frac{N - n}{N - 1} $$
+
+La media es la de una binomial con $p = k/N$. La varianza es la de la binomial multiplicada por $\dfrac{N - n}{N - 1}$, que es menor que 1: sin reemplazo hay menos variación, porque cada extracción "corrige" a las siguientes.
+
+**Aproximación binomial.** Si $n$ es pequeño frente a $N$ (una regla práctica es $n \le 0.05N$), la hipergeométrica se parece mucho a una binomial con $p = k/N$.
+
+:::idea
+Sin reemplazo: $f(x) = \binom{k}{x}\binom{N - k}{n - x}/\binom{N}{n}$, media $nk/N$. Si el lote es mucho más grande que la muestra, se parece a la binomial con $p = k/N$.
+:::
+
+## Ejemplo guiado
+
+**Enunciado.** Un lote de 20 piezas tiene 4 defectuosas. Se sacan 5 sin reemplazo. Calcula la probabilidad de que no salga ninguna defectuosa y la de que salga exactamente una, la media del número de defectuosas, y compara $P(X = 1)$ con lo que daría una binomial.
+
+**Paso 1.** $N = 20$, $k = 4$, $n = 5$. Total de muestras: $\dbinom{20}{5} = 15504$.
+
+**Paso 2.** $P(X = 0) = \dfrac{\binom{4}{0}\binom{16}{5}}{15504} = \dfrac{4368}{15504} \approx 0.2817$.
+
+**Paso 3.** $P(X = 1) = \dfrac{\binom{4}{1}\binom{16}{4}}{15504} = \dfrac{4 \cdot 1820}{15504} = \dfrac{7280}{15504} \approx 0.4696$.
+
+**Paso 4.** $\mu = 5 \cdot \dfrac{4}{20} = 1$.
+
+**Paso 5.** Una binomial con $n = 5$ y $p = 0.2$ daría $5 \cdot 0.2 \cdot 0.8^4 = 0.4096$. La diferencia es grande porque la muestra es la cuarta parte del lote.
+
+**Comprobación.** Con R, `dhyper(0:1, m = 4, n = 16, k = 5)` da 0.2817337 y 0.4695562.
+
+**Respuesta:** $P(X = 0) \approx 0.2817$, $\boxed{P(X = 1) \approx 0.4696}$, $\mu = 1$; la binomial daría 0.4096.
+
+## Errores comunes
+
+:::cuidado
+- **Usar la binomial con un lote pequeño sin reemplazo.** Con 5 de 20, el error es de 0.06 en el ejemplo.
+- **Olvidar el resto de la muestra.** $\binom{k}{x}$ solo elige los éxitos; hace falta $\binom{N - k}{n - x}$ para los fracasos.
+- **Poner $\binom{N}{x}$ abajo.** El denominador cuenta muestras de tamaño $n$: $\binom{N}{n}$.
+- **Pasar las letras a R sin cambiarlas** (abajo).
+:::
+
+## En la práctica
+
+:::practica
+La hipergeométrica es el modelo del muestreo de aceptación: se saca una muestra de un lote y, según cuántas defectuosas salgan, se acepta o se rechaza el lote. En R, `dhyper` y `phyper` usan otras letras: `m` es el número de éxitos del lote (nuestro $k$), `n` el número de fracasos ($N - k$) y `k` el tamaño de la muestra (nuestro $n$). Conviene escribir siempre los nombres de los argumentos.
+:::
+
+```r
+dhyper(0:1, m = 4, n = 16, k = 5)
+dbinom(1, size = 5, prob = 0.2)
+```
+
+```salida
+[1] 0.2817337 0.4695562
+[1] 0.4096
+```
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+Una caja tiene 10 fusibles, 3 de ellos quemados. Se sacan 2 sin reemplazo. ¿Cuál es la probabilidad de que los dos estén quemados?
+
+:::solucion
+**Paso 1.** $f(2) = \dfrac{\binom{3}{2}\binom{7}{0}}{\binom{10}{2}} = \dfrac{3}{45} \approx 0.0667$.
+
+**Comprobación.** Con la regla de la multiplicación: $\dfrac{3}{10} \cdot \dfrac{2}{9} = \dfrac{6}{90} \approx 0.0667$.
+
+**Respuesta:** $\boxed{0.0667}$
+:::
+
+### Ejercicio 2 (nivel 1)
+
+Un lote de 12 piezas tiene 3 defectuosas y se eligen 4 al azar. ¿Cuál es la probabilidad de que salgan exactamente 2 defectuosas?
+
+:::solucion
+**Paso 1.** $f(2) = \dfrac{\binom{3}{2}\binom{9}{2}}{\binom{12}{4}} = \dfrac{3 \cdot 36}{495} = \dfrac{108}{495} \approx 0.2182$.
+
+**Comprobación.** Es el resultado del ejercicio 5 de "Probabilidad: definición clásica y axiomas": el mismo conteo con otro nombre.
+
+**Respuesta:** $\boxed{0.2182}$
+:::
+
+### Ejercicio 3 (nivel 2)
+
+Con el lote del ejemplo ($N = 20$, $k = 4$, $n = 5$), calcula la varianza del número de defectuosas y compárala con la de una binomial con $n = 5$ y $p = 0.2$.
+
+:::solucion
+**Paso 1.** $\sigma^2 = 5 \cdot 0.2 \cdot 0.8 \cdot \dfrac{20 - 5}{20 - 1} = 0.8 \cdot \dfrac{15}{19} \approx 0.6316$.
+
+**Paso 2.** La binomial tendría $npq = 0.8$.
+
+**Comprobación.** El factor $15/19 \approx 0.7895$ es menor que 1, así que la hipergeométrica varía menos, como se esperaba.
+
+**Respuesta:** $\boxed{\sigma^2 \approx 0.6316}$, menor que 0.8 de la binomial.
+:::
+
+### Ejercicio 4 (nivel 2)
+
+Con el lote del ejercicio 2 (12 piezas, 3 defectuosas, se eligen 4), este programa calcula varias probabilidades. Di qué es cada número y calcula la probabilidad de que salgan 2 o más defectuosas.
+
+```r
+x <- 0:2
+round(dhyper(x, m = 3, n = 9, k = 4), 4)
+phyper(1, m = 3, n = 9, k = 4)
+```
+
+```salida
+[1] 0.2545 0.5091 0.2182
+[1] 0.7636364
+```
+
+:::solucion
+**Paso 1.** La primera línea da $P(X = 0) \approx 0.2545$, $P(X = 1) \approx 0.5091$ y $P(X = 2) \approx 0.2182$.
+
+**Paso 2.** La segunda es $P(X \le 1) \approx 0.7636$.
+
+**Paso 3.** $P(X \ge 2) = 1 - 0.7636364 \approx 0.2364$.
+
+**Comprobación.** $P(X = 3) = \binom{3}{3}\binom{9}{1}/495 = 9/495 \approx 0.0182$, y $0.2182 + 0.0182 = 0.2364$.
+
+**Respuesta:** $\boxed{P(X \ge 2) \approx 0.2364}$
+:::
+
+### Ejercicio 5 (nivel 3)
+
+Un lote de 500 piezas tiene 25 defectuosas, y se sacan 10 sin reemplazo. Calcula la probabilidad de que no salga ninguna defectuosa con la hipergeométrica y con la binomial, y explica por qué se parecen.
+
+:::solucion
+**Paso 1. Hipergeométrica.** Las 10 tienen que salir de las 475 buenas. Extracción por extracción: $\dfrac{475}{500} \cdot \dfrac{474}{499} \cdots \dfrac{466}{491} \approx 0.5959$.
+
+**Paso 2. Binomial** con $p = 25/500 = 0.05$: $0.95^{10} \approx 0.5987$.
+
+**Paso 3.** La muestra es el 2 % del lote ($10 \le 0.05 \cdot 500 = 25$): sacar 10 piezas casi no cambia la proporción de defectuosas, que pasa de 0.05 a lo sumo a $25/490 \approx 0.051$ si las 10 salen buenas.
+
+**Comprobación.** Con R, `dhyper(0, m = 25, n = 475, k = 10)` da 0.5958703.
+
+**Respuesta:** $\boxed{0.5959}$ con la hipergeométrica y 0.5987 con la binomial.
+:::
+
+## Resumen
+
+- Sin reemplazo de un lote de $N$ con $k$ éxitos, muestra de $n$: $f(x) = \binom{k}{x}\binom{N - k}{n - x}/\binom{N}{n}$.
+- $\mu = nk/N$; la varianza es la binomial por $(N - n)/(N - 1)$.
+- Si $n$ es pequeño frente a $N$, se parece a la binomial con $p = k/N$.
+- En R, `dhyper(x, m = k, n = N - k, k = n)`.

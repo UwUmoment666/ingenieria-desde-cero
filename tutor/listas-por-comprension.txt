@@ -1,0 +1,263 @@
+# Listas por comprensión
+
+Desde la Unidad 4 armas listas nuevas con la misma receta: una lista vacía, un `for` y un `append`. Es tan común que Python tiene una forma corta de escribirla, en una sola línea. Se llama **lista por comprensión**, y en esta lección aprendes a leerla y a escribirla.
+
+## La idea
+
+Una lista por comprensión describe la lista que quieres en lugar de construirla paso a paso. Dice tres cosas:
+
+- **Qué** guardar de cada elemento (la expresión).
+- **De dónde** salen los elementos (el `for`).
+- **Cuáles** se quedan, si no son todos (el `if`, que es opcional).
+
+Por ejemplo, `[n ** 2 for n in range(1, 6)]` se lee "el cuadrado de `n`, para cada `n` de 1 a 5".
+
+:::analogia
+Es la diferencia entre darle a alguien instrucciones ("toma una caja vacía, mira cada fruta, si está madura métela en la caja") y decirle lo que quieres ("una caja con las frutas maduras"). El resultado es el mismo; la segunda forma es más corta.
+:::
+
+## Cómo se escribe
+
+```python
+nueva = [expresion for x in secuencia]
+nueva = [expresion for x in secuencia if condicion]
+```
+
+La segunda línea hace exactamente lo mismo que este ciclo:
+
+```python
+nueva = []
+for x in secuencia:
+    if condicion:
+        nueva.append(expresion)
+```
+
+- Va entre **corchetes**: el resultado siempre es una lista nueva.
+- El orden de las piezas es fijo: primero la expresión, después el `for` y al final el `if`.
+- La variable `x` solo existe dentro de los corchetes.
+- La lista original no cambia.
+
+:::idea
+`[expresion for x in secuencia if condicion]` es una forma corta del ciclo con `append`: recorre la secuencia, se queda con los elementos que cumplen la condición y guarda la expresión de cada uno.
+:::
+
+## Ejemplo guiado
+
+**Enunciado.** (a) Arma la lista de los cuadrados de 1 a 5. (b) De las lecturas de un voltímetro `[3.2, 5.1, 4.9, 5.3]`, en voltios, quédate con las que pasan de 5 V.
+
+**Paso 1. Transformar.** Para (a) no hay filtro: la expresión es `n ** 2` y los `n` salen de `range(1, 6)`.
+
+**Paso 2. Filtrar.** Para (b) la expresión es la lectura misma, `v`, y el filtro es `v > 5`:
+
+```python
+cuadrados = [n ** 2 for n in range(1, 6)]
+print(cuadrados)
+
+lecturas = [3.2, 5.1, 4.9, 5.3]  # V
+altas = [v for v in lecturas if v > 5]
+print(altas)
+print(lecturas)
+```
+
+```salida
+[1, 4, 9, 16, 25]
+[5.1, 5.3]
+[3.2, 5.1, 4.9, 5.3]
+```
+
+**Paso 3. Seguir el filtro.**
+
+| `v` | `v > 5` | ¿Entra? |
+|---|---|---|
+| 3.2 | False | no |
+| 5.1 | True | sí |
+| 4.9 | False | no |
+| 5.3 | True | sí |
+
+**Comprobación.** $1^2, 2^2, 3^2, 4^2, 5^2 = 1, 4, 9, 16, 25$. Solo 5.1 y 5.3 pasan de 5. La última línea muestra que `lecturas` sigue igual.
+
+**Respuesta:** (a) `[1, 4, 9, 16, 25]`; (b) `[5.1, 5.3]`.
+
+## Errores comunes
+
+:::cuidado
+- **Llaves o paréntesis en lugar de corchetes.** Con llaves `{}` sale un conjunto, que pierde los repetidos y el orden. Con paréntesis no sale una lista, sino un objeto que se recorre una sola vez; al imprimirlo no ves los valores.
+- **El `if` antes del `for`.** `[v if v > 5 for v in lecturas]` da `SyntaxError`: el filtro va al final.
+- **Comprensiones demasiado largas.** Si no cabe en una línea de 60 caracteres o cuesta leerla, el ciclo con `append` es mejor. La comprensión es para casos simples.
+- **Usar una comprensión solo para imprimir.** `[print(v) for v in lecturas]` imprime, pero arma una lista de `None` que nadie usa. Para hacer algo con cada elemento, usa un `for`.
+:::
+
+## En la práctica
+
+:::practica
+Las comprensiones aparecen en casi todo el código de Python que vas a leer: convertir unidades, limpiar datos, quedarse con lo que cumple una condición. Con llaves existen también comprensiones de conjuntos, `{x % 3 for x in datos}`, y de diccionarios, `{nombre: len(nombre) for nombre in nombres}`; se leen igual. En la Unidad 6, NumPy hace muchas de estas operaciones sin `for`: `lecturas * 1000` convierte todo un arreglo de una vez.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+(a) Escribe este ciclo como una lista por comprensión. (b) Escribe la comprensión `pares = [n for n in range(10) if n % 2 == 0]` como un ciclo con `append`. Muestra las dos listas.
+
+```python
+dobles = []
+for n in range(1, 6):
+    dobles.append(2 * n)
+```
+
+:::solucion
+**Paso 1.** En (a) la expresión es `2 * n` y no hay filtro. En (b) el `if` pasa a ser un `if` dentro del `for`:
+
+```python
+dobles = [2 * n for n in range(1, 6)]
+print(dobles)
+
+pares = []
+for n in range(10):
+    if n % 2 == 0:
+        pares.append(n)
+print(pares)
+```
+
+```salida
+[2, 4, 6, 8, 10]
+[0, 2, 4, 6, 8]
+```
+
+**Paso 2.** `range(10)` va de 0 a 9, y `n % 2 == 0` deja los pares.
+
+**Comprobación.** El ciclo original daría los mismos cinco dobles, y 0, 2, 4, 6, 8 son los pares menores que 10.
+
+**Respuesta:** `[2 * n for n in range(1, 6)]`, que da `[2, 4, 6, 8, 10]`; y el ciclo de arriba, que da `[0, 2, 4, 6, 8]`.
+:::
+
+### Ejercicio 2 (nivel 1)
+
+Las temperaturas de cinco pacientes son `[36.5, 38.2, 37.0, 39.1, 36.8]`, en °C. Con una comprensión, arma la lista de las que pasan de 37.5 °C y muestra cuántas son.
+
+:::solucion
+**Paso 1.** La expresión es la temperatura y el filtro, `t > 37.5`:
+
+```python
+temperaturas = [36.5, 38.2, 37.0, 39.1, 36.8]  # °C
+fiebre = [t for t in temperaturas if t > 37.5]
+print(fiebre)
+print(len(fiebre))
+```
+
+```salida
+[38.2, 39.1]
+2
+```
+
+**Paso 2.** `len` cuenta los elementos de la lista nueva.
+
+**Comprobación.** De las cinco, solo 38.2 y 39.1 pasan de 37.5.
+
+**Respuesta:** `[38.2, 39.1]`, 2 pacientes.
+:::
+
+### Ejercicio 3 (nivel 2)
+
+Un multímetro midió estas corrientes, en miliamperios: `[20, 150, 5, 330]`. Arma con una comprensión la lista de las mismas corrientes en amperios.
+
+:::solucion
+**Paso 1.** Para pasar de mA a A se divide entre 1000. La expresión es `i / 1000`:
+
+```python
+corrientes_ma = [20, 150, 5, 330]  # mA
+corrientes = [i / 1000 for i in corrientes_ma]  # A
+print(corrientes)
+```
+
+```salida
+[0.02, 0.15, 0.005, 0.33]
+```
+
+**Paso 2.** La división `/` siempre da flotante, así que la lista nueva es de flotantes.
+
+**Comprobación.** $20\ \text{mA} = 0.02\ \text{A}$, $150\ \text{mA} = 0.15\ \text{A}$, $5\ \text{mA} = 0.005\ \text{A}$ y $330\ \text{mA} = 0.33\ \text{A}$.
+
+**Respuesta:** `[0.02, 0.15, 0.005, 0.33]`, en amperios.
+:::
+
+### Ejercicio 4 (nivel 2)
+
+Un estudiante quiere la lista de los restos de dividir 0, 1, 2, 3, 4 y 5 entre 3, es decir `[0, 1, 2, 0, 1, 2]`, pero el programa muestra otra cosa. ¿Qué muestra, por qué, y cómo se arregla?
+
+```python
+restos = {n % 3 for n in range(6)}
+print(restos)
+```
+
+:::solucion
+**Paso 1.** Con llaves, Python arma un **conjunto**, no una lista. Un conjunto no guarda repetidos, así que de 0, 1, 2, 0, 1, 2 quedan solo tres valores:
+
+```salida
+{0, 1, 2}
+```
+
+**Paso 2.** El arreglo es cambiar las llaves por corchetes:
+
+```python
+restos = [n % 3 for n in range(6)]
+print(restos)
+```
+
+```salida
+[0, 1, 2, 0, 1, 2]
+```
+
+**Comprobación.** $0 \bmod 3 = 0$, $1 \bmod 3 = 1$, $2 \bmod 3 = 2$, $3 \bmod 3 = 0$, $4 \bmod 3 = 1$, $5 \bmod 3 = 2$.
+
+**Respuesta:** muestra `{0, 1, 2}` porque las llaves arman un conjunto; con corchetes sale `[0, 1, 2, 0, 1, 2]`.
+:::
+
+### Ejercicio 5 (nivel 3)
+
+Escribe una función `f(x)` que devuelva $x^2 - 3x$. Con una comprensión, arma la lista de los valores de `f` para x = 0, 1, 2, 3, 4, y muestra una tabla de dos columnas, `x` y `f(x)`. ¿En qué valores de x la función vale 0?
+
+:::solucion
+**Paso 1.** La función se llama `f`, como en matemáticas, aunque las funciones del sitio suelen llevar un verbo. Después vienen la lista de valores y un `for` para la tabla. La tabla recorre las posiciones con `range(len(xs))`:
+
+```python
+def f(x):
+    """Devuelve x al cuadrado menos 3x."""
+    return x ** 2 - 3 * x
+
+
+xs = list(range(5))
+valores = [f(x) for x in xs]
+print(valores)
+print("x  f(x)")
+for i in range(len(xs)):
+    print(f"{xs[i]}  {valores[i]:>4}")
+ceros = [x for x in xs if f(x) == 0]
+print(ceros)
+```
+
+```salida
+[0, -2, -2, 0, 4]
+x  f(x)
+0     0
+1    -2
+2    -2
+3     0
+4     4
+[0, 3]
+```
+
+**Paso 2.** La última comprensión filtra los `x` en los que `f(x)` vale 0. Aquí `==` sirve porque los valores son enteros; con flotantes haría falta una tolerancia.
+
+**Comprobación.** $f(1) = 1 - 3 = -2$, $f(2) = 4 - 6 = -2$, $f(3) = 9 - 9 = 0$, $f(4) = 16 - 12 = 4$. Y $x^2 - 3x = x(x - 3)$ vale 0 en $x = 0$ y $x = 3$.
+
+**Respuesta:** `[0, -2, -2, 0, 4]`; la función vale 0 en x = 0 y x = 3.
+:::
+
+## Resumen
+
+- `[expresion for x in secuencia]` arma una lista nueva transformando cada elemento.
+- `[expresion for x in secuencia if condicion]` además filtra: el `if` va al final.
+- Es lo mismo que una lista vacía, un `for` y un `append`, en una línea.
+- Con llaves sale un conjunto; para una lista, siempre corchetes.
+- Si la comprensión se vuelve larga o difícil de leer, usa el ciclo.

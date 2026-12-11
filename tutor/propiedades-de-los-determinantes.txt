@@ -1,0 +1,171 @@
+# Propiedades de los determinantes
+
+En esta lección aprendes qué le pasa al determinante cuando haces operaciones con las filas de la matriz. Con eso puedes calcular determinantes grandes de forma rápida, llevando la matriz a triangular, y conocer el determinante de un producto o de un múltiplo sin calcularlo.
+
+## La idea
+
+Desarrollar un determinante de 5 × 5 por cofactores son cinco de 4 × 4, cada uno con cuatro de 3 × 3: decenas de cuentas. Pero si la matriz fuera triangular, bastaría multiplicar la diagonal.
+
+Hay tres operaciones que se pueden hacer con las filas de una matriz y que la acercan a triangular: intercambiar dos filas, multiplicar una fila por un número y sumarle a una fila un múltiplo de otra. Cada una le hace algo sencillo al determinante, así que se puede llevar la cuenta.
+
+:::analogia
+Es como cambiar de moneda en un viaje: puedes pasar de dólares a soles y a pesos si anotas cada tipo de cambio. Al final, deshaces las cuentas y sabes cuánto tenías. Aquí cada operación de fila tiene su "tipo de cambio" para el determinante.
+:::
+
+## Cómo se escribe
+
+Qué le hace cada operación de fila al determinante. La columna de la derecha la comprueba con $\begin{vmatrix} 1 & 2 \\ 3 & 4 \end{vmatrix} = -2$:
+
+| Operación de fila | Qué pasa con el determinante | Ejemplo |
+|---|---|---|
+| Intercambiar dos filas | Cambia de signo | $\begin{vmatrix} 3 & 4 \\ 1 & 2 \end{vmatrix} = 2$ |
+| Multiplicar una fila por $k$ | Queda multiplicado por $k$ | $\begin{vmatrix} 3 & 6 \\ 3 & 4 \end{vmatrix} = -6$ |
+| Sumar a una fila un múltiplo de otra | No cambia | $\begin{vmatrix} 1 & 2 \\ 0 & -2 \end{vmatrix} = -2$ |
+
+El cambio de signo al intercambiar filas ya lo viste en la Comprobación de la lección "Determinantes de 2 × 2 y 3 × 3". De la tabla salen otras reglas:
+
+- Si una fila es toda de ceros, el determinante es 0.
+- Si dos filas son iguales o una es múltiplo de otra, el determinante es 0: restando una de la otra queda una fila de ceros.
+- $\det(A^T) = \det(A)$. Por eso todo lo que vale para filas vale para columnas.
+- $\det(AB) = \det(A)\det(B)$.
+- Si $A$ es de $n \times n$, $\det(kA) = k^n \det(A)$: el número $k$ multiplica las $n$ filas.
+
+Para calcular un determinante grande, se lleva la matriz a triangular sumando múltiplos de filas (que no cambia nada), anotando cada intercambio o cada número que se saca de una fila, y al final se multiplica la diagonal.
+
+:::idea
+Intercambiar dos filas cambia el signo, multiplicar una fila por $k$ multiplica el determinante por $k$ y sumar un múltiplo de otra fila no lo cambia. Además, $\det(AB) = \det(A)\det(B)$ y $\det(kA) = k^n \det(A)$.
+:::
+
+## Ejemplo guiado
+
+### Ejemplo 1. Un 4 × 4 llevado a triangular
+
+**Enunciado.** Calcula $\begin{vmatrix} 1 & 2 & 0 & 1 \\ 2 & 5 & 1 & 3 \\ -1 & 0 & 4 & 2 \\ 3 & 6 & 1 & 5 \end{vmatrix}$.
+
+**Paso 1. Ceros debajo del primer 1.** Con $F_2 \to F_2 - 2F_1$, $F_3 \to F_3 + F_1$ y $F_4 \to F_4 - 3F_1$, que no cambian el determinante:
+
+$$ \begin{vmatrix} 1 & 2 & 0 & 1 \\ 0 & 1 & 1 & 1 \\ 0 & 2 & 4 & 3 \\ 0 & 0 & 1 & 2 \end{vmatrix} $$
+
+**Paso 2. Ceros debajo del segundo 1.** Con $F_3 \to F_3 - 2F_2$, la fila 3 queda $(0, 0, 2, 1)$.
+
+**Paso 3. El último cero.** Con $F_4 \to F_4 - \frac{1}{2}F_3$, la fila 4 queda $\left(0, 0, 0, \frac{3}{2}\right)$. La matriz es triangular, con diagonal $1$, $1$, $2$, $\frac{3}{2}$, y no hubo intercambios.
+
+**Paso 4.** $1 \cdot 1 \cdot 2 \cdot \dfrac{3}{2} = 3$.
+
+**Comprobación.** Después del Paso 1, por la primera columna: $1 \cdot \begin{vmatrix} 1 & 1 & 1 \\ 2 & 4 & 3 \\ 0 & 1 & 2 \end{vmatrix} = 1(8 - 3) - 1(4 - 0) + 1(2 - 0) = 3$.
+
+**Respuesta:** $\boxed{3}$
+
+### Ejemplo 2. Sin calcular nada
+
+**Enunciado.** $A$ es de 3 × 3 y $\det(A) = 2$. Halla $\det(A^T)$, $\det(A^2)$ y $\det(3A)$.
+
+**Paso 1.** $\det(A^T) = \det(A) = 2$.
+
+**Paso 2.** $\det(A^2) = \det(A)\det(A) = 4$.
+
+**Paso 3.** $3A$ multiplica las tres filas por 3: $\det(3A) = 3^3 \cdot 2 = 54$.
+
+**Comprobación.** Con $A = \begin{bmatrix} 2 & 0 & 0 \\ 0 & 1 & 0 \\ 0 & 0 & 1 \end{bmatrix}$, que tiene determinante 2, $3A$ tiene diagonal $6, 3, 3$ y determinante 54.
+
+**Respuesta:** $\boxed{\det(A^T) = 2,\ \det(A^2) = 4,\ \det(3A) = 54}$
+
+## Errores comunes
+
+:::cuidado
+- **Escribir $\det(3A) = 3\det(A)$.** El 3 multiplica cada una de las $n$ filas: es $3^n$.
+- **Olvidar el signo de un intercambio.** Cada intercambio de filas cambia el signo; dos intercambios lo dejan igual.
+- **Hacer $F_2 \to 2F_2 - F_1$ sin anotar el 2.** Multiplicar la fila que cambia por 2 multiplica el determinante por 2. Para no cambiarlo, la fila que cambia lleva coeficiente 1: $F_2 \to F_2 - \frac{1}{2}F_1$.
+- **Creer que $\det(A + B) = \det(A) + \det(B)$.** No hay regla para la suma (ejercicio 4).
+:::
+
+## En la práctica
+
+:::practica
+Así calculan los determinantes los programas de matemática: llevan la matriz a triangular. En la Unidad 1 vas a usar las mismas operaciones de fila para resolver sistemas, y el determinante te dirá de antemano si un sistema cuadrado tiene una sola solución.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+Di sin desarrollar por qué valen cero $\begin{vmatrix} 1 & 2 & 3 \\ 0 & 0 & 0 \\ 4 & 5 & 6 \end{vmatrix}$ y $\begin{vmatrix} 1 & -2 & 3 \\ 0 & 4 & 1 \\ 2 & -4 & 6 \end{vmatrix}$.
+
+:::solucion
+**Paso 1.** El primero tiene una fila de ceros.
+
+**Paso 2.** En el segundo, la fila 3 es el doble de la fila 1: con $F_3 \to F_3 - 2F_1$ queda una fila de ceros sin cambiar el determinante.
+
+**Comprobación.** El primero, por la fila 2, es $0 \cdot C_{21} + 0 \cdot C_{22} + 0 \cdot C_{23} = 0$.
+
+**Respuesta:** $\boxed{\text{Los dos valen } 0}$
+:::
+
+### Ejercicio 2 (nivel 1)
+
+$A$ es de 2 × 2 y $\det(A) = -4$. Halla $\det(2A)$ y $\det(A^T)$.
+
+:::solucion
+**Paso 1.** $\det(2A) = 2^2 \det(A) = 4 \cdot (-4) = -16$.
+
+**Paso 2.** $\det(A^T) = \det(A) = -4$.
+
+**Comprobación.** Con $A = \begin{bmatrix} -4 & 0 \\ 0 & 1 \end{bmatrix}$: $2A$ tiene diagonal $-8$ y $2$, y su determinante es $-16$.
+
+**Respuesta:** $\boxed{\det(2A) = -16,\ \det(A^T) = -4}$
+:::
+
+### Ejercicio 3 (nivel 2)
+
+Calcula $\begin{vmatrix} 2 & 4 & -2 \\ 1 & 3 & 5 \\ -1 & 1 & 2 \end{vmatrix}$ llevando la matriz a triangular.
+
+:::solucion
+**Paso 1.** Saca el 2 de la fila 1: el determinante es $2 \begin{vmatrix} 1 & 2 & -1 \\ 1 & 3 & 5 \\ -1 & 1 & 2 \end{vmatrix}$.
+
+**Paso 2.** $F_2 \to F_2 - F_1$ y $F_3 \to F_3 + F_1$: las filas quedan $(0, 1, 6)$ y $(0, 3, 1)$.
+
+**Paso 3.** $F_3 \to F_3 - 3F_2$: la fila 3 queda $(0, 0, -17)$. La diagonal es $1$, $1$, $-17$.
+
+**Paso 4.** $2 \cdot 1 \cdot 1 \cdot (-17) = -34$.
+
+**Comprobación.** Por cofactores de la primera fila original: $2(6 - 5) - 4(2 + 5) + (-2)(1 + 3) = 2 - 28 - 8 = -34$.
+
+**Respuesta:** $\boxed{-34}$
+:::
+
+### Ejercicio 4 (nivel 2)
+
+Verdadero o falso. Justifica: para matrices cuadradas del mismo tamaño, $\det(A + B) = \det(A) + \det(B)$.
+
+:::solucion
+**Paso 1.** Basta un contraejemplo. Toma $A = B = I_2$.
+
+**Paso 2.** $\det(A) + \det(B) = 1 + 1 = 2$, pero $A + B = 2I_2$ y $\det(2I_2) = 2^2 \cdot 1 = 4$.
+
+**Comprobación.** $2I_2$ es diagonal con dos números 2: $2 \cdot 2 = 4$, distinto de 2.
+
+**Respuesta:** $\boxed{\text{Falso}}$
+:::
+
+### Ejercicio 5 (nivel 3)
+
+Si $\begin{vmatrix} a & b & c \\ d & e & f \\ g & h & k \end{vmatrix} = 5$, calcula $\begin{vmatrix} d & e & f \\ 2a & 2b & 2c \\ g - 3d & h - 3e & k - 3f \end{vmatrix}$.
+
+:::solucion
+**Paso 1.** Intercambiar las filas 1 y 2 de la original da $\begin{vmatrix} d & e & f \\ a & b & c \\ g & h & k \end{vmatrix} = -5$.
+
+**Paso 2.** Multiplicar la nueva fila 2 por 2 da $-10$.
+
+**Paso 3.** Restarle a la fila 3 tres veces la fila 1, $(d, e, f)$, no cambia nada: sigue en $-10$.
+
+**Comprobación.** Con la identidad ($a = e = k = 1$ y lo demás 0) el original vale 1 y no 5, pero las tres reglas dan $-2$ veces: la matriz pedida tiene filas $(0, 1, 0)$, $(2, 0, 0)$, $(0, -3, 1)$, con determinante $0 - 1 \cdot (2 - 0) + 0 = -2$.
+
+**Respuesta:** $\boxed{-10}$
+:::
+
+## Resumen
+
+- Intercambiar dos filas cambia el signo; multiplicar una por $k$ multiplica el determinante por $k$; sumar un múltiplo de otra no lo cambia.
+- Una fila de ceros, o dos filas proporcionales, dan determinante 0.
+- $\det(A^T) = \det(A)$, $\det(AB) = \det(A)\det(B)$ y $\det(kA) = k^n \det(A)$.
+- Para calcular, se lleva a triangular y se multiplica la diagonal, llevando la cuenta de lo que cambió.

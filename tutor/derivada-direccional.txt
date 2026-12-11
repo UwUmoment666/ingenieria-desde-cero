@@ -1,0 +1,166 @@
+# Derivada direccional por definición
+
+Las derivadas parciales miden el cambio de una función si caminas por la dirección de un eje. En esta lección mides el cambio en **cualquier** dirección, con una sola definición que incluye a las parciales como casos particulares.
+
+## La idea
+
+Parado en un punto de un cerro, la pendiente depende de hacia dónde mires: hacia el norte quizá subes fuerte, hacia el este casi no, hacia el sur bajas. La derivada parcial respecto de $x$ es la pendiente hacia el este; la respecto de $y$, hacia el norte. La **derivada direccional** es la pendiente hacia la dirección que tú elijas.
+
+:::analogia
+Piensa en una rampa de skate vista desde arriba. Si la recorres de frente, la pendiente es la de la rampa; si la cruzas de lado, es casi cero; en diagonal, algo intermedio. La rampa es la misma: lo que cambia es la dirección en que caminas.
+:::
+
+## Cómo se escribe
+
+La dirección se da con un vector **unitario** $\hat{u} = u_1\,\hat{x} + u_2\,\hat{y}$, de tamaño 1. Caminar una distancia $h$ desde $(a, b)$ en esa dirección te lleva a $(a + h u_1, b + h u_2)$. La derivada direccional es
+
+$$ D_{\hat{u}} f(a, b) = \lim_{h \to 0} \frac{f(a + h u_1, b + h u_2) - f(a, b)}{h} $$
+
+Es lo que cambia $f$ por cada unidad de distancia recorrida en la dirección de $\hat{u}$. Por eso el vector tiene que ser unitario: así $h$ es de verdad la distancia caminada. Si te dan una dirección con un vector $\vec{v}$ que no es unitario, primero lo divides entre su tamaño: $\hat{u} = \dfrac{\vec{v}}{\lvert \vec{v} \rvert}$.
+
+Las parciales son casos particulares: con $\hat{u} = \hat{x}$ la definición es la de $f_x$, y con $\hat{u} = \hat{y}$ la de $f_y$. Con tres variables se añade $h u_3$ a la tercera coordenada.
+
+![Una dirección de avance desde un punto](fig-derivada-direccional-01.svg)
+<!-- FIGURA:
+Tipo: gráfica, ancho 340, con la misma escala en los dos ejes.
+Elementos: eje x de −0.5 a 3 con marcas en 1 y 2. Eje y de −0.5 a 4 con marcas en 1, 2 y 3. Un punto negro en (1, 2). Desde él, el vector unitario de componentes 0.6 y 0.8, en línea continua con punta, hasta (1.6, 2.8). La recta que sigue esa dirección, punteada, de (0.4, 1.2) a (2.2, 3.6).
+Valores: las marcas llevan sus números.
+Flechas: el vector unitario.
+Etiquetas: "x" y "y" junto a la punta de cada eje. "(1, 2)" junto al punto, debajo a la derecha. "û" con el sombrero encima, junto a la punta del vector, a su izquierda.
+-->
+
+:::idea
+$D_{\hat{u}} f(a, b)$ es la pendiente de $f$ en $(a, b)$ si caminas en la dirección del unitario $\hat{u}$. Se calcula con el límite de la definición; las parciales son el caso $\hat{u} = \hat{x}$ y $\hat{u} = \hat{y}$.
+:::
+
+## Ejemplo guiado
+
+### Ejemplo 1. Una dirección dada por un unitario
+
+**Enunciado.** Halla $D_{\hat{u}} f(1, 2)$ para $f(x, y) = x^2 + y^2$ con $\hat{u} = \dfrac{3}{5}\,\hat{x} + \dfrac{4}{5}\,\hat{y}$.
+
+**Paso 1. ¿Unitario?** $\sqrt{\dfrac{9}{25} + \dfrac{16}{25}} = 1$. Sí.
+
+**Paso 2. El punto movido.** $\left(1 + \dfrac{3h}{5},\ 2 + \dfrac{4h}{5}\right)$.
+
+**Paso 3. La diferencia.** $f = 1 + \dfrac{6h}{5} + \dfrac{9h^2}{25} + 4 + \dfrac{16h}{5} + \dfrac{16h^2}{25} = 5 + \dfrac{22h}{5} + h^2$. Menos $f(1, 2) = 5$: queda $\dfrac{22h}{5} + h^2$.
+
+**Paso 4. Límite.** Entre $h$: $\dfrac{22}{5} + h \to \dfrac{22}{5}$.
+
+**Comprobación.** Con $h = 0.001$: $f(1.0006, 2.0008) = 1.00120036 + 4.00320064 = 5.004401$; menos 5 y entre 0.001 da 4.401, cerca de $\dfrac{22}{5} = 4.4$.
+
+**Respuesta:** $\boxed{D_{\hat{u}} f(1, 2) = \dfrac{22}{5}}$
+
+### Ejemplo 2. Una dirección dada por un vector cualquiera
+
+**Enunciado.** Halla la derivada direccional de $f(x, y) = xy$ en $(1, 1)$ en la dirección de $\vec{v} = \hat{x} + \hat{y}$.
+
+**Paso 1. Unitario.** $\lvert \vec{v} \rvert = \sqrt{2}$, así que $\hat{u} = \dfrac{1}{\sqrt{2}}\,\hat{x} + \dfrac{1}{\sqrt{2}}\,\hat{y}$.
+
+**Paso 2. La diferencia.** $f\left(1 + \dfrac{h}{\sqrt{2}}, 1 + \dfrac{h}{\sqrt{2}}\right) - 1 = \left(1 + \dfrac{h}{\sqrt{2}}\right)^2 - 1 = \dfrac{2h}{\sqrt{2}} + \dfrac{h^2}{2}$.
+
+**Paso 3. Límite.** Entre $h$: $\sqrt{2} + \dfrac{h}{2} \to \sqrt{2}$.
+
+**Comprobación.** Con $h = 0.001$: $(1.000707)^2 - 1 \approx 0.0014147$, entre 0.001 da $\approx 1.4147$, cerca de $\sqrt{2} \approx 1.4142$.
+
+**Respuesta:** $\boxed{\sqrt{2}}$
+
+## Errores comunes
+
+:::cuidado
+- **Usar un vector que no es unitario.** Con $\vec{v} = \hat{x} + \hat{y}$ sin dividir, el ejemplo 2 daría 2 en vez de $\sqrt{2}$: mediría el cambio por cada $\sqrt{2}$ de distancia.
+- **Mover una sola coordenada.** En la definición se mueven todas a la vez, cada una con su componente de $\hat{u}$.
+- **Olvidar que el signo dice si sube o baja.** Una derivada direccional negativa quiere decir que, en esa dirección, la función baja.
+:::
+
+## En la práctica
+
+:::practica
+Calcular con el límite es largo. En la lección "Vector gradiente" vas a ver una fórmula que da el mismo resultado en una línea, con las parciales. Esta definición es la que la justifica, y la que se usa cuando esa fórmula no sirve, como verás más adelante.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+Halla la derivada direccional de $f(x, y) = 3x - 2y$ en cualquier punto, en la dirección de $\hat{x} + \hat{y}$.
+
+:::solucion
+**Paso 1.** $\hat{u} = \dfrac{1}{\sqrt{2}}(\hat{x} + \hat{y})$.
+
+**Paso 2.** $f\left(a + \dfrac{h}{\sqrt{2}}, b + \dfrac{h}{\sqrt{2}}\right) - f(a, b) = \dfrac{3h}{\sqrt{2}} - \dfrac{2h}{\sqrt{2}} = \dfrac{h}{\sqrt{2}}$.
+
+**Paso 3.** Entre $h$: $\dfrac{1}{\sqrt{2}} = \dfrac{\sqrt{2}}{2}$, en todos los puntos, porque la gráfica es un plano.
+
+**Comprobación.** Caminar 1 en esa dirección sube $x$ y $y$ en $\dfrac{\sqrt{2}}{2}$ cada una: $f$ cambia $\dfrac{3\sqrt{2}}{2} - \dfrac{2\sqrt{2}}{2} = \dfrac{\sqrt{2}}{2}$.
+
+**Respuesta:** $\boxed{\dfrac{\sqrt{2}}{2}}$
+:::
+
+### Ejercicio 2 (nivel 2)
+
+Para $f(x, y) = x^2 - y$, halla $D_{\hat{u}} f(2, 1)$ con $\hat{u} = \hat{y}$ y compara con $f_y$.
+
+:::solucion
+**Paso 1.** $\dfrac{f(2, 1 + h) - f(2, 1)}{h} = \dfrac{4 - 1 - h - 3}{h} = -1$.
+
+**Paso 2.** $f_y = -1$: coinciden, como debe ser con $\hat{u} = \hat{y}$.
+
+**Comprobación.** $f(2, 1.001) = 2.999$, una milésima menos que $f(2, 1) = 3$.
+
+**Respuesta:** $\boxed{-1}$, igual a $f_y(2, 1)$
+:::
+
+### Ejercicio 3 (nivel 2)
+
+Halla $D_{\hat{u}} f(1, 1)$ para $f(x, y) = xy^2$ con $\hat{u} = \dfrac{3}{5}\,\hat{x} - \dfrac{4}{5}\,\hat{y}$.
+
+:::solucion
+**Paso 1.** $f\left(1 + \dfrac{3h}{5}, 1 - \dfrac{4h}{5}\right) = \left(1 + \dfrac{3h}{5}\right)\left(1 - \dfrac{8h}{5} + \dfrac{16h^2}{25}\right)$.
+
+**Paso 2.** Desarrollando, los términos con $h$ sola son $\dfrac{3h}{5} - \dfrac{8h}{5} = -h$; el resto tiene $h^2$ o $h^3$.
+
+**Paso 3.** Menos $f(1, 1) = 1$ y entre $h$: $-1 + (\text{términos con } h) \to -1$.
+
+**Comprobación.** Con $h = 0.001$: $1.0006 \cdot 0.9992^2 - 1 \approx -0.0010003$, entre 0.001 da $\approx -1.0003$.
+
+**Respuesta:** $\boxed{-1}$
+:::
+
+### Ejercicio 4 (nivel 3)
+
+Para $f(x, y) = x^2 + y^2$ en $(1, 2)$, halla $D_{\hat{u}} f$ con $\hat{u} = a\,\hat{x} + b\,\hat{y}$ unitario cualquiera. ¿En qué direcciones vale cero?
+
+:::solucion
+**Paso 1.** $f(1 + ha, 2 + hb) - 5 = 2ha + 4hb + h^2(a^2 + b^2)$.
+
+**Paso 2.** Entre $h$ y con $h \to 0$: $D_{\hat{u}} f = 2a + 4b$.
+
+**Paso 3.** Vale cero si $a = -2b$. Con $a^2 + b^2 = 1$: $5b^2 = 1$, $b = \pm\dfrac{1}{\sqrt{5}}$, $a = \mp\dfrac{2}{\sqrt{5}}$.
+
+**Comprobación.** Con $a = \dfrac{3}{5}$, $b = \dfrac{4}{5}$ sale $\dfrac{6}{5} + \dfrac{16}{5} = \dfrac{22}{5}$, el ejemplo 1.
+
+**Respuesta:** $\boxed{D_{\hat{u}} f = 2a + 4b}$; vale cero con $\boxed{\hat{u} = \pm\dfrac{1}{\sqrt{5}}\left(2\,\hat{x} - \hat{y}\right)}$
+:::
+
+### Ejercicio 5 (nivel 3)
+
+Halla la derivada direccional de $f(x, y, z) = xyz$ en $(1, 1, 1)$ en la dirección de $\hat{x} + \hat{y} + \hat{z}$.
+
+:::solucion
+**Paso 1.** $\hat{u} = \dfrac{1}{\sqrt{3}}(\hat{x} + \hat{y} + \hat{z})$.
+
+**Paso 2.** $f = \left(1 + \dfrac{h}{\sqrt{3}}\right)^3 - 1 = \dfrac{3h}{\sqrt{3}} + (\text{términos con } h^2 \text{ y } h^3)$.
+
+**Paso 3.** Entre $h$ y con $h \to 0$: $\dfrac{3}{\sqrt{3}} = \sqrt{3}$.
+
+**Comprobación.** Con $h = 0.001$: $1.000577^3 - 1 \approx 0.0017331$, entre 0.001 da $\approx 1.7331$, cerca de $\sqrt{3} \approx 1.7321$.
+
+**Respuesta:** $\boxed{\sqrt{3}}$
+:::
+
+## Resumen
+
+- La derivada direccional mide el cambio de $f$ por unidad de distancia en la dirección de un unitario $\hat{u}$.
+- Se define con el límite, moviendo todas las coordenadas a la vez.
+- Si la dirección viene con un vector no unitario, primero se divide entre su tamaño.

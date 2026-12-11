@@ -1,0 +1,167 @@
+# Colecciones: qué tienen en común y en qué se diferencian
+
+Hasta ahora guardaste varios datos siempre en una lista. Python tiene otras tres formas de hacerlo, cada una pensada para un tipo de problema. En esta lección las ves juntas, para saber cuál elegir antes de estudiar cada una en las lecciones siguientes.
+
+## La idea
+
+Una **colección** es un valor que guarda varios valores. Python trae cuatro:
+
+- **Lista:** valores en orden, que se pueden cambiar. Ya la conoces.
+- **Tupla:** valores en orden, que **no** se pueden cambiar una vez creada.
+- **Conjunto:** valores **sin orden y sin repetidos**.
+- **Diccionario:** pares **clave: valor**; cada valor se busca por su clave, no por su posición.
+
+![Las cuatro colecciones de Python](fig-colecciones-01.svg)
+<!-- FIGURA:
+Tipo: ilustración, cuatro diagramas pequeños en una cuadrícula de 2 por 2, ancho 340.
+Elementos: arriba a la izquierda, con el título "lista", una fila de tres celdas con 3, 1 y 3 y los índices 0, 1 y 2 debajo. Arriba a la derecha, con el título "tupla", la misma fila de tres celdas con 3, 1 y 3 y sus índices, con un pequeño candado cerrado dibujado encima. Abajo a la izquierda, con el título "conjunto", un óvalo con los números 1 y 3 sueltos dentro, sin índices. Abajo a la derecha, con el título "diccionario", dos columnas de celdas: a la izquierda "a", "b" y "c", a la derecha 3, 1 y 3, cada celda de la izquierda unida a la de su derecha por una flecha corta.
+Valores: los de las celdas.
+Flechas: solo las tres flechas cortas del diccionario, de línea continua con punta, de cada clave a su valor.
+Etiquetas: los cuatro títulos, en letra monoespaciada.
+-->
+
+:::analogia
+Una lista es la fila de la cola del banco: tiene orden y la gente entra y sale. Una tupla es la fecha de tu cumpleaños: día, mes y año, en orden, y no cambia. Un conjunto es la lista de invitados de una fiesta: no importa el orden y nadie está dos veces. Un diccionario es la agenda del teléfono: buscas por nombre y encuentras el número.
+:::
+
+## Cómo se escribe
+
+| Colección | Cómo se escribe | Qué la distingue |
+|---|---|---|
+| lista | `[3, 1, 3]` | orden, se puede cambiar, admite repetidos |
+| tupla | `(3, 1, 3)` | orden, no se puede cambiar |
+| conjunto | `{3, 1, 3}` | sin orden ni repetidos |
+| diccionario | `{"a": 3, "b": 1}` | pares clave: valor, se busca por clave |
+
+Lo que tienen en común:
+
+- `len(coleccion)` da cuántos elementos tiene.
+- `valor in coleccion` dice si está. En un diccionario, `in` busca entre las **claves**.
+- `for elemento in coleccion:` la recorre. En un diccionario, recorre las claves.
+
+Para elegir, tres preguntas: ¿importa el orden?, ¿puede cambiar?, ¿se busca por posición o por nombre?
+
+:::idea
+Lista: orden y cambios. Tupla: orden fijo. Conjunto: sin orden ni repetidos. Diccionario: valores buscados por clave. Las cuatro aceptan `len`, `in` y `for`; en un diccionario, `in` y `for` van sobre las claves.
+:::
+
+## Ejemplo guiado
+
+**Enunciado.** Guarda los valores 3, 1 y 3 en cada una de las cuatro colecciones (en el diccionario, con las claves `"a"`, `"b"` y `"c"`). Muestra el tipo, la cantidad de elementos y si el 3 está, para cada una.
+
+**Paso 1. Las cuatro colecciones.**
+
+```python
+lista = [3, 1, 3]
+tupla = (3, 1, 3)
+conjunto = {3, 1, 3}
+diccionario = {"a": 3, "b": 1, "c": 3}
+print(type(lista), len(lista), 3 in lista)
+print(type(tupla), len(tupla), 3 in tupla)
+print(type(conjunto), len(conjunto), 3 in conjunto)
+print(type(diccionario), len(diccionario), 3 in diccionario)
+```
+
+```salida
+<class 'list'> 3 True
+<class 'tuple'> 3 True
+<class 'set'> 2 True
+<class 'dict'> 3 False
+```
+
+**Paso 2. Lo que sorprende.** El conjunto tiene 2 elementos: el 3 repetido se guardó una sola vez. Y en el diccionario, `3 in diccionario` da `False`, porque `in` busca entre las claves, `"a"`, `"b"` y `"c"`, y el 3 es un valor.
+
+**Comprobación.** `"a" in diccionario` da `True`.
+
+**Respuesta:** la salida de arriba.
+
+## Errores comunes
+
+:::cuidado
+- **Usar `{}` para un conjunto vacío.** `{}` es un diccionario vacío. El conjunto vacío es `set()`.
+- **Buscar un valor con `in` en un diccionario.** `in` mira las claves.
+- **Esperar un orden en un conjunto.** No lo tiene; al mostrarlo, Python puede dar los elementos en cualquier orden.
+- **Elegir siempre lista.** Funciona, pero un diccionario o un conjunto suele hacer el mismo trabajo con menos código.
+:::
+
+## En la práctica
+
+:::practica
+En los programas de ingeniería aparecen las cuatro: una lista de mediciones en el tiempo, una tupla con las coordenadas de un punto, un conjunto con los códigos de las materias aprobadas, un diccionario con el valor de cada color de resistencia. Las lecciones siguientes de esta unidad las ven una por una.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+¿Qué colección usarías para cada caso? a) Las notas de un curso, en el orden en que se tomaron. b) Las coordenadas de un punto del plano. c) Los códigos de las materias que aprobaste, sin repetir. d) El número de teléfono de cada compañero, buscado por su nombre.
+
+:::solucion
+**Paso 1.** a) Importa el orden y pueden añadirse notas: lista. b) Dos valores fijos en orden, $(x, y)$: tupla. c) Sin orden ni repetidos: conjunto. d) Se busca por nombre: diccionario, con el nombre como clave.
+
+**Comprobación.** En d, con una lista habría que recorrerla entera para encontrar un nombre; el diccionario lo encuentra directo.
+
+**Respuesta:** a) lista, b) tupla, c) conjunto, d) diccionario.
+:::
+
+### Ejercicio 2 (nivel 2)
+
+¿Qué muestra este programa?
+
+```python
+codigos = ["FISG1005", "MATG1045", "FISG1005"]
+materias = {"FISG1005", "MATG1045", "FISG1005"}
+print(len(codigos))
+print(len(materias))
+print("MATG1045" in materias)
+```
+
+:::solucion
+**Paso 1.** La lista guarda los tres códigos, con el repetido: 3.
+
+**Paso 2.** El conjunto guarda cada código una vez: 2. Y `"MATG1045"` está.
+
+**Comprobación.** `len` y `in` funcionan igual en las dos; lo que cambia es qué se guardó.
+
+**Respuesta:**
+
+```salida
+3
+2
+True
+```
+:::
+
+### Ejercicio 3 (nivel 3)
+
+Un registrador toma lecturas cada cinco minutos, y cada una tiene su hora. Alguien propone guardar solo los valores de las lecturas, sin la hora, en un conjunto. ¿Qué se perdería? ¿Qué colección conviene, y cómo quedaría una lectura?
+
+:::solucion
+**Paso 1.** Un conjunto de valores pierde el orden y los repetidos: si dos lecturas dan el mismo valor, una desaparece, y no se sabe cuál fue primero. Y sin la hora, no se sabe cuándo se tomó ninguna.
+
+**Paso 2.** Cada lectura es un par fijo, (hora, valor): una tupla, como `("08:00", 12.1)`. Y como las lecturas llegan en orden y se van añadiendo, todas juntas van en una lista de tuplas:
+
+```python
+lecturas = [("08:00", 12.1), ("08:05", 12.4),
+            ("08:10", 12.1)]
+print(len(lecturas))
+print(lecturas[1])
+```
+
+```salida
+3
+('08:05', 12.4)
+```
+
+**Comprobación.** Las dos lecturas de 12.1 siguen ahí, cada una con su hora. Python muestra las cadenas de la tupla con comillas simples, como en las listas.
+
+**Respuesta:** se perderían el orden y las lecturas repetidas; conviene una lista de tuplas.
+:::
+
+## Resumen
+
+- Lista: valores en orden, que se pueden cambiar.
+- Tupla: valores en orden, que no se pueden cambiar.
+- Conjunto: sin orden y sin repetidos; el vacío es `set()`.
+- Diccionario: pares clave: valor; se busca por clave.
+- Las cuatro aceptan `len`, `in` y `for`; en un diccionario, sobre las claves.

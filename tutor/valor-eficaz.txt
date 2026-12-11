@@ -1,0 +1,256 @@
+# Valor eficaz
+
+Ya sabes calcular cualquier voltaje y cualquier corriente de un circuito de corriente alterna (AC). Esta unidad hace la pregunta que falta: cuánta potencia hay en juego. El primer paso es encontrar un solo número que diga cuánto calienta una sinusoide. Ese número es el valor eficaz, y es el que aparece en casi todos los datos de AC que vas a ver.
+
+## La idea
+
+Conecta un resistor a una fuente de corriente continua (DC) de 10 V. Ahora conéctalo a una fuente sinusoidal de 10 V de amplitud. ¿Se calienta igual?
+
+No. La sinusoide llega a 10 V solo un instante en cada periodo, y a −10 V otro instante. El resto del tiempo vale menos, y dos veces por periodo vale cero. El resistor se calienta menos que con los 10 V de DC.
+
+Entonces tiene sentido preguntar al revés: ¿qué voltaje de DC calentaría el resistor lo mismo que esa sinusoide? Ese voltaje existe, es un número fijo, y se llama valor eficaz de la sinusoide.
+
+:::analogia
+Piensa en un trabajo donde te pagan distinto cada día: unos días mucho, otros casi nada. Para comparar con otro trabajo no te sirve el mejor día. Te sirve el sueldo fijo que, al final del mes, te habría dejado la misma plata. El valor eficaz es ese sueldo fijo: resume algo que cambia todo el tiempo en un solo número que produce el mismo efecto.
+:::
+
+## Cómo se escribe
+
+### La potencia de un resistor con una sinusoide
+
+En "Potencia en un resistor" viste que un resistor disipa $P = I^2 \cdot R$. Con una corriente que cambia, la fórmula vale en cada instante, y la potencia también cambia. Por eso se escribe en minúscula:
+
+$$ p(t) = R \cdot i(t)^2 $$
+
+Con $i(t) = I_m \cos(\omega t + \phi)$ queda $p(t) = R \cdot I_m^2 \cos^2(\omega t + \phi)$. Un coseno al cuadrado nunca es negativo: va de 0 a 1. La potencia sube y baja, pero el resistor siempre absorbe.
+
+![Arriba, la corriente de un resistor; abajo, la potencia que disipa, que nunca es negativa y tiene su promedio en la mitad de su máximo](fig-valor-eficaz-01.svg)
+<!-- FIGURA:
+Tipo: dos gráficas cartesianas apiladas, una encima de la otra, con el mismo eje horizontal y las marcas alineadas en vertical, con cuadrícula tenue. Mide 340 unidades de ancho. Cada gráfica tiene su propio eje vertical, con una sola unidad.
+Elementos: en las dos gráficas, eje horizontal de 0 a 360 con marcas cada 90, con el ángulo x del eje en grados. Gráfica de arriba, la de la corriente: eje vertical de −2 a 2 con marcas en −2, 0 y 2; el eje horizontal está a la altura del valor 0. Una curva continua y suave, de línea continua: 2·cos(x). Comprobación: vale 2 en x = 0° y 360°, vale 0 en x = 90° y 270°, vale −2 en x = 180°. Gráfica de abajo, la de la potencia: eje vertical de 0 a 4 con marcas en 0, 2 y 4; el eje horizontal está a la altura del valor 0, en el borde inferior. Una curva continua y suave, de línea continua: 4·cos(x)·cos(x). Comprobación: vale 4 en x = 0°, 180° y 360°; vale 0 en x = 90° y 270°; vale 2 en x = 45°, 135°, 225° y 315°; nunca baja de 0. En la gráfica de abajo, una línea auxiliar punteada, horizontal, a la altura del valor 2, de x = 0° a x = 360°.
+Valores: las marcas de los ejes llevan sus números; las del eje horizontal llevan el signo de grado, "0°", "90°", "180°", "270°" y "360°", y se escriben solo en la gráfica de abajo.
+Flechas: ninguna.
+Etiquetas: todas en horizontal. En cada gráfica, junto al extremo derecho del eje horizontal, debajo del eje, "ωt". Encima del extremo superior del eje vertical de la gráfica de arriba, "i (mA)". Encima del extremo superior del eje vertical de la gráfica de abajo, "p (mW)". Las letras i y p en minúscula. En la gráfica de abajo, encima de la línea punteada, centrado sobre x = 90°, donde la curva pasa por debajo, "promedio: 2 mW", en dos renglones: "promedio:" arriba y "2 mW" debajo.
+-->
+
+La figura muestra, arriba, una corriente de 2 mA de amplitud en un resistor de 1 kΩ y, abajo, la potencia que disipa. La potencia llega a 4 mW cada vez que la corriente está en un máximo o en un mínimo, y cae a cero cada vez que la corriente cruza por cero. Sube y baja dos veces por cada periodo de la corriente.
+
+### El promedio de esa potencia
+
+Para saber cuánto calienta el resistor no importa cada instante: importa el promedio. Sale de esta identidad, que aquí no se deduce y que puedes comprobar en la figura:
+
+$$ \cos^2(x) = \frac{1}{2} + \frac{1}{2}\cos(2x) $$
+
+Con ella, la potencia tiene dos partes:
+
+$$ p(t) = \frac{1}{2} R \cdot I_m^2 + \frac{1}{2} R \cdot I_m^2 \cos(2\omega t + 2\phi) $$
+
+La primera es un número fijo. La segunda es un coseno del doble de frecuencia. Un coseno pasa tanto tiempo por encima de cero como por debajo, así que en un periodo completo su promedio es cero. Lo que queda como promedio es la parte fija:
+
+$$ P = \frac{1}{2} R \cdot I_m^2 $$
+
+Va en mayúscula porque es un número que no cambia. En la figura, $\dfrac{1}{2} \cdot 1\ \text{k}\Omega \cdot (2\ \text{mA})^2 = 2\ \text{mW}$: la línea punteada.
+
+### El valor eficaz
+
+El valor eficaz de la corriente, $I_{\text{ef}}$, es la corriente de DC que haría disipar al mismo resistor esa misma potencia:
+
+$$ R \cdot I_{\text{ef}}^2 = \frac{1}{2} R \cdot I_m^2 $$
+
+La resistencia se cancela. Al despejar:
+
+$$ I_{\text{ef}} = \frac{I_m}{\sqrt{2}} \qquad V_{\text{ef}} = \frac{V_m}{\sqrt{2}} $$
+
+- $I_{\text{ef}}$ y $V_{\text{ef}}$ son los valores eficaces, con la unidad de su cantidad.
+- $I_m$ y $V_m$ son las amplitudes.
+- $\sqrt{2} \approx 1.414$, así que el valor eficaz es unas 0.707 veces la amplitud.
+
+Con el voltaje sale lo mismo, partiendo de $p(t) = \dfrac{v(t)^2}{R}$. El valor eficaz no depende de la frecuencia ni de la fase: solo de la amplitud.
+
+Otros textos, y casi todos los multímetros, lo llaman valor rms, por sus siglas en inglés. Es lo mismo.
+
+:::idea
+El valor eficaz de una sinusoide es el valor de DC que disipa la misma potencia en un resistor. Se calcula dividiendo la amplitud entre $\sqrt{2}$. Con valores eficaces, la potencia de un resistor se calcula con las mismas fórmulas de DC.
+:::
+
+### Las fórmulas del resistor, otra vez
+
+Con valores eficaces, la potencia promedio de un resistor se escribe igual que en DC:
+
+$$ P = R \cdot I_{\text{ef}}^2 \qquad P = \frac{V_{\text{ef}}^2}{R} \qquad P = V_{\text{ef}} \cdot I_{\text{ef}} $$
+
+Con amplitudes, las tres llevan un $\dfrac{1}{2}$ delante: $P = \dfrac{1}{2} R \cdot I_m^2 = \dfrac{V_m^2}{2R} = \dfrac{1}{2} V_m \cdot I_m$. Las dos versiones dan el mismo número. Lo que no se puede es mezclarlas.
+
+Estas fórmulas valen para un resistor. Qué pasa con un inductor, un capacitor o una impedancia cualquiera es el tema de las lecciones que siguen.
+
+### Solo para sinusoides
+
+El $\sqrt{2}$ sale del promedio de un coseno al cuadrado. Una señal con otra forma tiene valor eficaz, pero con otro número. Y una cantidad de DC es su propio valor eficaz.
+
+### Fasores con valor eficaz
+
+En la Unidad 3, el módulo de un fasor era la amplitud. Desde aquí, un fasor también puede llevar el valor eficaz como módulo. Se llama fasor eficaz y se escribe con el mismo subíndice:
+
+$$ \mathbf{V}_{\text{ef}} = \frac{\mathbf{V}}{\sqrt{2}} $$
+
+El ángulo no cambia. Para $v(t) = 170\cos(377t + 30^\circ)\ \text{V}$, el fasor de siempre es $170 \angle 30^\circ\ \text{V}$ y el fasor eficaz es, aproximadamente, $120 \angle 30^\circ\ \text{V}$.
+
+Como todas las leyes de un circuito lineal son proporcionales, si las fuentes se escriben con fasores eficaces, todos los voltajes y todas las corrientes salen como fasores eficaces. Las impedancias no cambian. Solo hay una regla: dentro de un mismo problema se usa una sola clase de fasor. Si los datos son eficaces, el enunciado lo dice, y en las figuras el rótulo lleva "ef" después de la unidad. Para volver al tiempo desde un fasor eficaz, el módulo se multiplica por $\sqrt{2}$.
+
+## Ejemplo guiado
+
+### Ejemplo 1. De la sinusoide al valor eficaz
+
+**Enunciado.** Un resistor de 85 Ω tiene entre sus terminales el voltaje $v(t) = 170\cos(377t)\ \text{V}$. Calcula el valor eficaz del voltaje, el de la corriente y la potencia promedio que disipa el resistor.
+
+**Paso 1. Lee la amplitud.** Comparando con $V_m\cos(\omega t + \phi)$: $V_m = 170\ \text{V}$.
+
+**Paso 2. Calcula el valor eficaz del voltaje.**
+
+$$ V_{\text{ef}} = \frac{V_m}{\sqrt{2}} = \frac{170\ \text{V}}{1.414} \approx 120.2\ \text{V} $$
+
+**Paso 3. Calcula el valor eficaz de la corriente.** En un resistor vale la ley de Ohm, también entre valores eficaces. Voltios entre ohmios da amperios.
+
+$$ I_{\text{ef}} = \frac{V_{\text{ef}}}{R} = \frac{120.2\ \text{V}}{85\ \Omega} \approx 1.414\ \text{A} $$
+
+**Paso 4. Calcula la potencia promedio.** Con la amplitud, que es un dato exacto, y el $\dfrac{1}{2}$:
+
+$$ P = \frac{V_m^2}{2R} = \frac{(170\ \text{V})^2}{2 \cdot 85\ \Omega} = \frac{28900}{170}\ \text{W} = 170\ \text{W} $$
+
+**Comprobación.** Con los valores eficaces, como en DC: $V_{\text{ef}} \cdot I_{\text{ef}} = 120.2\ \text{V} \cdot 1.414\ \text{A} \approx 170.0\ \text{W}$. Coincide.
+
+**Respuesta:** $\boxed{V_{\text{ef}} = 120\ \text{V}}$, $\boxed{I_{\text{ef}} = 1.41\ \text{A}}$ y $\boxed{P = 170\ \text{W}}$
+
+### Ejemplo 2. Del valor eficaz a la sinusoide
+
+**Enunciado.** Supón que un tomacorriente entrega un voltaje sinusoidal de 120 V eficaces y 60 Hz. Escribe $v(t)$, tomando su fase como 0°.
+
+**Paso 1. Calcula la amplitud.** Se despeja de la definición.
+
+$$ V_m = \sqrt{2} \cdot V_{\text{ef}} = 1.414 \cdot 120\ \text{V} \approx 169.7\ \text{V} \approx 170\ \text{V} $$
+
+**Paso 2. Calcula la frecuencia angular.**
+
+$$ \omega = 2\pi f = 2\pi \cdot 60\ \text{Hz} = 120\pi\ \text{rad/s} \approx 377\ \text{rad/s} $$
+
+Es la misma frecuencia angular del Ejemplo 1: allí estaba escrita con su número, 377, y aquí queda con $\pi$ a la vista.
+
+**Paso 3. Escribe la función.** Con la amplitud, la frecuencia angular y la fase: $v(t) = 170\cos(120\pi t)\ \text{V}$.
+
+**Comprobación.** De vuelta: $\dfrac{170\ \text{V}}{\sqrt{2}} \approx 120.2\ \text{V} \approx 120\ \text{V}$. La pequeña diferencia viene de haber redondeado la amplitud.
+
+**Respuesta:** $\boxed{v(t) = 170\cos(120\pi t)\ \text{V}}$
+
+El voltaje de ese tomacorriente llega a 170 V dos veces en cada periodo, una con cada polaridad, aunque se le llame "de 120 V".
+
+## Errores comunes
+
+:::cuidado
+- **Usar la amplitud en una fórmula de valores eficaces.** $\dfrac{V_m^2}{R}$ da el doble de la potencia promedio. Con amplitudes va el $\dfrac{1}{2}$; con valores eficaces, no.
+- **Dividir entre 2 en lugar de entre $\sqrt{2}$.** El 2 aparece en la potencia. En el voltaje y en la corriente aparece su raíz.
+- **Mezclar las dos clases de valor.** Un voltaje eficaz por una corriente de amplitud no da nada útil. Elige una clase y pasa todo a ella.
+- **Creer que el valor eficaz es el promedio del voltaje.** El promedio de una sinusoide en un periodo es cero. El valor eficaz sale del promedio de su cuadrado.
+- **Usar el $\sqrt{2}$ con una señal que no es una sinusoide.**
+- **Sumar valores eficaces como si fueran números de DC.** Igual que las amplitudes, no se suman: se suman los fasores.
+:::
+
+## En la práctica
+
+:::practica
+Cuando un dato de AC viene sin apellido, casi siempre es un valor eficaz. El voltaje con el que se nombra una red eléctrica es eficaz, y lo que marca un multímetro en su escala de AC también. La razón es práctica: con valores eficaces, un calentador o un foco se calculan con las fórmulas de DC, sin acordarse de ningún $\dfrac{1}{2}$.
+
+La amplitud sigue importando para otra cosa: es el voltaje más alto que tienen que aguantar los componentes.
+
+Hasta aquí la potencia fue solo la de un resistor. La lección que sigue la calcula para cualquier elemento, y ahí aparece una sorpresa: hay elementos por los que pasa corriente, que tienen voltaje, y que en promedio no absorben nada.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+Una corriente es $i(t) = 5\cos(1000t + 30^\circ)\ \text{mA}$. Calcula su valor eficaz.
+
+:::solucion
+**Paso 1.** Lee la amplitud: $I_m = 5\ \text{mA}$. La frecuencia y la fase no intervienen.
+
+**Paso 2.** Divide entre $\sqrt{2}$.
+
+$$ I_{\text{ef}} = \frac{5\ \text{mA}}{1.414} \approx 3.536\ \text{mA} \approx 3.54\ \text{mA} $$
+
+**Comprobación.** De vuelta: $1.414 \cdot 3.54\ \text{mA} \approx 5.006\ \text{mA} \approx 5.01\ \text{mA}$. La diferencia con 5 mA viene del redondeo.
+
+**Respuesta:** $\boxed{I_{\text{ef}} = 3.54\ \text{mA}}$
+:::
+
+### Ejercicio 2 (nivel 2)
+
+Un resistor de 2 kΩ tiene entre sus terminales el voltaje $v(t) = 20\cos(500t)\ \text{V}$.
+
+a) Calcula el valor eficaz del voltaje.
+
+b) Calcula la potencia promedio que disipa el resistor.
+
+c) ¿Qué voltaje de DC haría que el resistor disipara lo mismo?
+
+:::solucion
+**Paso 1.** Para el literal a), divide la amplitud entre $\sqrt{2}$.
+
+$$ V_{\text{ef}} = \frac{20\ \text{V}}{1.414} \approx 14.14\ \text{V} \approx 14.1\ \text{V} $$
+
+**Paso 2.** Para el literal b), usa la amplitud y el $\dfrac{1}{2}$. Voltios al cuadrado entre kiloohmios da milivatios.
+
+$$ P = \frac{V_m^2}{2R} = \frac{(20\ \text{V})^2}{2 \cdot 2\ \text{k}\Omega} = \frac{400}{4}\ \text{mW} = 100\ \text{mW} $$
+
+**Paso 3.** Para el literal c), no hay nada que calcular: ese voltaje de DC es, por definición, el valor eficaz. Son 14.1 V.
+
+**Comprobación.** Con el valor eficaz, como en DC: $\dfrac{(14.14\ \text{V})^2}{2\ \text{k}\Omega} \approx \dfrac{199.9}{2}\ \text{mW} \approx 100\ \text{mW}$. Coincide.
+
+**Respuesta:** a) $\boxed{V_{\text{ef}} = 14.1\ \text{V}}$ b) $\boxed{P = 100\ \text{mW}}$ c) $\boxed{14.1\ \text{V}}$
+:::
+
+### Ejercicio 3 (nivel 3)
+
+El circuito de la figura es el del Ejemplo 1 de "Ley de Ohm fasorial", en el dominio de la frecuencia. Los fasores llevan amplitudes. Allí salió $\mathbf{I} = 2 \angle -53.13^\circ\ \text{mA}$, $\mathbf{V}_R = 6 \angle -53.13^\circ\ \text{V}$ y $\mathbf{V}_L = 8 \angle 36.87^\circ\ \text{V}$.
+
+a) Calcula los valores eficaces de la corriente y de los voltajes de la fuente, del resistor y del inductor.
+
+b) Calcula la potencia promedio que disipa el resistor.
+
+c) ¿Es el valor eficaz del voltaje de la fuente la suma de los valores eficaces del resistor y del inductor?
+
+![Una fuente de voltaje en serie con un resistor y un inductor, en el dominio de la frecuencia, con la corriente y los dos voltajes marcados](fig-valor-eficaz-e3.svg)
+<!-- FIGURA:
+Tipo: circuito rectangular de una sola ventana, en el dominio de la frecuencia, con una flecha de corriente. Mide 340 unidades de ancho. No lleva arco de recorrido, letras de nodos ni símbolo del nodo de referencia.
+Elementos: tres elementos, todos en serie. En el lado izquierdo del rectángulo, una fuente de voltaje independiente vertical (círculo con el signo + dentro, en su mitad superior, y el signo − dentro, en su mitad inferior). En el lado superior, un resistor horizontal (zigzag), en la mitad derecha; la mitad izquierda del lado superior es cable recto, con largo suficiente para una flecha. En el lado derecho del rectángulo, un inductor vertical (cuatro semicírculos seguidos, uno debajo del otro y todos hacia la derecha). El lado inferior es un cable recto, sin elementos. Uniones: el extremo superior de la fuente se une con un cable, pasando por la esquina superior izquierda, al extremo izquierdo del resistor. El extremo derecho del resistor se une, pasando por la esquina superior derecha, al extremo superior del inductor. El extremo inferior del inductor se une por el cable inferior, pasando por las dos esquinas de abajo, al extremo inferior de la fuente. No hay ningún punto negro de unión.
+Valores: la fuente lleva a su izquierda el rótulo "10∠0° V". El resistor lleva debajo "3 kΩ". El inductor lleva a su derecha "j4 kΩ", a la altura de su mitad.
+Flechas: una sola flecha de corriente, encima del tramo del cable superior que va de la esquina superior izquierda al extremo izquierdo del resistor; apunta hacia la derecha (sentido horario: sale de la fuente por su terminal + y entra al resistor por la izquierda); lleva encima el rótulo "I", en negrita recta.
+Etiquetas: todas en horizontal. Encima del resistor, el signo + sobre su extremo izquierdo y el signo − sobre su extremo derecho, con "V_R" entre los dos. A la izquierda del inductor, dentro de la ventana, el signo + junto a su extremo superior y el signo − junto a su extremo inferior, con "V_L" entre los dos. En V_R y V_L, la V va en negrita recta y la segunda letra es un subíndice en cursiva.
+-->
+
+:::solucion
+**Paso 1.** Para el literal a), divide cada amplitud entre $\sqrt{2}$. La amplitud de la fuente es 10 V.
+
+$$ I_{\text{ef}} = \frac{2\ \text{mA}}{1.414} \approx 1.414\ \text{mA} \qquad \frac{10\ \text{V}}{1.414} \approx 7.071\ \text{V} $$
+
+$$ \frac{6\ \text{V}}{1.414} \approx 4.243\ \text{V} \qquad \frac{8\ \text{V}}{1.414} \approx 5.657\ \text{V} $$
+
+**Paso 2.** Para el literal b), usa el valor eficaz de la corriente, como en DC. Kiloohmios por miliamperios al cuadrado da milivatios.
+
+$$ P = R \cdot I_{\text{ef}}^2 = 3\ \text{k}\Omega \cdot (1.414\ \text{mA})^2 \approx 6.00\ \text{mW} $$
+
+**Paso 3.** Para el literal c), suma los dos valores eficaces: $4.243\ \text{V} + 5.657\ \text{V} = 9.900\ \text{V}$. No son los 7.07 V de la fuente. Los valores eficaces, como las amplitudes, no se suman: la ley de voltajes de Kirchhoff se cumple con los fasores. Aquí los dos fasores están a 90° uno del otro, y lo que sí se cumple es
+
+$$ (4.243)^2 + (5.657)^2 \approx 18.00 + 32.00 = 50.00 \qquad (7.071)^2 \approx 50.00 $$
+
+**Comprobación.** El literal b), con la amplitud y el $\dfrac{1}{2}$: $\dfrac{1}{2} \cdot 3\ \text{k}\Omega \cdot (2\ \text{mA})^2 = 6\ \text{mW}$. Coincide.
+
+**Respuesta:** a) $\boxed{I_{\text{ef}} = 1.41\ \text{mA}}$; fuente, $\boxed{7.07\ \text{V}}$; resistor, $\boxed{4.24\ \text{V}}$; inductor, $\boxed{5.66\ \text{V}}$ b) $\boxed{P = 6\ \text{mW}}$ c) No: se suman los fasores, no los valores eficaces
+:::
+
+## Resumen
+
+- El valor eficaz de una sinusoide es el valor de DC que disipa la misma potencia en un resistor.
+- Se calcula con la amplitud: $V_{\text{ef}} = \dfrac{V_m}{\sqrt{2}}$ e $I_{\text{ef}} = \dfrac{I_m}{\sqrt{2}}$. Solo vale para sinusoides.
+- Con valores eficaces, la potencia promedio de un resistor es $R \cdot I_{\text{ef}}^2$, $\dfrac{V_{\text{ef}}^2}{R}$ o $V_{\text{ef}} \cdot I_{\text{ef}}$. Con amplitudes, las mismas fórmulas llevan un $\dfrac{1}{2}$.
+- Un fasor eficaz lleva el valor eficaz como módulo: $\mathbf{V}_{\text{ef}} = \dfrac{\mathbf{V}}{\sqrt{2}}$. En un mismo problema no se mezclan las dos clases de fasor.
+- Los datos de AC sin apellido suelen ser valores eficaces.

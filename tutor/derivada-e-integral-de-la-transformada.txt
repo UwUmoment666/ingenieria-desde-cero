@@ -1,0 +1,145 @@
+# Derivada e integral de una transformada
+
+La tabla no trae $t\sin 2t$ ni $\dfrac{\sin t}{t}$, y aparecen seguido: la primera es la respuesta de un resorte en resonancia. Esta lección da dos reglas para obtenerlas a partir de la tabla, derivando o integrando en $s$.
+
+## La idea
+
+En $F(s) = \int_0^\infty e^{-st}f(t)\,dt$, la letra $s$ solo aparece en $e^{-st}$. Si derivas respecto de $s$, ese factor suelta un $-t$. Así que derivar $F$ es transformar $-t\,f(t)$. Al revés, integrar $F$ en $s$ divide entre $t$.
+
+:::analogia
+Es como un espejo entre dos mundos: lo que en el tiempo es multiplicar por $t$, en $s$ se ve como derivar, y lo que en el tiempo es dividir por $t$, en $s$ se ve como integrar.
+:::
+
+## Cómo se escribe
+
+$$ \mathscr{L}\{t\,f(t)\} = -\frac{d}{ds}F(s), \qquad \mathscr{L}\{t^nf(t)\} = (-1)^n\frac{d^n}{ds^n}F(s) $$
+
+$$ \mathscr{L}\left\{\frac{f(t)}{t}\right\} = \int_s^\infty F(\sigma)\,d\sigma $$
+
+La segunda vale cuando $\dfrac{f(t)}{t}$ tiene límite al acercarse $t$ a 0. La variable de integración es $\sigma$, como en el resto de la materia.
+
+Filas nuevas para la tabla de la materia:
+
+| $f(t)$ | $F(s)$ |
+|---|---|
+| $t^nf(t)$ | $(-1)^n\dfrac{d^nF}{ds^n}$ |
+| $\dfrac{f(t)}{t}$ | $\displaystyle\int_s^\infty F(\sigma)\,d\sigma$ |
+
+:::idea
+Multiplicar por $t$ es derivar $F$ y cambiar el signo. Dividir por $t$ es integrar $F$ desde $s$ hasta infinito.
+:::
+
+## Ejemplo guiado
+
+### Ejemplo 1. Multiplicar por t
+
+**Enunciado.** Halla $\mathscr{L}\{t\sin 2t\}$.
+
+**Paso 1.** $\mathscr{L}\{\sin 2t\} = \dfrac{2}{s^2 + 4} = 2(s^2 + 4)^{-1}$.
+
+**Paso 2.** $-\dfrac{d}{ds}\left[2(s^2 + 4)^{-1}\right] = 2(s^2 + 4)^{-2}(2s)$.
+
+**Comprobación.** Con $s = 1$: $\dfrac{4}{25} = 0.16$, y $\int_0^\infty te^{-t}\sin 2t\,dt$ con calculadora da 0.16.
+
+**Respuesta:** $\boxed{\dfrac{4s}{(s^2 + 4)^2}}$
+
+### Ejemplo 2. Dividir por t
+
+**Enunciado.** Halla $\mathscr{L}\left\{\dfrac{e^t - 1}{t}\right\}$.
+
+**Paso 1.** $\dfrac{e^t - 1}{t} \to 1$ cuando $t \to 0$: la regla vale. $\mathscr{L}\{e^t - 1\} = \dfrac1{s - 1} - \dfrac1s$.
+
+**Paso 2.** $\displaystyle\int_s^\infty\left(\frac1{\sigma - 1} - \frac1\sigma\right)d\sigma = \left[\ln\frac{\sigma - 1}{\sigma}\right]_s^\infty = 0 - \ln\frac{s - 1}{s}$.
+
+**Comprobación.** $\dfrac{\sigma - 1}{\sigma} \to 1$ y $\ln 1 = 0$ cuando $\sigma \to \infty$.
+
+**Respuesta:** $\boxed{\ln\dfrac{s}{s - 1},\quad s > 1}$
+
+## Errores comunes
+
+:::cuidado
+- **Olvidar el signo menos.** $\mathscr{L}\{t\,f\} = -F'(s)$. Sin el menos, $\mathscr{L}\{t\}$ daría $-\dfrac1{s^2}$.
+- **Integrar desde 0.** La integral de la transformada va de $s$ a $\infty$.
+- **Dividir por $t$ sin revisar.** $\dfrac{\cos t}{t}$ no tiene límite en $t \to 0$ y la regla no vale.
+:::
+
+## En la práctica
+
+:::practica
+La regla de multiplicar por $t$ es la que maneja la resonancia: un resorte forzado justo a su frecuencia natural responde con $t\sin\omega_0t$, como en "Movimiento forzado y resonancia". Con Laplace aparece como un denominador al cuadrado, $(s^2 + \omega_0^2)^2$.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+Halla $\mathscr{L}\{t\,e^{3t}\}$ con la regla de esta lección y compárala con el primer teorema de traslación.
+
+:::solucion
+**Paso 1.** $-\dfrac{d}{ds}\dfrac1{s - 3} = \dfrac1{(s - 3)^2}$.
+
+**Comprobación.** Con traslación: $\mathscr{L}\{t\} = \dfrac1{s^2}$ corrida a $s - 3$. Es lo mismo.
+
+**Respuesta:** $\boxed{\dfrac1{(s - 3)^2}}$
+:::
+
+### Ejercicio 2 (nivel 2)
+
+Halla $\mathscr{L}\{t\cos t\}$.
+
+:::solucion
+**Paso 1.** $-\dfrac{d}{ds}\dfrac{s}{s^2 + 1} = -\dfrac{(s^2 + 1) - 2s^2}{(s^2 + 1)^2}$.
+
+**Comprobación.** $-(1 - s^2) = s^2 - 1$.
+
+**Respuesta:** $\boxed{\dfrac{s^2 - 1}{(s^2 + 1)^2}}$
+:::
+
+### Ejercicio 3 (nivel 2)
+
+Halla $\mathscr{L}\{t^2e^{-t}\}$ derivando dos veces.
+
+:::solucion
+**Paso 1.** $F = (s + 1)^{-1}$; $F' = -(s + 1)^{-2}$; $F'' = 2(s + 1)^{-3}$.
+
+**Paso 2.** Con $n = 2$, $(-1)^2F'' = \dfrac2{(s + 1)^3}$.
+
+**Comprobación.** Con traslación: $\dfrac{2!}{s^3}$ corrida a $s + 1$.
+
+**Respuesta:** $\boxed{\dfrac2{(s + 1)^3}}$
+:::
+
+### Ejercicio 4 (nivel 2)
+
+Halla $\mathscr{L}\left\{\dfrac{\sin t}{t}\right\}$.
+
+:::solucion
+**Paso 1.** $\dfrac{\sin t}{t} \to 1$ cuando $t \to 0$. $\displaystyle\int_s^\infty\frac{d\sigma}{\sigma^2 + 1} = \Big[\arctan\sigma\Big]_s^\infty$.
+
+**Paso 2.** $\arctan\sigma \to \dfrac{\pi}{2}$ cuando $\sigma \to \infty$.
+
+**Comprobación.** Multiplicar por $t$ debe devolver $\sin t$: $-\dfrac{d}{ds}\left(\dfrac{\pi}{2} - \arctan s\right) = \dfrac1{s^2 + 1}$, que es $\mathscr{L}\{\sin t\}$.
+
+**Respuesta:** $\boxed{\dfrac{\pi}{2} - \arctan s}$
+:::
+
+### Ejercicio 5 (nivel 3)
+
+Resuelve $y'' + y = 2\cos t$ con $y(0) = 0$, $y'(0) = 0$.
+
+:::solucion
+**Paso 1.** $(s^2 + 1)Y = \dfrac{2s}{s^2 + 1}$, $Y = \dfrac{2s}{(s^2 + 1)^2}$.
+
+**Paso 2.** Del ejemplo 1 con $k = 1$: $\mathscr{L}\{t\sin t\} = -\dfrac{d}{ds}\dfrac1{s^2 + 1} = \dfrac{2s}{(s^2 + 1)^2}$.
+
+**Comprobación.** $y = t\sin t$: $y'' = 2\cos t - t\sin t$, y $y'' + y = 2\cos t$; $y(0) = 0$, $y'(0) = 0$.
+
+**Respuesta:** $\boxed{y = t\sin t}$, la resonancia de la Unidad 3, sin coeficientes indeterminados.
+:::
+
+## Resumen
+
+- $\mathscr{L}\{t\,f(t)\} = -F'(s)$ y, en general, $\mathscr{L}\{t^nf\} = (-1)^nF^{(n)}(s)$.
+- $\mathscr{L}\{f(t)/t\} = \int_s^\infty F(\sigma)\,d\sigma$, si $f(t)/t$ tiene límite en $t \to 0$.
+- Un denominador al cuadrado, como $(s^2 + 1)^2$, señala un factor $t$ en la respuesta.
+- Las dos reglas dan resultados que coinciden con el primer teorema de traslación cuando los dos aplican.

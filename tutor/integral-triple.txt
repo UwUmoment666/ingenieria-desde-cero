@@ -1,0 +1,169 @@
+# Integral triple en regiones generales
+
+La integral doble suma una cantidad repartida sobre una región del plano. Muchas cantidades están repartidas en un volumen: la masa de un bloque, la carga dentro de un sólido, el calor en una pieza. En esta lección aprendes a integrar sobre un sólido.
+
+## La idea
+
+Un sólido $E$ se parte en cajitas pequeñas de volumen $dV$. Si $f(x, y, z)$ es una densidad, cada cajita aporta $f\,dV$, y la suma de todas, con cajitas cada vez más pequeñas, es la **integral triple**:
+
+$$ \iiint_E f(x, y, z)\,dV $$
+
+Con $f = 1$, la integral triple da el volumen del sólido.
+
+Para calcularla, el sólido se barre con **columnas verticales**. Cada columna está sobre un punto $(x, y)$ de la sombra del sólido en el plano $xy$, que se llama $R$, y va desde la superficie de abajo, $z = u_1(x, y)$, hasta la de arriba, $z = u_2(x, y)$. Primero se integra a lo largo de la columna, respecto de $z$, y después se suman las columnas con una integral doble sobre $R$:
+
+$$ \iiint_E f\,dV = \iint_R \left[\int_{u_1(x, y)}^{u_2(x, y)} f(x, y, z)\,dz\right] dA $$
+
+La integral doble sobre $R$ se hace como en las lecciones anteriores: tipo I, tipo II o polares.
+
+:::analogia
+Piensa en un pastel con la parte de arriba curva. Para saber cuánta crema tiene, metes pajitas verticales: cada pajita saca una columna desde la base hasta la superficie. Sumar todas las columnas es sumar todo el pastel.
+:::
+
+## Cajas y orden de integración
+
+Si $E$ es una caja, $[a, b] \times [c, d] \times [p, q]$ (la caja de $x$ entre $a$ y $b$, $y$ entre $c$ y $d$, $z$ entre $p$ y $q$), los seis límites son números y, como en la versión doble del teorema de Fubini, los seis órdenes posibles dan lo mismo.
+
+En un sólido general también se puede integrar en otro orden, por ejemplo primero en $x$ con columnas horizontales. Hay que releer el sólido como en la lección "Cambio de orden de integración", pero en tres dimensiones. Se elige el orden que deja la sombra más sencilla.
+
+La receta:
+
+1. Dibuja o imagina el sólido y decide qué superficie va arriba y cuál abajo.
+2. Halla la sombra $R$ en el plano $xy$.
+3. Escribe la integral de $z$ con esas dos superficies como límites.
+4. Escribe la doble sobre $R$ y calcula de dentro hacia fuera.
+
+![Un sólido con techo inclinado sobre una región limitada por una parábola, con una columna vertical](fig-integral-triple-01.svg)
+<!-- FIGURA:
+Tipo: ilustración, ancho 340, con los ejes y la perspectiva de la §6 del 04e.
+Elementos: ejes x, y y z con punta. En el plano xy, la sombra R: la región entre el eje x (y = 0) y la parábola y = 1 − x², de x = −1 a x = 1, con rayado diagonal. El techo es el plano z = 1 − y sobre esa región: baja desde la altura 1 sobre el eje x hasta la altura 0 en el vértice de la parábola. Sus bordes: el segmento recto de (−1, 0, 1) a (1, 0, 1), y la curva (x, 1 − x², x²) para −1 ≤ x ≤ 1, que empieza en (−1, 0, 1), baja hasta (0, 1, 0) y vuelve a subir hasta (1, 0, 1). La pared plana sobre el eje x es el rectángulo de vértices (−1, 0, 0), (1, 0, 0), (1, 0, 1) y (−1, 0, 1). La pared sobre la parábola es curva y lisa, con altura x², y no lleva más líneas que sus bordes. Una columna vertical en doble línea sobre el punto (0.5, 0.4, 0), desde z = 0 hasta z = 0.6. Las aristas que quedan detrás, en línea discontinua.
+Valores: marcas en x = 1 y en y = 1 y z = 1, con sus números.
+Flechas: ninguna.
+Etiquetas: "x", "y" y "z" junto a las puntas. "R" junto a la sombra rayada. "z = 1 − y" junto al techo, a la derecha. "y = 1 − x²" junto a la parábola en el plano xy.
+-->
+
+En la figura, el sólido del ejemplo 2. Cada columna va del piso, $z = 0$, al techo, $z = 1 - y$, y las columnas cubren la sombra $R$.
+
+:::idea
+$\iiint_E f\,dV = \iint_R \left[\int_{u_1}^{u_2} f\,dz\right] dA$: columnas verticales del piso al techo, sumadas sobre la sombra del sólido. Con $f = 1$ sale el volumen.
+:::
+
+## Ejemplo guiado
+
+### Ejemplo 1. Una caja
+
+**Enunciado.** Calcula $\iiint_E (x + yz)\,dV$ en la caja $E = [0, 1] \times [0, 2] \times [0, 3]$.
+
+**Paso 1. $z$ primero.** $\int_0^3 (x + yz)\,dz = 3x + \dfrac{9y}{2}$.
+
+**Paso 2. Después $y$.** $\int_0^2 \left(3x + \dfrac{9y}{2}\right) dy = 6x + 9$.
+
+**Paso 3. Al final $x$.** $\int_0^1 (6x + 9)\,dx = 3 + 9 = 12$.
+
+**Comprobación.** Por partes: $\iiint x\,dV = \dfrac{1}{2} \cdot 2 \cdot 3 = 3$ y $\iiint yz\,dV = 1 \cdot 2 \cdot \dfrac{9}{2} = 9$. Suman 12.
+
+**Respuesta:** $\boxed{12}$
+
+### Ejemplo 2. Un sólido con techo inclinado
+
+**Enunciado.** Halla el volumen del sólido $E$ que está sobre el plano $z = 0$, bajo el plano $z = 1 - y$, y sobre la región $R$ del plano $xy$ limitada por el eje $x$ y la parábola $y = 1 - x^2$.
+
+**Paso 1. Límites.** $R = \{(x, y) \mid -1 \le x \le 1,\ 0 \le y \le 1 - x^2\}$, y sobre cada punto de $R$, $z$ va de 0 a $1 - y$.
+
+**Paso 2. Integrar.**
+
+$$ V = \int_{-1}^1 \int_0^{1 - x^2} \int_0^{1 - y} 1\,dz\,dy\,dx = \int_{-1}^1 \int_0^{1 - x^2} (1 - y)\,dy\,dx $$
+
+**Paso 3.** Con $a = 1 - x^2$, la integral de dentro es $a - \dfrac{a^2}{2} = \dfrac{a(2 - a)}{2} = \dfrac{(1 - x^2)(1 + x^2)}{2} = \dfrac{1 - x^4}{2}$. Entonces $V = \int_{-1}^1 \dfrac{1 - x^4}{2}\,dx = \dfrac{1}{2}\left(2 - \dfrac{2}{5}\right) = \dfrac{4}{5}$.
+
+**Comprobación.** Después de integrar $z$ queda $\iint_R (1 - y)\,dA = \iint_R 1\,dA - \iint_R y\,dA$. El área de $R$ es $\int_{-1}^1 (1 - x^2)\,dx = \dfrac{4}{3}$ y $\iint_R y\,dA = \int_{-1}^1 \dfrac{(1 - x^2)^2}{2}\,dx = \dfrac{8}{15}$; la resta da $\dfrac{20}{15} - \dfrac{8}{15} = \dfrac{12}{15} = \dfrac{4}{5}$. Es el volumen bajo el techo, como en la lección "Áreas y volúmenes con integrales dobles". Una integral triple con $f = 1$ es una doble de "techo menos piso".
+
+**Respuesta:** $\boxed{V = \dfrac{4}{5}}$
+
+## Errores comunes
+
+:::cuidado
+- **Límites de $z$ que son números cuando no deben.** En un sólido general, los límites de $z$ son las superficies $u_1(x, y)$ y $u_2(x, y)$. Solo en una caja son números.
+- **Sombra equivocada.** $R$ es la sombra del sólido completo en el plano $xy$, no la de una de sus caras.
+- **Mezclar órdenes.** El orden de los diferenciales, $dz\,dy\,dx$, tiene que coincidir con el de los signos de dentro hacia fuera.
+:::
+
+## En la práctica
+
+:::practica
+La integral triple calcula la masa de una pieza con densidad variable, la carga dentro de un volumen o el calor que guarda un bloque que no está a la misma temperatura en todas partes. En las próximas lecciones verás cómo hacerla más fácil en sólidos redondos y cómo calcular centros de masa y momentos de inercia.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+Calcula $\iiint_E xyz\,dV$ en la caja $[0, 1] \times [0, 1] \times [0, 2]$.
+
+:::solucion
+**Paso 1.** La función es un producto y la caja tiene límites que son números: $\left(\int_0^1 x\,dx\right)\left(\int_0^1 y\,dy\right)\left(\int_0^2 z\,dz\right) = \dfrac{1}{2} \cdot \dfrac{1}{2} \cdot 2 = \dfrac{1}{2}$.
+
+**Respuesta:** $\boxed{\dfrac{1}{2}}$
+:::
+
+### Ejercicio 2 (nivel 2)
+
+Halla el volumen del tetraedro limitado por el plano $x + y + z = 3$ y los tres planos coordenados.
+
+:::solucion
+**Paso 1.** El techo es $z = 3 - x - y$ y el piso $z = 0$. La sombra es el triángulo $x + y \le 3$ con $x$ e $y$ positivos.
+
+**Paso 2.** $V = \int_0^3 \int_0^{3 - x} \int_0^{3 - x - y} 1\,dz\,dy\,dx = \int_0^3 \int_0^{3 - x} (3 - x - y)\,dy\,dx = \int_0^3 \dfrac{(3 - x)^2}{2}\,dx = \dfrac{27}{6} = \dfrac{9}{2}$.
+
+**Comprobación.** Un tetraedro con aristas 3, 3 y 3 sobre los ejes tiene volumen $\dfrac{1}{6} \cdot 3 \cdot 3 \cdot 3 = \dfrac{9}{2}$.
+
+**Respuesta:** $\boxed{V = \dfrac{9}{2}}$
+:::
+
+### Ejercicio 3 (nivel 2)
+
+Calcula $\iiint_E z\,dV$, donde $E$ es el sólido $0 \le x \le 1$, $0 \le y \le x$, $0 \le z \le x + y$.
+
+:::solucion
+**Paso 1.** $\int_0^{x + y} z\,dz = \dfrac{(x + y)^2}{2}$.
+
+**Paso 2.** $\int_0^x \dfrac{(x + y)^2}{2}\,dy = \dfrac{(x + y)^3}{6}\Big|_0^x = \dfrac{8x^3 - x^3}{6} = \dfrac{7x^3}{6}$.
+
+**Paso 3.** $\int_0^1 \dfrac{7x^3}{6}\,dx = \dfrac{7}{24}$.
+
+**Respuesta:** $\boxed{\dfrac{7}{24}}$
+:::
+
+### Ejercicio 4 (nivel 2)
+
+Calcula el volumen del tetraedro del ejercicio 2 en el orden $dx\,dy\,dz$.
+
+:::solucion
+**Paso 1.** Ahora las "columnas" son horizontales, en la dirección de $x$: van de $x = 0$ a $x = 3 - y - z$. La sombra en el plano $yz$ es el triángulo $y + z \le 3$.
+
+**Paso 2.** $\int_0^3 \int_0^{3 - z} \int_0^{3 - y - z} 1\,dx\,dy\,dz = \int_0^3 \dfrac{(3 - z)^2}{2}\,dz = \dfrac{9}{2}$.
+
+**Respuesta:** $\boxed{\dfrac{9}{2}, \text{ igual que en el ejercicio 2}}$
+:::
+
+### Ejercicio 5 (nivel 3)
+
+Halla el volumen del sólido que está sobre la región del plano $xy$ entre $y = x^2$ e $y = 1$, y entre los planos $z = 0$ y $z = 1 + y$.
+
+:::solucion
+**Paso 1.** Sombra: $-1 \le x \le 1$, $x^2 \le y \le 1$. Sobre ella, $z$ va de 0 a $1 + y$.
+
+**Paso 2.** $\int_0^{1 + y} 1\,dz = 1 + y$, y $\int_{x^2}^1 (1 + y)\,dy = \dfrac{3}{2} - x^2 - \dfrac{x^4}{2}$.
+
+**Paso 3.** $\int_{-1}^1 \left(\dfrac{3}{2} - x^2 - \dfrac{x^4}{2}\right) dx = 3 - \dfrac{2}{3} - \dfrac{1}{5} = \dfrac{32}{15}$.
+
+**Comprobación.** La sombra tiene área $\dfrac{4}{3}$ y la altura va de 1 a 2: el volumen tiene que estar entre $\dfrac{4}{3}$ y $\dfrac{8}{3}$, y $\dfrac{32}{15} \approx 2.13$ lo está.
+
+**Respuesta:** $\boxed{V = \dfrac{32}{15}}$
+:::
+
+## Resumen
+
+- $\iiint_E f\,dV$ suma $f$ en el sólido; con $f = 1$ da el volumen.
+- Columnas verticales: $z$ de la superficie de abajo a la de arriba, y una integral doble sobre la sombra $R$.
+- En una caja, los seis órdenes dan lo mismo; en general, se elige el que deja la sombra más sencilla.

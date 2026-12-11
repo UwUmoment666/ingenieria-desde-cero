@@ -1,0 +1,160 @@
+# Propiedades de los límites
+
+En esta lección aprendes las reglas que permiten calcular límites sin tablas: el límite de una suma es la suma de los límites, el de un producto es el producto, y así. Con ellas vas a ver que, en un polinomio, el límite se calcula sustituyendo. Las lecciones siguientes tratan los casos en que sustituir no funciona.
+
+## La idea
+
+Si $f(x)$ se acerca a 4 y $g(x)$ se acerca a 3, parece lógico que $f(x) + g(x)$ se acerque a 7 y $f(x) \cdot g(x)$ a 12. Así es, y se puede probar con la definición formal de límite. Esas reglas convierten un límite complicado en varios límites sencillos.
+
+:::analogia
+Es como armar un mueble por piezas. Si sabes a dónde va cada pieza, sabes cómo queda el mueble entero. Las propiedades dicen que el límite de una expresión armada con sumas, productos y cocientes se arma igual con los límites de sus piezas.
+:::
+
+## Cómo se escribe
+
+Supón que $\lim_{x \to a} f(x) = L$ y $\lim_{x \to a} g(x) = M$, dos números, y que $c$ es una constante. Entonces:
+
+| Propiedad | Regla |
+|---|---|
+| Constante | $\lim_{x \to a} c = c$ |
+| Identidad | $\lim_{x \to a} x = a$ |
+| Múltiplo | $\lim_{x \to a} c\,f(x) = cL$ |
+| Suma y resta | $\lim_{x \to a} [f(x) \pm g(x)] = L \pm M$ |
+| Producto | $\lim_{x \to a} f(x)\,g(x) = LM$ |
+| Cociente | $\lim_{x \to a} \dfrac{f(x)}{g(x)} = \dfrac{L}{M}$, si $M \ne 0$ |
+| Potencia | $\lim_{x \to a} [f(x)]^n = L^n$, con $n$ entero positivo |
+| Raíz | $\lim_{x \to a} \sqrt[n]{f(x)} = \sqrt[n]{L}$, si $L > 0$ cuando $n$ es par |
+
+Las mismas reglas valen para los laterales.
+
+### Sustitución directa
+
+Juntando constante, identidad, múltiplo, suma y potencia, el límite de un polinomio es su valor:
+
+$$ \lim_{x \to a} p(x) = p(a) $$
+
+Y con la regla del cociente, en una función racional $\dfrac{p(x)}{q(x)}$ con $q(a) \ne 0$, también basta sustituir. Lo mismo pasa con raíces de esas funciones, si lo de dentro de una raíz par es positivo.
+
+### Cuándo no se puede
+
+Las reglas piden que los límites de las piezas sean números y, en el cociente, que el de abajo no sea 0. Si al sustituir sale $\dfrac{0}{0}$, la regla del cociente no sirve y hay que trabajar la expresión. Eso es lo que hacen las tres lecciones siguientes.
+
+:::idea
+El límite de una suma, producto, cociente, potencia o raíz se calcula con los límites de sus piezas, siempre que todos sean números y el denominador no vaya a 0. Por eso, en polinomios y en racionales con denominador distinto de cero, el límite se calcula sustituyendo.
+:::
+
+## Ejemplo guiado
+
+**Enunciado.** Calcula $\lim_{x \to 2} \dfrac{x^3 - 2x + 5}{x + 1}$ diciendo qué propiedad usas en cada paso.
+
+**Paso 1. Revisar el denominador.** $\lim_{x \to 2}(x + 1) = 2 + 1 = 3$ (suma, identidad y constante). No es 0, así que vale la regla del cociente.
+
+**Paso 2. El numerador.** Por suma y resta, se separa en tres límites:
+
+$$ \lim_{x \to 2} x^3 - \lim_{x \to 2} 2x + \lim_{x \to 2} 5 $$
+
+**Paso 3. Cada pieza.** Potencia: $\lim x^3 = 2^3 = 8$. Múltiplo: $\lim 2x = 2 \cdot 2 = 4$. Constante: $\lim 5 = 5$. El numerador va a $8 - 4 + 5 = 9$.
+
+**Paso 4. Cociente.** $\dfrac{9}{3} = 3$.
+
+**Comprobación.** Con $x = 2.01$: $\dfrac{8.120601 - 4.02 + 5}{3.01} = \dfrac{9.100601}{3.01} \approx 3.0234$, cerca de 3.
+
+**Respuesta:** $\boxed{\lim_{x \to 2} \dfrac{x^3 - 2x + 5}{x + 1} = 3}$
+
+## Errores comunes
+
+:::cuidado
+- **Usar la regla del cociente cuando el de abajo va a 0.** $\dfrac{L}{0}$ no es un número. Primero revisa el denominador.
+- **Partir un límite en piezas que no existen.** Si una pieza no tiene límite, la regla no se puede usar, aunque la expresión entera sí tenga límite.
+- **Sacar una raíz par de algo negativo.** $\sqrt{f(x)}$ necesita que $f(x)$ no sea negativo cerca de $a$.
+- **Pensar que sustituir siempre funciona.** Funciona por las propiedades, y solo cuando sus condiciones se cumplen.
+:::
+
+## En la práctica
+
+:::practica
+Cuando un programa calcula $\lim_{x \to a} f(x)$, lo primero que intenta es sustituir. Si sale un número, ya terminó. Solo cuando sale algo como $\dfrac{0}{0}$ empieza a factorizar o simplificar. Tú vas a hacer lo mismo: sustituye primero y trabaja solo si hace falta.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+Calcula $\lim_{x \to -1}(4x^2 - 3x)$.
+
+:::solucion
+**Paso 1.** Es un polinomio: se sustituye. $4(-1)^2 - 3(-1) = 4 + 3 = 7$.
+
+**Comprobación.** Con $x = -1.01$: $4 \cdot 1.0201 + 3.03 = 7.1104$, cerca de 7.
+
+**Respuesta:** $\boxed{7}$
+:::
+
+### Ejercicio 2 (nivel 1)
+
+Calcula $\lim_{x \to 3} \sqrt{x^2 + 7}$.
+
+:::solucion
+**Paso 1.** Lo de dentro va a $3^2 + 7 = 16$, que es positivo.
+
+**Paso 2. Raíz.** $\sqrt{16} = 4$.
+
+**Comprobación.** $4^2 = 16 = 9 + 7$.
+
+**Respuesta:** $\boxed{4}$
+:::
+
+### Ejercicio 3 (nivel 2)
+
+Si $\lim_{x \to a} f(x) = 4$ y $\lim_{x \to a} g(x) = -2$, calcula $\lim_{x \to a} [2f(x) - 3g(x)]$ y $\lim_{x \to a} \dfrac{f(x)\,g(x)}{f(x) + g(x)}$.
+
+:::solucion
+**Paso 1. Primero.** Múltiplo y resta: $2 \cdot 4 - 3 \cdot (-2) = 8 + 6 = 14$.
+
+**Paso 2. Denominador del segundo.** $4 + (-2) = 2$, distinto de 0.
+
+**Paso 3. Segundo.** Producto arriba: $4 \cdot (-2) = -8$. Cociente: $\dfrac{-8}{2} = -4$.
+
+**Comprobación.** Con funciones concretas que cumplen los datos, $f(x) = 4$ y $g(x) = -2$ constantes, salen los mismos números.
+
+**Respuesta:** $\boxed{14}$ y $\boxed{-4}$
+:::
+
+### Ejercicio 4 (nivel 2)
+
+Calcula $\lim_{x \to 8}\left(\sqrt[3]{x} + \dfrac{x}{4}\right)$.
+
+:::solucion
+**Paso 1. Raíz cúbica.** $\sqrt[3]{8} = 2$. Una raíz impar no necesita que lo de dentro sea positivo.
+
+**Paso 2. Múltiplo.** $\dfrac{8}{4} = 2$.
+
+**Paso 3. Suma.** $2 + 2 = 4$.
+
+**Comprobación.** $2^3 = 8$.
+
+**Respuesta:** $\boxed{4}$
+:::
+
+### Ejercicio 5 (nivel 3)
+
+Calcula $\lim_{x \to 1}\left(\dfrac{x^2 + 3}{x + 1}\right)^3$.
+
+:::solucion
+**Paso 1. Denominador.** $1 + 1 = 2$, distinto de 0.
+
+**Paso 2. Cociente.** Arriba, $1 + 3 = 4$. El cociente va a $\dfrac{4}{2} = 2$.
+
+**Paso 3. Potencia.** $2^3 = 8$.
+
+**Comprobación.** Con $x = 1.01$: $\dfrac{4.0201}{2.01} \approx 2.00005$, y su cubo $\approx 8.0006$.
+
+**Respuesta:** $\boxed{8}$
+:::
+
+## Resumen
+
+- Los límites respetan sumas, restas, múltiplos, productos, cocientes (denominador distinto de 0), potencias y raíces.
+- En un polinomio, $\lim_{x \to a} p(x) = p(a)$.
+- En una racional con denominador distinto de 0 en $a$, también se sustituye.
+- Si sustituir da $\dfrac{0}{0}$, las reglas no sirven y hay que trabajar la expresión.

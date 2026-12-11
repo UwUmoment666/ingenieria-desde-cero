@@ -1,0 +1,158 @@
+# Diferenciales y aproximaciones
+
+En esta lección aprendes a usar la tangente para calcular valores aproximados, como $\sqrt{4.1}$, sin calculadora, y para estimar cuánto se equivoca un cálculo cuando una medida tiene un pequeño error.
+
+## La idea
+
+Si haces zoom a una curva cerca de un punto, se parece cada vez más a una recta: su tangente. Y es mucho más fácil calcular sobre una recta que sobre una curva. Para moverse un poquito desde el punto, se puede usar la tangente en lugar de la curva.
+
+:::analogia
+Es como medir distancias en tu barrio con un mapa plano, aunque la Tierra sea redonda. En distancias cortas, el error de tratar la superficie como plana es tan pequeño que nadie lo nota.
+:::
+
+## Cómo se escribe
+
+Sea $y = f(x)$. Si $x$ cambia de $x$ a $x + \Delta x$:
+
+- $\Delta y = f(x + \Delta x) - f(x)$ es el **cambio real** de $y$, sobre la curva.
+- $dx$ es el **diferencial** de $x$: el mismo cambio, $dx = \Delta x$.
+- $dy = f'(x)\,dx$ es el **diferencial** de $y$: el cambio sobre la tangente.
+
+Cuando $dx$ es pequeño, $\Delta y \approx dy$.
+
+![La curva y = √x, su tangente en (4, 2), y los cambios dy y Δy](fig-diferenciales-y-aproximaciones-01.svg)
+<!-- FIGURA:
+Tipo: gráfica, ancho 340. El cambio dx está exagerado (de 4 a 8) para que se vea la diferencia entre dy y Δy.
+Elementos: eje x de 0 a 9 con marcas en 4 y 8. Eje y de 0 a 3.5 con marcas en 1, 2 y 3. La curva y = √x en línea continua, de x = 0 a x = 9. La tangente y = x/4 + 1 en línea discontinua, de x = 0 a x = 9. Puntos marcados en (4, 2), en (8, 2.83) sobre la curva y en (8, 3) sobre la tangente. Tres segmentos punteados auxiliares: uno horizontal de (4, 2) a (8, 2), uno vertical de (8, 2) a (8, 2.83) y otro vertical, desplazado un poco a la derecha, de (8, 2) a (8, 3).
+Valores: las marcas de los ejes llevan sus números.
+Flechas: solo las puntas de los ejes.
+Etiquetas: "dx" bajo el segmento horizontal. "Δy" a la izquierda del segmento vertical corto. "dy" a la derecha del segmento vertical largo. "(4, 2)" junto al punto, arriba a la izquierda. Ejes con su letra junto a la punta.
+-->
+
+### Aproximación lineal
+
+Despejando de $\Delta y \approx dy$:
+
+$$ f(a + dx) \approx f(a) + f'(a)\,dx $$
+
+Se elige $a$ cerca del valor pedido y donde $f(a)$ y $f'(a)$ sean fáciles.
+
+### Estimación de errores
+
+Si una cantidad $x$ se mide con un error $dx$, el error que se propaga a $y = f(x)$ es aproximadamente $dy = f'(x)\,dx$. El **error relativo** es $\dfrac{dy}{y}$, y se suele dar en porcentaje.
+
+:::idea
+Cerca de $a$, la curva se confunde con su tangente: $f(a + dx) \approx f(a) + f'(a)\,dx$. El diferencial $dy = f'(x)\,dx$ aproxima el cambio real $\Delta y$, y sirve para estimar cuánto error pasa de una medida a un resultado.
+:::
+
+## Ejemplo guiado
+
+**Enunciado.** a) Aproxima $\sqrt{4.1}$. b) El radio de una esfera se mide como 10 m, con un error de hasta 0.05 m. Estima el error en su volumen y el error relativo.
+
+**Paso 1. a), elegir $a$.** $f(x) = \sqrt{x}$, $a = 4$, $dx = 0.1$. $f(4) = 2$ y $f'(x) = \dfrac{1}{2\sqrt{x}}$, así que $f'(4) = \dfrac{1}{4}$.
+
+**Paso 2. a), aproximar.** $\sqrt{4.1} \approx 2 + \dfrac{1}{4}(0.1) = 2.025$.
+
+**Paso 3. b), diferencial.** $V = \dfrac{4}{3}\pi r^3$, $dV = 4\pi r^2\,dr = 4\pi(10)^2(0.05) = 20\pi \approx 62.8$ m³.
+
+**Paso 4. b), error relativo.** $V = \dfrac{4}{3}\pi(1000) \approx 4189$ m³, y $\dfrac{dV}{V} = \dfrac{4\pi r^2\,dr}{\frac{4}{3}\pi r^3} = 3\dfrac{dr}{r} = 3 \cdot \dfrac{0.05}{10} = 0.015$, un 1.5 %.
+
+**Comprobación.** a) La calculadora da $\sqrt{4.1} = 2.0248$: el error es de 0.0002. b) El cambio real, de $r = 10$ a $r = 10.05$, es de 63.1 m³, cerca de los 62.8 m³ del diferencial.
+
+**Respuesta:** a) $\boxed{\sqrt{4.1} \approx 2.025}$; b) $\boxed{dV \approx 62.8 \text{ m}^3}$, un error relativo de $\boxed{1.5\ \%}$
+
+## Errores comunes
+
+:::cuidado
+- **Elegir $a$ lejos del valor pedido.** Para $\sqrt{4.1}$ se usa $a = 4$; con $a = 1$ la aproximación es mala.
+- **Confundir $dy$ con $\Delta y$.** $\Delta y$ es el cambio sobre la curva; $dy$, sobre la tangente. Solo son casi iguales si $dx$ es pequeño.
+- **Usar grados en una aproximación trigonométrica.** $\sin x \approx x$ vale con $x$ en radianes.
+- **Olvidar que el error relativo no tiene unidades.** Se da como fracción o en porcentaje.
+:::
+
+## En la práctica
+
+:::practica
+Cada medida de un laboratorio viene con su error, y el diferencial dice cuánto de ese error llega al resultado. En el ejemplo, un error del 0.5 % en el radio se triplica en el volumen, porque el radio va al cubo. Por eso, cuando un resultado depende de una potencia alta de una medida, esa medida se toma con más cuidado.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+Para $y = x^3$, calcula $dy$ en $x = 2$ con $dx = 0.01$.
+
+:::solucion
+**Paso 1.** $dy = 3x^2\,dx$.
+
+**Paso 2.** $dy = 3(4)(0.01) = 0.12$.
+
+**Comprobación.** $\Delta y = 2.01^3 - 8 = 8.120601 - 8 = 0.120601$, casi igual.
+
+**Respuesta:** $\boxed{dy = 0.12}$
+:::
+
+### Ejercicio 2 (nivel 2)
+
+Aproxima $\sqrt[3]{27.5}$.
+
+:::solucion
+**Paso 1.** $f(x) = x^{1/3}$, $a = 27$, $dx = 0.5$. $f(27) = 3$.
+
+**Paso 2.** $f'(x) = \dfrac{1}{3}x^{-2/3}$, así que $f'(27) = \dfrac{1}{3} \cdot \dfrac{1}{9} = \dfrac{1}{27}$.
+
+**Paso 3.** $\sqrt[3]{27.5} \approx 3 + \dfrac{0.5}{27} \approx 3.0185$.
+
+**Comprobación.** La calculadora da 3.0184.
+
+**Respuesta:** $\boxed{\sqrt[3]{27.5} \approx 3.0185}$
+:::
+
+### Ejercicio 3 (nivel 2)
+
+Aproxima $\sin 0.1$, con el ángulo en radianes.
+
+:::solucion
+**Paso 1.** $f(x) = \sin x$, $a = 0$, $dx = 0.1$. $f(0) = 0$ y $f'(0) = \cos 0 = 1$.
+
+**Paso 2.** $\sin 0.1 \approx 0 + 1 \cdot 0.1 = 0.1$.
+
+**Comprobación.** La calculadora da 0.09983.
+
+**Respuesta:** $\boxed{\sin 0.1 \approx 0.1}$
+:::
+
+### Ejercicio 4 (nivel 2)
+
+Aproxima $\ln 1.05$.
+
+:::solucion
+**Paso 1.** $f(x) = \ln x$, $a = 1$, $dx = 0.05$. $f(1) = 0$ y $f'(1) = \dfrac{1}{1} = 1$.
+
+**Paso 2.** $\ln 1.05 \approx 0 + 1 \cdot 0.05 = 0.05$.
+
+**Comprobación.** La calculadora da 0.04879.
+
+**Respuesta:** $\boxed{\ln 1.05 \approx 0.05}$
+:::
+
+### Ejercicio 5 (nivel 3)
+
+El lado de un cubo se mide como 2 m, con un error de hasta 0.01 m. Estima el error en su volumen y el error relativo.
+
+:::solucion
+**Paso 1.** $V = x^3$ y $dV = 3x^2\,dx = 3(4)(0.01) = 0.12$ m³.
+
+**Paso 2.** $V = 8$ m³, así que $\dfrac{dV}{V} = \dfrac{0.12}{8} = 0.015$, un 1.5 %.
+
+**Comprobación.** Con la regla del ejemplo: $\dfrac{dV}{V} = 3\dfrac{dx}{x} = 3 \cdot \dfrac{0.01}{2} = 0.015$. El cambio real, $2.01^3 - 8 = 0.1206$ m³, es casi igual a $dV$.
+
+**Respuesta:** $\boxed{dV \approx 0.12 \text{ m}^3}$, un error relativo de $\boxed{1.5\ \%}$
+:::
+
+## Resumen
+
+- $dy = f'(x)\,dx$ es el cambio sobre la tangente; $\Delta y$, el cambio real sobre la curva.
+- Si $dx$ es pequeño, $\Delta y \approx dy$.
+- Aproximación lineal: $f(a + dx) \approx f(a) + f'(a)\,dx$, con $a$ cercano y fácil.
+- Un error $dx$ en una medida produce un error $dy \approx f'(x)\,dx$ en el resultado; el error relativo es $\dfrac{dy}{y}$.

@@ -1,0 +1,166 @@
+# Derivadas parciales
+
+En esta lección empiezas a derivar funciones de varias variables. La idea es sencilla: derivas respecto de una variable y tratas a las demás como números fijos. Todas las reglas de derivación que ya conoces siguen sirviendo.
+
+## La idea
+
+Una función $f(x, y)$ puede cambiar porque cambia $x$, porque cambia $y$ o por las dos cosas. Para separar los efectos, se mueve una variable y se deja quieta la otra. Lo que cambia $f$ por cada unidad que se mueve $x$, con $y$ fija, es la **derivada parcial respecto de $x$**.
+
+:::analogia
+Piensa en el precio de un pasaje de bus que depende de la distancia y del día de la semana. Si preguntas cuánto sube el precio por cada kilómetro más, el día lo dejas fijo: comparas el lunes con el lunes. Esa es una derivada parcial: la pregunta por una sola causa con las otras quietas.
+:::
+
+## Cómo se escribe
+
+La derivada parcial de $f$ respecto de $x$ en $(a, b)$ es
+
+$$ \frac{\partial f}{\partial x}(a, b) = \lim_{h \to 0} \frac{f(a + h, b) - f(a, b)}{h} $$
+
+y la parcial respecto de $y$ mueve la segunda variable:
+
+$$ \frac{\partial f}{\partial y}(a, b) = \lim_{h \to 0} \frac{f(a, b + h) - f(a, b)}{h} $$
+
+Son las derivadas de la lección "Definición de la derivada", aplicadas a las funciones de una variable $f(x, b)$ y $f(a, y)$. El símbolo $\partial$ se lee "de parcial" y avisa que hay más variables. La forma corta es $f_x$ y $f_y$: $f_x(1, 2)$ es la parcial respecto de $x$ en $(1, 2)$. En el resto de la materia se usa sobre todo la forma corta; la de $\partial$ vuelve en las definiciones y en la regla de la cadena.
+
+En la práctica no se usa el límite: **para hallar $f_x$, se deriva respecto de $x$ con las reglas de Cálculo, tratando $y$ como una constante**. Con tres variables es igual: $f_z$ deja fijas $x$ e $y$.
+
+### Qué mide
+
+El plano $y = b$ corta la gráfica $z = f(x, y)$ en una curva, la traza $z = f(x, b)$. $f_x(a, b)$ es la pendiente de esa curva en $x = a$: qué tan empinada está la superficie si caminas en la dirección del eje $x$. Por ejemplo, en $z = 9 - x^2 - y^2$ con $y = 2$ la traza es $z = 5 - x^2$; en $x = 1$ la altura es 4 y la pendiente es $f_x = -2x = -2$: desde ese punto, la superficie baja si avanzas en la dirección del eje $x$.
+
+![La traza de un paraboloide y su pendiente](fig-derivadas-parciales-01.svg)
+<!-- FIGURA:
+Tipo: ilustración, ancho 340, con los ejes y la perspectiva de la §6 del 04e.
+Elementos: tres ejes en perspectiva. El paraboloide z = 9 − x² − y² entre z = 0 y z = 9, con su contorno lateral dado por la traza del plano x = 0 (la parábola z = 9 − y²) y su borde de abajo, el círculo de radio 3 en z = 0 visto en perspectiva, con la mitad de detrás discontinua. El plano y = 2 como un paralelogramo vertical de x = −3 a x = 3 y de z = 0 a z = 6, en línea continua. La traza z = 5 − x², de x = −2.2 a x = 2.2, dentro del plano, en doble línea. Un punto negro en (1, 2, 4) sobre la traza. La recta tangente a la traza en ese punto, dentro del plano y = 2, con pendiente −2 respecto de x, de x = 0 a x = 2, en línea continua.
+Valores: ninguno.
+Flechas: ninguna, salvo las puntas de los ejes.
+Etiquetas: "x", "y" y "z" junto a las puntas. "y = 2" en una esquina del plano. "(1, 2, 4)" junto al punto. "pendiente f_x = −2" junto a la recta tangente, por fuera del paraboloide.
+-->
+
+:::idea
+$f_x$ es la derivada respecto de $x$ con $y$ congelada: la pendiente de la superficie en la dirección del eje $x$. Se calcula con las reglas de siempre, tratando las demás variables como constantes.
+:::
+
+## Ejemplo guiado
+
+### Ejemplo 1. Con las reglas
+
+**Enunciado.** Sea $f(x, y) = x^3 y^2 - 4xy + y^3$. Halla $f_x$ y $f_y$ en $(1, 2)$.
+
+**Paso 1. $f_x$.** Con $y$ fija, $x^3 y^2$ se deriva como $x^3$ por una constante: $3x^2 y^2$. $-4xy$ da $-4y$. $y^3$ es constante: 0. Queda $f_x = 3x^2 y^2 - 4y$.
+
+**Paso 2. $f_y$.** Con $x$ fija: $2x^3 y - 4x + 3y^2$.
+
+**Paso 3. Evaluar.** $f_x(1, 2) = 12 - 8 = 4$ y $f_y(1, 2) = 4 - 4 + 12 = 12$.
+
+**Comprobación.** $f(1.001, 2) = 4.012012 - 8.008 + 8 = 4.004012$ y $f(1, 2) = 4$: la diferencia entre 0.001 da $\approx 4.012$, cerca de 4.
+
+**Respuesta:** $\boxed{f_x(1, 2) = 4}$ y $\boxed{f_y(1, 2) = 12}$
+
+### Ejemplo 2. Por definición
+
+**Enunciado.** Con la definición, halla $f_x(1, 3)$ para $f(x, y) = x^2 y$.
+
+**Paso 1. El cociente.** $\dfrac{f(1 + h, 3) - f(1, 3)}{h} = \dfrac{3(1 + h)^2 - 3}{h} = \dfrac{6h + 3h^2}{h} = 6 + 3h$.
+
+**Paso 2. Límite.** Cuando $h \to 0$, queda 6.
+
+**Comprobación.** Con las reglas: $f_x = 2xy$, y en $(1, 3)$ da 6.
+
+**Respuesta:** $\boxed{f_x(1, 3) = 6}$
+
+## Errores comunes
+
+:::cuidado
+- **Derivar la variable fija.** Al hallar $f_x$, $y^3$ es una constante y su derivada es 0, no $3y^2$.
+- **Olvidar que la constante multiplica.** En $x^3 y^2$, la $y^2$ se queda como factor: $3x^2 y^2$, no $3x^2$.
+- **Confundir $f_x$ con la derivada total.** $f_x$ mide solo el cambio por $x$; si $y$ también se mueve, hace falta más (lo ves en la regla de la cadena).
+:::
+
+## En la práctica
+
+:::practica
+Las parciales aparecen en cualquier modelo con varias causas: cómo cambia la presión de un gas con la temperatura a volumen fijo, o cómo cambia la potencia de una resistencia con la corriente si el valor de la resistencia no se mueve. En termodinámica se escriben con $\partial$ y un subíndice que dice qué se dejó fijo.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+Sea $f(x, y) = x^2 + 3xy - y^2$. Halla $f_x$, $f_y$ y su valor en $(1, 1)$.
+
+:::solucion
+**Paso 1.** $f_x = 2x + 3y$ y $f_y = 3x - 2y$.
+
+**Paso 2.** En $(1, 1)$: $f_x = 5$ y $f_y = 1$.
+
+**Comprobación.** $f(1.001, 1) - f(1, 1) = (1.002001 + 3.003 - 1) - 3 = 0.005001$: entre 0.001 da $\approx 5$.
+
+**Respuesta:** $\boxed{f_x = 2x + 3y,\ f_y = 3x - 2y}$; en $(1, 1)$, $\boxed{5 \text{ y } 1}$
+:::
+
+### Ejercicio 2 (nivel 2)
+
+Sea $f(x, y) = x e^{xy}$. Halla $f_x$ y $f_y$, y evalúalas en $(1, 0)$.
+
+:::solucion
+**Paso 1. $f_x$.** Producto: $1 \cdot e^{xy} + x \cdot e^{xy} \cdot y = e^{xy}(1 + xy)$.
+
+**Paso 2. $f_y$.** $x$ es constante: $x \cdot e^{xy} \cdot x = x^2 e^{xy}$.
+
+**Paso 3.** En $(1, 0)$: $f_x = 1 \cdot 1 = 1$ y $f_y = 1$.
+
+**Comprobación.** $f(1, 0.001) - f(1, 0) = e^{0.001} - 1 \approx 0.0010005$: entre 0.001 da $\approx 1$.
+
+**Respuesta:** $\boxed{f_x = e^{xy}(1 + xy),\ f_y = x^2 e^{xy}}$; en $(1, 0)$, $\boxed{1 \text{ y } 1}$
+:::
+
+### Ejercicio 3 (nivel 2)
+
+Halla $f_x(0, 0)$ y $f_y(0, 0)$ para $f(x, y) = \sin(x + 2y)$.
+
+:::solucion
+**Paso 1.** Regla de la cadena de Cálculo: $f_x = \cos(x + 2y) \cdot 1$ y $f_y = \cos(x + 2y) \cdot 2$.
+
+**Paso 2.** En el origen, $\cos 0 = 1$: $f_x = 1$ y $f_y = 2$.
+
+**Comprobación.** $\dfrac{\sin 0.002}{0.001} \approx 2.000$, que es el cociente de $f_y$ con $h = 0.001$.
+
+**Respuesta:** $\boxed{f_x(0, 0) = 1,\ f_y(0, 0) = 2}$
+:::
+
+### Ejercicio 4 (nivel 2)
+
+Sea $f(x, y, z) = x y^2 z^3$. Halla las tres parciales en $(1, 2, 1)$.
+
+:::solucion
+**Paso 1.** $f_x = y^2 z^3$, $f_y = 2x y z^3$ y $f_z = 3x y^2 z^2$.
+
+**Paso 2.** En $(1, 2, 1)$: $f_x = 4$, $f_y = 4$ y $f_z = 12$.
+
+**Comprobación.** $f(1, 2, 1.001) - f(1, 2, 1) = 4(1.003003 - 1) = 0.012012$: entre 0.001 da $\approx 12$.
+
+**Respuesta:** $\boxed{f_x = 4,\ f_y = 4,\ f_z = 12}$
+:::
+
+### Ejercicio 5 (nivel 3)
+
+a) Con la definición, halla $f_y(2, 1)$ para $f(x, y) = x^2 + xy$, y compara con las reglas. b) Para $g(x, y) = 9 - x^2 - y^2$, ¿cuál es la pendiente de la traza $x = 1$ en $y = 2$?
+
+:::solucion
+**Paso 1. a).** $\dfrac{f(2, 1 + h) - f(2, 1)}{h} = \dfrac{4 + 2(1 + h) - 6}{h} = \dfrac{2h}{h} = 2$. El límite es 2.
+
+**Paso 2. a), reglas.** $f_y = x$, y en $(2, 1)$ da 2.
+
+**Paso 3. b).** La traza $x = 1$ es $z = 8 - y^2$, y su pendiente es $g_y = -2y$; en $y = 2$, $-4$.
+
+**Comprobación.** $g(1, 2.001) - g(1, 2) = -4.004001 + 4 = -0.004001$: entre 0.001 da $\approx -4$.
+
+**Respuesta:** a) $\boxed{f_y(2, 1) = 2}$; b) $\boxed{-4}$
+:::
+
+## Resumen
+
+- $f_x$, también escrita $\dfrac{\partial f}{\partial x}$, es la derivada respecto de $x$ con las demás variables fijas.
+- Se calcula con las reglas de Cálculo, tratando las otras variables como constantes.
+- Mide la pendiente de la traza de la superficie en la dirección del eje $x$.

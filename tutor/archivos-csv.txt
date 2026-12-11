@@ -1,0 +1,331 @@
+# Archivos CSV
+
+Casi todas las tablas de datos que vas a recibir (mediciones de un equipo, notas de un curso, una hoja de cálculo exportada) vienen en un archivo CSV. En esta lección vas a ver qué tiene por dentro y cómo leerlo y escribirlo fila por fila con el módulo `csv` de Python.
+
+## La idea
+
+CSV viene del inglés *comma-separated values*, "valores separados por comas". Es una tabla escrita como texto: cada línea es una **fila**, y dentro de la línea las **columnas** se separan con comas. La primera línea suele ser el **encabezado**, con el nombre de cada columna.
+
+Este es `carga.csv`, el voltaje de un capacitor que se carga. Son datos inventados para esta lección, calculados con la fórmula $v_C = \mathcal{E}(1 - e^{-t/\tau})$ de "Circuito RC: carga y descarga", con $\mathcal{E} = 10$ V y $\tau = 1$ s:
+
+```texto
+tiempo,voltaje
+0.0,0.00
+0.5,3.93
+1.0,6.32
+1.5,7.77
+2.0,8.65
+```
+
+Una hoja de cálculo lo abre como una tabla de dos columnas y cinco filas de datos. Para Python sigue siendo texto, así que cada celda llega como cadena.
+
+:::analogia
+Es como dictar una tabla por teléfono: dices los valores de cada fila separados por "coma", y al terminar la fila, pasas a la siguiente. Quien escucha puede volver a armar la tabla sin verla.
+:::
+
+## Cómo se escribe
+
+Para leer:
+
+```python
+import csv
+
+with open(nombre, encoding="utf-8", newline="") as archivo:
+    lector = csv.reader(archivo)
+    encabezado = next(lector)
+    for fila in lector:
+        instrucciones
+```
+
+- `csv` es un módulo que viene con Python; se importa como `math`.
+- `newline=""` deja que el módulo `csv` maneje él mismo los saltos de línea. La documentación de Python pide abrir así todo archivo CSV, para leer y para escribir.
+- `csv.reader(archivo)` crea un **lector**, que se recorre con `for` como el archivo, pero da cada fila ya cortada: una **lista de cadenas**, una por columna. La fila `0.5,3.93` llega como `['0.5', '3.93']`.
+- `next(lector)` saca la siguiente fila sin un `for`. Llamado antes del ciclo, se lleva el encabezado, y el `for` empieza en la primera fila de datos.
+
+Para escribir:
+
+```python
+with open(nombre, "w", encoding="utf-8",
+          newline="") as archivo:
+    escritor = csv.writer(archivo)
+    escritor.writerow(lista)
+```
+
+- `csv.writer(archivo)` crea un **escritor**.
+- `escritor.writerow(lista)` escribe la lista como una fila: pone las comas entre los elementos y el salto de línea al final. A diferencia de `write`, acepta números y los convierte solo.
+
+Con `newline=""`, el `open` casi nunca cabe en una línea. Dentro de sus paréntesis, Python deja partirlo, igual que una lista larga dentro de corchetes; la segunda parte se alinea con lo que va después del paréntesis.
+
+¿Por qué no basta con `linea.split(",")`? Funciona con datos simples, pero un CSV puede tener una coma **dentro** de una celda, como el nombre `Pérez, Ana`. En ese caso la celda va entre comillas, `"Pérez, Ana"`, y el módulo `csv` sabe que esa coma no separa columnas; `split` no lo sabe.
+
+:::idea
+Un CSV es una tabla en texto, con una fila por línea y comas entre columnas. `csv.reader` da cada fila como una lista de cadenas; `next` salta el encabezado, y cada celda se convierte con `float` o `int` antes de operar.
+:::
+
+## Ejemplo guiado
+
+**Enunciado.** Con `carga.csv`, encuentra el voltaje máximo y en qué instante ocurre.
+
+**Paso 1. El archivo.** Guarda la tabla de "La idea" como `carga.csv`, junto al programa:
+
+```texto
+tiempo,voltaje
+0.0,0.00
+0.5,3.93
+1.0,6.32
+1.5,7.77
+2.0,8.65
+```
+
+**Paso 2. Saltar el encabezado.** `next(lector)` lo saca, y se muestra para ver qué columnas hay.
+
+**Paso 3. Convertir y comparar.** En cada fila, `fila[0]` es el tiempo y `fila[1]` el voltaje, como cadenas. Se convierten con `float` y se busca el máximo como en "Algoritmos receta: buscar, contar, máximo y mínimo":
+
+```python
+import csv
+
+maximo = 0
+instante = 0
+with open("carga.csv", encoding="utf-8",
+          newline="") as archivo:
+    lector = csv.reader(archivo)
+    encabezado = next(lector)
+    print(encabezado)
+    for fila in lector:
+        tiempo = float(fila[0])  # s
+        voltaje = float(fila[1])  # V
+        if voltaje > maximo:
+            maximo = voltaje
+            instante = tiempo
+print(f"Máximo: {maximo:.2f} V a los {instante} s")
+```
+
+```salida
+['tiempo', 'voltaje']
+Máximo: 8.65 V a los 2.0 s
+```
+
+**Comprobación.** Un capacitor que se carga sube todo el tiempo, así que el máximo de la tabla tiene que ser el último dato: 8.65 V a los 2.0 s. Con la fórmula, $10(1 - e^{-2}) = 8.65$ V.
+
+**Respuesta:** el máximo es $\boxed{8.65\ \text{V}}$, a los 2.0 s.
+
+## Errores comunes
+
+:::cuidado
+- **Operar con las celdas sin convertirlas.** `fila[1] > maximo` compara una cadena con un número y da `TypeError`. Convierte con `float` o `int`.
+- **Olvidar el encabezado.** Sin `next(lector)`, la primera vuelta intenta `float("tiempo")` y da `ValueError`.
+- **Abrir sin `newline=""`.** Al escribir en Windows, pueden aparecer líneas en blanco entre las filas.
+- **Usar `split(",")` con celdas que tienen comas.** La fila se corta en más columnas de las que tiene.
+- **Confundir el número de columna.** La primera columna es `fila[0]`, como en toda lista.
+:::
+
+## En la práctica
+
+:::practica
+Cualquier hoja de cálculo guarda una tabla como CSV (en Archivo, Guardar como), y casi todos los equipos de medición exportan sus datos así. Algunos programas en español usan punto y coma en lugar de coma, porque usan la coma como separador decimal; para esos, `csv.reader(archivo, delimiter=";")`. Si prefieres pedir las celdas por el nombre de su columna, `csv.DictReader` da cada fila como un diccionario cuyas claves son los nombres del encabezado. En la Unidad 8, pandas lee un CSV entero en una línea.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+El archivo `componentes.csv` tiene esto:
+
+```texto
+nombre,cantidad
+R1,10
+C1,5
+```
+
+¿Qué muestra este programa?
+
+```python
+import csv
+
+with open("componentes.csv", encoding="utf-8",
+          newline="") as archivo:
+    for fila in csv.reader(archivo):
+        print(fila)
+```
+
+:::solucion
+**Paso 1.** Sin `next`, el `for` recorre las tres filas, encabezado incluido.
+
+**Paso 2.** Cada fila es una lista de cadenas, aunque la celda sea un número:
+
+```salida
+['nombre', 'cantidad']
+['R1', '10']
+['C1', '5']
+```
+
+**Comprobación.** `'10'` lleva comillas: es la cadena, no el entero 10.
+
+**Respuesta:** tres listas de dos cadenas cada una, la primera con el encabezado.
+:::
+
+### Ejercicio 2 (nivel 2)
+
+El archivo `contactos.csv` tiene una celda con una coma dentro, entre comillas:
+
+```texto
+nombre,ciudad
+"Pérez, Ana",Guayaquil
+```
+
+¿Cuántas columnas cree ver `split(",")` en la segunda línea, y cuántas `csv.reader`? Escribe un programa que lo muestre.
+
+:::solucion
+**Paso 1.** Se lee el archivo dos veces: una como texto, cortado en líneas con `split("\n")` y la segunda línea cortada con `split(",")`; otra con `csv.reader`, guardando sus filas en una lista con `list`. En los dos casos se mira la segunda línea:
+
+```python
+import csv
+
+with open("contactos.csv", encoding="utf-8") as archivo:
+    lineas = archivo.read().split("\n")
+print(lineas[1].split(","))
+
+with open("contactos.csv", encoding="utf-8",
+          newline="") as archivo:
+    filas = list(csv.reader(archivo))
+print(filas[1])
+```
+
+```salida
+['"Pérez', ' Ana"', 'Guayaquil']
+['Pérez, Ana', 'Guayaquil']
+```
+
+**Paso 2.** `split` corta en las dos comas y deja las comillas pegadas a los pedazos. `csv.reader` sabe que lo que está entre comillas es una sola celda y quita las comillas.
+
+**Comprobación.** El encabezado tiene dos columnas, y solo `csv.reader` da dos.
+
+**Respuesta:** `split` ve $\boxed{3}$ columnas y `csv.reader`, $\boxed{2}$, que es lo correcto.
+:::
+
+### Ejercicio 3 (nivel 2)
+
+Escribe un programa que guarde en `notas.csv` una tabla con encabezado `nombre,parcial,final` y estas filas: Ana con 8 y 9, Luis con 6 y 7. Después muestra el archivo tal como quedó.
+
+:::solucion
+**Paso 1.** Cada fila es una lista, y `writerow` la escribe con sus comas. Los números no necesitan pasar a cadena.
+
+**Paso 2.** Para ver el archivo como texto se abre otra vez y se lee con `read()`:
+
+```python
+import csv
+
+filas = [["nombre", "parcial", "final"],
+         ["Ana", 8, 9],
+         ["Luis", 6, 7]]
+with open("notas.csv", "w", encoding="utf-8",
+          newline="") as archivo:
+    escritor = csv.writer(archivo)
+    for fila in filas:
+        escritor.writerow(fila)
+
+with open("notas.csv", encoding="utf-8") as archivo:
+    print(archivo.read(), end="")
+```
+
+```salida
+nombre,parcial,final
+Ana,8,9
+Luis,6,7
+```
+
+**Comprobación.** Se puede leer de vuelta con `csv.reader`, y la fila de Ana llega como `['Ana', '8', '9']`.
+
+**Respuesta:** el archivo tiene las tres filas de arriba.
+:::
+
+### Ejercicio 4 (nivel 2)
+
+Un recorrido en bicicleta se guardó por tramos en `recorrido.csv`, con la distancia en metros:
+
+```texto
+tramo,distancia
+1,120.5
+2,80.0
+3,150.25
+```
+
+Escribe un programa que muestre la distancia total en metros y en kilómetros.
+
+:::solucion
+**Paso 1.** Se salta el encabezado y se acumula la segunda columna, convertida a flotante.
+
+**Paso 2.** El programa:
+
+```python
+import csv
+
+total = 0
+with open("recorrido.csv", encoding="utf-8",
+          newline="") as archivo:
+    lector = csv.reader(archivo)
+    next(lector)
+    for fila in lector:
+        total += float(fila[1])  # m
+print(f"Total: {total} m")
+print(f"Total: {total / 1000:.3f} km")
+```
+
+```salida
+Total: 350.75 m
+Total: 0.351 km
+```
+
+**Comprobación.** $120.5 + 80.0 + 150.25 = 350.75$ m, que son $0.35075$ km, redondeado a $0.351$ km.
+
+**Respuesta:** $\boxed{350.75\ \text{m}}$, unos 0.351 km.
+:::
+
+### Ejercicio 5 (nivel 3)
+
+Con `carga.csv`, el archivo del ejemplo, escribe un programa que guarde en `carga_alta.csv` el encabezado y solo las filas con voltaje de 5 V o más. Después lee el archivo nuevo con `csv.reader` y muestra sus filas.
+
+:::solucion
+**Paso 1.** Se abren los dos archivos: uno para leer y otro para escribir. El encabezado se copia tal cual.
+
+**Paso 2.** Cada fila se escribe solo si su voltaje, convertido, es de 5 V o más. Se escribe la fila original, con sus cadenas:
+
+```python
+import csv
+
+with open("carga.csv", encoding="utf-8",
+          newline="") as entrada:
+    lector = csv.reader(entrada)
+    with open("carga_alta.csv", "w", encoding="utf-8",
+              newline="") as salida:
+        escritor = csv.writer(salida)
+        escritor.writerow(next(lector))
+        for fila in lector:
+            if float(fila[1]) >= 5:
+                escritor.writerow(fila)
+
+with open("carga_alta.csv", encoding="utf-8",
+          newline="") as archivo:
+    for fila in csv.reader(archivo):
+        print(fila)
+```
+
+```salida
+['tiempo', 'voltaje']
+['1.0', '6.32']
+['1.5', '7.77']
+['2.0', '8.65']
+```
+
+**Comprobación.** En `carga.csv`, los voltajes 0.00 y 3.93 V son menores que 5 V; los otros tres no.
+
+**Respuesta:** `carga_alta.csv` queda con el encabezado y las filas de 1.0, 1.5 y 2.0 s.
+:::
+
+## Resumen
+
+- Un CSV es una tabla en texto: una fila por línea, columnas separadas por comas y, casi siempre, un encabezado.
+- Se abre con `newline=""`, para leer y para escribir.
+- `csv.reader` da cada fila como lista de cadenas; `next(lector)` salta el encabezado; cada celda se convierte antes de operar.
+- `csv.writer` y `writerow(lista)` escriben una fila con sus comas y su salto de línea.
+- El módulo `csv` entiende las celdas entre comillas; `split(",")` no.

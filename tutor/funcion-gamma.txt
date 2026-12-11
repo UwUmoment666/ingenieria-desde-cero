@@ -1,0 +1,141 @@
+# La función gamma
+
+Las próximas distribuciones, la gamma, la exponencial y la ji-cuadrado, tienen en su fórmula una función que no has visto: la **función gamma**, $\Gamma$. Es una integral impropia que, en los enteros, da el factorial, pero que también existe entre ellos. En esta lección la defines y aprendes las tres o cuatro reglas que hacen falta para usarla.
+
+## La idea
+
+El factorial solo tiene sentido en enteros: $4! = 24$, pero ¿qué sería $2.5!$? La función gamma responde con una integral que vale lo mismo que el factorial en los enteros (corrido en uno) y que se puede calcular en cualquier número positivo.
+
+Su propiedad clave es la misma que la del factorial: $n! = n \cdot (n - 1)!$. Con gamma, $\Gamma(\alpha + 1) = \alpha\,\Gamma(\alpha)$. Por eso, una vez que sabes $\Gamma(1)$ y $\Gamma(1/2)$, puedes calcular la gamma de cualquier entero o semientero subiendo de uno en uno.
+
+:::analogia
+Es como unir con una curva suave los puntos de una escalera. Los escalones son los factoriales, y la gamma es una rampa que pasa justo por cada escalón y también tiene valores entre ellos.
+:::
+
+## Cómo se escribe
+
+Para $\alpha > 0$, la **función gamma** es
+
+$$ \Gamma(\alpha) = \int_0^{\infty} x^{\alpha - 1} e^{-x}\,dx $$
+
+Sus reglas:
+
+1. $\Gamma(1) = 1$.
+2. $\Gamma(\alpha + 1) = \alpha\,\Gamma(\alpha)$, por integración por partes.
+3. Para $n$ entero positivo, $\Gamma(n) = (n - 1)!$.
+4. $\Gamma(1/2) = \sqrt{\pi}$. Se da sin demostrar: sale de una integral doble en coordenadas polares.
+
+**Cómo se usa en las distribuciones.** Una integral de la forma $\int_0^\infty x^{\alpha - 1} e^{-x/\beta}\,dx$ se lleva a gamma con la sustitución $x = \beta u$:
+
+$$ \int_0^{\infty} x^{\alpha - 1} e^{-x/\beta}\,dx = \beta^{\alpha}\,\Gamma(\alpha) $$
+
+:::idea
+$\Gamma(\alpha) = \int_0^\infty x^{\alpha - 1}e^{-x}\,dx$, con $\Gamma(\alpha + 1) = \alpha\Gamma(\alpha)$, $\Gamma(n) = (n - 1)!$ y $\Gamma(1/2) = \sqrt{\pi}$.
+:::
+
+## Ejemplo guiado
+
+**Enunciado.** (a) Calcula $\Gamma(1)$ con la integral. (b) Muestra que $\Gamma(\alpha + 1) = \alpha\,\Gamma(\alpha)$. (c) Usa las reglas para hallar $\Gamma(5)$ y $\Gamma(3/2)$.
+
+**Paso 1 (a).**
+
+$$ \Gamma(1) = \int_0^\infty e^{-x}\,dx = \lim_{b \to \infty}\left[-e^{-x}\right]_0^b = \lim_{b \to \infty}\left(1 - e^{-b}\right) = 1 $$
+
+**Paso 2 (b).** En $\Gamma(\alpha + 1) = \int_0^\infty x^{\alpha} e^{-x}\,dx$, por partes con $u = x^{\alpha}$ y $dv = e^{-x}\,dx$, de modo que $du = \alpha x^{\alpha - 1}\,dx$ y $v = -e^{-x}$:
+
+$$ \Gamma(\alpha + 1) = \left[-x^{\alpha}e^{-x}\right]_0^\infty + \alpha\int_0^\infty x^{\alpha - 1}e^{-x}\,dx = 0 + \alpha\,\Gamma(\alpha) $$
+
+El primer término vale 0 en los dos extremos: en 0 porque $x^{\alpha} = 0$, y en el infinito porque $e^{-x}$ baja más rápido que cualquier potencia sube.
+
+**Paso 3 (c).** $\Gamma(5) = 4\,\Gamma(4) = 4 \cdot 3\,\Gamma(3) = 4 \cdot 3 \cdot 2 \cdot 1 \cdot \Gamma(1) = 24$.
+
+**Paso 4 (c).** $\Gamma(3/2) = \tfrac{1}{2}\,\Gamma(1/2) = \dfrac{\sqrt{\pi}}{2} \approx 0.8862$.
+
+**Comprobación.** $\Gamma(5) = 4! = 24$, como dice la regla 3.
+
+**Respuesta:** $\Gamma(1) = 1$, $\boxed{\Gamma(5) = 24}$ y $\boxed{\Gamma(3/2) \approx 0.8862}$.
+
+## Errores comunes
+
+:::cuidado
+- **Confundir $\Gamma(n)$ con $n!$.** $\Gamma(5) = 4!$, no $5!$: el corrimiento es de uno.
+- **Usar $\Gamma(1/2) = 1/2$ o algo parecido.** Vale $\sqrt{\pi} \approx 1.7725$.
+- **Olvidar $\beta^{\alpha}$ al sustituir.** $\int_0^\infty x^{\alpha - 1}e^{-x/\beta}\,dx$ es $\beta^{\alpha}\Gamma(\alpha)$, no $\Gamma(\alpha)$.
+:::
+
+## En la práctica
+
+:::practica
+La gamma aparece en las densidades de la gamma, la ji-cuadrado, la t y la F, que vas a usar en las Unidades 4 y 5: es la constante que hace que el área total sea 1. En R, `gamma(a)` la calcula para cualquier $a$ positivo, y `factorial(n)` da $n!$.
+:::
+
+```r
+gamma(5)
+gamma(1.5)
+sqrt(pi) / 2
+```
+
+```salida
+[1] 24
+[1] 0.8862269
+[1] 0.8862269
+```
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+Calcula $\Gamma(6)$.
+
+:::solucion
+**Paso 1.** $\Gamma(6) = 5! = 120$.
+
+**Comprobación.** Con la regla 2: $\Gamma(6) = 5\,\Gamma(5) = 5 \cdot 24 = 120$.
+
+**Respuesta:** $\boxed{120}$
+:::
+
+### Ejercicio 2 (nivel 2)
+
+Calcula $\Gamma(5/2)$ con las reglas y compara con la salida de R.
+
+```r
+gamma(2.5)
+```
+
+```salida
+[1] 1.32934
+```
+
+:::solucion
+**Paso 1.** $\Gamma(5/2) = \tfrac{3}{2}\,\Gamma(3/2) = \tfrac{3}{2} \cdot \tfrac{1}{2}\,\Gamma(1/2) = \dfrac{3\sqrt{\pi}}{4}$.
+
+**Paso 2.** $\dfrac{3 \cdot 1.77245}{4} \approx 1.3293$.
+
+**Comprobación.** La salida de R da 1.32934. Y queda entre $\Gamma(2) = 1$ y $\Gamma(3) = 2$, como se espera.
+
+**Respuesta:** $\boxed{\Gamma(5/2) = 3\sqrt{\pi}/4 \approx 1.3293}$
+:::
+
+### Ejercicio 3 (nivel 3)
+
+Calcula $\displaystyle\int_0^\infty x^4 e^{-x/2}\,dx$ usando la función gamma.
+
+:::solucion
+**Paso 1.** Es la forma $\int_0^\infty x^{\alpha - 1}e^{-x/\beta}\,dx$ con $\alpha = 5$ y $\beta = 2$.
+
+**Paso 2.** Con la sustitución $x = 2u$, $dx = 2\,du$: $\displaystyle\int_0^\infty (2u)^4 e^{-u}\,2\,du = 2^5 \int_0^\infty u^4 e^{-u}\,du = 32\,\Gamma(5)$.
+
+**Paso 3.** $32 \cdot 24 = 768$.
+
+**Comprobación.** Con la fórmula: $\beta^{\alpha}\Gamma(\alpha) = 2^5 \cdot 4! = 32 \cdot 24 = 768$.
+
+**Respuesta:** $\boxed{768}$
+:::
+
+## Resumen
+
+- $\Gamma(\alpha) = \int_0^\infty x^{\alpha - 1}e^{-x}\,dx$, para $\alpha > 0$.
+- $\Gamma(\alpha + 1) = \alpha\Gamma(\alpha)$; $\Gamma(1) = 1$; $\Gamma(n) = (n - 1)!$; $\Gamma(1/2) = \sqrt{\pi}$.
+- $\int_0^\infty x^{\alpha - 1}e^{-x/\beta}\,dx = \beta^{\alpha}\Gamma(\alpha)$.
+- En R, `gamma(a)`.

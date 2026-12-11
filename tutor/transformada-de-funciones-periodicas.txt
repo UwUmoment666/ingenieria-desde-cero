@@ -1,0 +1,131 @@
+# Transformada de una función periódica
+
+Una onda cuadrada que enciende y apaga un motor, o un diente de sierra como el de un barrido de pantalla antigua, se repiten para siempre. Escribirlas con escalones daría infinitos términos. Esta lección muestra que basta mirar un solo periodo.
+
+## La idea
+
+Si $f$ se repite cada $T$, la integral de 0 a infinito es la suma de infinitas integrales de un periodo. Cada una es igual a la primera, solo que retrasada, y retrasar $T$ multiplica por $e^{-sT}$. Queda la primera integral por $1 + e^{-sT} + e^{-2sT} + \cdots$, una serie geométrica.
+
+:::analogia
+Es como calcular lo que pagas en un año con una cuota fija: no sumas mes por mes, multiplicas una cuota por la regla que repite.
+:::
+
+## Cómo se escribe
+
+Si $f(t + T) = f(t)$ para todo $t \ge 0$:
+
+$$ \mathscr{L}\{f(t)\} = \frac{1}{1 - e^{-sT}}\int_0^T e^{-st}f(t)\,dt $$
+
+**Por qué.** $\displaystyle\int_0^\infty = \int_0^T + \int_T^{2T} + \cdots$. Con el cambio $t = \sigma + kT$, la integral del periodo $k$ es $e^{-ksT}\int_0^T e^{-s\sigma}f(\sigma)\,d\sigma$. La suma de $e^{-ksT}$ es la serie geométrica de razón $e^{-sT} < 1$, que vale $\dfrac{1}{1 - e^{-sT}}$, como en "Serie geométrica".
+
+Fila nueva para la tabla de la materia:
+
+| $f(t)$ | $F(s)$ |
+|---|---|
+| $f$ periódica de periodo $T$ | $\dfrac{1}{1 - e^{-sT}}\displaystyle\int_0^T e^{-st}f(t)\,dt$ |
+
+![Diente de sierra de periodo 1](fig-transformada-de-funciones-periodicas-01.svg)
+<!-- FIGURA:
+Tipo: gráfica, ancho 340. Eje horizontal t de 0 a 4.3, eje vertical de 0 a 1.3, sin unidad. Marcas en t = 1, 2, 3, 4 y en 1 del vertical, con números.
+Elementos: el diente de sierra f(t) = t − k en k ≤ t < k + 1, para k = 0, 1, 2, 3: cuatro segmentos rectos en línea continua negra, cada uno de (k, 0) a (k + 1, 1). Círculo relleno en el extremo izquierdo de cada segmento, (k, 0), y círculo vacío en el derecho, (k + 1, 1). Sin líneas verticales en los saltos.
+Valores: ninguno.
+Flechas: ninguna.
+Etiquetas: "t" junto al extremo derecho del eje horizontal; "f(t)" encima del extremo superior del eje vertical. "periodo 1" encima del primer segmento.
+-->
+
+:::idea
+Una función periódica se transforma integrando un solo periodo y dividiendo entre $1 - e^{-sT}$. Ese divisor es la serie geométrica de todos los periodos retrasados.
+:::
+
+## Ejemplo guiado
+
+### Ejemplo 1. Onda cuadrada
+
+**Enunciado.** Transforma la onda cuadrada de "Función escalón unitario y segundo teorema de traslación": 1 en $[0, 1)$, $-1$ en $[1, 2)$, periodo 2.
+
+**Paso 1.** $\displaystyle\int_0^1 e^{-st}\,dt - \int_1^2 e^{-st}\,dt = \frac{1 - e^{-s}}{s} - \frac{e^{-s} - e^{-2s}}{s} = \frac{(1 - e^{-s})^2}{s}$.
+
+**Paso 2.** $1 - e^{-2s} = (1 - e^{-s})(1 + e^{-s})$. Al dividir se simplifica un factor.
+
+**Comprobación.** $(1 - e^{-s})^2 = 1 - 2e^{-s} + e^{-2s}$, igual a la suma del paso 1 por $s$.
+
+**Respuesta:** $\boxed{\dfrac{1 - e^{-s}}{s(1 + e^{-s})}}$
+
+### Ejemplo 2. Diente de sierra
+
+**Enunciado.** Transforma el diente de sierra de la figura: $f = t$ en $[0, 1)$, periodo 1.
+
+**Paso 1.** Por partes: $\displaystyle\int_0^1 te^{-st}\,dt = \left[-\frac{te^{-st}}{s}\right]_0^1 + \frac1s\int_0^1 e^{-st}\,dt = -\frac{e^{-s}}{s} + \frac{1 - e^{-s}}{s^2}$.
+
+**Paso 2.** Dividiendo entre $1 - e^{-s}$: $\dfrac1{s^2} - \dfrac{e^{-s}}{s(1 - e^{-s})}$.
+
+**Comprobación.** Con $s = 1$: $\dfrac{1 - 2e^{-1}}{1 - e^{-1}} = 0.418$, y $1 - \dfrac{0.368}{0.632} = 0.418$.
+
+**Respuesta:** $\boxed{\dfrac1{s^2} - \dfrac{e^{-s}}{s(1 - e^{-s})}}$
+
+## Errores comunes
+
+:::cuidado
+- **Integrar hasta infinito.** Solo se integra un periodo, de 0 a $T$.
+- **Olvidar el divisor.** Sin $1 - e^{-sT}$ es la transformada de un solo periodo, no de la onda completa.
+- **Usar mal el periodo.** En la onda cuadrada de arriba $T = 2$, no 1: el divisor es $1 - e^{-2s}$.
+:::
+
+## En la práctica
+
+:::practica
+Las fuentes conmutadas y los controles de motores trabajan con ondas cuadradas. Con esta fórmula, la respuesta de un RL o un RLC a esas ondas se obtiene con el mismo método de "Transformada de una derivada y problemas de valor inicial".
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+Transforma la función que vale 1 en $[0, 1)$ y 0 en $[1, 2)$, con periodo 2.
+
+:::solucion
+**Paso 1.** $\displaystyle\int_0^1 e^{-st}\,dt = \frac{1 - e^{-s}}{s}$.
+
+**Paso 2.** Dividiendo entre $1 - e^{-2s} = (1 - e^{-s})(1 + e^{-s})$.
+
+**Comprobación.** Es la mitad de la suma de la onda cuadrada del ejemplo 1 y la constante 1: $\tfrac12\left[\dfrac{1 - e^{-s}}{s(1 + e^{-s})} + \dfrac1s\right] = \dfrac{1}{s(1 + e^{-s})}$.
+
+**Respuesta:** $\boxed{\dfrac1{s(1 + e^{-s})}}$
+:::
+
+### Ejercicio 2 (nivel 2)
+
+Transforma $\lvert\sin t\rvert$, de periodo $\pi$.
+
+:::solucion
+**Paso 1.** En $[0, \pi)$, $\lvert\sin t\rvert = \sin t$. Integrando por partes dos veces, $\displaystyle\int_0^\pi e^{-st}\sin t\,dt = \frac{1 + e^{-\pi s}}{s^2 + 1}$.
+
+**Paso 2.** Dividiendo entre $1 - e^{-\pi s}$.
+
+**Comprobación.** Con $s = 1$: $\dfrac{1 + e^{-\pi}}{2} = 0.522$, y la integral del paso 1 con calculadora da 0.522.
+
+**Respuesta:** $\boxed{\dfrac{1 + e^{-\pi s}}{(s^2 + 1)(1 - e^{-\pi s})}}$
+:::
+
+### Ejercicio 3 (nivel 3)
+
+Escribe la función del ejercicio 1 con escalones, transfórmala término a término y comprueba que da lo mismo.
+
+:::solucion
+**Paso 1.** Enciende en 0, apaga en 1, enciende en 2, ...: $\mathcal{U}(t) - \mathcal{U}(t - 1) + \mathcal{U}(t - 2) - \cdots$.
+
+**Paso 2.** $\dfrac1s\left(1 - e^{-s} + e^{-2s} - \cdots\right)$: serie geométrica de razón $-e^{-s}$, con $\lvert -e^{-s}\rvert < 1$.
+
+**Paso 3.** Su suma es $\dfrac{1}{1 + e^{-s}}$.
+
+**Comprobación.** Coincide con el ejercicio 1.
+
+**Respuesta:** $\boxed{\dfrac1{s(1 + e^{-s})}}$, igual por los dos caminos.
+:::
+
+## Resumen
+
+- Si $f$ tiene periodo $T$, $F(s) = \dfrac{1}{1 - e^{-sT}}\int_0^T e^{-st}f(t)\,dt$.
+- El divisor es la serie geométrica de los periodos retrasados.
+- Solo se integra un periodo.
+- Una onda que enciende y apaga también se escribe como suma infinita de escalones.

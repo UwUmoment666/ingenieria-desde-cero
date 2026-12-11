@@ -1,0 +1,161 @@
+# Funciones definidas por partes
+
+En esta lección aprendes a trabajar con funciones que no tienen una sola fórmula, sino una para cada trozo de su dominio. Son muy comunes en ingeniería, porque muchas cosas cambian de regla al pasar un umbral. En la Unidad 1 serán el ejemplo principal para estudiar qué pasa justo en el punto donde cambia la fórmula.
+
+## La idea
+
+Un parqueadero cobra 1 dólar la primera hora y, desde ahí, 50 centavos por cada hora más. La regla para el precio no es la misma antes y después de la primera hora. Para escribirla hacen falta dos fórmulas, cada una con su trozo.
+
+Una **función definida por partes** dice qué fórmula usar según dónde esté $x$.
+
+:::analogia
+Es como las instrucciones de un horno: "hasta los 10 minutos, a 180 grados; después, a 200". Para saber la temperatura en un momento dado, primero miras en qué tramo de tiempo estás, y luego lees la instrucción de ese tramo.
+:::
+
+## Cómo se escribe
+
+Se usa una llave, con una fórmula por renglón y, al lado, la condición que dice en qué trozo vale:
+
+$$ f(x) = \begin{cases} x + 1 & \text{si } x < 1 \\ 3 - x & \text{si } x \ge 1 \end{cases} $$
+
+Las condiciones tienen que cubrir todo el dominio sin solaparse: cada $x$ cae en un solo renglón. Por eso, en el punto donde cambia la fórmula, el $\le$ o el $\ge$ va en uno solo de los dos renglones.
+
+### Evaluar
+
+Para calcular $f$ en un número, primero miras en qué trozo cae y después usas la fórmula de ese trozo. Con la $f$ de arriba, $f(0)$ usa el primer renglón, porque $0 < 1$, y $f(1)$ usa el segundo, porque $1 \ge 1$.
+
+### El valor absoluto, por partes
+
+El valor absoluto de la lección anterior es una función por partes:
+
+$$ \lvert x \rvert = \begin{cases} -x & \text{si } x < 0 \\ x & \text{si } x \ge 0 \end{cases} $$
+
+Su gráfica es una V con el pico en el origen.
+
+### Graficar
+
+Se dibuja cada fórmula solo en su trozo. En el punto donde cambia la fórmula:
+
+- Si los dos tramos llegan a la misma altura, la gráfica no se rompe, y ese punto se marca una sola vez.
+- Si llegan a alturas distintas, la gráfica **salta**. El extremo que pertenece a la función se marca con un círculo relleno y el que no, con un círculo vacío.
+
+:::idea
+Una función por partes usa una fórmula distinta en cada trozo de su dominio. Para evaluarla, primero se ve en qué trozo cae $x$. En la gráfica, un círculo relleno marca el punto que pertenece a la función y uno vacío, el que no.
+:::
+
+## Ejemplo guiado
+
+**Enunciado.** Sea
+
+$$ f(x) = \begin{cases} x + 1 & \text{si } x < 1 \\ 3 - x & \text{si } x \ge 1 \end{cases} $$
+
+Calcula $f(0)$, $f(1)$ y $f(3)$, y di si la gráfica salta en $x = 1$.
+
+**Paso 1. $f(0)$.** Como $0 < 1$, va el primer renglón: $f(0) = 0 + 1 = 1$.
+
+**Paso 2. $f(1)$.** Como $1 \ge 1$, va el segundo: $f(1) = 3 - 1 = 2$.
+
+**Paso 3. $f(3)$.** Segundo renglón: $f(3) = 3 - 3 = 0$.
+
+**Paso 4. ¿Salta en 1?** El primer tramo, $x + 1$, llega a $x = 1$ con altura $1 + 1 = 2$. El segundo empieza en $x = 1$ con altura $3 - 1 = 2$. Llegan a la misma altura: la gráfica no salta.
+
+![Gráfica de f, dos tramos de recta que se unen en (1, 2)](fig-funciones-definidas-por-partes-01.svg)
+<!-- FIGURA:
+Tipo: gráfica, ancho 340.
+Elementos: eje x de −2 a 4 con marcas en −1, 1, 2 y 3. Eje y de −1 a 3 con marcas en 1 y 2. La recta y = x + 1 en línea continua, de x = −2 a x = 1. La recta y = 3 − x en línea continua, de x = 1 a x = 4. Los dos tramos se unen en (1, 2), con un solo punto marcado ahí. Comprobación: pasa por (−1, 0), (0, 1) y (3, 0).
+Valores: las marcas de los ejes llevan sus números.
+Flechas: ninguna, salvo las puntas de los ejes.
+Etiquetas: "(1, 2)" junto al punto marcado, encima. Ejes con su letra junto a la punta.
+-->
+
+**Comprobación.** Los valores calculados están sobre la figura: $(0, 1)$ en el tramo de la izquierda y $(3, 0)$ en el de la derecha.
+
+**Respuesta:** $\boxed{f(0) = 1,\ f(1) = 2,\ f(3) = 0}$; en $x = 1$ la gráfica no salta.
+
+## Errores comunes
+
+:::cuidado
+- **Usar la fórmula equivocada en el punto de cambio.** En $x = 1$, mira cuál renglón tiene el $\le$ o el $\ge$: ese es el que vale.
+- **Dibujar cada fórmula en toda la recta.** Cada una se dibuja solo en su trozo.
+- **Marcar dos puntos rellenos en el mismo $x$.** Una función no puede tener dos valores en un $x$: si la gráfica salta, uno de los dos extremos va vacío.
+- **Escribir condiciones que se solapan,** como $x \le 1$ en un renglón y $x \ge 1$ en el otro. Entonces $x = 1$ tendría dos fórmulas.
+:::
+
+## En la práctica
+
+:::practica
+Las tarifas eléctricas por tramos de consumo, los impuestos por tramos de ingreso y una señal que se enciende en un momento dado son funciones por partes. En cálculo, la pregunta importante sobre ellas es qué pasa en el punto donde cambia la fórmula: si los dos tramos llegan al mismo valor o si la gráfica salta. De eso tratan la continuidad y los límites laterales de la Unidad 1.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+Sea $f(x) = x^2$ si $x \le 0$, y $f(x) = 2x + 1$ si $x > 0$. Calcula $f(-2)$, $f(0)$ y $f(3)$.
+
+:::solucion
+**Paso 1.** $-2 \le 0$: primer renglón, $f(-2) = (-2)^2 = 4$.
+
+**Paso 2.** $0 \le 0$: primer renglón, $f(0) = 0^2 = 0$.
+
+**Paso 3.** $3 > 0$: segundo renglón, $f(3) = 2 \cdot 3 + 1 = 7$.
+
+**Comprobación.** Si por error usaras el segundo renglón en 0, saldría $f(0) = 1$. La condición $x \le 0$ dice que va el primero.
+
+**Respuesta:** $\boxed{f(-2) = 4,\ f(0) = 0,\ f(3) = 7}$
+:::
+
+### Ejercicio 2 (nivel 2)
+
+Escribe $\lvert x - 3 \rvert$ como una función definida por partes.
+
+:::solucion
+**Paso 1.** Lo de dentro, $x - 3$, es negativo cuando $x < 3$ y positivo o cero cuando $x \ge 3$.
+
+**Paso 2.** Si es negativo, se le cambia el signo: $-(x - 3) = 3 - x$. Si no, se queda igual: $x - 3$.
+
+**Comprobación.** Con $x = 1$: $\lvert 1 - 3 \rvert = 2$ y $3 - 1 = 2$. Con $x = 5$: $\lvert 5 - 3 \rvert = 2$ y $5 - 3 = 2$.
+
+**Respuesta:** $\boxed{\lvert x - 3 \rvert = \begin{cases} 3 - x & \text{si } x < 3 \\ x - 3 & \text{si } x \ge 3 \end{cases}}$
+:::
+
+### Ejercicio 3 (nivel 3)
+
+Sea
+
+$$ g(x) = \begin{cases} 2 & \text{si } x < 1 \\ x^2 & \text{si } 1 \le x \le 2 \\ 6 - x & \text{si } x > 2 \end{cases} $$
+
+Calcula $g(-5)$, $g(1)$, $g(2)$ y $g(5)$, y di si la gráfica salta en $x = 1$ y en $x = 2$.
+
+
+:::solucion
+**Paso 1.** $g(-5)$: $-5 < 1$, primer renglón, $g(-5) = 2$.
+
+**Paso 2.** $g(1)$: $1 \le 1 \le 2$, segundo renglón, $g(1) = 1^2 = 1$. $g(2)$: también segundo renglón, $g(2) = 4$.
+
+**Paso 3.** $g(5)$: $5 > 2$, tercer renglón, $g(5) = 6 - 5 = 1$.
+
+**Paso 4. ¿Salta en 1?** El primer tramo llega a la altura 2, y el segundo empieza en $1^2 = 1$. Son distintas: salta. El punto $(1, 1)$ es de la función (relleno) y $(1, 2)$ no (vacío).
+
+**Paso 5. ¿Salta en 2?** El segundo tramo llega a $2^2 = 4$ y el tercero, si pones $x = 2$ en su fórmula, daría $6 - 2 = 4$. Coinciden: no salta.
+
+![Gráfica de g con un salto en x = 1](fig-funciones-definidas-por-partes-e3-s1.svg)
+<!-- FIGURA:
+Tipo: gráfica, ancho 340.
+Elementos: eje x de −1 a 6 con marcas en 1, 2, 3, 4 y 5. Eje y de 0 a 5 con marcas en 1, 2, 3 y 4. Tramo 1: recta horizontal y = 2 en línea continua, de x = −1 a x = 1, terminada en un hueco en (1, 2). Tramo 2: la curva y = x² en línea continua, de x = 1 a x = 2, con punto marcado en (1, 1) y llegando a (2, 4). Tramo 3: la recta y = 6 − x en línea continua, de x = 2 a x = 6, que empieza en (2, 4). En (2, 4) un solo punto marcado. Comprobación: el tramo 3 pasa por (5, 1).
+Valores: las marcas de los ejes llevan sus números.
+Flechas: ninguna, salvo las puntas de los ejes.
+Etiquetas: "(1, 1)" junto al punto marcado de abajo, a su derecha. "(2, 4)" encima del punto marcado de arriba. Ejes con su letra junto a la punta.
+-->
+
+**Comprobación.** En la figura, el escalón en $x = 1$ va de la altura 2 a la altura 1, y en $x = 2$ la curva y la recta se tocan en $(2, 4)$.
+
+**Respuesta:** $\boxed{g(-5) = 2,\ g(1) = 1,\ g(2) = 4,\ g(5) = 1}$; salta en $x = 1$ y no salta en $x = 2$.
+:::
+
+## Resumen
+
+- Una función por partes usa una fórmula en cada trozo del dominio, y cada $x$ cae en un solo trozo.
+- Para evaluar, primero se ve el trozo y luego se usa su fórmula.
+- $\lvert x \rvert$ es $-x$ si $x < 0$ y $x$ si $x \ge 0$.
+- En el cambio de fórmula, la gráfica salta si los tramos llegan a alturas distintas: relleno el punto que pertenece, vacío el que no.

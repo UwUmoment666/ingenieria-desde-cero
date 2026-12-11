@@ -1,0 +1,174 @@
+# Regresión lineal simple por mínimos cuadrados
+
+En "Diagrama de dispersión y correlación muestral" viste que la vida de la herramienta baja casi en línea recta con la velocidad de corte, con $r = -0.9856$. Ahora quieres la recta misma: cuántos minutos de vida se pierden por cada m/min más, y cuánto durará la herramienta a 210 m/min. Esa recta es la **recta de regresión**.
+
+## La idea
+
+Por una nube de puntos pasan infinitas rectas. Se elige la que queda "más cerca" de todos los puntos a la vez. Para cada punto, la distancia vertical entre el dato y la recta es su **residuo**: lo que la recta no explica. Unos son positivos y otros negativos, así que se elevan al cuadrado y se suman. La recta de **mínimos cuadrados** es la que hace esa suma lo más pequeña posible.
+
+Es la misma idea de "Mínimos cuadrados" de Álgebra lineal: allí se resolvían las ecuaciones normales $A^{\mathsf{T}}A\hat{\vec{x}} = A^{\mathsf{T}}\vec{b}$ y la recta era $y = c_0 + c_1 t$. Aquí $c_0$ y $c_1$ se llaman $\hat{\beta}_0$ y $\hat{\beta}_1$, y las ecuaciones normales, resueltas, dan fórmulas con las sumas $S_{xx}$ y $S_{xy}$.
+
+![Recta de regresión y un residuo](fig-regresion-lineal-simple-01.svg)
+
+<!-- FIGURA:
+Tipo: diagrama de dispersión con recta, ancho 340.
+Elementos: los mismos ejes y los mismos diez puntos de fig-diagrama-de-dispersion-y-correlacion-01 (eje horizontal "velocidad de corte (m/min)" de 80 a 300, eje vertical "vida (min)" de 20 a 60). Recta continua de (90, 59.13) a (290, 27.07). Un segmento vertical discontinuo desde el punto (220, 41) hasta la recta en (220, 38.29). Un punto hueco en (190, 43.1) sobre la recta.
+Valores: recta ŷ = 73.5576 − 0.1603x; residuo del punto en x = 220: 2.7091.
+Flechas: ninguna.
+Etiquetas: "ŷ = 73.5576 − 0.1603x" junto a la recta, abajo a la derecha; "e₇ = 2.71" junto al segmento discontinuo, a su derecha; "(x̄, ȳ)" junto al punto hueco.
+-->
+
+:::analogia
+Es como colgar una varilla rígida entre unos clavos desordenados, unida a cada clavo con un resorte vertical. La varilla se acomoda donde la tensión total es mínima: no toca ningún clavo, pero queda lo más cerca posible de todos.
+:::
+
+## Cómo se escribe
+
+El **modelo de regresión lineal simple** dice que, para cada valor de $x$,
+
+$$ Y = \beta_0 + \beta_1 x + \varepsilon $$
+
+donde $\beta_0$ (intercepto) y $\beta_1$ (pendiente) son parámetros desconocidos y $\varepsilon$ es un error aleatorio con media 0. Aquí $\beta$ siempre lleva subíndice: no es la escala de la gamma ni el error tipo II.
+
+Las estimaciones de mínimos cuadrados son
+
+$$ \hat{\beta}_1 = \frac{S_{xy}}{S_{xx}} \qquad \hat{\beta}_0 = \bar{y} - \hat{\beta}_1\,\bar{x} $$
+
+y la **recta ajustada** es $\hat{y} = \hat{\beta}_0 + \hat{\beta}_1 x$. El **residuo** del punto $i$ es $e_i = y_i - \hat{y}_i$. De la fórmula de $\hat{\beta}_0$ sale que la recta pasa siempre por $(\bar{x}, \bar{y})$, y que los residuos suman 0.
+
+:::idea
+$\hat{\beta}_1 = S_{xy}/S_{xx}$ y $\hat{\beta}_0 = \bar{y} - \hat{\beta}_1\bar{x}$. La recta $\hat{y} = \hat{\beta}_0 + \hat{\beta}_1 x$ hace mínima $\sum e_i^2$ y pasa por $(\bar{x}, \bar{y})$.
+:::
+
+## Ejemplo guiado
+
+**Enunciado.** Con los datos de velocidad y vida ($\bar{x} = 190$, $\bar{y} = 43.1$, $S_{xx} = 33000$, $S_{xy} = -5290$), halla la recta de regresión y predice la vida a 210 m/min.
+
+**Paso 1.** $\hat{\beta}_1 = -5290/33000 = -0.160303$ min por m/min.
+
+**Paso 2.** Con la pendiente sin redondear: $\hat{\beta}_0 = 43.1 - (-0.160303)(190) = 43.1 + 30.4576 = 73.5576$ min.
+
+**Paso 3.** Recta: $\hat{y} = 73.5576 - 0.1603x$. A 210 m/min: $\hat{y} = 73.5576 - 0.160303 \cdot 210 = 73.5576 - 33.6636 = 39.8940$ min.
+
+**Comprobación.** En $x = 190$: $73.5576 - 0.160303 \cdot 190 = 43.1 = \bar{y}$. R da `coef(lm(y ~ x))` = 73.557576 y −0.160303.
+
+**Respuesta:** $\boxed{\hat{y} = 73.5576 - 0.1603x}$; a 210 m/min, unos 39.89 min.
+
+## Errores comunes
+
+:::cuidado
+- **Redondear la pendiente antes de calcular el intercepto.** Con −0.1603 sale 73.5570; se usa la pendiente con más cifras.
+- **Dividir entre $S_{yy}$.** La pendiente es $S_{xy}/S_{xx}$: la variable que se predice va arriba solo en $S_{xy}$.
+- **Medir los residuos en horizontal o perpendiculares a la recta.** Son verticales: $y_i - \hat{y}_i$.
+- **Intercambiar $x$ e $y$.** La recta para predecir $x$ a partir de $y$ es otra.
+:::
+
+## En la práctica
+
+:::practica
+En R, `lm(y ~ x)` ajusta la recta (se lee "y en función de x") y `coef()` da $\hat{\beta}_0$ y $\hat{\beta}_1$, con los nombres `(Intercept)` y `x`. En ingeniería, la regresión sirve para calibrar sensores, estimar la vida de componentes y resumir ensayos de laboratorio en una ecuación.
+:::
+
+```r
+x <- c(100, 120, 140, 160, 180, 200, 220, 240, 260, 280)
+y <- c(58, 55, 49, 50, 43, 40, 41, 34, 33, 28)
+m <- lm(y ~ x)
+coef(m)
+```
+
+```salida
+(Intercept)           x 
+  73.557576   -0.160303 
+```
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+Con el ensayo de tracción de "Diagrama de dispersión y correlación muestral" ($\bar{x} = 6$, $\bar{y} = 11$, $S_{xx} = 40$, $S_{xy} = 58$), halla la recta de regresión.
+
+:::solucion
+**Paso 1.** $\hat{\beta}_1 = 58/40 = 1.45$.
+
+**Paso 2.** $\hat{\beta}_0 = 11 - 1.45 \cdot 6 = 11 - 8.7 = 2.3$.
+
+**Comprobación.** En $x = 6$: $2.3 + 1.45 \cdot 6 = 11 = \bar{y}$.
+
+**Respuesta:** $\boxed{\hat{y} = 2.3 + 1.45x}$
+:::
+
+### Ejercicio 2 (nivel 2)
+
+Con la recta del ejercicio 1 y los datos (2, 5), (4, 9), (6, 10), (8, 14) y (10, 17), calcula los cinco residuos y comprueba que suman 0.
+
+:::solucion
+**Paso 1.** Ajustados: $\hat{y} = 5.2,\ 8.1,\ 11.0,\ 13.9,\ 16.8$.
+
+**Paso 2.** Residuos $y - \hat{y}$: $-0.2,\ 0.9,\ -1.0,\ 0.1,\ 0.2$.
+
+**Comprobación.** $-0.2 + 0.9 - 1.0 + 0.1 + 0.2 = 0$.
+
+**Respuesta:** $\boxed{-0.2,\ 0.9,\ -1.0,\ 0.1,\ 0.2}$, que suman 0.
+:::
+
+### Ejercicio 3 (nivel 2)
+
+En el ejemplo, calcula el residuo de la prueba a 220 m/min, que duró 41 min. ¿La recta la subestima o la sobrestima?
+
+:::solucion
+**Paso 1.** $\hat{y} = 73.5576 - 0.160303 \cdot 220 = 73.5576 - 35.2667 = 38.2909$ min.
+
+**Paso 2.** $e = 41 - 38.2909 = 2.7091$ min.
+
+**Comprobación.** El residuo es positivo: el punto está arriba de la recta, como en la figura.
+
+**Respuesta:** $\boxed{e = 2.7091 \text{ min}}$: la recta la subestima.
+:::
+
+### Ejercicio 4 (nivel 2)
+
+Para el ensayo de tracción se corrió esto. Escribe la recta y di qué significa la pendiente.
+
+```r
+x <- c(2, 4, 6, 8, 10)
+y <- c(5, 9, 10, 14, 17)
+coef(lm(y ~ x))
+```
+
+```salida
+(Intercept)           x 
+       2.30        1.45 
+```
+
+:::solucion
+**Paso 1.** `(Intercept)` es $\hat{\beta}_0 = 2.3$ y `x` es $\hat{\beta}_1 = 1.45$: $\hat{y} = 2.3 + 1.45x$.
+
+**Paso 2.** Por cada kN más de carga, el alargamiento crece en promedio 1.45 (en 0.01 mm), es decir, 0.0145 mm.
+
+**Comprobación.** Coincide con el ejercicio 1.
+
+**Respuesta:** $\boxed{\hat{y} = 2.3 + 1.45x}$; 1.45 (en 0.01 mm) por kN.
+:::
+
+### Ejercicio 5 (nivel 3)
+
+Con el ensayo de tracción, alguien quiere predecir la carga a partir del alargamiento y despeja $x$ de $\hat{y} = 2.3 + 1.45x$. Otro ajusta la regresión de $x$ sobre $y$, con pendiente $S_{xy}/S_{yy}$. Compara las dos pendientes y explica por qué no coinciden.
+
+:::solucion
+**Paso 1.** Despejando: $x = (y - 2.3)/1.45$, pendiente $1/1.45 = 0.6897$.
+
+**Paso 2.** Regresión de $x$ sobre $y$: $S_{xy}/S_{yy} = 58/86 = 0.6744$.
+
+**Paso 3.** No coinciden porque minimizan cosas distintas: la primera recta hace mínimos los residuos verticales (en $y$), la segunda los horizontales (en $x$). Solo coincidirían si todos los puntos estuvieran en una recta ($r = \pm 1$).
+
+**Comprobación.** El producto de las dos pendientes de regresión es $1.45 \cdot 0.6744 = 0.9779 = r^2$, menor que 1.
+
+**Respuesta:** $\boxed{0.6897 \ne 0.6744}$: para predecir $x$ se ajusta la regresión de $x$ sobre $y$.
+:::
+
+## Resumen
+
+- Modelo $Y = \beta_0 + \beta_1 x + \varepsilon$; recta ajustada $\hat{y} = \hat{\beta}_0 + \hat{\beta}_1 x$.
+- $\hat{\beta}_1 = S_{xy}/S_{xx}$ y $\hat{\beta}_0 = \bar{y} - \hat{\beta}_1\bar{x}$: las ecuaciones normales de mínimos cuadrados, resueltas.
+- Residuo $e_i = y_i - \hat{y}_i$; los residuos suman 0 y la recta pasa por $(\bar{x}, \bar{y})$.
+- En R, `coef(lm(y ~ x))`.

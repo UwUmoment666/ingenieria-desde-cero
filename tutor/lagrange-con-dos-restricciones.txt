@@ -1,0 +1,178 @@
+# Lagrange con dos restricciones
+
+En la lección "Multiplicadores de Lagrange" buscaste extremos sobre una superficie o una curva dada por una sola ecuación. A veces los puntos permitidos tienen que cumplir dos condiciones a la vez: estar en un cilindro y en un plano, o en dos planos. En esta lección extiendes el método a ese caso.
+
+## La idea
+
+En el espacio, una ecuación $g(x, y, z) = k_1$ es una superficie. Dos ecuaciones, $g = k_1$ y $h = k_2$, son dos superficies, y los puntos que cumplen las dos están donde se cortan: en general, una curva. Buscas los extremos de $f$ sobre esa curva.
+
+Con una restricción, en un extremo $\nabla f$ era perpendicular a la superficie. Ahora es perpendicular a la curva: no puede tener parte a lo largo de ella, porque entonces moverte por la curva cambiaría $f$. Los vectores perpendiculares a la curva en un punto forman un plano, y ese plano lo generan $\nabla g$ y $\nabla h$, que son perpendiculares cada uno a su superficie y, por tanto, a la curva. Así que $\nabla f$ es una combinación de los dos.
+
+:::analogia
+Piensa en un tren que va por una vía. El tren solo puede moverse a lo largo de la vía: cualquier empujón de lado o hacia arriba lo sostienen los rieles. El tren se queda quieto, en un punto de equilibrio, cuando la fuerza que lo empuja no tiene ninguna parte a lo largo de la vía y es toda de lado o hacia arriba.
+:::
+
+## Cómo se escribe
+
+Para hallar los extremos de $f(x, y, z)$ sujeta a $g(x, y, z) = k_1$ y $h(x, y, z) = k_2$, con $\nabla g$ y $\nabla h$ no paralelos sobre la curva, se resuelve
+
+$$ \nabla f = \lambda\,\nabla g + \mu\,\nabla h, \qquad g = k_1, \qquad h = k_2 $$
+
+Son cinco ecuaciones con cinco incógnitas: $x$, $y$, $z$, $\lambda$ y $\mu$. Por componentes:
+
+$$ f_x = \lambda g_x + \mu h_x, \qquad f_y = \lambda g_y + \mu h_y, \qquad f_z = \lambda g_z + \mu h_z $$
+
+más las dos restricciones. Se resuelven despejando paso a paso: casi siempre conviene despejar $\lambda$ y $\mu$ de dos ecuaciones, o combinarlas para que desaparezcan, y quedarse con una relación entre $x$, $y$ y $z$.
+
+Como antes, salen **candidatos**. Si la curva es cerrada y acotada (una elipse, una circunferencia), $f$ tiene máximo y mínimo sobre ella, y están entre los candidatos. Si la curva no es acotada, puede faltar alguno de los dos (ejercicio 2).
+
+:::idea
+Con dos restricciones, $\nabla f = \lambda \nabla g + \mu \nabla h$, junto con $g = k_1$ y $h = k_2$: cinco ecuaciones, cinco incógnitas. Se evalúa $f$ en los candidatos y se comparan.
+:::
+
+## Ejemplo guiado
+
+### Ejemplo 1. Sobre una elipse inclinada
+
+**Enunciado.** El cilindro $x^2 + y^2 = 2$ y el plano $x + z = 1$ se cortan en una elipse. Halla el máximo y el mínimo de $f = y + z$ sobre ella.
+
+**Paso 1. Plantear.** $g = x^2 + y^2$ y $h = x + z$. $\nabla f = \hat{y} + \hat{z}$, $\nabla g = 2x\,\hat{x} + 2y\,\hat{y}$ y $\nabla h = \hat{x} + \hat{z}$:
+
+$$ 0 = 2\lambda x + \mu, \qquad 1 = 2\lambda y, \qquad 1 = \mu $$
+
+**Paso 2. Despejar.** La tercera da $\mu = 1$, y la primera, $2\lambda x = -1$. Con la segunda, $2\lambda y = 1$: entonces $y = -x$ ($\lambda$ no es cero).
+
+**Paso 3. Restricciones.** $x^2 + x^2 = 2$ da $x = \pm 1$. Con $x = 1$: $y = -1$, $z = 0$. Con $x = -1$: $y = 1$, $z = 2$.
+
+**Paso 4. Evaluar.** $f(1, -1, 0) = -1$ y $f(-1, 1, 2) = 3$.
+
+**Comprobación.** Parametrizando: $x = \sqrt{2}\cos t$, $y = \sqrt{2}\sin t$, $z = 1 - \sqrt{2}\cos t$. Entonces $f = 1 + \sqrt{2}(\sin t - \cos t)$, y $\sin t - \cos t$ va de $-\sqrt{2}$ a $\sqrt{2}$: $f$ va de $1 - 2 = -1$ a $1 + 2 = 3$.
+
+**Respuesta:** $\boxed{\text{máximo } 3 \text{ en } (-1, 1, 2), \ \text{mínimo } -1 \text{ en } (1, -1, 0)}$
+
+### Ejemplo 2. El punto de una recta más cercano al origen
+
+**Enunciado.** Los planos $x + y + z = 3$ y $x - y = 1$ se cortan en una recta. Halla su punto más cercano al origen.
+
+**Paso 1. Qué minimizar.** $f = x^2 + y^2 + z^2$, el cuadrado de la distancia.
+
+**Paso 2. Plantear.** Con $g = x + y + z$ y $h = x - y$:
+
+$$ 2x = \lambda + \mu, \qquad 2y = \lambda - \mu, \qquad 2z = \lambda $$
+
+**Paso 3. Eliminar $\lambda$ y $\mu$.** Sumando las dos primeras, $2x + 2y = 2\lambda = 4z$, o sea $x + y = 2z$.
+
+**Paso 4. Restricciones.** En $x + y + z = 3$: $2z + z = 3$, $z = 1$, y $x + y = 2$. Con $x - y = 1$: $x = \dfrac{3}{2}$, $y = \dfrac{1}{2}$.
+
+**Paso 5. Valor.** $f = \dfrac{9}{4} + \dfrac{1}{4} + 1 = \dfrac{7}{2}$, y la distancia es $\sqrt{\dfrac{7}{2}} = \dfrac{\sqrt{14}}{2}$.
+
+**Comprobación.** El punto cumple los dos planos: $\dfrac{3}{2} + \dfrac{1}{2} + 1 = 3$ y $\dfrac{3}{2} - \dfrac{1}{2} = 1$. El vector posición, $\left(\dfrac{3}{2}, \dfrac{1}{2}, 1\right)$, es perpendicular a la dirección de la recta, $\nabla g \times \nabla h = \hat{x} + \hat{y} - 2\,\hat{z}$: $\dfrac{3}{2} + \dfrac{1}{2} - 2 = 0$.
+
+**Respuesta:** $\boxed{\left(\dfrac{3}{2}, \dfrac{1}{2}, 1\right), \text{ a distancia } \dfrac{\sqrt{14}}{2}}$
+
+## Errores comunes
+
+:::cuidado
+- **Usar un solo multiplicador.** Con dos restricciones van dos: $\lambda$ para $g$ y $\mu$ para $h$.
+- **Olvidar una de las restricciones.** Son cinco ecuaciones; las dos restricciones son las que dan los números al final.
+- **Dar por hecho que hay máximo.** Si la curva no es acotada, como una recta o una parábola, $f$ puede crecer sin fin.
+- **Perderse en el álgebra.** Antes de despejar a ciegas, busca una combinación de ecuaciones que elimine $\lambda$ y $\mu$, como en el paso 3 del ejemplo 2.
+:::
+
+## En la práctica
+
+:::practica
+En robótica, el extremo de un brazo a veces tiene que moverse sobre una guía y, a la vez, mantenerse a cierta altura: dos restricciones. Para hallar la posición que minimiza la energía o la distancia a un objetivo, los programas plantean justo este sistema, con un multiplicador por cada restricción.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 2)
+
+Halla el punto más cercano al origen de la recta en que se cortan los planos $x + y = 2$ e $y + z = 2$.
+
+:::solucion
+**Paso 1.** $f = x^2 + y^2 + z^2$, $g = x + y$, $h = y + z$: $2x = \lambda$, $2y = \lambda + \mu$, $2z = \mu$.
+
+**Paso 2.** De la primera y la tercera, $\lambda = 2x$ y $\mu = 2z$. En la segunda: $2y = 2x + 2z$, o sea $y = x + z$.
+
+**Paso 3.** Con $x = 2 - y$ y $z = 2 - y$: $y = 4 - 2y$, $y = \dfrac{4}{3}$, $x = z = \dfrac{2}{3}$.
+
+**Paso 4.** $f = \dfrac{4}{9} + \dfrac{16}{9} + \dfrac{4}{9} = \dfrac{8}{3}$.
+
+**Comprobación.** $\dfrac{2}{3} + \dfrac{4}{3} = 2$ y $\dfrac{4}{3} + \dfrac{2}{3} = 2$.
+
+**Respuesta:** $\boxed{\left(\dfrac{2}{3}, \dfrac{4}{3}, \dfrac{2}{3}\right), \text{ con } x^2 + y^2 + z^2 = \dfrac{8}{3}}$
+:::
+
+### Ejercicio 2 (nivel 2)
+
+Halla el punto más bajo de la curva en que se cortan el paraboloide $z = x^2 + y^2$ y el plano $x + y = 2$. ¿Tiene punto más alto?
+
+:::solucion
+**Paso 1.** $f = z$, $g = z - x^2 - y^2 = 0$, $h = x + y = 2$: $0 = -2\lambda x + \mu$, $0 = -2\lambda y + \mu$, $1 = \lambda$.
+
+**Paso 2.** Con $\lambda = 1$: $\mu = 2x$ y $\mu = 2y$, así que $x = y$. Con $x + y = 2$: $x = y = 1$, y $z = 2$.
+
+**Paso 3.** Único candidato: $(1, 1, 2)$. Sobre la curva, $y = 2 - x$ y $z = x^2 + (2 - x)^2 = 2x^2 - 4x + 4$, que crece sin fin cuando $x$ se aleja: no hay punto más alto, y $(1, 1, 2)$ es el más bajo.
+
+**Comprobación.** $2x^2 - 4x + 4 = 2(x - 1)^2 + 2$, con mínimo 2 en $x = 1$.
+
+**Respuesta:** $\boxed{\text{más bajo: } (1, 1, 2); \ \text{no hay punto más alto}}$
+:::
+
+### Ejercicio 3 (nivel 2)
+
+Halla el máximo y el mínimo de $f = x + 2y + 2z$ sobre la circunferencia en que se cortan la esfera $x^2 + y^2 + z^2 = 9$ y el plano $x = 1$.
+
+:::solucion
+**Paso 1.** $1 = 2\lambda x + \mu$, $2 = 2\lambda y$, $2 = 2\lambda z$.
+
+**Paso 2.** De las dos últimas, $y = z$ (con $\lambda$ distinto de cero). Con $x = 1$ en la esfera: $1 + 2y^2 = 9$, $y = \pm 2$.
+
+**Paso 3.** Candidatos $(1, 2, 2)$, con $f = 9$, y $(1, -2, -2)$, con $f = -7$.
+
+**Comprobación.** En el plano $x = 1$, la circunferencia es $y^2 + z^2 = 8$, de radio $2\sqrt{2}$, y $2y + 2z$ tiene amplitud $2\sqrt{2} \cdot \sqrt{8} = 8$: $f$ va de $1 - 8$ a $1 + 8$.
+
+**Respuesta:** $\boxed{\text{máximo } 9 \text{ en } (1, 2, 2), \ \text{mínimo } -7 \text{ en } (1, -2, -2)}$
+:::
+
+### Ejercicio 4 (nivel 2)
+
+Halla el punto más cercano al origen de la recta $x + 2y = 9$, $z = 0$.
+
+:::solucion
+**Paso 1.** $2x = \lambda$, $2y = 2\lambda$, $2z = \mu$.
+
+**Paso 2.** $z = 0$ da $\mu = 0$. De las dos primeras, $y = 2x$.
+
+**Paso 3.** $x + 4x = 9$, $x = \dfrac{9}{5}$, $y = \dfrac{18}{5}$.
+
+**Paso 4.** $f = \dfrac{81}{25} + \dfrac{324}{25} = \dfrac{405}{25} = \dfrac{81}{5}$.
+
+**Comprobación.** En el plano $xy$, la distancia del origen a la recta $x + 2y = 9$ es $\dfrac{9}{\sqrt{5}}$, cuyo cuadrado es $\dfrac{81}{5}$.
+
+**Respuesta:** $\boxed{\left(\dfrac{9}{5}, \dfrac{18}{5}, 0\right), \text{ con } x^2 + y^2 + z^2 = \dfrac{81}{5}}$
+:::
+
+### Ejercicio 5 (nivel 3)
+
+El plano $z = x + y$ corta al cilindro $x^2 + y^2 = 1$ en una elipse. Halla sus puntos más alto y más bajo.
+
+:::solucion
+**Paso 1.** $f = z$, $g = x^2 + y^2$, $h = z - x - y$: $0 = 2\lambda x - \mu$, $0 = 2\lambda y - \mu$, $1 = \mu$.
+
+**Paso 2.** Con $\mu = 1$: $2\lambda x = 1$ y $2\lambda y = 1$, así que $x = y$.
+
+**Paso 3.** $2x^2 = 1$ da $x = \pm\dfrac{\sqrt{2}}{2}$, y $z = x + y = 2x = \pm\sqrt{2}$.
+
+**Comprobación.** Con $x = \cos t$, $y = \sin t$: $z = \cos t + \sin t$, de amplitud $\sqrt{2}$.
+
+**Respuesta:** $\boxed{\text{más alto: } \left(\dfrac{\sqrt{2}}{2}, \dfrac{\sqrt{2}}{2}, \sqrt{2}\right); \ \text{más bajo: } \left(-\dfrac{\sqrt{2}}{2}, -\dfrac{\sqrt{2}}{2}, -\sqrt{2}\right)}$
+:::
+
+## Resumen
+
+- Dos restricciones definen una curva; en un extremo sobre ella, $\nabla f = \lambda \nabla g + \mu \nabla h$.
+- Cinco ecuaciones con $x$, $y$, $z$, $\lambda$ y $\mu$; conviene eliminar los multiplicadores primero.
+- Si la curva no es acotada, puede no haber máximo o mínimo.

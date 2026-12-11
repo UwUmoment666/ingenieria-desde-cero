@@ -1,0 +1,150 @@
+# Sistemas con valores propios reales y distintos
+
+En "Sistemas de ecuaciones diferenciales lineales" comprobaste que $\begin{bmatrix} 2 \\ 3\end{bmatrix}e^{4t}$ resuelve un sistema, pero no viste de dónde salía. Salía de los valores y vectores propios de Álgebra lineal. Esta lección muestra por qué, y da el método que usan los programas para resolver sistemas de cualquier tamaño.
+
+## La idea
+
+En una ecuación de coeficientes constantes probabas $y = e^{rx}$. En un sistema $\dfrac{d\vec{x}}{dt} = A\vec{x}$ se prueba lo mismo con un vector fijo delante: $\vec{x} = \vec{v}e^{\lambda t}$. Al derivar sale $\lambda\vec{v}e^{\lambda t}$, y al multiplicar por $A$ sale $A\vec{v}e^{\lambda t}$. Para que sean iguales hace falta $A\vec{v} = \lambda\vec{v}$: $\lambda$ es un valor propio de $A$ y $\vec{v}$ su vector propio.
+
+:::analogia
+Un vector propio es una dirección que la matriz no tuerce, solo estira. Si el estado del sistema empieza en esa dirección, se queda en ella para siempre y solo crece o se encoge, como un globo que se infla sin moverse de su sitio.
+:::
+
+## Cómo se escribe
+
+Para $\dfrac{d\vec{x}}{dt} = A\vec{x}$ con $A$ de $n \times n$:
+
+1. Halla los valores propios con $\det(A - \lambda I) = 0$, el polinomio de "Polinomio característico y multiplicidad algebraica".
+2. Para cada $\lambda$, halla un vector propio $\vec{v}$ resolviendo $(A - \lambda I)\vec{v} = \vec{0}$, como en "Valores y vectores propios".
+3. Si los $n$ valores propios son reales y distintos, sus vectores propios son independientes y
+
+$$ \vec{x}(t) = c_1\vec{v}_1e^{\lambda_1t} + c_2\vec{v}_2e^{\lambda_2t} + \cdots + c_n\vec{v}_ne^{\lambda_nt} $$
+
+4. Con datos, $\vec{x}(0) = c_1\vec{v}_1 + \cdots + c_n\vec{v}_n$ es un sistema lineal para las constantes.
+
+**A largo plazo.** Si todos los valores propios son negativos, cada término se apaga y toda solución tiende a $\vec{0}$. Si alguno es positivo, casi todas las soluciones crecen sin límite.
+
+:::idea
+$\vec{x} = \vec{v}e^{\lambda t}$ resuelve $\dfrac{d\vec{x}}{dt} = A\vec{x}$ cuando $A\vec{v} = \lambda\vec{v}$. Con valores propios reales y distintos, la solución general es la combinación de esas soluciones.
+:::
+
+## Ejemplo guiado
+
+### Ejemplo 1. La solución general
+
+**Enunciado.** Resuelve $\dfrac{d\vec{x}}{dt} = \begin{bmatrix} 1 & 2 \\ 3 & 2\end{bmatrix}\vec{x}$.
+
+**Paso 1.** $\det(A - \lambda I) = (1 - \lambda)(2 - \lambda) - 6 = \lambda^2 - 3\lambda - 4 = (\lambda - 4)(\lambda + 1)$: $\lambda_1 = 4$ y $\lambda_2 = -1$.
+
+**Paso 2.** Con $\lambda = 4$: $A - 4I = \begin{bmatrix} -3 & 2 \\ 3 & -2\end{bmatrix}$, y $-3a + 2b = 0$ da $\vec{v}_1 = \begin{bmatrix} 2 \\ 3\end{bmatrix}$.
+
+**Paso 3.** Con $\lambda = -1$: $A + I = \begin{bmatrix} 2 & 2 \\ 3 & 3\end{bmatrix}$, y $a + b = 0$ da $\vec{v}_2 = \begin{bmatrix} 1 \\ -1\end{bmatrix}$.
+
+**Comprobación.** $A\vec{v}_1 = \begin{bmatrix} 8 \\ 12\end{bmatrix} = 4\vec{v}_1$ y $A\vec{v}_2 = \begin{bmatrix} -1 \\ 1\end{bmatrix} = -\vec{v}_2$.
+
+**Respuesta:** $\boxed{\vec{x} = c_1\begin{bmatrix} 2 \\ 3\end{bmatrix}e^{4t} + c_2\begin{bmatrix} 1 \\ -1\end{bmatrix}e^{-t}}$
+
+### Ejemplo 2. Con datos iniciales
+
+**Enunciado.** Con el sistema del ejemplo 1 y $\vec{x}(0) = \begin{bmatrix} 3 \\ 2\end{bmatrix}$, halla $\vec{x}(t)$.
+
+**Paso 1.** En $t = 0$: $c_1\begin{bmatrix} 2 \\ 3\end{bmatrix} + c_2\begin{bmatrix} 1 \\ -1\end{bmatrix} = \begin{bmatrix} 3 \\ 2\end{bmatrix}$, o sea $2c_1 + c_2 = 3$ y $3c_1 - c_2 = 2$.
+
+**Paso 2.** Sumando: $5c_1 = 5$, así que $c_1 = 1$ y $c_2 = 1$.
+
+**Comprobación.** Es la misma respuesta que salió con Laplace en "Sistemas con la transformada de Laplace", ejemplo 1.
+
+**Respuesta:** $\boxed{x = 2e^{4t} + e^{-t},\quad y = 3e^{4t} - e^{-t}}$
+
+## Errores comunes
+
+:::cuidado
+- **Escribir $\vec{v}e^{\lambda t}$ con el vector de otro valor propio.** Cada $\vec{v}$ va con su propio $\lambda$ en el exponente.
+- **Creer que el vector propio es único.** Cualquier múltiplo no nulo también sirve; cambia solo el valor de la constante.
+- **Olvidar que con datos hay que resolver un sistema.** Las constantes salen de $c_1\vec{v}_1 + c_2\vec{v}_2 = \vec{x}(0)$, no de una sola ecuación.
+:::
+
+## En la práctica
+
+:::practica
+Los programas de cálculo resuelven sistemas de cientos de ecuaciones así: calculan los valores y vectores propios de $A$ con métodos numéricos y combinan. El valor propio más negativo dice qué parte se apaga primero, y el más cercano a cero, cuánto tarda el sistema en asentarse.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+Resuelve $\dfrac{d\vec{x}}{dt} = \begin{bmatrix} 2 & 0 \\ 0 & -3\end{bmatrix}\vec{x}$.
+
+:::solucion
+**Paso 1.** Una matriz diagonal tiene sus valores propios en la diagonal: 2 y $-3$, con los vectores $\begin{bmatrix} 1 \\ 0\end{bmatrix}$ y $\begin{bmatrix} 0 \\ 1\end{bmatrix}$.
+
+**Comprobación.** Las ecuaciones están desacopladas: $\dfrac{dx}{dt} = 2x$ e $\dfrac{dy}{dt} = -3y$.
+
+**Respuesta:** $\boxed{\vec{x} = c_1\begin{bmatrix} 1 \\ 0\end{bmatrix}e^{2t} + c_2\begin{bmatrix} 0 \\ 1\end{bmatrix}e^{-3t}}$
+:::
+
+### Ejercicio 2 (nivel 1)
+
+Resuelve $\dfrac{d\vec{x}}{dt} = \begin{bmatrix} 4 & 1 \\ 2 & 3\end{bmatrix}\vec{x}$.
+
+:::solucion
+**Paso 1.** $(4 - \lambda)(3 - \lambda) - 2 = \lambda^2 - 7\lambda + 10 = (\lambda - 5)(\lambda - 2)$.
+
+**Paso 2.** Con 5: $-a + b = 0$, $\vec{v}_1 = \begin{bmatrix} 1 \\ 1\end{bmatrix}$. Con 2: $2a + b = 0$, $\vec{v}_2 = \begin{bmatrix} 1 \\ -2\end{bmatrix}$.
+
+**Comprobación.** $A\vec{v}_2 = \begin{bmatrix} 4 - 2 \\ 2 - 6\end{bmatrix} = \begin{bmatrix} 2 \\ -4\end{bmatrix} = 2\vec{v}_2$.
+
+**Respuesta:** $\boxed{\vec{x} = c_1\begin{bmatrix} 1 \\ 1\end{bmatrix}e^{5t} + c_2\begin{bmatrix} 1 \\ -2\end{bmatrix}e^{2t}}$
+:::
+
+### Ejercicio 3 (nivel 2)
+
+Resuelve $\dfrac{d\vec{x}}{dt} = \begin{bmatrix} 1 & 1 \\ 4 & 1\end{bmatrix}\vec{x}$ con $\vec{x}(0) = \begin{bmatrix} 2 \\ 0\end{bmatrix}$.
+
+:::solucion
+**Paso 1.** $(1 - \lambda)^2 = 4$: $\lambda = 3$ y $\lambda = -1$.
+
+**Paso 2.** Con 3: $-2a + b = 0$, $\begin{bmatrix} 1 \\ 2\end{bmatrix}$. Con $-1$: $2a + b = 0$, $\begin{bmatrix} 1 \\ -2\end{bmatrix}$.
+
+**Paso 3.** $c_1 + c_2 = 2$ y $2c_1 - 2c_2 = 0$: $c_1 = c_2 = 1$.
+
+**Comprobación.** $\dfrac{dx}{dt} = 3e^{3t} - e^{-t}$ y $x + y = 3e^{3t} - e^{-t}$.
+
+**Respuesta:** $\boxed{x = e^{3t} + e^{-t},\quad y = 2e^{3t} - 2e^{-t}}$
+:::
+
+### Ejercicio 4 (nivel 2)
+
+Resuelve $\dfrac{d\vec{x}}{dt} = \begin{bmatrix} 1 & 0 & 0 \\ 0 & 2 & 0 \\ 1 & 0 & 3\end{bmatrix}\vec{x}$, con $\vec{x} = (x_1, x_2, x_3)$.
+
+:::solucion
+**Paso 1.** La matriz es triangular: sus valores propios son 1, 2 y 3.
+
+**Paso 2.** Con 1, para $\vec{v} = (a, b, c)$: $b = 0$ y $a + 2c = 0$, así que $\begin{bmatrix} 2 \\ 0 \\ -1\end{bmatrix}$. Con 2: $\begin{bmatrix} 0 \\ 1 \\ 0\end{bmatrix}$. Con 3: $\begin{bmatrix} 0 \\ 0 \\ 1\end{bmatrix}$.
+
+**Comprobación.** $A\begin{bmatrix} 2 \\ 0 \\ -1\end{bmatrix} = \begin{bmatrix} 2 \\ 0 \\ 2 - 3\end{bmatrix} = \begin{bmatrix} 2 \\ 0 \\ -1\end{bmatrix}$.
+
+**Respuesta:** $\boxed{\vec{x} = c_1\begin{bmatrix} 2 \\ 0 \\ -1\end{bmatrix}e^{t} + c_2\begin{bmatrix} 0 \\ 1 \\ 0\end{bmatrix}e^{2t} + c_3\begin{bmatrix} 0 \\ 0 \\ 1\end{bmatrix}e^{3t}}$
+:::
+
+### Ejercicio 5 (nivel 3)
+
+Resuelve $\dfrac{d\vec{x}}{dt} = \begin{bmatrix} -3 & 1 \\ 1 & -3\end{bmatrix}\vec{x}$. Después, verdadero o falso. Justifica: si todos los valores propios son negativos, toda solución del sistema homogéneo tiende a $\vec{0}$.
+
+:::solucion
+**Paso 1.** $(-3 - \lambda)^2 = 1$: $\lambda = -2$ con $\begin{bmatrix} 1 \\ 1\end{bmatrix}$ y $\lambda = -4$ con $\begin{bmatrix} 1 \\ -1\end{bmatrix}$.
+
+**Paso 2.** Toda solución es $c_1\vec{v}_1e^{-2t} + c_2\vec{v}_2e^{-4t}$, y cada exponencial tiende a 0. En cualquier tamaño, cada término lleva $e^{\lambda t}$ con $\lambda < 0$, y sigue valiendo con valores propios repetidos, como verás en la próxima lección, porque $te^{\lambda t}$ también tiende a 0.
+
+**Comprobación.** $A\begin{bmatrix} 1 \\ 1\end{bmatrix} = \begin{bmatrix} -2 \\ -2\end{bmatrix}$.
+
+**Respuesta:** $\boxed{\vec{x} = c_1\begin{bmatrix} 1 \\ 1\end{bmatrix}e^{-2t} + c_2\begin{bmatrix} 1 \\ -1\end{bmatrix}e^{-4t}}$, y $\boxed{\text{Verdadero}}$
+:::
+
+## Resumen
+
+- $\vec{x} = \vec{v}e^{\lambda t}$ resuelve $\dfrac{d\vec{x}}{dt} = A\vec{x}$ si $A\vec{v} = \lambda\vec{v}$.
+- Los valores propios salen de $\det(A - \lambda I) = 0$ y cada vector propio de $(A - \lambda I)\vec{v} = \vec{0}$.
+- Con valores propios reales y distintos, la solución general es $c_1\vec{v}_1e^{\lambda_1t} + \cdots + c_n\vec{v}_ne^{\lambda_nt}$.
+- Si todos son negativos, toda solución tiende a $\vec{0}$.

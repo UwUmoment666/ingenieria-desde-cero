@@ -1,0 +1,224 @@
+# Crear arreglos: zeros, ones, arange y linspace
+
+Escribir los números uno por uno sirve para tres o cuatro datos. Para los 1000 instantes de tiempo en que vas a evaluar una corriente, no. NumPy tiene funciones que crean arreglos enteros a partir de una regla. En esta lección ves las cuatro más usadas.
+
+## La idea
+
+Hay dos clases de arreglos que se crean solos:
+
+- **Llenos de un mismo valor**, para empezar una cuenta: `np.zeros` (ceros) y `np.ones` (unos). Reciben la forma.
+- **Números igualmente espaciados**, para recorrer un intervalo. Aquí hay dos maneras de decir lo que quieres:
+  - Con `np.arange(inicio, fin, paso)` dices **cada cuánto**. Funciona como `range`: el `fin` no se incluye. A diferencia de `range`, acepta pasos con decimales.
+  - Con `np.linspace(inicio, fin, cantidad)` dices **cuántos puntos**. El `fin` sí se incluye, y NumPy calcula el paso.
+
+:::analogia
+Para poner postes en una cerca de 10 m puedes decir "uno cada 2 m" o "seis postes en total, de punta a punta". Lo primero es `arange`; lo segundo, `linspace`. Las dos dan la misma cerca, pero se piensan distinto.
+:::
+
+## Cómo se escribe
+
+```python
+np.zeros(n)                  # n ceros
+np.zeros((filas, columnas))  # tabla de ceros
+np.ones((filas, columnas))   # tabla de unos
+np.arange(inicio, fin, paso)
+np.linspace(inicio, fin, cantidad)
+```
+
+- La forma de una tabla va como tupla, con su propio par de paréntesis: `np.zeros((2, 3))`.
+- `zeros` y `ones` crean flotantes (`float64`).
+- `arange` con enteros da enteros; con un paso decimal, flotantes. Como `range`, admite `np.arange(5)` (de 0 a 4) y pasos negativos.
+- `linspace` siempre da flotantes. El paso es $\dfrac{\text{fin} - \text{inicio}}{\text{cantidad} - 1}$: con 5 puntos hay 4 espacios.
+
+:::idea
+`np.zeros` y `np.ones` llenan una forma; `np.arange(inicio, fin, paso)` avanza con un paso y deja fuera el fin; `np.linspace(inicio, fin, cantidad)` reparte una cantidad de puntos e incluye el fin.
+:::
+
+## Ejemplo guiado
+
+**Enunciado.** Crea un arreglo de tres ceros, una tabla de unos de 2 × 3, y los números de 0 a 1 de 0.25 en 0.25, primero con `arange` y después con `linspace`. ¿En qué se diferencian estos dos últimos?
+
+**Paso 1. Ceros y unos.** La tabla lleva su forma como tupla.
+
+**Paso 2. Los dos intervalos.** Con `arange`, paso 0.25. Con `linspace`, de 0 a 1 en pasos de 0.25 hay 4 espacios, o sea 5 puntos:
+
+```python
+import numpy as np
+
+print(np.zeros(3))
+print(np.ones((2, 3)))
+print(np.arange(0, 1, 0.25))
+print(np.linspace(0, 1, 5))
+```
+
+```salida
+[0. 0. 0.]
+[[1. 1. 1.]
+ [1. 1. 1.]]
+[0.   0.25 0.5  0.75]
+[0.   0.25 0.5  0.75 1.  ]
+```
+
+**Paso 3. Comparar.** `arange` se detiene antes de 1, como `range`. `linspace` llega a 1. Para incluir el 1 con `arange` habría que escribir un fin un poco mayor, y eso con flotantes es fácil de equivocar.
+
+**Comprobación.** Paso de `linspace`: $(1 - 0)/(5 - 1) = 0.25$. Los puntos son 0, 0.25, 0.5, 0.75 y 1.
+
+**Respuesta:** `arange` da 4 números, sin el 1; `linspace` da 5, con el 1.
+
+## Errores comunes
+
+:::cuidado
+- **Olvidar los paréntesis de la forma.** `np.zeros(2, 3)` da `TypeError`: el segundo número se toma como otra cosa. Va `np.zeros((2, 3))`.
+- **Pedir a `linspace` el paso.** `np.linspace(0, 1, 0.25)` da `TypeError`: el tercer número es una cantidad de puntos, un entero.
+- **Contar mal los puntos.** De 0 a 1 cada 0.1 hay 10 espacios y **11** puntos.
+- **Usar `arange` con paso decimal y confiar en el final.** Por el redondeo de los flotantes, `np.arange(1, 1.3, 0.1)` incluye el 1.3, que debía quedar fuera. Con pasos decimales, `linspace` es más seguro.
+:::
+
+## En la práctica
+
+:::practica
+En ingeniería casi siempre se usa `linspace` para el tiempo o la posición: "quiero 1000 puntos entre 0 y 0.02 s". Y `zeros` aparece cuando un arreglo se va a llenar después, por ejemplo con los resultados de una simulación paso a paso.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+¿Qué muestran estas dos líneas?
+
+```python
+import numpy as np
+
+print(np.arange(1, 10, 2))
+print(np.arange(5))
+```
+
+:::solucion
+**Paso 1.** La primera va de 1 en 2 mientras no llegue a 10: 1, 3, 5, 7 y 9.
+
+**Paso 2.** Con un solo número, `arange` va de 0 hasta ese número, sin incluirlo, como `range(5)`.
+
+**Comprobación.** Al ejecutarlo:
+
+```salida
+[1 3 5 7 9]
+[0 1 2 3 4]
+```
+
+**Respuesta:** `[1 3 5 7 9]` y `[0 1 2 3 4]`, enteros.
+:::
+
+### Ejercicio 2 (nivel 1)
+
+¿Qué paso usa `np.linspace(0, 2, 9)`? Muestra el arreglo.
+
+:::solucion
+**Paso 1.** 9 puntos dejan 8 espacios: paso $(2 - 0)/8 = 0.25$.
+
+```python
+import numpy as np
+
+print(np.linspace(0, 2, 9))
+```
+
+```salida
+[0.   0.25 0.5  0.75 1.   1.25 1.5  1.75 2.  ]
+```
+
+**Comprobación.** Empieza en 0, termina en 2 y avanza de 0.25 en 0.25.
+
+**Respuesta:** paso 0.25.
+:::
+
+### Ejercicio 3 (nivel 2)
+
+Vas a medir una señal cada 0.1 s, desde 0 s hasta 1 s, incluyendo los dos extremos. Crea el arreglo de tiempos con `linspace` y muestra cuántos puntos tiene.
+
+:::solucion
+**Paso 1.** De 0 a 1 cada 0.1 hay 10 espacios, así que hacen falta 11 puntos:
+
+```python
+import numpy as np
+
+t = np.linspace(0, 1, 11)  # s
+print(t)
+print(t.size)
+```
+
+```salida
+[0.  0.1 0.2 0.3 0.4 0.5 0.6 0.7 0.8 0.9 1. ]
+11
+```
+
+**Paso 2.** Con 10 puntos el paso sería $1/9 = 0.111$ s, que no es lo que se pedía.
+
+**Comprobación.** $(1 - 0)/(11 - 1) = 0.1$ s.
+
+**Respuesta:** `np.linspace(0, 1, 11)`, con 11 puntos.
+:::
+
+### Ejercicio 4 (nivel 2)
+
+Un compañero quiere los números 1.0, 1.1 y 1.2 y escribe `np.arange(1, 1.3, 0.1)`. ¿Qué obtiene y cómo lo harías tú?
+
+:::solucion
+**Paso 1.** `arange` calcula cuántos números caben dividiendo $(1.3 - 1)/0.1$. Por el redondeo de los flotantes, la división no da 3 exacto sino un poquito más, y `arange` crea un cuarto número: el 1.3.
+
+```python
+import numpy as np
+
+print(np.arange(1, 1.3, 0.1))
+print(np.linspace(1, 1.2, 3))
+```
+
+```salida
+[1.  1.1 1.2 1.3]
+[1.  1.1 1.2]
+```
+
+**Paso 2.** Con `linspace` dices el primero, el último y cuántos son, y no hay duda sobre el final.
+
+**Comprobación.** Es el mismo problema de "Números enteros y flotantes": 0.1 no se guarda exacto, y sumado varias veces se aleja un poco.
+
+**Respuesta:** obtiene cuatro números, con 1.3 de más; `np.linspace(1, 1.2, 3)` da exactamente los tres.
+:::
+
+### Ejercicio 5 (nivel 3)
+
+Crea una tabla de 2 × 3 llena de cincos sin escribir ningún 5 en una lista, y otra de 3 ceros enteros (no flotantes). Muestra las dos y su tipo.
+
+:::solucion
+**Paso 1.** Una tabla de unos por 5 da una tabla de cincos. Para ceros enteros, `zeros` acepta el tipo con `dtype=int`:
+
+```python
+import numpy as np
+
+cincos = np.ones((2, 3)) * 5
+print(cincos)
+print(cincos.dtype)
+ceros = np.zeros(3, dtype=int)
+print(ceros)
+print(ceros.dtype)
+```
+
+```salida
+[[5. 5. 5.]
+ [5. 5. 5.]]
+float64
+[0 0 0]
+int64
+```
+
+**Paso 2.** Multiplicar un arreglo por un número multiplica cada elemento, como en "Arreglos de NumPy: qué son y por qué no son listas".
+
+**Comprobación.** Las dos tablas tienen las formas pedidas: `(2, 3)` y `(3,)`.
+
+**Respuesta:** `np.ones((2, 3)) * 5` y `np.zeros(3, dtype=int)`.
+:::
+
+## Resumen
+
+- `np.zeros(forma)` y `np.ones(forma)` crean arreglos de flotantes; la forma de una tabla va como tupla.
+- `np.arange(inicio, fin, paso)` funciona como `range`, sin el fin, y acepta pasos decimales.
+- `np.linspace(inicio, fin, cantidad)` reparte una cantidad de puntos e incluye el fin.
+- Con pasos decimales, `linspace` evita sorpresas en el final.

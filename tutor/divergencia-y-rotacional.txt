@@ -1,0 +1,188 @@
+# Divergencia y rotacional
+
+Un campo vectorial asigna una flecha a cada punto: la velocidad del agua en un río, la del aire alrededor de un ala. En la lección "Matriz jacobiana" ordenaste todas sus derivadas en una tabla. En esta lección juntas algunas de ellas en dos cantidades con significado físico: la divergencia, que dice si un punto echa o traga fluido, y el rotacional, que dice si el fluido gira ahí.
+
+## La idea
+
+Imagina que $\vec{F}$ es la velocidad de un fluido y que rodeas un punto con una cajita muy pequeña. Si por las paredes sale más fluido del que entra, en ese punto hay una fuente; si entra más del que sale, un sumidero. La **divergencia** mide ese balance, por unidad de volumen.
+
+Ahora pon en el punto una ruedita de paletas, sujeta por su eje. Si el fluido empuja más fuerte un lado de las paletas que el otro, la ruedita gira. El **rotacional** es un vector: su dirección es el eje en que la ruedita gira más rápido, y su tamaño dice qué tan rápido.
+
+:::analogia
+Piensa en una tina con agua. Donde cae el chorro del grifo, el agua sale hacia todos lados: divergencia positiva. En el desagüe se junta: divergencia negativa. Y si el agua da vueltas alrededor del desagüe, una hojita que flote ahí gira sobre sí misma: rotacional distinto de cero.
+:::
+
+## Cómo se escribe
+
+En la lección "Vector gradiente" escribiste $\nabla f$ con el símbolo $\nabla$, que se lee "nabla". No es un vector de verdad, sino una forma corta de escribir las tres derivadas:
+
+$$ \nabla = \hat{x}\,\frac{\partial}{\partial x} + \hat{y}\,\frac{\partial}{\partial y} + \hat{z}\,\frac{\partial}{\partial z} $$
+
+Para $\vec{F} = P\,\hat{x} + Q\,\hat{y} + R\,\hat{z}$, la **divergencia** es un número en cada punto, escrito como un producto punto con $\nabla$:
+
+$$ \nabla \cdot \vec{F} = \frac{\partial P}{\partial x} + \frac{\partial Q}{\partial y} + \frac{\partial R}{\partial z} $$
+
+El **rotacional** es un vector en cada punto, escrito como un producto cruz con $\nabla$ y calculado como el determinante de la lección "Determinantes de 2 × 2 y 3 × 3", de Álgebra lineal, con los unitarios en la primera fila y las derivadas en la segunda:
+
+$$ \nabla \times \vec{F} = \begin{vmatrix} \hat{x} & \hat{y} & \hat{z} \\ \dfrac{\partial}{\partial x} & \dfrac{\partial}{\partial y} & \dfrac{\partial}{\partial z} \\ P & Q & R \end{vmatrix} = \left(\frac{\partial R}{\partial y} - \frac{\partial Q}{\partial z}\right)\hat{x} - \left(\frac{\partial R}{\partial x} - \frac{\partial P}{\partial z}\right)\hat{y} + \left(\frac{\partial Q}{\partial x} - \frac{\partial P}{\partial y}\right)\hat{z} $$
+
+"Multiplicar" $\dfrac{\partial}{\partial y}$ por $R$ quiere decir derivar $R$ respecto de $y$.
+
+Un campo del plano, $P\,\hat{x} + Q\,\hat{y}$, se trata como uno del espacio con $R = 0$ y sin $z$: su divergencia es $P_x + Q_y$ y su rotacional apunta en $\hat{z}$, $(Q_x - P_y)\,\hat{z}$.
+
+Hay dos hechos que se cumplen siempre que las segundas derivadas sean continuas, como en la lección "Derivadas parciales de orden superior":
+
+- **El rotacional de un gradiente es cero:** $\nabla \times (\nabla f) = \vec{0}$. Cada componente es una resta de dos derivadas mixtas iguales, como $f_{zy} - f_{yz}$.
+- **La divergencia de un rotacional es cero:** $\nabla \cdot (\nabla \times \vec{F}) = 0$, por la misma razón.
+
+La divergencia del gradiente, $\nabla \cdot (\nabla f) = f_{xx} + f_{yy} + f_{zz}$, tiene nombre propio: el **laplaciano**, $\nabla^2 f$. Aquí solo se nombra.
+
+![El campo −y x̂ + x ŷ gira alrededor del origen](fig-divergencia-y-rotacional-01.svg)
+<!-- FIGURA:
+Tipo: gráfica, ancho 340, con la misma escala en los dos ejes.
+Elementos: eje x de −2.8 a 2.8 con marcas en −2, −1, 1 y 2. Eje y de −2.8 a 2.8 con marcas en −2, −1, 1 y 2. En cada punto (a, b) de la cuadrícula con a y b iguales a −2, −1, 0, 1 o 2, salvo el origen (24 puntos), una flecha en línea continua con punta que empieza en el punto y termina en (a − 0.3b, b + 0.3a): es el campo −y x̂ + x ŷ a 0.3 de su tamaño. Las flechas giran alrededor del origen en sentido antihorario y son más largas cuanto más lejos están del origen.
+Valores: las marcas llevan sus números.
+Flechas: las 24 del campo.
+Etiquetas: "x" y "y" junto a la punta de cada eje. "−y x̂ + x ŷ" arriba a la derecha, fuera de las flechas.
+-->
+
+En la figura, el campo $-y\,\hat{x} + x\,\hat{y}$ da vueltas alrededor del origen. Su divergencia es 0: no hay fuentes ni sumideros, el fluido solo circula. Su rotacional es $2\,\hat{z}$ en todos los puntos (ejercicio 2): una ruedita puesta en cualquier parte gira en sentido antihorario, con su eje vertical.
+
+:::idea
+$\nabla \cdot \vec{F} = P_x + Q_y + R_z$ es un número: cuánto sale de cada punto. $\nabla \times \vec{F}$, el determinante con $\hat{x}$, $\hat{y}$, $\hat{z}$ arriba, es un vector: cuánto gira el campo y alrededor de qué eje. El rotacional de un gradiente y la divergencia de un rotacional son siempre cero.
+:::
+
+## Ejemplo guiado
+
+### Ejemplo 1. Divergencia y rotacional de un campo
+
+**Enunciado.** Sea $\vec{F} = x^2 y\,\hat{x} + yz\,\hat{y} + xz^2\,\hat{z}$. Halla $\nabla \cdot \vec{F}$, su valor en $(1, 1, 1)$, y $\nabla \times \vec{F}$.
+
+**Paso 1. Divergencia.** $\dfrac{\partial}{\partial x}(x^2 y) + \dfrac{\partial}{\partial y}(yz) + \dfrac{\partial}{\partial z}(xz^2) = 2xy + z + 2xz$. En $(1, 1, 1)$: $2 + 1 + 2 = 5$.
+
+**Paso 2. Rotacional.**
+
+$$ \nabla \times \vec{F} = \begin{vmatrix} \hat{x} & \hat{y} & \hat{z} \\ \dfrac{\partial}{\partial x} & \dfrac{\partial}{\partial y} & \dfrac{\partial}{\partial z} \\ x^2 y & yz & xz^2 \end{vmatrix} $$
+
+**Paso 3. Desarrollar por la primera fila.**
+
+- $\hat{x}$: $\dfrac{\partial}{\partial y}(xz^2) - \dfrac{\partial}{\partial z}(yz) = 0 - y = -y$.
+- $\hat{y}$, con el signo menos delante: $-\left(\dfrac{\partial}{\partial x}(xz^2) - \dfrac{\partial}{\partial z}(x^2 y)\right) = -(z^2 - 0) = -z^2$.
+- $\hat{z}$: $\dfrac{\partial}{\partial x}(yz) - \dfrac{\partial}{\partial y}(x^2 y) = 0 - x^2 = -x^2$.
+
+**Comprobación.** La divergencia del rotacional tiene que dar 0: $\dfrac{\partial}{\partial x}(-y) + \dfrac{\partial}{\partial y}(-z^2) + \dfrac{\partial}{\partial z}(-x^2) = 0 + 0 + 0$. Cumple.
+
+**Respuesta:** $\boxed{\nabla \cdot \vec{F} = 2xy + z + 2xz \;(5 \text{ en } (1, 1, 1)), \quad \nabla \times \vec{F} = -y\,\hat{x} - z^2\,\hat{y} - x^2\,\hat{z}}$
+
+### Ejemplo 2. El rotacional de un gradiente
+
+**Enunciado.** Sea $f = x^2 y z^3$. Comprueba que el rotacional de $\nabla f$ es cero.
+
+**Paso 1. Gradiente.** $\nabla f = 2xyz^3\,\hat{x} + x^2 z^3\,\hat{y} + 3x^2 y z^2\,\hat{z}$.
+
+**Paso 2. Componente $\hat{x}$.** $\dfrac{\partial}{\partial y}(3x^2 y z^2) - \dfrac{\partial}{\partial z}(x^2 z^3) = 3x^2 z^2 - 3x^2 z^2 = 0$.
+
+**Paso 3. Componente $\hat{y}$.** $-\left(\dfrac{\partial}{\partial x}(3x^2 y z^2) - \dfrac{\partial}{\partial z}(2xyz^3)\right) = -(6xyz^2 - 6xyz^2) = 0$.
+
+**Paso 4. Componente $\hat{z}$.** $\dfrac{\partial}{\partial x}(x^2 z^3) - \dfrac{\partial}{\partial y}(2xyz^3) = 2xz^3 - 2xz^3 = 0$.
+
+**Comprobación.** Cada resta es de dos derivadas mixtas de $f$: la del paso 2, por ejemplo, es $f_{zy} - f_{yz}$, y las dos valen $3x^2 z^2$.
+
+**Respuesta:** $\boxed{\nabla \times (\nabla f) = \vec{0}}$
+
+## Errores comunes
+
+:::cuidado
+- **Olvidar el signo menos de $\hat{y}$.** Al desarrollar el determinante por la primera fila, el término de $\hat{y}$ va con $-$.
+- **Derivar cada componente respecto de su propia variable en el rotacional.** Eso es la divergencia. En el rotacional, $R$ se deriva respecto de $y$ y de $x$, nunca de $z$, y lo mismo con las demás.
+- **Dar la divergencia como vector, o el rotacional como número.** La divergencia es un número en cada punto; el rotacional, un vector.
+- **Pensar que un campo que gira tiene que tener rotacional.** Lo que cuenta es si gira una ruedita puesta en el punto, no si las flechas dan vueltas alrededor de algo. Un campo puede dar vueltas y tener rotacional cero fuera del centro; lo verás en la Unidad 4.
+:::
+
+## En la práctica
+
+:::practica
+La divergencia y el rotacional son el idioma de la física de campos. En un fluido que no se comprime, como el agua, la divergencia de la velocidad es 0 en todas partes. En Teoría Electromagnética, la ley de Gauss dice que la divergencia del campo eléctrico es proporcional a la carga, y la ley de Ampère une el rotacional del campo magnético con la corriente. Si quieres verlo, lee las lecciones "Divergencia" y "Rotacional" de Teoría Electromagnética.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+Halla la divergencia y el rotacional de $\vec{F} = x\,\hat{x} + y\,\hat{y} + z\,\hat{z}$.
+
+:::solucion
+**Paso 1.** $\nabla \cdot \vec{F} = 1 + 1 + 1 = 3$.
+
+**Paso 2.** Rotacional, por la primera fila: $\hat{x}$: $\dfrac{\partial z}{\partial y} - \dfrac{\partial y}{\partial z} = 0$; $\hat{y}$: $-\left(\dfrac{\partial z}{\partial x} - \dfrac{\partial x}{\partial z}\right) = 0$; $\hat{z}$: $\dfrac{\partial y}{\partial x} - \dfrac{\partial x}{\partial y} = 0$.
+
+**Comprobación.** Las flechas salen del origen hacia afuera, cada vez más largas: sale más de lo que entra en todas partes, y no hay giro.
+
+**Respuesta:** $\boxed{\nabla \cdot \vec{F} = 3, \quad \nabla \times \vec{F} = \vec{0}}$
+:::
+
+### Ejercicio 2 (nivel 2)
+
+Halla la divergencia y el rotacional de $\vec{F} = -y\,\hat{x} + x\,\hat{y}$, el campo de la figura.
+
+:::solucion
+**Paso 1.** Con $P = -y$, $Q = x$ y $R = 0$: $\nabla \cdot \vec{F} = \dfrac{\partial}{\partial x}(-y) + \dfrac{\partial}{\partial y}(x) = 0$.
+
+**Paso 2.** Las componentes $\hat{x}$ y $\hat{y}$ del rotacional tienen derivadas de $R = 0$ y derivadas respecto de $z$, que no aparece: valen 0. La componente $\hat{z}$ es $\dfrac{\partial}{\partial x}(x) - \dfrac{\partial}{\partial y}(-y) = 1 + 1 = 2$.
+
+**Comprobación.** El rotacional apunta en $+\hat{z}$, y el campo gira en sentido antihorario visto desde arriba, como en la figura.
+
+**Respuesta:** $\boxed{\nabla \cdot \vec{F} = 0, \quad \nabla \times \vec{F} = 2\,\hat{z}}$
+:::
+
+### Ejercicio 3 (nivel 2)
+
+Halla la divergencia y el rotacional de $\vec{F} = yz\,\hat{x} + xz\,\hat{y} + xy\,\hat{z}$.
+
+:::solucion
+**Paso 1.** $\nabla \cdot \vec{F} = \dfrac{\partial}{\partial x}(yz) + \dfrac{\partial}{\partial y}(xz) + \dfrac{\partial}{\partial z}(xy) = 0 + 0 + 0 = 0$.
+
+**Paso 2.** Rotacional: $\hat{x}$: $\dfrac{\partial}{\partial y}(xy) - \dfrac{\partial}{\partial z}(xz) = x - x = 0$; $\hat{y}$: $-\left(\dfrac{\partial}{\partial x}(xy) - \dfrac{\partial}{\partial z}(yz)\right) = -(y - y) = 0$; $\hat{z}$: $\dfrac{\partial}{\partial x}(xz) - \dfrac{\partial}{\partial y}(yz) = z - z = 0$.
+
+**Comprobación.** $\vec{F}$ es el gradiente de $xyz$: $\nabla(xyz) = yz\,\hat{x} + xz\,\hat{y} + xy\,\hat{z}$. Su rotacional tenía que ser cero.
+
+**Respuesta:** $\boxed{\nabla \cdot \vec{F} = 0, \quad \nabla \times \vec{F} = \vec{0}}$
+:::
+
+### Ejercicio 4 (nivel 2)
+
+Halla la divergencia y el rotacional de $\vec{F} = x^2\,\hat{x} + y^2\,\hat{y} + z^2\,\hat{z}$.
+
+:::solucion
+**Paso 1.** $\nabla \cdot \vec{F} = 2x + 2y + 2z$.
+
+**Paso 2.** Rotacional: cada componente de $\vec{F}$ depende solo de su propia variable, así que todas las derivadas que entran en el determinante, como $\dfrac{\partial}{\partial y}(z^2)$ o $\dfrac{\partial}{\partial z}(y^2)$, valen 0.
+
+**Comprobación.** $\vec{F}$ es el gradiente de $\dfrac{x^3 + y^3 + z^3}{3}$, así que su rotacional tenía que ser cero.
+
+**Respuesta:** $\boxed{\nabla \cdot \vec{F} = 2x + 2y + 2z, \quad \nabla \times \vec{F} = \vec{0}}$
+:::
+
+### Ejercicio 5 (nivel 3)
+
+Sea $\vec{F} = (axy + z)\,\hat{x} + (x^2 + z)\,\hat{y} + (x + y)\,\hat{z}$, con $a$ constante. Halla $\nabla \times \vec{F}$ y el valor de $a$ que lo hace cero en todas partes.
+
+:::solucion
+**Paso 1. Componente $\hat{x}$.** $\dfrac{\partial}{\partial y}(x + y) - \dfrac{\partial}{\partial z}(x^2 + z) = 1 - 1 = 0$.
+
+**Paso 2. Componente $\hat{y}$.** $-\left(\dfrac{\partial}{\partial x}(x + y) - \dfrac{\partial}{\partial z}(axy + z)\right) = -(1 - 1) = 0$.
+
+**Paso 3. Componente $\hat{z}$.** $\dfrac{\partial}{\partial x}(x^2 + z) - \dfrac{\partial}{\partial y}(axy + z) = 2x - ax = (2 - a)x$.
+
+**Paso 4.** $\nabla \times \vec{F} = (2 - a)x\,\hat{z}$. Es cero en todos los puntos solo si $2 - a = 0$, o sea, $a = 2$.
+
+**Comprobación.** Con $a = 2$, $\vec{F}$ es el gradiente de $f = x^2 y + xz + yz$: $f_x = 2xy + z$, $f_y = x^2 + z$ y $f_z = x + y$. Un campo así, gradiente de una función, se llama conservativo, y $f$ es su función potencial; los verás en la Unidad 4.
+
+**Respuesta:** $\boxed{\nabla \times \vec{F} = (2 - a)x\,\hat{z}, \quad a = 2}$
+:::
+
+## Resumen
+
+- $\nabla \cdot \vec{F} = P_x + Q_y + R_z$, un número: positivo donde sale más de lo que entra, negativo donde entra más.
+- $\nabla \times \vec{F}$ es el determinante con $\hat{x}$, $\hat{y}$, $\hat{z}$ en la primera fila y las derivadas en la segunda: un vector que dice cuánto gira el campo y alrededor de qué eje.
+- El rotacional de un gradiente es $\vec{0}$ y la divergencia de un rotacional es 0.

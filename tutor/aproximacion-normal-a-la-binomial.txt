@@ -1,0 +1,165 @@
+# Proporción muestral y aproximación normal a la binomial
+
+Calcular la probabilidad de encontrar a lo sumo 5 piezas defectuosas en 100 con la fórmula de la binomial es posible, pero son seis términos con potencias grandes. Con 1000 piezas sería impracticable a mano. Por suerte, cuando hay muchos ensayos la binomial se parece mucho a una normal, y una sola cuenta con la tabla da una buena aproximación.
+
+## La idea
+
+Una binomial cuenta éxitos en $n$ ensayos independientes: es una suma de $n$ variables que valen 1 (éxito) o 0 (fracaso). Por el teorema del límite central, con $n$ grande esa suma es aproximadamente normal, con la media $np$ y la varianza $npq$ de "Distribución binomial".
+
+Queda un detalle. La binomial solo toma valores enteros y la normal es continua. Para que la normal "cubra" completo cada entero, se le asigna el intervalo de medio punto a cada lado: el 5 ocupa de 4.5 a 5.5. Ese ajuste de 0.5 se llama **corrección por continuidad**.
+
+La proporción de éxitos en la muestra, $\hat{p} = X/n$, es la binomial dividida entre $n$, así que también es aproximadamente normal.
+
+:::analogia
+Es como ver una escalera desde lejos. De cerca se notan los escalones; de lejos parece una rampa lisa. La corrección por continuidad cuida que la rampa pase por el centro de cada escalón.
+:::
+
+## Cómo se escribe
+
+Si $X$ es binomial con $n$ y $p$, y se cumplen $np \ge 5$ y $nq \ge 5$ (regla práctica), entonces $X$ es aproximadamente normal con
+
+$$ \mu = np \qquad \sigma = \sqrt{npq} $$
+
+Con la **corrección por continuidad**:
+
+$$ P(X \le a) \approx \Phi\!\left(\frac{a + 0.5 - np}{\sqrt{npq}}\right) \qquad P(X \ge a) \approx 1 - \Phi\!\left(\frac{a - 0.5 - np}{\sqrt{npq}}\right) $$
+
+La **proporción muestral** $\hat{p} = X/n$ es aproximadamente normal con
+
+$$ E(\hat{p}) = p \qquad \sigma_{\hat{p}} = \sqrt{\frac{pq}{n}} $$
+
+Para $\hat{p}$ se usa sin corrección: con $n$ grande el ajuste es de apenas $0.5/n$, y así se trabajarán las proporciones en la Unidad 5.
+
+:::idea
+Con $np \ge 5$ y $nq \ge 5$, la binomial es aproximadamente $N(np, npq)$; para contar éxitos se suma o resta 0.5 al límite. $\hat{p}$ es aproximadamente normal con media $p$ y error estándar $\sqrt{pq/n}$.
+:::
+
+## Ejemplo guiado
+
+**Enunciado.** Un proceso produce un 10 % de piezas defectuosas. En una muestra de 100, calcula de forma aproximada la probabilidad de encontrar a lo sumo 5 defectuosas. Después, para un proceso con 20 % de defectuosas y muestras de 400, calcula la probabilidad de que la proporción muestral pase de 0.24.
+
+**Paso 1.** $np = 10 \ge 5$ y $nq = 90 \ge 5$: se puede aproximar. $\mu = 10$ y $\sigma = \sqrt{100 \cdot 0.1 \cdot 0.9} = 3$.
+
+**Paso 2.** Con corrección: $P(X \le 5) \approx \Phi\!\left(\dfrac{5.5 - 10}{3}\right) = \Phi(-1.50) = 0.0668$.
+
+**Paso 3.** Proporción: $\sigma_{\hat{p}} = \sqrt{0.2 \cdot 0.8/400} = 0.02$. $z = (0.24 - 0.2)/0.02 = 2.00$. $P(\hat{p} > 0.24) \approx 1 - \Phi(2.00) = 1 - 0.9772 = 0.0228$.
+
+**Comprobación.** La binomial exacta da $P(X \le 5) = 0.0576$ (R, `pbinom`): la aproximación acierta el orden de magnitud, pero con $np = 10$, apenas el doble del mínimo, todavía se nota la diferencia.
+
+**Respuesta:** $\boxed{P(X \le 5) \approx 0.0668}$ y $\boxed{P(\hat{p} > 0.24) \approx 0.0228}$.
+
+## Errores comunes
+
+:::cuidado
+- **Olvidar la corrección al contar éxitos.** $P(X \le 5)$ usa 5.5, y $P(X < 5)$, que es $P(X \le 4)$, usa 4.5.
+- **Corregir en el sentido equivocado.** "A lo sumo $a$" suma 0.5; "al menos $a$" resta 0.5.
+- **Aproximar sin revisar la condición.** Con $np < 5$ la binomial está muy torcida y la normal falla.
+- **Usar $\sqrt{npq}$ para $\hat{p}$.** El error estándar de la proporción es $\sqrt{pq/n}$.
+:::
+
+## En la práctica
+
+:::practica
+Con R ya no hace falta aproximar para una binomial: `pbinom(5, size = 100, prob = 0.1)` da la probabilidad exacta. La aproximación sigue siendo útil para entender cuánto varía una proporción, y es la base de los intervalos y pruebas de proporciones de la Unidad 5, como los que se usan en las encuestas.
+:::
+
+```r
+pbinom(5, size = 100, prob = 0.1)
+pnorm(5.5, mean = 10, sd = 3)
+```
+
+```salida
+[1] 0.05757689
+[1] 0.0668072
+```
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+¿Se puede usar la aproximación normal en estos casos? a) $n = 40$, $p = 0.1$. b) $n = 60$, $p = 0.1$.
+
+:::solucion
+**Paso 1 (a).** $np = 4 < 5$: no se cumple la regla.
+
+**Paso 2 (b).** $np = 6 \ge 5$ y $nq = 54 \ge 5$: sí se cumple.
+
+**Comprobación.** Con $p$ pequeño, la condición que falla primero es $np$.
+
+**Respuesta:** a) $\boxed{\text{no}}$; b) $\boxed{\text{sí}}$.
+:::
+
+### Ejercicio 2 (nivel 2)
+
+El 40 % de los clientes compra una garantía extendida. De 50 clientes, calcula de forma aproximada la probabilidad de que al menos 25 la compren.
+
+:::solucion
+**Paso 1.** $np = 20$, $nq = 30$: se puede aproximar. $\sigma = \sqrt{50 \cdot 0.4 \cdot 0.6} = \sqrt{12} \approx 3.4641$.
+
+**Paso 2.** "Al menos 25" resta 0.5: $z = (24.5 - 20)/3.4641 \approx 1.30$. $P \approx 1 - \Phi(1.30) = 1 - 0.9032 = 0.0968$.
+
+**Comprobación.** La binomial exacta da 0.0978; la aproximación queda muy cerca.
+
+**Respuesta:** $\boxed{0.0968}$
+:::
+
+### Ejercicio 3 (nivel 2)
+
+En una población, la mitad prefiere el producto A ($p = 0.5$). En una encuesta a 400 personas, calcula la probabilidad de que la proporción muestral quede entre 0.45 y 0.55.
+
+:::solucion
+**Paso 1.** $\sigma_{\hat{p}} = \sqrt{0.5 \cdot 0.5/400} = 0.025$.
+
+**Paso 2.** $z = \pm 0.05/0.025 = \pm 2.00$. $P = \Phi(2.00) - \Phi(-2.00) = 0.9772 - 0.0228 = 0.9544$.
+
+**Comprobación.** Es la probabilidad de caer a menos de dos errores estándar, cerca del 95 %.
+
+**Respuesta:** $\boxed{0.9544}$
+:::
+
+### Ejercicio 4 (nivel 2)
+
+Con el proceso del ejemplo guiado se corrieron estas dos líneas. Di qué calcula cada una y explica por qué la segunda usa 5.5.
+
+```r
+pbinom(5, size = 100, prob = 0.1)
+pnorm(5.5, mean = 10, sd = 3)
+```
+
+```salida
+[1] 0.05757689
+[1] 0.0668072
+```
+
+:::solucion
+**Paso 1.** La primera es la probabilidad exacta $P(X \le 5)$ de la binomial: 0.0576.
+
+**Paso 2.** La segunda es la aproximación normal con media 10 y desviación 3, hasta 5.5: 0.0668. Usa 5.5 por la corrección por continuidad, para incluir completo el escalón del 5.
+
+**Comprobación.** Sin corrección, $\Phi\big((5 - 10)/3\big) = \Phi(-1.67) = 0.0475$, que queda más lejos de 0.0576 por el otro lado.
+
+**Respuesta:** exacta $\boxed{0.0576}$; aproximada con corrección 0.0668.
+:::
+
+### Ejercicio 5 (nivel 3)
+
+En un lote grande, el 5 % de las piezas es defectuoso. En una muestra de 200, calcula de forma aproximada la probabilidad de encontrar a lo sumo 5 defectuosas y compárala con la exacta, 0.0623. ¿Por qué la aproximación es peor que en el ejercicio 2, si la regla se cumple?
+
+:::solucion
+**Paso 1.** $np = 10$, $nq = 190$: se cumple la regla. $\sigma = \sqrt{200 \cdot 0.05 \cdot 0.95} = \sqrt{9.5} \approx 3.0822$.
+
+**Paso 2.** $z = (5.5 - 10)/3.0822 \approx -1.46$. $P \approx \Phi(-1.46) = 0.0721$.
+
+**Paso 3.** Frente a 0.0623, el error es de casi 0.01. Con $p = 0.05$ la binomial es más asimétrica que con $p = 0.4$, y la normal, simétrica, se ajusta peor en la cola.
+
+**Comprobación.** $np = 10$ cumple la regla justo con el doble del mínimo: es una regla práctica, no una garantía.
+
+**Respuesta:** aproximada $\boxed{0.0721}$, exacta 0.0623; la diferencia viene de la asimetría con $p$ pequeño.
+:::
+
+## Resumen
+
+- Con $np \ge 5$ y $nq \ge 5$, la binomial es aproximadamente $N(np, npq)$.
+- Al contar éxitos, corrección por continuidad: ±0.5 en el límite.
+- $\hat{p}$ es aproximadamente normal con media $p$ y error estándar $\sqrt{pq/n}$, sin corrección.
+- Con R se puede calcular la binomial exacta con `pbinom`.

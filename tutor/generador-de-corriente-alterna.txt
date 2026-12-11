@@ -1,0 +1,163 @@
+# Generador de corriente alterna
+
+Casi toda la electricidad que usas sale de un generador: una turbina, movida por agua, vapor o viento, hace girar espiras dentro de un campo magnético. En esta lección ves por qué una espira que gira produce una fem que cambia de signo, y de dónde sale la forma de seno de la corriente alterna (AC).
+
+## La idea
+
+Pon una espira en un campo uniforme y hazla girar alrededor de un eje perpendicular al campo. Cuando la espira mira de frente al campo, el flujo es máximo; un cuarto de vuelta después, la espira está de canto y el flujo es cero; otro cuarto, y el flujo es máximo de nuevo pero entrando por la otra cara.
+
+El flujo sube y baja sin parar, y la fuerza electromotriz (fem) depende de qué tan rápido cambia. Cambia más rápido justo cuando la espira está de canto, aunque el flujo ahí sea cero: es el momento de fem máxima. Y cambia de signo cada media vuelta. Por eso la corriente va y vuelve: es alterna.
+
+Para sacar la corriente de una espira que gira, sus puntas se sueldan a dos anillos que giran con ella, y sobre los anillos rozan dos escobillas fijas, unidas al circuito de afuera.
+
+:::analogia
+Piensa en una ventana giratoria frente al viento. Cuando está de frente pasa mucho aire, y cuando está de canto, nada. Si la haces girar, el aire que pasa sube y baja sin parar, y donde más rápido cambia es justo al pasar por el canto.
+:::
+
+![Espira que gira en un campo uniforme, con anillos y escobillas](fig-generador-de-corriente-alterna-01.svg)
+<!-- FIGURA:
+Tipo: ilustración en perspectiva, ancho 340.
+Elementos: a la izquierda y a la derecha, dos polos de imán como rectángulos verticales, el de la izquierda con "N" y el de la derecha con "S", separados 200 unidades. Entre ellos, cuatro líneas de campo horizontales continuas, de N hacia S. En el centro, una espira rectangular vista en perspectiva como un paralelogramo continuo, inclinada unos 30° respecto a la vertical, con su eje de giro horizontal y perpendicular a las líneas de campo, dibujado como una línea punteada que sale por abajo de la espira. Debajo de la espira, sobre ese eje, dos anillos pequeños, dibujados como dos elipses continuas una debajo de la otra, cada uno unido con un segmento corto a una punta de la espira. Junto a cada anillo, a su derecha, una escobilla: un rectángulo pequeño que lo toca. De cada escobilla sale un cable hacia la derecha hasta un resistor vertical del 04, que las une.
+Valores: ninguno.
+Flechas: cada línea de campo lleva una punta de flecha a media línea, hacia la derecha. Una flecha curva continua alrededor del eje, debajo de los anillos, para el sentido de giro.
+Etiquetas: "N" y "S" en los polos, "B" junto a la línea de campo de arriba, "ω" junto a la flecha curva, "anillos" junto a los anillos, "escobillas" junto a las escobillas, "R" junto al resistor.
+-->
+
+## Cómo se escribe
+
+### El flujo de una espira que gira
+
+La espira tiene área $A$ y gira con rapidez angular constante $\omega$, en rad/s. Si en $t = 0$ su normal apunta como el campo, el ángulo entre los dos es $\theta = \omega t$, y el flujo por cada vuelta es
+
+$$ \Phi_B = BA\cos\omega t $$
+
+### La fem
+
+Con $N$ vueltas, la ley de Faraday y la derivada del coseno, de la lección "Derivadas trigonométricas" de Cálculo de una variable, dan
+
+$$ \mathcal{E} = -N\frac{d\Phi_B}{dt} = -NBA\,(-\omega\sin\omega t) = NBA\omega\sin\omega t $$
+
+La fem es un seno. Su amplitud, el valor más alto, es $NBA\omega$; su frecuencia es la del giro, $f = \dfrac{\omega}{2\pi}$, en Hz.
+
+### La energía
+
+Si el generador está conectado a un circuito, por la espira pasa corriente, y una espira con corriente en un campo siente un torque, como en la lección "Torque sobre una espira y motor de corriente continua". Ese torque frena el giro, por la ley de Lenz. La turbina tiene que hacer un torque igual y opuesto, y la potencia que entrega, el torque por $\omega$, es la que llega al circuito.
+
+:::idea
+Una espira de $N$ vueltas y área $A$ que gira con rapidez angular $\omega$ en un campo $B$ tiene una fem $\mathcal{E} = NBA\omega\sin\omega t$: un seno de amplitud $NBA\omega$ y frecuencia $f = \dfrac{\omega}{2\pi}$.
+:::
+
+![Fem de un generador en el tiempo](fig-generador-de-corriente-alterna-02.svg)
+<!-- FIGURA:
+Tipo: gráfica, ancho 340.
+Elementos: eje horizontal t y eje vertical ℰ, con el origen a la izquierda a media altura. Una curva continua senoidal que empieza en el origen subiendo y completa dos ciclos. Una línea punteada horizontal a la altura del primer máximo, desde el eje vertical hasta ese máximo. Una cota punteada con marca corta en cada extremo, sobre el eje horizontal, entre el origen y el final del primer ciclo.
+Valores: marca "NBAω" en el eje vertical, a la altura de la línea punteada, y "−NBAω" a la misma distancia por debajo del eje horizontal.
+Flechas: ninguna.
+Etiquetas: "t" al final del eje horizontal, "ℰ" al final del eje vertical, "T = 2π/ω" junto a la cota.
+-->
+
+## Ejemplo guiado
+
+**Enunciado.** Un generador tiene 200 vueltas de 0.01 m² cada una y gira a 60 vueltas por segundo en un campo de 0.5 T. ¿Cuál es la amplitud de su fem?
+
+**Paso 1. Rapidez angular.** $\omega = 2\pi f = 2\pi(60) = 377.0$ rad/s.
+
+**Paso 2. Amplitud.** $NBA\omega = (200)(0.5)(0.01)(377.0) = 377.0$ V.
+
+**Comprobación.** Unidades: T·m²·rad/s es Wb/s, que es V. Y la frecuencia de la fem es la del giro, 60 Hz, la de la red eléctrica de Ecuador.
+
+**Respuesta:** $\boxed{\text{amplitud} = 377\ \text{V}}$
+
+## Errores comunes
+
+:::cuidado
+- **Usar la frecuencia en lugar de la rapidez angular.** En $NBA\omega$ va $\omega$ en rad/s: $\omega = 2\pi f$.
+- **Creer que la fem es máxima cuando el flujo es máximo.** Es al revés: es máxima cuando el flujo es cero y cambia más rápido.
+- **Pensar que el generador da energía gratis.** La corriente frena el giro, y la turbina tiene que vencer ese torque.
+- **Olvidar el número de vueltas.** Cada vuelta aporta su fem, y se suman.
+:::
+
+## En la práctica
+
+:::practica
+En los generadores grandes de una central lo que gira suele ser el imán, y las espiras están quietas alrededor: así la corriente grande sale por cables fijos y solo la corriente pequeña del imán pasa por anillos. Para dar 60 Hz, un generador con un solo par de polos tiene que girar 60 vueltas por segundo; con más pares de polos, puede girar más despacio, como en las centrales hidroeléctricas.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+Un generador tiene 50 vueltas de 0.02 m² y gira a 100 rad/s en un campo de 0.2 T. ¿Cuál es la amplitud de su fem?
+
+:::solucion
+**Paso 1.** $NBA\omega = (50)(0.2)(0.02)(100) = 20$ V.
+
+**Comprobación.** $(50)(0.2) = 10$, $(10)(0.02) = 0.2$ y $(0.2)(100) = 20$.
+
+**Respuesta:** $\boxed{\text{amplitud} = 20\ \text{V}}$
+:::
+
+### Ejercicio 2 (nivel 1)
+
+Si el generador del ejemplo gira el doble de rápido, ¿qué pasa con la amplitud y con la frecuencia de su fem?
+
+:::solucion
+**Paso 1.** La amplitud $NBA\omega$ es proporcional a $\omega$: se duplica, a 754 V.
+
+**Paso 2.** La frecuencia es la del giro: se duplica, a 120 Hz.
+
+**Comprobación.** Girar más rápido hace que el flujo cambie más rápido, y eso sube la fem y la frecuencia a la vez.
+
+**Respuesta:** $\boxed{\text{las dos se duplican}}$
+:::
+
+### Ejercicio 3 (nivel 2)
+
+En el generador del ejemplo, ¿cuánto vale la fem en el instante en que $\omega t = 30^\circ$?
+
+:::solucion
+**Paso 1.** $\mathcal{E} = NBA\omega\sin\omega t = (200)(0.5)(0.01)(2\pi \cdot 60)\sin 30^\circ = 120\pi(0.5) = 60\pi$ V.
+
+**Paso 2.** $60\pi = 188.5$ V; con más cifras, 188.496 V, que a tres cifras es 188 V.
+
+**Comprobación.** Es la mitad de la amplitud, porque $\sin 30^\circ = 0.5$.
+
+**Respuesta:** $\boxed{\mathcal{E} = 188\ \text{V}}$
+:::
+
+### Ejercicio 4 (nivel 2)
+
+Un generador de 100 vueltas de 0.01 m² en un campo de 0.4 T tiene que dar 120 V de amplitud. ¿A qué rapidez angular y a qué frecuencia tiene que girar?
+
+:::solucion
+**Paso 1.** $\omega = \dfrac{120}{NBA} = \dfrac{120}{(100)(0.4)(0.01)} = \dfrac{120}{0.4} = 300$ rad/s.
+
+**Paso 2.** $f = \dfrac{\omega}{2\pi} = \dfrac{300}{6.283} = 47.75$ Hz.
+
+**Comprobación.** $(100)(0.4)(0.01)(300) = 120$ V.
+
+**Respuesta:** $\boxed{\omega = 300\ \text{rad/s},\ f = 47.7\ \text{Hz}}$
+:::
+
+### Ejercicio 5 (nivel 3)
+
+El generador del ejemplo alimenta un resistor de 50 Ω, y las espiras casi no tienen resistencia. ¿Cuál es la corriente máxima, la potencia máxima y el torque máximo que tiene que hacer la turbina?
+
+:::solucion
+**Paso 1. Corriente.** $I_{\text{máx}} = \dfrac{377.0}{50} = 7.540$ A.
+
+**Paso 2. Potencia.** $P_{\text{máx}} = \mathcal{E}_{\text{máx}} I_{\text{máx}} = (377.0)(7.540) = 2843$ W.
+
+**Paso 3. Torque.** La potencia que entrega la turbina es el torque por $\omega$, así que el torque máximo es $\dfrac{P_{\text{máx}}}{\omega} = \dfrac{2843}{377.0} = 7.541$ N·m.
+
+**Comprobación.** Con la lección "Torque sobre una espira y motor de corriente continua": la fem es máxima con la espira de canto, cuando el torque magnético es máximo, $NIAB = (200)(7.540)(0.01)(0.5) = 7.540$ N·m. Coincide.
+
+**Respuesta:** $\boxed{I_{\text{máx}} = 7.54\ \text{A},\ P_{\text{máx}} = 2.84\ \text{kW},\ \text{torque máximo} = 7.54\ \text{N·m}}$
+:::
+
+## Resumen
+
+- Una espira que gira en un campo tiene un flujo $\Phi_B = BA\cos\omega t$.
+- Su fem es $\mathcal{E} = NBA\omega\sin\omega t$: un seno de amplitud $NBA\omega$.
+- La frecuencia de la fem es la del giro: $f = \dfrac{\omega}{2\pi}$.
+- La corriente crea un torque que frena el giro; la turbina lo vence y esa es la energía que se entrega.

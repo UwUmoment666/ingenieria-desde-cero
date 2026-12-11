@@ -1,0 +1,243 @@
+# Reactancia
+
+Una impedancia es un número complejo, así que tiene dos partes. La parte real ya la conoces: es resistencia. La parte imaginaria tiene nombre propio, reactancia, y es la que decide si un elemento o un circuito se comporta como un inductor o como un capacitor.
+
+## La idea
+
+La impedancia de un resistor es real. La de un inductor y la de un capacitor son imaginarias. Cuando se juntan elementos de las dos clases, la impedancia del conjunto tiene las dos partes a la vez.
+
+Cada parte hace una cosa distinta. La parte real se comporta como un resistor: no desfasa. La parte imaginaria es la que pone el desfase entre el voltaje y la corriente, hacia un lado o hacia el otro según su signo.
+
+:::analogia
+Es como dar una posición con dos coordenadas: tantos pasos de frente y tantos de lado. Los pasos de frente no te desvían. Los de lado sí, hacia la izquierda o hacia la derecha según su signo. En una impedancia, la resistencia son los pasos de frente y la reactancia, los de lado.
+:::
+
+![Una impedancia dibujada en el plano complejo, con su resistencia, su reactancia, su módulo y su ángulo](fig-reactancia-01.svg)
+<!-- FIGURA:
+Tipo: plano complejo, solo el primer cuadrante, con los dos ejes a la misma escala y cuadrícula tenue. Mide 340 unidades de ancho.
+Elementos: eje horizontal de 0 a 50 con marcas cada 10 y eje vertical de 0 a 40 con marcas cada 10. Una flecha de línea continua, con punta, del origen al punto (40, 30). Dos líneas punteadas auxiliares: una vertical que baja del punto (40, 30) al eje horizontal, en (40, 0), y una horizontal que va del punto (40, 30) al eje vertical, en (0, 30). Un arco punteado, cerca del origen, que va del eje horizontal a la flecha en sentido antihorario.
+Valores: las marcas de los ejes llevan sus números, en ohmios.
+Flechas: solo la flecha del origen al punto (40, 30). No es una flecha de corriente.
+Etiquetas: todas en horizontal. Encima de la punta de la flecha, sin salirse por el borde derecho, "Z = (40 + j30) Ω", con la Z en negrita recta. Junto a la mitad de la flecha, por encima y a su izquierda, "50 Ω". Junto al arco, por fuera, "36.9°". Debajo del eje horizontal, un renglón por debajo de los números de las marcas y centrado bajo el tramo de 0 a 40, "R = 40 Ω". A la derecha de la línea punteada vertical, a media altura, "X = 30 Ω". La R y la X son letras de cantidad, en cursiva. Junto al extremo derecho del eje horizontal, debajo del eje, "Re". Encima del extremo superior del eje vertical, "Im".
+-->
+
+## Cómo se escribe
+
+Cualquier impedancia se puede escribir en forma rectangular así:
+
+$$ \mathbf{Z} = R + jX $$
+
+- $\mathbf{Z}$ es la impedancia, en ohmios (Ω).
+- $R$ es la resistencia: la parte real, en ohmios (Ω).
+- $X$ es la reactancia: la parte imaginaria, en ohmios (Ω).
+
+$R$ y $X$ son números reales. La $j$ no forma parte de la reactancia: la reactancia de $(40 + j30)\ \Omega$ es 30 Ω. La fórmula vale para un solo elemento y también para un grupo de ellos. Cómo se calcula la impedancia de un grupo es el tema de la lección siguiente.
+
+### La reactancia de un inductor y la de un capacitor
+
+Basta comparar $R + jX$ con las impedancias que ya conoces. La del inductor es $j\omega L$, así que su reactancia es
+
+$$ X_L = \omega L $$
+
+La del capacitor es $-\dfrac{j}{\omega C}$, así que su reactancia es
+
+$$ X_C = -\frac{1}{\omega C} $$
+
+Con eso, $\mathbf{Z}_L = jX_L$ y $\mathbf{Z}_C = jX_C$. La reactancia de un inductor es siempre positiva y la de un capacitor es siempre negativa. La de un resistor es cero.
+
+### Inductiva o capacitiva
+
+El signo de la reactancia dice de qué lado está el desfase.
+
+- Si $X$ es positiva, la impedancia es inductiva. Su ángulo es positivo y el voltaje adelanta a la corriente, como en un inductor.
+- Si $X$ es negativa, la impedancia es capacitiva. Su ángulo es negativo y la corriente adelanta al voltaje, como en un capacitor.
+- Si $X$ es cero, la impedancia es resistiva: el voltaje y la corriente están en fase.
+
+El módulo y el ángulo salen como en cualquier número complejo:
+
+$$ |\mathbf{Z}| = \sqrt{R^2 + X^2} \qquad \theta = \arctan\frac{X}{R} $$
+
+En un circuito sin fuentes dependientes, $R$ nunca es negativa. El ángulo de la impedancia queda entre −90° y 90°, y no hace falta corrección de cuadrante. Ese ángulo es el desfase: cuánto adelanta el voltaje a la corriente.
+
+### Cómo cambia con la frecuencia
+
+La resistencia no depende de la frecuencia. La reactancia sí, y de manera opuesta en cada elemento: la del inductor crece en proporción a $\omega$, y la del capacitor se va acercando a cero. Para un inductor de 10 mH y un capacitor de 10 μF:
+
+| $\omega$ | $X_L$ | $X_C$ |
+|---|---|---|
+| 1000 rad/s | 10 Ω | −100 Ω |
+| 2000 rad/s | 20 Ω | −50 Ω |
+| 5000 rad/s | 50 Ω | −20 Ω |
+| 10000 rad/s | 100 Ω | −10 Ω |
+
+![La reactancia de un inductor y la de un capacitor en función de la frecuencia angular](fig-reactancia-02.svg)
+<!-- FIGURA:
+Tipo: gráfica cartesiana con valores positivos y negativos en el eje vertical, con cuadrícula tenue. Mide 340 unidades de ancho.
+Elementos: eje horizontal de 0 a 10000 con marcas cada 2000. Eje vertical de −100 a 100 con marcas en −100, −50, 0, 50 y 100. El eje vertical cruza al horizontal en el origen, y el eje horizontal está a la altura del valor 0. Dos líneas, dibujadas solo para valores del eje horizontal entre 1000 y 10000. Línea A, recta y de línea continua: X = 0.01·ω, que va del punto (1000, 10) al punto (10000, 100). Comprobación: pasa por (2000, 20) y (5000, 50). Línea B, curva continua y suave, de línea discontinua: X = −100000/ω. Comprobación: pasa por (1000, −100), (2000, −50), (5000, −20) y (10000, −10). La curva B sube rápido al principio y después se va acercando al eje horizontal sin tocarlo.
+Valores: las marcas del eje vertical llevan sus números. Las del eje horizontal llevan "2000", "4000", "6000", "8000" y "10000".
+Flechas: ninguna.
+Etiquetas: todas en horizontal. Junto al extremo derecho del eje horizontal, debajo del eje, "ω (rad/s)". Encima del extremo superior del eje vertical, "X (Ω)". Junto a la línea A, por encima de ella y hacia su mitad, "X_L". Junto a la curva B, por debajo de ella y hacia su mitad, "X_C". La L y la C son subíndices en cursiva.
+-->
+
+A frecuencias bajas, el capacitor tiene mucha reactancia y el inductor casi nada. A frecuencias altas es al revés.
+
+### La admitancia tiene sus dos partes
+
+Con la admitancia pasa lo mismo:
+
+$$ \mathbf{Y} = G + jB $$
+
+$G$ es la conductancia y $B$ es la susceptancia, las dos en siemens. Un aviso: si la impedancia tiene reactancia, $G$ no es $\dfrac{1}{R}$. Hay que invertir el número complejo entero. Para $\mathbf{Z} = (3 + j4)\ \Omega$, la admitancia es $\dfrac{1}{3 + j4} = (0.12 - j0.16)\ \text{S}$, y 0.12 no es un tercio.
+
+:::idea
+Toda impedancia se escribe $\mathbf{Z} = R + jX$. La parte real, $R$, es la resistencia. La parte imaginaria, $X$, es la reactancia: positiva en un inductor, $X_L = \omega L$, y negativa en un capacitor, $X_C = -\dfrac{1}{\omega C}$. Su signo dice quién adelanta.
+:::
+
+## Ejemplo guiado
+
+### Ejemplo 1. Calcular reactancias
+
+**Enunciado.** Calcula la reactancia de un inductor de 20 mH y la de un capacitor de 2 μF a una frecuencia de 500 Hz.
+
+**Paso 1. Pasa la frecuencia a frecuencia angular.**
+
+$$ \omega = 2\pi f = 2\pi \cdot 500\ \text{Hz} = 1000\pi\ \text{rad/s} \approx 3142\ \text{rad/s} $$
+
+**Paso 2. Calcula la reactancia del inductor.** Radianes por segundo por henrios da ohmios.
+
+$$ X_L = \omega L = 1000\pi\ \text{rad/s} \cdot 0.02\ \text{H} = 20\pi\ \Omega \approx 62.83\ \Omega \approx 62.8\ \Omega $$
+
+**Paso 3. Calcula la reactancia del capacitor.** Primero $\omega C$, en siemens, y después el inverso con su signo. Uno entre siemens da ohmios.
+
+$$ \omega C = 1000\pi\ \text{rad/s} \cdot (2 \times 10^{-6}\ \text{F}) \approx 0.006283\ \text{S} \qquad X_C = -\frac{1}{0.006283\ \text{S}} \approx -159.2\ \Omega \approx -159\ \Omega $$
+
+**Comprobación.** Repite la cuenta al doble de frecuencia, con $\omega = 2000\pi\ \text{rad/s}$. Sale $X_L \approx 126\ \Omega$, el doble, y $X_C \approx -79.6\ \Omega$, la mitad. Es lo que dicen las dos fórmulas.
+
+**Respuesta:** $\boxed{X_L = 62.8\ \Omega}$ y $\boxed{X_C = -159\ \Omega}$
+
+### Ejemplo 2. Leer una impedancia
+
+**Enunciado.** Con $\omega = 5000\ \text{rad/s}$, un circuito tiene la impedancia $\mathbf{Z} = (30 - j40)\ \Omega$. Di si es inductiva o capacitiva, calcula el desfase y di qué capacitor tiene esa misma reactancia.
+
+**Paso 1. Lee las dos partes.** $R = 30\ \Omega$ y $X = -40\ \Omega$. La reactancia es negativa: la impedancia es capacitiva.
+
+**Paso 2. Calcula el módulo y el ángulo.**
+
+$$ |\mathbf{Z}| = \sqrt{30^2 + (-40)^2} = 50\ \Omega \qquad \theta = \arctan\frac{-40}{30} \approx -53.13^\circ \approx -53.1^\circ $$
+
+El ángulo es negativo: la corriente adelanta 53.1° al voltaje.
+
+**Paso 3. Calcula el capacitor.** De $X_C = -\dfrac{1}{\omega C}$, con $X_C = -40\ \Omega$:
+
+$$ C = \frac{1}{\omega \cdot 40\ \Omega} = \frac{1}{5000\ \text{rad/s} \cdot 40\ \Omega} = 5 \times 10^{-6}\ \text{F} = 5\ \mu\text{F} $$
+
+**Comprobación.** De vuelta: $\omega C = 5000\ \text{rad/s} \cdot (5 \times 10^{-6}\ \text{F}) = 0.025\ \text{S}$, y $-\dfrac{1}{0.025\ \text{S}} = -40\ \Omega$. Coincide.
+
+**Respuesta:** es capacitiva, la corriente adelanta $\boxed{53.1^\circ}$ al voltaje, y $\boxed{C = 5\ \mu\text{F}}$
+
+## Errores comunes
+
+:::cuidado
+- **Olvidar el signo de $X_C$.** La reactancia de un capacitor es negativa.
+- **Encontrar $X_C$ positiva en otro libro y mezclar las dos formas.** Muchos textos escriben $X_C = \dfrac{1}{\omega C}$, positiva, y ponen el signo aparte: $\mathbf{Z} = R - jX_C$. El resultado es el mismo. Aquí el signo va dentro de $X_C$, para que siempre valga $\mathbf{Z} = R + jX$. No combines una convención con la fórmula de la otra.
+- **Meter la $j$ dentro de la reactancia.** La reactancia es un número real. La $j$ se escribe fuera.
+- **Sumar $R$ y $X$ para sacar el módulo.** Son los catetos de un triángulo: el módulo sale de Pitágoras.
+- **Creer que $G$ es siempre $\dfrac{1}{R}$.** Solo cuando la reactancia es cero.
+- **Tomar la reactancia como un valor fijo.** Depende de la frecuencia.
+:::
+
+## En la práctica
+
+:::practica
+Como las dos reactancias cambian en sentidos opuestos con la frecuencia, un mismo circuito con un inductor y un capacitor puede ser capacitivo a una frecuencia e inductivo a otra. Por eso, cuando alguien da una impedancia, tiene que decir a qué frecuencia la midió.
+
+Esa dependencia es lo que aprovechan los circuitos que separan frecuencias, como los que reparten los sonidos graves y los agudos entre los parlantes de un equipo de sonido.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+Con $\omega = 2000\ \text{rad/s}$, calcula la reactancia de un inductor de 50 mH y la de un capacitor de 10 μF.
+
+:::solucion
+**Paso 1.** La del inductor, con la inductancia en henrios.
+
+$$ X_L = 2000\ \text{rad/s} \cdot 0.05\ \text{H} = 100\ \Omega $$
+
+**Paso 2.** La del capacitor, con la capacitancia en faradios.
+
+$$ \omega C = 2000\ \text{rad/s} \cdot (10 \times 10^{-6}\ \text{F}) = 0.02\ \text{S} \qquad X_C = -\frac{1}{0.02\ \text{S}} = -50\ \Omega $$
+
+**Comprobación.** Los signos son los esperados: positiva la del inductor y negativa la del capacitor. De vuelta, $\dfrac{100\ \Omega}{2000\ \text{rad/s}} = 0.05\ \text{H}$. Coincide.
+
+**Respuesta:** $\boxed{X_L = 100\ \Omega}$ y $\boxed{X_C = -50\ \Omega}$
+:::
+
+### Ejercicio 2 (nivel 2)
+
+Con $\omega = 4000\ \text{rad/s}$, un circuito tiene la impedancia $\mathbf{Z} = (6 + j8)\ \text{k}\Omega$.
+
+a) ¿Es inductiva o capacitiva? Calcula su módulo y el desfase entre el voltaje y la corriente.
+
+b) ¿Qué inductor tiene esa misma reactancia?
+
+:::solucion
+**Paso 1.** Para el literal a), lee las dos partes: $R = 6\ \text{k}\Omega$ y $X = 8\ \text{k}\Omega$. La reactancia es positiva: la impedancia es inductiva.
+
+**Paso 2.** Calcula el módulo y el ángulo.
+
+$$ |\mathbf{Z}| = \sqrt{6^2 + 8^2}\ \text{k}\Omega = 10\ \text{k}\Omega \qquad \theta = \arctan\frac{8}{6} \approx 53.13^\circ \approx 53.1^\circ $$
+
+El ángulo es positivo: el voltaje adelanta 53.1° a la corriente.
+
+**Paso 3.** Para el literal b), usa $X_L = \omega L$ con $X_L = 8\ \text{k}\Omega = 8000\ \Omega$. Ohmios entre radianes por segundo da henrios.
+
+$$ L = \frac{8000\ \Omega}{4000\ \text{rad/s}} = 2\ \text{H} $$
+
+**Comprobación.** De vuelta a forma rectangular: $10\cos 53.13^\circ \approx 6.00$ y $10\sin 53.13^\circ \approx 8.00$, en kiloohmios. Y $4000\ \text{rad/s} \cdot 2\ \text{H} = 8000\ \Omega$. Coinciden.
+
+**Respuesta:** a) es inductiva, $\boxed{|\mathbf{Z}| = 10\ \text{k}\Omega}$ y el voltaje adelanta $\boxed{53.1^\circ}$ a la corriente b) $\boxed{L = 2\ \text{H}}$
+:::
+
+### Ejercicio 3 (nivel 3)
+
+Tienes un inductor de 10 mH y un capacitor de 4 μF.
+
+a) ¿A qué frecuencia angular sus reactancias son iguales en tamaño y de signo contrario? Da también esa frecuencia en hercios y el valor de cada reactancia.
+
+b) ¿Cuánto vale cada reactancia al doble de esa frecuencia?
+
+:::solucion
+**Paso 1.** Para el literal a), escribe la condición. La reactancia del inductor tiene que ser la del capacitor con el signo cambiado: $X_L = -X_C$.
+
+$$ \omega L = \frac{1}{\omega C} $$
+
+**Paso 2.** Despeja $\omega$. Multiplica los dos lados por $\omega$ y divide entre $L$.
+
+$$ \omega^2 = \frac{1}{L \cdot C} = \frac{1}{0.01\ \text{H} \cdot (4 \times 10^{-6}\ \text{F})} = 2.5 \times 10^{7} \qquad \omega = \sqrt{2.5 \times 10^{7}} = 5000\ \text{rad/s} $$
+
+**Paso 3.** Pasa a hercios.
+
+$$ f = \frac{\omega}{2\pi} = \frac{5000\ \text{rad/s}}{2\pi} \approx 795.8\ \text{Hz} \approx 796\ \text{Hz} $$
+
+**Paso 4.** Calcula las dos reactancias a 5000 rad/s.
+
+$$ X_L = 5000\ \text{rad/s} \cdot 0.01\ \text{H} = 50\ \Omega \qquad X_C = -\frac{1}{5000\ \text{rad/s} \cdot (4 \times 10^{-6}\ \text{F})} = -\frac{1}{0.02\ \text{S}} = -50\ \Omega $$
+
+**Paso 5.** Para el literal b), usa cómo cambia cada una. Al doble de frecuencia, la del inductor se duplica y la del capacitor baja a la mitad.
+
+$$ X_L = 100\ \Omega \qquad X_C = -25\ \Omega $$
+
+**Comprobación.** Para el literal b), con la cuenta directa a 10000 rad/s: $10000\ \text{rad/s} \cdot 0.01\ \text{H} = 100\ \Omega$ y $-\dfrac{1}{10000\ \text{rad/s} \cdot (4 \times 10^{-6}\ \text{F})} = -\dfrac{1}{0.04\ \text{S}} = -25\ \Omega$. Coincide.
+
+**Respuesta:** a) $\boxed{\omega = 5000\ \text{rad/s}}$, $\boxed{f = 796\ \text{Hz}}$, $\boxed{X_L = 50\ \Omega}$ y $\boxed{X_C = -50\ \Omega}$ b) $\boxed{X_L = 100\ \Omega}$ y $\boxed{X_C = -25\ \Omega}$
+:::
+
+## Resumen
+
+- Toda impedancia se escribe $\mathbf{Z} = R + jX$: resistencia y reactancia, las dos en ohmios.
+- $X_L = \omega L$, positiva, y $X_C = -\dfrac{1}{\omega C}$, negativa.
+- Con $X$ positiva la impedancia es inductiva y el voltaje adelanta. Con $X$ negativa es capacitiva y la corriente adelanta.
+- La reactancia del inductor crece con la frecuencia y la del capacitor se acerca a cero.
+- La admitancia se escribe $\mathbf{Y} = G + jB$, con la conductancia $G$ y la susceptancia $B$.

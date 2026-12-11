@@ -1,0 +1,182 @@
+# Componentes de un vector con su magnitud y su ángulo
+
+En esta lección aprendes a pasar de una manera de dar un vector a la otra. A veces un vector llega como componentes y a veces como "tanto, hacia tal ángulo". Para hacer cuentas casi siempre necesitas las componentes, y para contar el resultado, casi siempre la magnitud y el ángulo.
+
+## La idea
+
+Un piloto avisa: "volamos 300 km a 30° del este hacia el norte". Un mapa, en cambio, pide cuánto avanzaste hacia el este y cuánto hacia el norte. Es el mismo viaje dicho de dos maneras.
+
+:::analogia
+Piensa en una rampa. Su largo y su inclinación la describen completa. Pero si quieres saber cuánto sube y cuánto avanza en el piso, la partes en un triángulo rectángulo: la rampa es la hipotenusa, la subida es un cateto y el avance es el otro.
+:::
+
+Con un vector pasa lo mismo. El vector es la hipotenusa, y sus componentes son los dos catetos. Para ir de uno a otro basta el triángulo rectángulo: el seno y el coseno de ida, Pitágoras y la arcotangente de vuelta.
+
+## Cómo se escribe
+
+### El ángulo de un vector
+
+El ángulo $\theta$ de un vector se mide desde el eje $x$ positivo. Es positivo si se gira en sentido antihorario y negativo si se gira en sentido horario. Así, un vector a −90° apunta hacia abajo, igual que uno a 270°.
+
+![Un vector con su ángulo y sus dos componentes](fig-componentes-con-magnitud-y-angulo-01.svg)
+<!-- FIGURA:
+Tipo: ilustración. Un plano con dos ejes y un vector desde el origen.
+Elementos: eje horizontal y eje vertical que se cruzan en el origen, abajo a la izquierda de la figura, cada uno terminado en punta. Solo se dibuja el primer cuadrante. Un vector de línea continua con punta, desde el origen, inclinado unos 35 grados sobre el eje horizontal y de largo dos tercios del ancho de la figura. Dos líneas auxiliares punteadas: una vertical desde la punta del vector hasta el eje horizontal y otra horizontal desde la punta hasta el eje vertical. Un arco punteado con punta, cerca del origen, que va del eje horizontal hasta el vector.
+Valores: ninguno.
+Flechas: la única flecha es el vector. El arco gira en sentido antihorario.
+Etiquetas: letra "x" junto a la punta del eje horizontal, debajo, y letra "y" encima de la punta del eje vertical. Junto a la punta del vector, arriba a la derecha, la letra "A" con una flecha pequeña encima. Junto al arco, a su derecha, la letra griega theta. Debajo del eje horizontal, centrado bajo el tramo de cero al pie de la línea punteada vertical, el texto "A cos θ". A la izquierda del eje vertical, a media altura del tramo de cero al pie de la línea punteada horizontal, el texto "A sin θ".
+-->
+
+### De magnitud y ángulo a componentes
+
+El cateto que está junto al ángulo es la componente $x$, y el de enfrente es la componente $y$:
+
+$$ A_x = A \cdot \cos\theta \qquad A_y = A \cdot \sin\theta $$
+
+- $A$ es la magnitud del vector.
+- $\theta$ es el ángulo, medido desde el eje $x$ positivo.
+
+Si el ángulo se mide así, el seno y el coseno ya entregan el signo correcto en cualquier cuadrante. Un vector a 150° tiene $\cos 150° < 0$: su componente $x$ sale negativa, como tiene que ser.
+
+### De componentes a magnitud y ángulo
+
+La magnitud sale con Pitágoras, como en la lección "Escalares y vectores":
+
+$$ A = \sqrt{A_x^2 + A_y^2} $$
+
+El ángulo sale de la arcotangente, porque la tangente es el cateto opuesto entre el contiguo:
+
+$$ \theta = \arctan\left(\frac{A_y}{A_x}\right) $$
+
+Aquí está la trampa. La calculadora solo devuelve ángulos entre −90° y 90°, es decir, del lado derecho del plano. Si el vector apunta hacia la izquierda, con $A_x < 0$, la respuesta de la calculadora apunta al lado contrario. La regla para corregirla:
+
+- Si $A_x < 0$, súmale 180° a lo que da la calculadora.
+- Si con eso pasa de 180°, réstale 360°, para dejar el ángulo entre −180° y 180°.
+- Si $A_x = 0$, la división no existe: el vector es vertical, y $\theta = 90°$ si $A_y > 0$ o $\theta = -90°$ si $A_y < 0$.
+
+![El ángulo de un vector del segundo cuadrante y el que da la calculadora](fig-componentes-con-magnitud-y-angulo-02.svg)
+<!-- FIGURA:
+Tipo: ilustración. Un plano con los cuatro cuadrantes y un vector desde el origen.
+Elementos: eje horizontal y eje vertical que se cruzan en el centro de la figura, cada uno terminado en punta en su extremo positivo. Las dos escalas son iguales, con marcas de −4 a 4 en cada eje. Un vector de línea continua con punta, del origen al punto (−3, 4). Un rayo auxiliar punteado y sin punta, del origen hacia el punto (3, −4), del mismo largo que el vector: es la dirección que da la calculadora. Un arco punteado con punta, cerca del origen, que va del eje x positivo hasta el vector girando en sentido antihorario. Un segundo arco punteado con punta, más pequeño, que va del eje x positivo hasta el rayo auxiliar girando en sentido horario.
+Valores: las marcas de los ejes llevan sus números.
+Flechas: la única flecha de vector es la del punto (−3, 4). Los arcos giran como se dijo.
+Etiquetas: letra "x" junto a la punta del eje horizontal y letra "y" junto a la punta del eje vertical. Junto a la punta del vector, la letra "B" con una flecha pequeña encima. Junto al arco grande, el texto "126.9°". Junto al arco pequeño, el texto "−53.1° (calculadora)".
+-->
+
+:::idea
+Para sumar vectores dados con su ángulo, primero se pasan a componentes, se suman componente a componente y al final se vuelve a magnitud y ángulo. Con los ángulos no se suma nada directamente.
+:::
+
+## Ejemplo guiado
+
+### Ejemplo 1. De magnitud y ángulo a componentes
+
+**Enunciado.** Un desplazamiento $\vec{A}$ mide 10.0 m a 30°. Calcula sus componentes.
+
+**Paso 1. Componente $x$.**
+
+$$ A_x = 10.0\ \text{m} \cdot \cos 30° = 10.0\ \text{m} \cdot 0.866 = 8.66\ \text{m} $$
+
+**Paso 2. Componente $y$.**
+
+$$ A_y = 10.0\ \text{m} \cdot \sin 30° = 10.0\ \text{m} \cdot 0.500 = 5.00\ \text{m} $$
+
+**Comprobación.** Con Pitágoras vuelve la magnitud: $\sqrt{8.66^2 + 5.00^2}\ \text{m} = \sqrt{100.0}\ \text{m} = 10.0\ \text{m}$.
+
+**Respuesta:** $\boxed{\vec{A} = (8.66\,\hat{x} + 5.00\,\hat{y})\ \text{m}}$
+
+### Ejemplo 2. De componentes a magnitud y ángulo
+
+**Enunciado.** Una fuerza vale $\vec{B} = (-3\,\hat{x} + 4\,\hat{y})\ \text{N}$. Calcula su magnitud y su ángulo.
+
+**Paso 1. Magnitud.**
+
+$$ B = \sqrt{(-3)^2 + 4^2}\ \text{N} = \sqrt{25}\ \text{N} = 5\ \text{N} $$
+
+**Paso 2. Lo que da la calculadora.**
+
+$$ \arctan\left(\frac{4}{-3}\right) = -53.1° $$
+
+Ese ángulo apunta hacia abajo y a la derecha, pero el vector apunta hacia arriba y a la izquierda.
+
+**Paso 3. Corrige el cuadrante.** Como $B_x < 0$, se suman 180°: $-53.1° + 180° = 126.9°$. No pasa de 180°, así que se queda así.
+
+**Comprobación.** $5\ \text{N} \cdot \cos 126.9° = -3.00\ \text{N}$ y $5\ \text{N} \cdot \sin 126.9° = 4.00\ \text{N}$: vuelven las componentes.
+
+**Respuesta:** $\boxed{B = 5\ \text{N}}$, a $\boxed{\theta = 126.9°}$
+
+## Errores comunes
+
+:::cuidado
+- **Quedarte con lo que da la calculadora.** Si $A_x < 0$, la arcotangente apunta al lado contrario. Súmale 180°, y si pasa de 180°, réstale 360°.
+- **Calculadora en radianes.** $\cos 30$ en radianes da 0.154, no 0.866. Revisa que diga DEG antes de empezar.
+- **Medir el ángulo desde otro eje.** Si te dan el ángulo desde la vertical, el seno y el coseno se intercambian. Dibuja siempre el triángulo y mira qué cateto está junto al ángulo.
+- **Sumar magnitudes o ángulos.** Dos desplazamientos de 5 km y 3 km no suman 8 km salvo que vayan en la misma dirección. Se suman las componentes.
+:::
+
+## En la práctica
+
+:::practica
+En dinámica, cada fuerza inclinada se parte en componentes antes de aplicar la segunda ley de Newton: la tensión de una cuerda a 30°, el peso sobre un plano inclinado. Lo verás en la lección "Diagrama de cuerpo libre y sistemas de cuerpos" de la Unidad 2.
+
+Los topógrafos y los pilotos trabajan igual: anotan cada tramo como distancia y rumbo, lo pasan a componentes para sumar, y vuelven a distancia y rumbo para dar el resultado.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+Una fuerza de 20.0 N tira a 60°. Calcula sus componentes.
+
+:::solucion
+**Paso 1.** Componente $x$: $F_x = 20.0\ \text{N} \cdot \cos 60° = 20.0\ \text{N} \cdot 0.500 = 10.0\ \text{N}$.
+
+**Paso 2.** Componente $y$: $F_y = 20.0\ \text{N} \cdot \sin 60° = 20.0\ \text{N} \cdot 0.866 = 17.3\ \text{N}$.
+
+**Comprobación.** $\sqrt{10.0^2 + 17.3^2}\ \text{N} = \sqrt{399.3}\ \text{N} \approx 20.0\ \text{N}$.
+
+**Respuesta:** $\boxed{\vec{F} = (10.0\,\hat{x} + 17.3\,\hat{y})\ \text{N}}$
+:::
+
+### Ejercicio 2 (nivel 2)
+
+Un desplazamiento vale $\vec{d} = (-5\,\hat{x} - 12\,\hat{y})\ \text{m}$. Calcula su magnitud y su ángulo, entre −180° y 180°.
+
+:::solucion
+**Paso 1.** Magnitud: $d = \sqrt{(-5)^2 + (-12)^2}\ \text{m} = \sqrt{169}\ \text{m} = 13\ \text{m}$.
+
+**Paso 2.** La calculadora da $\arctan\left(\dfrac{-12}{-5}\right) = \arctan(2.4) = 67.4°$. Apunta arriba a la derecha, pero el vector apunta abajo a la izquierda.
+
+**Paso 3.** Como $d_x < 0$, se suman 180°: $67.4° + 180° = 247.4°$. Pasa de 180°, así que se restan 360°: $247.4° - 360° = -112.6°$.
+
+**Comprobación.** $13\ \text{m} \cdot \cos(-112.6°) = -5.00\ \text{m}$ y $13\ \text{m} \cdot \sin(-112.6°) = -12.0\ \text{m}$.
+
+**Respuesta:** $\boxed{d = 13\ \text{m}}$, a $\boxed{\theta = -112.6°}$
+:::
+
+### Ejercicio 3 (nivel 3)
+
+Un dron vuela 5.0 km a 37° y después 3.0 km a 120°. Calcula su desplazamiento total como componentes, y después como magnitud y ángulo.
+
+:::solucion
+**Paso 1.** Primer tramo: $(5.0 \cdot \cos 37°)\,\hat{x} + (5.0 \cdot \sin 37°)\,\hat{y} = (3.99\,\hat{x} + 3.01\,\hat{y})\ \text{km}$.
+
+**Paso 2.** Segundo tramo: $(3.0 \cdot \cos 120°)\,\hat{x} + (3.0 \cdot \sin 120°)\,\hat{y} = (-1.50\,\hat{x} + 2.60\,\hat{y})\ \text{km}$.
+
+**Paso 3.** Suma componente a componente: $\vec{D} = (2.49\,\hat{x} + 5.61\,\hat{y})\ \text{km}$.
+
+**Paso 4.** Magnitud: $D = \sqrt{2.49^2 + 5.61^2}\ \text{km} = \sqrt{37.67}\ \text{km} \approx 6.14\ \text{km}$.
+
+**Paso 5.** Ángulo: $\arctan\left(\dfrac{5.61}{2.49}\right) = 66.0°$. Como $D_x > 0$, no hay que corregir.
+
+**Comprobación.** La magnitud tiene que quedar entre $5.0 - 3.0 = 2.0$ km y $5.0 + 3.0 = 8.0$ km, y 6.14 km está en ese rango.
+
+**Respuesta:** $\boxed{\vec{D} = (2.49\,\hat{x} + 5.61\,\hat{y})\ \text{km}}$, es decir, $\boxed{6.14\ \text{km}}$ a $\boxed{66.0°}$
+:::
+
+## Resumen
+
+- El ángulo de un vector se mide desde el eje $x$ positivo, positivo en sentido antihorario.
+- De ida: $A_x = A \cdot \cos\theta$ y $A_y = A \cdot \sin\theta$.
+- De vuelta: $A = \sqrt{A_x^2 + A_y^2}$ y $\theta = \arctan\left(\dfrac{A_y}{A_x}\right)$, sumando 180° si $A_x < 0$ y restando 360° si pasa de 180°.
+- Los vectores con ángulo se suman pasándolos a componentes.

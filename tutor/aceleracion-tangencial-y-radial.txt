@@ -1,0 +1,133 @@
+# Aceleración tangencial y radial
+
+En esta lección aprendes a describir la aceleración de un objeto que se mueve por una curva cambiando su rapidez: un carro que acelera en una pista circular o que frena en una curva. Es el caso general del movimiento curvilíneo, y cierra la cinemática.
+
+## La idea
+
+En la lección anterior la rapidez era constante y toda la aceleración apuntaba al centro. Pero si el carro pisa el acelerador mientras toma la curva, pasan dos cosas a la vez: cambia la dirección de su velocidad y también su tamaño.
+
+Cada uno de esos cambios tiene su propia parte de la aceleración:
+
+- La **aceleración tangencial** va a lo largo de la trayectoria, en la misma línea que la velocidad. Cambia la rapidez.
+- La **aceleración radial** apunta hacia el centro de la curva. Cambia la dirección.
+
+:::analogia
+Piensa en manejar una bicicleta. Los pedales y el freno cambian qué tan rápido vas: eso es lo tangencial. El manubrio cambia hacia dónde vas: eso es lo radial. Puedes usar los dos a la vez, y tu aceleración total es la combinación.
+:::
+
+## Cómo se escribe
+
+La aceleración tangencial es el ritmo de cambio de la rapidez, y la radial es la de la lección anterior, con $r$ el radio de la curva en ese punto:
+
+$$ a_{\text{t}} = \frac{dv}{dt} \qquad a_{\text{r}} = \frac{v^2}{r} $$
+
+Las dos son perpendiculares, así que el tamaño de la aceleración total es
+
+$$ \lvert \vec{a} \rvert = \sqrt{a_{\text{t}}^2 + a_{\text{r}}^2} $$
+
+$a_{\text{t}}$ es positiva si la rapidez aumenta y negativa si disminuye. $a_{\text{r}}$ nunca es negativa: siempre apunta hacia adentro de la curva.
+
+Si la trayectoria no es un círculo, $r$ es el radio del círculo que mejor se ajusta a la curva en ese punto, llamado **radio de curvatura**. En un tramo casi recto, $r$ es muy grande y $a_{\text{r}}$ casi cero.
+
+Si conoces la distancia recorrida $s$ sobre la curva en función del tiempo, la rapidez es $v = \dfrac{ds}{dt}$ y la aceleración tangencial, $a_{\text{t}} = \dfrac{d^2s}{dt^2}$.
+
+:::idea
+En una curva, la aceleración tiene una parte tangencial, $a_{\text{t}} = \dfrac{dv}{dt}$, que cambia la rapidez, y una radial, $a_{\text{r}} = \dfrac{v^2}{r}$, que cambia la dirección. Son perpendiculares.
+:::
+
+![Aceleración tangencial, radial y total en un punto de una curva](fig-aceleracion-tangencial-y-radial-01.svg)
+<!-- FIGURA:
+Tipo: ilustración, ancho 340.
+Elementos: un arco de circunferencia de línea continua, como un cuarto de círculo con el centro abajo a la izquierda, marcado con un punto pequeño. Un punto del arco, a la mitad, marcado con un círculo pequeño relleno. Un segmento punteado auxiliar del centro al punto.
+Valores: ninguno aparte de las etiquetas.
+Flechas: tres flechas discontinuas que salen del punto. La primera es tangente al arco, en sentido antihorario, de largo 2 unidades. La segunda apunta del punto hacia el centro, sobre el segmento punteado, de largo 2 unidades. La tercera es la suma de las dos, en diagonal entre ellas, de largo 2.83 unidades. Dos líneas punteadas auxiliares cortas cierran el rectángulo entre las puntas de las tres flechas.
+Etiquetas: "a_t" a la izquierda de la punta de la flecha tangente y "a_r" junto a la flecha hacia el centro, con t y r como subíndices y una flecha pequeña encima de cada a. "a" con una flecha pequeña encima a la izquierda de la punta de la flecha diagonal. "r" junto al segmento punteado. "centro" junto al punto del centro.
+-->
+
+## Ejemplo guiado
+
+**Enunciado.** Un carro arranca en una pista circular de 50 m de radio y su rapidez crece como $v = 2t$, con $v$ en m/s y $t$ en segundos. A los 5 s, ¿cuánto valen sus aceleraciones tangencial, radial y total, y qué ángulo forma la total con la tangente?
+
+**Paso 1. Rapidez.** $v(5) = 10$ m/s.
+
+**Paso 2. Tangencial.** $a_{\text{t}} = \dfrac{dv}{dt} = 2\ \text{m/s}^2$, igual en todo momento.
+
+**Paso 3. Radial.** $a_{\text{r}} = \dfrac{10^2}{50} = 2\ \text{m/s}^2$.
+
+**Paso 4. Total.** $\lvert \vec{a} \rvert = \sqrt{4 + 4} = 2.828\ \text{m/s}^2$, a $\arctan\dfrac{2}{2} = 45^\circ$ de la tangente, hacia adentro de la curva.
+
+**Comprobación.** Antes de los 5 s, $a_{\text{r}}$ es menor que 2 y la total apunta más hacia adelante; después, más hacia el centro. Justo a los 5 s las dos partes son iguales, y por eso el ángulo es 45°.
+
+**Respuesta:** $\boxed{a_{\text{t}} = 2\ \text{m/s}^2,\ a_{\text{r}} = 2\ \text{m/s}^2,\ \lvert \vec{a} \rvert = 2.83\ \text{m/s}^2 \text{ a } 45^\circ}$
+
+## Errores comunes
+
+:::cuidado
+- **Sumar los tamaños.** $a_{\text{t}}$ y $a_{\text{r}}$ son perpendiculares: el total es $\sqrt{a_{\text{t}}^2 + a_{\text{r}}^2}$, no $a_{\text{t}} + a_{\text{r}}$.
+- **Olvidar la radial cuando la rapidez cambia.** Mientras haya curva, hay aceleración radial, aunque el carro esté acelerando o frenando.
+- **Usar la $v$ de otro instante.** $a_{\text{r}} = \dfrac{v^2}{r}$ cambia si $v$ cambia: se calcula con la rapidez del instante pedido.
+- **Dar signo negativo a la radial.** El frenado vuelve negativa la tangencial, no la radial.
+:::
+
+## En la práctica
+
+:::practica
+Las curvas de las carreteras se diseñan pensando en esta aceleración. Si un carro frena fuerte en plena curva, a la aceleración radial se suma la tangencial, y la total puede pasar lo que los neumáticos soportan. Por eso se aconseja frenar antes de la curva, en la recta, y no dentro de ella. En la Unidad 2 verás qué fuerza da esa aceleración.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+Un carro toma una curva de 100 m de radio a 20 m/s y está frenando a 3 m/s². ¿Cuál es el tamaño de su aceleración total?
+
+:::solucion
+**Paso 1.** $a_{\text{r}} = \dfrac{20^2}{100} = 4$ m/s². $a_{\text{t}} = -3$ m/s².
+
+**Paso 2.** $\lvert \vec{a} \rvert = \sqrt{9 + 16} = 5$ m/s².
+
+**Comprobación.** Es un triángulo 3, 4, 5: la total es mayor que cada parte, como tiene que ser.
+
+**Respuesta:** $\boxed{\lvert \vec{a} \rvert = 5\ \text{m/s}^2}$
+:::
+
+### Ejercicio 2 (nivel 2)
+
+Un objeto recorre un círculo de 12 m de radio. La distancia que lleva recorrida sobre el círculo es $s = t^3$, con $s$ en metros y $t$ en segundos. A los 2 s, ¿cuánto valen su rapidez, sus aceleraciones tangencial y radial, y su aceleración total?
+
+:::solucion
+**Paso 1.** $v = \dfrac{ds}{dt} = 3t^2$. En $t = 2$ s, $v = 12$ m/s.
+
+**Paso 2.** $a_{\text{t}} = \dfrac{dv}{dt} = 6t = 12$ m/s².
+
+**Paso 3.** $a_{\text{r}} = \dfrac{12^2}{12} = 12$ m/s².
+
+**Paso 4.** $\lvert \vec{a} \rvert = \sqrt{144 + 144} = 16.97$ m/s².
+
+**Comprobación.** Las dos partes son iguales, así que la total es $12\sqrt{2} = 16.97$ y forma 45° con la tangente.
+
+**Respuesta:** $\boxed{v = 12\ \text{m/s},\ a_{\text{t}} = 12\ \text{m/s}^2,\ a_{\text{r}} = 12\ \text{m/s}^2,\ \lvert \vec{a} \rvert = 17.0\ \text{m/s}^2}$
+:::
+
+### Ejercicio 3 (nivel 3)
+
+Un proyectil va con componente horizontal de velocidad de 14 m/s. En el punto más alto de su trayectoria, ¿cuánto valen sus aceleraciones tangencial y radial? ¿Cuál es el radio de curvatura de la trayectoria en ese punto?
+
+:::solucion
+**Paso 1. Velocidad arriba.** En lo más alto $v_y = 0$: la velocidad es horizontal, de 14 m/s.
+
+**Paso 2. Las dos partes.** La aceleración es $g$ hacia abajo, perpendicular a la velocidad. No tiene parte tangencial: $a_{\text{t}} = 0$. Toda es radial: $a_{\text{r}} = g = 9.8$ m/s².
+
+**Paso 3. Radio de curvatura.** De $a_{\text{r}} = \dfrac{v^2}{r}$: $r = \dfrac{14^2}{9.8} = 20$ m.
+
+**Comprobación.** Mientras sube, el proyectil pierde rapidez, y mientras baja, la gana. En lo más alto la rapidez deja de disminuir y empieza a aumentar: es su valor mínimo, y por eso $a_{\text{t}} = 0$ justo ahí.
+
+**Respuesta:** $\boxed{a_{\text{t}} = 0,\ a_{\text{r}} = 9.8\ \text{m/s}^2,\ r = 20\ \text{m}}$
+:::
+
+## Resumen
+
+- En una curva, la aceleración se parte en tangencial y radial, perpendiculares entre sí.
+- $a_{\text{t}} = \dfrac{dv}{dt}$ cambia la rapidez; $a_{\text{r}} = \dfrac{v^2}{r}$ cambia la dirección.
+- La total es $\sqrt{a_{\text{t}}^2 + a_{\text{r}}^2}$.
+- En una curva que no es un círculo, $r$ es el radio de curvatura en ese punto.

@@ -1,0 +1,161 @@
+# Volumen por discos y arandelas
+
+En esta lección aprendes a calcular el volumen de un sólido que se forma al girar una región plana alrededor de una recta, como un jarrón hecho en un torno. La idea es la de siempre: cortar en pedazos delgados cuyo volumen sí conoces, y sumar.
+
+## La idea
+
+Si giras la región bajo $y = f(x)$ alrededor del eje $x$, cada tira vertical delgada barre un disco: un cilindro muy plano de radio $f(x)$ y grosor $dx$. Su volumen es $\pi[f(x)]^2\,dx$. Sumar los discos es integrar.
+
+![La región bajo y = √x y el sólido que forma al girar alrededor del eje x](fig-volumen-por-discos-01.svg)
+<!-- FIGURA:
+Tipo: gráfica en dos paneles, ancho 520.
+Elementos: panel izquierdo: eje x de −0.3 a 4.6 con marcas en 1, 2, 3 y 4; eje y de −0.3 a 2.4 con marcas en 1 y 2. La curva y = √x en línea continua, de x = 0 a x = 4. Región con rayado diagonal bajo la curva, de 0 a 4. Una tira vertical punteada en x = 2.5, de (2.5, 0) a (2.5, 1.58). Panel derecho: el sólido de revolución en perspectiva sencilla. El eje x horizontal, punteado, es el eje de giro. El contorno de arriba sigue y = √x de 0 a 4 y el de abajo es su reflejo, y = −√x. En x = 4, una elipse que es la tapa circular de radio 2. En x = 2.5, un disco destacado con doble línea: una elipse de radio vertical 1.58.
+Valores: las marcas del panel izquierdo llevan sus números.
+Flechas: solo las puntas de los ejes del panel izquierdo.
+Etiquetas: panel izquierdo: "y = √x" junto a la curva, arriba a la derecha. Panel derecho: "radio √x" junto al disco destacado, arriba. "eje de giro" junto al eje punteado, a la derecha.
+-->
+
+:::analogia
+Es como un salchichón cortado en rodajas. Cada rodaja es un disco delgado; el volumen del salchichón es la suma de las rodajas, y el radio de cada una depende de dónde se cortó.
+:::
+
+## Cómo se escribe
+
+### Discos
+
+Si la región bajo $y = f(x)$, entre $a$ y $b$, gira alrededor del eje $x$:
+
+$$ V = \pi\int_a^b \left[f(x)\right]^2dx $$
+
+### Arandelas
+
+Si la región está entre dos curvas, $R(x)$ arriba y $r(x)$ abajo, cada tira barre una arandela: un disco con un hueco. Se resta el hueco:
+
+$$ V = \pi\int_a^b \left(\left[R(x)\right]^2 - \left[r(x)\right]^2\right)dx $$
+
+### Otros ejes
+
+- **Eje $y$:** los discos son horizontales; se integra en $y$, con el radio escrito como $x = g(y)$.
+- **Una recta paralela a un eje,** como $x = -1$: el radio es la distancia a esa recta, no a 0. Si el eje es vertical, se integra en $y$.
+
+:::idea
+Corta perpendicular al eje de giro. Cada corte es un disco de radio $R$, o una arandela de radios $R$ y $r$: $V = \pi\int\left(R^2 - r^2\right)$. Los radios se miden desde el eje de giro.
+:::
+
+## Ejemplo guiado
+
+**Enunciado.** a) Gira alrededor del eje $x$ la región bajo $y = \sqrt{x}$ entre 0 y 4. b) Gira alrededor del eje $x$ la región entre $y = x$ y $y = x^2$.
+
+**Paso 1. a), discos.** Radio $\sqrt{x}$: $V = \pi\int_0^4 x\,dx = \pi \cdot \dfrac{x^2}{2}\Big|_0^4 = 8\pi$.
+
+**Paso 2. b), cortes y radios.** Las curvas se cortan en 0 y 1. Arriba va $y = x$ (radio exterior) y abajo $y = x^2$ (radio interior).
+
+![La región entre y = x e y = x² y su sólido con una arandela destacada](fig-volumen-por-discos-02.svg)
+<!-- FIGURA:
+Tipo: gráfica en dos paneles, ancho 520.
+Elementos: panel izquierdo: eje x de −0.2 a 1.3 con marcas en 0.5 y 1; eje y de −0.2 a 1.3 con marcas en 0.5 y 1. La recta y = x en línea continua y la parábola y = x² en línea discontinua, las dos de x = 0 a x = 1.1. Región con rayado diagonal entre ellas, de 0 a 1. Una tira vertical punteada en x = 0.6, de (0.6, 0.36) a (0.6, 0.6). Panel derecho: el sólido en perspectiva sencilla, con el eje x punteado como eje de giro. Su contorno exterior sigue y = x y su reflejo; su hueco interior sigue y = x² y su reflejo, dibujado con la misma línea discontinua del panel izquierdo. En x = 0.6, una arandela destacada con doble línea: dos elipses concéntricas, de radios verticales 0.6 y 0.36.
+Valores: las marcas del panel izquierdo llevan sus números.
+Flechas: solo las puntas de los ejes del panel izquierdo.
+Etiquetas: panel izquierdo: "y = x" junto a la recta, arriba. "y = x²" junto a la parábola, abajo a la derecha. Panel derecho: "R = x" junto a la elipse de afuera. "r = x²" junto a la de adentro. "eje de giro" junto al eje punteado.
+-->
+
+**Paso 3. b), arandelas.** $V = \pi\int_0^1 \left(x^2 - x^4\right)dx = \pi\left(\dfrac{1}{3} - \dfrac{1}{5}\right) = \dfrac{2\pi}{15}$.
+
+**Comprobación.** a) El sólido cabe en un cilindro de radio 2 y largo 4, de volumen $16\pi$, y ocupa justo la mitad. b) $\dfrac{2\pi}{15} \approx 0.42$; el cono que forma $y = x$ solo mide $\dfrac{\pi}{3} \approx 1.05$, y se le quita el hueco.
+
+**Respuesta:** a) $\boxed{8\pi}$; b) $\boxed{\dfrac{2\pi}{15}}$
+
+## Errores comunes
+
+:::cuidado
+- **Elevar la resta.** Es $R^2 - r^2$, no $(R - r)^2$.
+- **Medir el radio desde 0 cuando el eje es otro.** Alrededor de $x = -1$, el radio de un punto en $x$ es $x + 1$.
+- **Olvidar la $\pi$.** El área de cada corte es $\pi$ por radio al cuadrado.
+- **Cortar paralelo al eje.** Los discos son perpendiculares al eje de giro; si cortas paralelo, son capas (próxima lección).
+:::
+
+## En la práctica
+
+:::practica
+Así se calcula cuánto cabe en un tanque, un vaso o una botella con perfil curvo: se mide el perfil, se describe con una función y se gira. Los programas de diseño hacen lo mismo con piezas de torno, como ejes y poleas.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+Gira alrededor del eje $x$ la región bajo $y = x$ entre 0 y 2. Comprueba con la fórmula del cono.
+
+:::solucion
+**Paso 1.** $V = \pi\int_0^2 x^2\,dx = \pi \cdot \dfrac{8}{3}$.
+
+**Comprobación.** Es un cono de radio 2 y altura 2: $\dfrac{1}{3}\pi \cdot 2^2 \cdot 2 = \dfrac{8\pi}{3}$.
+
+**Respuesta:** $\boxed{\dfrac{8\pi}{3}}$
+:::
+
+### Ejercicio 2 (nivel 2)
+
+Gira alrededor del eje $y$ la región limitada por $y = x^2$, $x = 0$ y $y = 1$.
+
+:::solucion
+**Paso 1. En $y$.** Los discos son horizontales, con $y$ de 0 a 1. El radio es la distancia al eje $y$: $x = \sqrt{y}$.
+
+**Paso 2.** $V = \pi\int_0^1 y\,dy = \dfrac{\pi}{2}$.
+
+**Comprobación.** El sólido cabe en un cilindro de radio 1 y altura 1, de volumen $\pi$, y es la mitad.
+
+**Respuesta:** $\boxed{\dfrac{\pi}{2}}$
+:::
+
+### Ejercicio 3 (nivel 2)
+
+Demuestra que una esfera de radio $r$ tiene volumen $\dfrac{4}{3}\pi r^3$, girando $y = \sqrt{r^2 - x^2}$ alrededor del eje $x$.
+
+:::solucion
+**Paso 1.** La semicircunferencia va de $-r$ a $r$. $V = \pi\int_{-r}^{r}(r^2 - x^2)\,dx$.
+
+**Paso 2.** El integrando es par: $2\pi\int_0^r (r^2 - x^2)\,dx = 2\pi\left(r^3 - \dfrac{r^3}{3}\right) = \dfrac{4\pi r^3}{3}$.
+
+**Comprobación.** Con $r = 1$: $\dfrac{4\pi}{3} \approx 4.19$, menos que el cubo de lado 2 que la contiene (8).
+
+**Respuesta:** $\boxed{\dfrac{4}{3}\pi r^3}$
+:::
+
+### Ejercicio 4 (nivel 2)
+
+Gira alrededor del eje $x$ la región entre $y = 4 - x^2$ y el eje $x$.
+
+:::solucion
+**Paso 1.** Cortes con el eje: $x = \pm 2$. $V = \pi\int_{-2}^{2}(4 - x^2)^2\,dx$.
+
+**Paso 2.** $(4 - x^2)^2 = 16 - 8x^2 + x^4$. Es par: $2\pi\left(32 - \dfrac{64}{3} + \dfrac{32}{5}\right) = 2\pi \cdot \dfrac{256}{15}$.
+
+**Comprobación.** $\dfrac{512\pi}{15} \approx 107$. Cabe en un cilindro de radio 4 y largo 4, de volumen $64\pi \approx 201$.
+
+**Respuesta:** $\boxed{\dfrac{512\pi}{15}}$
+:::
+
+### Ejercicio 5 (nivel 3)
+
+Gira alrededor de la recta $x = -1$ la región entre $y = x$ y $y = x^2$.
+
+:::solucion
+**Paso 1. En $y$.** El eje es vertical, así que los cortes son horizontales y se integra en $y$, de 0 a 1. La recta es $x = y$ y la parábola, $x = \sqrt{y}$. Con $y = 0.25$: $\sqrt{y} = 0.5$ y $y = 0.25$, así que la parábola queda más lejos del eje.
+
+**Paso 2. Radios.** Desde $x = -1$: exterior $R = \sqrt{y} + 1$, interior $r = y + 1$.
+
+**Paso 3.** $R^2 - r^2 = y + 2\sqrt{y} + 1 - y^2 - 2y - 1 = 2\sqrt{y} - y - y^2$.
+
+**Paso 4.** $V = \pi\int_0^1 \left(2\sqrt{y} - y - y^2\right)dy = \pi\left(\dfrac{4}{3} - \dfrac{1}{2} - \dfrac{1}{3}\right) = \dfrac{\pi}{2}$.
+
+**Comprobación.** Con capas, que se ven en la próxima lección, sale en $x$: radio $x + 1$, altura $x - x^2$, y $2\pi\int_0^1 (x + 1)(x - x^2)\,dx = 2\pi\int_0^1 (x - x^3)\,dx = 2\pi \cdot \dfrac{1}{4} = \dfrac{\pi}{2}$.
+
+**Respuesta:** $\boxed{\dfrac{\pi}{2}}$
+:::
+
+## Resumen
+
+- Discos: $V = \pi\int R^2$. Arandelas: $V = \pi\int\left(R^2 - r^2\right)$.
+- Se corta perpendicular al eje de giro; los radios se miden desde ese eje.
+- Si el eje es vertical, se integra en $y$.

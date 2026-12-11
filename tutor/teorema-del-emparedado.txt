@@ -1,0 +1,142 @@
+# Teorema del emparedado
+
+En esta lección aprendes a calcular límites de funciones que oscilan sin parar cerca de un punto, como $x^2 \sin\dfrac{1}{x}$ cerca de 0. Ni sustituir ni factorizar sirve con ellas. La salida es atraparlas entre dos funciones más sencillas que van al mismo límite.
+
+## La idea
+
+$\sin\dfrac{1}{x}$ no tiene límite en 0: cuando $x$ se acerca a 0, $\dfrac{1}{x}$ crece sin tope y el seno sube y baja entre $-1$ y 1 cada vez más rápido. Pero si lo multiplicas por $x^2$, la oscilación queda apretada entre $-x^2$ y $x^2$, y esas dos van a 0. La función no tiene a dónde escapar.
+
+:::analogia
+Es como un perro paseado por dos personas que caminan a sus lados, muy pegadas a él. Si las dos personas llegan a la misma puerta, el perro llega a esa puerta también, por mucho que se mueva entre ellas.
+:::
+
+## Cómo se escribe
+
+**Teorema del emparedado.** Si cerca de $a$ (salvo quizás en $a$) se cumple
+
+$$ g(x) \le f(x) \le h(x) $$
+
+y además
+
+$$ \lim_{x \to a} g(x) = \lim_{x \to a} h(x) = L $$
+
+entonces
+
+$$ \lim_{x \to a} f(x) = L $$
+
+En otros libros se llama teorema del sándwich o de compresión.
+
+### Cómo se usa
+
+1. **Busca cotas.** Lo más común es acotar un seno o un coseno: $-1 \le \sin(\text{lo que sea}) \le 1$, y lo mismo con el coseno.
+2. **Multiplica por lo que acompaña.** Si lo que acompaña es positivo, las desigualdades se conservan. Por eso se usa mucho $\lvert x \rvert$ o $x^2$.
+3. **Comprueba que las dos cotas van al mismo límite.** Si no, el teorema no dice nada.
+
+Una forma corta para límites que dan 0: si $\lvert f(x) \rvert \le h(x)$ y $h(x) \to 0$, entonces $f(x) \to 0$. Es el teorema con $g = -h$.
+
+:::idea
+Si $g(x) \le f(x) \le h(x)$ cerca de $a$ y $g$ y $h$ van a $L$, entonces $f$ también va a $L$. La cota típica es $-1 \le \sin(\ldots) \le 1$, multiplicada por algo positivo que va a 0.
+:::
+
+## Ejemplo guiado
+
+**Enunciado.** Calcula $\lim_{x \to 0} x^2 \sin\dfrac{1}{x}$.
+
+**Paso 1. ¿Sirven las propiedades?** No: $\lim_{x \to 0} \sin\dfrac{1}{x}$ no existe, así que la regla del producto no se puede usar.
+
+**Paso 2. Acotar el seno.** Para todo $x \ne 0$: $-1 \le \sin\dfrac{1}{x} \le 1$.
+
+**Paso 3. Multiplicar por $x^2$,** que es positivo para $x \ne 0$:
+
+$$ -x^2 \le x^2 \sin\frac{1}{x} \le x^2 $$
+
+**Paso 4. Las cotas.** $\lim_{x \to 0}(-x^2) = 0$ y $\lim_{x \to 0} x^2 = 0$.
+
+**Paso 5. Concluir.** Por el teorema del emparedado, el límite es 0.
+
+![La función x² sin(1/x) oscilando entre las parábolas x² y −x²](fig-teorema-del-emparedado-01.svg)
+<!-- FIGURA:
+Tipo: gráfica, ancho 340.
+Elementos: eje x de −0.5 a 0.5 con marcas en −0.4, −0.2, 0.2 y 0.4. Eje y de −0.25 a 0.25 con marcas en −0.2, −0.1, 0.1 y 0.2. Curva de datos 1: y = x² sin(1/x) en línea continua, de x = −0.5 a x = 0.5, sin incluir x = 0; cerca de 0 oscila cada vez más rápido con amplitud cada vez menor, y se dibuja hasta donde la resolución lo permita. Curva de datos 2: las parábolas y = x² y y = −x² en línea discontinua, de x = −0.5 a x = 0.5, como una sola línea de datos. Comprobación: en x = 0.5 la curva continua vale 0.25 · sin 2 ≈ 0.227, entre −0.25 y 0.25; toca la parábola de arriba donde sin(1/x) = 1, por ejemplo en x = 2/(5π) ≈ 0.127.
+Valores: las marcas de los ejes llevan sus números.
+Flechas: ninguna, salvo las puntas de los ejes.
+Etiquetas: "x² sin(1/x)" junto a la curva continua, cerca de (0.45, 0.17), debajo de la parábola. "±x²" junto a la parábola de arriba, cerca de (0.42, 0.21). Ejes con su letra junto a la punta.
+-->
+
+**Comprobación.** Con $x = 0.01$: $0.0001 \cdot \sin 100 \approx 0.0001 \cdot (-0.506) \approx -0.00005$, muy cerca de 0 y dentro de $\pm 0.0001$.
+
+**Respuesta:** $\boxed{\lim_{x \to 0} x^2 \sin\dfrac{1}{x} = 0}$
+
+## Errores comunes
+
+:::cuidado
+- **Usar la regla del producto con una pieza sin límite.** $\lim x^2 \cdot \lim \sin\dfrac{1}{x}$ no se puede escribir, porque el segundo límite no existe.
+- **Multiplicar una desigualdad por algo que puede ser negativo.** Si multiplicas $-1 \le \sin(\ldots) \le 1$ por $x$, cuando $x < 0$ las desigualdades se dan vuelta. Usa $\lvert x \rvert$, o la forma con valor absoluto.
+- **Cotas que van a límites distintos.** Si $g \to 0$ y $h \to 2$, el teorema no dice nada.
+- **Olvidar comprobar que las cotas valen cerca de $a$.** La desigualdad tiene que cumplirse en toda una bola reducida alrededor de $a$.
+:::
+
+## En la práctica
+
+:::practica
+En ingeniería, el teorema del emparedado es la forma rigurosa de una idea práctica: si el error de un cálculo está siempre entre dos cotas que se van achicando hasta cero, el cálculo converge. En la lección siguiente se usa para probar el límite más importante de la trigonometría, $\lim_{x \to 0} \dfrac{\sin x}{x} = 1$.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+Cerca de $x = 1$ se cumple $2x - 1 \le f(x) \le x^2$. Calcula $\lim_{x \to 1} f(x)$.
+
+:::solucion
+**Paso 1. Cota de abajo.** $2 \cdot 1 - 1 = 1$.
+
+**Paso 2. Cota de arriba.** $1^2 = 1$.
+
+**Paso 3.** Las dos van a 1: por el teorema del emparedado, $f(x) \to 1$.
+
+**Comprobación.** Las cotas se pueden comparar: $x^2 - (2x - 1) = (x - 1)^2 \ge 0$, así que la de abajo nunca supera a la de arriba, y se tocan justo en $x = 1$.
+
+**Respuesta:** $\boxed{1}$
+:::
+
+### Ejercicio 2 (nivel 2)
+
+Calcula $\lim_{x \to 0} x \cos\dfrac{1}{x^2}$.
+
+:::solucion
+**Paso 1.** $-1 \le \cos\dfrac{1}{x^2} \le 1$, así que $\left\lvert \cos\dfrac{1}{x^2} \right\rvert \le 1$.
+
+**Paso 2. Forma con valor absoluto.** $\left\lvert x \cos\dfrac{1}{x^2} \right\rvert = \lvert x \rvert \left\lvert \cos\dfrac{1}{x^2} \right\rvert \le \lvert x \rvert$.
+
+**Paso 3.** $\lvert x \rvert \to 0$, así que $x \cos\dfrac{1}{x^2} \to 0$.
+
+**Comprobación.** Con $x = 0.01$: el valor está entre $-0.01$ y $0.01$, sea cual sea el coseno.
+
+**Respuesta:** $\boxed{0}$
+:::
+
+### Ejercicio 3 (nivel 3)
+
+Calcula $\lim_{x \to 0} \lvert x \rvert \left(2 + \sin\dfrac{1}{x}\right)$.
+
+:::solucion
+**Paso 1. Acotar el paréntesis.** Como $-1 \le \sin\dfrac{1}{x} \le 1$, se cumple $1 \le 2 + \sin\dfrac{1}{x} \le 3$.
+
+**Paso 2. Multiplicar por $\lvert x \rvert$,** que no es negativo: $\lvert x \rvert \le \lvert x \rvert\left(2 + \sin\dfrac{1}{x}\right) \le 3\lvert x \rvert$.
+
+**Paso 3. Cotas más sencillas.** Como $\lvert x \rvert \ge 0$, se puede usar 0 como cota de abajo: $0 \le \lvert x \rvert\left(2 + \sin\dfrac{1}{x}\right) \le 3\lvert x \rvert$.
+
+**Paso 4.** $0 \to 0$ y $3\lvert x \rvert \to 0$. Por el teorema del emparedado, el límite es 0.
+
+**Comprobación.** Con $x = 0.001$: el valor está entre $0.001$ y $0.003$, cerca de 0.
+
+**Respuesta:** $\boxed{0}$
+:::
+
+## Resumen
+
+- Si $g(x) \le f(x) \le h(x)$ cerca de $a$ y $g, h \to L$, entonces $f \to L$.
+- La cota típica es $-1 \le \sin(\ldots) \le 1$, o con coseno.
+- Para multiplicar una desigualdad, usa algo que no sea negativo: $x^2$ o $\lvert x \rvert$.
+- Forma corta: si $\lvert f(x) \rvert \le h(x)$ y $h(x) \to 0$, entonces $f(x) \to 0$.

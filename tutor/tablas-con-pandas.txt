@@ -1,0 +1,223 @@
+# Tablas de datos con pandas
+
+Un arreglo de NumPy es rápido, pero solo guarda números del mismo tipo y sus columnas no tienen nombre. Los datos reales casi nunca son así: una tabla de componentes tiene el nombre de cada uno, su valor y su voltaje. En esta lección vas a conocer pandas, la biblioteca de Python para trabajar con tablas, y su objeto principal, la tabla de datos.
+
+## La idea
+
+Una **tabla de datos** de pandas (en inglés, *DataFrame*) es como una hoja de cálculo dentro del programa:
+
+- Tiene **columnas con nombre**, como `resistor`, `resistencia` y `voltaje`. Cada columna tiene su propio tipo: una puede ser de cadenas y otra de flotantes.
+- Tiene **filas**, numeradas a la izquierda con un **índice** que empieza en 0.
+- Cada columna se comporta como un arreglo de NumPy: se opera toda de una vez, elemento a elemento.
+
+Por dentro, pandas usa NumPy, así que lo que aprendiste en la Unidad 6 sigue valiendo. Lo nuevo es que ahora pides los datos por el nombre de su columna y no por su posición.
+
+:::analogia
+Un arreglo de dos dimensiones es una cuadrícula de casilleros numerados. Una tabla de datos es la misma cuadrícula con una etiqueta en lo alto de cada columna: ya no tienes que recordar que la columna 2 era el voltaje.
+:::
+
+## Cómo se escribe
+
+**Instalar pandas.** Como NumPy, se instala una vez con `pip`. De una vez se instalan también matplotlib, que dibuja gráficas, y openpyxl, que pandas necesita para leer y guardar archivos de Excel. En Windows:
+
+```consola
+py -m pip install pandas matplotlib openpyxl
+```
+
+En macOS y en Linux:
+
+```consola
+python3 -m pip install pandas matplotlib openpyxl
+```
+
+En Google Colab, las tres ya vienen instaladas.
+
+**Crear una tabla.** Desde un diccionario: cada clave es el nombre de una columna (`nombre1`, `nombre2`) y cada valor, la lista de sus datos. Todas las listas tienen que tener el mismo largo.
+
+```python
+import pandas as pd
+
+tabla = pd.DataFrame({"nombre1": lista1, "nombre2": lista2})
+```
+
+- `import pandas as pd` es la forma de costumbre, como `np` para NumPy.
+- `print(tabla)` la muestra con el índice a la izquierda y los nombres arriba.
+- `tabla.shape` es la forma, (filas, columnas), como en un arreglo.
+- `tabla.columns` son los nombres de las columnas; `list(tabla.columns)` los da como lista.
+- `tabla["nombre1"]` es una columna. pandas la llama *Series*; aquí se dice simplemente "columna". Tiene `max()`, `min()`, `mean()` y `sum()`, como un arreglo.
+- `tabla["nueva"] = expresion` crea una columna nueva calculada con otras, elemento a elemento: `tabla["corriente"] = tabla["voltaje"] / tabla["resistencia"]`.
+- `tabla.round(4)` da la tabla con sus números redondeados a 4 decimales, para mostrarla.
+
+:::idea
+Una tabla de datos guarda columnas con nombre, cada una con su tipo, y filas con un índice. Una columna se pide por su nombre, `tabla["nombre"]`, y se opera como un arreglo de NumPy.
+:::
+
+## Ejemplo guiado
+
+**Enunciado.** Cuatro resistores, R1 a R4, de 100, 220, 470 y 1000 Ω, están conectados a 5, 5, 12 y 12 V. Arma una tabla con esos datos, calcula la corriente y la potencia de cada uno y di cuál disipa más potencia.
+
+**Paso 1. La tabla.** Un diccionario con tres columnas: los nombres, las resistencias y los voltajes.
+
+**Paso 2. Columnas calculadas.** Por la ley de Ohm, $I = V/R$, y la potencia es $P = VI$. Cada una se calcula con columnas enteras, sin ciclo.
+
+**Paso 3. El programa completo.** Se muestra la tabla redondeada y el máximo de la potencia:
+
+```python
+import pandas as pd
+
+tabla = pd.DataFrame({
+    "resistor": ["R1", "R2", "R3", "R4"],
+    "resistencia": [100, 220, 470, 1000],  # Ω
+    "voltaje": [5.0, 5.0, 12.0, 12.0],  # V
+})
+tabla["corriente"] = tabla["voltaje"] / tabla["resistencia"]
+tabla["potencia"] = tabla["voltaje"] * tabla["corriente"]
+print(tabla.round(4))
+print(tabla.shape)
+print(f"Potencia máxima: {tabla['potencia'].max():.4f} W")
+```
+
+```salida
+  resistor  resistencia  voltaje  corriente  potencia
+0       R1          100      5.0     0.0500    0.2500
+1       R2          220      5.0     0.0227    0.1136
+2       R3          470     12.0     0.0255    0.3064
+3       R4         1000     12.0     0.0120    0.1440
+(4, 5)
+Potencia máxima: 0.3064 W
+```
+
+Dentro de la f-string, el nombre de la columna va con comillas simples, `tabla['potencia']`. Es una decisión del sitio: en las versiones más recientes de Python también funcionan las dobles, pero en las anteriores cerraban la cadena y daban error.
+
+**Comprobación.** Para R3: $I = 12/470 = 0.02553$ A y $P = 12 \cdot 0.02553 = 0.3064$ W. Es el que más disipa, aunque R1 tenga la corriente más grande: R3 tiene más voltaje.
+
+**Respuesta:** R3 disipa más, $\boxed{0.3064\ \text{W}}$.
+
+## Errores comunes
+
+:::cuidado
+- **El nombre de la columna mal escrito.** `tabla["Voltaje"]` con la columna `voltaje` da `KeyError: 'Voltaje'`. pandas distingue mayúsculas y minúsculas.
+- **Listas de distinto largo.** `pd.DataFrame({"a": [1, 2], "b": [1, 2, 3]})` da `ValueError`: todas las columnas tienen el mismo número de filas.
+- **Olvidar `pd.`** `DataFrame(...)` solo da `NameError`. Con `import pandas as pd`, todo lo de pandas empieza con `pd.`.
+:::
+
+## En la práctica
+
+:::practica
+pandas es la herramienta de costumbre para analizar datos en Python: mediciones de laboratorio, registros de consumo, notas de un curso. Casi nunca se escriben las tablas a mano como aquí; se leen de un archivo, que es lo que vas a hacer en la lección siguiente, "Leer datos de distintas fuentes".
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+¿Qué muestra este programa?
+
+```python
+import pandas as pd
+
+tabla = pd.DataFrame({
+    "sensor": ["A", "B", "C"],
+    "temperatura": [22.4, 24.1, 23.0],
+})
+print(tabla.shape)
+print(list(tabla.columns))
+print(tabla["temperatura"].max())
+```
+
+:::solucion
+**Paso 1.** La tabla tiene 3 filas y 2 columnas; `list(tabla.columns)` da los nombres en el orden del diccionario.
+
+**Paso 2.** El máximo de la columna de temperatura es 24.1:
+
+```salida
+(3, 2)
+['sensor', 'temperatura']
+24.1
+```
+
+**Comprobación.** Entre 22.4, 24.1 y 23.0, el mayor es 24.1.
+
+**Respuesta:** `(3, 2)`, la lista de los dos nombres y `24.1`.
+:::
+
+### Ejercicio 2 (nivel 1)
+
+Este programa tiene un error a propósito. Encuéntralo y corrígelo.
+
+```python
+import pandas as pd
+
+tabla = pd.DataFrame({"nota": [8.0, 6.5, 9.5]})
+print(tabla["Nota"].mean())
+```
+
+```salida
+KeyError: 'Nota'
+```
+
+:::solucion
+**Paso 1.** `KeyError` es el error de pedir una clave que no existe, como en un diccionario. La columna se llama `nota`, con minúscula.
+
+**Paso 2.** Se escribe el nombre exacto:
+
+```python
+import pandas as pd
+
+tabla = pd.DataFrame({"nota": [8.0, 6.5, 9.5]})
+print(tabla["nota"].mean())
+```
+
+```salida
+8.0
+```
+
+**Comprobación.** $(8.0 + 6.5 + 9.5)/3 = 24/3 = 8.0$.
+
+**Respuesta:** la columna es `"nota"`, con minúscula; el promedio es $\boxed{8.0}$.
+:::
+
+### Ejercicio 3 (nivel 2)
+
+Cuatro estudiantes tienen estas notas: Ana, 7.5 y 8.5; Luis, 6.0 y 7.0; Marta, 9.0 y 9.4; Pedro, 8.0 y 6.0. Escribe un programa que arme la tabla con las columnas `nombre`, `parcial1` y `parcial2`, añada la columna `promedio` de los dos parciales, la muestre y diga el promedio del curso.
+
+:::solucion
+**Paso 1.** La columna nueva es la suma de las dos columnas dividida entre 2, para todas las filas a la vez.
+
+**Paso 2.** El programa:
+
+```python
+import pandas as pd
+
+notas = pd.DataFrame({
+    "nombre": ["Ana", "Luis", "Marta", "Pedro"],
+    "parcial1": [7.5, 6.0, 9.0, 8.0],
+    "parcial2": [8.5, 7.0, 9.4, 6.0],
+})
+suma = notas["parcial1"] + notas["parcial2"]
+notas["promedio"] = suma / 2
+print(notas)
+print(f"Promedio del curso: {notas['promedio'].mean():.3f}")
+```
+
+```salida
+  nombre  parcial1  parcial2  promedio
+0    Ana       7.5       8.5       8.0
+1   Luis       6.0       7.0       6.5
+2  Marta       9.0       9.4       9.2
+3  Pedro       8.0       6.0       7.0
+Promedio del curso: 7.675
+```
+
+**Comprobación.** Marta: $(9.0 + 9.4)/2 = 9.2$. Curso: $(8.0 + 6.5 + 9.2 + 7.0)/4 = 30.7/4 = 7.675$.
+
+**Respuesta:** la tabla de arriba y un promedio del curso de $\boxed{7.675}$.
+:::
+
+## Resumen
+
+- pandas se instala con `pip` y se importa con `import pandas as pd`.
+- `pd.DataFrame({"nombre": lista, ...})` crea una tabla de datos: columnas con nombre y filas con un índice desde 0.
+- `tabla["nombre"]` es una columna; tiene `max`, `min`, `mean` y `sum`.
+- `tabla["nueva"] = ...` añade una columna calculada con otras, elemento a elemento.
+- `shape` y `round` funcionan como en NumPy; `columns` da los nombres de las columnas.

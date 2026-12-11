@@ -1,0 +1,154 @@
+# El espacio tridimensional: puntos, distancia y esferas
+
+En esta lección pasas del plano al espacio. Aprendes a ubicar un punto con tres números, a medir la distancia entre dos puntos y a reconocer la ecuación de una esfera. Todo lo que viene en esta materia ocurre en este espacio.
+
+## La idea
+
+En el plano basta con dos números para ubicar un punto: cuánto a la derecha y cuánto hacia arriba. En una habitación eso no alcanza. Si un dron está "a 2 m de una pared y a 3 m de la otra", todavía no sabes si está en el piso o pegado al techo. Falta un tercer número: la altura.
+
+:::analogia
+Piensa en la esquina del piso de un cuarto. Las dos paredes y el piso se juntan en ese punto. Para ubicar una lámpara que cuelga del techo dices cuánto se aleja de una pared, cuánto de la otra y a qué altura está del piso. Esas tres medidas son sus coordenadas.
+:::
+
+## Cómo se escribe
+
+### Los tres ejes
+
+Se toman tres ejes perpendiculares que se cruzan en el **origen**: $x$, $y$ y $z$. Al espacio con estos tres ejes los libros lo llaman $\mathbb{R}^3$, así como al plano lo llaman $\mathbb{R}^2$. Un punto se escribe con sus tres coordenadas, en ese orden: $\text{P}(2, 3, 4)$.
+
+Los ejes siguen la **regla de la mano derecha**: si los dedos de la mano derecha van del eje $x$ al eje $y$, el pulgar apunta hacia el eje $z$ positivo. Es la misma regla de la lección "Producto cruz". En los dibujos, el eje $z$ va hacia arriba, el eje $y$ hacia la derecha y el eje $x$ sale hacia ti, en diagonal.
+
+Como en la lección "Escalares y vectores", los vectores se escriben con los unitarios $\hat{x}$, $\hat{y}$, $\hat{z}$, y los puntos con paréntesis. Si lees el libro de Stewart, verás $\vec{i}$, $\vec{j}$, $\vec{k}$ en lugar de los unitarios, y $\langle 2, 3, 4 \rangle$ para un vector. Es lo mismo con otro nombre.
+
+![El punto P(2, 3, 4) con su caja de líneas auxiliares](fig-espacio-tridimensional-01.svg)
+<!-- FIGURA:
+Tipo: ilustración. Tres ejes en perspectiva y un punto con su caja.
+Elementos: tres ejes que salen del mismo origen, cada uno terminado en punta: el eje z hacia arriba, el eje y hacia la derecha y el eje x en diagonal hacia abajo a la izquierda, a 45 grados y más corto. Marcas en el eje x en 1 y 2, en el eje y en 1, 2 y 3, y en el eje z en 1, 2, 3 y 4, con la misma separación en y y en z y separación acortada en x. Un punto negro pequeño en P = (2, 3, 4). Su caja de líneas auxiliares punteadas: sobre el plano de los ejes x e y, una línea desde la marca 2 del eje x paralela al eje y y otra desde la marca 3 del eje y paralela al eje x, que se cruzan en el punto (2, 3, 0); una línea vertical desde ese cruce hasta P; y una línea desde P hasta la marca 4 del eje z, paralela al plano de x e y.
+Valores: las marcas llevan sus números.
+Flechas: ninguna.
+Etiquetas: letras "x", "y" y "z" junto a la punta de cada eje. Junto a P, arriba a la derecha, el texto "P(2, 3, 4)". Junto al cruce (2, 3, 0), debajo, el texto "(2, 3, 0)".
+-->
+
+Los tres **planos coordenados** son el plano $xy$ (donde $z = 0$), el plano $xz$ ($y = 0$) y el plano $yz$ ($x = 0$). Juntos parten el espacio en ocho regiones llamadas **octantes**. El primer octante es el de las tres coordenadas positivas.
+
+### Distancia entre dos puntos
+
+Entre $\text{A}(x_1, y_1, z_1)$ y $\text{B}(x_2, y_2, z_2)$ la distancia es
+
+$$ d(\text{A}, \text{B}) = \sqrt{(x_2 - x_1)^2 + (y_2 - y_1)^2 + (z_2 - z_1)^2} $$
+
+Sale de usar Pitágoras dos veces: primero en el piso, con las diferencias en $x$ y en $y$, y después en vertical, con esa diagonal y la diferencia en $z$. Es la magnitud del vector que va de A a B.
+
+El **punto medio** entre A y B es el promedio de cada coordenada:
+
+$$ \left( \frac{x_1 + x_2}{2}, \frac{y_1 + y_2}{2}, \frac{z_1 + z_2}{2} \right) $$
+
+### La esfera
+
+Una **esfera** es el conjunto de puntos que están a la misma distancia $r$ de un centro $(h, k, l)$. Escribir "distancia igual a $r$" y elevar al cuadrado da su ecuación:
+
+$$ (x - h)^2 + (y - k)^2 + (z - l)^2 = r^2 $$
+
+Si te la dan desarrollada, se completa el cuadrado en cada variable, como en la lección "División de polinomios y completar el cuadrado", y aparecen el centro y el radio.
+
+:::idea
+Un punto del espacio necesita tres coordenadas. La distancia entre dos puntos es la raíz de la suma de los cuadrados de las tres diferencias, y una esfera es todo lo que está a la misma distancia de un centro.
+:::
+
+## Ejemplo guiado
+
+### Ejemplo 1. Distancia y punto medio
+
+**Enunciado.** Calcula la distancia entre $\text{A}(1, 2, -1)$ y $\text{B}(4, -2, 11)$, y su punto medio.
+
+**Paso 1. Diferencias.** $4 - 1 = 3$, $-2 - 2 = -4$ y $11 - (-1) = 12$.
+
+**Paso 2. Distancia.** $\sqrt{3^2 + (-4)^2 + 12^2} = \sqrt{9 + 16 + 144} = \sqrt{169} = 13$.
+
+**Paso 3. Punto medio.** $\left( \dfrac{1 + 4}{2}, \dfrac{2 - 2}{2}, \dfrac{-1 + 11}{2} \right) = \left( \dfrac{5}{2}, 0, 5 \right)$.
+
+**Comprobación.** Del punto medio a A: diferencias $\dfrac{3}{2}$, $-2$ y $6$, y $\sqrt{\dfrac{9}{4} + 4 + 36} = \sqrt{\dfrac{169}{4}} = \dfrac{13}{2}$, la mitad de 13.
+
+**Respuesta:** $\boxed{d = 13}$ y punto medio $\boxed{\left( \dfrac{5}{2}, 0, 5 \right)}$
+
+### Ejemplo 2. Reconocer una esfera
+
+**Enunciado.** ¿Qué superficie es $x^2 + y^2 + z^2 - 4x + 6y - 2z - 2 = 0$?
+
+**Paso 1. Agrupa por variable.** $(x^2 - 4x) + (y^2 + 6y) + (z^2 - 2z) = 2$.
+
+**Paso 2. Completa los cuadrados.** Suma 4, 9 y 1 a los dos lados: $(x - 2)^2 + (y + 3)^2 + (z - 1)^2 = 2 + 4 + 9 + 1 = 16$.
+
+**Paso 3. Lee centro y radio.** Centro $(2, -3, 1)$ y $r^2 = 16$, así que $r = 4$.
+
+**Comprobación.** El punto $(6, -3, 1)$ está a 4 del centro. En la ecuación original: $36 + 9 + 1 - 24 - 18 - 2 - 2 = 0$.
+
+**Respuesta:** $\boxed{\text{esfera de centro } (2, -3, 1) \text{ y radio } 4}$
+
+## Errores comunes
+
+:::cuidado
+- **Restar mal un negativo.** Entre $-1$ y $11$ la diferencia es 12, no 10.
+- **Olvidar la raíz.** $9 + 16 + 144 = 169$ es el cuadrado de la distancia, no la distancia.
+- **Leer mal el centro.** En $(y + 3)^2$ la coordenada del centro es $-3$, no $3$.
+- **Completar el cuadrado de un solo lado.** Lo que sumas a la izquierda lo sumas también a la derecha.
+:::
+
+## En la práctica
+
+:::practica
+Un GPS calcula tu posición con distancias a varios satélites: cada distancia te pone sobre una esfera, y tu posición es el punto donde se cortan. En Teoría Electromagnética, la distancia entre dos puntos aparece en cada fórmula de campo, porque los campos se debilitan con ella.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+Calcula la distancia del origen al punto $(2, -1, 2)$.
+
+:::solucion
+**Paso 1.** $\sqrt{2^2 + (-1)^2 + 2^2} = \sqrt{4 + 1 + 4} = \sqrt{9}$.
+
+**Comprobación.** $3^2 = 9$.
+
+**Respuesta:** $\boxed{3}$
+:::
+
+### Ejercicio 2 (nivel 2)
+
+Escribe la ecuación de la esfera con centro $(1, -2, 3)$ que pasa por el origen.
+
+:::solucion
+**Paso 1. El radio es la distancia del centro al origen.** $r^2 = 1^2 + (-2)^2 + 3^2 = 14$.
+
+**Paso 2. Ecuación.** $(x - 1)^2 + (y + 2)^2 + (z - 3)^2 = 14$.
+
+**Comprobación.** Con $(0, 0, 0)$: $1 + 4 + 9 = 14$.
+
+**Respuesta:** $\boxed{(x - 1)^2 + (y + 2)^2 + (z - 3)^2 = 14}$
+:::
+
+### Ejercicio 3 (nivel 3)
+
+a) Halla el centro y el radio de $x^2 + y^2 + z^2 + 8x - 4z + 11 = 0$. b) ¿Corta al plano $xy$? Si lo corta, ¿qué figura deja?
+
+:::solucion
+**Paso 1. a), completa los cuadrados.** $(x^2 + 8x + 16) + y^2 + (z^2 - 4z + 4) = -11 + 16 + 4$, es decir, $(x + 4)^2 + y^2 + (z - 2)^2 = 9$.
+
+**Paso 2. a), lee.** Centro $(-4, 0, 2)$, radio 3.
+
+**Paso 3. b), compara.** El plano $xy$ es $z = 0$. El centro está a 2 de él, menos que el radio 3: lo corta.
+
+**Paso 4. b), el corte.** Con $z = 0$: $(x + 4)^2 + y^2 + 4 = 9$, así que $(x + 4)^2 + y^2 = 5$. Es un círculo de centro $(-4, 0, 0)$ y radio $\sqrt{5}$.
+
+**Comprobación.** Pitágoras en el corte: $(\sqrt{5})^2 + 2^2 = 9 = 3^2$, con la distancia al plano y el radio de la esfera.
+
+**Respuesta:** a) $\boxed{\text{centro } (-4, 0, 2),\ r = 3}$; b) sí: $\boxed{\text{círculo de centro } (-4, 0, 0) \text{ y radio } \sqrt{5}}$
+:::
+
+## Resumen
+
+- Un punto del espacio se da con tres coordenadas $(x, y, z)$, con ejes que siguen la regla de la mano derecha.
+- Los planos coordenados parten el espacio en ocho octantes.
+- $d = \sqrt{(x_2 - x_1)^2 + (y_2 - y_1)^2 + (z_2 - z_1)^2}$, y el punto medio es el promedio de cada coordenada.
+- La esfera de centro $(h, k, l)$ y radio $r$ es $(x - h)^2 + (y - k)^2 + (z - l)^2 = r^2$; si viene desarrollada, se completa el cuadrado.

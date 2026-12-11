@@ -1,0 +1,185 @@
+# Polinomio característico y multiplicidad algebraica
+
+En esta lección aprendes a hallar todos los valores propios de una matriz sin adivinar: son las raíces de un polinomio, el polinomio característico. También ves qué dicen la traza y el determinante sobre ellos.
+
+## La idea
+
+En la lección anterior, para saber si un número es valor propio había que revisar si $(A - \lambda I)\vec{v} = \vec{0}$ tiene soluciones distintas de cero. Un sistema homogéneo cuadrado tiene esas soluciones justo cuando su matriz no es invertible, es decir, cuando su determinante vale cero.
+
+Si dejas $\lambda$ como letra, $\det(A - \lambda I)$ es un polinomio en $\lambda$. Sus raíces son todos los valores propios, de una sola vez.
+
+## Cómo se escribe
+
+El **polinomio característico** de una matriz $A$ de $n \times n$ es
+
+$$ p(\lambda) = \det(A - \lambda I) $$
+
+Tiene grado $n$. Los valores propios de $A$ son las raíces de $p(\lambda) = 0$, la **ecuación característica**.
+
+- **Multiplicidad algebraica.** Cuántas veces se repite una raíz. Si $p(\lambda) = -(\lambda - 2)^2(\lambda + 1)$, el 2 tiene multiplicidad algebraica 2 y el $-1$, 1.
+- **En $2 \times 2$.** $p(\lambda) = \lambda^2 - \operatorname{tr}(A)\,\lambda + \det(A)$, donde $\operatorname{tr}(A)$ es la traza de "Producto interno".
+- **Traza y determinante.** Contando cada valor propio tantas veces como su multiplicidad, su suma es la traza y su producto es el determinante. En $2 \times 2$ se ve en el polinomio: si las raíces son $\lambda_1$ y $\lambda_2$, $p(\lambda) = (\lambda - \lambda_1)(\lambda - \lambda_2) = \lambda^2 - (\lambda_1 + \lambda_2)\lambda + \lambda_1\lambda_2$.
+- **Triangulares.** Por "Propiedades de los determinantes", el determinante de una triangular es el producto de su diagonal. Así que los valores propios de una triangular son los números de su diagonal.
+
+:::idea
+Los valores propios son las raíces de $p(\lambda) = \det(A - \lambda I)$. Suman la traza y multiplican el determinante.
+:::
+
+## Ejemplo guiado
+
+### Ejemplo 1. Una de $2 \times 2$
+
+**Enunciado.** Halla los valores propios de $A = \begin{bmatrix} 4 & -2 \\ 1 & 1 \end{bmatrix}$.
+
+**Paso 1.** $\det\begin{bmatrix} 4 - \lambda & -2 \\ 1 & 1 - \lambda \end{bmatrix} = (4 - \lambda)(1 - \lambda) + 2 = \lambda^2 - 5\lambda + 6$.
+
+**Paso 2.** $\lambda^2 - 5\lambda + 6 = (\lambda - 2)(\lambda - 3) = 0$.
+
+**Comprobación.** $2 + 3 = 5 = 4 + 1$, la traza, y $2 \cdot 3 = 6 = 4 + 2$, el determinante. El 2 ya salió en el ejemplo 2 de la lección anterior.
+
+**Respuesta:** $\boxed{\lambda = 2,\ \lambda = 3}$
+
+### Ejemplo 2. Una de $3 \times 3$
+
+**Enunciado.** Halla los valores propios de $A = \begin{bmatrix} 1 & 1 & 0 \\ 1 & 2 & 1 \\ 0 & 1 & 1 \end{bmatrix}$. ¿Es invertible?
+
+**Paso 1.** Desarrollando por la primera fila:
+
+$$ p(\lambda) = (1 - \lambda)\big[(2 - \lambda)(1 - \lambda) - 1\big] - 1 \cdot \big[(1 - \lambda) - 0\big] $$
+
+**Paso 2.** $(2 - \lambda)(1 - \lambda) - 1 = \lambda^2 - 3\lambda + 1$. Sacando el factor común $(1 - \lambda)$: $p(\lambda) = (1 - \lambda)(\lambda^2 - 3\lambda + 1 - 1) = (1 - \lambda)\,\lambda(\lambda - 3)$.
+
+**Paso 3.** Las raíces son 0, 1 y 3. Como 0 es valor propio, $A$ no es invertible.
+
+**Comprobación.** $0 + 1 + 3 = 4 = 1 + 2 + 1$, la traza, y $0 \cdot 1 \cdot 3 = 0 = \det(A)$.
+
+**Respuesta:** $\boxed{\lambda = 0, 1, 3;\ \text{no es invertible}}$
+
+### Ejemplo 3. Una triangular
+
+**Enunciado.** Halla los valores propios de $\begin{bmatrix} 2 & 5 & -1 \\ 0 & -1 & 3 \\ 0 & 0 & 2 \end{bmatrix}$ y sus multiplicidades algebraicas.
+
+**Paso 1.** $A - \lambda I$ sigue siendo triangular, así que $p(\lambda) = (2 - \lambda)(-1 - \lambda)(2 - \lambda) = -(\lambda - 2)^2(\lambda + 1)$.
+
+**Paso 2.** El 2 aparece dos veces y el $-1$ una.
+
+**Comprobación.** $2 + 2 - 1 = 3$, la traza.
+
+**Respuesta:** $\boxed{\lambda = 2 \text{ (multiplicidad 2)},\ \lambda = -1 \text{ (multiplicidad 1)}}$
+
+## Todo lo que ya sabes de una matriz invertible
+
+En "Transformación inversa e isomorfismo" la lista llegó a trece frases. Con los valores propios se suma una más. Para una matriz cuadrada $A$ de $n \times n$, las catorce dicen lo mismo:
+
+1. $A$ tiene inversa.
+2. $\det(A)$ es distinto de 0.
+3. La forma escalonada reducida de $A$ es $I$.
+4. $\operatorname{rango}(A) = n$.
+5. $A\vec{x} = \vec{b}$ tiene una sola solución para cualquier $\vec{b}$.
+6. $A\vec{x} = \vec{0}$ solo tiene la solución trivial.
+7. $\operatorname{nulidad}(A) = 0$, es decir, $N(A) = \{\vec{0}\}$.
+8. Las columnas de $A$ son linealmente independientes.
+9. Las columnas de $A$ generan $\mathbb{R}^n$.
+10. Las columnas de $A$ son una base de $\mathbb{R}^n$.
+11. $T(\vec{x}) = A\vec{x}$ es inyectiva.
+12. $T$ es sobreyectiva.
+13. $T$ es un isomorfismo.
+14. 0 no es valor propio de $A$.
+
+La 14 sale de la 2: $p(0) = \det(A - 0I) = \det(A)$.
+
+## Errores comunes
+
+:::cuidado
+- **Restar $\lambda$ en todas las entradas.** $A - \lambda I$ solo cambia la diagonal; las demás entradas quedan igual.
+- **Expandir todo antes de factorizar.** En $3 \times 3$ conviene buscar un factor común, como $(1 - \lambda)$ en el ejemplo 2, antes de multiplicar todo.
+- **Olvidar las repetidas.** Si una raíz sale dos veces, la suma de los valores propios la cuenta dos veces: en el ejemplo 3, la traza es $2 + 2 - 1$.
+:::
+
+## En la práctica
+
+:::practica
+En un circuito con dos mallas de resistores e inductores, las constantes de tiempo con que se apagan las corrientes salen de un polinomio característico. Lo vas a ver en la materia de Ecuaciones diferenciales, que sigue a esta.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+Halla los valores propios de $\begin{bmatrix} 3 & 1 \\ 2 & 2 \end{bmatrix}$.
+
+:::solucion
+**Paso 1.** Traza 5 y determinante $6 - 2 = 4$: $p(\lambda) = \lambda^2 - 5\lambda + 4$.
+
+**Paso 2.** $(\lambda - 1)(\lambda - 4) = 0$.
+
+**Comprobación.** $1 + 4 = 5$ y $1 \cdot 4 = 4$.
+
+**Respuesta:** $\boxed{\lambda = 1,\ \lambda = 4}$
+:::
+
+### Ejercicio 2 (nivel 1)
+
+Halla los valores propios de $\begin{bmatrix} 1 & 4 \\ 2 & 3 \end{bmatrix}$.
+
+:::solucion
+**Paso 1.** Traza 4 y determinante $3 - 8 = -5$: $p(\lambda) = \lambda^2 - 4\lambda - 5$.
+
+**Paso 2.** $(\lambda - 5)(\lambda + 1) = 0$.
+
+**Comprobación.** $5 - 1 = 4$ y $5 \cdot (-1) = -5$.
+
+**Respuesta:** $\boxed{\lambda = 5,\ \lambda = -1}$
+:::
+
+### Ejercicio 3 (nivel 2)
+
+Halla los valores propios de $\begin{bmatrix} 3 & 0 & 0 \\ 2 & 3 & 0 \\ 1 & 4 & -1 \end{bmatrix}$ y sus multiplicidades algebraicas.
+
+:::solucion
+**Paso 1.** Es triangular inferior: los valores propios son los de la diagonal.
+
+**Paso 2.** $p(\lambda) = (3 - \lambda)^2(-1 - \lambda)$.
+
+**Comprobación.** $3 + 3 - 1 = 5$, la traza, y $3 \cdot 3 \cdot (-1) = -9$, el determinante.
+
+**Respuesta:** $\boxed{\lambda = 3 \text{ (multiplicidad 2)},\ \lambda = -1 \text{ (multiplicidad 1)}}$
+:::
+
+### Ejercicio 4 (nivel 2)
+
+Una matriz de $2 \times 2$ tiene traza 7 y determinante 10. Halla sus valores propios sin conocer la matriz.
+
+:::solucion
+**Paso 1.** $p(\lambda) = \lambda^2 - 7\lambda + 10$.
+
+**Paso 2.** $(\lambda - 2)(\lambda - 5) = 0$.
+
+**Comprobación.** $2 + 5 = 7$ y $2 \cdot 5 = 10$.
+
+**Respuesta:** $\boxed{\lambda = 2,\ \lambda = 5}$
+:::
+
+### Ejercicio 5 (nivel 3)
+
+Halla los valores propios de $A = \begin{bmatrix} 2 & 1 & 1 \\ 1 & 2 & 1 \\ 1 & 1 & 2 \end{bmatrix}$. ¿Es invertible?
+
+:::solucion
+**Paso 1.** Desarrollando por la primera fila y llamando $s = 2 - \lambda$: $p(\lambda) = s(s^2 - 1) - 1(s - 1) + 1(1 - s) = s^3 - 3s + 2$.
+
+**Paso 2.** $s^3 - 3s + 2 = (s - 1)^2(s + 2)$. Con $s = 1$ sale $\lambda = 1$, doble, y con $s = -2$ sale $\lambda = 4$. Así que $p(\lambda) = -(\lambda - 1)^2(\lambda - 4)$.
+
+**Paso 3.** 0 no es valor propio, así que $A$ es invertible (frase 14).
+
+**Comprobación.** Con la traza: $1 + 1 + 4 = 6 = 2 + 2 + 2$. Con el determinante: $1 \cdot 1 \cdot 4 = 4$, y $\det(A) = 2(4 - 1) - 1(2 - 1) + 1(1 - 2) = 6 - 1 - 1 = 4$.
+
+**Respuesta:** $\boxed{\lambda = 1 \text{ (multiplicidad 2)},\ \lambda = 4;\ \text{es invertible}}$
+:::
+
+## Resumen
+
+- $p(\lambda) = \det(A - \lambda I)$ tiene grado $n$ y sus raíces son los valores propios.
+- La multiplicidad algebraica de un valor propio es cuántas veces se repite como raíz.
+- Los valores propios suman la traza y multiplican el determinante; en $2 \times 2$, $p(\lambda) = \lambda^2 - \operatorname{tr}(A)\lambda + \det(A)$.
+- En una triangular, los valores propios son los de la diagonal.
+- $A$ es invertible si y solo si 0 no es valor propio.

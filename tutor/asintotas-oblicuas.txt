@@ -1,0 +1,151 @@
+# Asíntotas oblicuas
+
+En esta lección aprendes qué pasa cuando una función no se acerca a una altura fija al alejarse, pero sí a una recta inclinada. Esa recta se llama asíntota oblicua. Aparece, por ejemplo, en cocientes de polinomios cuyo numerador tiene un grado más que el denominador.
+
+## La idea
+
+En la lección anterior viste que si el grado de arriba es mayor que el de abajo, no hay asíntota horizontal: la función crece sin tope. Pero puede crecer de una forma ordenada, pegándose a una recta. Si divides $\dfrac{x^2 + 1}{x - 1}$, obtienes $x + 1 + \dfrac{2}{x - 1}$. Cuando $x$ es grande, el último término es casi 0, y la función es casi $x + 1$.
+
+:::analogia
+Es como un avión que despega: al principio la trayectoria es curva, pero lejos de la pista sube en una línea recta inclinada. La asíntota oblicua es esa línea recta.
+:::
+
+## Cómo se escribe
+
+La recta $y = mx + b$, con $m \ne 0$, es una **asíntota oblicua** de $f$ hacia $+\infty$ si
+
+$$ \lim_{x \to \infty}\left[f(x) - (mx + b)\right] = 0 $$
+
+Lo mismo hacia $-\infty$. La distancia vertical entre la gráfica y la recta se va a 0.
+
+### Método 1: dividir (para cocientes de polinomios)
+
+Si el grado de arriba es exactamente uno más que el de abajo, divide como en "División de polinomios y completar el cuadrado":
+
+$$ \frac{p(x)}{q(x)} = (mx + b) + \frac{r(x)}{q(x)} $$
+
+El resto $r(x)$ tiene grado menor que $q(x)$, así que $\dfrac{r(x)}{q(x)} \to 0$. La asíntota es el cociente, $y = mx + b$, y vale a los dos lados.
+
+### Método 2: dos límites (para todo lo demás)
+
+$$ m = \lim_{x \to \infty} \frac{f(x)}{x} \qquad b = \lim_{x \to \infty}\left[f(x) - mx\right] $$
+
+Si los dos dan números y $m \ne 0$, la asíntota es $y = mx + b$. Se repite con $x \to -\infty$, porque puede salir otra recta.
+
+:::idea
+Una asíntota oblicua es una recta inclinada $y = mx + b$ a la que la gráfica se pega lejos. En un cociente de polinomios con un grado de diferencia, se divide y el cociente es la asíntota. En otros casos, $m = \lim \dfrac{f(x)}{x}$ y $b = \lim [f(x) - mx]$, un lado a la vez.
+:::
+
+## Ejemplo guiado
+
+**Enunciado.** Halla las asíntotas de $f(x) = \dfrac{x^2 + 1}{x - 1}$.
+
+**Paso 1. Grados.** Arriba 2, abajo 1: un grado de diferencia. Puede haber asíntota oblicua.
+
+**Paso 2. División sintética** entre $x - 1$, con $c = 1$ y los coeficientes 1, 0 y 1. Baja el 1 y, columna a columna:
+
+- $1 \cdot 1 = 1$; $0 + 1 = 1$.
+- $1 \cdot 1 = 1$; $1 + 1 = 2$.
+
+Cociente $x + 1$ y resto 2:
+
+$$ \frac{x^2 + 1}{x - 1} = x + 1 + \frac{2}{x - 1} $$
+
+**Paso 3. Asíntota oblicua.** $\dfrac{2}{x - 1} \to 0$ a los dos lados: $y = x + 1$.
+
+**Paso 4. Asíntota vertical.** En $x = 1$ sale $\dfrac{2}{0}$: $x = 1$ es asíntota vertical.
+
+![Gráfica de y = (x² + 1)/(x − 1) con sus asíntotas y = x + 1 y x = 1](fig-asintotas-oblicuas-01.svg)
+<!-- FIGURA:
+Tipo: gráfica, ancho 340.
+Elementos: eje x de −4 a 6 con marcas en −2, 2 y 4. Eje y de −6 a 10 con marcas en −4, 4 y 8. La curva y = (x² + 1)/(x − 1) en línea continua, en dos ramas: una de x = −4 a x = 0.75 y otra de x = 1.25 a x = 6, recortadas a la ventana. Recta punteada y = x + 1, de x = −4 a x = 6. Recta punteada vertical x = 1, de y = −6 a y = 10. Comprobación: la rama izquierda tiene su punto más alto en (−0.414, −0.828) y pasa por (0, −1); la rama derecha tiene su punto más bajo en (2.414, 4.828) y pasa por (3, 5); en x = 6 la curva vale 7.4 y la recta 7.
+Valores: las marcas de los ejes llevan sus números.
+Flechas: ninguna, salvo las puntas de los ejes.
+Etiquetas: "y = x + 1" junto a la recta punteada inclinada, cerca de su extremo izquierdo, debajo. "x = 1" junto a la recta vertical, arriba, a su derecha. Ejes con su letra junto a la punta.
+-->
+
+**Comprobación.** Con $x = 100$, la forma dividida da $f(100) = 101 + \dfrac{2}{99} \approx 101.02$, y la recta da 101. Están a 0.02.
+
+**Respuesta:** asíntota oblicua $\boxed{y = x + 1}$ y asíntota vertical $\boxed{x = 1}$.
+
+## Errores comunes
+
+:::cuidado
+- **Tomar el resto como parte de la asíntota.** La asíntota es solo el cociente. El resto entre el divisor es lo que se va a 0.
+- **Buscar asíntota oblicua con dos grados de diferencia.** Si arriba tiene dos grados más, el cociente es una parábola, no una recta.
+- **Hacer un solo lado con el método 2.** Con raíces, hacia $+\infty$ y hacia $-\infty$ pueden salir rectas distintas.
+- **Olvidar las verticales.** Una función puede tener a la vez asíntota oblicua y verticales.
+:::
+
+## En la práctica
+
+:::practica
+Saber a qué recta se pega una función lejos es la primera pista para dibujarla sin calculadora. En la Unidad 2, el trazado de curvas reúne las asíntotas de esta unidad con lo que dice la derivada sobre dónde sube y dónde baja la función.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+Halla la asíntota oblicua de $f(x) = \dfrac{2x^2 - 3x + 1}{x}$.
+
+:::solucion
+**Paso 1. Dividir término a término** (el divisor es solo $x$): $\dfrac{2x^2}{x} - \dfrac{3x}{x} + \dfrac{1}{x} = 2x - 3 + \dfrac{1}{x}$.
+
+**Paso 2.** $\dfrac{1}{x} \to 0$: la asíntota es $y = 2x - 3$.
+
+**Comprobación.** Con $x = 100$: $f(100) = 197 + 0.01 = 197.01$, y la recta da 197.
+
+**Respuesta:** $\boxed{y = 2x - 3}$ (y la vertical $x = 0$).
+:::
+
+### Ejercicio 2 (nivel 2)
+
+Halla la asíntota oblicua de $f(x) = \dfrac{x^3 + 2x - 1}{x^2 + 1}$.
+
+:::solucion
+**Paso 1. División larga** (el divisor no es de la forma $x - c$). $x^3 \div x^2 = x$. Multiplica: $x(x^2 + 1) = x^3 + x$. Resta: $(x^3 + 2x - 1) - (x^3 + x) = x - 1$.
+
+**Paso 2.** El resto, $x - 1$, tiene grado 1, menor que 2: se para.
+
+$$ \frac{x^3 + 2x - 1}{x^2 + 1} = x + \frac{x - 1}{x^2 + 1} $$
+
+**Paso 3.** $\dfrac{x - 1}{x^2 + 1} \to 0$ (grado de arriba menor). La asíntota es $y = x$.
+
+**Comprobación.** Con $x = 10$: $\dfrac{1019}{101} \approx 10.089$, y la recta da 10. Como $x^2 + 1$ nunca es 0, no hay asíntotas verticales.
+
+**Respuesta:** $\boxed{y = x}$
+:::
+
+### Ejercicio 3 (nivel 3)
+
+Halla las asíntotas oblicuas de $f(x) = \sqrt{x^2 + 4x}$.
+
+:::solucion
+**Paso 1. Hacia $+\infty$, la pendiente.** $\dfrac{\sqrt{x^2 + 4x}}{x} = \dfrac{x\sqrt{1 + \dfrac{4}{x}}}{x} = \sqrt{1 + \dfrac{4}{x}} \to 1$. Así $m = 1$.
+
+**Paso 2. Hacia $+\infty$, el corte.** $\sqrt{x^2 + 4x} - x$ es $\infty - \infty$. Con el conjugado:
+
+$$ \frac{x^2 + 4x - x^2}{\sqrt{x^2 + 4x} + x} = \frac{4x}{x\left(\sqrt{1 + \frac{4}{x}} + 1\right)} \to \frac{4}{2} = 2 $$
+
+Así $b = 2$ y la asíntota es $y = x + 2$.
+
+**Paso 3. Hacia $-\infty$, la pendiente.** Ahora $\sqrt{x^2} = -x$: $\dfrac{-x\sqrt{1 + \dfrac{4}{x}}}{x} \to -1$. Así $m = -1$.
+
+**Paso 4. Hacia $-\infty$, el corte.** $f(x) - (-1)x = \sqrt{x^2 + 4x} + x$. Con el conjugado:
+
+$$ \frac{x^2 + 4x - x^2}{\sqrt{x^2 + 4x} - x} = \frac{4x}{-x\left(\sqrt{1 + \frac{4}{x}} + 1\right)} \to \frac{4}{-2} = -2 $$
+
+Así $b = -2$ y la asíntota es $y = -x - 2$.
+
+**Comprobación.** Completando el cuadrado, $x^2 + 4x = (x + 2)^2 - 4$. Lejos, el $-4$ pesa poco y $\sqrt{(x + 2)^2} = \lvert x + 2 \rvert$, que es $x + 2$ a la derecha y $-x - 2$ a la izquierda.
+
+**Respuesta:** $\boxed{y = x + 2}$ hacia $+\infty$ y $\boxed{y = -x - 2}$ hacia $-\infty$.
+:::
+
+## Resumen
+
+- $y = mx + b$ es asíntota oblicua si $f(x) - (mx + b) \to 0$ al alejarse.
+- Cociente de polinomios con un grado de diferencia: se divide, y el cociente es la asíntota.
+- En otros casos: $m = \lim \dfrac{f(x)}{x}$ y $b = \lim [f(x) - mx]$, un lado a la vez.
+- Una función puede tener asíntotas oblicuas distintas a cada lado y, además, verticales.

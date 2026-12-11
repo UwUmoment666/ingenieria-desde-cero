@@ -1,0 +1,171 @@
+# Distribución geométrica
+
+Un equipo intenta conectarse a una red y lo logra en cada intento con probabilidad 0.2. ¿Cuántos intentos tendrá que hacer? La binomial contaba éxitos en un número fijo de ensayos; aquí el número de ensayos es lo que no sabes. Se repite hasta el primer éxito, y el número del ensayo en que llega sigue la **distribución geométrica**.
+
+## La idea
+
+Para que el primer éxito llegue en el ensayo 3, los dos primeros tienen que fallar y el tercero salir bien: $q \cdot q \cdot p$. En general, el primer éxito en el ensayo $x$ necesita $x - 1$ fracasos seguidos y luego un éxito.
+
+Cada ensayo más es menos probable que el anterior, porque exige un fracaso más. Por eso las barras bajan, cada una $q$ veces la anterior, como una escalera.
+
+![Función de probabilidad geométrica con p = 0.2](fig-distribucion-geometrica-01.svg)
+
+<!-- FIGURA:
+Tipo: gráfica de función de probabilidad, ancho 340.
+Elementos: eje horizontal "x" con marcas de 1 a 10. Eje vertical "f(x)" de 0 a 0.25 con marcas cada 0.05. En cada x de 1 a 10, un segmento vertical de línea continua desde el eje hasta su altura, con un punto lleno arriba.
+Valores: x = 1: 0.2; 2: 0.16; 3: 0.128; 4: 0.1024; 5: 0.0819; 6: 0.0655; 7: 0.0524; 8: 0.0419; 9: 0.0336; 10: 0.0268.
+Flechas: ninguna.
+Etiquetas: encima de los tres primeros puntos, su valor: "0.2", "0.16", "0.128". Arriba a la derecha: "p = 0.2".
+-->
+
+:::analogia
+Es como intentar encestar desde media cancha hasta lograrlo. Si encestas uno de cada cinco, lo más probable es lograrlo al primer intento, pero en promedio necesitas cinco.
+:::
+
+## Cómo se escribe
+
+Con ensayos de Bernoulli independientes de probabilidad de éxito $p$, $X$ es el número del ensayo en que sale el **primer éxito**:
+
+$$ f(x) = q^{x - 1}\,p, \quad x = 1, 2, 3, \dots $$
+
+**Esperar más de $x$.** $X > x$ quiere decir que los primeros $x$ ensayos fallaron: $P(X > x) = q^x$, y por complemento $P(X \le x) = 1 - q^x$.
+
+**Media y varianza:**
+
+$$ \mu = \frac{1}{p} \qquad \sigma^2 = \frac{q}{p^2} $$
+
+Para comprobar que las $f$ suman 1 se usa la serie geométrica, $\sum_{x=1}^{\infty} q^{x - 1} = \dfrac{1}{1 - q} = \dfrac{1}{p}$; la media y la varianza salen de derivar esa serie. Aquí se dan hechas.
+
+**Sin memoria.** Si ya fallaron $m$ ensayos, la probabilidad de esperar $n$ más es la misma que al principio: $P(X > m + n \mid X > m) = P(X > n)$. Los ensayos no se acuerdan de los fracasos anteriores.
+
+:::idea
+Primer éxito en el ensayo $x$: $f(x) = q^{x - 1}p$. $P(X > x) = q^x$. Media $1/p$ y varianza $q/p^2$.
+:::
+
+## Ejemplo guiado
+
+**Enunciado.** Cada intento de conexión sale bien con probabilidad 0.2, de forma independiente. Calcula la probabilidad de conectarse justo en el tercer intento, la de conectarse en tres intentos o menos, y el número medio de intentos.
+
+**Paso 1.** $p = 0.2$, $q = 0.8$. $f(3) = 0.8^2 \cdot 0.2 = 0.128$.
+
+**Paso 2.** $P(X \le 3) = 1 - q^3 = 1 - 0.512 = 0.488$.
+
+**Paso 3.** $\mu = 1/0.2 = 5$ intentos.
+
+**Comprobación.** Sumando: $f(1) + f(2) + f(3) = 0.2 + 0.16 + 0.128 = 0.488$.
+
+**Respuesta:** $P(X = 3) = 0.128$, $\boxed{P(X \le 3) = 0.488}$ y $\mu = 5$ intentos.
+
+## Errores comunes
+
+:::cuidado
+- **Usar $q^x p$ en vez de $q^{x - 1}p$.** Antes del éxito del ensayo $x$ hay $x - 1$ fracasos, no $x$.
+- **Confundirla con la binomial.** En la binomial $n$ está fijo y cuentas éxitos; aquí cuentas ensayos hasta el primero.
+- **Creer que tras muchos fracasos "ya toca".** Sin memoria: la probabilidad del siguiente sigue siendo $p$.
+- **Usar `dgeom(x, p)` en R sin restar 1.** R cuenta fracasos, no ensayos (abajo).
+:::
+
+## En la práctica
+
+:::practica
+En R, `dgeom` y `pgeom` cuentan los **fracasos antes del primer éxito**, no el número del ensayo como en esta lección. Por eso, para el ensayo $x$ se escribe `dgeom(x - 1, prob = p)`, y para $P(X \le x)$, `pgeom(x - 1, prob = p)`. Si quieres ver de dónde salen la suma y la media, la lección "Serie geométrica" de Ecuaciones diferenciales es una buena lectura para profundizar.
+:::
+
+```r
+p <- 0.2
+dgeom(3 - 1, prob = p)
+pgeom(3 - 1, prob = p)
+```
+
+```salida
+[1] 0.128
+[1] 0.488
+```
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+Una prueba detecta una falla con probabilidad 0.1 en cada intento, de forma independiente. ¿Cuál es la probabilidad de que la primera detección sea en el quinto intento?
+
+:::solucion
+**Paso 1.** $f(5) = 0.9^4 \cdot 0.1 = 0.6561 \cdot 0.1 = 0.06561 \approx 0.0656$.
+
+**Comprobación.** Hacen falta cuatro fallos ($0.9^4$) y luego un acierto (0.1).
+
+**Respuesta:** $\boxed{0.0656}$
+:::
+
+### Ejercicio 2 (nivel 1)
+
+Con $p = 0.3$, ¿cuál es la probabilidad de necesitar más de 4 ensayos para el primer éxito?
+
+:::solucion
+**Paso 1.** $P(X > 4) = q^4 = 0.7^4 = 0.2401$.
+
+**Comprobación.** $P(X \le 4) = 1 - 0.2401 = 0.7599$, y por suma: $0.3 + 0.21 + 0.147 + 0.1029 = 0.7599$.
+
+**Respuesta:** $\boxed{0.2401}$
+:::
+
+### Ejercicio 3 (nivel 2)
+
+Una máquina expendedora entrega el producto al primer intento con probabilidad 0.25 (los intentos son independientes). Calcula la media y la desviación estándar del número de intentos hasta que entrega.
+
+:::solucion
+**Paso 1.** $\mu = 1/0.25 = 4$ intentos.
+
+**Paso 2.** $\sigma^2 = 0.75/0.25^2 = 0.75/0.0625 = 12$, y $\sigma = \sqrt{12} \approx 3.4641$.
+
+**Comprobación.** La desviación estándar es casi tan grande como la media: hay rachas largas, como dice la escalera de barras que baja despacio.
+
+**Respuesta:** $\mu = 4$ y $\boxed{\sigma \approx 3.4641}$.
+:::
+
+### Ejercicio 4 (nivel 2)
+
+Con la máquina del ejercicio 3, este programa calcula varias probabilidades. Di qué es cada número y explica por qué el programa escribe `x - 1`.
+
+```r
+x <- 1:4
+round(dgeom(x - 1, prob = 0.25), 4)
+1 - pgeom(4 - 1, prob = 0.25)
+```
+
+```salida
+[1] 0.2500 0.1875 0.1406 0.1055
+[1] 0.3164062
+```
+
+:::solucion
+**Paso 1.** La primera línea da $f(1)$ a $f(4)$: 0.25, 0.1875, 0.1406 y 0.1055.
+
+**Paso 2.** La segunda es $1 - P(X \le 4) = P(X > 4) \approx 0.3164$.
+
+**Paso 3.** R cuenta fracasos antes del éxito: el ensayo $x$ tiene $x - 1$ fracasos antes, y por eso `x - 1`.
+
+**Comprobación.** $P(X > 4) = 0.75^4 = 0.31640625$, y $f(2) = 0.75 \cdot 0.25 = 0.1875$.
+
+**Respuesta:** $f(1)$ a $f(4)$ y $\boxed{P(X > 4) \approx 0.3164}$.
+:::
+
+### Ejercicio 5 (nivel 3)
+
+Con $p = 0.3$, ya fallaron los primeros 4 ensayos. ¿Cuál es la probabilidad de que el primer éxito llegue después del ensayo 7? Compárala con $P(X > 3)$.
+
+:::solucion
+**Paso 1.** $P(X > 7 \mid X > 4) = \dfrac{P(X > 7)}{P(X > 4)} = \dfrac{0.7^7}{0.7^4} = 0.7^3 = 0.343$.
+
+**Paso 2.** $P(X > 3) = 0.7^3 = 0.343$: es lo mismo.
+
+**Comprobación.** Es la falta de memoria: tras 4 fracasos, esperar 3 más es como empezar de cero.
+
+**Respuesta:** $\boxed{0.343}$, igual que $P(X > 3)$.
+:::
+
+## Resumen
+
+- $X$: ensayo del primer éxito. $f(x) = q^{x - 1}p$, $x = 1, 2, \dots$
+- $P(X > x) = q^x$ y $P(X \le x) = 1 - q^x$.
+- $\mu = 1/p$, $\sigma^2 = q/p^2$.
+- Sin memoria. En R, `dgeom(x - 1, prob = p)`.

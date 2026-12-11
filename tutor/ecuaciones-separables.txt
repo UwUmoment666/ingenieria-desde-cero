@@ -1,0 +1,162 @@
+# Ecuaciones separables
+
+Es el primer método para resolver una ecuación diferencial y el que más vas a usar. Ya lo aplicaste sin ponerle nombre en "Movimiento con aceleración variable", cuando separaste la velocidad y el tiempo para integrar cada uno por su lado. Aquí lo haces en general.
+
+## La idea
+
+Si la derivada se puede escribir como algo que depende solo de $x$ por algo que depende solo de $y$, puedes llevar todo lo de $y$ a un lado y todo lo de $x$ al otro. Cada lado se integra por separado, y la ecuación queda resuelta con dos integrales.
+
+:::analogia
+Es como ordenar una mezcla de tornillos y tuercas en dos cajas. Mientras estén mezclados no puedes contarlos; separados, cada caja se cuenta sola.
+:::
+
+## Cómo se escribe
+
+Una ecuación es **separable** si se puede escribir como
+
+$$ \frac{dy}{dx} = g(x)\,h(y) $$
+
+Si $h(y) \neq 0$, divides entre $h(y)$, pasas $dx$ al otro lado e integras:
+
+$$ \int \frac{dy}{h(y)} = \int g(x)\,dx $$
+
+Al integrar aparece una constante $C$, una sola, porque las dos de cada lado se juntan. Muchas veces esa constante termina dentro de otra expresión: por ejemplo, $e^{x^2 + C} = e^C e^{x^2}$. Como $e^C$ es otra constante, la llamamos $c$ y escribimos $c\,e^{x^2}$. Así se escriben las constantes en toda la unidad: $C$ mientras integras y $c$ cuando absorbe otras.
+
+:::idea
+Si $\dfrac{dy}{dx} = g(x)\,h(y)$, separas $\dfrac{dy}{h(y)} = g(x)\,dx$ e integras cada lado. Al dividir entre $h(y)$ puedes perder las soluciones constantes donde $h(y) = 0$: revísalas aparte.
+:::
+
+## Ejemplo guiado
+
+### Ejemplo 1. Una exponencial
+
+**Enunciado.** Resuelve $y' = 2xy$.
+
+**Paso 1. Separa.** $\dfrac{dy}{y} = 2x\,dx$, si $y \neq 0$.
+
+**Paso 2. Integra.** $\ln\lvert y\rvert = x^2 + C$.
+
+**Paso 3. Despeja.** $\lvert y\rvert = e^C e^{x^2}$, así que $y = \pm e^C e^{x^2}$. Llamando $c = \pm e^C$: $y = c\,e^{x^2}$.
+
+**Paso 4. La solución perdida.** Al dividir entre $y$ supusiste $y \neq 0$. Pero $y = 0$ también cumple la ecuación ($0 = 0$), y aparece en la fórmula con $c = 0$.
+
+**Comprobación.** $y' = 2xc\,e^{x^2} = 2x\,y$.
+
+**Respuesta:** $\boxed{y = c\,e^{x^2}}$
+
+### Ejemplo 2. El dato elige el signo
+
+**Enunciado.** Resuelve $y' = \dfrac{x}{y}$ con $y(0) = -2$.
+
+**Paso 1. Separa e integra.** $y\,dy = x\,dx$, así que $\dfrac{y^2}{2} = \dfrac{x^2}{2} + C$, o $y^2 = x^2 + 2C$.
+
+**Paso 2. Usa el dato.** $(-2)^2 = 0 + 2C$, así que $2C = 4$ y $y^2 = x^2 + 4$.
+
+**Paso 3. Elige la raíz.** $y = \pm\sqrt{x^2 + 4}$. El dato es negativo, así que va el signo menos.
+
+**Comprobación.** $y' = -\dfrac{x}{\sqrt{x^2 + 4}} = \dfrac{x}{y}$, y $y(0) = -\sqrt4 = -2$.
+
+**Respuesta:** $\boxed{y = -\sqrt{x^2 + 4}}$
+
+## Errores comunes
+
+:::cuidado
+- **Olvidar la constante, o ponerla al final.** Va al integrar, antes de despejar. $\ln\lvert y\rvert = x^2$ y luego "$+\,c$" da $y = e^{x^2} + c$, que no es solución.
+- **Perder soluciones al dividir.** Si divides entre $h(y)$, revisa los valores donde $h(y) = 0$: son soluciones constantes.
+- **Separar lo que no se separa.** $y' = x + y$ no es separable: una suma no se escribe como "algo de $x$ por algo de $y$".
+:::
+
+## En la práctica
+
+:::practica
+La caída de un objeto con arrastre, la descarga de un capacitor y el crecimiento de una población son ecuaciones separables. Por eso este método aparece en casi todas las aplicaciones de primer orden de esta unidad.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+Resuelve $y' = 3x^2 y$.
+
+:::solucion
+**Paso 1.** $\dfrac{dy}{y} = 3x^2\,dx$.
+
+**Paso 2.** $\ln\lvert y\rvert = x^3 + C$, así que $y = c\,e^{x^3}$ (con $c = 0$ sale la solución $y = 0$).
+
+**Comprobación.** $y' = 3x^2 c\,e^{x^3} = 3x^2 y$.
+
+**Respuesta:** $\boxed{y = c\,e^{x^3}}$
+:::
+
+### Ejercicio 2 (nivel 1)
+
+Resuelve $y' = e^{x - y}$.
+
+:::solucion
+**Paso 1.** $e^{x - y} = e^x e^{-y}$, así que $e^y\,dy = e^x\,dx$.
+
+**Paso 2.** $e^y = e^x + C$.
+
+**Paso 3.** $y = \ln(e^x + C)$. Aquí la constante queda dentro del logaritmo y no se renombra.
+
+**Comprobación.** $y' = \dfrac{e^x}{e^x + C}$ y $e^{x - y} = \dfrac{e^x}{e^{y}} = \dfrac{e^x}{e^x + C}$.
+
+**Respuesta:** $\boxed{y = \ln(e^x + C)}$
+:::
+
+### Ejercicio 3 (nivel 2)
+
+Resuelve $y' = 1 + y^2$ con $y(0) = 0$.
+
+:::solucion
+**Paso 1.** $\dfrac{dy}{1 + y^2} = dx$. Aquí $1 + y^2$ nunca es cero: no se pierde nada.
+
+**Paso 2.** $\arctan y = x + C$. Con el dato, $\arctan 0 = 0 + C$, así que $C = 0$.
+
+**Paso 3.** $y = \tan x$, en el intervalo $-\tfrac{\pi}{2} < x < \tfrac{\pi}{2}$.
+
+**Comprobación.** $y' = \sec^2 x = 1 + \tan^2 x = 1 + y^2$ y $\tan 0 = 0$.
+
+**Respuesta:** $\boxed{y = \tan x}$
+:::
+
+### Ejercicio 4 (nivel 2)
+
+Resuelve $y' = y^2$ con $y(0) = \tfrac12$.
+
+:::solucion
+**Paso 1.** $\dfrac{dy}{y^2} = dx$, así que $-\dfrac1y = x + C$.
+
+**Paso 2.** Con el dato, $-2 = 0 + C$: $C = -2$.
+
+**Paso 3.** $-\dfrac1y = x - 2$, así que $y = \dfrac{1}{2 - x}$.
+
+**Comprobación.** $y' = \dfrac{1}{(2 - x)^2} = y^2$ y $y(0) = \tfrac12$.
+
+**Respuesta:** $\boxed{y = \dfrac{1}{2 - x}}$
+:::
+
+### Ejercicio 5 (nivel 3)
+
+Resuelve $x\,y' = y + y^2$ con $y(1) = 1$. ¿Qué soluciones se pierden al separar?
+
+:::solucion
+**Paso 1.** $\dfrac{dy}{y(1 + y)} = \dfrac{dx}{x}$. Con "Fracciones parciales con factores lineales": $\dfrac{1}{y(1 + y)} = \dfrac1y - \dfrac{1}{1 + y}$.
+
+**Paso 2.** $\ln\lvert y\rvert - \ln\lvert 1 + y\rvert = \ln\lvert x\rvert + C$, así que $\dfrac{y}{1 + y} = c\,x$.
+
+**Paso 3.** Con el dato: $\dfrac12 = c$. Entonces $2y = x(1 + y)$, $y(2 - x) = x$ y $y = \dfrac{x}{2 - x}$.
+
+**Paso 4.** Al dividir entre $y(1 + y)$ se pierden $y = 0$ y $y = -1$, que también son soluciones ($0 = 0$ y $0 = -1 + 1$).
+
+**Comprobación.** $y' = \dfrac{2}{(2 - x)^2}$, así que $x\,y' = \dfrac{2x}{(2 - x)^2}$; y $y + y^2 = \dfrac{x(2 - x) + x^2}{(2 - x)^2} = \dfrac{2x}{(2 - x)^2}$. Además $y(1) = 1$.
+
+**Respuesta:** $\boxed{y = \dfrac{x}{2 - x};\ \text{se pierden } y = 0 \text{ y } y = -1}$
+:::
+
+## Resumen
+
+- Una ecuación es separable si $\dfrac{dy}{dx} = g(x)\,h(y)$.
+- Se separa, $\dfrac{dy}{h(y)} = g(x)\,dx$, y se integra cada lado con una sola constante.
+- La constante se escribe $C$ al integrar y $c$ cuando absorbe otras, como $e^C$.
+- Los valores donde $h(y) = 0$ son soluciones constantes que se pierden al dividir.

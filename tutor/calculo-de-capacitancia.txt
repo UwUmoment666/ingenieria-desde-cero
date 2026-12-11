@@ -1,0 +1,170 @@
+# Cálculo de capacitancia
+
+En Circuitos Eléctricos la capacitancia de un capacitor era un dato del enunciado. En esta lección aprendes de dónde sale: de la forma y del tamaño de sus dos conductores. Con una sola receta calculas la de tres capacitores: de placas paralelas, coaxial y esférico.
+
+## La idea
+
+Un capacitor son dos conductores separados. Si pasas carga de uno al otro, uno queda con $+Q$ y el otro con $-Q$, y entre ellos aparece una diferencia de potencial $V$. Mientras más carga pasas, más diferencia de potencial: las dos crecen juntas, en proporción.
+
+La **capacitancia** dice cuánta carga cabe por cada voltio:
+
+$$ C = \frac{Q}{V} $$
+
+Se mide en faradios: 1 F es 1 C por cada voltio.
+
+:::analogia
+Piensa en dos vasos, uno ancho y otro angosto, a los que les echas la misma cantidad de agua. En el angosto el nivel sube mucho; en el ancho, poco. El vaso ancho "aguanta" más agua por cada poco que sube el nivel. Un capacitor de capacitancia grande es como el vaso ancho: guarda mucha carga con poca diferencia de potencial.
+:::
+
+## Cómo se escribe
+
+### La receta
+
+1. Pon $+Q$ en un conductor y $-Q$ en el otro.
+2. Calcula el campo entre ellos con la ley de Gauss.
+3. Calcula la diferencia de potencial con la integral de línea del campo, del conductor negativo al positivo. Con el signo menos de la lección "Potencial eléctrico", sale positiva.
+4. Divide: $C = \dfrac{Q}{V}$. La $Q$ se va, y queda algo que solo depende de la forma.
+
+![Los tres capacitores en corte, con sus medidas](fig-calculo-de-capacitancia-01.svg)
+<!-- FIGURA:
+Tipo: ilustración en tres paneles del mismo tamaño, lado a lado.
+Elementos: Panel izquierdo: dos rectángulos horizontales delgados, uno encima del otro, del mismo largo, con su sección rayada en diagonal: son las placas vistas de canto. Una cota vertical, de línea auxiliar punteada con una marca corta en cada extremo, a la derecha, de la cara de abajo de la placa de arriba a la cara de arriba de la placa de abajo. Panel central: un círculo pequeño con su sección rayada en el centro, y un anillo rayado con el mismo centro, de radio interior igual a tres veces el del círculo: es el coaxial en corte. Dos cotas desde el centro, de línea auxiliar punteada con una marca corta en cada extremo: una hacia la derecha hasta el borde del círculo y otra hacia arriba a la izquierda hasta el borde interior del anillo. Panel derecho: igual que el central, pero es el corte de dos esferas concéntricas: un círculo rayado en el centro y un anillo rayado alrededor, con las mismas dos cotas.
+Valores: ninguno.
+Flechas: ninguna.
+Etiquetas: Panel izquierdo: a la derecha de la cota, "d"; encima de la placa de arriba, "+Q"; debajo de la placa de abajo, "−Q"; junto a la placa de arriba, a la izquierda, "S". Paneles central y derecho: a la derecha del círculo pequeño, fuera de él, a la altura de la cota de la derecha, "a"; junto a la cota de arriba a la izquierda, "b". Debajo de cada panel, su nombre: "placas paralelas", "coaxial" y "esférico".
+-->
+
+### Placas paralelas
+
+Dos placas de área $S$ separadas una distancia $d$, pequeña comparada con el tamaño de las placas. Con la carga $\pm Q$, cada placa tiene densidad $\rho_S = \dfrac{Q}{S}$ en su cara de dentro. Por la lección "Condiciones de frontera en un conductor", el campo entre ellas es $E = \dfrac{\rho_S}{\varepsilon_0} = \dfrac{Q}{\varepsilon_0 S}$, uniforme. La diferencia de potencial es $V = E \cdot d$:
+
+$$ V = \frac{Q\,d}{\varepsilon_0 S} \qquad \text{y dividiendo:} \qquad C = \frac{\varepsilon_0 S}{d} $$
+
+### Coaxial
+
+Un conductor interior de radio $a$ y uno exterior de radio interior $b$, de largo $\ell$. Con la ley de Gauss y un cilindro de radio $r$ entre ellos, $E = \dfrac{Q}{2\pi\varepsilon_0\,\ell\,r}$. Integrando de $a$ a $b$, con la integral de $\dfrac{1}{r}$ de la tabla:
+
+$$ V = \frac{Q}{2\pi\varepsilon_0\,\ell} \ln\frac{b}{a} \qquad \text{y dividiendo:} \qquad C = \frac{2\pi\varepsilon_0\,\ell}{\ln(b/a)} $$
+
+### Esférico
+
+Una esfera de radio $a$ dentro de una cáscara de radio interior $b$. Entre ellas, el campo es el de una carga puntual, y la diferencia de potencial es la de la lección "Potencial eléctrico":
+
+$$ V = \frac{Q}{4\pi\varepsilon_0}\left(\frac{1}{a} - \frac{1}{b}\right) \qquad \text{y dividiendo:} \qquad C = \frac{4\pi\varepsilon_0\,a\,b}{b - a} $$
+
+Si la cáscara está muy lejos, $b$ es enorme, $\dfrac{1}{b}$ es casi cero y queda la capacitancia de una **esfera sola**: $C = 4\pi\varepsilon_0\,a$.
+
+:::idea
+La capacitancia es $C = \dfrac{Q}{V}$, y solo depende de la forma. Placas: $\dfrac{\varepsilon_0 S}{d}$. Coaxial: $\dfrac{2\pi\varepsilon_0\,\ell}{\ln(b/a)}$. Esférico: $\dfrac{4\pi\varepsilon_0\,a\,b}{b - a}$. Esfera sola: $4\pi\varepsilon_0\,a$.
+:::
+
+## Ejemplo guiado
+
+### Ejemplo 1. Placas paralelas
+
+**Enunciado.** Un capacitor de placas paralelas tiene placas de 0.01 m² separadas 1 mm, con aire entre ellas. Calcula su capacitancia.
+
+**Paso 1. Pasa los datos a unidades sin prefijo.** $S = 0.01\ \text{m}^2$ y $d = 0.001\ \text{m}$.
+
+**Paso 2. Usa la fórmula.**
+
+$$ C = \frac{8.854 \times 10^{-12} \cdot 0.01}{0.001}\ \text{F} = 8.854 \times 10^{-11}\ \text{F} \approx 88.5\ \text{pF} $$
+
+**Comprobación.** Con 100 V, la carga es $Q = C\,V \approx 8.85 \times 10^{-9}\ \text{C}$, la densidad $\rho_S = \dfrac{Q}{S} \approx 885\ \text{nC/m}^2$ y el campo $E = \dfrac{\rho_S}{\varepsilon_0} \approx 100\ \text{kV/m}$. Por el milímetro de separación, $E \cdot d = 100\ \text{V}$, el voltaje de partida. Coincide.
+
+**Respuesta:** $\boxed{C = 88.5\ \text{pF}}$
+
+### Ejemplo 2. Coaxial y esférico
+
+**Enunciado.** a) Un coaxial tiene radios 1 mm y 4 mm y mide 1 m de largo. b) Un capacitor esférico tiene radios 20 mm y 50 mm. Calcula las dos capacitancias, con aire.
+
+**Paso 1. Coaxial.** Con $\ell = 1\ \text{m}$ y $\dfrac{b}{a} = 4$:
+
+$$ C = \frac{2\pi \cdot 8.854 \times 10^{-12} \cdot 1}{\ln 4}\ \text{F} \approx \frac{5.563 \times 10^{-11}}{1.386}\ \text{F} \approx 4.013 \times 10^{-11}\ \text{F} \approx 40.1\ \text{pF} $$
+
+**Paso 2. Esférico.** Con $a = 0.02\ \text{m}$ y $b = 0.05\ \text{m}$:
+
+$$ C = \frac{4\pi \cdot 8.854 \times 10^{-12} \cdot 0.02 \cdot 0.05}{0.03}\ \text{F} \approx 3.709 \times 10^{-12}\ \text{F} \approx 3.71\ \text{pF} $$
+
+**Comprobación.** En la lección "Ecuaciones de Poisson y de Laplace", el mismo coaxial a 50 V tenía un campo de 18.0 kV/m a 2 mm. Con la ley de Gauss, la carga por metro que da ese campo es $Q = 2\pi\varepsilon_0 \cdot 0.002 \cdot 18\,034\ \text{C} \approx 2.006 \times 10^{-9}\ \text{C}$, y $\dfrac{2.006 \times 10^{-9}}{50}\ \text{F} \approx 40.1\ \text{pF}$. Coincide.
+
+**Respuesta:** a) $\boxed{C = 40.1\ \text{pF}}$. b) $\boxed{C = 3.71\ \text{pF}}$
+
+## Errores comunes
+
+:::cuidado
+- **Dejar el área en milímetros cuadrados.** Pasa cada lado a metros antes de multiplicar. 20 mm por 30 mm son $6 \times 10^{-4}$ m², no 600.
+- **Usar logaritmo en base 10.** En el coaxial va $\ln$, el logaritmo natural.
+- **Pensar que la capacitancia depende de la carga o del voltaje.** $C = \dfrac{Q}{V}$, pero si duplicas $Q$, $V$ también se duplica. $C$ solo depende de la forma.
+- **Usar la fórmula de placas con placas muy separadas.** Solo vale si la separación es pequeña comparada con el tamaño de las placas; si no, el campo de los bordes cuenta.
+:::
+
+## En la práctica
+
+:::practica
+La fórmula de placas explica por qué los capacitores reales son como son: para tener mucha capacitancia hace falta mucha área y muy poca separación. Por eso muchos se fabrican con dos láminas metálicas muy delgadas, separadas por una capa aislante finísima y enrolladas.
+
+En la Unidad 2 verás que poner un material aislante entre las placas, en lugar de aire, multiplica la capacitancia.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+Un capacitor de placas paralelas tiene placas de 20 mm por 30 mm separadas 0.5 mm, con aire. Calcula su capacitancia.
+
+:::solucion
+**Paso 1.** Pasa a metros: $S = 0.02 \cdot 0.03\ \text{m}^2 = 6 \times 10^{-4}\ \text{m}^2$ y $d = 5 \times 10^{-4}\ \text{m}$.
+
+**Paso 2.** Usa la fórmula.
+
+$$ C = \frac{8.854 \times 10^{-12} \cdot 6 \times 10^{-4}}{5 \times 10^{-4}}\ \text{F} \approx 1.062 \times 10^{-11}\ \text{F} \approx 10.6\ \text{pF} $$
+
+**Comprobación.** El cociente $\dfrac{S}{d}$ es 1.2 m, y $8.854 \times 10^{-12} \cdot 1.2 \approx 1.06 \times 10^{-11}$.
+
+**Respuesta:** $\boxed{C = 10.6\ \text{pF}}$
+:::
+
+### Ejercicio 2 (nivel 2)
+
+Un cable coaxial tiene un conductor interior de radio 0.5 mm y un conductor exterior de radio interior 3 mm. Calcula la capacitancia de 100 m de cable, con aire.
+
+:::solucion
+**Paso 1.** El cociente de radios no necesita metros: $\dfrac{b}{a} = \dfrac{3}{0.5} = 6$, y $\ln 6 \approx 1.792$.
+
+**Paso 2.** Usa la fórmula con $\ell = 100\ \text{m}$.
+
+$$ C = \frac{2\pi \cdot 8.854 \times 10^{-12} \cdot 100}{1.792}\ \text{F} \approx 3.105 \times 10^{-9}\ \text{F} \approx 3.10\ \text{nF} $$
+
+**Comprobación.** Por metro son 31.0 pF. Es del orden del coaxial del ejemplo 2, 40.1 pF por metro, y algo menor porque sus radios están más separados en proporción, 6 contra 4.
+
+**Respuesta:** $\boxed{C = 3.10\ \text{nF}}$
+:::
+
+### Ejercicio 3 (nivel 3)
+
+Una esfera conductora sola, de radio 100 mm, está en el aire lejos de todo.
+
+a) Calcula su capacitancia.
+
+b) Un capacitor necesita dos conductores. ¿Dónde está el otro?
+
+:::solucion
+**Paso 1.** Para el literal a), usa la fórmula de la esfera sola con $a = 0.1\ \text{m}$.
+
+$$ C = 4\pi \cdot 8.854 \times 10^{-12} \cdot 0.1\ \text{F} \approx 1.113 \times 10^{-11}\ \text{F} \approx 11.1\ \text{pF} $$
+
+**Paso 2.** Para el literal b), el otro conductor es la cáscara del capacitor esférico llevada muy lejos. En la práctica, son los objetos lejanos que están a 0 V, que hacen de referencia, como el punto muy lejano de la lección "Potencial eléctrico".
+
+**Comprobación.** En la lección "Conductores en equilibrio electrostático", una esfera de 100 mm con 5 nC estaba a 449.4 V. Con la capacitancia: $\dfrac{5 \times 10^{-9}}{1.113 \times 10^{-11}}\ \text{V} \approx 449\ \text{V}$. Coincide.
+
+**Respuesta:** a) $\boxed{C = 11.1\ \text{pF}}$. b) El otro conductor son los objetos lejanos a 0 V, la referencia.
+:::
+
+## Resumen
+
+- La capacitancia es $C = \dfrac{Q}{V}$, en faradios, y solo depende de la forma de los conductores.
+- Receta: poner $\pm Q$, campo con Gauss, diferencia de potencial con la integral de línea, dividir.
+- Placas paralelas: $C = \dfrac{\varepsilon_0 S}{d}$.
+- Coaxial: $C = \dfrac{2\pi\varepsilon_0\,\ell}{\ln(b/a)}$.
+- Esférico: $C = \dfrac{4\pi\varepsilon_0\,a\,b}{b - a}$; esfera sola: $C = 4\pi\varepsilon_0\,a$.

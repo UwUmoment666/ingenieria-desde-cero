@@ -1,0 +1,482 @@
+# Ejercicios tipo examen: Unidad 7
+
+Un programa que lee archivos depende de algo que no controla: el archivo puede no estar, tener una línea vacía o una palabra donde iba un número. Estos ocho problemas van de encontrar un archivo perdido a escribir una función que lee lo que pueda y no se detiene por nada, pasando por informes, registros y tablas con NumPy.
+
+## Cómo usar esta página
+
+- Resuelve cada ejercicio en papel y después escríbelo en IDLE para ejecutarlo. Abre la solución solo cuando tu programa funcione o cuando lleves veinte minutos atascado en un literal.
+- Guarda cada archivo de datos en la misma carpeta que el programa, con el nombre exacto que dice el enunciado.
+- Abre siempre con `with` y `encoding="utf-8"`, y los CSV, además, con `newline=""`.
+- Todo se resuelve con lo de las Unidades 1 a 7.
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 3)
+
+Ana guardó su programa en la carpeta `fp` y le escribió a un compañero: "mi programa no encuentra `medidas.txt`, pero el archivo está ahí". En la carpeta de su programa hay un solo archivo de datos, este, que se llama `medidas.txt`:
+
+```texto
+3.2
+3.4
+```
+
+a) Da tres causas por las que un programa no encuentra un archivo que sí existe, y cómo comprobar cada una.
+
+b) Escribe una función `primer_existente(nombres)` que reciba una lista de nombres y devuelva el primero que existe, o `""` si no existe ninguno. Pruébala con `["medidas.csv", "medida.txt", "medidas.txt"]` y con `["a.txt", "b.txt"]`.
+
+c) Ana ejecuta el programa desde una terminal abierta en su carpeta de Descargas, en vez de usar Run Module. ¿Lo encuentra con la ruta `"medidas.txt"`? ¿Qué ruta funcionaría en los dos casos?
+
+:::solucion
+**Paso 1 (literal a).** Tres causas típicas:
+- **Otra carpeta.** El archivo está en otra carpeta que el programa. Se comprueba mirando las dos carpetas en el explorador, o con `os.path.exists("medidas.txt")`.
+- **Otro nombre.** Una letra distinta (`medida.txt`) o un espacio de más. Se comprueba copiando el nombre desde el explorador.
+- **Extensión escondida.** Windows oculta las extensiones, y el archivo puede ser `medidas.txt.txt` o `medidas.csv`. Se comprueba activando "Extensiones de nombre de archivo" en el explorador.
+
+**Paso 2 (literal b).** La función recorre la lista y devuelve en cuanto encuentra uno; si termina el ciclo sin encontrar, devuelve la cadena vacía:
+
+```python
+import os
+
+
+def primer_existente(nombres):
+    """Devuelve el primer nombre que existe, o ""."""
+    for nombre in nombres:
+        if os.path.exists(nombre):
+            return nombre
+    return ""
+
+
+print(primer_existente(["medidas.csv", "medida.txt",
+                        "medidas.txt"]))
+print(primer_existente(["a.txt", "b.txt"]) == "")
+```
+
+```salida
+medidas.txt
+True
+```
+
+**Paso 3 (literal c).** Desde una terminal, la carpeta de trabajo es Descargas, así que `"medidas.txt"` se busca en Descargas y no se encuentra. Una ruta absoluta, como `C:/Users/ana/fp/medidas.txt`, funciona en los dos casos, aunque solo en la computadora de Ana.
+
+**Comprobación.** De los tres nombres de la primera prueba, solo `medidas.txt` está en la carpeta; la segunda prueba no tiene ninguno y devuelve `""`.
+
+**Respuesta:** a) otra carpeta, otro nombre o extensión escondida; b) `medidas.txt` y `""`; c) no lo encuentra; la ruta absoluta funciona en los dos casos.
+:::
+
+### Ejercicio 2 (nivel 3)
+
+El archivo `consumo.txt` tiene el consumo eléctrico de una casa en seis meses, en kWh:
+
+```texto
+enero 132
+febrero 118
+marzo 141
+abril 125
+mayo 150
+junio 138
+```
+
+a) Escribe un programa que muestre el consumo total, el promedio mensual con un decimal y el mes de mayor consumo.
+
+b) Añade cuántos meses estuvieron por encima del promedio.
+
+c) Si el archivo tuviera una línea vacía al final, ¿qué error daría tu programa y en qué instrucción? ¿Cómo lo evitas?
+
+:::solucion
+**Paso 1 (literal a).** Cada línea se corta con `split` en mes y consumo, y se guardan en un diccionario para poder recorrerlos otra vez en el literal b:
+
+```python
+consumo = {}
+with open("consumo.txt", encoding="utf-8") as archivo:
+    for linea in archivo:
+        mes, energia = linea.split()
+        consumo[mes] = int(energia)  # kWh
+
+total = sum(consumo.values())
+promedio = total / len(consumo)
+mayor = ""
+for mes in consumo:
+    if mayor == "" or consumo[mes] > consumo[mayor]:
+        mayor = mes
+print(f"Total: {total} kWh")
+print(f"Promedio: {promedio:.1f} kWh")
+print(f"Mayor consumo: {mayor}")
+
+encima = 0
+for mes in consumo:
+    if consumo[mes] > promedio:
+        encima += 1
+print(f"Meses sobre el promedio: {encima}")
+```
+
+```salida
+Total: 804 kWh
+Promedio: 134.0 kWh
+Mayor consumo: mayo
+Meses sobre el promedio: 3
+```
+
+**Paso 2 (literal b).** Las últimas líneas del programa cuentan los meses con más de 134 kWh: marzo, mayo y junio.
+
+**Paso 3 (literal c).** La línea vacía es `"\n"`, y `"\n".split()` da una lista vacía. Desempaquetarla en dos variables da `ValueError: not enough values to unpack (expected 2, got 0)`, en la línea `mes, energia = linea.split()`. Se evita limpiando con `strip()` y saltando la línea si queda vacía, con `continue`.
+
+**Comprobación.** $132 + 118 + 141 + 125 + 150 + 138 = 804$ kWh, y $804/6 = 134$ kWh. Por encima de 134: 141, 150 y 138.
+
+**Respuesta:** a) total $\boxed{804\ \text{kWh}}$, promedio $\boxed{134.0\ \text{kWh}}$, mayor consumo en mayo; b) $\boxed{3}$ meses; c) `ValueError` al desempaquetar; se evita con `strip()` y `continue`.
+:::
+
+### Ejercicio 3 (nivel 3)
+
+Un sensor de temperatura dejó el archivo `sensor.txt` con espacios sueltos, una línea vacía y dos lecturas que no son números:
+
+```texto
+ 20.5
+21.0
+
+20.8 
+--
+21.3
+sin dato
+```
+
+a) Escribe un programa que lea solo las lecturas válidas, en °C, y muestre cuántas son y su promedio con un decimal. Las líneas vacías se saltan sin contarlas; las que no son números se cuentan como saltadas.
+
+b) ¿Qué pasaría si quitas el `try` y dejas solo `float(linea)`?
+
+c) ¿Por qué la línea vacía se trata aparte, antes del `try`, si `float` también da `ValueError` con ella?
+
+:::solucion
+**Paso 1 (literal a).** Primero `strip()` quita los espacios y el salto de línea. Si la línea queda vacía, `continue`. Si no, el `try` intenta la conversión:
+
+```python
+lecturas = []
+saltadas = 0
+with open("sensor.txt", encoding="utf-8") as archivo:
+    for linea in archivo:
+        linea = linea.strip()
+        if linea == "":
+            continue
+        try:
+            lecturas.append(float(linea))  # °C
+        except ValueError:
+            saltadas += 1
+
+promedio = sum(lecturas) / len(lecturas)
+print(f"Válidas: {len(lecturas)}")
+print(f"Saltadas: {saltadas}")
+print(f"Promedio: {promedio:.1f} °C")
+```
+
+```salida
+Válidas: 4
+Saltadas: 2
+Promedio: 20.9 °C
+```
+
+**Paso 2 (literal b).** El programa se detiene en la línea `--` con `ValueError: could not convert string to float: '--'`, sin mostrar nada.
+
+**Paso 3 (literal c).** Si llegara al `try`, la línea vacía se contaría como saltada, y el enunciado pide distinguirlas: una línea vacía no es un dato dañado, y no hay que avisar de ella.
+
+**Comprobación.** $20.5 + 21.0 + 20.8 + 21.3 = 83.6$ °C y $83.6/4 = 20.9$ °C. Las saltadas son `--` y `sin dato`.
+
+**Respuesta:** a) 4 válidas, 2 saltadas, promedio $\boxed{20.9\ \text{°C}}$; b) se detiene con `ValueError` en `--`; c) para no contar como dañada una línea vacía.
+:::
+
+### Ejercicio 4 (nivel 3)
+
+El archivo `temperaturas.csv` tiene la temperatura de un transformador cada hora, en °C:
+
+```texto
+hora,temperatura
+08:00,45.2
+09:00,48.9
+10:00,53.1
+11:00,56.4
+12:00,58.0
+13:00,57.2
+```
+
+a) Escribe un programa que lea el CSV y escriba en `informe.txt` un resumen con el número de lecturas, la máxima y la mínima con su hora y el promedio, todo con un decimal. Muestra el informe.
+
+b) Si en vez de `"w"` abres `informe.txt` con `"a"` y ejecutas el programa dos veces, ¿qué tiene el archivo?
+
+:::solucion
+**Paso 1 (literal a).** Se leen las horas en una lista y las temperaturas en otra, en paralelo. La máxima y la mínima salen con `max` y `min`, y su hora, con `index`:
+
+```python
+import csv
+
+horas = []
+temperaturas = []
+with open("temperaturas.csv", encoding="utf-8",
+          newline="") as archivo:
+    lector = csv.reader(archivo)
+    next(lector)
+    for fila in lector:
+        horas.append(fila[0])
+        temperaturas.append(float(fila[1]))  # °C
+
+alta = max(temperaturas)
+baja = min(temperaturas)
+promedio = sum(temperaturas) / len(temperaturas)
+with open("informe.txt", "w", encoding="utf-8") as archivo:
+    archivo.write(f"Lecturas: {len(temperaturas)}\n")
+    hora = horas[temperaturas.index(alta)]
+    archivo.write(f"Máxima: {alta:.1f} °C a las {hora}\n")
+    hora = horas[temperaturas.index(baja)]
+    archivo.write(f"Mínima: {baja:.1f} °C a las {hora}\n")
+    archivo.write(f"Promedio: {promedio:.1f} °C\n")
+
+with open("informe.txt", encoding="utf-8") as archivo:
+    print(archivo.read(), end="")
+```
+
+```salida
+Lecturas: 6
+Máxima: 58.0 °C a las 12:00
+Mínima: 45.2 °C a las 08:00
+Promedio: 53.1 °C
+```
+
+**Paso 2 (literal b).** Con `"a"`, la segunda ejecución añade el resumen debajo del primero: el archivo queda con 8 líneas, el mismo informe dos veces.
+
+**Comprobación.** $45.2 + 48.9 + 53.1 + 56.4 + 58.0 + 57.2 = 318.8$ °C y $318.8/6 = 53.13$ °C, que con un decimal es 53.1 °C.
+
+**Respuesta:** a) el informe de arriba; b) el informe repetido dos veces, 8 líneas.
+:::
+
+### Ejercicio 5 (nivel 3)
+
+Un técnico anota el voltaje de una batería cada día en `bateria.csv`, con encabezado `fecha,voltaje`.
+
+a) Escribe una función `anotar(nombre, fecha, voltaje)` que añada una fila al CSV sin borrar las anteriores, y que escriba el encabezado solo si el archivo todavía no existe. La fecha es una cadena, como `"2026-03-01"`.
+
+b) Úsala tres veces, con 12.6, 12.5 y 12.3 V, y muestra el archivo.
+
+c) ¿Qué pasaría si la función abriera con `"w"`? ¿Y si escribiera el encabezado siempre?
+
+:::solucion
+**Paso 1 (literal a).** Antes de abrir, `os.path.exists` dice si el archivo ya existe. Se abre con `"a"`, y el encabezado se escribe solo si no existía:
+
+```python
+import csv
+import os
+
+
+def anotar(nombre, fecha, voltaje):
+    """Añade una fila fecha,voltaje al CSV."""
+    nuevo = not os.path.exists(nombre)
+    with open(nombre, "a", encoding="utf-8",
+              newline="") as archivo:
+        escritor = csv.writer(archivo)
+        if nuevo:
+            escritor.writerow(["fecha", "voltaje"])
+        escritor.writerow([fecha, voltaje])
+
+
+anotar("bateria.csv", "2026-03-01", 12.6)
+anotar("bateria.csv", "2026-03-02", 12.5)
+anotar("bateria.csv", "2026-03-03", 12.3)
+
+with open("bateria.csv", encoding="utf-8") as archivo:
+    print(archivo.read(), end="")
+```
+
+```salida
+fecha,voltaje
+2026-03-01,12.6
+2026-03-02,12.5
+2026-03-03,12.3
+```
+
+**Paso 2 (literal b).** La primera llamada no encuentra el archivo, lo crea y escribe el encabezado; las otras dos solo añaden su fila.
+
+**Paso 3 (literal c).** Con `"w"`, cada llamada borraría lo anterior y el archivo terminaría con el encabezado y una sola fila, la del 3 de marzo. Si el encabezado se escribiera siempre, aparecería repetido antes de cada fila, y un programa que lea el CSV saltando solo la primera línea intentaría convertir `voltaje` en número.
+
+**Comprobación.** Si ejecutas el programa una segunda vez, el archivo ya existe: no se repite el encabezado y quedan 7 líneas.
+
+**Respuesta:** a) y b) la función y el archivo de arriba; c) con `"w"` queda una sola fila; con el encabezado siempre, queda repetido.
+:::
+
+### Ejercicio 6 (nivel 3)
+
+El inventario de un laboratorio está en `inventario.csv`. Un mismo componente puede aparecer en más de una fila, porque se compró dos veces:
+
+```texto
+componente,cantidad,precio
+resistor,200,0.05
+capacitor,50,0.12
+led,80,0.10
+transistor,30,0.35
+resistor,100,0.05
+```
+
+a) Escribe un programa que guarde en un diccionario la cantidad total de cada componente, sumando las filas repetidas, y otro con su precio unitario en dólares.
+
+b) Muestra el valor de cada componente (cantidad por precio) y el valor total del inventario.
+
+c) ¿Qué componente tiene el mayor valor? ¿Qué pasaría si olvidaras convertir la cantidad con `int`?
+
+:::solucion
+**Paso 1 (literal a).** Con `get(clave, 0)`, de "Recorrer y actualizar un diccionario", la cantidad de una clave nueva empieza en 0 y la de una repetida se acumula:
+
+```python
+import csv
+
+cantidades = {}
+precios = {}
+with open("inventario.csv", encoding="utf-8",
+          newline="") as archivo:
+    lector = csv.reader(archivo)
+    next(lector)
+    for nombre, cantidad, precio in lector:
+        anterior = cantidades.get(nombre, 0)
+        cantidades[nombre] = anterior + int(cantidad)
+        precios[nombre] = float(precio)
+
+total = 0
+mayor = ""
+valor_mayor = 0
+for nombre in cantidades:
+    valor = cantidades[nombre] * precios[nombre]
+    total += valor
+    cantidad = cantidades[nombre]
+    print(f"{nombre}: {cantidad} por ${valor:.2f}")
+    if valor > valor_mayor:
+        mayor = nombre
+        valor_mayor = valor
+print(f"Total: ${total:.2f}")
+print(f"Mayor valor: {mayor}")
+```
+
+```salida
+resistor: 300 por $15.00
+capacitor: 50 por $6.00
+led: 80 por $8.00
+transistor: 30 por $10.50
+Total: $39.50
+Mayor valor: resistor
+```
+
+**Paso 2 (literal b).** Cada fila del lector tiene tres celdas, y se desempaquetan en el mismo `for`. El resistor aparece una sola vez en el resultado, con $200 + 100 = 300$ unidades.
+
+**Paso 3 (literal c).** Sin `int`, `anterior + cantidad` sumaría el entero 0 con la cadena `"200"` y daría `TypeError`, en la primera fila.
+
+**Comprobación.** $300 \cdot 0.05 = 15$, $50 \cdot 0.12 = 6$, $80 \cdot 0.10 = 8$, $30 \cdot 0.35 = 10.5$; el total es $15 + 6 + 8 + 10.5 = 39.5$ dólares.
+
+**Respuesta:** b) total de $\boxed{39.50}$ dólares; c) el resistor, con 15 dólares; sin `int`, `TypeError`.
+:::
+
+### Ejercicio 7 (nivel 3)
+
+Al descargarse un capacitor a través de un resistor de 220 Ω, la corriente se midió cada 0.5 s y se guardó en `descarga.csv`, en amperios. Son datos inventados para este ejercicio:
+
+```texto
+tiempo,corriente
+0.0,0.0500
+0.5,0.0303
+1.0,0.0184
+1.5,0.0112
+2.0,0.0068
+```
+
+a) Con NumPy, lee la tabla y calcula la potencia en el resistor en cada instante, $p = i^2 R$.
+
+b) Guarda en `potencia.csv` una tabla de tres columnas, tiempo, corriente y potencia, con cuatro decimales y encabezado `tiempo,corriente,potencia`. Muestra el archivo.
+
+c) ¿En qué fracción baja la potencia de 0 s a 1 s? ¿Por qué baja más rápido que la corriente?
+
+:::solucion
+**Paso 1 (literal a).** `loadtxt` da un arreglo de $(5, 2)$; la potencia se calcula con la columna de corriente, elemento a elemento.
+
+**Paso 2 (literal b).** Las tres columnas se juntan con `np.array([...]).T`, como en "Leer y guardar arreglos":
+
+```python
+import numpy as np
+
+RESISTENCIA = 220  # Ω
+datos = np.loadtxt("descarga.csv", delimiter=",",
+                   skiprows=1)
+tiempo = datos[:, 0]  # s
+corriente = datos[:, 1]  # A
+potencia = corriente ** 2 * RESISTENCIA  # W
+
+tabla = np.array([tiempo, corriente, potencia]).T
+np.savetxt("potencia.csv", tabla, delimiter=",",
+           fmt="%.4f", comments="",
+           header="tiempo,corriente,potencia")
+
+with open("potencia.csv", encoding="utf-8") as archivo:
+    print(archivo.read(), end="")
+```
+
+```salida
+tiempo,corriente,potencia
+0.0000,0.0500,0.5500
+0.5000,0.0303,0.2020
+1.0000,0.0184,0.0745
+1.5000,0.0112,0.0276
+2.0000,0.0068,0.0102
+```
+
+**Paso 3 (literal c).** De 0 s a 1 s, la potencia pasa de 0.55 W a 0.0745 W, que es $0.0745/0.55 = 0.135$ de la inicial. La corriente solo bajó a $0.0184/0.05 = 0.368$ de la inicial. La potencia depende del cuadrado de la corriente, y $0.368^2 = 0.135$.
+
+**Comprobación.** $0.05^2 \cdot 220 = 0.0025 \cdot 220 = 0.55$ W y $0.0184^2 \cdot 220 = 0.000339 \cdot 220 = 0.0745$ W.
+
+**Respuesta:** a) y b) la tabla de arriba; c) baja a 0.135 de su valor, porque depende de $i^2$.
+:::
+
+### Ejercicio 8 (nivel 3)
+
+a) Escribe una función `leer_numeros(nombre)` que devuelva la lista de los números válidos de un archivo, uno por línea. Si el archivo no existe, devuelve una lista vacía; si una línea no es un número o está vacía, la salta. No debe detenerse por ningún error de archivo ni de conversión.
+
+b) Pruébala con `assert` usando `valores.txt`, que tiene esto:
+
+```texto
+1.5
+x
+2.5
+
+```
+
+y con un archivo que no existe, `fantasma.txt`.
+
+c) Úsala para mostrar el promedio de `valores.txt`. ¿Por qué es mejor devolver una lista vacía que `None` cuando el archivo no existe?
+
+:::solucion
+**Paso 1 (literal a).** Dos `try`: uno alrededor del `open`, para `FileNotFoundError`, y otro alrededor de cada conversión, para `ValueError`. La línea vacía llega como `"\n"`, y `float("\n")` también da `ValueError`, así que el segundo `try` la salta:
+
+```python
+def leer_numeros(nombre):
+    """Devuelve los números válidos del archivo."""
+    numeros = []
+    try:
+        with open(nombre, encoding="utf-8") as archivo:
+            for linea in archivo:
+                try:
+                    numeros.append(float(linea))
+                except ValueError:
+                    pass
+    except FileNotFoundError:
+        return []
+    return numeros
+
+
+assert leer_numeros("valores.txt") == [1.5, 2.5]
+assert leer_numeros("fantasma.txt") == []
+valores = leer_numeros("valores.txt")
+print(f"Promedio: {sum(valores) / len(valores)}")
+```
+
+```salida
+Promedio: 2.0
+```
+
+**Paso 2 (literal b).** Los dos `assert` pasan sin mostrar nada. En el `except ValueError`, `pass`, de "Varios caminos: else y elif", deja el bloque sin hacer nada: la línea se salta y el ciclo sigue.
+
+**Paso 3 (literal c).** Con una lista vacía, quien llama a la función puede usar `len`, `for` o `sum` sin preguntar antes; con `None`, `len(None)` da `TypeError`. Aun así, antes de dividir hay que mirar que la lista no esté vacía: con `fantasma.txt`, `len(valores)` es 0.
+
+**Comprobación.** $(1.5 + 2.5)/2 = 2.0$. La `x` y la línea vacía no entran en la lista.
+
+**Respuesta:** a) y b) la función de arriba, que pasa las dos pruebas; c) promedio $\boxed{2.0}$; la lista vacía se puede recorrer y medir sin errores.
+:::

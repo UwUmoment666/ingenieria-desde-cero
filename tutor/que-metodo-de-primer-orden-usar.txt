@@ -1,0 +1,143 @@
+# Qué método usar
+
+Ya tienes seis métodos para ecuaciones de primer orden. En un examen nadie te dice cuál toca: tienes que reconocerlo mirando la ecuación. En esta lección juntas todo en un orden de revisión y practicas a elegir.
+
+## La idea
+
+Cada método tiene una señal que lo delata. Conviene revisar primero lo más rápido de comprobar y lo más común. Si una ecuación cabe en dos tipos, cualquiera de los dos da la misma solución; elige el que te dé menos cuentas.
+
+:::analogia
+Es como un mecánico que oye un ruido: primero revisa lo más común y fácil de ver, y solo si no es eso desarma el motor.
+:::
+
+## Cómo se escribe
+
+Pon la ecuación como $y' = f(x, y)$ o como $M\,dx + N\,dy = 0$ y revisa en este orden:
+
+| Si ves esto | Es | Haces |
+|---|---|---|
+| $y' = g(x)\,h(y)$ | separable | separas e integras |
+| $y' + P(x)\,y = f(x)$ | lineal | factor $e^{\int P\,dx}$ |
+| $\dfrac{\partial M}{\partial y} = \dfrac{\partial N}{\partial x}$ | exacta | hallas $F$ con $F = c$ |
+| $y'$ depende solo de $y/x$ | homogénea | $y = ux$ |
+| $y' + P(x)\,y = f(x)\,y^n$ | Bernoulli | $u = y^{1 - n}$ |
+| $y'$ depende solo de $ax + by + c$ | sustitución lineal | $u = ax + by + c$ |
+
+Si es exacta "casi", prueba un factor integrante en $x$ o en $y$.
+
+:::idea
+Revisa en orden: separable, lineal, exacta, homogénea, Bernoulli, sustitución lineal. Si cabe en dos tipos, elige el de menos cuentas: la respuesta es la misma.
+:::
+
+## Ejemplo guiado
+
+**Enunciado.** Resuelve $y' = 2xy$ de dos maneras y compara.
+
+**Paso 1. Como separable.** $\dfrac{dy}{y} = 2x\,dx$, $\ln\lvert y\rvert = x^2 + C$, $y = c\,e^{x^2}$.
+
+**Paso 2. Como lineal.** $y' - 2xy = 0$: $P = -2x$, $\mu = e^{-x^2}$. Entonces $(e^{-x^2}y)' = 0$, así que $e^{-x^2}y = c$ y $y = c\,e^{x^2}$.
+
+**Paso 3. Compara.** Sale lo mismo. La separable fue un paso más corta.
+
+**Comprobación.** $y' = 2x\,c\,e^{x^2} = 2xy$.
+
+**Respuesta:** $\boxed{y = c\,e^{x^2}}$
+
+## Errores comunes
+
+:::cuidado
+- **Saltar directo a lo difícil.** Antes de probar una sustitución, mira si se separa: es lo más rápido.
+- **No poner la ecuación en forma estándar.** $x\,y' + y = x^2 y^2$ no parece Bernoulli hasta que divides entre $x$.
+- **Creer que cada ecuación tiene un solo método.** Muchas caben en dos o tres tipos.
+:::
+
+## En la práctica
+
+:::practica
+Un programa de cálculo simbólico hace esta misma revisión cuando le pides resolver una ecuación: prueba los tipos conocidos uno por uno. Saber reconocerlos tú te permite saber si la respuesta del programa tiene sentido y qué hacer cuando no encuentra ninguna.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+Identifica el tipo y resuelve $y' = x\,e^{-y}$.
+
+:::solucion
+**Paso 1.** $x\,e^{-y}$ es "algo de $x$ por algo de $y$": separable.
+
+**Paso 2.** $e^y\,dy = x\,dx$, así que $e^y = \tfrac12 x^2 + C$.
+
+**Comprobación.** Derivando: $e^y y' = x$, así que $y' = x\,e^{-y}$.
+
+**Respuesta:** $\boxed{e^y = \tfrac12 x^2 + C}$
+:::
+
+### Ejercicio 2 (nivel 1)
+
+Identifica el tipo y resuelve $y' + 3y = 6$.
+
+:::solucion
+**Paso 1.** Es lineal, y también separable: $y' = 3(2 - y)$.
+
+**Paso 2.** Como lineal: $\mu = e^{3x}$, $(e^{3x}y)' = 6e^{3x}$, $e^{3x}y = 2e^{3x} + c$.
+
+**Paso 3.** $y = 2 + c\,e^{-3x}$.
+
+**Comprobación.** $y' + 3y = -3c\,e^{-3x} + 6 + 3c\,e^{-3x} = 6$.
+
+**Respuesta:** $\boxed{y = 2 + c\,e^{-3x}}$
+:::
+
+### Ejercicio 3 (nivel 2)
+
+Identifica el tipo y resuelve $(2x + y)\,dx + (x + 2y)\,dy = 0$.
+
+:::solucion
+**Paso 1.** $\dfrac{\partial M}{\partial y} = 1 = \dfrac{\partial N}{\partial x}$: exacta. También es homogénea, pero exacta da menos cuentas.
+
+**Paso 2.** $F = x^2 + xy + g(y)$; $\dfrac{\partial F}{\partial y} = x + g'(y) = x + 2y$, así que $g = y^2$.
+
+**Comprobación.** $\dfrac{\partial F}{\partial x} = 2x + y$ y $\dfrac{\partial F}{\partial y} = x + 2y$.
+
+**Respuesta:** $\boxed{x^2 + xy + y^2 = c}$
+:::
+
+### Ejercicio 4 (nivel 2)
+
+Identifica el tipo y resuelve $x\,y' + y = x^2 y^2$, para $x > 0$.
+
+:::solucion
+**Paso 1.** Dividiendo entre $x$: $y' + \dfrac yx = x\,y^2$. Bernoulli con $n = 2$; $u = y^{-1}$.
+
+**Paso 2.** $u' - \dfrac ux = -x$. $\mu = \dfrac1x$: $\left(\dfrac ux\right)' = -1$, así que $\dfrac ux = -x + c$ y $u = c\,x - x^2$.
+
+**Paso 3.** $y = \dfrac{1}{c\,x - x^2}$.
+
+**Comprobación.** $x\,y = \dfrac{1}{c - x}$, así que $(x\,y)' = \dfrac{1}{(c - x)^2}$. Y $x\,y' + y = (x\,y)'$, mientras que $x^2 y^2 = \dfrac{1}{(c - x)^2}$.
+
+**Respuesta:** $\boxed{y = \dfrac{1}{c\,x - x^2}}$
+:::
+
+### Ejercicio 5 (nivel 3)
+
+Identifica el tipo y resuelve $y' = (y - x)^2 + 1$.
+
+:::solucion
+**Paso 1.** La derecha depende solo de $y - x$: sustitución lineal con $u = y - x$.
+
+**Paso 2.** $u' = y' - 1 = u^2$, así que $-\dfrac1u = x + c$ y $u = -\dfrac{1}{x + c}$.
+
+**Paso 3.** $y = x - \dfrac{1}{x + c}$. Al dividir entre $u^2$ se perdió $u = 0$: $y = x$ también es solución.
+
+**Comprobación.** $y' = 1 + \dfrac{1}{(x + c)^2}$ y $(y - x)^2 + 1 = \dfrac{1}{(x + c)^2} + 1$.
+
+**Respuesta:** $\boxed{y = x - \dfrac{1}{x + c}}$
+:::
+
+## Resumen
+
+- Revisa en orden: separable, lineal, exacta, homogénea, Bernoulli, sustitución lineal.
+- Pon la ecuación en forma estándar antes de decidir.
+- Si cabe en dos tipos, cualquiera da la misma solución; elige el más corto.
+- Si es casi exacta, prueba un factor integrante.

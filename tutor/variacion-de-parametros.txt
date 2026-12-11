@@ -1,0 +1,169 @@
+# Variación de parámetros
+
+Con $y'' + y = \sec x$ ni la tabla ni los anuladores sirven: ningún polinomio en $D$ anula a $\sec x$, porque sus derivadas no se cierran en una forma finita. Hace falta un método que funcione con cualquier fuerza. Es este, y solo pide conocer $y_c$.
+
+## La idea
+
+En $y_c = c_1y_1 + c_2y_2$ las constantes dan soluciones de la homogénea. Si en vez de constantes pones funciones, $y_p = u_1y_1 + u_2y_2$, tienes dos funciones por elegir y una sola ecuación que cumplir. Eso deja libertad para pedir una condición extra que simplifique las derivadas. Con esa condición, las derivadas de $u_1$ y $u_2$ salen de un sistema de $2 \times 2$.
+
+:::analogia
+Es como un barco que en aguas tranquilas sigue un rumbo fijo y, cuando sopla el viento, corrige el timón a cada momento: el rumbo base es $y_c$ y las correcciones son las funciones $u_1$ y $u_2$.
+:::
+
+## Cómo se escribe
+
+La ecuación va en forma estándar, con coeficiente 1 en $y''$:
+
+$$ y'' + P(x)\,y' + Q(x)\,y = f(x) $$
+
+Con $y_1$, $y_2$ independientes de la homogénea, se busca $y_p = u_1y_1 + u_2y_2$ pidiendo
+
+$$ \begin{bmatrix} y_1 & y_2 \\ y_1' & y_2' \end{bmatrix}\begin{bmatrix} u_1' \\ u_2' \end{bmatrix} = \begin{bmatrix} 0 \\ f(x) \end{bmatrix} $$
+
+La primera fila es la condición extra, $u_1'y_1 + u_2'y_2 = 0$; la segunda es lo que queda al sustituir en la ecuación. El determinante de la matriz es el wronskiano $W = W(y_1, y_2)$, que no es cero. Con la fórmula de $2 \times 2$ de "Matriz inversa y la forma Ax = b":
+
+$$ \begin{bmatrix} u_1' \\ u_2' \end{bmatrix} = \frac1W\begin{bmatrix} y_2' & -y_2 \\ -y_1' & y_1 \end{bmatrix}\begin{bmatrix} 0 \\ f \end{bmatrix} \quad\Longrightarrow\quad u_1' = -\frac{y_2f}{W}, \qquad u_2' = \frac{y_1f}{W} $$
+
+Se integran, sin constantes, y $y_p = u_1y_1 + u_2y_2$. Si al final aparece un múltiplo de $y_1$ o $y_2$, se puede pasar a $y_c$. Para orden $n$ el método es el mismo, con un sistema de $n \times n$ y el wronskiano de $n$ funciones.
+
+:::idea
+$y_p = u_1y_1 + u_2y_2$ con $u_1' = -\dfrac{y_2f}{W}$ y $u_2' = \dfrac{y_1f}{W}$, siempre con la ecuación en forma estándar. Funciona con cualquier $f$ continua; el trabajo está en las integrales.
+:::
+
+## Ejemplo guiado
+
+### Ejemplo 1. La secante
+
+**Enunciado.** Halla una solución particular de $y'' + y = \sec x$ en $0 < x < \tfrac{\pi}{2}$.
+
+**Paso 1.** $y_1 = \cos x$, $y_2 = \sin x$, $W = \cos^2x + \sin^2x = 1$, $f = \sec x$.
+
+**Paso 2.** $u_1' = -\sin x\sec x = -\tan x$, así que $u_1 = \ln(\cos x)$, que existe porque $\cos x > 0$ en el intervalo.
+
+**Paso 3.** $u_2' = \cos x\sec x = 1$, así que $u_2 = x$.
+
+**Comprobación.** Con $y_p = \cos x\ln(\cos x) + x\sin x$: $y_p' = -\sin x\ln(\cos x) + x\cos x$ y $y_p'' = -\cos x\ln(\cos x) + \dfrac{\sin^2x}{\cos x} + \cos x - x\sin x$. Sumando $y_p$: $\dfrac{\sin^2x + \cos^2x}{\cos x} = \sec x$.
+
+**Respuesta:** $\boxed{y_p = \cos x\ln(\cos x) + x\sin x}$
+
+### Ejemplo 2. Raíz doble
+
+**Enunciado.** Halla una solución particular de $y'' - 2y' + y = \dfrac{e^x}{x}$ en $x > 0$.
+
+**Paso 1.** $(r - 1)^2$: $y_1 = e^x$, $y_2 = x\,e^x$. $W = e^x(e^x + x\,e^x) - x\,e^x\cdot e^x = e^{2x}$.
+
+**Paso 2.** $u_1' = -\dfrac{x\,e^x\cdot e^x/x}{e^{2x}} = -1$, $u_1 = -x$. $u_2' = \dfrac{e^x\cdot e^x/x}{e^{2x}} = \dfrac1x$, $u_2 = \ln x$.
+
+**Paso 3.** $u_1y_1 + u_2y_2 = -x\,e^x + x\,e^x\ln x$. El término $-x\,e^x$ es un múltiplo de $y_2$ y se pasa a $y_c$.
+
+**Comprobación.** $y_p = x\,e^x\ln x$: $y_p' = e^x(\ln x + x\ln x + 1)$ y $y_p'' = e^x\left(2\ln x + x\ln x + 2 + \tfrac1x\right)$. Entonces $y_p'' - 2y_p' + y_p = e^x\left(2\ln x + x\ln x + 2 + \tfrac1x - 2\ln x - 2x\ln x - 2 + x\ln x\right) = \dfrac{e^x}{x}$.
+
+**Respuesta:** $\boxed{y_p = x\,e^x\ln x}$
+
+## Errores comunes
+
+:::cuidado
+- **No poner la ecuación en forma estándar.** La $f$ de las fórmulas es la de $y'' + Py' + Qy = f$. Si la ecuación empieza con $x^2y''$, primero se divide entre $x^2$.
+- **Cambiar el signo de $u_1'$.** Es $-\dfrac{y_2f}{W}$: el signo menos sale de la inversa.
+- **Añadir constantes al integrar $u_1$ y $u_2$.** No hace falta: solo darían otra vez $y_c$.
+- **Usarlo cuando hay un camino corto.** Si la fuerza está en la tabla, coeficientes indeterminados suele ser más rápido.
+:::
+
+## En la práctica
+
+:::practica
+Este método es la base de una idea que verás en la Unidad 4, en "Convolución y transformada de una integral": la respuesta de un sistema a cualquier entrada se arma sumando su respuesta a empujones instantáneos. Las integrales que aquí aparecen con $u_1$ y $u_2$ son ese tipo de suma.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+Halla una solución particular de $y'' - y = 2e^x$ por variación de parámetros y compárala con la que da "Coeficientes indeterminados".
+
+:::solucion
+**Paso 1.** $y_1 = e^x$, $y_2 = e^{-x}$, $W = e^x(-e^{-x}) - e^{-x}e^x = -2$.
+
+**Paso 2.** $u_1' = -\dfrac{e^{-x}\cdot 2e^x}{-2} = 1$, $u_1 = x$. $u_2' = \dfrac{e^x\cdot 2e^x}{-2} = -e^{2x}$, $u_2 = -\tfrac12e^{2x}$.
+
+**Paso 3.** $u_1y_1 + u_2y_2 = x\,e^x - \tfrac12e^x$; el $-\tfrac12e^x$ va a $y_c$.
+
+**Comprobación.** Coeficientes indeterminados: $e^x$ choca, $y_p = Ax\,e^x$ da $2A\,e^x = 2e^x$, $A = 1$. Es la misma.
+
+**Respuesta:** $\boxed{y_p = x\,e^x}$
+:::
+
+### Ejercicio 2 (nivel 2)
+
+Halla una solución particular de $y'' + y = \tan x$ en $-\tfrac{\pi}{2} < x < \tfrac{\pi}{2}$.
+
+:::solucion
+**Paso 1.** $y_1 = \cos x$, $y_2 = \sin x$, $W = 1$.
+
+**Paso 2.** $u_1' = -\sin x\tan x = -\dfrac{1 - \cos^2x}{\cos x} = -\sec x + \cos x$, así que $u_1 = -\ln(\sec x + \tan x) + \sin x$.
+
+**Paso 3.** $u_2' = \cos x\tan x = \sin x$, $u_2 = -\cos x$.
+
+**Paso 4.** $u_1y_1 + u_2y_2 = -\cos x\ln(\sec x + \tan x) + \sin x\cos x - \sin x\cos x$.
+
+**Comprobación.** Con $y_p = -\cos x\ln(\sec x + \tan x)$: $y_p' = \sin x\ln(\sec x + \tan x) - 1$ y $y_p'' = \cos x\ln(\sec x + \tan x) + \tan x$, así que $y_p'' + y_p = \tan x$.
+
+**Respuesta:** $\boxed{y_p = -\cos x\ln(\sec x + \tan x)}$
+:::
+
+### Ejercicio 3 (nivel 2)
+
+Halla una solución particular de $y'' + 4y = 4\sec 2x$ en $-\tfrac{\pi}{4} < x < \tfrac{\pi}{4}$.
+
+:::solucion
+**Paso 1.** $y_1 = \cos 2x$, $y_2 = \sin 2x$, $W = 2\cos^2 2x + 2\sin^2 2x = 2$.
+
+**Paso 2.** $u_1' = -\dfrac{\sin 2x\cdot 4\sec 2x}{2} = -2\tan 2x$, $u_1 = \ln(\cos 2x)$.
+
+**Paso 3.** $u_2' = \dfrac{\cos 2x\cdot 4\sec 2x}{2} = 2$, $u_2 = 2x$.
+
+**Comprobación.** $(\ln\cos 2x)' = -2\tan 2x$, y en el intervalo $\cos 2x > 0$.
+
+**Respuesta:** $\boxed{y_p = \cos 2x\ln(\cos 2x) + 2x\sin 2x}$
+:::
+
+### Ejercicio 4 (nivel 2)
+
+Halla una solución particular de $y'' - 2y' + y = \dfrac{e^x}{x^2}$ en $x > 0$.
+
+:::solucion
+**Paso 1.** Como en el ejemplo 2: $y_1 = e^x$, $y_2 = x\,e^x$, $W = e^{2x}$.
+
+**Paso 2.** $u_1' = -\dfrac{x\,e^x\cdot e^x/x^2}{e^{2x}} = -\dfrac1x$, $u_1 = -\ln x$. $u_2' = \dfrac{1}{x^2}$, $u_2 = -\dfrac1x$.
+
+**Paso 3.** $u_1y_1 + u_2y_2 = -e^x\ln x - e^x$; el $-e^x$ va a $y_c$.
+
+**Comprobación.** $y_p = -e^x\ln x$: $y_p' = -e^x\left(\ln x + \tfrac1x\right)$, $y_p'' = -e^x\left(\ln x + \tfrac2x - \tfrac1{x^2}\right)$; $y_p'' - 2y_p' + y_p = e^x\left(-\ln x - \tfrac2x + \tfrac1{x^2} + 2\ln x + \tfrac2x - \ln x\right) = \dfrac{e^x}{x^2}$.
+
+**Respuesta:** $\boxed{y_p = -e^x\ln x}$
+:::
+
+### Ejercicio 5 (nivel 3)
+
+Resuelve $y'' + 4y = 4\sec 2x$ con $y(0) = 1$, $y'(0) = 0$, y di en qué intervalo vale la solución.
+
+:::solucion
+**Paso 1.** Con el ejercicio 3: $y = c_1\cos 2x + c_2\sin 2x + \cos 2x\ln(\cos 2x) + 2x\sin 2x$.
+
+**Paso 2.** En $x = 0$: $\ln 1 = 0$, así que $y(0) = c_1 = 1$.
+
+**Paso 3.** $y_p' = -2\sin 2x\ln(\cos 2x) - 2\sin 2x + 2\sin 2x + 4x\cos 2x$, que vale $0$ en $x = 0$. Entonces $y'(0) = 2c_2 = 0$ y $c_2 = 0$.
+
+**Paso 4.** $\sec 2x$ es continua en $-\tfrac{\pi}{4} < x < \tfrac{\pi}{4}$, el intervalo que contiene a $0$; ahí vale la solución.
+
+**Comprobación.** $y(0) = 1 + 0 + 0 = 1$ y $y'(0) = 0$.
+
+**Respuesta:** $\boxed{y = \cos 2x + \cos 2x\ln(\cos 2x) + 2x\sin 2x}$ en $-\tfrac{\pi}{4} < x < \tfrac{\pi}{4}$.
+:::
+
+## Resumen
+
+- Se busca $y_p = u_1y_1 + u_2y_2$ con $y_1$, $y_2$ de la homogénea.
+- La ecuación va en forma estándar; $u_1'$ y $u_2'$ salen de un sistema de $2 \times 2$ cuyo determinante es el wronskiano.
+- $u_1' = -\dfrac{y_2f}{W}$, $u_2' = \dfrac{y_1f}{W}$; se integran sin constantes.
+- Sirve para cualquier fuerza continua, también para las que no están en la tabla.

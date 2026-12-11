@@ -1,0 +1,158 @@
+# Derivación paramétrica
+
+En esta lección aprendes a hallar la pendiente de una curva paramétrica sin eliminar el parámetro. Es útil porque muchas veces eliminarlo es difícil o imposible, y porque la curva puede pasar dos veces por el mismo punto con dos pendientes distintas.
+
+## La idea
+
+Si en un instante $x$ avanza 2 unidades por segundo y $y$ sube 6 unidades por segundo, entonces $y$ sube 3 unidades por cada unidad que avanza $x$. La pendiente es el cociente de las dos velocidades.
+
+:::analogia
+Es como un avión que despega. Si la torre de control sabe cuánto avanza por segundo y cuánto sube por segundo, sabe su ángulo de subida sin necesitar la ecuación de la trayectoria: basta dividir una velocidad entre la otra.
+:::
+
+## Cómo se escribe
+
+Para la curva $x = x(t)$, $y = y(t)$, por la regla de la cadena, $\dfrac{dy}{dt} = \dfrac{dy}{dx} \cdot \dfrac{dx}{dt}$. Despejando:
+
+$$ \frac{dy}{dx} = \frac{dy/dt}{dx/dt} \qquad \text{donde } \frac{dx}{dt} \ne 0 $$
+
+En curvas paramétricas se usa siempre Leibniz, porque hay que ver respecto de qué variable se deriva.
+
+### Tangentes horizontales y verticales
+
+- **Horizontal:** $\dfrac{dy}{dt} = 0$ y $\dfrac{dx}{dt} \ne 0$.
+- **Vertical:** $\dfrac{dx}{dt} = 0$ y $\dfrac{dy}{dt} \ne 0$.
+- Si las dos son 0 a la vez, la fórmula no decide: hay que estudiar el punto aparte.
+
+### Segunda derivada
+
+$\dfrac{dy}{dx}$ es una función de $t$. Para derivarla respecto de $x$, se deriva respecto de $t$ y se divide otra vez entre $\dfrac{dx}{dt}$:
+
+$$ \frac{d^2y}{dx^2} = \frac{\dfrac{d}{dt}\left[\dfrac{dy}{dx}\right]}{dx/dt} $$
+
+Error típico: derivar $\dfrac{dy}{dx}$ respecto de $t$ y olvidar dividir.
+
+:::idea
+En una curva paramétrica, $\dfrac{dy}{dx} = \dfrac{dy/dt}{dx/dt}$. La tangente es horizontal donde $\dfrac{dy}{dt} = 0$ y vertical donde $\dfrac{dx}{dt} = 0$. Para la segunda derivada, se deriva $\dfrac{dy}{dx}$ respecto de $t$ y se divide entre $\dfrac{dx}{dt}$.
+:::
+
+## Ejemplo guiado
+
+**Enunciado.** Para $x = t^2$, $y = t^3 - 3t$, halla $\dfrac{dy}{dx}$ y la tangente en $t = 2$.
+
+**Paso 1. Derivadas respecto de $t$.** $\dfrac{dx}{dt} = 2t$ y $\dfrac{dy}{dt} = 3t^2 - 3$.
+
+**Paso 2. Cociente.** $\dfrac{dy}{dx} = \dfrac{3t^2 - 3}{2t}$.
+
+**Paso 3. En $t = 2$.** Pendiente $\dfrac{12 - 3}{4} = \dfrac{9}{4}$. Punto: $x = 4$, $y = 8 - 6 = 2$.
+
+**Paso 4. Tangente.** $y - 2 = \dfrac{9}{4}(x - 4)$, es decir, $y = \dfrac{9}{4}x - 7$.
+
+![La curva x = t², y = t³ − 3t con su tangente en (4, 2)](fig-derivacion-parametrica-01.svg)
+<!-- FIGURA:
+Tipo: gráfica, ancho 340.
+Elementos: eje x de −1 a 6 con marcas en 1, 2, 3, 4 y 5. Eje y de −4.5 a 4.5 con marcas en −4, −2, 2 y 4. La curva x = t², y = t³ − 3t en línea continua, para t de −2.2 a 2.2: forma un lazo que se cruza a sí mismo en (3, 0). La tangente y = 9x/4 − 7 en línea discontinua, de x = 3 a x = 5. Punto marcado en (4, 2). Comprobación: la curva pasa por (0, 0) con t = 0, por (1, −2) con t = 1, por (1, 2) con t = −1 y por (4, −2) con t = −2; en (1, 2) y (1, −2) la tangente es horizontal.
+Valores: las marcas de los ejes llevan sus números.
+Flechas: ninguna, salvo las puntas de los ejes.
+Etiquetas: "(4, 2)" junto al punto, a su izquierda. "t = 2" junto al punto, abajo a la derecha. Ejes con su letra junto a la punta.
+-->
+
+**Comprobación.** Con $t = 2.001$: $x \approx 4.004001$ y $y \approx 2.009006$. Pendiente de la secante: $\dfrac{0.009006}{0.004001} \approx 2.2509$, cerca de 2.25.
+
+**Respuesta:** $\boxed{\dfrac{dy}{dx} = \dfrac{3t^2 - 3}{2t}}$; tangente en $t = 2$: $\boxed{y = \dfrac{9}{4}x - 7}$
+
+## Errores comunes
+
+:::cuidado
+- **Dividir al revés.** Es $\dfrac{dy/dt}{dx/dt}$, $y$ arriba.
+- **Sustituir $x$ en vez de $t$.** La pendiente está en función de $t$: primero se halla el $t$ del punto.
+- **Olvidar dividir entre $\dfrac{dx}{dt}$ en la segunda derivada.**
+- **Pensar que un punto tiene una sola tangente.** En el ejemplo, la curva pasa dos veces por $(3, 0)$, con $t = \pm\sqrt{3}$, y tiene dos tangentes ahí.
+:::
+
+## En la práctica
+
+:::practica
+En un movimiento en el plano, $\dfrac{dx}{dt}$ y $\dfrac{dy}{dt}$ son las dos componentes de la velocidad. La pendiente $\dfrac{dy}{dx}$ es la dirección en la que se mueve el objeto. Por eso un proyectil tiene tangente horizontal en su punto más alto: ahí su velocidad vertical es cero.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+Halla $\dfrac{dy}{dx}$ para $x = 2t + 1$, $y = t^2$.
+
+:::solucion
+**Paso 1.** $\dfrac{dy}{dx} = \dfrac{2t}{2} = t$.
+
+**Comprobación.** Eliminando $t = \dfrac{x - 1}{2}$: $y = \dfrac{(x - 1)^2}{4}$, de derivada $\dfrac{x - 1}{2} = t$.
+
+**Respuesta:** $\boxed{t}$
+:::
+
+### Ejercicio 2 (nivel 1)
+
+Halla $\dfrac{dy}{dx}$ para el círculo $x = 3\cos t$, $y = 3\sin t$, y su valor en $t = \dfrac{\pi}{4}$.
+
+:::solucion
+**Paso 1.** $\dfrac{dy}{dx} = \dfrac{3\cos t}{-3\sin t} = -\cot t$.
+
+**Paso 2.** En $\dfrac{\pi}{4}$: $-1$.
+
+**Comprobación.** El punto es $\left(\dfrac{3\sqrt{2}}{2}, \dfrac{3\sqrt{2}}{2}\right)$, y con la implícita del círculo, $-\dfrac{x}{y} = -1$.
+
+**Respuesta:** $\boxed{-\cot t}$; $\boxed{-1}$ en $t = \dfrac{\pi}{4}$.
+:::
+
+### Ejercicio 3 (nivel 2)
+
+Halla $\dfrac{dy}{dx}$ para $x = e^t$, $y = te^t$.
+
+:::solucion
+**Paso 1.** $\dfrac{dx}{dt} = e^t$ y $\dfrac{dy}{dt} = e^t + te^t$.
+
+**Paso 2.** $\dfrac{e^t(1 + t)}{e^t} = 1 + t$.
+
+**Comprobación.** Eliminando, $t = \ln x$ y $y = x\ln x$, de derivada $\ln x + 1 = t + 1$.
+
+**Respuesta:** $\boxed{1 + t}$
+:::
+
+### Ejercicio 4 (nivel 2)
+
+Para la curva del ejemplo, halla $\dfrac{d^2y}{dx^2}$ y su valor en $t = 1$.
+
+:::solucion
+**Paso 1. Reescribir.** $\dfrac{dy}{dx} = \dfrac{3t^2 - 3}{2t} = \dfrac{3}{2}t - \dfrac{3}{2}t^{-1}$.
+
+**Paso 2. Derivar respecto de $t$.** $\dfrac{3}{2} + \dfrac{3}{2}t^{-2} = \dfrac{3t^2 + 3}{2t^2}$.
+
+**Paso 3. Dividir entre $\dfrac{dx}{dt} = 2t$.** $\dfrac{3t^2 + 3}{4t^3}$.
+
+**Paso 4. En $t = 1$.** $\dfrac{6}{4} = \dfrac{3}{2}$.
+
+**Comprobación.** Es positiva en $t = 1$: en $(1, -2)$ la curva tiene tangente horizontal y se dobla hacia arriba, como el fondo de un valle.
+
+**Respuesta:** $\boxed{\dfrac{d^2y}{dx^2} = \dfrac{3t^2 + 3}{4t^3}}$; $\boxed{\dfrac{3}{2}}$ en $t = 1$.
+:::
+
+### Ejercicio 5 (nivel 3)
+
+La cicloide $x = t - \sin t$, $y = 1 - \cos t$ es el camino de un punto de una rueda de radio 1. Halla la pendiente en $t = \dfrac{\pi}{2}$.
+
+:::solucion
+**Paso 1.** $\dfrac{dx}{dt} = 1 - \cos t$ y $\dfrac{dy}{dt} = \sin t$.
+
+**Paso 2.** En $\dfrac{\pi}{2}$: $\dfrac{1}{1 - 0} = 1$.
+
+**Comprobación.** En $t = \dfrac{\pi}{2}$ el punto está a la altura del centro de la rueda, $(\dfrac{\pi}{2} - 1, 1)$, y sube y avanza al mismo ritmo.
+
+**Respuesta:** $\boxed{1}$
+:::
+
+## Resumen
+
+- $\dfrac{dy}{dx} = \dfrac{dy/dt}{dx/dt}$, con $\dfrac{dx}{dt} \ne 0$.
+- Tangente horizontal: $\dfrac{dy}{dt} = 0$. Vertical: $\dfrac{dx}{dt} = 0$.
+- $\dfrac{d^2y}{dx^2}$: se deriva $\dfrac{dy}{dx}$ respecto de $t$ y se divide entre $\dfrac{dx}{dt}$.
+- En paramétricas se usa siempre la notación de Leibniz.

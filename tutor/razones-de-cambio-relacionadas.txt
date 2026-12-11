@@ -1,0 +1,202 @@
+# Razones de cambio relacionadas
+
+En esta lección aprendes a calcular qué tan rápido cambia una cantidad cuando sabes qué tan rápido cambia otra que está unida a ella. Por ejemplo, si inflas un globo a un ritmo conocido, cuánto crece su radio en cada instante.
+
+## La idea
+
+Cuando inflas un globo, el volumen y el radio crecen a la vez. Están unidos por una fórmula, la del volumen de la esfera. Si la fórmula une las cantidades, también une sus ritmos de cambio: basta derivarla respecto del tiempo.
+
+:::analogia
+Es como dos engranajes que se tocan. Si sabes a qué velocidad gira uno y cómo encajan sus dientes, sabes a qué velocidad gira el otro. La ecuación entre las cantidades es la forma en que encajan los dientes.
+:::
+
+## Cómo se escribe
+
+Las cantidades son funciones del tiempo $t$, aunque la ecuación no lo diga. Al derivar respecto de $t$, cada una se deriva con la regla de la cadena, como en la derivación implícita: $\dfrac{d}{dt}\left[r^3\right] = 3r^2\dfrac{dr}{dt}$.
+
+### El método, en seis pasos
+
+1. **Dibuja** la situación y pon nombre a cada cantidad que cambia.
+2. **Anota** los datos y lo que se pide, como derivadas respecto de $t$ y con su signo: lo que crece tiene derivada positiva y lo que decrece, negativa.
+3. **Escribe una ecuación** que una las cantidades. Si hay más de las necesarias, usa la geometría para eliminar alguna.
+4. **Deriva** la ecuación respecto de $t$.
+5. **Sustituye** los valores del instante pedido. Solo ahora, después de derivar.
+6. **Despeja** y responde con unidades.
+
+:::idea
+Si una ecuación une varias cantidades que cambian con el tiempo, derivarla respecto de $t$ da una ecuación entre sus ritmos de cambio. Los valores del instante se sustituyen después de derivar, nunca antes.
+:::
+
+## Ejemplo guiado
+
+**Enunciado.** A un globo esférico le entra aire a 2 m³/min. ¿Qué tan rápido crece su radio cuando mide 1 m?
+
+**Paso 1. Nombres.** $V$ es el volumen, en m³, y $r$ el radio, en m.
+
+**Paso 2. Datos.** $\dfrac{dV}{dt} = 2$ m³/min. Se pide $\dfrac{dr}{dt}$ cuando $r = 1$ m.
+
+**Paso 3. Ecuación.** $V = \dfrac{4}{3}\pi r^3$.
+
+**Paso 4. Derivar respecto de $t$.** $\dfrac{dV}{dt} = 4\pi r^2\dfrac{dr}{dt}$.
+
+**Paso 5. Sustituir.** $2 = 4\pi(1)^2\dfrac{dr}{dt}$.
+
+**Paso 6. Despejar.** $\dfrac{dr}{dt} = \dfrac{2}{4\pi} = \dfrac{1}{2\pi} \approx 0.159$ m/min.
+
+**Comprobación.** Unidades: $\dfrac{\text{m}^3/\text{min}}{\text{m}^2}$ da m/min. Con números: si en un minuto el radio pasa de 1 m a 1.159 m, el volumen pasa de 4.189 m³ a 6.522 m³, unos 2.3 m³ más, cerca de los 2 m³ de entrada. No sale exacto porque el ritmo cambia durante ese minuto.
+
+**Respuesta:** $\boxed{\dfrac{dr}{dt} = \dfrac{1}{2\pi} \approx 0.159 \text{ m/min}}$
+
+## Errores comunes
+
+:::cuidado
+- **Sustituir antes de derivar.** Si pones $r = 1$ en la fórmula, el volumen queda constante y su derivada es 0.
+- **Olvidar la regla de la cadena.** $\dfrac{d}{dt}\left[r^3\right]$ es $3r^2\dfrac{dr}{dt}$, no $3r^2$.
+- **Equivocar el signo.** Lo que disminuye tiene derivada negativa. La punta de una escalera que baja tiene $\dfrac{dy}{dt} < 0$.
+- **Dejar sin unidades la respuesta.** Un ritmo siempre va con unidades por tiempo: m/s, m³/min.
+:::
+
+## En la práctica
+
+:::practica
+Los controladores de tráfico aéreo estiman qué tan rápido se acercan dos aviones a partir de las velocidades de cada uno, con el mismo cálculo del ejercicio 4. En una planta de tratamiento de agua, saber qué tan rápido sube el nivel de un tanque a partir del caudal de entrada es un problema de razones relacionadas.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+Una mancha de aceite circular crece de modo que su radio aumenta 0.5 m/s. ¿Qué tan rápido crece su área cuando el radio mide 4 m?
+
+:::solucion
+**Paso 1.** $A = \pi r^2$, con $\dfrac{dr}{dt} = 0.5$ m/s.
+
+**Paso 2. Derivar.** $\dfrac{dA}{dt} = 2\pi r\dfrac{dr}{dt}$.
+
+**Paso 3. Sustituir.** $\dfrac{dA}{dt} = 2\pi(4)(0.5) = 4\pi \approx 12.6$ m²/s.
+
+**Comprobación.** Unidades: m por m/s da m²/s.
+
+**Respuesta:** $\boxed{4\pi \approx 12.6 \text{ m}^2/\text{s}}$
+:::
+
+### Ejercicio 2 (nivel 2)
+
+Una escalera de 5 m está apoyada en una pared. Su pie se aleja de la pared a 0.4 m/s. ¿Qué tan rápido baja la punta cuando el pie está a 3 m de la pared?
+
+:::solucion
+![Escalera apoyada en una pared](fig-razones-de-cambio-relacionadas-01.svg)
+<!-- FIGURA:
+Tipo: ilustración, ancho 340.
+Elementos: una pared vertical a la izquierda y el piso horizontal abajo, que forman un ángulo recto en la esquina. La escalera es una doble línea (dos segmentos paralelos muy juntos) que va desde un punto del piso, a la derecha de la esquina, hasta un punto de la pared. Las proporciones: distancia horizontal 3, altura 4, escalera 5.
+Valores: ninguno aparte de las etiquetas.
+Flechas: una flecha horizontal junto al pie de la escalera, apuntando a la derecha (se aleja de la pared). Una flecha vertical junto a la punta de la escalera, apuntando hacia abajo.
+Etiquetas: "x" bajo el tramo de piso entre la esquina y el pie. "y" a la izquierda del tramo de pared entre la esquina y la punta. "5 m" junto a la mitad de la escalera, por encima.
+-->
+
+**Paso 1. Nombres y datos.** $x$ es la distancia del pie a la pared y $y$ la altura de la punta, en m. $\dfrac{dx}{dt} = 0.4$ m/s. Se pide $\dfrac{dy}{dt}$ cuando $x = 3$ m.
+
+**Paso 2. Ecuación.** Pitágoras: $x^2 + y^2 = 25$.
+
+**Paso 3. Derivar.** $2x\dfrac{dx}{dt} + 2y\dfrac{dy}{dt} = 0$.
+
+**Paso 4. Sustituir.** Con $x = 3$, $y = \sqrt{25 - 9} = 4$: $2(3)(0.4) + 2(4)\dfrac{dy}{dt} = 0$.
+
+**Paso 5. Despejar.** $\dfrac{dy}{dt} = -\dfrac{2.4}{8} = -0.3$ m/s.
+
+**Comprobación.** El signo menos dice que la punta baja, como se esperaba.
+
+**Respuesta:** $\boxed{\dfrac{dy}{dt} = -0.3 \text{ m/s}}$: la punta baja a 0.3 m/s.
+:::
+
+### Ejercicio 3 (nivel 2)
+
+Un tanque tiene forma de cono con la punta hacia abajo. Su radio es siempre la mitad de su altura. Le entra agua a 3 m³/min. ¿Qué tan rápido sube el nivel cuando el agua tiene 2 m de profundidad?
+
+:::solucion
+![Tanque cónico con agua](fig-razones-de-cambio-relacionadas-02.svg)
+<!-- FIGURA:
+Tipo: ilustración, ancho 340.
+Elementos: un cono con la punta hacia abajo y la boca arriba, dibujado de perfil como un triángulo con la base horizontal arriba. Dentro, el agua ocupa la parte de abajo: un triángulo más pequeño con la misma punta, sombreado claro, cuya superficie es un segmento horizontal. El ancho de cada triángulo es igual a su altura (radio igual a la mitad de la altura).
+Valores: ninguno aparte de las etiquetas.
+Flechas: una flecha vertical a la derecha del cono, desde la punta hasta la altura de la superficie del agua, con punta en los dos extremos (cota). Una flecha horizontal sobre la superficie del agua, desde el eje del cono hasta el borde, con punta en los dos extremos (cota).
+Etiquetas: "h" junto a la cota vertical. "r" sobre la cota horizontal.
+-->
+
+**Paso 1. Nombres y datos.** $h$ es la profundidad del agua y $r$ el radio de su superficie, en m. $\dfrac{dV}{dt} = 3$ m³/min. Se pide $\dfrac{dh}{dt}$ cuando $h = 2$ m.
+
+**Paso 2. Ecuación.** $V = \dfrac{1}{3}\pi r^2 h$. Hay una cantidad de más: con $r = \dfrac{h}{2}$, $V = \dfrac{1}{3}\pi\dfrac{h^2}{4}h = \dfrac{\pi h^3}{12}$.
+
+**Paso 3. Derivar.** $\dfrac{dV}{dt} = \dfrac{\pi h^2}{4}\dfrac{dh}{dt}$.
+
+**Paso 4. Sustituir.** $3 = \dfrac{\pi(2)^2}{4}\dfrac{dh}{dt} = \pi\dfrac{dh}{dt}$.
+
+**Paso 5. Despejar.** $\dfrac{dh}{dt} = \dfrac{3}{\pi} \approx 0.955$ m/min.
+
+**Comprobación.** Con $h = 2$ m la superficie es un círculo de radio 1 m y área $\pi$ m². Entran 3 m³ por minuto sobre esa área: sube unos $\dfrac{3}{\pi}$ m por minuto.
+
+**Respuesta:** $\boxed{\dfrac{dh}{dt} = \dfrac{3}{\pi} \approx 0.955 \text{ m/min}}$
+:::
+
+### Ejercicio 4 (nivel 2)
+
+Dos autos salen de un cruce de dos calles perpendiculares. En cierto instante, uno está a 40 km del cruce y se aleja a 80 km/h por una calle; el otro está a 30 km y se aleja a 60 km/h por la otra. ¿Qué tan rápido crece la distancia entre ellos?
+
+:::solucion
+![Dos autos que se alejan de un cruce](fig-razones-de-cambio-relacionadas-03.svg)
+<!-- FIGURA:
+Tipo: ilustración, ancho 340.
+Elementos: dos calles perpendiculares, una horizontal y una vertical, que se cruzan en un punto en la esquina inferior izquierda. Un auto, dibujado como un rectángulo pequeño, sobre la calle horizontal, a la derecha del cruce. Otro sobre la calle vertical, arriba del cruce. Un segmento discontinuo une los dos autos. Las proporciones: distancia horizontal 4, vertical 3.
+Valores: ninguno aparte de las etiquetas.
+Flechas: una flecha junto al auto de la calle horizontal, apuntando a la derecha. Una flecha junto al auto de la calle vertical, apuntando hacia arriba.
+Etiquetas: "x" bajo el tramo de calle entre el cruce y el auto horizontal. "y" a la izquierda del tramo entre el cruce y el auto vertical. "z" junto a la mitad del segmento discontinuo, por encima.
+-->
+
+**Paso 1. Nombres y datos.** $x$ y $y$ son las distancias de cada auto al cruce y $z$ la distancia entre ellos, en km. $\dfrac{dx}{dt} = 80$ km/h y $\dfrac{dy}{dt} = 60$ km/h, con $x = 40$ y $y = 30$.
+
+**Paso 2. Ecuación.** $z^2 = x^2 + y^2$. En el instante: $z = \sqrt{1600 + 900} = 50$ km.
+
+**Paso 3. Derivar.** $2z\dfrac{dz}{dt} = 2x\dfrac{dx}{dt} + 2y\dfrac{dy}{dt}$.
+
+**Paso 4. Sustituir.** $50\dfrac{dz}{dt} = 40(80) + 30(60) = 3200 + 1800 = 5000$.
+
+**Paso 5. Despejar.** $\dfrac{dz}{dt} = 100$ km/h.
+
+**Comprobación.** Los dos autos están en la misma proporción, 40 a 30 y 80 a 60: el triángulo crece sin cambiar de forma, y $z$ crece en la misma proporción, de 50 a 100.
+
+**Respuesta:** $\boxed{100 \text{ km/h}}$
+:::
+
+### Ejercicio 5 (nivel 3)
+
+Una persona de 1.5 m de alto se aleja de un poste de luz de 5 m a 1.5 m/s. ¿Qué tan rápido crece su sombra? ¿Qué tan rápido avanza la punta de la sombra?
+
+:::solucion
+![Persona que se aleja de un poste de luz y su sombra](fig-razones-de-cambio-relacionadas-04.svg)
+<!-- FIGURA:
+Tipo: ilustración, ancho 340.
+Elementos: el piso horizontal. Un poste vertical a la izquierda, con la luz en su punta. A la derecha, una persona dibujada como un segmento vertical más corto. Un segmento discontinuo desde la luz, pasando por la cabeza de la persona, hasta el piso: ese punto del piso es la punta de la sombra. La sombra es el tramo de piso entre los pies de la persona y esa punta; debajo del piso, una cota con punta en los dos extremos marca ese tramo, y otra cota marca el tramo entre el poste y la persona.
+Valores: ninguno aparte de las etiquetas.
+Flechas: una flecha horizontal junto a los pies de la persona, apuntando a la derecha (se aleja del poste).
+Etiquetas: "5 m" a la izquierda del poste. "1.5 m" a la derecha de la persona. "x" junto a la cota del tramo entre el poste y la persona. "s" junto a la cota de la sombra.
+-->
+
+**Paso 1. Nombres y datos.** $x$ es la distancia de la persona al poste y $s$ el largo de la sombra, en m. $\dfrac{dx}{dt} = 1.5$ m/s.
+
+**Paso 2. Ecuación.** El triángulo grande, del poste a la punta de la sombra, y el pequeño, de la persona a la punta, son semejantes: $\dfrac{5}{x + s} = \dfrac{1.5}{s}$. Así $5s = 1.5x + 1.5s$, es decir, $3.5s = 1.5x$ y $s = \dfrac{3x}{7}$.
+
+**Paso 3. Derivar.** $\dfrac{ds}{dt} = \dfrac{3}{7}\dfrac{dx}{dt} = \dfrac{3}{7}(1.5) = \dfrac{9}{14} \approx 0.643$ m/s.
+
+**Paso 4. Punta de la sombra.** Está a $x + s = \dfrac{10x}{7}$ del poste. Su ritmo es $\dfrac{10}{7}(1.5) = \dfrac{15}{7} \approx 2.14$ m/s.
+
+**Comprobación.** La punta avanza lo que avanza la persona más lo que crece la sombra: $1.5 + 0.643 = 2.143$. Ninguno de los dos ritmos depende de $x$: la respuesta vale en cualquier instante.
+
+**Respuesta:** la sombra crece a $\boxed{\dfrac{9}{14} \approx 0.643 \text{ m/s}}$ y su punta avanza a $\boxed{\dfrac{15}{7} \approx 2.14 \text{ m/s}}$
+:::
+
+## Resumen
+
+- Si una ecuación une cantidades que cambian con el tiempo, se deriva respecto de $t$ con la regla de la cadena.
+- Método: dibujar, anotar datos con signo, ecuación, derivar, sustituir, despejar con unidades.
+- Los valores del instante se ponen después de derivar.
+- Si hay una cantidad de más, la geometría (proporciones, Pitágoras) la elimina.

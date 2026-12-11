@@ -1,0 +1,227 @@
+# Funciones exponenciales y logarítmicas
+
+En esta lección conoces la función exponencial, que describe todo lo que crece o decrece multiplicándose, y el logaritmo, que es su inversa. Vas a ver sus reglas y a resolver ecuaciones con ellas. En cálculo aparecen por todas partes, sobre todo con la base $e$.
+
+## La idea
+
+Una bacteria se parte en dos cada hora. Si empiezas con una, después de 1 hora hay 2, después de 2 horas hay 4, después de 3 hay 8. Después de $t$ horas hay $2^t$. La variable está en el exponente: eso es una **función exponencial**.
+
+Ahora la pregunta al revés: ¿cuántas horas hacen falta para tener 1000 bacterias? Hay que encontrar el exponente $t$ que cumple $2^t = 1000$. Esa pregunta, "¿a qué exponente hay que elevar?", la responde el **logaritmo**.
+
+:::analogia
+Doblar una hoja de papel duplica su grosor cada vez. Con pocos dobleces ya es más gruesa que un libro. Así crece una exponencial: cada paso multiplica, no suma.
+:::
+
+## Cómo se escribe
+
+### La exponencial
+
+Una función exponencial es
+
+$$ f(x) = b^x $$
+
+con la **base** $b$ positiva y distinta de 1. Su dominio son todos los reales y su rango $(0, \infty)$: nunca vale cero ni es negativa. Si $b > 1$ crece; si $0 < b < 1$ decrece.
+
+Las reglas de los exponentes, que valen para cualquier base positiva:
+
+| Regla | Ejemplo |
+|---|---|
+| $b^x \cdot b^y = b^{x + y}$ | $2^3 \cdot 2^4 = 2^7$ |
+| $\dfrac{b^x}{b^y} = b^{x - y}$ | $\dfrac{5^6}{5^2} = 5^4$ |
+| $(b^x)^y = b^{xy}$ | $(3^2)^4 = 3^8$ |
+| $b^0 = 1$ y $b^{-x} = \dfrac{1}{b^x}$ | $2^{-3} = \dfrac{1}{8}$ |
+
+### El número $e$
+
+En cálculo, la base que más se usa es un número especial, el **número de Euler**:
+
+$$ e \approx 2.718 $$
+
+Por ahora tómalo como un dato: es la tecla $e^x$ de la calculadora. En la Unidad 1 vas a ver de dónde sale y por qué es la base más cómoda para derivar e integrar.
+
+### El logaritmo
+
+La exponencial $b^x$ es uno a uno, así que tiene inversa. Esa inversa es el **logaritmo en base $b$**:
+
+$$ \log_b x = y \qquad \text{quiere decir} \qquad b^y = x $$
+
+Por ejemplo, $\log_2 8 = 3$ porque $2^3 = 8$. Como es la inversa, su dominio es el rango de la exponencial: $(0, \infty)$. No existe el logaritmo de cero ni de un negativo.
+
+El logaritmo en base $e$ se llama **logaritmo natural** y se escribe $\ln x$. Es la tecla ln de la calculadora. Como son inversas,
+
+$$ e^{\ln x} = x \qquad \text{y} \qquad \ln(e^x) = x $$
+
+![Las gráficas de e^x y ln x, reflejadas en y = x](fig-exponenciales-y-logaritmos-01.svg)
+<!-- FIGURA:
+Tipo: gráfica, ancho 340.
+Elementos: eje x de −3 a 5 con marcas en −2, −1, 1, 2, 3 y 4. Eje y de −3 a 5 con marcas en −2, −1, 1, 2, 3 y 4. Los dos ejes con la misma escala. La curva y = eˣ en línea continua, de x = −3 a x = 1.6. La curva y = ln x en línea discontinua, de x = 0.05 a x = 5. La recta y = x punteada, de (−3, −3) a (5, 5). Puntos marcados en (0, 1) y (1, 0). Comprobación: la continua pasa por (1, 2.718) y la discontinua por (2.718, 1).
+Valores: las marcas de los ejes llevan sus números.
+Flechas: ninguna, salvo las puntas de los ejes.
+Etiquetas: "y = eˣ" junto a la continua, arriba (la x es un exponente). "y = ln x" junto a la discontinua, a la derecha. "y = x" junto a la recta punteada, en su extremo superior. "(0, 1)" y "(1, 0)" junto a sus puntos. Ejes con su letra junto a la punta.
+-->
+
+### Propiedades de los logaritmos
+
+Salen de las reglas de los exponentes. Con $x$ e $y$ positivos:
+
+| Propiedad | En palabras |
+|---|---|
+| $\ln(xy) = \ln x + \ln y$ | el logaritmo de un producto es la suma |
+| $\ln\dfrac{x}{y} = \ln x - \ln y$ | el de un cociente es la resta |
+| $\ln(x^r) = r \ln x$ | el exponente sale delante |
+
+Valen igual con cualquier base. Además, $\ln 1 = 0$ y $\ln e = 1$.
+
+Para calcular un logaritmo en otra base con la calculadora se usa el **cambio de base**:
+
+$$ \log_b x = \frac{\ln x}{\ln b} $$
+
+:::idea
+El logaritmo es la inversa de la exponencial: $\log_b x$ es el exponente al que hay que elevar $b$ para obtener $x$. Solo existe para $x > 0$. El logaritmo de un producto es la suma de logaritmos, y un exponente sale delante.
+:::
+
+### Resolver ecuaciones
+
+- Si la incógnita está en un exponente, despeja la potencia y saca logaritmo a los dos lados.
+- Si está dentro de un logaritmo, junta los logaritmos en uno y aplica la exponencial a los dos lados.
+- Al final, comprueba que la solución está en el dominio: dentro de cada logaritmo tiene que quedar un número positivo.
+
+## Ejemplo guiado
+
+### Ejemplo 1. Incógnita en el exponente
+
+**Enunciado.** Resuelve $3e^{2x} = 12$. Da la solución exacta y su valor con tres cifras.
+
+**Paso 1. Despeja la potencia.** Divide entre 3: $e^{2x} = 4$.
+
+**Paso 2. Saca logaritmo natural a los dos lados.** Como $\ln(e^{2x}) = 2x$:
+
+$$ 2x = \ln 4 \qquad \text{y} \qquad x = \frac{\ln 4}{2} $$
+
+**Paso 3. Simplifica.** $\ln 4 = \ln(2^2) = 2\ln 2$, así que $x = \ln 2$. Con la calculadora, $\ln 2 \approx 0.6931 \approx 0.693$.
+
+**Comprobación.** $3e^{2 \cdot 0.6931} = 3e^{1.3862} \approx 3 \cdot 4.000 = 12.00$.
+
+**Respuesta:** $\boxed{x = \ln 2 \approx 0.693}$
+
+### Ejemplo 2. Simplificar con propiedades
+
+**Enunciado.** Simplifica $\ln(e^3 x^2) - 2\ln x$, con $x > 0$.
+
+**Paso 1. Producto.** $\ln(e^3 x^2) = \ln(e^3) + \ln(x^2)$.
+
+**Paso 2. Exponentes delante.** $\ln(e^3) = 3$ y $\ln(x^2) = 2\ln x$.
+
+**Paso 3. Junta.** $3 + 2\ln x - 2\ln x = 3$.
+
+**Comprobación.** Con $x = 1$: $\ln(e^3) - 0 = 3$. Con $x = e$: $\ln(e^5) - 2 = 5 - 2 = 3$.
+
+**Respuesta:** $\boxed{3}$
+
+## Errores comunes
+
+:::cuidado
+- **Repartir el logaritmo en una suma.** $\ln(x + y)$ no es $\ln x + \ln y$. La propiedad es para el producto.
+- **Calcular el logaritmo de un negativo o de cero.** No existe. Una solución que lo pida se descarta.
+- **Sacar delante un exponente que no afecta a todo.** $\ln(3x^2) = \ln 3 + 2\ln x$, no $2\ln(3x)$.
+- **Confundir $e^{-x}$ con $-e^x$.** El primero es $\dfrac{1}{e^x}$, siempre positivo; el segundo siempre es negativo.
+- **Escribir $\log x$ sin base.** En esta materia se escribe $\ln x$ o $\log_b x$ con la base a la vista.
+:::
+
+## En la práctica
+
+:::practica
+La descarga de un capacitor, el enfriamiento de un objeto, el crecimiento de una población y la desintegración de un material radiactivo siguen exponenciales con base $e$. En la Unidad 2 vas a ver que $e^x$ es igual a su propia derivada, y por eso aparece en todas esas situaciones.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+Calcula sin calculadora: a) $\log_2 32$; b) $\ln 1$; c) $e^{\ln 7}$.
+
+:::solucion
+**Paso 1.** a) ¿A qué exponente hay que elevar 2 para obtener 32? $2^5 = 32$, así que es 5.
+
+**Paso 2.** b) $e^0 = 1$, así que $\ln 1 = 0$.
+
+**Paso 3.** c) La exponencial deshace el logaritmo: $e^{\ln 7} = 7$.
+
+**Comprobación.** Con la calculadora, $\dfrac{\ln 32}{\ln 2} = 5$ por el cambio de base.
+
+**Respuesta:** a) $\boxed{5}$; b) $\boxed{0}$; c) $\boxed{7}$
+:::
+
+### Ejercicio 2 (nivel 1)
+
+Expande $\ln\dfrac{x^3\sqrt{y}}{z}$, con $x$, $y$ y $z$ positivos.
+
+:::solucion
+**Paso 1. Cociente.** $\ln(x^3\sqrt{y}) - \ln z$.
+
+**Paso 2. Producto.** $\ln(x^3) + \ln\sqrt{y} - \ln z$.
+
+**Paso 3. Exponentes delante.** $\sqrt{y} = y^{1/2}$, así que queda $3\ln x + \dfrac{1}{2}\ln y - \ln z$.
+
+**Comprobación.** Con $x = e$, $y = e^2$, $z = e$: la original es $\ln\dfrac{e^3 \cdot e}{e} = \ln e^3 = 3$, y la expandida $3 + 1 - 1 = 3$.
+
+**Respuesta:** $\boxed{3\ln x + \dfrac{1}{2}\ln y - \ln z}$
+:::
+
+### Ejercicio 3 (nivel 2)
+
+Resuelve $2^{x + 1} = 40$. Da la solución exacta y su valor con tres cifras.
+
+:::solucion
+**Paso 1.** Saca logaritmo natural a los dos lados y baja el exponente:
+
+$$ (x + 1)\ln 2 = \ln 40 $$
+
+**Paso 2.** Despeja: $x = \dfrac{\ln 40}{\ln 2} - 1$.
+
+**Paso 3.** Con la calculadora: $\dfrac{3.6889}{0.6931} - 1 \approx 5.3219 - 1 = 4.3219 \approx 4.32$.
+
+**Comprobación.** $2^{4.3219 + 1} = 2^{5.3219} \approx 40.00$.
+
+**Respuesta:** $\boxed{x = \dfrac{\ln 40}{\ln 2} - 1 \approx 4.32}$
+:::
+
+### Ejercicio 4 (nivel 2)
+
+Resuelve $\ln x + \ln(x - 2) = \ln 15$.
+
+:::solucion
+**Paso 1.** Junta los logaritmos de la izquierda: $\ln(x(x - 2)) = \ln 15$.
+
+**Paso 2.** Aplica la exponencial a los dos lados: $x(x - 2) = 15$, o sea $x^2 - 2x - 15 = 0$, que factoriza como $(x - 5)(x + 3) = 0$. Salen $x = 5$ y $x = -3$.
+
+**Paso 3.** Revisa el dominio. Con $x = -3$, $\ln(-3)$ no existe: se descarta. Con $x = 5$, $\ln 5$ y $\ln 3$ existen.
+
+**Comprobación.** $\ln 5 + \ln 3 = \ln 15$.
+
+**Respuesta:** $\boxed{x = 5}$
+:::
+
+### Ejercicio 5 (nivel 3)
+
+a) Encuentra el dominio de $f(x) = \ln(x^2 - 4)$. b) Encuentra la inversa de $g(x) = e^{x - 1} + 2$.
+
+:::solucion
+**Paso 1. a)** Dentro del logaritmo tiene que haber un positivo: $x^2 - 4 > 0$, o sea $(x - 2)(x + 2) > 0$. La tabla de signos da positivo fuera de $[-2, 2]$.
+
+**Paso 2. b)** $y = e^{x - 1} + 2$. Despeja: $e^{x - 1} = y - 2$, y sacando logaritmo, $x - 1 = \ln(y - 2)$, así que $x = 1 + \ln(y - 2)$.
+
+**Paso 3.** Cambia el nombre de las letras: $g^{-1}(x) = 1 + \ln(x - 2)$.
+
+**Comprobación.** a) $x = 3$ da $\ln 5$, que existe; $x = 0$ da $\ln(-4)$, que no. b) $g(1) = e^0 + 2 = 3$, y $g^{-1}(3) = 1 + \ln 1 = 1$.
+
+**Respuesta:** a) $\boxed{(-\infty, -2) \cup (2, \infty)}$; b) $\boxed{g^{-1}(x) = 1 + \ln(x - 2)}$
+:::
+
+## Resumen
+
+- $b^x$ con $b > 0$, $b \ne 1$: dominio todos los reales, rango $(0, \infty)$.
+- $e \approx 2.718$ es la base de cálculo; $\ln x$ es su logaritmo, el natural.
+- $\log_b x = y$ quiere decir $b^y = x$; solo existe para $x > 0$.
+- Producto a suma, cociente a resta, exponente delante. Cambio de base: $\log_b x = \dfrac{\ln x}{\ln b}$.
+- Al resolver, comprueba que cada logaritmo quede con un número positivo dentro.

@@ -1,0 +1,146 @@
+# Intensidad de campo magnético y ley de Ampère generalizada
+
+En la lección "Desplazamiento eléctrico y permitividad" inventaste $\vec{D}$ para que la ley de Gauss contara solo las cargas libres. Aquí haces lo mismo con la ley de Ampère: un campo nuevo, $\vec{H}$, que solo cuenta las corrientes libres, las que pasan por los cables. Es la versión sin $\mu_0$ que se anunció en la lección "Ley de Ampère".
+
+## La idea
+
+Dentro de un material, el campo $\vec{B}$ lo crean dos clases de corriente: las libres, que tú controlas con una fuente, y las de magnetización, que pone el material. La ley de Ampère con $\vec{B}$ necesita las dos, y las de magnetización no las conoces hasta que sabes cuánto se magnetizó el material, que a su vez depende del campo.
+
+La salida es la misma que con $\vec{D}$: restar la parte del material. El campo que queda, $\vec{H}$, solo depende de las corrientes libres.
+
+:::analogia
+Es como calcular tu sueldo sin las propinas. El dinero total de tu bolsillo depende de lo que te dan los clientes, que no controlas. Lo que te paga la empresa sí lo sabes de antemano. $\vec{H}$ es el sueldo fijo; $\vec{B}$ es todo lo que llevas en el bolsillo.
+:::
+
+## Cómo se escribe
+
+### La intensidad de campo magnético
+
+La ley de Ampère con todas las corrientes es $\oint \vec{B} \cdot d\vec{\ell} = \mu_0\,(I_{\text{libre}} + I_{\text{mag}})$. La corriente de magnetización que atraviesa el camino es la de $\vec{J}_{\text{mag}} = \nabla \times \vec{M}$ por la superficie, y con el teorema de Stokes eso es $\oint \vec{M} \cdot d\vec{\ell}$. Pasando ese término al otro lado:
+
+$$ \oint \left( \frac{\vec{B}}{\mu_0} - \vec{M} \right) \cdot d\vec{\ell} = I_{\text{libre}} $$
+
+Lo de dentro del paréntesis es la intensidad de campo magnético:
+
+$$ \vec{H} = \frac{\vec{B}}{\mu_0} - \vec{M} $$
+
+Se mide en amperios por metro, A/m, igual que $\vec{M}$. Despejando, $\vec{B} = \mu_0\,(\vec{H} + \vec{M})$.
+
+### La ley de Ampère generalizada
+
+$$ \oint \vec{H} \cdot d\vec{\ell} = I_{\text{libre}} \qquad \nabla \times \vec{H} = \vec{J} $$
+
+donde $\vec{J}$ es la densidad de las corrientes libres. Es la ley de Ampère de la Unidad 4 sin $\mu_0$ y sin las corrientes del material. En el vacío, $\vec{M} = 0$ y $\vec{H} = \dfrac{\vec{B}}{\mu_0}$: las dos versiones dicen lo mismo.
+
+Donde no hay corriente libre, el potencial escalar magnético de la lección "Potenciales magnéticos" se escribe ahora $\vec{H} = -\nabla V_m$. En el vacío es lo mismo que $\vec{B} = -\mu_0\,\nabla V_m$.
+
+:::idea
+La intensidad de campo magnético es $\vec{H} = \dfrac{\vec{B}}{\mu_0} - \vec{M}$, en A/m. Cumple $\oint \vec{H} \cdot d\vec{\ell} = I_{\text{libre}}$ y $\nabla \times \vec{H} = \vec{J}$: solo cuentan las corrientes libres. El campo $\vec{B}$ sale de $\vec{B} = \mu_0\,(\vec{H} + \vec{M})$.
+:::
+
+![Toroide con núcleo y el camino de Ampère](fig-ley-de-ampere-generalizada-01.svg)
+<!-- FIGURA:
+Tipo: ilustración en dos dimensiones, vista desde arriba.
+Elementos: dos circunferencias concéntricas de línea continua: los bordes de la rosquilla del toroide. El anillo entre ellas va sin relleno, con la palabra "núcleo" dentro. Sobre el borde interior, doce círculos pequeños repartidos con un punto dentro; sobre el exterior, doce con una equis dentro. Entre los dos bordes, una circunferencia de línea punteada concéntrica, con una punta en sentido antihorario: el camino.
+Valores: ninguno.
+Flechas: la punta del camino, en sentido antihorario.
+Etiquetas: junto al camino, "camino". Una cota punteada desde el centro hasta el camino, hacia la derecha, con "r". Fuera de la rosquilla, "N vueltas, I".
+-->
+
+## Ejemplo guiado
+
+### Ejemplo 1. Un toroide con núcleo
+
+**Enunciado.** Un toroide de 500 vueltas lleva 2 A. Calcula $H$ a 100 mm del centro, dentro de la rosquilla. ¿Cambia si se le pone un núcleo? Calcula $B$ si el núcleo es de aire.
+
+**Paso 1. Ampère con $\vec{H}$.** El camino de la figura atraviesa las 500 vueltas, con 2 A cada una: $I_{\text{libre}} = 1000$ A. Por simetría, $H$ es igual en todo el camino y va a lo largo de él:
+
+$$ H \cdot 2\pi r = 1000 \quad \text{da} \quad H = \frac{1000}{2\pi \cdot 0.1}\ \text{A/m} \approx 1592\ \text{A/m} $$
+
+**Paso 2. Con núcleo.** El núcleo no pone corriente libre, así que $H$ no cambia. Lo que cambia es $\vec{B}$, porque se suma $\vec{M}$.
+
+**Paso 3. Con aire,** $\vec{M} = 0$: $B = \mu_0\,H = 1.257 \times 10^{-6} \cdot 1592\ \text{T} \approx 2.00$ mT.
+
+**Comprobación.** Con la fórmula del toroide de la lección "Aplicaciones de la ley de Ampère": $\dfrac{\mu_0 \cdot 500 \cdot 2}{2\pi \cdot 0.1} \approx 2.00$ mT.
+
+**Respuesta:** $\boxed{H = 1592\ \text{A/m}}$ con o sin núcleo, y $\boxed{B = 2.00\ \text{mT}}$ con aire.
+
+### Ejemplo 2. Dentro de un imán
+
+**Enunciado.** El cilindro largo de la lección "Corrientes de magnetización" tiene $M = 8 \times 10^{5}$ A/m a lo largo del eje y $B = 1.01$ T dentro. Calcula $H$ dentro.
+
+**Paso 1.** Como $B = \mu_0\,M$:
+
+$$ H = \frac{B}{\mu_0} - M = M - M = 0 $$
+
+**Comprobación.** No hay corriente libre en ningún lado. Un camino rectangular como el del solenoide, con un lado dentro, da $\oint \vec{H} \cdot d\vec{\ell} = 0$, y con $H$ igual en todo el lado de dentro, $H = 0$.
+
+**Respuesta:** $\boxed{H = 0}$ dentro, aunque $B = 1.01$ T. Dentro de un material, $\vec{B}$ y $\vec{H}$ pueden ser muy distintos.
+
+## Errores comunes
+
+:::cuidado
+- **Contar las corrientes de magnetización en la ley con $\vec{H}$.** Solo van las libres.
+- **Pensar que $\vec{H}$ cambia al poner un núcleo.** En un toroide, $H$ depende solo de las vueltas y la corriente. El que cambia es $\vec{B}$.
+- **Usar $\vec{B} = \mu_0\,\vec{H}$ dentro de un material.** Solo vale en el vacío. Dentro, $\vec{B} = \mu_0\,(\vec{H} + \vec{M})$.
+- **Pensar que $\vec{H} = 0$ quiere decir que no hay campo.** Dentro del imán del ejemplo 2, $H = 0$ y $B$ vale más de un tesla.
+:::
+
+## En la práctica
+
+:::practica
+Cuando se diseña un electroimán, primero se calcula $H$ con las vueltas y la corriente, que son los datos que el diseñador controla. Después, con lo que se sabe del núcleo, se saca $B$. La siguiente lección da esa relación para los materiales más sencillos.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+Un hilo largo con 10 A está forrado con un material magnético. Calcula $H$ a 20 mm del eje, dentro del forro.
+
+:::solucion
+**Paso 1.** Por simetría, $H$ da vueltas y es igual en un círculo de 20 mm, que encierra los 10 A libres.
+
+**Paso 2.** $H = \dfrac{10}{2\pi \cdot 0.02}\ \text{A/m} \approx 79.6$ A/m.
+
+**Comprobación.** Es el mismo valor con o sin forro: el material no pone corriente libre.
+
+**Respuesta:** $\boxed{H = 79.6\ \text{A/m}}$
+:::
+
+### Ejercicio 2 (nivel 2)
+
+En un punto de un material, $B = 0.5$ T y $M = 3 \times 10^{5}$ A/m, en la misma dirección. Calcula $H$.
+
+:::solucion
+**Paso 1.** $\dfrac{B}{\mu_0} = \dfrac{0.5}{1.257 \times 10^{-6}} \approx 3.978 \times 10^{5}$ A/m.
+
+**Paso 2.** $H = 3.978 \times 10^{5} - 3 \times 10^{5} \approx 9.78 \times 10^{4}$ A/m.
+
+**Comprobación.** $\mu_0\,(H + M) = 1.257 \times 10^{-6} \cdot 3.978 \times 10^{5} \approx 0.5$ T.
+
+**Respuesta:** $\boxed{H = 97.8\ \text{kA/m}}$, en la misma dirección.
+:::
+
+### Ejercicio 3 (nivel 3)
+
+El toroide del ejemplo 1 tiene ahora un núcleo. Supón que, a 100 mm del centro, el núcleo tiene $M = 2 \times 10^{5}$ A/m a lo largo del camino. Calcula $B$ ahí. Calcula la corriente de magnetización que atraviesa el camino y compárala con la libre.
+
+:::solucion
+**Paso 1.** $H = 1592$ A/m, como antes.
+
+**Paso 2.** $B = \mu_0\,(H + M) = 1.257 \times 10^{-6} \cdot (1592 + 200000)\ \text{T} \approx 0.253$ T.
+
+**Paso 3. La corriente de magnetización.** Es $\oint \vec{M} \cdot d\vec{\ell}$, con $M$ igual en todo el camino: $2 \times 10^{5} \cdot 2\pi \cdot 0.1 \approx 1.26 \times 10^{5}$ A.
+
+**Comprobación.** Con la ley de Ampère de la Unidad 4 y todas las corrientes: $\dfrac{\mu_0\,(1000 + 125700)}{2\pi \cdot 0.1} \approx 0.253$ T.
+
+**Respuesta:** $\boxed{B = 0.253\ \text{T}}$; la corriente de magnetización es $\boxed{126\ \text{kA}}$, unas 126 veces los 1000 A libres.
+:::
+
+## Resumen
+
+- La intensidad de campo magnético es $\vec{H} = \dfrac{\vec{B}}{\mu_0} - \vec{M}$, en A/m.
+- Ley de Ampère generalizada: $\oint \vec{H} \cdot d\vec{\ell} = I_{\text{libre}}$ y $\nabla \times \vec{H} = \vec{J}$. Solo cuentan las corrientes libres.
+- $\vec{B} = \mu_0\,(\vec{H} + \vec{M})$. En el vacío, $\vec{B} = \mu_0\,\vec{H}$.
+- Donde no hay corriente libre, $\vec{H} = -\nabla V_m$.

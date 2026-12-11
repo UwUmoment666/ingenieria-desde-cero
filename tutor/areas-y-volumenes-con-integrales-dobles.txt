@@ -1,0 +1,163 @@
+# Áreas y volúmenes con integrales dobles
+
+Ya sabes calcular integrales dobles en rectángulos, en regiones generales, en polares y con cambios de variables. En esta lección las usas para dos preguntas de geometría: cuánto mide una región y cuánto cabe entre dos superficies.
+
+## La idea
+
+En la lección "Integral doble sobre un rectángulo" viste que $\iint_R f\,dA$ suma prismas de altura $f$ sobre trozos de área $dA$. Si la altura es 1 en todas partes, cada prisma tiene volumen igual a su área de base, y la suma da el **área** de la región:
+
+$$ A = \iint_R 1\,dA $$
+
+Y si el sólido no empieza en el plano $xy$ sino en otra superficie, cada prisma va del piso al techo: su altura es $z_{\text{arriba}} - z_{\text{abajo}}$. El **volumen entre dos superficies** es
+
+$$ V = \iint_R \left(z_{\text{arriba}} - z_{\text{abajo}}\right) dA $$
+
+donde $R$ es la sombra del sólido en el plano $xy$. Si las dos superficies se cortan, la sombra suele estar limitada por la curva donde se cortan.
+
+:::analogia
+Piensa en medir cuánta agua cabe entre el fondo irregular de una piscina y la lona que la tapa. En cada punto, la columna de agua mide "lona menos fondo"; sumando todas las columnas sale el volumen.
+:::
+
+## Cómo se plantea
+
+1. Identifica qué superficie va arriba y cuál abajo. Si no es claro, evalúa las dos en un punto de la sombra.
+2. Halla la sombra $R$: si las superficies se cortan, iguálalas para encontrar el borde.
+3. Elige coordenadas: si la sombra es redonda, polares.
+4. Integra la resta. En aplicaciones, si las distancias están en m, el área sale en m² y el volumen en m³.
+
+![Dos paraboloides que se cortan en una circunferencia, y su sombra en el plano xy](fig-areas-y-volumenes-con-integrales-dobles-01.svg)
+<!-- FIGURA:
+Tipo: ilustración, ancho 340, con los ejes y la perspectiva de la §6 del 04e.
+Elementos: ejes x, y y z con punta. La superficie z = 8 − x² − y² para x² + y² ≤ 4 (de z = 4 a z = 8), dibujada con su contorno lateral, la traza x = 0 (la parábola z = 8 − y², de y = −2 a y = 2), y la elipse de perspectiva de su borde en z = 4. La superficie z = x² + y² para x² + y² ≤ 4 (de z = 0 a z = 4), con su traza x = 0 (la parábola z = y², de y = −2 a y = 2). Las dos se juntan en la circunferencia x² + y² = 4, z = 4, que es la elipse de perspectiva de arriba. Las partes de detrás, en línea discontinua. En el plano xy, el disco x² + y² ≤ 4 (su elipse de perspectiva) con rayado diagonal.
+Valores: marcas en z = 4 y z = 8 y en y = 2, con sus números; el 8 del eje z va arriba a la izquierda de su marca.
+Flechas: ninguna.
+Etiquetas: "x", "y" y "z" junto a las puntas. "z = 8 − x² − y²" junto a la superficie de arriba, a la derecha. "z = x² + y²" junto a la de abajo, a la derecha. "R" junto al disco rayado.
+-->
+
+En la figura, el sólido del ejemplo 2: arriba el paraboloide que abre hacia abajo, abajo el que abre hacia arriba, y su sombra es el disco de radio 2.
+
+:::idea
+Área: $\iint_R 1\,dA$. Volumen entre dos superficies: $\iint_R (z_{\text{arriba}} - z_{\text{abajo}})\,dA$, sobre la sombra del sólido en el plano $xy$.
+:::
+
+## Ejemplo guiado
+
+### Ejemplo 1. El área de un terreno
+
+**Enunciado.** Un terreno ocupa la región entre la parábola $y = 4 - x^2$ y la recta $y = x + 2$, con las distancias en m. Halla su área.
+
+**Paso 1. Cortes.** $4 - x^2 = x + 2$ da $x^2 + x - 2 = 0$, $(x + 2)(x - 1) = 0$: $x = -2$ y $x = 1$.
+
+**Paso 2. Cuál va arriba.** En $x = 0$, la parábola vale 4 y la recta 2: la parábola va arriba.
+
+**Paso 3. Integrar.** Tipo I, con $y$ de $x + 2$ a $4 - x^2$:
+
+$$ A = \int_{-2}^1 \int_{x + 2}^{4 - x^2} 1\,dy\,dx = \int_{-2}^1 (2 - x - x^2)\,dx = \left(2x - \frac{x^2}{2} - \frac{x^3}{3}\right)\Big|_{-2}^1 = \frac{7}{6} + \frac{10}{3} = \frac{9}{2} $$
+
+**Comprobación.** La integral de dentro deja "arriba menos abajo", la misma integral de la lección "Área entre curvas" de Cálculo de una variable.
+
+**Respuesta:** $\boxed{A = \dfrac{9}{2} = 4.5 \text{ m}^2}$
+
+### Ejemplo 2. Volumen entre dos paraboloides
+
+**Enunciado.** Halla el volumen del sólido entre $z = 8 - x^2 - y^2$ (arriba) y $z = x^2 + y^2$ (abajo), con las distancias en m.
+
+**Paso 1. Sombra.** Se cortan donde $8 - x^2 - y^2 = x^2 + y^2$, o sea $x^2 + y^2 = 4$: la sombra es el disco de radio 2.
+
+**Paso 2. Altura.** $(8 - x^2 - y^2) - (x^2 + y^2) = 8 - 2(x^2 + y^2) = 8 - 2r^2$.
+
+**Paso 3. En polares.**
+
+$$ V = \int_0^{2\pi} \int_0^2 (8 - 2r^2)\,r\,dr\,d\theta = 2\pi\left(4r^2 - \frac{r^4}{2}\right)\Big|_0^2 = 2\pi(16 - 8) = 16\pi $$
+
+**Comprobación.** Por partes: bajo el paraboloide de arriba y sobre $z = 0$ hay $\int_0^{2\pi}\int_0^2 (8 - r^2)\,r\,dr\,d\theta = 24\pi$; bajo el de abajo, $\int_0^{2\pi}\int_0^2 r^3\,dr\,d\theta = 8\pi$. La resta, $24\pi - 8\pi = 16\pi$.
+
+**Respuesta:** $\boxed{V = 16\pi \approx 50.27 \text{ m}^3}$
+
+## Errores comunes
+
+:::cuidado
+- **Restar al revés.** Si pones el piso menos el techo, el volumen sale negativo. Comprueba con un punto cuál va arriba.
+- **Usar como sombra una región que no es.** La sombra es donde el sólido existe; si las superficies se cortan, está limitada por la curva de corte, no por lo que diga el enunciado de cada superficie por separado.
+- **Olvidar la $r$ en polares.** También aquí $dA = r\,dr\,d\theta$.
+:::
+
+## En la práctica
+
+:::practica
+Así se calcula cuánta tierra hay que mover para nivelar un terreno (terreno menos nivel deseado), cuánto concreto lleva una losa de grosor variable o cuánto líquido cabe en un tanque con fondo curvo.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+Halla el área de la región entre $y = x$ y $y = x^2$, con las distancias en m.
+
+:::solucion
+**Paso 1.** Se cortan en $x = 0$ y $x = 1$; entre ellos, la recta va arriba.
+
+**Paso 2.** $A = \int_0^1 (x - x^2)\,dx = \dfrac{1}{2} - \dfrac{1}{3} = \dfrac{1}{6}$.
+
+**Respuesta:** $\boxed{A = \dfrac{1}{6} \text{ m}^2}$
+:::
+
+### Ejercicio 2 (nivel 2)
+
+Halla el volumen bajo el plano $z = 6 - 2x - 3y$ en el primer octante, con las distancias en m.
+
+:::solucion
+**Paso 1.** La sombra es el triángulo del plano $xy$ donde $z \ge 0$: $2x + 3y \le 6$, con $x$ e $y$ positivos. Sus vértices: $(0, 0)$, $(3, 0)$ y $(0, 2)$.
+
+**Paso 2.** $V = \int_0^3 \int_0^{(6 - 2x)/3} (6 - 2x - 3y)\,dy\,dx$. La de dentro da $\dfrac{(6 - 2x)^2}{6}$.
+
+**Paso 3.** $\int_0^3 \dfrac{(6 - 2x)^2}{6}\,dx = \dfrac{1}{6} \cdot \dfrac{216}{6} = 6$.
+
+**Comprobación.** Es una pirámide de base el triángulo (área 3) y altura 6: $\dfrac{1}{3} \cdot 3 \cdot 6 = 6$.
+
+**Respuesta:** $\boxed{V = 6 \text{ m}^3}$
+:::
+
+### Ejercicio 3 (nivel 2)
+
+Halla el volumen bajo $z = xy$ sobre el triángulo de vértices $(0, 0)$, $(2, 0)$ y $(2, 2)$, con las distancias en m.
+
+:::solucion
+**Paso 1.** El triángulo es $0 \le x \le 2$, $0 \le y \le x$, y allí $xy \ge 0$.
+
+**Paso 2.** $\int_0^2 \int_0^x xy\,dy\,dx = \int_0^2 \dfrac{x^3}{2}\,dx = 2$.
+
+**Respuesta:** $\boxed{V = 2 \text{ m}^3}$
+:::
+
+### Ejercicio 4 (nivel 2)
+
+Halla el volumen bajo $z = 2 + x$ sobre el disco $x^2 + y^2 \le 1$.
+
+:::solucion
+**Paso 1.** En polares: $\int_0^{2\pi} \int_0^1 (2 + r\cos\theta)\,r\,dr\,d\theta$.
+
+**Paso 2.** La parte con 2 da $2 \cdot \pi = 2\pi$ (dos por el área del disco). La parte con $r\cos\theta$ da 0, porque $\int_0^{2\pi} \cos\theta\,d\theta = 0$: lo que sobra a la derecha compensa lo que falta a la izquierda.
+
+**Respuesta:** $\boxed{V = 2\pi}$
+:::
+
+### Ejercicio 5 (nivel 3)
+
+Halla el volumen del sólido dentro del cilindro $x^2 + y^2 = 1$, entre $z = 0$ y $z = 3 - y$, con las distancias en m.
+
+:::solucion
+**Paso 1.** La sombra es el disco de radio 1 y la altura es $3 - y$, positiva en todo el disco.
+
+**Paso 2.** $\int_0^{2\pi} \int_0^1 (3 - r\sin\theta)\,r\,dr\,d\theta = 3\pi - 0 = 3\pi$.
+
+**Comprobación.** Por simetría, el corte inclinado no cambia el volumen: es el de un cilindro de radio 1 y altura media 3, $\pi \cdot 1 \cdot 3$.
+
+**Respuesta:** $\boxed{V = 3\pi \approx 9.42 \text{ m}^3}$
+:::
+
+## Resumen
+
+- $A = \iint_R 1\,dA$.
+- $V = \iint_R (z_{\text{arriba}} - z_{\text{abajo}})\,dA$, sobre la sombra del sólido.
+- Se comprueba qué superficie va arriba, se halla la sombra y se eligen las coordenadas que la dejan sencilla.

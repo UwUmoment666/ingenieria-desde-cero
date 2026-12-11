@@ -1,0 +1,151 @@
+# Longitud de arco en el espacio
+
+En la lección "Longitud de arco en paramétricas y polares" mediste curvas del plano. En el espacio la fórmula es la misma con un término más. En esta lección la usas y, además, cambias el parámetro de una curva por la distancia recorrida sobre ella.
+
+## La idea
+
+Si una partícula recorre la curva, en un instante corto $dt$ avanza una distancia igual a su rapidez por $dt$. Sumando esas distancias desde el principio hasta el final, tienes el largo de la curva. La rapidez es el tamaño de la velocidad, $\lvert \vec{r}\,'(t) \rvert$.
+
+:::analogia
+Piensa en el odómetro de un carro. No mide la distancia en línea recta entre el inicio y el final: va sumando, segundo a segundo, lo que marca el velocímetro por el tiempo transcurrido. Al final del viaje, marca el largo del camino recorrido.
+:::
+
+## Cómo se escribe
+
+Para una curva $\vec{r}(t)$, con $t$ de $a$ a $b$, que no se recorre dos veces, la **longitud** es
+
+$$ L = \int_a^b \lvert \vec{r}\,'(t) \rvert\,dt = \int_a^b \sqrt{x'(t)^2 + y'(t)^2 + z'(t)^2}\;dt $$
+
+La **función longitud de arco** mide lo recorrido desde $t = a$ hasta un $t$ cualquiera:
+
+$$ s(t) = \int_a^t \lvert \vec{r}\,'(u) \rvert\,du $$
+
+Su derivada es la rapidez: $\dfrac{ds}{dt} = \lvert \vec{r}\,'(t) \rvert$. Si despejas $t$ en función de $s$ y lo sustituyes en $\vec{r}$, la curva queda **parametrizada por longitud de arco**: el parámetro $s$ es la distancia recorrida. En esa forma la rapidez vale 1: $\left\lvert \dfrac{d\vec{r}}{ds} \right\rvert = 1$. Es la parametrización que usa la lección siguiente para medir la curvatura.
+
+:::idea
+La longitud de una curva es la integral de su rapidez: $L = \int_a^b \lvert \vec{r}\,'(t) \rvert\,dt$. Parametrizada por longitud de arco $s$, la curva se recorre con rapidez 1.
+:::
+
+## Ejemplo guiado
+
+### Ejemplo 1. Una vuelta de la hélice
+
+**Enunciado.** Halla la longitud de una vuelta de la hélice $\vec{r}(t) = \cos t\,\hat{x} + \sin t\,\hat{y} + t\,\hat{z}$, de $t = 0$ a $t = 2\pi$.
+
+**Paso 1. Rapidez.** $\vec{r}\,'(t) = -\sin t\,\hat{x} + \cos t\,\hat{y} + \hat{z}$, y $\lvert \vec{r}\,' \rvert = \sqrt{\sin^2 t + \cos^2 t + 1} = \sqrt{2}$, constante.
+
+**Paso 2. Integrar.** $L = \int_0^{2\pi} \sqrt{2}\,dt = 2\sqrt{2}\,\pi$.
+
+**Comprobación.** Si desenrollas el cilindro, una vuelta de la hélice es la diagonal de un rectángulo de $2\pi$ de ancho (la circunferencia) por $2\pi$ de alto: $\sqrt{(2\pi)^2 + (2\pi)^2} = 2\sqrt{2}\,\pi$.
+
+**Respuesta:** $\boxed{L = 2\sqrt{2}\,\pi \approx 8.89}$
+
+### Ejemplo 2. La hélice por longitud de arco
+
+**Enunciado.** Parametriza la misma hélice por longitud de arco desde $t = 0$.
+
+**Paso 1. $s(t)$.** $s = \int_0^t \sqrt{2}\,du = \sqrt{2}\,t$.
+
+**Paso 2. Despejar.** $t = \dfrac{s}{\sqrt{2}}$.
+
+**Paso 3. Sustituir.** $\vec{r}(s) = \cos\dfrac{s}{\sqrt{2}}\,\hat{x} + \sin\dfrac{s}{\sqrt{2}}\,\hat{y} + \dfrac{s}{\sqrt{2}}\,\hat{z}$.
+
+**Comprobación.** $\dfrac{d\vec{r}}{ds} = \dfrac{1}{\sqrt{2}}\left(-\sin\dfrac{s}{\sqrt{2}}\,\hat{x} + \cos\dfrac{s}{\sqrt{2}}\,\hat{y} + \hat{z}\right)$, de tamaño $\dfrac{1}{\sqrt{2}} \cdot \sqrt{2} = 1$.
+
+**Respuesta:** $\boxed{\vec{r}(s) = \cos\dfrac{s}{\sqrt{2}}\,\hat{x} + \sin\dfrac{s}{\sqrt{2}}\,\hat{y} + \dfrac{s}{\sqrt{2}}\,\hat{z}}$
+
+## Errores comunes
+
+:::cuidado
+- **Medir la distancia entre los extremos.** Eso es la cuerda, no la curva. Solo coinciden si la curva es un segmento.
+- **Integrar $\vec{r}\,'$ en vez de su tamaño.** La integral de $\vec{r}\,'$ es un vector, el desplazamiento; la longitud es la integral de $\lvert \vec{r}\,' \rvert$.
+- **Olvidar comprobar si la raíz se simplifica.** Muchas curvas de examen están hechas para que lo de dentro sea un cuadrado perfecto, como en los ejercicios 2 y 4.
+:::
+
+## En la práctica
+
+:::practica
+Así se calcula cuánto cable hace falta para un resorte, o cuánto recorre un punto de una pieza que gira y avanza a la vez. Cuando la raíz no se simplifica, la integral se aproxima con métodos numéricos; en esta materia, los ejercicios se eligen para que salga exacta.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+Halla la longitud del segmento $\vec{r}(t) = (1 + 2t)\,\hat{x} + 3t\,\hat{y} + 6t\,\hat{z}$, de $t = 0$ a $t = 1$.
+
+:::solucion
+**Paso 1.** $\vec{r}\,' = 2\,\hat{x} + 3\,\hat{y} + 6\,\hat{z}$, de tamaño $\sqrt{4 + 9 + 36} = 7$.
+
+**Paso 2.** $L = \int_0^1 7\,dt = 7$.
+
+**Comprobación.** De $(1, 0, 0)$ a $(3, 3, 6)$ la distancia es $\sqrt{4 + 9 + 36} = 7$: en un segmento, la curva es la cuerda.
+
+**Respuesta:** $\boxed{L = 7}$
+:::
+
+### Ejercicio 2 (nivel 2)
+
+Halla la longitud de $\vec{r}(t) = 2t\,\hat{x} + t^2\,\hat{y} + \ln t\,\hat{z}$, de $t = 1$ a $t = e$.
+
+:::solucion
+**Paso 1.** $\vec{r}\,' = 2\,\hat{x} + 2t\,\hat{y} + \dfrac{1}{t}\,\hat{z}$, y $\lvert \vec{r}\,' \rvert^2 = 4 + 4t^2 + \dfrac{1}{t^2}$.
+
+**Paso 2.** Es un cuadrado: $\left(2t + \dfrac{1}{t}\right)^2 = 4t^2 + 4 + \dfrac{1}{t^2}$. Así que $\lvert \vec{r}\,' \rvert = 2t + \dfrac{1}{t}$.
+
+**Paso 3.** $L = \left(t^2 + \ln t\right)\Big|_1^e = (e^2 + 1) - (1 + 0) = e^2$.
+
+**Comprobación.** $e^2 \approx 7.39$, más que la cuerda entre $(2, 1, 0)$ y $(2e, e^2, 1)$, que mide $\approx 7.32$.
+
+**Respuesta:** $\boxed{L = e^2}$
+:::
+
+### Ejercicio 3 (nivel 2)
+
+Halla la longitud de $\vec{r}(t) = 3\cos t\,\hat{x} + 3\sin t\,\hat{y} + 4t\,\hat{z}$, de $t = 0$ a $t = 2\pi$.
+
+:::solucion
+**Paso 1.** $\lvert \vec{r}\,' \rvert = \sqrt{9\sin^2 t + 9\cos^2 t + 16} = \sqrt{25} = 5$.
+
+**Paso 2.** $L = 5 \cdot 2\pi = 10\pi$.
+
+**Comprobación.** Desenrollada: un rectángulo de $6\pi$ (la circunferencia de radio 3) por $8\pi$ (lo que sube): diagonal $\sqrt{36\pi^2 + 64\pi^2} = 10\pi$.
+
+**Respuesta:** $\boxed{L = 10\pi}$
+:::
+
+### Ejercicio 4 (nivel 3)
+
+Halla la longitud de $\vec{r}(t) = t\,\hat{x} + t^2\,\hat{y} + \dfrac{2}{3}t^3\,\hat{z}$, de $t = 0$ a $t = 1$.
+
+:::solucion
+**Paso 1.** $\vec{r}\,' = \hat{x} + 2t\,\hat{y} + 2t^2\,\hat{z}$, y $\lvert \vec{r}\,' \rvert^2 = 1 + 4t^2 + 4t^4 = (1 + 2t^2)^2$.
+
+**Paso 2.** $L = \int_0^1 (1 + 2t^2)\,dt = 1 + \dfrac{2}{3} = \dfrac{5}{3}$.
+
+**Comprobación.** La cuerda, de $(0, 0, 0)$ a $\left(1, 1, \dfrac{2}{3}\right)$, mide $\sqrt{2 + \dfrac{4}{9}} \approx 1.56$, menos que $\dfrac{5}{3} \approx 1.67$.
+
+**Respuesta:** $\boxed{L = \dfrac{5}{3}}$
+:::
+
+### Ejercicio 5 (nivel 3)
+
+Parametriza por longitud de arco, desde $t = 0$, la curva del ejercicio 3 y comprueba que su rapidez vale 1.
+
+:::solucion
+**Paso 1.** $s = 5t$, así que $t = \dfrac{s}{5}$.
+
+**Paso 2.** $\vec{r}(s) = 3\cos\dfrac{s}{5}\,\hat{x} + 3\sin\dfrac{s}{5}\,\hat{y} + \dfrac{4s}{5}\,\hat{z}$.
+
+**Paso 3.** $\dfrac{d\vec{r}}{ds} = -\dfrac{3}{5}\sin\dfrac{s}{5}\,\hat{x} + \dfrac{3}{5}\cos\dfrac{s}{5}\,\hat{y} + \dfrac{4}{5}\,\hat{z}$, de tamaño $\sqrt{\dfrac{9}{25} + \dfrac{16}{25}} = 1$.
+
+**Comprobación.** Con $s = 10\pi$, $t = 2\pi$: una vuelta completa, que mide $10\pi$, como en el ejercicio 3.
+
+**Respuesta:** $\boxed{\vec{r}(s) = 3\cos\dfrac{s}{5}\,\hat{x} + 3\sin\dfrac{s}{5}\,\hat{y} + \dfrac{4s}{5}\,\hat{z}}$
+:::
+
+## Resumen
+
+- $L = \int_a^b \lvert \vec{r}\,'(t) \rvert\,dt$: la integral de la rapidez.
+- $s(t) = \int_a^t \lvert \vec{r}\,'(u) \rvert\,du$ mide lo recorrido, y $\dfrac{ds}{dt} = \lvert \vec{r}\,' \rvert$.
+- Parametrizada por $s$, la curva tiene rapidez 1.

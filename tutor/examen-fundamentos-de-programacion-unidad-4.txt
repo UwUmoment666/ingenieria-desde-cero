@@ -1,0 +1,465 @@
+# Ejercicios tipo examen: Unidad 4
+
+Los errores de esta unidad casi nunca dan mensaje: un `<` que debía ser `<=`, un acumulador en el nivel equivocado, un ciclo que se queda corto en una vuelta. Estos ocho problemas los buscan a propósito, y en cada uno hay un literal que pregunta qué pasa si algo cambia.
+
+## Cómo usar esta página
+
+- Resuelve cada ejercicio en papel y después escríbelo en IDLE para ejecutarlo. Abre la solución solo cuando tu programa funcione o cuando lleves veinte minutos atascado en un literal.
+- En los de "qué muestra", haz la tabla de seguimiento antes de ejecutar.
+- Cada función lleva su docstring y, cuando tiene casos borde, pruebas con `assert`.
+- Todo se resuelve con lo de las Unidades 1 a 4.
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 3)
+
+En este ejemplo, una empresa cobra el envío de un paquete según su peso: hasta 1 kg, 3.50 dólares; más de 1 kg y hasta 5 kg, 6.00; más de 5 kg y hasta 20 kg, 12.00. Los paquetes de más de 20 kg no se envían, y la función devuelve −1 para avisarlo.
+
+a) Escribe `calcular_costo_de_envio(peso)` y pruébala con `assert` en cada borde: 1, 5, 20 y 20.5 kg, y con 0.3 kg.
+
+b) Un compañero escribe `peso < 1` en lugar de `peso <= 1`. ¿Qué prueba falla y por qué?
+
+:::solucion
+**Paso 1 (literal a).** Los tramos van de menor a mayor con `elif`; como gana el primero que se cumple, cada `elif` solo necesita el límite de arriba:
+
+```python
+def calcular_costo_de_envio(peso):
+    """Costo en dólares por peso en kg; -1 si pasa de 20."""
+    if peso <= 1:
+        return 3.50
+    elif peso <= 5:
+        return 6.00
+    elif peso <= 20:
+        return 12.00
+    else:
+        return -1
+
+
+assert calcular_costo_de_envio(0.3) == 3.50
+assert calcular_costo_de_envio(1) == 3.50
+assert calcular_costo_de_envio(5) == 6.00
+assert calcular_costo_de_envio(20) == 12.00
+assert calcular_costo_de_envio(20.5) == -1
+print("Pruebas superadas")
+```
+
+```salida
+Pruebas superadas
+```
+
+Aquí `==` con flotantes es seguro: la función devuelve los mismos números escritos, sin hacer cuentas.
+
+**Paso 2 (literal b).** Con `peso < 1`, un paquete de 1 kg exacto no entra en el primer tramo y cae en el segundo: cuesta 6.00. Falla la prueba de 1 kg:
+
+```python
+def calcular_costo_de_envio(peso):
+    if peso < 1:
+        return 3.50
+    elif peso <= 5:
+        return 6.00
+    elif peso <= 20:
+        return 12.00
+    else:
+        return -1
+
+
+assert calcular_costo_de_envio(1) == 3.50, "borde de 1 kg"
+```
+
+```salida
+AssertionError: borde de 1 kg
+```
+
+**Comprobación.** La prueba con 0.3 kg pasa con las dos versiones: solo el borde distingue `<` de `<=`.
+
+**Respuesta:** a) la función y las pruebas de arriba. b) falla la de 1 kg, que pasa a costar 6.00.
+:::
+
+### Ejercicio 2 (nivel 3)
+
+Escribe un programa que pida una resistencia en ohmios hasta que sea positiva, avisando cada vez que no lo es, y luego muestre la corriente con una fuente de 9 V, en mA con dos decimales. Si escribes −100, 0 y 470, debe verse así:
+
+```salida
+Resistencia en ohmios: -100
+Debe ser positiva
+Resistencia en ohmios: 0
+Debe ser positiva
+Resistencia en ohmios: 470
+Corriente: 19.15 mA
+```
+
+¿Qué pasaría con la resistencia 0 si el programa no la validara?
+
+:::solucion
+**Paso 1.** El dato se pide una vez antes del ciclo, y otra vez dentro, mientras sea `<= 0`:
+
+```python
+resistencia = float(input("Resistencia en ohmios: "))
+while resistencia <= 0:
+    print("Debe ser positiva")
+    resistencia = float(input("Resistencia en ohmios: "))
+corriente = 9 / resistencia  # A
+print(f"Corriente: {corriente * 1000:.2f} mA")
+```
+
+```salida
+Resistencia en ohmios: -100
+Debe ser positiva
+Resistencia en ohmios: 0
+Debe ser positiva
+Resistencia en ohmios: 470
+Corriente: 19.15 mA
+```
+
+**Paso 2.** Sin validar, con 0 el programa se detendría en la división con `ZeroDivisionError`; con −100 daría una corriente negativa sin sentido para un resistor.
+
+**Comprobación.** $9/470 = 0.019149$ A $= 19.15$ mA.
+
+**Respuesta:** el programa de arriba; sin validación, el 0 provoca `ZeroDivisionError`.
+:::
+
+### Ejercicio 3 (nivel 3)
+
+Una casa tiene estas cargas, con su potencia y las horas que funcionan al día:
+
+| Carga | Potencia (W) | Horas al día |
+|---|---|---|
+| foco | 60 | 5 |
+| refrigeradora | 150 | 24 |
+| televisor | 100 | 4 |
+| cargador | 9 | 3 |
+
+a) Guarda los datos en tres listas del mismo largo y calcula la energía diaria total en Wh y en kWh, $E = P \cdot t$ por carga.
+
+b) Cuenta cuántas cargas pasan de 100 W.
+
+c) ¿Qué carga gasta más energía al día? Usa la receta del máximo con posición.
+
+:::solucion
+**Paso 1.** Las tres listas van en el mismo orden: el índice `i` es la misma carga en las tres. Un solo recorrido por índices hace el acumulador, el contador y el máximo:
+
+```python
+nombres = ["foco", "refrigeradora", "televisor", "cargador"]
+potencias = [60, 150, 100, 9]  # W
+horas = [5, 24, 4, 3]  # h
+energia_total = 0  # Wh
+grandes = 0
+i_max = 0
+for i in range(len(nombres)):
+    energia = potencias[i] * horas[i]  # Wh
+    energia_total += energia
+    if potencias[i] > 100:
+        grandes += 1
+    if energia > potencias[i_max] * horas[i_max]:
+        i_max = i
+kwh = energia_total / 1000  # kWh
+print(f"Energía: {energia_total} Wh = {kwh} kWh")
+print(f"Cargas de más de 100 W: {grandes}")
+print(f"La que más gasta: {nombres[i_max]}")
+```
+
+```salida
+Energía: 4327 Wh = 4.327 kWh
+Cargas de más de 100 W: 1
+La que más gasta: refrigeradora
+```
+
+**Paso 2.** El televisor tiene 100 W justos: "más de 100" no lo incluye.
+
+**Comprobación.** $60 \cdot 5 + 150 \cdot 24 + 100 \cdot 4 + 9 \cdot 3 = 300 + 3600 + 400 + 27 = 4327$ Wh. La refrigeradora tiene la mayor potencia, pero lo que la pone tan arriba son sus 24 h: el foco y el televisor juntos gastan 700 Wh.
+
+**Respuesta:** a) 4327 Wh, 4.327 kWh. b) 1. c) la refrigeradora, con 3600 Wh.
+:::
+
+### Ejercicio 4 (nivel 3)
+
+```python
+total = 0
+for i in range(1, 4):
+    for j in range(1, i + 1):
+        total += j
+    print(i, total)
+```
+
+a) Haz la tabla de seguimiento y di qué muestra.
+
+b) ¿Qué muestra si `total = 0` se mueve dentro del primer `for`, antes del segundo?
+
+:::solucion
+**Paso 1 (literal a).** El ciclo de adentro suma de 1 a `i`, y `total` nunca vuelve a 0:
+
+| `i` | `j` que se suman | `total` al terminar la fila |
+|---|---|---|
+| 1 | 1 | 1 |
+| 2 | 1, 2 | 4 |
+| 3 | 1, 2, 3 | 10 |
+
+```salida
+1 1
+2 4
+3 10
+```
+
+**Paso 2 (literal b).** Ahora `total` vuelve a 0 en cada fila, y cada línea muestra solo la suma de esa fila, $1 + 2 + \cdots + i$:
+
+```python
+for i in range(1, 4):
+    total = 0
+    for j in range(1, i + 1):
+        total += j
+    print(i, total)
+```
+
+```salida
+1 1
+2 3
+3 6
+```
+
+**Comprobación.** En el literal a, el último total es la suma de las tres filas: $1 + 3 + 6 = 10$.
+
+**Respuesta:** a) 1 1, 2 4, 3 10. b) 1 1, 2 3, 3 6.
+:::
+
+### Ejercicio 5 (nivel 3)
+
+Un registrador guarda las lecturas en un texto separado por comas, y cuando falla una medición deja el espacio vacío: `"12.1,12.4,,11.8,13.5,12.0"`. Las lecturas válidas deben estar entre 11.5 y 13.0, bordes incluidos.
+
+a) Escribe un programa que recorra las lecturas, salte las vacías con `continue` y se detenga con `break` en la primera fuera de rango, mostrando cuál es y qué número de lectura válida era.
+
+b) ¿Qué pasaría sin el `continue`?
+
+:::solucion
+**Paso 1 (literal a).** `split(",")` da una lista de cadenas; la vacía es `""`. Un contador lleva la cuenta de las lecturas válidas:
+
+```python
+texto = "12.1,12.4,,11.8,13.5,12.0"
+numero = 0
+for dato in texto.split(","):
+    if dato == "":
+        continue
+    numero += 1
+    lectura = float(dato)
+    if not 11.5 <= lectura <= 13.0:
+        print(f"Fuera de rango: {lectura} (n.° {numero})")
+        break
+```
+
+```salida
+Fuera de rango: 13.5 (n.° 4)
+```
+
+**Paso 2 (literal b).** Sin el `continue`, la cadena vacía llegaría a `float("")`, y el programa se detendría con un error:
+
+```python
+print(float(""))
+```
+
+```salida
+ValueError: could not convert string to float: ''
+```
+
+**Comprobación.** Las válidas son 12.1, 12.4, 11.8 y 13.5: la cuarta pasa de 13.0. El 12.0 no se revisa por el `break`.
+
+**Respuesta:** a) 13.5, la lectura válida número 4. b) `ValueError` al convertir la cadena vacía.
+:::
+
+### Ejercicio 6 (nivel 3)
+
+Este programa debería mostrar el promedio de las potencias, 73.0 W, pero se detiene con un error.
+
+```python
+def calcular_promedio(potencias):
+    total = 0
+    for i in range(len(potencias) + 1):
+        total += potencias[i]
+    return total / (len(potencias) - 1)
+
+
+print(calcular_promedio([60, 150, 9]))
+```
+
+```salida
+IndexError: list index out of range
+```
+
+a) El mensaje completo tiene dos niveles. ¿Qué línea señala cada uno?
+
+b) Arregla el error que lo detiene. ¿Qué muestra entonces? ¿Está bien?
+
+c) Arregla el segundo error.
+
+:::solucion
+**Paso 1 (literal a).** El nivel de abajo señala la línea 4, `total += potencias[i]`, dentro de `calcular_promedio`; el de arriba, la línea 8, la llamada desde el cuerpo principal.
+
+**Paso 2 (literal b).** `range(len(potencias) + 1)` da 0, 1, 2 y 3, y el índice 3 no existe en una lista de 3. Es `range(len(potencias))`:
+
+```python
+def calcular_promedio(potencias):
+    total = 0
+    for i in range(len(potencias)):
+        total += potencias[i]
+    return total / (len(potencias) - 1)
+
+
+print(calcular_promedio([60, 150, 9]))
+```
+
+```salida
+109.5
+```
+
+Ya no hay mensaje, pero 109.5 está mal: la suma, 219, se divide entre 2 en lugar de entre 3.
+
+**Paso 3 (literal c).** El divisor es `len(potencias)`:
+
+```python
+def calcular_promedio(potencias):
+    total = 0
+    for i in range(len(potencias)):
+        total += potencias[i]
+    return total / len(potencias)
+
+
+print(calcular_promedio([60, 150, 9]))
+```
+
+```salida
+73.0
+```
+
+**Comprobación.** $(60 + 150 + 9)/3 = 219/3 = 73$.
+
+**Respuesta:** a) línea 4 en la función y línea 8 en el programa. b) 109.5, que está mal. c) dividir entre `len(potencias)`.
+:::
+
+### Ejercicio 7 (nivel 3)
+
+Sin usar `max`, `min` ni `index`, escribe una función que devuelva la posición del máximo y otra la del mínimo de una lista, y úsalas con `[3.2, 4.8, 1.5, 4.8, 1.5]`.
+
+a) ¿Qué posiciones dan? ¿Por qué no 3 y 4?
+
+b) ¿Qué cambia en las funciones para que den la última aparición?
+
+:::solucion
+**Paso 1 (literal a).** Las recetas de la lección, con `>` y `<` estrictos:
+
+```python
+def encontrar_posicion_del_maximo(lista):
+    """Índice del mayor; con empates, el primero."""
+    posicion = 0
+    for i in range(1, len(lista)):
+        if lista[i] > lista[posicion]:
+            posicion = i
+    return posicion
+
+
+def encontrar_posicion_del_minimo(lista):
+    """Índice del menor; con empates, el primero."""
+    posicion = 0
+    for i in range(1, len(lista)):
+        if lista[i] < lista[posicion]:
+            posicion = i
+    return posicion
+
+
+valores = [3.2, 4.8, 1.5, 4.8, 1.5]
+print(encontrar_posicion_del_maximo(valores))
+print(encontrar_posicion_del_minimo(valores))
+```
+
+```salida
+1
+2
+```
+
+El 4.8 de la posición 3 no es mayor que el de la 1, solo igual, y no lo reemplaza; lo mismo el 1.5 de la posición 4.
+
+**Paso 2 (literal b).** Con `>=` y `<=`, un empate sí reemplaza, y queda la última aparición: 3 y 4.
+
+**Comprobación.** `valores.index(4.8)` da 1 y `valores.index(1.5)` da 2: `index` también devuelve la primera.
+
+**Respuesta:** a) 1 y 2, las primeras apariciones. b) `>=` y `<=`.
+:::
+
+### Ejercicio 8 (nivel 3)
+
+Escribe un programa con un menú que se repite hasta que el usuario elige salir: 1 calcula una corriente, 2 calcula una potencia ($P = V^2/R$) y 3 sale. Cada cálculo pide voltaje y resistencia y usa su propia función. Una opción que no existe muestra `Opción no válida`. Pruébalo con esta sesión:
+
+```salida
+1) Corriente 2) Potencia 3) Salir
+Opción: 1
+Voltaje en V: 9
+Resistencia en ohmios: 330
+Corriente: 27.27 mA
+1) Corriente 2) Potencia 3) Salir
+Opción: 2
+Voltaje en V: 12
+Resistencia en ohmios: 100
+Potencia: 1.440 W
+1) Corriente 2) Potencia 3) Salir
+Opción: 5
+Opción no válida
+1) Corriente 2) Potencia 3) Salir
+Opción: 3
+Adiós
+```
+
+:::solucion
+**Paso 1.** Las cuentas van en funciones, y el menú en un `while True` con un `break` en la opción 3. La opción se compara como cadena, sin convertirla, para que una letra no detenga el programa:
+
+```python
+def calcular_corriente(voltaje, resistencia):
+    """Corriente en A (voltaje en V, resistencia en Ω)."""
+    return voltaje / resistencia
+
+
+def calcular_potencia(voltaje, resistencia):
+    """Potencia en W (voltaje en V, resistencia en Ω)."""
+    return voltaje**2 / resistencia
+
+
+while True:
+    print("1) Corriente 2) Potencia 3) Salir")
+    opcion = input("Opción: ")
+    if opcion == "3":
+        print("Adiós")
+        break
+    elif opcion == "1" or opcion == "2":
+        v = float(input("Voltaje en V: "))  # V
+        r = float(input("Resistencia en ohmios: "))  # Ω
+        if opcion == "1":
+            i = calcular_corriente(v, r)  # A
+            print(f"Corriente: {i * 1000:.2f} mA")
+        else:
+            p = calcular_potencia(v, r)  # W
+            print(f"Potencia: {p:.3f} W")
+    else:
+        print("Opción no válida")
+```
+
+```salida
+1) Corriente 2) Potencia 3) Salir
+Opción: 1
+Voltaje en V: 9
+Resistencia en ohmios: 330
+Corriente: 27.27 mA
+1) Corriente 2) Potencia 3) Salir
+Opción: 2
+Voltaje en V: 12
+Resistencia en ohmios: 100
+Potencia: 1.440 W
+1) Corriente 2) Potencia 3) Salir
+Opción: 5
+Opción no válida
+1) Corriente 2) Potencia 3) Salir
+Opción: 3
+Adiós
+```
+
+**Paso 2.** Los datos se piden una sola vez para las dos opciones de cálculo, dentro del `elif`, y luego un `if` anidado elige la fórmula. Con tres niveles de sangría (12 espacios), las letras `v`, `r`, `i` y `p` de las fórmulas mantienen las líneas cortas.
+
+**Comprobación.** $9/330 = 0.027273$ A $= 27.27$ mA y $12^2/100 = 1.44$ W.
+
+**Respuesta:** el programa de arriba.
+:::

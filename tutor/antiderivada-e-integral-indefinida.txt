@@ -1,0 +1,129 @@
+# Antiderivada e integral indefinida
+
+En esta lección aprendes a hacer el camino contrario a derivar: dada una derivada, encontrar la función de la que salió. Es la puerta de entrada a la integral, la segunda gran herramienta del cálculo.
+
+## La idea
+
+En la Unidad 2, conociendo la posición de un auto, calculabas su velocidad derivando. Muchas veces pasa lo contrario: el velocímetro te da la velocidad en cada instante y quieres saber dónde está el auto. Hay que deshacer la derivada.
+
+Pero hay un detalle. Si dos autos van siempre a la misma velocidad, uno puede ir 2 km por delante del otro todo el tiempo. La velocidad no dice desde dónde salieron. Por eso, al deshacer una derivada, queda una constante sin decidir.
+
+:::analogia
+Es como saber cuántos escalones subes por minuto sin saber en qué piso empezaste. Sabes cuánto subiste, pero para saber en qué piso estás te falta un dato: el piso de partida.
+:::
+
+## Cómo se escribe
+
+Una **antiderivada** de $f$ en un intervalo es una función $F$ con $F'(x) = f(x)$ en todo el intervalo.
+
+Por ejemplo, $x^2$ es una antiderivada de $2x$, y también lo son $x^2 + 5$ y $x^2 - 3$: sumar una constante no cambia la derivada.
+
+**No hay otras.** Si $F$ y $G$ son antiderivadas de $f$ en un intervalo, $F' = G'$, y por la consecuencia del teorema del valor medio, $F = G + C$ con $C$ constante.
+
+La **integral indefinida** de $f$ es el conjunto de todas sus antiderivadas, y se escribe
+
+$$ \int f(x)\,dx = F(x) + C $$
+
+- $\int$ es el signo de integral.
+- $f(x)$ es el **integrando**.
+- $dx$ dice que la variable es $x$.
+- $C$ es la **constante de integración**: cualquier número.
+
+**Condición inicial.** Si además se sabe un valor, como $F(1) = 3$, se puede hallar $C$ y queda una sola antiderivada.
+
+![Las parábolas y = x² y y = x² + 2, con la misma pendiente en x = 1](fig-antiderivada-e-integral-indefinida-01.svg)
+<!-- FIGURA:
+Tipo: gráfica, ancho 340.
+Elementos: eje x de −2.5 a 2.5 con marcas en −2, −1, 1 y 2. Eje y de −1 a 7 con marcas en 1, 2, 3, 4, 5 y 6. La curva y = x² en línea continua, de x = −2.4 a x = 2.4. La curva y = x² + 2 en línea discontinua, de x = −2 a x = 2. Puntos marcados en (1, 1) y en (1, 3). Una flecha vertical entre los dos puntos, de (1, 1) a (1, 3).
+Valores: las marcas de los ejes llevan sus números.
+Flechas: la vertical entre (1, 1) y (1, 3), con punta arriba. Las puntas de los ejes.
+Etiquetas: "y = x²" junto a la curva continua, abajo a la derecha. "y = x² + 2" junto a la curva discontinua, arriba a la izquierda. "pendiente 2 en las dos", escrito en dos líneas ("pendiente 2" arriba y "en las dos" abajo), a la derecha de la parábola continua, a la altura de la flecha vertical. Ejes con su letra junto a la punta.
+-->
+
+:::idea
+Una antiderivada de $f$ es una $F$ con $F' = f$. Todas las antiderivadas de $f$ en un intervalo difieren en una constante: $\int f(x)\,dx = F(x) + C$. Una condición inicial fija el valor de $C$.
+:::
+
+## Ejemplo guiado
+
+**Enunciado.** a) Calcula $\int 2x\,dx$ y halla la antiderivada que pasa por $(1, 3)$. b) Un objeto tiene aceleración $a(t) = 6t$ m/s², y en $t = 0$ s su velocidad es 2 m/s. Halla su velocidad $v(t)$.
+
+**Paso 1. a), antiderivada.** ¿Qué función tiene derivada $2x$? $x^2$. Así $\int 2x\,dx = x^2 + C$.
+
+**Paso 2. a), condición.** $F(1) = 1 + C = 3$, así que $C = 2$ y $F(x) = x^2 + 2$.
+
+**Paso 3. b), antiderivada.** La velocidad es una antiderivada de la aceleración. $\dfrac{d}{dt}\left[3t^2\right] = 6t$, así que $v(t) = 3t^2 + C$.
+
+**Paso 4. b), condición.** $v(0) = C = 2$. Queda $v(t) = 3t^2 + 2$ m/s.
+
+**Comprobación.** a) $\dfrac{d}{dx}\left[x^2 + 2\right] = 2x$ y $F(1) = 3$. b) $\dfrac{d}{dt}\left[3t^2 + 2\right] = 6t$ y $v(0) = 2$.
+
+**Respuesta:** a) $\boxed{\int 2x\,dx = x^2 + C}$, y la que pasa por $(1, 3)$ es $\boxed{x^2 + 2}$. b) $\boxed{v(t) = 3t^2 + 2 \text{ m/s}}$
+
+## Errores comunes
+
+:::cuidado
+- **Olvidar el $+ C$.** Sin él, la respuesta es solo una de las infinitas antiderivadas.
+- **Confundir integrar con derivar.** La antiderivada de $2x$ es $x^2$, no 2.
+- **No comprobar.** Toda antiderivada se comprueba derivándola: debe salir el integrando.
+- **Poner la condición antes de integrar.** Primero se integra con $+ C$ y después se usa el dato.
+:::
+
+## En la práctica
+
+:::practica
+Un acelerómetro, como el de un celular, mide la aceleración. Para estimar la velocidad y la posición, el programa hace antiderivadas paso a paso, y necesita las condiciones iniciales: dónde estaba y a qué velocidad iba al empezar. En Teoría Electromagnética, la lección "Densidades de carga" usa la integral de otra manera, como una suma de pedacitos, que verás en la Unidad 4.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+Calcula $\int 3x^2\,dx$.
+
+:::solucion
+**Paso 1.** ¿Qué función tiene derivada $3x^2$? $x^3$.
+
+**Paso 2.** Se suma la constante.
+
+**Comprobación.** $\dfrac{d}{dx}\left[x^3 + C\right] = 3x^2$.
+
+**Respuesta:** $\boxed{x^3 + C}$
+:::
+
+### Ejercicio 2 (nivel 2)
+
+Halla $F$ con $F'(x) = \cos x$ y $F(0) = 2$.
+
+:::solucion
+**Paso 1.** $\dfrac{d}{dx}\left[\sin x\right] = \cos x$, así que $F(x) = \sin x + C$.
+
+**Paso 2.** $F(0) = 0 + C = 2$, así que $C = 2$.
+
+**Comprobación.** $\dfrac{d}{dx}\left[\sin x + 2\right] = \cos x$ y $\sin 0 + 2 = 2$.
+
+**Respuesta:** $\boxed{F(x) = \sin x + 2}$
+:::
+
+### Ejercicio 3 (nivel 3)
+
+Halla $f$ sabiendo que $f''(x) = 6x$, $f'(0) = 1$ y $f(0) = -2$.
+
+:::solucion
+**Paso 1. Primera antiderivada.** $f'(x) = 3x^2 + C_1$. Con $f'(0) = 1$: $C_1 = 1$, y $f'(x) = 3x^2 + 1$.
+
+**Paso 2. Segunda antiderivada.** $f(x) = x^3 + x + C_2$. Con $f(0) = -2$: $C_2 = -2$.
+
+**Paso 3.** Hay dos constantes porque se integró dos veces, y hacen falta dos datos.
+
+**Comprobación.** $f(x) = x^3 + x - 2$: $f'(x) = 3x^2 + 1$, $f''(x) = 6x$, $f'(0) = 1$ y $f(0) = -2$.
+
+**Respuesta:** $\boxed{f(x) = x^3 + x - 2}$
+:::
+
+## Resumen
+
+- $F$ es antiderivada de $f$ si $F' = f$.
+- Dos antiderivadas de la misma $f$ en un intervalo difieren en una constante.
+- $\int f(x)\,dx = F(x) + C$; el $+ C$ siempre va.
+- Una condición inicial fija $C$. Cada antiderivada se comprueba derivando.

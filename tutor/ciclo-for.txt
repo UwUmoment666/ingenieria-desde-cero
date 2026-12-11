@@ -1,0 +1,261 @@
+# El ciclo for y range
+
+Con `while` puedes recorrer una lista: un contador que empieza en 0, `lista[i]`, sumar 1, revisar que no te pases. Funciona, pero son cuatro cosas que pueden salir mal. Python tiene un ciclo hecho para recorrer: `for`. En esta lección lo usas con listas, con cadenas y con `range`, que fabrica secuencias de números.
+
+## La idea
+
+`for` toma una secuencia, como una lista o una cadena, y ejecuta su cuerpo **una vez por cada elemento**, en orden. En cada vuelta, una variable, la **variable del ciclo**, toma el valor del elemento que toca. Cuando se acaban los elementos, el ciclo termina solo: no hay condición que revisar ni contador que avanzar.
+
+Para repetir un número fijo de veces se usa `range`, que da una secuencia de enteros: `range(5)` es 0, 1, 2, 3, 4.
+
+![Diagrama de flujo de un ciclo for](fig-ciclo-for-01.svg)
+<!-- FIGURA:
+Tipo: diagrama de flujo, de arriba hacia abajo, ancho 340.
+Elementos: en una columna centrada, de arriba hacia abajo: óvalo "inicio"; rombo "¿quedan elementos?"; rectángulo "nota = siguiente elemento"; paralelogramo "mostrar nota". A la derecha del rombo, un óvalo "fin". Los textos de código, en letra monoespaciada.
+Valores: ninguno.
+Flechas: flechas de línea continua con punta hacia abajo en la columna. Del vértice inferior del rombo sale la flecha hacia abajo con el rótulo "sí". Del vértice derecho sale una flecha horizontal hasta "fin", con el rótulo "no". Del paralelogramo sale el regreso: baja un poco, va a la izquierda, sube por la izquierda del diagrama y entra por un lado a la flecha que llega al rombo desde arriba.
+Etiquetas: solo los rótulos "sí" y "no".
+-->
+
+:::analogia
+Es como pasar lista en clase: lees el primer nombre de la lista, luego el segundo, y así hasta el último. No cuentas cuántos son ni revisas si te pasaste: la lista misma te dice cuándo terminar.
+:::
+
+## Cómo se escribe
+
+```python
+for elemento in secuencia:
+    instrucciones_con_elemento
+```
+
+- `elemento` es un nombre nuevo que tú eliges; en cada vuelta vale el elemento que toca. Con una lista de notas, se llama `nota`; con una cadena, `letra`.
+- `secuencia` puede ser una lista, una cadena o un `range`.
+
+| Lo que escribes | Números que da |
+|---|---|
+| `range(fin)` | de 0 hasta `fin - 1` |
+| `range(inicio, fin)` | de `inicio` hasta `fin - 1` |
+| `range(inicio, fin, paso)` | de `inicio` saltando de `paso` en `paso`, sin llegar a `fin` |
+
+El número de `fin` **nunca se incluye**, igual que en las rebanadas. `list(range(...))` muestra la secuencia como lista, para verla.
+
+**¿`for` o `while`?** `for` cuando sabes qué recorres o cuántas vueltas son; `while` cuando repites hasta que algo pase y no sabes cuándo.
+
+:::idea
+`for elemento in secuencia:` ejecuta el cuerpo una vez por elemento, con la variable del ciclo valiendo ese elemento, y termina solo. `range(inicio, fin, paso)` da enteros sin incluir `fin`.
+:::
+
+## Ejemplo guiado
+
+**Enunciado.** Un resistor de 1 kΩ se conecta a voltajes de 0 V a 10 V, de 2 en 2. Muestra una tabla con cada voltaje y la corriente en mA con un decimal, alineada en columnas.
+
+**Paso 1. La secuencia.** Los voltajes 0, 2, 4, 6, 8 y 10 son `range(0, 11, 2)`: el fin es 11 para que el 10 entre.
+
+**Paso 2. El cuerpo.** Para cada voltaje, la corriente es $V/R$, y con f-strings de ancho fijo las columnas quedan alineadas:
+
+```python
+resistencia = 1000  # Ω
+for voltaje in range(0, 11, 2):
+    corriente = voltaje / resistencia  # A
+    print(f"{voltaje:>3} V {corriente * 1000:>5.1f} mA")
+```
+
+```salida
+  0 V   0.0 mA
+  2 V   2.0 mA
+  4 V   4.0 mA
+  6 V   6.0 mA
+  8 V   8.0 mA
+ 10 V  10.0 mA
+```
+
+**Comprobación.** Con 1 kΩ, cada voltio da 1 mA: $10/1000 = 0.01$ A $= 10$ mA. La tabla tiene 6 líneas, una por número de `range(0, 11, 2)`.
+
+**Respuesta:** la tabla de arriba.
+
+## Errores comunes
+
+:::cuidado
+- **Esperar que `range` incluya el fin.** `range(1, 10)` da del 1 al 9. Para llegar a 10, `range(1, 11)`.
+- **Cambiar la lista mientras la recorres.** `remove` o `append` sobre la misma lista dentro del `for` salta o repite elementos. Recorre una copia o arma una lista nueva.
+- **Usar `range(len(lista))` cuando no hace falta la posición.** `for nota in notas` es más claro que `for i in range(len(notas))` con `notas[i]`.
+- **Creer que cambiar la variable del ciclo cambia la lista.** `nota = nota + 5` dentro del `for` cambia la variable, no el elemento de la lista.
+:::
+
+## En la práctica
+
+:::practica
+Cuando necesites el elemento y su posición a la vez, existe `enumerate`: `for i, nota in enumerate(notas):` da en cada vuelta la posición y el elemento. Mientras no lo uses, `range(len(...))` hace lo mismo, como en el ejercicio 4.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+¿Qué muestra este programa?
+
+```python
+print(list(range(5)))
+print(list(range(2, 8, 2)))
+print(list(range(5, 0, -1)))
+```
+
+:::solucion
+**Paso 1.** `range(5)` va de 0 a 4.
+
+**Paso 2.** De 2 en 2 desde 2, sin llegar a 8: 2, 4, 6.
+
+**Paso 3.** Con paso negativo cuenta hacia atrás, sin llegar a 0: 5, 4, 3, 2, 1.
+
+**Comprobación.** En los tres, el número del fin no aparece.
+
+**Respuesta:**
+
+```salida
+[0, 1, 2, 3, 4]
+[2, 4, 6]
+[5, 4, 3, 2, 1]
+```
+:::
+
+### Ejercicio 2 (nivel 1)
+
+¿Qué muestra este programa?
+
+```python
+for letra in "Ohm":
+    print(letra)
+```
+
+:::solucion
+**Paso 1.** Una cadena es una secuencia de caracteres: el ciclo da una vuelta por cada uno.
+
+**Comprobación.** La cadena tiene 3 caracteres; el ciclo da 3 vueltas.
+
+**Respuesta:**
+
+```salida
+O
+h
+m
+```
+:::
+
+### Ejercicio 3 (nivel 2)
+
+Este programa debería mostrar los números del 1 al 10, pero muestra solo hasta el 9. ¿Qué está mal?
+
+```python
+for n in range(1, 10):
+    print(n)
+```
+
+:::solucion
+**Paso 1.** `range(1, 10)` no incluye el 10.
+
+**Paso 2.** El fin tiene que ser uno más que el último número que quieres:
+
+```python
+for n in range(1, 11):
+    print(n)
+```
+
+```salida
+1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+```
+
+**Comprobación.** `range(1, 11)` tiene $11 - 1 = 10$ números.
+
+**Respuesta:** el fin del `range` tiene que ser 11.
+:::
+
+### Ejercicio 4 (nivel 2)
+
+Muestra cada nombre de la lista `["Ana", "Luis", "Eva"]` con su número de puesto, empezando en 1, así:
+
+```salida
+1. Ana
+2. Luis
+3. Eva
+```
+
+:::solucion
+**Paso 1.** Hace falta la posición, así que se recorren los índices con `range(len(nombres))`, que da 0, 1, 2.
+
+**Paso 2.** El puesto es el índice más 1:
+
+```python
+nombres = ["Ana", "Luis", "Eva"]
+for i in range(len(nombres)):
+    print(f"{i + 1}. {nombres[i]}")
+```
+
+```salida
+1. Ana
+2. Luis
+3. Eva
+```
+
+**Comprobación.** `len(nombres)` es 3, y los índices válidos son 0, 1 y 2.
+
+**Respuesta:** el programa de arriba.
+:::
+
+### Ejercicio 5 (nivel 3)
+
+Con la función `convertir_a_fahrenheit` de la lección "Parámetros y valor de retorno", escribe una tabla de conversión de 0 °C a 100 °C, de 20 en 20. Debe mostrar:
+
+```salida
+  0 °C =  32.0 °F
+ 20 °C =  68.0 °F
+ 40 °C = 104.0 °F
+ 60 °C = 140.0 °F
+ 80 °C = 176.0 °F
+100 °C = 212.0 °F
+```
+
+:::solucion
+**Paso 1.** La secuencia es `range(0, 101, 20)`, con fin 101 para que entre el 100.
+
+**Paso 2.** Para cada temperatura se llama a la función, y los anchos `>3` y `>5.1f` alinean las columnas:
+
+```python
+def convertir_a_fahrenheit(celsius):
+    return celsius * 9 / 5 + 32
+
+
+for celsius in range(0, 101, 20):
+    fahrenheit = convertir_a_fahrenheit(celsius)
+    print(f"{celsius:>3} °C = {fahrenheit:>5.1f} °F")
+```
+
+```salida
+  0 °C =  32.0 °F
+ 20 °C =  68.0 °F
+ 40 °C = 104.0 °F
+ 60 °C = 140.0 °F
+ 80 °C = 176.0 °F
+100 °C = 212.0 °F
+```
+
+**Comprobación.** $40 \cdot 9/5 + 32 = 72 + 32 = 104$, y los extremos son los conocidos: 32 °F y 212 °F.
+
+**Respuesta:** el programa de arriba.
+:::
+
+## Resumen
+
+- `for elemento in secuencia:` da una vuelta por cada elemento, con la variable del ciclo valiendo ese elemento.
+- Recorre listas, cadenas y `range`.
+- `range(inicio, fin, paso)` da enteros sin incluir `fin`.
+- `for` cuando sabes qué recorres; `while` cuando repites hasta que algo pase.
+- No cambies la lista que estás recorriendo.

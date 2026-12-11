@@ -1,0 +1,289 @@
+# Escribir y añadir a un archivo
+
+Lo que muestra `print` se pierde al cerrar la ventana. Si el resultado de un cálculo tiene que quedar guardado, para un informe o para que otro programa lo lea, se escribe en un archivo. En esta lección vas a crear archivos, añadirles líneas y ver qué pasa con lo que ya tenían.
+
+## La idea
+
+Un archivo se abre para escribir con el mismo `with open(...)` de "Leer un archivo de texto", pero con un **modo** que dice qué vas a hacer con él:
+
+| Modo | Para qué | Si el archivo ya existe |
+|---|---|---|
+| `"r"` | leer (el que se usa si no pones ninguno) | lo lee |
+| `"w"` | escribir desde cero | **borra** todo lo que tenía |
+| `"a"` | añadir al final | conserva lo que tenía |
+
+Con `"w"` y `"a"`, si el archivo no existe, Python lo crea.
+
+:::analogia
+`"w"` es tomar una hoja nueva: lo que había en la anterior se pierde. `"a"` es seguir escribiendo en la misma hoja, debajo de lo último que escribiste.
+:::
+
+## Cómo se escribe
+
+```python
+with open(nombre, modo, encoding="utf-8") as archivo:
+    archivo.write(cadena)
+```
+
+- `modo` es `"w"` o `"a"`, como en la tabla.
+- `archivo.write(cadena)` escribe la cadena en el archivo, tal cual. Hay dos diferencias con `print`:
+  - Solo acepta **una cadena**. Un número hay que pasarlo antes a cadena, y lo más cómodo es una f-string: `archivo.write(f"{voltaje}\n")`.
+  - **No pone el salto de línea.** Si quieres que cada dato quede en su línea, la cadena termina en `"\n"`, el salto de línea de "Archivos y rutas".
+- Al salir del bloque, el archivo se cierra y todo lo escrito queda guardado en el disco.
+
+Para ver lo que quedó en el archivo, se abre otra vez para leer y se muestra con `print(archivo.read(), end="")`. El `end=""` evita una línea en blanco al final, porque la última línea del archivo ya trae su `"\n"`.
+
+:::idea
+`"w"` crea el archivo desde cero y borra lo que tenía; `"a"` añade al final. `write` recibe una cadena y no pone el salto de línea: termina cada línea con `"\n"`.
+:::
+
+## Ejemplo guiado
+
+**Enunciado.** Guarda en `tabla.txt` una tabla de conversión de grados Celsius a Fahrenheit para 0, 10, 20 y 30 °C. Después añade la línea de 40 °C sin borrar las anteriores, y muestra el archivo.
+
+**Paso 1. La fórmula.** $F = \frac{9}{5}\,C + 32$.
+
+**Paso 2. Escribir con `"w"`.** Un ciclo escribe una línea por temperatura: arma el texto con una f-string y le pega el `"\n"` al escribir:
+
+```python
+with open("tabla.txt", "w", encoding="utf-8") as archivo:
+    for celsius in [0, 10, 20, 30]:
+        fahrenheit = celsius * 9 / 5 + 32
+        texto = f"{celsius} °C = {fahrenheit:.1f} °F"
+        archivo.write(texto + "\n")
+```
+
+**Paso 3. Añadir con `"a"` y mostrar.** El programa completo abre el archivo tres veces: para escribir, para añadir y para leer.
+
+```python
+with open("tabla.txt", "w", encoding="utf-8") as archivo:
+    for celsius in [0, 10, 20, 30]:
+        fahrenheit = celsius * 9 / 5 + 32
+        texto = f"{celsius} °C = {fahrenheit:.1f} °F"
+        archivo.write(texto + "\n")
+
+with open("tabla.txt", "a", encoding="utf-8") as archivo:
+    archivo.write(f"40 °C = {40 * 9 / 5 + 32:.1f} °F\n")
+
+with open("tabla.txt", encoding="utf-8") as archivo:
+    print(archivo.read(), end="")
+```
+
+```salida
+0 °C = 32.0 °F
+10 °C = 50.0 °F
+20 °C = 68.0 °F
+30 °C = 86.0 °F
+40 °C = 104.0 °F
+```
+
+**Comprobación.** $\frac{9}{5} \cdot 20 + 32 = 36 + 32 = 68$ °F y $\frac{9}{5} \cdot 40 + 32 = 72 + 32 = 104$ °F. Si ejecutas el programa dos veces, el archivo sigue con cinco líneas: el `"w"` del principio lo vuelve a crear desde cero.
+
+**Respuesta:** `tabla.txt` queda con las cinco líneas de arriba.
+
+## Errores comunes
+
+:::cuidado
+- **Usar `"w"` para un registro.** Cada vez que se ejecuta, el archivo empieza vacío y se pierde lo anterior. Para que crezca, `"a"`.
+- **Olvidar el `"\n"`.** Todos los datos quedan pegados en una sola línea: `write` no salta de línea.
+- **Darle un número a `write`.** `archivo.write(3.5)` da `TypeError: write() argument must be str, not float`. Usa una f-string.
+- **Leer el archivo dentro del mismo `with` que escribe.** El archivo abierto con `"w"` es solo para escribir. Ciérralo (sal del bloque) y ábrelo otra vez para leer.
+- **Equivocarse de nombre con `"w"`.** Si el nombre es el de un archivo importante, se borra sin aviso. Revisa el nombre antes de ejecutar.
+:::
+
+## En la práctica
+
+:::practica
+Así guarda un programa sus resultados para un informe de laboratorio, o un registrador de datos sus mediciones, una línea por lectura, con `"a"`. Escribir los resultados en un archivo también sirve para pasarlos a otro programa, como una hoja de cálculo; para eso conviene el formato de tabla de la lección siguiente, "Archivos CSV".
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+¿Qué muestra este programa? ¿Cómo lo cambiarías para que cada palabra quede en su propia línea?
+
+```python
+with open("prueba.txt", "w", encoding="utf-8") as archivo:
+    archivo.write("uno")
+    archivo.write("dos")
+    archivo.write("tres")
+
+with open("prueba.txt", encoding="utf-8") as archivo:
+    print(archivo.read())
+```
+
+:::solucion
+**Paso 1.** `write` no pone saltos de línea, así que las tres cadenas quedan seguidas:
+
+```salida
+unodostres
+```
+
+**Paso 2.** Se termina cada cadena con `"\n"`, y se muestra con `end=""`:
+
+```python
+with open("prueba.txt", "w", encoding="utf-8") as archivo:
+    archivo.write("uno\n")
+    archivo.write("dos\n")
+    archivo.write("tres\n")
+
+with open("prueba.txt", encoding="utf-8") as archivo:
+    print(archivo.read(), end="")
+```
+
+```salida
+uno
+dos
+tres
+```
+
+**Comprobación.** El archivo tiene ahora $4 + 4 + 5 = 13$ caracteres, contando los tres saltos de línea.
+
+**Respuesta:** muestra `unodostres`; con `"\n"` al final de cada cadena, cada palabra queda en su línea.
+:::
+
+### Ejercicio 2 (nivel 1)
+
+Este programa tiene un error a propósito. Encuéntralo y corrígelo.
+
+```python
+voltaje = 3.3  # V
+with open("medida.txt", "w", encoding="utf-8") as archivo:
+    archivo.write(voltaje)
+```
+
+```salida
+TypeError: write() argument must be str, not float
+```
+
+:::solucion
+**Paso 1.** El mensaje dice que `write` recibió un flotante y necesita una cadena.
+
+**Paso 2.** Se escribe una f-string con el número y el salto de línea, y se lee el archivo para comprobarlo:
+
+```python
+voltaje = 3.3  # V
+with open("medida.txt", "w", encoding="utf-8") as archivo:
+    archivo.write(f"{voltaje}\n")
+
+with open("medida.txt", encoding="utf-8") as archivo:
+    print(archivo.read(), end="")
+```
+
+```salida
+3.3
+```
+
+**Comprobación.** El archivo tiene una línea con `3.3`, que `float` puede volver a convertir en el número.
+
+**Respuesta:** `write` necesita una cadena: `archivo.write(f"{voltaje}\n")`.
+:::
+
+### Ejercicio 3 (nivel 2)
+
+¿Qué muestra este programa? ¿Qué hay que cambiar para que el archivo guarde las dos líneas?
+
+```python
+with open("notas.txt", "w", encoding="utf-8") as archivo:
+    archivo.write("primera\n")
+
+with open("notas.txt", "w", encoding="utf-8") as archivo:
+    archivo.write("segunda\n")
+
+with open("notas.txt", encoding="utf-8") as archivo:
+    print(archivo.read(), end="")
+```
+
+:::solucion
+**Paso 1.** El segundo `open` con `"w"` vacía el archivo antes de escribir, así que `primera` se pierde:
+
+```salida
+segunda
+```
+
+**Paso 2.** Para conservar la primera línea, el segundo `open` va con `"a"`: `open("notas.txt", "a", encoding="utf-8")`. Entonces muestra `primera` y `segunda`.
+
+**Comprobación.** El primer `open` puede seguir con `"w"`: así cada ejecución empieza con el archivo vacío.
+
+**Respuesta:** muestra solo `segunda`; con `"a"` en el segundo `open` se guardan las dos.
+:::
+
+### Ejercicio 4 (nivel 2)
+
+Escribe una función `registrar(nombre, medida)` que añada al archivo `nombre` una línea con la medida, en voltios, con dos decimales. Úsala para registrar 5.0, 4.98 y 5.012 V en `registro.txt`, y muestra el archivo.
+
+:::solucion
+**Paso 1.** La función abre con `"a"`, para que cada llamada añada una línea sin borrar las anteriores.
+
+**Paso 2.** El programa:
+
+```python
+def registrar(nombre, medida):
+    """Añade una medida en voltios al archivo."""
+    with open(nombre, "a", encoding="utf-8") as archivo:
+        archivo.write(f"{medida:.2f} V\n")
+
+
+registrar("registro.txt", 5.0)
+registrar("registro.txt", 4.98)
+registrar("registro.txt", 5.012)
+
+with open("registro.txt", encoding="utf-8") as archivo:
+    print(archivo.read(), end="")
+```
+
+```salida
+5.00 V
+4.98 V
+5.01 V
+```
+
+**Comprobación.** Si ejecutas el programa otra vez, el archivo tendrá seis líneas: las tres de antes y otras tres. Eso es lo que se quiere en un registro.
+
+**Respuesta:** la función abre con `"a"` y escribe `f"{medida:.2f} V\n"`; el archivo muestra las tres medidas.
+:::
+
+### Ejercicio 5 (nivel 3)
+
+A una fuente de 5 V se conectan, de a uno, resistores de 100 Ω, 220 Ω y 470 Ω. Escribe un programa que calcule la corriente en cada caso y guarde en `informe.txt` una línea de encabezado y una línea por resistor, con la corriente en mA y un decimal. Muestra el archivo.
+
+:::solucion
+**Paso 1.** Por la ley de Ohm, $I = V/R$. La cuenta se hace en amperios, en unidades del SI, y se multiplica por 1000 al escribir.
+
+**Paso 2.** El programa:
+
+```python
+fuente = 5  # V
+resistencias = [100, 220, 470]  # Ω
+
+with open("informe.txt", "w", encoding="utf-8") as archivo:
+    archivo.write("Resistencia y corriente\n")
+    for resistencia in resistencias:
+        corriente = fuente / resistencia  # A
+        miliamperios = corriente * 1000
+        texto = f"{resistencia} Ω: {miliamperios:.1f} mA"
+        archivo.write(texto + "\n")
+
+with open("informe.txt", encoding="utf-8") as archivo:
+    print(archivo.read(), end="")
+```
+
+```salida
+Resistencia y corriente
+100 Ω: 50.0 mA
+220 Ω: 22.7 mA
+470 Ω: 10.6 mA
+```
+
+**Comprobación.** $5/100 = 0.05$ A $= 50$ mA; $5/220 = 0.02273$ A $= 22.7$ mA; $5/470 = 0.01064$ A $= 10.6$ mA.
+
+**Respuesta:** el archivo guarda las cuatro líneas de arriba.
+:::
+
+## Resumen
+
+- `open(nombre, "w", encoding="utf-8")` crea el archivo desde cero; si existía, lo borra.
+- `open(nombre, "a", encoding="utf-8")` añade al final y conserva lo que había.
+- `archivo.write(cadena)` solo acepta cadenas y no pone el salto de línea: usa una f-string que termine en `"\n"`.
+- Para ver lo que quedó, abre el archivo otra vez para leer y muéstralo con `print(archivo.read(), end="")`.

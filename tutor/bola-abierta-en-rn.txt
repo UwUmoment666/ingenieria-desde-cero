@@ -1,0 +1,138 @@
+# Bola abierta, interior y frontera
+
+En esta lección llevas al plano y al espacio la idea de "estar cerca" que usaste en Cálculo para los límites. Con ella vas a distinguir los puntos de una región que están bien adentro de los que están en su borde.
+
+## La idea
+
+En la recta, los puntos cercanos a $a$ forman un intervalo alrededor de $a$. En el plano no hay solo izquierda y derecha: te puedes acercar a un punto desde cualquier lado. Por eso, los puntos cercanos a P forman un **disco** alrededor de P, y en el espacio, una esfera maciza.
+
+:::analogia
+Piensa en el alcance de una lámpara colgada del techo de un cuarto oscuro: ilumina todo lo que está a menos de cierta distancia, en todas las direcciones a la vez. Esa zona iluminada, sin contar su borde, es una bola abierta.
+:::
+
+## Cómo se escribe
+
+La distancia entre dos puntos del plano es la de siempre, $\sqrt{(x_2 - x_1)^2 + (y_2 - y_1)^2}$, y en el espacio se añade el término de $z$, como en la lección "El espacio tridimensional: puntos, distancia y esferas". Al plano se le llama $\mathbb{R}^2$ y al espacio $\mathbb{R}^3$; en general, $\mathbb{R}^n$ es el espacio de $n$ coordenadas.
+
+La **bola abierta** de centro P y radio $r$ son los puntos que están a menos de $r$ de P:
+
+$$ B(\text{P}; r) = \{ \text{Q} \mid \text{distancia de Q a P} < r \} $$
+
+Es la misma notación de la lección "Distancia, bola abierta y punto de acumulación", con punto y coma. En el plano es un disco sin su circunferencia; en el espacio, una esfera maciza sin su superficie. Es **abierta** porque el borde no entra: la desigualdad es estricta.
+
+Con las bolas se clasifican los puntos respecto de una región $S$:
+
+- P es **interior** de $S$ si alguna bola con centro P cabe entera dentro de $S$.
+- P es **de frontera** de $S$ si toda bola con centro P, por pequeña que sea, tiene puntos de $S$ y puntos de fuera. Un punto de frontera puede estar en $S$ o no.
+- P es **de acumulación** de $S$ si toda bola con centro P tiene puntos de $S$ distintos de P. Son los puntos a los que te puedes acercar sin salir de $S$, y es lo que pide un límite.
+
+![Disco abierto con un punto interior y uno de frontera](fig-bola-abierta-en-rn-01.svg)
+<!-- FIGURA:
+Tipo: gráfica, ancho 340, con la misma escala en los dos ejes.
+Elementos: eje x de −0.5 a 3 con marcas en 1 y 2. Eje y de −0.5 a 3.5 con marcas en 1, 2 y 3. El círculo de centro (1, 2) y radio 1 en línea discontinua, con su interior rayado. Un punto negro en (1.5, 2.5) y, alrededor de él, un círculo punteado de radio 0.25, entero dentro del disco. Un punto negro en (2, 2), sobre el borde, y alrededor de él un círculo punteado de radio 0.25 que queda la mitad dentro y la mitad fuera del disco.
+Valores: las marcas llevan sus números.
+Flechas: solo las puntas de los ejes.
+Etiquetas: "x" y "y" junto a la punta de cada eje. "interior" junto al punto (1.5, 2.5), arriba a la izquierda, dentro del disco. "frontera" junto al punto (2, 2), a su derecha, fuera del disco. "B((1, 2); 1)" debajo del disco, fuera de él.
+-->
+
+:::idea
+Estar cerca de un punto P es estar dentro de una bola abierta $B(\text{P}; r)$: un disco sin borde en el plano, una esfera maciza sin superficie en el espacio. Un punto es interior si una bola suya cabe en la región, y de frontera si toda bola suya toca dentro y fuera.
+:::
+
+## Ejemplo guiado
+
+### Ejemplo 1. ¿Está en la bola?
+
+**Enunciado.** ¿Están $(1.5, 2.5)$ y $(2, 2)$ en $B((1, 2); 1)$?
+
+**Paso 1. El primero.** Distancia a $(1, 2)$: $\sqrt{0.5^2 + 0.5^2} = \sqrt{0.5} = \dfrac{\sqrt{2}}{2} \approx 0.707$. Es menor que 1: está dentro.
+
+**Paso 2. El segundo.** Distancia: $\sqrt{1^2 + 0^2} = 1$. No es menor que 1: está justo en el borde, y el borde no entra.
+
+**Comprobación.** En la figura, el primer punto está dentro del disco y el segundo, sobre la línea discontinua.
+
+**Respuesta:** $\boxed{(1.5, 2.5) \text{ sí}}$; $\boxed{(2, 2) \text{ no, está en el borde}}$
+
+### Ejemplo 2. Clasificar puntos
+
+**Enunciado.** Sea $S = \{ (x, y) \mid x^2 + y^2 \le 4,\ y > 0 \}$, la mitad de arriba del disco de radio 2, con el arco y sin el diámetro. Clasifica $(0, 1)$, $(0, 2)$, $(2, 0)$ y $(0, 0)$.
+
+**Paso 1. $(0, 1)$.** Está a 1 del borde de arriba y a 1 del eje $x$. La bola de radio 0.5 cabe entera en $S$: es interior.
+
+**Paso 2. $(0, 2)$.** Está en el arco. Toda bola alrededor tiene puntos con $x^2 + y^2 > 4$, que no están en $S$, y puntos de $S$: es de frontera, y está en $S$.
+
+**Paso 3. $(2, 0)$ y $(0, 0)$.** Están en el eje $x$, donde $y = 0$: no están en $S$. Toda bola alrededor tiene puntos con $y > 0$ dentro del disco, que están en $S$, y puntos con $y < 0$, que no: son de frontera.
+
+**Paso 4. Acumulación.** Los cuatro son de acumulación: a cualquiera de ellos te acercas con puntos de $S$. Los del eje lo son aunque no estén en $S$.
+
+**Comprobación.** $(0, 1)$ cumple $0 + 1 \le 4$ y $1 > 0$: está en $S$, como debe estarlo un punto interior.
+
+**Respuesta:** $\boxed{(0, 1) \text{ interior}}$; $\boxed{(0, 2),\ (2, 0),\ (0, 0) \text{ de frontera}}$; los cuatro son de acumulación.
+
+## Errores comunes
+
+:::cuidado
+- **Meter el borde en la bola abierta.** La desigualdad es estricta: los puntos a distancia exacta $r$ no entran.
+- **Creer que un punto de frontera tiene que estar en la región.** Puede estar o no: $(0, 0)$ es de frontera de $S$ y no está en $S$.
+- **Pensar que el límite pide que el punto esté en el dominio.** Pide que sea de acumulación, que es otra cosa.
+:::
+
+## En la práctica
+
+:::practica
+Cuando se dice que una función de dos variables "tiene límite en P", se está mirando lo que pasa en bolas cada vez más pequeñas alrededor de P. Por eso esta lección es la base de los límites, de la continuidad y de las derivadas de toda la unidad.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+Calcula la distancia entre $(1, 0, 2)$ y $(3, 1, 0)$. ¿Está $(3, 1, 0)$ en $B((1, 0, 2); 3)$?
+
+:::solucion
+**Paso 1.** $\sqrt{2^2 + 1^2 + (-2)^2} = \sqrt{9} = 3$.
+
+**Paso 2.** La distancia no es menor que 3: el punto está en la superficie de la bola, y no entra.
+
+**Comprobación.** Con radio 3.01 sí entraría, porque $3 < 3.01$.
+
+**Respuesta:** distancia $\boxed{3}$; $\boxed{\text{no está en la bola}}$
+:::
+
+### Ejercicio 2 (nivel 2)
+
+$S$ es el disco abierto de centro el origen y radio 1. ¿Cuál es el radio más grande de una bola con centro $(0.5, 0)$ que cabe en $S$?
+
+:::solucion
+**Paso 1.** El punto del borde más cercano a $(0.5, 0)$ es $(1, 0)$, a distancia 0.5.
+
+**Paso 2.** Una bola de radio $\dfrac{1}{2}$ llega justo hasta ese punto sin incluirlo, porque es abierta: cabe. Una de radio mayor sale de $S$.
+
+**Comprobación.** El punto $(0.99, 0)$ está a 0.49 del centro, dentro de la bola, y a 0.99 del origen, dentro de $S$.
+
+**Respuesta:** $\boxed{r = \dfrac{1}{2}}$
+:::
+
+### Ejercicio 3 (nivel 3)
+
+Sea $S = \{ (x, y) \mid 0 < x^2 + y^2 < 1 \}$, el disco de radio 1 sin su borde y sin el centro. ¿El origen está en $S$? ¿Es de frontera? ¿Es de acumulación? ¿Cuál es la frontera de $S$?
+
+:::solucion
+**Paso 1.** En el origen, $x^2 + y^2 = 0$, que no cumple $0 < 0$: no está en $S$.
+
+**Paso 2.** Toda bola alrededor del origen contiene al origen, que no está en $S$, y puntos como $(0.001, 0)$, que sí: es de frontera.
+
+**Paso 3.** Toda bola alrededor del origen tiene puntos de $S$ distintos del origen: es de acumulación.
+
+**Paso 4.** La frontera es la circunferencia $x^2 + y^2 = 1$ más el origen.
+
+**Comprobación.** $(0.001, 0)$ cumple $0 < 0.000001 < 1$.
+
+**Respuesta:** $\boxed{\text{no está; es de frontera y de acumulación}}$; frontera: $\boxed{x^2 + y^2 = 1 \text{ y el origen}}$
+:::
+
+## Resumen
+
+- $B(\text{P}; r)$ son los puntos a menos de $r$ de P: un disco sin borde en el plano, una esfera maciza sin superficie en el espacio.
+- Un punto es interior si una bola suya cabe en la región, y de frontera si toda bola suya toca dentro y fuera.
+- Un punto es de acumulación si toda bola suya tiene puntos de la región distintos de él. No necesita estar en la región.

@@ -1,0 +1,224 @@
+# Tablas de frecuencias
+
+Veinte números sueltos no dicen mucho a primera vista. Si los cuentas por grupos, en cambio, aparece la forma de los datos: dónde se amontonan y cuántos quedan lejos. En esta lección aprendes a armar una tabla de frecuencias, primero con una variable cualitativa y después con datos numéricos agrupados en clases.
+
+## La idea
+
+La **frecuencia** de un valor es cuántas veces aparece. Con una variable cualitativa basta contar cuántos datos caen en cada categoría. Por ejemplo, en 25 equipos que llegaron a reparación (datos inventados), la falla fue de alimentación en 10, de conexión en 8, de software en 5 y de otro tipo en 2. Esos conteos se dibujan en una **gráfica de barras**, con una barra por categoría y un hueco entre barras, porque las categorías están separadas.
+
+![Barras de los tipos de falla](fig-tablas-de-frecuencias-01.svg)
+<!-- FIGURA:
+Tipo: gráfica de barras, ancho 340.
+Elementos: cuatro barras verticales de igual ancho, con un hueco entre cada dos, sin relleno y con contorno de línea continua. Eje vertical con rótulo "frecuencia" encima de su extremo superior, marcas en 0, 2, 4, 6, 8 y 10. Eje horizontal sin marcas numéricas; debajo de cada barra, su categoría.
+Valores: alturas 10 (alimentación), 8 (conexión), 5 (software) y 2 (otra), en ese orden de izquierda a derecha. El número de cada barra va encima de ella.
+Flechas: ninguna.
+Etiquetas: debajo de las barras, de izquierda a derecha: "alimentación", "conexión", "software", "otra". Si no caben en un renglón, cada nombre en su renglón alternando altura: "alimentación" y "software" en el primer renglón, "conexión" y "otra" en el segundo.
+-->
+
+Con una variable numérica continua casi nunca se repite un valor exacto, así que se cuenta por **clases**: intervalos del mismo ancho, como "de 4.5 a 5.0 V". Contar cuántos datos caen en cada clase resume veinte, cien o mil datos en cinco o seis números.
+
+:::analogia
+Es lo que hace una tienda que ordena camisetas por talla en vez de por medida exacta del pecho: pierdes el detalle de cada una, pero ves de un vistazo cuántas hay de cada tamaño.
+:::
+
+## Cómo se escribe
+
+Para cada valor o clase:
+
+- **Frecuencia** (absoluta): cuántos datos caen ahí. Todas suman $n$.
+- **Frecuencia relativa**: la frecuencia dividida entre $n$. Todas suman 1; multiplicada por 100 es un porcentaje.
+- **Frecuencia acumulada**: la suma de las frecuencias de esa clase y todas las anteriores. La última vale $n$.
+
+$$ \text{relativa} = \frac{\text{frecuencia}}{n} $$
+
+Para agrupar datos numéricos en clases:
+
+1. **Número de clases.** Entre 5 y 15 suele funcionar. Una guía es la regla de Sturges, redondeada al entero más cercano: $k \approx 1 + 3.322 \log_{10} n$.
+2. **Ancho.** El rango (dato mayor menos dato menor) dividido entre $k$, redondeado **hacia arriba** a un número cómodo, para que las clases cubran todos los datos.
+3. **Límites.** La primera clase empieza en un número redondo un poco por debajo del dato menor. Una clase "4.0 a 4.5" incluye el 4.0 y no el 4.5, que va en la clase siguiente; solo la última clase incluye también su límite superior.
+4. **Marca de clase.** El punto medio de la clase: $(4.0 + 4.5)/2 = 4.25$. Representa a todos los datos de la clase.
+
+:::idea
+Una tabla de frecuencias cuenta cuántos datos caen en cada categoría o clase. La relativa divide entre $n$ y la acumulada va sumando; con datos numéricos, las clases tienen el mismo ancho y cada una incluye su límite inferior.
+:::
+
+## Ejemplo guiado
+
+**Enunciado.** Estas son 20 lecturas de voltaje de un sensor, en V, ya ordenadas (datos inventados): 4.1, 4.3, 4.4, 4.5, 4.6, 4.7, 4.8, 4.8, 4.9, 4.9, 5.0, 5.1, 5.2, 5.2, 5.3, 5.4, 5.6, 5.7, 5.9, 6.2. Arma la tabla de frecuencias con clases.
+
+**Paso 1. Número de clases.** $k \approx 1 + 3.322 \log_{10} 20 = 1 + 3.322 \cdot 1.301 \approx 5.32$, así que 5 clases.
+
+**Paso 2. Ancho.** Rango: $6.2 - 4.1 = 2.1$ V. Entre 5 clases: $2.1/5 = 0.42$ V, que se sube a 0.5 V, un número cómodo.
+
+**Paso 3. Límites y marcas.** Empezando en 4.0: 4.0 a 4.5, 4.5 a 5.0, 5.0 a 5.5, 5.5 a 6.0 y 6.0 a 6.5. Las marcas son 4.25, 4.75, 5.25, 5.75 y 6.25.
+
+**Paso 4. Contar.** En 4.0 a 4.5 caen 4.1, 4.3 y 4.4: 3 datos. El 4.5 va en la segunda clase, que tiene 4.5, 4.6, 4.7, 4.8, 4.8, 4.9 y 4.9: 7 datos. Igual con las demás.
+
+| Clase (V) | Marca | Frec. | Relativa | Acumulada |
+|---|---|---|---|---|
+| 4.0 a 4.5 | 4.25 | 3 | 0.15 | 3 |
+| 4.5 a 5.0 | 4.75 | 7 | 0.35 | 10 |
+| 5.0 a 5.5 | 5.25 | 6 | 0.30 | 16 |
+| 5.5 a 6.0 | 5.75 | 3 | 0.15 | 19 |
+| 6.0 a 6.5 | 6.25 | 1 | 0.05 | 20 |
+
+**Comprobación.** Las frecuencias suman $3 + 7 + 6 + 3 + 1 = 20 = n$, las relativas suman $0.15 + 0.35 + 0.30 + 0.15 + 0.05 = 1$ y la última acumulada es 20.
+
+**Respuesta:** cinco clases de $\boxed{0.5\ \text{V}}$ desde 4.0 V, con frecuencias 3, 7, 6, 3 y 1. La mitad de las lecturas (10 de 20) está por debajo de 5.0 V.
+
+## Errores comunes
+
+:::cuidado
+- **Contar un dato del límite en dos clases.** El 4.5 va solo en "4.5 a 5.0". Si un dato cae en un límite, va en la clase que empieza ahí.
+- **Redondear el ancho hacia abajo.** Con 0.4 en vez de 0.5, cinco clases desde 4.0 llegan solo a 6.0 y el 6.2 se queda fuera.
+- **Olvidar que las relativas suman 1.** Si no suman 1 (salvo por redondeo), falta un dato o sobra uno.
+- **Usar la regla de Sturges como ley.** Es una guía: si da 5.3, 5 o 6 clases están bien; lo importante es que el ancho sea cómodo de leer.
+:::
+
+## En la práctica
+
+:::practica
+En R, `cut` reparte los datos en clases y `table` las cuenta. Por omisión R cierra las clases a la derecha, al revés que este sitio; por eso se escribe `right = FALSE`, y `include.lowest = TRUE` hace que la última clase incluya su límite superior. En la salida, `[` quiere decir que el límite entra y `)` que no entra. Con pandas, en Fundamentos de programación, "Agrupar y resumir datos" hacía conteos parecidos por categorías.
+:::
+
+```r
+v20 <- c(4.1, 4.3, 4.4, 4.5, 4.6, 4.7, 4.8, 4.8, 4.9,
+         4.9, 5.0, 5.1, 5.2, 5.2, 5.3, 5.4, 5.6, 5.7,
+         5.9, 6.2)
+clases <- cut(v20, breaks = seq(4, 6.5, by = 0.5),
+              right = FALSE, include.lowest = TRUE)
+frec <- table(clases)
+frec
+frec / length(v20)
+cumsum(frec)
+```
+
+```salida
+clases
+[4,4.5) [4.5,5) [5,5.5) [5.5,6) [6,6.5] 
+      3       7       6       3       1 
+clases
+[4,4.5) [4.5,5) [5,5.5) [5.5,6) [6,6.5] 
+   0.15    0.35    0.30    0.15    0.05 
+[4,4.5) [4.5,5) [5,5.5) [5.5,6) [6,6.5] 
+      3      10      16      19      20 
+```
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+En una inspección de 30 piezas con defecto (datos inventados), 12 estaban rayadas, 9 abolladas, 6 con falla de pintura y 3 con otro defecto. Calcula la frecuencia relativa de cada defecto y el porcentaje de piezas rayadas o abolladas.
+
+:::solucion
+**Paso 1.** Cada frecuencia entre $n = 30$: $12/30 = 0.40$, $9/30 = 0.30$, $6/30 = 0.20$ y $3/30 = 0.10$.
+
+**Paso 2.** Rayadas o abolladas: $0.40 + 0.30 = 0.70$, es decir 70 %.
+
+**Comprobación.** $0.40 + 0.30 + 0.20 + 0.10 = 1$. Y contando: $12 + 9 = 21$ piezas, $21/30 = 0.70$.
+
+**Respuesta:** 0.40, 0.30, 0.20 y 0.10; rayadas o abolladas, $\boxed{70\ \%}$.
+:::
+
+### Ejercicio 2 (nivel 1)
+
+Durante 20 días se contó cuántas fallas tuvo una máquina por día: 6 días con 0 fallas, 8 con 1, 4 con 2 y 2 con 3 (datos inventados). Arma la tabla con frecuencia relativa y acumulada, y di en qué fracción de los días hubo como mucho una falla.
+
+:::solucion
+**Paso 1.** Relativas: $6/20 = 0.30$, $8/20 = 0.40$, $4/20 = 0.20$, $2/20 = 0.10$. Acumuladas: 6, 14, 18, 20.
+
+| Fallas | Frec. | Relativa | Acumulada |
+|---|---|---|---|
+| 0 | 6 | 0.30 | 6 |
+| 1 | 8 | 0.40 | 14 |
+| 2 | 4 | 0.20 | 18 |
+| 3 | 2 | 0.10 | 20 |
+
+**Paso 2.** "Como mucho una falla" es 0 o 1: la acumulada de 1 es 14, y $14/20 = 0.70$.
+
+**Comprobación.** $0.30 + 0.40 = 0.70$, igual que con la acumulada.
+
+**Respuesta:** en $\boxed{0.70}$ de los días (14 de 20) hubo como mucho una falla.
+:::
+
+### Ejercicio 3 (nivel 2)
+
+Tienes 50 tiempos de llegada de paquetes a un servidor. El menor es 12.3 ms y el mayor 39.8 ms. Elige el número de clases con la regla de Sturges, el ancho y los límites de las clases, y da sus marcas.
+
+:::solucion
+**Paso 1.** $k \approx 1 + 3.322 \log_{10} 50 = 1 + 3.322 \cdot 1.699 \approx 6.64$, así que 7 clases.
+
+**Paso 2.** Rango: $39.8 - 12.3 = 27.5$ ms. Entre 7: $27.5/7 \approx 3.93$ ms, que se sube a 4 ms.
+
+**Paso 3.** Desde 12: 12 a 16, 16 a 20, 20 a 24, 24 a 28, 28 a 32, 32 a 36 y 36 a 40. Las marcas son 14, 18, 22, 26, 30, 34 y 38.
+
+**Comprobación.** La primera clase incluye el 12.3 y la última, de 36 a 40, incluye el 39.8: todos los datos caben.
+
+**Respuesta:** 7 clases de $\boxed{4\ \text{ms}}$ desde 12 ms hasta 40 ms, con marcas 14, 18, 22, 26, 30, 34 y 38 ms.
+:::
+
+### Ejercicio 4 (nivel 2)
+
+Este programa cuenta 25 tiempos de respuesta, en ms (datos inventados). Con la salida, di (a) qué clase tiene más datos, (b) la frecuencia relativa de la clase de 20 a 25 ms y (c) cuántos tiempos son menores que 20 ms. ¿En qué clase iría un tiempo de exactamente 20 ms?
+
+```r
+tiempos <- c(11.2, 12.5, 14.8, 15.1, 15.9, 16.4, 17.0, 17.7,
+             18.3, 19.0, 19.6, 20.2, 21.5, 22.1, 22.8, 23.4,
+             24.0, 24.9, 25.3, 26.7, 27.5, 28.8, 29.9, 31.4,
+             34.0)
+clases <- cut(tiempos, breaks = seq(10, 35, by = 5),
+              right = FALSE, include.lowest = TRUE)
+table(clases)
+```
+
+```salida
+clases
+[10,15) [15,20) [20,25) [25,30) [30,35] 
+      3       8       7       5       2 
+```
+
+:::solucion
+**Paso 1 (a).** La segunda fila de la salida da las frecuencias. La mayor es 8, debajo de `[15,20)`: la clase de 15 a 20 ms.
+
+**Paso 2 (b).** La clase `[20,25)` tiene 7 datos: $7/25 = 0.28$.
+
+**Paso 3 (c).** Menores que 20 ms son las dos primeras clases: $3 + 8 = 11$.
+
+**Paso 4.** `[20,25)` empieza con corchete: el 20 entra en esa clase. En `[15,20)` el paréntesis dice que el 20 no entra.
+
+**Comprobación.** $3 + 8 + 7 + 5 + 2 = 25 = n$. Contando en el vector, los tiempos menores que 20 son del 11.2 al 19.6: 11.
+
+**Respuesta:** (a) de 15 a 20 ms; (b) $\boxed{0.28}$; (c) 11; un tiempo de 20 ms iría en la clase de 20 a 25 ms.
+:::
+
+### Ejercicio 5 (nivel 3)
+
+Una tabla de frecuencias de datos agrupados quedó incompleta. Las clases son 10 a 20, 20 a 30, 30 a 40, 40 a 50 y 50 a 60; las frecuencias acumuladas son 4, 12, (borrada), 27 y 30; y la frecuencia relativa de la clase de 30 a 40 es 0.30. Completa las frecuencias, las relativas, la acumulada que falta y las marcas.
+
+:::solucion
+**Paso 1.** La última acumulada es $n$: $n = 30$.
+
+**Paso 2.** La clase de 30 a 40 tiene $0.30 \cdot 30 = 9$ datos, así que la acumulada que falta es $12 + 9 = 21$.
+
+**Paso 3.** Las frecuencias salen restando acumuladas seguidas: $4$, $12 - 4 = 8$, $9$, $27 - 21 = 6$ y $30 - 27 = 3$. Relativas: $4/30 \approx 0.1333$, $8/30 \approx 0.2667$, $0.30$, $6/30 = 0.20$ y $3/30 = 0.10$. Marcas: 15, 25, 35, 45 y 55.
+
+| Clase | Marca | Frec. | Relativa | Acumulada |
+|---|---|---|---|---|
+| 10 a 20 | 15 | 4 | 0.1333 | 4 |
+| 20 a 30 | 25 | 8 | 0.2667 | 12 |
+| 30 a 40 | 35 | 9 | 0.30 | 21 |
+| 40 a 50 | 45 | 6 | 0.20 | 27 |
+| 50 a 60 | 55 | 3 | 0.10 | 30 |
+
+**Comprobación.** $4 + 8 + 9 + 6 + 3 = 30$ y las relativas suman $0.1333 + 0.2667 + 0.30 + 0.20 + 0.10 = 1$.
+
+**Respuesta:** frecuencias 4, 8, 9, 6 y 3; la acumulada que faltaba es $\boxed{21}$.
+:::
+
+## Resumen
+
+- La frecuencia cuenta datos; la relativa divide entre $n$ y suma 1; la acumulada va sumando y termina en $n$.
+- Las variables cualitativas se cuentan por categoría y se dibujan con barras separadas.
+- Con datos numéricos: $k \approx 1 + 3.322 \log_{10} n$ clases, ancho redondeado hacia arriba, cada clase incluye su límite inferior.
+- La marca de clase es el punto medio de la clase.
+- En R: `table(cut(x, breaks, right = FALSE, include.lowest = TRUE))`.

@@ -1,0 +1,183 @@
+# Sustitución trigonométrica
+
+En esta lección aprendes a integrar expresiones con raíces como $\sqrt{4 - x^2}$ o $\sqrt{x^2 + 9}$, que no se resuelven con un cambio de variable común. La idea es cambiar $x$ por una función trigonométrica elegida para que la raíz se vuelva un solo término.
+
+## La idea
+
+La identidad pitagórica $1 - \sin^2\theta = \cos^2\theta$ convierte una resta de cuadrados en un cuadrado. Si en la raíz hay $4 - x^2$ y pones $x = 2\sin\theta$, queda $4 - 4\sin^2\theta = 4\cos^2\theta$, y la raíz es $2\cos\theta$. Ya no hay raíz.
+
+Es un cambio de variable al revés: en lugar de llamar $u$ a algo que está en la integral, se escribe $x$ en función de una variable nueva.
+
+:::analogia
+Es como medir una rampa con su ángulo en lugar de con su altura y su largo. Si sabes el ángulo y el largo, la altura y la distancia horizontal salen con seno y coseno, sin raíces. Al final, un triángulo te dice cómo volver a las medidas de siempre.
+:::
+
+## Cómo se escribe
+
+| Si aparece | Cambio | La raíz se vuelve |
+|---|---|---|
+| $\sqrt{a^2 - x^2}$ | $x = a\sin\theta$ | $a\cos\theta$ |
+| $\sqrt{a^2 + x^2}$ | $x = a\tan\theta$ | $a\sec\theta$ |
+| $\sqrt{x^2 - a^2}$ | $x = a\sec\theta$ | $a\tan\theta$ |
+
+En el primero, $\theta$ va de $-\dfrac{\pi}{2}$ a $\dfrac{\pi}{2}$ y $\cos\theta \ge 0$. En el segundo, $\theta$ va de $-\dfrac{\pi}{2}$ a $\dfrac{\pi}{2}$ sin los extremos y $\sec\theta > 0$. En el tercero se trabaja con $x > a$, y $\theta$ entre 0 y $\dfrac{\pi}{2}$, para que $\tan\theta > 0$.
+
+### Los pasos
+
+1. **Elige el cambio** según la tabla y calcula $dx$.
+2. **Reescribe** la integral en $\theta$; la raíz se vuelve un término.
+3. **Integra** en $\theta$, con las técnicas de las dos lecciones anteriores.
+4. **Vuelve a $x$** con un triángulo rectángulo: de $x = a\sin\theta$, $\sin\theta = \dfrac{x}{a}$, cateto opuesto $x$ e hipotenusa $a$. El tercer lado sale por Pitágoras, y es justo la raíz.
+
+![Triángulo para x = a sen θ: hipotenusa a, cateto opuesto x](fig-sustitucion-trigonometrica-01.svg)
+<!-- FIGURA:
+Tipo: ilustración, ancho 340.
+Elementos: un triángulo rectángulo con el ángulo recto abajo a la derecha. El ángulo θ abajo a la izquierda, marcado con un arco pequeño. El cateto horizontal abajo, el cateto vertical a la derecha y la hipotenusa inclinada.
+Valores: ninguno aparte de las etiquetas.
+Flechas: ninguna.
+Etiquetas: "θ" junto al arco. "a" sobre la hipotenusa, en su mitad. "x" a la derecha del cateto vertical. "√(a² − x²)" debajo del cateto horizontal.
+-->
+
+![Triángulo para x = a tan θ: catetos x y a](fig-sustitucion-trigonometrica-02.svg)
+<!-- FIGURA:
+Tipo: ilustración, ancho 340.
+Elementos: un triángulo rectángulo con el ángulo recto abajo a la derecha. El ángulo θ abajo a la izquierda, marcado con un arco pequeño.
+Valores: ninguno aparte de las etiquetas.
+Flechas: ninguna.
+Etiquetas: "θ" junto al arco. "√(a² + x²)" sobre la hipotenusa, en su mitad. "x" a la derecha del cateto vertical. "a" debajo del cateto horizontal.
+-->
+
+![Triángulo para x = a sec θ: hipotenusa x, cateto adyacente a](fig-sustitucion-trigonometrica-03.svg)
+<!-- FIGURA:
+Tipo: ilustración, ancho 340.
+Elementos: un triángulo rectángulo con el ángulo recto abajo a la derecha. El ángulo θ abajo a la izquierda, marcado con un arco pequeño.
+Valores: ninguno aparte de las etiquetas.
+Flechas: ninguna.
+Etiquetas: "θ" junto al arco. "x" sobre la hipotenusa, en su mitad. "√(x² − a²)" a la derecha del cateto vertical. "a" debajo del cateto horizontal.
+-->
+
+:::idea
+Con $\sqrt{a^2 - x^2}$ se pone $x = a\sin\theta$; con $\sqrt{a^2 + x^2}$, $x = a\tan\theta$; con $\sqrt{x^2 - a^2}$, $x = a\sec\theta$. Una identidad pitagórica quita la raíz. Al final, el triángulo rectángulo del cambio da cada función de $\theta$ en términos de $x$.
+:::
+
+## Ejemplo guiado
+
+**Enunciado.** Calcula $\int\dfrac{dx}{x^2\sqrt{4 - x^2}}$.
+
+**Paso 1. Cambio.** Es $\sqrt{a^2 - x^2}$ con $a = 2$: $x = 2\sin\theta$, $dx = 2\cos\theta\,d\theta$, $\sqrt{4 - x^2} = 2\cos\theta$.
+
+**Paso 2. Reescribir.** $\int\dfrac{2\cos\theta\,d\theta}{4\sin^2\theta \cdot 2\cos\theta} = \dfrac{1}{4}\int\csc^2\theta\,d\theta$.
+
+**Paso 3. Integrar.** $-\dfrac{1}{4}\cot\theta + C$.
+
+**Paso 4. Triángulo.** $\sin\theta = \dfrac{x}{2}$: opuesto $x$, hipotenusa 2, adyacente $\sqrt{4 - x^2}$. Así $\cot\theta = \dfrac{\sqrt{4 - x^2}}{x}$.
+
+**Comprobación.** Derivando $-\dfrac{\sqrt{4 - x^2}}{4x}$ por el cociente: $\dfrac{1}{16x^2}\left(\dfrac{4x^2}{\sqrt{4 - x^2}} + 4\sqrt{4 - x^2}\right) = \dfrac{x^2 + (4 - x^2)}{4x^2\sqrt{4 - x^2}} = \dfrac{1}{x^2\sqrt{4 - x^2}}$.
+
+**Respuesta:** $\boxed{-\dfrac{\sqrt{4 - x^2}}{4x} + C}$
+
+## Errores comunes
+
+:::cuidado
+- **Elegir el cambio equivocado.** Con $a^2 + x^2$ va la tangente, no el seno: $4 + 4\sin^2\theta$ no se simplifica.
+- **Olvidar el $dx$.** $x = 2\sin\theta$ da $dx = 2\cos\theta\,d\theta$, que también entra en la integral.
+- **Dejar la respuesta en $\theta$.** Hay que volver a $x$ con el triángulo, o con la inversa si queda $\theta$ sola: $\theta = \arcsin\dfrac{x}{2}$.
+- **Usar sustitución trigonométrica cuando basta otra cosa.** $\int\dfrac{x}{\sqrt{4 - x^2}}\,dx$ sale con $u = 4 - x^2$.
+:::
+
+## En la práctica
+
+:::practica
+El área de un círculo o de una elipse, calculada con una integral, lleva a $\int\sqrt{a^2 - x^2}\,dx$, que es el ejercicio 1. En Teoría Electromagnética, el campo de una línea de carga larga lleva a integrales con $(x^2 + d^2)^{3/2}$ en el denominador, como la del ejercicio 2, y se resuelven con $x = d\tan\theta$.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+Calcula $\int\sqrt{1 - x^2}\,dx$.
+
+:::solucion
+**Paso 1.** $x = \sin\theta$, $dx = \cos\theta\,d\theta$, $\sqrt{1 - x^2} = \cos\theta$.
+
+**Paso 2.** $\int\cos^2\theta\,d\theta = \dfrac{\theta}{2} + \dfrac{\sin 2\theta}{4} + C = \dfrac{\theta + \sin\theta\cos\theta}{2} + C$.
+
+**Paso 3. Volver.** $\theta = \arcsin x$, $\sin\theta = x$, $\cos\theta = \sqrt{1 - x^2}$.
+
+**Comprobación.** En $x = 0.5$ la derivada de la respuesta, calculada con $h = 0.001$, da 0.8660, y $\sqrt{1 - 0.25} \approx 0.8660$.
+
+**Respuesta:** $\boxed{\dfrac{1}{2}\left(\arcsin x + x\sqrt{1 - x^2}\right) + C}$
+:::
+
+### Ejercicio 2 (nivel 2)
+
+Calcula $\int\dfrac{dx}{(x^2 + 9)^{3/2}}$.
+
+:::solucion
+**Paso 1.** $x = 3\tan\theta$, $dx = 3\sec^2\theta\,d\theta$, $(x^2 + 9)^{3/2} = (3\sec\theta)^3 = 27\sec^3\theta$.
+
+**Paso 2.** $\int\dfrac{3\sec^2\theta}{27\sec^3\theta}\,d\theta = \dfrac{1}{9}\int\cos\theta\,d\theta = \dfrac{\sin\theta}{9} + C$.
+
+**Paso 3. Triángulo.** Opuesto $x$, adyacente 3, hipotenusa $\sqrt{x^2 + 9}$: $\sin\theta = \dfrac{x}{\sqrt{x^2 + 9}}$.
+
+**Comprobación.** En $x = 4$: el integrando es $\dfrac{1}{125} = 0.008$, y la derivada de la respuesta con $h = 0.001$ da 0.0080.
+
+**Respuesta:** $\boxed{\dfrac{x}{9\sqrt{x^2 + 9}} + C}$
+:::
+
+### Ejercicio 3 (nivel 2)
+
+Calcula $\int\dfrac{dx}{\sqrt{x^2 + 4}}$.
+
+:::solucion
+**Paso 1.** $x = 2\tan\theta$, $dx = 2\sec^2\theta\,d\theta$, $\sqrt{x^2 + 4} = 2\sec\theta$.
+
+**Paso 2.** $\int\sec\theta\,d\theta = \ln\lvert\sec\theta + \tan\theta\rvert + C$.
+
+**Paso 3. Triángulo.** $\sec\theta = \dfrac{\sqrt{x^2 + 4}}{2}$ y $\tan\theta = \dfrac{x}{2}$: $\ln\left\lvert\dfrac{x + \sqrt{x^2 + 4}}{2}\right\rvert + C$.
+
+**Paso 4. Simplificar.** $\ln\dfrac{A}{2} = \ln A - \ln 2$, y $-\ln 2$ es una constante que entra en $C$. Además $x + \sqrt{x^2 + 4} > 0$, así que no hace falta el valor absoluto.
+
+**Comprobación.** $\dfrac{d}{dx}\left[\ln\left(x + \sqrt{x^2 + 4}\right)\right] = \dfrac{1 + \frac{x}{\sqrt{x^2 + 4}}}{x + \sqrt{x^2 + 4}} = \dfrac{\frac{\sqrt{x^2 + 4} + x}{\sqrt{x^2 + 4}}}{x + \sqrt{x^2 + 4}} = \dfrac{1}{\sqrt{x^2 + 4}}$.
+
+**Respuesta:** $\boxed{\ln\left(x + \sqrt{x^2 + 4}\right) + C}$
+:::
+
+### Ejercicio 4 (nivel 2)
+
+Calcula $\int\dfrac{\sqrt{x^2 - 1}}{x}\,dx$, con $x > 1$.
+
+:::solucion
+**Paso 1.** $x = \sec\theta$, $dx = \sec\theta\tan\theta\,d\theta$, $\sqrt{x^2 - 1} = \tan\theta$.
+
+**Paso 2.** $\int\dfrac{\tan\theta}{\sec\theta}\sec\theta\tan\theta\,d\theta = \int\tan^2\theta\,d\theta = \tan\theta - \theta + C$.
+
+**Paso 3. Volver.** $\tan\theta = \sqrt{x^2 - 1}$ y $\theta = \operatorname{arcsec} x$.
+
+**Comprobación.** $\dfrac{d}{dx}\left[\sqrt{x^2 - 1} - \operatorname{arcsec} x\right] = \dfrac{x}{\sqrt{x^2 - 1}} - \dfrac{1}{x\sqrt{x^2 - 1}} = \dfrac{x^2 - 1}{x\sqrt{x^2 - 1}} = \dfrac{\sqrt{x^2 - 1}}{x}$.
+
+**Respuesta:** $\boxed{\sqrt{x^2 - 1} - \operatorname{arcsec} x + C}$
+:::
+
+### Ejercicio 5 (nivel 3)
+
+Calcula $\int\dfrac{dx}{\sqrt{x^2 + 2x + 5}}$.
+
+:::solucion
+**Paso 1. Completar el cuadrado.** $x^2 + 2x + 5 = (x + 1)^2 + 4$.
+
+**Paso 2. Correr la variable.** $w = x + 1$, $dw = dx$: $\int\dfrac{dw}{\sqrt{w^2 + 4}}$.
+
+**Paso 3.** Es el ejercicio 3 con $w$: $\ln\left(w + \sqrt{w^2 + 4}\right) + C$.
+
+**Comprobación.** En $x = 1$: el integrando es $\dfrac{1}{\sqrt{8}} \approx 0.3536$, y la derivada de la respuesta con $h = 0.001$ da 0.3536.
+
+**Respuesta:** $\boxed{\ln\left(x + 1 + \sqrt{x^2 + 2x + 5}\right) + C}$
+:::
+
+## Resumen
+
+- $\sqrt{a^2 - x^2}$: $x = a\sin\theta$. $\sqrt{a^2 + x^2}$: $x = a\tan\theta$. $\sqrt{x^2 - a^2}$: $x = a\sec\theta$.
+- La identidad pitagórica quita la raíz, y el $dx$ también cambia.
+- Se integra en $\theta$ y se vuelve a $x$ con el triángulo del cambio.
+- Con un $x^2 + bx + c$, primero se completa el cuadrado.

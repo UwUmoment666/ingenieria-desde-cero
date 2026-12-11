@@ -1,0 +1,162 @@
+# Diferencial total y aproximaciones
+
+En la lección "Diferenciales y aproximaciones" usaste la recta tangente para estimar cuánto cambia una función. En esta lección haces lo mismo con varias variables: el plano que aproxima da el cambio con una suma de términos, uno por variable.
+
+## La idea
+
+Si cambias un poco $x$ y un poco $y$, el cambio de $f$ es casi lo que cambia por $x$ más lo que cambia por $y$. Lo que cambia por $x$ es la pendiente $f_x$ por cuánto se movió $x$; igual con $y$. Para cambios pequeños, la suma es una muy buena estimación.
+
+:::analogia
+Piensa en la cuenta de un restaurante que depende de cuántos platos y cuántas bebidas pides. Si pides un plato más y dos bebidas más, la cuenta sube el precio de un plato más dos veces el de una bebida. El diferencial total hace esa misma cuenta, con pendientes en lugar de precios.
+:::
+
+## Cómo se escribe
+
+Para $z = f(x, y)$ diferenciable, el **diferencial total** es
+
+$$ dz = f_x\,dx + f_y\,dy $$
+
+donde $dx$ y $dy$ son los cambios de $x$ y de $y$. Con tres variables se añade $f_z\,dz$ (y la función se llama $w$ para no repetir la letra). El cambio real, $\Delta z = f(x + dx, y + dy) - f(x, y)$, es casi igual a $dz$ cuando los cambios son pequeños: es la diferencia entre la superficie y el plano que aproxima, el error de la lección "Diferenciabilidad".
+
+Tiene dos usos:
+
+- **Aproximar un valor.** $f(x + dx, y + dy) \approx f(x, y) + dz$, con un punto $(x, y)$ donde la cuenta sea fácil.
+- **Estimar un error.** Si medidas $x$ e $y$ con errores $dx$ y $dy$, el error que se arrastra a $f$ es, como mucho, más o menos $\lvert f_x \rvert\,\lvert dx \rvert + \lvert f_y \rvert\,\lvert dy \rvert$. El **error relativo** es ese error dividido entre el valor de $f$.
+
+:::idea
+$dz = f_x\,dx + f_y\,dy$: cada parcial por el cambio de su variable, sumados. Para cambios pequeños, $dz$ es casi el cambio real de la función, y sirve para aproximar valores y estimar errores.
+:::
+
+## Ejemplo guiado
+
+### Ejemplo 1. Aproximar un valor
+
+**Enunciado.** Aproxima $f(2.01, 2.98)$ para $f(x, y) = x^2 y$.
+
+**Paso 1. Punto fácil.** $(2, 3)$, con $f(2, 3) = 12$, $dx = 0.01$ y $dy = -0.02$.
+
+**Paso 2. Parciales.** $f_x = 2xy = 12$ y $f_y = x^2 = 4$.
+
+**Paso 3. Diferencial.** $dz = 12 \cdot 0.01 + 4 \cdot (-0.02) = 0.12 - 0.08 = 0.04$.
+
+**Paso 4. Aproximar.** $f(2.01, 2.98) \approx 12.04$.
+
+**Comprobación.** El valor exacto es $2.01^2 \cdot 2.98 = 4.0401 \cdot 2.98 \approx 12.0395$. La aproximación erra en menos de una milésima.
+
+**Respuesta:** $\boxed{f(2.01, 2.98) \approx 12.04}$
+
+### Ejemplo 2. Estimar un error
+
+**Enunciado.** Un tanque cilíndrico mide $r = 3$ m de radio y $h = 5$ m de alto, cada medida con un error de hasta 0.01 m. Estima el error en el volumen $V = \pi r^2 h$.
+
+**Paso 1. Parciales.** $V_r = 2\pi r h = 30\pi$ y $V_h = \pi r^2 = 9\pi$, en m².
+
+**Paso 2. Diferencial.** $dV = 30\pi \cdot 0.01 + 9\pi \cdot 0.01 = 0.39\pi \approx 1.23$ m³.
+
+**Paso 3. Relativo.** $V = 45\pi$ m³, y $\dfrac{0.39\pi}{45\pi} \approx 0.00867$: un 0.867 %.
+
+**Comprobación.** Con $r = 3.01$ y $h = 5.01$: $V = \pi \cdot 9.0601 \cdot 5.01 \approx 45.391\pi$, que se pasa de $45\pi$ en $0.391\pi$, casi igual al $0.39\pi$ estimado.
+
+**Respuesta:** $\boxed{dV \approx 1.23 \text{ m}^3}$, un $\boxed{0.867\ \%}$ del volumen.
+
+## Errores comunes
+
+:::cuidado
+- **Elegir un punto donde la cuenta no es fácil.** El método sirve si $f$ y sus parciales se calculan sin calculadora en el punto de partida.
+- **Restar errores.** En una estimación del error máximo, los términos se suman en valor absoluto: los errores pueden caer todos del mismo lado.
+- **Usarlo con cambios grandes.** La aproximación es buena solo cerca del punto; con cambios grandes, el error del plano crece.
+:::
+
+## En la práctica
+
+:::practica
+En un laboratorio, cada medida trae su error, y el resultado que se calcula con ellas también. El diferencial total dice cuánto error arrastra el resultado y qué medida conviene mejorar: la que tiene el término más grande. En el ejemplo 2, el radio pesa más que la altura.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+Escribe el diferencial total de $z = x^3 + xy$.
+
+:::solucion
+**Paso 1.** $z_x = 3x^2 + y$ y $z_y = x$.
+
+**Paso 2.** $dz = (3x^2 + y)\,dx + x\,dy$.
+
+**Comprobación.** En $(1, 1)$ con $dx = 0.01$, $dy = 0$: $dz = 0.04$, y el cambio real es $1.030301 + 1.01 - 2 = 0.040301$.
+
+**Respuesta:** $\boxed{dz = (3x^2 + y)\,dx + x\,dy}$
+:::
+
+### Ejercicio 2 (nivel 2)
+
+Aproxima $\sqrt{3.02^2 + 3.97^2}$.
+
+:::solucion
+**Paso 1.** $f(x, y) = \sqrt{x^2 + y^2}$ en $(3, 4)$, donde $f = \sqrt{9 + 16} = 5$; $dx = 0.02$ y $dy = -0.03$.
+
+**Paso 2.** $f_x = \dfrac{x}{f} = \dfrac{3}{5}$ y $f_y = \dfrac{4}{5}$.
+
+**Paso 3.** $df = \dfrac{3 \cdot 0.02 + 4 \cdot (-0.03)}{5} = \dfrac{0.06 - 0.12}{5} = -0.012$.
+
+**Paso 4.** $5 - 0.012 = 4.988$.
+
+**Comprobación.** El exacto es $\sqrt{9.1204 + 15.7609} = \sqrt{24.8813} \approx 4.98812$.
+
+**Respuesta:** $\boxed{\approx 4.988}$
+:::
+
+### Ejercicio 3 (nivel 2)
+
+Una caja mide 2 m, 3 m y 4 m, cada lado con un error de hasta 0.005 m. Estima el error en su volumen.
+
+:::solucion
+**Paso 1.** $V = xyz$: $V_x = yz = 12$, $V_y = xz = 8$, $V_z = xy = 6$, en m².
+
+**Paso 2.** $dV = (12 + 8 + 6) \cdot 0.005 = 0.13$ m³.
+
+**Comprobación.** $2.005 \cdot 3.005 \cdot 4.005 \approx 24.1302$, que se pasa de 24 en 0.1302.
+
+**Respuesta:** $\boxed{dV \approx 0.13 \text{ m}^3}$
+:::
+
+### Ejercicio 4 (nivel 2)
+
+Aproxima $w = x e^{yz}$ en $(1.01, 0.02, 1.98)$.
+
+:::solucion
+**Paso 1.** Punto fácil: $(1, 0, 2)$, donde $w = 1$. $dx = 0.01$, $dy = 0.02$, $dz = -0.02$.
+
+**Paso 2.** $w_x = e^{yz} = 1$, $w_y = xz e^{yz} = 2$, $w_z = xy e^{yz} = 0$.
+
+**Paso 3.** $dw = 0.01 + 2 \cdot 0.02 + 0 = 0.05$. Aproximación: 1.05.
+
+**Comprobación.** El exacto es $1.01 \cdot e^{0.0396} \approx 1.0508$.
+
+**Respuesta:** $\boxed{\approx 1.05}$
+:::
+
+### Ejercicio 5 (nivel 3)
+
+Dos resistencias de 100 Ω y 300 Ω, cada una con un error del 1 %, se conectan en paralelo: $R = \dfrac{R_1 R_2}{R_1 + R_2}$. Estima el error de $R$, en ohmios y en porcentaje.
+
+:::solucion
+**Paso 1.** $R = \dfrac{100 \cdot 300}{400} = 75$ Ω. Los errores son $dR_1 = 1$ Ω y $dR_2 = 3$ Ω.
+
+**Paso 2.** $R_{R_1} = \dfrac{R_2^2}{(R_1 + R_2)^2} = \dfrac{9}{16}$ y $R_{R_2} = \dfrac{R_1^2}{(R_1 + R_2)^2} = \dfrac{1}{16}$.
+
+**Paso 3.** $dR = \dfrac{9}{16} \cdot 1 + \dfrac{1}{16} \cdot 3 = \dfrac{12}{16} = 0.75$ Ω.
+
+**Paso 4.** $\dfrac{0.75}{75} = 0.01$: un 1 %.
+
+**Comprobación.** Con 101 Ω y 303 Ω: $\dfrac{101 \cdot 303}{404} \approx 75.75$ Ω, 0.75 Ω más.
+
+**Respuesta:** $\boxed{dR \approx 0.75\ \Omega}$, un $\boxed{1\ \%}$
+:::
+
+## Resumen
+
+- $dz = f_x\,dx + f_y\,dy$, con un término más por cada variable.
+- Para cambios pequeños, $f(x + dx, y + dy) \approx f(x, y) + dz$.
+- El error máximo de un resultado es la suma de cada parcial en valor absoluto por el error de su medida.

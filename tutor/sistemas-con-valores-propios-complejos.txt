@@ -1,0 +1,149 @@
+# Sistemas con valores propios complejos
+
+Hay matrices reales cuyos valores propios no son reales, como viste en "Valores propios complejos". En un sistema de ecuaciones diferenciales eso no es un problema: es la señal de que las soluciones giran u oscilan. Esta lección muestra cómo sacar soluciones reales de un valor propio complejo.
+
+## La idea
+
+Con $\lambda = \alpha + \beta i$ y su vector propio $\vec{v}$, la función $\vec{v}e^{\lambda t}$ resuelve el sistema, igual que antes, pero tiene números complejos. Con la fórmula de Euler, $e^{(\alpha + \beta i)t} = e^{\alpha t}(\cos\beta t + i\sin\beta t)$. Como $A$ es real, la parte real y la parte imaginaria de esa solución también son soluciones, y ya son reales. Un solo valor propio del par da las dos.
+
+:::analogia
+Es como una sombra: la solución compleja gira en un espacio que no ves, pero sus dos proyecciones, la real y la imaginaria, son movimientos que sí ves, y cada una cumple la ecuación por su cuenta.
+:::
+
+## Cómo se escribe
+
+Los valores propios complejos de una matriz real vienen en pares $\alpha \pm \beta i$, con $\beta > 0$. Toma $\lambda = \alpha + \beta i$, halla su vector propio $\vec{v} = (v_1, v_2)$ y sepáralo en parte real y parte imaginaria:
+
+$$ \vec{v} = \vec{a} + i\,\vec{b} $$
+
+Multiplicando $(\vec{a} + i\vec{b})(\cos\beta t + i\sin\beta t)$ y separando, las dos soluciones reales son
+
+$$ \vec{x}_1 = e^{\alpha t}\left(\vec{a}\cos\beta t - \vec{b}\sin\beta t\right), \qquad \vec{x}_2 = e^{\alpha t}\left(\vec{b}\cos\beta t + \vec{a}\sin\beta t\right) $$
+
+y la solución general es $c_1\vec{x}_1 + c_2\vec{x}_2$. El otro valor propio, $\alpha - \beta i$, no da nada nuevo: sus soluciones son las mismas con otro signo.
+
+**A largo plazo.** Si $\alpha < 0$, las soluciones giran mientras se apagan. Si $\alpha > 0$, giran mientras crecen. Si $\alpha = 0$, en un sistema de $2 \times 2$ son periódicas, de periodo $\dfrac{2\pi}{\beta}$.
+
+:::idea
+Con $\lambda = \alpha + \beta i$ y $\vec{v} = \vec{a} + i\vec{b}$, la parte real y la imaginaria de $\vec{v}e^{\lambda t}$ son dos soluciones reales: $e^{\alpha t}(\vec{a}\cos\beta t - \vec{b}\sin\beta t)$ y $e^{\alpha t}(\vec{b}\cos\beta t + \vec{a}\sin\beta t)$.
+:::
+
+## Ejemplo guiado
+
+### Ejemplo 1. Una rotación
+
+**Enunciado.** Resuelve $\dfrac{d\vec{x}}{dt} = \begin{bmatrix} 0 & 1 \\ -1 & 0\end{bmatrix}\vec{x}$.
+
+**Paso 1.** $\lambda^2 + 1 = 0$: $\lambda = \pm i$, con $\alpha = 0$ y $\beta = 1$.
+
+**Paso 2.** Con $\lambda = i$: $A - iI = \begin{bmatrix} -i & 1 \\ -1 & -i\end{bmatrix}$, y $-iv_1 + v_2 = 0$ da $\vec{v} = \begin{bmatrix} 1 \\ i\end{bmatrix}$. Así $\vec{a} = \begin{bmatrix} 1 \\ 0\end{bmatrix}$ y $\vec{b} = \begin{bmatrix} 0 \\ 1\end{bmatrix}$.
+
+**Paso 3.** $\vec{x}_1 = \vec{a}\cos t - \vec{b}\sin t = \begin{bmatrix} \cos t \\ -\sin t\end{bmatrix}$ y $\vec{x}_2 = \vec{b}\cos t + \vec{a}\sin t = \begin{bmatrix} \sin t \\ \cos t\end{bmatrix}$.
+
+**Comprobación.** Para $\vec{x}_1$: $\dfrac{dx}{dt} = -\sin t = y$ y $\dfrac{dy}{dt} = -\cos t = -x$.
+
+**Respuesta:** $\boxed{\vec{x} = c_1\begin{bmatrix} \cos t \\ -\sin t\end{bmatrix} + c_2\begin{bmatrix} \sin t \\ \cos t\end{bmatrix}}$
+
+### Ejemplo 2. Una espiral que crece
+
+**Enunciado.** Resuelve $\dfrac{d\vec{x}}{dt} = \begin{bmatrix} 1 & -2 \\ 1 & 3\end{bmatrix}\vec{x}$.
+
+**Paso 1.** $(1 - \lambda)(3 - \lambda) + 2 = \lambda^2 - 4\lambda + 5$: $\lambda = 2 \pm i$.
+
+**Paso 2.** Con $\lambda = 2 + i$, la segunda fila de $A - \lambda I$ es $(1,\ 1 - i)$: $v_1 + (1 - i)v_2 = 0$. Con $v_2 = 1$, $v_1 = -1 + i$. Así $\vec{v} = \begin{bmatrix} -1 + i \\ 1\end{bmatrix}$, $\vec{a} = \begin{bmatrix} -1 \\ 1\end{bmatrix}$ y $\vec{b} = \begin{bmatrix} 1 \\ 0\end{bmatrix}$.
+
+**Paso 3.** Con $\alpha = 2$ y $\beta = 1$: $\vec{x}_1 = e^{2t}\begin{bmatrix} -\cos t - \sin t \\ \cos t\end{bmatrix}$ y $\vec{x}_2 = e^{2t}\begin{bmatrix} \cos t - \sin t \\ \sin t\end{bmatrix}$.
+
+**Comprobación.** Para $\vec{x}_2$ en $t = 0$: $\vec{x}_2 = (1, 0)$ y $\dfrac{d\vec{x}_2}{dt} = (2 - 1, 0 + 1) = (1, 1)$; $A\begin{bmatrix} 1 \\ 0\end{bmatrix} = \begin{bmatrix} 1 \\ 1\end{bmatrix}$.
+
+**Respuesta:** $\boxed{\vec{x} = c_1e^{2t}\begin{bmatrix} -\cos t - \sin t \\ \cos t\end{bmatrix} + c_2e^{2t}\begin{bmatrix} \cos t - \sin t \\ \sin t\end{bmatrix}}$
+
+## Errores comunes
+
+:::cuidado
+- **Usar los dos valores propios del par.** Da cuatro funciones para dos soluciones. Con uno del par alcanza.
+- **Cambiar el signo en $\vec{x}_1$.** Es $\vec{a}\cos\beta t - \vec{b}\sin\beta t$, con menos, porque $i \cdot i = -1$.
+- **Tomar $\vec{b}$ con la $i$ dentro.** $\vec{b}$ es el vector real que multiplica a $i$: en $\begin{bmatrix} -1 + i \\ 1\end{bmatrix}$, $\vec{b} = \begin{bmatrix} 1 \\ 0\end{bmatrix}$.
+:::
+
+## En la práctica
+
+:::practica
+Si dibujas las soluciones en el plano $xy$, con $\alpha = 0$ son curvas cerradas alrededor del origen, y a ese punto de equilibrio se le llama **centro**; con $\alpha \neq 0$ son espirales. Es la misma oscilación del resorte de la Unidad 3, vista con la posición y la velocidad a la vez.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+Resuelve $\dfrac{d\vec{x}}{dt} = \begin{bmatrix} 0 & 2 \\ -2 & 0\end{bmatrix}\vec{x}$.
+
+:::solucion
+**Paso 1.** $\lambda^2 + 4 = 0$: $\lambda = \pm 2i$. Con $2i$: $-2iv_1 + 2v_2 = 0$, $\vec{v} = \begin{bmatrix} 1 \\ i\end{bmatrix}$.
+
+**Paso 2.** $\vec{a} = (1, 0)$, $\vec{b} = (0, 1)$, $\alpha = 0$, $\beta = 2$.
+
+**Comprobación.** Para la primera: $\dfrac{dx}{dt} = -2\sin 2t = 2y$.
+
+**Respuesta:** $\boxed{\vec{x} = c_1\begin{bmatrix} \cos 2t \\ -\sin 2t\end{bmatrix} + c_2\begin{bmatrix} \sin 2t \\ \cos 2t\end{bmatrix}}$
+:::
+
+### Ejercicio 2 (nivel 2)
+
+Resuelve $\dfrac{d\vec{x}}{dt} = \begin{bmatrix} -1 & -1 \\ 1 & -1\end{bmatrix}\vec{x}$.
+
+:::solucion
+**Paso 1.** $(-1 - \lambda)^2 + 1 = 0$: $\lambda = -1 \pm i$. Con $-1 + i$, la primera fila de $A - \lambda I$ es $(-i,\ -1)$: $v_2 = -iv_1$, $\vec{v} = \begin{bmatrix} 1 \\ -i\end{bmatrix}$.
+
+**Paso 2.** $\vec{a} = (1, 0)$ y $\vec{b} = (0, -1)$, con $\alpha = -1$, $\beta = 1$.
+
+**Comprobación.** Para la primera, $x = e^{-t}\cos t$, $y = e^{-t}\sin t$: $\dfrac{dx}{dt} = -e^{-t}\cos t - e^{-t}\sin t = -x - y$.
+
+**Respuesta:** $\boxed{\vec{x} = c_1e^{-t}\begin{bmatrix} \cos t \\ \sin t\end{bmatrix} + c_2e^{-t}\begin{bmatrix} \sin t \\ -\cos t\end{bmatrix}}$
+:::
+
+### Ejercicio 3 (nivel 2)
+
+Con el sistema del ejercicio 2, halla la solución con $\vec{x}(0) = \begin{bmatrix} 1 \\ 1\end{bmatrix}$.
+
+:::solucion
+**Paso 1.** En $t = 0$: $c_1\begin{bmatrix} 1 \\ 0\end{bmatrix} + c_2\begin{bmatrix} 0 \\ -1\end{bmatrix} = \begin{bmatrix} 1 \\ 1\end{bmatrix}$, así que $c_1 = 1$ y $c_2 = -1$.
+
+**Comprobación.** $\dfrac{dy}{dt} = -e^{-t}(\sin t + \cos t) + e^{-t}(\cos t - \sin t) = -2e^{-t}\sin t$, y $x - y = -2e^{-t}\sin t$.
+
+**Respuesta:** $\boxed{x = e^{-t}(\cos t - \sin t),\quad y = e^{-t}(\sin t + \cos t)}$
+:::
+
+### Ejercicio 4 (nivel 2)
+
+Escribe $\dfrac{d^2x}{dt^2} + 2\dfrac{dx}{dt} + 5x = 0$ como sistema, halla los valores propios de su matriz y compáralos con las raíces de la ecuación auxiliar.
+
+:::solucion
+**Paso 1.** Con $x_1 = x$, $x_2 = \dfrac{dx}{dt}$: $A = \begin{bmatrix} 0 & 1 \\ -5 & -2\end{bmatrix}$.
+
+**Paso 2.** $\det(A - \lambda I) = \lambda^2 + 2\lambda + 5$, que es la ecuación auxiliar de "Coeficientes constantes: raíces complejas" con $\lambda$ en lugar de $r$: $\lambda = -1 \pm 2i$.
+
+**Comprobación.** Con $\lambda = -1 + 2i$, $\vec{v} = (1,\ -1 + 2i)$, y la primera componente de $\vec{x}_1$ es $e^{-t}\cos 2t$, la solución de la Unidad 3.
+
+**Respuesta:** $\boxed{\lambda = -1 \pm 2i}$, las mismas raíces.
+:::
+
+### Ejercicio 5 (nivel 3)
+
+Verdadero o falso. Justifica: en un sistema $2 \times 2$, si los valores propios son imaginarios puros, todas las soluciones son periódicas. Ilústralo con $A = \begin{bmatrix} 0 & 1 \\ -4 & 0\end{bmatrix}$.
+
+:::solucion
+**Paso 1.** Con $\lambda = \pm\beta i$, $\alpha = 0$: las dos soluciones reales son combinaciones de $\cos\beta t$ y $\sin\beta t$, sin exponencial. Toda solución se repite cada $\dfrac{2\pi}{\beta}$.
+
+**Paso 2.** En el ejemplo, $\lambda^2 + 4 = 0$ da $\lambda = \pm 2i$: periodo $\dfrac{2\pi}{2} = \pi$.
+
+**Comprobación.** $x = \cos 2t$, $y = -2\sin 2t$ resuelve el sistema: $\dfrac{dx}{dt} = y$ y $\dfrac{dy}{dt} = -4\cos 2t = -4x$. Vale lo mismo en $t$ y en $t + \pi$.
+
+**Respuesta:** $\boxed{\text{Verdadero}}$, con periodo $\pi$ en el ejemplo.
+:::
+
+## Resumen
+
+- Con $\lambda = \alpha + \beta i$ y $\vec{v} = \vec{a} + i\vec{b}$, las soluciones reales son $e^{\alpha t}(\vec{a}\cos\beta t - \vec{b}\sin\beta t)$ y $e^{\alpha t}(\vec{b}\cos\beta t + \vec{a}\sin\beta t)$.
+- Un solo valor propio del par basta.
+- $\alpha < 0$: espirales que se apagan; $\alpha > 0$: espirales que crecen; $\alpha = 0$: en $2 \times 2$, soluciones periódicas.

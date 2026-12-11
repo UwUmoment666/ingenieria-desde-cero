@@ -1,0 +1,306 @@
+# Leer datos de distintas fuentes
+
+En la Unidad 7 leíste un CSV con un ciclo y con NumPy. pandas lo hace en una línea y, además, acepta columnas de texto, lee archivos de Excel y se adapta a CSV escritos de otras formas. En esta lección vas a cargar datos de tres fuentes y a revisar que llegaron bien.
+
+## La idea
+
+`pd.read_csv` abre el archivo, lee el encabezado como nombres de columnas, corta cada línea por las comas, decide el tipo de cada columna y devuelve la tabla de datos. Todo lo que hacías a mano con el módulo `csv`, en una sola instrucción.
+
+Pero un archivo no siempre viene como pandas lo espera: una hoja de cálculo en español separa con punto y coma y usa coma decimal; un equipo de medición puede guardar los datos sin encabezado. Para eso, `read_csv` recibe opciones. Y después de leer, siempre se revisa: cuántas filas y columnas llegaron, y de qué tipo es cada una.
+
+:::analogia
+Es como recibir una caja por correo: antes de usar lo que trae, la abres y revisas que esté todo y que nada venga roto. Leer los datos es abrir la caja; `shape`, `head` y `dtypes` son la revisión.
+:::
+
+## Cómo se escribe
+
+```python
+tabla = pd.read_csv(nombre)
+```
+
+Opciones que se añaden dentro de los paréntesis, según el archivo:
+
+- `sep=";"`: el separador de columnas, si no es la coma.
+- `decimal=","`: si los números usan coma decimal, como `12,5`.
+- `header=None` y `names=["a", "b"]`: si el archivo no tiene encabezado, para que la primera línea no se tome como nombres y para darles nombre a las columnas.
+
+Para revisar lo que se leyó:
+
+- `tabla.head(n)`: las primeras `n` filas (5 si no dices cuántas).
+- `tabla.shape`: cuántas filas y columnas.
+- `tabla.dtypes`: el tipo de cada columna. `float64` e `int64` son números; `str` es texto. Una columna de números que sale como `str` es señal de que algo se leyó mal.
+- `tabla.describe()`: un resumen de cada columna de números: cuántos datos (`count`), el promedio (`mean`), el mínimo, el máximo y otros que verás en Estadística, como `std`, la desviación estándar, y `50%`, la mediana.
+
+**Archivos de Excel.** `pd.read_excel(nombre)` lee la primera hoja de un `.xlsx`, y `sheet_name="Hoja2"` elige otra. Necesita openpyxl, que instalaste en "Tablas de datos con pandas". Si tienes el archivo `notas.xlsx` junto al programa:
+
+```python
+import pandas as pd
+
+tabla = pd.read_excel("notas.xlsx", sheet_name="Hoja1")
+print(tabla.head())
+```
+
+**Archivos de texto.** Un archivo con un dato por línea también se lee con `read_csv`: es un CSV de una sola columna, sin encabezado.
+
+:::idea
+`pd.read_csv(nombre)` lee un CSV a una tabla de datos; `sep`, `decimal`, `header=None` y `names` lo adaptan al archivo, y `read_excel` lee Excel. Después de leer, revisa siempre `shape`, `head` y `dtypes`.
+:::
+
+## Ejemplo guiado
+
+**Enunciado.** Lee con pandas `carga.csv`, el archivo de "Archivos CSV", revisa lo que llegó y calcula el voltaje promedio.
+
+**Paso 1. El archivo.** Guárdalo como `carga.csv`, junto al programa:
+
+```texto
+tiempo,voltaje
+0.0,0.00
+0.5,3.93
+1.0,6.32
+1.5,7.77
+2.0,8.65
+```
+
+**Paso 2. Leer y revisar.** Forma, primeras filas y tipos:
+
+```python
+import pandas as pd
+
+carga = pd.read_csv("carga.csv")
+print(carga.shape)
+print(carga.head(3))
+print(carga.dtypes)
+print(f"Promedio: {carga['voltaje'].mean():.3f} V")
+```
+
+```salida
+(5, 2)
+   tiempo  voltaje
+0     0.0     0.00
+1     0.5     3.93
+2     1.0     6.32
+tiempo     float64
+voltaje    float64
+dtype: object
+Promedio: 5.334 V
+```
+
+**Paso 3. Leer la revisión.** Cinco filas y dos columnas, las dos de números (`float64`): el encabezado se tomó como nombres y no como datos. La última línea de `dtypes`, `dtype: object`, es el tipo de la lista de tipos; no hay que mirarla.
+
+**Comprobación.** $(0.00 + 3.93 + 6.32 + 7.77 + 8.65)/5 = 26.67/5 = 5.334$ V. Con NumPy, en "Leer y guardar arreglos", la misma tabla dio la forma $(5, 2)$.
+
+**Respuesta:** la tabla tiene 5 filas y 2 columnas de números; el promedio es $\boxed{5.334\ \text{V}}$.
+
+## Errores comunes
+
+:::cuidado
+- **No revisar la forma.** Un CSV con punto y coma leído sin `sep=";"` da una sola columna con todo pegado, sin ningún error. Mira `shape` siempre.
+- **Coma decimal sin `decimal=","`.** La columna sale como `str` y no se puede promediar.
+- **Un archivo sin encabezado leído como si lo tuviera.** La primera fila de datos se vuelve el nombre de las columnas y se pierde un dato. Usa `header=None` y `names`.
+- **`read_excel` sin openpyxl.** Da un `ImportError` que pide instalarlo con `pip`.
+- **Abrir el archivo en Excel mientras el programa lo lee.** En Windows, Excel puede bloquearlo. Ciérralo antes de ejecutar.
+:::
+
+## En la práctica
+
+:::practica
+Antes de analizar datos de otra persona, abre el archivo con un editor de texto y mira sus primeras líneas: así sabes el separador, si hay encabezado y cómo vienen los decimales, y eliges las opciones de `read_csv` de una vez. Una hoja de cálculo configurada en español casi siempre guarda los CSV con `;` y coma decimal.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+Con `carga.csv`, el archivo del ejemplo, ¿qué muestra este programa? ¿Cuál de sus líneas es el voltaje máximo?
+
+```python
+import pandas as pd
+
+carga = pd.read_csv("carga.csv")
+print(carga["voltaje"].describe())
+```
+
+:::solucion
+**Paso 1.** `describe` de una columna da sus ocho números de resumen:
+
+```salida
+count    5.000000
+mean     5.334000
+std      3.475806
+min      0.000000
+25%      3.930000
+50%      6.320000
+75%      7.770000
+max      8.650000
+Name: voltaje, dtype: float64
+```
+
+**Paso 2.** `count` dice que hay 5 datos y `max`, que el mayor es 8.65 V. `50%`, la mediana, es el dato del medio de los cinco ordenados: 6.32.
+
+**Comprobación.** Coincide con el promedio del ejemplo, 5.334, y con el máximo de "Archivos CSV", 8.65 V.
+
+**Respuesta:** el resumen de arriba; el máximo es la línea `max`, 8.65 V.
+:::
+
+### Ejercicio 2 (nivel 2)
+
+El archivo `gastos.csv` lo guardó una hoja de cálculo en español:
+
+```texto
+mes;gasto
+enero;45,50
+febrero;38,20
+marzo;41,30
+```
+
+Este programa tiene un error a propósito: no falla, pero lee mal. Encuéntralo y corrígelo para que muestre el gasto total en dólares.
+
+```python
+import pandas as pd
+
+gastos = pd.read_csv("gastos.csv")
+print(gastos.shape)
+```
+
+```salida
+(3, 1)
+```
+
+:::solucion
+**Paso 1.** La forma $(3, 1)$ dice que pandas vio una sola columna: no encontró comas que separaran, porque el separador es `;`.
+
+**Paso 2.** Con `sep=";"` se separan las columnas, y con `decimal=","` los gastos se leen como números:
+
+```python
+import pandas as pd
+
+gastos = pd.read_csv("gastos.csv", sep=";", decimal=",")
+print(gastos.shape)
+print(gastos.dtypes)
+print(f"Total: ${gastos['gasto'].sum():.2f}")
+```
+
+```salida
+(3, 2)
+mes          str
+gasto    float64
+dtype: object
+Total: $125.00
+```
+
+**Comprobación.** $45.50 + 38.20 + 41.30 = 125.00$ dólares.
+
+**Respuesta:** faltan `sep=";"` y `decimal=","`; el total es $\boxed{125.00}$ dólares.
+:::
+
+### Ejercicio 3 (nivel 2)
+
+Con `gastos.csv` del ejercicio 2, ¿qué tipo tiene la columna `gasto` si se lee con `sep=";"` pero sin `decimal=","`? ¿Qué pasa al intentar sumarla?
+
+:::solucion
+**Paso 1.** Sin `decimal=","`, `45,50` no es un número para pandas, y la columna queda como texto:
+
+```python
+import pandas as pd
+
+gastos = pd.read_csv("gastos.csv", sep=";")
+print(gastos.dtypes)
+print(gastos["gasto"].sum())
+```
+
+```salida
+mes      str
+gasto    str
+dtype: object
+45,5038,2041,30
+```
+
+**Paso 2.** Sumar cadenas las pega una detrás de otra, como `+` entre cadenas. No da error, pero el resultado no es un número.
+
+**Comprobación.** `"45,50" + "38,20" + "41,30"` es exactamente la cadena que se muestra.
+
+**Respuesta:** la columna queda como `str`, y `sum` pega las cadenas en lugar de sumar.
+:::
+
+### Ejercicio 4 (nivel 2)
+
+Un equipo guardó en `pulsos.csv` el número de pulsos de un contador cada segundo, sin encabezado:
+
+```texto
+1,42
+2,45
+3,39
+4,44
+```
+
+Léelo con nombres de columna `segundo` y `pulsos`, y muestra la tabla y el promedio de pulsos por segundo.
+
+:::solucion
+**Paso 1.** Sin `header=None`, pandas tomaría `1,42` como nombres y se perdería un dato. Con `names` se les da nombre a las dos columnas.
+
+**Paso 2.** El programa:
+
+```python
+import pandas as pd
+
+pulsos = pd.read_csv("pulsos.csv", header=None,
+                     names=["segundo", "pulsos"])
+print(pulsos)
+print(pulsos["pulsos"].mean())
+```
+
+```salida
+   segundo  pulsos
+0        1      42
+1        2      45
+2        3      39
+3        4      44
+42.5
+```
+
+**Comprobación.** $(42 + 45 + 39 + 44)/4 = 170/4 = 42.5$ pulsos por segundo.
+
+**Respuesta:** la tabla de 4 filas de arriba y un promedio de $\boxed{42.5}$ pulsos por segundo.
+:::
+
+### Ejercicio 5 (nivel 2)
+
+Lee con pandas `lecturas.txt`, el archivo de "Leer un archivo de texto", que tiene un voltaje por línea, y muestra su promedio. Compara el programa con el de aquella lección.
+
+```texto
+12.1
+12.4
+12.3
+12.6
+```
+
+:::solucion
+**Paso 1.** Es un CSV de una columna sin encabezado: `header=None` y un nombre para la columna.
+
+**Paso 2.** El programa:
+
+```python
+import pandas as pd
+
+lecturas = pd.read_csv("lecturas.txt", header=None,
+                       names=["voltaje"])
+print(lecturas.shape)
+print(f"Promedio: {lecturas['voltaje'].mean():.3f} V")
+```
+
+```salida
+(4, 1)
+Promedio: 12.350 V
+```
+
+**Comprobación.** Es el mismo promedio de "Leer un archivo de texto", 12.350 V, sin acumulador ni contador.
+
+**Respuesta:** forma $(4, 1)$ y promedio de $\boxed{12.35\ \text{V}}$.
+:::
+
+## Resumen
+
+- `pd.read_csv(nombre)` lee un CSV a una tabla de datos; `pd.read_excel(nombre)` lee un `.xlsx`.
+- `sep=";"` y `decimal=","` adaptan la lectura a un CSV en español; `header=None` y `names` sirven para un archivo sin encabezado.
+- Un archivo de texto con un dato por línea es un CSV de una columna.
+- Después de leer, revisa `shape`, `head()` y `dtypes`; `describe()` da un resumen de cada columna de números.

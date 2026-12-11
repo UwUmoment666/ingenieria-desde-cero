@@ -1,0 +1,152 @@
+# La transformada de Laplace: la definición
+
+En la Unidad 3 resolviste ecuaciones con fuerzas suaves, como senos y exponenciales. Pero un interruptor que se cierra en $t = 2$, un pulso de un segundo o un martillazo son fuerzas que saltan o duran un instante, y con los métodos de esa unidad cuestan mucho. La transformada de Laplace las maneja con naturalidad. Esta lección presenta la herramienta; en "Transformada de una derivada y problemas de valor inicial" la usarás para resolver ecuaciones.
+
+## La idea
+
+La transformada toma una función del tiempo, $f(t)$, y la convierte en una función de otra variable, $s$. Lo hace multiplicando por $e^{-st}$ e integrando desde 0 hasta infinito. La gracia, que verás en las próximas lecciones, es que derivar en $t$ se vuelve multiplicar por $s$: una ecuación diferencial se vuelve una ecuación algebraica.
+
+:::analogia
+Es como traducir un problema a otro idioma donde es más fácil de resolver: lo traduces, lo resuelves allá y traduces la respuesta de vuelta.
+:::
+
+## Cómo se escribe
+
+Para una función $f(t)$ definida en $t \ge 0$:
+
+$$ \mathscr{L}\{f(t)\} = \int_0^\infty e^{-st}f(t)\,dt = F(s) $$
+
+La integral es impropia, como en "Integrales impropias con límites infinitos": es el límite de $\int_0^b$ cuando $b \to \infty$. Solo vale para los $s$ donde ese límite existe. La transformada se escribe con la mayúscula de la función: $\mathscr{L}\{y(t)\} = Y(s)$.
+
+**¿Cuándo existe?** Si $f$ es continua por tramos y no crece más rápido que una exponencial, es decir, $\lvert f(t)\rvert \le Me^{ct}$ para $t$ grande, se dice que es **de orden exponencial**. Entonces $e^{-st}$ le gana para $s > c$ y la transformada existe. Polinomios, exponenciales, senos y cosenos lo cumplen.
+
+:::idea
+$F(s) = \displaystyle\int_0^\infty e^{-st}f(t)\,dt$, para los $s$ donde la integral converge. Toda función que no crece más rápido que una exponencial tiene transformada para $s$ grande.
+:::
+
+## Ejemplo guiado
+
+### Ejemplo 1. La constante 1
+
+**Enunciado.** Halla $\mathscr{L}\{1\}$.
+
+**Paso 1.** $\displaystyle\int_0^b e^{-st}\,dt = \left[-\frac{e^{-st}}{s}\right]_0^b = \frac{1 - e^{-sb}}{s}$.
+
+**Paso 2.** Si $s > 0$, $e^{-sb} \to 0$ cuando $b \to \infty$. Si $s \le 0$, la integral diverge.
+
+**Comprobación.** Con $s = 2$, $\int_0^\infty e^{-2t}\,dt = \tfrac12$.
+
+**Respuesta:** $\boxed{\mathscr{L}\{1\} = \dfrac1s,\quad s > 0}$
+
+### Ejemplo 2. Una exponencial
+
+**Enunciado.** Halla $\mathscr{L}\{e^{2t}\}$ y, en general, $\mathscr{L}\{e^{at}\}$.
+
+**Paso 1.** $e^{-st}e^{at} = e^{-(s - a)t}$. Es el ejemplo 1 con $s - a$ en lugar de $s$.
+
+**Paso 2.** Converge si $s - a > 0$.
+
+**Comprobación.** Con $a = 0$ vuelve a dar $\dfrac1s$.
+
+**Respuesta:** $\boxed{\mathscr{L}\{e^{at}\} = \dfrac{1}{s - a},\quad s > a}$; para $a = 2$, $\dfrac1{s - 2}$ con $s > 2$.
+
+### Ejemplo 3. La función t
+
+**Enunciado.** Halla $\mathscr{L}\{t\}$.
+
+**Paso 1. Por partes.** Con $u = t$ y $dv = e^{-st}dt$: $\displaystyle\int_0^\infty te^{-st}\,dt = \left[-\frac{te^{-st}}{s}\right]_0^\infty + \frac1s\int_0^\infty e^{-st}\,dt$.
+
+**Paso 2.** Si $s > 0$, $te^{-st} \to 0$ cuando $t \to \infty$, y el corchete vale 0. Lo que queda es $\dfrac1s\cdot\dfrac1s$.
+
+**Comprobación.** Con $s = 1$: $\int_0^\infty te^{-t}\,dt = 1 = \dfrac1{1^2}$.
+
+**Respuesta:** $\boxed{\mathscr{L}\{t\} = \dfrac1{s^2},\quad s > 0}$
+
+## Errores comunes
+
+:::cuidado
+- **Olvidar para qué $s$ vale.** $\dfrac1{s - 2}$ solo es la transformada de $e^{2t}$ si $s > 2$.
+- **Integrar en $s$.** La variable de integración es $t$; $s$ se trata como una constante.
+- **Pensar que toda función tiene transformada.** Si crece más rápido que cualquier exponencial, como $e^{t^2}$, la integral no converge para ningún $s$.
+:::
+
+## En la práctica
+
+:::practica
+En la práctica casi nunca se integra: se usa una tabla de transformadas, que es la que armarás en la próxima lección. La definición sirve para construir esa tabla y para entender por qué funciona.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+Halla $\mathscr{L}\{e^{-3t}\}$.
+
+:::solucion
+**Paso 1.** Con $a = -3$ en el ejemplo 2.
+
+**Comprobación.** $\displaystyle\int_0^\infty e^{-(s + 3)t}\,dt = \dfrac1{s + 3}$ si $s + 3 > 0$.
+
+**Respuesta:** $\boxed{\dfrac1{s + 3},\quad s > -3}$
+:::
+
+### Ejercicio 2 (nivel 1)
+
+Halla $\mathscr{L}\{5\}$.
+
+:::solucion
+**Paso 1.** $\displaystyle\int_0^\infty 5e^{-st}\,dt = 5\int_0^\infty e^{-st}\,dt = 5\cdot\frac1s$.
+
+**Comprobación.** La constante sale de la integral.
+
+**Respuesta:** $\boxed{\dfrac5s,\quad s > 0}$
+:::
+
+### Ejercicio 3 (nivel 2)
+
+$f(t) = 2$ en $0 \le t < 3$ y $f(t) = 0$ para $t \ge 3$. Halla su transformada.
+
+:::solucion
+**Paso 1.** Después de $t = 3$ el integrando es cero: $\displaystyle\int_0^3 2e^{-st}\,dt = \left[-\frac{2e^{-st}}{s}\right]_0^3$.
+
+**Paso 2.** $= \dfrac{2(1 - e^{-3s})}{s}$, para todo $s \neq 0$.
+
+**Comprobación.** Cuando $s \to 0$, $\dfrac{2(1 - e^{-3s})}{s} \to 6$, que es el área $2 \times 3$.
+
+**Respuesta:** $\boxed{\dfrac{2(1 - e^{-3s})}{s}}$
+:::
+
+### Ejercicio 4 (nivel 2)
+
+Halla $\mathscr{L}\{t^2\}$ por partes, usando $\mathscr{L}\{t\}$.
+
+:::solucion
+**Paso 1.** Con $u = t^2$ y $dv = e^{-st}dt$: $\displaystyle\int_0^\infty t^2e^{-st}\,dt = \left[-\frac{t^2e^{-st}}{s}\right]_0^\infty + \frac2s\int_0^\infty te^{-st}\,dt$.
+
+**Paso 2.** El corchete vale 0 si $s > 0$, y la integral que queda es $\mathscr{L}\{t\} = \dfrac1{s^2}$.
+
+**Comprobación.** Con $s = 1$: $\int_0^\infty t^2e^{-t}\,dt = 2$.
+
+**Respuesta:** $\boxed{\mathscr{L}\{t^2\} = \dfrac2{s^3},\quad s > 0}$
+:::
+
+### Ejercicio 5 (nivel 3)
+
+Verdadero o falso. Justifica. "La función $e^{t^2}$ tiene transformada de Laplace para $s$ suficientemente grande."
+
+:::solucion
+**Paso 1.** El integrando es $e^{t^2 - st} = e^{t(t - s)}$.
+
+**Paso 2.** Para cualquier $s$ fijo, cuando $t > s$ el exponente es positivo y crece sin límite: el integrando no tiende a cero y la integral diverge.
+
+**Comprobación.** $e^{t^2}$ no es de orden exponencial: $\dfrac{e^{t^2}}{e^{ct}} = e^{t(t - c)} \to \infty$ para todo $c$.
+
+**Respuesta:** $\boxed{\text{Falso}}$: la integral diverge para todo $s$.
+:::
+
+## Resumen
+
+- $\mathscr{L}\{f(t)\} = \displaystyle\int_0^\infty e^{-st}f(t)\,dt = F(s)$, para los $s$ donde converge.
+- $\mathscr{L}\{1\} = \dfrac1s$, $\mathscr{L}\{e^{at}\} = \dfrac1{s - a}$, $\mathscr{L}\{t\} = \dfrac1{s^2}$.
+- Las funciones de orden exponencial tienen transformada para $s$ grande.
+- La transformada cambia derivadas por multiplicaciones, como verás en "Transformada de una derivada y problemas de valor inicial".

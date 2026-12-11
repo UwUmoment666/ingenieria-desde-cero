@@ -1,0 +1,168 @@
+# Ecuación de continuidad
+
+En esta lección escribes con $\vec{J}$ una idea que ya conoces: la carga no aparece ni desaparece. Sale una ecuación que, con corriente estacionaria, es la ley de corrientes de Kirchhoff de Circuitos.
+
+## La idea
+
+Encierra una región con una superficie cerrada. Si por la superficie sale más carga de la que entra, la carga de dentro tiene que bajar, y al revés. La carga no se crea ni se destruye: solo se mueve.
+
+Cuando la corriente es **estacionaria**, es decir, no cambia en el tiempo, la carga de dentro no puede estar subiendo o bajando todo el tiempo. Así que lo que entra es igual a lo que sale.
+
+:::analogia
+Piensa en un tanque de agua con varios tubos. Si sale más agua de la que entra, el nivel baja, y baja tanto como el agua que salió de más. Si el nivel se queda quieto, todo lo que entra sale.
+:::
+
+## Cómo se escribe
+
+### La forma integral
+
+La corriente que sale por una superficie cerrada $S$ es el flujo de $\vec{J}$, con $d\vec{S}$ hacia fuera: $\oint_S \vec{J} \cdot d\vec{S}$. Es la carga que sale cada segundo. Esa carga la pierde lo de dentro, así que
+
+$$ \oint_S \vec{J} \cdot d\vec{S} = -\frac{dQ_{\text{enc}}}{dt} $$
+
+El signo menos dice que, si sale corriente, la carga encerrada baja.
+
+### La forma puntual
+
+La carga encerrada es la integral de $\rho_v$ en el volumen, y el flujo de $\vec{J}$ se puede cambiar por la integral de su divergencia, con el teorema de la lección "Divergencia":
+
+$$ \int_v \nabla \cdot \vec{J}\,dv = -\int_v \frac{\partial \rho_v}{\partial t}\,dv $$
+
+Como vale para cualquier volumen, vale punto por punto:
+
+$$ \nabla \cdot \vec{J} = -\frac{\partial \rho_v}{\partial t} $$
+
+La divergencia de $\vec{J}$ se mide en amperios por metro cúbico, A/m³, que es lo mismo que coulombs por metro cúbico por segundo. Donde $\vec{J}$ se abre, la carga de ese punto baja.
+
+![Una superficie cerrada con corriente que sale](fig-ecuacion-de-continuidad-01.svg)
+<!-- FIGURA:
+Tipo: ilustración en dos dimensiones. Una región con carga y la corriente que sale de ella.
+Elementos: una curva cerrada de línea punteada, con forma de óvalo irregular: es la superficie cerrada vista en corte. Dentro, seis signos + pequeños repartidos. Desde dentro del óvalo, cinco flechas de línea continua que cruzan la curva hacia fuera en distintas direcciones, y una flecha que entra desde fuera, más corta que las demás.
+Valores: ninguno.
+Flechas: las cinco que salen y la que entra, ya dichas.
+Etiquetas: junto a una de las flechas que salen, "J" con flecha encima. Junto a la curva, abajo a la derecha, "S". Dentro del óvalo, abajo, "Q_enc" con "enc" como subíndice.
+-->
+
+### Corriente estacionaria
+
+Si nada cambia con el tiempo, $\dfrac{dQ_{\text{enc}}}{dt} = 0$ y $\dfrac{\partial \rho_v}{\partial t} = 0$:
+
+$$ \oint_S \vec{J} \cdot d\vec{S} = 0 \qquad \nabla \cdot \vec{J} = 0 $$
+
+Encierra un nodo de un circuito con una superficie cerrada. El flujo de $\vec{J}$ solo es distinto de cero donde la superficie corta un cable, y ahí vale la corriente de ese cable, positiva si sale. Así que la suma de las corrientes que salen del nodo es cero, que es la ley de corrientes de Kirchhoff con el convenio de Circuitos: las que salen positivas y las que entran negativas.
+
+Desde la lección que sigue y hasta el final de la Unidad 3, la corriente es estacionaria.
+
+:::idea
+La carga se conserva:
+
+$$ \oint_S \vec{J} \cdot d\vec{S} = -\frac{dQ_{\text{enc}}}{dt} \qquad \nabla \cdot \vec{J} = -\frac{\partial \rho_v}{\partial t} $$
+
+Con corriente estacionaria, $\oint_S \vec{J} \cdot d\vec{S} = 0$ y $\nabla \cdot \vec{J} = 0$: lo que entra sale. En un nodo, es la ley de corrientes de Kirchhoff.
+:::
+
+## Ejemplo guiado
+
+### Ejemplo 1. Carga que se va de una esfera
+
+**Enunciado.** En una región, la densidad de corriente es radial y vale $\vec{J} = 2r\,\hat{r}$ A/m², en esféricas, con $r$ en metros. Calcula cuánto cambia cada segundo la densidad de carga. Después calcula la corriente que sale de una esfera de radio 100 mm y comprueba que es lo que pierde lo de dentro.
+
+**Paso 1. La divergencia en esféricas.** Solo hay parte en $\hat{r}$: $r^2 J_r = 2r^3$, su derivada en $r$ es $6r^2$, y al dividir entre $r^2$ queda $\nabla \cdot \vec{J} = 6$ A/m³.
+
+**Paso 2. La densidad de carga.** $\dfrac{\partial \rho_v}{\partial t} = -6$ C/m³ por segundo, igual en todos los puntos.
+
+**Paso 3. La corriente que sale,** en $r = 0.1\ \text{m}$, donde $J = 0.2$ A/m² y sale de frente:
+
+$$ I = 0.2 \cdot 4\pi \cdot 0.1^2\ \text{A} \approx 0.02513\ \text{A} = 25.1\ \text{mA} $$
+
+**Paso 4. Lo que pierde lo de dentro.** El volumen es $\dfrac{4}{3}\pi \cdot 0.1^3 \approx 4.189 \times 10^{-3}$ m³, y cada metro cúbico pierde 6 C por segundo:
+
+$$ \frac{dQ_{\text{enc}}}{dt} = -6 \cdot 4.189 \times 10^{-3}\ \text{C/s} \approx -0.02513\ \text{C/s} $$
+
+**Comprobación.** Sale 25.1 mA y la carga de dentro baja 25.1 mC por segundo: la forma integral y la puntual dicen lo mismo.
+
+**Respuesta:** $\boxed{\dfrac{\partial \rho_v}{\partial t} = -6\ \text{C/m}^3}$ por segundo, y $\boxed{I = 25.1\ \text{mA}}$, igual a la carga que pierde la esfera cada segundo.
+
+### Ejemplo 2. Un nodo
+
+**Enunciado.** A un nodo llegan dos cables, uno con 2 A y otro con 3 A, y sale un tercero. La corriente es estacionaria. ¿Cuánta lleva el tercero?
+
+**Paso 1. Encierra el nodo** con una superficie cerrada. Corta tres cables: por los dos primeros entra corriente (flujo negativo) y por el tercero sale.
+
+**Paso 2. El flujo total es cero:** $-2 - 3 + I = 0$, así que $I = 5$ A.
+
+**Comprobación.** Es la ley de corrientes de Kirchhoff: lo que entra es igual a lo que sale.
+
+**Respuesta:** $\boxed{I = 5\ \text{A}}$, saliendo del nodo.
+
+## Errores comunes
+
+:::cuidado
+- **Olvidar el signo menos.** Si sale corriente, la carga de dentro baja: $\oint_S \vec{J} \cdot d\vec{S} = -\dfrac{dQ_{\text{enc}}}{dt}$.
+- **Tomar $d\vec{S}$ hacia dentro.** En una superficie cerrada va hacia fuera, como en la ley de Gauss.
+- **Pensar que divergencia cero quiere decir $\vec{J}$ cero.** Quiere decir que lo que entra en cada trocito sale. Por un cable estacionario pasa mucha corriente con divergencia cero.
+- **Confundir A/m³ con A/m².** $\vec{J}$ va en A/m²; su divergencia, en A/m³.
+:::
+
+## En la práctica
+
+:::practica
+La ley de corrientes de Kirchhoff que usaste en todos los circuitos de Circuitos Eléctricos es este resultado. Por eso vale en cualquier nodo y con cualquier elemento: no depende de qué haya en las ramas, solo de que la carga no se acumule en el nodo.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+En una región, $\vec{J} = 5x^2\,\hat{x}$ A/m², con $x$ en metros. ¿Cuánto cambia cada segundo la densidad de carga en $x = 0.2$ m?
+
+:::solucion
+**Paso 1.** La divergencia: la derivada de $5x^2$ en $x$ es $10x$, así que $\nabla \cdot \vec{J} = 10x$ A/m³.
+
+**Paso 2.** En $x = 0.2$ m vale 2 A/m³, y $\dfrac{\partial \rho_v}{\partial t} = -2$ C/m³ por segundo.
+
+**Comprobación.** $\vec{J}$ crece hacia la derecha: de cada trocito sale más corriente de la que entra, así que su carga baja.
+
+**Respuesta:** $\boxed{\dfrac{\partial \rho_v}{\partial t} = -2\ \text{C/m}^3}$ por segundo.
+:::
+
+### Ejercicio 2 (nivel 2)
+
+Un cable lleva 5 A estacionarios y cambia de radio: de 1 mm a 0.5 mm. Calcula la densidad de corriente en cada tramo, repartida pareja. ¿Por qué la corriente es la misma en los dos?
+
+:::solucion
+**Paso 1.** En el tramo grueso, $J = \dfrac{5}{\pi \cdot 0.001^2} \approx 1.59 \times 10^{6}$ A/m² $= 1.59$ MA/m².
+
+**Paso 2.** En el tramo delgado, $J = \dfrac{5}{\pi \cdot 0.0005^2} \approx 6.37 \times 10^{6}$ A/m² $= 6.37$ MA/m².
+
+**Paso 3.** Encierra el cambio de radio con una superficie cerrada. Con corriente estacionaria, el flujo total es cero: lo que entra por el tramo grueso sale por el delgado. La corriente es la misma; lo que cambia es el área.
+
+**Comprobación.** El área es la cuarta parte, así que la densidad es cuatro veces mayor: $4 \cdot 1.59 \approx 6.37$.
+
+**Respuesta:** $\boxed{J = 1.59\ \text{MA/m}^2}$ y $\boxed{J = 6.37\ \text{MA/m}^2}$, con los mismos 5 A.
+:::
+
+### Ejercicio 3 (nivel 3)
+
+Una esfera conductora pequeña con 10 nC pierde carga hacia el aire de alrededor, que la deja escapar de manera pareja en todas direcciones. Supón que la corriente se mantiene en 2 μA. ¿Cuánto tarda en descargarse? ¿Cuánto vale la densidad de corriente a 100 mm del centro?
+
+:::solucion
+**Paso 1.** Con la forma integral, $-\dfrac{dQ_{\text{enc}}}{dt} = 2 \times 10^{-6}$ C/s. A ese ritmo, 10 nC tardan
+
+$$ t = \frac{10 \times 10^{-9}}{2 \times 10^{-6}}\ \text{s} = 5 \times 10^{-3}\ \text{s} = 5\ \text{ms} $$
+
+**Paso 2.** A 100 mm, los 2 μA salen repartidos por una esfera de área $4\pi \cdot 0.1^2 \approx 0.1257$ m²:
+
+$$ J = \frac{2 \times 10^{-6}}{0.1257}\ \text{A/m}^2 \approx 1.59 \times 10^{-5}\ \text{A/m}^2 = 15.9\ \mu\text{A/m}^2 $$
+
+**Comprobación.** Cualquier esfera centrada que encierre a la conductora deja pasar los mismos 2 μA; solo cambia el área, y por eso $J$ baja con $r^2$.
+
+**Respuesta:** $\boxed{t = 5\ \text{ms}}$ y $\boxed{J = 15.9\ \mu\text{A/m}^2}$, hacia fuera.
+:::
+
+## Resumen
+
+- La carga se conserva: $\oint_S \vec{J} \cdot d\vec{S} = -\dfrac{dQ_{\text{enc}}}{dt}$, y punto por punto, $\nabla \cdot \vec{J} = -\dfrac{\partial \rho_v}{\partial t}$.
+- $\nabla \cdot \vec{J}$ va en A/m³: coulombs por metro cúbico por segundo.
+- Con corriente estacionaria, $\nabla \cdot \vec{J} = 0$: lo que entra sale.
+- En un nodo, eso es la ley de corrientes de Kirchhoff.

@@ -1,0 +1,195 @@
+# Probabilidad: definición clásica y axiomas
+
+Ya sabes escribir los resultados posibles de un experimento y contarlos. Ahora toca ponerles un número entre 0 y 1 que diga qué tan posible es cada evento: su **probabilidad**. En esta lección la calculas contando, ves qué pasa cuando repites un experimento muchas veces y conoces las tres reglas que cualquier probabilidad tiene que cumplir.
+
+## La idea
+
+Si lanzas un dado bien hecho, ninguna cara tiene ventaja sobre otra. Que salga 6 es uno de seis resultados igual de posibles, así que su probabilidad es 1 de 6. Que salga par son 3 de los 6: la mitad.
+
+Esa es la **definición clásica**: cuando todos los resultados del espacio muestral son **igualmente probables**, la probabilidad de un evento es la fracción de resultados que lo cumplen.
+
+Hay otra manera de verlo: repetir el experimento muchas veces y mirar la **frecuencia relativa**, la fracción de veces que ocurrió el evento. Con pocos lanzamientos esa fracción salta mucho; con muchos, se queda cerca de la probabilidad. La figura lo muestra con 600 lanzamientos simulados.
+
+![Frecuencia relativa de sacar 6 contra el número de lanzamientos](fig-axiomas-de-probabilidad-01.svg)
+
+<!-- FIGURA:
+Tipo: gráfica de puntos unidos por segmentos, con una recta horizontal de referencia, ancho 340.
+Elementos: eje horizontal "número de lanzamientos" de 0 a 600 con marcas cada 100. Eje vertical "frecuencia relativa de 6" de 0 a 0.25 con marcas cada 0.05. Nueve puntos llenos unidos por segmentos de línea continua, en este orden: (10, 0.1), (20, 0.15), (50, 0.18), (100, 0.21), (200, 0.17), (300, 0.1733), (400, 0.1575), (500, 0.162), (600, 0.1633). Una recta horizontal discontinua en 0.1667 que cruza toda la gráfica.
+Valores: los de los nueve puntos de Elementos; salen de un programa de R con set.seed(1) que simula 600 lanzamientos de un dado.
+Flechas: ninguna.
+Etiquetas: a la derecha de la recta discontinua, encima de ella: "1/6 ≈ 0.1667".
+-->
+
+:::analogia
+Es como estimar cuánto encesta un jugador. Si mete 2 de sus primeros 3 tiros, no dirías que encesta el 67 %. Después de 500 tiros, la fracción ya dice algo confiable.
+:::
+
+## Cómo se escribe
+
+La probabilidad del evento $A$ se escribe $P(A)$. **Definición clásica**, solo si los resultados de $S$ son igualmente probables:
+
+$$ P(A) = \frac{n(A)}{n(S)} = \frac{\text{resultados favorables}}{\text{resultados posibles}} $$
+
+**Frecuencia relativa.** Si en $N$ repeticiones el evento ocurrió $N_A$ veces, $N_A/N$ se acerca a $P(A)$ cuando $N$ crece. Sirve para estimar probabilidades que no se pueden contar, como la de que un componente falle antes de un año.
+
+**Axiomas.** Sea cual sea la manera de asignar probabilidades, tienen que cumplir tres reglas:
+
+1. $P(A) \ge 0$ para todo evento $A$.
+2. $P(S) = 1$: algo del espacio muestral ocurre seguro.
+3. Si $A$ y $B$ son mutuamente excluyentes, $P(A \cup B) = P(A) + P(B)$. Lo mismo vale para cualquier cantidad de eventos que no se cortan dos a dos.
+
+De ahí sale que toda probabilidad está entre 0 y 1, y que si se asigna una probabilidad a cada resultado de un espacio finito, esas probabilidades suman 1.
+
+:::idea
+Con resultados igualmente probables, $P(A) = n(A)/n(S)$. Toda probabilidad es mayor o igual que 0, la de $S$ es 1 y la de eventos que no se cortan se suma.
+:::
+
+## Ejemplo guiado
+
+**Enunciado.** Un lote tiene 10 piezas, 2 de ellas defectuosas. Se eligen 3 al azar. ¿Cuál es la probabilidad de que salga exactamente una defectuosa?
+
+**Paso 1. Resultados posibles.** "Al azar" quiere decir que todas las muestras de 3 son igualmente probables. En la lección "Combinaciones" se contaron: $n(S) = \dbinom{10}{3} = 120$.
+
+**Paso 2. Resultados favorables.** Una de las 2 defectuosas y dos de las 8 buenas: $n(A) = \dbinom{2}{1}\dbinom{8}{2} = 2 \cdot 28 = 56$.
+
+**Paso 3. Probabilidad.**
+
+$$ P(A) = \frac{56}{120} \approx 0.4667 $$
+
+**Comprobación.** Con ninguna defectuosa hay 56 muestras y con dos hay 8. Las tres probabilidades suman $\dfrac{56 + 56 + 8}{120} = 1$, como pide el axioma 2.
+
+**Respuesta:** $\boxed{P(\text{exactamente una defectuosa}) \approx 0.4667}$
+
+## Errores comunes
+
+:::cuidado
+- **Usar la definición clásica con resultados que no son igual de probables.** La suma de dos dados puede valer de 2 a 12, pero $P(\text{suma } 7)$ no es $1/11$: el 7 sale de más maneras que el 2. Hay que contar los 36 pares.
+- **Dar una probabilidad mayor que 1 o negativa.** Si te sale, hay un error en el conteo.
+- **Sumar probabilidades de eventos que se cortan.** El axioma 3 solo vale si son mutuamente excluyentes.
+- **Tomar la frecuencia relativa de pocas repeticiones como la probabilidad.** Con 10 lanzamientos la figura da 0.1, lejos de 0.1667.
+:::
+
+## En la práctica
+
+:::practica
+En R, `sample(1:6, 600, replace = TRUE)` simula 600 lanzamientos de un dado. `x == 6` da `TRUE` donde salió 6; `sum` cuenta los `TRUE` y `mean` da su fracción, que es la frecuencia relativa. `set.seed(1)` hace que la simulación salga igual cada vez que se corre el programa.
+:::
+
+```r
+set.seed(1)
+x <- sample(1:6, 600, replace = TRUE)
+sum(x == 6)
+mean(x == 6)
+1 / 6
+```
+
+```salida
+[1] 98
+[1] 0.1633333
+[1] 0.1666667
+```
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+Se lanza un dado. Calcula la probabilidad de que salga un número par y la de que salga un número mayor que 4.
+
+:::solucion
+**Paso 1.** $S = \{1, 2, 3, 4, 5, 6\}$, con resultados igualmente probables, y $n(S) = 6$.
+
+**Paso 2.** Par: $\{2, 4, 6\}$, $P = 3/6 = 0.5$.
+
+**Paso 3.** Mayor que 4: $\{5, 6\}$, $P = 2/6 \approx 0.3333$.
+
+**Comprobación.** "No mayor que 4" es $\{1, 2, 3, 4\}$, con $4/6$; y $2/6 + 4/6 = 1$.
+
+**Respuesta:** $\boxed{0.5}$ para par y $\boxed{0.3333}$ para mayor que 4.
+:::
+
+### Ejercicio 2 (nivel 1)
+
+Se lanzan dos dados. ¿Cuál es la probabilidad de que la suma sea 7?
+
+:::solucion
+**Paso 1.** Cada resultado es un par (primer dado, segundo dado): $n(S) = 6 \cdot 6 = 36$, todos igual de probables.
+
+**Paso 2.** Suman 7: $(1,6), (2,5), (3,4), (4,3), (5,2), (6,1)$, así que $n(A) = 6$.
+
+**Paso 3.** $P(A) = 6/36 \approx 0.1667$.
+
+**Comprobación.** Para cada valor del primer dado hay exactamente un valor del segundo que completa 7: 6 pares.
+
+**Respuesta:** $\boxed{P(\text{suma } 7) \approx 0.1667}$
+:::
+
+### Ejercicio 3 (nivel 2)
+
+Una prueba eléctrica tiene tres resultados posibles, que no pueden ocurrir a la vez: pasa, falla leve, falla grave. Alguien asigna $P(\text{pasa}) = 0.5$, $P(\text{falla leve}) = 0.4$ y $P(\text{falla grave}) = 0.2$. ¿Qué axioma no se cumple? Si las dos primeras están bien, ¿cuánto debe valer la tercera?
+
+:::solucion
+**Paso 1.** Los tres eventos son mutuamente excluyentes y su unión es $S$. Por los axiomas 3 y 2, sus probabilidades deben sumar 1.
+
+**Paso 2.** $0.5 + 0.4 + 0.2 = 1.1$: daría $P(S) = 1.1$, y eso viola el axioma 2.
+
+**Paso 3.** $P(\text{falla grave}) = 1 - 0.5 - 0.4 = 0.1$.
+
+**Comprobación.** $0.5 + 0.4 + 0.1 = 1$ y las tres son mayores o iguales que 0.
+
+**Respuesta:** falla el axioma 2; la tercera debe ser $\boxed{0.1}$.
+:::
+
+### Ejercicio 4 (nivel 2)
+
+Este programa simula 1000 lanzamientos de dos dados. Con la salida, di cuántas veces la suma fue 7, cuál es su frecuencia relativa y cómo se compara con la probabilidad del ejercicio 2.
+
+```r
+set.seed(1)
+d1 <- sample(1:6, 1000, replace = TRUE)
+d2 <- sample(1:6, 1000, replace = TRUE)
+suma <- d1 + d2
+sum(suma == 7)
+mean(suma == 7)
+6 / 36
+```
+
+```salida
+[1] 167
+[1] 0.167
+[1] 0.1666667
+```
+
+:::solucion
+**Paso 1.** `sum(suma == 7)` cuenta los lanzamientos con suma 7: 167.
+
+**Paso 2.** `mean(suma == 7)` es la frecuencia relativa: $167/1000 = 0.167$.
+
+**Paso 3.** La probabilidad es $6/36 \approx 0.1667$. Con 1000 repeticiones la frecuencia relativa quedó muy cerca, aunque no tiene por qué ser igual: otra semilla daría otro número cercano.
+
+**Comprobación.** $0.167 \cdot 1000 = 167$, el conteo de la primera línea.
+
+**Respuesta:** 167 veces, frecuencia relativa $\boxed{0.167}$, cerca de $0.1667$.
+:::
+
+### Ejercicio 5 (nivel 3)
+
+Un lote tiene 12 piezas, 3 de ellas defectuosas, y se eligen 4 al azar (el lote del ejercicio 3 de "Combinaciones"). Calcula la probabilidad de que salgan exactamente 2 defectuosas y la de que salga al menos una.
+
+:::solucion
+**Paso 1.** Muestras posibles, todas igual de probables: $\dbinom{12}{4} = 495$.
+
+**Paso 2.** Exactamente 2 defectuosas: $\dbinom{3}{2}\dbinom{9}{2} = 3 \cdot 36 = 108$, y $P = 108/495 \approx 0.2182$.
+
+**Paso 3.** Ninguna defectuosa: $\dbinom{9}{4} = 126$. Al menos una: $495 - 126 = 369$, y $P = 369/495 \approx 0.7455$.
+
+**Comprobación.** $P(\text{ninguna}) = 126/495 \approx 0.2545$, y $0.2545 + 0.7455 = 1$.
+
+**Respuesta:** $\boxed{0.2182}$ con exactamente 2 y $\boxed{0.7455}$ con al menos una.
+:::
+
+## Resumen
+
+- $P(A) = n(A)/n(S)$ si los resultados son igualmente probables ("al azar").
+- La frecuencia relativa de muchas repeticiones se acerca a la probabilidad; con pocas, no sirve.
+- Axiomas: $P(A) \ge 0$; $P(S) = 1$; si $A$ y $B$ son mutuamente excluyentes, $P(A \cup B) = P(A) + P(B)$.
+- Toda probabilidad está entre 0 y 1, y las de los resultados de un espacio finito suman 1.

@@ -1,0 +1,195 @@
+# Diferencia de dos medias con t
+
+Dos proveedores te mandan baterías de muestra: 11 del A y 13 del B. Mides cuántas horas dura cada una. Son pocas, no conoces $\sigma$ de ninguno, y quieres saber si un proveedor es mejor. Es la comparación de "Diferencia de dos medias con muestras grandes", pero con pocos datos: aparece la t, y una pregunta nueva sobre las varianzas.
+
+## La idea
+
+Con muestras pequeñas de poblaciones normales, la diferencia estandarizada con las $s$ sigue una t (exacta o aproximada). Hay dos casos:
+
+- Si las dos poblaciones tienen **la misma varianza**, las dos $s$ estiman el mismo número, y conviene juntarlas en una sola estimación, la **varianza combinada**. Con eso la t es exacta.
+- Si las varianzas **pueden ser distintas**, cada muestra conserva su $s$, y la t es aproximada, con unos grados de libertad que salen de una fórmula: es la **prueba de Welch**.
+
+Cuál caso usar lo decide lo que se sabe de los procesos, o una prueba de las varianzas, que verás en "Cociente de dos varianzas".
+
+:::analogia
+Si dos termómetros son del mismo modelo, promedias su error para conocerlo mejor. Si son de modelos distintos, cada uno tiene el suyo y no tiene sentido mezclarlos.
+:::
+
+## Cómo se escribe
+
+Dos muestras **independientes** de poblaciones normales, de tamaños $n_1$ y $n_2$.
+
+**Varianzas iguales.** La varianza combinada es
+
+$$ s_p^2 = \frac{(n_1 - 1)s_1^2 + (n_2 - 1)s_2^2}{n_1 + n_2 - 2} $$
+
+un promedio de las dos varianzas pesado por sus grados de libertad. El estadístico y el intervalo usan $\nu = n_1 + n_2 - 2$:
+
+$$ t_0 = \frac{\bar{x}_1 - \bar{x}_2}{s_p\sqrt{1/n_1 + 1/n_2}} \qquad (\bar{x}_1 - \bar{x}_2) \pm t_{\alpha/2,\,\nu}\, s_p\sqrt{\frac{1}{n_1} + \frac{1}{n_2}} $$
+
+**Varianzas distintas (Welch).** El error estándar es el de muestras grandes, $\sqrt{s_1^2/n_1 + s_2^2/n_2}$, y los grados de libertad son
+
+$$ \nu = \frac{\left(s_1^2/n_1 + s_2^2/n_2\right)^2}{\dfrac{(s_1^2/n_1)^2}{n_1 - 1} + \dfrac{(s_2^2/n_2)^2}{n_2 - 1}} $$
+
+redondeados **hacia abajo** al entero para leer la tabla.
+
+:::idea
+Varianzas iguales: $s_p^2$ y $\nu = n_1 + n_2 - 2$. Varianzas distintas: Welch, con $\sqrt{s_1^2/n_1 + s_2^2/n_2}$ y $\nu$ de su fórmula, hacia abajo. En los dos, poblaciones normales y muestras independientes.
+:::
+
+## Ejemplo guiado
+
+**Enunciado.** Proveedor A, 11 baterías: $\bar{x}_1 = 24.8$ h, $s_1 = 0.8426$ h. Proveedor B, 13 baterías: $\bar{x}_2 = 23.5231$ h, $s_2 = 0.6648$ h. Supón poblaciones normales con la misma varianza. Con $\alpha = 0.05$, ¿las duraciones medias son distintas?
+
+**Paso 1.** $s_1^2 = 0.71$ y $s_2^2 = 0.4419$. Varianza combinada:
+$$ s_p^2 = \frac{10 \cdot 0.71 + 12 \cdot 0.4419}{22} = \frac{7.1 + 5.3031}{22} \approx 0.5638 $$
+y $s_p \approx 0.7509$.
+
+**Paso 2.** Error estándar: $0.7509\sqrt{1/11 + 1/13} \approx 0.3076$ h.
+
+**Paso 3.** $H_0\!: \mu_1 = \mu_2$ contra $H_1\!: \mu_1 \ne \mu_2$. $t_0 = (24.8 - 23.5231)/0.3076 = 1.2769/0.3076 = 4.15$.
+
+**Paso 4.** $\nu = 22$ y $t_{0.025,\,22} = 2.074$. Como $4.15 > 2.074$, se rechaza $H_0$: los dos proveedores no tienen la misma duración media.
+
+**Comprobación.** En la fila 22, $4.15$ pasa de $t_{0.001,\,22} = 3.505$: el valor p de dos colas es menor que 0.002. R da $t_0 = 4.151201$ y valor p 0.0004170604.
+
+**Respuesta:** $\boxed{t_0 = 4.15 > 2.074}$: se rechaza $H_0$; las duraciones medias son distintas.
+
+## Errores comunes
+
+:::cuidado
+- **Promediar $s_1^2$ y $s_2^2$ sin pesar.** $s_p^2$ pesa cada varianza por $n - 1$; con tamaños distintos, el promedio simple da otro número.
+- **Usar $n_1 + n_2 - 1$ o $n_1 + n_2$.** Con varianzas iguales son $n_1 + n_2 - 2$: se pierde un grado de libertad por cada media.
+- **Redondear los grados de libertad de Welch hacia arriba.** Siempre hacia abajo: es la opción más prudente.
+- **Juntar las varianzas cuando una es varias veces la otra.** Ahí conviene Welch.
+:::
+
+## En la práctica
+
+:::practica
+En R, `t.test(a, b, var.equal = TRUE)` hace la prueba con varianza combinada, y `t.test(a, b)` sin más hace la de **Welch**: es lo que R usa si no se le dice nada. En la salida de Welch, `df` no es entero; R no lo redondea porque calcula la t con decimales. Muchos analistas usan Welch siempre, porque pierde muy poco cuando las varianzas sí son iguales.
+:::
+
+```r
+a <- c(24.1, 25.3, 23.8, 26.0, 24.9, 25.5,
+       23.4, 24.7, 25.8, 24.2, 25.1)
+b <- c(23.2, 24.0, 22.5, 23.9, 24.6, 22.8,
+       23.5, 24.4, 23.1, 22.9, 24.2, 23.7, 23.0)
+r <- t.test(a, b, var.equal = TRUE)
+r$statistic
+r$p.value
+r$conf.int
+```
+
+```salida
+       t 
+4.151201 
+[1] 0.0004170604
+[1] 0.6389929 1.9148533
+attr(,"conf.level")
+[1] 0.95
+```
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+Dos muestras: $n_1 = 10$ con $s_1 = 2.1$, y $n_2 = 12$ con $s_2 = 1.8$. Calcula la varianza combinada y sus grados de libertad.
+
+:::solucion
+**Paso 1.** $s_1^2 = 4.41$ y $s_2^2 = 3.24$.
+
+**Paso 2.** $s_p^2 = (9 \cdot 4.41 + 11 \cdot 3.24)/20 = (39.69 + 35.64)/20 = 3.7665$.
+
+**Comprobación.** Queda entre 3.24 y 4.41, más cerca de 3.24, que tiene más datos.
+
+**Respuesta:** $\boxed{s_p^2 = 3.7665}$ con $\nu = 20$.
+:::
+
+### Ejercicio 2 (nivel 2)
+
+Con los datos del ejemplo (varianzas iguales), calcula el intervalo de 95 % para $\mu_1 - \mu_2$.
+
+:::solucion
+**Paso 1.** Diferencia 1.2769; error estándar 0.3076; $t_{0.025,\,22} = 2.074$.
+
+**Paso 2.** Margen $2.074 \cdot 0.3076 \approx 0.6380$. Intervalo $1.2769 \pm 0.6380$.
+
+**Comprobación.** El 0 queda fuera, coherente con el rechazo del ejemplo. R da de 0.6389929 a 1.9148533; el extremo izquierdo difiere en la cuarta cifra por el redondeo del error estándar.
+
+**Respuesta:** $\boxed{0.6389 < \mu_1 - \mu_2 < 1.9149 \text{ h}}$
+:::
+
+### Ejercicio 3 (nivel 2)
+
+Dos muestras de poblaciones normales con varianzas que no se suponen iguales: $n_1 = 8$, $\bar{x}_1 = 46.5$, $s_1 = 3.2$; $n_2 = 12$, $\bar{x}_2 = 43.0$, $s_2 = 1.5$. Con la prueba de Welch y $\alpha = 0.05$, ¿las medias son distintas?
+
+:::solucion
+**Paso 1.** $s_1^2/n_1 = 10.24/8 = 1.28$ y $s_2^2/n_2 = 2.25/12 = 0.1875$. Error estándar $\sqrt{1.4675} \approx 1.2114$.
+
+**Paso 2.** $\nu = \dfrac{1.4675^2}{1.28^2/7 + 0.1875^2/11} = \dfrac{2.1536}{0.2341 + 0.0032} \approx 9.08$, hacia abajo 9.
+
+**Paso 3.** $t_0 = 3.5/1.2114 = 2.89$. Con $t_{0.025,\,9} = 2.262$: $2.89 > 2.262$, se rechaza $H_0$.
+
+**Comprobación.** En la fila 9, 2.89 queda entre $t_{0.01} = 2.821$ y $t_{0.005} = 3.250$: valor p de dos colas entre 0.01 y 0.02, menor que 0.05.
+
+**Respuesta:** $\boxed{t_0 = 2.89 > 2.262,\ \nu = 9}$: se rechaza $H_0$.
+:::
+
+### Ejercicio 4 (nivel 2)
+
+Con los datos del ejemplo se corrió esto. Di qué prueba hace, cuántos grados de libertad usarías con la tabla y si cambia la decisión frente al ejemplo.
+
+```r
+a <- c(24.1, 25.3, 23.8, 26.0, 24.9, 25.5,
+       23.4, 24.7, 25.8, 24.2, 25.1)
+b <- c(23.2, 24.0, 22.5, 23.9, 24.6, 22.8,
+       23.5, 24.4, 23.1, 22.9, 24.2, 23.7, 23.0)
+w <- t.test(a, b)
+w$statistic
+w$parameter
+w$p.value
+```
+
+```salida
+       t 
+4.067799 
+      df 
+18.93122 
+[1] 0.0006604588
+```
+
+:::solucion
+**Paso 1.** `t.test(a, b)` sin `var.equal` hace la prueba de Welch.
+
+**Paso 2.** $\nu = 18.93$; para la tabla, hacia abajo, 18.
+
+**Paso 3.** Valor p 0.00066, menor que 0.05: se rechaza $H_0$, igual que con varianza combinada (0.00042).
+
+**Comprobación.** Con la tabla: $t_{0.025,\,18} = 2.101$ y $4.07 > 2.101$.
+
+**Respuesta:** prueba de Welch, $\boxed{\nu = 18}$; la decisión no cambia.
+:::
+
+### Ejercicio 5 (nivel 3)
+
+En el ejemplo, $s_1^2 = 0.71$ y $s_2^2 = 0.4419$. ¿Usarías varianza combinada o Welch? ¿Qué harías si $s_1^2$ fuera 5 veces $s_2^2$?
+
+:::solucion
+**Paso 1.** El cociente es $0.71/0.4419 \approx 1.61$. Con muestras así de pequeñas, cocientes de ese tamaño salen a menudo aunque las varianzas sean iguales; suponer varianzas iguales es razonable, y las dos pruebas deciden lo mismo.
+
+**Paso 2.** Con un cociente de 5 la cosa cambia: juntar las varianzas mezclaría dos variabilidades distintas. Ahí conviene Welch.
+
+**Paso 3.** Para decidir con un criterio y no a ojo, hay una prueba de igualdad de varianzas con la F, en "Cociente de dos varianzas".
+
+**Comprobación.** En el ejemplo, Welch y varianza combinada dan valores p de 0.00066 y 0.00042: la elección no cambia la conclusión cuando las varianzas se parecen.
+
+**Respuesta:** $\boxed{\text{combinada en el ejemplo; Welch con un cociente de 5}}$.
+:::
+
+## Resumen
+
+- Varianzas iguales: $s_p^2 = [(n_1 - 1)s_1^2 + (n_2 - 1)s_2^2]/(n_1 + n_2 - 2)$ y $\nu = n_1 + n_2 - 2$.
+- Varianzas distintas: Welch, con $\sqrt{s_1^2/n_1 + s_2^2/n_2}$ y $\nu$ de su fórmula, hacia abajo.
+- Poblaciones normales y muestras independientes en los dos casos.
+- En R, `t.test(a, b, var.equal = TRUE)` o `t.test(a, b)` (Welch).

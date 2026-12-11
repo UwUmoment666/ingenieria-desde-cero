@@ -1,0 +1,153 @@
+# Independencia de soluciones y wronskiano
+
+Para escribir la solución general de una ecuación de orden $n$ hacen falta $n$ soluciones independientes. Con dos funciones se ve a ojo si una es múltiplo de la otra, pero con más, o con funciones raras, conviene una prueba. Esa prueba es un determinante.
+
+## La idea
+
+Unas funciones son dependientes si una combinación de ellas, con números no todos cero, da cero para todo $x$. Si esa combinación da cero, también dan cero sus derivadas. Escribir eso para la función y sus derivadas es un sistema lineal en los coeficientes, y un sistema así solo tiene la solución cero cuando su determinante no es cero.
+
+:::analogia
+Es como saber si tres flechas en el espacio apuntan en direcciones distintas de verdad: si el determinante que forman es cero, una se puede armar con las otras.
+:::
+
+## Cómo se escribe
+
+Funciones $y_1, \dots, y_n$ son **linealmente independientes** en un intervalo si $c_1y_1 + \cdots + c_ny_n = 0$ para todo $x$ obliga a $c_1 = \cdots = c_n = 0$, igual que en "Dependencia e independencia lineal". El **wronskiano** es
+
+$$ W(y_1, y_2) = \begin{vmatrix} y_1 & y_2 \\ y_1' & y_2' \end{vmatrix}, \qquad W(y_1, y_2, y_3) = \begin{vmatrix} y_1 & y_2 & y_3 \\ y_1' & y_2' & y_3' \\ y_1'' & y_2'' & y_3'' \end{vmatrix} $$
+
+y así hasta $n$ funciones, con derivadas hasta la $n - 1$.
+
+- **Para funciones cualesquiera:** si $W \neq 0$ en algún punto del intervalo, son independientes.
+- **Para soluciones de una misma ecuación lineal homogénea de orden $n$** (con los coeficientes del teorema de existencia): son independientes si y solo si $W \neq 0$ en un punto del intervalo, y entonces $W \neq 0$ en todos.
+
+$n$ soluciones independientes de una ecuación de orden $n$ forman un **conjunto fundamental**, y con ellas $y_c = c_1y_1 + \cdots + c_ny_n$.
+
+:::idea
+Arma el determinante con las funciones en la primera fila y sus derivadas debajo. Si las funciones son soluciones de la misma ecuación lineal homogénea, son independientes exactamente cuando ese determinante no es cero.
+:::
+
+## Ejemplo guiado
+
+### Ejemplo 1. Dos exponenciales
+
+**Enunciado.** Calcula $W(e^{2x}, e^{-x})$.
+
+**Paso 1.** $W = \begin{vmatrix} e^{2x} & e^{-x} \\ 2e^{2x} & -e^{-x} \end{vmatrix}$.
+
+**Paso 2.** $W = e^{2x}(-e^{-x}) - e^{-x}(2e^{2x}) = -e^x - 2e^x = -3e^x$.
+
+**Comprobación.** $-3e^x$ nunca es cero: son independientes en todo $\mathbb{R}$.
+
+**Respuesta:** $\boxed{W = -3e^x}$
+
+### Ejemplo 2. Tres funciones
+
+**Enunciado.** Calcula $W(1, x, x^2)$.
+
+**Paso 1.** $W = \begin{vmatrix} 1 & x & x^2 \\ 0 & 1 & 2x \\ 0 & 0 & 2 \end{vmatrix}$.
+
+**Paso 2.** Desarrollando por la primera columna, solo queda $1 \cdot \begin{vmatrix} 1 & 2x \\ 0 & 2 \end{vmatrix} = 2$.
+
+**Comprobación.** La matriz es triangular: el determinante es el producto de la diagonal, $1 \cdot 1 \cdot 2 = 2$.
+
+**Respuesta:** $\boxed{W = 2}$
+
+## Errores comunes
+
+:::cuidado
+- **Leer el recíproco donde no vale.** Para funciones cualesquiera, $W = 0$ no prueba que sean dependientes (ejercicio 4). Solo vale el recíproco cuando son soluciones de la misma ecuación.
+- **Olvidar la última fila.** Con $n$ funciones hacen falta derivadas hasta la $(n - 1)$-ésima: con tres, hasta la segunda.
+- **Tomar más soluciones de la cuenta.** Una ecuación de orden 2 tiene conjuntos fundamentales de 2 soluciones, nunca de 3.
+:::
+
+## En la práctica
+
+:::practica
+El wronskiano vuelve a aparecer en "Variación de parámetros", donde va en el denominador de la fórmula. Que no sea cero es lo que asegura que ese método funcione.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+Calcula $W(\cos 3x, \sin 3x)$.
+
+:::solucion
+**Paso 1.** $W = \begin{vmatrix} \cos 3x & \sin 3x \\ -3\sin 3x & 3\cos 3x \end{vmatrix}$.
+
+**Paso 2.** $W = 3\cos^2 3x + 3\sin^2 3x = 3$.
+
+**Comprobación.** En $x = 0$: $\begin{vmatrix} 1 & 0 \\ 0 & 3 \end{vmatrix} = 3$.
+
+**Respuesta:** $\boxed{W = 3}$
+:::
+
+### Ejercicio 2 (nivel 1)
+
+Calcula $W(e^x, x\,e^x)$.
+
+:::solucion
+**Paso 1.** $(x\,e^x)' = (1 + x)e^x$. $W = e^x(1 + x)e^x - x\,e^x\,e^x$.
+
+**Paso 2.** $W = e^{2x}(1 + x - x) = e^{2x}$.
+
+**Comprobación.** En $x = 0$: $\begin{vmatrix} 1 & 0 \\ 1 & 1 \end{vmatrix} = 1 = e^0$.
+
+**Respuesta:** $\boxed{W = e^{2x}}$
+:::
+
+### Ejercicio 3 (nivel 2)
+
+Calcula $W(\sin^2 x, \cos^2 x, 1)$. ¿Son independientes?
+
+:::solucion
+**Paso 1.** Derivadas: $(\sin^2 x)' = \sin 2x$, $(\cos^2 x)' = -\sin 2x$; segundas: $2\cos 2x$ y $-2\cos 2x$.
+
+**Paso 2.** $W = \begin{vmatrix} \sin^2 x & \cos^2 x & 1 \\ \sin 2x & -\sin 2x & 0 \\ 2\cos 2x & -2\cos 2x & 0 \end{vmatrix}$. Por la tercera columna: $1 \cdot \left[\sin 2x(-2\cos 2x) - (-\sin 2x)(2\cos 2x)\right] = 0$.
+
+**Paso 3.** Son dependientes: $\sin^2 x + \cos^2 x - 1 = 0$ para todo $x$.
+
+**Comprobación.** La combinación con $c_1 = 1$, $c_2 = 1$, $c_3 = -1$ da cero.
+
+**Respuesta:** $\boxed{W = 0;\ \text{dependientes}}$
+:::
+
+### Ejercicio 4 (nivel 2)
+
+Verdadero o falso. Justifica. "Si $W(f, g) = 0$ para todo $x$, entonces $f$ y $g$ son dependientes."
+
+:::solucion
+**Paso 1.** Toma $f = x^2$ y $g = x\lvert x\rvert$ en $(-1, 1)$. Para $x \ge 0$, $g = x^2$; para $x < 0$, $g = -x^2$.
+
+**Paso 2.** En los dos tramos $W = 0$: con $x \ge 0$ las funciones son iguales, y con $x < 0$ una es la opuesta de la otra.
+
+**Paso 3.** Pero no hay una constante que sirva en todo el intervalo: $g = f$ a la derecha y $g = -f$ a la izquierda. Son independientes.
+
+**Comprobación.** Si $c_1x^2 + c_2x\lvert x\rvert = 0$: en $x = 1$, $c_1 + c_2 = 0$; en $x = -1$, $c_1 - c_2 = 0$. Así $c_1 = c_2 = 0$.
+
+**Respuesta:** $\boxed{\text{Falso}}$
+:::
+
+### Ejercicio 5 (nivel 3)
+
+$e^x$ y $e^{3x}$ resuelven $y'' - 4y' + 3y = 0$. Muestra que forman un conjunto fundamental y resuelve el problema con $y(0) = 0$, $y'(0) = 2$.
+
+:::solucion
+**Paso 1.** $W = e^x \cdot 3e^{3x} - e^{3x} \cdot e^x = 2e^{4x} \neq 0$: conjunto fundamental.
+
+**Paso 2.** $y = c_1e^x + c_2e^{3x}$. Los datos dan $\begin{bmatrix} 1 & 1 \\ 1 & 3 \end{bmatrix}\begin{bmatrix} c_1 \\ c_2 \end{bmatrix} = \begin{bmatrix} 0 \\ 2 \end{bmatrix}$. La matriz es la del wronskiano en $x = 0$, con determinante $2$.
+
+**Paso 3.** Con la inversa: $\begin{bmatrix} c_1 \\ c_2 \end{bmatrix} = \dfrac12\begin{bmatrix} 3 & -1 \\ -1 & 1 \end{bmatrix}\begin{bmatrix} 0 \\ 2 \end{bmatrix} = \begin{bmatrix} -1 \\ 1 \end{bmatrix}$.
+
+**Comprobación.** $y = e^{3x} - e^x$: $y(0) = 0$, $y'(0) = 3 - 1 = 2$; $y'' - 4y' + 3y = (9 - 12 + 3)e^{3x} - (1 - 4 + 3)e^x = 0$.
+
+**Respuesta:** $\boxed{y = e^{3x} - e^x}$
+:::
+
+## Resumen
+
+- El wronskiano es el determinante de las funciones y sus derivadas hasta la $(n - 1)$-ésima.
+- Si $W \neq 0$ en un punto, las funciones son independientes.
+- Para soluciones de la misma ecuación lineal homogénea vale también al revés: si $W = 0$, son dependientes.
+- $n$ soluciones independientes de una ecuación de orden $n$ forman un conjunto fundamental.

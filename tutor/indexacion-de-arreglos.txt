@@ -1,0 +1,235 @@
+# Indexación básica y rebanadas
+
+Los índices y las rebanadas de un arreglo de una dimensión se escriben igual que en las listas y las cadenas. Hay una sola diferencia, pero es de las que causan errores difíciles de encontrar: una rebanada de un arreglo **no es una copia**. En esta lección repasas cómo leer y cambiar trozos de un arreglo y aprendes a cuidarte de esa diferencia.
+
+## La idea
+
+Todo lo que sabes de "Cadenas de caracteres: índices y rebanadas" sirve aquí:
+
+- `a[i]` es el elemento de posición `i`, contando desde 0; `a[-1]` es el último.
+- `a[inicio:fin]` es el trozo desde `inicio` hasta antes de `fin`.
+- `a[inicio:fin:paso]` salta de `paso` en `paso`; con paso −1 se recorre al revés.
+
+La diferencia está en lo que devuelve la rebanada. En una lista, `x[1:4]` es una lista **nueva**, una copia. En un arreglo, `a[1:4]` es una **vista**: otra forma de mirar los mismos números. Si cambias un número de la vista, cambia también en el arreglo original. Para tener una copia independiente se usa `.copy()`.
+
+:::analogia
+Una vista es una ventana a la misma habitación: si alguien mueve un mueble, lo ves desde cualquier ventana. Una copia es una foto de la habitación: lo que pase después en la habitación no cambia la foto.
+:::
+
+NumPy funciona así a propósito: con arreglos de millones de números, copiar cada rebanada gastaría memoria y tiempo.
+
+## Cómo se escribe
+
+```python
+a[i]                # un elemento
+a[inicio:fin]       # vista del trozo
+a[inicio:fin].copy()  # copia del trozo
+a[i] = valor        # cambia un elemento
+a[inicio:fin] = valor  # cambia todo el trozo
+```
+
+- Asignar un número a una rebanada lo pone en todas sus posiciones: `a[0:2] = 0` deja dos ceros.
+- Un índice fuera del arreglo da `IndexError`, como en las listas.
+- Un elemento suelto se imprime como un número normal: `print(a[0])` muestra `20`.
+
+:::idea
+Índices y rebanadas se escriben como en las listas, pero una rebanada de un arreglo es una vista: cambiarla cambia el original. Si necesitas un trozo independiente, usa `.copy()`.
+:::
+
+## Ejemplo guiado
+
+**Enunciado.** Un termómetro dio estas lecturas en °C: 20, 22, 25, 24, 21 y 19. Muestra la primera, la última, las de las posiciones 1 a 3 y una de cada dos. Después guarda las posiciones 1 a 3 en `r`, cambia `r[0]` a 99 y mira qué le pasa al arreglo original.
+
+**Paso 1. Leer.**
+
+```python
+import numpy as np
+
+t = np.array([20, 22, 25, 24, 21, 19])  # °C
+print(t[0], t[-1])
+print(t[1:4])
+print(t[::2])
+r = t[1:4]
+r[0] = 99
+print(t)
+```
+
+```salida
+20 19
+[22 25 24]
+[20 25 21]
+[20 99 25 24 21 19]
+```
+
+**Paso 2. Leer la última línea.** `r` es una vista de las posiciones 1, 2 y 3 de `t`. Su posición 0 es la posición 1 de `t`, así que el 22 de `t` pasó a ser 99.
+
+**Paso 3. Con copia.** Si se escribe `r = t[1:4].copy()`, cambiar `r` ya no toca `t`.
+
+**Comprobación.** `t[1:4]` va de la posición 1 a la 3: 22, 25 y 24. `t[::2]` toma las posiciones 0, 2 y 4: 20, 25 y 21.
+
+**Respuesta:** 20 y 19; `[22 25 24]`; `[20 25 21]`; y el original cambia a `[20 99 25 24 21 19]`.
+
+## Errores comunes
+
+:::cuidado
+- **Creer que una rebanada es una copia.** Con listas lo es; con arreglos no. Cambiar la rebanada cambia el original.
+- **Copiar con `=`.** `b = a` no copia ni siquiera el arreglo entero: es el mismo arreglo con otro nombre. Para copiar, `b = a.copy()`.
+- **Esperar que el fin se incluya.** `t[1:4]` llega hasta la posición 3, igual que en cadenas y listas.
+- **Salirse del arreglo.** En un arreglo de 6 elementos, `t[6]` da `IndexError: index 6 is out of bounds for axis 0 with size 6`. Una rebanada que se pasa del final, en cambio, no da error: se corta donde termina el arreglo.
+:::
+
+## En la práctica
+
+:::practica
+Las rebanadas sirven para quedarse con una parte de una señal: los primeros segundos, el tramo después de que se estabiliza, una de cada diez lecturas. Cuando una función recibe un arreglo y lo va a modificar, muchos programadores empiezan con `datos = datos.copy()` para no cambiar lo que les pasaron.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+Con `t = np.array([20, 22, 25, 24, 21, 19])`, ¿qué muestran `t[-2:]` y `t[::-1]`?
+
+:::solucion
+**Paso 1.** `t[-2:]` empieza en la penúltima posición y llega al final: 21 y 19.
+
+**Paso 2.** Con paso −1, la rebanada recorre el arreglo al revés.
+
+```python
+import numpy as np
+
+t = np.array([20, 22, 25, 24, 21, 19])  # °C
+print(t[-2:])
+print(t[::-1])
+```
+
+```salida
+[21 19]
+[19 21 24 25 22 20]
+```
+
+**Comprobación.** Las posiciones −2 y −1 son la 4 y la 5: 21 y 19.
+
+**Respuesta:** `[21 19]` y `[19 21 24 25 22 20]`.
+:::
+
+### Ejercicio 2 (nivel 1)
+
+Las dos primeras lecturas de `t` resultaron falsas. Pon un 0 en las dos con una sola asignación y muestra el arreglo.
+
+:::solucion
+**Paso 1.** Se asigna el número a la rebanada de las posiciones 0 y 1:
+
+```python
+import numpy as np
+
+t = np.array([20, 22, 25, 24, 21, 19])  # °C
+t[0:2] = 0
+print(t)
+```
+
+```salida
+[ 0  0 25 24 21 19]
+```
+
+**Paso 2.** NumPy deja un espacio delante del 0 para alinear las columnas con los números de dos cifras.
+
+**Comprobación.** Solo cambiaron las posiciones 0 y 1; las demás siguen igual.
+
+**Respuesta:** `[ 0  0 25 24 21 19]`.
+:::
+
+### Ejercicio 3 (nivel 2)
+
+Ejecuta este programa con una lista y con un arreglo. ¿Por qué no da lo mismo?
+
+```python
+import numpy as np
+
+lista = [20, 22, 25]
+trozo = lista[0:2]
+trozo[0] = 99
+print(lista)
+
+arreglo = np.array([20, 22, 25])
+trozo = arreglo[0:2]
+trozo[0] = 99
+print(arreglo)
+```
+
+:::solucion
+**Paso 1.** La rebanada de la lista es una lista nueva: cambiarla no toca `lista`.
+
+**Paso 2.** La rebanada del arreglo es una vista: su posición 0 es la posición 0 de `arreglo`.
+
+```salida
+[20, 22, 25]
+[99 22 25]
+```
+
+**Comprobación.** Con `trozo = arreglo[0:2].copy()`, el arreglo también se quedaría como `[20 22 25]`.
+
+**Respuesta:** la lista no cambia y el arreglo sí, porque la rebanada de un arreglo es una vista.
+:::
+
+### Ejercicio 4 (nivel 2)
+
+Quieres guardar las lecturas 1 a 3 de `t` aparte, marcar la primera de ellas como revisada poniéndole 0, y que `t` no cambie. Escribe el programa y muestra los dos arreglos.
+
+:::solucion
+**Paso 1.** Para que `t` no cambie, el trozo tiene que ser una copia:
+
+```python
+import numpy as np
+
+t = np.array([20, 22, 25, 24, 21, 19])  # °C
+trozo = t[1:4].copy()
+trozo[0] = 0
+print(t)
+print(trozo)
+```
+
+```salida
+[20 22 25 24 21 19]
+[ 0 25 24]
+```
+
+**Paso 2.** Sin `.copy()`, la segunda línea de la salida sería la misma, pero `t` quedaría como `[20  0 25 24 21 19]`.
+
+**Comprobación.** `t` conserva sus seis lecturas, y el trozo tiene 3 elementos.
+
+**Respuesta:** el programa de arriba, con `.copy()`.
+:::
+
+### Ejercicio 5 (nivel 3)
+
+Calcula cuánto cambió la temperatura de cada lectura a la siguiente (la segunda menos la primera, la tercera menos la segunda, y así), sin `for`, usando dos rebanadas.
+
+:::solucion
+**Paso 1.** `t[1:]` son todas las lecturas menos la primera, y `t[:-1]` todas menos la última. Las dos tienen 5 elementos, y en cada posición la primera tiene la lectura siguiente de la segunda:
+
+```python
+import numpy as np
+
+t = np.array([20, 22, 25, 24, 21, 19])  # °C
+cambios = t[1:] - t[:-1]
+print(cambios)
+```
+
+```salida
+[ 2  3 -1 -3 -2]
+```
+
+**Paso 2.** Restar dos arreglos de la misma forma resta posición por posición, como sumaba en "Arreglos de NumPy: qué son y por qué no son listas".
+
+**Comprobación.** $22 - 20 = 2$, $25 - 22 = 3$, $24 - 25 = -1$, $21 - 24 = -3$ y $19 - 21 = -2$.
+
+**Respuesta:** `[ 2  3 -1 -3 -2]`, en °C.
+:::
+
+## Resumen
+
+- `a[i]`, `a[-1]`, `a[inicio:fin]` y `a[inicio:fin:paso]` funcionan como en las listas.
+- Una rebanada de un arreglo es una vista: cambiarla cambia el original.
+- `.copy()` crea un arreglo independiente.
+- `a[inicio:fin] = valor` cambia todo el trozo de una vez.

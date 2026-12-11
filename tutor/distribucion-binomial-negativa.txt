@@ -1,0 +1,160 @@
+# Distribución binomial negativa
+
+Un inspector revisa piezas una por una hasta encontrar 3 defectuosas, que necesita para un análisis. ¿En qué pieza encontrará la tercera? La geométrica esperaba el primer éxito; aquí se espera el éxito número $k$. Ese número de ensayos sigue la **distribución binomial negativa**.
+
+## La idea
+
+Para que el tercer éxito llegue justo en el ensayo 5, tienen que pasar dos cosas: el ensayo 5 es un éxito, y en los 4 anteriores hay exactamente 2 éxitos, en cualquier orden. Lo segundo es una cuenta binomial: hay $\binom{4}{2}$ maneras de ubicar esos dos éxitos.
+
+Con $k = 1$ no hay éxitos previos que ubicar: es la geométrica. La binomial negativa es la geométrica repetida $k$ veces.
+
+:::analogia
+Es como un álbum en el que necesitas 3 estampas doradas y cada sobre trae una con cierta probabilidad. El número del sobre en que completas las 3 es una binomial negativa.
+:::
+
+## Cómo se escribe
+
+Con ensayos de Bernoulli independientes de probabilidad de éxito $p$, $X$ es el número del ensayo en que sale el **$k$-ésimo éxito**:
+
+$$ f(x) = \binom{x - 1}{k - 1} p^k q^{x - k}, \quad x = k, k + 1, k + 2, \dots $$
+
+El factor $\binom{x - 1}{k - 1}$ cuenta dónde caen los $k - 1$ éxitos previos entre los $x - 1$ primeros ensayos. Los valores empiezan en $k$, porque no se pueden juntar $k$ éxitos en menos de $k$ ensayos.
+
+$$ \mu = \frac{k}{p} \qquad \sigma^2 = \frac{kq}{p^2} $$
+
+Son $k$ veces la media y la varianza de la geométrica: es como esperar $k$ geométricas, una tras otra.
+
+:::idea
+Ensayo del $k$-ésimo éxito: $f(x) = \binom{x - 1}{k - 1}p^k q^{x - k}$, desde $x = k$. Media $k/p$ y varianza $kq/p^2$. Con $k = 1$ es la geométrica.
+:::
+
+## Ejemplo guiado
+
+**Enunciado.** Cada pieza es defectuosa con probabilidad 0.4, de forma independiente, y se revisan hasta encontrar 3 defectuosas. ¿Cuál es la probabilidad de que la tercera sea la quinta pieza revisada? ¿Cuántas piezas se revisan en promedio?
+
+**Paso 1.** $k = 3$, $p = 0.4$, $q = 0.6$, $x = 5$.
+
+**Paso 2.** Dos defectuosas en las 4 primeras: $\dbinom{4}{2} = 6$ maneras.
+
+**Paso 3.** $f(5) = 6 \cdot 0.4^3 \cdot 0.6^2 = 6 \cdot 0.064 \cdot 0.36 = 0.13824 \approx 0.1382$.
+
+**Paso 4.** $\mu = 3/0.4 = 7.5$ piezas.
+
+**Comprobación.** Con R, `dnbinom(5 - 3, size = 3, prob = 0.4)` da 0.13824.
+
+**Respuesta:** $\boxed{P(X = 5) \approx 0.1382}$ y $\mu = 7.5$ piezas.
+
+## Errores comunes
+
+:::cuidado
+- **Usar $\binom{x}{k}$ en vez de $\binom{x - 1}{k - 1}$.** El último ensayo ya es un éxito fijo; solo se reparten los anteriores.
+- **Confundirla con la binomial.** En la binomial $n$ está fijo y $X$ cuenta éxitos; aquí $k$ está fijo y $X$ cuenta ensayos.
+- **Empezar en $x = 0$.** El menor valor posible es $k$.
+- **Olvidar el `x - k` en R** (abajo).
+:::
+
+## En la práctica
+
+:::practica
+En R, `dnbinom` y `pnbinom` cuentan los **fracasos antes del $k$-ésimo éxito**, igual que `dgeom` contaba los fracasos antes del primero. Si $X$ es el número del ensayo, hay $x - k$ fracasos: se escribe `dnbinom(x - k, size = k, prob = p)`, y `pnbinom(x - k, size = k, prob = p)` da $P(X \le x)$.
+:::
+
+```r
+dnbinom(5 - 3, size = 3, prob = 0.4)
+```
+
+```salida
+[1] 0.13824
+```
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+Con $p = 0.5$, ¿cuál es la probabilidad de que el segundo éxito llegue en el cuarto ensayo?
+
+:::solucion
+**Paso 1.** $f(4) = \dbinom{3}{1} 0.5^2\,0.5^2 = 3 \cdot 0.0625 = 0.1875$.
+
+**Comprobación.** Las secuencias son EFFE, FEFE y FFEE (E éxito, F fracaso), cada una con $0.5^4 = 0.0625$: $3 \cdot 0.0625 = 0.1875$.
+
+**Respuesta:** $\boxed{0.1875}$
+:::
+
+### Ejercicio 2 (nivel 1)
+
+Comprueba que con $k = 1$ la fórmula de la binomial negativa da la de la geométrica.
+
+:::solucion
+**Paso 1.** Con $k = 1$: $\dbinom{x - 1}{0} p^1 q^{x - 1} = 1 \cdot p\,q^{x - 1}$.
+
+**Paso 2.** Es $f(x) = q^{x - 1}p$, la geométrica.
+
+**Comprobación.** La media $k/p$ con $k = 1$ es $1/p$, y la varianza $kq/p^2$ es $q/p^2$: las de la geométrica.
+
+**Respuesta:** con $k = 1$ queda $\boxed{f(x) = q^{x - 1}p}$.
+:::
+
+### Ejercicio 3 (nivel 2)
+
+Una prueba de un sistema sale bien con probabilidad 0.2 y se repite hasta lograr 4 pruebas buenas. Calcula la media y la varianza del número de pruebas.
+
+:::solucion
+**Paso 1.** $\mu = 4/0.2 = 20$ pruebas.
+
+**Paso 2.** $\sigma^2 = 4 \cdot 0.8/0.2^2 = 3.2/0.04 = 80$.
+
+**Comprobación.** Es 4 veces la geométrica con $p = 0.2$, de media 5 y varianza $0.8/0.04 = 20$: $4 \cdot 5 = 20$ y $4 \cdot 20 = 80$.
+
+**Respuesta:** $\mu = 20$ y $\boxed{\sigma^2 = 80}$.
+:::
+
+### Ejercicio 4 (nivel 2)
+
+Con $p = 0.5$ se espera el cuarto éxito. Con la salida, di las probabilidades de que llegue en los ensayos 4, 5 y 6, y la de que llegue en el ensayo 6 o antes. ¿Por qué el programa resta 4?
+
+```r
+x <- 4:6
+round(dnbinom(x - 4, size = 4, prob = 0.5), 4)
+pnbinom(6 - 4, size = 4, prob = 0.5)
+```
+
+```salida
+[1] 0.0625 0.1250 0.1563
+[1] 0.34375
+```
+
+:::solucion
+**Paso 1.** $f(4) = 0.0625$, $f(5) = 0.125$ y $f(6) \approx 0.1563$.
+
+**Paso 2.** $P(X \le 6) = 0.34375 \approx 0.3438$.
+
+**Paso 3.** R cuenta fracasos: en el ensayo $x$ hay $x - 4$ fracasos antes del cuarto éxito.
+
+**Comprobación.** $f(6) = \binom{5}{3}0.5^6 = 10/64 = 0.15625$, y $0.0625 + 0.125 + 0.15625 = 0.34375$.
+
+**Respuesta:** 0.0625, 0.125 y 0.1563, y $\boxed{P(X \le 6) \approx 0.3438}$.
+:::
+
+### Ejercicio 5 (nivel 3)
+
+Con $p = 0.5$, ¿cuál es la probabilidad de que el segundo éxito llegue en el cuarto ensayo o antes?
+
+:::solucion
+**Paso 1.** $f(2) = \dbinom{1}{1}0.5^2 = 0.25$.
+
+**Paso 2.** $f(3) = \dbinom{2}{1}0.5^3 = 0.25$.
+
+**Paso 3.** $f(4) = 0.1875$ (ejercicio 1). $P(X \le 4) = 0.25 + 0.25 + 0.1875 = 0.6875$.
+
+**Comprobación.** "Segundo éxito en el ensayo 4 o antes" es "al menos 2 éxitos en 4 ensayos", una binomial con $n = 4$: $1 - 0.5^4 - 4 \cdot 0.5^4 = 1 - 0.3125 = 0.6875$.
+
+**Respuesta:** $\boxed{0.6875}$
+:::
+
+## Resumen
+
+- $X$: ensayo del $k$-ésimo éxito. $f(x) = \binom{x - 1}{k - 1}p^k q^{x - k}$, $x = k, k + 1, \dots$
+- $\mu = k/p$, $\sigma^2 = kq/p^2$.
+- Con $k = 1$ es la geométrica.
+- En R, `dnbinom(x - k, size = k, prob = p)`.

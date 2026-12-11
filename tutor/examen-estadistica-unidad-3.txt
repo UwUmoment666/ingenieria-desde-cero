@@ -1,0 +1,308 @@
+# Ejercicios tipo examen: Unidad 3
+
+En las lecciones de la Unidad 3 cada ejercicio venía con su modelo ya elegido. Aquí lo primero es decidir cuál usar: si hay reemplazo o no, si se cuentan éxitos o se mide un tiempo, si las variables son una o dos. Son diez problemas, todos con datos inventados, y tres de ellos te dan la salida de un programa de R para que la leas.
+
+## Cómo usar esta página
+
+- Resuelve cada ejercicio en papel, con calculadora y la página de tablas, antes de abrir su solución. Si te atascas en un literal, abre la solución, lee solo ese paso y sigue por tu cuenta.
+- Antes de calcular, escribe qué es la variable, qué valores toma y qué modelo sigue, con sus parámetros.
+- Comprueba que lo que sale tiene sentido: una probabilidad entre 0 y 1, una densidad que integra 1, una correlación entre −1 y 1.
+- Guarda al menos cuatro cifras en los cálculos intermedios y redondea solo al final, a cuatro decimales. Con la tabla de la normal, usa $z$ con dos decimales.
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 3)
+
+El tiempo, en horas, que tarda una prueba de estrés en un equipo es una variable $X$ con densidad $f(x) = k\,x(2 - x)$ para $0 < x < 2$, y 0 fuera.
+
+a) Halla $k$.
+
+b) Calcula la probabilidad de que la prueba dure menos de media hora.
+
+c) Calcula la media y la desviación estándar de $X$.
+
+d) ¿Qué asegura la desigualdad de Chebyshev sobre la probabilidad de que $X$ quede a menos de dos desviaciones estándar de su media? Calcula la probabilidad exacta y compáralas.
+
+:::solucion
+**Paso 1 (a).** $\displaystyle\int_0^2 x(2 - x)\,dx = 4 - \frac{8}{3} = \frac{4}{3}$, así que $k = 3/4$.
+
+**Paso 2 (b).** $\displaystyle\frac{3}{4}\int_0^{0.5}(2x - x^2)\,dx = \frac{3}{4}\left(0.25 - \frac{0.125}{3}\right) = \frac{5}{32} = 0.15625 \approx 0.1563$.
+
+**Paso 3 (c).** La densidad es simétrica alrededor de $x = 1$, así que $\mu = 1$ h. $E(X^2) = \dfrac{3}{4}\displaystyle\int_0^2 (2x^3 - x^4)\,dx = \frac{3}{4}\left(8 - \frac{32}{5}\right) = 1.2$, y $\sigma^2 = 1.2 - 1 = 0.2$, $\sigma \approx 0.4472$ h.
+
+**Paso 4 (d).** Chebyshev con $k = 2$ asegura al menos $1 - 1/4 = 0.75$. Exacta: $2\sigma \approx 0.8944$, y $\displaystyle\int_{0.1056}^{1.8944} f(x)\,dx \approx 0.9839$. Chebyshev se queda corto, como siempre que se conoce la forma de la distribución.
+
+**Comprobación.** $\displaystyle\frac{3}{4}\int_0^2 x(2 - x)\,dx = \frac{3}{4} \cdot \frac{4}{3} = 1$. Y la probabilidad exacta, 0.9839, cumple la cota de 0.75.
+
+**Respuesta:** a) $k = 3/4$; b) 0.1563; c) $\mu = 1$ h, $\sigma \approx 0.4472$ h; d) $\boxed{\text{al menos } 0.75\text{; exacta } 0.9839}$.
+:::
+
+### Ejercicio 2 (nivel 3)
+
+Un proceso produce un 10 % de piezas defectuosas, de forma independiente. Un cliente toma 20 piezas de la línea y acepta el pedido si encuentra a lo sumo una defectuosa.
+
+a) Calcula la probabilidad de que haya exactamente 2 defectuosas.
+
+b) Calcula la probabilidad de que el cliente acepte el pedido. Para comprobarla, el cliente corrió este programa:
+
+```r
+pbinom(1, size = 20, prob = 0.1)
+```
+
+```salida
+[1] 0.391747
+```
+
+c) Calcula la media y la desviación estándar del número de defectuosas.
+
+d) Si el proceso mejora a un 5 % de defectuosas, ¿qué pasa con la probabilidad de aceptar? Calcúlala.
+
+:::solucion
+**Paso 1 (a).** $X$ es binomial con $n = 20$ y $p = 0.1$: $P(X = 2) = \dbinom{20}{2}(0.1)^2(0.9)^{18} = 190 \cdot 0.01 \cdot 0.150095 \approx 0.2852$.
+
+**Paso 2 (b).** $P(X \le 1) = (0.9)^{20} + 20(0.1)(0.9)^{19} \approx 0.121577 + 0.270170 = 0.3917$. El programa calcula esa misma acumulada: 0.391747.
+
+**Paso 3 (c).** $\mu = np = 2$ y $\sigma = \sqrt{20 \cdot 0.1 \cdot 0.9} = \sqrt{1.8} \approx 1.3416$.
+
+**Paso 4 (d).** Con $p = 0.05$: $P(X \le 1) = (0.95)^{20} + 20(0.05)(0.95)^{19} \approx 0.358486 + 0.377354 = 0.7358$. Casi se duplica: con menos defectuosas es mucho más fácil pasar el criterio.
+
+**Comprobación.** Con $p = 0.1$ se esperan 2 defectuosas, más que el límite de 1, así que aceptar es menos probable que rechazar; con $p = 0.05$ se espera 1, justo el límite.
+
+**Respuesta:** a) 0.2852; b) $\boxed{0.3917}$; c) $\mu = 2$, $\sigma \approx 1.3416$; d) 0.7358.
+:::
+
+### Ejercicio 3 (nivel 3)
+
+A una central llegan llamadas al azar, con un promedio de 3 por hora (proceso de Poisson).
+
+a) Calcula la probabilidad de que en una hora lleguen exactamente 2 llamadas.
+
+b) Calcula la probabilidad de que en 20 minutos llegue al menos una.
+
+c) Calcula la probabilidad de que entre una llamada y la siguiente pasen más de 30 minutos.
+
+d) Si en los últimos 15 minutos no llegó ninguna, ¿cuál es la probabilidad de que no llegue ninguna en los próximos 30? Explica.
+
+e) Calcula la probabilidad de que la tercera llamada del turno llegue dentro de la primera hora.
+
+:::solucion
+**Paso 1 (a).** Poisson con $\lambda = 3$: $P(X = 2) = e^{-3}\,3^2/2! = 4.5e^{-3} \approx 0.2240$.
+
+**Paso 2 (b).** En 20 min, $\lambda = 1$: $P(X \ge 1) = 1 - e^{-1} \approx 0.6321$.
+
+**Paso 3 (c).** El tiempo entre llamadas es exponencial con $\beta = 1/3$ h = 20 min: $P(T > 30) = e^{-30/20} = e^{-1.5} \approx 0.2231$.
+
+**Paso 4 (d).** Por la falta de memoria, los 15 min sin llamadas no cambian nada: $P(T > 45 \mid T > 15) = P(T > 30) \approx 0.2231$.
+
+**Paso 5 (e).** El tiempo hasta la tercera llamada es gamma con $\alpha = 3$ y $\beta = 20$ min. Con $x/\beta = 60/20 = 3$:
+
+$$ P(T_3 \le 60) = 1 - e^{-3}\left(1 + 3 + \frac{9}{2}\right) = 1 - 8.5e^{-3} \approx 0.5768 $$
+
+**Comprobación.** (e) es lo mismo que pedir al menos 3 llamadas en una hora con la Poisson de $\lambda = 3$: $1 - P(X \le 2) = 1 - e^{-3}(1 + 3 + 4.5)$, la misma cuenta.
+
+**Respuesta:** a) 0.2240; b) 0.6321; c) 0.2231; d) 0.2231; e) $\boxed{0.5768}$.
+:::
+
+### Ejercicio 4 (nivel 3)
+
+El diámetro de unos ejes es normal con media 25.00 mm y desviación estándar 0.02 mm. La especificación es $25.00 \pm 0.03$ mm.
+
+a) ¿Qué fracción de los ejes cumple la especificación?
+
+b) Halla los límites simétricos alrededor de la media que contienen al 95 % de los ejes.
+
+c) ¿Cuál tendría que ser como máximo la desviación estándar para que el 99 % de los ejes cumpla la especificación?
+
+d) Con la fracción de (a), si se toman 10 ejes independientes, ¿cuál es la probabilidad de que al menos uno no cumpla?
+
+:::solucion
+**Paso 1 (a).** $z = \pm 0.03/0.02 = \pm 1.5$. $P = \Phi(1.5) - \Phi(-1.5) = 0.9332 - 0.0668 = 0.8664$.
+
+**Paso 2 (b).** El 95 % central deja 0.025 en cada cola: $z_{0.025} = 1.960$. Límites: $25.00 \pm 1.960 \cdot 0.02 = 25.00 \pm 0.0392$, es decir, 24.9608 mm y 25.0392 mm.
+
+**Paso 3 (c).** Para el 99 % central, $z_{0.005} = 2.576$ tiene que caer en el límite: $0.03 = 2.576\,\sigma$, así que $\sigma = 0.03/2.576 \approx 0.0116$ mm.
+
+**Paso 4 (d).** El número de ejes que cumplen es binomial con $n = 10$ y $p = 0.8664$: $P(\text{al menos uno no cumple}) = 1 - 0.8664^{10} \approx 0.7617$.
+
+**Comprobación.** Con R, $\Phi(1.5) - \Phi(-1.5) = 0.8664$ (0.8663856). En (c), $\sigma$ tiene que bajar de 0.02 a 0.0116 mm, a un 58 %, para pasar de cumplir el 86.64 % a cumplir el 99 %.
+
+**Respuesta:** a) 0.8664; b) 24.9608 mm y 25.0392 mm; c) $\boxed{\sigma \le 0.0116 \text{ mm}}$; d) 0.7617.
+:::
+
+### Ejercicio 5 (nivel 3)
+
+Un lote de 50 tarjetas tiene 5 defectuosas. Se toman 5 al azar, sin reemplazo.
+
+a) Calcula la probabilidad de que ninguna sea defectuosa.
+
+b) Calcula la misma probabilidad con la aproximación binomial y compárala.
+
+c) Calcula la media y la varianza del número de defectuosas con el modelo exacto y con la binomial. ¿Qué factor explica la diferencia?
+
+d) Si el lote fuera de 500 tarjetas con 50 defectuosas, ¿qué pasaría con la aproximación?
+
+:::solucion
+**Paso 1 (a).** Hipergeométrica: $P(X = 0) = \dbinom{45}{5}\Big/\dbinom{50}{5} = 1\,221\,759/2\,118\,760 \approx 0.5766$.
+
+**Paso 2 (b).** Binomial con $n = 5$ y $p = 5/50 = 0.1$: $0.9^5 = 0.59049 \approx 0.5905$. Es algo mayor: sin reemplazo, cada tarjeta buena que sale deja el lote un poco más cargado de defectuosas.
+
+**Paso 3 (c).** Las dos tienen media $np = 0.5$. Varianza binomial: $5 \cdot 0.1 \cdot 0.9 = 0.45$. Varianza hipergeométrica: $0.45 \cdot \dfrac{50 - 5}{50 - 1} = 0.45 \cdot 0.9184 \approx 0.4133$. La diferencia es el factor de población finita, $(N - n)/(N - 1)$.
+
+**Paso 4 (d).** Con $N = 500$ la muestra es el 1 % del lote: la hipergeométrica da $P(X = 0) \approx 0.5892$, mucho más cerca de 0.5905. El factor sería $495/499 \approx 0.99$.
+
+**Comprobación.** $n/N = 5/50 = 0.1$ en el caso original, el doble del límite práctico $n \le 0.05N$ de "Distribución hipergeométrica": por eso la aproximación se nota.
+
+**Respuesta:** a) $\boxed{0.5766}$; b) 0.5905, algo mayor; c) media 0.5 en las dos, varianzas 0.4133 y 0.45; d) la aproximación mejora: 0.5892 contra 0.5905.
+:::
+
+### Ejercicio 6 (nivel 3)
+
+El tiempo de reparación de una bomba, en horas, es gamma con $\alpha = 2.5$ y $\beta = 2$.
+
+a) Calcula la media y la desviación estándar.
+
+b) Calcula el valor de la densidad en $x = 5$. Usa $\Gamma(2.5) = \frac{3}{4}\sqrt{\pi}$.
+
+c) Como $\alpha$ no es entero, para $P(X \le 4)$ se usó R. Di qué calcula el programa y halla la probabilidad de que la reparación pase de 4 h.
+
+```r
+pgamma(4, shape = 2.5, scale = 2)
+```
+
+```salida
+[1] 0.450584
+```
+
+:::solucion
+**Paso 1 (a).** $\mu = \alpha\beta = 5$ h y $\sigma^2 = \alpha\beta^2 = 10$ h², $\sigma \approx 3.1623$ h.
+
+**Paso 2 (b).** $\Gamma(2.5) = 0.75 \cdot 1.772454 \approx 1.3293$.
+
+$$ f(5) = \frac{5^{1.5}\,e^{-2.5}}{2^{2.5} \cdot 1.3293} \approx \frac{11.1803 \cdot 0.082085}{5.6569 \cdot 1.3293} \approx 0.1220 $$
+
+**Paso 3 (c).** El programa da $P(X \le 4) \approx 0.4506$. Entonces $P(X > 4) = 1 - 0.450584 \approx 0.5494$.
+
+**Comprobación.** Con R, `pgamma(5, shape = 2.5, scale = 2)` da 0.5841198: la probabilidad de no pasar de la media supera 0.5, así que la mediana (cerca de 4.35 h) queda por debajo de la media, por la cola larga a la derecha, como en "Distribución gamma".
+
+**Respuesta:** a) 5 h y 3.1623 h; b) $f(5) \approx 0.1220$; c) $\boxed{P(X > 4) \approx 0.5494}$.
+:::
+
+### Ejercicio 7 (nivel 3)
+
+Dos operadores atienden un servicio técnico. En un día, $X$ es el número de reclamos que resuelve el operador A y $Y$ los que resuelve el operador B (0, 1 o 2 cada uno). Su distribución conjunta es:
+
+| | $x = 0$ | $x = 1$ | $x = 2$ |
+|---|---|---|---|
+| $y = 0$ | 0.10 | 0.10 | 0.05 |
+| $y = 1$ | 0.10 | 0.20 | 0.10 |
+| $y = 2$ | 0.05 | 0.10 | 0.20 |
+
+a) Halla las marginales y la probabilidad de que los dos resuelvan la misma cantidad.
+
+b) Halla la distribución de $X$ dado $Y = 2$.
+
+c) ¿Son independientes?
+
+d) Calcula la covarianza y la correlación, e interprétalas.
+
+:::solucion
+**Paso 1 (a).** Columnas: $g = 0.25,\ 0.40,\ 0.35$. Filas: $h = 0.25,\ 0.40,\ 0.35$. $P(X = Y) = 0.10 + 0.20 + 0.20 = 0.5$.
+
+**Paso 2 (b).** La fila $y = 2$ suma 0.35: $f(x \mid 2) = 0.05/0.35,\ 0.10/0.35,\ 0.20/0.35 \approx 0.1429,\ 0.2857,\ 0.5714$.
+
+**Paso 3 (c).** En $(0, 0)$: $g(0)\,h(0) = 0.0625 \ne 0.10$. No son independientes.
+
+**Paso 4 (d).** $\mu_X = \mu_Y = 0.40 + 0.70 = 1.1$. $E(XY) = 1(0.20) + 2(0.10) + 2(0.10) + 4(0.20) = 1.4$. $\operatorname{Cov} = 1.4 - 1.21 = 0.19$. $E(X^2) = 0.40 + 1.40 = 1.8$, $\sigma_X^2 = 1.8 - 1.21 = 0.59 = \sigma_Y^2$. $\rho = 0.19/0.59 \approx 0.3220$.
+
+**Comprobación.** La condicional de (b) pone más peso en $x = 2$ que la marginal (0.5714 contra 0.35): cuando B resuelve mucho, A también tiende a resolver mucho. Por eso la covarianza es positiva. La correlación, 0.3220, indica una relación lineal moderada, por ejemplo días con muchos o pocos reclamos para los dos.
+
+**Respuesta:** a) $g = h = 0.25,\ 0.40,\ 0.35$ y $P(X = Y) = 0.5$; b) 0.1429, 0.2857, 0.5714; c) no; d) $\operatorname{Cov} = 0.19$ y $\boxed{\rho \approx 0.3220}$.
+:::
+
+### Ejercicio 8 (nivel 3)
+
+$X$ y $Y$ tienen densidad conjunta $f(x, y) = c\,x$ en el triángulo $0 < x < y < 1$, y 0 fuera.
+
+a) Halla $c$.
+
+b) Halla las dos marginales.
+
+c) ¿Son independientes?
+
+d) Calcula $P(X + Y < 1)$.
+
+e) Calcula $\operatorname{Cov}(X, Y)$.
+
+:::solucion
+**Paso 1 (a).** $\displaystyle\int_0^1\int_0^y c\,x\,dx\,dy = c\int_0^1 \frac{y^2}{2}\,dy = \frac{c}{6}$, así que $c = 6$.
+
+**Paso 2 (b).** $g(x) = \displaystyle\int_x^1 6x\,dy = 6x(1 - x)$ para $0 < x < 1$. $h(y) = \displaystyle\int_0^y 6x\,dx = 3y^2$ para $0 < y < 1$.
+
+**Paso 3 (c).** No: en el punto $(0.5, 0.25)$, $f = 0$ porque $x > y$, pero $g(0.5)\,h(0.25) = 1.5 \cdot 0.1875 > 0$. Cuando la región no es un rectángulo, las variables nunca son independientes.
+
+**Paso 4 (d).** Dentro del triángulo, $x + y < 1$ con $x < y$ obliga a $x < 0.5$ y $x < y < 1 - x$:
+
+$$ \int_0^{0.5}\int_x^{1 - x} 6x\,dy\,dx = \int_0^{0.5} 6x(1 - 2x)\,dx = 6\left(\frac{1}{8} - \frac{1}{12}\right) = 0.25 $$
+
+**Paso 5 (e).** $\mu_X = \displaystyle\int_0^1 6x^2(1 - x)\,dx = 0.5$, $\mu_Y = \displaystyle\int_0^1 3y^3\,dy = 0.75$, $E(XY) = \displaystyle\int_0^1\int_0^y 6x^2 y\,dx\,dy = \int_0^1 2y^4\,dy = 0.4$. $\operatorname{Cov} = 0.4 - 0.5 \cdot 0.75 = 0.025$.
+
+**Comprobación.** $\int_0^1 6x(1 - x)\,dx = 3 - 2 = 1$ y $\int_0^1 3y^2\,dy = 1$. La covarianza positiva tiene sentido: como $X < Y$, un $Y$ grande deja más espacio para un $X$ grande.
+
+**Respuesta:** a) $c = 6$; b) $g(x) = 6x(1 - x)$, $h(y) = 3y^2$; c) no; d) 0.25; e) $\boxed{\operatorname{Cov}(X, Y) = 0.025}$.
+:::
+
+### Ejercicio 9 (nivel 3)
+
+Un eje entra en un agujero. El diámetro del agujero, $H$, tiene media 20.05 mm y desviación estándar 0.02 mm; el del eje, $S$, media 20.00 mm y desviación estándar 0.015 mm. Son independientes y los dos normales; la diferencia de dos normales independientes también es normal (se acepta sin demostrar). La holgura es $C = H - S$.
+
+a) Calcula la media y la desviación estándar de la holgura.
+
+b) Calcula la probabilidad de que el eje no entre ($C < 0$).
+
+c) Un separador se arma apilando tres arandelas independientes, cada una de espesor medio 2 mm y desviación estándar 0.1 mm. Calcula la desviación estándar del espesor total. ¿Por qué no es $3 \cdot 0.1$?
+
+:::solucion
+**Paso 1 (a).** $E(C) = 20.05 - 20.00 = 0.05$ mm. $\operatorname{Var}(C) = 0.02^2 + 0.015^2 = 0.000625$ mm², $\sigma_C = 0.025$ mm.
+
+**Paso 2 (b).** $z = (0 - 0.05)/0.025 = -2$. $P(C < 0) = \Phi(-2.00) = 0.0228$.
+
+**Paso 3 (c).** $\operatorname{Var} = 3 \cdot 0.1^2 = 0.03$ mm², $\sigma \approx 0.1732$ mm. No es $0.3$ mm porque se suman las varianzas, no las desviaciones: los errores de las arandelas a veces se compensan.
+
+**Comprobación.** En (a), la varianza de una diferencia suma las dos varianzas: $\sigma_C = 0.025$ es mayor que cada desviación por separado. En (b), R da 0.02275.
+
+**Respuesta:** a) 0.05 mm y 0.025 mm; b) $\boxed{0.0228}$; c) 0.1732 mm.
+:::
+
+### Ejercicio 10 (nivel 3)
+
+Cada intento de calibrar un sensor tiene éxito con probabilidad 0.6, de forma independiente.
+
+a) Calcula la probabilidad de que el primer éxito llegue en el tercer intento.
+
+b) ¿Cuántos intentos se esperan hasta el primer éxito?
+
+c) Hay que lograr 3 calibraciones exitosas, no necesariamente seguidas. Calcula la probabilidad de que el tercer éxito llegue justo en el quinto intento. Compara con la salida de este programa y explica por qué el primer número es 2.
+
+```r
+dnbinom(2, size = 3, prob = 0.6)
+```
+
+```salida
+[1] 0.20736
+```
+
+d) ¿Cuántos intentos se esperan hasta el tercer éxito?
+
+:::solucion
+**Paso 1 (a).** Geométrica: dos fallos y un éxito, $0.4^2 \cdot 0.6 = 0.096$.
+
+**Paso 2 (b).** $1/p = 1/0.6 \approx 1.6667$ intentos.
+
+**Paso 3 (c).** Binomial negativa con $k = 3$: en los 4 primeros intentos hay 2 éxitos y el quinto es éxito: $\dbinom{4}{2}(0.6)^3(0.4)^2 = 6 \cdot 0.216 \cdot 0.16 = 0.20736 \approx 0.2074$. R cuenta los fallos antes del tercer éxito, no los intentos: 5 intentos con 3 éxitos son $5 - 3 = 2$ fallos.
+
+**Paso 4 (d).** $k/p = 3/0.6 = 5$ intentos.
+
+**Comprobación.** El resultado de (c) coincide con el de R, 0.20736. Y (d) es tres veces (b), porque el tiempo hasta el tercer éxito es la suma de tres esperas geométricas.
+
+**Respuesta:** a) 0.096; b) 1.6667; c) $\boxed{0.2074}$; d) 5 intentos.
+:::

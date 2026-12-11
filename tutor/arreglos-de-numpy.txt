@@ -1,0 +1,201 @@
+# Arreglos de NumPy: qué son y por qué no son listas
+
+Con una lista de voltajes, dividir cada uno entre una resistencia te obliga a escribir un `for` o una comprensión. En ingeniería eso pasa todo el tiempo, con cientos o miles de números. NumPy es una biblioteca de Python que trae un objeto nuevo, el **arreglo**, que hace esa cuenta con todos los números de una vez. Esta lección te muestra qué es y en qué se diferencia de una lista.
+
+## La idea
+
+Una lista guarda cualquier cosa: números, cadenas, otras listas, mezclados. Por eso sus operaciones tratan a la lista como un todo: `+` pega dos listas y `* 2` la repite.
+
+Un arreglo de NumPy guarda **solo números, todos del mismo tipo**. Por eso sus operaciones van **número por número**: `* 2` multiplica cada número por 2, y `/ 100` divide cada uno entre 100. No hace falta ningún `for`.
+
+![Una lista y un arreglo con los mismos tres números](fig-arreglos-de-numpy-01.svg)
+<!-- FIGURA:
+Tipo: diagrama de dos partes, una encima de otra, ancho 340.
+Elementos: arriba, con el título "lista", una fila de tres celdas vacías pequeñas separadas entre sí; de cada celda sale una flecha hacia abajo a un círculo suelto con un número: 1.5, 3.0 y 4.5, colocados a alturas un poco distintas. Abajo, con el título "arreglo", un solo rectángulo dividido en tres celdas pegadas, con 1.5, 3.0 y 4.5 escritos dentro, y debajo del rectángulo el texto "float64".
+Valores: 1.5, 3.0 y 4.5 en las dos partes.
+Flechas: solo las tres de la lista, de línea continua con punta, de cada celda a su círculo.
+Etiquetas: "lista" y "arreglo" en letra monoespaciada; "float64" en letra monoespaciada más pequeña.
+-->
+
+La figura muestra por qué: una lista guarda en cada casilla una referencia a un objeto que vive aparte, como viste en "Paso de parámetros: valores y referencias". Un arreglo guarda los números mismos, uno tras otro en un solo bloque. Eso lo hace mucho más rápido.
+
+:::analogia
+Una lista es una caja de herramientas: puedes meter un martillo, un destornillador y una cinta, y cada cosa se usa a su manera. Un arreglo es una bandeja de huevos: todos iguales, en fila, y si los quieres pintar, pasas la brocha por toda la bandeja de una vez.
+:::
+
+## Cómo se escribe
+
+**Instalar NumPy.** NumPy no viene con Python: se instala una vez con `pip`, el programa que instala bibliotecas y que sí viene con Python. Abre la terminal (en Windows, "Símbolo del sistema" o "PowerShell") y escribe, en Windows:
+
+```consola
+py -m pip install numpy
+```
+
+En macOS y en Linux:
+
+```consola
+python3 -m pip install numpy
+```
+
+`pip` descarga la biblioteca de internet. Si dice que no encuentra una versión de NumPy para tu Python, es que tu Python es tan nuevo que NumPy todavía no salió para él: instala la versión anterior de Python. En Google Colab, NumPy ya viene instalado.
+
+**Usarlo.** En el programa:
+
+```python
+import numpy as np
+
+a = np.array([1.5, 3.0, 4.5])
+print(a)
+```
+
+```salida
+[1.5 3.  4.5]
+```
+
+- `import numpy as np` va al principio, una sola vez. `np` es el nombre corto que usa todo el mundo.
+- `np.array(lista)` crea el arreglo a partir de una lista.
+- Al imprimir, un arreglo no lleva comas, y un flotante sin decimales se muestra como `3.` en lugar de `3.0`.
+
+:::idea
+Un arreglo de NumPy guarda números del mismo tipo y sus operaciones van número por número: `a * 2` multiplica cada elemento. En una lista, `+` pega y `*` repite.
+:::
+
+## Ejemplo guiado
+
+**Enunciado.** Tres voltajes, 1.5 V, 3.0 V y 4.5 V, se aplican por turnos a un resistor de 100 Ω. Calcula las tres corrientes con un arreglo. Después, compara qué hace `* 2` con una lista y con un arreglo.
+
+**Paso 1. El arreglo.** Se crea a partir de la lista de voltajes.
+
+**Paso 2. Dividir.** Por la ley de Ohm, $I = V/R$. Con un arreglo, una sola división hace las tres:
+
+```python
+import numpy as np
+
+voltajes = np.array([1.5, 3.0, 4.5])  # V
+corrientes = voltajes / 100  # A
+print(corrientes)
+print([1.5, 3.0, 4.5] * 2)
+print(voltajes * 2)
+```
+
+```salida
+[0.015 0.03  0.045]
+[1.5, 3.0, 4.5, 1.5, 3.0, 4.5]
+[3. 6. 9.]
+```
+
+**Paso 3. Leer la salida.** La lista por 2 da una lista el doble de larga. El arreglo por 2 da los mismos tres números, cada uno multiplicado por 2. NumPy alinea las columnas con espacios, por eso `0.03` lleva dos espacios después.
+
+**Comprobación.** $1.5/100 = 0.015$ A, $3.0/100 = 0.03$ A y $4.5/100 = 0.045$ A, es decir 15 mA, 30 mA y 45 mA.
+
+**Respuesta:** las corrientes son 0.015 A, 0.03 A y 0.045 A; con la lista, `* 2` la repite, y con el arreglo, multiplica cada número.
+
+## Errores comunes
+
+:::cuidado
+- **Olvidar `import numpy as np`.** Sin él, `np.array` da `NameError: name 'np' is not defined`.
+- **Instalar NumPy y abrir otro Python.** Si tienes dos versiones de Python, `pip` instala para una sola. Usa `py -m pip` o `python3 -m pip` con el mismo nombre con que ejecutas tus programas.
+- **Llamar `numpy.py` a tu programa.** Python importaría tu archivo en lugar de la biblioteca, como avisa "Tus propios módulos" con `random.py`.
+- **Esperar que una lista opere número por número.** `[1.5, 3.0] / 100` da `TypeError`. Primero se convierte en arreglo con `np.array`.
+:::
+
+## En la práctica
+
+:::practica
+NumPy es la base de casi todo el cálculo científico en Python: pandas, que verás en la Unidad 8, está construido sobre él, y también las bibliotecas de gráficas, de estadística y de aprendizaje automático. Cuando en Métodos numéricos resuelvas ecuaciones con miles de puntos, los guardarás en arreglos.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+¿Qué muestra este programa? Explica la diferencia entre las dos líneas.
+
+```python
+import numpy as np
+
+print(np.array([1, 2, 3]) + np.array([10, 20, 30]))
+print([1, 2, 3] + [10, 20, 30])
+```
+
+:::solucion
+**Paso 1.** Con arreglos, `+` suma posición por posición: $1 + 10$, $2 + 20$ y $3 + 30$.
+
+**Paso 2.** Con listas, `+` pega la segunda al final de la primera.
+
+**Comprobación.** Al ejecutarlo:
+
+```salida
+[11 22 33]
+[1, 2, 3, 10, 20, 30]
+```
+
+**Respuesta:** el arreglo `[11 22 33]` y la lista de seis elementos `[1, 2, 3, 10, 20, 30]`.
+:::
+
+### Ejercicio 2 (nivel 1)
+
+Este programa quiere pasar dos voltajes a corrientes en un resistor de 100 Ω, pero se detiene. ¿Qué mensaje da y cómo se arregla?
+
+```python
+voltajes = [1.5, 3.0]  # V
+print(voltajes / 100)
+```
+
+:::solucion
+**Paso 1.** Una lista no sabe dividirse entre un número:
+
+```salida
+TypeError: unsupported operand type(s) for /: 'list' and 'int'
+```
+
+**Paso 2.** Se convierte en arreglo:
+
+```python
+import numpy as np
+
+voltajes = np.array([1.5, 3.0])  # V
+print(voltajes / 100)
+```
+
+```salida
+[0.015 0.03 ]
+```
+
+**Comprobación.** $1.5/100 = 0.015$ y $3.0/100 = 0.03$.
+
+**Respuesta:** `TypeError`; con `np.array` da `[0.015 0.03 ]`, en amperios.
+:::
+
+### Ejercicio 3 (nivel 2)
+
+Pasa a grados Fahrenheit las temperaturas 20.0 °C, 25.0 °C y 30.0 °C, con la fórmula $F = \dfrac{9}{5}C + 32$ y un arreglo, sin `for`.
+
+:::solucion
+**Paso 1.** La fórmula se escribe una vez, con el arreglo en lugar de un número:
+
+```python
+import numpy as np
+
+celsius = np.array([20.0, 25.0, 30.0])  # °C
+fahrenheit = celsius * 9 / 5 + 32  # °F
+print(fahrenheit)
+```
+
+```salida
+[68. 77. 86.]
+```
+
+**Paso 2.** NumPy hace cada operación con los tres números: multiplica, divide y suma.
+
+**Comprobación.** $20 \cdot 9/5 + 32 = 36 + 32 = 68$; $25 \cdot 9/5 + 32 = 45 + 32 = 77$; $30 \cdot 9/5 + 32 = 54 + 32 = 86$.
+
+**Respuesta:** 68 °F, 77 °F y 86 °F.
+:::
+
+## Resumen
+
+- NumPy se instala con `py -m pip install numpy` (Windows) o `python3 -m pip install numpy` (macOS y Linux), y se importa con `import numpy as np`.
+- `np.array(lista)` crea un arreglo: números del mismo tipo, guardados juntos.
+- Las operaciones de un arreglo van número por número; las de una lista, no.
+- Un arreglo se imprime sin comas.

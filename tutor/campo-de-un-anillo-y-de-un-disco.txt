@@ -1,0 +1,187 @@
+# Campo de un anillo y de un disco
+
+Con el método de la varilla puedes calcular el campo de otras formas. En esta lección lo usas para un anillo cargado y, sumando anillos, para un disco. Del disco sale un resultado que se usa toda la unidad: el campo de un plano cargado no depende de la distancia.
+
+## La idea
+
+Piensa en un anillo cargado y en un punto P sobre su eje, la recta que pasa por el centro perpendicular al anillo. Cada trocito del anillo hace en P un campo inclinado. Pero por cada trocito hay otro justo enfrente, al otro lado del anillo, cuyo campo se inclina hacia el lado contrario. Sus componentes de lado se anulan y solo queda la componente a lo largo del eje. Como todos los trocitos están a la misma distancia de P, la integral queda muy sencilla.
+
+Un disco lleno se puede ver como muchos anillos, uno dentro de otro. Cada anillo aporta su campo sobre el eje, y todos apuntan igual: se suman con una integral en el radio.
+
+:::analogia
+Es como un grupo de personas en ronda que tiran de una cuerda atada al centro de un aro, cada una desde su lugar. Los tirones de lado se cancelan entre los que están enfrente, y solo queda el tirón hacia fuera del aro.
+:::
+
+![Anillo cargado y los campos de dos trocitos opuestos en un punto del eje](fig-campo-de-un-anillo-y-de-un-disco-01.svg)
+<!-- FIGURA:
+Tipo: diagrama en perspectiva, ancho 340.
+Elementos: el anillo, dibujado como una elipse continua vertical (60 unidades de ancho y 140 de alto) a la izquierda, con ocho signos + repartidos sobre ella. El eje x como una línea horizontal que pasa por el centro de la elipse y sigue hacia la derecha. Un punto negro P sobre el eje, 170 unidades a la derecha del centro. Dos trocitos marcados con un punto negro pequeño cada uno: uno en lo más alto de la elipse y otro en lo más bajo. Una línea punteada de cada trocito a P. Una cota punteada del centro del anillo a su trocito de arriba.
+Valores: ninguno aparte de las etiquetas.
+Flechas: desde P, dos flechas discontinuas de punta abierta de 45 unidades, cada una en la prolongación de la línea punteada de su trocito, alejándose de él: una hacia la derecha y abajo, otra hacia la derecha y arriba. Dos flechas discontinuas verticales cortas, de 15 unidades, opuestas, en P: las componentes que se anulan. Una flecha discontinua horizontal hacia la derecha de 60 unidades: la suma.
+Etiquetas: "a" junto a la cota del radio, "x" sobre el eje entre el centro y P, "P" junto al punto, "dE" junto a cada flecha inclinada, "se anulan" junto a las dos flechas verticales cortas, "E" junto a la flecha horizontal.
+-->
+
+## Cómo se escribe
+
+### El anillo
+
+Un anillo de radio $a$ con carga $Q$ repartida uniformemente. Un punto P en su eje, a una distancia $x$ del centro. Todos los trocitos están a $r = \sqrt{x^2 + a^2}$ de P, y la componente de cada $dE$ sobre el eje es $dE$ por $\dfrac{x}{r}$. Como $x$ y $r$ son iguales para todos los trocitos, la integral solo suma las cargas, y da $Q$:
+
+$$ E = \frac{1}{4\pi\varepsilon_0}\,\frac{Q\,x}{(x^2 + a^2)^{3/2}} $$
+
+Apunta a lo largo del eje, alejándose del anillo si $Q$ es positiva.
+
+### El disco
+
+Un disco de radio $R$ con carga repartida en su superficie. La **densidad superficial de carga** $\rho_S$ es la carga por metro cuadrado, en C/m². Muchos libros la escriben σ; aquí se usa $\rho_S$, como en Teoría Electromagnética.
+
+Un anillo del disco con radio $r$ y ancho $dr$ tiene área $2\pi r\,dr$ y carga $dq = \rho_S\,2\pi r\,dr$. Con la fórmula del anillo para cada uno y sumando de $r = 0$ a $r = R$, con el cambio de variable $u = x^2 + r^2$, queda:
+
+$$ E = \frac{\rho_S}{2\varepsilon_0}\left(1 - \frac{x}{\sqrt{x^2 + R^2}}\right) $$
+
+![El disco como una suma de anillos](fig-campo-de-un-anillo-y-de-un-disco-02.svg)
+<!-- FIGURA:
+Tipo: diagrama en perspectiva, ancho 340.
+Elementos: el disco como una elipse continua vertical (70 unidades de ancho y 160 de alto) a la izquierda, con signos + repartidos dentro. Dentro, dos elipses concéntricas punteadas, una de 36 × 84 y otra de 44 × 100: el anillo de radio r y ancho dr, entre ellas. El eje x horizontal por el centro. Un punto negro P sobre el eje, 150 unidades a la derecha del centro. Una cota punteada del centro al borde del disco, hacia arriba, y otra hasta la elipse punteada pequeña, hacia abajo.
+Valores: ninguno aparte de las etiquetas.
+Flechas: desde P, una flecha discontinua de punta abierta horizontal hacia la derecha, de 40 unidades.
+Etiquetas: "R" junto a la cota del borde, "r" junto a la otra, "dr" entre las dos elipses punteadas, "x" sobre el eje entre el centro y P, "P" junto al punto, "dE" junto a la flecha.
+-->
+
+### El plano infinito
+
+Si el disco es enorme comparado con la distancia, $R$ mucho mayor que $x$, la fracción $\dfrac{x}{\sqrt{x^2 + R^2}}$ es casi cero y
+
+$$ E = \frac{\rho_S}{2\varepsilon_0} $$
+
+El campo de un plano infinito cargado no depende de la distancia: es igual a 1 cm que a 1 m.
+
+:::idea
+Sobre el eje de un anillo, los campos de lado se anulan y $E = \dfrac{1}{4\pi\varepsilon_0}\dfrac{Qx}{(x^2 + a^2)^{3/2}}$. Un disco es una suma de anillos, y si es muy grande da el campo del plano infinito, $E = \dfrac{\rho_S}{2\varepsilon_0}$, que no depende de la distancia.
+:::
+
+## Ejemplo guiado
+
+### Ejemplo 1. Anillo
+
+**Enunciado.** Un anillo de 3 cm de radio tiene 5 nC. ¿Qué campo hay en su eje a 4 cm del centro?
+
+**Paso 1. Distancia de los trocitos.** $\sqrt{0.04^2 + 0.03^2} = 0.05$ m, así que $(x^2 + a^2)^{3/2} = 0.05^3 = 1.25 \times 10^{-4}$ m³.
+
+**Paso 2. Campo.** $E = \dfrac{(8.988 \times 10^9)(5 \times 10^{-9})(0.04)}{1.25 \times 10^{-4}} = \dfrac{1.798}{1.25 \times 10^{-4}} = 1.438 \times 10^4$ N/C.
+
+**Comprobación.** Por partes: cada trocito está a 5 cm, así que el tamaño total sin anular sería $\dfrac{44.94}{0.0025} = 1.798 \times 10^4$ N/C; la componente sobre el eje es esa por $x/r = 0.04/0.05 = 0.8$: $1.438 \times 10^4$ N/C.
+
+**Respuesta:** $\boxed{E = 14.4\ \text{kN/C}}$, a lo largo del eje, alejándose del anillo.
+
+### Ejemplo 2. Disco
+
+**Enunciado.** Un disco de 10 cm de radio tiene $\rho_S = 8.854$ nC/m². ¿Qué campo hay en su eje a 5 cm?
+
+**Paso 1. El factor de delante.** $\dfrac{\rho_S}{2\varepsilon_0} = \dfrac{8.854 \times 10^{-9}}{2(8.854 \times 10^{-12})} = 500$ N/C.
+
+**Paso 2. El paréntesis.** $\dfrac{0.05}{\sqrt{0.05^2 + 0.1^2}} = \dfrac{0.05}{0.1118} = 0.4472$, y $1 - 0.4472 = 0.5528$.
+
+**Paso 3. Campo.** $E = 500 \cdot 0.5528 = 276.4$ N/C.
+
+**Comprobación.** El resultado tiene que ser menor que 500 N/C, el del plano infinito, porque al disco le falta toda la carga de más allá de su borde. Lo es.
+
+**Respuesta:** $\boxed{E = 276\ \text{N/C}}$
+
+## Errores comunes
+
+:::cuidado
+- **Sumar los tamaños de los $dE$ del anillo.** Solo suma la componente a lo largo del eje; sin el factor $x/r$ el resultado sale mayor.
+- **Usar estas fórmulas fuera del eje.** Fuera del eje la simetría se rompe y las componentes de lado no se anulan. Las fórmulas valen solo sobre el eje.
+- **Confundir los radios.** En el disco, $R$ es el radio del disco y $r$ el de cada anillo, que va de 0 a $R$.
+- **Creer que el campo del plano baja con la distancia.** Para un plano infinito, no: $\rho_S/2\varepsilon_0$ a cualquier distancia.
+:::
+
+## En la práctica
+
+:::practica
+El plano infinito parece un caso de libro, pero es lo que ve un punto muy cerca de una placa grande y plana, lejos de sus bordes. Con dos placas así, una positiva y otra negativa, se arma un capacitor. En la lección "Campo eléctrico de un anillo, un disco y un plano" de Teoría Electromagnética se hacen estos cálculos con una integral doble; es una buena lectura para profundizar.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+¿Cuánto vale el campo en el centro del anillo? ¿Por qué?
+
+:::solucion
+**Paso 1. Con la fórmula.** En el centro, $x = 0$, y el numerador $Qx$ es cero: $E = 0$.
+
+**Paso 2. La razón.** En el centro, cada trocito tiene a otro justo enfrente, a la misma distancia, con un campo del mismo tamaño y opuesto. Se anulan de dos en dos.
+
+**Comprobación.** En el centro, ningún lado del eje es preferido: si hubiera un campo a lo largo del eje, ¿hacia qué lado iría? Tiene que ser cero.
+
+**Respuesta:** $\boxed{E = 0}$
+:::
+
+### Ejercicio 2 (nivel 1)
+
+El disco del ejemplo 2 se hace muy grande, con la misma $\rho_S$. ¿Qué campo hay a 5 cm?
+
+:::solucion
+**Paso 1.** Con $R$ mucho mayor que $x$, el paréntesis vale casi 1: es el plano infinito.
+
+**Paso 2.** $E = \dfrac{\rho_S}{2\varepsilon_0} = 500$ N/C.
+
+**Comprobación.** Con $R = 100$ m en la fórmula exacta: $1 - \dfrac{0.05}{\sqrt{0.0025 + 10^4}} = 0.9995$, y $500 \cdot 0.9995 = 499.8$ N/C.
+
+**Respuesta:** $\boxed{E = 500\ \text{N/C}}$
+:::
+
+### Ejercicio 3 (nivel 2)
+
+Calcula el campo del anillo del ejemplo 1 en su eje, a 30 cm del centro. Compáralo con el de una carga puntual de 5 nC a 30 cm.
+
+:::solucion
+**Paso 1. Anillo.** $(0.3^2 + 0.03^2)^{3/2} = (0.0909)^{3/2} = 0.02741$ m³. $E = \dfrac{(44.94)(0.3)}{0.02741} = 491.9$ N/C.
+
+**Paso 2. Carga puntual.** $E = \dfrac{44.94}{0.09} = 499.3$ N/C.
+
+**Comprobación.** Difieren en 1.5 %: a 10 radios del centro, el anillo ya se ve casi como un punto.
+
+**Respuesta:** $\boxed{492\ \text{N/C con el anillo y } 499\ \text{N/C como carga puntual}}$
+:::
+
+### Ejercicio 4 (nivel 2)
+
+Calcula el campo del disco del ejemplo 2 en su eje, a 1 cm.
+
+:::solucion
+**Paso 1.** $\dfrac{0.01}{\sqrt{0.01^2 + 0.1^2}} = \dfrac{0.01}{0.1005} = 0.09950$.
+
+**Paso 2.** $E = 500(1 - 0.09950) = 450.2$ N/C.
+
+**Comprobación.** Más cerca, el disco se ve más grande y el campo se acerca a los 500 N/C del plano: de 276 N/C a 5 cm sube a 450 N/C a 1 cm.
+
+**Respuesta:** $\boxed{E = 450\ \text{N/C}}$
+:::
+
+### Ejercicio 5 (nivel 3)
+
+¿A qué distancia del centro, sobre el eje, es máximo el campo del anillo del ejemplo 1? ¿Cuánto vale ese máximo?
+
+:::solucion
+**Paso 1. Derivar.** Sin la constante, se busca el máximo de $f(x) = \dfrac{x}{(x^2 + a^2)^{3/2}}$. Con la regla del cociente y la de la cadena:
+
+$$ \frac{df}{dx} = \frac{(x^2 + a^2)^{3/2} - x \cdot \dfrac{3}{2}(x^2 + a^2)^{1/2}(2x)}{(x^2 + a^2)^{3}} = \frac{a^2 - 2x^2}{(x^2 + a^2)^{5/2}} $$
+
+**Paso 2. Igualar a cero.** $a^2 - 2x^2 = 0$, así que $x = \dfrac{a}{\sqrt{2}} = \dfrac{0.03}{\sqrt{2}} = 0.02121$ m. Antes de ese punto la derivada es positiva y después, negativa: es un máximo.
+
+**Paso 3. El valor.** $x^2 + a^2 = 0.00045 + 0.0009 = 0.00135$ m², y $(0.00135)^{3/2} = 4.960 \times 10^{-5}$ m³. $E = \dfrac{(44.94)(0.02121)}{4.960 \times 10^{-5}} = 1.922 \times 10^4$ N/C.
+
+**Comprobación.** A 4 cm, el ejemplo 1 dio 14.4 kN/C, y en el centro el campo es cero: el máximo tiene que estar entre los dos y ser mayor que 14.4 kN/C. Lo es.
+
+**Respuesta:** $\boxed{x = 2.12\ \text{cm},\ E_{\text{máx}} = 19.2\ \text{kN/C}}$
+:::
+
+## Resumen
+
+- Anillo, sobre el eje: $E = \dfrac{1}{4\pi\varepsilon_0}\dfrac{Qx}{(x^2 + a^2)^{3/2}}$; las componentes de lado se anulan.
+- Densidad superficial: $\rho_S$, en C/m².
+- Disco, sobre el eje: $E = \dfrac{\rho_S}{2\varepsilon_0}\left(1 - \dfrac{x}{\sqrt{x^2 + R^2}}\right)$, una suma de anillos.
+- Plano infinito: $E = \dfrac{\rho_S}{2\varepsilon_0}$, igual a cualquier distancia.

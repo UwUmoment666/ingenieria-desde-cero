@@ -1,0 +1,121 @@
+# Torque
+
+En esta lección aprendes qué hace que algo empiece a girar. No basta con empujar fuerte: importa dónde y en qué dirección empujas. Esa combinación es el torque.
+
+## La idea
+
+Para abrir una puerta, empujas lejos de las bisagras y de frente. Si empujas cerca de las bisagras, cuesta mucho. Si empujas hacia las bisagras, a lo largo de la puerta, no gira nada, por fuerte que empujes. El **torque** junta las tres cosas: cuánta fuerza, qué tan lejos del eje y en qué dirección.
+
+:::analogia
+Piensa en un balancín. Un niño liviano sentado en la punta puede levantar a uno pesado sentado cerca del centro. Lo que cuenta para hacer girar el balancín no es solo el peso de cada uno, sino el peso por la distancia al apoyo.
+:::
+
+![Llave sobre una tuerca](fig-torque-01.svg)
+<!-- FIGURA:
+Tipo: ilustración, ancho 340.
+Elementos: un hexágono pequeño a la izquierda, la tuerca, con un punto en su centro: el eje. Una llave como un rectángulo delgado horizontal que sale de la tuerca hacia la derecha, de 220 unidades. En su punta derecha, el punto donde se aplica la fuerza. Una línea punteada auxiliar que prolonga la dirección de la fuerza hacia atrás, y otra línea punteada desde el eje, perpendicular a esa prolongación, hasta tocarla.
+Valores: un arco entre la llave (hacia la derecha) y la fuerza, con el ángulo de 60°.
+Flechas: una flecha continua desde la punta de la llave, hacia arriba y hacia la derecha, a 60° de la llave. Una flecha discontinua desde el eje hasta la punta de la llave, a lo largo de ella y por el centro de la llave.
+Etiquetas: "F" junto a la flecha continua, "r" junto a la discontinua, "φ" junto al arco y "r⊥" junto a la línea punteada perpendicular.
+-->
+
+## Cómo se escribe
+
+El torque de una fuerza $\vec{F}$ aplicada en un punto que está en $\vec{r}$, medido desde el eje, es el producto cruz, que se estudia en la lección "Producto cruz" de la Unidad 0:
+
+$$ \vec{\tau} = \vec{r} \times \vec{F} \qquad\qquad \tau = rF\sin\phi = r_{\perp} F $$
+
+Metros por newtons: N·m. $\phi$ es el ángulo entre $\vec{r}$ y $\vec{F}$, y $r_{\perp} = r\sin\phi$ es el **brazo de palanca**: la distancia del eje a la recta de la fuerza.
+
+- La fuerza que apunta hacia el eje o en contra de él ($\phi = 0°$ o $180°$) no hace torque.
+- Con todo en el plano $xy$, el torque apunta en $\hat{z}$: positivo si hace girar en sentido antihorario y negativo si hace girar en sentido horario. Su componente es $\tau_z = x F_y - y F_x$.
+- N·m es la misma combinación que el joule, pero el torque no es energía. Al torque no se le dice joule.
+
+:::idea
+El torque $\vec{\tau} = \vec{r} \times \vec{F}$ mide cuánto hace girar una fuerza: $\tau = rF\sin\phi = r_{\perp} F$.
+:::
+
+## Ejemplo guiado
+
+**Enunciado.** Aprietas una tuerca con una llave de 0.25 m, empujando en la punta con 80 N a 60° de la llave. ¿Qué torque haces?
+
+**Paso 1. Con el ángulo.** $\tau = 0.25 \cdot 80 \cdot \sin 60° = 17.3$ N·m.
+
+**Paso 2. Con el brazo de palanca.** $r_{\perp} = 0.25 \sin 60° = 0.2165$ m, y $\tau = 0.2165 \cdot 80 = 17.3$ N·m.
+
+**Comprobación.** Empujando perpendicular a la llave harías $0.25 \cdot 80 = 20$ N·m, el máximo posible con esa fuerza. A 60° haces un poco menos.
+
+**Respuesta:** $\boxed{\tau = 17.3\ \text{N·m}}$
+
+## Errores comunes
+
+:::cuidado
+- **Multiplicar r por F sin el ángulo.** Solo vale si la fuerza es perpendicular a $\vec{r}$.
+- **Medir r desde otro punto.** $\vec{r}$ va del eje al punto donde se aplica la fuerza.
+- **Equivocar el orden del producto cruz.** $\vec{r} \times \vec{F}$ y $\vec{F} \times \vec{r}$ tienen signos opuestos.
+:::
+
+## En la práctica
+
+:::practica
+Las llaves de torque de los talleres sueltan un clic cuando llegas al valor que pide el fabricante, en N·m. Así las tuercas de las ruedas quedan apretadas lo justo: ni flojas ni pasadas.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+Empujas una puerta de 0.8 m de ancho en su borde, perpendicular a ella, con 30 N. ¿Qué torque haces respecto de las bisagras?
+
+:::solucion
+**Paso 1.** $\phi = 90°$: $\tau = 0.8 \cdot 30 = 24$ N·m.
+
+**Comprobación.** Empujando a la mitad de la puerta necesitarías el doble de fuerza para el mismo torque.
+
+**Respuesta:** $\boxed{\tau = 24\ \text{N·m}}$
+:::
+
+### Ejercicio 2 (nivel 2)
+
+Una fuerza $\vec{F} = (10\,\hat{x} - 5\,\hat{y})$ N actúa en el punto $\vec{r} = (0.3\,\hat{x} + 0.4\,\hat{y})$ m, medido desde un eje perpendicular al plano que pasa por el origen. ¿Cuál es el torque? ¿Hace girar en sentido horario o antihorario?
+
+:::solucion
+**Paso 1.** $\tau_z = x F_y - y F_x = 0.3 \cdot (-5) - 0.4 \cdot 10 = -1.5 - 4 = -5.5$ N·m.
+
+**Paso 2.** Negativo: sentido horario.
+
+**Comprobación.** La fuerza apunta hacia la derecha y hacia abajo, y se aplica arriba a la derecha del eje: empuja la parte de arriba hacia la derecha, como una rueda que gira en sentido horario.
+
+**Respuesta:** $\boxed{\vec{\tau} = -5.5\,\hat{z}\ \text{N·m, sentido horario}}$
+:::
+
+### Ejercicio 3 (nivel 2)
+
+Una varilla uniforme de 2 kg y 1 m puede girar alrededor de un eje en una punta. El peso actúa en su centro. ¿Qué torque hace el peso cuando la varilla está horizontal? ¿Y cuando está 30° por debajo de la horizontal?
+
+![Varilla con un pivote en una punta](fig-torque-e3.svg)
+<!-- FIGURA:
+Tipo: ilustración, ancho 340.
+Elementos: una pared vertical a la izquierda con rayado corto diagonal del lado izquierdo. En ella, el eje: un círculo pequeño sin relleno con un punto dentro. Una varilla como un rectángulo delgado que sale del eje hacia la derecha, horizontal. En su centro, un punto pequeño relleno. Una cota debajo de la varilla, de punta a punta: línea punteada con una marca corta en cada extremo.
+Valores: ninguno aparte de las etiquetas.
+Flechas: una flecha continua vertical hacia abajo desde el punto del centro de la varilla.
+Etiquetas: "w" junto a la flecha, "1 m" junto a la cota y "eje" junto al eje.
+-->
+
+:::solucion
+**Paso 1. Peso.** $w = 2 \cdot 9.8 = 19.6$ N, aplicado a $r = 0.5$ m del eje.
+
+**Paso 2. Horizontal.** El peso es perpendicular a la varilla: $\tau = 0.5 \cdot 19.6 = 9.8$ N·m.
+
+**Paso 3. A 30° por debajo.** El ángulo entre la varilla y el peso es $60°$: $\tau = 0.5 \cdot 19.6 \cdot \sin 60° = 8.49$ N·m. Con el brazo de palanca: la distancia horizontal del eje al centro es $0.5\cos 30° = 0.433$ m, y $0.433 \cdot 19.6 = 8.49$ N·m.
+
+**Comprobación.** El torque baja al bajar la varilla: colgando vertical, el peso apuntaría hacia el eje y el torque sería cero.
+
+**Respuesta:** $\boxed{9.8\ \text{N·m horizontal};\ 8.49\ \text{N·m a } 30°}$
+:::
+
+## Resumen
+
+- $\vec{\tau} = \vec{r} \times \vec{F}$, en N·m, con $\vec{r}$ desde el eje.
+- $\tau = rF\sin\phi = r_{\perp}F$: fuerza por brazo de palanca.
+- En el plano, $\tau_z = xF_y - yF_x$: positivo antihorario, negativo horario.

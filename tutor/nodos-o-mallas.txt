@@ -1,0 +1,305 @@
+# Cuándo conviene nodos y cuándo mallas
+
+Ya tienes dos métodos que resuelven cualquier circuito de estas lecciones: el análisis nodal y el análisis de mallas. Los dos llegan a lo mismo, pero casi nunca con el mismo trabajo. En esta lección no hay método nuevo. Aprendes a contar cuántas ecuaciones te va a pedir cada uno, antes de escribir la primera, y a elegir.
+
+## La idea
+
+Con dos incógnitas, un circuito se resuelve en unas pocas líneas. Con tres, el trabajo se multiplica y es fácil perder un signo. Por eso conviene el método que deja menos ecuaciones.
+
+Y eso se sabe mirando el dibujo. El análisis nodal pone una incógnita por nodo, y las fuentes de voltaje le quitan incógnitas. El análisis de mallas pone una incógnita por malla, y las fuentes de corriente le quitan incógnitas. Cuentas, comparas y eliges.
+
+:::analogia
+Para ir a un sitio tienes dos caminos, y los dos llegan. Antes de salir miras el mapa y cuentas las cuadras de cada uno. No hace falta caminarlos para saber cuál es más corto. El mapa hace el papel del dibujo del circuito, y las cuadras hacen el papel de las ecuaciones.
+:::
+
+## Cómo se escribe
+
+### Qué cuenta como ecuación
+
+Aquí una ecuación es una de las que quedan con incógnitas cuando ya cambiaste todo lo que se puede cambiar. Un supernodo pone dos ecuaciones, la del supernodo y la de la fuente, pero con la de la fuente cambias un voltaje por el otro y queda una sola. Con una supermalla pasa igual. Las ecuaciones de control de las fuentes dependientes tampoco cuentan, porque también se cambian.
+
+### La cuenta de nodos
+
+$$ \text{ecuaciones con nodos} = \text{nodos} - 1 - \text{fuentes de voltaje} $$
+
+- "nodos" es el número de nodos del circuito, contando todos.
+- El 1 que se resta es el nodo de referencia, que no es incógnita.
+- "fuentes de voltaje" es el número de fuentes de voltaje, independientes o dependientes.
+
+Cada fuente de voltaje quita una ecuación. Si toca el nodo de referencia, fija el voltaje de su otro nodo. Si no lo toca, forma un supernodo, que junta dos nodos en una sola ecuación.
+
+### La cuenta de mallas
+
+$$ \text{ecuaciones con mallas} = \text{mallas} - \text{fuentes de corriente} $$
+
+- "mallas" es el número de ventanas del dibujo.
+- "fuentes de corriente" es el número de fuentes de corriente, independientes o dependientes.
+
+Cada fuente de corriente quita una ecuación. Si está en el borde, fija la corriente de su malla. Si está entre dos mallas, forma una supermalla, que junta dos mallas en una sola ecuación.
+
+Las dos cuentas valen para los circuitos de estas lecciones.
+
+:::idea
+Antes de resolver, cuenta. Con nodos salen tantas ecuaciones como nodos, menos 1, menos las fuentes de voltaje. Con mallas salen tantas como mallas, menos las fuentes de corriente. Conviene el método que deja menos.
+:::
+
+### Si empatan
+
+Mira qué te piden. Un voltaje de nodo sale directo con el análisis nodal. La corriente de una rama del borde sale directa con el de mallas. Si aun así da igual, usa el que prefieras.
+
+### Lo que se ve a simple vista
+
+Con práctica, el dibujo te lo dice antes de contar:
+
+| Qué ves | Suele convenir |
+|---|---|
+| Muchas ramas entre pocos nodos | nodos |
+| Muchos elementos uno tras otro y pocas ventanas | mallas |
+| Varias fuentes de voltaje | nodos |
+| Varias fuentes de corriente | mallas |
+
+Es una pista. La cuenta es la que decide.
+
+## Ejemplo guiado
+
+### Ejemplo 1. Gana nodos
+
+**Enunciado.** En el circuito de la figura, $R_1$ es de 2 kΩ, $R_2$ es de 6 kΩ y $R_3$ es de 3 kΩ. Elige el método y calcula $V_b$.
+
+![Un circuito de tres ventanas con una fuente de voltaje de 30 V, tres resistores y una fuente de corriente de 3 mA, con los nodos a y b y el símbolo del nodo de referencia](fig-nodos-o-mallas-01.svg)
+<!-- FIGURA:
+Tipo: circuito rectangular con tres ventanas, con las letras de dos nodos y el símbolo del nodo de referencia debajo. Mide 340 unidades de ancho. Los cuatro elementos verticales se reparten a lo ancho con la misma separación. No lleva flechas encima de los cables, arcos de corriente de malla, arco de recorrido ni signos de polaridad fuera de la fuente de voltaje.
+Elementos: cinco elementos. En el lado izquierdo del rectángulo, una fuente de voltaje independiente vertical (círculo con el signo + dentro, en su mitad superior, y el signo − dentro, en su mitad inferior). En el lado superior, un solo resistor horizontal (zigzag), R_1, en el primer tercio, contando desde la izquierda; el segundo tercio y el último tercio del lado superior son cable recto, sin elementos. Hay dos resistores verticales, que van del lado superior al lado inferior: R_2, entre el primer tercio y el segundo, y R_3, entre el segundo tercio y el tercero. En el lado derecho del rectángulo, una fuente de corriente independiente vertical (círculo con una flecha dentro). El lado inferior es un cable recto, sin elementos. Uniones: el extremo superior de la fuente de voltaje se une con un cable, pasando por la esquina superior izquierda, al extremo izquierdo de R_1. El extremo derecho de R_1 llega a un primer punto negro de unión, situado en el lado superior, en la misma vertical que R_2, del que baja un tramo hasta el extremo superior de R_2. De ese primer punto sigue el cable superior hacia la derecha hasta un segundo punto negro de unión, en la misma vertical que R_3, del que baja un tramo hasta el extremo superior de R_3. Del segundo punto el cable superior sigue hacia la derecha, pasa por la esquina superior derecha y baja hasta el extremo superior de la fuente de corriente. Todo ese cable superior, desde el extremo derecho de R_1 hasta la fuente de corriente, es un solo nodo, el b. Los extremos inferiores de la fuente de voltaje, de R_2, de R_3 y de la fuente de corriente se unen todos por el cable inferior, que va de la esquina inferior izquierda a la esquina inferior derecha y tiene dos puntos negros de unión: uno donde llega R_2 y otro donde llega R_3. Hay cuatro puntos negros en total: dos arriba y dos abajo. Símbolo del nodo de referencia: del punto negro de abajo que está bajo R_2 baja un tramo corto de cable vertical, por fuera del rectángulo, que termina en tres rayas horizontales, una debajo de otra y cada una más corta que la de arriba, centradas en ese tramo. Todo el cable inferior es el nodo de referencia.
+Valores: la fuente de voltaje lleva a su izquierda el rótulo "30 V". La fuente de corriente lleva a su derecha el rótulo "3 mA". "R_1" debajo de su resistor. "R_2" y "R_3" a la derecha de los suyos, a la altura de la mitad de cada resistor. En los tres resistores, el número es un subíndice. Ningún resistor lleva su valor en ohmios en la figura: los valores están en el enunciado.
+Flechas: solo la que va dentro del círculo de la fuente de corriente. Es vertical y apunta hacia arriba: su corriente entra al nodo b. No hay flechas encima de los cables.
+Etiquetas: todas en horizontal. Las letras de dos nodos: "a" junto a la esquina superior izquierda, por fuera del rectángulo, y "b" encima del primer punto negro de arriba. El nodo de referencia no lleva letra, y su símbolo no lleva rótulo.
+-->
+
+**Paso 1. Cuenta con nodos.** Hay tres nodos: $a$, $b$ y el de referencia. Hay una fuente de voltaje.
+
+$$ 3 - 1 - 1 = 1\ \text{ecuación} $$
+
+**Paso 2. Cuenta con mallas.** Hay tres ventanas y una fuente de corriente.
+
+$$ 3 - 1 = 2\ \text{ecuaciones} $$
+
+**Paso 3. Elige.** Una ecuación contra dos: conviene el análisis nodal. Además, te piden un voltaje de nodo.
+
+**Paso 4. Resuelve.** La fuente de 30 V fija $V_a = 30\ \text{V}$. En el nodo $b$, la flecha de la fuente de corriente entra: va con signo −.
+
+$$ \frac{V_b - 30\ \text{V}}{2\ \text{k}\Omega} + \frac{V_b}{6\ \text{k}\Omega} + \frac{V_b}{3\ \text{k}\Omega} - 3\ \text{mA} = 0\ \text{mA} $$
+
+Solo con los números, con los voltajes en voltios y las resistencias en kiloohmios, cada término sale en miliamperios. Multiplica todo por 6:
+
+$$ 3 \cdot (V_b - 30) + V_b + 2\,V_b - 18 = 0 \qquad 6\,V_b = 108 \qquad V_b = 18\ \text{V} $$
+
+**Comprobación.** Al nodo $b$ entran $\dfrac{30\ \text{V} - 18\ \text{V}}{2\ \text{k}\Omega} = 6\ \text{mA}$ por $R_1$ y 3 mA por la fuente de corriente. Salen $\dfrac{18\ \text{V}}{6\ \text{k}\Omega} = 3\ \text{mA}$ por $R_2$ y $\dfrac{18\ \text{V}}{3\ \text{k}\Omega} = 6\ \text{mA}$ por $R_3$. Entran 9 mA y salen 9 mA.
+
+**Respuesta:** $\boxed{V_b = 18\ \text{V}}$, con el análisis nodal
+
+### Ejemplo 2. Gana mallas
+
+**Enunciado.** En el circuito de la figura, $R_1$ es de 3 kΩ, $R_2$ es de 6 kΩ, $R_3$ es de 1 kΩ y $R_4$ es de 5 kΩ. Elige el método y calcula la corriente que baja por $R_4$.
+
+![Un circuito de dos ventanas con una fuente de corriente de 4 mA y cuatro resistores, con las corrientes de malla I_1 e I_2](fig-nodos-o-mallas-02.svg)
+<!-- FIGURA:
+Tipo: circuito rectangular con dos ventanas, con un arco de corriente de malla dentro de cada ventana. Mide 340 unidades de ancho. No lleva flechas de corriente encima de los cables, letras de nodos, símbolo del nodo de referencia ni signos de polaridad.
+Elementos: cinco elementos. En el lado izquierdo del rectángulo, una fuente de corriente independiente vertical (círculo con una flecha dentro). En el lado superior hay dos resistores horizontales (zigzag): R_1 en la mitad izquierda y R_3 en la mitad derecha. En el centro, un resistor vertical, R_2, que va del lado superior al lado inferior y divide el rectángulo en dos ventanas. En el lado derecho del rectángulo, un resistor vertical, R_4. El lado inferior es un cable recto, sin elementos. Uniones: el extremo superior de la fuente de corriente se une con un cable, pasando por la esquina superior izquierda, al extremo izquierdo de R_1. El extremo derecho de R_1, el extremo izquierdo de R_3 y el extremo superior de R_2 se unen en un punto negro de unión, situado en el lado superior, en la misma vertical que R_2. El extremo derecho de R_3 se une con un cable, pasando por la esquina superior derecha, al extremo superior de R_4. Los extremos inferiores de la fuente de corriente, de R_2 y de R_4 se unen por el cable inferior, que va de la esquina inferior izquierda a la esquina inferior derecha y tiene un punto negro de unión donde llega R_2. Hay dos puntos negros en total, los dos en la misma vertical que R_2.
+Valores: la fuente de corriente lleva a su izquierda el rótulo "4 mA". "R_1" y "R_3" debajo de sus resistores, pegados a ellos, sin tocar los arcos. "R_2" a la derecha de su resistor, a la altura del tercio superior del resistor, para que no toque el arco de la ventana derecha. "R_4" a la derecha de su resistor, a la altura de la mitad del resistor. En los cuatro resistores, el número es un subíndice. Ningún resistor lleva su valor en ohmios en la figura: los valores están en el enunciado.
+Flechas: tres. La de la fuente de corriente es la que va dentro de su círculo: es vertical y apunta hacia arriba (va en el mismo sentido que el arco de la ventana izquierda al pasar por ese lado). Las otras dos son los arcos de corriente de malla, uno centrado dentro de cada ventana: cada uno es un arco de línea continua, casi un círculo completo, con una punta de flecha en su extremo, que gira en sentido horario. No tocan ningún elemento, cable ni rótulo. El arco de la ventana izquierda lleva en su centro el rótulo "I_1" y el de la ventana derecha lleva en su centro el rótulo "I_2": la I es una letra de cantidad y el número es un subíndice. No hay flechas encima de los cables.
+Etiquetas: ninguna más. Las ventanas no llevan los textos "malla 1" ni "malla 2".
+-->
+
+**Paso 1. Cuenta con nodos.** Hay cuatro nodos: el cable entre la fuente y $R_1$, el punto donde se unen $R_1$, $R_2$ y $R_3$, el cable entre $R_3$ y $R_4$, y el cable de abajo. El primero también cuenta, aunque solo le lleguen dos elementos: su voltaje sería una incógnita más. No hay fuentes de voltaje.
+
+$$ 4 - 1 - 0 = 3\ \text{ecuaciones} $$
+
+**Paso 2. Cuenta con mallas.** Hay dos ventanas y una fuente de corriente.
+
+$$ 2 - 1 = 1\ \text{ecuación} $$
+
+**Paso 3. Elige.** Una ecuación contra tres: conviene el análisis de mallas. Además, $R_4$ está en el borde, y su corriente hacia abajo es $I_2$.
+
+**Paso 4. Resuelve.** La fuente de corriente está en el borde y su flecha va en el sentido de la malla 1: $I_1 = 4\ \text{mA}$. En la malla 2 pasas por $R_2$, que tiene al otro lado la malla 1, por $R_3$ y por $R_4$.
+
+$$ 6\ \text{k}\Omega \cdot (I_2 - 4\ \text{mA}) + 1\ \text{k}\Omega \cdot I_2 + 5\ \text{k}\Omega \cdot I_2 = 0\ \text{V} $$
+
+Solo con los números, con las resistencias en kiloohmios y las corrientes en miliamperios, cada término sale en voltios.
+
+$$ 6\,I_2 - 24 + I_2 + 5\,I_2 = 0 \qquad 12\,I_2 = 24 \qquad I_2 = 2\ \text{mA} $$
+
+**Comprobación.** Por $R_2$ bajan $4\ \text{mA} - 2\ \text{mA} = 2\ \text{mA}$, y su voltaje es $6\ \text{k}\Omega \cdot 2\ \text{mA} = 12\ \text{V}$. $R_3$ y $R_4$ llevan 2 mA y tienen $1\ \text{k}\Omega \cdot 2\ \text{mA} = 2\ \text{V}$ y $5\ \text{k}\Omega \cdot 2\ \text{mA} = 10\ \text{V}$. Suman 12 V, lo mismo que $R_2$, como pide la ley de voltajes de Kirchhoff (LVK) en la malla 2.
+
+**Respuesta:** $\boxed{2\ \text{mA}}$, con el análisis de mallas
+
+## Errores comunes
+
+:::cuidado
+- **Elegir por costumbre.** Si siempre usas el mismo método, muchas veces haces trabajo de más. Contar toma unos segundos.
+- **No contar el nodo de referencia.** En la cuenta entran todos los nodos, y después se resta 1.
+- **Saltarse un nodo de dos elementos.** El cable que une dos elementos uno tras otro también es un nodo, y con el análisis nodal su voltaje es una incógnita.
+- **Contar puntos negros en lugar de nodos.** Un cable entero es un solo nodo, tenga los puntos negros que tenga.
+- **Contar dos ecuaciones por un supernodo o por una supermalla.** La ecuación de la fuente se cambia en la otra. Queda una.
+- **Restar las fuentes equivocadas.** Las de voltaje ayudan al análisis nodal. Las de corriente ayudan al de mallas.
+:::
+
+## En la práctica
+
+:::practica
+Cuando un resultado importa, resolver por un método y comprobar por el otro es de las mejores revisiones que hay: es difícil cometer el mismo error dos veces por caminos distintos.
+
+En un examen, contar antes de empezar te ahorra tiempo en los circuitos grandes.
+
+En la lección siguiente verás cómo resolver un circuito con un programa de simulación, que sirve para comprobar lo que haces a mano.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+En el circuito de la figura no hay valores. Cuenta cuántas ecuaciones pide cada método y di cuál conviene.
+
+![Un circuito de tres ventanas con una fuente de corriente y cinco resistores, sin valores](fig-nodos-o-mallas-e1.svg)
+<!-- FIGURA:
+Tipo: circuito rectangular con tres ventanas, sin valores numéricos. Mide 340 unidades de ancho. Los cuatro elementos verticales se reparten a lo ancho con la misma separación. No lleva flechas encima de los cables, arcos de corriente de malla, letras de nodos, símbolo del nodo de referencia ni signos de polaridad.
+Elementos: seis elementos. En el lado izquierdo del rectángulo, una fuente de corriente independiente vertical (círculo con una flecha dentro). Hay dos resistores verticales (zigzag), que van del lado superior al lado inferior: R_1, entre el primer tercio y el segundo, contando desde la izquierda, y R_3, entre el segundo tercio y el tercero. En el lado superior hay dos resistores horizontales: R_2 en el segundo tercio y R_4 en el último tercio; el primer tercio del lado superior es cable recto, sin elementos. En el lado derecho del rectángulo, un resistor vertical, R_5. El lado inferior es un cable recto, sin elementos. Uniones: el extremo superior de la fuente de corriente se une con un cable, pasando por la esquina superior izquierda, a un primer punto negro de unión, situado en el lado superior, en la misma vertical que R_1. De ese primer punto salen otros dos tramos: uno hacia abajo, hasta el extremo superior de R_1, y otro hacia la derecha, hasta el extremo izquierdo de R_2. El extremo derecho de R_2, el extremo izquierdo de R_4 y el extremo superior de R_3 se unen en un segundo punto negro de unión, situado en el lado superior, en la misma vertical que R_3. El extremo derecho de R_4 se une con un cable, pasando por la esquina superior derecha, al extremo superior de R_5. Los extremos inferiores de la fuente de corriente, de R_1, de R_3 y de R_5 se unen todos por el cable inferior, que va de la esquina inferior izquierda a la esquina inferior derecha y tiene dos puntos negros de unión: uno donde llega R_1 y otro donde llega R_3. Hay cuatro puntos negros en total: dos arriba y dos abajo.
+Valores: la fuente de corriente lleva a su izquierda el rótulo "I_s", donde la I es una letra de cantidad y la s es un subíndice. "R_1" y "R_3" a la derecha de sus resistores, a la altura de la mitad de cada resistor. "R_2" y "R_4" debajo de los suyos. "R_5" a la derecha del suyo, a la altura de la mitad del resistor. En los cinco resistores, el número es un subíndice. Ningún elemento lleva valor con número.
+Flechas: solo la que va dentro del círculo de la fuente de corriente. Es vertical y apunta hacia arriba. No hay flechas encima de los cables.
+Etiquetas: ninguna.
+-->
+
+:::solucion
+**Paso 1.** Cuenta los nodos. Arriba hay tres: el cable que une la fuente, $R_1$ y $R_2$; el punto donde se unen $R_2$, $R_3$ y $R_4$; y el cable que une $R_4$ con $R_5$. Con el cable de abajo son cuatro. No hay fuentes de voltaje.
+
+$$ 4 - 1 - 0 = 3\ \text{ecuaciones con nodos} $$
+
+**Paso 2.** Cuenta las mallas. Hay tres ventanas y una fuente de corriente, que está en el borde y fija la corriente de su malla.
+
+$$ 3 - 1 = 2\ \text{ecuaciones con mallas} $$
+
+**Paso 3.** Compara. Dos ecuaciones contra tres: conviene el análisis de mallas.
+
+**Comprobación.** Repasa la cuenta de otra forma. Con nodos, las incógnitas serían los voltajes de los tres nodos de arriba, y ninguna fuente fija ninguno: tres. Con mallas, las incógnitas serían las corrientes de la segunda y la tercera ventana, porque la de la primera la fija la fuente: dos.
+
+**Respuesta:** $\boxed{3\ \text{ecuaciones}}$ con nodos y $\boxed{2\ \text{ecuaciones}}$ con mallas. Conviene el análisis de mallas
+:::
+
+### Ejercicio 2 (nivel 2)
+
+En el circuito de la figura, la fuente de la izquierda es de 18 V, la fuente de la derecha es de 6 V, $R_1$ es de 3 kΩ, $R_2$ es de 6 kΩ y $R_3$ es de 2 kΩ.
+
+a) Cuenta cuántas ecuaciones pide cada método y elige uno.
+
+b) Calcula $V_b$.
+
+c) Calcula la corriente que va de $b$ hacia $c$ por $R_3$.
+
+![Un circuito de dos ventanas con una fuente de voltaje de 18 V, tres resistores y una fuente de voltaje de 6 V, con los nodos a, b y c y el símbolo del nodo de referencia](fig-nodos-o-mallas-e2.svg)
+<!-- FIGURA:
+Tipo: circuito rectangular con dos ventanas, con las letras de tres nodos y el símbolo del nodo de referencia debajo. Mide 340 unidades de ancho. No lleva flechas de corriente, arcos de corriente de malla, arco de recorrido ni signos de polaridad fuera de las fuentes.
+Elementos: cinco elementos. En el lado izquierdo del rectángulo, una fuente de voltaje independiente vertical (círculo con el signo + dentro, en su mitad superior, y el signo − dentro, en su mitad inferior). En el lado superior hay dos resistores horizontales (zigzag): R_1 en la mitad izquierda y R_3 en la mitad derecha. En el centro, un resistor vertical, R_2, que va del lado superior al lado inferior y divide el rectángulo en dos ventanas. En el lado derecho del rectángulo, otra fuente de voltaje independiente vertical, con la misma polaridad que la primera: el signo + dentro, en su mitad superior, y el signo − dentro, en su mitad inferior. El lado inferior es un cable recto, sin elementos. Uniones: el extremo superior de la fuente de la izquierda se une con un cable, pasando por la esquina superior izquierda, al extremo izquierdo de R_1. El extremo derecho de R_1, el extremo izquierdo de R_3 y el extremo superior de R_2 se unen en un punto negro de unión, situado en el lado superior, en la misma vertical que R_2. El extremo derecho de R_3 se une con un cable, pasando por la esquina superior derecha, al extremo superior de la fuente de la derecha. Los extremos inferiores de las dos fuentes y de R_2 se unen por el cable inferior, que va de la esquina inferior izquierda a la esquina inferior derecha y tiene un punto negro de unión donde llega R_2. Hay dos puntos negros en total, los dos en la misma vertical que R_2. Símbolo del nodo de referencia: del punto negro de abajo baja un tramo corto de cable vertical, por fuera del rectángulo, que termina en tres rayas horizontales, una debajo de otra y cada una más corta que la de arriba, centradas en ese tramo. Todo el cable inferior es el nodo de referencia.
+Valores: la fuente de la izquierda lleva a su izquierda el rótulo "18 V". La fuente de la derecha lleva a su derecha el rótulo "6 V". "R_1" y "R_3" debajo de sus resistores. "R_2" a la derecha de su resistor, a la altura de la mitad del resistor. En los tres resistores, el número es un subíndice. Ningún resistor lleva su valor en ohmios en la figura: los valores están en el enunciado.
+Flechas: ninguna.
+Etiquetas: todas en horizontal. Las letras de tres nodos: "a" junto a la esquina superior izquierda, por fuera del rectángulo, "b" encima del punto negro de arriba y "c" junto a la esquina superior derecha, por fuera del rectángulo. El nodo de referencia no lleva letra, y su símbolo no lleva rótulo.
+-->
+
+:::solucion
+**Paso 1.** Para el literal a), cuenta. Hay cuatro nodos, $a$, $b$, $c$ y el de referencia, y dos fuentes de voltaje. Hay dos ventanas y ninguna fuente de corriente.
+
+$$ 4 - 1 - 2 = 1\ \text{ecuación con nodos} \qquad 2 - 0 = 2\ \text{ecuaciones con mallas} $$
+
+Conviene el análisis nodal. Además, el literal b) pide un voltaje de nodo.
+
+**Paso 2.** Anota lo que conoces. Las dos fuentes tienen el terminal − en el nodo de referencia: $V_a = 18\ \text{V}$ y $V_c = 6\ \text{V}$. La única incógnita es $V_b$.
+
+**Paso 3.** Para el literal b), escribe la ley de corrientes de Kirchhoff (LCK) en el nodo $b$. Llegan $R_1$, que tiene al otro lado el nodo $a$, $R_2$, que tiene al otro lado la referencia, y $R_3$, que tiene al otro lado el nodo $c$.
+
+$$ \frac{V_b - 18\ \text{V}}{3\ \text{k}\Omega} + \frac{V_b}{6\ \text{k}\Omega} + \frac{V_b - 6\ \text{V}}{2\ \text{k}\Omega} = 0\ \text{mA} $$
+
+**Paso 4.** Despeja. Solo con los números, con los voltajes en voltios y las resistencias en kiloohmios, cada término sale en miliamperios. Multiplica todo por 6:
+
+$$ 2 \cdot (V_b - 18) + V_b + 3 \cdot (V_b - 6) = 0 $$
+
+$$ 2\,V_b - 36 + V_b + 3\,V_b - 18 = 0 \qquad 6\,V_b = 54 \qquad V_b = 9\ \text{V} $$
+
+**Paso 5.** Para el literal c), el nodo de donde sale la corriente es $b$, así que su voltaje va primero. Voltios entre kiloohmios da miliamperios.
+
+$$ \frac{V_b - V_c}{R_3} = \frac{9\ \text{V} - 6\ \text{V}}{2\ \text{k}\Omega} = 1.5\ \text{mA} $$
+
+**Comprobación.** Al nodo $b$ entran $\dfrac{18\ \text{V} - 9\ \text{V}}{3\ \text{k}\Omega} = 3\ \text{mA}$ por $R_1$. Salen $\dfrac{9\ \text{V}}{6\ \text{k}\Omega} = 1.5\ \text{mA}$ por $R_2$ y 1.5 mA por $R_3$. Entra lo mismo que sale.
+
+**Respuesta:** a) $\boxed{1\ \text{ecuación}}$ con nodos y $\boxed{2\ \text{ecuaciones}}$ con mallas; conviene el análisis nodal b) $\boxed{V_b = 9\ \text{V}}$ c) $\boxed{1.5\ \text{mA}}$
+:::
+
+### Ejercicio 3 (nivel 3)
+
+En el circuito de la figura, la fuente es de 16 V, $R_1$ es de 2 kΩ, $R_2$ es de 4 kΩ, $R_3$ es de 1 kΩ y $R_4$ es de 3 kΩ.
+
+a) Cuenta cuántas ecuaciones pide cada método y elige uno, pensando en lo que piden los otros dos literales.
+
+b) Calcula la corriente que baja por $R_4$.
+
+c) Calcula la potencia que absorbe la fuente.
+
+![Un circuito de dos ventanas con una fuente de voltaje de 16 V y cuatro resistores](fig-nodos-o-mallas-e3.svg)
+<!-- FIGURA:
+Tipo: circuito rectangular con dos ventanas. Mide 340 unidades de ancho. No lleva flechas de corriente, arcos de corriente de malla, letras de nodos, símbolo del nodo de referencia ni signos de polaridad fuera de la fuente.
+Elementos: cinco elementos. En el lado izquierdo del rectángulo, una fuente de voltaje independiente vertical (círculo con el signo + dentro, en su mitad superior, y el signo − dentro, en su mitad inferior). En el lado superior hay dos resistores horizontales (zigzag): R_1 en la mitad izquierda y R_3 en la mitad derecha. En el centro, un resistor vertical, R_2, que va del lado superior al lado inferior y divide el rectángulo en dos ventanas. En el lado derecho del rectángulo, un resistor vertical, R_4. El lado inferior es un cable recto, sin elementos. Uniones: el extremo superior de la fuente se une con un cable, pasando por la esquina superior izquierda, al extremo izquierdo de R_1. El extremo derecho de R_1, el extremo izquierdo de R_3 y el extremo superior de R_2 se unen en un punto negro de unión, situado en el lado superior, en la misma vertical que R_2. El extremo derecho de R_3 se une con un cable, pasando por la esquina superior derecha, al extremo superior de R_4. Los extremos inferiores de la fuente, de R_2 y de R_4 se unen por el cable inferior, que va de la esquina inferior izquierda a la esquina inferior derecha y tiene un punto negro de unión donde llega R_2. Hay dos puntos negros en total, los dos en la misma vertical que R_2.
+Valores: la fuente lleva a su izquierda el rótulo "16 V". "R_1" y "R_3" debajo de sus resistores. "R_2" a la derecha de su resistor, a la altura de la mitad del resistor, y "R_4" a la derecha del suyo, a la misma altura. En los cuatro resistores, el número es un subíndice. Ningún resistor lleva su valor en ohmios en la figura: los valores están en el enunciado.
+Flechas: ninguna.
+Etiquetas: ninguna.
+-->
+
+:::solucion
+**Paso 1.** Para el literal a), cuenta. Hay cuatro nodos: el cable entre la fuente y $R_1$, el punto donde se unen $R_1$, $R_2$ y $R_3$, el cable entre $R_3$ y $R_4$, y el cable de abajo. Hay una fuente de voltaje. Hay dos ventanas y ninguna fuente de corriente.
+
+$$ 4 - 1 - 1 = 2\ \text{ecuaciones con nodos} \qquad 2 - 0 = 2\ \text{ecuaciones con mallas} $$
+
+Empatan. Lo que piden decide: $R_4$ y la fuente están en el borde, y sus corrientes son directamente corrientes de malla. Conviene el análisis de mallas.
+
+**Paso 2.** Dibuja las corrientes de malla en sentido horario: $I_1$ en la ventana izquierda e $I_2$ en la derecha. Escribe la LVK en la malla 1. Entras a la fuente por su terminal −. $R_1$ es solo de esta malla y $R_2$ tiene al otro lado la malla 2.
+
+$$ -16\ \text{V} + 2\ \text{k}\Omega \cdot I_1 + 4\ \text{k}\Omega \cdot (I_1 - I_2) = 0\ \text{V} $$
+
+Solo con los números, con las resistencias en kiloohmios y las corrientes en miliamperios, cada término sale en voltios. Abre el paréntesis, junta términos, pasa el 16 al otro lado y divide todo entre 2:
+
+$$ 6\,I_1 - 4\,I_2 = 16 \qquad 3\,I_1 - 2\,I_2 = 8 $$
+
+**Paso 3.** Escribe la LVK en la malla 2. Pasas por $R_2$, por $R_3$ y por $R_4$.
+
+$$ 4\ \text{k}\Omega \cdot (I_2 - I_1) + 1\ \text{k}\Omega \cdot I_2 + 3\ \text{k}\Omega \cdot I_2 = 0\ \text{V} $$
+
+Solo con los números, abre el paréntesis y junta términos:
+
+$$ -4\,I_1 + 8\,I_2 = 0 \qquad I_1 = 2\,I_2 $$
+
+**Paso 4.** Cambia $I_1$ por $2\,I_2$ en la ecuación del paso 2 y despeja.
+
+$$ 3 \cdot (2\,I_2) - 2\,I_2 = 8 \qquad 4\,I_2 = 8 \qquad I_2 = 2\ \text{mA} $$
+
+Y entonces $I_1 = 2 \cdot 2\ \text{mA} = 4\ \text{mA}$. La malla 2 pasa por $R_4$ hacia abajo, así que la respuesta del literal b) es $I_2$: 2 mA.
+
+**Paso 5.** Para el literal c), por la fuente pasa $I_1$, que sale por su terminal +, es decir, entra por el terminal −. No se cumple la convención pasiva de signos, y la fórmula lleva signo menos. Voltios por miliamperios da milivatios.
+
+$$ P = -16\ \text{V} \cdot 4\ \text{mA} = -64\ \text{mW} $$
+
+Es negativa: la fuente entrega 64 mW.
+
+**Comprobación.** Por $R_2$ bajan $4\ \text{mA} - 2\ \text{mA} = 2\ \text{mA}$. Los cuatro resistores disipan, de $R_1$ a $R_4$:
+
+$$ (4\ \text{mA})^{2} \cdot 2\ \text{k}\Omega = 32\ \text{mW} \qquad (2\ \text{mA})^{2} \cdot 4\ \text{k}\Omega = 16\ \text{mW} $$
+
+$$ (2\ \text{mA})^{2} \cdot 1\ \text{k}\Omega = 4\ \text{mW} \qquad (2\ \text{mA})^{2} \cdot 3\ \text{k}\Omega = 12\ \text{mW} $$
+
+Suman 64 mW, lo que entrega la fuente.
+
+**Respuesta:** a) $\boxed{2\ \text{ecuaciones}}$ con cada método; conviene el análisis de mallas por lo que se pide b) $\boxed{2\ \text{mA}}$ c) $\boxed{P = -64\ \text{mW}}$, la fuente entrega 64 mW
+:::
+
+## Resumen
+
+- Los dos métodos resuelven el mismo circuito. Conviene el que deja menos ecuaciones.
+- Con nodos: número de nodos, menos 1, menos las fuentes de voltaje.
+- Con mallas: número de mallas, menos las fuentes de corriente.
+- Si empatan, decide lo que te piden: un voltaje de nodo sale directo con nodos, y la corriente de una rama del borde sale directa con mallas.
+- Resolver por un método y comprobar por el otro es una buena revisión.

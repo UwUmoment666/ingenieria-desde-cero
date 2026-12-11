@@ -1,0 +1,128 @@
+# Longitud de arco en paramétricas y polares
+
+En esta lección aprendes a medir curvas que no son gráficas de una función, como un círculo, la cicloide o la cardioide. Es la misma idea de la lección anterior: Pitágoras en cada pedacito. Solo cambia la variable con la que se recorre la curva.
+
+## La idea
+
+En una curva paramétrica, cuando $t$ avanza $dt$, el punto se mueve $\dfrac{dx}{dt}\,dt$ en horizontal y $\dfrac{dy}{dt}\,dt$ en vertical. La hipotenusa es $\sqrt{\left(\dfrac{dx}{dt}\right)^2 + \left(\dfrac{dy}{dt}\right)^2}\,dt$. Si $t$ es el tiempo, la raíz es la rapidez del punto, y la longitud es la distancia recorrida.
+
+:::analogia
+Es como el cuentakilómetros de un auto. No le importa hacia dónde vas: suma lo rápido que vas en cada instante, y al final dice cuánto recorriste.
+:::
+
+## Cómo se escribe
+
+### Paramétricas
+
+Si la curva $x(t)$, $y(t)$ se recorre una sola vez con $t$ de $\alpha$ a $\beta$:
+
+$$ s = \int_\alpha^\beta \sqrt{\left(\frac{dx}{dt}\right)^2 + \left(\frac{dy}{dt}\right)^2}\,dt $$
+
+### Polares
+
+Con $x = r\cos\theta$ y $y = r\sin\theta$, la suma de los cuadrados de las derivadas se simplifica a $r^2 + \left(\dfrac{dr}{d\theta}\right)^2$:
+
+$$ s = \int_\alpha^\beta \sqrt{r^2 + \left(\frac{dr}{d\theta}\right)^2}\,d\theta $$
+
+Como en el área en polares, los límites deben recorrer la curva una sola vez.
+
+:::idea
+Paramétricas: $s = \int\sqrt{\left(\dfrac{dx}{dt}\right)^2 + \left(\dfrac{dy}{dt}\right)^2}\,dt$. Polares: $s = \int\sqrt{r^2 + \left(\dfrac{dr}{d\theta}\right)^2}\,d\theta$. Siempre recorriendo la curva una sola vez.
+:::
+
+## Ejemplo guiado
+
+**Enunciado.** Halla la longitud de a) el círculo $x = 2\cos t$, $y = 2\sin t$, con $0 \le t \le 2\pi$, y b) un arco de la cicloide $x = t - \sin t$, $y = 1 - \cos t$, con $0 \le t \le 2\pi$.
+
+**Paso 1. a).** $\dfrac{dx}{dt} = -2\sin t$, $\dfrac{dy}{dt} = 2\cos t$. La suma de cuadrados es $4\sin^2 t + 4\cos^2 t = 4$. $s = \int_0^{2\pi} 2\,dt = 4\pi$.
+
+**Paso 2. b), derivadas.** $\dfrac{dx}{dt} = 1 - \cos t$, $\dfrac{dy}{dt} = \sin t$. La suma de cuadrados es $1 - 2\cos t + \cos^2 t + \sin^2 t = 2 - 2\cos t$.
+
+**Paso 3. b), identidad.** $1 - \cos t = 2\sin^2\dfrac{t}{2}$, así que $2 - 2\cos t = 4\sin^2\dfrac{t}{2}$. En $[0, 2\pi]$, $\sin\dfrac{t}{2} \ge 0$, y la raíz es $2\sin\dfrac{t}{2}$.
+
+**Paso 4. b), integrar.** $\int_0^{2\pi} 2\sin\dfrac{t}{2}\,dt = -4\cos\dfrac{t}{2}\Big|_0^{2\pi} = -4(-1) + 4 = 8$.
+
+![Un arco de la cicloide x = t − sin t, y = 1 − cos t](fig-longitud-de-arco-parametrica-y-polar-01.svg)
+<!-- FIGURA:
+Tipo: gráfica, ancho 340, con la misma escala en los dos ejes.
+Elementos: eje x de −0.5 a 7 con marcas en 1, 2, 3, 4, 5 y 6. Eje y de −0.3 a 2.6 con marcas en 1 y 2. La curva x = t − sin t, y = 1 − cos t en línea continua, para t de 0 a 2π: empieza en (0, 0), sube hasta su punto más alto en (3.14, 2) y baja a (6.28, 0). En (0, 0) y en (6.28, 0) la curva llega al eje x en dirección vertical, formando una punta. Puntos marcados en (0, 0), (3.14, 2) y (6.28, 0). Comprobación: con t = π/2 pasa por (0.57, 1).
+Valores: las marcas de los ejes llevan sus números.
+Flechas: solo las puntas de los ejes.
+Etiquetas: "(π, 2)" arriba de su punto. "(2π, 0)" debajo de su punto, a la derecha. "longitud 8" arriba de la curva, a la derecha de su punto más alto. Ejes con su letra junto a la punta.
+-->
+
+**Comprobación.** a) $2\pi r = 2\pi \cdot 2$. b) La cicloide sube 2 y baja 2 mientras avanza $2\pi \approx 6.28$: debe medir más que 6.28, y menos que el camino "subir 2, avanzar 6.28, bajar 2", que suma 10.28. 8 lo cumple.
+
+**Respuesta:** a) $\boxed{4\pi}$; b) $\boxed{8}$
+
+## Errores comunes
+
+:::cuidado
+- **Quitar la raíz de un cuadrado sin mirar el signo.** $\sqrt{4\sin^2\dfrac{t}{2}} = 2\left\lvert\sin\dfrac{t}{2}\right\rvert$; si el seno cambia de signo en el intervalo, hay que partir o usar simetría.
+- **Recorrer la curva dos veces.** Si $t$ da dos vueltas, la longitud sale el doble.
+- **En polares, olvidar el $r^2$.** No basta con $\dfrac{dr}{d\theta}$: un círculo tiene $\dfrac{dr}{d\theta} = 0$ y su longitud no es 0.
+:::
+
+## En la práctica
+
+:::practica
+La cicloide es la curva que dibuja un punto de una rueda que avanza sin resbalar. Con este resultado, cada vuelta de una rueda de radio 1 hace que un punto de su borde recorra 8, aunque el auto solo avance $2\pi \approx 6.28$. En robótica, la longitud de una trayectoria paramétrica dice cuánto se mueve una herramienta y cuánto tarda.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 2)
+
+Halla la longitud de $x = t^2$, $y = \dfrac{2}{3}t^3$, con $0 \le t \le 1$.
+
+:::solucion
+**Paso 1.** $\dfrac{dx}{dt} = 2t$, $\dfrac{dy}{dt} = 2t^2$. Suma de cuadrados: $4t^2 + 4t^4 = 4t^2(1 + t^2)$.
+
+**Paso 2.** Con $t \ge 0$, la raíz es $2t\sqrt{1 + t^2}$.
+
+**Paso 3.** Con $u = 1 + t^2$: $\int_0^1 2t\sqrt{1 + t^2}\,dt = \dfrac{2}{3}(1 + t^2)^{3/2}\Big|_0^1 = \dfrac{2}{3}\left(2\sqrt{2} - 1\right)$.
+
+**Comprobación.** $\approx 1.219$. La curva va de $(0, 0)$ a $\left(1, \dfrac{2}{3}\right)$; el segmento mide $\approx 1.202$, un poco menos.
+
+**Respuesta:** $\boxed{\dfrac{2}{3}\left(2\sqrt{2} - 1\right)}$
+:::
+
+### Ejercicio 2 (nivel 3)
+
+Halla la longitud de la cardioide $r = 1 + \cos\theta$.
+
+:::solucion
+**Paso 1.** $\dfrac{dr}{d\theta} = -\sin\theta$. $r^2 + \left(\dfrac{dr}{d\theta}\right)^2 = 1 + 2\cos\theta + \cos^2\theta + \sin^2\theta = 2 + 2\cos\theta$.
+
+**Paso 2. Identidad.** $1 + \cos\theta = 2\cos^2\dfrac{\theta}{2}$, así que la raíz es $2\left\lvert\cos\dfrac{\theta}{2}\right\rvert$.
+
+**Paso 3. Simetría.** La cardioide es simétrica respecto del eje $x$: se mide la mitad de arriba, con $\theta$ de 0 a $\pi$, donde $\cos\dfrac{\theta}{2} \ge 0$, y se duplica.
+
+**Paso 4.** $2\int_0^\pi 2\cos\dfrac{\theta}{2}\,d\theta = 2 \cdot 4\sin\dfrac{\theta}{2}\Big|_0^\pi = 8$.
+
+**Comprobación.** La curva cerrada pasa por el polo y por $(2, 0)$, así que mide más que ir y volver entre esos dos puntos, $2 \cdot 2 = 4$; 8 lo cumple.
+
+**Respuesta:** $\boxed{8}$
+:::
+
+### Ejercicio 3 (nivel 2)
+
+Halla la longitud de la espiral $r = e^\theta$ con $0 \le \theta \le 1$.
+
+:::solucion
+**Paso 1.** $\dfrac{dr}{d\theta} = e^\theta$. $r^2 + \left(\dfrac{dr}{d\theta}\right)^2 = 2e^{2\theta}$, y su raíz es $\sqrt{2}\,e^\theta$.
+
+**Paso 2.** $\int_0^1 \sqrt{2}\,e^\theta\,d\theta = \sqrt{2}(e - 1)$.
+
+**Comprobación.** $\approx 2.43$. La espiral va de $(1, 0)$ a $(e\cos 1, e\sin 1) \approx (1.469, 2.287)$; el segmento entre esos puntos mide $\approx 2.34$, un poco menos.
+
+**Respuesta:** $\boxed{\sqrt{2}(e - 1)}$
+:::
+
+## Resumen
+
+- Paramétricas: $s = \int\sqrt{\left(\dfrac{dx}{dt}\right)^2 + \left(\dfrac{dy}{dt}\right)^2}\,dt$.
+- Polares: $s = \int\sqrt{r^2 + \left(\dfrac{dr}{d\theta}\right)^2}\,d\theta$.
+- Las curvas se recorren una sola vez; al sacar la raíz de un cuadrado, se mira el signo.
+
+Con esta lección termina la materia. Para repasar, tienes la página de ejercicios tipo examen de cada una de las Unidades 1 a 4.

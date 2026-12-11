@@ -1,0 +1,126 @@
+# Ley de Gauss: flujo y carga encerrada
+
+Ya sabes calcular el flujo por una superficie cerrada. En esta lección descubres que ese flujo tiene un valor sorprendentemente sencillo: solo depende de la carga que hay dentro. Es la ley de Gauss, y en las próximas lecciones la usarás para calcular campos sin integrales.
+
+## La idea
+
+Encierra una carga positiva dentro de una esfera. Todas las líneas de campo que salen de la carga atraviesan la esfera hacia fuera. Si la esfera es más grande, el campo en ella es más débil, pero su área es mayor, y las dos cosas se compensan exactamente: atraviesan las mismas líneas.
+
+Ahora cambia la esfera por una caja, o por una papa de forma rara. Las líneas que salen de la carga tienen que cruzarla igual, porque no tienen otra forma de escapar. El flujo es el mismo.
+
+¿Y una carga que está fuera? Sus líneas entran por un lado de la superficie y salen por el otro: no aportan nada al total. Solo cuenta la carga de dentro, la **carga encerrada**.
+
+:::analogia
+Piensa en una llave de agua abierta dentro de una carpa. Toda el agua que sale de la llave termina cruzando la lona de la carpa, sea grande o pequeña, redonda o cuadrada. La lluvia que cae de fuera entra por un lado y sale por el otro, y no cambia el balance.
+:::
+
+![Tres superficies cerradas alrededor de una misma carga](fig-carga-encerrada-y-ley-de-gauss-01.svg)
+<!-- FIGURA:
+Tipo: ilustración, ancho 340.
+Elementos: una carga puntual con + dentro en el centro. Ocho líneas de campo rectas que salen de ella cada 45°, hasta el borde de la figura. Tres superficies cerradas punteadas alrededor de la carga, sin tocarse entre sí: un círculo de radio 40 centrado en la carga, un cuadrado de 140 de lado centrado en la carga y una curva cerrada irregular, como una papa, que rodea a las dos anteriores.
+Valores: ninguno.
+Flechas: una punta abierta a media línea en cada línea de campo, hacia fuera.
+Etiquetas: "+q" junto a la carga. "1" junto al círculo, "2" junto al cuadrado y "3" junto a la curva irregular. Debajo de la figura: "las tres tienen el mismo flujo".
+-->
+
+## Cómo se escribe
+
+La **ley de Gauss** dice que el flujo eléctrico total por una superficie cerrada es la carga encerrada dividida entre $\varepsilon_0$. Con la suma por caras de la lección "Flujo eléctrico":
+
+$$ \sum E A\cos\theta = \frac{Q_{\text{enc}}}{\varepsilon_0} $$
+
+- La superficie cerrada que se elige para usar la ley se llama **superficie gaussiana**. Es imaginaria: no hace falta que haya algo material ahí.
+- $Q_{\text{enc}}$ es la suma, con signo, de todas las cargas que están dentro. Las de fuera no cuentan.
+- La normal va hacia fuera, como en toda superficie cerrada.
+
+En materias más avanzadas, esta suma se escribe como una integral sobre la superficie cerrada, con el símbolo $\oint$. Es la misma ley.
+
+### Por qué funciona
+
+Para una carga puntual $q$ en el centro de una esfera de radio $r$, el campo en toda la esfera mide $\dfrac{1}{4\pi\varepsilon_0}\dfrac{q}{r^2}$ y sale perpendicular a ella. El flujo es el campo por el área:
+
+$$ \frac{1}{4\pi\varepsilon_0}\,\frac{q}{r^2}\cdot 4\pi r^2 = \frac{q}{\varepsilon_0} $$
+
+El radio se cancela: cualquier esfera da lo mismo. Como las líneas que cruzan la esfera son las que cruzan cualquier otra superficie que encierre la carga, el resultado vale para toda superficie cerrada.
+
+:::idea
+El flujo por cualquier superficie cerrada es la carga encerrada entre $\varepsilon_0$: $\sum EA\cos\theta = Q_{\text{enc}}/\varepsilon_0$. Las cargas de fuera no cambian el flujo total.
+:::
+
+## Ejemplo guiado
+
+**Enunciado.** Una carga de $+5$ nC está dentro de una superficie cerrada. ¿Cuál es el flujo si la superficie es una esfera de 10 cm de radio centrada en la carga? ¿Y si es una caja de 1 m de lado?
+
+**Paso 1. Con la ley de Gauss.** $\Phi_E = \dfrac{Q_{\text{enc}}}{\varepsilon_0} = \dfrac{5 \times 10^{-9}}{8.854 \times 10^{-12}} = 564.7$ N·m²/C.
+
+**Paso 2. La forma.** La ley no pregunta por la forma: la caja da lo mismo.
+
+**Comprobación.** En la esfera: $E = \dfrac{(8.988 \times 10^9)(5 \times 10^{-9})}{0.01} = 4494$ N/C, área $4\pi(0.1)^2 = 0.1257$ m², y $4494 \cdot 0.1257 = 565$ N·m²/C. Coincide.
+
+**Respuesta:** $\boxed{\Phi_E = 565\ \text{N·m}^2/\text{C} \text{ en las dos}}$
+
+## Errores comunes
+
+:::cuidado
+- **Contar las cargas de fuera.** Las cargas de fuera cambian el campo en la superficie, pero no el flujo total.
+- **Pensar que flujo cero quiere decir campo cero.** Si la carga encerrada es cero, el flujo total es cero, pero el campo en la superficie puede no serlo (ejercicio 3).
+- **Olvidar el signo de la carga encerrada.** Una carga negativa encerrada da flujo negativo: el campo entra.
+- **Creer que la superficie gaussiana tiene que ser real.** Es una superficie imaginaria que uno elige para hacer la cuenta.
+:::
+
+## En la práctica
+
+:::practica
+La ley de Gauss no sirve para calcular cualquier campo, pero cuando la carga tiene mucha simetría, como una esfera, un cilindro largo o un plano grande, da el campo en una línea. Las tres lecciones siguientes hacen eso. En la lección "Ley de Gauss" de Teoría Electromagnética se escribe con la integral de superficie; es una buena lectura para profundizar.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+Dentro de una superficie cerrada hay cargas de $+2$ nC, $-5$ nC y $+1$ nC. Fuera hay una de $+10$ nC. ¿Cuál es el flujo total?
+
+:::solucion
+**Paso 1. Carga encerrada.** $Q_{\text{enc}} = 2 - 5 + 1 = -2$ nC. La de fuera no cuenta.
+
+**Paso 2. Flujo.** $\Phi_E = \dfrac{-2 \times 10^{-9}}{8.854 \times 10^{-12}} = -225.9$ N·m²/C.
+
+**Comprobación.** Es $-\dfrac{2}{5}$ del flujo del ejemplo: $-\dfrac{2}{5}(564.7) = -225.9$.
+
+**Respuesta:** $\boxed{\Phi_E = -226\ \text{N·m}^2/\text{C}}$; el campo entra más de lo que sale.
+:::
+
+### Ejercicio 2 (nivel 2)
+
+Una carga de $+5$ nC está en el centro de un cubo. ¿Cuál es el flujo por cada cara?
+
+:::solucion
+**Paso 1. Total.** $\Phi_E = 564.7$ N·m²/C, como en el ejemplo.
+
+**Paso 2. Por cara.** Con la carga en el centro, las seis caras son iguales vistas desde ella: cada una recibe la sexta parte. $\dfrac{564.7}{6} = 94.12$ N·m²/C.
+
+**Comprobación.** $6 \cdot 94.12 = 564.7$.
+
+**Respuesta:** $\boxed{94.1\ \text{N·m}^2/\text{C} \text{ por cara}}$
+:::
+
+### Ejercicio 3 (nivel 3)
+
+Una superficie cerrada encierra un dipolo entero: $+q$ y $-q$. ¿Cuál es el flujo total? ¿Es cero el campo sobre la superficie?
+
+:::solucion
+**Paso 1. Flujo.** $Q_{\text{enc}} = q - q = 0$, así que $\Phi_E = 0$.
+
+**Paso 2. El campo.** No es cero: cerca de la carga positiva el campo sale de la superficie, y cerca de la negativa entra. Lo que sale por un lado entra por el otro, y la suma da cero.
+
+**Comprobación.** Con las líneas de campo: todas las que salen de $+q$ llegan a $-q$. Las que cruzan la superficie hacia fuera la vuelven a cruzar hacia dentro, así que el número neto que sale es cero.
+
+**Respuesta:** $\boxed{\Phi_E = 0}$, aunque el campo sobre la superficie no es cero.
+:::
+
+## Resumen
+
+- Ley de Gauss: $\sum EA\cos\theta = \dfrac{Q_{\text{enc}}}{\varepsilon_0}$ para cualquier superficie cerrada.
+- Solo cuenta la carga de dentro, con su signo.
+- La forma y el tamaño de la superficie no importan.
+- Flujo cero no quiere decir campo cero.

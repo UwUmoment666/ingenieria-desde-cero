@@ -1,0 +1,134 @@
+# Conjuntos abiertos, cerrados y acotados
+
+En esta lección clasificas regiones enteras, no solo puntos, mirando qué pasa con su borde. Estas tres palabras, abierto, cerrado y acotado, vuelven en la Unidad 3, cuando busques máximos y mínimos.
+
+## La idea
+
+Una región puede quedarse sin su borde, quedarse con todo su borde o quedarse con una parte. Además, puede caber en un círculo o extenderse sin fin. Con esas dos preguntas, qué pasa con el borde y si cabe en algo, ya sabes cómo se comporta.
+
+:::analogia
+Piensa en un terreno con cerca. Si la cerca no es parte del terreno, puedes caminar hacia ella todo lo que quieras sin pisarla nunca: el terreno es abierto. Si la cerca es parte del terreno, el terreno es cerrado. Y si el terreno tiene cerca por todos lados, sin salida al infinito, está acotado.
+:::
+
+## Cómo se escribe
+
+Sea $S$ una región del plano o del espacio. Su **frontera** son sus puntos de frontera, los de la lección "Bola abierta, interior y frontera".
+
+- $S$ es **abierto** si todos sus puntos son interiores. Dicho de otro modo: no contiene ningún punto de su frontera.
+- $S$ es **cerrado** si contiene toda su frontera.
+- $S$ es **acotado** si cabe dentro de alguna bola.
+
+Abierto y cerrado no son contrarios: una región que tiene parte de su frontera y le falta otra parte no es ni abierta ni cerrada. Y hay regiones que son las dos cosas a la vez, como verás en el ejercicio 3.
+
+En una región dibujada, el borde que entra va en línea continua y el que no entra, en discontinua, como en la lección "Funciones de varias variables: dominio, rango y campos". Con eso se lee de un vistazo: todo discontinuo es abierto, todo continuo es cerrado, mezclado es ninguno de los dos.
+
+![Región abierta, cerrada y ni abierta ni cerrada](fig-conjuntos-abiertos-y-cerrados-01.svg)
+<!-- FIGURA:
+Tipo: gráfica en tres paneles lado a lado, ancho 340, sin ejes.
+Elementos: panel izquierdo: un círculo en línea discontinua con su interior rayado. Panel central: el mismo círculo en línea continua con su interior rayado. Panel derecho: un rectángulo con su interior rayado, con el lado izquierdo y el de abajo en línea continua y el lado derecho y el de arriba en línea discontinua.
+Valores: ninguno.
+Flechas: ninguna.
+Etiquetas: "abierto" debajo del panel izquierdo, "cerrado" debajo del central, "ni abierto ni cerrado" debajo del derecho.
+-->
+
+:::idea
+Abierto: no tiene nada de su frontera. Cerrado: tiene toda su frontera. Acotado: cabe en una bola. Una región con parte de su frontera no es ni abierta ni cerrada.
+:::
+
+## Ejemplo guiado
+
+### Ejemplo 1. Discos
+
+**Enunciado.** Clasifica $D_1 = \{ (x, y) \mid x^2 + y^2 < 9 \}$ y $D_2 = \{ (x, y) \mid x^2 + y^2 \le 9 \}$.
+
+**Paso 1. Frontera.** En los dos es la circunferencia $x^2 + y^2 = 9$.
+
+**Paso 2. $D_1$.** No contiene ningún punto de la circunferencia: es abierto.
+
+**Paso 3. $D_2$.** Contiene toda la circunferencia: es cerrado.
+
+**Paso 4. Acotados.** Los dos caben en la bola de radio 4 con centro en el origen.
+
+**Comprobación.** $(3, 0)$ cumple $9 \le 9$ pero no $9 < 9$: está en $D_2$ y no en $D_1$.
+
+**Respuesta:** $\boxed{D_1 \text{ abierto y acotado}}$; $\boxed{D_2 \text{ cerrado y acotado}}$
+
+### Ejemplo 2. Dos regiones más
+
+**Enunciado.** Clasifica $S_1 = \{ (x, y) \mid y \ge x^2 \}$ y $S_2 = \{ (x, y) \mid 1 \le x < 2,\ 0 \le y \le 1 \}$.
+
+**Paso 1. $S_1$.** Es la región encima de la parábola $y = x^2$, con la parábola incluida. Su frontera es la parábola, y la contiene entera: es cerrado. Sube sin fin, así que no cabe en ninguna bola: no es acotado.
+
+**Paso 2. $S_2$.** Es un rectángulo. Contiene los lados $x = 1$, $y = 0$ e $y = 1$, pero no el lado $x = 2$. Tiene parte de su frontera: no es ni abierto ni cerrado. Cabe en la bola de radio 3 con centro en el origen: es acotado.
+
+**Comprobación.** $(2, 0.5)$ está en la frontera de $S_2$ y no cumple $x < 2$: falta en $S_2$, y por eso no es cerrado. $(1, 0.5)$ está en la frontera y en $S_2$: por eso no es abierto.
+
+**Respuesta:** $\boxed{S_1 \text{ cerrado, no acotado}}$; $\boxed{S_2 \text{ ni abierto ni cerrado, acotado}}$
+
+## Errores comunes
+
+:::cuidado
+- **Creer que "no abierto" quiere decir "cerrado".** Una región puede no ser ninguna de las dos.
+- **Mirar solo una parte del borde.** Para decidir hay que revisar toda la frontera, lado por lado.
+- **Confundir acotado con cerrado.** Una parábola rellena es cerrada y no es acotada; un disco sin borde es acotado y no es cerrado.
+:::
+
+## En la práctica
+
+:::practica
+En la Unidad 3 vas a ver que una función continua en una región cerrada y acotada siempre alcanza un máximo y un mínimo. Si a la región le falta borde, o se va al infinito, el máximo puede no existir. Por eso, antes de optimizar, se clasifica la región.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+Clasifica $\{ (x, y) \mid x > 0 \}$, el semiplano a la derecha del eje $y$.
+
+:::solucion
+**Paso 1.** Su frontera es el eje $y$, donde $x = 0$, y no contiene ningún punto de él: es abierto.
+
+**Paso 2.** Se extiende sin fin hacia la derecha: no es acotado.
+
+**Comprobación.** $(0, 5)$ está en la frontera y no cumple $x > 0$.
+
+**Respuesta:** $\boxed{\text{abierto, no acotado}}$
+:::
+
+### Ejercicio 2 (nivel 2)
+
+Halla el dominio de $f(x, y) = \sqrt{4 - x^2 - y^2} + \ln y$ y clasifícalo.
+
+:::solucion
+**Paso 1.** La raíz pide $x^2 + y^2 \le 4$; el logaritmo pide $y > 0$. El dominio es la mitad de arriba del disco de radio 2, con el arco y sin el diámetro.
+
+**Paso 2.** Contiene el arco, que es parte de su frontera, pero no el diámetro, que también lo es: no es ni abierto ni cerrado.
+
+**Paso 3.** Cabe en la bola de radio 3: es acotado.
+
+**Comprobación.** $(0, 2)$ está en el dominio: $\sqrt{0} + \ln 2$ existe. $(1, 0)$ no: $\ln 0$ no existe.
+
+**Respuesta:** $\boxed{\{ (x, y) \mid x^2 + y^2 \le 4,\ y > 0 \}}$, $\boxed{\text{ni abierto ni cerrado, acotado}}$
+:::
+
+### Ejercicio 3 (nivel 3)
+
+¿El plano entero es abierto, cerrado o las dos cosas? ¿Es acotado?
+
+:::solucion
+**Paso 1.** Cualquier bola alrededor de cualquier punto cabe en el plano: todos sus puntos son interiores, así que es abierto.
+
+**Paso 2.** Ninguna bola tiene puntos fuera del plano: no hay puntos de frontera. Entonces contiene "toda su frontera", que no tiene nada, y también es cerrado.
+
+**Paso 3.** No cabe en ninguna bola: no es acotado.
+
+**Comprobación.** Un disco cerrado de radio 1, en cambio, tiene frontera, la circunferencia, y por eso no puede ser abierto.
+
+**Respuesta:** $\boxed{\text{abierto y cerrado a la vez, no acotado}}$
+:::
+
+## Resumen
+
+- Un conjunto es abierto si no tiene ningún punto de su frontera, y cerrado si la tiene entera.
+- Si tiene solo parte de su frontera, no es ni abierto ni cerrado.
+- Es acotado si cabe en una bola.

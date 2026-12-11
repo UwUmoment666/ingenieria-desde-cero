@@ -1,0 +1,263 @@
+# Coordenadas cartesianas, cilíndricas y esféricas
+
+En esta lección aprendes tres maneras de decir dónde está un punto en el espacio y cómo pasar de una a otra. Parece un detalle, pero en esta materia elegir bien las coordenadas es lo que convierte un cálculo imposible en uno de tres líneas.
+
+## La idea
+
+Hasta ahora ubicaste un punto con tres distancias: cuánto avanzas en $x$, cuánto en $y$ y cuánto en $z$. Son las coordenadas **cartesianas**, y funcionan muy bien para cosas con forma de caja.
+
+Pero casi nada en electricidad tiene forma de caja. Un cable es un cilindro largo. Una carga sola afecta por igual en todas las direcciones, como una esfera. Describir un cilindro o una esfera con $x$, $y$ y $z$ se puede, pero es incómodo.
+
+:::analogia
+Piensa en cómo dices dónde queda tu asiento en un estadio redondo. No dices "40 m al este y 30 m al norte del centro de la cancha". Dices a qué distancia del centro estás, hacia qué lado y a qué altura. Usas la forma del estadio a tu favor.
+:::
+
+Esa es la idea de las coordenadas **cilíndricas**: una distancia al eje, un ángulo alrededor del eje y una altura. Copian la forma de un cable.
+
+Las coordenadas **esféricas** copian la forma de una esfera: una distancia al origen y dos ángulos que dicen hacia dónde mirar. Es como ubicar un avión diciendo a qué distancia está y hacia dónde hay que apuntar para verlo.
+
+El punto es el mismo en los tres sistemas. Lo único que cambia son los tres números con los que lo nombras.
+
+## Cómo se escribe
+
+### Coordenadas cilíndricas
+
+Un punto se da con tres números, $(r, \phi, z)$:
+
+- $r$ es la distancia del punto al eje $z$. Nunca es negativa.
+- $\phi$ es el ángulo alrededor del eje $z$, medido desde el eje $x$ hacia el eje $y$.
+- $z$ es la altura, la misma de las cartesianas.
+
+![Un punto ubicado con coordenadas cilíndricas](fig-sistemas-de-coordenadas-01.svg)
+<!-- FIGURA:
+Tipo: ilustración. Tres ejes en perspectiva y un punto ubicado con coordenadas cilíndricas.
+Elementos: tres ejes que salen del mismo origen, cada uno terminado en punta: el eje z hacia arriba, el eje y hacia la derecha y el eje x en diagonal hacia abajo a la izquierda, a 45 grados y más corto. Un punto negro pequeño, arriba a la derecha del origen, sin tocar ningún eje: es el punto P. Tres líneas auxiliares punteadas: una vertical que baja desde P hasta el suelo (el plano de los ejes x e y), donde termina en un punto que se llamará el pie; una que va del origen al pie, sobre el suelo; y una horizontal que va desde P hasta el eje z, paralela a la que va del origen al pie. Un arco punteado sobre el suelo, cerca del origen, que va desde el eje x hasta la línea que une el origen con el pie.
+Valores: ninguno.
+Flechas: ninguna.
+Etiquetas: letras "x", "y" y "z" junto a la punta de cada eje. Junto al punto P, arriba a la derecha, la letra "P". Junto al centro de la línea horizontal que va de P al eje z, encima, la letra "r". Junto al arco, la letra griega "φ". Junto al centro de la línea vertical que baja de P al pie, a su derecha, la letra "z".
+-->
+
+Para pasar de cilíndricas a cartesianas, mira el suelo desde arriba: $r$ es la hipotenusa de un triángulo cuyos catetos son $x$ e $y$.
+
+$$ x = r \cdot \cos\phi \qquad y = r \cdot \sin\phi \qquad z = z $$
+
+Para pasar de cartesianas a cilíndricas:
+
+$$ r = \sqrt{x^2 + y^2} \qquad \phi = \arctan\frac{y}{x} \qquad z = z $$
+
+El seno, el coseno y la arcotangente salen del triángulo rectángulo. Si necesitas repasarlos, están en la lección "Componentes de un vector con su magnitud y su ángulo" de Física: Mecánica y en "Funciones trigonométricas inversas" de Cálculo de una variable.
+
+La arcotangente tiene una trampa: la calculadora no sabe en qué cuadrante está el punto. Si $x$ es negativa, al ángulo que da la calculadora hay que sumarle 180°. Y si $x$ vale cero, la división no se puede hacer: el punto está sobre el eje $y$, con $\phi = 90^\circ$ si $y$ es positiva y $\phi = 270^\circ$ si es negativa. Si ya viste cómo se pasa un número complejo de rectangular a polar, es la misma cuenta.
+
+### Coordenadas esféricas
+
+Un punto se da con tres números, $(r, \theta, \phi)$:
+
+- $r$ es la distancia del punto al origen. Nunca es negativa.
+- $\theta$ es el ángulo medido desde el eje $z$ hacia abajo. Va de 0° (justo arriba) a 180° (justo abajo).
+- $\phi$ es el mismo ángulo de las cilíndricas, alrededor del eje $z$.
+
+![Un punto ubicado con coordenadas esféricas](fig-sistemas-de-coordenadas-02.svg)
+<!-- FIGURA:
+Tipo: ilustración. Tres ejes en perspectiva y un punto ubicado con coordenadas esféricas.
+Elementos: tres ejes que salen del mismo origen, cada uno terminado en punta: el eje z hacia arriba, el eje y hacia la derecha y el eje x en diagonal hacia abajo a la izquierda, a 45 grados y más corto. Un punto negro pequeño, arriba a la derecha del origen, sin tocar ningún eje: es el punto P. Una línea continua, sin punta, del origen al punto P. Dos líneas auxiliares punteadas: una vertical que baja desde P hasta el suelo (el plano de los ejes x e y), donde termina en el pie, y otra que va del origen al pie, sobre el suelo. Dos arcos punteados: uno que va desde el eje z hasta la línea que une el origen con P, cerca del origen, y otro sobre el suelo, que va desde el eje x hasta la línea que une el origen con el pie.
+Valores: ninguno.
+Flechas: ninguna.
+Etiquetas: letras "x", "y" y "z" junto a la punta de cada eje. Junto al punto P, arriba a la derecha, la letra "P". Junto al centro de la línea que va del origen a P, encima, la letra "r". Junto al arco que sale del eje z, la letra griega "θ". Junto al arco del suelo, la letra griega "φ".
+-->
+
+Para pasar de esféricas a cartesianas:
+
+$$ x = r \cdot \sin\theta \cdot \cos\phi \qquad y = r \cdot \sin\theta \cdot \sin\phi \qquad z = r \cdot \cos\theta $$
+
+La altura es $r \cdot \cos\theta$ porque $\theta$ se mide desde el eje $z$. Lo que queda, $r \cdot \sin\theta$, es la distancia al eje $z$, y se reparte entre $x$ e $y$ como en las cilíndricas.
+
+Para pasar de cartesianas a esféricas:
+
+$$ r = \sqrt{x^2 + y^2 + z^2} \qquad \theta = \arccos\frac{z}{r} \qquad \phi = \arctan\frac{y}{x} $$
+
+El arcocoseno aparece en la calculadora como $\cos^{-1}$. No tiene trampa de cuadrante, porque $\theta$ nunca pasa de 180°.
+
+### La misma letra, dos distancias
+
+La letra $r$ se usa en los dos sistemas y no significa lo mismo. En cilíndricas es la distancia al eje $z$. En esféricas es la distancia al origen. Solo coinciden cuando el punto está en el suelo, con $z = 0$. En estas lecciones cada problema usa un solo sistema y lo dice al empezar.
+
+### Los vectores unitarios de cada sistema
+
+Cada sistema tiene sus tres vectores unitarios, uno por coordenada. Cada uno apunta hacia donde te mueves si aumentas esa coordenada y dejas quietas las otras dos:
+
+| Sistema | Unitarios |
+|---|---|
+| Cartesianas | $\hat{x}$, $\hat{y}$, $\hat{z}$ |
+| Cilíndricas | $\hat{r}$, $\hat{\phi}$, $\hat{z}$ |
+| Esféricas | $\hat{r}$, $\hat{\theta}$, $\hat{\phi}$ |
+
+Hay una diferencia importante. $\hat{x}$, $\hat{y}$ y $\hat{z}$ apuntan siempre hacia el mismo lado, estés donde estés. En cambio $\hat{r}$ apunta "hacia fuera" y $\hat{\phi}$ apunta "dando la vuelta", y eso cambia según el punto en el que estés.
+
+![Los vectores unitarios radial y de giro en dos puntos distintos, vistos desde arriba](fig-sistemas-de-coordenadas-03.svg)
+<!-- FIGURA:
+Tipo: ilustración. Vista desde arriba del plano de los ejes x e y, con un círculo y dos puntos sobre él.
+Elementos: eje horizontal y eje vertical que se cruzan en el centro de la figura, cada uno terminado en punta hacia la derecha y hacia arriba. Un círculo punteado con centro en el origen, de radio igual a un tercio del ancho de la figura. Dos puntos negros pequeños sobre el círculo: el punto 1 en el cruce del círculo con el lado derecho del eje horizontal, y el punto 2 en el cruce del círculo con el lado de arriba del eje vertical. De cada punto salen dos vectores cortos de línea continua con punta, del mismo largo, un quinto del radio. Del punto 1: uno hacia la derecha y otro hacia arriba. Del punto 2: uno hacia arriba y otro hacia la izquierda.
+Valores: ninguno.
+Flechas: ninguna flecha de corriente. Los cuatro vectores cortos, con las direcciones ya dichas.
+Etiquetas: letra "x" junto a la punta del eje horizontal, debajo. Letra "y" junto a la punta del eje vertical, a su derecha. En el punto 1: junto a la punta del vector que va hacia la derecha, la letra "r" con gorro; junto a la punta del vector que va hacia arriba, la letra griega "φ" con gorro. En el punto 2: junto a la punta del vector que va hacia arriba, la letra "r" con gorro; junto a la punta del vector que va hacia la izquierda, la letra griega "φ" con gorro.
+-->
+
+### Cuál conviene
+
+Se elige el sistema que copia la forma del problema:
+
+- Cable recto, tubo o cualquier cosa que se ve igual al girar alrededor de un eje: cilíndricas.
+- Carga sola, esfera o cualquier cosa que se ve igual desde todas las direcciones: esféricas.
+- Placas planas y cajas: cartesianas.
+
+:::idea
+Un mismo punto se puede nombrar de tres maneras: $(x, y, z)$, $(r, \phi, z)$ o $(r, \theta, \phi)$. Se elige la que copia la forma del problema, porque entonces casi todo depende de una sola coordenada.
+:::
+
+## Ejemplo guiado
+
+### Ejemplo 1. De cartesianas a cilíndricas
+
+**Enunciado.** Un punto está en $(3, 4, 5)\ \text{m}$ en coordenadas cartesianas. Escríbelo en coordenadas cilíndricas.
+
+**Paso 1. Calcula la distancia al eje $z$.**
+
+$$ r = \sqrt{(3\ \text{m})^{2} + (4\ \text{m})^{2}} = \sqrt{25\ \text{m}^2} = 5\ \text{m} $$
+
+**Paso 2. Calcula el ángulo.** Como $x$ e $y$ son positivas, el punto está en el primer cuadrante y la calculadora da el ángulo correcto.
+
+$$ \phi = \arctan\frac{4}{3} \approx 53.13^\circ \approx 53.1^\circ $$
+
+**Paso 3. La altura no cambia.** $z = 5\ \text{m}$.
+
+**Comprobación.** Haz el camino de vuelta: $x = 5\ \text{m} \cdot \cos 53.13^\circ \approx 3.00\ \text{m}$ e $y = 5\ \text{m} \cdot \sin 53.13^\circ \approx 4.00\ \text{m}$.
+
+**Respuesta:** $\boxed{(r, \phi, z) = (5\ \text{m},\ 53.1^\circ,\ 5\ \text{m})}$
+
+### Ejemplo 2. El mismo punto en esféricas
+
+**Enunciado.** Escribe el punto $(3, 4, 5)\ \text{m}$ en coordenadas esféricas.
+
+**Paso 1. Calcula la distancia al origen.**
+
+$$ r = \sqrt{3^2 + 4^2 + 5^2}\ \text{m} = \sqrt{50}\ \text{m} \approx 7.071\ \text{m} \approx 7.07\ \text{m} $$
+
+**Paso 2. Calcula el ángulo desde el eje $z$.**
+
+$$ \theta = \arccos\frac{5}{7.071} \approx \arccos 0.7071 = 45^\circ $$
+
+**Paso 3. El ángulo alrededor del eje es el mismo de antes.** $\phi \approx 53.1^\circ$.
+
+**Comprobación.** La altura tiene que volver: $z = 7.071\ \text{m} \cdot \cos 45^\circ \approx 5.00\ \text{m}$. Fíjate en que aquí $r$ vale 7.07 m y en el ejemplo 1 valía 5 m: es el mismo punto, pero una es la distancia al origen y la otra, la distancia al eje.
+
+**Respuesta:** $\boxed{(r, \theta, \phi) = (7.07\ \text{m},\ 45^\circ,\ 53.1^\circ)}$
+
+## Errores comunes
+
+:::cuidado
+- **Creerle a la calculadora el cuadrante.** $\arctan\dfrac{y}{x}$ da lo mismo para $(-2, 2)$ que para $(2, -2)$. Mira los signos de $x$ e $y$: si $x$ es negativa, suma 180°.
+- **Mezclar las dos $r$.** La de cilíndricas es la distancia al eje $z$ y la de esféricas, la distancia al origen.
+- **Medir $\theta$ desde el suelo.** $\theta$ se mide desde el eje $z$. Un punto en el suelo tiene $\theta = 90^\circ$, no 0°.
+- **Cambiar $\theta$ por $\phi$.** Otros textos usan las dos letras al revés. Aquí $\phi$ siempre da la vuelta alrededor del eje $z$ y $\theta$ siempre baja desde el eje $z$.
+- **Tratar a $\hat{r}$ como si fuera fijo.** $\hat{r}$ apunta hacia fuera desde donde estés. En dos puntos distintos son dos vectores distintos.
+- **Tener la calculadora en radianes.** Los ángulos de estos ejemplos están en grados.
+:::
+
+## En la práctica
+
+:::practica
+El campo eléctrico de una carga sola, escrito en cartesianas, ocupa tres renglones. En esféricas tiene un solo término, porque apunta hacia fuera y solo depende de la distancia: todo va en $\hat{r}$. Lo mismo pasa con el campo magnético de un cable recto en cilíndricas: da vueltas alrededor del cable, así que todo va en $\hat{\phi}$.
+
+Las antenas, los cables coaxiales y los capacitores esféricos se calculan siempre en el sistema que copia su forma.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+Un punto está en $(r, \phi, z) = (2\ \text{m},\ 90^\circ,\ 3\ \text{m})$ en coordenadas cilíndricas. Escríbelo en coordenadas cartesianas.
+
+:::solucion
+**Paso 1.** Calcula $x$.
+
+$$ x = 2\ \text{m} \cdot \cos 90^\circ = 2\ \text{m} \cdot 0 = 0\ \text{m} $$
+
+**Paso 2.** Calcula $y$.
+
+$$ y = 2\ \text{m} \cdot \sin 90^\circ = 2\ \text{m} \cdot 1 = 2\ \text{m} $$
+
+**Paso 3.** La altura no cambia: $z = 3\ \text{m}$.
+
+**Comprobación.** Un ángulo de 90° desde el eje $x$ apunta justo a lo largo del eje $y$, así que tiene sentido que todo quede en $y$. La distancia al eje vuelve: $\sqrt{0^2 + 2^2}\ \text{m} = 2\ \text{m}$.
+
+**Respuesta:** $\boxed{(x, y, z) = (0, 2, 3)\ \text{m}}$
+:::
+
+### Ejercicio 2 (nivel 2)
+
+Un punto está en $(r, \theta, \phi) = (10\ \text{m},\ 60^\circ,\ 30^\circ)$ en coordenadas esféricas. Escríbelo en coordenadas cartesianas.
+
+:::solucion
+**Paso 1.** Calcula la altura.
+
+$$ z = 10\ \text{m} \cdot \cos 60^\circ = 10\ \text{m} \cdot 0.5 = 5\ \text{m} $$
+
+**Paso 2.** Calcula la distancia al eje $z$, que es lo que se reparte entre $x$ e $y$.
+
+$$ 10\ \text{m} \cdot \sin 60^\circ \approx 8.660\ \text{m} $$
+
+**Paso 3.** Reparte esa distancia con el ángulo $\phi$.
+
+$$ x = 8.660\ \text{m} \cdot \cos 30^\circ \approx 7.50\ \text{m} \qquad y = 8.660\ \text{m} \cdot \sin 30^\circ \approx 4.33\ \text{m} $$
+
+**Comprobación.** La distancia al origen tiene que volver a ser 10 m: $\sqrt{7.50^2 + 4.33^2 + 5^2}\ \text{m} = \sqrt{100.0}\ \text{m} \approx 10.0\ \text{m}$.
+
+**Respuesta:** $\boxed{(x, y, z) = (7.50,\ 4.33,\ 5)\ \text{m}}$
+:::
+
+### Ejercicio 3 (nivel 3)
+
+Un punto está en $(-2, 2, 1)\ \text{m}$ en coordenadas cartesianas.
+
+a) Escríbelo en coordenadas cilíndricas.
+
+b) Escríbelo en coordenadas esféricas.
+
+:::solucion
+**Paso 1.** Para el literal a), calcula la distancia al eje $z$.
+
+$$ r = \sqrt{(-2)^2 + 2^2}\ \text{m} = \sqrt{8}\ \text{m} \approx 2.828\ \text{m} \approx 2.83\ \text{m} $$
+
+**Paso 2.** Calcula el ángulo. La calculadora da:
+
+$$ \arctan\frac{2}{-2} = -45^\circ $$
+
+Ese ángulo apunta abajo a la derecha. El punto tiene $x$ negativa e $y$ positiva, así que está arriba a la izquierda. Como $x$ es negativa, sumas 180°:
+
+$$ \phi = -45^\circ + 180^\circ = 135^\circ $$
+
+**Paso 3.** La altura no cambia: $z = 1\ \text{m}$.
+
+**Paso 4.** Para el literal b), calcula la distancia al origen.
+
+$$ r = \sqrt{(-2)^2 + 2^2 + 1^2}\ \text{m} = \sqrt{9}\ \text{m} = 3\ \text{m} $$
+
+**Paso 5.** Calcula el ángulo desde el eje $z$.
+
+$$ \theta = \arccos\frac{1}{3} \approx 70.53^\circ \approx 70.5^\circ $$
+
+**Paso 6.** El ángulo $\phi$ es el del paso 2: 135°.
+
+**Comprobación.** Vuelve a cartesianas desde las cilíndricas: $x = 2.828\ \text{m} \cdot \cos 135^\circ \approx -2.00\ \text{m}$ e $y = 2.828\ \text{m} \cdot \sin 135^\circ \approx 2.00\ \text{m}$. Con $-45^\circ$ habría salido $x$ positiva e $y$ negativa, que es otro punto. Desde las esféricas, la altura es $3\ \text{m} \cdot \cos 70.53^\circ \approx 1.00\ \text{m}$.
+
+**Respuesta:** a) $\boxed{(r, \phi, z) = (2.83\ \text{m},\ 135^\circ,\ 1\ \text{m})}$. b) $\boxed{(r, \theta, \phi) = (3\ \text{m},\ 70.5^\circ,\ 135^\circ)}$
+:::
+
+## Resumen
+
+- Cartesianas, $(x, y, z)$: tres distancias. Sirven para cajas y placas.
+- Cilíndricas, $(r, \phi, z)$: distancia al eje $z$, ángulo alrededor del eje y altura. Sirven para cables y tubos.
+- Esféricas, $(r, \theta, \phi)$: distancia al origen, ángulo desde el eje $z$ y ángulo alrededor del eje. Sirven para cargas solas y esferas.
+- $\phi = \arctan\dfrac{y}{x}$ necesita revisar el cuadrante: si $x$ es negativa, se suman 180°.
+- $\hat{r}$ y $\hat{\phi}$ cambian de dirección según el punto; $\hat{x}$, $\hat{y}$ y $\hat{z}$ no.

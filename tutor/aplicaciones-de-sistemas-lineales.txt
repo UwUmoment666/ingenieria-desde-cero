@@ -1,0 +1,219 @@
+# Aplicaciones de los sistemas lineales
+
+En esta lección aprendes a plantear problemas reales como sistemas lineales: el tráfico de una red de calles, el balance de una reacción química, una curva que pasa por puntos dados y las corrientes de un circuito. Resolverlos ya lo sabes hacer. Lo nuevo es escribir las ecuaciones.
+
+## La idea
+
+Muchos problemas de ingeniería se reducen a una sola regla repetida en varios lugares: lo que entra es igual a lo que sale. Los autos que llegan a un cruce son los que se van. Los átomos de carbono antes de una reacción son los que hay después. La corriente que llega a un nodo de un circuito es la que sale.
+
+Cada lugar donde se aplica la regla da una ecuación lineal. Juntas forman un sistema, y lo demás es Gauss-Jordan.
+
+## Cómo se escribe
+
+Los pasos son siempre los mismos:
+
+1. Nombra las incógnitas, con su unidad: autos por hora, número de moléculas, amperios.
+2. Escribe una ecuación por cada lugar donde algo se conserva o por cada condición del problema.
+3. Resuelve con Gauss-Jordan.
+4. Interpreta la respuesta: una cantidad de autos no puede ser negativa y una cantidad de moléculas tiene que ser un entero.
+
+:::idea
+Una regla de "lo que entra es igual a lo que sale", aplicada en cada punto de un problema, da un sistema lineal. Si sale con parámetros, las condiciones reales del problema dicen qué valores tienen sentido.
+:::
+
+## Ejemplo guiado
+
+### Ejemplo 1. Tráfico en una red de calles
+
+**Enunciado.** La figura muestra cuatro cruces de calles de un solo sentido, con el tráfico en autos por hora. Halla los flujos $x_1$, $x_2$, $x_3$ y $x_4$ de las calles internas.
+
+![Red de cuatro cruces con calles de un solo sentido](fig-aplicaciones-de-sistemas-lineales-01.svg)
+<!-- FIGURA:
+Tipo: esquema, ancho 340.
+Elementos: cuatro puntos en los vértices de un cuadrado, A arriba a la izquierda, B arriba a la derecha, C abajo a la derecha y D abajo a la izquierda, unidos por cuatro segmentos continuos (las calles internas). De cada punto salen dos segmentos cortos hacia afuera del cuadrado (las calles externas), uno horizontal y uno vertical.
+Valores: en A, 500 entra por el segmento horizontal de la izquierda y 200 sale por el vertical de arriba. En B, 100 entra por el vertical de arriba y 300 sale por el horizontal de la derecha. En C, 200 entra por el horizontal de la derecha y 400 sale por el vertical de abajo. En D, 300 entra por el vertical de abajo y 200 sale por el horizontal de la izquierda.
+Flechas: una flecha a la mitad de cada calle interna: de A hacia B, de B hacia C, de C hacia D y de D hacia A. En cada calle externa, una flecha hacia el punto si entra o hacia afuera si sale.
+Etiquetas: "A", "B", "C" y "D" junto a sus puntos, por fuera del cuadrado. "x_1" sobre la calle A-B, "x_2" junto a B-C, "x_3" bajo C-D y "x_4" junto a D-A, con el número como subíndice. Cada número externo junto a su flecha.
+-->
+
+**Paso 1. Una ecuación por cruce.** Lo que entra es igual a lo que sale:
+
+- A: $x_4 + 500 = x_1 + 200$, o sea, $x_1 - x_4 = 300$.
+- B: $x_1 + 100 = x_2 + 300$, o sea, $x_1 - x_2 = 200$.
+- C: $x_2 + 200 = x_3 + 400$, o sea, $x_2 - x_3 = 200$.
+- D: $x_3 + 300 = x_4 + 200$, o sea, $x_4 - x_3 = 100$.
+
+**Paso 2. Resuelve.** La reducida tiene 3 pivotes y 4 incógnitas: una variable libre. Con $x_3 = t$: $x_2 = t + 200$, $x_1 = t + 400$ y $x_4 = t + 100$.
+
+**Paso 3. Interpreta.** Ningún flujo puede ser negativo, así que $t$ va de 0 en adelante. El tráfico mínimo en la calle C-D es 0. Con eso, el de A-B es 400.
+
+**Comprobación.** En A, con $t = 0$: entran $100 + 500 = 600$ y salen $400 + 200 = 600$. En toda la red, entran $500 + 100 + 200 + 300 = 1100$ y salen $200 + 300 + 400 + 200 = 1100$.
+
+**Respuesta:** $\boxed{x_1 = t + 400,\ x_2 = t + 200,\ x_3 = t,\ x_4 = t + 100,\ t \text{ de 0 en adelante}}$
+
+### Ejemplo 2. Balance de una reacción química
+
+**Enunciado.** Balancea la combustión del propano: $a\,\mathrm{C_3H_8} + b\,\mathrm{O_2} \to c\,\mathrm{CO_2} + d\,\mathrm{H_2O}$.
+
+**Paso 1. Una ecuación por tipo de átomo.** Carbono: $3a = c$. Hidrógeno: $8a = 2d$. Oxígeno: $2b = 2c + d$.
+
+**Paso 2.** Es un sistema homogéneo con 4 incógnitas y 3 ecuaciones: infinitas soluciones, con un parámetro. Con $a = t$: $c = 3t$, $d = 4t$ y $b = \frac{2(3t) + 4t}{2} = 5t$.
+
+**Paso 3. Interpreta.** Hacen falta enteros, y los menores salen con $t = 1$.
+
+**Comprobación.** Carbono: 3 a cada lado. Hidrógeno: $8 = 2 \cdot 4$. Oxígeno: $2 \cdot 5 = 10$ a la izquierda y $2 \cdot 3 + 4 = 10$ a la derecha.
+
+**Respuesta:** $\boxed{\mathrm{C_3H_8} + 5\,\mathrm{O_2} \to 3\,\mathrm{CO_2} + 4\,\mathrm{H_2O}}$
+
+### Ejemplo 3. Una parábola por tres puntos
+
+**Enunciado.** Halla la parábola $y = ax^2 + bx + c$ que pasa por $(1, 2)$, $(2, 3)$ y $(3, 6)$.
+
+**Paso 1. Una ecuación por punto.** Las incógnitas son $a$, $b$ y $c$: $a + b + c = 2$; $4a + 2b + c = 3$; $9a + 3b + c = 6$.
+
+**Paso 2.** Restando la primera de la segunda, $3a + b = 1$. Restando la segunda de la tercera, $5a + b = 3$. Restando estas dos, $2a = 2$, así que $a = 1$, $b = -2$ y $c = 3$.
+
+**Comprobación.** $1 - 2 + 3 = 2$; $4 - 4 + 3 = 3$; $9 - 6 + 3 = 6$.
+
+**Respuesta:** $\boxed{y = x^2 - 2x + 3}$
+
+### Ejemplo 4. Corrientes de un circuito
+
+**Enunciado.** Halla las corrientes del circuito de la figura.
+
+![Circuito de tres ramas con dos fuentes](fig-aplicaciones-de-sistemas-lineales-02.svg)
+<!-- FIGURA:
+Tipo: circuito, ancho 340.
+Elementos: tres ramas verticales en paralelo entre un cable de arriba y uno de abajo, con un punto de unión en cada extremo de la rama central (arriba y abajo). Rama izquierda, de arriba hacia abajo: un resistor y una fuente de voltaje con el + arriba. Rama central: un resistor. Rama derecha, de arriba hacia abajo: un resistor y una fuente de voltaje con el + arriba.
+Valores: rama izquierda "1 Ω" y "10 V"; rama central "2 Ω"; rama derecha "4 Ω" y "2 V". Cada valor a la derecha de su resistor o de su fuente.
+Flechas: flechas de corriente sobre el cable: I_1 en la rama izquierda, hacia arriba; I_2 en la rama central, hacia abajo; I_3 en la rama derecha, hacia abajo.
+Etiquetas: "I_1", "I_2" e "I_3" junto a su flecha, con 1, 2 y 3 como subíndices.
+-->
+
+**Paso 1. Regla de los nodos.** En el punto de unión de arriba entra $I_1$ y salen $I_2$ e $I_3$: $I_1 = I_2 + I_3$.
+
+**Paso 2. Regla de los lazos.** En el lazo de la izquierda, el voltaje de la fuente se reparte entre los dos resistores: $10 = 1 \cdot I_1 + 2I_2$. En el de la derecha, el voltaje de la rama central es el de la rama derecha: $2I_2 = 4I_3 + 2$.
+
+**Paso 3. Resuelve.** Con $I_1 = I_2 + I_3$ en la segunda: $3I_2 + I_3 = 10$. La tercera da $I_2 = 2I_3 + 1$. Sustituyendo, $7I_3 + 3 = 10$: $I_3 = 1$ A, $I_2 = 3$ A e $I_1 = 4$ A.
+
+**Comprobación.** $4 = 3 + 1$; $10 = 4 + 6$; $6 = 4 + 2$.
+
+**Respuesta:** $\boxed{I_1 = 4\ \text{A},\ I_2 = 3\ \text{A},\ I_3 = 1\ \text{A}}$
+
+Las reglas de los nodos y de los lazos se explican en la lección "Reglas de Kirchhoff", de Física: Electricidad y magnetismo, y con más detalle en "Ley de corrientes de Kirchhoff", de Circuitos Eléctricos.
+
+## Errores comunes
+
+:::cuidado
+- **Mezclar lo que entra con lo que sale en un cruce.** Pon a un lado todo lo que llega y al otro todo lo que se va, y después pasa todo a un lado.
+- **Dejar una respuesta sin sentido.** Un flujo negativo de autos o $\frac{5}{2}$ moléculas indican que falta interpretar: buscar el rango del parámetro o multiplicar hasta tener enteros.
+- **Confundir las incógnitas.** En el ejemplo 3, las incógnitas son $a$, $b$ y $c$, no $x$ e $y$: los puntos dan los números.
+:::
+
+## En la práctica
+
+:::practica
+Los programas que calculan el tráfico de una ciudad, los que diseñan redes de agua y los simuladores de circuitos arman exactamente estos sistemas, con miles de incógnitas. La parte que sigue siendo humana es la que viste aquí: decidir qué se conserva y escribir bien las ecuaciones.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+Halla la parábola $y = ax^2 + bx + c$ que pasa por $(0, 1)$, $(1, 2)$ y $(2, 7)$.
+
+:::solucion
+**Paso 1.** Con $(0, 1)$: $c = 1$. Con $(1, 2)$: $a + b + 1 = 2$. Con $(2, 7)$: $4a + 2b + 1 = 7$.
+
+**Paso 2.** Queda $a + b = 1$ y $4a + 2b = 6$. Restando el doble de la primera: $2a = 4$, así que $a = 2$ y $b = -1$.
+
+**Comprobación.** En $x = 2$: $8 - 2 + 1 = 7$.
+
+**Respuesta:** $\boxed{y = 2x^2 - x + 1}$
+:::
+
+### Ejercicio 2 (nivel 2)
+
+Balancea la combustión del metano: $a\,\mathrm{CH_4} + b\,\mathrm{O_2} \to c\,\mathrm{CO_2} + d\,\mathrm{H_2O}$.
+
+:::solucion
+**Paso 1.** Carbono: $a = c$. Hidrógeno: $4a = 2d$. Oxígeno: $2b = 2c + d$.
+
+**Paso 2.** Con $a = t$: $c = t$, $d = 2t$ y $b = \frac{2t + 2t}{2} = 2t$. Con $t = 1$ salen los menores enteros.
+
+**Comprobación.** Hidrógeno: $4 = 2 \cdot 2$. Oxígeno: $4$ a la izquierda y $2 + 2 = 4$ a la derecha.
+
+**Respuesta:** $\boxed{\mathrm{CH_4} + 2\,\mathrm{O_2} \to \mathrm{CO_2} + 2\,\mathrm{H_2O}}$
+:::
+
+### Ejercicio 3 (nivel 2)
+
+En el circuito de la figura 02, cambia los valores: fuente izquierda de 14 V, fuente derecha de 4 V, $R_1 = 2\ \Omega$ (izquierda), $R_2 = 4\ \Omega$ (centro) y $R_3 = 4\ \Omega$ (derecha). Halla las corrientes.
+
+:::solucion
+**Paso 1.** Nodos: $I_1 = I_2 + I_3$. Lazos: $14 = 2I_1 + 4I_2$ y $4I_2 = 4I_3 + 4$.
+
+**Paso 2.** De la tercera, $I_2 = I_3 + 1$, así que $I_1 = 2I_3 + 1$. En la segunda: $2(2I_3 + 1) + 4(I_3 + 1) = 14$, o sea, $8I_3 + 6 = 14$, e $I_3 = 1$.
+
+**Paso 3.** $I_2 = 2$ A e $I_1 = 3$ A.
+
+**Comprobación.** $3 = 2 + 1$; $6 + 8 = 14$; $8 = 4 + 4$.
+
+**Respuesta:** $\boxed{I_1 = 3\ \text{A},\ I_2 = 2\ \text{A},\ I_3 = 1\ \text{A}}$
+:::
+
+### Ejercicio 4 (nivel 2)
+
+En una rotonda pequeña hay tres cruces, A, B y C, unidos por calles de un solo sentido: de A a B ($x_1$), de B a C ($x_2$) y de C a A ($x_3$). A la rotonda entran 50 autos por hora en A, salen 20 en B y salen 30 en C. Halla los flujos. ¿Cuánto valen $x_1$ y $x_2$ si $x_3 = 10$?
+
+![Rotonda de tres cruces](fig-aplicaciones-de-sistemas-lineales-e4.svg)
+<!-- FIGURA:
+Tipo: esquema, ancho 340.
+Elementos: tres puntos en los vértices de un triángulo, A arriba, B abajo a la derecha y C abajo a la izquierda, unidos por tres segmentos continuos. De cada punto sale un segmento corto hacia afuera del triángulo.
+Valores: en A, 50 entra. En B, 20 sale. En C, 30 sale.
+Flechas: una flecha a la mitad de cada lado: de A hacia B, de B hacia C y de C hacia A. En el segmento de A, la flecha hacia el punto; en los de B y C, hacia afuera.
+Etiquetas: "A", "B" y "C" junto a sus puntos, por fuera. "x_1" junto a A-B, "x_2" bajo B-C y "x_3" junto a C-A, con el número como subíndice. Cada número externo junto a su flecha.
+-->
+
+:::solucion
+**Paso 1.** A: $50 + x_3 = x_1$. B: $x_1 = x_2 + 20$. C: $x_2 = x_3 + 30$.
+
+**Paso 2.** Tres incógnitas y, al reducir, 2 pivotes: una libre. Con $x_3 = t$: $x_2 = t + 30$ y $x_1 = t + 50$.
+
+**Paso 3.** Con $t = 10$: $x_1 = 60$ y $x_2 = 40$.
+
+**Comprobación.** En B, con $t = 10$: entran 60 y salen $40 + 20 = 60$. En toda la rotonda entran 50 y salen $20 + 30 = 50$.
+
+**Respuesta:** $\boxed{x_1 = t + 50,\ x_2 = t + 30,\ x_3 = t;\ \text{con } x_3 = 10 \text{: } 60 \text{ y } 40}$
+:::
+
+### Ejercicio 5 (nivel 3)
+
+Un vivero mezcla tres abonos. Cada kilogramo tiene estos porcentajes de nitrógeno (N), fósforo (P) y potasio (K):
+
+| Abono | N | P | K |
+|---|---|---|---|
+| A | 10 % | 20 % | 10 % |
+| B | 20 % | 0 % | 10 % |
+| C | 0 % | 10 % | 20 % |
+
+¿Cuántos kilogramos de cada uno hacen falta para tener 10 kg de N, 13 kg de P y 17 kg de K?
+
+:::solucion
+**Paso 1.** Con $a$, $b$ y $c$ en kilogramos: N: $0.1a + 0.2b = 10$. P: $0.2a + 0.1c = 13$. K: $0.1a + 0.1b + 0.2c = 17$.
+
+**Paso 2.** Multiplicando por 10: $a + 2b = 100$, $2a + c = 130$, $a + b + 2c = 170$.
+
+**Paso 3.** De la primera, $a = 100 - 2b$, y de la segunda, $c = 130 - 2a = 4b - 70$. En la tercera: $(100 - 2b) + b + 2(4b - 70) = 170$, o sea, $7b - 40 = 170$, y $b = 30$. Entonces $a = 40$ y $c = 50$.
+
+**Comprobación.** N: $4 + 6 + 0 = 10$. P: $8 + 0 + 5 = 13$. K: $4 + 3 + 10 = 17$.
+
+**Respuesta:** $\boxed{40\ \text{kg de A},\ 30\ \text{kg de B},\ 50\ \text{kg de C}}$
+:::
+
+## Resumen
+
+- Muchos problemas se plantean aplicando "lo que entra es igual a lo que sale" en varios puntos: cada punto da una ecuación.
+- Redes de calles, reacciones químicas, curvas por puntos y circuitos se resuelven igual, con Gauss-Jordan.
+- Si la solución tiene parámetros, las condiciones reales (flujos no negativos, moléculas enteras) eligen los valores con sentido.
+- Interpretar la respuesta es parte del problema.

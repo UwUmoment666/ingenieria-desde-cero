@@ -1,0 +1,198 @@
+# Campo de una varilla cargada
+
+Hasta ahora las cargas eran puntos. En esta lección la carga está repartida a lo largo de una varilla, y aprendes el método para calcular su campo: partirla en trocitos, tratar cada uno como una carga puntual y sumar todos con una integral. El mismo método sirve para cualquier forma.
+
+## La idea
+
+Una varilla cargada tiene su carga repartida en toda su longitud. No es una carga puntual: un punto cercano está a distancias distintas de cada parte de la varilla. Pero cada pedacito muy pequeño sí se puede ver como una carga puntual. Su campo se calcula con la fórmula de siempre, y el campo de toda la varilla es la suma de los campos de todos los pedacitos.
+
+Cuando los pedacitos se hacen infinitamente pequeños, esa suma es una integral, igual que el área bajo una curva es la suma de muchos rectángulos delgados.
+
+:::analogia
+Es como calcular cuánto te calienta una fila de velas. Cada vela te calienta según lo cerca que está. Para saber el total, sumas vela por vela. Si la fila fuera un tubo encendido continuo, lo partirías en pedacitos y sumarías con una integral.
+:::
+
+![Varilla cargada sobre el eje x y un trocito dx](fig-campo-de-una-varilla-cargada-01.svg)
+<!-- FIGURA:
+Tipo: diagrama, ancho 340.
+Elementos: el eje x horizontal. La varilla, como un segmento continuo sobre el eje, de x = 0 a x = L, de 180 unidades, con seis signos + repartidos encima. Un trocito marcado con un rectángulo pequeño de 10 unidades de ancho alrededor de un punto x de la varilla. Un punto negro pequeño P sobre el eje, 90 unidades a la derecha del extremo derecho de la varilla. Una cota punteada de P al extremo derecho de la varilla, con marcas cortas, y otra cota punteada debajo, del trocito a P.
+Valores: "0" bajo el extremo izquierdo y "L" bajo el derecho.
+Flechas: desde P, una flecha discontinua de punta abierta de 30 unidades, hacia la derecha: el campo del trocito.
+Etiquetas: "dx" sobre el trocito, "x" bajo el trocito, "P" junto al punto, "d" sobre la cota corta, "L + d − x" bajo la cota larga, "dE" junto a la flecha.
+-->
+
+## Cómo se escribe
+
+La carga se reparte con una **densidad lineal de carga** $\rho_\ell$, la carga por metro de varilla, en C/m. Si es uniforme, una varilla de largo $L$ y carga $Q$ tiene
+
+$$ \rho_\ell = \frac{Q}{L} $$
+
+Muchos libros, incluido el del programa de la materia, la escriben λ. Aquí se usa $\rho_\ell$, como en Teoría Electromagnética, porque λ ya se usó en Física: Mecánica para la masa por metro.
+
+Un trocito de largo $dx$ tiene carga $dq = \rho_\ell\,dx$. Su campo en P, a una distancia $r$, es el de una carga puntual:
+
+$$ dE = \frac{1}{4\pi\varepsilon_0}\,\frac{\rho_\ell\,dx}{r^2} $$
+
+El campo total se arma así, siempre en el mismo orden:
+
+1. Se elige un trocito general en $x$ y se escribe su $dq$ y su distancia $r$ a P.
+2. Se escribe su $dE$ y se ve hacia dónde apunta.
+3. Si los $dE$ de los trocitos apuntan en direcciones distintas, se usa la simetría para ver qué componentes se anulan y se integra solo la que queda.
+4. Se integra sobre toda la varilla.
+
+:::idea
+Una carga repartida se parte en trocitos $dq = \rho_\ell\,dx$, cada uno con el campo de una carga puntual, y esos campos se suman componente por componente con una integral sobre toda la carga.
+:::
+
+## Ejemplo guiado
+
+### Ejemplo 1. Un punto sobre el eje de la varilla
+
+**Enunciado.** Una varilla de 20 cm tiene $\rho_\ell = 30$ nC/m repartida uniformemente. ¿Qué campo hay en el punto P de su eje, a 10 cm de su extremo derecho, como en la figura 01?
+
+**Paso 1. El trocito.** Varilla de $x = 0$ a $x = 0.2$ m; P en $x = 0.3$ m. El trocito en $x$ está a $r = 0.3 - x$ de P.
+
+**Paso 2. Su campo.** $dE = \dfrac{1}{4\pi\varepsilon_0}\dfrac{\rho_\ell\,dx}{(0.3 - x)^2}$, hacia la derecha. Todos los trocitos empujan hacia la derecha: se suman sin componentes.
+
+**Paso 3. La integral.** Una antiderivada de $\dfrac{1}{(0.3 - x)^2}$ es $\dfrac{1}{0.3 - x}$ (se comprueba derivando):
+
+$$ E = \frac{\rho_\ell}{4\pi\varepsilon_0}\int_0^{0.2}\frac{dx}{(0.3 - x)^2} = \frac{\rho_\ell}{4\pi\varepsilon_0}\,\frac{1}{0.3 - x}\Big|_0^{0.2} = \frac{\rho_\ell}{4\pi\varepsilon_0}\left(10 - 3.333\right) $$
+
+**Paso 4. Números.** $(8.988 \times 10^9)(30 \times 10^{-9}) = 269.6$ N·m/C, por $6.667$ 1/m: $E = 1798$ N/C.
+
+**Comprobación.** La carga total es $Q = (30 \times 10^{-9})(0.2) = 6$ nC. Con la fórmula del ejercicio 5, $E = \dfrac{1}{4\pi\varepsilon_0}\dfrac{Q}{d(d + L)} = \dfrac{(8.988 \times 10^9)(6 \times 10^{-9})}{(0.1)(0.3)} = 1798$ N/C.
+
+**Respuesta:** $\boxed{E = 1.80\ \text{kN/C} \text{ hacia la derecha}}$
+
+### Ejemplo 2. Un punto frente al centro de la varilla
+
+**Enunciado.** Una varilla de 30 cm con 4 nC está centrada en el origen sobre el eje $x$. ¿Qué campo hay en P = (0, 20) cm?
+
+![Varilla centrada y dos trocitos simétricos](fig-campo-de-una-varilla-cargada-02.svg)
+<!-- FIGURA:
+Tipo: diagrama, ancho 340.
+Elementos: el eje x horizontal y el eje y vertical, con el origen en el centro. Una varilla como un segmento continuo sobre el eje x, de 200 unidades, centrada en el origen, con seis signos + encima. Un punto negro P sobre el eje y, 130 unidades arriba del origen. Dos trocitos marcados con rectángulos pequeños, en x y en −x, a 60 unidades del origen. Una línea punteada de cada trocito a P.
+Valores: ninguno aparte de las etiquetas.
+Flechas: desde P, dos flechas discontinuas de punta abierta de 40 unidades, cada una en la prolongación de la línea punteada de su trocito (alejándose de él): una hacia arriba a la derecha y otra hacia arriba a la izquierda. Sus componentes horizontales como dos flechas discontinuas cortas, de 15 unidades, opuestas, y una flecha discontinua vertical hacia arriba de 50 unidades: la suma.
+Etiquetas: "x" bajo el trocito de la derecha y "−x" bajo el de la izquierda. "P" junto al punto, "y" junto al eje y entre el origen y P. "dE" junto a cada flecha inclinada. "se anulan" junto a las dos flechas horizontales cortas.
+-->
+
+**Paso 1. Simetría.** El trocito en $x$ y el trocito en $-x$ hacen en P campos del mismo tamaño, con componentes $x$ opuestas. Al sumar toda la varilla, la componente $x$ se anula. Queda solo $E_y$.
+
+**Paso 2. La componente que queda.** Trocito en $x$, distancia $r = \sqrt{x^2 + y^2}$. Su componente $y$ es $dE$ por $\dfrac{y}{r}$:
+
+$$ dE_y = \frac{1}{4\pi\varepsilon_0}\,\frac{\rho_\ell\,dx}{x^2 + y^2}\cdot\frac{y}{\sqrt{x^2 + y^2}} = \frac{\rho_\ell\,y}{4\pi\varepsilon_0}\,\frac{dx}{(x^2 + y^2)^{3/2}} $$
+
+**Paso 3. La integral.** De $x = -L/2$ a $L/2$. Es una integral de tabla, que se resuelve en la lección "Sustitución trigonométrica" de Cálculo de una variable:
+
+$$ \int \frac{dx}{(x^2 + y^2)^{3/2}} = \frac{x}{y^2\sqrt{x^2 + y^2}} $$
+
+Evaluada de $-L/2$ a $L/2$ da $\dfrac{L}{y^2\sqrt{y^2 + (L/2)^2}}$, y con $\rho_\ell L = Q$:
+
+$$ E = \frac{1}{4\pi\varepsilon_0}\,\frac{Q}{y\sqrt{y^2 + (L/2)^2}} $$
+
+**Paso 4. Números.** $\sqrt{0.2^2 + 0.15^2} = 0.25$ m. $E = \dfrac{(8.988 \times 10^9)(4 \times 10^{-9})}{(0.2)(0.25)} = \dfrac{35.95}{0.05} = 719.0$ N/C.
+
+**Comprobación.** Una carga puntual de 4 nC en el origen daría $35.95/0.04 = 899$ N/C. La varilla da menos, porque casi toda su carga está más lejos de P que el centro y sus campos van inclinados.
+
+**Respuesta:** $\boxed{E = 719\ \text{N/C} \text{ hacia } +y}$
+
+## Errores comunes
+
+:::cuidado
+- **Integrar el tamaño $dE$ cuando los trocitos apuntan distinto.** Solo se integra una componente. En el ejemplo 2, integrar $dE$ sin el factor $y/r$ da un número demasiado grande.
+- **Usar la distancia al centro de la varilla para todos los trocitos.** Cada trocito tiene su distancia $r$, que depende de $x$.
+- **Olvidar que $\rho_\ell$ es por metro.** La carga del trocito es $\rho_\ell\,dx$, no $\rho_\ell$.
+- **Equivocarse en los límites.** Se integra sobre la varilla, de un extremo al otro, no hasta P.
+:::
+
+## En la práctica
+
+:::practica
+Un cable largo cargado, como los de las torres de transmisión eléctrica, se ve desde cerca como una varilla muy larga, y su campo es el del ejercicio 4. En la lección "Campo eléctrico de una línea de carga" de Teoría Electromagnética se hace este mismo cálculo con vectores y coordenadas cilíndricas; es una buena lectura para profundizar.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+Una varilla de 20 cm tiene una densidad uniforme de 30 nC/m. ¿Cuánta carga tiene?
+
+:::solucion
+**Paso 1.** $Q = \rho_\ell L = (30 \times 10^{-9})(0.2) = 6 \times 10^{-9}$ C.
+
+**Comprobación.** $6\ \text{nC}/0.2\ \text{m} = 30$ nC/m.
+
+**Respuesta:** $\boxed{Q = 6\ \text{nC}}$
+:::
+
+### Ejercicio 2 (nivel 1)
+
+Con la varilla del ejemplo 1, calcula el campo en el eje a 2 m de su extremo, con la fórmula $E = \dfrac{1}{4\pi\varepsilon_0}\dfrac{Q}{d(d + L)}$. Compáralo con el de una carga puntual de 6 nC puesta en el centro de la varilla.
+
+:::solucion
+**Paso 1. Varilla.** $E = \dfrac{(8.988 \times 10^9)(6 \times 10^{-9})}{(2)(2.2)} = \dfrac{53.93}{4.4} = 12.26$ N/C.
+
+**Paso 2. Carga puntual.** El centro está a $2 + 0.1 = 2.1$ m de P: $E = \dfrac{53.93}{2.1^2} = 12.23$ N/C.
+
+**Comprobación.** La diferencia es de menos del 0.3 %: lejos de la varilla, comparada con su largo, la varilla se ve como un punto.
+
+**Respuesta:** $\boxed{12.3\ \text{N/C con la varilla y } 12.2\ \text{N/C como carga puntual}}$
+:::
+
+### Ejercicio 3 (nivel 2)
+
+Repite el ejemplo 2 con P a 10 cm del centro.
+
+:::solucion
+**Paso 1.** $\sqrt{0.1^2 + 0.15^2} = 0.1803$ m.
+
+**Paso 2.** $E = \dfrac{35.95}{(0.1)(0.1803)} = 1994$ N/C.
+
+**Comprobación.** P está a la mitad de distancia que en el ejemplo, y el campo es $1994/719.0 = 2.77$ veces mayor: menos de 4, porque la varilla se ve más larga desde cerca y no se comporta como un punto.
+
+**Respuesta:** $\boxed{E = 1.99\ \text{kN/C} \text{ hacia } +y}$
+:::
+
+### Ejercicio 4 (nivel 2)
+
+Una varilla muy larga tiene $\rho_\ell = 5$ nC/m. ¿Qué campo hay a 10 cm de ella, frente a su centro? Usa la fórmula del ejemplo 2 con $L$ mucho mayor que $y$.
+
+:::solucion
+**Paso 1. El límite.** Con $Q = \rho_\ell L$: $E = \dfrac{1}{4\pi\varepsilon_0}\dfrac{\rho_\ell L}{y\sqrt{y^2 + L^2/4}}$. Si $L$ es mucho mayor que $y$, $\sqrt{y^2 + L^2/4}$ es casi $L/2$, y
+
+$$ E = \frac{1}{4\pi\varepsilon_0}\,\frac{2\rho_\ell}{y} $$
+
+**Paso 2. Números.** $E = \dfrac{(8.988 \times 10^9)(2)(5 \times 10^{-9})}{0.1} = 898.8$ N/C.
+
+**Comprobación.** Con una varilla de 100 m en la fórmula exacta: $\dfrac{(8.988 \times 10^9)(5 \times 10^{-7})}{(0.1)\sqrt{0.01 + 2500}} = 898.8$ N/C. Igual.
+
+**Respuesta:** $\boxed{E = 899\ \text{N/C}}$, alejándose de la varilla.
+:::
+
+### Ejercicio 5 (nivel 3)
+
+Deduce la fórmula del campo en el eje de una varilla de largo $L$ y carga $Q$, a una distancia $d$ de su extremo: $E = \dfrac{1}{4\pi\varepsilon_0}\dfrac{Q}{d(d + L)}$. Después comprueba que, si $d$ es mucho mayor que $L$, da el campo de una carga puntual.
+
+:::solucion
+**Paso 1. El trocito.** Varilla de 0 a $L$, P en $x = L + d$. Distancia $r = L + d - x$; carga $\rho_\ell\,dx$ con $\rho_\ell = Q/L$.
+
+**Paso 2. La integral.** Como en el ejemplo 1:
+
+$$ E = \frac{\rho_\ell}{4\pi\varepsilon_0}\int_0^{L}\frac{dx}{(L + d - x)^2} = \frac{\rho_\ell}{4\pi\varepsilon_0}\,\frac{1}{L + d - x}\Big|_0^{L} = \frac{\rho_\ell}{4\pi\varepsilon_0}\left(\frac{1}{d} - \frac{1}{L + d}\right) $$
+
+**Paso 3. Simplificar.** $\dfrac{1}{d} - \dfrac{1}{L + d} = \dfrac{L}{d(d + L)}$, y $\rho_\ell L = Q$: $E = \dfrac{1}{4\pi\varepsilon_0}\dfrac{Q}{d(d + L)}$.
+
+**Paso 4. Lejos.** Si $d$ es mucho mayor que $L$, $d + L$ es casi $d$, y $E$ es casi $\dfrac{1}{4\pi\varepsilon_0}\dfrac{Q}{d^2}$: una carga puntual.
+
+**Comprobación.** Con los datos del ejemplo 1 ($Q = 6$ nC, $L = 0.2$ m, $d = 0.1$ m) la fórmula da 1798 N/C, lo mismo que la integral con números.
+
+**Respuesta:** $\boxed{E = \dfrac{1}{4\pi\varepsilon_0}\dfrac{Q}{d(d + L)} \to \dfrac{1}{4\pi\varepsilon_0}\dfrac{Q}{d^2}}$
+:::
+
+## Resumen
+
+- Densidad lineal: $\rho_\ell = Q/L$, y un trocito tiene $dq = \rho_\ell\,dx$.
+- Cada trocito es una carga puntual; el campo total es la integral de sus campos.
+- Con trocitos que apuntan distinto, la simetría dice qué componente queda, y solo esa se integra.
+- En el eje: $E = \dfrac{1}{4\pi\varepsilon_0}\dfrac{Q}{d(d + L)}$. Frente al centro: $E = \dfrac{1}{4\pi\varepsilon_0}\dfrac{Q}{y\sqrt{y^2 + (L/2)^2}}$.

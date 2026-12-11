@@ -1,0 +1,156 @@
+# Sistemas con la transformada de Laplace
+
+Con el operador $D$ se eliminan incógnitas, pero después hay que encontrar las constantes con los datos iniciales. Si los datos ya están, hay un camino más directo: la transformada de Laplace, que en la Unidad 4 metía los datos desde el principio, hace lo mismo con un sistema.
+
+## La idea
+
+Se transforma cada ecuación. Cada derivada se vuelve $s$ por la transformada menos el dato inicial, y lo que queda son dos ecuaciones lineales en $X(s)$ e $Y(s)$, sin derivadas. Ese sistema algebraico se resuelve con la inversa de una matriz de $2 \times 2$ o por sustitución. Al final se invierte cada transformada.
+
+:::analogia
+Es como traducir un problema a un idioma donde es fácil: en el idioma de $s$ el sistema es de álgebra. Lo resuelves ahí y traduces la respuesta de vuelta.
+:::
+
+## Cómo se escribe
+
+Con $X(s) = \mathscr{L}\{x(t)\}$ e $Y(s) = \mathscr{L}\{y(t)\}$, la tabla de la materia da
+
+$$ \mathscr{L}\left\{\frac{dx}{dt}\right\} = sX - x(0), \qquad \mathscr{L}\left\{\frac{d^2x}{dt^2}\right\} = s^2X - s\,x(0) - v(0) $$
+
+donde $v = \dfrac{dx}{dt}$. Para $\dfrac{d\vec{x}}{dt} = A\vec{x} + \vec{f}(t)$, el sistema transformado es
+
+$$ (sI - A)\vec{X}(s) = \vec{x}(0) + \vec{F}(s) $$
+
+Los pasos son:
+
+1. Transforma cada ecuación con sus datos.
+2. Ordena con $X$ e $Y$ a la izquierda y resuelve el sistema en $s$.
+3. Parte cada fracción e invierte.
+
+El determinante de $sI - A$ es el denominador común de $X$ e $Y$. Es el mismo polinomio que da el determinante en $D$ de "Método del operador diferencial", con $s$ en lugar de $D$.
+
+:::idea
+Laplace convierte el sistema con sus datos en un sistema algebraico $(sI - A)\vec{X} = \vec{x}(0) + \vec{F}$. Se resuelve para $X$ e $Y$ y se invierte cada una.
+:::
+
+## Ejemplo guiado
+
+### Ejemplo 1. Un sistema con datos iniciales
+
+**Enunciado.** Resuelve $\dfrac{dx}{dt} = x + 2y$, $\dfrac{dy}{dt} = 3x + 2y$ con $x(0) = 3$, $y(0) = 2$.
+
+**Paso 1.** Transformando: $sX - 3 = X + 2Y$ y $sY - 2 = 3X + 2Y$. Ordenado: $(s - 1)X - 2Y = 3$ y $-3X + (s - 2)Y = 2$.
+
+**Paso 2.** El determinante es $(s - 1)(s - 2) - 6 = (s - 4)(s + 1)$. Con la inversa de $2 \times 2$: $X = \dfrac{3(s - 2) + 4}{(s - 4)(s + 1)} = \dfrac{3s - 2}{(s - 4)(s + 1)}$ y $Y = \dfrac{2(s - 1) + 9}{(s - 4)(s + 1)} = \dfrac{2s + 7}{(s - 4)(s + 1)}$.
+
+**Paso 3.** Fracciones parciales: $X = \dfrac2{s - 4} + \dfrac1{s + 1}$ y $Y = \dfrac3{s - 4} - \dfrac1{s + 1}$.
+
+**Comprobación.** $x(0) = 2 + 1 = 3$ e $y(0) = 3 - 1 = 2$. Es la solución de "Sistemas de ecuaciones diferenciales lineales" con $c_1 = c_2 = 1$.
+
+**Respuesta:** $\boxed{x = 2e^{4t} + e^{-t},\quad y = 3e^{4t} - e^{-t}}$
+
+### Ejemplo 2. Dos masas acopladas
+
+**Enunciado.** Dos masas unidas por resortes cumplen $\dfrac{d^2x_1}{dt^2} = -2x_1 + x_2$ y $\dfrac{d^2x_2}{dt^2} = x_1 - 2x_2$ (en "Problemas de aplicación: tanques, resortes y redes" se deduce de dónde salen). Con $x_1(0) = 1$, $x_2(0) = 0$ y las dos velocidades iniciales en cero, halla $x_1$ y $x_2$.
+
+**Paso 1.** Transformando: $s^2X_1 - s = -2X_1 + X_2$ y $s^2X_2 = X_1 - 2X_2$.
+
+**Paso 2.** De la segunda, $X_1 = (s^2 + 2)X_2$. En la primera: $\left[(s^2 + 2)^2 - 1\right]X_2 = s$, y $(s^2 + 2)^2 - 1 = (s^2 + 1)(s^2 + 3)$.
+
+**Paso 3.** $X_2 = \dfrac{s}{(s^2 + 1)(s^2 + 3)} = \dfrac12\left(\dfrac{s}{s^2 + 1} - \dfrac{s}{s^2 + 3}\right)$ y $X_1 = (s^2 + 2)X_2 = \dfrac12\left(\dfrac{s}{s^2 + 1} + \dfrac{s}{s^2 + 3}\right)$.
+
+**Comprobación.** En $t = 0$: $x_1 = \tfrac12(1 + 1) = 1$ y $x_2 = 0$. Cada una mezcla dos frecuencias, 1 y $\sqrt3$ rad/s.
+
+**Respuesta:** $\boxed{x_1 = \tfrac12\left(\cos t + \cos\sqrt3\,t\right),\quad x_2 = \tfrac12\left(\cos t - \cos\sqrt3\,t\right)}$
+
+## Errores comunes
+
+:::cuidado
+- **Olvidar un dato inicial.** Cada derivada trae el suyo. En el ejemplo 2, la segunda ecuación no lleva $-s$ porque $x_2(0) = 0$, no porque se olvidó.
+- **Resolver el sistema en $s$ con un error de signo.** Revisa $X$ e $Y$ sustituyéndolas en las dos ecuaciones en $s$ antes de invertir.
+- **Usar Laplace sin datos.** Sin $x(0)$ e $y(0)$ quedan letras sueltas en el numerador. Funciona, pero el método del operador es más corto.
+:::
+
+## En la práctica
+
+:::practica
+Los sistemas con fuerzas que se encienden o golpes, como un circuito de dos mallas con un interruptor, son donde Laplace gana: los escalones y las deltas entran en $\vec{F}(s)$ sin cambiar los pasos.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+Resuelve $\dfrac{dx}{dt} = -x$, $\dfrac{dy}{dt} = x - 2y$ con $x(0) = 1$, $y(0) = 0$.
+
+:::solucion
+**Paso 1.** $sX - 1 = -X$ da $X = \dfrac1{s + 1}$.
+
+**Paso 2.** $sY = X - 2Y$ da $Y = \dfrac1{(s + 1)(s + 2)} = \dfrac1{s + 1} - \dfrac1{s + 2}$.
+
+**Comprobación.** $\dfrac{dy}{dt} = -e^{-t} + 2e^{-2t}$ y $x - 2y = e^{-t} - 2e^{-t} + 2e^{-2t}$.
+
+**Respuesta:** $\boxed{x = e^{-t},\quad y = e^{-t} - e^{-2t}}$
+:::
+
+### Ejercicio 2 (nivel 2)
+
+Resuelve $\dfrac{dx}{dt} = y$, $\dfrac{dy}{dt} = -x$ con $x(0) = 0$, $y(0) = 1$.
+
+:::solucion
+**Paso 1.** $sX = Y$ y $sY - 1 = -X$. Sustituyendo: $s^2X - 1 = -X$.
+
+**Paso 2.** $X = \dfrac1{s^2 + 1}$ y $Y = sX = \dfrac{s}{s^2 + 1}$.
+
+**Comprobación.** $\dfrac{dx}{dt} = \cos t = y$ y $\dfrac{dy}{dt} = -\sin t = -x$.
+
+**Respuesta:** $\boxed{x = \sin t,\quad y = \cos t}$
+:::
+
+### Ejercicio 3 (nivel 2)
+
+Resuelve $\dfrac{dx}{dt} = 2x - y$, $\dfrac{dy}{dt} = 3x - 2y$ con $x(0) = 1$, $y(0) = 0$.
+
+:::solucion
+**Paso 1.** $(s - 2)X + Y = 1$ y $-3X + (s + 2)Y = 0$. Determinante: $(s - 2)(s + 2) + 3 = s^2 - 1$.
+
+**Paso 2.** $X = \dfrac{s + 2}{s^2 - 1} = \dfrac{3/2}{s - 1} - \dfrac{1/2}{s + 1}$ e $Y = \dfrac{3}{s^2 - 1} = \dfrac32\left(\dfrac1{s - 1} - \dfrac1{s + 1}\right)$.
+
+**Comprobación.** $x(0) = \tfrac32 - \tfrac12 = 1$, $y(0) = 0$, y $2x - y = \tfrac32e^t + \tfrac12e^{-t} = \dfrac{dx}{dt}$.
+
+**Respuesta:** $\boxed{x = \tfrac32e^t - \tfrac12e^{-t},\quad y = \tfrac32\left(e^t - e^{-t}\right)}$
+:::
+
+### Ejercicio 4 (nivel 2)
+
+Resuelve $\dfrac{dx}{dt} = y + 1$, $\dfrac{dy}{dt} = x$ con $x(0) = 0$, $y(0) = 0$.
+
+:::solucion
+**Paso 1.** $sX = Y + \dfrac1s$ y $sY = X$. Con $X = sY$: $s^2Y = Y + \dfrac1s$, así que $Y = \dfrac1{s(s^2 - 1)}$.
+
+**Paso 2.** $Y = -\dfrac1s + \dfrac{1/2}{s - 1} + \dfrac{1/2}{s + 1}$, y $X = sY = \dfrac1{s^2 - 1} = \dfrac12\left(\dfrac1{s - 1} - \dfrac1{s + 1}\right)$.
+
+**Comprobación.** $\dfrac{dx}{dt} = \tfrac12e^t + \tfrac12e^{-t} = y + 1$.
+
+**Respuesta:** $\boxed{x = \tfrac12e^t - \tfrac12e^{-t},\quad y = -1 + \tfrac12e^t + \tfrac12e^{-t}}$
+:::
+
+### Ejercicio 5 (nivel 3)
+
+Resuelve $\dfrac{dx}{dt} = -x + y$, $\dfrac{dy}{dt} = -y + \delta(t - 1)$, con $x(0) = 0$, $y(0) = 0$.
+
+:::solucion
+**Paso 1.** $sY = -Y + e^{-s}$ da $Y = \dfrac{e^{-s}}{s + 1}$.
+
+**Paso 2.** $sX = -X + Y$ da $X = \dfrac{e^{-s}}{(s + 1)^2}$. Con $\dfrac1{(s + 1)^2} \to te^{-t}$, retrasada 1.
+
+**Comprobación.** Antes de $t = 1$ todo está en cero. El golpe hace saltar $y$ a 1, y $x$ arranca desde 0 sin saltar.
+
+**Respuesta:** $\boxed{x = (t - 1)e^{-(t - 1)}\,\mathcal{U}(t - 1),\quad y = e^{-(t - 1)}\,\mathcal{U}(t - 1)}$
+:::
+
+## Resumen
+
+- Laplace convierte el sistema con sus datos en un sistema algebraico en $s$: $(sI - A)\vec{X} = \vec{x}(0) + \vec{F}(s)$.
+- Se resuelve para $X$ e $Y$ y se invierte cada una con fracciones parciales.
+- El denominador común es el determinante de $sI - A$, el mismo polinomio del método del operador.
+- Escalones y deltas entran en $\vec{F}(s)$ sin cambiar los pasos.

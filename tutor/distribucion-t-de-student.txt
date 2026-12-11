@@ -1,0 +1,163 @@
+# Distribución t de Student
+
+Para estandarizar la media muestral hacía falta $\sigma$, la desviación estándar de la población. Pero casi nunca la conoces: lo que tienes es $s$, la de tu muestra. Si la pones en lugar de $\sigma$, el resultado ya no es exactamente normal, sobre todo con muestras pequeñas. Su distribución se llama **t de Student**, y es la que se usa en la práctica para hablar de medias.
+
+## La idea
+
+$s$ también cambia de muestra en muestra. A veces sale menor que $\sigma$, y entonces el cociente se infla. Por eso la t se parece a la normal estándar (simétrica, centrada en 0, en forma de campana) pero tiene **colas más gruesas**: los valores lejos de 0 son más probables.
+
+Cuánto más gruesas depende de cuántos datos hay, a través de los **grados de libertad**, $\nu = n - 1$, los mismos de $S^2$. Con pocos datos, $s$ es poco confiable y las colas son gruesas; con muchos, $s$ se acerca a $\sigma$ y la t se vuelve la normal estándar.
+
+![Normal estándar y t con 3 grados de libertad](fig-distribucion-t-de-student-01.svg)
+
+<!-- FIGURA:
+Tipo: gráfica de dos densidades superpuestas, ancho 340.
+Elementos: eje horizontal "t" de −4 a 4 con marcas cada 1. Eje vertical "f" de 0 a 0.4 con marcas cada 0.1. Normal estándar con línea continua: altura 0.399 en 0 y 0.004 en ±3. t con ν = 3 con línea discontinua: altura 0.368 en 0 y 0.023 en ±3. Las dos curvas son simétricas respecto a 0; la discontinua queda por debajo en el centro y por encima en las colas.
+Valores: los de Elementos.
+Flechas: dos flechas cortas de línea continua con punta, una que sale del texto "colas más gruesas" y apunta a la curva discontinua cerca de t = 3, y otra simétrica cerca de t = −3, sin texto.
+Etiquetas: "Z" junto a la curva continua, cerca de su punto más alto; "t, ν = 3" junto a la curva discontinua, cerca de t = 1.2; "colas más gruesas" arriba a la derecha, cerca de t = 3.
+-->
+
+:::analogia
+Es como estimar una distancia con una regla que tampoco está bien calibrada. Además del error al medir, tienes el error de la regla, así que los resultados extremos se vuelven algo más frecuentes. Con una regla mejor (más datos), ese error extra desaparece.
+:::
+
+## Cómo se escribe
+
+Si $\bar{X}$ y $S$ vienen de una muestra aleatoria de tamaño $n$ de una población **normal** con media $\mu$, entonces
+
+$$ T = \frac{\bar{X} - \mu}{S/\sqrt{n}} $$
+
+tiene distribución t de Student con $\nu = n - 1$ grados de libertad. Es simétrica alrededor de 0, y al crecer $\nu$ se acerca a la normal estándar.
+
+El valor crítico $t_{\alpha,\,\nu}$ deja un área $\alpha$ a la derecha. La tabla de la t, en la página de tablas, trae una fila por cada $\nu$ y una columna por cada $\alpha$; su última fila, ∞, son los valores de $Z$. Por la simetría, el área $\alpha$ a la izquierda queda en $-t_{\alpha,\,\nu}$.
+
+:::idea
+Con población normal, $T = (\bar{X} - \mu)/(S/\sqrt{n})$ es t con $n - 1$ grados de libertad: simétrica como $Z$, con colas más gruesas. $t_{\alpha,\,\nu}$ deja el área $\alpha$ a la derecha.
+:::
+
+## Ejemplo guiado
+
+**Enunciado.** Un fabricante dice que sus fuentes dan 5 V en promedio. Se midieron 16 y dieron $\bar{x} = 5.25$ V y $s = 0.4$ V. Suponiendo que la población es normal y que el fabricante tiene razón, ¿qué tan probable es una media muestral tan alta o más?
+
+**Paso 1.** $t = \dfrac{5.25 - 5}{0.4/\sqrt{16}} = \dfrac{0.25}{0.1} = 2.5$, con $\nu = 15$.
+
+**Paso 2.** En la fila 15 de la tabla: $t_{0.025,\,15} = 2.131$ y $t_{0.01,\,15} = 2.602$. Como $2.131 < 2.5 < 2.602$, el área a la derecha de 2.5 está entre 0.01 y 0.025.
+
+**Comprobación.** R da `pt(2.5, df = 15, lower.tail = FALSE)` = 0.0122529, que está en ese intervalo. La tabla no tiene una columna para cada área, así que solo acota; el número exacto sale del programa.
+
+**Respuesta:** $\boxed{0.01 < P(T > 2.5) < 0.025}$; con R, 0.0123. Es poco probable si el fabricante tiene razón.
+
+## Errores comunes
+
+:::cuidado
+- **Usar $n$ grados de libertad.** Son $n - 1$.
+- **Usar la tabla de $Z$ con $s$ y muestra pequeña.** Con $s$ en lugar de $\sigma$ corresponde la t; con $n$ pequeño la diferencia es grande.
+- **Interpolar en la tabla.** Si el valor cae entre dos columnas, se da el intervalo de áreas, o se usa un programa.
+- **Olvidar que pide población normal.** Con muestras pequeñas de poblaciones muy torcidas, la t no es confiable.
+:::
+
+## En la práctica
+
+:::practica
+En R, `qt(a, df = v, lower.tail = FALSE)` da $t_{a,\,v}$ y `pt(t, df = v, lower.tail = FALSE)` el área a la derecha de `t`. El nombre "Student" es el seudónimo con el que William Gosset publicó esta distribución a principios del siglo XX: trabajaba en control de calidad en una cervecería, con muestras pequeñas.
+:::
+
+```r
+qt(0.025, df = 15, lower.tail = FALSE)
+pt(2.5, df = 15, lower.tail = FALSE)
+```
+
+```salida
+[1] 2.13145
+[1] 0.0122529
+```
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+Halla $t_{0.05,\,15}$.
+
+:::solucion
+**Paso 1.** Fila $\nu = 15$, columna $\alpha = 0.05$.
+
+**Paso 2.** La tabla da 1.753.
+
+**Comprobación.** Es mayor que $z_{0.05} = 1.645$ de la fila ∞, por las colas más gruesas.
+
+**Respuesta:** $\boxed{t_{0.05,\,15} = 1.753}$
+:::
+
+### Ejercicio 2 (nivel 2)
+
+Compara $t_{0.025,\,9}$ con $z_{0.025}$ y explica la diferencia.
+
+:::solucion
+**Paso 1.** Fila 9, columna 0.025: $t_{0.025,\,9} = 2.262$. Fila ∞: $z_{0.025} = 1.960$.
+
+**Paso 2.** La t pide ir más lejos para dejar la misma área en la cola, porque sus colas son más gruesas: con 10 datos, $s$ puede salir bastante menor que $\sigma$.
+
+**Comprobación.** Con $\nu = 30$ la tabla da 2.042, ya más cerca de 1.960.
+
+**Respuesta:** $\boxed{2.262 > 1.960}$, por las colas más gruesas de la t.
+:::
+
+### Ejercicio 3 (nivel 2)
+
+Con $\nu = 15$, halla el valor $c$ tal que $P(-c < T < c) = 0.95$.
+
+:::solucion
+**Paso 1.** Quedan 0.05 fuera, repartidos en dos colas iguales: 0.025 en cada una.
+
+**Paso 2.** $c = t_{0.025,\,15} = 2.131$.
+
+**Comprobación.** Por la simetría, $P(T < -2.131) = 0.025$, y $0.025 + 0.95 + 0.025 = 1$.
+
+**Respuesta:** $\boxed{c = 2.131}$
+:::
+
+### Ejercicio 4 (nivel 2)
+
+Di qué calcula este programa y compáralo con la tabla.
+
+```r
+qt(0.025, df = 9, lower.tail = FALSE)
+```
+
+```salida
+[1] 2.262157
+```
+
+:::solucion
+**Paso 1.** Calcula $t_{0.025,\,9}$, el valor que deja 0.025 a la derecha con 9 grados de libertad: 2.262157.
+
+**Paso 2.** La tabla, fila 9 y columna 0.025, da 2.262: el mismo valor con tres decimales.
+
+**Comprobación.** Es el valor del ejercicio 2.
+
+**Respuesta:** $\boxed{t_{0.025,\,9} = 2.262}$
+:::
+
+### Ejercicio 5 (nivel 3)
+
+Una pieza debería pesar 10 g en promedio. Se pesaron 9 y dieron $\bar{x} = 10.4$ g y $s = 0.6$ g. Con población normal y $\mu = 10$ g, calcula $t$ y acota $P(T > t)$ con la tabla. ¿Es raro ese resultado?
+
+:::solucion
+**Paso 1.** $t = \dfrac{10.4 - 10}{0.6/\sqrt{9}} = \dfrac{0.4}{0.2} = 2.0$, con $\nu = 8$.
+
+**Paso 2.** Fila 8: $t_{0.05,\,8} = 1.860$ y $t_{0.025,\,8} = 2.306$. Como 2.0 está entre ellos, $0.025 < P(T > 2.0) < 0.05$.
+
+**Paso 3.** Pasa algo entre 2.5 y 5 de cada 100 veces: no es muy común, pero tampoco extraordinario. En la Unidad 5 aprenderás a decidir con un criterio fijo.
+
+**Comprobación.** Con R, `pt(2, df = 8, lower.tail = FALSE)` da 0.04025812, dentro del intervalo.
+
+**Respuesta:** $t = 2.0$ y $\boxed{0.025 < P(T > 2.0) < 0.05}$.
+:::
+
+## Resumen
+
+- Con población normal, $T = (\bar{X} - \mu)/(S/\sqrt{n})$ es t con $\nu = n - 1$.
+- Simétrica como $Z$, con colas más gruesas; con $\nu$ grande se vuelve $Z$.
+- $t_{\alpha,\,\nu}$ deja el área $\alpha$ a la derecha; la fila ∞ son los valores de $Z$.
+- Entre dos columnas, se da el intervalo de áreas; el número exacto, con `pt`.

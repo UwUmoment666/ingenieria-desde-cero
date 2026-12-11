@@ -1,0 +1,291 @@
+# Nodos, ramas y lazos
+
+Hasta aquí los circuitos tenían uno o dos elementos. Los que vienen tienen más, y para hablar de ellos hacen falta palabras para sus partes. En esta lección aprendes cuatro: nodo, rama, lazo y malla. No vas a calcular nada. Vas a aprender a mirar un circuito y a contar bien lo que tiene.
+
+## La idea
+
+Un mismo circuito se puede dibujar de muchas maneras. Puedes estirar un cable, doblarlo o pasar un elemento de un lado a otro, y el circuito sigue siendo el mismo. Lo único que no puede cambiar es qué está unido con qué.
+
+Por eso, para describir un circuito no sirve decir "el elemento de arriba" o "el de la derecha". Hace falta hablar de sus uniones y de sus caminos:
+
+- Un nodo es un lugar donde se unen elementos.
+- Una rama es cada elemento.
+- Un lazo es un camino cerrado que recorre varios elementos y vuelve al punto de partida.
+
+:::analogia
+Piensa en el mapa de una red de buses. Las paradas son los nodos. Cada tramo que une dos paradas es una rama. Un recorrido que sale de una parada y vuelve a ella sin repetir ninguna otra es un lazo. El mapa se puede dibujar estirado, doblado o girado, y las paradas y los tramos siguen siendo los mismos.
+:::
+
+![El mismo circuito de tres elementos dibujado de dos formas distintas](fig-nodos-ramas-y-lazos-01.svg)
+<!-- FIGURA:
+Tipo: dos circuitos rectangulares, uno debajo del otro, con una etiqueta de una línea debajo de los dos. Mide 340 unidades de ancho. Los dos circuitos tienen los mismos tres elementos, unidos de la misma manera, pero colocados en lados distintos del rectángulo.
+Elementos: Circuito de arriba: en el lado izquierdo, una fuente de voltaje independiente vertical (círculo con el signo + dentro, en su mitad superior, y el signo − dentro, en su mitad inferior). En el lado superior, un resistor horizontal (zigzag), que es R_1. En el lado derecho, un resistor vertical (zigzag), que es R_2. El lado inferior es un cable recto, sin elementos. El extremo superior de la fuente se une con un cable al extremo izquierdo de R_1; el extremo derecho de R_1 se une al extremo superior de R_2; el extremo inferior de R_2 se une por el cable inferior al extremo inferior de la fuente. Circuito de abajo: en el lado izquierdo, la misma fuente vertical, con el + arriba. El lado superior es un cable recto, sin elementos. En el lado derecho hay dos resistores verticales, uno encima del otro: R_1 arriba y R_2 abajo, unidos por un tramo corto de cable. El lado inferior es un cable recto, sin elementos. El extremo superior de la fuente se une por el cable superior al extremo superior de R_1; el extremo inferior de R_1 se une al extremo superior de R_2; el extremo inferior de R_2 se une por el cable inferior al extremo inferior de la fuente. En ninguno de los dos circuitos hay puntos negros de unión, porque en ningún punto se juntan tres cables.
+Valores: en los dos circuitos, la fuente lleva a su izquierda el rótulo "V_s", donde la V es una letra de cantidad y la s es un subíndice. Circuito de arriba: "R_1" debajo del resistor horizontal y "R_2" a la derecha del resistor vertical. Circuito de abajo: "R_1" a la derecha del resistor de arriba y "R_2" a la derecha del resistor de abajo. En R_1 y R_2, el número es un subíndice. Ningún resistor lleva valor en ohmios.
+Flechas: ninguna.
+Etiquetas: debajo de los dos circuitos, centrada en el ancho de la figura, "es el mismo circuito" en seminegrita.
+-->
+
+## Cómo se escribe
+
+Esta lección no tiene una fórmula central. Tiene cuatro definiciones y una cuenta que sirve para revisarlas.
+
+### Nodo
+
+En la lección de elementos pasivos viste que dos terminales unidos por un cable son, para el circuito, el mismo punto. Un nodo es eso mismo, llevado hasta el final: todos los terminales que están unidos entre sí solo por cables forman un nodo.
+
+Un nodo no es un punto del dibujo. Puede ser un cable corto, o un cable largo con varias esquinas y varios puntos negros de unión. Mientras solo haya cable, es un único nodo. Un nodo termina donde empieza un elemento.
+
+Los nodos se nombran con letras minúsculas: $a$, $b$, $c$.
+
+![Un circuito con una fuente y cuatro resistores, con sus cuatro nodos marcados](fig-nodos-ramas-y-lazos-02.svg)
+<!-- FIGURA:
+Tipo: circuito rectangular con dos ventanas, con cuatro contornos punteados que marcan sus nodos. Mide 340 unidades de ancho.
+Elementos: cinco elementos. En el lado izquierdo del rectángulo, una fuente de voltaje independiente vertical (círculo con el signo + dentro, en su mitad superior, y el signo − dentro, en su mitad inferior). En el lado superior, dos resistores horizontales (zigzag): R_1 en la mitad izquierda y R_3 en la mitad derecha. En el lado derecho, un resistor vertical, R_4. En el centro, un resistor vertical, R_2, que va del lado superior al lado inferior y divide el rectángulo en dos ventanas. El lado inferior es un cable recto, sin elementos. Uniones: el extremo superior de la fuente se une con un cable, pasando por la esquina superior izquierda, al extremo izquierdo de R_1. El extremo derecho de R_1, el extremo izquierdo de R_3 y el extremo superior de R_2 se unen en un punto negro de unión, situado en el lado superior, entre R_1 y R_3. El extremo derecho de R_3 se une con un cable, pasando por la esquina superior derecha, al extremo superior de R_4. El extremo inferior de R_4, el extremo inferior de R_2 y el extremo inferior de la fuente se unen por el cable inferior, que va de la esquina inferior izquierda a la esquina inferior derecha y tiene un punto negro de unión donde llega R_2. Hay dos puntos negros en total: el de arriba y el de abajo, los dos en la misma vertical que R_2.
+Valores: la fuente lleva a su izquierda el rótulo "V_s". "R_1" debajo de su resistor y "R_3" debajo del suyo. "R_2" a la derecha de su resistor y "R_4" a la derecha del suyo. En V_s, la s es un subíndice; en los cuatro resistores, el número es un subíndice. Ningún resistor lleva valor en ohmios.
+Flechas: ninguna.
+Etiquetas: cuatro contornos punteados cerrados, que son líneas auxiliares, cada uno con su letra al lado, por fuera del contorno. Contorno a: rodea el cable que va del extremo superior de la fuente al extremo izquierdo de R_1, con la esquina superior izquierda; abarca esos dos terminales; su letra "a" va encima de la esquina. Contorno b: rodea el punto negro de arriba y los tres tramos cortos de cable que salen de él; abarca el extremo derecho de R_1, el extremo izquierdo de R_3 y el extremo superior de R_2; su letra "b" va encima del punto negro. Contorno c: rodea el cable que va del extremo derecho de R_3 al extremo superior de R_4, con la esquina superior derecha; abarca esos dos terminales; su letra "c" va encima de la esquina. Contorno d: rodea todo el cable inferior, de la esquina inferior izquierda a la esquina inferior derecha, con el punto negro de abajo y los tramos que suben hasta los elementos; abarca el extremo inferior de la fuente, el extremo inferior de R_2 y el extremo inferior de R_4; su letra "d" va debajo del punto negro. Los contornos no se tocan entre sí ni encierran ningún elemento.
+-->
+
+### Rama
+
+Una rama es un elemento con sus dos terminales. Hay tantas ramas como elementos: una fuente es una rama y cada resistor es una rama.
+
+Un cable solo no es una rama. Un cable forma parte de un nodo.
+
+Cada rama va de un nodo a otro. En la figura anterior, $R_1$ está entre los nodos $a$ y $b$, y la fuente está entre $a$ y $d$.
+
+### Lazo y malla
+
+Un lazo es un camino cerrado: sale de un nodo, pasa por ramas y vuelve al mismo nodo sin pasar dos veces por ningún otro. Se nombra por los nodos que recorre. En la figura, el lazo a-b-d-a sale de $a$, pasa por $R_1$ hasta $b$, baja por $R_2$ hasta $d$ y vuelve a $a$ por la fuente.
+
+Una malla es un lazo especial: el que, en el dibujo, no encierra ningún elemento. La forma fácil de verlas es buscar las ventanas, que son los huecos del dibujo. Cada ventana es una malla.
+
+Todas las mallas son lazos, pero no todos los lazos son mallas. El lazo que rodea el circuito entero por fuera encierra elementos, así que es un lazo y no es una malla.
+
+![El mismo circuito con sus dos mallas numeradas y el lazo que lo rodea por fuera](fig-nodos-ramas-y-lazos-03.svg)
+<!-- FIGURA:
+Tipo: circuito rectangular con dos ventanas, con las dos mallas numeradas y un lazo marcado. Mide 340 unidades de ancho. Es el mismo circuito de la figura anterior, sin los contornos de los nodos.
+Elementos: cinco elementos, colocados y unidos igual que en la figura anterior. En el lado izquierdo, una fuente de voltaje independiente vertical, con el + arriba. En el lado superior, R_1 en la mitad izquierda y R_3 en la mitad derecha, los dos horizontales. En el lado derecho, R_4 vertical. En el centro, R_2 vertical, del lado superior al lado inferior. El lado inferior es un cable recto. Dos puntos negros de unión: uno en el lado superior, entre R_1 y R_3, donde sale R_2, y otro en el lado inferior, donde llega R_2. Además, una línea punteada cerrada, que es una línea auxiliar, rodea todo el circuito por fuera, a poca distancia de él, pasando por fuera de la fuente, de R_1, de R_3 y de R_4 y por debajo del cable inferior.
+Valores: la fuente lleva a su izquierda "V_s". "R_1" y "R_3" debajo de sus resistores. "R_2" y "R_4" a la derecha de los suyos. Los rótulos quedan dentro de la línea punteada exterior. Ningún resistor lleva valor en ohmios.
+Flechas: ninguna.
+Etiquetas: todas en horizontal. Las letras de los cuatro nodos, sin contorno: "a" junto a la esquina superior izquierda, "b" encima del punto negro de arriba, "c" junto a la esquina superior derecha y "d" debajo del punto negro de abajo. Dentro de la ventana izquierda, centrado, "malla 1". Dentro de la ventana derecha, centrado, "malla 2". Debajo de toda la figura, centrado, "lazo a-b-c-d-a" en seminegrita, que es el nombre del lazo marcado con la línea punteada.
+-->
+
+:::idea
+Un nodo es todo lo que está unido solo por cables: para el circuito es un único punto. Una rama es un elemento. Un lazo es un camino cerrado que pasa por ramas y vuelve al nodo de salida. Lo que cuenta es cómo están unidos los elementos, no cómo están dibujados.
+:::
+
+Los nodos, las ramas y los lazos no cambian si redibujas el circuito. Las mallas sí pueden cambiar, porque dependen de qué ventanas deja el dibujo.
+
+### La cuenta que tiene que cuadrar
+
+Los tres conteos están atados entre sí:
+
+$$ \text{ramas} = \text{nodos} + \text{mallas} - 1 $$
+
+No hace falta saber de dónde sale. Sirve para revisar: si cuentas por separado y la cuenta no cuadra, te falta o te sobra algo.
+
+Vale para los circuitos dibujados sin cruces de cables, que es como se dibujan todos en este sitio.
+
+## Ejemplo guiado
+
+**Enunciado.** Cuenta los nodos, las ramas, las mallas y los lazos del circuito de las dos figuras anteriores.
+
+**Paso 1. Encuentra los nodos.** Recorres cada cable y agrupas los terminales que une. Salen cuatro grupos:
+
+| Nodo | Elementos que llegan a él |
+|---|---|
+| $a$ | La fuente y $R_1$ |
+| $b$ | $R_1$, $R_2$ y $R_3$ |
+| $c$ | $R_3$ y $R_4$ |
+| $d$ | La fuente, $R_2$ y $R_4$ |
+
+El nodo $d$ es todo el cable de abajo. Tiene un punto negro en medio, pero es un solo nodo.
+
+**Paso 2. Cuenta las ramas.** Hay una por elemento: la fuente y los cuatro resistores. Son cinco.
+
+**Paso 3. Cuenta las mallas.** El dibujo tiene dos ventanas. La malla 1 está formada por la fuente, $R_1$ y $R_2$. La malla 2 está formada por $R_2$, $R_3$ y $R_4$.
+
+**Paso 4. Lista los lazos.** Las dos mallas son lazos, y hay uno más, el que rodea todo el circuito:
+
+- a-b-d-a, por $R_1$, $R_2$ y la fuente.
+- b-c-d-b, por $R_3$, $R_4$ y $R_2$.
+- a-b-c-d-a, por $R_1$, $R_3$, $R_4$ y la fuente.
+
+Son tres.
+
+**Comprobación.** Primero revisa la tabla de nodos: cada elemento tiene dos terminales, así que tiene que aparecer exactamente dos veces. La fuente está en $a$ y en $d$, $R_1$ en $a$ y en $b$, $R_2$ en $b$ y en $d$, $R_3$ en $b$ y en $c$, y $R_4$ en $c$ y en $d$. Se cumple. Después revisa la cuenta:
+
+$$ \text{nodos} + \text{mallas} - 1 = 4 + 2 - 1 = 5 $$
+
+Coincide con las cinco ramas.
+
+**Respuesta:** $\boxed{4\ \text{nodos}}$, $\boxed{5\ \text{ramas}}$, $\boxed{2\ \text{mallas}}$ y $\boxed{3\ \text{lazos}}$
+
+## Errores comunes
+
+:::cuidado
+- **Contar cada punto negro como un nodo distinto.** Dos puntos negros unidos solo por cable son el mismo nodo. Cuenta grupos de terminales, no puntos del dibujo.
+- **Contar una esquina o un cable como una rama.** Las ramas son los elementos. Un cable, por largo que sea, pertenece a un nodo.
+- **Olvidar los nodos que no tienen punto negro.** Donde se unen solo dos elementos no se dibuja punto, pero hay un nodo.
+- **Usar "lazo" y "malla" como si fueran lo mismo.** Toda malla es un lazo, pero un lazo que encierra elementos no es una malla.
+- **Olvidar el lazo exterior.** El camino que rodea todo el circuito también es un lazo.
+- **Creer que al redibujar cambian los nodos.** Si no cambias qué está unido con qué, los nodos y las ramas son los mismos.
+:::
+
+## En la práctica
+
+:::practica
+Estas palabras son las que usan las dos leyes que vienen. La ley de corrientes de Kirchhoff se escribe en un nodo, y la ley de voltajes de Kirchhoff se escribe alrededor de un lazo. Si cuentas mal los nodos o eliges mal un lazo, la ecuación sale mal desde el principio.
+
+Con nodos y ramas se definen también las dos conexiones más conocidas entre elementos, en serie y en paralelo. Tienen su propia lección más adelante.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+Cuenta los nodos, las ramas, las mallas y los lazos del circuito de la figura.
+
+![Un circuito con una fuente y dos resistores en un solo camino cerrado](fig-nodos-ramas-y-lazos-e1.svg)
+<!-- FIGURA:
+Tipo: circuito rectangular con una sola ventana. Mide 340 unidades de ancho.
+Elementos: tres elementos. En el lado izquierdo, una fuente de voltaje independiente vertical (círculo con el signo + dentro, en su mitad superior, y el signo − dentro, en su mitad inferior). En el lado superior, un resistor horizontal (zigzag), que es R_1. En el lado derecho, un resistor vertical (zigzag), que es R_2. El lado inferior es un cable recto, sin elementos. Uniones: el extremo superior de la fuente se une con un cable, pasando por la esquina superior izquierda, al extremo izquierdo de R_1. El extremo derecho de R_1 se une con un cable, pasando por la esquina superior derecha, al extremo superior de R_2. El extremo inferior de R_2 se une por el cable inferior, pasando por las dos esquinas de abajo, al extremo inferior de la fuente. No hay ningún punto negro de unión, porque en ningún punto se juntan tres cables.
+Valores: la fuente lleva a su izquierda el rótulo "V_s". "R_1" debajo de su resistor. "R_2" a la derecha del suyo. En V_s, la s es un subíndice; en R_1 y R_2, el número es un subíndice. Ningún resistor lleva valor en ohmios.
+Flechas: ninguna.
+Etiquetas: ninguna. Los nodos no llevan letra, porque encontrarlos es parte del ejercicio.
+-->
+
+:::solucion
+**Paso 1.** Encuentra los nodos. Recorres cada cable y agrupas los terminales que une. Ponles letra empezando por arriba a la izquierda:
+
+| Nodo | Elementos que llegan a él |
+|---|---|
+| $a$ | La fuente y $R_1$ |
+| $b$ | $R_1$ y $R_2$ |
+| $c$ | $R_2$ y la fuente |
+
+Ninguno tiene punto negro, porque en cada uno se unen solo dos elementos. Aun así son nodos.
+
+**Paso 2.** Cuenta las ramas. Una por elemento: son tres.
+
+**Paso 3.** Cuenta las mallas. El dibujo tiene una sola ventana: una malla.
+
+**Paso 4.** Lista los lazos. Solo hay un camino cerrado, a-b-c-a, que es la misma malla.
+
+**Comprobación.** Cada elemento aparece dos veces en la tabla: la fuente en $a$ y en $c$, $R_1$ en $a$ y en $b$, y $R_2$ en $b$ y en $c$. Y la cuenta cuadra:
+
+$$ \text{nodos} + \text{mallas} - 1 = 3 + 1 - 1 = 3 $$
+
+Coincide con las tres ramas.
+
+**Respuesta:** $\boxed{3\ \text{nodos}}$, $\boxed{3\ \text{ramas}}$, $\boxed{1\ \text{malla}}$ y $\boxed{1\ \text{lazo}}$
+:::
+
+### Ejercicio 2 (nivel 2)
+
+Cuenta los nodos, las ramas, las mallas y los lazos del circuito de la figura.
+
+![Un circuito con una fuente y tres resistores, dos de ellos unidos a los mismos dos nodos](fig-nodos-ramas-y-lazos-e2.svg)
+<!-- FIGURA:
+Tipo: circuito rectangular con dos ventanas. Mide 340 unidades de ancho.
+Elementos: cuatro elementos. En el lado izquierdo, una fuente de voltaje independiente vertical (círculo con el signo + dentro, en su mitad superior, y el signo − dentro, en su mitad inferior). En el lado superior, un solo resistor horizontal (zigzag), R_1, en la mitad izquierda; la mitad derecha del lado superior es cable recto, sin elementos. En el centro, un resistor vertical, R_2, que va del lado superior al lado inferior y divide el rectángulo en dos ventanas. En el lado derecho, un resistor vertical, R_3. El lado inferior es un cable recto, sin elementos. Uniones: el extremo superior de la fuente se une con un cable, pasando por la esquina superior izquierda, al extremo izquierdo de R_1. El extremo derecho de R_1 llega a un punto negro de unión, situado en el lado superior, en la misma vertical que R_2. De ese punto negro salen dos cables: uno hacia abajo, al extremo superior de R_2, y otro hacia la derecha, que sigue por el lado superior, pasa por la esquina superior derecha y llega al extremo superior de R_3. El extremo inferior de R_3, el extremo inferior de R_2 y el extremo inferior de la fuente se unen por el cable inferior, que va de la esquina inferior izquierda a la esquina inferior derecha y tiene un punto negro de unión donde llega R_2. Hay dos puntos negros en total, los dos en la misma vertical que R_2.
+Valores: la fuente lleva a su izquierda el rótulo "V_s". "R_1" debajo de su resistor. "R_2" a la derecha de su resistor y "R_3" a la derecha del suyo. En V_s, la s es un subíndice; en los tres resistores, el número es un subíndice. Ningún resistor lleva valor en ohmios.
+Flechas: ninguna.
+Etiquetas: ninguna. Los nodos no llevan letra, porque encontrarlos es parte del ejercicio.
+-->
+
+:::solucion
+**Paso 1.** Encuentra los nodos. Ponles letra empezando por arriba a la izquierda:
+
+| Nodo | Elementos que llegan a él |
+|---|---|
+| $a$ | La fuente y $R_1$ |
+| $b$ | $R_1$, $R_2$ y $R_3$ |
+| $c$ | La fuente, $R_2$ y $R_3$ |
+
+El nodo $b$ no es solo el punto negro de arriba. Incluye el cable que sigue hacia la derecha, dobla la esquina y baja hasta $R_3$: todo eso es cable, así que es el mismo nodo. Con el nodo $c$ pasa igual: es todo el cable de abajo.
+
+**Paso 2.** Cuenta las ramas. Una por elemento: son cuatro.
+
+**Paso 3.** Cuenta las mallas. El dibujo tiene dos ventanas. La malla 1 está formada por la fuente, $R_1$ y $R_2$. La malla 2 está formada por $R_2$ y $R_3$.
+
+**Paso 4.** Lista los lazos. Aquí $R_2$ y $R_3$ están entre los mismos dos nodos, $b$ y $c$, así que dos lazos distintos recorren los mismos nodos. Para no confundirlos, nómbralos por sus elementos:
+
+- La fuente, $R_1$ y $R_2$.
+- $R_2$ y $R_3$.
+- La fuente, $R_1$ y $R_3$.
+
+Son tres. El tercero es el que rodea el circuito por fuera.
+
+**Comprobación.** Cada elemento aparece dos veces en la tabla: la fuente en $a$ y en $c$, $R_1$ en $a$ y en $b$, $R_2$ en $b$ y en $c$, y $R_3$ en $b$ y en $c$. Y la cuenta cuadra:
+
+$$ \text{nodos} + \text{mallas} - 1 = 3 + 2 - 1 = 4 $$
+
+Coincide con las cuatro ramas.
+
+**Respuesta:** $\boxed{3\ \text{nodos}}$, $\boxed{4\ \text{ramas}}$, $\boxed{2\ \text{mallas}}$ y $\boxed{3\ \text{lazos}}$
+:::
+
+### Ejercicio 3 (nivel 3)
+
+El circuito de la figura tiene una fuente y cinco resistores.
+
+a) Cuenta sus nodos, sus ramas, sus mallas y sus lazos.
+
+b) ¿Qué dos resistores están entre los mismos dos nodos?
+
+![Un circuito con una fuente y cinco resistores, con tres ventanas](fig-nodos-ramas-y-lazos-e3.svg)
+<!-- FIGURA:
+Tipo: circuito rectangular con tres ventanas. Mide 340 unidades de ancho. Los cuatro elementos verticales se reparten a lo ancho con la misma separación.
+Elementos: seis elementos. En el lado izquierdo, una fuente de voltaje independiente vertical (círculo con el signo + dentro, en su mitad superior, y el signo − dentro, en su mitad inferior). En el lado superior hay dos resistores horizontales (zigzag): R_1 en el primer tercio, contando desde la izquierda, y R_3 en el segundo tercio; el último tercio del lado superior es cable recto, sin elementos. Hay tres resistores verticales, que van todos del lado superior al lado inferior: R_2, entre el primer tercio y el segundo; R_4, entre el segundo tercio y el tercero; y R_5, en el lado derecho del rectángulo. R_2 y R_4 dividen el rectángulo en tres ventanas. El lado inferior es un cable recto, sin elementos. Uniones: el extremo superior de la fuente se une con un cable, pasando por la esquina superior izquierda, al extremo izquierdo de R_1. El extremo derecho de R_1, el extremo izquierdo de R_3 y el extremo superior de R_2 se unen en un punto negro de unión, situado en el lado superior, en la misma vertical que R_2. El extremo derecho de R_3 llega a un segundo punto negro de unión, situado en el lado superior, en la misma vertical que R_4. De ese segundo punto salen dos cables: uno hacia abajo, al extremo superior de R_4, y otro hacia la derecha, que sigue por el lado superior, pasa por la esquina superior derecha y llega al extremo superior de R_5. Los extremos inferiores de la fuente, de R_2, de R_4 y de R_5 se unen todos por el cable inferior, que va de la esquina inferior izquierda a la esquina inferior derecha y tiene dos puntos negros de unión: uno donde llega R_2 y otro donde llega R_4. Hay cuatro puntos negros en total: dos arriba y dos abajo.
+Valores: la fuente lleva a su izquierda el rótulo "V_s". "R_1" y "R_3" debajo de sus resistores. "R_2", "R_4" y "R_5" a la derecha de los suyos. En V_s, la s es un subíndice; en los cinco resistores, el número es un subíndice. Ningún resistor lleva valor en ohmios.
+Flechas: ninguna.
+Etiquetas: ninguna. Los nodos no llevan letra, porque encontrarlos es parte del ejercicio.
+-->
+
+:::solucion
+**Paso 1.** Encuentra los nodos. Ponles letra empezando por arriba a la izquierda:
+
+| Nodo | Elementos que llegan a él |
+|---|---|
+| $a$ | La fuente y $R_1$ |
+| $b$ | $R_1$, $R_2$ y $R_3$ |
+| $c$ | $R_3$, $R_4$ y $R_5$ |
+| $d$ | La fuente, $R_2$, $R_4$ y $R_5$ |
+
+El nodo $c$ incluye el segundo punto negro de arriba y el cable que sigue hasta $R_5$. El nodo $d$ es todo el cable de abajo: tiene dos puntos negros, pero entre ellos solo hay cable, así que es un solo nodo.
+
+**Paso 2.** Cuenta las ramas. Una por elemento: la fuente y cinco resistores. Son seis.
+
+**Paso 3.** Cuenta las mallas. El dibujo tiene tres ventanas. La malla 1 está formada por la fuente, $R_1$ y $R_2$. La malla 2, por $R_2$, $R_3$ y $R_4$. La malla 3, por $R_4$ y $R_5$.
+
+**Paso 4.** Lista los lazos. Como $R_4$ y $R_5$ están entre los mismos dos nodos, nómbralos por sus elementos. Primero las tres mallas, después los lazos que abarcan dos ventanas seguidas y al final el que abarca las tres:
+
+- La fuente, $R_1$ y $R_2$.
+- $R_2$, $R_3$ y $R_4$.
+- $R_4$ y $R_5$.
+- La fuente, $R_1$, $R_3$ y $R_4$.
+- $R_2$, $R_3$ y $R_5$.
+- La fuente, $R_1$, $R_3$ y $R_5$.
+
+Son seis.
+
+**Paso 5.** Para el literal b), busca en la tabla dos resistores que aparezcan juntos en dos nodos. $R_4$ y $R_5$ están los dos en $c$ y en $d$.
+
+**Comprobación.** Cada elemento aparece dos veces en la tabla: la fuente en $a$ y en $d$, $R_1$ en $a$ y en $b$, $R_2$ en $b$ y en $d$, $R_3$ en $b$ y en $c$, $R_4$ en $c$ y en $d$, y $R_5$ en $c$ y en $d$. Y la cuenta cuadra:
+
+$$ \text{nodos} + \text{mallas} - 1 = 4 + 3 - 1 = 6 $$
+
+Coincide con las seis ramas.
+
+**Respuesta:** a) $\boxed{4\ \text{nodos}}$, $\boxed{6\ \text{ramas}}$, $\boxed{3\ \text{mallas}}$ y $\boxed{6\ \text{lazos}}$ b) $\boxed{R_4\ \text{y}\ R_5}$
+:::
+
+## Resumen
+
+- Un nodo es todo lo que está unido solo por cables. No es un punto del dibujo: puede ser un cable largo con varios puntos negros.
+- Una rama es un elemento. Hay tantas ramas como elementos, y un cable no es una rama.
+- Un lazo es un camino cerrado que vuelve al nodo de salida sin repetir ningún otro.
+- Una malla es un lazo que no encierra ningún elemento: una ventana del dibujo.
+- Para revisar un conteo: ramas = nodos + mallas − 1.

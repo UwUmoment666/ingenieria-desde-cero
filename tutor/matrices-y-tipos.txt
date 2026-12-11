@@ -1,0 +1,147 @@
+# Matrices: qué son y sus tipos
+
+En esta lección aprendes qué es una matriz, cómo se ubica cada número dentro de ella y cómo se llaman las matrices con forma especial. Es el objeto con el que trabaja toda la materia: los sistemas de ecuaciones, las transformaciones y los valores propios se escriben con matrices.
+
+## La idea
+
+Una tienda anota cuántas unidades vende de cuatro productos durante tres días. En vez de escribir doce frases, arma una tabla: una fila por día y una columna por producto. Si todos saben qué significa cada fila y cada columna, los números solos bastan.
+
+Esa tabla de números, ordenada en filas y columnas y encerrada entre corchetes, es una **matriz**. Cada número es una **entrada**, y se ubica diciendo en qué fila y en qué columna está, como una casilla en un tablero de ajedrez.
+
+:::analogia
+Es como un asiento en un estadio: "fila 2, asiento 3" basta para encontrarlo, sin describir a la persona que está sentada. En una matriz, la fila y la columna bastan para encontrar el número.
+:::
+
+## Cómo se escribe
+
+Una matriz se nombra con una mayúscula, $A$, y su **tamaño** es $m \times n$, que se lee "m por n": primero el número de filas y después el de columnas. La entrada de la fila $i$ y la columna $j$ se escribe $a_{ij}$, con la misma letra en minúscula:
+
+$$ A = \begin{bmatrix} a_{11} & \cdots & a_{1n} \\ \vdots & & \vdots \\ a_{m1} & \cdots & a_{mn} \end{bmatrix} $$
+
+Muchos libros llaman "elemento" a la entrada. Aquí se dice siempre entrada.
+
+![Una matriz de 3 × 4 con la fila 2 y la columna 3 destacadas](fig-matrices-y-tipos-01.svg)
+<!-- FIGURA:
+Tipo: ilustración, ancho 340. Sin ejes.
+Elementos: una matriz de 3 filas y 4 columnas entre corchetes, con los números en columnas fijas y separadas. Fila 1: 2, −1, 0, 5. Fila 2: 3, 4, 1, −2. Fila 3: 0, 7, 6, 1. La fila 2 completa dentro de un rectángulo horizontal de doble línea. La columna 3 completa (0, 1, 6) dentro de un rectángulo vertical de doble línea. Los dos rectángulos se cruzan en el número 1 de la fila 2.
+Valores: ninguno aparte de los números de la matriz.
+Flechas: una línea punteada sin punta desde el 1 donde se cruzan los rectángulos hacia abajo a la derecha, hasta un rótulo fuera de la matriz.
+Etiquetas: "A =" a la izquierda de la matriz. "fila 2" a la izquierda del rectángulo horizontal, fuera del corchete y debajo de "A =". "columna 3" encima del rectángulo vertical. Al final de la línea punteada, "a₂₃ = 1", con 23 como subíndice.
+-->
+
+Dos matrices son **iguales** si tienen el mismo tamaño y las mismas entradas en el mismo lugar.
+
+### Tipos de matrices
+
+- **Cuadrada:** tantas filas como columnas, $n \times n$. Sus entradas $a_{11}, a_{22}, \dots, a_{nn}$ forman la **diagonal principal**.
+- **Diagonal:** cuadrada, con ceros fuera de la diagonal principal.
+- **Triangular superior:** cuadrada, con ceros debajo de la diagonal. **Triangular inferior:** con ceros encima.
+- **Identidad**, $I$ o $I_n$: diagonal, con unos en la diagonal.
+- **Cero**, $O$: todas sus entradas son cero, de cualquier tamaño.
+- **Matriz fila** ($1 \times n$) y **matriz columna** ($m \times 1$): una sola fila o una sola columna.
+
+$$ \begin{bmatrix} 2 & 0 & 0 \\ 0 & -1 & 0 \\ 0 & 0 & 5 \end{bmatrix} \qquad \begin{bmatrix} 1 & 4 & 2 \\ 0 & 3 & -1 \\ 0 & 0 & 6 \end{bmatrix} \qquad I_3 = \begin{bmatrix} 1 & 0 & 0 \\ 0 & 1 & 0 \\ 0 & 0 & 1 \end{bmatrix} $$
+
+La primera es diagonal, la segunda triangular superior y la tercera la identidad de 3 × 3.
+
+:::idea
+Una matriz de $m \times n$ tiene $m$ filas y $n$ columnas, y $a_{ij}$ es la entrada de la fila $i$ y la columna $j$. El orden es siempre el mismo: primero la fila, después la columna.
+:::
+
+## Ejemplo guiado
+
+### Ejemplo 1. Ubicar entradas
+
+**Enunciado.** Para $A = \begin{bmatrix} 2 & -1 & 0 & 5 \\ 3 & 4 & 1 & -2 \\ 0 & 7 & 6 & 1 \end{bmatrix}$, da su tamaño y las entradas $a_{23}$, $a_{32}$, $a_{14}$ y $a_{41}$.
+
+**Paso 1. El tamaño.** Tiene 3 filas y 4 columnas: es de 3 × 4.
+
+**Paso 2. Las entradas.** $a_{23}$ está en la fila 2 y la columna 3: vale 1. $a_{32}$, en la fila 3 y la columna 2: vale 7. $a_{14}$, en la fila 1 y la columna 4: vale 5.
+
+**Paso 3. La que no existe.** $a_{41}$ pediría una fila 4, y $A$ solo tiene 3.
+
+**Comprobación.** $a_{23}$ y $a_{32}$ tienen los mismos números cambiados de orden y dan 1 y 7: cambiar el orden cambia la casilla.
+
+**Respuesta:** $\boxed{3 \times 4,\ a_{23} = 1,\ a_{32} = 7,\ a_{14} = 5,\ a_{41} \text{ no existe}}$
+
+### Ejemplo 2. Reconocer tipos
+
+**Enunciado.** Di de qué tipo es cada una: $D = \begin{bmatrix} 4 & 0 \\ 0 & 4 \end{bmatrix}$, $E = \begin{bmatrix} 1 & 0 & 0 \\ 2 & 3 & 0 \\ -1 & 5 & 2 \end{bmatrix}$, $G = \begin{bmatrix} 1 & 2 \\ 3 & 4 \end{bmatrix}$.
+
+**Paso 1.** $D$ tiene ceros fuera de la diagonal: es diagonal. Como debajo y encima de la diagonal hay ceros, también es triangular superior y triangular inferior. No es la identidad, porque su diagonal tiene cuatros.
+
+**Paso 2.** $E$ tiene ceros encima de la diagonal: es triangular inferior.
+
+**Paso 3.** $G$ es cuadrada, pero no tiene ceros: no es de ningún tipo especial.
+
+**Comprobación.** Las tres son cuadradas, que es lo primero que piden estos tipos.
+
+**Respuesta:** $\boxed{D \text{ diagonal},\ E \text{ triangular inferior},\ G \text{ solo cuadrada}}$
+
+## Errores comunes
+
+:::cuidado
+- **Leer la columna antes que la fila.** $a_{32}$ es fila 3, columna 2, no al revés.
+- **Escribir el tamaño al revés.** Una matriz de 2 filas y 3 columnas es de 2 × 3, no de 3 × 2.
+- **Creer que una matriz diagonal no es triangular.** Lo es, de los dos tipos.
+- **Llamar iguales a dos matrices con los mismos números en otro orden.** Tienen que coincidir casilla por casilla.
+:::
+
+## En la práctica
+
+:::practica
+Una foto digital es una matriz: cada entrada es el brillo de un píxel. Las hojas de cálculo y los programas de matemática guardan los datos en matrices, y en la lección "Sistemas de ecuaciones lineales y sus soluciones" vas a ver que todo un sistema cabe en una.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+Da el tamaño de $B = \begin{bmatrix} 1 & 0 \\ 4 & -3 \\ 2 & 6 \end{bmatrix}$ y las entradas $b_{21}$ y $b_{32}$.
+
+:::solucion
+**Paso 1.** Tiene 3 filas y 2 columnas: es de 3 × 2.
+
+**Paso 2.** $b_{21}$ está en la fila 2 y la columna 1: vale 4. $b_{32}$, en la fila 3 y la columna 2: vale 6.
+
+**Comprobación.** $b_{23}$ no existiría, porque no hay columna 3; los índices pedidos caben en 3 × 2.
+
+**Respuesta:** $\boxed{3 \times 2,\ b_{21} = 4,\ b_{32} = 6}$
+:::
+
+### Ejercicio 2 (nivel 2)
+
+Escribe la matriz de 3 × 3 cuyas entradas son $a_{ij} = i - j$. ¿Qué entradas valen cero?
+
+:::solucion
+**Paso 1.** Fila 1: $1 - 1 = 0$, $1 - 2 = -1$, $1 - 3 = -2$. Fila 2: $1$, $0$, $-1$. Fila 3: $2$, $1$, $0$.
+
+**Paso 2.** Valen cero las entradas con $i = j$, que son las de la diagonal principal.
+
+**Comprobación.** $a_{31} = 3 - 1 = 2$, que es la entrada de abajo a la izquierda.
+
+**Respuesta:** $\boxed{\begin{bmatrix} 0 & -1 & -2 \\ 1 & 0 & -1 \\ 2 & 1 & 0 \end{bmatrix},\ \text{ceros en la diagonal}}$
+:::
+
+### Ejercicio 3 (nivel 3)
+
+Halla $x$ e $y$ para que $\begin{bmatrix} x + y & 2 \\ 0 & x - y \end{bmatrix} = \begin{bmatrix} 5 & 2 \\ 0 & 1 \end{bmatrix}$. ¿De qué tipo es la matriz?
+
+:::solucion
+**Paso 1.** Dos matrices iguales tienen las mismas entradas: $x + y = 5$ y $x - y = 1$.
+
+**Paso 2.** Sumando las dos, $2x = 6$, así que $x = 3$; entonces $y = 2$.
+
+**Paso 3.** Debajo de la diagonal hay un cero y encima un 2: es triangular superior.
+
+**Comprobación.** $3 + 2 = 5$ y $3 - 2 = 1$.
+
+**Respuesta:** $\boxed{x = 3,\ y = 2,\ \text{triangular superior}}$
+:::
+
+## Resumen
+
+- Una matriz de $m \times n$ tiene $m$ filas y $n$ columnas.
+- $a_{ij}$ es la entrada de la fila $i$ y la columna $j$.
+- Dos matrices son iguales si tienen el mismo tamaño y las mismas entradas en el mismo lugar.
+- Tipos: cuadrada, diagonal, triangular superior e inferior, identidad $I$, cero $O$, matriz fila y matriz columna.

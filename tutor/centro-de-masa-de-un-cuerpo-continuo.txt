@@ -1,0 +1,147 @@
+# Centro de masa de un cuerpo continuo
+
+En esta lección pasas de unos pocos cuerpos a un cuerpo entero, como una varilla o una placa, cuya masa está repartida. La suma de la lección anterior se convierte en una integral.
+
+## La idea
+
+Una varilla no es un puñado de bolitas: su masa está repartida a lo largo de ella. La idea es partirla en pedacitos tan pequeños que cada uno sea casi un punto, usar la fórmula de la lección "Centro de masa de un sistema de partículas" con todos ellos y sumar. Con infinitos pedacitos, la suma es una integral.
+
+Si la masa está repartida igual en todo el cuerpo, el centro de masa cae en su centro geométrico. Si un lado es más denso, el centro de masa se corre hacia ese lado.
+
+:::analogia
+Piensa en un bate de béisbol. Si lo apoyas en un dedo para equilibrarlo, el punto de equilibrio no queda a la mitad, sino más cerca del extremo grueso, donde hay más madera. La integral hace esa misma cuenta, centímetro a centímetro.
+:::
+
+![Varilla con densidad que crece](fig-centro-de-masa-de-un-cuerpo-continuo-01.svg)
+<!-- FIGURA:
+Tipo: ilustración, ancho 340.
+Elementos: un eje horizontal x de 0 a 2 con marcas en 0, 1 y 2. Sobre él, una varilla dibujada como un rectángulo largo y delgado de 0 a 2, rellena con rayado vertical que se va apretando de izquierda a derecha, para indicar que la masa crece. Dentro de la varilla, cerca de x = 1.5, un pedacito marcado con dos líneas verticales continuas muy juntas. En x = 1.33, debajo de la varilla, un círculo sin relleno con una cruz dentro.
+Valores: marcas del eje con sus números 0, 1 y 2.
+Flechas: ninguna.
+Etiquetas: "dx" debajo del pedacito, "dm = λ dx" encima de él. "cm" junto al círculo con cruz.
+-->
+
+## Cómo se escribe
+
+Un pedacito de masa $dm$ en la posición $x$ aporta $x\,dm$. Sumando todos:
+
+$$ x_{\text{cm}} = \frac{1}{M}\int x\,dm, \qquad M = \int dm $$
+
+Metros por kilogramos entre kilogramos da metros.
+
+**Varilla.** Si su **masa por unidad de longitud** es $\lambda$, en kg/m, un pedacito de largo $dx$ tiene $dm = \lambda\,dx$. Si $\lambda$ cambia con $x$, va dentro de la integral.
+
+**Placa.** Si su **masa por unidad de área** es $\sigma$, en kg/m², un pedacito de área $dA$ tiene $dm = \sigma\,dA$. Para una placa uniforme bajo una curva $y = f(x)$, una franja vertical de ancho $dx$ tiene área $f(x)\,dx$ y su centro está a la altura $\dfrac{f(x)}{2}$. Con $\sigma$ constante, se cancela:
+
+$$ x_{\text{cm}} = \frac{\int x f(x)\,dx}{\int f(x)\,dx}, \qquad y_{\text{cm}} = \frac{\int \frac{1}{2}f(x)^2\,dx}{\int f(x)\,dx} $$
+
+Las integrales se calculan con el teorema fundamental, como en la lección "Segundo teorema fundamental del cálculo". La letra $\sigma$ se usa así solo en esta lección; desde la Unidad 6, $\sigma$ es el esfuerzo.
+
+**Por partes.** Un cuerpo hecho de piezas simples: cada pieza se reemplaza por su masa en su propio centro de masa, y se usa la fórmula de partículas.
+
+:::idea
+$x_{\text{cm}} = \dfrac{1}{M}\int x\,dm$, con $dm = \lambda\,dx$ en una varilla o $dm = \sigma\,dA$ en una placa. En un cuerpo uniforme, cae en el centro geométrico.
+:::
+
+## Ejemplo guiado
+
+**Enunciado.** Una varilla de 2 m va de $x = 0$ a $x = 2$ m y su masa por unidad de longitud es $\lambda = 3x$, en kg/m con $x$ en metros. Halla su masa y su centro de masa.
+
+**Paso 1. Masa.** $M = \int_0^2 3x\,dx = \dfrac{3x^2}{2}\Big|_0^2 = 6$ kg.
+
+**Paso 2. Momento.** $\int_0^2 x \cdot 3x\,dx = x^3\Big|_0^2 = 8$ kg·m.
+
+**Paso 3. Centro de masa.** $x_{\text{cm}} = \dfrac{8}{6} = 1.33$ m.
+
+**Comprobación.** Pasa de la mitad, 1 m, porque la varilla es más densa hacia $x = 2$. No llega al extremo: queda entre 1 y 2 m.
+
+**Respuesta:** $\boxed{M = 6\ \text{kg},\ x_{\text{cm}} = 1.33\ \text{m}}$
+
+## Errores comunes
+
+:::cuidado
+- **Olvidar dividir entre la masa.** $\int x\,dm$ tiene unidades de kg·m; hay que dividir entre $M$.
+- **Poner $\lambda$ fuera de la integral cuando cambia.** Solo sale si es constante.
+- **Usar la altura de la curva como la $y$ de la franja.** El centro de una franja vertical está a la mitad de su altura.
+:::
+
+## En la práctica
+
+:::practica
+Los fabricantes de raquetas y palos de golf anuncian dónde está el punto de equilibrio. Moviendo material hacia la cabeza o hacia el mango, cambian el centro de masa, y con él cómo se siente el golpe.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+Una varilla uniforme de 1.5 m va de $x = 0$ a $x = 1.5$ m, con $\lambda$ constante. Halla su centro de masa con la integral.
+
+:::solucion
+**Paso 1.** $M = \int_0^{1.5} \lambda\,dx = 1.5\,\lambda$.
+
+**Paso 2.** $\int_0^{1.5} x\,\lambda\,dx = \lambda\,\dfrac{1.5^2}{2} = 1.125\,\lambda$.
+
+**Paso 3.** $x_{\text{cm}} = \dfrac{1.125\,\lambda}{1.5\,\lambda} = 0.75$ m.
+
+**Comprobación.** Es la mitad de la varilla, como debe ser en un cuerpo uniforme. $\lambda$ se cancela.
+
+**Respuesta:** $\boxed{x_{\text{cm}} = 0.75\ \text{m}}$
+:::
+
+### Ejercicio 2 (nivel 2)
+
+Una placa uniforme ocupa la región entre la curva $y = x^2$, el eje $x$ y la recta $x = 1$, en metros. Halla su centro de masa.
+
+![Placa bajo la parábola](fig-centro-de-masa-de-un-cuerpo-continuo-e2.svg)
+<!-- FIGURA:
+Tipo: gráfica, ancho 340.
+Elementos: eje horizontal "x (m)" de 0 a 1.2; eje vertical "y (m)" de 0 a 1.2. La curva y = x² de 0 a 1. La región entre la curva, el eje x y la recta vertical x = 1, rellena con rayado diagonal fino. Una franja vertical delgada dentro de la región, cerca de x = 0.6, marcada con dos líneas verticales continuas.
+Valores: marcas en el eje horizontal en 1; en el eje vertical en 1.
+Flechas: ninguna.
+Etiquetas: "y = x²" junto a la curva y "dx" debajo de la franja.
+-->
+
+:::solucion
+**Paso 1. Área.** $\int_0^1 x^2\,dx = \dfrac{1}{3}$.
+
+**Paso 2. En x.** $\int_0^1 x \cdot x^2\,dx = \dfrac{1}{4}$, así que $x_{\text{cm}} = \dfrac{1/4}{1/3} = 0.75$ m.
+
+**Paso 3. En y.** $\int_0^1 \dfrac{1}{2}\left(x^2\right)^2 dx = \dfrac{1}{10}$, así que $y_{\text{cm}} = \dfrac{1/10}{1/3} = 0.3$ m.
+
+**Comprobación.** La placa es más ancha a la derecha y baja: el centro de masa queda a la derecha de la mitad y cerca del suelo.
+
+**Respuesta:** $\boxed{(0.75,\ 0.3)\ \text{m}}$
+:::
+
+### Ejercicio 3 (nivel 3)
+
+Una placa uniforme en forma de L está hecha de dos rectángulos que no se pisan: uno con esquinas en (0, 0) y (2, 1) m, y otro encima de él con esquinas en (0, 1) y (1, 3) m. Halla su centro de masa.
+
+![Placa en forma de L](fig-centro-de-masa-de-un-cuerpo-continuo-e3.svg)
+<!-- FIGURA:
+Tipo: gráfica, ancho 340.
+Elementos: eje horizontal "x (m)" de 0 a 2.5; eje vertical "y (m)" de 0 a 3.5. Un rectángulo de (0, 0) a (2, 1) y otro de (0, 1) a (1, 3), los dos rellenos con rayado diagonal fino, formando una L. Una línea punteada horizontal en y = 1 entre x = 0 y x = 1, que separa las dos piezas.
+Valores: marcas en el eje horizontal en 1 y 2; en el eje vertical en 1 y 3.
+Flechas: ninguna.
+Etiquetas: ninguna aparte de los ejes.
+-->
+
+:::solucion
+**Paso 1. Piezas.** De abajo: área 2 m², centro en (1, 0.5). De arriba: área 2 m², centro en (0.5, 2). Con $\sigma$ uniforme, las masas van como las áreas.
+
+**Paso 2. En x.** $x_{\text{cm}} = \dfrac{2 \cdot 1 + 2 \cdot 0.5}{4} = 0.75$ m.
+
+**Paso 3. En y.** $y_{\text{cm}} = \dfrac{2 \cdot 0.5 + 2 \cdot 2}{4} = 1.25$ m.
+
+**Comprobación.** Las dos piezas tienen la misma masa: el centro de masa queda a la mitad entre sus centros, $\left(\dfrac{1 + 0.5}{2},\ \dfrac{0.5 + 2}{2}\right)$. El punto (0.75, 1.25) cae dentro de la pieza de arriba.
+
+**Respuesta:** $\boxed{(0.75,\ 1.25)\ \text{m}}$
+:::
+
+## Resumen
+
+- Cuerpo continuo: $x_{\text{cm}} = \dfrac{1}{M}\int x\,dm$.
+- Varilla: $dm = \lambda\,dx$. Placa: $dm = \sigma\,dA$.
+- Cuerpo uniforme: centro de masa en el centro geométrico.
+- Cuerpo hecho de piezas: cada pieza como una partícula en su propio centro de masa.

@@ -1,0 +1,162 @@
+# Formas cuadráticas
+
+En esta lección aprendes qué es una forma cuadrática, una expresión como $3x^2 + 2xy + 3y^2$, y cómo guardarla en una matriz simétrica. Con la diagonalización ortogonal de la lección anterior, un cambio de variables le quita el término $xy$.
+
+## La idea
+
+Una expresión donde cada término tiene grado 2, como $x^2$, $xy$ o $y^2$, asigna un número a cada punto. Los términos cuadrados son fáciles de leer; el cruzado, $xy$, es el que estorba.
+
+El término cruzado aparece porque los ejes $x$, $y$ no están alineados con la forma. Si giras los ejes hasta las direcciones propias de su matriz, el cruzado desaparece y solo quedan cuadrados.
+
+## Cómo se escribe
+
+Una **forma cuadrática** en $\mathbb{R}^n$ es
+
+$$ Q(\vec{x}) = \vec{x}^T A\vec{x} $$
+
+con $A$ simétrica. En esta lección y en la siguiente, $Q$ es la forma; la matriz ortogonal, que en la lección anterior se llamaba $Q$, aquí se llama $P$.
+
+**De la expresión a la matriz.** La diagonal lleva los coeficientes de los cuadrados. Cada término cruzado se parte por la mitad entre las dos posiciones simétricas. En dos variables:
+
+$$ ax^2 + bxy + cy^2 = \begin{bmatrix} x & y \end{bmatrix}\begin{bmatrix} a & b/2 \\ b/2 & c \end{bmatrix}\begin{bmatrix} x \\ y \end{bmatrix} $$
+
+**Quitar los términos cruzados.** Si $P^TAP = D$ con $P$ ortogonal, el cambio de variables $\vec{x} = P\tilde{\vec{x}}$, con las variables nuevas $\tilde{x}$, $\tilde{y}$ (se lee "x tilde", "y tilde"), da
+
+$$ Q = \tilde{\vec{x}}^T(P^TAP)\tilde{\vec{x}} = \lambda_1\tilde{x}^2 + \lambda_2\tilde{y}^2 $$
+
+Los ejes nuevos apuntan en las direcciones de los vectores propios. Que siempre se pueda hacer es el teorema de los ejes principales.
+
+:::idea
+$Q(\vec{x}) = \vec{x}^T A\vec{x}$ con $A$ simétrica. Con $\vec{x} = P\tilde{\vec{x}}$ y $P$ ortogonal que diagonaliza a $A$, la forma queda como suma de $\lambda_i$ por cuadrados.
+:::
+
+## Ejemplo guiado
+
+### Ejemplo 1. De la expresión a la matriz
+
+**Enunciado.** Escribe la matriz de $Q(x, y) = 3x^2 + 2xy + 3y^2$.
+
+**Paso 1.** La diagonal: 3 y 3.
+
+**Paso 2.** El cruzado, $2xy$, se parte en 1 y 1.
+
+**Comprobación.** $\begin{bmatrix} x & y \end{bmatrix}\begin{bmatrix} 3x + y \\ x + 3y \end{bmatrix} = 3x^2 + xy + xy + 3y^2$.
+
+**Respuesta:** $\boxed{A = \begin{bmatrix} 3 & 1 \\ 1 & 3 \end{bmatrix}}$
+
+### Ejemplo 2. De la matriz a la expresión
+
+**Enunciado.** Escribe la forma de $A = \begin{bmatrix} 2 & -1 & 0 \\ -1 & 1 & 3 \\ 0 & 3 & -2 \end{bmatrix}$ en $x$, $y$, $z$.
+
+**Paso 1.** Cuadrados: $2x^2 + y^2 - 2z^2$.
+
+**Paso 2.** Cruzados, con el doble de la entrada: $2(-1)xy + 2(0)xz + 2(3)yz = -2xy + 6yz$.
+
+**Comprobación.** Con $(1, 1, 1)$: la expresión da $2 + 1 - 2 - 2 + 6 = 5$, y la suma de todas las entradas de $A$ también da 5.
+
+**Respuesta:** $\boxed{2x^2 + y^2 - 2z^2 - 2xy + 6yz}$
+
+### Ejemplo 3. Sin término cruzado
+
+**Enunciado.** Quita el término cruzado de $3x^2 + 2xy + 3y^2$.
+
+**Paso 1.** En "Matrices simétricas y diagonalización ortogonal", ejemplo 1, la matriz ortogonal de esta $A$ es $\frac{1}{\sqrt{2}}\begin{bmatrix} 1 & 1 \\ 1 & -1 \end{bmatrix}$ con $D = \operatorname{diag}(4, 2)$. Aquí se llama $P$.
+
+**Paso 2.** El cambio es $x = \frac{\tilde{x} + \tilde{y}}{\sqrt{2}}$, $y = \frac{\tilde{x} - \tilde{y}}{\sqrt{2}}$, y la forma queda $4\tilde{x}^2 + 2\tilde{y}^2$.
+
+**Comprobación.** Sustituyendo: $3 \cdot \frac{(\tilde{x} + \tilde{y})^2}{2} + 2 \cdot \frac{\tilde{x}^2 - \tilde{y}^2}{2} + 3 \cdot \frac{(\tilde{x} - \tilde{y})^2}{2} = \frac{6\tilde{x}^2 + 6\tilde{y}^2 + 2\tilde{x}^2 - 2\tilde{y}^2}{2} = 4\tilde{x}^2 + 2\tilde{y}^2$.
+
+**Respuesta:** $\boxed{Q = 4\tilde{x}^2 + 2\tilde{y}^2}$
+
+## Errores comunes
+
+:::cuidado
+- **Poner el coeficiente cruzado entero en la matriz.** El $2xy$ del ejemplo 1 va como 1 y 1, no como 2 y 2.
+- **Usar una matriz que no es simétrica.** $\begin{bmatrix} 3 & 2 \\ 0 & 3 \end{bmatrix}$ también da $3x^2 + 2xy + 3y^2$, pero no sirve para diagonalizar ortogonalmente.
+- **Confundir las letras.** En estas lecciones $Q$ es la forma y $P$ la matriz ortogonal; en la anterior, la ortogonal era $Q$.
+:::
+
+## En la práctica
+
+:::practica
+La energía de un resorte, $\frac{1}{2}kx^2$, y la energía cinética, $\frac{1}{2}mv^2$, son formas cuadráticas de una variable. En sistemas con varias masas y resortes la energía es una forma de varias variables, y quitarle los cruzados separa el movimiento en vibraciones independientes.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+Escribe la matriz de $x^2 - 4xy + 5y^2$.
+
+:::solucion
+**Paso 1.** Diagonal: 1 y 5. El cruzado, $-4xy$, se parte en $-2$ y $-2$.
+
+**Comprobación.** $x^2 - 2xy - 2xy + 5y^2$.
+
+**Respuesta:** $\boxed{\begin{bmatrix} 1 & -2 \\ -2 & 5 \end{bmatrix}}$
+:::
+
+### Ejercicio 2 (nivel 1)
+
+Escribe la forma de $\begin{bmatrix} 1 & 2 & 0 \\ 2 & 0 & -1 \\ 0 & -1 & 3 \end{bmatrix}$.
+
+:::solucion
+**Paso 1.** Cuadrados: $x^2 + 0y^2 + 3z^2$.
+
+**Paso 2.** Cruzados: $2(2)xy + 2(0)xz + 2(-1)yz = 4xy - 2yz$.
+
+**Comprobación.** Con $(1, 1, 1)$: $1 + 3 + 4 - 2 = 6$, y las entradas suman $1 + 2 + 2 - 1 - 1 + 3 = 6$.
+
+**Respuesta:** $\boxed{x^2 + 3z^2 + 4xy - 2yz}$
+:::
+
+### Ejercicio 3 (nivel 2)
+
+Evalúa la forma del ejercicio 1 en $(1, 2)$ de dos maneras: con la expresión y con $\vec{x}^T A\vec{x}$.
+
+:::solucion
+**Paso 1.** $1 - 4 \cdot 2 + 5 \cdot 4 = 1 - 8 + 20$.
+
+**Paso 2.** $A(1, 2) = (1 - 4,\ -2 + 10) = (-3, 8)$, y $(1, 2) \cdot (-3, 8) = -3 + 16$.
+
+**Comprobación.** Las dos dan 13.
+
+**Respuesta:** $\boxed{13}$
+:::
+
+### Ejercicio 4 (nivel 2)
+
+Quita el término cruzado de $5x^2 + 4xy + 2y^2$. Usa la diagonalización de "Matrices simétricas y diagonalización ortogonal", ejercicio 1.
+
+:::solucion
+**Paso 1.** La matriz es $\begin{bmatrix} 5 & 2 \\ 2 & 2 \end{bmatrix}$, con $P = \frac{1}{\sqrt{5}}\begin{bmatrix} 1 & 2 \\ -2 & 1 \end{bmatrix}$ y $D = \operatorname{diag}(1, 6)$.
+
+**Paso 2.** Con $\vec{x} = P\tilde{\vec{x}}$: $Q = \tilde{x}^2 + 6\tilde{y}^2$.
+
+**Comprobación.** En $\tilde{\vec{x}} = (0, 1)$, es decir $\vec{x} = \frac{1}{\sqrt{5}}(2, 1)$: $\frac{5 \cdot 4 + 4 \cdot 2 + 2 \cdot 1}{5} = 6$.
+
+**Respuesta:** $\boxed{Q = \tilde{x}^2 + 6\tilde{y}^2}$
+:::
+
+### Ejercicio 5 (nivel 3)
+
+Quita los términos cruzados de $2x^2 + 2y^2 + 2z^2 + 2xy + 2xz + 2yz$.
+
+:::solucion
+**Paso 1.** La matriz es $\begin{bmatrix} 2 & 1 & 1 \\ 1 & 2 & 1 \\ 1 & 1 & 2 \end{bmatrix}$.
+
+**Paso 2.** Por "Matrices simétricas y diagonalización ortogonal", ejemplo 2, se diagonaliza con una $P$ ortogonal y $D = \operatorname{diag}(1, 1, 4)$.
+
+**Paso 3.** Con $\vec{x} = P\tilde{\vec{x}}$: $Q = \tilde{x}^2 + \tilde{y}^2 + 4\tilde{z}^2$.
+
+**Comprobación.** En $\vec{x} = \frac{1}{\sqrt{3}}(1, 1, 1)$, que corresponde a $\tilde{z} = 1$: $\frac{6 + 6}{3} = 4$.
+
+**Respuesta:** $\boxed{Q = \tilde{x}^2 + \tilde{y}^2 + 4\tilde{z}^2}$
+:::
+
+## Resumen
+
+- Una forma cuadrática es $Q(\vec{x}) = \vec{x}^T A\vec{x}$ con $A$ simétrica.
+- La diagonal de $A$ lleva los coeficientes de los cuadrados y cada cruzado se parte por la mitad.
+- Con $\vec{x} = P\tilde{\vec{x}}$ y $P$ ortogonal que diagonaliza a $A$, la forma queda $\lambda_1\tilde{x}^2 + \lambda_2\tilde{y}^2 + \dots$
+- Los ejes nuevos son las direcciones propias de $A$.

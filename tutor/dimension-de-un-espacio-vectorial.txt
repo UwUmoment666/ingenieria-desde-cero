@@ -1,0 +1,180 @@
+# Dimensión
+
+En esta lección aprendes qué es la dimensión de un espacio vectorial: el número de vectores de cualquiera de sus bases. Con ella sabes cuántas direcciones libres tiene un espacio, y te ahorras cuentas al buscar bases.
+
+## La idea
+
+Una recta por el origen tiene una dirección libre: te mueves hacia adelante o hacia atrás, y nada más. Un plano tiene dos, y el espacio, tres.
+
+En la lección "Base de un espacio vectorial" viste que un mismo espacio tiene muchas bases. Lo que no cambia es cuántos vectores tienen: toda base de un plano tiene dos. Ese número es la dimensión.
+
+## Cómo se escribe
+
+Si un espacio vectorial $V$ tiene una base con $n$ vectores, **todas** sus bases tienen $n$ vectores. Ese número es la **dimensión** de $V$, y se escribe $\dim V = n$.
+
+| Espacio | Base canónica | Dimensión |
+|---|---|---|
+| $\mathbb{R}^n$ | $\vec{e}_1, \dots, \vec{e}_n$ | $n$ |
+| $P_n$ | $1, x, \dots, x^n$ | $n + 1$ |
+| $M_{m \times n}$ | matrices con un 1 en una entrada | $mn$ |
+| $\{\vec{0}\}$ | ninguna | 0 |
+
+Ojo con $P_n$: tiene $n + 1$ polinomios en su base, porque se cuenta el 1.
+
+**Con $n$ vectores en dimensión $n$, basta una condición.** Si $\dim V = n$ y tienes exactamente $n$ vectores de $V$:
+
+- Si son independientes, también generan, y son base.
+- Si generan, también son independientes, y son base.
+
+En $\mathbb{R}^n$, eso quiere decir que $n$ vectores son base si y solo si el determinante de la matriz que los tiene en columnas es distinto de 0.
+
+**Completar a una base.** Unos vectores independientes de $V$ siempre se pueden completar hasta una base. En $\mathbb{R}^n$ se añaden vectores canónicos y se prueba con el determinante.
+
+**Dimensión de la suma.** Para dos subespacios $U$ y $W$, como los de la lección "Intersección y suma de subespacios":
+
+$$ \dim(U + W) = \dim U + \dim W - \dim(U \cap W) $$
+
+Se resta la intersección porque sus direcciones se contarían dos veces. Además, un subespacio de $V$ con la misma dimensión que $V$ es todo $V$.
+
+:::idea
+Todas las bases de $V$ tienen el mismo número de vectores: $\dim V$. Con $\dim V$ vectores, basta comprobar que son independientes, o que generan, para tener una base.
+:::
+
+## Ejemplo guiado
+
+### Ejemplo 1. Un subespacio de $\mathbb{R}^4$
+
+**Enunciado.** Halla la dimensión y una base de $W = \{(a, b, c, d) \mid a + b = 0,\ c - d = 0\}$.
+
+**Paso 1.** Despejando, $b = -a$ y $c = d$, con $a$ y $d$ libres.
+
+**Paso 2.** $(a, -a, d, d) = a(1, -1, 0, 0) + d(0, 0, 1, 1)$. Hay dos parámetros.
+
+**Paso 3.** Los vectores $(1, -1, 0, 0)$ y $(0, 0, 1, 1)$ generan $W$ y no son múltiplo uno del otro: son base.
+
+**Comprobación.** Los dos cumplen las ecuaciones: $1 - 1 = 0$, $0 - 0 = 0$; y $0 + 0 = 0$, $1 - 1 = 0$. Son 2 vectores, y $\dim W = 2$.
+
+**Respuesta:** $\boxed{\dim W = 2, \text{ con base } \{(1, -1, 0, 0), (0, 0, 1, 1)\}}$
+
+### Ejemplo 2. Completar una base
+
+**Enunciado.** Completa $\{(1, 1, 0)\}$ hasta una base de $\mathbb{R}^3$.
+
+**Paso 1.** Hacen falta 3 vectores. Se prueba con $\vec{e}_2$ y $\vec{e}_3$.
+
+**Paso 2.**
+
+$$ \begin{vmatrix} 1 & 0 & 0 \\ 1 & 1 & 0 \\ 0 & 0 & 1 \end{vmatrix} = 1 $$
+
+Es triangular inferior: su determinante es el producto de la diagonal.
+
+**Comprobación.** El determinante no es 0, así que los 3 vectores son independientes. Como son 3 en dimensión 3, son base.
+
+**Respuesta:** $\boxed{\{(1, 1, 0), (0, 1, 0), (0, 0, 1)\}}$
+
+### Ejemplo 3. La suma de dos planos
+
+**Enunciado.** En la lección "Intersección y suma de subespacios", los planos $U = \{(x, y, z) \mid x + y + z = 0\}$ y $W = \{(x, y, z) \mid x - y = 0\}$ se cortaban en la recta $t(1, 1, -2)$. ¿Qué es $U + W$?
+
+**Paso 1.** $\dim U = 2$, $\dim W = 2$ y $\dim(U \cap W) = 1$.
+
+**Paso 2.** $\dim(U + W) = 2 + 2 - 1 = 3$.
+
+**Paso 3.** $U + W$ es un subespacio de $\mathbb{R}^3$ con dimensión 3: es todo $\mathbb{R}^3$.
+
+**Comprobación.** Dos planos distintos por el origen no caben en un mismo plano, así que su suma tiene que ser más grande que un plano.
+
+**Respuesta:** $\boxed{U + W = \mathbb{R}^3}$
+
+## Errores comunes
+
+:::cuidado
+- **Decir que $\dim P_2 = 2$.** La base $\{1, x, x^2\}$ tiene 3 polinomios: $\dim P_2 = 3$.
+- **Contar ecuaciones en vez de parámetros.** En el ejemplo 1 hay dos ecuaciones en $\mathbb{R}^4$, y la dimensión es $4 - 2 = 2$ porque las ecuaciones son independientes. Lo seguro es contar los parámetros de la solución.
+- **Olvidar restar la intersección.** Dos planos de $\mathbb{R}^3$ no suman dimensión 4.
+:::
+
+## En la práctica
+
+:::practica
+En ingeniería se habla de los "grados de libertad" de un mecanismo: cuántos números hacen falta para describir su posición. Es la misma idea que la dimensión. Un brazo que solo gira en un plano y se estira tiene 2; para ubicar un objeto en el espacio hacen falta 3 números de posición.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+Halla $\dim P_4$ y $\dim M_{2 \times 3}$.
+
+:::solucion
+**Paso 1.** La base de $P_4$ es $\{1, x, x^2, x^3, x^4\}$: 5 polinomios.
+
+**Paso 2.** Una matriz de $2 \times 3$ tiene 6 entradas, una por cada matriz de la base canónica.
+
+**Comprobación.** $n + 1 = 4 + 1 = 5$ y $mn = 2 \cdot 3 = 6$.
+
+**Respuesta:** $\boxed{\dim P_4 = 5,\ \dim M_{2 \times 3} = 6}$
+:::
+
+### Ejercicio 2 (nivel 2)
+
+Halla la dimensión del subespacio de las matrices simétricas de $M_{2 \times 2}$.
+
+:::solucion
+**Paso 1.** Una simétrica es $\begin{bmatrix} a & b \\ b & c \end{bmatrix}$, con tres números libres.
+
+**Paso 2.** $\begin{bmatrix} a & b \\ b & c \end{bmatrix} = a\begin{bmatrix} 1 & 0 \\ 0 & 0 \end{bmatrix} + b\begin{bmatrix} 0 & 1 \\ 1 & 0 \end{bmatrix} + c\begin{bmatrix} 0 & 0 \\ 0 & 1 \end{bmatrix}$. Las tres matrices generan y son independientes, porque cada una tiene un 1 donde las otras tienen 0.
+
+**Comprobación.** Las tres matrices son simétricas.
+
+**Respuesta:** $\boxed{\dim = 3}$
+:::
+
+### Ejercicio 3 (nivel 2)
+
+Verdadero o falso. Justifica: $(1, 2, 3)$, $(0, 1, 2)$ y $(0, 0, 1)$ forman una base de $\mathbb{R}^3$.
+
+:::solucion
+**Paso 1.** Son 3 vectores en dimensión 3: basta ver que son independientes.
+
+**Paso 2.** Con ellos en columnas, la matriz $\begin{bmatrix} 1 & 0 & 0 \\ 2 & 1 & 0 \\ 3 & 2 & 1 \end{bmatrix}$ es triangular inferior, con determinante $1 \cdot 1 \cdot 1 = 1$.
+
+**Comprobación.** El determinante no es 0.
+
+**Respuesta:** $\boxed{\text{Verdadero}}$
+:::
+
+### Ejercicio 4 (nivel 2)
+
+Halla la dimensión del plano $x - y - z = 0$.
+
+:::solucion
+**Paso 1.** En el ejercicio 4 de la lección "Base de un espacio vectorial", su base es $\{(1, 1, 0), (1, 0, 1)\}$.
+
+**Paso 2.** Tiene 2 vectores.
+
+**Comprobación.** Hay dos variables libres, $y$ y $z$.
+
+**Respuesta:** $\boxed{\dim = 2}$
+:::
+
+### Ejercicio 5 (nivel 3)
+
+Sean $U = \{(x, y, z) \mid x + y - z = 0\}$ y $W = \{(x, y, z) \mid x - y - z = 0\}$. Halla $U \cap W$ y $\dim(U + W)$.
+
+:::solucion
+**Paso 1.** Restando las ecuaciones, $2y = 0$: $y = 0$. Entonces $x = z$. Con $z = t$: $U \cap W = \{t(1, 0, 1)\}$, de dimensión 1.
+
+**Paso 2.** $\dim(U + W) = 2 + 2 - 1 = 3$.
+
+**Comprobación.** $(1, 0, 1)$ cumple las dos: $1 + 0 - 1 = 0$ y $1 - 0 - 1 = 0$.
+
+**Respuesta:** $\boxed{U \cap W = \{t(1, 0, 1)\},\ \dim(U + W) = 3}$
+:::
+
+## Resumen
+
+- Todas las bases de un espacio tienen el mismo número de vectores: su dimensión.
+- $\dim \mathbb{R}^n = n$, $\dim P_n = n + 1$, $\dim M_{m \times n} = mn$ y $\dim\{\vec{0}\} = 0$.
+- Con $n$ vectores en dimensión $n$, basta ver que son independientes o que generan.
+- $\dim(U + W) = \dim U + \dim W - \dim(U \cap W)$.

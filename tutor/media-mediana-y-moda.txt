@@ -1,0 +1,191 @@
+# Media, mediana y moda
+
+Cuando alguien pregunta "¿cuánto tarda normalmente?", espera un solo número que represente a todos los datos. Hay tres maneras clásicas de elegir ese número, y no siempre dan lo mismo. En esta lección aprendes a calcular la media, la mediana y la moda, y a decidir cuál describe mejor tus datos.
+
+## La idea
+
+- La **media** es el promedio: sumas todos los datos y divides entre cuántos son. Es el punto de equilibrio de los datos.
+- La **mediana** es el dato del medio cuando los ordenas: la mitad queda por debajo y la mitad por encima.
+- La **moda** es el valor que más se repite.
+
+Las tres miden el **centro**, pero reaccionan distinto a un dato muy alejado de los demás, un **dato atípico** (en inglés, outlier). La media lo siente porque usa el valor de cada dato; la mediana solo mira el orden, así que casi no se mueve.
+
+:::analogia
+Si pones los datos como pesas iguales sobre una regla, la media es el punto donde la regla se equilibra sobre un dedo. Una pesa colocada muy lejos obliga a mover el dedo hacia ella, aunque sea una sola.
+:::
+
+![La media como punto de equilibrio de los tiempos del servidor](fig-media-mediana-y-moda-01.svg)
+<!-- FIGURA:
+Tipo: ilustración sobre una recta numérica, ancho 340.
+Elementos: una recta horizontal con marcas en 10, 20, 30, 40, 50 y 60. Sobre la recta, puntos llenos en 12, 13, 14, 15, 16 y 60; en el 15 van tres puntos apilados uno sobre otro. Debajo de la recta, en x = 20, un triángulo pequeño con la punta hacia arriba que toca la recta (el punto de apoyo).
+Valores: en x = 15, una línea vertical punteada corta que cruza la recta.
+Flechas: ninguna.
+Etiquetas: debajo del triángulo: "media = 20". Encima de la línea punteada, por arriba de los tres puntos apilados: "mediana = 15".
+-->
+
+## Cómo se escribe
+
+Con $n$ datos $x_1, x_2, \dots, x_n$ (la sumatoria está en "Sumatorias"):
+
+$$ \bar{x} = \frac{1}{n} \sum_{i=1}^{n} x_i $$
+
+$\bar{x}$ se lee "equis barra" y es la media de la muestra. La media de una población entera se escribe $\mu$.
+
+**Mediana**, $\tilde{x}$: ordena los datos. Si $n$ es impar, es el dato de la posición $\dfrac{n + 1}{2}$. Si $n$ es par, es el promedio de los dos del medio, los de las posiciones $\dfrac{n}{2}$ y $\dfrac{n}{2} + 1$.
+
+**Moda**: el valor de mayor frecuencia. Puede haber dos (datos **bimodales**) o ninguna, si nada se repite. Es la única de las tres que sirve con variables cualitativas.
+
+**Media de datos agrupados.** Si solo tienes la tabla de frecuencias, cada clase se representa con su marca $m_j$ y se pesa con su frecuencia $f_j$: $\bar{x} \approx \dfrac{\sum f_j m_j}{n}$. Es una aproximación, porque supone que todos los datos de la clase valen la marca.
+
+**Media ponderada.** Cuando cada dato tiene un peso $w_i$ (por ejemplo, el porcentaje que vale cada examen): $\bar{x}_w = \dfrac{\sum w_i x_i}{\sum w_i}$.
+
+:::idea
+La media suma y divide, la mediana es el dato del medio y la moda el que más se repite. Con datos atípicos o una cola larga, la mediana describe mejor el centro que la media.
+:::
+
+## Ejemplo guiado
+
+**Enunciado.** Un servidor respondió ocho consultas con estos tiempos, en ms (datos inventados): 12, 15, 14, 13, 15, 15, 16, 60. Calcula la media, la mediana y la moda, y di cuál describe mejor el tiempo típico.
+
+**Paso 1. Media.** $\sum x_i = 12 + 15 + 14 + 13 + 15 + 15 + 16 + 60 = 160$, y $\bar{x} = 160/8 = 20$ ms.
+
+**Paso 2. Mediana.** Ordenados: 12, 13, 14, 15, 15, 15, 16, 60. Con $n = 8$, par, los del medio son las posiciones 4 y 5: 15 y 15. $\tilde{x} = (15 + 15)/2 = 15$ ms.
+
+**Paso 3. Moda.** El 15 sale tres veces y los demás una: la moda es 15 ms.
+
+**Paso 4. Elegir.** Siete de los ocho tiempos están entre 12 y 16 ms. La media, 20 ms, es mayor que todos ellos: la arrastra el 60, un dato atípico. La mediana, 15 ms, sí está en medio de los tiempos típicos.
+
+**Comprobación.** Sin el 60, la media de los otros siete sería $100/7 \approx 14.3$ ms, muy cerca de la mediana: el atípico es el que mueve la media.
+
+**Respuesta:** media $20$ ms, mediana $15$ ms y moda $15$ ms; el tiempo típico lo describe mejor la mediana, $\boxed{\tilde{x} = 15\ \text{ms}}$.
+
+## Errores comunes
+
+:::cuidado
+- **Sacar la mediana sin ordenar.** El dato del medio de la lista desordenada no es la mediana.
+- **Con $n$ par, tomar un solo dato.** La mediana es el promedio de los dos centrales.
+- **Confundir la moda con la frecuencia.** En el ejemplo, la moda es 15 ms (el valor), no 3 (cuántas veces sale).
+- **Promediar datos agrupados sin pesar.** Promediar las marcas de clase sin multiplicarlas por sus frecuencias ignora cuántos datos hay en cada clase.
+- **Elegir la media por costumbre.** Si hay atípicos o una cola larga, la media representa mal al dato típico.
+:::
+
+## En la práctica
+
+:::practica
+En R, `mean` y `median` dan la media y la mediana. R no trae una función para la moda: `table` cuenta cada valor y `which.max` encuentra el más repetido; `names` saca su valor como texto, por eso sale entre comillas. Los sueldos, los tiempos de respuesta y los precios de viviendas suelen tener colas largas, y por eso se informan con la mediana.
+:::
+
+```r
+tiempos <- c(12, 15, 14, 13, 15, 15, 16, 60)  # ms
+mean(tiempos)
+median(tiempos)
+table(tiempos)
+names(which.max(table(tiempos)))
+```
+
+```salida
+[1] 20
+[1] 15
+tiempos
+12 13 14 15 16 60 
+ 1  1  1  3  1  1 
+[1] "15"
+```
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+Calcula la media, la mediana y la moda de 3, 7, 5, 9, 5, 6, 7.
+
+:::solucion
+**Paso 1.** $\sum x_i = 42$ y $n = 7$: $\bar{x} = 42/7 = 6$.
+
+**Paso 2.** Ordenados: 3, 5, 5, 6, 7, 7, 9. Con $n = 7$, impar, la mediana es el dato de la posición $(7 + 1)/2 = 4$: 6.
+
+**Paso 3.** El 5 y el 7 salen dos veces cada uno: hay dos modas.
+
+**Comprobación.** Desviaciones respecto de 6: $-3, -1, -1, 0, 1, 1, 3$, que suman 0, como debe pasar con la media.
+
+**Respuesta:** $\bar{x} = 6$, $\tilde{x} = 6$ y dos modas, 5 y 7 (datos bimodales).
+:::
+
+### Ejercicio 2 (nivel 1)
+
+En una materia, el primer parcial vale 30 %, el segundo 35 % y el tercero 35 %. Un estudiante sacó 7.2, 8.0 y 6.5. ¿Cuál es su nota final?
+
+:::solucion
+**Paso 1.** Media ponderada con pesos 0.30, 0.35 y 0.35, que suman 1: $0.30 \cdot 7.2 + 0.35 \cdot 8.0 + 0.35 \cdot 6.5 = 2.16 + 2.80 + 2.275 = 7.235$.
+
+**Comprobación.** Con los pesos en porcentaje: $\dfrac{30 \cdot 7.2 + 35 \cdot 8.0 + 35 \cdot 6.5}{30 + 35 + 35} = \dfrac{723.5}{100} = 7.235$.
+
+**Respuesta:** $\boxed{\bar{x}_w = 7.235}$.
+:::
+
+### Ejercicio 3 (nivel 2)
+
+Una tabla de datos agrupados tiene marcas 15, 25, 35 y 45, con frecuencias 4, 9, 9 y 3. Calcula la media aproximada. Después, con la tabla de los 20 voltajes de "Tablas de frecuencias" (marcas 4.25 a 6.25, frecuencias 3, 7, 6, 3, 1), compara la media agrupada con la media de los datos, 5.03 V.
+
+:::solucion
+**Paso 1.** $n = 4 + 9 + 9 + 3 = 25$ y $\sum f_j m_j = 4 \cdot 15 + 9 \cdot 25 + 9 \cdot 35 + 3 \cdot 45 = 60 + 225 + 315 + 135 = 735$. $\bar{x} \approx 735/25 = 29.4$.
+
+**Paso 2.** Voltajes: $\sum f_j m_j = 3 \cdot 4.25 + 7 \cdot 4.75 + 6 \cdot 5.25 + 3 \cdot 5.75 + 1 \cdot 6.25 = 101$, y $101/20 = 5.05$ V.
+
+**Comprobación.** La media agrupada, 5.05 V, queda a 0.02 V de la de los datos, 5.03 V: la diferencia viene de suponer que cada dato vale su marca.
+
+**Respuesta:** $\boxed{\bar{x} \approx 29.4}$; con los voltajes, 5.05 V agrupada contra 5.03 V con los datos.
+:::
+
+### Ejercicio 4 (nivel 2)
+
+Este programa resume la potencia de nueve equipos, en W (datos inventados). Con la salida, di la media, la mediana y la moda, y cuál de las tres describe mejor al equipo típico.
+
+```r
+potencia <- c(40, 45, 45, 50, 45, 55, 60, 48, 350)  # W
+mean(potencia)
+median(potencia)
+table(potencia)
+```
+
+```salida
+[1] 82
+[1] 48
+potencia
+ 40  45  48  50  55  60 350 
+  1   3   1   1   1   1   1 
+```
+
+:::solucion
+**Paso 1.** La primera línea da la media, 82 W, y la segunda la mediana, 48 W.
+
+**Paso 2.** En `table`, la fila de arriba son los valores y la de abajo cuántas veces sale cada uno. El 45 sale 3 veces: la moda es 45 W.
+
+**Paso 3.** Ocho equipos están entre 40 y 60 W; el de 350 W es atípico y sube la media a 82 W, más que cualquiera de los otros ocho. La mediana, 48 W, describe mejor al equipo típico.
+
+**Comprobación.** $\sum x_i = 738$ y $738/9 = 82$. Ordenados, el quinto dato es 48.
+
+**Respuesta:** media 82 W, mediana 48 W, moda 45 W; describe mejor al típico la mediana, $\boxed{48\ \text{W}}$.
+:::
+
+### Ejercicio 5 (nivel 3)
+
+La media de seis lecturas es 12. Cinco de ellas son 10, 14, 11, 13 y 9. (a) ¿Cuál es la sexta? (b) Se añade una séptima lectura, 40. ¿Cuánto valen ahora la media y la mediana, y cuánto cambió cada una?
+
+:::solucion
+**Paso 1 (a).** Si la media de seis es 12, la suma es $6 \cdot 12 = 72$. Las cinco conocidas suman 57, así que la sexta es $72 - 57 = 15$.
+
+**Paso 2 (b).** Con la séptima: suma $72 + 40 = 112$ y $\bar{x} = 112/7 = 16$. Ordenados: 9, 10, 11, 13, 14, 15, 40; la mediana es el cuarto dato, 13.
+
+**Paso 3.** Antes, la mediana de 9, 10, 11, 13, 14, 15 era $(11 + 13)/2 = 12$. La media subió de 12 a 16 (4 unidades); la mediana, de 12 a 13 (1 unidad).
+
+**Comprobación.** $10 + 14 + 11 + 13 + 9 + 15 = 72$ y $72/6 = 12$.
+
+**Respuesta:** (a) $15$; (b) media $\boxed{16}$ y mediana $\boxed{13}$: la media subió 4 y la mediana solo 1.
+:::
+
+## Resumen
+
+- Media: $\bar{x} = \frac{1}{n}\sum x_i$, el punto de equilibrio. Mediana $\tilde{x}$: el dato del medio de los datos ordenados. Moda: el valor más repetido.
+- Con $n$ par, la mediana promedia los dos datos centrales.
+- Datos agrupados: $\bar{x} \approx \sum f_j m_j / n$. Media ponderada: $\sum w_i x_i / \sum w_i$.
+- Un dato atípico mueve mucho la media y poco la mediana.

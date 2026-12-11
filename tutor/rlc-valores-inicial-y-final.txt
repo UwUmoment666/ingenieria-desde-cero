@@ -1,0 +1,171 @@
+# Circuitos RLC en continua: valores inicial y final
+
+Cuando un circuito tiene resistores, capacitores e inductores a la vez, lo que pasa en medio puede ser complicado. Pero hay dos instantes fáciles: justo al cerrar el interruptor y mucho tiempo después. En los dos, capacitores e inductores se cambian por algo que ya sabes resolver, y el circuito queda solo con resistores.
+
+## La idea
+
+Un capacitor no deja que su voltaje cambie de golpe, porque para eso haría falta una corriente infinita. Un inductor no deja que su corriente cambie de golpe, porque para eso haría falta una fem infinita. Esas dos reglas dicen qué pasa justo al cerrar:
+
+- Un capacitor descargado tiene voltaje cero justo después de cerrar: es como un cable.
+- Un inductor sin corriente tiene corriente cero justo después de cerrar: es como un circuito abierto.
+
+Mucho tiempo después, nada cambia ya:
+
+- Por un capacitor ya no pasa corriente: es como un circuito abierto, con el voltaje que le quede.
+- En un inductor el voltaje es $L\dfrac{di}{dt} = 0$: es como un cable, con la corriente que le pase.
+
+Entre los dos instantes, el circuito pasa de uno a otro con exponenciales como las de los circuitos RC y RL. Esta lección se queda en los dos extremos.
+
+:::analogia
+Piensa en el capacitor como un globo vacío y en el inductor como una rueda pesada quieta. Al abrir la llave del aire, el globo vacío no ofrece resistencia y el aire entra sin problema; la rueda no se deja mover de golpe. Mucho después, el globo lleno ya no deja pasar más aire, y la rueda gira sola, sin estorbar.
+:::
+
+![Fuente, un resistor en serie y dos ramas en paralelo, una con inductor y otra con capacitor](fig-rlc-valores-inicial-y-final-01.svg)
+<!-- FIGURA:
+Tipo: circuito, ancho 340.
+Elementos: a la izquierda, una fuente de voltaje vertical con el + arriba. En el cable de arriba, de izquierda a derecha, un interruptor abierto (del 04f) y un resistor horizontal. A la derecha de ese resistor, el cable de arriba sigue hasta un punto de unión, de donde bajan dos ramas verticales: la del medio, con un resistor vertical arriba y un inductor vertical del 04 abajo; la de la derecha, 80 unidades más a la derecha, con un resistor vertical arriba y un capacitor vertical abajo. Las dos ramas se juntan abajo en el cable que vuelve a la fuente.
+Valores: "12 V" junto a la fuente, "2 Ω" sobre el resistor de arriba, "4 Ω" junto al resistor de la rama del medio, "6 Ω" junto al de la rama de la derecha.
+Flechas: ninguna.
+Etiquetas: "R₁" junto a "2 Ω", "R₂" junto a "4 Ω", "R₃" junto a "6 Ω", "L" junto al inductor, "C" junto al capacitor, "t = 0" sobre el interruptor.
+-->
+
+## Cómo se escribe
+
+### Justo al cerrar ($t = 0$)
+
+Si el capacitor estaba descargado y el inductor sin corriente:
+
+$$ v_C(0) = 0 \qquad i_L(0) = 0 $$
+
+El capacitor se cambia por un cable y el inductor por un circuito abierto, y se resuelve el circuito de resistores que queda, con las reglas de Kirchhoff.
+
+### Mucho tiempo después
+
+Cuando ya nada cambia:
+
+$$ i_C = 0 \qquad v_L = 0 $$
+
+El capacitor se cambia por un circuito abierto y el inductor por un cable, y se resuelve otra vez. Con lo que sale se calcula la energía guardada: $\dfrac{1}{2}Cv_C^2$ en el capacitor y $\dfrac{1}{2}Li_L^2$ en el inductor.
+
+:::idea
+Justo al cerrar, un capacitor descargado es un cable y un inductor sin corriente es un circuito abierto. Mucho tiempo después, el capacitor es un circuito abierto y el inductor es un cable. En los dos instantes queda un circuito de resistores.
+:::
+
+## Ejemplo guiado
+
+**Enunciado.** En el circuito de la figura, el capacitor está descargado y el inductor sin corriente cuando se cierra el interruptor. Halla las corrientes y los voltajes de $L$ y de $C$ justo al cerrar y mucho tiempo después.
+
+**Paso 1. Al cerrar.** El inductor es un circuito abierto: por la rama del medio no pasa corriente. El capacitor es un cable: la rama de la derecha es solo $R_3$. La corriente pasa por $R_1$ y $R_3$ en serie: $i = \dfrac{12}{2 + 6} = 1.5$ A.
+
+**Paso 2.** Las ramas tienen el voltaje de $R_3$: $(1.5)(6) = 9$ V. En la rama del medio no hay corriente, así que $R_2$ no tiene voltaje y todo queda en el inductor: $v_L = 9$ V. Y $v_C = 0$.
+
+**Paso 3. Al final.** El capacitor es un circuito abierto: por la rama de la derecha no pasa corriente. El inductor es un cable: la rama del medio es solo $R_2$. $i = \dfrac{12}{2 + 4} = 2$ A, por $R_1$, $R_2$ y el inductor.
+
+**Paso 4.** Las ramas tienen el voltaje de $R_2$: $(2)(4) = 8$ V. Sin corriente en la rama de la derecha, $R_3$ no tiene voltaje y todo queda en el capacitor: $v_C = 8$ V. Y $v_L = 0$.
+
+**Comprobación.** Regla de los lazos por fuera al cerrar: $12 - (1.5)(2) - 9 = 0$. Al final: $12 - (2)(2) - 8 = 0$.
+
+**Respuesta:** $\boxed{\text{al cerrar: } 1.5\ \text{A},\ v_L = 9\ \text{V},\ v_C = 0;\ \text{al final: } 2\ \text{A},\ v_C = 8\ \text{V},\ v_L = 0}$
+
+## Errores comunes
+
+:::cuidado
+- **Cambiarlos al revés.** Al cerrar, el capacitor es cable y el inductor, abierto. Al final, al revés. Si dudas, piensa qué no puede saltar: el voltaje del capacitor y la corriente del inductor.
+- **Creer que el voltaje de un inductor no puede saltar.** Sí puede: lo que no salta es su corriente. En el ejemplo, $v_L$ pasa de 0 a 9 V al cerrar.
+- **Olvidar que el resistor de la rama también cuenta.** Si por la rama no pasa corriente, ese resistor no tiene voltaje, y todo queda en el elemento.
+- **Usar estas reglas a mitad de camino.** Solo valen justo al cerrar y mucho después. En medio hacen falta las exponenciales.
+:::
+
+## En la práctica
+
+:::practica
+Cuando abres el interruptor de un circuito con un inductor, su corriente no puede parar de golpe y busca por dónde seguir. Si solo encuentra un resistor grande, o el aire entre los contactos del interruptor, el voltaje sube mucho y salta una chispa, como en el ejercicio 4. Por eso los contactos de los interruptores de motores se gastan, y por eso los inductores se protegen con un camino para la corriente.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+Un inductor está en serie con una fuente de 10 V y un resistor de 5 Ω. ¿Qué corriente hay mucho tiempo después de cerrar?
+
+:::solucion
+**Paso 1.** Al final el inductor es un cable: $i = \dfrac{10}{5} = 2$ A.
+
+**Comprobación.** Es el valor final $\dfrac{\mathcal{E}}{R}$ de la lección "Circuito RL".
+
+**Respuesta:** $\boxed{i = 2\ \text{A}}$
+:::
+
+### Ejercicio 2 (nivel 2)
+
+En el ejemplo, el inductor es de 0.1 H y el capacitor de 100 μF. ¿Cuánta energía guarda cada uno al final?
+
+:::solucion
+**Paso 1. Inductor.** $U = \dfrac{1}{2}Li_L^2 = \dfrac{1}{2}(0.1)(2)^2 = 0.2$ J.
+
+**Paso 2. Capacitor.** $U = \dfrac{1}{2}Cv_C^2 = \dfrac{1}{2}(10^{-4})(8)^2 = 3.2 \times 10^{-3}$ J.
+
+**Comprobación.** Al cerrar los dos tenían cero: el inductor sin corriente y el capacitor sin voltaje.
+
+**Respuesta:** $\boxed{\text{inductor: } 0.2\ \text{J};\ \text{capacitor: } 3.2\ \text{mJ}}$
+:::
+
+### Ejercicio 3 (nivel 2)
+
+Una fuente de 9 V alimenta un resistor de 3 kΩ, y después del resistor hay un capacitor descargado conectado entre los dos cables, en paralelo con la salida. ¿Qué voltaje tiene el capacitor justo al cerrar y qué corriente pasa? ¿Y al final?
+
+:::solucion
+**Paso 1. Al cerrar.** El capacitor es un cable: $v_C = 0$ y toda la fuente queda en el resistor. $i = \dfrac{9}{3000} = 3 \times 10^{-3}$ A.
+
+**Paso 2. Al final.** El capacitor es un circuito abierto: no pasa corriente, el resistor no tiene voltaje y $v_C = 9$ V.
+
+**Comprobación.** Es la carga de la lección "Circuito RC: carga y descarga", vista solo en sus extremos.
+
+**Respuesta:** $\boxed{\text{al cerrar: } v_C = 0,\ i = 3\ \text{mA};\ \text{al final: } v_C = 9\ \text{V},\ i = 0}$
+:::
+
+### Ejercicio 4 (nivel 3)
+
+Una fuente de 10 V, un interruptor y un resistor de 5 Ω están en serie con un inductor, y un resistor de 20 Ω está en paralelo con el inductor. Después de mucho tiempo con el interruptor cerrado, se abre el interruptor. ¿Qué corriente tenía el inductor? ¿Qué voltaje aparece en el resistor de 20 Ω justo al abrir?
+
+![Fuente, interruptor y resistor de 5 Ω en serie con un inductor, con un resistor de 20 Ω en paralelo con el inductor](fig-rlc-valores-inicial-y-final-e4.svg)
+<!-- FIGURA:
+Tipo: circuito, ancho 340.
+Elementos: a la izquierda, una fuente de voltaje vertical con el + arriba. En el cable de arriba, de izquierda a derecha, un interruptor cerrado (del 04f) y un resistor horizontal. A la derecha de ese resistor, el cable de arriba llega a un punto de unión, de donde bajan dos ramas verticales: en la del medio, un inductor vertical del 04; en la de la derecha, 80 unidades más a la derecha, un resistor vertical. Las dos ramas se juntan abajo en el cable que vuelve a la fuente.
+Valores: "10 V" junto a la fuente, "5 Ω" sobre el resistor de arriba, "20 Ω" junto al resistor de la derecha.
+Flechas: ninguna.
+Etiquetas: "L" junto al inductor.
+-->
+
+:::solucion
+**Paso 1. Antes de abrir.** El inductor es un cable y deja en corto al de 20 Ω, que no lleva corriente. $i_L = \dfrac{10}{5} = 2$ A.
+
+**Paso 2. Justo al abrir.** La fuente y el de 5 Ω quedan fuera. La corriente del inductor no puede cambiar de golpe: sigue en 2 A, y el único camino es el resistor de 20 Ω.
+
+**Paso 3.** $v = (2)(20) = 40$ V.
+
+**Comprobación.** Son 40 V, cuatro veces la fuente. No sale energía de la nada: es la energía guardada en el inductor, $\dfrac{1}{2}L(2)^2$, que se gasta en el resistor mientras la corriente baja.
+
+**Respuesta:** $\boxed{i_L = 2\ \text{A};\ v = 40\ \text{V}}$
+:::
+
+### Ejercicio 5 (nivel 3)
+
+Repite el ejemplo con una fuente de 18 V, $R_1 = 3\ \Omega$, $R_2 = 3\ \Omega$ y $R_3 = 6\ \Omega$.
+
+:::solucion
+**Paso 1. Al cerrar.** Corriente por $R_1$ y $R_3$: $\dfrac{18}{3 + 6} = 2$ A. Las ramas tienen $(2)(6) = 12$ V, y como la rama del inductor no lleva corriente, $v_L = 12$ V.
+
+**Paso 2. Al final.** Corriente por $R_1$ y $R_2$: $\dfrac{18}{3 + 3} = 3$ A. Las ramas tienen $(3)(3) = 9$ V, y como la rama del capacitor no lleva corriente, $v_C = 9$ V.
+
+**Comprobación.** $18 - (2)(3) - 12 = 0$ y $18 - (3)(3) - 9 = 0$.
+
+**Respuesta:** $\boxed{\text{al cerrar: } 2\ \text{A},\ v_L = 12\ \text{V};\ \text{al final: } 3\ \text{A},\ v_C = 9\ \text{V}}$
+:::
+
+## Resumen
+
+- Lo que no salta: el voltaje de un capacitor y la corriente de un inductor.
+- Justo al cerrar: capacitor descargado, cable; inductor sin corriente, circuito abierto.
+- Mucho después: capacitor, circuito abierto; inductor, cable.
+- En los dos instantes queda un circuito de resistores, que se resuelve con Kirchhoff.

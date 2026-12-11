@@ -1,0 +1,157 @@
+# Transformaciones inyectivas y sobreyectivas
+
+En esta lección aprendes dos propiedades de una transformación lineal: si nunca junta dos vectores distintos en uno, y si llega a todo el espacio de llegada. La primera se lee en el núcleo y la segunda, en la imagen.
+
+## La idea
+
+Piensa en una transformación como un traductor. Es **inyectivo** si nunca traduce dos frases distintas a la misma: no pierde información. Es **sobreyectivo** si cualquier frase del otro idioma se puede obtener traduciendo alguna: no le falta vocabulario.
+
+Con las transformaciones lineales hay un atajo. Para saber si se pierde información no hace falta revisar todos los pares de vectores: basta mirar qué se manda al cero.
+
+## Cómo se escribe
+
+Sea $T: V \to W$ lineal.
+
+- $T$ es **inyectiva** si vectores distintos van a imágenes distintas: si $T(\vec{u}) = T(\vec{v})$, entonces $\vec{u} = \vec{v}$. Algunos libros dicen "uno a uno".
+- $T$ es **sobreyectiva** si su imagen es todo $W$.
+- $T$ es **biyectiva** si es las dos cosas.
+
+**El criterio del núcleo.** $T$ es inyectiva si y solo si $\operatorname{Nu}(T) = \{\vec{0}\}$. La razón: $T(\vec{u}) = T(\vec{v})$ es lo mismo que $T(\vec{u} - \vec{v}) = \vec{0}$. Si solo el cero va al cero, $\vec{u} - \vec{v} = \vec{0}$.
+
+**Con la matriz.** Para $T: \mathbb{R}^n \to \mathbb{R}^m$, con $r = \operatorname{rango}([T])$:
+
+- Inyectiva si y solo si $r = n$: un pivote en cada columna.
+- Sobreyectiva si y solo si $r = m$: un pivote en cada fila.
+
+**Lo que dicen las dimensiones**, por el teorema de la dimensión:
+
+- Si $\dim V > \dim W$, $T$ no puede ser inyectiva: el núcleo tiene dimensión al menos $\dim V - \dim W$.
+- Si $\dim V < \dim W$, $T$ no puede ser sobreyectiva: la imagen tiene dimensión $\dim V$ como mucho.
+- Si $\dim V = \dim W$, ser inyectiva y ser sobreyectiva es lo mismo: núcleo cero quiere decir imagen de dimensión completa.
+
+:::idea
+$T$ es inyectiva si y solo si $\operatorname{Nu}(T) = \{\vec{0}\}$, y sobreyectiva si $\operatorname{Im}(T) = W$. Si $\dim V = \dim W$, una cosa equivale a la otra.
+:::
+
+## Ejemplo guiado
+
+### Ejemplo 1. Inyectiva pero no sobreyectiva
+
+**Enunciado.** Sea $T: \mathbb{R}^2 \to \mathbb{R}^3$ con $[T] = \begin{bmatrix} 1 & 1 \\ 1 & -1 \\ 2 & 0 \end{bmatrix}$. ¿Es inyectiva? ¿Es sobreyectiva?
+
+**Paso 1. Escalonar.** Con $F_2 \to F_2 - F_1$ y $F_3 \to F_3 - 2F_1$, las filas 2 y 3 quedan $(0, -2)$. Con $F_3 \to F_3 - F_2$, la fila 3 se anula. Rango 2.
+
+**Paso 2. Inyectiva.** $r = 2 = n$: pivote en cada columna, núcleo $\{\vec{0}\}$. Sí.
+
+**Paso 3. Sobreyectiva.** $r = 2 < 3 = m$: la imagen es un plano de $\mathbb{R}^3$. No.
+
+**Comprobación.** Por dimensiones: $\dim \mathbb{R}^2 < \dim \mathbb{R}^3$, así que no podía ser sobreyectiva.
+
+**Respuesta:** $\boxed{\text{Inyectiva, no sobreyectiva}}$
+
+### Ejemplo 2. Sobreyectiva pero no inyectiva
+
+**Enunciado.** Sea $T: \mathbb{R}^3 \to \mathbb{R}^2$ con $[T] = \begin{bmatrix} 1 & 0 & 1 \\ 0 & 1 & 1 \end{bmatrix}$.
+
+**Paso 1.** Ya está escalonada, con pivotes en las columnas 1 y 2. Rango 2.
+
+**Paso 2. Sobreyectiva.** $r = 2 = m$. Sí.
+
+**Paso 3. Inyectiva.** $r = 2 < 3 = n$. No: con $z = t$, $x = -t$ e $y = -t$, y $\operatorname{Nu}(T) = \operatorname{gen}\{(-1, -1, 1)\}$.
+
+**Comprobación.** $[T](-1, -1, 1) = (-1 + 1,\ -1 + 1) = (0, 0)$: dos vectores distintos, $(-1, -1, 1)$ y $\vec{0}$, van al mismo.
+
+**Respuesta:** $\boxed{\text{Sobreyectiva, no inyectiva}}$
+
+## Errores comunes
+
+:::cuidado
+- **Revisar las filas para la inyectividad.** Inyectiva pide pivote en cada **columna**; sobreyectiva, en cada **fila**.
+- **Pensar que todo $T: \mathbb{R}^n \to \mathbb{R}^n$ es biyectiva.** La proyección sobre el eje $x$ va de $\mathbb{R}^2$ en $\mathbb{R}^2$ y no es ninguna de las dos (ejercicio 2).
+- **Confundir "inyectiva" con "lineal".** Son cosas distintas: toda transformación de esta lección es lineal, y algunas son inyectivas.
+:::
+
+## En la práctica
+
+:::practica
+Si cifras un mensaje con una transformación, necesitas que sea inyectiva: si dos mensajes distintos dieran el mismo resultado, el que lo recibe no sabría cuál le mandaste. Los métodos de cifrado con matrices usan matrices cuyo núcleo es solo el cero.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+¿Es inyectiva la rotación de 90°? ¿Es sobreyectiva?
+
+:::solucion
+**Paso 1.** $[T] = \begin{bmatrix} 0 & -1 \\ 1 & 0 \end{bmatrix}$, con determinante $0 - (-1) = 1 \neq 0$: rango 2.
+
+**Paso 2.** $r = 2 = n = m$: las dos cosas.
+
+**Comprobación.** Solo $(0, 0)$ gira hasta $(0, 0)$.
+
+**Respuesta:** $\boxed{\text{Es inyectiva y sobreyectiva}}$
+:::
+
+### Ejercicio 2 (nivel 2)
+
+¿Es inyectiva la proyección sobre el eje $x$? ¿Es sobreyectiva?
+
+:::solucion
+**Paso 1.** Su núcleo es el eje $y$, no solo el cero: no es inyectiva.
+
+**Paso 2.** Su imagen es el eje $x$, no todo $\mathbb{R}^2$: no es sobreyectiva.
+
+**Comprobación.** $T(0, 1) = T(0, 2) = (0, 0)$, y $(0, 1)$ no es imagen de nada.
+
+**Respuesta:** $\boxed{\text{Ninguna de las dos}}$
+:::
+
+### Ejercicio 3 (nivel 2)
+
+¿Es inyectiva $D: P_2 \to P_1$, $D(p) = p'(x)$? ¿Es sobreyectiva?
+
+:::solucion
+**Paso 1.** Su núcleo son las constantes: no es inyectiva.
+
+**Paso 2.** Su imagen es todo $P_1$ (lección "Núcleo e imagen"): es sobreyectiva.
+
+**Comprobación.** $D(3) = D(5) = 0$; y $\dim P_2 = 3 > 2 = \dim P_1$, así que no podía ser inyectiva.
+
+**Respuesta:** $\boxed{\text{Sobreyectiva, no inyectiva}}$
+:::
+
+### Ejercicio 4 (nivel 2)
+
+Verdadero o falso. Justifica: si $T: \mathbb{R}^3 \to \mathbb{R}^3$ es lineal e inyectiva, también es sobreyectiva.
+
+:::solucion
+**Paso 1.** Inyectiva da $\dim \operatorname{Nu}(T) = 0$.
+
+**Paso 2.** Por el teorema de la dimensión, $\dim \operatorname{Im}(T) = 3 - 0 = 3$. Un subespacio de $\mathbb{R}^3$ de dimensión 3 es todo $\mathbb{R}^3$.
+
+**Comprobación.** La rotación de 90° del ejercicio 1, extendida a $\mathbb{R}^3$ como $T(x, y, z) = (-y, x, z)$, es inyectiva y llega a todo.
+
+**Respuesta:** $\boxed{\text{Verdadero}}$
+:::
+
+### Ejercicio 5 (nivel 3)
+
+Sea $[T] = \begin{bmatrix} 1 & k \\ k & 4 \end{bmatrix}$. ¿Para qué valores de $k$ es $T$ biyectiva?
+
+:::solucion
+**Paso 1.** Es cuadrada: biyectiva si y solo si el rango es 2, es decir, si el determinante no es 0.
+
+**Paso 2.** $\det = 4 - k^2$, que es 0 si $k = 2$ o $k = -2$.
+
+**Comprobación.** Con $k = 2$: $\begin{bmatrix} 1 & 2 \\ 2 & 4 \end{bmatrix}$ manda $(2, -1)$ a $(0, 0)$, y no es inyectiva.
+
+**Respuesta:** $\boxed{k \neq 2 \text{ y } k \neq -2}$
+:::
+
+## Resumen
+
+- Inyectiva: vectores distintos van a imágenes distintas; equivale a $\operatorname{Nu}(T) = \{\vec{0}\}$.
+- Sobreyectiva: la imagen es todo el espacio de llegada.
+- Con la matriz: inyectiva si hay pivote en cada columna, sobreyectiva si hay pivote en cada fila.
+- Si las dos dimensiones son iguales, una propiedad equivale a la otra.

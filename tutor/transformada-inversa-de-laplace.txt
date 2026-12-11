@@ -1,0 +1,140 @@
+# Transformada inversa
+
+Al resolver una ecuación con Laplace, la respuesta llega como una función de $s$, por ejemplo $\dfrac{s + 5}{(s - 1)(s + 2)}$. Para tener la solución hay que volver al tiempo. Esta lección enseña ese camino de regreso.
+
+## La idea
+
+Si $\mathscr{L}\{f(t)\} = F(s)$, la **transformada inversa** es $\mathscr{L}^{-1}\{F(s)\} = f(t)$. Se busca en la columna de la derecha de la tabla y se lee la de la izquierda. Casi nunca $F(s)$ está tal cual en la tabla, pero como la inversa también respeta sumas y constantes, basta partir $F(s)$ en piezas que sí estén.
+
+:::analogia
+Es como devolver una compra armando el paquete otra vez: no tienes el paquete completo, pero sí sabes reconocer cada pieza suelta.
+:::
+
+## Cómo se escribe
+
+$$ \mathscr{L}^{-1}\{a\,F(s) + b\,G(s)\} = a\,f(t) + b\,g(t) $$
+
+Pasos:
+
+1. **Ajustar constantes.** Que cada pieza tenga la forma exacta de la tabla. Para $\sin kt$ hace falta $k$ arriba: $\dfrac{1}{s^2 + 4} = \dfrac12\cdot\dfrac{2}{s^2 + 4}$.
+2. **Separar.** Un numerador como $3s + 1$ sobre $s^2 + 4$ se parte en $\dfrac{3s}{s^2 + 4} + \dfrac{1}{s^2 + 4}$: uno es coseno y el otro seno.
+3. **Fracciones parciales.** Si el denominador se factoriza, se parte como en "Fracciones parciales con factores lineales" y "Fracciones parciales con factores cuadráticos". Para factores lineales distintos, el coeficiente de $\dfrac{A}{s - a}$ sale evaluando en la raíz $s = a$, como en Cálculo. Un atajo para hacerlo de memoria: tapa el factor $s - a$ en la fracción original y evalúa lo que queda en $s = a$.
+
+:::idea
+Parte $F(s)$ en piezas de la tabla, con fracciones parciales si hace falta, ajusta las constantes y lee cada pieza al revés.
+:::
+
+## Ejemplo guiado
+
+### Ejemplo 1. Seno y coseno juntos
+
+**Enunciado.** Halla $\mathscr{L}^{-1}\left\{\dfrac{3s + 1}{s^2 + 4}\right\}$.
+
+**Paso 1.** $\dfrac{3s + 1}{s^2 + 4} = 3\cdot\dfrac{s}{s^2 + 4} + \dfrac12\cdot\dfrac{2}{s^2 + 4}$.
+
+**Paso 2.** Con $k = 2$: $3\cos 2t + \tfrac12\sin 2t$.
+
+**Comprobación.** $\mathscr{L}\{3\cos 2t + \tfrac12\sin 2t\} = \dfrac{3s}{s^2 + 4} + \dfrac{1}{s^2 + 4}$.
+
+**Respuesta:** $\boxed{3\cos 2t + \tfrac12\sin 2t}$
+
+### Ejemplo 2. Fracciones parciales
+
+**Enunciado.** Halla $\mathscr{L}^{-1}\left\{\dfrac{s + 5}{(s - 1)(s + 2)}\right\}$.
+
+**Paso 1.** $\dfrac{s + 5}{(s - 1)(s + 2)} = \dfrac{A}{s - 1} + \dfrac{B}{s + 2}$.
+
+**Paso 2.** Tapando $s - 1$ y evaluando en $s = 1$: $A = \dfrac{6}{3} = 2$. Tapando $s + 2$ y evaluando en $s = -2$: $B = \dfrac{3}{-3} = -1$.
+
+**Comprobación.** $\dfrac{2}{s - 1} - \dfrac{1}{s + 2} = \dfrac{2(s + 2) - (s - 1)}{(s - 1)(s + 2)} = \dfrac{s + 5}{(s - 1)(s + 2)}$.
+
+**Respuesta:** $\boxed{2e^t - e^{-2t}}$
+
+## Errores comunes
+
+:::cuidado
+- **Leer $\dfrac1{s^2 + 4}$ como $\sin 2t$.** Falta el 2 de arriba: es $\tfrac12\sin 2t$.
+- **Buscar la inversa de un producto como producto de inversas.** $\mathscr{L}^{-1}\{FG\}$ no es $f\,g$; primero se parte en fracciones.
+- **Confundir $\dfrac1{s^2 - 4}$ con un seno.** Con el signo menos el denominador se factoriza, $(s - 2)(s + 2)$, y salen exponenciales.
+:::
+
+## En la práctica
+
+:::practica
+Las fracciones parciales son la parte larga de casi todo problema con Laplace. Los programas de cálculo las hacen solas, pero saber qué forma tendrán te dice de antemano qué funciones aparecerán en la respuesta: exponenciales por cada factor lineal, senos y cosenos por cada factor cuadrático.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+Halla $\mathscr{L}^{-1}\left\{\dfrac4{s^3}\right\}$.
+
+:::solucion
+**Paso 1.** $\dfrac{2!}{s^3} = \dfrac2{s^3}$ es la transformada de $t^2$, así que $\dfrac4{s^3} = 2\cdot\dfrac2{s^3}$.
+
+**Comprobación.** $\mathscr{L}\{2t^2\} = 2\cdot\dfrac2{s^3}$.
+
+**Respuesta:** $\boxed{2t^2}$
+:::
+
+### Ejercicio 2 (nivel 1)
+
+Halla $\mathscr{L}^{-1}\left\{\dfrac2s - \dfrac6{s + 3}\right\}$.
+
+:::solucion
+**Paso 1.** $\dfrac1s \to 1$ y $\dfrac1{s + 3} \to e^{-3t}$.
+
+**Comprobación.** $\mathscr{L}\{2 - 6e^{-3t}\} = \dfrac2s - \dfrac6{s + 3}$.
+
+**Respuesta:** $\boxed{2 - 6e^{-3t}}$
+:::
+
+### Ejercicio 3 (nivel 2)
+
+Halla $\mathscr{L}^{-1}\left\{\dfrac1{s^2 - 4}\right\}$.
+
+:::solucion
+**Paso 1.** $\dfrac1{(s - 2)(s + 2)} = \dfrac{A}{s - 2} + \dfrac{B}{s + 2}$ con $A = \tfrac14$ y $B = -\tfrac14$.
+
+**Paso 2.** $\tfrac14e^{2t} - \tfrac14e^{-2t}$. Otros libros escriben esto como $\tfrac12$ por el seno hiperbólico de $2t$; aquí no hace falta.
+
+**Comprobación.** $\tfrac14\left(\dfrac1{s - 2} - \dfrac1{s + 2}\right) = \tfrac14\cdot\dfrac{4}{s^2 - 4}$.
+
+**Respuesta:** $\boxed{\tfrac14\left(e^{2t} - e^{-2t}\right)}$
+:::
+
+### Ejercicio 4 (nivel 2)
+
+Halla $\mathscr{L}^{-1}\left\{\dfrac{s^2 + 1}{s(s - 1)(s + 1)}\right\}$.
+
+:::solucion
+**Paso 1.** $\dfrac As + \dfrac B{s - 1} + \dfrac C{s + 1}$. Tapando: $A = \dfrac{1}{(-1)(1)} = -1$, $B = \dfrac{2}{(1)(2)} = 1$, $C = \dfrac{2}{(-1)(-2)} = 1$.
+
+**Comprobación.** En $s = 2$: $\dfrac{5}{2\cdot1\cdot3} = \dfrac56$ y $-\dfrac12 + 1 + \dfrac13 = \dfrac56$.
+
+**Respuesta:** $\boxed{-1 + e^t + e^{-t}}$
+:::
+
+### Ejercicio 5 (nivel 3)
+
+Halla $\mathscr{L}^{-1}\left\{\dfrac{2s + 3}{s(s^2 + 1)}\right\}$.
+
+:::solucion
+**Paso 1.** $\dfrac{2s + 3}{s(s^2 + 1)} = \dfrac As + \dfrac{Bs + C}{s^2 + 1}$. Tapando $s$: $A = 3$.
+
+**Paso 2.** $2s + 3 = 3(s^2 + 1) + (Bs + C)s$. Coeficiente de $s^2$: $0 = 3 + B$, $B = -3$. Coeficiente de $s$: $2 = C$.
+
+**Paso 3.** $\dfrac3s - \dfrac{3s}{s^2 + 1} + \dfrac2{s^2 + 1}$.
+
+**Comprobación.** En $s = 1$: $\dfrac{5}{2}$ y $3 - \dfrac32 + 1 = \dfrac52$.
+
+**Respuesta:** $\boxed{3 - 3\cos t + 2\sin t}$
+:::
+
+## Resumen
+
+- $\mathscr{L}^{-1}\{F(s)\} = f(t)$ se lee en la tabla al revés.
+- La inversa respeta sumas y constantes: se parte $F$ en piezas de la tabla.
+- Factores lineales dan exponenciales; factores $s^2 + k^2$ dan senos y cosenos.
+- Las constantes se ajustan antes de leer: $\dfrac1{s^2 + 4} = \tfrac12\cdot\dfrac2{s^2 + 4}$.

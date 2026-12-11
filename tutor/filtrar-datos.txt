@@ -1,0 +1,297 @@
+# Seleccionar y filtrar datos
+
+Una tabla de datos real tiene más de lo que necesitas para una pregunta: si te interesan las temperaturas altas de un sensor, el resto estorba. En esta lección vas a elegir columnas, quedarte con las filas que cumplen una condición, ordenar y tratar las celdas que llegaron vacías.
+
+## La idea
+
+Filtrar en pandas funciona como la indexación booleana de "Indexación booleana": una comparación sobre una columna da una columna de `True` y `False`, una por fila, y al ponerla entre corchetes se quedan solo las filas con `True`.
+
+La diferencia con NumPy es que cada fila conserva su número de índice original. Si te quedas con las filas 4, 6 y 7, se siguen llamando 4, 6 y 7: así sabes de dónde salió cada una.
+
+Los datos de esta lección están en `lecturas.csv`: tres sensores de temperatura, A, B y C, medidos a las 08:00, 10:00, 12:00 y 14:00. Son datos inventados.
+
+```texto
+sensor,hora,temperatura
+A,08:00,22.4
+B,08:00,24.1
+C,08:00,23.0
+A,10:00,25.3
+B,10:00,26.8
+C,10:00,24.6
+A,12:00,27.9
+B,12:00,29.5
+C,12:00,26.2
+A,14:00,26.5
+B,14:00,28.7
+C,14:00,25.8
+```
+
+:::analogia
+Filtrar es como usar el filtro de una hoja de cálculo: marcas qué quieres ver y las demás filas se esconden, sin borrarse. La tabla original sigue entera.
+:::
+
+## Cómo se escribe
+
+```python
+tabla[["columna1", "columna2"]]          # columnas
+tabla[tabla["columna"] > valor]          # filas
+tabla[(condicion1) & (condicion2)]       # las dos
+tabla.loc[condicion, ["col1", "col2"]]   # filas y columnas
+tabla.sort_values("columna", ascending=False)
+```
+
+- **Varias columnas:** una lista de nombres dentro de los corchetes, por eso van dobles. El resultado es otra tabla.
+- **Filas:** cualquier comparación (`>`, `==`, `!=`...) sobre una columna. Con cadenas también: `tabla["sensor"] == "A"`.
+- **Condiciones juntas:** `&` es "y" y `|` es "o", y **cada condición va entre paréntesis**. `and` y `or` no sirven con columnas: dan error.
+- **`loc`:** filas y columnas a la vez, separadas por una coma: primero la condición, después la columna o la lista de columnas.
+- **`sort_values`** ordena las filas por una columna, de menor a mayor; con `ascending=False`, de mayor a menor. `head(n)` toma después las primeras `n`.
+
+Filtrar no cambia la tabla original: da una tabla nueva. Para conservarla, se guarda en una variable.
+
+### Celdas vacías
+
+Si en un CSV falta un dato (dos comas seguidas, o una coma al final de la línea), pandas pone `NaN`, que significa "no es un número" y marca un dato que falta.
+
+- `tabla.isna().sum()` cuenta cuántos datos faltan en cada columna.
+- `tabla.dropna()` da la tabla sin las filas que tienen algún dato faltante.
+- `mean`, `sum`, `max` y los demás resúmenes saltan los `NaN` solos.
+
+:::idea
+`tabla[condicion]` se queda con las filas que cumplen la condición; las condiciones se juntan con `&` y `|`, cada una entre paréntesis. `sort_values` ordena, y `dropna` quita las filas con datos que faltan.
+:::
+
+## Ejemplo guiado
+
+**Enunciado.** Con `lecturas.csv`, muestra el sensor y la hora de las lecturas de más de 26 °C, ordenadas de la más caliente a la menos caliente.
+
+**Paso 1. La condición.** `lecturas["temperatura"] > 26` marca con `True` las filas que pasan de 26 °C.
+
+**Paso 2. Ordenar y elegir columnas.** Primero se filtra y se ordena por temperatura; al final se eligen las columnas que se muestran. La temperatura se deja, para ver el orden.
+
+**Paso 3. El programa completo.**
+
+```python
+import pandas as pd
+
+lecturas = pd.read_csv("lecturas.csv")
+calientes = lecturas[lecturas["temperatura"] > 26]
+calientes = calientes.sort_values("temperatura",
+                                  ascending=False)
+print(calientes[["sensor", "hora", "temperatura"]])
+print(f"Lecturas: {len(calientes)} de {len(lecturas)}")
+```
+
+```salida
+   sensor   hora  temperatura
+7       B  12:00         29.5
+10      B  14:00         28.7
+6       A  12:00         27.9
+4       B  10:00         26.8
+9       A  14:00         26.5
+8       C  12:00         26.2
+Lecturas: 6 de 12
+```
+
+**Comprobación.** Contando en el archivo las temperaturas de más de 26: 26.8, 27.9, 29.5, 26.2, 26.5 y 28.7, seis. El índice de la izquierda es el número de cada fila en la tabla original: la fila 7 es B a las 12:00.
+
+**Respuesta:** seis lecturas, la más caliente 29.5 °C, del sensor B a las 12:00.
+
+## Errores comunes
+
+:::cuidado
+- **`and` en vez de `&`.** `(a > 1) and (b < 2)` con columnas da `ValueError: The truth value of a Series is ambiguous...`. Con columnas, `&` y `|`.
+- **Olvidar los paréntesis.** `tabla["t"] > 25 & tabla["s"] == "A"` se lee en otro orden, porque `&` va antes que `>` y `==`, y da error.
+- **Una sola pareja de corchetes para varias columnas.** `tabla["sensor", "hora"]` da `KeyError`: busca una columna con ese nombre doble. Son dos corchetes: `tabla[["sensor", "hora"]]`.
+- **Esperar que el filtro cambie la tabla.** `tabla[tabla["t"] > 25]` solo, sin asignarlo, no guarda nada.
+- **Borrar las filas con `NaN` sin contarlas.** Antes de `dropna`, mira con `isna().sum()` cuántos datos vas a perder.
+:::
+
+## En la práctica
+
+:::practica
+Así se buscan los momentos en que una máquina pasó de su temperatura máxima, los clientes con un consumo fuera de lo normal o los estudiantes que necesitan apoyo. En el laboratorio, `dropna` limpia las lecturas que el equipo no pudo tomar, y un filtro quita las que son imposibles, como una temperatura negativa en un horno encendido.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+Con `lecturas.csv`, ¿qué muestra este programa?
+
+```python
+import pandas as pd
+
+lecturas = pd.read_csv("lecturas.csv")
+print(len(lecturas[lecturas["sensor"] == "C"]))
+print(lecturas[lecturas["temperatura"] > 25].shape)
+```
+
+:::solucion
+**Paso 1.** El sensor C aparece una vez por hora: 4 filas.
+
+**Paso 2.** Las temperaturas de más de 25 °C son 25.3, 26.8, 27.9, 29.5, 26.2, 26.5, 28.7 y 25.8: 8 filas, con las 3 columnas.
+
+```salida
+4
+(8, 3)
+```
+
+**Comprobación.** Las 4 temperaturas que no pasan de 25 °C son 22.4, 24.1, 23.0 y 24.6, y $8 + 4 = 12$, todas las filas.
+
+**Respuesta:** `4` y `(8, 3)`.
+:::
+
+### Ejercicio 2 (nivel 2)
+
+Este programa tiene un error a propósito: quiere las lecturas del sensor A de más de 25 °C. Encuéntralo y corrígelo.
+
+```python
+import pandas as pd
+
+lecturas = pd.read_csv("lecturas.csv")
+t = lecturas["temperatura"]
+print(lecturas[t > 25 and lecturas["sensor"] == "A"])
+```
+
+```salida
+ValueError: The truth value of a Series is ambiguous. Use a.empty, a.item(), a.any() or a.all().
+```
+
+:::solucion
+**Paso 1.** El mensaje dice que "el valor de verdad de una columna es ambiguo": `and` necesita un solo `True` o `False`, y una columna tiene uno por fila. Con columnas se usa `&`, con cada condición entre paréntesis. (Con una versión anterior de pandas, el mensaje nombra también `a.bool()`.)
+
+**Paso 2.** Corregido:
+
+```python
+import pandas as pd
+
+lecturas = pd.read_csv("lecturas.csv")
+t = lecturas["temperatura"]
+print(lecturas[(t > 25) & (lecturas["sensor"] == "A")])
+```
+
+```salida
+  sensor   hora  temperatura
+3      A  10:00         25.3
+6      A  12:00         27.9
+9      A  14:00         26.5
+```
+
+**Comprobación.** El sensor A marca 22.4, 25.3, 27.9 y 26.5; las tres últimas pasan de 25.
+
+**Respuesta:** `&` en lugar de `and`, con paréntesis; quedan las filas 3, 6 y 9.
+:::
+
+### Ejercicio 3 (nivel 2)
+
+Escribe un programa que muestre las tres lecturas más altas de `lecturas.csv`.
+
+:::solucion
+**Paso 1.** Se ordena de mayor a menor y se toman las tres primeras con `head(3)`.
+
+**Paso 2.** El programa:
+
+```python
+import pandas as pd
+
+lecturas = pd.read_csv("lecturas.csv")
+orden = lecturas.sort_values("temperatura", ascending=False)
+print(orden.head(3))
+```
+
+```salida
+   sensor   hora  temperatura
+7       B  12:00         29.5
+10      B  14:00         28.7
+6       A  12:00         27.9
+```
+
+**Comprobación.** Son las tres primeras del ejemplo guiado, que ya estaba ordenado de mayor a menor.
+
+**Respuesta:** 29.5 °C (B, 12:00), 28.7 °C (B, 14:00) y 27.9 °C (A, 12:00).
+:::
+
+### Ejercicio 4 (nivel 2)
+
+En `lecturas2.csv`, el sensor B no pudo medir a las 08:00:
+
+```texto
+sensor,hora,temperatura
+A,08:00,22.4
+B,08:00,
+C,08:00,23.0
+A,10:00,25.3
+```
+
+Escribe un programa que cuente los datos que faltan, muestre el promedio de la temperatura con la tabla tal como se leyó y otra vez después de `dropna`, y diga cuántas filas quedan.
+
+:::solucion
+**Paso 1.** La celda vacía se lee como `NaN`. `isna().sum()` cuenta uno en la columna de temperatura.
+
+**Paso 2.** El programa:
+
+```python
+import pandas as pd
+
+lecturas = pd.read_csv("lecturas2.csv")
+print(lecturas.isna().sum())
+print(lecturas["temperatura"].mean())
+limpia = lecturas.dropna()
+print(limpia["temperatura"].mean())
+print(f"Filas: {len(lecturas)} y {len(limpia)}")
+```
+
+```salida
+sensor         0
+hora           0
+temperatura    1
+dtype: int64
+23.566666666666666
+23.566666666666666
+Filas: 4 y 3
+```
+
+**Paso 3.** Los dos promedios son iguales porque `mean` ya saltaba el `NaN`: los dos usan las mismas tres temperaturas.
+
+**Comprobación.** $(22.4 + 23.0 + 25.3)/3 = 70.7/3 = 23.567$ °C.
+
+**Respuesta:** falta 1 dato; el promedio es $\boxed{23.567\ \text{°C}}$ en los dos casos, y quedan 3 filas.
+:::
+
+### Ejercicio 5 (nivel 3)
+
+Con `lecturas.csv`, muestra la hora y la temperatura del sensor B entre las 10:00 y las 12:00, las dos incluidas, usando `loc`.
+
+:::solucion
+**Paso 1.** Tres condiciones con `&`: el sensor es B, la hora es `"10:00"` o más y la hora es `"12:00"` o menos. Las horas son cadenas, pero como todas tienen el mismo formato de cinco caracteres, compararlas como texto da el mismo orden que el del reloj.
+
+**Paso 2.** `loc` recibe la condición y la lista de columnas:
+
+```python
+import pandas as pd
+
+lecturas = pd.read_csv("lecturas.csv")
+h = lecturas["hora"]
+condicion = ((lecturas["sensor"] == "B")
+             & (h >= "10:00") & (h <= "12:00"))
+print(lecturas.loc[condicion, ["hora", "temperatura"]])
+```
+
+```salida
+    hora  temperatura
+4  10:00         26.8
+7  12:00         29.5
+```
+
+**Comprobación.** El sensor B midió a las 08:00, 10:00, 12:00 y 14:00; solo dos horas caen en el intervalo.
+
+**Respuesta:** 26.8 °C a las 10:00 y 29.5 °C a las 12:00.
+:::
+
+## Resumen
+
+- `tabla[["a", "b"]]` elige columnas; `tabla[condicion]` elige filas, y cada fila conserva su índice.
+- Las condiciones se juntan con `&` y `|`, cada una entre paréntesis; `and` y `or` no sirven con columnas.
+- `tabla.loc[condicion, columnas]` elige filas y columnas a la vez.
+- `sort_values("columna", ascending=False)` y `head(n)` dan las `n` filas con más valor.
+- Un dato que falta es `NaN`: `isna().sum()` los cuenta, `dropna()` quita sus filas y los resúmenes los saltan.

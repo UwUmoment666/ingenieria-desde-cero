@@ -1,0 +1,180 @@
+# Una proporción
+
+De 300 piezas revisadas, 45 salieron defectuosas: el 15 %. El contrato con el cliente permite un 10 %. ¿El proceso está peor que lo pactado, o fue mala suerte de la muestra? Es la misma pregunta de las lecciones anteriores, pero ahora el parámetro es una **proporción** $p$ y no una media.
+
+## La idea
+
+En "Proporción muestral y aproximación normal a la binomial" viste que, con $n$ grande, $\hat{p}$ es aproximadamente normal con media $p$ y error estándar $\sqrt{pq/n}$. Con eso se arma todo igual que con la media: intervalo con $z_{\alpha/2}$ y prueba con $z_0$.
+
+Hay un detalle: el error estándar depende del propio $p$, que no conoces. En el **intervalo** no hay otra que usar $\hat{p}$. En la **prueba** sí sabes cuánto vale $p$ si $H_0$ es cierta, y se usa ese $p_0$.
+
+:::analogia
+Es como una encuesta antes de unas elecciones: "45 % de intención de voto, con un margen de 3 puntos". El 45 % es $\hat{p}$; los 3 puntos son el margen de error, que depende de cuántas personas se encuestaron.
+:::
+
+## Cómo se escribe
+
+Con $x$ éxitos en $n$ ensayos, $\hat{p} = x/n$ y $\hat{q} = 1 - \hat{p}$.
+
+**Intervalo** de nivel $1 - \alpha$, si $n\hat{p} \ge 5$ y $n\hat{q} \ge 5$:
+
+$$ \hat{p} - z_{\alpha/2}\sqrt{\frac{\hat{p}\hat{q}}{n}} < p < \hat{p} + z_{\alpha/2}\sqrt{\frac{\hat{p}\hat{q}}{n}} $$
+
+**Prueba** de $H_0\!: p = p_0$, si $np_0 \ge 5$ y $nq_0 \ge 5$, con $q_0 = 1 - p_0$:
+
+$$ z_0 = \frac{\hat{p} - p_0}{\sqrt{p_0 q_0/n}} $$
+
+y las mismas regiones y valores p que con la media.
+
+**Tamaño de muestra** para un margen $B$: $n = z_{\alpha/2}^2\,pq/B^2$, hacia arriba. Si tienes una idea previa de $p$, la usas; si no sabes nada, $p = 0.5$, que da el $n$ más grande posible y así nunca te quedas corto.
+
+**Sin corrección por continuidad.** En la Unidad 4 sumabas o restabas 0.5 al pasar de la binomial a la normal. Aquí se trabaja con $\hat{p}$ y $n$ grande, donde ese ajuste cambia muy poco, y la fórmula de la mayoría de libros y calculadoras no lo usa. En esta lección no se aplica.
+
+:::idea
+Intervalo con $\hat{p}$ en el error estándar; prueba con $p_0$. Tamaño de muestra $n = z_{\alpha/2}^2\,pq/B^2$, con $p = 0.5$ si no sabes nada.
+:::
+
+## Ejemplo guiado
+
+**Enunciado.** De 300 piezas, 45 son defectuosas. a) Calcula un intervalo de 95 % para la proporción de defectuosas. b) Con $\alpha = 0.05$, ¿hay pruebas de que pasa del 10 %?
+
+**Paso 1.** $\hat{p} = 45/300 = 0.15$. Condiciones: $300 \cdot 0.15 = 45$ y $300 \cdot 0.85 = 255$, los dos al menos 5.
+
+**Paso 2.** Error estándar con $\hat{p}$: $\sqrt{0.15 \cdot 0.85/300} \approx 0.02062$. Margen $1.960 \cdot 0.02062 \approx 0.0404$. Intervalo de 0.1096 a 0.1904.
+
+**Paso 3.** $H_0\!: p = 0.10$ contra $H_1\!: p > 0.10$. Error estándar con $p_0$: $\sqrt{0.10 \cdot 0.90/300} \approx 0.01732$. $z_0 = (0.15 - 0.10)/0.01732 = 2.89$.
+
+**Paso 4.** Valor p $= 1 - \Phi(2.89) = 1 - 0.9981 = 0.0019 \le 0.05$: se rechaza $H_0$. La proporción de defectuosas pasa del 10 % pactado.
+
+**Comprobación.** El 0.10 queda por debajo de todo el intervalo, coherente con rechazar. R da valor p 0.001946209 e intervalo de 0.1095943 a 0.1904057.
+
+**Respuesta:** a) $\boxed{0.1096 < p < 0.1904}$; b) $z_0 = 2.89$, valor p 0.0019: se rechaza $H_0$.
+
+## Errores comunes
+
+:::cuidado
+- **Usar $\hat{p}$ en el error estándar de la prueba.** En la prueba va $p_0$: es el valor que supones cierto.
+- **Usar $x$ en lugar de $\hat{p}$.** Las fórmulas son con la proporción, $45/300$, no con 45.
+- **Olvidar las condiciones $n\hat{p} \ge 5$ y $n\hat{q} \ge 5$.** Con pocos éxitos, la normal no sirve.
+- **Redondear $n$ hacia abajo.** Como en "Margen de error y tamaño de muestra", siempre hacia arriba.
+:::
+
+## En la práctica
+
+:::practica
+En R, `prop.test(x, n, p = p0, correct = FALSE)` hace la prueba de esta lección; `correct = FALSE` quita la corrección por continuidad, que R pone si no se le dice. Su salida trae `X-squared`, que es $z_0^2$, y un intervalo que **no** es el de esta lección: R usa otro método (el de Wilson), que da otros extremos, 0.1140 a 0.1948 aquí. Por eso el intervalo de la lección se calcula aparte, con la fórmula.
+:::
+
+```r
+r <- prop.test(45, 300, p = 0.1,
+               alternative = "greater", correct = FALSE)
+r$statistic
+r$p.value
+p <- 45 / 300
+p + c(-1, 1) * qnorm(0.975) * sqrt(p * (1 - p) / 300)
+```
+
+```salida
+X-squared 
+ 8.333333 
+[1] 0.001946209
+[1] 0.1095943 0.1904057
+```
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+Con los datos del ejemplo, calcula el intervalo de 90 %.
+
+:::solucion
+**Paso 1.** Margen $1.645 \cdot 0.02062 \approx 0.0339$.
+
+**Paso 2.** $0.15 \pm 0.0339$: de 0.1161 a 0.1839.
+
+**Comprobación.** Más angosto que el de 95 % (0.1096 a 0.1904).
+
+**Respuesta:** $\boxed{0.1161 < p < 0.1839}$
+:::
+
+### Ejercicio 2 (nivel 2)
+
+Quieres estimar la proporción de piezas defectuosas de otra línea con un margen de 0.03 y 95 % de confianza. No tienes ninguna idea previa de $p$. ¿Cuántas piezas revisas?
+
+:::solucion
+**Paso 1.** Sin información, $p = 0.5$: $pq = 0.25$.
+
+**Paso 2.** $n = 1.960^2 \cdot 0.25/0.03^2 = 3.8416 \cdot 0.25/0.0009 = 1067.11$.
+
+**Paso 3.** Hacia arriba: 1068.
+
+**Comprobación.** Con `qnorm(0.975)` sin redondear sale 1067.07, que también sube a 1068.
+
+**Respuesta:** $\boxed{n = 1068}$ piezas.
+:::
+
+### Ejercicio 3 (nivel 2)
+
+Repite el ejercicio 2 sabiendo, por la muestra del ejemplo, que $p$ ronda 0.15.
+
+:::solucion
+**Paso 1.** $pq = 0.15 \cdot 0.85 = 0.1275$.
+
+**Paso 2.** $n = 3.8416 \cdot 0.1275/0.0009 = 544.23$. Hacia arriba: 545.
+
+**Comprobación.** Menos que 1068: $p = 0.5$ es el caso más exigente, y saber algo de $p$ ahorra muestra.
+
+**Respuesta:** $\boxed{n = 545}$ piezas.
+:::
+
+### Ejercicio 4 (nivel 2)
+
+Di qué prueba hace este programa, cómo se relaciona `X-squared` con el $z_0$ del ejemplo y qué decide con $\alpha = 0.01$.
+
+```r
+r <- prop.test(45, 300, p = 0.1,
+               alternative = "greater", correct = FALSE)
+r$statistic
+r$p.value
+```
+
+```salida
+X-squared 
+ 8.333333 
+[1] 0.001946209
+```
+
+:::solucion
+**Paso 1.** Prueba $H_0\!: p = 0.1$ contra $H_1\!: p > 0.1$ con 45 éxitos en 300, sin corrección por continuidad.
+
+**Paso 2.** `X-squared` es $z_0^2$: $\sqrt{8.333333} = 2.887$, el $z_0 = 2.89$ del ejemplo.
+
+**Paso 3.** $0.0019 \le 0.01$: se rechaza $H_0$ también con $\alpha = 0.01$.
+
+**Comprobación.** Con la tabla salió 0.0019, igual que R con cuatro decimales.
+
+**Respuesta:** $\boxed{z_0 = \sqrt{8.3333} = 2.89}$, valor p 0.0019: se rechaza $H_0$.
+:::
+
+### Ejercicio 5 (nivel 3)
+
+En el ejemplo, el intervalo usó el error estándar 0.02062 y la prueba 0.01732. Explica por qué son distintos y cuál usarías en cada caso.
+
+:::solucion
+**Paso 1.** El error estándar de $\hat{p}$ es $\sqrt{pq/n}$, y depende del $p$ verdadero, que no se conoce.
+
+**Paso 2.** En el intervalo no hay ningún valor supuesto de $p$: lo mejor que tienes es $\hat{p} = 0.15$, y da 0.02062.
+
+**Paso 3.** En la prueba, todo se calcula suponiendo $H_0$ cierta, y entonces $p = p_0 = 0.10$: da 0.01732.
+
+**Comprobación.** Por eso, con proporciones, el intervalo y la prueba pueden discrepar en casos al límite; con la media no pasa, porque las dos usan el mismo error estándar.
+
+**Respuesta:** $\boxed{\text{intervalo con } \hat{p}, \text{ prueba con } p_0}$.
+:::
+
+## Resumen
+
+- Intervalo: $\hat{p} \pm z_{\alpha/2}\sqrt{\hat{p}\hat{q}/n}$; prueba: $z_0 = (\hat{p} - p_0)/\sqrt{p_0 q_0/n}$.
+- Condiciones: al menos 5 éxitos y 5 fracasos esperados.
+- Tamaño de muestra: $n = z_{\alpha/2}^2\,pq/B^2$, con $p = 0.5$ si no se sabe nada, hacia arriba.
+- Sin corrección por continuidad; en R, `prop.test(..., correct = FALSE)` y el intervalo a mano.

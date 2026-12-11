@@ -1,0 +1,159 @@
+# La idea de límite
+
+En esta lección aprendes qué es un límite: el valor al que se acerca una función cuando $x$ se acerca a un número. Es la idea sobre la que se construye todo el cálculo. La derivada y la integral, que verás en las unidades siguientes, son límites.
+
+## La idea
+
+A veces una función no se puede evaluar en un punto, pero sí en todos los puntos de alrededor. Por ejemplo, $f(x) = \dfrac{x^2 - 1}{x - 1}$ no existe en $x = 1$, porque daría $\dfrac{0}{0}$. Aun así, puedes calcularla en 0.9, en 0.99 o en 1.01, y ver hacia dónde van los resultados.
+
+El **límite** de $f(x)$ cuando $x$ se acerca a $a$ es el número al que se acercan los valores de $f(x)$ cuando $x$ se acerca a $a$ sin llegar a ser $a$.
+
+:::analogia
+Es como caminar hacia una puerta sin cruzarla. Lo que te interesa es a qué puerta llegas, no si la abres. Puede que la puerta esté cerrada (que $f(a)$ no exista) o que detrás haya otra cosa (que $f(a)$ valga otro número): el límite solo mira el camino.
+:::
+
+## Cómo se escribe
+
+$$ \lim_{x \to a} f(x) = L $$
+
+Se lee "el límite de $f(x)$ cuando $x$ tiende a $a$ es $L$". Quiere decir que $f(x)$ queda tan cerca de $L$ como quieras con tal de tomar $x$ lo bastante cerca de $a$, y distinto de $a$.
+
+Tres cosas que conviene tener claras:
+
+- **$x$ nunca vale $a$.** Se acerca por la izquierda (números menores que $a$) y por la derecha (mayores). Para que haya límite, por los dos lados $f(x)$ tiene que ir al mismo número.
+- **$f(a)$ no importa.** Puede no existir, puede ser igual a $L$ o puede ser distinto. El límite no cambia.
+- **Una tabla da una pista, no una prueba.** Ves hacia dónde van los valores, pero no los ves todos. En las lecciones siguientes aprendes a calcular límites sin tablas, y en "Definición formal de límite" a probarlos.
+
+:::idea
+$\lim_{x \to a} f(x) = L$ quiere decir que $f(x)$ se acerca a $L$ cuando $x$ se acerca a $a$ por los dos lados, sin tocar $a$. El valor de $f$ justo en $a$ no cuenta.
+:::
+
+## Ejemplo guiado
+
+**Enunciado.** Usa una tabla para estimar $\lim_{x \to 1} \dfrac{x^2 - 1}{x - 1}$. ¿Existe $f(1)$?
+
+**Paso 1. Valores a la izquierda de 1.**
+
+| $x$ | $f(x)$ |
+|---|---|
+| 0.9 | 1.9 |
+| 0.99 | 1.99 |
+
+**Paso 2. Valores a la derecha de 1.**
+
+| $x$ | $f(x)$ |
+|---|---|
+| 1.1 | 2.1 |
+| 1.01 | 2.01 |
+
+Por los dos lados los valores se acercan a 2.
+
+**Paso 3. ¿Por qué?** Por diferencia de cuadrados, $x^2 - 1 = (x - 1)(x + 1)$. Mientras $x \ne 1$, el factor $x - 1$ se cancela y queda $f(x) = x + 1$. Cerca de 1 eso está cerca de 2.
+
+**Paso 4. ¿Existe $f(1)$?** No: al sustituir sale $\dfrac{0}{0}$, que no es un número. La gráfica es la recta $y = x + 1$ con un hueco en $(1, 2)$.
+
+![Gráfica de y = (x² − 1)/(x − 1), una recta con un hueco en (1, 2)](fig-idea-de-limite-01.svg)
+<!-- FIGURA:
+Tipo: gráfica, ancho 340.
+Elementos: eje x de −1 a 3 con marcas en 1 y 2. Eje y de −1 a 4 con marcas en 1, 2 y 3. La recta y = x + 1 en línea continua, de x = −1 a x = 3, con un hueco (círculo vacío) en (1, 2). Recta punteada vertical de (1, 0) a (1, 2) y recta punteada horizontal de (0, 2) a (1, 2). Comprobación: la recta pasa por (0, 1) y (2, 3).
+Valores: las marcas de los ejes llevan sus números.
+Flechas: ninguna, salvo las puntas de los ejes.
+Etiquetas: "(1, 2)" junto al hueco, arriba a la izquierda. "y = (x² − 1)/(x − 1)" junto a la recta, cerca de (2.5, 3.5). Ejes con su letra junto a la punta.
+-->
+
+**Comprobación.** Con $x = 1.001$: $\dfrac{1.001^2 - 1}{0.001} = \dfrac{0.002001}{0.001} = 2.001$, cada vez más cerca de 2.
+
+**Respuesta:** $\boxed{\lim_{x \to 1} \dfrac{x^2 - 1}{x - 1} = 2}$, aunque $f(1)$ no existe.
+
+## Errores comunes
+
+:::cuidado
+- **Creer que el límite es $f(a)$.** A veces coinciden, pero el límite se define sin mirar $f(a)$. En el ejemplo $f(1)$ ni existe.
+- **Mirar un solo lado.** Si por la izquierda los valores van a un número y por la derecha a otro, no hay límite. Lo verás en "Límites laterales".
+- **Decir que $\dfrac{0}{0}$ vale 1 o 0.** No vale nada: es una forma que no dice cuánto da el límite. Hay que trabajar la función para saberlo.
+- **Usar la calculadora en grados** con funciones trigonométricas. En cálculo, los ángulos van en radianes.
+:::
+
+## En la práctica
+
+:::practica
+La velocidad que marca un velocímetro es un límite: la distancia recorrida dividida entre el tiempo, cuando el tiempo se hace cada vez más corto. Si el tiempo fuera cero, la división sería $\dfrac{0}{0}$. Por eso hace falta la idea de límite, y por eso la derivada de la Unidad 2 se define con uno.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+Usa una tabla con $x$ = 1.9, 1.99, 2.01 y 2.1 para estimar $\lim_{x \to 2}(3x + 1)$.
+
+:::solucion
+**Paso 1. Tabla.**
+
+| $x$ | $3x + 1$ |
+|---|---|
+| 1.9 | 6.7 |
+| 1.99 | 6.97 |
+| 2.01 | 7.03 |
+| 2.1 | 7.3 |
+
+**Paso 2.** Por los dos lados los valores se acercan a 7.
+
+**Comprobación.** Aquí sí se puede sustituir: $3 \cdot 2 + 1 = 7$. En una recta sin huecos, el límite coincide con el valor de la función.
+
+**Respuesta:** $\boxed{\lim_{x \to 2}(3x + 1) = 7}$
+:::
+
+### Ejercicio 2 (nivel 2)
+
+Sea
+
+$$ g(x) = \begin{cases} x^2 & \text{si } x \ne 2 \\ 1 & \text{si } x = 2 \end{cases} $$
+
+Calcula $\lim_{x \to 2} g(x)$ y $g(2)$.
+
+:::solucion
+**Paso 1. El límite.** Para $x \ne 2$, $g(x) = x^2$. Cerca de 2, $x^2$ está cerca de 4: con 1.99 da 3.9601 y con 2.01 da 4.0401.
+
+**Paso 2. El valor en 2.** El segundo renglón dice $g(2) = 1$.
+
+![Gráfica de g: la parábola y = x² con un hueco en (2, 4) y un punto suelto en (2, 1)](fig-idea-de-limite-02.svg)
+<!-- FIGURA:
+Tipo: gráfica, ancho 340.
+Elementos: eje x de −1 a 3 con marcas en 1 y 2. Eje y de 0 a 6 con marcas en 1, 2, 3, 4 y 5. La parábola y = x² en línea continua, de x = −1 a x = 2.4, con un hueco (círculo vacío) en (2, 4). Un punto marcado (círculo relleno) suelto en (2, 1). Comprobación: la parábola pasa por (0, 0) y (1, 1).
+Valores: las marcas de los ejes llevan sus números.
+Flechas: ninguna, salvo las puntas de los ejes.
+Etiquetas: "(2, 4)" junto al hueco, a su izquierda. "(2, 1)" junto al punto marcado, a su derecha. Ejes con su letra junto a la punta.
+-->
+
+**Comprobación.** En la figura, la curva se acerca a la altura 4 por los dos lados, aunque el punto de la función en $x = 2$ esté abajo, en la altura 1.
+
+**Respuesta:** $\boxed{\lim_{x \to 2} g(x) = 4,\ g(2) = 1}$. El límite y el valor de la función son distintos.
+:::
+
+### Ejercicio 3 (nivel 3)
+
+Con la calculadora en radianes, estima $\lim_{x \to 0} \dfrac{\sin x}{x}$ usando $x$ = 0.1 y 0.01, y explica por qué no hace falta probar con $-0.1$ y $-0.01$.
+
+:::solucion
+**Paso 1. Tabla.**
+
+| $x$ | $\dfrac{\sin x}{x}$ |
+|---|---|
+| 0.1 | 0.99833 |
+| 0.01 | 0.99998 |
+
+**Paso 2. El otro lado.** $\sin(-x) = -\sin x$, así que $\dfrac{\sin(-x)}{-x} = \dfrac{-\sin x}{-x} = \dfrac{\sin x}{x}$. Con $-0.1$ y $-0.01$ salen los mismos valores.
+
+**Paso 3.** Por los dos lados los valores se acercan a 1. En $x = 0$ la función no existe ($\dfrac{0}{0}$).
+
+**Comprobación.** Con $x = 0.001$ la calculadora da $0.9999998$, todavía más cerca de 1. Que el límite sea exactamente 1 se demuestra en "Límites trigonométricos".
+
+**Respuesta:** $\boxed{\lim_{x \to 0} \dfrac{\sin x}{x} = 1}$ (estimado con la tabla).
+:::
+
+## Resumen
+
+- $\lim_{x \to a} f(x) = L$: $f(x)$ se acerca a $L$ cuando $x$ se acerca a $a$ por los dos lados, sin ser $a$.
+- El valor $f(a)$ no cuenta: puede no existir o ser distinto de $L$.
+- Una tabla sugiere el límite, pero no lo prueba.
+- $\dfrac{0}{0}$ no es un número: es una señal de que hay que trabajar la función.

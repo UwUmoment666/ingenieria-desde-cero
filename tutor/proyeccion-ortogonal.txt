@@ -1,0 +1,168 @@
+# Proyección ortogonal sobre un subespacio
+
+En esta lección aprendes a proyectar un vector sobre una recta o sobre un subespacio: hallar su sombra cuando la luz cae perpendicular. Esa sombra es el punto del subespacio más cercano al vector, y con ella calculas distancias.
+
+## La idea
+
+Pon un lápiz inclinado sobre una mesa y alumbra desde arriba. Su sombra sobre la mesa es la proyección. Lo que va de la punta de la sombra a la punta del lápiz es perpendicular a la mesa.
+
+Esa sombra es, además, el punto de la mesa más cercano a la punta del lápiz. Por eso la proyección sirve para aproximar: si un vector no está en un subespacio, la proyección es lo mejor que el subespacio puede ofrecer.
+
+## Cómo se escribe
+
+**Sobre un vector.** La proyección de $\vec{v}$ sobre la recta de $\vec{u}$ es
+
+$$ \operatorname{proy}_{\vec{u}} \vec{v} = \frac{\langle \vec{v}, \vec{u} \rangle}{\langle \vec{u}, \vec{u} \rangle}\,\vec{u} $$
+
+Es el término que restabas en cada paso de "Proceso de Gram-Schmidt".
+
+**Sobre un subespacio.** Si $\{\vec{u}_1, \dots, \vec{u}_k\}$ es una base **ortogonal** de $W$:
+
+$$ \operatorname{proy}_W \vec{v} = \frac{\langle \vec{v}, \vec{u}_1 \rangle}{\langle \vec{u}_1, \vec{u}_1 \rangle}\,\vec{u}_1 + \dots + \frac{\langle \vec{v}, \vec{u}_k \rangle}{\langle \vec{u}_k, \vec{u}_k \rangle}\,\vec{u}_k $$
+
+Si la base no es ortogonal, primero se aplica Gram-Schmidt.
+
+**Descomposición.** $\vec{v} = \operatorname{proy}_W \vec{v} + (\vec{v} - \operatorname{proy}_W \vec{v})$: la primera parte está en $W$ y la segunda en $W^{\perp}$.
+
+**Mejor aproximación.** De todos los vectores $\vec{w}$ de $W$, el más cercano a $\vec{v}$ es $\operatorname{proy}_W \vec{v}$. La **distancia de $\vec{v}$ a $W$** es $\lVert \vec{v} - \operatorname{proy}_W \vec{v} \rVert$.
+
+![Proyección del vector (1, 3) sobre la recta del vector (4, 2), con el resto perpendicular](fig-proyeccion-ortogonal-01.svg)
+
+<!-- FIGURA:
+Tipo: gráfica, ancho 340. Ejes x e y que se cruzan en el origen, de −1.5 a 4.5 en x y de −0.5 a 3.5 en y, misma escala, sin unidad; marcas en los enteros, con números.
+Elementos: la recta y = x/2 en línea continua, de (−1, −0.5) a (4.5, 2.25). El punto final de la proyección en (2, 1).
+Valores: ninguno.
+Flechas: flecha continua con punta del origen a (1, 3), rótulo "v" con flecha encima, a la izquierda de la punta. Flecha continua con punta del origen a (4, 2), sobre la recta, rótulo "u" con flecha encima, debajo de la punta. Flecha continua con punta del origen a (2, 1), sobre la recta; va encima de la flecha de u, que la sigue más allá de (2, 1) hasta (4, 2). Rótulo "proy_u v" debajo de la recta a la altura de x = 2, con "u" como subíndice y v con flecha encima. Segmento en línea discontinua de (2, 1) a (1, 3), sin punta, rótulo "v − proy_u v" a su izquierda, a media altura.
+Etiquetas: un cuadradito de lado 0.25 en el vértice (2, 1), entre la recta y el segmento discontinuo, que marca el ángulo recto. Letras x e y junto a los extremos de los ejes.
+-->
+
+:::idea
+Con una base ortogonal de $W$, $\operatorname{proy}_W \vec{v}$ es la suma de las proyecciones sobre cada vector de la base. Es el punto de $W$ más cercano a $\vec{v}$, y lo que sobra es perpendicular a $W$.
+:::
+
+## Ejemplo guiado
+
+### Ejemplo 1. Sobre una recta
+
+**Enunciado.** Proyecta $\vec{v} = (1, 3)$ sobre la recta de $\vec{u} = (4, 2)$ y halla la distancia de $\vec{v}$ a esa recta.
+
+**Paso 1.** $\langle \vec{v}, \vec{u} \rangle = 4 + 6 = 10$ y $\langle \vec{u}, \vec{u} \rangle = 16 + 4 = 20$.
+
+**Paso 2.** $\operatorname{proy}_{\vec{u}} \vec{v} = \frac{10}{20}(4, 2) = (2, 1)$.
+
+**Paso 3.** El resto es $(1, 3) - (2, 1) = (-1, 2)$, y la distancia es $\sqrt{1 + 4} = \sqrt{5}$.
+
+**Comprobación.** $(-1, 2) \cdot (4, 2) = -4 + 4 = 0$: el resto es perpendicular a la recta, como en la figura.
+
+**Respuesta:** $\boxed{\operatorname{proy}_{\vec{u}} \vec{v} = (2, 1),\quad d = \sqrt{5}}$
+
+### Ejemplo 2. Sobre un plano
+
+**Enunciado.** Proyecta $\vec{v} = (3, 1, 2)$ sobre $W = \operatorname{gen}\{(1, 1, 0), (1, -1, 1)\}$ y halla la distancia de $\vec{v}$ a $W$.
+
+**Paso 1.** La base es ortogonal: $1 - 1 + 0 = 0$.
+
+**Paso 2.** $\frac{\langle \vec{v}, \vec{u}_1 \rangle}{\langle \vec{u}_1, \vec{u}_1 \rangle} = \frac{4}{2} = 2$ y $\frac{\langle \vec{v}, \vec{u}_2 \rangle}{\langle \vec{u}_2, \vec{u}_2 \rangle} = \frac{4}{3}$.
+
+**Paso 3.** $\operatorname{proy}_W \vec{v} = 2(1, 1, 0) + \frac{4}{3}(1, -1, 1) = \left(\frac{10}{3}, \frac{2}{3}, \frac{4}{3}\right)$.
+
+**Paso 4.** El resto es $(3, 1, 2) - \left(\frac{10}{3}, \frac{2}{3}, \frac{4}{3}\right) = \frac{1}{3}(-1, 1, 2)$, con norma $\frac{1}{3}\sqrt{6} = \frac{\sqrt{6}}{3}$.
+
+**Comprobación.** $(-1, 1, 2)$ es ortogonal a $(1, 1, 0)$ y a $(1, -1, 1)$: es el tercer vector de la base del ejemplo 1 de "Conjuntos ortogonales y ortonormales".
+
+**Respuesta:** $\boxed{\operatorname{proy}_W \vec{v} = \left(\tfrac{10}{3}, \tfrac{2}{3}, \tfrac{4}{3}\right),\quad d = \tfrac{\sqrt{6}}{3}}$
+
+## Errores comunes
+
+:::cuidado
+- **Usar la fórmula con una base que no es ortogonal.** La suma de proyecciones solo da $\operatorname{proy}_W \vec{v}$ si la base es ortogonal. Si no lo es, primero Gram-Schmidt.
+- **Dividir para la norma en vez de la norma al cuadrado.** El denominador es $\langle \vec{u}, \vec{u} \rangle$, no $\lVert \vec{u} \rVert$.
+- **Dar la proyección como distancia.** La distancia de $\vec{v}$ a $W$ es la norma del resto, $\vec{v} - \operatorname{proy}_W \vec{v}$, no la de la proyección.
+:::
+
+## En la práctica
+
+:::practica
+En Física: Mecánica, cuando un bloque está en un plano inclinado, su peso se separa en una parte a lo largo del plano y otra perpendicular a él. Esas dos partes son la proyección sobre la recta del plano y el resto.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+Proyecta $(3, 5)$ sobre el eje $x$, es decir, sobre la recta de $(1, 0)$.
+
+:::solucion
+**Paso 1.** $\frac{\langle (3, 5), (1, 0) \rangle}{\langle (1, 0), (1, 0) \rangle} = \frac{3}{1} = 3$.
+
+**Paso 2.** $3(1, 0) = (3, 0)$.
+
+**Comprobación.** El resto, $(0, 5)$, es vertical: perpendicular al eje $x$.
+
+**Respuesta:** $\boxed{(3, 0)}$
+:::
+
+### Ejercicio 2 (nivel 2)
+
+Proyecta $(1, 2, 3)$ sobre la recta de $(1, 1, 1)$.
+
+:::solucion
+**Paso 1.** $\frac{1 + 2 + 3}{1 + 1 + 1} = \frac{6}{3} = 2$.
+
+**Paso 2.** $2(1, 1, 1) = (2, 2, 2)$.
+
+**Comprobación.** El resto, $(-1, 0, 1)$, cumple $(-1, 0, 1) \cdot (1, 1, 1) = 0$.
+
+**Respuesta:** $\boxed{(2, 2, 2)}$
+:::
+
+### Ejercicio 3 (nivel 2)
+
+Proyecta $(1, 2, 3)$ sobre el plano $x + y + z = 0$. Usa su base ortogonal $\{(1, -1, 0), (1, 1, -2)\}$ de "Proceso de Gram-Schmidt", ejercicio 3.
+
+:::solucion
+**Paso 1.** $\frac{\langle \vec{v}, (1, -1, 0) \rangle}{2} = \frac{-1}{2}$ y $\frac{\langle \vec{v}, (1, 1, -2) \rangle}{6} = \frac{1 + 2 - 6}{6} = -\frac{1}{2}$.
+
+**Paso 2.** $-\frac{1}{2}(1, -1, 0) - \frac{1}{2}(1, 1, -2) = (-1, 0, 1)$.
+
+**Comprobación.** El resto, $(1, 2, 3) - (-1, 0, 1) = (2, 2, 2)$, es normal al plano. Y $(-1, 0, 1)$ es justo el resto del ejercicio 2: el plano es el complemento ortogonal de la recta de $(1, 1, 1)$.
+
+**Respuesta:** $\boxed{(-1, 0, 1)}$
+:::
+
+### Ejercicio 4 (nivel 2)
+
+En $[0, 1]$ con $\langle f, g \rangle = \int_0^1 f(x)\,g(x)\,dx$, ¿qué constante aproxima mejor a $x^2$? Es la proyección de $x^2$ sobre $\operatorname{gen}\{1\}$.
+
+:::solucion
+**Paso 1.** $\langle x^2, 1 \rangle = \int_0^1 x^2\,dx = \frac{1}{3}$ y $\langle 1, 1 \rangle = 1$.
+
+**Paso 2.** La proyección es $\frac{1}{3} \cdot 1 = \frac{1}{3}$.
+
+**Comprobación.** $\frac{1}{3}$ es el promedio de $x^2$ en $[0, 1]$: la mejor constante es el promedio.
+
+**Respuesta:** $\boxed{\tfrac{1}{3}}$
+:::
+
+### Ejercicio 5 (nivel 3)
+
+En $[0, 1]$, halla la recta $c_0 + c_1 x$ que mejor aproxima a $x^2$. Usa la base ortogonal $\{1, x - \frac{1}{2}\}$ de "Proceso de Gram-Schmidt", ejercicio 4.
+
+:::solucion
+**Paso 1.** El coeficiente de $1$ es $\frac{1}{3}$ (ejercicio 4).
+
+**Paso 2.** $\left\langle x^2, x - \frac{1}{2} \right\rangle = \int_0^1 \left(x^3 - \frac{x^2}{2}\right)dx = \frac{1}{4} - \frac{1}{6} = \frac{1}{12}$ y $\left\langle x - \frac{1}{2}, x - \frac{1}{2} \right\rangle = \int_0^1 \left(x - \frac{1}{2}\right)^2 dx = \frac{1}{12}$. El coeficiente es $\frac{1/12}{1/12} = 1$.
+
+**Paso 3.** $\frac{1}{3} + 1 \cdot \left(x - \frac{1}{2}\right) = x - \frac{1}{6}$.
+
+**Comprobación.** El resto, $x^2 - x + \frac{1}{6}$, cumple $\int_0^1 \left(x^2 - x + \frac{1}{6}\right)dx = \frac{1}{3} - \frac{1}{2} + \frac{1}{6} = 0$: es ortogonal a $1$.
+
+**Respuesta:** $\boxed{x - \tfrac{1}{6}}$
+:::
+
+## Resumen
+
+- $\operatorname{proy}_{\vec{u}} \vec{v} = \dfrac{\langle \vec{v}, \vec{u} \rangle}{\langle \vec{u}, \vec{u} \rangle}\,\vec{u}$.
+- Con una base ortogonal de $W$, $\operatorname{proy}_W \vec{v}$ es la suma de las proyecciones sobre cada vector de la base.
+- $\vec{v} - \operatorname{proy}_W \vec{v}$ está en $W^{\perp}$.
+- $\operatorname{proy}_W \vec{v}$ es el punto de $W$ más cercano a $\vec{v}$, y la distancia es $\lVert \vec{v} - \operatorname{proy}_W \vec{v} \rVert$.

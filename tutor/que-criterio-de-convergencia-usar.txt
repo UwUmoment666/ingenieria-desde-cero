@@ -1,0 +1,147 @@
+# Qué criterio usar
+
+Ya conoces siete maneras de decidir si una serie converge. En un examen, la dificultad no es aplicarlas sino elegir cuál. En esta lección aprendes a mirar la forma del término y saber, casi siempre, qué criterio toca.
+
+## La idea
+
+Cada criterio está hecho para una forma de término. Las geométricas se reconocen por la $n$ en el exponente; los factoriales piden la razón; los cocientes de potencias de $n$ piden comparar con una serie p. Antes de calcular nada, mira el término y pregúntate a qué se parece.
+
+:::analogia
+Es como abrir una tuerca: antes de probar todas las llaves, miras el tamaño de la tuerca y tomas la que le corresponde. Si esa no entra, pruebas la siguiente.
+:::
+
+## Cómo se escribe
+
+Prueba en este orden:
+
+1. **¿El término va a 0?** Si no, diverge (criterio de divergencia). Es un solo límite.
+2. **¿Es geométrica o serie p?** Si lo es, ya sabes la respuesta.
+3. **¿Los signos se alternan?** Mira primero $\sum \lvert a_n \rvert$; si diverge, prueba Leibniz.
+4. **¿Hay factoriales o potencias como $3^n$?** Razón. ¿Todo el término está elevado a la $n$? Raíz.
+5. **¿Es un cociente de potencias de $n$, con raíces o sin ellas?** Comparación en el límite con la serie p de las potencias más altas.
+6. **¿El término es $f(n)$ con $f$ fácil de integrar, como con logaritmos?** Criterio de la integral.
+
+| Si el término tiene | Prueba con | Ejemplo |
+|---|---|---|
+| límite distinto de 0 | divergencia | $\dfrac{n}{3n - 1}$ |
+| $r^n$ solo | geométrica | $\dfrac{5}{4^n}$ |
+| $(-1)^n$ | absoluta y Leibniz | $\dfrac{(-1)^n}{\ln n}$ |
+| $n!$ o $c^n$ con $n^k$ | razón | $\dfrac{n^3}{3^n}$ |
+| todo a la $n$ | raíz | $\left(\dfrac{n}{2n + 1}\right)^n$ |
+| potencias de $n$ | comparación en el límite | $\dfrac{\sqrt n + 1}{n^2 - n + 1}$ |
+| $\ln n$ o $e^{-n^2}$ | integral | $\dfrac{1}{n (\ln n)^2}$ |
+
+:::idea
+Mira la forma del término antes de calcular. Prueba primero si va a 0, después reconoce geométricas y series p, y solo entonces elige entre razón, raíz, comparación o integral.
+:::
+
+## Ejemplo guiado
+
+**Enunciado.** Decide si convergen $\displaystyle\sum \frac{n^2}{n^2 + 1}$, $\displaystyle\sum \frac{3}{n^{5/2}}$, $\displaystyle\sum \frac{3^n}{n!}$ y $\displaystyle\sum \frac{n}{n^3 - 2}$, todas desde $n = 2$.
+
+**Paso 1. La primera.** $\dfrac{n^2}{n^2 + 1} \to 1 \neq 0$: diverge por el paso 1 del orden.
+
+**Paso 2. La segunda.** Es 3 veces la serie p con $p = \tfrac52 > 1$: converge.
+
+**Paso 3. La tercera.** Factorial: razón. $\dfrac{3^{n+1}}{(n + 1)!} \cdot \dfrac{n!}{3^n} = \dfrac{3}{n + 1} \to 0$: converge.
+
+**Paso 4. La cuarta.** Cociente de potencias: compara con $\dfrac{1}{n^2}$. $\dfrac{n}{n^3 - 2} \cdot n^2 = \dfrac{n^3}{n^3 - 2} \to 1$: converge.
+
+**Comprobación.** En la cuarta los términos son positivos desde $n = 2$ ($8 - 2 = 6 > 0$), como pide la comparación.
+
+**Respuesta:** $\boxed{\text{diverge, converge, converge, converge}}$
+
+## Errores comunes
+
+:::cuidado
+- **Saltarse el paso 1.** Muchas series de examen divergen porque el término no va a 0, y se resuelven en una línea.
+- **Usar la razón con series p.** Da $L = 1$ y no decide.
+- **Olvidar las hipótesis.** Comparación e integral piden términos positivos; la integral además pide que $f$ decrezca.
+:::
+
+## En la práctica
+
+:::practica
+El mismo orden sirve después con las series de potencias: para el radio se usa la razón, y para los dos extremos del intervalo vuelves a esta tabla, porque en cada extremo queda una serie numérica.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+¿Converge $\displaystyle\sum_{n=1}^{\infty} \frac{n}{3n - 1}$?
+
+:::solucion
+**Paso 1.** $\dfrac{n}{3n - 1} \to \dfrac13 \neq 0$.
+
+**Paso 2.** Diverge por el criterio de divergencia.
+
+**Comprobación.** $a_{100} = \tfrac{100}{299} \approx 0.334$.
+
+**Respuesta:** $\boxed{\text{Diverge}}$
+:::
+
+### Ejercicio 2 (nivel 1)
+
+¿Converge $\displaystyle\sum_{n=1}^{\infty} \frac{5}{4^n}$? Si converge, halla su suma.
+
+:::solucion
+**Paso 1.** Geométrica: primer término $\tfrac54$, razón $\tfrac14$.
+
+**Paso 2.** Suma: $\dfrac{5/4}{1 - 1/4} = \dfrac{5/4}{3/4} = \dfrac53$.
+
+**Comprobación.** $\tfrac54 + \tfrac5{16} + \tfrac5{64} \approx 1.64$, cerca de $\tfrac53 \approx 1.67$.
+
+**Respuesta:** $\boxed{\dfrac53}$
+:::
+
+### Ejercicio 3 (nivel 2)
+
+Clasifica $\displaystyle\sum_{n=2}^{\infty} \frac{(-1)^n}{\ln n}$.
+
+:::solucion
+**Paso 1. Sin signos.** Para $n \ge 2$, $\ln n < n$, así que $\dfrac{1}{\ln n} > \dfrac1n$. La armónica diverge: $\sum \dfrac{1}{\ln n}$ diverge.
+
+**Paso 2. Leibniz.** $\dfrac{1}{\ln n}$ decrece y va a 0: converge.
+
+**Comprobación.** $\tfrac{1}{\ln 2} \approx 1.443$, $\tfrac1{\ln 3} \approx 0.910$: bajan.
+
+**Respuesta:** $\boxed{\text{Condicionalmente convergente}}$
+:::
+
+### Ejercicio 4 (nivel 2)
+
+¿Converge $\displaystyle\sum_{n=1}^{\infty} \frac{n^3}{3^n}$?
+
+:::solucion
+**Paso 1.** Potencia $3^n$ con $n^3$: razón. $\dfrac{(n + 1)^3}{3^{n+1}} \cdot \dfrac{3^n}{n^3} = \dfrac13\left(\dfrac{n + 1}{n}\right)^3 \to \dfrac13$.
+
+**Paso 2.** $L = \tfrac13 < 1$: converge.
+
+**Comprobación.** $a_{10} = \tfrac{1000}{59049} \approx 0.0169$.
+
+**Respuesta:** $\boxed{\text{Converge}}$
+:::
+
+### Ejercicio 5 (nivel 3)
+
+¿Converge $\displaystyle\sum_{n=1}^{\infty} \frac{\sqrt n + 1}{n^2 - n + 1}$?
+
+:::solucion
+**Paso 1.** Términos positivos ($n^2 - n + 1 > 0$). Potencias más altas: $\dfrac{\sqrt n}{n^2} = \dfrac{1}{n^{3/2}}$.
+
+**Paso 2.** $\dfrac{\sqrt n + 1}{n^2 - n + 1} \cdot n^{3/2} = \dfrac{n^2 + n^{3/2}}{n^2 - n + 1} \to 1$.
+
+**Paso 3.** $\sum 1/n^{3/2}$ converge: la serie converge.
+
+**Comprobación.** $a_{100} = \tfrac{11}{9901} \approx 0.00111$ y $\tfrac{1}{100^{3/2}} = 0.001$.
+
+**Respuesta:** $\boxed{\text{Converge}}$
+:::
+
+## Resumen
+
+- Primero: si el término no va a 0, diverge.
+- Después reconoce geométricas y series p.
+- Signos alternados: absoluta y Leibniz. Factoriales y $c^n$: razón. Todo a la $n$: raíz.
+- Cocientes de potencias: comparación en el límite. Logaritmos: integral.

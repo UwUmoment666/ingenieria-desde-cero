@@ -1,0 +1,186 @@
+# Muestras pareadas
+
+Pruebas un aditivo de aceite en 6 motores: mides la temperatura de cada uno sin el aditivo y después con él. Tienes dos columnas de 6 números, pero no son dos muestras independientes: el motor 3, que de por sí corre caliente, está en las dos. Si las tratas como independientes, la diferencia entre motores tapa el efecto del aditivo. Lo que hay que mirar es cuánto cambió **cada motor**.
+
+## La idea
+
+Cuando los datos vienen en **pares** (la misma unidad medida dos veces, o dos unidades emparejadas a propósito), se resta dentro de cada par. Esa resta elimina todo lo que es propio de la unidad: el motor caliente sigue caliente en las dos mediciones, y en la diferencia se cancela. Lo que queda es el efecto del tratamiento más un poco de ruido.
+
+Así, dos muestras se convierten en **una sola** muestra de diferencias, y se usa lo que ya sabes de "Media de una población normal con t".
+
+:::analogia
+Para saber si una dieta funciona, no comparas el peso promedio de un grupo con el de otro: pesas a cada persona antes y después. Lo que cuenta es cuánto bajó cada una, no si una pesa más que otra de entrada.
+:::
+
+## Cómo se escribe
+
+Con $n$ pares, la diferencia del par $i$ es $d_i$ (por ejemplo, antes menos después). Sus media y desviación son $\bar{d}$ y $s_d$, y $\mu_d$ es la media de las diferencias en la población. Si las diferencias son aproximadamente normales:
+
+**Prueba** de $H_0\!: \mu_d = 0$ (sin efecto):
+
+$$ t_0 = \frac{\bar{d}}{s_d/\sqrt{n}} \qquad \nu = n - 1 $$
+
+**Intervalo** de nivel $1 - \alpha$:
+
+$$ \bar{d} - t_{\alpha/2,\,n-1}\,\frac{s_d}{\sqrt{n}} < \mu_d < \bar{d} + t_{\alpha/2,\,n-1}\,\frac{s_d}{\sqrt{n}} $$
+
+$n$ es el número de **pares**, no el total de mediciones.
+
+**¿Están pareados?** Sí, si cada dato de una columna tiene un compañero definido en la otra: la misma pieza medida con dos instrumentos, el mismo equipo antes y después, gemelos. No, si las dos muestras se tomaron por separado y podrías reordenar una sin perder nada.
+
+:::idea
+Datos en pares: resta par por par y trabaja con las $d_i$ como una sola muestra. $t_0 = \bar{d}/(s_d/\sqrt{n})$ con $n - 1$ grados de libertad, $n$ = número de pares.
+:::
+
+## Ejemplo guiado
+
+**Enunciado.** Temperatura de 6 motores, en °C, sin y con el aditivo: 142 y 138; 138 y 136; 150 y 144; 145 y 144; 139 y 135; 148 y 143. Con $\alpha = 0.05$, ¿el aditivo cambia la temperatura media?
+
+**Paso 1.** Diferencias, antes menos después: 4, 2, 6, 1, 4, 5. $\bar{d} = 22/6 = 3.6667$ °C.
+
+**Paso 2.** Desviaciones respecto de $\bar{d}$: 0.3333, −1.6667, 2.3333, −2.6667, 0.3333, 1.3333. Sus cuadrados suman 17.3333; $s_d^2 = 17.3333/5 = 3.4667$ y $s_d = 1.8619$ °C.
+
+**Paso 3.** $H_0\!: \mu_d = 0$ contra $H_1\!: \mu_d \ne 0$. $t_0 = 3.6667/(1.8619/\sqrt{6}) = 3.6667/0.7601 = 4.82$.
+
+**Paso 4.** $\nu = 5$ y $t_{0.025,\,5} = 2.571$. Como $4.82 > 2.571$, se rechaza $H_0$: el aditivo cambia la temperatura media.
+
+**Comprobación.** En la fila 5, 4.82 queda entre $t_{0.005} = 4.032$ y $t_{0.001} = 5.893$: valor p de dos colas entre 0.002 y 0.01. R da 0.004782362.
+
+**Respuesta:** $\boxed{t_0 = 4.82 > 2.571}$: se rechaza $H_0$; con el aditivo la temperatura baja unos 3.7 °C en promedio.
+
+## Errores comunes
+
+:::cuidado
+- **Analizar datos pareados como independientes.** La variación entre unidades infla el error estándar y la prueba puede no ver un efecto real.
+- **Usar como $n$ el total de mediciones.** Con 6 motores medidos dos veces, $n = 6$, no 12.
+- **Cambiar el orden de la resta a medio camino.** Si $d$ es antes menos después, un $\bar{d}$ positivo significa que bajó.
+- **Parear datos que no lo están.** Si las dos muestras se tomaron por separado, ordenarlas para formar pares no las vuelve pareadas.
+:::
+
+## En la práctica
+
+:::practica
+En R, `t.test(antes, despues, paired = TRUE)` hace esta prueba; da lo mismo que `t.test(antes - despues, mu = 0)`. Los dos vectores tienen que estar en el mismo orden, par con par. En ingeniería se parea siempre que se pueda (el mismo equipo antes y después, la misma pieza medida con dos instrumentos), porque con pocos datos da mucha más potencia.
+:::
+
+```r
+antes <- c(142, 138, 150, 145, 139, 148)
+despues <- c(138, 136, 144, 144, 135, 143)
+r <- t.test(antes, despues, paired = TRUE)
+r$statistic
+r$p.value
+```
+
+```salida
+       t 
+4.823819 
+[1] 0.004782362
+```
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+Di si cada caso es de muestras pareadas o independientes.
+
+a) Se mide la resistencia de 10 piezas con un óhmetro A y luego las mismas 10 con un óhmetro B.
+
+b) Se comparan 15 fusibles del proveedor X con 15 del proveedor Y.
+
+c) Se mide el consumo de 8 casas antes y después de cambiar sus focos por LED.
+
+:::solucion
+**Paso 1.** a) Cada pieza tiene dos mediciones: pareadas.
+
+**Paso 2.** b) Los fusibles de X no tienen compañero en Y: independientes.
+
+**Paso 3.** c) Cada casa antes y después: pareadas.
+
+**Comprobación.** En (b) se puede reordenar una muestra sin perder información; en (a) y (c) no.
+
+**Respuesta:** a) pareadas; $\boxed{\text{b) independientes}}$; c) pareadas.
+:::
+
+### Ejercicio 2 (nivel 2)
+
+Con los datos del ejemplo, calcula el intervalo de 95 % para $\mu_d$.
+
+:::solucion
+**Paso 1.** Error estándar $0.7601$; $t_{0.025,\,5} = 2.571$. Margen $2.571 \cdot 0.7601 \approx 1.9543$.
+
+**Paso 2.** $3.6667 \pm 1.9543$: de 1.7124 a 5.6210 °C.
+
+**Comprobación.** El 0 queda fuera, coherente con el rechazo del ejemplo. R da de 1.712724 a 5.620609; la cuarta cifra del extremo izquierdo difiere por redondear $t$ (2.571 contra 2.5706) y el error estándar.
+
+**Respuesta:** $\boxed{1.7124 < \mu_d < 5.6210\ ^\circ\text{C}}$
+:::
+
+### Ejercicio 3 (nivel 2)
+
+Alguien analizó los datos del ejemplo como dos muestras independientes con varianza combinada: medias 143.6667 y 140, desviaciones 4.8442 y 4.1473. Calcula $t_0$ y compáralo con el del ejemplo.
+
+:::solucion
+**Paso 1.** $s_p^2 = (5 \cdot 4.8442^2 + 5 \cdot 4.1473^2)/10 = (117.33 + 86.00)/10 = 20.333$; $s_p = 4.5092$.
+
+**Paso 2.** Error estándar $4.5092\sqrt{1/6 + 1/6} = 2.6034$. $t_0 = 3.6667/2.6034 = 1.41$.
+
+**Paso 3.** Con $\nu = 10$, $t_{0.025,\,10} = 2.228$: $1.41 < 2.228$, no se rechazaría $H_0$.
+
+**Comprobación.** R con `var.equal = TRUE` da $t_0 = 1.408406$ y valor p 0.1893343. El error estándar pasó de 0.76 a 2.60 porque incluye la diferencia entre motores.
+
+**Respuesta:** $\boxed{t_0 = 1.41}$: como independientes no se detecta el efecto que el análisis pareado sí ve.
+:::
+
+### Ejercicio 4 (nivel 2)
+
+Se midió la potencia de 5 paneles solares, en W, sucios y después de limpiarlos. Di qué prueba hace este programa y qué decide con $\alpha = 0.01$.
+
+```r
+sucio <- c(210, 195, 230, 205, 220)
+limpio <- c(225, 204, 241, 219, 228)
+r <- t.test(limpio, sucio, paired = TRUE,
+            alternative = "greater")
+r$statistic
+r$p.value
+```
+
+```salida
+       t 
+8.358886 
+[1] 0.0005599972
+```
+
+:::solucion
+**Paso 1.** Prueba pareada con $d$ = limpio menos sucio: $H_0\!: \mu_d = 0$ contra $H_1\!: \mu_d > 0$ (limpiar sube la potencia).
+
+**Paso 2.** $t_0 = 8.36$ con $\nu = 4$; valor p 0.00056.
+
+**Paso 3.** $0.00056 \le 0.01$: se rechaza $H_0$; limpiar sube la potencia media.
+
+**Comprobación.** Diferencias 15, 9, 11, 14, 8: $\bar{d} = 11.4$, $s_d = 3.0496$, $t_0 = 11.4/(3.0496/\sqrt{5}) = 8.36$. En la fila 4, pasa de $t_{0.001} = 7.173$.
+
+**Respuesta:** $\boxed{t_0 = 8.36,\ \text{valor p} = 0.00056}$: se rechaza $H_0$.
+:::
+
+### Ejercicio 5 (nivel 3)
+
+Quieres comparar dos pastas térmicas, A y B, en procesadores. Tienes 10 procesadores de modelos distintos. Propón un experimento pareado y explica por qué es mejor que poner A en 5 y B en los otros 5.
+
+:::solucion
+**Paso 1.** Diseño: en cada procesador se aplica A, se mide la temperatura con una carga fija, se limpia, se aplica B y se repite la medición. En la mitad de los procesadores se empieza por B, para que el orden no favorezca a ninguna.
+
+**Paso 2.** Se calculan 10 diferencias $d_i$ = temperatura con A menos con B, y se prueba $H_0\!: \mu_d = 0$ con $\nu = 9$.
+
+**Paso 3.** Con 5 y 5, las diferencias entre modelos (uno calienta mucho más que otro) entrarían en el error estándar y taparían el efecto de la pasta. Con pares, cada procesador se compara consigo mismo.
+
+**Comprobación.** Es lo que pasó en los ejercicios 2 y 3: el mismo efecto, con error estándar 0.76 pareado y 2.60 sin parear.
+
+**Respuesta:** $\boxed{\text{las dos pastas en cada procesador}}$, con orden alternado, y prueba sobre las 10 diferencias.
+:::
+
+## Resumen
+
+- Datos pareados: cada dato tiene un compañero definido en la otra muestra.
+- Se resta par por par y se aplica la t de una muestra: $t_0 = \bar{d}/(s_d/\sqrt{n})$, $\nu = n - 1$, $n$ = pares.
+- Parear elimina la variación entre unidades y da más potencia.
+- En R, `t.test(x, y, paired = TRUE)`.

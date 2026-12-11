@@ -1,0 +1,162 @@
+# Límites con polares y con el emparedado
+
+En la lección anterior viste cómo probar que un límite **no** existe. En esta aprendes a probar que **sí** existe, sin tener que revisar uno por uno los infinitos caminos.
+
+## La idea
+
+Si logras acotar $\lvert f(x, y) - L \rvert$ por algo que depende solo de la distancia al punto, y ese algo se va a 0, entonces $f$ se acerca a $L$ venga el punto de donde venga. La distancia al punto es la misma para todos los caminos, así que la cota los cubre a todos a la vez.
+
+:::analogia
+Piensa en un perro atado con una cuerda a un poste. No sabes por dónde va a caminar, pero si acortas la cuerda hasta cero, el perro termina en el poste, sea cual sea su camino. La cuerda es la cota: no depende de la dirección, solo de su largo.
+:::
+
+## Cómo se escribe
+
+Para un límite en el origen, las coordenadas polares de la lección "Coordenadas polares" hacen el trabajo: $x = r\cos\theta$ e $y = r\sin\theta$, donde $r = \sqrt{x^2 + y^2}$ es la distancia al origen. Acercarse al origen es lo mismo que $r \to 0$, con $\theta$ libre.
+
+El método:
+
+1. Sustituye $x = r\cos\theta$, $y = r\sin\theta$ y simplifica.
+2. Acota lo que dependa de $\theta$ usando $\lvert \cos\theta \rvert \le 1$ y $\lvert \sin\theta \rvert \le 1$.
+3. Si queda $\lvert f - L \rvert \le g(r)$ con $g(r) \to 0$, el límite es $L$, por el teorema del emparedado: $0 \le \lvert f - L \rvert \le g(r)$ y los dos extremos van a 0.
+
+Si al simplificar no queda ninguna $r$ y lo que queda depende de $\theta$, el límite no existe: cada dirección da un valor.
+
+A veces no hace falta pasar a polares: basta notar que $\dfrac{x^2}{x^2 + y^2} \le 1$, porque el denominador es mayor o igual que el numerador.
+
+![Un punto cerca del origen en polares](fig-limites-con-polares-y-emparedado-01.svg)
+<!-- FIGURA:
+Tipo: gráfica, ancho 340, con la misma escala en los dos ejes.
+Elementos: eje x de −2 a 2 y eje y de −2 a 2, sin marcas. Un punto negro P en (1.2, 0.9). Un segmento continuo del origen a P. Un arco punteado pequeño, de radio 0.4, desde el eje x positivo hasta el segmento. Un círculo punteado de radio 1.5 con centro en el origen, que pasa por P, y otro círculo punteado de radio 0.75. Sobre el segmento, entre P y el círculo pequeño, una punta de flecha apuntando hacia el origen.
+Valores: ninguno.
+Flechas: la punta sobre el segmento, hacia el origen.
+Etiquetas: "x" y "y" junto a la punta de cada eje. "P" junto al punto, arriba a la derecha. "r" junto al segmento, por encima, a media distancia. "θ" junto al arco, por fuera.
+-->
+
+:::idea
+Para probar que un límite en el origen vale $L$, pasa a polares y busca una cota $\lvert f - L \rvert \le g(r)$ que no dependa de $\theta$ y vaya a 0. Si en cambio queda una expresión solo de $\theta$, el límite no existe.
+:::
+
+## Ejemplo guiado
+
+### Ejemplo 1. Con polares
+
+**Enunciado.** Calcula $\lim_{(x, y) \to (0, 0)} \dfrac{x^2 y}{x^2 + y^2}$.
+
+**Paso 1. Polares.** Arriba, $r^2\cos^2\theta \cdot r\sin\theta = r^3\cos^2\theta\sin\theta$; abajo, $r^2$. Queda $r\cos^2\theta\sin\theta$.
+
+**Paso 2. Acotar.** $\lvert r\cos^2\theta\sin\theta \rvert \le r \cdot 1 \cdot 1 = r$.
+
+**Paso 3. Emparedado.** $0 \le \lvert f \rvert \le r$ y $r \to 0$: el límite es 0.
+
+**Comprobación.** Por las rectas $y = mx$ sale $\dfrac{m x}{1 + m^2} \to 0$, de acuerdo. En $(0.01, 0.01)$: $\dfrac{10^{-6}}{2 \cdot 10^{-4}} = 0.005$, pequeño.
+
+**Respuesta:** $\boxed{0}$
+
+### Ejemplo 2. Sin polares
+
+**Enunciado.** Calcula $\lim_{(x, y) \to (0, 0)} \dfrac{3x^2 y}{x^2 + y^2}$ sin pasar a polares.
+
+**Paso 1. Separar.** $\dfrac{3x^2 y}{x^2 + y^2} = 3y \cdot \dfrac{x^2}{x^2 + y^2}$.
+
+**Paso 2. Acotar.** El segundo factor está entre 0 y 1, porque $x^2 \le x^2 + y^2$. Entonces $\left\lvert \dfrac{3x^2 y}{x^2 + y^2} \right\rvert \le 3\lvert y \rvert$.
+
+**Paso 3. Emparedado.** $3\lvert y \rvert \to 0$: el límite es 0.
+
+**Comprobación.** Es el triple del ejemplo 1, así que da el triple de 0.
+
+**Respuesta:** $\boxed{0}$
+
+## Errores comunes
+
+:::cuidado
+- **Dejar $\theta$ fija.** Si tomas $\theta$ constante estás probando solo una recta, como en la lección anterior. La cota tiene que valer para toda $\theta$ a la vez.
+- **Dividir entre algo que puede ser cero.** No se acota $\dfrac{1}{\cos\theta}$ por nada: puede crecer sin tope.
+- **Usar polares fuera del origen sin trasladar.** Para un límite en $(a, b)$ se toma $x = a + r\cos\theta$, $y = b + r\sin\theta$.
+:::
+
+## En la práctica
+
+:::practica
+En un examen, el orden suele ser: primero un par de caminos, para adivinar el valor o descubrir que no existe; después, si todos coinciden, polares para probarlo. Las dos lecciones se usan juntas.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+Calcula $\lim_{(x, y) \to (0, 0)} \dfrac{x^3 + y^3}{x^2 + y^2}$.
+
+:::solucion
+**Paso 1.** En polares: $\dfrac{r^3(\cos^3\theta + \sin^3\theta)}{r^2} = r(\cos^3\theta + \sin^3\theta)$.
+
+**Paso 2.** $\lvert \cos^3\theta + \sin^3\theta \rvert \le 1 + 1 = 2$, así que $\lvert f \rvert \le 2r \to 0$.
+
+**Comprobación.** $f(0.01, 0.01) = \dfrac{2 \cdot 10^{-6}}{2 \cdot 10^{-4}} = 0.01$.
+
+**Respuesta:** $\boxed{0}$
+:::
+
+### Ejercicio 2 (nivel 2)
+
+Calcula $\lim_{(x, y) \to (0, 0)} \dfrac{xy}{\sqrt{x^2 + y^2}}$.
+
+:::solucion
+**Paso 1.** En polares: $\dfrac{r^2\cos\theta\sin\theta}{r} = r\cos\theta\sin\theta$.
+
+**Paso 2.** $\lvert f \rvert \le r \to 0$.
+
+**Comprobación.** $f(0.01, 0.01) = \dfrac{10^{-4}}{0.01414} \approx 0.0071$.
+
+**Respuesta:** $\boxed{0}$
+:::
+
+### Ejercicio 3 (nivel 2)
+
+Calcula $\lim_{(x, y) \to (0, 0)} \dfrac{\sin(x^2 + y^2)}{x^2 + y^2}$.
+
+:::solucion
+**Paso 1.** En polares, $x^2 + y^2 = r^2$: queda $\dfrac{\sin r^2}{r^2}$, sin $\theta$.
+
+**Paso 2.** Con $u = r^2 \to 0$, es $\dfrac{\sin u}{u} \to 1$, de la lección "Límites trigonométricos".
+
+**Comprobación.** Con $x^2 + y^2 = 0.01$: $\dfrac{\sin 0.01}{0.01} \approx 0.99998$.
+
+**Respuesta:** $\boxed{1}$
+:::
+
+### Ejercicio 4 (nivel 2)
+
+Calcula $\lim_{(x, y) \to (0, 0)} \dfrac{x^2 y^2}{x^2 + y^2}$.
+
+:::solucion
+**Paso 1.** En polares: $\dfrac{r^4\cos^2\theta\sin^2\theta}{r^2} = r^2\cos^2\theta\sin^2\theta$.
+
+**Paso 2.** $\lvert f \rvert \le r^2 \to 0$.
+
+**Comprobación.** $f(0.1, 0.1) = \dfrac{10^{-4}}{0.02} = 0.005$.
+
+**Respuesta:** $\boxed{0}$
+:::
+
+### Ejercicio 5 (nivel 3)
+
+Pasa $\dfrac{xy}{x^2 + y^2}$ a polares y explica qué dice el resultado sobre su límite en el origen.
+
+:::solucion
+**Paso 1.** $\dfrac{r^2\cos\theta\sin\theta}{r^2} = \cos\theta\sin\theta$.
+
+**Paso 2.** No queda ninguna $r$: el valor no cambia al acercarse, solo depende de la dirección. Con $\theta = 0$ vale 0; con $\theta = \dfrac{\pi}{4}$ vale $\dfrac{1}{2}$.
+
+**Paso 3.** Dos direcciones con valores distintos: no existe. Es el ejemplo 1 de la lección "Límites por trayectorias: cuándo no existe".
+
+**Comprobación.** $\theta = \dfrac{\pi}{4}$ es la recta $y = x$, y ahí la lección anterior dio $\dfrac{1}{2}$.
+
+**Respuesta:** $\boxed{\text{no existe: queda } \cos\theta\sin\theta, \text{ que depende de } \theta}$
+:::
+
+## Resumen
+
+- En el origen, $x = r\cos\theta$, $y = r\sin\theta$, y acercarse es $r \to 0$ con $\theta$ libre.
+- Si $\lvert f - L \rvert \le g(r)$ con $g(r) \to 0$, el límite es $L$, por el emparedado.
+- Si lo que queda depende solo de $\theta$, el límite no existe.

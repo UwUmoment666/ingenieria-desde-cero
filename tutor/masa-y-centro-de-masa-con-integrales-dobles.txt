@@ -1,0 +1,164 @@
+# Masa y centro de masa con integrales dobles
+
+Una placa de metal, una lámina de madera o una pieza cortada de una plancha son, para el cálculo, regiones del plano con una densidad. En esta lección calculas su masa y el punto donde se equilibrarían sobre la punta de un lápiz.
+
+## La idea
+
+Si una placa delgada tiene la misma densidad en todas partes, su masa es densidad por área. Pero si es más gruesa o de otro material en unas zonas, la densidad cambia de punto a punto: $\rho(x, y)$, en kg/m². Un trozo pequeño de área $dA$ tiene masa $\rho\,dA$, y sumando todos:
+
+$$ m = \iint_R \rho(x, y)\,dA $$
+
+El **centro de masa** $(\bar{x}, \bar{y})$ es el punto de equilibrio: un promedio de las posiciones, donde cada trozo pesa según su masa.
+
+$$ \bar{x} = \frac{1}{m}\iint_R x\,\rho\,dA, \qquad \bar{y} = \frac{1}{m}\iint_R y\,\rho\,dA $$
+
+Las integrales de arriba, $\iint x\rho\,dA$ y $\iint y\rho\,dA$, se llaman **momentos** de la placa. Si la densidad es constante, se cancela y el centro de masa solo depende de la forma: se llama también **centroide**.
+
+:::analogia
+Piensa en un balancín con niños de distinto peso sentados en distintos lugares. El punto de equilibrio no está en el centro del tablón: se corre hacia donde hay más peso. El centro de masa de una placa es lo mismo con infinitos "niños" pequeños.
+:::
+
+## Atajos con simetría
+
+Si la región es simétrica respecto de una recta y la densidad también lo es, el centro de masa está sobre esa recta. Por ejemplo, un semidisco de arriba con densidad constante tiene $\bar{x} = 0$ sin hacer cuentas: cada trozo a la derecha tiene su pareja a la izquierda.
+
+![Una placa rectangular con su centro de masa corrido hacia la derecha](fig-masa-y-centro-de-masa-con-integrales-dobles-01.svg)
+<!-- FIGURA:
+Tipo: gráfica, ancho 340, con la misma escala en los dos ejes.
+Elementos: eje x de −0.3 a 2.6 con marcas en 1 y 2. Eje y de −0.3 a 1.6 con marca en 1. El rectángulo de vértices (0, 0), (2, 0), (2, 1) y (0, 1) en línea continua, con rayado diagonal. Un punto negro en (7/6, 1/2), es decir (1.167, 0.5), que es el centro de masa. Un punto blanco (círculo vacío) en (1, 0.5), el centro del rectángulo.
+Valores: las marcas llevan sus números.
+Flechas: ninguna.
+Etiquetas: "x" y "y" junto a la punta de cada eje. "centro de masa" encima del rectángulo, unido al punto negro con una línea punteada. "centro del rectángulo" en dos líneas, junto al punto blanco, abajo a la izquierda.
+-->
+
+En la figura, la placa del ejemplo 1 es más densa a la derecha, y su centro de masa queda a la derecha del centro del rectángulo.
+
+:::idea
+$m = \iint_R \rho\,dA$, $\bar{x} = \dfrac{1}{m}\iint_R x\rho\,dA$ y $\bar{y} = \dfrac{1}{m}\iint_R y\rho\,dA$. El centro de masa se corre hacia donde la placa es más densa, y está sobre cualquier recta de simetría de la región y la densidad.
+:::
+
+## Ejemplo guiado
+
+### Ejemplo 1. Una placa más densa a la derecha
+
+**Enunciado.** Una placa ocupa el rectángulo $[0, 2] \times [0, 1]$, en m, y su densidad es $\rho = 1 + x$ kg/m². Halla su masa y su centro de masa.
+
+**Paso 1. Masa.** $m = \int_0^1 \int_0^2 (1 + x)\,dx\,dy = \int_0^1 (2 + 2)\,dy = 4$ kg.
+
+**Paso 2. Momento en $x$.** $\int_0^1 \int_0^2 x(1 + x)\,dx\,dy = 2 + \dfrac{8}{3} = \dfrac{14}{3}$. Entonces $\bar{x} = \dfrac{14/3}{4} = \dfrac{7}{6}$ m.
+
+**Paso 3. Momento en $y$.** $\int_0^1 \int_0^2 y(1 + x)\,dx\,dy = \left(\int_0^1 y\,dy\right)\left(\int_0^2 (1 + x)\,dx\right) = \dfrac{1}{2} \cdot 4 = 2$. Entonces $\bar{y} = \dfrac{2}{4} = \dfrac{1}{2}$ m.
+
+**Comprobación.** La densidad no cambia con $y$, así que $\bar{y}$ queda a media altura, $\dfrac{1}{2}$. Y crece con $x$, así que $\bar{x}$ pasa de 1, el centro del rectángulo.
+
+**Respuesta:** $\boxed{m = 4 \text{ kg}, \quad (\bar{x}, \bar{y}) = \left(\dfrac{7}{6}, \dfrac{1}{2}\right) \text{ m}}$
+
+### Ejemplo 2. Un semidisco con densidad constante
+
+**Enunciado.** Un semidisco de radio 1 m, $x^2 + y^2 \le 1$ con $y \ge 0$, tiene densidad $\rho = 3$ kg/m². Halla su centro de masa.
+
+**Paso 1. Simetría.** La región y la densidad son simétricas respecto del eje $y$: $\bar{x} = 0$.
+
+**Paso 2. Masa.** $m = 3 \cdot \dfrac{\pi}{2} = \dfrac{3\pi}{2}$ kg.
+
+**Paso 3. Momento en $y$, en polares.** $\int_0^\pi \int_0^1 3\,r\sin\theta \cdot r\,dr\,d\theta = 3 \cdot \dfrac{1}{3} \cdot 2 = 2$.
+
+**Paso 4.** $\bar{y} = \dfrac{2}{3\pi/2} = \dfrac{4}{3\pi} \approx 0.424$ m.
+
+**Comprobación.** $\bar{y}$ está entre 0 y 1, y por debajo de 0.5: hay más área cerca de la base que cerca de la punta de arriba. Si cambias $\rho = 3$ por otra constante, se cancela y $\bar{y}$ no cambia.
+
+**Respuesta:** $\boxed{(\bar{x}, \bar{y}) = \left(0, \dfrac{4}{3\pi}\right) \approx (0, 0.424) \text{ m}}$
+
+## Errores comunes
+
+:::cuidado
+- **Dividir entre el área en vez de la masa.** Con densidad variable, $\bar{x}$ es el momento entre la masa. Solo con densidad constante da lo mismo dividir entre el área.
+- **Olvidar la densidad en los momentos.** En $\iint x\rho\,dA$ va la $\rho$; sin ella se calcula el centroide, no el centro de masa.
+- **Hacer cuentas que la simetría ahorra.** Si la región y la densidad son simétricas respecto de un eje, la coordenada de ese lado vale lo del eje.
+:::
+
+## En la práctica
+
+:::practica
+El centro de masa decide dónde poner un soporte, cómo colgar un letrero para que no se incline o cómo equilibrar una pieza que gira. En Física: Mecánica, la lección "Centro de masa de un cuerpo continuo" usa la misma idea con integrales de una variable; si quieres comparar, léela.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+Halla la masa de una placa que ocupa el cuadrado $[0, 1] \times [0, 1]$, en m, con densidad $\rho = x + y$ kg/m².
+
+:::solucion
+**Paso 1.** $\int_0^1 \int_0^1 (x + y)\,dx\,dy = \int_0^1 \left(\dfrac{1}{2} + y\right) dy = \dfrac{1}{2} + \dfrac{1}{2} = 1$.
+
+**Respuesta:** $\boxed{m = 1 \text{ kg}}$
+:::
+
+### Ejercicio 2 (nivel 2)
+
+Halla el centro de masa del triángulo de vértices $(0, 0)$, $(1, 0)$ y $(0, 1)$ con densidad constante.
+
+:::solucion
+**Paso 1.** La densidad se cancela: basta el área, $\dfrac{1}{2}$.
+
+**Paso 2.** $\iint x\,dA = \int_0^1 \int_0^{1 - x} x\,dy\,dx = \int_0^1 x(1 - x)\,dx = \dfrac{1}{6}$, así que $\bar{x} = \dfrac{1/6}{1/2} = \dfrac{1}{3}$.
+
+**Paso 3.** El triángulo es simétrico respecto de la recta $y = x$: $\bar{y} = \bar{x} = \dfrac{1}{3}$.
+
+**Comprobación.** Es el punto donde se cruzan las medianas, el promedio de los vértices: $\left(\dfrac{0 + 1 + 0}{3}, \dfrac{0 + 0 + 1}{3}\right)$.
+
+**Respuesta:** $\boxed{\left(\dfrac{1}{3}, \dfrac{1}{3}\right)}$
+:::
+
+### Ejercicio 3 (nivel 2)
+
+Una placa ocupa el cuadrado $[0, 1] \times [0, 1]$, en m, con densidad $\rho = 2y$ kg/m². Halla su masa y su centro de masa.
+
+:::solucion
+**Paso 1.** $m = \int_0^1 \int_0^1 2y\,dx\,dy = 1$ kg.
+
+**Paso 2.** $\iint x \cdot 2y\,dA = \dfrac{1}{2} \cdot 1 = \dfrac{1}{2}$ y $\iint y \cdot 2y\,dA = \dfrac{2}{3}$.
+
+**Paso 3.** $\bar{x} = \dfrac{1}{2}$ y $\bar{y} = \dfrac{2}{3}$.
+
+**Respuesta:** $\boxed{m = 1 \text{ kg}, \quad \left(\dfrac{1}{2}, \dfrac{2}{3}\right) \text{ m}}$
+:::
+
+### Ejercicio 4 (nivel 2)
+
+Halla el centro de masa de un cuarto de disco de radio 2 m, en el primer cuadrante, con densidad constante.
+
+:::solucion
+**Paso 1.** Área: $\dfrac{\pi \cdot 4}{4} = \pi$.
+
+**Paso 2.** $\iint x\,dA = \int_0^{\pi/2} \int_0^2 r\cos\theta \cdot r\,dr\,d\theta = 1 \cdot \dfrac{8}{3} = \dfrac{8}{3}$, así que $\bar{x} = \dfrac{8}{3\pi}$.
+
+**Paso 3.** Por simetría respecto de $y = x$, $\bar{y} = \bar{x}$.
+
+**Respuesta:** $\boxed{\bar{x} = \bar{y} = \dfrac{8}{3\pi} \approx 0.849 \text{ m}}$
+:::
+
+### Ejercicio 5 (nivel 3)
+
+Una placa ocupa la región bajo $y = 4 - x^2$ y sobre el eje $x$, en m, con densidad $\rho = y$ kg/m². Halla su masa y su centro de masa.
+
+:::solucion
+**Paso 1.** La región es $-2 \le x \le 2$, $0 \le y \le 4 - x^2$, y es simétrica respecto del eje $y$, igual que $\rho$: $\bar{x} = 0$.
+
+**Paso 2. Masa.** $m = \int_{-2}^2 \int_0^{4 - x^2} y\,dy\,dx = \int_{-2}^2 \dfrac{(4 - x^2)^2}{2}\,dx = \dfrac{256}{15}$ kg.
+
+**Paso 3. Momento.** $\int_{-2}^2 \int_0^{4 - x^2} y^2\,dy\,dx = \int_{-2}^2 \dfrac{(4 - x^2)^3}{3}\,dx = \dfrac{4096}{105}$.
+
+**Paso 4.** $\bar{y} = \dfrac{4096/105}{256/15} = \dfrac{4096 \cdot 15}{105 \cdot 256} = \dfrac{16}{7} \approx 2.29$ m.
+
+**Comprobación.** La placa llega hasta $y = 4$ y es más densa arriba, así que $\bar{y}$ pasa de 2, la mitad de la altura, aunque arriba la placa sea más angosta.
+
+**Respuesta:** $\boxed{m = \dfrac{256}{15} \text{ kg}, \quad (\bar{x}, \bar{y}) = \left(0, \dfrac{16}{7}\right) \approx (0, 2.29) \text{ m}}$
+:::
+
+## Resumen
+
+- $m = \iint_R \rho\,dA$.
+- $\bar{x} = \dfrac{1}{m}\iint_R x\rho\,dA$ y $\bar{y} = \dfrac{1}{m}\iint_R y\rho\,dA$.
+- Con densidad constante, el centro de masa es el centroide; la simetría ahorra cuentas.

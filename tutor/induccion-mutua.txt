@@ -1,0 +1,134 @@
+# Inducción mutua
+
+Pon dos enrollados de alambre cerca, sin tocarse. Si la corriente de uno cambia, en el otro aparece una fuerza electromotriz (fem), aunque no haya ningún cable entre ellos. Es la base de los transformadores y de los cargadores inalámbricos, y en esta lección le pones un número: la inductancia mutua.
+
+## La idea
+
+El enrollado 1 lleva una corriente $I_1$ y crea un campo. Parte de ese campo atraviesa el enrollado 2. Mientras $I_1$ no cambie, ese flujo tampoco cambia y en el 2 no pasa nada. Pero si $I_1$ cambia, el flujo por el 2 cambia, y por la ley de Faraday aparece una fem en el 2.
+
+El flujo por el 2 es proporcional a $I_1$: si duplicas la corriente, duplicas el campo y el flujo. La constante que los une depende solo de la forma de los enrollados, de su número de vueltas y de dónde están uno respecto al otro. Esa constante es la inductancia mutua.
+
+:::analogia
+Piensa en dos botes anclados cerca en un lago. Si uno se mueve, hace olas que mueven al otro. Si el primero se queda quieto, aunque esté ahí, el segundo no se entera. Lo que se transmite no es la presencia del primero, sino sus cambios.
+:::
+
+![Solenoide largo con un enrollado corto alrededor de su centro](fig-induccion-mutua-01.svg)
+<!-- FIGURA:
+Tipo: ilustración, ancho 340.
+Elementos: un solenoide largo y horizontal visto de lado, dibujado como 20 elipses angostas continuas, verticales, de 10 × 50 unidades, juntas a lo largo de 260 unidades, para sus vueltas, y con sus dos terminales saliendo por abajo en los extremos. Alrededor de su centro, un enrollado corto de 5 vueltas, dibujado como 5 elipses continuas verticales de 30 × 80 que rodean el solenoide, juntas, con sus dos terminales saliendo por arriba.
+Valores: ninguno.
+Flechas: flecha de corriente sobre el terminal izquierdo del solenoide, entrando. Dentro del solenoide, a la izquierda del enrollado corto, una flecha discontinua con punta abierta hacia la derecha, para el campo.
+Etiquetas: "solenoide: N₁ vueltas" bajo el solenoide, "enrollado: N₂ vueltas" sobre las elipses, "I₁" junto a la flecha de corriente, "B" junto a la flecha de campo, "ℓ" junto a una cota punteada con marca corta en cada extremo, bajo el solenoide, de un extremo al otro.
+-->
+
+## Cómo se escribe
+
+### La inductancia mutua
+
+Si $\Phi_{B2}$ es el flujo del campo del 1 por cada vuelta del 2, que tiene $N_2$ vueltas:
+
+$$ M = \frac{N_2\,\Phi_{B2}}{I_1} $$
+
+Se mide en henrios: $1\ \text{H} = 1\ \text{Wb/A}$.
+
+### La fem inducida
+
+Por la ley de Faraday, la fem en el 2 es $-N_2\dfrac{d\Phi_{B2}}{dt}$, y como $N_2\Phi_{B2} = MI_1$:
+
+$$ \mathcal{E}_2 = -M\frac{dI_1}{dt} $$
+
+Un henrio es lo que da 1 V de fem cuando la corriente cambia a 1 A/s: $1\ \text{H} = 1\ \text{V·s/A}$.
+
+### Un solenoide y un enrollado corto
+
+El solenoide 1 tiene $N_1$ vueltas en un largo $\ell$ y área $A$. Su campo dentro es $B = \mu_0\dfrac{N_1}{\ell}I_1$, por la lección "Campo de un solenoide y de un toroide". Un enrollado corto de $N_2$ vueltas apretado alrededor de su centro encierra todo ese campo, con flujo $BA$ por vuelta:
+
+$$ M = \frac{N_2 BA}{I_1} = \frac{\mu_0 N_1 N_2 A}{\ell} $$
+
+$M$ no depende de la corriente, solo de los enrollados.
+
+:::idea
+La inductancia mutua $M = \dfrac{N_2\Phi_{B2}}{I_1}$, en henrios, une la corriente de un circuito con el flujo que manda por otro. Si $I_1$ cambia, en el otro aparece $\mathcal{E}_2 = -M\dfrac{dI_1}{dt}$.
+:::
+
+## Ejemplo guiado
+
+**Enunciado.** Un solenoide de 0.5 m de largo tiene 1000 vueltas de 4 cm² de área. Alrededor de su centro hay un enrollado de 50 vueltas. ¿Cuál es la inductancia mutua? ¿Qué fem aparece en el enrollado si la corriente del solenoide sube a 100 A/s?
+
+**Paso 1. Datos.** $N_1 = 1000$, $N_2 = 50$, $A = 4\ \text{cm}^2 = 4 \times 10^{-4}$ m² y $\ell = 0.5$ m.
+
+**Paso 2. Inductancia mutua.** $M = \dfrac{\mu_0 N_1 N_2 A}{\ell} = \dfrac{(1.257 \times 10^{-6})(1000)(50)(4 \times 10^{-4})}{0.5} = \dfrac{2.514 \times 10^{-5}}{0.5} = 5.028 \times 10^{-5}$ H.
+
+**Paso 3. Fem.** $|\mathcal{E}_2| = M\dfrac{dI_1}{dt} = (5.028 \times 10^{-5})(100) = 5.028 \times 10^{-3}$ V.
+
+**Comprobación.** Por el flujo: el campo del solenoide crece a $\mu_0\dfrac{N_1}{\ell}(100) = (1.257 \times 10^{-6})(2000)(100) = 0.2514$ T/s, y la fem es $N_2 A$ por eso: $(50)(4 \times 10^{-4})(0.2514) = 5.028 \times 10^{-3}$ V.
+
+**Respuesta:** $\boxed{M = 50.3\ \mu\text{H};\ |\mathcal{E}_2| = 5.03\ \text{mV}}$
+
+## Errores comunes
+
+:::cuidado
+- **Pensar que una corriente constante induce fem.** Solo si cambia. Con $I_1$ constante, $\mathcal{E}_2 = 0$ aunque $M$ sea grande.
+- **Usar el área del enrollado de afuera.** Si es más grande que el solenoide, fuera del solenoide no hay campo: el área que cuenta es la del solenoide.
+- **Olvidar el número de vueltas de uno de los dos.** $M$ lleva $N_1$ y $N_2$.
+- **Creer que $M$ depende de la corriente.** Depende solo de la forma, las vueltas y la posición.
+:::
+
+## En la práctica
+
+:::practica
+Un cepillo de dientes eléctrico se carga sin contactos de metal: en la base hay un enrollado con corriente alterna y en el mango, otro. La inductancia mutua entre los dos lleva la energía, y por eso el agua no hace cortocircuito. La lección "Inductancia mutua" de Circuitos Eléctricos trata a dos enrollados acoplados como elementos de un circuito; es una buena lectura para profundizar.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+Si el enrollado del ejemplo tuviera 100 vueltas en lugar de 50, ¿cuánto valdría $M$?
+
+:::solucion
+**Paso 1.** $M$ es proporcional a $N_2$: con el doble de vueltas, el doble.
+
+**Paso 2.** $M = 2(5.028 \times 10^{-5}) = 1.006 \times 10^{-4}$ H.
+
+**Comprobación.** Cada vuelta recibe el mismo flujo, y hay el doble de vueltas.
+
+**Respuesta:** $\boxed{M = 101\ \mu\text{H}}$
+:::
+
+### Ejercicio 2 (nivel 2)
+
+La corriente del solenoide del ejemplo es $I_1 = 2\sin(377t)$ A. ¿Cuál es la fem máxima en el enrollado de 50 vueltas?
+
+:::solucion
+**Paso 1.** Con la lección "Derivadas trigonométricas" de Cálculo de una variable: $\dfrac{dI_1}{dt} = 2(377)\cos(377t) = 754\cos(377t)$ A/s, que vale 754 A/s como máximo.
+
+**Paso 2.** $|\mathcal{E}_2|_{\text{máx}} = M(754) = (5.028 \times 10^{-5})(754) = 3.791 \times 10^{-2}$ V.
+
+**Comprobación.** La fem máxima llega cuando el coseno vale 1, es decir, cuando la corriente pasa por cero: ahí cambia más rápido.
+
+**Respuesta:** $\boxed{|\mathcal{E}_2|_{\text{máx}} = 37.9\ \text{mV}}$
+:::
+
+### Ejercicio 3 (nivel 2)
+
+Si ahora haces pasar la corriente por el enrollado corto, ¿la fem que induce en el solenoide se calcula con la misma $M$?
+
+:::solucion
+**Paso 1.** Calcular de forma directa el flujo del enrollado corto por las 1000 vueltas del solenoide es difícil, porque el campo del enrollado corto no es uniforme.
+
+**Paso 2.** Pero hay un resultado general, que se demuestra en materias más avanzadas: la inductancia mutua es una sola para la pareja. El flujo que el 1 manda por el 2 por cada amperio, multiplicado por las vueltas, es igual al que el 2 manda por el 1.
+
+**Paso 3.** Por eso basta calcular $M$ por el lado fácil, el del solenoide, y usarla en los dos sentidos: 50.3 μH.
+
+**Comprobación.** La fórmula $\dfrac{\mu_0 N_1 N_2 A}{\ell}$ no cambia si intercambias $N_1$ y $N_2$: no distingue quién lleva la corriente.
+
+**Respuesta:** $\boxed{\text{sí, } M = 50.3\ \mu\text{H en los dos sentidos}}$
+:::
+
+## Resumen
+
+- Si la corriente de un circuito cambia, induce una fem en otro cercano: $\mathcal{E}_2 = -M\dfrac{dI_1}{dt}$.
+- $M = \dfrac{N_2\Phi_{B2}}{I_1}$, en henrios; depende solo de la forma, las vueltas y la posición.
+- Solenoide con enrollado corto alrededor: $M = \dfrac{\mu_0 N_1 N_2 A}{\ell}$.
+- $M$ es la misma en los dos sentidos.

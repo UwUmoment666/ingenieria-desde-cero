@@ -1,0 +1,124 @@
+# Momento de inercia por integración
+
+En esta lección aprendes a calcular el momento de inercia de un cuerpo cuya masa está repartida, como una varilla o un disco. Es la misma idea que en la lección "Centro de masa de un cuerpo continuo": partir el cuerpo en pedazos pequeños y sumarlos con una integral.
+
+## La idea
+
+Una varilla no son dos o tres masas sueltas: su masa está repartida a lo largo. Pártela en muchos pedacitos. Cada uno está a su propia distancia del eje y aporta su $m r^2$. Si los pedacitos se vuelven muy pequeños, la suma se vuelve una integral.
+
+:::analogia
+Piensa en calcular el peso de una cuerda pesando cada centímetro por separado y sumando. Con el momento de inercia es igual, pero cada centímetro se multiplica además por su distancia al eje al cuadrado antes de sumar.
+:::
+
+![Varilla partida en pedazos pequeños](fig-momento-de-inercia-por-integracion-01.svg)
+<!-- FIGURA:
+Tipo: ilustración, ancho 340.
+Elementos: un eje horizontal "x" punteado auxiliar. Sobre él, una varilla horizontal como un rectángulo delgado de 240 unidades. En su punta izquierda, el eje de giro: un círculo pequeño sin relleno con un punto dentro. A unos dos tercios de la varilla, un pedazo pequeño marcado con dos rayas verticales cortas y relleno con rayado fino.
+Valores: una cota horizontal debajo de la varilla, desde el eje de giro hasta el pedazo: línea punteada con una marca corta en cada extremo. Otra cota encima de la varilla, de punta a punta.
+Flechas: ninguna.
+Etiquetas: "x" junto a la cota de abajo, "dx" encima del pedazo, "L" junto a la cota de arriba y "eje" junto al eje de giro.
+-->
+
+## Cómo se escribe
+
+$$ I = \int r^2\,dm $$
+
+Metros al cuadrado por kilogramos: kg·m². $r$ es la distancia del pedazo $dm$ al eje. Para una varilla uniforme de masa $M$ y largo $L$, cada metro tiene $\dfrac{M}{L}$ kg, así que $dm = \dfrac{M}{L}\,dx$.
+
+Los cuatro resultados que se usan en el resto de la unidad:
+
+- **Varilla por una punta**, eje perpendicular: $I = \dfrac{1}{3}ML^2$ (ejemplo guiado).
+- **Varilla por el centro**, eje perpendicular: $I = \dfrac{1}{12}ML^2$. Es la misma integral, de $-\dfrac{L}{2}$ a $\dfrac{L}{2}$.
+- **Aro** de radio $R$, eje por el centro perpendicular al aro: $I = MR^2$, porque toda la masa está a la misma distancia $R$.
+- **Disco** de radio $R$, eje por el centro perpendicular al disco: $I = \dfrac{1}{2}MR^2$ (ejercicio 2). Un cilindro sólido es una pila de discos y tiene el mismo $I$.
+
+:::idea
+En un cuerpo continuo, $I = \int r^2\,dm$: varilla $\dfrac{1}{3}ML^2$ por una punta y $\dfrac{1}{12}ML^2$ por el centro, aro $MR^2$, disco $\dfrac{1}{2}MR^2$.
+:::
+
+## Ejemplo guiado
+
+**Enunciado.** Halla el momento de inercia de una varilla uniforme de masa $M$ y largo $L$ respecto de un eje perpendicular que pasa por una punta.
+
+**Paso 1. Pedazo.** Pon la varilla de $x = 0$ (el eje) a $x = L$. Un pedazo de largo $dx$ en $x$ tiene $dm = \dfrac{M}{L}\,dx$ y está a distancia $x$ del eje.
+
+**Paso 2. Integral.** $I = \int_0^L x^2 \dfrac{M}{L}\,dx = \dfrac{M}{L} \cdot \dfrac{x^3}{3}\,\Big|_0^L = \dfrac{M}{L} \cdot \dfrac{L^3}{3}$.
+
+**Paso 3.** $I = \dfrac{1}{3}ML^2$.
+
+**Comprobación.** Si toda la masa estuviera en la punta lejana, $I = ML^2$; si toda estuviera en el eje, $I = 0$. La varilla real queda entre los dos, más cerca de cero porque gran parte de su masa está cerca del eje.
+
+**Respuesta:** $\boxed{I = \dfrac{1}{3}ML^2}$
+
+## Errores comunes
+
+:::cuidado
+- **Usar la distancia al centro de masa en lugar de la distancia al eje.** En $r^2\,dm$, $r$ se mide desde el eje.
+- **Olvidar escribir $dm$ en función de $dx$ o $dr$.** Sin eso, la integral no se puede hacer.
+- **Usar $\dfrac{1}{12}ML^2$ con el eje en la punta.** Cada fórmula vale solo para su eje.
+:::
+
+## En la práctica
+
+:::practica
+Los volantes de inercia de algunas máquinas, que guardan energía girando, se hacen con la mayor parte de su masa en el borde, como un aro. Con la misma masa, un aro tiene el doble de momento de inercia que un disco del mismo radio.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+Una varilla uniforme de 2 kg y 1.2 m gira alrededor de un eje perpendicular que pasa por su centro. ¿Cuál es su momento de inercia?
+
+:::solucion
+**Paso 1.** $I = \dfrac{1}{12} \cdot 2 \cdot 1.2^2 = \dfrac{2.88}{12} = 0.24$ kg·m².
+
+**Comprobación.** Por una punta sería $\dfrac{1}{3} \cdot 2 \cdot 1.44 = 0.96$ kg·m², cuatro veces más: por el centro, la masa queda más cerca del eje.
+
+**Respuesta:** $\boxed{I = 0.24\ \text{kg·m}^2}$
+:::
+
+### Ejercicio 2 (nivel 2)
+
+Demuestra que un disco uniforme de masa $M$ y radio $R$ tiene $I = \dfrac{1}{2}MR^2$ respecto de un eje perpendicular que pasa por su centro. Pártelo en anillos.
+
+![Disco partido en anillos](fig-momento-de-inercia-por-integracion-e2.svg)
+<!-- FIGURA:
+Tipo: ilustración, ancho 340.
+Elementos: un círculo grande, el disco, con su centro marcado con un punto. Dentro, un anillo delgado entre dos círculos con el mismo centro, de radios cercanos, relleno con rayado fino. Una línea punteada auxiliar desde el centro hasta el círculo interior del anillo, y otra desde el centro hasta el borde del disco, en otra dirección.
+Valores: ninguno aparte de las etiquetas.
+Flechas: ninguna.
+Etiquetas: "r" junto a la línea punteada que llega al anillo, "dr" fuera del anillo, abajo a la izquierda, junto a su ancho y "R" junto a la línea que llega al borde.
+-->
+
+:::solucion
+**Paso 1. Masa por área.** El disco tiene área $\pi R^2$, así que cada metro cuadrado tiene $\dfrac{M}{\pi R^2}$ kg.
+
+**Paso 2. Anillo.** Un anillo de radio $r$ y ancho $dr$ tiene área $2\pi r\,dr$ (su largo por su ancho), así que $dm = \dfrac{M}{\pi R^2} \cdot 2\pi r\,dr = \dfrac{2M}{R^2}\,r\,dr$. Toda su masa está a distancia $r$.
+
+**Paso 3. Integral.** $I = \int_0^R r^2 \cdot \dfrac{2M}{R^2}\,r\,dr = \dfrac{2M}{R^2} \cdot \dfrac{r^4}{4}\,\Big|_0^R = \dfrac{1}{2}MR^2$.
+
+**Comprobación.** Sale la mitad que en un aro, $MR^2$: en el disco hay masa a todas las distancias, desde cero hasta $R$.
+
+**Respuesta:** $\boxed{I = \dfrac{1}{2}MR^2}$
+:::
+
+### Ejercicio 3 (nivel 3)
+
+La varilla de la lección "Centro de masa de un cuerpo continuo" va de $x = 0$ a $x = 2$ m y su masa por unidad de longitud es $\lambda = 3x$, en kg/m con $x$ en metros. Halla su masa y su momento de inercia respecto de un eje perpendicular que pasa por $x = 0$.
+
+:::solucion
+**Paso 1. Masa.** $M = \int_0^2 3x\,dx = \dfrac{3x^2}{2}\,\Big|_0^2 = 6$ kg.
+
+**Paso 2. Momento de inercia.** $dm = 3x\,dx$ a distancia $x$: $I = \int_0^2 x^2 \cdot 3x\,dx = \dfrac{3x^4}{4}\,\Big|_0^2 = 12$ kg·m².
+
+**Comprobación.** Si fuera uniforme, con 6 kg, sería $\dfrac{1}{3} \cdot 6 \cdot 4 = 8$ kg·m². Sale más porque esta varilla tiene más masa lejos del eje.
+
+**Respuesta:** $\boxed{M = 6\ \text{kg};\ I = 12\ \text{kg·m}^2}$
+:::
+
+## Resumen
+
+- $I = \int r^2\,dm$, con $dm$ escrito con $dx$ o $dr$.
+- Varilla: $\dfrac{1}{3}ML^2$ por una punta y $\dfrac{1}{12}ML^2$ por el centro.
+- Aro: $MR^2$. Disco o cilindro sólido: $\dfrac{1}{2}MR^2$.

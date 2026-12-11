@@ -1,0 +1,221 @@
+# Campo eléctrico de un anillo, un disco y un plano
+
+En esta lección usas la receta de la lección anterior con tres formas nuevas: un anillo, un disco y un plano. Cada una se construye con la anterior, y la última da un resultado que se usa en toda la materia: el campo de un plano cargado no depende de la distancia.
+
+## La idea
+
+Las tres formas están conectadas:
+
+- Un **anillo** es una línea de carga doblada en círculo.
+- Un **disco** es un montón de anillos, uno dentro del otro, desde el centro hasta el borde.
+- Un **plano** es un disco tan grande que no se le ve el borde.
+
+:::analogia
+Piensa en una cebolla cortada por la mitad, vista desde arriba: es un montón de anillos, uno dentro del otro. Si sabes qué hace un anillo, sabes qué hace la cebolla entera: sumas lo que hace cada anillo.
+:::
+
+En las tres se calcula el campo sobre el **eje**: la recta que pasa por el centro y es perpendicular a la forma. Ahí la simetría ayuda, igual que en la lección anterior. Cada trocito tiene un compañero al otro lado del centro, y las partes de sus campos que van de lado se cancelan. Solo queda la parte a lo largo del eje.
+
+## Cómo se escribe
+
+### El anillo
+
+Pon un anillo de radio $a$ en el plano $xy$, con su centro en el origen y una carga $Q$ repartida de manera uniforme. El punto P está sobre el eje $z$, a una altura $z$.
+
+![Un anillo, uno de sus trocitos y el campo de ese trocito en el eje](fig-campo-de-un-anillo-un-disco-y-un-plano-01.svg)
+<!-- FIGURA:
+Tipo: ilustración en perspectiva. Un anillo horizontal, su eje y el campo de dos trocitos en un punto del eje.
+Elementos: una elipse ancha y achatada de línea continua, que representa un anillo horizontal visto un poco desde arriba, en la parte de abajo de la figura, con ocho signos + repartidos sobre ella. Un eje vertical de línea continua, terminado en punta arriba, que pasa por el centro de la elipse y sube hasta casi el borde superior. Un punto negro pequeño sobre el eje, a una altura sobre el centro igual al radio horizontal de la elipse. Dos trocitos cortos del anillo destacados con doble línea, en los extremos izquierdo y derecho de la elipse. De cada trocito sale una línea auxiliar punteada hasta el punto. Una línea auxiliar punteada horizontal va del centro de la elipse al trocito de la derecha. En el punto, dos vectores de línea continua con punta, del mismo largo: el del trocito de la izquierda apunta hacia arriba a la derecha, en la dirección de su línea punteada prolongada más allá del punto; el del trocito de la derecha apunta hacia arriba a la izquierda, de la misma manera. Un tercer vector de línea continua con punta, vertical hacia arriba, nace en el punto y es la suma de los dos; el eje se interrumpe debajo de él, según la viñeta "Vector sobre un eje" del 04b. A la izquierda del eje, separada de él, una cota vertical, de línea auxiliar punteada con una marca corta en cada extremo, que va de la altura del centro de la elipse a la altura del punto.
+Valores: ninguno.
+Flechas: ninguna flecha de corriente. Los tres vectores, ya dichos.
+Etiquetas: junto al trocito de la izquierda, a su izquierda, "dQ_1", con el 1 como subíndice. Junto al trocito de la derecha, a su derecha, "dQ_2", con el 2 como subíndice. A la izquierda del punto, la letra "P". Debajo de la línea punteada horizontal, en su centro, la letra "a". A la izquierda de la cota, en su centro, la letra "z". Junto a la línea punteada del trocito de la derecha, en su centro, a la derecha, la letra "R". Junto a la punta del eje, a su derecha, la letra "z". Junto a la punta del vector vertical, a su derecha, la letra "E" con flecha encima.
+-->
+
+Todos los trocitos del anillo están a la misma distancia del punto: $R = \sqrt{a^2 + z^2}$. Cada trocito tiene carga $dQ$, y la parte de su campo a lo largo del eje es su magnitud por el coseno del ángulo con el eje, $\dfrac{z}{R}$:
+
+$$ dE_z = \frac{1}{4\pi\varepsilon_0} \cdot \frac{dQ}{R^2} \cdot \frac{z}{R} = \frac{1}{4\pi\varepsilon_0} \cdot \frac{z\,dQ}{(a^2 + z^2)^{3/2}} $$
+
+Al sumar todos los trocitos, lo único que cambia es $dQ$, y la suma de todos los $dQ$ es la carga del anillo, $Q$. No hace falta integrar nada más:
+
+$$ \vec{E} = \frac{1}{4\pi\varepsilon_0} \cdot \frac{Q\,z}{(a^2 + z^2)^{3/2}}\,\hat{z} $$
+
+En el centro del anillo, con $z = 0$, el campo es cero: cada trocito empuja hacia el centro y su compañero del otro lado empuja con la misma fuerza en sentido contrario.
+
+### El disco
+
+Ahora un disco de radio $a$ en el plano $xy$, con una carga uniforme $\rho_S$ sobre su cara. Pártelo en anillos delgados.
+
+![Un disco partido en anillos delgados](fig-campo-de-un-anillo-un-disco-y-un-plano-02.svg)
+<!-- FIGURA:
+Tipo: ilustración en perspectiva. Un disco horizontal partido en anillos y un punto en su eje.
+Elementos: una elipse ancha y achatada de línea continua, de alto 0.37 veces su ancho, que representa el borde de un disco horizontal visto un poco desde arriba, en la parte de abajo de la figura. Dentro, cuatro elipses más pequeñas de línea continua con el mismo centro y la misma forma, a distancias iguales entre sí, que dibujan los anillos. El anillo destacado es la franja entre la segunda y la tercera elipse contando desde el centro: esas dos elipses van en doble línea. Un eje vertical de línea continua, terminado en punta arriba, que pasa por el centro y sube hasta casi el borde superior. Un punto negro pequeño sobre el eje, a una altura igual a la mitad del radio horizontal de la elipse grande. Una línea auxiliar punteada horizontal del centro a la elipse grande, hacia la derecha. Una línea auxiliar punteada horizontal del centro al anillo destacado, hacia la izquierda.
+Valores: ninguno.
+Flechas: ninguna.
+Etiquetas: a la izquierda del punto, la letra "P". Debajo de la línea punteada de la derecha, en su centro, la letra "a". Encima de la línea punteada de la izquierda, entre la primera y la segunda elipse, la letra "r". Junto al anillo destacado, abajo a la izquierda, unido a él por una línea punteada corta, el texto "dr". Junto a la punta del eje, a su derecha, la letra "z". Debajo de la elipse grande, a la derecha, el texto "ρ_S", con la S como subíndice.
+-->
+
+Un anillo de radio $r$ y ancho $dr$ tiene área $dS = 2\pi r\,dr$: es el $dS = r\,dr\,d\phi$ de la lección "Elementos diferenciales de longitud, área y volumen" después de dar la vuelta entera en $\phi$. Su carga es $dQ = \rho_S \cdot 2\pi r\,dr$. Con la fórmula del anillo, su campo en el eje es
+
+$$ dE = \frac{1}{4\pi\varepsilon_0} \cdot \frac{z \cdot \rho_S\,2\pi r\,dr}{(r^2 + z^2)^{3/2}} = \frac{\rho_S\,z}{2\varepsilon_0} \cdot \frac{r\,dr}{(r^2 + z^2)^{3/2}} $$
+
+Todos los anillos empujan hacia arriba, así que se suman directamente, desde $r = 0$ hasta $r = a$. Esta integral es de tabla: $\int \frac{r\,dr}{(r^2 + z^2)^{3/2}} = -\frac{1}{\sqrt{r^2 + z^2}}$. Evaluada de 0 a $a$ da $\dfrac{1}{z} - \dfrac{1}{\sqrt{a^2 + z^2}}$, y queda:
+
+$$ \vec{E} = \frac{\rho_S}{2\varepsilon_0}\left(1 - \frac{z}{\sqrt{z^2 + a^2}}\right)\hat{z} $$
+
+### El plano
+
+Si el disco es mucho más grande que la distancia $z$, la fracción $\dfrac{z}{\sqrt{z^2 + a^2}}$ es casi cero, y el paréntesis casi 1. Queda el campo de un **plano** con carga uniforme:
+
+$$ E = \frac{\rho_S}{2\varepsilon_0} $$
+
+La distancia desapareció. El campo de un plano cargado es el mismo a 1 mm que a 1 m: no se debilita al alejarte. Apunta perpendicular al plano, alejándose de él si $\rho_S$ es positiva, y es igual a los dos lados.
+
+![Campo de un plano con carga positiva](fig-campo-de-un-anillo-un-disco-y-un-plano-03.svg)
+<!-- FIGURA:
+Tipo: ilustración. Un plano cargado visto de canto y su campo a los dos lados.
+Elementos: una línea vertical de línea continua en el centro de la figura, que ocupa casi toda la altura y representa el plano visto de canto, con seis signos + repartidos a lo largo, a su izquierda. A la derecha del plano, cuatro vectores horizontales de línea continua con punta hacia la derecha, todos del mismo largo, uno debajo del otro: dos nacen cerca del plano y dos nacen más lejos, al doble de distancia. A la izquierda del plano, otros cuatro vectores iguales, con punta hacia la izquierda, puestos de la misma manera, como reflejo de los de la derecha.
+Valores: ninguno.
+Flechas: ninguna flecha de corriente. Los vectores, ya dichos.
+Etiquetas: debajo del plano, el texto "ρ_S", con la S como subíndice. Encima del vector de arriba a la derecha, la letra "E" con flecha encima. Encima del vector de arriba a la izquierda, la letra "E" con flecha encima.
+-->
+
+:::idea
+En el eje de un anillo, $E = \dfrac{1}{4\pi\varepsilon_0} \cdot \dfrac{Q\,z}{(a^2 + z^2)^{3/2}}$. En el eje de un disco, $E = \dfrac{\rho_S}{2\varepsilon_0}\left(1 - \dfrac{z}{\sqrt{z^2 + a^2}}\right)$. Un plano da $E = \dfrac{\rho_S}{2\varepsilon_0}$, sin importar la distancia.
+:::
+
+## Ejemplo guiado
+
+### Ejemplo 1. Un anillo
+
+**Enunciado.** Un anillo de radio 100 mm tiene una carga de 4 nC. Calcula el campo en su eje a 100 mm sobre su centro, y en su centro.
+
+**Paso 1. Pasa los datos a unidades sin prefijo.** $Q = 4 \times 10^{-9}\ \text{C}$, $a = 0.1\ \text{m}$ y $z = 0.1\ \text{m}$.
+
+**Paso 2. Calcula el denominador.**
+
+$$ (a^2 + z^2)^{3/2} = (0.01 + 0.01)^{3/2}\ \text{m}^3 = 0.02^{3/2}\ \text{m}^3 \approx 2.828 \times 10^{-3}\ \text{m}^3 $$
+
+**Paso 3. Usa la fórmula del anillo.**
+
+$$ E = 8.988 \times 10^{9} \cdot \frac{4 \times 10^{-9} \cdot 0.1}{2.828 \times 10^{-3}}\ \text{V/m} \approx 1271\ \text{V/m} \approx 1.27\ \text{kV/m} $$
+
+**Paso 4. En el centro,** $z = 0$ y el numerador es cero: el campo es cero.
+
+**Comprobación.** Muy lejos, el anillo debería parecer una carga puntual. A 1 m, la fórmula del anillo da $8.988 \times 10^{9} \cdot \dfrac{4 \times 10^{-9} \cdot 1}{1.01^{3/2}}\ \text{V/m} \approx 35.4\ \text{V/m}$, y la carga puntual, $8.988 \times 10^{9} \cdot 4 \times 10^{-9}\ \text{V/m} \approx 36.0\ \text{V/m}$. Casi iguales, como tiene que ser.
+
+**Respuesta:** $\boxed{E = 1.27\ \text{kV/m}}$ a 100 mm, y $\boxed{E = 0}$ en el centro.
+
+### Ejemplo 2. Un disco y un plano
+
+**Enunciado.** Un disco de radio 100 mm tiene una carga uniforme de 2 μC/m². Calcula el campo en su eje a 50 mm de su centro. Compáralo con el de un plano con la misma densidad.
+
+**Paso 1. Pasa los datos a unidades sin prefijo.** $\rho_S = 2 \times 10^{-6}\ \text{C/m}^2$, $a = 0.1\ \text{m}$ y $z = 0.05\ \text{m}$.
+
+**Paso 2. Calcula el campo del plano,** que es el factor de delante.
+
+$$ \frac{\rho_S}{2\varepsilon_0} = \frac{2 \times 10^{-6}}{2 \cdot 8.854 \times 10^{-12}}\ \text{V/m} \approx 1.129 \times 10^{5}\ \text{V/m} \approx 113\ \text{kV/m} $$
+
+**Paso 3. Calcula el paréntesis.**
+
+$$ 1 - \frac{0.05}{\sqrt{0.0025 + 0.01}} = 1 - \frac{0.05}{0.1118} \approx 1 - 0.4472 = 0.5528 $$
+
+**Paso 4. Multiplica.**
+
+$$ E \approx 1.129 \times 10^{5} \cdot 0.5528\ \text{V/m} \approx 6.243 \times 10^{4}\ \text{V/m} \approx 62.4\ \text{kV/m} $$
+
+**Comprobación.** El disco tiene que dar menos que el plano, porque le falta toda la carga de fuera del borde. 62.4 kV/m es menos que 113 kV/m.
+
+**Respuesta:** $\boxed{E = 62.4\ \text{kV/m}}$ para el disco y $\boxed{E = 113\ \text{kV/m}}$ para el plano.
+
+## Errores comunes
+
+:::cuidado
+- **Usar la fórmula del anillo fuera del eje.** Las tres fórmulas valen solo sobre el eje, donde la simetría cancela las partes de lado. Fuera del eje el cálculo es mucho más largo.
+- **Confundir el radio $a$ con la altura $z$.** $a$ es fijo, el tamaño de la forma. $z$ es la distancia del centro al punto, sobre el eje.
+- **Pensar que el campo del anillo es máximo en el centro.** En el centro es cero. Crece al subir, llega a un máximo y después baja.
+- **Pensar que el campo de un plano baja con la distancia.** Para un plano que no se acaba, el campo es el mismo a cualquier distancia. Un disco real sí se debilita cuando te alejas lo bastante para verle el borde.
+- **Olvidar el 2 en $2\varepsilon_0$.** El plano lleva $\dfrac{\rho_S}{2\varepsilon_0}$, con un 2 abajo.
+:::
+
+## En la práctica
+
+:::practica
+Un capacitor de placas paralelas tiene dos placas cargadas, una con $+\rho_S$ y otra con $-\rho_S$. Entre ellas, los campos de las dos placas apuntan hacia el mismo lado y se suman; fuera, se cancelan. Por eso el campo de un capacitor queda casi todo entre sus placas y es casi uniforme. Lo calcularás en la lección "Cálculo de capacitancia".
+
+El disco cerca de su centro también se comporta como un plano. Es la razón por la que, en un capacitor real, el campo es casi uniforme lejos de los bordes de las placas.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+Un plano muy grande tiene una carga uniforme de 80 nC/m². Calcula la magnitud de su campo.
+
+:::solucion
+**Paso 1.** Pasa la densidad a unidades sin prefijo: $\rho_S = 80 \times 10^{-9}\ \text{C/m}^2$.
+
+**Paso 2.** Usa la fórmula del plano.
+
+$$ E = \frac{80 \times 10^{-9}}{2 \cdot 8.854 \times 10^{-12}}\ \text{V/m} \approx 4518\ \text{V/m} \approx 4.52\ \text{kV/m} $$
+
+**Comprobación.** En el ejemplo 2, 2 μC/m² daban 113 kV/m. 80 nC/m² es 25 veces menos, y $\dfrac{112.9}{25}\ \text{kV/m} \approx 4.52\ \text{kV/m}$. Coincide.
+
+**Respuesta:** $\boxed{E = 4.52\ \text{kV/m}}$, a cualquier distancia del plano.
+:::
+
+### Ejercicio 2 (nivel 2)
+
+Un anillo de radio 200 mm tiene una carga de 10 nC. Calcula el campo en su eje a 150 mm de su centro.
+
+:::solucion
+**Paso 1.** Pasa los datos a unidades sin prefijo: $Q = 10 \times 10^{-9}\ \text{C}$, $a = 0.2\ \text{m}$ y $z = 0.15\ \text{m}$.
+
+**Paso 2.** Calcula el denominador. $a^2 + z^2 = 0.04 + 0.0225 = 0.0625\ \text{m}^2$, cuya raíz es 0.25 m, así que
+
+$$ (a^2 + z^2)^{3/2} = 0.25^3\ \text{m}^3 = 0.015625\ \text{m}^3 $$
+
+**Paso 3.** Usa la fórmula del anillo.
+
+$$ E = 8.988 \times 10^{9} \cdot \frac{10 \times 10^{-9} \cdot 0.15}{0.015625}\ \text{V/m} \approx 862.8\ \text{V/m} \approx 863\ \text{V/m} $$
+
+**Comprobación.** La carga puntual de 10 nC a 0.25 m, la distancia de cada trocito al punto, daría $8.988 \times 10^{9} \cdot \dfrac{10 \times 10^{-9}}{0.0625}\ \text{V/m} \approx 1438\ \text{V/m}$. El anillo da eso por $\dfrac{z}{R} = \dfrac{0.15}{0.25} = 0.6$: $1438 \cdot 0.6 \approx 863$. Coincide.
+
+**Respuesta:** $\boxed{E = 863\ \text{V/m}}$
+:::
+
+### Ejercicio 3 (nivel 3)
+
+Un disco de radio 200 mm tiene una carga uniforme de 5 μC/m².
+
+a) Calcula el campo en su eje a 10 mm de su centro.
+
+b) ¿Qué porcentaje es del campo de un plano con la misma densidad?
+
+:::solucion
+**Paso 1.** Pasa los datos a unidades sin prefijo: $\rho_S = 5 \times 10^{-6}\ \text{C/m}^2$, $a = 0.2\ \text{m}$ y $z = 0.01\ \text{m}$.
+
+**Paso 2.** Calcula el campo del plano.
+
+$$ \frac{\rho_S}{2\varepsilon_0} = \frac{5 \times 10^{-6}}{2 \cdot 8.854 \times 10^{-12}}\ \text{V/m} \approx 2.824 \times 10^{5}\ \text{V/m} $$
+
+**Paso 3.** Calcula el paréntesis.
+
+$$ 1 - \frac{0.01}{\sqrt{0.0001 + 0.04}} = 1 - \frac{0.01}{0.2002} \approx 1 - 0.0499 = 0.9501 $$
+
+**Paso 4.** Multiplica, para el literal a).
+
+$$ E \approx 2.824 \times 10^{5} \cdot 0.9501\ \text{V/m} \approx 2.683 \times 10^{5}\ \text{V/m} \approx 268\ \text{kV/m} $$
+
+**Paso 5.** Para el literal b), el porcentaje es el paréntesis: 95.0 % de los 282 kV/m del plano.
+
+**Comprobación.** El punto está a 10 mm y el disco mide 200 mm de radio, veinte veces más. Desde tan cerca el borde queda lejos y el disco se parece mucho a un plano, así que tiene sentido que dé casi lo mismo.
+
+**Respuesta:** a) $\boxed{E = 268\ \text{kV/m}}$. b) $\boxed{95.0\ \%}$ del campo del plano.
+:::
+
+## Resumen
+
+- En el eje de un anillo de carga $Q$ y radio $a$: $E = \dfrac{1}{4\pi\varepsilon_0} \cdot \dfrac{Q\,z}{(a^2 + z^2)^{3/2}}$. En su centro, el campo es cero.
+- Un disco es una suma de anillos. En su eje: $E = \dfrac{\rho_S}{2\varepsilon_0}\left(1 - \dfrac{z}{\sqrt{z^2 + a^2}}\right)$.
+- Un plano con carga uniforme da $E = \dfrac{\rho_S}{2\varepsilon_0}$, perpendicular a él, igual a los dos lados y a cualquier distancia.
+- Las tres fórmulas valen solo sobre el eje.

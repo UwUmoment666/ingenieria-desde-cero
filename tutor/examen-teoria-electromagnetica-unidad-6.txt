@@ -1,0 +1,312 @@
+# Ejercicios tipo examen: Unidad 6
+
+En las lecciones de la Unidad 6 cada ejercicio usaba una herramienta: la ley de Faraday, el campo inducido, la fem por movimiento, la inductancia o la energía. Aquí se combinan. Hay flujos que suben y bajan, conductores que se mueven junto a campos que no son uniformes y núcleos con entrehierro. Son ocho problemas, del más llevadero al más difícil, y cierran la materia.
+
+## Cómo usar esta página
+
+- Resuelve cada ejercicio en papel antes de abrir su solución. Si te atascas más de veinte minutos en un literal, lee solo ese paso de la solución y sigue por tu cuenta.
+- Los literales están encadenados: casi siempre necesitas el resultado de uno para el siguiente.
+- Pasa todo a unidades sin prefijo antes de calcular. Los resultados se dan con tres cifras.
+- Antes de calcular una fem, fija la normal y el sentido del recorrido. Al final, comprueba el sentido con la ley de Lenz.
+- Haz siempre la comprobación. Casi todos los resultados se pueden sacar por dos caminos.
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 3)
+
+Un inductor de 200 vueltas forma un circuito de 40 Ω en total. Su flujo por vuelta cambia como en la figura: sube de 0 a 3 mWb entre 0 y 10 ms, se queda en 3 mWb hasta 20 ms y baja a 0 entre 20 ms y 35 ms, siempre en línea recta.
+
+![Flujo por tramos](fig-examen-teoria-electromagnetica-unidad-6-e1.svg)
+<!-- FIGURA:
+Tipo: gráfica cartesiana con cuadrícula tenue. Mide 340 unidades de ancho.
+Elementos: eje horizontal de 0 a 40, con marcas cada 5. Eje vertical de 0 a 4, con marcas en 0, 1, 2, 3 y 4. Una línea continua por tramos rectos que une los puntos (0, 0), (10, 3), (20, 3) y (35, 0), y sigue en 0 hasta 40.
+Valores: las marcas de los dos ejes llevan sus números.
+Flechas: ninguna.
+Etiquetas: debajo del eje horizontal, centrado, "t (ms)"; encima del eje vertical, "Φ (mWb)".
+-->
+
+a) Calcula la fem en cada tramo, con su signo.
+
+b) Calcula la corriente en cada tramo y di cómo es su sentido de un tramo a otro.
+
+c) Calcula la carga que pasa en cada tramo y la carga neta.
+
+:::solucion
+**Paso 1. Los ritmos de cambio:** $\dfrac{0.003}{0.01} = 0.3$ Wb/s en el primer tramo, 0 en el segundo y $\dfrac{-0.003}{0.015} = -0.2$ Wb/s en el tercero.
+
+**Paso 2. Las fem:** $-200 \cdot 0.3 = -60$ V, 0 y $-200 \cdot (-0.2) = +40$ V.
+
+![La fem por tramos](fig-examen-teoria-electromagnetica-unidad-6-e1-s1.svg)
+<!-- FIGURA:
+Tipo: gráfica cartesiana con valores positivos y negativos en el eje vertical, con cuadrícula tenue. Mide 340 unidades de ancho.
+Elementos: eje horizontal de 0 a 40, con marcas cada 5, a la altura del valor 0. Eje vertical de −80 a 60, con marcas cada 20. Una línea continua por tramos: horizontal en −60 de 0 a 10; vertical de −60 a 0 en 10; horizontal en 0 de 10 a 20; vertical de 0 a 40 en 20; horizontal en 40 de 20 a 35; vertical de 40 a 0 en 35; horizontal en 0 de 35 a 40.
+Valores: las marcas de los dos ejes llevan sus números.
+Flechas: ninguna.
+Etiquetas: debajo del eje horizontal, centrado, "t (ms)"; encima del eje vertical, "ℰ (V)", con la ℰ en letra caligráfica.
+-->
+
+**Paso 3. Las corrientes:** $\dfrac{60}{40} = 1.5$ A en el primer tramo, 0 en el segundo y $\dfrac{40}{40} = 1$ A en el tercero, en sentido contrario al primero. En el segundo hay flujo, pero no cambia: no hay fem. Esa es la trampa.
+
+**Paso 4. Las cargas:** $1.5 \cdot 0.01 = 15$ mC en el primer tramo y $1 \cdot 0.015 = 15$ mC en el tercero, en sentido contrario. La neta es cero.
+
+**Comprobación.** Con la regla de "Ley de Faraday", la carga neta es $\dfrac{N\,(\Phi_2 - \Phi_1)}{R}$, y el flujo empieza y termina en cero.
+
+**Respuesta:** a) $\boxed{-60\ \text{V}}$, $\boxed{0}$ y $\boxed{+40\ \text{V}}$; b) $\boxed{1.5\ \text{A}}$, $\boxed{0}$ y $\boxed{1\ \text{A}}$ en sentido contrario; c) $\boxed{15\ \text{mC}}$ en cada tramo, en sentidos opuestos, y $\boxed{0}$ neta.
+:::
+
+### Ejercicio 2 (nivel 3)
+
+Un hilo recto muy largo lleva 100 A hacia arriba. A su derecha, en el mismo plano, hay una espira rectangular de una vuelta, con lados de 100 mm paralelos al hilo y lados de 50 mm perpendiculares. En este instante su lado cercano está a 50 mm del hilo, y la espira se aleja a 5 m/s.
+
+![Espira que se aleja de un hilo](fig-examen-teoria-electromagnetica-unidad-6-e2.svg)
+<!-- FIGURA:
+Tipo: ilustración en dos dimensiones, vista de frente (hilo y espira en el plano del dibujo).
+Elementos: a la izquierda, una línea vertical de línea continua que ocupa toda la altura: el hilo, con la flecha de corriente del 04 hacia arriba. A la derecha, un rectángulo de línea continua con sus lados largos verticales: la espira. A la derecha de la espira, separada de ella, una flecha horizontal que apunta hacia la derecha: la velocidad.
+Valores: ninguno.
+Flechas: la corriente del hilo, hacia arriba; la velocidad, hacia la derecha.
+Etiquetas: junto a la flecha del hilo, "100 A". Junto a la de la velocidad, "5 m/s". Una cota punteada debajo, del hilo al lado izquierdo de la espira, con "50 mm"; otra debajo de la espira, de lado a lado, con "50 mm"; una cota punteada vertical a la derecha de la espira, con "100 mm".
+-->
+
+a) Calcula el flujo por la espira en este instante.
+
+b) Calcula la fem por movimiento.
+
+c) Comprueba la fem con la ley de Faraday, calculando el flujo 0.1 ms después.
+
+d) ¿En qué sentido circula la corriente inducida?
+
+:::solucion
+**Paso 1. El flujo,** por franjas paralelas al hilo, como en "Flujo magnético":
+
+$$ \Phi = \frac{\mu_0\,I\,h}{2\pi}\ln\frac{0.1}{0.05} = 2.000 \times 10^{-7} \cdot 100 \cdot 0.1 \cdot \ln 2\ \text{Wb} \approx 1.39\ \mu\text{Wb} $$
+
+**Paso 2. La fem por movimiento.** Los lados de 50 mm se mueven a lo largo de sí mismos y no aportan. En cada lado de 100 mm, $B\,h\,u$, empujando hacia arriba en los dos. Por eso se restan:
+
+$$ \mathcal{E} = \frac{\mu_0\,I\,h\,u}{2\pi}\left(\frac{1}{0.05} - \frac{1}{0.1}\right) = 2.000 \times 10^{-7} \cdot 100 \cdot 0.1 \cdot 5 \cdot 10\ \text{V} = 100\ \mu\text{V} $$
+
+Sumarlas daría 300 μV. Esa es la trampa.
+
+**Paso 3. Con Faraday.** En 0.1 ms la espira avanza 0.5 mm y va de 50.5 mm a 100.5 mm: $\Phi \approx 2.000 \times 10^{-7} \cdot 100 \cdot 0.1 \cdot \ln\dfrac{0.1005}{0.0505} \approx 1.3764$ μWb. El ritmo de cambio es $\dfrac{1.3863 - 1.3764}{0.0001}\ \mu\text{Wb/s} \approx 99.3$ μV, muy cerca de 100 μV. La diferencia viene de que la fem baja un poco mientras la espira se aleja en esos 0.1 ms.
+
+**Paso 4. El sentido.** El campo del hilo entra al dibujo en la espira y el flujo baja. La corriente inducida lo sostiene: sube por el lado cercano y baja por el lejano, en sentido horario.
+
+**Respuesta:** a) $\boxed{1.39\ \mu\text{Wb}}$; b) $\boxed{100\ \mu\text{V}}$; c) 99.3 μV, que confirma el valor; d) $\boxed{\text{horario}}$.
+:::
+
+### Ejercicio 3 (nivel 3)
+
+Un campo magnético uniforme llena un cilindro de radio 30 mm y crece a 20 T/s. Fuera del cilindro no hay campo magnético. Alrededor, con el mismo eje, hay un anillo de alambre de radio 60 mm con una resistencia total de 2 Ω.
+
+![Anillo alrededor de un campo que crece](fig-examen-teoria-electromagnetica-unidad-6-e3.svg)
+<!-- FIGURA:
+Tipo: ilustración en dos dimensiones, vista desde arriba (el eje del cilindro sale del dibujo).
+Elementos: en el centro, una circunferencia de línea continua: el borde del cilindro con campo. Dentro, una cuadrícula de cinco círculos pequeños con un punto dentro: el campo que sale hacia el lector, como en la viñeta "Corriente perpendicular al dibujo" de la sección 6 del 04b. Alrededor, separada, otra circunferencia concéntrica de línea continua gruesa: el anillo.
+Valores: ninguno.
+Flechas: ninguna.
+Etiquetas: dentro del cilindro, "B crece", con la B en cursiva y flecha encima. Una cota punteada del centro al borde del cilindro con "30 mm", y otra del centro al anillo, en otra dirección, con "60 mm". Junto al anillo, "2 Ω".
+-->
+
+a) Calcula el campo eléctrico inducido en el anillo y a 15 mm del eje.
+
+b) Calcula la fem en el anillo.
+
+c) Calcula la corriente.
+
+:::solucion
+**Paso 1. En el anillo, fuera del cilindro:** $E = \dfrac{a^2}{2r}\,\dfrac{dB}{dt} = \dfrac{0.03^2}{2 \cdot 0.06} \cdot 20 = 0.15$ V/m.
+
+**Paso 2. A 15 mm, dentro:** $E = \dfrac{r}{2}\,\dfrac{dB}{dt} = \dfrac{0.015}{2} \cdot 20 = 0.15$ V/m. Es el mismo valor: dentro crece con $r$ y fuera baja con $\dfrac{1}{r}$.
+
+**Paso 3. La fem:** solo cuenta el flujo del cilindro, $\pi \cdot 0.03^2 \cdot 20 \approx 56.5$ mV. Con el área del anillo daría 226 mV. Esa es la trampa.
+
+**Comprobación.** $0.15 \cdot 2\pi \cdot 0.06 \approx 56.5$ mV.
+
+**Paso 4. La corriente:** $\dfrac{0.05655}{2} \approx 28.3$ mA.
+
+**Respuesta:** a) $\boxed{0.15\ \text{V/m}}$ en los dos puntos; b) $\boxed{56.5\ \text{mV}}$; c) $\boxed{28.3\ \text{mA}}$.
+:::
+
+### Ejercicio 4 (nivel 3)
+
+Un núcleo cerrado de sección $10^{-3}$ m² lleva dos inductores, de 400 y de 40 vueltas, y todo el flujo pasa por los dos. En el de 400 vueltas, la fem tiene 170 V de amplitud a 377 rad/s.
+
+![Núcleo con dos inductores](fig-examen-teoria-electromagnetica-unidad-6-e4.svg)
+<!-- FIGURA:
+Tipo: ilustración de un núcleo magnético. Mide 340 unidades de ancho.
+Elementos: el mismo dibujo de `fig-fem-por-flujo-variable-02.svg`: marco rectangular de doble línea, un inductor de cuatro trazos en la columna izquierda y otro de dos trazos en la derecha, cada uno con dos cables horizontales hacia fuera terminados en círculos pequeños sin relleno, y una línea auxiliar punteada cerrada por el centro de la banda con una punta de flecha en su tramo superior hacia la derecha.
+Valores: a la izquierda del inductor izquierdo, "400 vueltas"; a la derecha del derecho, "40 vueltas".
+Flechas: ninguna flecha de corriente.
+Etiquetas: dentro del hueco del núcleo, junto al tramo superior de la línea punteada, "Φ(t)". Debajo del núcleo, "S = 10⁻³ m²", con la S en cursiva.
+-->
+
+a) Calcula la amplitud del flujo y la del campo en el núcleo.
+
+b) Calcula la amplitud de la fem en el inductor de 40 vueltas.
+
+c) La frecuencia baja a 50 Hz y la amplitud de la fem del primero sigue en 170 V. ¿Qué pasa con el campo en el núcleo?
+
+:::solucion
+**Paso 1. El flujo,** de $\mathcal{E}_m = N\,\omega\,\Phi_m$: $\Phi_m = \dfrac{170}{400 \cdot 377}\ \text{Wb} \approx 1.13$ mWb.
+
+**Paso 2. El campo:** $B_m = \dfrac{1.127 \times 10^{-3}}{10^{-3}} \approx 1.13$ T.
+
+**Paso 3. El segundo inductor:** $170 \cdot \dfrac{40}{400} = 17$ V.
+
+**Paso 4. A 50 Hz,** $\omega = 2\pi \cdot 50 \approx 314.2$ rad/s. Para la misma fem hace falta más flujo: $\Phi_m = \dfrac{170}{400 \cdot 314.2}\ \text{Wb} \approx 1.35$ mWb, y $B_m \approx 1.35$ T. El núcleo queda más cerca de la saturación. Creer que bajar la frecuencia baja el flujo es la trampa.
+
+**Respuesta:** a) $\boxed{\Phi_m = 1.13\ \text{mWb}}$ y $\boxed{B_m = 1.13\ \text{T}}$; b) $\boxed{17\ \text{V}}$; c) sube a $\boxed{1.35\ \text{T}}$.
+:::
+
+### Ejercicio 5 (nivel 3)
+
+Una espira plana de 50 vueltas y 0.02 m² gira a 377 rad/s en un campo uniforme de 0.5 T, alrededor de un eje perpendicular al campo. Sus extremos se conectan a un resistor de 100 Ω. Desprecia la resistencia y la inductancia de la espira.
+
+![Espira que gira en un campo](fig-examen-teoria-electromagnetica-unidad-6-e5.svg)
+<!-- FIGURA:
+Tipo: ilustración en dos dimensiones, vista de lado.
+Elementos: cinco líneas de campo horizontales, paralelas, de línea continua, cada una con una punta de flecha a media línea hacia la derecha. En el centro, un rectángulo de línea continua visto un poco inclinado: la espira. Una línea auxiliar punteada vertical que pasa por el centro del rectángulo: el eje de giro. Alrededor del eje, encima del rectángulo, un arco con punta de flecha: el giro. De la parte de abajo de la espira bajan dos cables que llegan a un resistor horizontal (zigzag) debajo de la figura.
+Valores: junto al resistor, "100 Ω".
+Flechas: las líneas de campo, hacia la derecha. El arco de giro, con su punta hacia la derecha por delante del eje.
+Etiquetas: sobre la línea de campo de arriba, "0.5 T". Junto al arco, "377 rad/s". Junto a la espira, "50 vueltas".
+-->
+
+a) Calcula la amplitud de la fem.
+
+b) Calcula la amplitud de la corriente.
+
+c) Calcula la potencia promedio en el resistor.
+
+d) ¿Qué pasa con la fem y con la potencia si la espira gira al doble de rapidez?
+
+:::solucion
+**Paso 1. La fem,** como en "Fem inducida por movimiento": $\mathcal{E}_m = N\,B\,S\,\omega = 50 \cdot 0.5 \cdot 0.02 \cdot 377 = 188.5$ V.
+
+**Paso 2. La corriente:** $I_m = \dfrac{188.5}{100} = 1.885$ A.
+
+**Paso 3. La potencia promedio,** con la regla de "Potencia instantánea y potencia promedio" de Circuitos para un resistor: $P = \dfrac{1}{2}\,\mathcal{E}_m\,I_m = \dfrac{1}{2} \cdot 188.5 \cdot 1.885 \approx 178$ W.
+
+**Paso 4. Al doble de rapidez.** $\omega$ se duplica y la fem también: 377 V. La corriente también se duplica, y la potencia se multiplica por cuatro: $4 \cdot 177.7 \approx 711$ W. Decir "el doble" es la trampa.
+
+**Comprobación.** $\dfrac{377^2}{2 \cdot 100} \approx 711$ W.
+
+**Respuesta:** a) $\boxed{189\ \text{V}}$; b) $\boxed{1.89\ \text{A}}$; c) $\boxed{178\ \text{W}}$; d) la fem se duplica y la potencia sube a $\boxed{711\ \text{W}}$.
+:::
+
+### Ejercicio 6 (nivel 3)
+
+Dos rieles verticales están unidos arriba por un resistor, con 0.5 Ω en todo el circuito. Una varilla horizontal de 0.25 m se desliza por ellos sin rozamiento. La Tierra la jala hacia abajo con 0.196 N, su peso. Un campo horizontal de 0.8 T es perpendicular al plano de los rieles. La varilla se suelta desde el reposo.
+
+![Varilla que cae entre dos rieles](fig-examen-teoria-electromagnetica-unidad-6-e6.svg)
+<!-- FIGURA:
+Tipo: ilustración en dos dimensiones, vista de frente.
+Elementos: dos rieles verticales, paralelos, de línea continua gruesa. Arriba, un resistor horizontal (zigzag) que los une. Más abajo, una varilla horizontal de línea continua gruesa que toca los dos rieles. Al fondo, una cuadrícula de círculos pequeños con una equis dentro: el campo que entra al dibujo, como en la viñeta "Corriente perpendicular al dibujo" de la sección 6 del 04b.
+Valores: junto al resistor, "0.5 Ω".
+Flechas: debajo de la varilla, en su centro, una flecha vertical que apunta hacia abajo.
+Etiquetas: junto a la flecha de abajo, "0.196 N". Una cota punteada horizontal debajo de la varilla, de riel a riel, con "0.25 m". Junto a una de las equis, "0.8 T".
+-->
+
+a) Explica por qué la varilla llega a una rapidez fija.
+
+b) Calcula esa rapidez.
+
+c) Calcula la fem y la corriente a esa rapidez.
+
+d) Comprueba que la potencia del peso es la potencia eléctrica.
+
+:::solucion
+**Paso 1. Por qué se estabiliza.** Mientras cae, la fem es $B\,\ell\,u$ y la fuerza que frena es $\dfrac{B^2 \ell^2 u}{R}$, hacia arriba. Crece con la rapidez hasta igualar al peso. Ahí la fuerza neta es cero y la rapidez deja de cambiar.
+
+**Paso 2. La rapidez:**
+
+$$ u = \frac{0.196 \cdot 0.5}{0.8^2 \cdot 0.25^2}\ \text{m/s} \approx 2.45\ \text{m/s} $$
+
+**Paso 3. La fem y la corriente:** $\mathcal{E} = 0.8 \cdot 0.25 \cdot 2.45 \approx 0.491$ V e $I = \dfrac{0.491}{0.5} \approx 0.981$ A.
+
+**Paso 4. Las potencias:** $0.196 \cdot 2.45 \approx 0.481$ W y $0.491 \cdot 0.981 \approx 0.481$ W.
+
+**Comprobación.** $I\,\ell\,B = 0.981 \cdot 0.25 \cdot 0.8 \approx 0.196$ N, igual al peso.
+
+**Respuesta:** a) la fuerza que frena crece con la rapidez hasta igualar al peso; b) $\boxed{2.45\ \text{m/s}}$; c) $\boxed{0.491\ \text{V}}$ y $\boxed{0.981\ \text{A}}$; d) $\boxed{0.481\ \text{W}}$ de los dos lados.
+:::
+
+### Ejercicio 7 (nivel 3)
+
+Supón un núcleo cerrado de 1.0 MAv/Wb con dos inductores de 300 y 100 vueltas, sin fugas. Los dos se conectan en serie, de modo que por los dos pasa la misma corriente.
+
+![Dos inductores en serie sobre un núcleo](fig-examen-teoria-electromagnetica-unidad-6-e7.svg)
+<!-- FIGURA:
+Tipo: ilustración de un núcleo magnético. Mide 340 unidades de ancho.
+Elementos: el marco rectangular de doble línea de `fig-fem-por-flujo-variable-02.svg`, con un inductor de cuatro trazos en la columna izquierda y otro de dos trazos bien separados en la derecha. El cable de abajo del inductor izquierdo y el de abajo del derecho van por debajo del núcleo y se unen en un solo cable. El cable de arriba de cada inductor sale hacia fuera y termina en un círculo pequeño sin relleno.
+Valores: a la izquierda del inductor izquierdo, "300 vueltas"; a la derecha del derecho, "100 vueltas".
+Flechas: una flecha de corriente encima del cable de arriba del inductor izquierdo, que apunta hacia la derecha, hacia el núcleo, con "I".
+Etiquetas: debajo del núcleo, sobre el cable que une los dos inductores, "en serie".
+-->
+
+a) Calcula $L_1$, $L_2$, $M$ y $k$.
+
+b) Con la conexión hecha de modo que los dos inductores crean flujo en el mismo sentido en el núcleo, calcula la inductancia del conjunto.
+
+c) Si se invierte la conexión de uno, los flujos van en sentidos contrarios. Calcula la inductancia.
+
+:::solucion
+**Paso 1.** $L_1 = \dfrac{300^2}{10^{6}} = 90$ mH, $L_2 = \dfrac{100^2}{10^{6}} = 10$ mH, $M = \dfrac{300 \cdot 100}{10^{6}} = 30$ mH y $k = \dfrac{30}{\sqrt{90 \cdot 10}} = 1$.
+
+**Paso 2. A favor.** Para el núcleo, son 400 vueltas con la misma corriente: $\Phi = \dfrac{400\,I}{\mathcal{R}}$, y ese flujo lo abrazan las 400:
+
+$$ L = \frac{400^2}{10^{6}}\ \text{H} = 160\ \text{mH} $$
+
+**Paso 3. En contra.** Las vueltas netas son $300 - 100 = 200$: $\Phi = \dfrac{200\,I}{\mathcal{R}}$, y las abrazan 300 en un sentido y 100 en el otro, otra vez 200 netas: $L = \dfrac{200^2}{10^{6}} = 40$ mH.
+
+**Paso 4. La regla.** $(N_1 \pm N_2)^2 = N_1^2 + N_2^2 \pm 2N_1 N_2$, y al dividir entre $\mathcal{R}$: $L = L_1 + L_2 \pm 2M$. Con los números: $90 + 10 + 60 = 160$ mH y $90 + 10 - 60 = 40$ mH.
+
+**La trampa.** Sumar solo $L_1 + L_2 = 100$ mH olvida que cada inductor abraza también el flujo del otro.
+
+**Respuesta:** a) $\boxed{L_1 = 90\ \text{mH}}$, $\boxed{L_2 = 10\ \text{mH}}$, $\boxed{M = 30\ \text{mH}}$, $\boxed{k = 1}$; b) $\boxed{160\ \text{mH}}$; c) $\boxed{40\ \text{mH}}$.
+:::
+
+### Ejercicio 8 (nivel 3)
+
+Un inductor de 200 vueltas lleva 2 A. Su núcleo de hierro tiene 100 kAv/Wb y un entrehierro de 0.5 mm con sección $5 \times 10^{-4}$ m². Toma el hierro como lineal.
+
+![Núcleo con entrehierro](fig-examen-teoria-electromagnetica-unidad-6-e8.svg)
+<!-- FIGURA:
+Tipo: ilustración de un núcleo magnético. Mide 340 unidades de ancho.
+Elementos: el núcleo con entrehierro de `fig-reluctancia-y-circuitos-magneticos-02.svg`, sin el circuito análogo: marco rectangular de doble línea, inductor de cuatro trazos en la columna izquierda con dos cables hacia la izquierda terminados en círculos pequeños sin relleno, columna derecha cortada a media altura por un entrehierro horizontal, y la línea auxiliar punteada del camino del flujo con una punta de flecha en su tramo superior hacia la derecha.
+Valores: a la izquierda de las vueltas, entre los dos cables, "200 vueltas".
+Flechas: una flecha de corriente encima del cable de arriba del inductor, hacia la derecha, hacia el núcleo, con "2 A".
+Etiquetas: a la derecha del núcleo, por fuera, a la altura del corte, en dos renglones, "entrehierro" y "0.5 mm".
+-->
+
+a) Calcula la reluctancia del entrehierro y la total.
+
+b) Calcula la inductancia.
+
+c) Calcula la energía guardada.
+
+d) Calcula $B$ y la energía en el entrehierro. ¿Qué parte del total es?
+
+e) Sin entrehierro, ¿qué inductancia y qué energía saldrían? ¿Se pueden creer?
+
+:::solucion
+**Paso 1. Las reluctancias:**
+
+$$ \mathcal{R}_{\text{aire}} = \frac{0.0005}{1.257 \times 10^{-6} \cdot 5 \times 10^{-4}}\ \text{Av/Wb} \approx 796\ \text{kAv/Wb} $$
+
+y la total, $100 + 796 = 896$ kAv/Wb.
+
+**Paso 2. La inductancia:** $L = \dfrac{200^2}{8.955 \times 10^{5}}\ \text{H} \approx 44.7$ mH.
+
+**Paso 3. La energía:** $W = \dfrac{1}{2} \cdot 0.04467 \cdot 2^2 \approx 89.3$ mJ.
+
+**Paso 4. El entrehierro.** $\Phi = \dfrac{400}{8.955 \times 10^{5}} \approx 447$ μWb y $B = \dfrac{4.467 \times 10^{-4}}{5 \times 10^{-4}} \approx 0.893$ T. Entonces
+
+$$ w = \frac{0.8933^2}{2 \cdot 1.257 \times 10^{-6}}\ \text{J/m}^3 \approx 3.17 \times 10^{5}\ \text{J/m}^3 $$
+
+por $0.0005 \cdot 5 \times 10^{-4} = 2.5 \times 10^{-7}$ m³: 79.4 mJ, el 89 % del total.
+
+**Comprobación.** El hierro guarda el resto: sin redondear, $89.33 - 79.36 \approx 9.98$ mJ. Por reluctancias, la parte del aire es $\dfrac{796}{896} \approx 89$ %, porque la energía de cada parte es $\dfrac{B^2}{2\mu} \cdot S\,\ell = \dfrac{1}{2}\,\Phi^2\,\dfrac{\ell}{\mu\,S} = \dfrac{1}{2}\,\Phi^2\,\mathcal{R}$, con el mismo flujo en las dos.
+
+**Paso 5. Sin entrehierro:** $L = \dfrac{200^2}{10^{5}} = 0.4$ H y $W = \dfrac{1}{2} \cdot 0.4 \cdot 4 = 0.8$ J. Pero $\Phi = \dfrac{400}{10^{5}} = 4$ mWb y $B = 8$ T: el hierro estaría saturado mucho antes, y el cálculo lineal no vale. Creer los 0.8 J es la trampa. Por eso estos inductores llevan entrehierro.
+
+**Respuesta:** a) $\boxed{796\ \text{kAv/Wb}}$ y $\boxed{896\ \text{kAv/Wb}}$; b) $\boxed{L = 44.7\ \text{mH}}$; c) $\boxed{W = 89.3\ \text{mJ}}$; d) $\boxed{B = 0.893\ \text{T}}$, $\boxed{79.4\ \text{mJ}}$, el $\boxed{89\ \%}$; e) 0.4 H y 0.8 J, que no se pueden creer: el hierro estaría saturado.
+:::

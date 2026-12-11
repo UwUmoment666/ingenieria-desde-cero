@@ -1,0 +1,182 @@
+# Media de una población normal con t
+
+Hasta ahora suponías conocida $\sigma$, o tenías 30 datos o más para cambiarla por $s$ sin problema. En el laboratorio lo normal es otra cosa: mides 8 fuentes, no conoces $\sigma$ y tienes que decir algo de la media. Con pocos datos, cambiar $\sigma$ por $s$ ya no da una normal sino una t, y eso es todo lo que cambia.
+
+## La idea
+
+En "Distribución t de Student" viste que $(\bar{X} - \mu)/(S/\sqrt{n})$ sigue una t con $n - 1$ grados de libertad si la población es normal. Así que el intervalo y la prueba se arman igual que con $z$, pero leyendo el valor crítico en la tabla de la t. Como la t tiene colas más gruesas, el valor crítico es mayor que el de $z$ y el intervalo sale más ancho: es el precio de no conocer $\sigma$.
+
+La condición que no se puede saltar es que la población sea aproximadamente normal. Con 8 datos no hay teorema del límite central que te rescate.
+
+:::analogia
+Es como medir con una regla de la que no sabes la precisión exacta. Para no quedar mal, dejas un margen extra. La t es ese margen extra, y se achica a medida que juntas más datos y conoces mejor tu regla.
+:::
+
+## Cómo se escribe
+
+Con una muestra aleatoria de tamaño $n$ de una población normal, $\sigma$ desconocida, media $\bar{x}$ y desviación $s$:
+
+**Intervalo** de nivel $1 - \alpha$:
+
+$$ \bar{x} - t_{\alpha/2,\,n-1}\,\frac{s}{\sqrt{n}} < \mu < \bar{x} + t_{\alpha/2,\,n-1}\,\frac{s}{\sqrt{n}} $$
+
+**Prueba** de $H_0\!: \mu = \mu_0$, con estadístico
+
+$$ t_0 = \frac{\bar{x} - \mu_0}{s/\sqrt{n}} $$
+
+y las mismas regiones que con $z$, cambiando $z_{\alpha/2}$ y $z_\alpha$ por $t_{\alpha/2,\,n-1}$ y $t_{\alpha,\,n-1}$.
+
+**Valor p con la tabla.** La tabla de la t solo tiene algunas columnas ($\alpha$ = 0.10, 0.05, 0.025, 0.01, 0.005 y 0.001), así que el valor p se **acota**: buscas en la fila de $\nu = n - 1$ entre qué dos columnas cae $\lvert t_0 \rvert$, y el área de una cola queda entre esos dos $\alpha$. Con dos colas, se duplican las dos cotas. El número exacto lo da un programa.
+
+:::idea
+$\sigma$ desconocida, $n$ pequeño, población normal: $\bar{x} \pm t_{\alpha/2,\,n-1}\,s/\sqrt{n}$ y $t_0 = (\bar{x} - \mu_0)/(s/\sqrt{n})$, con $n - 1$ grados de libertad.
+:::
+
+## Ejemplo guiado
+
+**Enunciado.** Los 8 voltajes de "Estimadores puntuales e insesgados" (4.8, 5.1, 5.3, 4.9, 5.2, 5.0, 4.7 y 5.4 V) dieron $\bar{x} = 5.05$ V y $s = 0.2449$ V. Supón que la población es normal. a) Calcula un intervalo de 95 % para $\mu$. b) Con $\alpha = 0.05$, ¿la media es distinta de 5 V?
+
+**Paso 1.** Error estándar: $0.2449/\sqrt{8} \approx 0.08660$ V. Grados de libertad $\nu = 7$; de la tabla, $t_{0.025,\,7} = 2.365$.
+
+**Paso 2.** Margen: $2.365 \cdot 0.08660 \approx 0.2048$. Intervalo: $5.05 \pm 0.2048$, de 4.8452 a 5.2548 V.
+
+**Paso 3.** $H_0\!: \mu = 5$ contra $H_1\!: \mu \ne 5$. $t_0 = (5.05 - 5)/0.08660 = 0.577$.
+
+**Paso 4.** $\lvert 0.577 \rvert < 2.365$: no se rechaza $H_0$. Con 8 datos no hay pruebas de que la media sea distinta de 5 V.
+
+**Comprobación.** El 5 está dentro del intervalo de 95 %, coherente con no rechazar a dos colas. R da $t_0 = 0.5773503$, intervalo de 4.845218 a 5.254782 y valor p 0.5817882.
+
+**Respuesta:** a) $\boxed{4.8452 < \mu < 5.2548 \text{ V}}$; b) $t_0 = 0.577$, no se rechaza $H_0$.
+
+## Errores comunes
+
+:::cuidado
+- **Usar $n$ en lugar de $n - 1$ como grados de libertad.** Con 8 datos, $\nu = 7$.
+- **Usar $z$ con una muestra pequeña y $\sigma$ desconocida.** El intervalo sale más angosto de lo que debe y la confianza real es menor que la anunciada.
+- **Olvidar la condición de normalidad.** Con pocos datos muy torcidos o con un valor atípico, la t no vale.
+- **Dar un valor p exacto leído de la tabla.** La tabla solo permite acotarlo entre dos columnas.
+:::
+
+## En la práctica
+
+:::practica
+En R, `t.test(x, mu = 5)` hace la prueba y el intervalo de una vez. Su salida completa ocupa muchas líneas; con `$statistic`, `$p.value` y `$conf.int` sacas solo lo que necesitas. Para otro nivel se añade `conf.level = 0.90`, y para una cola, `alternative = "less"` o `"greater"`. Antes de confiar en el resultado, mira los datos (un histograma o un diagrama de caja) por si hay atípicos.
+:::
+
+```r
+x <- c(4.8, 5.1, 5.3, 4.9, 5.2, 5.0, 4.7, 5.4)
+r <- t.test(x, mu = 5)
+r$statistic
+r$p.value
+r$conf.int
+```
+
+```salida
+        t 
+0.5773503 
+[1] 0.5817882
+[1] 4.845218 5.254782
+attr(,"conf.level")
+[1] 0.95
+```
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+Con los voltajes del ejemplo, calcula el intervalo de 90 %.
+
+:::solucion
+**Paso 1.** $t_{0.05,\,7} = 1.895$. Margen $1.895 \cdot 0.08660 \approx 0.1641$ V.
+
+**Paso 2.** $5.05 \pm 0.1641$: de 4.8859 a 5.2141 V.
+
+**Comprobación.** Es más angosto que el de 95 %, como debe. R con `conf.level = 0.90` da 4.885925 y 5.214075.
+
+**Respuesta:** $\boxed{4.8859 < \mu < 5.2141 \text{ V}}$
+:::
+
+### Ejercicio 2 (nivel 2)
+
+Diez resistencias que deberían ser de 100 Ω de media dieron 99.2, 98.7, 100.1, 99.5, 98.9, 99.8, 99.0, 99.6, 98.8 y 99.4 Ω: $\bar{x} = 99.3$ Ω y $s = 0.4595$ Ω. Con $\alpha = 0.05$ y población normal, ¿la media es menor que 100 Ω?
+
+:::solucion
+**Paso 1.** $H_0\!: \mu = 100$ contra $H_1\!: \mu < 100$. Una cola, izquierda; $\nu = 9$.
+
+**Paso 2.** Error estándar $0.4595/\sqrt{10} \approx 0.1453$. $t_0 = (99.3 - 100)/0.1453 = -4.82$.
+
+**Paso 3.** Región: $t_0 < -t_{0.05,\,9} = -1.833$. Como $-4.82 < -1.833$, se rechaza $H_0$: la media es menor que 100 Ω.
+
+**Comprobación.** Nueve de los diez datos están por debajo de 100: es coherente con una media menor.
+
+**Respuesta:** $\boxed{t_0 = -4.82 < -1.833}$: se rechaza $H_0$.
+:::
+
+### Ejercicio 3 (nivel 2)
+
+Una prueba de dos colas con $n = 15$ dio $t_0 = 2.30$. Acota el valor p con la tabla y decide con $\alpha = 0.05$.
+
+:::solucion
+**Paso 1.** $\nu = 14$. En esa fila, $t_{0.025,\,14} = 2.145$ y $t_{0.01,\,14} = 2.624$; 2.30 cae entre las dos.
+
+**Paso 2.** El área de una cola está entre 0.01 y 0.025. Con dos colas: valor p entre 0.02 y 0.05.
+
+**Paso 3.** Las dos cotas son menores que 0.05: se rechaza $H_0$.
+
+**Comprobación.** R da `2 * pt(2.30, df = 14, lower.tail = FALSE)` = 0.03735027, dentro de la cota.
+
+**Respuesta:** $\boxed{0.02 < \text{valor p} < 0.05}$: se rechaza $H_0$.
+:::
+
+### Ejercicio 4 (nivel 2)
+
+Para el ejercicio 2 se corrió esto. Di qué prueba hace, qué estadístico da y qué decide con $\alpha = 0.01$.
+
+```r
+y <- c(99.2, 98.7, 100.1, 99.5, 98.9,
+       99.8, 99.0, 99.6, 98.8, 99.4)
+r <- t.test(y, mu = 100, alternative = "less")
+r$statistic
+r$p.value
+```
+
+```salida
+       t 
+-4.81773 
+[1] 0.0004749862
+```
+
+:::solucion
+**Paso 1.** Prueba $H_0\!: \mu = 100$ contra $H_1\!: \mu < 100$ (`alternative = "less"`) con la t.
+
+**Paso 2.** $t_0 = -4.818$, el mismo del ejercicio 2. Valor p 0.0004749862.
+
+**Paso 3.** $0.00047 \le 0.01$: se rechaza $H_0$ también con $\alpha = 0.01$.
+
+**Comprobación.** En la tabla, 4.818 pasa de $t_{0.001,\,9} = 4.297$, así que el valor p es menor que 0.001: coincide.
+
+**Respuesta:** $\boxed{\text{valor p} = 0.00047}$: se rechaza $H_0$; la media es menor que 100 Ω.
+:::
+
+### Ejercicio 5 (nivel 3)
+
+Se midieron los tiempos de respuesta de 6 servidores, en ms: 12, 14, 13, 15, 12 y 95. ¿Conviene usar la t para un intervalo de la media? Explica qué harías.
+
+:::solucion
+**Paso 1.** La t pide una población aproximadamente normal. Aquí hay un dato (95) muy lejos de los demás, y los tiempos de respuesta suelen ser torcidos a la derecha.
+
+**Paso 2.** Con solo 6 datos no hay teorema del límite central que compense: el intervalo t no tendría la confianza que anuncia. Además, el 95 infla $s$ y mueve $\bar{x}$.
+
+**Paso 3.** Qué hacer: revisar si el 95 es un error de medición; si es real, juntar más datos (30 o más permite usar el intervalo con $z$ y $s$) o informar la mediana, que no se deja arrastrar por un atípico.
+
+**Comprobación.** Sin el 95, la media es 13.2 ms; con él, 26.8 ms: un solo dato duplica la media.
+
+**Respuesta:** $\boxed{\text{no conviene}}$: muestra pequeña, torcida y con un atípico.
+:::
+
+## Resumen
+
+- $\sigma$ desconocida, $n$ pequeño y población normal: intervalo $\bar{x} \pm t_{\alpha/2,\,n-1}\,s/\sqrt{n}$.
+- Prueba con $t_0 = (\bar{x} - \mu_0)/(s/\sqrt{n})$ y $\nu = n - 1$.
+- Con la tabla, el valor p se acota entre dos columnas; R da el exacto.
+- Con pocos datos torcidos o atípicos, la t no vale.

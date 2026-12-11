@@ -1,0 +1,179 @@
+# Puntos críticos y extremos relativos
+
+En la lección "Puntos críticos y extremos absolutos" buscaste los máximos y mínimos de una función de una variable donde la derivada vale cero. Con dos variables la idea es la misma, con el gradiente en lugar de la derivada. Pero aparece algo que en una variable no había: puntos donde el suelo está plano y que no son ni cima ni hondonada.
+
+## La idea
+
+Imagina la gráfica de $f(x, y)$ como un terreno. En la cima de una loma, el suelo está horizontal: no sube ni baja en ninguna dirección. En el fondo de un hoyo, igual. Horizontal en toda dirección quiere decir que las dos pendientes, $f_x$ y $f_y$, valen cero: el gradiente es el vector cero, y el plano tangente es horizontal.
+
+Pero hay un tercer lugar con el suelo horizontal: un paso de montaña. Ahí, siguiendo el camino entre dos cerros, estás en el punto más alto; mirando hacia los cerros, en el más bajo. No es cima ni hondonada. Es un **punto de silla**, por la forma de una silla de montar.
+
+:::analogia
+Siéntate en una silla de montar. Hacia adelante y hacia atrás, la silla sube: estás en un mínimo. Hacia los lados, baja por las piernas del caballo: estás en un máximo. El asiento está horizontal justo donde te sientas, y sin embargo no es ni el punto más alto ni el más bajo.
+:::
+
+## Cómo se escribe
+
+Sea $f(x, y)$ y $(a, b)$ un punto de su dominio.
+
+- $f(a, b)$ es un **máximo local** si $f(a, b) \ge f(x, y)$ para todo $(x, y)$ de algún disco abierto alrededor de $(a, b)$. Un **mínimo local**, con $\le$. A los dos se les llama **extremos locales**; en el programa de la materia, **extremos relativos**.
+- $(a, b)$ es un **punto crítico** de $f$ si $\nabla f(a, b) = \vec{0}$, es decir, $f_x(a, b) = 0$ y $f_y(a, b) = 0$, o si alguna de las dos parciales no existe ahí.
+
+**Si $f$ tiene un extremo local en $(a, b)$ y sus parciales existen ahí, entonces $f_x(a, b) = 0$ y $f_y(a, b) = 0$.** La razón: si congelas $y = b$, la función de una variable $f(x, b)$ tiene un extremo en $x = a$, y por el teorema de Fermat su derivada, $f_x(a, b)$, es cero. Lo mismo con $x = a$ congelada.
+
+Al revés no vale. Un punto crítico puede no ser extremo: un **punto de silla** es un punto crítico donde, en todo disco alrededor, la función toma valores mayores y menores que $f(a, b)$.
+
+Para hallar los puntos críticos se resuelve el sistema $f_x = 0$, $f_y = 0$, y se añaden los puntos donde alguna parcial no existe.
+
+![La silla z = x² − y² con su punto crítico en el origen](fig-extremos-relativos-01.svg)
+<!-- FIGURA:
+Tipo: ilustración, ancho 340. La silla z = x² − y² sobre el cuadrado −1.5 ≤ x ≤ 1.5, −1.5 ≤ y ≤ 1.5.
+Elementos: tres ejes en perspectiva que salen del origen, cada uno con punta, como en la lección "El espacio tridimensional: puntos, distancia y esferas". El borde de la superficie, que son cuatro parábolas: sobre x = ±1.5, la parábola z = 2.25 − y² (abierta hacia abajo); sobre y = ±1.5, la parábola z = x² − 2.25 (abierta hacia arriba). Los tramos del borde que quedan detrás, en línea discontinua. Dos trazas en línea continua: en el plano y = 0, la parábola z = x² de x = −1.5 a x = 1.5, abierta hacia arriba; en el plano x = 0, la parábola z = −y² de y = −1.5 a y = 1.5, abierta hacia abajo. Un punto negro en el origen, donde se cruzan las dos trazas, sin caja porque está sobre ellas.
+Valores: ninguno.
+Flechas: ninguna.
+Etiquetas: letras "x", "y" y "z" junto a la punta de cada eje. "y = 0" junto a la parábola que sube y "x = 0" junto a la que baja. En una esquina libre, arriba a la izquierda, "z = x² − y²".
+-->
+
+En la figura, la superficie $z = x^2 - y^2$ tiene el plano tangente horizontal en el origen. Por la traza $y = 0$ el origen es el fondo de una parábola; por la traza $x = 0$, la cima de otra. Es un punto de silla.
+
+:::idea
+Los extremos locales de una función de dos variables solo pueden estar en puntos críticos: donde $\nabla f = \vec{0}$ o donde una parcial no existe. Pero no todo punto crítico es extremo: puede ser un punto de silla.
+:::
+
+## Ejemplo guiado
+
+### Ejemplo 1. Un mínimo
+
+**Enunciado.** Halla los puntos críticos de $f(x, y) = x^2 + y^2 - 2x + 4y + 7$ y di si son extremos.
+
+**Paso 1. Parciales.** $f_x = 2x - 2$ y $f_y = 2y + 4$. Existen en todo el plano.
+
+**Paso 2. Igualar a cero.** $2x - 2 = 0$ da $x = 1$, y $2y + 4 = 0$ da $y = -2$. Un solo punto crítico: $(1, -2)$, con $f(1, -2) = 1 + 4 - 2 - 8 + 7 = 2$.
+
+**Paso 3. Clasificar.** Completando cuadrados, como en la lección "División de polinomios y completar el cuadrado": $f = (x - 1)^2 + (y + 2)^2 + 2$. Los dos cuadrados son 0 o positivos, así que $f \ge 2$ en todo el plano, y vale 2 solo en $(1, -2)$.
+
+**Comprobación.** $f(2, -2) = 4 + 4 - 4 - 8 + 7 = 3$ y $f(1, -1) = 1 + 1 - 2 - 4 + 7 = 3$: los vecinos están más arriba.
+
+**Respuesta:** $\boxed{\text{mínimo } 2 \text{ en } (1, -2)}$
+
+### Ejemplo 2. Una silla
+
+**Enunciado.** Halla los puntos críticos de $f(x, y) = x^2 - y^2$ y clasifícalos.
+
+**Paso 1. Parciales.** $f_x = 2x$ y $f_y = -2y$: se anulan solo en $(0, 0)$, donde $f = 0$.
+
+**Paso 2. Por el eje $x$.** $f(x, 0) = x^2$, positiva salvo en 0: en esa dirección, el origen es un mínimo.
+
+**Paso 3. Por el eje $y$.** $f(0, y) = -y^2$, negativa salvo en 0: en esa dirección, un máximo.
+
+**Paso 4. Concluir.** En cualquier disco alrededor del origen hay puntos con $f > 0$ y puntos con $f < 0$: no es extremo. Es un punto de silla.
+
+**Comprobación.** $f(0.1, 0) = 0.01 > 0$ y $f(0, 0.1) = -0.01 < 0$, por chico que sea el paso.
+
+**Respuesta:** $\boxed{(0, 0) \text{ es un punto de silla}}$
+
+## Errores comunes
+
+:::cuidado
+- **Creer que gradiente cero es extremo.** Es solo candidato. La silla tiene gradiente cero y no es extremo.
+- **Resolver solo $f_x = 0$.** Un punto crítico necesita las dos parciales en cero a la vez. Hay que resolver el sistema.
+- **Perder soluciones al dividir.** En $f_x = y(1 - x^2) = 0$, la ecuación se cumple con $y = 0$ **o** con $x = \pm 1$. Si divides entre $y$, pierdes el caso $y = 0$.
+- **Olvidar los puntos donde no hay derivada.** Un cono como $\sqrt{x^2 + y^2}$ tiene su mínimo en la punta, donde las parciales no existen (ejercicio 4).
+:::
+
+## En la práctica
+
+:::practica
+En un mapa topográfico, las cimas y los hoyos aparecen como curvas de nivel cerradas que se encogen hasta un punto. Los pasos de montaña, por donde suelen ir las carreteras, son puntos de silla: el sitio más bajo para cruzar de un valle a otro.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+Halla el punto crítico de $f(x, y) = 3x^2 + 2y^2 - 6x + 8y$ y di qué es.
+
+:::solucion
+**Paso 1.** $f_x = 6x - 6 = 0$ da $x = 1$; $f_y = 4y + 8 = 0$ da $y = -2$.
+
+**Paso 2.** $f(1, -2) = 3 + 8 - 6 - 16 = -11$.
+
+**Paso 3.** Completando cuadrados: $f = 3(x - 1)^2 + 2(y + 2)^2 - 11$, que es $-11$ o más.
+
+**Comprobación.** $f(0, 0) = 0$, mayor que $-11$.
+
+**Respuesta:** $\boxed{\text{mínimo } -11 \text{ en } (1, -2)}$
+:::
+
+### Ejercicio 2 (nivel 2)
+
+Halla los puntos críticos de $f(x, y) = x^3 - 3x + y^2$.
+
+:::solucion
+**Paso 1.** $f_x = 3x^2 - 3$ y $f_y = 2y$.
+
+**Paso 2.** $3x^2 - 3 = 0$ da $x = 1$ o $x = -1$; $2y = 0$ da $y = 0$.
+
+**Comprobación.** En $(1, 0)$: $f_x = 3 - 3 = 0$ y $f_y = 0$. En $(-1, 0)$: igual.
+
+**Respuesta:** $\boxed{(1, 0) \text{ y } (-1, 0)}$. Se clasifican en la lección siguiente.
+:::
+
+### Ejercicio 3 (nivel 2)
+
+Halla y clasifica el punto crítico de $f(x, y) = xy$.
+
+:::solucion
+**Paso 1.** $f_x = y$ y $f_y = x$: los dos son cero solo en $(0, 0)$, donde $f = 0$.
+
+**Paso 2.** Sobre la recta $y = x$, $f = x^2 > 0$. Sobre $y = -x$, $f = -x^2 < 0$.
+
+**Paso 3.** Cerca del origen hay valores mayores y menores que 0: es un punto de silla.
+
+**Comprobación.** $f(0.1, 0.1) = 0.01$ y $f(0.1, -0.1) = -0.01$.
+
+**Respuesta:** $\boxed{(0, 0) \text{ es un punto de silla}}$
+:::
+
+### Ejercicio 4 (nivel 2)
+
+Halla los puntos críticos de $f(x, y) = \sqrt{x^2 + y^2}$ y di qué son.
+
+:::solucion
+**Paso 1.** Fuera del origen, $f_x = \dfrac{x}{\sqrt{x^2 + y^2}}$ y $f_y = \dfrac{y}{\sqrt{x^2 + y^2}}$. No se anulan a la vez: harían falta $x = 0$ e $y = 0$, que es el origen.
+
+**Paso 2.** En el origen, $f(x, 0) = \lvert x \rvert$, que no tiene derivada en 0: $f_x(0, 0)$ no existe. El origen es punto crítico.
+
+**Paso 3.** $f \ge 0$ en todo el plano y $f(0, 0) = 0$: es un mínimo.
+
+**Comprobación.** La gráfica es un cono con la punta hacia abajo en el origen: el mínimo está en la punta, donde no hay plano tangente.
+
+**Respuesta:** $\boxed{\text{mínimo } 0 \text{ en } (0, 0), \text{ donde las parciales no existen}}$
+:::
+
+### Ejercicio 5 (nivel 3)
+
+Halla todos los puntos críticos de $f(x, y) = xy\,e^{-(x^2 + y^2)/2}$.
+
+:::solucion
+**Paso 1. $f_x$.** Por la regla del producto, con $\dfrac{\partial}{\partial x} e^{-(x^2 + y^2)/2} = -x\,e^{-(x^2 + y^2)/2}$:
+
+$$ f_x = y\,e^{-(x^2 + y^2)/2} - x^2 y\,e^{-(x^2 + y^2)/2} = y(1 - x^2)\,e^{-(x^2 + y^2)/2} $$
+
+**Paso 2. $f_y$.** Igual, cambiando los papeles: $f_y = x(1 - y^2)\,e^{-(x^2 + y^2)/2}$.
+
+**Paso 3. Igualar a cero.** La exponencial nunca es cero. Queda $y(1 - x^2) = 0$ y $x(1 - y^2) = 0$.
+
+- Si $y = 0$, la segunda pide $x = 0$: el punto $(0, 0)$.
+- Si $y$ no es cero, la primera pide $x = \pm 1$; entonces la segunda pide $1 - y^2 = 0$, o sea $y = \pm 1$: los cuatro puntos $(\pm 1, \pm 1)$.
+
+**Comprobación.** En $(1, -1)$: $f_x = -1 \cdot 0 \cdot e^{-1} = 0$ y $f_y = 1 \cdot 0 \cdot e^{-1} = 0$.
+
+**Respuesta:** $\boxed{(0, 0), \ (1, 1), \ (1, -1), \ (-1, 1), \ (-1, -1)}$. Se clasifican en la lección siguiente.
+:::
+
+## Resumen
+
+- Un extremo local con parciales es un punto donde $\nabla f = \vec{0}$: el plano tangente es horizontal.
+- Punto crítico: gradiente cero o alguna parcial que no existe.
+- Un punto crítico puede ser máximo, mínimo o punto de silla.

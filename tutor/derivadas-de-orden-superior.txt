@@ -1,0 +1,111 @@
+# Derivadas de orden superior
+
+En esta lección aprendes a derivar una derivada. La derivada de $f'$ es la segunda derivada, y se puede seguir. La segunda derivada tiene un significado físico directo, la aceleración, y en "Concavidad, inflexión y criterio de la segunda derivada" dirá hacia dónde se curva una gráfica.
+
+## La idea
+
+La derivada de la posición es la velocidad: cuánto cambia la posición por segundo. Pero la velocidad también cambia: cuando aceleras un carro, la aguja del velocímetro sube. El ritmo de cambio de la velocidad es la aceleración, y es la derivada de la derivada de la posición.
+
+:::analogia
+Es como los precios. Que los precios suban es una cosa (primera derivada positiva). Que suban cada vez más rápido es otra (segunda derivada positiva). Las noticias económicas hablan de las dos, aunque no las llamen así.
+:::
+
+## Cómo se escribe
+
+| Orden | Con prima | Con Leibniz |
+|---|---|---|
+| Segunda | $f''(x)$ | $\dfrac{d^2y}{dx^2}$ |
+| Tercera | $f'''(x)$ | $\dfrac{d^3y}{dx^3}$ |
+| Cuarta y siguientes | $f^{(4)}(x)$, $f^{(n)}(x)$ | $\dfrac{d^4y}{dx^4}$, $\dfrac{d^ny}{dx^n}$ |
+
+Desde la cuarta, el orden va entre paréntesis como exponente, para no llenar la letra de primas. El paréntesis dice que no es una potencia.
+
+**Movimiento.** Si $s(t)$ es la posición, la velocidad es $v = \dfrac{ds}{dt}$ y la aceleración es $a = \dfrac{dv}{dt} = \dfrac{d^2s}{dt^2}$. En esta lección la letra $a$ es solo la aceleración.
+
+**Patrones.** A veces, al derivar varias veces, los resultados se repiten o siguen una regla. Se calculan las primeras derivadas, se mira el patrón y se escribe con palabras o con una fórmula.
+
+:::idea
+La segunda derivada es la derivada de la derivada: $f''(x)$ o $\dfrac{d^2y}{dx^2}$. La aceleración es la segunda derivada de la posición. Desde la cuarta se escribe $f^{(n)}(x)$.
+:::
+
+## Ejemplo guiado
+
+**Enunciado.** a) Halla $f''$ y $f'''$ para $f(x) = x^4 - 2x^3$. b) Un móvil tiene posición $s(t) = t^3 - 6t^2 + 9t$ m, con $t$ en segundos. Halla su velocidad y su aceleración en $t = 1$ s.
+
+**Paso 1. a).** $f'(x) = 4x^3 - 6x^2$, $f''(x) = 12x^2 - 12x$ y $f'''(x) = 24x - 12$.
+
+**Paso 2. b), velocidad.** $v = 3t^2 - 12t + 9$. En $t = 1$: $3 - 12 + 9 = 0$ m/s.
+
+**Paso 3. b), aceleración.** $a = 6t - 12$. En $t = 1$: $-6$ m/s².
+
+**Comprobación.** En $t = 1$ el móvil está quieto un instante y su velocidad está bajando: en $t = 1.1$ s, $v = 3.63 - 13.2 + 9 = -0.57$ m/s. Empieza a ir hacia atrás, como dice la aceleración negativa.
+
+**Respuesta:** a) $\boxed{f''(x) = 12x^2 - 12x,\ f'''(x) = 24x - 12}$. b) $\boxed{v = 0\ \text{m/s},\ a = -6\ \text{m/s}^2}$
+
+## Errores comunes
+
+:::cuidado
+- **Confundir $f''(x)$ con $[f'(x)]^2$.** Es derivar dos veces, no elevar al cuadrado.
+- **Leer $f^{(4)}$ como una potencia.** El paréntesis indica el orden de la derivada.
+- **Pensar que velocidad cero quiere decir aceleración cero.** En el ejemplo $v = 0$ y $a = -6$ m/s²: es el instante en que el móvil da la vuelta.
+- **Escribir $\dfrac{d^2y}{dx^2}$ como $\dfrac{d^2y}{d^2x}$.** El 2 de abajo va en la $x$: es $dx$ al cuadrado.
+:::
+
+## En la práctica
+
+:::practica
+La segunda derivada aparece en la segunda ley de Newton: la fuerza es la masa por la aceleración, que es la segunda derivada de la posición. Por eso las ecuaciones del movimiento, de los resortes y de los circuitos con inductores y capacitores tienen segundas derivadas.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+Halla la segunda derivada de $\sin 2x$.
+
+:::solucion
+**Paso 1.** Primera: $2\cos 2x$.
+
+**Paso 2.** Segunda: $2 \cdot (-\sin 2x) \cdot 2 = -4\sin 2x$.
+
+**Comprobación.** La segunda derivada es $-4$ veces la función: con $\sin x$ sería $-1$ veces, y el 2 de dentro sale dos veces.
+
+**Respuesta:** $\boxed{-4\sin 2x}$
+:::
+
+### Ejercicio 2 (nivel 2)
+
+Halla las cuatro primeras derivadas de $e^{-x}$.
+
+:::solucion
+**Paso 1.** $f' = -e^{-x}$, $f'' = e^{-x}$, $f''' = -e^{-x}$, $f^{(4)} = e^{-x}$.
+
+**Paso 2. Patrón.** Cada derivada cambia el signo. Las de orden par son $e^{-x}$ y las de orden impar, $-e^{-x}$.
+
+**Comprobación.** En $x = 0$ dan $-1, 1, -1, 1$.
+
+**Respuesta:** $\boxed{f^{(4)}(x) = e^{-x}}$; la cuarta vuelve a la función.
+:::
+
+### Ejercicio 3 (nivel 3)
+
+Halla la tercera y la cuarta derivada de $\dfrac{1}{x}$ y describe el patrón.
+
+:::solucion
+**Paso 1.** $f = x^{-1}$, $f' = -x^{-2}$, $f'' = 2x^{-3}$.
+
+**Paso 2.** $f''' = -6x^{-4}$ y $f^{(4)} = 24x^{-5}$.
+
+**Paso 3. Patrón.** El signo se alterna, empezando por menos en la primera. El número es $1$, $1 \cdot 2$, $1 \cdot 2 \cdot 3$, $1 \cdot 2 \cdot 3 \cdot 4$: el producto de los enteros de 1 hasta el orden. Y la potencia de abajo es el orden más uno.
+
+**Comprobación.** La quinta, con el patrón, sería $-\dfrac{1 \cdot 2 \cdot 3 \cdot 4 \cdot 5}{x^6} = -\dfrac{120}{x^6}$; derivando $24x^{-5}$ sale $-120x^{-6}$.
+
+**Respuesta:** $\boxed{f'''(x) = -\dfrac{6}{x^4},\ f^{(4)}(x) = \dfrac{24}{x^5}}$
+:::
+
+## Resumen
+
+- La segunda derivada es la derivada de la derivada: $f''(x)$ o $\dfrac{d^2y}{dx^2}$.
+- La aceleración es $\dfrac{d^2s}{dt^2}$.
+- Desde la cuarta se escribe $f^{(n)}(x)$.
+- Para un patrón, se calculan varias derivadas y se mira qué se repite.

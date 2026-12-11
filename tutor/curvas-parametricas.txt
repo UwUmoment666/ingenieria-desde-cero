@@ -1,0 +1,139 @@
+# Curvas paramétricas
+
+En esta lección aprendes otra manera de describir una curva: en lugar de dar $y$ en función de $x$, se dan $x$ y $y$ en función de una tercera variable, el parámetro $t$. Así se describen curvas que no son gráficas de funciones, como un círculo completo, y se dice además en qué sentido se recorren.
+
+## La idea
+
+Piensa en una hormiga que camina sobre una hoja. En cada instante $t$ está en un punto $(x, y)$. Su posición horizontal cambia con el tiempo, $x(t)$, y la vertical también, $y(t)$. El camino que deja es una curva, y las dos funciones dicen no solo por dónde pasa, sino cuándo y en qué sentido.
+
+:::analogia
+Es como las indicaciones de un GPS que dice "a los 3 minutos estarás aquí, a los 4 allá". La lista de lugares es la curva; los minutos son el parámetro. Dos rutas pueden pasar por los mismos lugares a ritmos distintos.
+:::
+
+## Cómo se escribe
+
+Una **curva paramétrica** es
+
+$$ x = x(t), \qquad y = y(t) $$
+
+con $t$ en un intervalo. $t$ es el **parámetro**. Cada valor de $t$ da un punto $(x(t), y(t))$.
+
+### Dibujarla
+
+1. Haz una tabla con varios valores de $t$, y calcula $x$ y $y$.
+2. Marca los puntos en orden de $t$ creciente y únelos.
+3. Pon flechas en el sentido en que crece $t$.
+
+### Eliminar el parámetro
+
+Para saber qué curva es, se busca una ecuación entre $x$ y $y$ sin $t$:
+
+- **Despejar:** si una de las dos es sencilla, se despeja $t$ y se sustituye en la otra.
+- **Identidad:** si aparecen $\cos t$ y $\sin t$, se usa $\cos^2 t + \sin^2 t = 1$.
+
+Al eliminar $t$ se puede perder información: el sentido del recorrido y, a veces, qué parte de la curva se recorre. Por eso se revisa el rango de $x$ y $y$.
+
+:::idea
+Una curva paramétrica da $x$ y $y$ en función de un parámetro $t$, y con eso también el sentido de recorrido. Para reconocerla, se elimina $t$ despejando o con una identidad, y se revisa qué parte de la curva se recorre.
+:::
+
+## Ejemplo guiado
+
+**Enunciado.** Dibuja la curva $x = t^2$, $y = 2t$ para $t$ de $-2$ a 2, y elimina el parámetro.
+
+**Paso 1. Tabla.**
+
+| $t$ | $(x, y)$ |
+|---|---|
+| $-2$ | $(4, -4)$ |
+| $-1$ | $(1, -2)$ |
+| 0 | $(0, 0)$ |
+| 1 | $(1, 2)$ |
+| 2 | $(4, 4)$ |
+
+**Paso 2. Sentido.** Al crecer $t$, $y = 2t$ crece: la curva se recorre de abajo hacia arriba.
+
+**Paso 3. Eliminar $t$.** De $y = 2t$, $t = \dfrac{y}{2}$. Sustituyendo: $x = \dfrac{y^2}{4}$. Es una parábola acostada, que abre hacia la derecha.
+
+![La curva x = t², y = 2t, una parábola acostada recorrida de abajo hacia arriba](fig-curvas-parametricas-01.svg)
+<!-- FIGURA:
+Tipo: gráfica, ancho 340, con la misma escala en los dos ejes.
+Elementos: eje x de −1 a 5 con marcas en 1, 2, 3 y 4. Eje y de −5 a 5 con marcas en −4, −2, 2 y 4. La curva x = y²/4 en línea continua, de (4, −4) a (4, 4), pasando por el origen. Puntos marcados en (4, −4), (1, −2), (0, 0), (1, 2) y (4, 4). Dos flechas pequeñas sobre la curva que indican el sentido de recorrido, hacia arriba: una en el tramo de (1, −2) a (0, 0) y otra en el tramo de (0, 0) a (1, 2).
+Valores: las marcas de los ejes llevan sus números.
+Flechas: las dos de sentido de recorrido sobre la curva, y las puntas de los ejes.
+Etiquetas: "t = −2" junto a (4, −4), a su derecha. "t = 0" junto al origen, a su izquierda. "t = 2" junto a (4, 4), a su derecha. Ejes con su letra junto a la punta.
+-->
+
+**Comprobación.** Con $t = 1$: $\dfrac{2^2}{4} = 1$, y el punto es $(1, 2)$. Los cinco puntos de la tabla cumplen $x = \dfrac{y^2}{4}$.
+
+**Respuesta:** $\boxed{x = \dfrac{y^2}{4}}$, recorrida de abajo hacia arriba.
+
+## Errores comunes
+
+:::cuidado
+- **Unir los puntos sin seguir el orden de $t$.** El orden de la tabla es el orden del recorrido.
+- **Olvidar las flechas.** Sin ellas se pierde el sentido, que es parte de la curva paramétrica.
+- **Confundir $t$ con $x$.** $t$ no se dibuja en ningún eje: solo sirve para calcular los puntos.
+- **Dar la ecuación sin restricciones.** En el ejercicio 3, $y = x^2$ solo vale con $x > 0$.
+:::
+
+## En la práctica
+
+:::practica
+La trayectoria de un proyectil, el movimiento de un brazo robótico o el camino de un punto de una rueda se describen así: posición horizontal y vertical en función del tiempo. Los programas de dibujo y las fuentes tipográficas de una computadora guardan las curvas en forma paramétrica, porque así pueden dar vuelta, cerrarse y cruzarse.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+Elimina el parámetro en $x = t + 1$, $y = 2t - 3$.
+
+:::solucion
+**Paso 1.** $t = x - 1$.
+
+**Paso 2.** $y = 2(x - 1) - 3 = 2x - 5$.
+
+**Comprobación.** Con $t = 0$: $(1, -3)$, y $2 \cdot 1 - 5 = -3$.
+
+**Respuesta:** $\boxed{y = 2x - 5}$, una recta.
+:::
+
+### Ejercicio 2 (nivel 2)
+
+Elimina el parámetro en $x = 2\cos t$, $y = 3\sin t$, con $t$ de 0 a $2\pi$.
+
+:::solucion
+**Paso 1. Despejar seno y coseno.** $\cos t = \dfrac{x}{2}$ y $\sin t = \dfrac{y}{3}$.
+
+**Paso 2. Identidad pitagórica.** $\left(\dfrac{x}{2}\right)^2 + \left(\dfrac{y}{3}\right)^2 = 1$.
+
+**Paso 3.** Es una elipse con centro en el origen, que corta el eje $x$ en $\pm 2$ y el eje $y$ en $\pm 3$. Con $t$ de 0 a $2\pi$ se recorre una vez, en sentido antihorario: empieza en $(2, 0)$ y en $t = \dfrac{\pi}{2}$ está en $(0, 3)$.
+
+**Comprobación.** Con $t = \dfrac{\pi}{4}$: $x = \sqrt{2}$ y $y = \dfrac{3\sqrt{2}}{2}$; $\dfrac{2}{4} + \dfrac{9/2}{9} = \dfrac{1}{2} + \dfrac{1}{2} = 1$.
+
+**Respuesta:** $\boxed{\dfrac{x^2}{4} + \dfrac{y^2}{9} = 1}$, recorrida una vez en sentido antihorario.
+:::
+
+### Ejercicio 3 (nivel 3)
+
+Elimina el parámetro en $x = e^t$, $y = e^{2t}$, con $t$ cualquier real, y di qué parte de la curva se recorre.
+
+:::solucion
+**Paso 1.** $e^{2t} = (e^t)^2$, así que $y = x^2$.
+
+**Paso 2. Qué parte.** $x = e^t$ siempre es positivo, y toma todos los valores positivos. Solo se recorre la mitad derecha de la parábola, sin el origen.
+
+**Paso 3. Sentido.** Al crecer $t$, $x$ crece: de izquierda a derecha.
+
+**Comprobación.** Con $t = 0$: $(1, 1)$, sobre $y = x^2$. Ningún $t$ da $x = 0$ ni $x$ negativo.
+
+**Respuesta:** $\boxed{y = x^2 \text{ con } x > 0}$, recorrida de izquierda a derecha.
+:::
+
+## Resumen
+
+- Una curva paramétrica es $x = x(t)$, $y = y(t)$; $t$ es el parámetro.
+- Se dibuja con una tabla, en orden de $t$, con flechas de sentido.
+- Para reconocerla se elimina $t$: despejando o con $\cos^2 t + \sin^2 t = 1$.
+- Al eliminar $t$, se revisa qué parte de la curva se recorre.

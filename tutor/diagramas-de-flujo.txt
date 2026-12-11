@@ -1,0 +1,171 @@
+# Diagramas de flujo
+
+Un algoritmo escrito en pasos se lee de arriba abajo, pero cuando tiene decisiones y repeticiones cuesta seguir el camino. Un diagrama de flujo lo dibuja. En esta lección aprendes sus cuatro figuras y a seguir y dibujar diagramas sencillos.
+
+## La idea
+
+Un **diagrama de flujo** es un algoritmo dibujado: cada paso es una figura y las flechas dicen a qué paso se va después. Las decisiones se ven como bifurcaciones y las repeticiones como flechas que vuelven hacia arriba.
+
+:::analogia
+Es como el mapa de una ruta con desvíos: en cada cruce hay un letrero que dice por dónde seguir según a dónde vas. No tienes que leer todas las instrucciones para ver que el camino se divide.
+:::
+
+## Cómo se escribe
+
+Se usan cuatro figuras:
+
+![Las cuatro figuras de un diagrama de flujo](fig-diagramas-de-flujo-01.svg)
+<!-- FIGURA:
+Tipo: ilustración, cuatro figuras en una fila con su nombre debajo, ancho 340.
+Elementos: de izquierda a derecha: un óvalo con el texto "inicio" dentro; un rectángulo con el texto "n = 0" dentro, en letra monoespaciada; un paralelogramo inclinado hacia la derecha con el texto "leer n" dentro; un rombo con el texto "n > 0" dentro, en letra monoespaciada. Todas del mismo alto.
+Valores: ninguno.
+Flechas: ninguna.
+Etiquetas: debajo de cada figura, su nombre, en dos renglones si hace falta: "inicio o fin" / "proceso" / "entrada o salida" / "decisión".
+-->
+
+- **Óvalo:** inicio y fin. Hay un solo inicio y un solo fin.
+- **Rectángulo:** un proceso, como una cuenta.
+- **Paralelogramo:** una entrada (leer un dato) o una salida (mostrar un resultado).
+- **Rombo:** una decisión, con una pregunta de sí o no. Salen dos flechas, una con "sí" y otra con "no".
+
+Las flechas unen las figuras en el orden en que se hacen. Una repetición, que en programación se llama **ciclo**, es una flecha que vuelve a un paso de más arriba.
+
+Dentro de los rectángulos y los rombos, las cuentas se escriben como se escriben en Python. `n = n + 1` se lee "n pasa a valer n más 1": no es una ecuación, es una orden. `>=` quiere decir "mayor o igual que" y `<=`, "menor o igual que".
+
+:::idea
+Un diagrama de flujo dibuja un algoritmo: óvalos para inicio y fin, rectángulos para procesos, paralelogramos para entrada y salida, y rombos para decidir. Una flecha que vuelve hacia arriba es un ciclo.
+:::
+
+## Ejemplo guiado
+
+**Enunciado.** Dibuja el diagrama de un algoritmo que lee una nota de 0 a 100 y muestra "aprobado" si es 60 o más y "reprobado" si no. Síguelo con 75 y con 40. En este ejemplo se aprueba con 60.
+
+**Paso 1. Entrada.** Un paralelogramo: leer la nota.
+
+**Paso 2. La decisión.** Un rombo con la pregunta `nota >= 60`.
+
+**Paso 3. Los dos caminos.** Por "sí", un paralelogramo que muestra "aprobado"; por "no", uno que muestra "reprobado". Los dos caminos llegan al mismo fin.
+
+![Diagrama de flujo que decide si una nota aprueba](fig-diagramas-de-flujo-02.svg)
+<!-- FIGURA:
+Tipo: diagrama de flujo, de arriba hacia abajo, ancho 340.
+Elementos: en una columna centrada, de arriba hacia abajo: óvalo "inicio"; paralelogramo "leer nota"; rombo "nota >= 60" (en letra monoespaciada). Debajo del rombo, dos paralelogramos lado a lado: a la izquierda "mostrar" / "aprobado" en dos renglones, y a la derecha "mostrar" / "reprobado" en dos renglones. Debajo de los dos, centrado, un óvalo "fin".
+Valores: ninguno.
+Flechas: todas de línea continua con punta. Del óvalo "inicio" al paralelogramo "leer nota", hacia abajo. De ahí al rombo, hacia abajo. Del vértice izquierdo del rombo sale una flecha que va a la izquierda y baja hasta el paralelogramo "aprobado", con el rótulo "sí" encima del tramo horizontal. Del vértice derecho sale otra que va a la derecha y baja hasta el paralelogramo "reprobado", con el rótulo "no" encima del tramo horizontal. De cada paralelogramo de abajo sale una flecha que baja y gira hacia el centro hasta el óvalo "fin".
+Etiquetas: "sí" y "no" como se dijo. Ninguna otra.
+-->
+
+**Paso 4. Síguelo.** Con 75: la pregunta `75 >= 60` es sí, muestra "aprobado". Con 40: `40 >= 60` es no, muestra "reprobado".
+
+**Comprobación.** El caso borde es 60: `60 >= 60` es sí, porque `>=` incluye el igual. Muestra "aprobado", como pide el enunciado.
+
+**Respuesta:** con 75 muestra "aprobado" y con 40, "reprobado".
+
+## Errores comunes
+
+:::cuidado
+- **Un rombo con una sola salida.** Toda decisión tiene dos caminos, "sí" y "no", y los dos tienen que llevar a algún lado.
+- **Confundir `>` con `>=`.** Con `nota > 60`, el 60 reprobaría. Prueba siempre el caso borde.
+- **Leer `n = n + 1` como ecuación.** No tiene solución como ecuación; como orden, quiere decir "súmale 1 a n".
+- **Un ciclo que no cambia nada.** Si dentro del ciclo nada cambia la pregunta del rombo, la respuesta siempre es la misma y el ciclo no termina.
+:::
+
+## En la práctica
+
+:::practica
+Los diagramas de flujo se usan para explicar un proceso a otras personas, también fuera de la programación: el arranque de una máquina, un protocolo de seguridad o los pasos de una práctica de laboratorio. En la Unidad 4 vuelven, cuando programes decisiones con `if` y ciclos con `while` y `for`: cada rombo se convierte en una de esas instrucciones.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+Sigue el diagrama. ¿Qué muestra si la temperatura es 28 °C? ¿Y si es 31 °C?
+
+![Diagrama de flujo que clasifica una temperatura](fig-diagramas-de-flujo-e1.svg)
+<!-- FIGURA:
+Tipo: diagrama de flujo, de arriba hacia abajo, ancho 340. Misma disposición que fig-diagramas-de-flujo-02.
+Elementos: en una columna centrada: óvalo "inicio"; paralelogramo "leer t"; rombo "t > 30" (en letra monoespaciada). Debajo del rombo, dos paralelogramos lado a lado: a la izquierda "mostrar" / "calor" y a la derecha "mostrar" / "normal", cada uno en dos renglones. Debajo, centrado, óvalo "fin".
+Valores: ninguno.
+Flechas: como en fig-diagramas-de-flujo-02: del vértice izquierdo del rombo al paralelogramo "calor", con "sí" encima del tramo horizontal; del vértice derecho al paralelogramo "normal", con "no" encima. De los dos paralelogramos al óvalo "fin".
+Etiquetas: a la derecha del paralelogramo "leer t", en una línea: "t en °C". "sí" y "no" como se dijo.
+-->
+
+:::solucion
+**Paso 1.** Con 28: `28 > 30` es no, así que va por la derecha y muestra "normal".
+
+**Paso 2.** Con 31: `31 > 30` es sí, y muestra "calor".
+
+**Comprobación.** Con exactamente 30, `30 > 30` es no: 30 °C cuenta como "normal".
+
+**Respuesta:** con 28 °C muestra "normal" y con 31 °C, "calor".
+:::
+
+### Ejercicio 2 (nivel 2)
+
+Sigue el diagrama.
+
+a) ¿Qué muestra?
+
+b) ¿Cuántas veces se hace la pregunta del rombo?
+
+![Diagrama de flujo con un ciclo que cuenta de 1 a 4](fig-diagramas-de-flujo-e2.svg)
+<!-- FIGURA:
+Tipo: diagrama de flujo con un ciclo, de arriba hacia abajo, ancho 340.
+Elementos: en una columna centrada, de arriba hacia abajo: (1) óvalo "inicio"; (2) rectángulo "n = 1"; (3) rombo "n <= 4"; (4) paralelogramo "mostrar n"; (5) rectángulo "n = n + 1". A la derecha del rombo, a su misma altura, (6) óvalo "fin". Los textos de los rectángulos y del rombo, y la "n" del paralelogramo, en letra monoespaciada.
+Valores: ninguno.
+Flechas: todas de línea continua con punta. De 1 a 2, de 2 a 3, hacia abajo. Del vértice inferior del rombo al paralelogramo 4, hacia abajo, con el rótulo "sí" a la derecha de la flecha. Del paralelogramo 4 al rectángulo 5, hacia abajo. Del vértice derecho del rombo al óvalo 6, hacia la derecha, con el rótulo "no" encima. Regreso del ciclo: del lado inferior del rectángulo 5 sale una línea que baja un poco, gira a la izquierda hasta pasar el borde izquierdo de las figuras, sube hasta la altura de la flecha que va del rectángulo 2 al rombo y gira a la derecha hasta tocar esa flecha, con punta al llegar.
+Etiquetas: "sí" y "no" como se dijo.
+-->
+
+:::solucion
+**Paso 1 (literal a).** Se sigue a mano y se anota $n$ cada vez que se pregunta el rombo:
+
+| Pregunta | $n$ | Respuesta del rombo |
+|---|---|---|
+| 1 | 1 | sí, muestra 1 |
+| 2 | 2 | sí, muestra 2 |
+| 3 | 3 | sí, muestra 3 |
+| 4 | 4 | sí, muestra 4 |
+| 5 | 5 | no, fin |
+
+**Paso 2 (literal b).** El rombo se preguntó cuatro veces con "sí" y una última con "no", la que termina el ciclo.
+
+**Comprobación.** El ciclo muestra los números de 1 a 4: cuatro vueltas. Siempre hay una pregunta más que vueltas, la que sale.
+
+**Respuesta:** a) muestra 1, 2, 3 y 4. b) $\boxed{5}$ veces.
+:::
+
+### Ejercicio 3 (nivel 3)
+
+Dibuja el diagrama de flujo de un algoritmo que lee dos números, $a$ y $b$, y muestra el mayor. Si son iguales, muestra "iguales". Síguelo con (4, 9), (9, 4) y (5, 5).
+
+:::solucion
+**Paso 1.** Hay tres resultados posibles, así que hacen falta dos decisiones. La primera pregunta si son iguales; si no lo son, la segunda pregunta cuál es mayor.
+
+**Paso 2.** El diagrama:
+
+![Diagrama de flujo que muestra el mayor de dos números o "iguales"](fig-diagramas-de-flujo-e3-s1.svg)
+<!-- FIGURA:
+Tipo: diagrama de flujo con dos decisiones, de arriba hacia abajo, ancho 340.
+Elementos: en una columna centrada, de arriba hacia abajo: óvalo "inicio"; paralelogramo "leer a, b"; rombo "a == b"; debajo, rombo "a > b"; debajo del segundo rombo, dos paralelogramos lado a lado: a la izquierda "mostrar a" y a la derecha "mostrar b". A la derecha del primer rombo, a su misma altura, un paralelogramo "mostrar" / "iguales" en dos renglones. Abajo, centrado, óvalo "fin". Los textos de los rombos en letra monoespaciada.
+Valores: ninguno.
+Flechas: todas de línea continua con punta. Del inicio al paralelogramo de lectura y de ahí al primer rombo, hacia abajo. Del vértice derecho del primer rombo al paralelogramo "iguales", con "sí" encima. Del vértice inferior del primer rombo al segundo rombo, hacia abajo, con "no" a la derecha de la flecha. Del vértice izquierdo del segundo rombo al paralelogramo "mostrar a", con "sí" encima del tramo horizontal; del vértice derecho al paralelogramo "mostrar b", con "no" encima. De "mostrar a" y "mostrar b" sendas flechas al óvalo "fin". Del paralelogramo "iguales" una flecha que baja por la derecha, por fuera de las demás figuras, y entra al óvalo "fin" por su lado derecho.
+Etiquetas: "sí" y "no" como se dijo.
+-->
+
+El `==` del primer rombo pregunta si son iguales. En Python se escribe con dos signos, porque uno solo es "pasa a valer".
+
+**Paso 3.** Se sigue con los tres casos. Con (4, 9): no son iguales, `4 > 9` es no, muestra 9. Con (9, 4): `9 > 4` es sí, muestra 9. Con (5, 5): son iguales, muestra "iguales".
+
+**Comprobación.** Cada uno de los tres caminos se usó una vez, y cada rombo tiene sus dos salidas conectadas.
+
+**Respuesta:** el diagrama de la figura, que muestra 9, 9 e "iguales" en los tres casos.
+:::
+
+## Resumen
+
+- Un diagrama de flujo dibuja un algoritmo con cuatro figuras: óvalo (inicio y fin), rectángulo (proceso), paralelogramo (entrada y salida) y rombo (decisión).
+- De cada rombo salen dos flechas, "sí" y "no".
+- Un ciclo es una flecha que vuelve hacia arriba, y necesita algo que cambie la respuesta del rombo para terminar.
+- Las cuentas se escriben como en Python: `n = n + 1` quiere decir "n pasa a valer n más 1".

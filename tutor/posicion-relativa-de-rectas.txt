@@ -1,0 +1,177 @@
+# Posición relativa de dos rectas
+
+En esta lección comparas dos rectas del espacio. En el plano, dos rectas o son paralelas o se cortan. En el espacio aparece un tercer caso que no existe en el plano, y aprendes a distinguir los tres.
+
+## La idea
+
+Un puente pasa por encima de una avenida. El puente es recto, la avenida también, no son paralelos y sin embargo nunca se tocan: uno va por arriba del otro. En el espacio, dos rectas así se llaman **rectas que se cruzan**. Algunos libros las llaman rectas alabeadas.
+
+:::analogia
+Toma dos lápices. Si los pones sobre la mesa, o son paralelos o se tocan si los alargas. Pero si levantas uno y lo giras, puedes ponerlos de modo que no sean paralelos y nunca se toquen. Eso es posible porque tienes una dimensión más.
+:::
+
+## Cómo se escribe
+
+Toma $L_1$: $\vec{r}_1 + t\,\vec{d}_1$ y $L_2$: $\vec{r}_2 + s\,\vec{d}_2$. Cada recta tiene su propio parámetro, porque no tienen por qué llegar al mismo punto con el mismo número.
+
+Se decide en dos preguntas:
+
+1. **¿Los directores son paralelos?** Es decir, ¿uno es un múltiplo del otro? Si lo son, las rectas son paralelas, o son la misma recta si un punto de una está en la otra.
+2. **Si no lo son, ¿tienen un punto común?** Se igualan las tres coordenadas: es un sistema de tres ecuaciones con dos incógnitas, $t$ y $s$. Se resuelven dos de ellas y se prueba la tercera.
+   - Si la tercera se cumple, **se cortan**, y el punto sale con ese $t$.
+   - Si no se cumple, **se cruzan**.
+
+![Tres posiciones de dos rectas en el espacio](fig-posicion-relativa-de-rectas-01.svg)
+<!-- FIGURA:
+Tipo: ilustración en tres paneles lado a lado, ancho 520. Sin ejes.
+Elementos: panel izquierdo: dos rectas continuas paralelas, inclinadas hacia arriba a la derecha. Panel del centro: dos rectas continuas que se cortan en un punto, marcado con un punto negro pequeño. Panel derecho: una recta continua casi horizontal, y otra recta que pasa por delante de ella, inclinada hacia arriba a la derecha; donde la recta de atrás pasaría detrás de la de delante, su trozo va en línea discontinua, para que se vea que no se tocan.
+Valores: ninguno.
+Flechas: ninguna.
+Etiquetas: debajo de cada panel, "paralelas", "se cortan" y "se cruzan".
+-->
+
+### Ángulo entre dos rectas
+
+Es el ángulo entre sus directores, sacado del producto punto. Se usa el valor absoluto, para que salga entre $0$ y $\dfrac{\pi}{2}$, porque dos rectas forman dos ángulos y se da el menor:
+
+$$ \cos\theta = \frac{\lvert \vec{d}_1 \cdot \vec{d}_2 \rvert}{\lvert \vec{d}_1 \rvert \, \lvert \vec{d}_2 \rvert} $$
+
+Dos rectas que se cruzan también tienen ángulo: el de sus direcciones.
+
+:::idea
+Primero se miran los directores: si son paralelos, las rectas son paralelas. Si no, se igualan las coordenadas: con solución se cortan, sin solución se cruzan.
+:::
+
+## Ejemplo guiado
+
+### Ejemplo 1. Dos rectas que se cortan
+
+**Enunciado.** $L_1$: $x = 1 + t$, $y = t$, $z = 2 - t$. $L_2$: $x = 7 + s$, $y = 4$, $z = -6 - 2s$. ¿Cómo están? Si se cortan, halla el punto y el ángulo.
+
+**Paso 1. Directores.** $\vec{d}_1 = \hat{x} + \hat{y} - \hat{z}$ y $\vec{d}_2 = \hat{x} - 2\,\hat{z}$. No son múltiplos: en $\hat{y}$ uno tiene 1 y el otro 0.
+
+**Paso 2. Iguala $x$ e $y$.** $1 + t = 7 + s$ y $t = 4$. Entonces $s = -2$.
+
+**Paso 3. Prueba $z$.** $2 - 4 = -2$ y $-6 - 2(-2) = -2$. Se cumple: se cortan.
+
+**Paso 4. Punto.** Con $t = 4$: $(5, 4, -2)$.
+
+**Paso 5. Ángulo.** $\vec{d}_1 \cdot \vec{d}_2 = 1 + 0 + 2 = 3$, $\lvert \vec{d}_1 \rvert = \sqrt{3}$, $\lvert \vec{d}_2 \rvert = \sqrt{5}$. $\cos\theta = \dfrac{3}{\sqrt{15}}$, así que $\theta = \arccos\dfrac{3}{\sqrt{15}} \approx 39.2^\circ$.
+
+**Comprobación.** Con $s = -2$ en $L_2$: $(5, 4, -2)$, el mismo punto.
+
+**Respuesta:** se cortan en $\boxed{(5, 4, -2)}$ con $\boxed{\theta = \arccos\dfrac{3}{\sqrt{15}} \approx 39.2^\circ}$
+
+### Ejemplo 2. Dos rectas que se cruzan
+
+**Enunciado.** La misma $L_1$ y $L_3$: $x = 2s$, $y = 1 + s$, $z = s$.
+
+**Paso 1. Directores.** $\hat{x} + \hat{y} - \hat{z}$ y $2\,\hat{x} + \hat{y} + \hat{z}$: no son paralelos.
+
+**Paso 2. Iguala $y$ y $z$.** $t = 1 + s$ y $2 - t = s$. Sumando: $2 = 1 + 2s$, $s = \dfrac{1}{2}$ y $t = \dfrac{3}{2}$.
+
+**Paso 3. Prueba $x$.** $1 + \dfrac{3}{2} = \dfrac{5}{2}$ y $2 \cdot \dfrac{1}{2} = 1$. No coinciden: no hay punto común.
+
+**Comprobación.** Cualquier otro par de ecuaciones lleva a la misma contradicción: el sistema no tiene solución.
+
+**Respuesta:** $\boxed{\text{se cruzan}}$
+
+## Errores comunes
+
+:::cuidado
+- **Usar el mismo parámetro en las dos rectas.** Con un solo $t$ buscas dos móviles que estén en el mismo sitio en el mismo instante, que es otra pregunta.
+- **No probar la tercera ecuación.** Dos ecuaciones casi siempre tienen solución; la tercera es la que decide.
+- **Decir "se cortan" porque no son paralelas.** En el espacio también pueden cruzarse.
+- **Dar el ángulo mayor.** Con el valor absoluto sale el menor, que es el que se da.
+:::
+
+## En la práctica
+
+:::practica
+Los programas que planifican rutas de drones o de cables en un edificio revisan si dos tramos rectos se cortan o solo se cruzan. En la lección "Distancia entre rectas y entre planos" medirás qué tan cerca pasan dos rectas que se cruzan.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+¿Cómo están $\vec{r} = \hat{x} + t\,(2\,\hat{x} - 4\,\hat{y} + 6\,\hat{z})$ y $\vec{r} = \hat{y} + \hat{z} + s\,(-\hat{x} + 2\,\hat{y} - 3\,\hat{z})$?
+
+:::solucion
+**Paso 1. Directores.** $2\,\hat{x} - 4\,\hat{y} + 6\,\hat{z} = -2\,(-\hat{x} + 2\,\hat{y} - 3\,\hat{z})$: son paralelos.
+
+**Paso 2. ¿Misma recta?** ¿Está $(0, 1, 1)$ en la primera? De $x$: $1 + 2t = 0$, $t = -\dfrac{1}{2}$. Entonces $y = 0 - 4\left(-\dfrac{1}{2}\right) = 2$, que no es 1. No está.
+
+**Comprobación.** Las dos rectas tienen la misma dirección y un punto de una no está en la otra.
+
+**Respuesta:** $\boxed{\text{paralelas distintas}}$
+:::
+
+### Ejercicio 2 (nivel 2)
+
+Halla el punto de corte de $x = 1 + t$, $y = 2 - t$, $z = 3 + 2t$ y $x = 4 + 2s$, $y = 2 + s$, $z = 4 - s$.
+
+:::solucion
+**Paso 1. Iguala $y$.** $2 - t = 2 + s$, así que $s = -t$.
+
+**Paso 2. Iguala $x$.** $1 + t = 4 - 2t$, $t = 1$ y $s = -1$.
+
+**Paso 3. Prueba $z$.** $3 + 2 = 5$ y $4 + 1 = 5$. Se cumple.
+
+**Comprobación.** Con $t = 1$: $(2, 1, 5)$; con $s = -1$: $(2, 1, 5)$.
+
+**Respuesta:** $\boxed{(2, 1, 5)}$
+:::
+
+### Ejercicio 3 (nivel 2)
+
+Halla el ángulo entre dos rectas con directores $\hat{x} + 2\,\hat{y} + 2\,\hat{z}$ y $2\,\hat{x} - \hat{y} + 2\,\hat{z}$.
+
+:::solucion
+**Paso 1.** Producto punto: $2 - 2 + 4 = 4$.
+
+**Paso 2.** Magnitudes: $\sqrt{1 + 4 + 4} = 3$ y $\sqrt{4 + 1 + 4} = 3$.
+
+**Paso 3.** $\cos\theta = \dfrac{4}{9}$.
+
+**Comprobación.** $\dfrac{4}{9}$ está entre 0 y 1, así que el ángulo está entre 0 y $\dfrac{\pi}{2}$.
+
+**Respuesta:** $\boxed{\theta = \arccos\dfrac{4}{9} \approx 63.6^\circ}$
+:::
+
+### Ejercicio 4 (nivel 2)
+
+¿Cómo están el eje $x$ y la recta $x = 0$, $y = 1$, $z = 1 + s$?
+
+:::solucion
+**Paso 1. Directores.** $\hat{x}$ y $\hat{z}$: no son paralelos.
+
+**Paso 2. Iguala.** El eje $x$ es $x = t$, $y = 0$, $z = 0$. La $y$ pide $0 = 1$: imposible.
+
+**Comprobación.** La segunda recta tiene siempre $y = 1$ y el eje $x$ siempre $y = 0$: nunca coinciden.
+
+**Respuesta:** $\boxed{\text{se cruzan}}$
+:::
+
+### Ejercicio 5 (nivel 3)
+
+¿Para qué valor de $k$ se cortan $x = 1 + t$, $y = t$, $z = t$ y $x = s$, $y = 1 - s$, $z = k + s$? ¿En qué punto?
+
+:::solucion
+**Paso 1. Iguala $x$ e $y$.** $1 + t = s$ y $t = 1 - s$. Sustituyendo: $t = 1 - 1 - t$, así que $t = 0$ y $s = 1$.
+
+**Paso 2. La tercera fija $k$.** $z$: $0 = k + 1$, $k = -1$.
+
+**Paso 3. Punto.** Con $t = 0$: $(1, 0, 0)$.
+
+**Comprobación.** Con $s = 1$ y $k = -1$ en la segunda: $(1, 0, 0)$.
+
+**Respuesta:** $\boxed{k = -1}$, en $\boxed{(1, 0, 0)}$
+:::
+
+## Resumen
+
+- En el espacio, dos rectas son paralelas, se cortan o se cruzan.
+- Directores múltiplos uno del otro: paralelas (o la misma recta).
+- Si no, se igualan las coordenadas con dos parámetros distintos: con solución se cortan, sin solución se cruzan.
+- El ángulo entre rectas sale de $\cos\theta = \dfrac{\lvert \vec{d}_1 \cdot \vec{d}_2 \rvert}{\lvert \vec{d}_1 \rvert \, \lvert \vec{d}_2 \rvert}$, entre $0$ y $\dfrac{\pi}{2}$.

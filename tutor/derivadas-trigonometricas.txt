@@ -1,0 +1,161 @@
+# Derivadas trigonométricas
+
+En esta lección aprendes a derivar las seis funciones trigonométricas. Las dos primeras, seno y coseno, salen de la definición con los límites de "Límites trigonométricos". Las otras cuatro salen de esas dos con la regla del cociente. Todo en radianes.
+
+## La idea
+
+Mira la gráfica del seno. En $x = 0$ sube con pendiente 1. En $x = \frac{\pi}{2}$ está en su cima y su pendiente es 0. En $x = \pi$ baja con pendiente $-1$. Esos valores, 1, 0 y $-1$, son justo $\cos 0$, $\cos\frac{\pi}{2}$ y $\cos\pi$. La pendiente del seno es el coseno.
+
+:::analogia
+Es como una rueda que gira con un punto pintado. La altura del punto sube y baja como un seno. Su velocidad vertical es máxima cuando el punto pasa por la altura del centro y es cero arriba y abajo, donde el punto da la vuelta: esa velocidad sube y baja como un coseno.
+:::
+
+## Cómo se escribe
+
+### Seno y coseno
+
+$$ \frac{d}{dx}[\sin x] = \cos x \qquad \frac{d}{dx}[\cos x] = -\sin x $$
+
+**Por qué la del seno.** Con el seno de una suma, de "Identidades trigonométricas":
+
+$$ \frac{\sin(x + h) - \sin x}{h} = \sin x \cdot \frac{\cos h - 1}{h} + \cos x \cdot \frac{\sin h}{h} $$
+
+Por "Límites trigonométricos", $\frac{\cos h - 1}{h} \to 0$ y $\frac{\sin h}{h} \to 1$. Queda $\sin x \cdot 0 + \cos x \cdot 1 = \cos x$. La del coseno sale igual, con el coseno de una suma.
+
+![Las gráficas de sin x y cos x en un periodo](fig-derivadas-trigonometricas-01.svg)
+<!-- FIGURA:
+Tipo: gráfica, ancho 340.
+Elementos: eje x de 0 a 2π con marcas en π/2, π, 3π/2 y 2π. Eje y de −1.5 a 1.5 con marcas en −1 y 1. La curva y = sin x en línea continua y la curva y = cos x en línea discontinua, las dos de x = 0 a x = 2π. Comprobación: el seno tiene su cima en (π/2, 1), donde el coseno vale 0; el seno cruza el eje en π, donde el coseno vale −1.
+Valores: las marcas de los ejes llevan sus números.
+Flechas: ninguna, salvo las puntas de los ejes.
+Etiquetas: "sin x" junto a la curva continua, cerca de (π/2, 1.15). "cos x" junto a la curva discontinua, cerca de (0.3, 1.15). Ejes con su letra junto a la punta.
+-->
+
+### Las otras cuatro
+
+| Función | Derivada |
+|---|---|
+| $\tan x$ | $\sec^2 x$ |
+| $\cot x$ | $-\csc^2 x$ |
+| $\sec x$ | $\sec x \tan x$ |
+| $\csc x$ | $-\csc x \cot x$ |
+
+Salen escribiéndolas con seno y coseno y usando la regla del cociente. Una ayuda para recordarlas: las que empiezan con "c" (coseno, cotangente, cosecante) llevan signo menos.
+
+:::idea
+$(\sin x)' = \cos x$ y $(\cos x)' = -\sin x$, con $x$ en radianes. Las demás salen con el cociente: $(\tan x)' = \sec^2 x$, $(\cot x)' = -\csc^2 x$, $(\sec x)' = \sec x\tan x$ y $(\csc x)' = -\csc x\cot x$.
+:::
+
+## Ejemplo guiado
+
+**Enunciado.** Deduce $(\cos x)' = -\sin x$ con la definición.
+
+**Paso 1. Coseno de una suma.** $\cos(x + h) = \cos x\cos h - \sin x\sin h$.
+
+**Paso 2. Restar y separar.**
+
+$$ \frac{\cos(x + h) - \cos x}{h} = \cos x \cdot \frac{\cos h - 1}{h} - \sin x \cdot \frac{\sin h}{h} $$
+
+**Paso 3. Límites.** $\cos x \cdot 0 - \sin x \cdot 1 = -\sin x$.
+
+**Comprobación.** En $x = \frac{\pi}{2}$ la derivada es $-1$: el coseno cruza ahí el eje bajando, con la misma inclinación con que el seno sube en 0.
+
+**Respuesta:** $\boxed{\dfrac{d}{dx}[\cos x] = -\sin x}$
+
+## Errores comunes
+
+:::cuidado
+- **Olvidar el menos del coseno.** $(\cos x)' = -\sin x$.
+- **Derivar en grados.** Las fórmulas solo valen en radianes: los límites de la Unidad 1 que las sostienen son en radianes.
+- **Escribir $(\tan x)' = \sec x$.** Es $\sec^2 x$, el cuadrado.
+- **Derivar $\sin x \cos x$ como $\cos x \cdot (-\sin x)$.** Es un producto: lleva dos términos.
+:::
+
+## En la práctica
+
+:::practica
+En un circuito de corriente alterna, si el voltaje de un capacitor es una sinusoide, la corriente depende de su ritmo de cambio, que es otra sinusoide corrida un cuarto de periodo. Ese corrimiento sale de que la derivada del seno es el coseno. Es el desfase de 90° que en Circuitos Eléctricos se ve entre el voltaje y la corriente de un capacitor.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+Deriva $x^2 \sin x$.
+
+:::solucion
+**Paso 1. Producto.** $2x\sin x + x^2\cos x$.
+
+**Comprobación.** En $x = 0$ da 0: la función, $x^2 \sin x$, es casi $x^3$ cerca de 0, y su gráfica es plana ahí.
+
+**Respuesta:** $\boxed{2x\sin x + x^2\cos x}$
+:::
+
+### Ejercicio 2 (nivel 1)
+
+Deduce $(\tan x)' = \sec^2 x$.
+
+:::solucion
+**Paso 1.** $\tan x = \dfrac{\sin x}{\cos x}$. Cociente:
+
+$$ \frac{\cos x \cos x - \sin x(-\sin x)}{\cos^2 x} = \frac{\cos^2 x + \sin^2 x}{\cos^2 x} $$
+
+**Paso 2. Identidad pitagórica.** Arriba queda 1: $\dfrac{1}{\cos^2 x} = \sec^2 x$.
+
+**Comprobación.** En 0 la pendiente es $\sec^2 0 = 1$, como la de $\sin x$: cerca de 0, $\tan x \approx x$.
+
+**Respuesta:** $\boxed{\sec^2 x}$
+:::
+
+### Ejercicio 3 (nivel 2)
+
+Deriva $\dfrac{\sin x}{1 + \cos x}$ y simplifica.
+
+:::solucion
+**Paso 1. Cociente.**
+
+$$ \frac{\cos x(1 + \cos x) - \sin x(-\sin x)}{(1 + \cos x)^2} = \frac{\cos x + \cos^2 x + \sin^2 x}{(1 + \cos x)^2} $$
+
+**Paso 2.** Arriba, $\cos x + 1$. Se cancela una vez: $\dfrac{1}{1 + \cos x}$.
+
+**Comprobación.** En $x = 0$: $\dfrac{1}{2}$. Con $h = 0.001$, $\dfrac{\sin 0.001}{1 + \cos 0.001} \div 0.001 \approx 0.5$.
+
+**Respuesta:** $\boxed{\dfrac{1}{1 + \cos x}}$
+:::
+
+### Ejercicio 4 (nivel 2)
+
+Deriva $\sec x \tan x$.
+
+:::solucion
+**Paso 1. Producto.** $(\sec x)'\tan x + \sec x\,(\tan x)' = \sec x\tan x \cdot \tan x + \sec x \cdot \sec^2 x$.
+
+**Paso 2.** $\sec x\tan^2 x + \sec^3 x$.
+
+**Comprobación.** En $x = 0$: $0 + 1 = 1$. La función es $\dfrac{\sin x}{\cos^2 x}$, que cerca de 0 se parece a $x$.
+
+**Respuesta:** $\boxed{\sec x\tan^2 x + \sec^3 x}$
+:::
+
+### Ejercicio 5 (nivel 3)
+
+Halla la tangente a $y = \cos x$ en $x = \dfrac{\pi}{3}$.
+
+:::solucion
+**Paso 1. Punto.** $\cos\dfrac{\pi}{3} = \dfrac{1}{2}$: $\left(\dfrac{\pi}{3}, \dfrac{1}{2}\right)$.
+
+**Paso 2. Pendiente.** $-\sin\dfrac{\pi}{3} = -\dfrac{\sqrt{3}}{2}$.
+
+**Paso 3. Recta.** $y - \dfrac{1}{2} = -\dfrac{\sqrt{3}}{2}\left(x - \dfrac{\pi}{3}\right)$.
+
+**Comprobación.** Con $x = 1.06$ (cerca de $\frac{\pi}{3} \approx 1.0472$): $\cos 1.06 \approx 0.4889$, y la recta da $0.5 - 0.8660 \cdot 0.0128 \approx 0.4889$.
+
+**Respuesta:** $\boxed{y - \dfrac{1}{2} = -\dfrac{\sqrt{3}}{2}\left(x - \dfrac{\pi}{3}\right)}$
+:::
+
+## Resumen
+
+- $(\sin x)' = \cos x$ y $(\cos x)' = -\sin x$, en radianes.
+- $(\tan x)' = \sec^2 x$, $(\cot x)' = -\csc^2 x$.
+- $(\sec x)' = \sec x\tan x$, $(\csc x)' = -\csc x\cot x$.
+- Las que empiezan con "c" llevan signo menos.

@@ -1,0 +1,129 @@
+# Aceleración
+
+En esta lección aprendes qué es la aceleración, cómo se calcula a partir de la velocidad o de la posición y cómo saber si un objeto está acelerando o frenando. Es la cantidad que, en la siguiente unidad, se une con las fuerzas.
+
+## La idea
+
+La velocidad dice qué tan rápido cambia la posición. La **aceleración** dice qué tan rápido cambia la velocidad.
+
+:::analogia
+El pedal del acelerador de un carro no fija la velocidad: fija qué tan rápido cambia. Si lo pisas a fondo, la aguja del velocímetro sube rápido. Si lo sueltas y frenas, la aguja baja. Lo que mide la aceleración es qué tan rápido se mueve la aguja, no dónde está.
+:::
+
+Un objeto puede tener velocidad grande y aceleración cero, como un carro a 100 km/h constantes en una autopista recta. Y puede tener velocidad cero y aceleración distinta de cero, como una pelota en lo más alto de su subida, que en ese instante está quieta pero ya está cambiando su velocidad hacia abajo.
+
+![Posición, velocidad y aceleración del ejemplo guiado](fig-aceleracion-01.svg)
+<!-- FIGURA:
+Tipo: gráfica, tres paneles apilados uno encima de otro, alineados en el mismo eje horizontal, ancho 340.
+Elementos: en los tres paneles, eje horizontal t en segundos, de 0 a 4, con marcas en 0, 1, 2, 3 y 4, y una línea vertical punteada auxiliar que cruza los tres paneles en t = 1, otra en t = 2 y otra en t = 3. Panel de arriba: eje vertical x en metros, de 0 a 5, con marcas en 0 y 4; curva continua de x = t³ − 6t² + 9t de t = 0 a t = 4 (pasa por (0, 0), (1, 4), (3, 0) y (4, 4)). Panel del medio: eje vertical v en m/s, de −4 a 9, con marcas en −3, 0 y 9; curva continua de v = 3t² − 12t + 9 de t = 0 a t = 4 (pasa por (0, 9), (1, 0), (2, −3), (3, 0) y (4, 9)). Panel de abajo: eje vertical a en m/s², de −12 a 12, con marcas en −12, 0 y 12; recta continua a = 6t − 12 de (0, −12) a (4, 12). En los tres paneles, el eje horizontal cruza el vertical en el cero.
+Valores: las marcas de los ejes llevan sus números. Los números 1, 2 y 3 del eje t van a la derecha de cada vertical punteada, salvo el "1" del panel v-t, que va a la izquierda porque la curva pasa por ahí.
+Flechas: ninguna.
+Etiquetas: "t (s)" junto a la punta del eje horizontal del panel de abajo. "x (m)", "v (m/s)" y "a (m/s²)" encima de la punta del eje vertical de cada panel.
+-->
+
+## Cómo se escribe
+
+La **aceleración media** es el cambio de velocidad entre el tiempo, y la **aceleración** en un instante es la derivada de la velocidad:
+
+$$ a_{\text{media}} = \frac{\Delta v}{\Delta t} \qquad a = \frac{dv}{dt} = \frac{d^2x}{dt^2} $$
+
+Como la velocidad es la derivada de la posición, la aceleración es la segunda derivada de la posición. Metros por segundo entre segundos da metros por segundo al cuadrado, m/s². Una aceleración de 3 m/s² quiere decir que la velocidad cambia 3 m/s en cada segundo.
+
+En la gráfica v-t, la aceleración es la pendiente de la tangente.
+
+### Acelerar o frenar
+
+El signo de la aceleración solo no dice si el objeto acelera o frena. Hay que compararlo con el signo de la velocidad:
+
+- Mismo signo: la rapidez aumenta. El objeto acelera.
+- Signos opuestos: la rapidez disminuye. El objeto frena.
+
+:::idea
+La aceleración es la derivada de la velocidad, $a = \dfrac{dv}{dt}$. Si $v$ y $a$ tienen el mismo signo, el objeto acelera; si tienen signos opuestos, frena.
+:::
+
+## Ejemplo guiado
+
+**Enunciado.** Un objeto se mueve con $x = t^3 - 6t^2 + 9t$, con $x$ en metros y $t$ en segundos. Calcula su velocidad y su aceleración en $t = 1$ s y en $t = 3$ s, y di en qué tramos de 1 a 3 s acelera o frena.
+
+**Paso 1. Derivar dos veces.** $v = \dfrac{dx}{dt} = 3t^2 - 12t + 9$. $a = \dfrac{dv}{dt} = 6t - 12$.
+
+**Paso 2. En $t = 1$ s.** $v = 3 - 12 + 9 = 0$ y $a = 6 - 12 = -6\ \text{m/s}^2$.
+
+**Paso 3. En $t = 3$ s.** $v = 27 - 36 + 9 = 0$ y $a = 18 - 12 = 6\ \text{m/s}^2$.
+
+**Paso 4. Signos entre 1 y 3 s.** $v = 3(t - 1)(t - 3)$ es negativa entre 1 y 3 s. $a$ es negativa antes de $t = 2$ s y positiva después. Entre 1 y 2 s, los dos son negativos: acelera hacia atrás. Entre 2 y 3 s, signos opuestos: frena.
+
+**Comprobación.** En la figura, la curva de $v$ baja de 0 a $-3$ m/s entre 1 y 2 s (la rapidez crece) y sube de $-3$ a 0 entre 2 y 3 s (la rapidez baja).
+
+**Respuesta:** $\boxed{t = 1\ \text{s}: v = 0,\ a = -6\ \text{m/s}^2;\quad t = 3\ \text{s}: v = 0,\ a = 6\ \text{m/s}^2}$. Acelera entre 1 y 2 s y frena entre 2 y 3 s.
+
+## Errores comunes
+
+:::cuidado
+- **Creer que aceleración negativa es frenar.** Depende del signo de la velocidad. Un objeto que va hacia atrás cada vez más rápido tiene aceleración negativa y está acelerando.
+- **Creer que velocidad cero implica aceleración cero.** En $t = 1$ s del ejemplo, $v = 0$ pero $a = -6$ m/s².
+- **Escribir las unidades como m/s.** La aceleración se mide en m/s²: cuánto cambia la velocidad por cada segundo.
+- **Restar al revés en la aceleración media.** Es velocidad final menos inicial.
+:::
+
+## En la práctica
+
+:::practica
+Los celulares tienen un acelerómetro: un sensor diminuto que mide la aceleración en tres direcciones. Con él la pantalla gira cuando volteas el teléfono y las aplicaciones cuentan tus pasos. En la Unidad 2 vas a ver por qué la aceleración es lo que conecta el movimiento con las fuerzas.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+Un carro parte del reposo y llega a 27 m/s en 9.0 s. ¿Cuál es su aceleración media?
+
+:::solucion
+**Paso 1.** $\Delta v = 27 - 0 = 27\ \text{m/s}$.
+
+**Paso 2.** $a_{\text{media}} = \dfrac{27\ \text{m/s}}{9.0\ \text{s}} = 3.00\ \text{m/s}^2$.
+
+**Comprobación.** Ganando 3 m/s cada segundo, en 9 s gana 27 m/s.
+
+**Respuesta:** $\boxed{a_{\text{media}} = 3.00\ \text{m/s}^2}$
+:::
+
+### Ejercicio 2 (nivel 2)
+
+La velocidad de un objeto es $v = 20 - 4t$, con $v$ en m/s y $t$ en segundos. ¿Cuál es su aceleración? ¿En qué instante se detiene? ¿Está acelerando o frenando antes de ese instante?
+
+:::solucion
+**Paso 1.** $a = \dfrac{dv}{dt} = -4\ \text{m/s}^2$.
+
+**Paso 2.** $20 - 4t = 0$ da $t = 5$ s.
+
+**Paso 3.** Antes de 5 s, $v > 0$ y $a < 0$: signos opuestos, frena.
+
+**Comprobación.** $v(0) = 20$, $v(4) = 4$: la rapidez baja, como corresponde a frenar.
+
+**Respuesta:** $\boxed{a = -4\ \text{m/s}^2,\ t = 5\ \text{s}}$, y antes de ese instante frena.
+:::
+
+### Ejercicio 3 (nivel 3)
+
+Un objeto se mueve con $x = 2t^3 - 3t^2$, con $x$ en metros y $t$ en segundos. ¿En qué instante su aceleración es cero? En $t = 2$ s, ¿está acelerando o frenando?
+
+:::solucion
+**Paso 1.** $v = 6t^2 - 6t$ y $a = 12t - 6$.
+
+**Paso 2.** $12t - 6 = 0$ da $t = 0.5$ s.
+
+**Paso 3. En $t = 2$ s.** $v = 24 - 12 = 12\ \text{m/s}$ y $a = 24 - 6 = 18\ \text{m/s}^2$. Los dos son positivos: acelera.
+
+**Comprobación.** $v(2.1) = 6(4.41) - 12.6 = 13.86$ m/s, mayor que 12: la rapidez está creciendo.
+
+**Respuesta:** $\boxed{a = 0 \text{ en } t = 0.5\ \text{s}}$; en $t = 2$ s acelera ($v = 12$ m/s, $a = 18$ m/s²).
+:::
+
+## Resumen
+
+- La aceleración es la derivada de la velocidad y la segunda derivada de la posición.
+- Se mide en m/s²: cuánto cambia la velocidad cada segundo.
+- En la gráfica v-t es la pendiente de la tangente.
+- Mismo signo de $v$ y $a$: acelera. Signos opuestos: frena.

@@ -1,0 +1,161 @@
+# Funciones vectoriales y curvas en el espacio
+
+En la lección "Curvas paramétricas" describiste curvas del plano con dos funciones de $t$. En esta lección añades una tercera y describes curvas del espacio. Ya lo hiciste con la recta en la lección "Ecuación de la recta en el espacio"; ahora las componentes pueden ser cualquier función.
+
+## La idea
+
+Una partícula que se mueve por el espacio tiene, en cada instante, una posición con tres coordenadas. Si las escribes como funciones del tiempo, tienes su trayectoria completa. Juntas en un vector, forman una **función vectorial**: le das un número $t$ y te devuelve un vector, cuya punta marca dónde está la partícula.
+
+:::analogia
+Piensa en una mosca que vuela por un cuarto y deja un hilo detrás. En cada segundo, su posición se describe con tres números: cuánto hacia el frente, cuánto hacia el lado y qué tan alto. El hilo que queda es la curva, y la lista de los tres números en cada instante es la función vectorial.
+:::
+
+## Cómo se escribe
+
+Una **función vectorial** es
+
+$$ \vec{r}(t) = x(t)\,\hat{x} + y(t)\,\hat{y} + z(t)\,\hat{z} $$
+
+con tres funciones de $t$, sus **componentes**. Las puntas de los vectores $\vec{r}(t)$, dibujados desde el origen, forman una curva; la flecha del sentido en que crece $t$ es su orientación.
+
+Todo se hace componente a componente:
+
+- El **dominio** son los $t$ donde las tres componentes existen: la parte común de sus tres dominios.
+- El **límite** es el vector de los límites: $\lim_{t \to a} \vec{r}(t) = \left(\lim x(t)\right)\hat{x} + \left(\lim y(t)\right)\hat{y} + \left(\lim z(t)\right)\hat{z}$, si los tres existen.
+- $\vec{r}$ es **continua** en $a$ si sus tres componentes lo son.
+
+La curva más famosa es la **hélice**, $\vec{r}(t) = \cos t\,\hat{x} + \sin t\,\hat{y} + t\,\hat{z}$: las dos primeras componentes dan vueltas en un círculo de radio 1, y la tercera sube. Es un resorte.
+
+![Hélice](fig-funciones-vectoriales-01.svg)
+<!-- FIGURA:
+Tipo: ilustración, ancho 340, con los ejes y la perspectiva de la §6 del 04e.
+Elementos: tres ejes en perspectiva; el eje z llega hasta 7. La hélice cos t x̂ + sin t ŷ + t ẑ de t = 0 a t = 2π, en línea continua, con los tramos que pasan por detrás del eje z (los de x < 0) en línea discontinua. Tres puntos negros sobre la curva, en t = 0, (1, 0, 0); t = π/2, (0, 1, π/2); y t = 2π, (1, 0, 2π). Una punta de flecha pequeña sobre la curva cerca de t = π, hacia donde crece t.
+Valores: marca "2π" en el eje z, a la altura del último punto.
+Flechas: la punta de orientación.
+Etiquetas: "x", "y" y "z" junto a las puntas. "t = 0", "t = π/2" y "t = 2π" junto a sus puntos.
+-->
+
+Una curva también aparece como el corte de dos superficies. Para describirla con una función vectorial se elige una de las variables, o un ángulo, como parámetro, y se despejan las otras.
+
+:::idea
+$\vec{r}(t) = x(t)\,\hat{x} + y(t)\,\hat{y} + z(t)\,\hat{z}$ describe una curva del espacio. Su dominio, sus límites y su continuidad se estudian componente a componente.
+:::
+
+## Ejemplo guiado
+
+### Ejemplo 1. Puntos de la hélice
+
+**Enunciado.** Halla los puntos de la hélice en $t = 0$, $t = \dfrac{\pi}{2}$ y $t = 2\pi$.
+
+**Paso 1.** $\vec{r}(0) = \hat{x}$: el punto $(1, 0, 0)$.
+
+**Paso 2.** $\vec{r}\left(\dfrac{\pi}{2}\right) = \hat{y} + \dfrac{\pi}{2}\,\hat{z}$: el punto $\left(0, 1, \dfrac{\pi}{2}\right)$.
+
+**Paso 3.** $\vec{r}(2\pi) = \hat{x} + 2\pi\,\hat{z}$: el punto $(1, 0, 2\pi)$, justo encima del primero, una vuelta más arriba.
+
+**Comprobación.** Los tres puntos cumplen $x^2 + y^2 = 1$: la hélice vive sobre el cilindro de radio 1.
+
+**Respuesta:** $\boxed{(1, 0, 0),\ \left(0, 1, \dfrac{\pi}{2}\right),\ (1, 0, 2\pi)}$
+
+### Ejemplo 2. Dominio y límite
+
+**Enunciado.** Sea $\vec{r}(t) = \sqrt{4 - t}\,\hat{x} + \ln t\,\hat{y} + t^2\,\hat{z}$. Halla su dominio y $\lim_{t \to 1} \vec{r}(t)$.
+
+**Paso 1. Dominio de cada una.** La raíz pide $t \le 4$; el logaritmo, $t > 0$; $t^2$ existe siempre.
+
+**Paso 2. Parte común.** $0 < t \le 4$.
+
+**Paso 3. Límite.** Las tres son continuas en $t = 1$: $\sqrt{3}\,\hat{x} + 0\,\hat{y} + 1\,\hat{z}$.
+
+**Comprobación.** $t = 1$ está dentro del dominio, así que el límite es $\vec{r}(1)$.
+
+**Respuesta:** dominio $\boxed{0 < t \le 4}$; límite $\boxed{\sqrt{3}\,\hat{x} + \hat{z}}$
+
+### Ejemplo 3. El corte de dos superficies
+
+**Enunciado.** Describe con una función vectorial la curva donde el cilindro $x^2 + y^2 = 1$ corta al plano $y + z = 2$.
+
+**Paso 1. Parámetro.** En el cilindro, $x = \cos t$, $y = \sin t$, como en el círculo de radio 1.
+
+**Paso 2. La tercera.** Del plano, $z = 2 - y = 2 - \sin t$.
+
+**Paso 3. Juntar.** $\vec{r}(t) = \cos t\,\hat{x} + \sin t\,\hat{y} + (2 - \sin t)\,\hat{z}$, con $t$ de 0 a $2\pi$.
+
+**Comprobación.** $\cos^2 t + \sin^2 t = 1$ y $\sin t + 2 - \sin t = 2$: cumple las dos.
+
+**Respuesta:** $\boxed{\vec{r}(t) = \cos t\,\hat{x} + \sin t\,\hat{y} + (2 - \sin t)\,\hat{z}}$
+
+![Cilindro y plano con su curva de corte](fig-funciones-vectoriales-02.svg)
+<!-- FIGURA:
+Tipo: ilustración, ancho 340, con los ejes y la perspectiva de la §6 del 04e.
+Elementos: tres ejes en perspectiva. El cilindro x² + y² = 1 entre z = 0 y z = 3.5, con sus círculos de arriba y de abajo vistos en perspectiva (la mitad de detrás discontinua) y su contorno lateral. Un trozo del plano y + z = 2 como un paralelogramo de vértices, en orden, (1.5, −1.5, 3.5), (1.5, 1.5, 0.5), (−1.5, 1.5, 0.5) y (−1.5, −1.5, 3.5), en línea continua. La curva de corte, una elipse inclinada que pasa por (0, 1, 1), (1, 0, 2), (0, −1, 3) y (−1, 0, 2), en doble línea, con su mitad de detrás en discontinua.
+Valores: ninguno.
+Flechas: ninguna, salvo las puntas de los ejes.
+Etiquetas: "x", "y" y "z" junto a las puntas. "y + z = 2" en una esquina del plano. "x² + y² = 1" junto al cilindro, arriba. "curva de corte" junto a la elipse, por fuera.
+-->
+
+## Errores comunes
+
+:::cuidado
+- **Tomar el dominio de una sola componente.** Hacen falta las tres: si una no existe en $t$, el vector no existe.
+- **Confundir la curva con la gráfica de una función.** La curva está en el espacio; $t$ no aparece como eje, solo marca el recorrido.
+- **Parametrizar el corte con la variable que no conviene.** Si una superficie es un cilindro, su círculo da el parámetro natural, como en el ejemplo 3.
+:::
+
+## En la práctica
+
+:::practica
+La trayectoria de un dron, el cable de un resorte o la forma de una molécula de ADN se describen con funciones vectoriales. En las lecciones siguientes vas a derivarlas para obtener la velocidad, medir su longitud y ver cuánto se curvan.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+Halla el dominio de $\vec{r}(t) = \dfrac{1}{t - 1}\,\hat{x} + \sqrt{t}\,\hat{y} + e^t\,\hat{z}$.
+
+:::solucion
+**Paso 1.** La primera pide $t \neq 1$; la segunda, $t \ge 0$; la tercera existe siempre.
+
+**Paso 2.** Juntas: $t \ge 0$ y $t \neq 1$.
+
+**Comprobación.** En $t = 0$: $-\hat{x} + 0\,\hat{y} + \hat{z}$, existe. En $t = 1$, la primera divide entre cero.
+
+**Respuesta:** $\boxed{t \ge 0,\ t \neq 1}$
+:::
+
+### Ejercicio 2 (nivel 2)
+
+Calcula $\lim_{t \to 0} \left(\dfrac{\sin t}{t}\,\hat{x} + e^t\,\hat{y} + t^2\,\hat{z}\right)$.
+
+:::solucion
+**Paso 1.** $\dfrac{\sin t}{t} \to 1$ (lección "Límites trigonométricos").
+
+**Paso 2.** $e^t \to 1$ y $t^2 \to 0$.
+
+**Comprobación.** En $t = 0.01$: $0.99998\,\hat{x} + 1.01005\,\hat{y} + 0.0001\,\hat{z}$.
+
+**Respuesta:** $\boxed{\hat{x} + \hat{y}}$
+:::
+
+### Ejercicio 3 (nivel 3)
+
+Describe con una función vectorial la curva donde el cono $z = \sqrt{x^2 + y^2}$ corta al plano $z = 1 + y$.
+
+:::solucion
+**Paso 1.** Igualando las dos alturas y elevando al cuadrado: $x^2 + y^2 = 1 + 2y + y^2$, así que $x^2 = 1 + 2y$.
+
+**Paso 2.** Con $x = t$: $y = \dfrac{t^2 - 1}{2}$ y $z = 1 + y = \dfrac{t^2 + 1}{2}$.
+
+**Paso 3.** $\vec{r}(t) = t\,\hat{x} + \dfrac{t^2 - 1}{2}\,\hat{y} + \dfrac{t^2 + 1}{2}\,\hat{z}$. La altura $z$ es siempre positiva, así que no se coló ningún punto al elevar al cuadrado.
+
+**Comprobación.** Con $t = 1$: $(1, 0, 1)$; está en el cono ($\sqrt{1} = 1$) y en el plano ($1 + 0 = 1$).
+
+**Respuesta:** $\boxed{\vec{r}(t) = t\,\hat{x} + \dfrac{t^2 - 1}{2}\,\hat{y} + \dfrac{t^2 + 1}{2}\,\hat{z}}$
+:::
+
+## Resumen
+
+- Una función vectorial $\vec{r}(t)$ tiene tres componentes y describe una curva del espacio.
+- Dominio, límite y continuidad se estudian componente a componente.
+- La curva de corte de dos superficies se parametriza eligiendo un parámetro y despejando las demás variables.

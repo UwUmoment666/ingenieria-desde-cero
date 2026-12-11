@@ -1,0 +1,195 @@
+# Tu ambiente de programación: instalar Python y ejecutar un programa
+
+Hasta aquí solo has leído programas. En esta lección preparas tu computadora para escribirlos y ejecutarlos tú. Necesitas dos cosas: el intérprete de Python y un lugar cómodo donde escribir.
+
+## La idea
+
+El intérprete es el programa que ejecuta lo que escribes en Python. Además necesitas un editor donde escribir el programa, guardarlo en un archivo y ejecutarlo con un clic. A ese conjunto se le llama **ambiente de programación**; muchos lo llaman IDE, sus siglas en inglés.
+
+Python trae su propio ambiente, sencillo y gratis: **IDLE**. Es el que usa toda la materia; en la Unidad 6 solo le sumas unas bibliotecas.
+
+:::analogia
+Es como un cuaderno con una calculadora pegada. En el cuaderno escribes los pasos con calma y los guardas; con la calculadora los ejecutas y ves el resultado al lado.
+:::
+
+## Cómo se escribe
+
+**Instalar Python.** Entra a python.org, en la sección de descargas (python.org/downloads), y descarga la versión más reciente de Python 3 para tu sistema. Ejecuta el instalador y sigue sus pasos. La forma de instalar cambia de vez en cuando, sobre todo en Windows, así que haz caso a lo que diga la página de descargas.
+
+**Abrir IDLE.** Búscalo en el menú de tu computadora como "IDLE". Si no aparece, ábrelo desde la terminal. En Windows:
+
+```consola
+py -m idlelib
+```
+
+En macOS y en Linux:
+
+```consola
+python3 -m idlelib
+```
+
+En algunas distribuciones de Linux, IDLE se instala aparte; en Ubuntu, por ejemplo, con `sudo apt install idle3`.
+
+**Escribir, guardar y ejecutar.** IDLE abre primero una ventana llamada Shell. Para escribir un programa:
+
+1. Menú File, opción New File. Se abre una ventana en blanco: el editor.
+2. Escribe el programa en el editor.
+3. Menú File, opción Save. Dale un nombre que termine en `.py`, como `hola.py`, y elige una carpeta que recuerdes.
+4. Menú Run, opción Run Module, o la tecla F5.
+5. La salida aparece en la ventana del Shell.
+
+![Las dos ventanas de IDLE: el editor con el programa y el Shell con la salida](fig-ambiente-de-programacion-01.svg)
+<!-- FIGURA:
+Tipo: ilustración de dos ventanas de programa, una encima de la otra, ancho 340. Ilustración sencilla, sin copiar el aspecto exacto de IDLE.
+Elementos: ventana de arriba: un rectángulo con una barra de título arriba que dice "hola.py"; debajo de la barra, una fila de menús en texto: "File  Edit  Format  Run"; dentro, dos líneas en letra monoespaciada: print("Hola desde mi computadora") / print(7 * 8). Ventana de abajo: un rectángulo con la barra de título "IDLE Shell"; dentro, en letra monoespaciada, cuatro líneas: "= RESTART: hola.py" (IDLE escribe ahí la ruta completa del archivo; la figura la abrevia a "hola.py") / "Hola desde mi computadora" / "56" / ">>>".
+Valores: ninguno.
+Flechas: una flecha de línea continua con punta, desde la palabra "Run" de la ventana de arriba hasta el borde superior de la ventana de abajo, con el rótulo "F5" a su derecha.
+Etiquetas: a la izquierda de la ventana de arriba, en horizontal: "editor". A la izquierda de la de abajo: "Shell". A la derecha de la línea ">>>", fuera de la ventana: "modo interactivo".
+-->
+
+El `>>>` del Shell es el **modo interactivo**: ahí puedes escribir una instrucción suelta y Python la ejecuta al momento. Sirve para probar algo rápido, pero no guarda nada. En esta materia todos los programas se escriben en el editor y se guardan en un archivo `.py`.
+
+:::idea
+Escribe el programa en el editor de IDLE, guárdalo con un nombre que termine en `.py` y ejecútalo con F5. La salida aparece en el Shell.
+:::
+
+### Python 2 y Python 3
+
+Python 3 salió en 2008 y Python 2 dejó de recibir arreglos en 2020: ya no se usa. Si un tutorial viejo escribe `print "hola"`, sin paréntesis, es Python 2, y ese programa no funciona en Python 3.
+
+## Ejemplo guiado
+
+**Enunciado.** Crea un archivo `hola.py` que muestre un saludo y el resultado de 7 · 8, y ejecútalo.
+
+**Paso 1. Abre el editor.** En IDLE, File, New File.
+
+**Paso 2. Escribe el programa.**
+
+```python
+print("Hola desde mi computadora")
+print(7 * 8)
+```
+
+**Paso 3. Guarda.** File, Save, con el nombre `hola.py`.
+
+**Paso 4. Ejecuta.** F5. En el Shell aparece:
+
+```salida
+Hola desde mi computadora
+56
+```
+
+Antes de la salida, IDLE escribe una línea con `RESTART` y el nombre del archivo, para avisar que empezó una ejecución nueva. No es parte de tu programa.
+
+**Comprobación.** Cambia `7 * 8` por `8 * 7`, guarda y vuelve a ejecutar: sale otra vez `56`.
+
+**Respuesta:** el programa guardado en `hola.py` muestra `Hola desde mi computadora` y `56`.
+
+## Errores comunes
+
+:::cuidado
+- **Ejecutar sin guardar.** IDLE te pregunta si quieres guardar antes de ejecutar. Si no guardas, no ejecuta los cambios nuevos.
+- **Escribir el programa en el Shell.** Lo que escribes después de `>>>` se ejecuta y se pierde. El programa va en el editor.
+- **Guardar sin `.py`.** Sin esa terminación, IDLE no colorea el código y la computadora no sabe que es un programa de Python.
+- **Ponerle al archivo un nombre que Python ya usa,** como `random.py` o `print.py`. Más adelante, cuando importes módulos, Python puede encontrar tu archivo en vez del suyo.
+:::
+
+## En la práctica
+
+:::practica
+Si no tienes una computadora propia, puedes programar en el navegador con Google Colab: necesitas una cuenta de Google e internet, y no instalas nada. Ahí los programas van en celdas en vez de archivos, pero el código de esta materia funciona igual. Hay otros editores más completos que IDLE; cuando ya sepas programar, puedes probarlos.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+Guardas este programa como `prueba.py` y lo ejecutas con F5. ¿Qué aparece en el Shell, sin contar la línea `RESTART`?
+
+```python
+print("Uno")
+print(2 * 2)
+print("Tres")
+```
+
+:::solucion
+**Paso 1.** La primera y la tercera línea son texto entre comillas: se muestran tal cual.
+
+**Paso 2.** La segunda es una cuenta: muestra `4`.
+
+**Comprobación.** Son tres `print`, en orden: tres líneas.
+
+**Respuesta:**
+
+```salida
+Uno
+4
+Tres
+```
+:::
+
+### Ejercicio 2 (nivel 2)
+
+Ordena estos pasos para escribir y ejecutar un programa nuevo:
+
+- Ejecutar con F5.
+- Abrir IDLE.
+- Guardar con un nombre que termine en `.py`.
+- Elegir File, New File.
+- Leer la salida en el Shell.
+- Escribir el programa en el editor.
+
+:::solucion
+**Paso 1.** Primero hace falta IDLE abierto y un archivo nuevo en el editor.
+
+**Paso 2.** Después se escribe, se guarda y se ejecuta, en ese orden, porque IDLE ejecuta lo guardado.
+
+**Comprobación.** La salida solo existe después de ejecutar, así que leerla va al final.
+
+**Respuesta:**
+
+1. Abrir IDLE.
+2. Elegir File, New File.
+3. Escribir el programa en el editor.
+4. Guardar con un nombre que termine en `.py`.
+5. Ejecutar con F5.
+6. Leer la salida en el Shell.
+:::
+
+### Ejercicio 3 (nivel 2)
+
+a) Escribe un programa `area.py` que muestre estas dos líneas. El `25` tiene que salir de la cuenta `5 * 5`:
+
+```salida
+Área de un cuadrado de 5 m de lado:
+25
+```
+
+b) Cambias el `5 * 5` por `6 * 6` y presionas F5 sin guardar. ¿Qué pasa?
+
+:::solucion
+**Paso 1 (literal a).** Un `print` con el texto y otro con la cuenta:
+
+```python
+print("Área de un cuadrado de 5 m de lado:")
+print(5 * 5)
+```
+
+```salida
+Área de un cuadrado de 5 m de lado:
+25
+```
+
+**Paso 2 (literal b).** IDLE ejecuta el archivo guardado, así que antes te avisa que hay cambios sin guardar y te pregunta si quieres guardarlos. Si aceptas, guarda y ejecuta la versión nueva, que muestra `36`; si cancelas, no ejecuta.
+
+**Comprobación.** 5 · 5 = 25 y 6 · 6 = 36. El texto de la primera línea no cambia aunque cambies la cuenta, porque está entre comillas.
+
+**Respuesta:** a) el programa de dos líneas de arriba. b) IDLE pide guardar antes de ejecutar; si guardas, sale `36` en la segunda línea.
+:::
+
+## Resumen
+
+- Para programar necesitas el intérprete de Python y un ambiente donde escribir y ejecutar: IDLE viene con Python.
+- Instala la versión más reciente de Python 3 desde python.org.
+- El programa se escribe en el editor, se guarda con un nombre que termine en `.py` y se ejecuta con F5.
+- El `>>>` del Shell es el modo interactivo: sirve para probar, pero no guarda nada.

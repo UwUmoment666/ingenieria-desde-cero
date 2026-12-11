@@ -1,0 +1,177 @@
+# Condiciones de frontera entre dieléctricos
+
+En esta lección ves qué le pasa al campo cuando cruza de un dieléctrico a otro. Salen dos reglas, como en la lección "Condiciones de frontera en un conductor", y con ellas sacas el campo de un lado si conoces el del otro.
+
+## La idea
+
+En la lección "Capacitores con dieléctrico" viste dos casos extremos. Con capas, el campo cruza la frontera de frente y lo que pasa igual es $D$. Con materiales lado a lado, el campo corre a lo largo de la frontera y lo que pasa igual es $E$.
+
+Cuando el campo llega inclinado, pasan las dos cosas a la vez: la parte a lo largo de la frontera conserva $E$ y la parte que la cruza conserva $D$. Como las dos partes cambian distinto, el campo cambia de dirección. Se quiebra.
+
+## Cómo se escribe
+
+Pon el material 1, con $\varepsilon_1$, a un lado de la frontera y el material 2, con $\varepsilon_2$, al otro. El unitario $\hat{n}$ es perpendicular a la frontera y va del material 1 al 2. La parte normal de un vector es la que va en $\hat{n}$, y la tangencial, la que va a lo largo de la frontera.
+
+### La parte tangencial de E pasa igual
+
+Usa el mismo camino rectangular pequeño de la lección "Condiciones de frontera en un conductor", con un lado de largo $\Delta \ell$ en cada material. La integral de $\vec{E}$ en un camino cerrado es cero. Los lados cortos casi no miden nada, así que quedan los dos lados largos, recorridos en sentidos opuestos:
+
+$$ E_{\text{t}1} \cdot \Delta \ell - E_{\text{t}2} \cdot \Delta \ell = 0 \qquad \text{así que} \qquad E_{\text{t}1} = E_{\text{t}2} $$
+
+### La parte normal de D pasa igual
+
+Usa la caja pequeña de la misma lección, con una cara de área $\Delta S$ en cada material, y la ley de Gauss generalizada. Por los lados no sale flujo porque casi no tienen área. Por la cara del material 2 sale $D_{\text{n}2}\,\Delta S$, y por la del material 1 entra $D_{\text{n}1}\,\Delta S$. Si en la frontera no hay carga libre:
+
+$$ D_{\text{n}2}\,\Delta S - D_{\text{n}1}\,\Delta S = 0 \qquad \text{así que} \qquad D_{\text{n}1} = D_{\text{n}2} $$
+
+La carga de polarización que queda en la frontera no cuenta, porque con $\vec{D}$ solo cuenta la libre. Si hubiera carga libre en la frontera, con densidad $\rho_S$, la misma caja daría
+
+$$ D_{\text{n}2} - D_{\text{n}1} = \rho_S $$
+
+Con un conductor como material 1, donde $D$ es cero, esta fórmula da la regla de la lección "Condiciones de frontera en un conductor".
+
+![Un camino y una caja pequeños que cruzan la frontera entre dos dieléctricos](fig-condiciones-de-frontera-entre-dielectricos-01.svg)
+<!-- FIGURA:
+Tipo: ilustración. La frontera entre dos dieléctricos vista de canto, con un camino cerrado y una caja pequeños que la cruzan.
+Elementos: una línea horizontal de línea continua que cruza toda la figura por la mitad: es la frontera. Las dos mitades van sin relleno ni rayado. En la mitad izquierda de la figura, un rectángulo de línea punteada, más ancho que alto, centrado sobre la frontera, que la frontera corta por la mitad: es el camino, con una punta de flecha pequeña en su lado de abajo, hacia la derecha, y otra en su lado de arriba, hacia la izquierda. En la mitad derecha, otro rectángulo de línea punteada del mismo tamaño, también centrado sobre la frontera: es la caja vista en corte. Del centro del lado de arriba de la caja sale un vector vertical de línea continua hacia arriba, y al centro del lado de abajo llega otro vector vertical de línea continua, también hacia arriba, que empieza más abajo. A la derecha de la frontera, una flecha vertical corta de línea continua hacia arriba que nace en la frontera.
+Valores: ninguno.
+Flechas: las puntas del camino, los dos vectores de la caja y la flecha corta, todo ya dicho.
+Etiquetas: debajo del lado de abajo del camino, "Δℓ". Junto a la punta del vector de arriba de la caja, "D_n2" con flecha sobre la D y "n2" como subíndice; junto al vector de abajo, "D_n1" con flecha sobre la D y "n1" como subíndice. Encima del lado de arriba de la caja, a la izquierda del vector, "ΔS". Junto a la flecha corta, "n" con gorro. En el margen derecho, a la altura de la mitad de arriba, "material 2, ε₂", y a la altura de la mitad de abajo, "material 1, ε₁", con los números como subíndice.
+-->
+
+### El campo se quiebra
+
+Llama $\theta_1$ y $\theta_2$ a los ángulos que forma el campo con $\hat{n}$ a cada lado. La tangente de cada ángulo es la parte tangencial entre la normal: $\tan\theta_1 = \dfrac{E_{\text{t}1}}{E_{\text{n}1}}$. Las partes tangenciales son iguales, y las normales cumplen $\varepsilon_1 E_{\text{n}1} = \varepsilon_2 E_{\text{n}2}$. Al dividir:
+
+$$ \frac{\tan\theta_1}{\tan\theta_2} = \frac{\varepsilon_1}{\varepsilon_2} $$
+
+En el material de mayor permitividad, el campo se tumba más hacia la frontera. Si el campo llega de frente ($\theta_1 = 0$), sigue de frente: no se quiebra.
+
+:::idea
+Entre dos dieléctricos sin carga libre en la frontera:
+
+$$ E_{\text{t}1} = E_{\text{t}2} \qquad D_{\text{n}1} = D_{\text{n}2} \qquad \frac{\tan\theta_1}{\tan\theta_2} = \frac{\varepsilon_1}{\varepsilon_2} $$
+
+Con carga libre $\rho_S$ en la frontera, $D_{\text{n}2} - D_{\text{n}1} = \rho_S$, con $\hat{n}$ del material 1 al 2.
+:::
+
+## Ejemplo guiado
+
+### Ejemplo 1. El campo al otro lado
+
+**Enunciado.** El plano $y = 0$ separa dos dieléctricos sin carga libre: abajo ($y$ negativo) uno con $\varepsilon_r = 2$ y arriba uno con $\varepsilon_r = 5$. Abajo, justo en la frontera, el campo es $\vec{E}_1 = (3\,\hat{x} + 4\,\hat{y})\ \text{kV/m}$. Calcula el campo justo arriba, su tamaño y los ángulos con la normal a cada lado.
+
+**Paso 1. Las partes.** La normal va de abajo hacia arriba, así que $\hat{n} = \hat{y}$. La parte tangencial es la de $\hat{x}$, 3 kV/m, y la normal es la de $\hat{y}$, 4 kV/m.
+
+**Paso 2. La tangencial pasa igual:** $E_{\text{t}2} = 3$ kV/m.
+
+**Paso 3. La normal, con $D$.** $D_{\text{n}1} = 2\,\varepsilon_0 \cdot 4$ kV/m pasa igual, así que
+
+$$ E_{\text{n}2} = \frac{D_{\text{n}1}}{5\,\varepsilon_0} = \frac{2 \cdot 4}{5}\ \text{kV/m} = 1.6\ \text{kV/m} $$
+
+Los $\varepsilon_0$ se cancelan, así que no hace falta pasar a unidades sin prefijo.
+
+**Paso 4. Junta y saca el tamaño.**
+
+$$ \vec{E}_2 = (3\,\hat{x} + 1.6\,\hat{y})\ \text{kV/m} \qquad E_2 = \sqrt{3^2 + 1.6^2}\ \text{kV/m} = \sqrt{11.56}\ \text{kV/m} = 3.40\ \text{kV/m} $$
+
+**Paso 5. Los ángulos con la normal.**
+
+$$ \theta_1 = \tan^{-1}\frac{3}{4} \approx 36.9° \qquad \theta_2 = \tan^{-1}\frac{3}{1.6} \approx 61.9° $$
+
+**Comprobación.** $\dfrac{\tan\theta_1}{\tan\theta_2} = \dfrac{0.75}{1.875} = 0.4 = \dfrac{2}{5}$. En el material de mayor permitividad el campo se tumba más hacia la frontera, y es más débil: 3.40 kV/m contra 5 kV/m.
+
+**Respuesta:** $\boxed{\vec{E}_2 = (3\,\hat{x} + 1.6\,\hat{y})\ \text{kV/m}}$, con $\boxed{E_2 = 3.40\ \text{kV/m}}$, $\boxed{\theta_1 = 36.9°}$ y $\boxed{\theta_2 = 61.9°}$
+
+![El campo se quiebra en la frontera](fig-condiciones-de-frontera-entre-dielectricos-02.svg)
+<!-- FIGURA:
+Tipo: diagrama en dos dimensiones. El campo del ejemplo 1 a los dos lados de la frontera.
+Elementos: una línea horizontal de línea continua que cruza toda la figura por la mitad: es la frontera, el plano y = 0 visto de canto. Las dos mitades van sin relleno ni rayado. Una línea vertical de línea punteada que cruza la frontera en el centro de la figura: es la normal. Un vector de línea continua que termina en el cruce de la frontera con la normal, viniendo desde abajo a la izquierda, a 36.9° de la normal, con 5 unidades de largo. Un vector de línea continua que nace en ese mismo cruce y sube hacia la derecha, a 61.9° de la normal, con 3.4 unidades de largo. Un arco pequeño de línea punteada entre la normal, por debajo de la frontera, y el vector de abajo; otro arco pequeño entre la normal, por encima de la frontera, y el vector de arriba.
+Valores: ninguno.
+Flechas: los dos vectores con la punta hacia arriba a la derecha: el de abajo con la punta en la frontera, el de arriba con la punta lejos de ella.
+Etiquetas: junto al vector de abajo, "E₁" con flecha sobre la E; junto al de arriba, "E₂" con flecha sobre la E. Junto al arco de abajo, "θ₁"; junto al de arriba, "θ₂". En el margen derecho, a la altura de la mitad de arriba, "ε_r = 5", y a la altura de la mitad de abajo, "ε_r = 2", con la r como subíndice. Junto al extremo de arriba de la línea punteada vertical, "n" con gorro.
+-->
+
+## Errores comunes
+
+:::cuidado
+- **Hacer pasar igual la parte normal de $E$.** La que pasa igual es la normal de $D$. La normal de $E$ cambia en la proporción $\dfrac{\varepsilon_1}{\varepsilon_2}$.
+- **Medir los ángulos desde la frontera.** En $\dfrac{\tan\theta_1}{\tan\theta_2} = \dfrac{\varepsilon_1}{\varepsilon_2}$, los ángulos se miden desde la normal.
+- **Contar la carga de polarización como $\rho_S$.** En $D_{\text{n}2} - D_{\text{n}1} = \rho_S$ solo va la carga libre.
+- **Tomar $\hat{n}$ al revés.** Va del material 1 al 2. Si lo inviertes, el signo de $\rho_S$ cambia.
+:::
+
+## En la práctica
+
+:::practica
+Estas reglas dicen cómo se reparte el campo en un aislante hecho de varias capas, o en el borde entre un aislante y el aire que lo rodea. En la lección que sigue verás por qué importa: una capa delgada de aire junto a un sólido puede llevarse mucho más campo del que parece.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+Un campo de 10 kV/m, perpendicular a la frontera, sale de un material con $\varepsilon_r = 3$ hacia el aire, que se trata como vacío. Calcula el campo en el aire y el desplazamiento a los dos lados.
+
+:::solucion
+**Paso 1.** El campo es todo normal, así que no hay parte tangencial y no se quiebra.
+
+**Paso 2.** La parte normal de $D$ pasa igual: $3\,\varepsilon_0 \cdot 10$ kV/m $= 1 \cdot \varepsilon_0 \cdot E_{\text{aire}}$, así que $E_{\text{aire}} = 30$ kV/m.
+
+**Paso 3.** El desplazamiento, con $E_1 = 10^{4}\ \text{V/m}$:
+
+$$ D = 3 \cdot 8.854 \times 10^{-12} \cdot 10^{4}\ \text{C/m}^2 = 2.656 \times 10^{-7}\ \text{C/m}^2 \approx 266\ \text{nC/m}^2 $$
+
+**Comprobación.** En el aire, $\varepsilon_0 \cdot 3 \times 10^{4} = 2.656 \times 10^{-7}$ C/m²: el mismo $D$.
+
+**Respuesta:** $\boxed{E_{\text{aire}} = 30\ \text{kV/m}}$ y $\boxed{D = 266\ \text{nC/m}^2}$ a los dos lados.
+:::
+
+### Ejercicio 2 (nivel 2)
+
+En el aire, un campo de 20 kV/m llega a la superficie de un material con $\varepsilon_r = 4$, formando 45° con la normal. No hay carga libre en la superficie. Calcula el ángulo con la normal dentro del material y el tamaño del campo dentro.
+
+:::solucion
+**Paso 1.** Las partes en el aire, con $\sin 45° = \cos 45° \approx 0.7071$: tangencial y normal valen $20 \cdot 0.7071 \approx 14.14$ kV/m cada una.
+
+**Paso 2.** Dentro, la tangencial sigue en 14.14 kV/m y la normal se divide entre 4: $\dfrac{14.14}{4} \approx 3.536$ kV/m.
+
+**Paso 3.** El ángulo y el tamaño:
+
+$$ \theta_2 = \tan^{-1}\frac{14.14}{3.536} = \tan^{-1} 4 \approx 76.0° \qquad E_2 = \sqrt{14.14^2 + 3.536^2}\ \text{kV/m} \approx 14.6\ \text{kV/m} $$
+
+**Comprobación.** Con la fórmula de los ángulos: $\tan\theta_2 = \tan 45° \cdot \dfrac{4}{1} = 4$. Coincide.
+
+**Respuesta:** $\boxed{\theta_2 = 76.0°}$ y $\boxed{E_2 = 14.6\ \text{kV/m}}$
+:::
+
+### Ejercicio 3 (nivel 3)
+
+En la frontera del ejemplo 1 se pone una carga libre de 100 nC/m². Abajo, el campo sigue siendo $\vec{E}_1 = (3\,\hat{x} + 4\,\hat{y})\ \text{kV/m}$. Calcula el campo justo arriba y su tamaño.
+
+:::solucion
+**Paso 1.** La tangencial pasa igual: $E_{\text{t}2} = 3$ kV/m.
+
+**Paso 2.** La normal de $D$ abajo, con $E_{\text{n}1} = 4000\ \text{V/m}$:
+
+$$ D_{\text{n}1} = 2 \cdot 8.854 \times 10^{-12} \cdot 4000\ \text{C/m}^2 = 7.083 \times 10^{-8}\ \text{C/m}^2 = 70.8\ \text{nC/m}^2 $$
+
+**Paso 3.** Con $\hat{n} = \hat{y}$, de abajo hacia arriba: $D_{\text{n}2} = D_{\text{n}1} + \rho_S = 70.8 + 100 = 170.8$ nC/m². Entonces
+
+$$ E_{\text{n}2} = \frac{1.708 \times 10^{-7}}{5 \cdot 8.854 \times 10^{-12}}\ \text{V/m} \approx 3.86 \times 10^{3}\ \text{V/m} = 3.86\ \text{kV/m} $$
+
+**Paso 4.** Junta y saca el tamaño:
+
+$$ \vec{E}_2 = (3\,\hat{x} + 3.86\,\hat{y})\ \text{kV/m} \qquad E_2 = \sqrt{3^2 + 3.86^2}\ \text{kV/m} \approx 4.89\ \text{kV/m} $$
+
+**Comprobación.** Sin la carga libre, la normal arriba era 1.6 kV/m. La carga positiva de la frontera empuja el campo hacia arriba y lo hace crecer, como en un conductor cargado.
+
+**Respuesta:** $\boxed{\vec{E}_2 = (3\,\hat{x} + 3.86\,\hat{y})\ \text{kV/m}}$, con $\boxed{E_2 = 4.89\ \text{kV/m}}$
+:::
+
+## Resumen
+
+- En la frontera entre dos dieléctricos, la parte tangencial de $\vec{E}$ pasa igual: $E_{\text{t}1} = E_{\text{t}2}$.
+- Sin carga libre, la parte normal de $\vec{D}$ pasa igual: $D_{\text{n}1} = D_{\text{n}2}$. Con carga libre, $D_{\text{n}2} - D_{\text{n}1} = \rho_S$, con $\hat{n}$ del material 1 al 2.
+- El campo se quiebra: $\dfrac{\tan\theta_1}{\tan\theta_2} = \dfrac{\varepsilon_1}{\varepsilon_2}$, con los ángulos medidos desde la normal.
+- En el material de mayor permitividad el campo se tumba más hacia la frontera.

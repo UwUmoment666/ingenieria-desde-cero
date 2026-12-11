@@ -1,0 +1,166 @@
+# Resorte y masa: movimiento libre
+
+Cuelga una masa de un resorte, bájala un poco y suéltala: sube y baja una y otra vez. Con lo que sabes de coeficientes constantes ya puedes escribir y resolver la ecuación de ese movimiento. Esta es la primera de cuatro lecciones de aplicación, así que desde aquí la variable es el tiempo $t$ y la incógnita es la posición $x(t)$.
+
+## La idea
+
+El resorte siempre empuja la masa hacia el equilibrio, con más fuerza cuanto más lejos está. Esa fuerza produce una aceleración proporcional a la posición y de signo contrario: la segunda derivada de $x$ es $x$ con un menos delante. Las funciones que cumplen eso son el seno y el coseno, y por eso la masa oscila.
+
+:::analogia
+Es como un columpio que siempre te devuelve hacia abajo: cuanto más alto subes, más fuerte te jala de regreso, y sin roce no se detendría nunca.
+:::
+
+## Cómo se escribe
+
+![Resorte sin carga y resorte con la masa en equilibrio; el eje x apunta hacia abajo desde el equilibrio](fig-movimiento-armonico-simple-01.svg)
+<!-- FIGURA:
+Tipo: ilustración, ancho 340.
+Elementos: arriba, un soporte horizontal con rayado corto diagonal por encima, de lado a lado. Cuelgan de él dos resortes en zigzag verticales, separados. El de la izquierda, sin carga, con su largo natural, y su extremo inferior marcado con una línea horizontal corta continua. El de la derecha, más largo, con un rectángulo sin relleno (la masa) colgado de su extremo inferior. Una línea horizontal discontinua atraviesa la figura de lado a lado a la altura del borde superior de la masa: es la posición de equilibrio. Una cota vertical entre la línea corta del resorte izquierdo y la línea de equilibrio, a la izquierda del resorte derecho: línea punteada con una marca corta en cada extremo. A la derecha de la masa, el eje x: una flecha vertical continua que sale de la línea de equilibrio y apunta hacia abajo, de 50 unidades.
+Valores: ninguno.
+Flechas: la del eje x, hacia abajo, como se dijo.
+Etiquetas: "m" dentro del rectángulo. "s" junto a la cota. "equilibrio" sobre la línea discontinua, en su extremo derecho. "x > 0" junto a la punta de la flecha del eje. "k" junto al resorte de la derecha.
+-->
+
+Con la masa $m$ colgada, el resorte de constante $k$ se estira $s$ hasta el equilibrio, donde su fuerza iguala al peso: $ks = mg$, como en "Fuerza de un resorte". Mide $x$ desde ese equilibrio, positiva hacia abajo. Si la masa está en $x$, el resorte está estirado $s + x$ y la fuerza neta hacia abajo es $mg - k(s + x) = -kx$. Con la segunda ley de Newton:
+
+$$ m\frac{d^2x}{dt^2} + kx = 0 $$
+
+Su ecuación característica es $mr^2 + k = 0$, con raíces $\pm\omega_0 i$, donde $\omega_0 = \sqrt{k/m}$ es la **frecuencia natural** en rad/s:
+
+$$ x(t) = c_1\cos\omega_0t + c_2\sin\omega_0t $$
+
+El **periodo** es $T = \dfrac{2\pi}{\omega_0}$ y la frecuencia en hercios, $f = \dfrac1T$. La velocidad es $v = \dfrac{dx}{dt}$, y los datos son $x(0)$ y $v(0)$.
+
+**Forma con amplitud.** Con la identidad del seno de una suma de "Identidades trigonométricas", $A\sin(\omega_0t + \phi) = A\sin\phi\cos\omega_0t + A\cos\phi\sin\omega_0t$. Así que $c_1 = A\sin\phi$ y $c_2 = A\cos\phi$:
+
+$$ x(t) = A\sin(\omega_0t + \phi), \qquad A = \sqrt{c_1^2 + c_2^2} $$
+
+$A$ es la **amplitud**: la masa va de $-A$ a $A$. El ángulo $\phi$ se elige con $\sin\phi = c_1/A$ y $\cos\phi = c_2/A$.
+
+:::idea
+Sin roce, $m\dfrac{d^2x}{dt^2} + kx = 0$ da $x = A\sin(\omega_0t + \phi)$ con $\omega_0 = \sqrt{k/m}$. La frecuencia depende solo de la masa y del resorte; la amplitud y la fase, de cómo empieza el movimiento.
+:::
+
+## Ejemplo guiado
+
+### Ejemplo 1. Soltar desde el reposo
+
+**Enunciado.** Una masa de 2 kg cuelga de un resorte de $k = 50$ N/m. Se baja 0.1 m desde el equilibrio y se suelta. Halla $x(t)$ y el periodo.
+
+**Paso 1.** $\omega_0 = \sqrt{50/2} = 5$ rad/s. $x = c_1\cos 5t + c_2\sin 5t$.
+
+**Paso 2.** $x(0) = c_1 = 0.1$. $v = -5c_1\sin 5t + 5c_2\cos 5t$, así que $v(0) = 5c_2 = 0$ y $c_2 = 0$.
+
+**Paso 3.** $T = \dfrac{2\pi}{5} = 1.257$ s.
+
+**Comprobación.** $2\dfrac{d^2x}{dt^2} = 2(-25)(0.1\cos 5t) = -5\cos 5t$ y $50x = 5\cos 5t$: suman 0.
+
+**Respuesta:** $\boxed{x = 0.1\cos 5t\ \text{m}}$, $\boxed{T = 1.257\ \text{s}}$
+
+### Ejemplo 2. Con velocidad inicial
+
+**Enunciado.** $m = 0.5$ kg, $k = 8$ N/m, $x(0) = 0.3$ m y $v(0) = 1.6$ m/s. Escribe $x(t)$ con amplitud y fase.
+
+**Paso 1.** $\omega_0 = \sqrt{8/0.5} = 4$ rad/s. $c_1 = 0.3$ y $4c_2 = 1.6$, así que $c_2 = 0.4$.
+
+**Paso 2.** $A = \sqrt{0.3^2 + 0.4^2} = 0.5$ m. $\sin\phi = 0.6$ y $\cos\phi = 0.8$: $\phi = 0.644$ rad.
+
+**Comprobación.** $0.5\sin(0.644) = 0.300$ y $0.5(4)\cos(0.644) = 1.600$.
+
+**Respuesta:** $\boxed{x = 0.3\cos 4t + 0.4\sin 4t = 0.5\sin(4t + 0.644)\ \text{m}}$
+
+## Errores comunes
+
+:::cuidado
+- **Meter el peso en la ecuación.** Medida desde el equilibrio, $x$ ya descuenta el peso: el $mg$ se cancela con $ks$.
+- **Confundir $\omega_0$ con $f$.** $\omega_0$ va en rad/s y $f = \omega_0/(2\pi)$ en Hz.
+- **Signo de la velocidad.** Con $x$ hacia abajo, una velocidad inicial hacia arriba es negativa.
+- **Hallar $\phi$ solo con la tangente.** $\tan\phi = c_1/c_2$ no dice en qué cuadrante está $\phi$; mira los signos de $\sin\phi$ y $\cos\phi$.
+:::
+
+## En la práctica
+
+:::practica
+Ningún resorte real oscila para siempre: siempre hay algo de roce. El modelo sin roce sirve cuando el roce es pequeño frente al tiempo que te interesa, y da la frecuencia natural, que es el dato que se cuida al diseñar un edificio o un soporte de motor. El roce entra en "Movimiento amortiguado".
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+Una masa de 1 kg cuelga de un resorte de $k = 16$ N/m. Halla $\omega_0$, $T$ y $f$.
+
+:::solucion
+**Paso 1.** $\omega_0 = \sqrt{16} = 4$ rad/s.
+
+**Paso 2.** $T = \dfrac{2\pi}{4} = 1.571$ s y $f = \dfrac{1}{1.571} = 0.637$ Hz.
+
+**Comprobación.** $f = \dfrac{4}{2\pi} = 0.637$ Hz.
+
+**Respuesta:** $\boxed{\omega_0 = 4\ \text{rad/s},\ T = 1.571\ \text{s},\ f = 0.637\ \text{Hz}}$
+:::
+
+### Ejercicio 2 (nivel 1)
+
+Una masa de 4 kg estira un resorte 0.49 m hasta el equilibrio. Halla $k$ y $\omega_0$. Usa $g = 9.8$ m/s².
+
+:::solucion
+**Paso 1.** $ks = mg$: $k = \dfrac{(4)(9.8)}{0.49} = 80$ N/m.
+
+**Paso 2.** $\omega_0 = \sqrt{80/4} = \sqrt{20} = 4.472$ rad/s.
+
+**Comprobación.** $\omega_0^2 = g/s = 9.8/0.49 = 20$.
+
+**Respuesta:** $\boxed{k = 80\ \text{N/m},\ \omega_0 = 4.472\ \text{rad/s}}$
+:::
+
+### Ejercicio 3 (nivel 2)
+
+Con $m = 1$ kg y $k = 9$ N/m, la masa está en el equilibrio y se le da un golpe hacia arriba de 0.6 m/s. Halla $x(t)$.
+
+:::solucion
+**Paso 1.** $\omega_0 = 3$ rad/s. Hacia arriba es negativo: $x(0) = 0$, $v(0) = -0.6$ m/s.
+
+**Paso 2.** $c_1 = 0$ y $3c_2 = -0.6$, así que $c_2 = -0.2$.
+
+**Comprobación.** $v = -0.6\cos 3t$, que en $t = 0$ vale $-0.6$.
+
+**Respuesta:** $\boxed{x = -0.2\sin 3t\ \text{m}}$
+:::
+
+### Ejercicio 4 (nivel 2)
+
+Una masa se mueve con $x = 0.6\cos 2t + 0.8\sin 2t$ m. Halla la amplitud, la fase, el primer instante en que pasa por el equilibrio y su rapidez máxima.
+
+:::solucion
+**Paso 1.** $A = \sqrt{0.36 + 0.64} = 1$ m. $\sin\phi = 0.6$, $\cos\phi = 0.8$: $\phi = 0.644$ rad.
+
+**Paso 2.** $x = \sin(2t + 0.644) = 0$ por primera vez con $t > 0$ cuando $2t + 0.644 = \pi$: $t = \dfrac{\pi - 0.644}{2} = 1.249$ s.
+
+**Paso 3.** $v = 2\cos(2t + 0.644)$: la rapidez máxima es $A\omega_0 = 2$ m/s.
+
+**Comprobación.** En ese instante $2t = \pi - \phi$, así que $\cos 2t = -\cos\phi = -0.8$ y $\sin 2t = \sin\phi = 0.6$: $0.6(-0.8) + 0.8(0.6) = 0$.
+
+**Respuesta:** $\boxed{A = 1\ \text{m},\ \phi = 0.644,\ t = 1.249\ \text{s},\ v_{\max} = 2\ \text{m/s}}$
+:::
+
+### Ejercicio 5 (nivel 3)
+
+Verdadero o falso. Justifica. "Si duplicas la masa colgada de un resorte, el periodo se duplica."
+
+:::solucion
+**Paso 1.** $T = \dfrac{2\pi}{\omega_0} = 2\pi\sqrt{\dfrac mk}$: el periodo va con la raíz de la masa.
+
+**Paso 2.** Con $2m$, $T$ se multiplica por $\sqrt2$, no por 2.
+
+**Comprobación.** Con el ejemplo 1: $T = 1.257$ s con 2 kg y $2\pi\sqrt{4/50} = 1.777$ s con 4 kg; $1.777/1.257 = 1.414$.
+
+**Respuesta:** $\boxed{\text{Falso}}$: el periodo se multiplica por $\sqrt2 \approx 1.414$.
+:::
+
+## Resumen
+
+- Desde el equilibrio, con $x$ hacia abajo: $m\dfrac{d^2x}{dt^2} + kx = 0$.
+- $\omega_0 = \sqrt{k/m}$ en rad/s, $T = 2\pi/\omega_0$, $f = 1/T$.
+- $x = c_1\cos\omega_0t + c_2\sin\omega_0t = A\sin(\omega_0t + \phi)$, con $A = \sqrt{c_1^2 + c_2^2}$.
+- Sin roce la oscilación no se apaga nunca.

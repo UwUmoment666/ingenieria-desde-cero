@@ -1,0 +1,167 @@
+# Campos conservativos e independencia de la trayectoria
+
+En la lección "Teorema fundamental de las integrales de línea" la función potencial venía dada. Cuando te dan solo el campo, hay dos preguntas: ¿es un gradiente?, y si lo es, ¿de qué función? En esta lección aprendes a responder las dos.
+
+## La idea
+
+Un campo que es el gradiente de una función se llama **campo conservativo**. Su integral de línea no depende del camino, como viste en la lección anterior.
+
+Supón que $\vec{F} = P\,\hat{x} + Q\,\hat{y}$ es el gradiente de $f$. Entonces $P = f_x$ y $Q = f_y$. Derivando otra vez, $P_y = f_{xy}$ y $Q_x = f_{yx}$. Por el teorema de Schwarz de la lección "Derivadas parciales de orden superior", esas dos derivadas mixtas son iguales. Así que un campo conservativo cumple
+
+$$ \frac{\partial P}{\partial y} = \frac{\partial Q}{\partial x} $$
+
+Esta prueba de las **derivadas cruzadas** es fácil de hacer. Si falla, el campo no es conservativo. Si se cumple, el campo es conservativo siempre que la región donde está definido **no tenga huecos** (los libros la llaman "simplemente conexa"): una región donde toda curva cerrada se puede encoger hasta un punto sin salirse de ella. El plano entero, un disco o un rectángulo no tienen huecos; el plano sin el origen sí tiene uno.
+
+:::analogia
+Piensa en una rampa de patinaje. Si el suelo tiene una altura bien definida en cada punto, cualquier vuelta cerrada te deja a la misma altura. Las derivadas cruzadas iguales dicen que no hay "escaleras imposibles" en ningún punto, como las de los dibujos en que subes y subes y terminas donde empezaste.
+:::
+
+## La prueba en el espacio
+
+Con tres componentes, $\vec{F} = P\,\hat{x} + Q\,\hat{y} + R\,\hat{z}$, hay que comparar tres pares de derivadas cruzadas. Son justo las componentes del rotacional de la lección "Divergencia y rotacional":
+
+$$ \nabla \times \vec{F} = \vec{0} $$
+
+En la lección "Divergencia y rotacional" viste que el rotacional de un gradiente es $\vec{0}$. Aquí se usa al revés: en una región sin huecos, rotacional cero quiere decir campo conservativo.
+
+## Cómo hallar la función potencial
+
+1. Integra $P$ respecto de $x$, tratando a $y$ (y a $z$) como constantes. La "constante" de integración puede depender de las otras variables: escríbela $g(y)$, o $g(y, z)$.
+2. Deriva lo que obtuviste respecto de $y$ e iguálalo a $Q$. Eso dice cuánto vale $g'(y)$.
+3. Integra para hallar $g$. En el espacio, repite con $z$ y $R$.
+4. Comprueba derivando $f$: tienen que salir las componentes del campo.
+
+:::idea
+$\vec{F}$ es conservativo en una región sin huecos si $\dfrac{\partial P}{\partial y} = \dfrac{\partial Q}{\partial x}$ (en el plano) o $\nabla \times \vec{F} = \vec{0}$ (en el espacio). Su función potencial se halla integrando una componente y ajustando la "constante" con las demás.
+:::
+
+## Ejemplo guiado
+
+### Ejemplo 1. Un campo en el plano
+
+**Enunciado.** Sea $\vec{F} = (y^2 + 2x)\,\hat{x} + (2xy - 3)\,\hat{y}$. Prueba que es conservativo, halla su función potencial y calcula $\int_C \vec{F} \cdot d\vec{r}$ de $(0, 0)$ a $(1, 2)$.
+
+**Paso 1. Derivadas cruzadas.** $P_y = 2y$ y $Q_x = 2y$. Son iguales, y el campo está definido en todo el plano, que no tiene huecos: es conservativo.
+
+**Paso 2. Integrar $P$ respecto de $x$.** $f = xy^2 + x^2 + g(y)$.
+
+**Paso 3. Ajustar con $Q$.** $f_y = 2xy + g'(y)$, que tiene que ser $2xy - 3$. Entonces $g'(y) = -3$ y $g(y) = -3y$ (la constante que sobra se puede tomar 0).
+
+**Paso 4. La potencial.** $f = xy^2 + x^2 - 3y$. Comprobación: $f_x = y^2 + 2x$ y $f_y = 2xy - 3$.
+
+**Paso 5. Integral.** $f(1, 2) - f(0, 0) = 4 + 1 - 6 - 0 = -1$.
+
+**Respuesta:** $\boxed{f = xy^2 + x^2 - 3y, \quad \int_C \vec{F} \cdot d\vec{r} = -1}$
+
+### Ejemplo 2. Un campo en el espacio
+
+**Enunciado.** Sea $\vec{F} = yz\,\hat{x} + (xz + 2y)\,\hat{y} + (xy + \cos z)\,\hat{z}$. Prueba que es conservativo, halla su potencial y calcula la integral de línea de $(0, 0, 0)$ a $\left(1, 1, \dfrac{\pi}{2}\right)$.
+
+**Paso 1. Rotacional.** Con el determinante:
+
+$$ \nabla \times \vec{F} = \left(\frac{\partial R}{\partial y} - \frac{\partial Q}{\partial z}\right)\hat{x} - \left(\frac{\partial R}{\partial x} - \frac{\partial P}{\partial z}\right)\hat{y} + \left(\frac{\partial Q}{\partial x} - \frac{\partial P}{\partial y}\right)\hat{z} = (x - x)\,\hat{x} - (y - y)\,\hat{y} + (z - z)\,\hat{z} = \vec{0} $$
+
+Definido en todo el espacio: conservativo.
+
+**Paso 2. Integrar $P$.** $f = xyz + g(y, z)$.
+
+**Paso 3. Ajustar con $Q$.** $f_y = xz + g_y = xz + 2y$, así que $g_y = 2y$ y $g = y^2 + h(z)$.
+
+**Paso 4. Ajustar con $R$.** $f_z = xy + h'(z) = xy + \cos z$, así que $h = \sin z$. La potencial es $f = xyz + y^2 + \sin z$.
+
+**Paso 5. Integral.** $f\left(1, 1, \dfrac{\pi}{2}\right) - f(0, 0, 0) = \dfrac{\pi}{2} + 1 + 1 - 0 = \dfrac{\pi}{2} + 2$.
+
+**Respuesta:** $\boxed{f = xyz + y^2 + \sin z, \quad \int_C \vec{F} \cdot d\vec{r} = \dfrac{\pi}{2} + 2}$
+
+## Errores comunes
+
+:::cuidado
+- **Olvidar el hueco.** El campo $\vec{F} = \dfrac{-y\,\hat{x} + x\,\hat{y}}{x^2 + y^2}$ cumple $P_y = Q_x$ en todo punto salvo el origen, donde no está definido. Pero en la circunferencia de radio 1, con $\vec{r} = \cos t\,\hat{x} + \sin t\,\hat{y}$, el producto $\vec{F} \cdot \vec{r}\,'$ vale 1 y la integral da $2\pi$, no 0. No es conservativo en el plano sin el origen: la región tiene un hueco.
+- **Usar una constante de verdad en el paso 1.** Al integrar $P$ respecto de $x$, lo que se suma puede depender de $y$ y de $z$. Si escribes solo $+K$, el paso 2 no cierra.
+- **Comparar las derivadas equivocadas.** Se compara $P$ derivada respecto de $y$ con $Q$ derivada respecto de $x$, no $P_x$ con $Q_y$.
+- **No comprobar la potencial.** Derivar $f$ al final toma un minuto y detecta casi todos los errores.
+:::
+
+## En la práctica
+
+:::practica
+En física, una fuerza conservativa es una cuyo trabajo no depende del camino, como la gravedad o la de un resorte. Su energía potencial es la función potencial con el signo cambiado: $\vec{F} = -\nabla U$. En Física: Mecánica lo ves en la lección "Fuerzas conservativas y energía potencial"; si quieres comparar, léela. La fricción no es conservativa: su trabajo depende de cuánto recorres.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+¿Es conservativo $\vec{F} = (x + y)\,\hat{x} + (x - y)\,\hat{y}$? Si lo es, halla su potencial.
+
+:::solucion
+**Paso 1.** $P_y = 1$ y $Q_x = 1$: sí, en todo el plano.
+
+**Paso 2.** $f = \dfrac{x^2}{2} + xy + g(y)$ y $f_y = x + g'(y) = x - y$, así que $g = -\dfrac{y^2}{2}$.
+
+**Comprobación.** $f_x = x + y$ y $f_y = x - y$.
+
+**Respuesta:** $\boxed{f = \dfrac{x^2}{2} + xy - \dfrac{y^2}{2}}$
+:::
+
+### Ejercicio 2 (nivel 2)
+
+En la lección "Integral de línea de un campo vectorial y trabajo", el campo $x^2\,\hat{x} + xy\,\hat{y}$ dio $\dfrac{11}{15}$ por una parábola y $\dfrac{2}{3}$ por una recta con los mismos extremos. Explícalo con la prueba de esta lección.
+
+:::solucion
+**Paso 1.** $P = x^2$ y $Q = xy$: $P_y = 0$ y $Q_x = y$.
+
+**Paso 2.** No son iguales (salvo en el eje $x$): el campo no es conservativo, así que su integral puede depender del camino, y depende.
+
+**Respuesta:** $\boxed{P_y = 0 \text{ y } Q_x = y: \text{ no es conservativo}}$
+:::
+
+### Ejercicio 3 (nivel 2)
+
+Prueba que $\vec{F} = e^y\,\hat{x} + (x e^y + 1)\,\hat{y}$ es conservativo, halla su potencial y calcula su integral de línea de $(0, 0)$ a $(2, \ln 3)$.
+
+:::solucion
+**Paso 1.** $P_y = e^y$ y $Q_x = e^y$: conservativo en todo el plano.
+
+**Paso 2.** $f = x e^y + g(y)$ y $f_y = x e^y + g'(y) = x e^y + 1$: $g = y$. $f = x e^y + y$.
+
+**Paso 3.** $f(2, \ln 3) - f(0, 0) = 2 \cdot 3 + \ln 3 - 0 = 6 + \ln 3$.
+
+**Respuesta:** $\boxed{f = x e^y + y, \quad 6 + \ln 3}$
+:::
+
+### Ejercicio 4 (nivel 2)
+
+Prueba que $\vec{F} = 2xz\,\hat{x} + 2y\,\hat{y} + (x^2 + 1)\,\hat{z}$ es conservativo, halla su potencial y calcula su integral de línea de $(0, 0, 0)$ a $(1, 2, 3)$.
+
+:::solucion
+**Paso 1.** $R_y - Q_z = 0 - 0 = 0$, $R_x - P_z = 2x - 2x = 0$ y $Q_x - P_y = 0 - 0 = 0$: rotacional $\vec{0}$ en todo el espacio.
+
+**Paso 2.** $f = x^2 z + g(y, z)$; $f_y = g_y = 2y$, así que $g = y^2 + h(z)$; $f_z = x^2 + h'(z) = x^2 + 1$, así que $h = z$. $f = x^2 z + y^2 + z$.
+
+**Paso 3.** $f(1, 2, 3) - f(0, 0, 0) = 3 + 4 + 3 = 10$.
+
+**Respuesta:** $\boxed{f = x^2 z + y^2 + z, \quad 10}$
+:::
+
+### Ejercicio 5 (nivel 3)
+
+En el ejercicio 5 de la lección "Integral de línea de un campo vectorial y trabajo", la fuerza $2y\,\hat{x} + x\,\hat{y}$ hizo 4 J por un camino y 6 J por otro. (a) Explica por qué con la prueba de las derivadas cruzadas. (b) ¿Qué número $a$ hace conservativo al campo $ay\,\hat{x} + x\,\hat{y}$? (c) Con ese $a$, ¿cuánto trabajo hace de $(0, 0)$ a $(2, 2)$, en N y m?
+
+:::solucion
+**Paso 1. (a)** $P_y = 2$ y $Q_x = 1$: no es conservativo.
+
+**Paso 2. (b)** $P_y = a$ y $Q_x = 1$: hace falta $a = 1$.
+
+**Paso 3. (c)** Con $a = 1$, $\vec{F} = y\,\hat{x} + x\,\hat{y}$ y $f = xy$. Trabajo: $f(2, 2) - f(0, 0) = 4$ J, por cualquier camino.
+
+**Comprobación.** Por la recta $y = x$: $\vec{F} \cdot \vec{r}\,' = t + t = 2t$ y $\int_0^2 2t\,dt = 4$.
+
+**Respuesta:** $\boxed{\text{(a) } 2 \ne 1, \quad \text{(b) } a = 1, \quad \text{(c) } 4 \text{ J}}$
+:::
+
+## Resumen
+
+- Conservativo quiere decir que es un gradiente: $\vec{F} = \nabla f$.
+- Prueba: $P_y = Q_x$ en el plano, $\nabla \times \vec{F} = \vec{0}$ en el espacio, en una región sin huecos.
+- La potencial se halla integrando $P$ en $x$ y ajustando la "constante" con $Q$ (y $R$).

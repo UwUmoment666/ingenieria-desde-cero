@@ -1,0 +1,230 @@
+# Fórmula de Euler y excitación compleja
+
+Tienes dos cosas que todavía no se tocan: los números complejos y las sinusoides. La fórmula de Euler es el puente entre las dos. Con ella, las leyes del capacitor y del inductor dejan de pedir ritmos de cambio y pasan a ser multiplicaciones. Es la lección más abstracta de la unidad, y la que hace posible todo lo que sigue.
+
+## La idea
+
+Imagina un punto que da vueltas alrededor del origen del plano complejo, siempre a la misma distancia y al mismo ritmo. Ahora fíjate solo en su parte real, es decir, en cuánto está a la derecha o a la izquierda. Va hasta un extremo, vuelve, pasa por cero, llega al otro extremo y regresa. Ese ir y venir es un coseno.
+
+Una sinusoide se puede ver entonces como una parte de algo más sencillo: un número complejo que gira.
+
+:::analogia
+Piensa en una rueda de feria vista de canto, con el sol justo encima. La cabina da vueltas, pero su sombra en el suelo solo va y viene sobre una línea, más rápido al pasar por el centro y casi quieta en los extremos. La cabina hace el papel del número complejo que gira, y su sombra hace el papel de la sinusoide.
+:::
+
+![Un número complejo que gira sobre una circunferencia y su parte real, marcada sobre el eje real](fig-formula-de-euler-y-excitacion-compleja-01.svg)
+<!-- FIGURA:
+Tipo: gráfica en el plano complejo, con los cuatro cuadrantes, sin cuadrícula y sin números en los ejes. Mide 340 unidades de ancho. Los dos ejes usan la misma escala.
+Elementos: eje horizontal y eje vertical que se cruzan en el origen, los dos de −12 a 12, sin marcas. Una circunferencia punteada, como línea auxiliar, centrada en el origen y de radio 10. Una flecha de línea continua, con punta, que va del origen al punto (5, 8.66) de la circunferencia, es decir, a 60° del lado positivo del eje horizontal. Un punto negro relleno en la punta. Una línea punteada vertical que baja del punto (5, 8.66) al eje horizontal, en (5, 0). Un punto negro relleno en (5, 0). Un arco punteado pequeño, cerca del origen, que va del lado positivo del eje horizontal a la flecha, en sentido antihorario. Fuera de la circunferencia, arriba a la izquierda, un arco punteado corto con punta, concéntrico con ella, que indica giro en sentido antihorario.
+Valores: ninguno con número.
+Flechas: la flecha del origen al punto de la circunferencia. No es una flecha de corriente.
+Etiquetas: todas en horizontal. Junto a la mitad de la flecha, a su izquierda y por encima, "V_m", con la m como subíndice. Junto al arco pequeño del origen, por fuera, "ωt + φ". Debajo del punto (5, 0), por debajo del eje, "V_m cos(ωt + φ)". Junto al arco exterior con punta, "gira". Junto al extremo derecho del eje horizontal, debajo del eje, "Re". Encima del extremo superior del eje vertical, "Im".
+-->
+
+## Cómo se escribe
+
+### El número e
+
+Hace falta un número nuevo. Se llama $e$ y es un número fijo, como $\pi$: vale aproximadamente 2.718. Tu calculadora lo tiene, casi siempre como $e^x$. No es la carga elemental de "Carga eléctrica", que usa la misma letra: aquí la $e$ siempre lleva un exponente.
+
+De $e$ solo vas a usar una propiedad, que aquí se enuncia sin deducirla. Si $a$ es un número fijo, el ritmo de cambio de $e^{at}$ es la misma función multiplicada por $a$:
+
+$$ \frac{d}{dt}\left[ e^{at} \right] = a \cdot e^{at} $$
+
+Su ritmo de cambio es la misma función multiplicada por un número fijo, sin cambiarle nada más.
+
+### La fórmula de Euler
+
+La fórmula de Euler dice qué pasa cuando el exponente de $e$ es imaginario:
+
+$$ e^{j\theta} = \cos\theta + j\sin\theta $$
+
+Tampoco se demuestra aquí. Léela con lo que ya sabes: el lado derecho es un número complejo con parte real $\cos\theta$ y parte imaginaria $\sin\theta$. Ese es el número de módulo 1 y ángulo $\theta$. Así que
+
+$$ e^{j\theta} = 1 \angle \theta $$
+
+y la forma polar completa de cualquier número es $|z| \cdot e^{j\theta}$. El símbolo $\angle$ que vienes usando es una manera corta de escribir lo mismo. En rigor, el ángulo de ese exponente va en radianes; aquí se escribe en grados, como en la forma polar, y se entiende igual.
+
+La fórmula encaja con lo que ya sabías. Al multiplicar dos potencias de la misma base se suman los exponentes: $e^{j\theta_1} \cdot e^{j\theta_2} = e^{j(\theta_1 + \theta_2)}$. Es la regla de la forma polar, donde los ángulos se suman.
+
+### Un número que gira
+
+Toma este número complejo, que depende del tiempo:
+
+$$ V_m e^{j(\omega t + \phi)} $$
+
+Su módulo es $V_m$, fijo. Su ángulo es $\omega t + \phi$, que crece con el tiempo. Es el punto de la figura: gira en sentido antihorario, a $\omega$ radianes por segundo, sobre una circunferencia de radio $V_m$.
+
+Con la fórmula de Euler, su parte real es
+
+$$ \text{Re}\left[ V_m e^{j(\omega t + \phi)} \right] = V_m \cos(\omega t + \phi) $$
+
+$\text{Re}$ se lee "la parte real de". Lo que queda es justo una sinusoide con amplitud $V_m$, frecuencia angular $\omega$ y fase $\phi$.
+
+### La excitación compleja
+
+De ahí sale un truco. En lugar de resolver el circuito con la fuente de verdad, $V_m \cos(\omega t + \phi)$, se resuelve con una fuente imaginada, $V_m e^{j(\omega t + \phi)}$. Esa fuente se llama excitación compleja. No existe en ningún laboratorio: es una herramienta de cálculo.
+
+Con ella, todos los voltajes y las corrientes del circuito salen como números complejos que giran. Al final se toma la parte real de cada uno, y esa es la respuesta de verdad.
+
+Funciona porque el circuito es lineal. La excitación compleja es la suma de dos fuentes, una real y una imaginaria, y por el teorema de superposición cada una produce su propia parte de la respuesta: la parte real de la fuente produce la parte real de la respuesta.
+
+### Por qué conviene
+
+Usa la propiedad de $e$ con $a = j\omega$. El ritmo de cambio del número que gira es
+
+$$ \frac{d}{dt}\left[ V_m e^{j(\omega t + \phi)} \right] = j\omega \cdot V_m e^{j(\omega t + \phi)} $$
+
+Con la excitación compleja, hallar un ritmo de cambio es multiplicar por $j\omega$. Y multiplicar por $j\omega$ es multiplicar el módulo por $\omega$ y sumar 90° al ángulo. Es la misma regla que viste en "Capacitancia e inductancia", convertida en una multiplicación.
+
+Las leyes de los dos elementos quedan así:
+
+- **Capacitor.** Si su voltaje es $V_m e^{j(\omega t + \phi)}$, su corriente es $j\omega C \cdot V_m e^{j(\omega t + \phi)}$.
+- **Inductor.** Si su corriente es $I_m e^{j(\omega t + \phi)}$, su voltaje es $j\omega L \cdot I_m e^{j(\omega t + \phi)}$.
+
+Ya no hay ritmos de cambio: solo productos de números complejos.
+
+:::idea
+Una sinusoide es la parte real de un número complejo que gira, $V_m e^{j(\omega t + \phi)}$. Si se resuelve el circuito con ese número en lugar del coseno, hallar un ritmo de cambio es multiplicar por $j\omega$, y la respuesta de verdad es la parte real del resultado.
+:::
+
+## Ejemplo guiado
+
+### Ejemplo 1. Usar la fórmula de Euler
+
+**Enunciado.** Escribe $10 e^{j60^\circ}$ en forma rectangular.
+
+**Paso 1. Aplica la fórmula.**
+
+$$ 10 e^{j60^\circ} = 10\cos 60^\circ + j10\sin 60^\circ $$
+
+**Paso 2. Calcula las dos partes.**
+
+$$ 10\cos 60^\circ = 5 \qquad 10\sin 60^\circ \approx 8.660 \approx 8.66 $$
+
+**Comprobación.** El módulo tiene que ser 10: $\sqrt{5^2 + 8.660^2} = \sqrt{100.0} \approx 10.0$. Coincide. Es la conversión de polar a rectangular de siempre, porque $10 e^{j60^\circ}$ es $10 \angle 60^\circ$.
+
+**Respuesta:** $\boxed{5 + j8.66}$
+
+### Ejemplo 2. Un capacitor con excitación compleja
+
+**Enunciado.** El voltaje de un capacitor de 5 μF es $v(t) = 12\cos(400t - 30^\circ)\ \text{V}$. Calcula su corriente con la excitación compleja.
+
+**Paso 1. Cambia el coseno por el número que gira.** Misma amplitud, misma frecuencia angular y misma fase:
+
+$$ 12 e^{j(400t - 30^\circ)}\ \text{V} $$
+
+**Paso 2. Calcula $j\omega C$.** Con la capacitancia en faradios. Radianes por segundo por faradios da siemens.
+
+$$ j\omega C = j \cdot 400\ \text{rad/s} \cdot (5 \times 10^{-6}\ \text{F}) = j0.002\ \text{S} $$
+
+**Paso 3. Multiplica.** Siemens por voltios da amperios.
+
+$$ j0.002\ \text{S} \cdot 12 e^{j(400t - 30^\circ)}\ \text{V} = j0.024\, e^{j(400t - 30^\circ)}\ \text{A} $$
+
+**Paso 4. Junta la $j$ con la exponencial.** Como $j = 1 \angle 90^\circ = e^{j90^\circ}$, se suman los exponentes:
+
+$$ 0.024\, e^{j90^\circ} \cdot e^{j(400t - 30^\circ)}\ \text{A} = 0.024\, e^{j(400t + 60^\circ)}\ \text{A} $$
+
+**Paso 5. Toma la parte real.** El módulo es la amplitud, 0.024 A, que son 24 mA, y el ángulo es el del coseno.
+
+**Comprobación.** Es el capacitor del Ejercicio 2 de "Capacitancia e inductancia". Allí, con la regla del ritmo de cambio, salió una amplitud de 24 mA y una fase de 60°. Coincide.
+
+**Respuesta:** $\boxed{i(t) = 24\cos(400t + 60^\circ)\ \text{mA}}$
+
+## Errores comunes
+
+:::cuidado
+- **Olvidar tomar la parte real al final.** El número que gira no es la respuesta. La respuesta es su parte real.
+- **Quedarse con la parte imaginaria.** Aquí todo se escribe con cosenos, y el coseno es la parte real.
+- **Creer que la excitación compleja es una fuente que existe.** Es una herramienta de cálculo.
+- **Sumar los 90° dos veces.** La $j$ de $j\omega$ ya son los 90°. No se añaden otros al final.
+- **Usar esto con frecuencias distintas.** Todo el circuito tiene que girar con la misma $\omega$.
+- **Confundir esta $e$ con la carga elemental.** Esta lleva siempre un exponente.
+:::
+
+## En la práctica
+
+:::practica
+Esta es la única lección en la que se escribe el factor $e^{j\omega t}$ completo. Fíjate en el Ejemplo 2: ese factor entra en el primer paso, sale igual en el último y no participa en ninguna cuenta. Lo único que cambió fue la amplitud y la fase.
+
+En la lección siguiente se deja de escribir. Lo que queda, un número complejo con la amplitud y la fase, se llama fasor, y con él se trabaja en el resto de la materia.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+a) Escribe $6 e^{-j45^\circ}$ en forma rectangular.
+
+b) Escribe $-j$ como una exponencial.
+
+:::solucion
+**Paso 1.** Para el literal a), aplica la fórmula de Euler con $\theta = -45^\circ$.
+
+$$ 6\cos(-45^\circ) \approx 4.243 \approx 4.24 \qquad 6\sin(-45^\circ) \approx -4.243 \approx -4.24 $$
+
+**Paso 2.** Para el literal b), ubica el número. $-j$ está sobre el eje imaginario, 1 hacia abajo: módulo 1 y ángulo −90°. Un número de módulo 1 y ángulo $\theta$ es $e^{j\theta}$.
+
+**Comprobación.** Para el literal a), el módulo es $\sqrt{4.243^2 + (-4.243)^2} = \sqrt{36.01} \approx 6.00$. Para el literal b), con la fórmula: $e^{-j90^\circ} = \cos(-90^\circ) + j\sin(-90^\circ) = 0 - j1$. Los dos coinciden.
+
+**Respuesta:** a) $\boxed{4.24 - j4.24}$ b) $\boxed{-j = e^{-j90^\circ}}$
+:::
+
+### Ejercicio 2 (nivel 2)
+
+Al resolver un circuito con excitación compleja, la corriente de una rama sale $8 e^{j(500t + 120^\circ)}\ \text{mA}$.
+
+a) ¿Cuál es la corriente de verdad, $i(t)$?
+
+b) ¿Cuánto vale en $t = 0$?
+
+:::solucion
+**Paso 1.** Para el literal a), toma la parte real. El módulo pasa a ser la amplitud y el ángulo pasa al coseno.
+
+$$ i(t) = \text{Re}\left[ 8 e^{j(500t + 120^\circ)} \right]\ \text{mA} = 8\cos(500t + 120^\circ)\ \text{mA} $$
+
+**Paso 2.** Para el literal b), sustituye $t = 0$.
+
+$$ i(0) = 8\cos(120^\circ)\ \text{mA} = -4\ \text{mA} $$
+
+**Comprobación.** En $t = 0$ el número que gira es $8 e^{j120^\circ} = 8\cos 120^\circ + j8\sin 120^\circ \approx -4 + j6.93$. Su parte real es −4. Coincide.
+
+**Respuesta:** a) $\boxed{i(t) = 8\cos(500t + 120^\circ)\ \text{mA}}$ b) $\boxed{i(0) = -4\ \text{mA}}$
+:::
+
+### Ejercicio 3 (nivel 3)
+
+Por un inductor de 20 mH pasa la corriente $i(t) = 30\cos(2000t + 20^\circ)\ \text{mA}$. Calcula su voltaje, $v(t)$, con la excitación compleja.
+
+:::solucion
+**Paso 1.** Cambia el coseno por el número que gira, con la corriente en amperios.
+
+$$ 0.03\, e^{j(2000t + 20^\circ)}\ \text{A} $$
+
+**Paso 2.** Calcula $j\omega L$, con la inductancia en henrios. Radianes por segundo por henrios da ohmios.
+
+$$ j\omega L = j \cdot 2000\ \text{rad/s} \cdot 0.02\ \text{H} = j40\ \Omega $$
+
+**Paso 3.** Multiplica. Ohmios por amperios da voltios.
+
+$$ j40\ \Omega \cdot 0.03\, e^{j(2000t + 20^\circ)}\ \text{A} = j1.2\, e^{j(2000t + 20^\circ)}\ \text{V} $$
+
+**Paso 4.** Junta la $j$ con la exponencial: $j = e^{j90^\circ}$, y se suman los exponentes.
+
+$$ 1.2\, e^{j(2000t + 110^\circ)}\ \text{V} $$
+
+**Paso 5.** Toma la parte real.
+
+**Comprobación.** Con la regla de "Capacitancia e inductancia": $V_m = \omega L \cdot I_m = 40\ \Omega \cdot 0.03\ \text{A} = 1.2\ \text{V}$, y en un inductor el voltaje adelanta 90° a la corriente: $20^\circ + 90^\circ = 110^\circ$. Coincide.
+
+**Respuesta:** $\boxed{v(t) = 1.2\cos(2000t + 110^\circ)\ \text{V}}$
+:::
+
+## Resumen
+
+- La fórmula de Euler es $e^{j\theta} = \cos\theta + j\sin\theta$: el número de módulo 1 y ángulo $\theta$.
+- $V_m e^{j(\omega t + \phi)}$ es un número complejo que gira, y su parte real es la sinusoide $V_m \cos(\omega t + \phi)$.
+- La excitación compleja cambia el coseno de la fuente por ese número. Al final se toma la parte real.
+- Con ella, hallar un ritmo de cambio es multiplicar por $j\omega$.
+- En un capacitor, la corriente es $j\omega C$ por el voltaje. En un inductor, el voltaje es $j\omega L$ por la corriente.

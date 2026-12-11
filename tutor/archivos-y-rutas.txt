@@ -1,0 +1,182 @@
+# Archivos y rutas
+
+Hasta ahora, todo lo que calcula un programa desaparece cuando termina: las variables viven solo mientras se ejecuta. Para guardar datos y volver a usarlos, o para leer mediciones que tomó otra persona, hacen falta archivos. En esta lección vas a ver qué es un archivo y cómo le dices a Python dónde encontrarlo.
+
+## La idea
+
+Un **archivo** es un conjunto de datos guardado en el disco con un nombre. Queda ahí aunque apagues la computadora. Tu programa `promedio.py` ya es un archivo; un archivo de datos es lo mismo, pero en vez de instrucciones guarda, por ejemplo, una lectura de voltaje por línea.
+
+El nombre termina en una **extensión**, lo que va después del último punto, que dice qué tipo de contenido tiene:
+
+| Extensión | Qué guarda | Se abre con |
+|---|---|---|
+| `.py` | un programa de Python | IDLE |
+| `.txt` | texto simple | cualquier editor de texto |
+| `.csv` | una tabla en texto | un editor o una hoja de cálculo |
+
+Los tres son **archivos de texto**: si los abres con el Bloc de notas, se leen. En esta unidad solo se trabaja con archivos de texto.
+
+Los archivos están dentro de **carpetas**, y las carpetas dentro de otras carpetas. La **ruta** de un archivo es el camino de carpetas que hay que seguir para llegar a él, con los nombres separados por `/`. Hay dos maneras de escribirla:
+
+- **Ruta absoluta.** Empieza en la raíz del disco y nombra todas las carpetas: `C:/Users/ana/fp/lecturas.txt` en Windows, o `/home/ana/fp/lecturas.txt` en Linux y macOS. Funciona desde cualquier lugar, pero solo en esa computadora.
+- **Ruta relativa.** Empieza en la **carpeta de trabajo**, que es desde donde se ejecuta el programa: `lecturas.txt` es un archivo que está ahí mismo, y `datos/lecturas.txt` es uno que está en la carpeta `datos`, dentro de la carpeta de trabajo.
+
+:::analogia
+Una ruta absoluta es una dirección completa, con ciudad, calle y número: llega cualquiera, desde donde esté. Una ruta relativa es "la casa de al lado": solo tiene sentido si sabes dónde estás parado.
+:::
+
+![Árbol de carpetas con un programa, su archivo de datos y las dos rutas al archivo](fig-archivos-y-rutas-01.svg)
+<!-- FIGURA:
+Tipo: diagrama de árbol de carpetas, de arriba hacia abajo, ancho 340.
+Elementos: cuatro rectángulos con texto en letra monoespaciada, unidos por líneas continuas sin punta en forma de árbol (cada hijo cuelga de su padre con una línea vertical y luego horizontal, como el explorador de archivos). Nivel 1, arriba a la izquierda: "C:/". Nivel 2, debajo y con sangría: "Users". Nivel 3, debajo y con más sangría: "ana". Nivel 4, debajo y con más sangría: "fp", y dentro de un recuadro de línea discontinua que encierra el contenido de fp, colgando de "fp" con más sangría, dos rectángulos: "promedio.py" y, debajo, "lecturas.txt".
+Valores: ninguno.
+Flechas: dos flechas de línea continua con punta que terminan en el rectángulo "lecturas.txt". La primera, larga, sale a la derecha de "C:/" y baja por el lado derecho del diagrama hasta "lecturas.txt". La segunda, corta, sale de "promedio.py" y baja hasta "lecturas.txt" por su izquierda.
+Etiquetas: junto a la flecha larga, a su derecha: "ruta absoluta: C:/Users/ana/fp/lecturas.txt" partida en dos renglones si no cabe. Junto a la flecha corta, a su izquierda: "ruta relativa: lecturas.txt". Junto al recuadro discontinuo, abajo: "carpeta de trabajo".
+-->
+
+## Cómo se escribe
+
+Para saber si un archivo está donde crees, la función `exists` del módulo `os` (que trae Python para hablar con el sistema operativo) dice si una ruta existe:
+
+```python
+import os
+
+os.path.exists(ruta)
+```
+
+- `ruta` es una cadena con la ruta, relativa o absoluta.
+- Devuelve `True` si el archivo (o la carpeta) existe y `False` si no.
+
+En toda la unidad, los archivos de datos van **en la misma carpeta que el programa** y se nombran con una ruta relativa, solo con su nombre. Al ejecutar desde IDLE con Run Module, la carpeta de trabajo es la carpeta donde guardaste el programa, así que basta con guardar los dos juntos. Si algún día ejecutas desde una terminal, la carpeta de trabajo es la carpeta donde está parada la terminal, que puede ser otra.
+
+### La barra invertida dentro de una cadena
+
+Windows muestra las rutas con `\` (barra invertida), pero Python acepta `/` en todos los sistemas, y en este sitio siempre se usa `/`. La razón: dentro de una cadena, `\` junto a una letra puede ser una **secuencia de escape**, dos caracteres que Python cambia por uno especial. Las dos que vas a usar en esta unidad son:
+
+- `\n`, el **salto de línea**: lo que separa una línea de la siguiente.
+- `\t`, el **tabulador**: un espacio ancho, como la tecla Tab.
+
+Si escribes `"C:\nuevo"`, Python no ve una barra y una `n`: ve un salto de línea. Para escribir una barra invertida de verdad, se pone doble: `"C:\\nuevo"`.
+
+:::idea
+Un archivo vive en el disco y se encuentra por su ruta. En esta unidad el archivo de datos va en la misma carpeta que el programa, y la ruta es solo su nombre: `"lecturas.txt"`.
+:::
+
+## Ejemplo guiado
+
+**Enunciado.** Guardas el programa y un archivo de mediciones en la misma carpeta. Comprueba que Python encuentra el archivo de datos y que no encuentra uno que no existe.
+
+**Paso 1. El archivo de datos.** Con un editor de texto (o con IDLE, en File, New File), escribe esto y guárdalo como `lecturas.txt`, en la carpeta del programa:
+
+```texto
+12.1
+12.4
+12.3
+12.6
+```
+
+**Paso 2. El programa.** Se pregunta por los dos nombres con una ruta relativa:
+
+```python
+import os
+
+print(os.path.exists("lecturas.txt"))
+print(os.path.exists("otro.txt"))
+```
+
+```salida
+True
+False
+```
+
+**Comprobación.** Si cambias el nombre del archivo a `lectura.txt` (sin la `s`) y vuelves a ejecutar, la primera línea pasa a `False`: Python busca el nombre exacto.
+
+**Respuesta:** `lecturas.txt` está en la carpeta de trabajo y `otro.txt` no.
+
+## Errores comunes
+
+:::cuidado
+- **El archivo en otra carpeta.** Si el programa está en `fp` y el archivo en `Descargas`, la ruta relativa `"lecturas.txt"` no lo encuentra. Guarda los dos juntos.
+- **La extensión escondida.** Windows suele ocultar las extensiones: si al guardar escribiste `lecturas.txt`, el archivo puede llamarse en realidad `lecturas.txt.txt` aunque veas `lecturas.txt`. En el explorador, activa la opción "Extensiones de nombre de archivo", en el menú Vista (Ver, en Windows 11).
+- **Una barra invertida simple.** `"C:\nuevo\tabla.txt"` tiene un salto de línea y un tabulador escondidos. Usa `/` o `\\`.
+- **Una ruta absoluta en un programa que vas a compartir.** `C:/Users/ana/...` no existe en la computadora de otra persona. Con una ruta relativa, el programa funciona donde lo copies junto con su archivo.
+:::
+
+## En la práctica
+
+:::practica
+Los equipos de medición, como un osciloscopio o una tarjeta de adquisición de datos, guardan lo que miden en archivos de texto o CSV. Lo normal es copiar ese archivo a la carpeta del programa que lo analiza. Si usas Google Colab, el archivo se sube con el ícono de carpeta del panel izquierdo y queda en la carpeta de trabajo de la sesión; se borra cuando la sesión termina.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+Di si cada ruta es relativa o absoluta:
+
+a) `D:/proyectos/datos.csv`
+
+b) `datos.csv`
+
+c) `resultados/tabla.txt`
+
+d) `/home/luis/notas.txt`
+
+:::solucion
+**Paso 1.** Una ruta absoluta empieza en la raíz del disco: `D:/` en Windows o `/` en Linux y macOS. Así empiezan a) y d).
+
+**Paso 2.** b) y c) empiezan con un nombre de archivo o de carpeta, así que se buscan desde la carpeta de trabajo.
+
+**Comprobación.** c) solo funciona si existe una carpeta `resultados` dentro de la carpeta de trabajo; d) funciona desde cualquier carpeta de esa computadora.
+
+**Respuesta:** a) absoluta, b) relativa, c) relativa, d) absoluta.
+:::
+
+### Ejercicio 2 (nivel 1)
+
+Tu programa está guardado en `C:/Users/ana/fp/analisis.py` y lo ejecutas con Run Module en IDLE. Abre el archivo `datos/lecturas.txt`. ¿Cuál es la ruta absoluta del archivo que busca Python?
+
+:::solucion
+**Paso 1.** Con Run Module, la carpeta de trabajo es la del programa: `C:/Users/ana/fp`.
+
+**Paso 2.** La ruta relativa se pega a continuación: dentro de `fp` busca la carpeta `datos`, y dentro de ella `lecturas.txt`.
+
+**Comprobación.** Si la carpeta `datos` no está dentro de `fp`, Python no encuentra el archivo aunque exista en otro lugar.
+
+**Respuesta:** `C:/Users/ana/fp/datos/lecturas.txt`.
+:::
+
+### Ejercicio 3 (nivel 2)
+
+¿Qué muestra este programa? La ruta de la primera línea tiene 18 caracteres escritos. Explica por qué `len` da otra cosa y cuáles son las dos formas de escribirla bien.
+
+```python
+ruta = "C:\nuevo\tabla.txt"
+print(len(ruta))
+print("C:/nuevo/tabla.txt")
+print("C:\\nuevo\\tabla.txt")
+```
+
+:::solucion
+**Paso 1.** En la primera cadena, `\n` es un salto de línea y `\t` un tabulador: cada pareja de caracteres escritos es un solo carácter para Python. Los 18 caracteres escritos son 16 para Python.
+
+**Paso 2.** La segunda cadena usa `/`, que no forma secuencias de escape. En la tercera, `\\` es una barra invertida de verdad, y se muestra una sola:
+
+```salida
+16
+C:/nuevo/tabla.txt
+C:\nuevo\tabla.txt
+```
+
+**Comprobación.** Contando a mano: `C`, `:`, el salto de línea, `uevo` (4), el tabulador y `abla.txt` (8) dan $2 + 1 + 4 + 1 + 8 = 16$.
+
+**Respuesta:** muestra `16` y las dos rutas bien escritas; la primera cadena tiene un salto de línea y un tabulador en vez de barras. Se arregla con `/` o con `\\`.
+:::
+
+## Resumen
+
+- Un archivo queda en el disco con un nombre; su extensión (`.py`, `.txt`, `.csv`) dice qué guarda.
+- Una ruta absoluta empieza en la raíz del disco; una relativa, en la carpeta de trabajo.
+- Con Run Module de IDLE, la carpeta de trabajo es la del programa: guarda el archivo de datos junto a él.
+- En las rutas se usa `/`. Dentro de una cadena, `\n` es un salto de línea y `\t` un tabulador; `\\` es una barra invertida.
+- `os.path.exists(ruta)` dice si una ruta existe.

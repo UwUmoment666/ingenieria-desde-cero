@@ -1,0 +1,154 @@
+# Algoritmos y sus propiedades
+
+Antes de escribir un programa hay que saber qué pasos va a seguir. Esa lista de pasos es el algoritmo. En esta lección ves qué propiedades debe tener y cómo escribirlo en español, sin código, para que después pasarlo a Python sea casi traducir.
+
+## La idea
+
+Un **algoritmo** es una lista ordenada de pasos que resuelve un problema. No depende del lenguaje: el mismo algoritmo se puede programar en Python, en C o hacer a mano con lápiz y papel.
+
+:::analogia
+Las instrucciones para armar un mueble son un algoritmo. Te dicen qué piezas necesitas (la entrada), qué hacer en cada paso y en qué orden, y al final tienes el mueble (la salida). Si un paso dice "ajusta bien" sin decir cuánto, cada persona lo hace distinto.
+:::
+
+## Cómo se escribe
+
+Un algoritmo se escribe como una lista numerada de pasos en español. Cada paso es una acción concreta. Para decidir o repetir se usan frases fijas:
+
+- Para decidir: "si ..., entonces ...", o "si ..., ve al paso ...".
+- Para repetir: "vuelve al paso ...", siempre con una condición que algún día deje de cumplirse.
+
+Un algoritmo bien hecho cumple cuatro **propiedades**:
+
+1. **Es finito.** Termina después de un número de pasos. Una repetición sin condición para parar no termina nunca.
+2. **Es preciso.** Cada paso se entiende de una sola manera. "Añade un poco" no es preciso; "añade 5 mL" sí.
+3. **Tiene entrada.** Dice qué datos recibe, aunque a veces no recibe ninguno.
+4. **Tiene salida.** Entrega al menos un resultado.
+
+Para ver si un algoritmo funciona, lo **sigues a mano** con datos concretos: haces cada paso como lo haría la computadora y anotas cómo cambia cada valor.
+
+:::idea
+Un algoritmo es una lista finita de pasos precisos que recibe una entrada y entrega una salida. Se escribe en pasos numerados y se prueba siguiéndolo a mano.
+:::
+
+## Ejemplo guiado
+
+**Enunciado.** Escribe un algoritmo que reciba tres números y muestre el mayor. Síguelo con 3, 8 y 5.
+
+**Paso 1. Entrada y salida.** Entran tres números, $a$, $b$ y $c$. Sale uno: el mayor.
+
+**Paso 2. La estrategia.** Se guarda un "mayor provisional" y se compara con cada número; si alguno lo supera, pasa a ser el nuevo mayor.
+
+**Paso 3. Los pasos.**
+
+1. Recibe $a$, $b$ y $c$.
+2. El mayor es $a$.
+3. Si $b$ es mayor que el mayor, entonces el mayor pasa a ser $b$.
+4. Si $c$ es mayor que el mayor, entonces el mayor pasa a ser $c$.
+5. Muestra el mayor.
+
+**Paso 4. Síguelo con 3, 8 y 5.** En el paso 2, el mayor es 3. En el paso 3, 8 es mayor que 3: el mayor pasa a ser 8. En el paso 4, 5 no es mayor que 8: no cambia. En el paso 5 muestra 8.
+
+| Paso | Comparación | Mayor |
+|---|---|---|
+| 2 | | 3 |
+| 3 | 8 > 3, sí | 8 |
+| 4 | 5 > 8, no | 8 |
+
+**Comprobación.** Con 9, 2 y 4, el mayor empieza en 9 y ni el 2 ni el 4 lo superan: muestra 9, que es el correcto. El algoritmo funciona también cuando el mayor es el primero.
+
+**Respuesta:** con 3, 8 y 5 muestra $\boxed{8}$.
+
+## Errores comunes
+
+:::cuidado
+- **Pasos imprecisos.** "Compara los números" no dice cuáles ni qué hacer con el resultado. Cada paso tiene que decir una acción concreta.
+- **Repetir sin condición.** "Vuelve al paso 2" sin un "si ..." no termina nunca.
+- **Probar con un solo caso.** Un algoritmo del mayor al que le faltara el paso 4 funcionaría con 3, 8 y 5, y fallaría con 3, 5 y 8. Prueba con casos distintos, también con el mayor en cada posición.
+- **Mezclar el algoritmo con el lenguaje.** El algoritmo se escribe en español. Las palabras de Python llegan al programarlo.
+:::
+
+## En la práctica
+
+:::practica
+Los ingenieros escriben algoritmos antes de programar porque un error en el plan es más barato de arreglar que en el programa. En esta materia, cada vez que un problema parezca difícil, escribe primero los pasos en español. En la Unidad 4 vas a programar recetas de algoritmos que se usan todo el tiempo: buscar, contar y hallar el máximo y el mínimo.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+¿Qué propiedad falla en cada paso, sacado de dos algoritmos distintos?
+
+a) "Paso 3: añade un poco de agua."
+
+b) "Paso 4: vuelve al paso 1." (sin ninguna condición)
+
+:::solucion
+**Paso 1 (literal a).** "Un poco" no dice cuánto: dos personas lo harían distinto. No es preciso.
+
+**Paso 2 (literal b).** Sin condición, el paso 4 siempre manda al 1, y el algoritmo se repite para siempre. No es finito.
+
+**Comprobación.** Para arreglarlos: "añade 100 mL de agua", y "si quedan piezas por montar, vuelve al paso 1".
+
+**Respuesta:** a) no es preciso. b) no es finito.
+:::
+
+### Ejercicio 2 (nivel 2)
+
+Escribe un algoritmo que reciba el radio $r$ de un círculo, en metros, y muestre su área. Síguelo con $r = 2$ m.
+
+:::solucion
+**Paso 1.** Entrada: el radio $r$. Salida: el área, $A = \pi r^2$.
+
+**Paso 2.** Los pasos:
+
+1. Recibe $r$.
+2. Calcula el área como $\pi$ por $r$ por $r$.
+3. Muestra el área.
+
+**Paso 3.** Con $r = 2$ m: $A = \pi \cdot 2 \cdot 2 = 4\pi\ \text{m}^2$.
+
+**Comprobación.** $4\pi \approx 4 \cdot 3.1416 = 12.57$, que redondeado a tres cifras es 12.6.
+
+**Respuesta:** $\boxed{A = 4\pi\ \text{m}^2 \approx 12.6\ \text{m}^2}$
+:::
+
+### Ejercicio 3 (nivel 3)
+
+Sigue este algoritmo con $n = 472$:
+
+1. Recibe un número entero positivo $n$.
+2. La suma vale 0.
+3. Suma a la suma el último dígito de $n$.
+4. Quita a $n$ su último dígito.
+5. Si $n$ no es 0, vuelve al paso 3.
+6. Muestra la suma.
+
+a) ¿Qué muestra?
+
+b) ¿Cuántas veces se hace el paso 3?
+
+:::solucion
+**Paso 1 (literal a).** Se sigue a mano:
+
+| Vuelta | $n$ al empezar | Suma después del paso 3 |
+|---|---|---|
+| 1 | 472 | 2 |
+| 2 | 47 | 9 |
+| 3 | 4 | 13 |
+
+Después de la tercera vuelta, el paso 4 deja $n = 0$ y el paso 5 ya no vuelve: muestra 13.
+
+**Paso 2 (literal b).** El paso 3 se hizo una vez por cada dígito de 472.
+
+**Comprobación.** 4 + 7 + 2 = 13: el algoritmo suma los dígitos de $n$. Un número de tres dígitos da tres vueltas.
+
+**Respuesta:** a) $\boxed{13}$. b) $\boxed{3}$ veces.
+:::
+
+## Resumen
+
+- Un algoritmo es una lista ordenada de pasos que resuelve un problema, sin depender del lenguaje.
+- Cumple cuatro propiedades: es finito, es preciso, tiene entrada y tiene salida.
+- Se escribe en pasos numerados en español, con "si ..., entonces ..." para decidir y "vuelve al paso ..." con una condición para repetir.
+- Se prueba siguiéndolo a mano con varios casos distintos.

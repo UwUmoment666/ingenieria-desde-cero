@@ -1,0 +1,128 @@
+# Velocidad instantánea
+
+En esta lección aprendes qué quiere decir "la velocidad en este instante" y cómo se calcula a partir de la posición. Es la primera vez que la derivada aparece en física, y no se va a ir: casi todo lo que sigue en la materia se escribe con ella.
+
+## La idea
+
+La velocidad media te dice cómo fue un viaje en promedio. Pero el velocímetro de un carro no da un promedio: marca qué tan rápido vas ahora mismo.
+
+:::analogia
+Piensa en una foto con muy poco tiempo de exposición. Si mides cuánto avanzó el carro en una hora, ves el promedio del viaje. Si mides cuánto avanzó en un segundo, ya se parece a lo que marca el velocímetro. En una milésima de segundo, aún más. La velocidad instantánea es lo que sale cuando ese intervalo se hace tan pequeño como quieras.
+:::
+
+En la gráfica de posición contra tiempo, la velocidad media entre dos instantes es la pendiente de la recta que los une. Si acercas el segundo instante al primero, esa recta se convierte en la recta tangente a la curva. La velocidad instantánea es la pendiente de la tangente.
+
+![Recta tangente a la gráfica de posición en t = 2 s](fig-velocidad-instantanea-01.svg)
+<!-- FIGURA:
+Tipo: gráfica, ancho 340.
+Elementos: eje horizontal t en segundos, de 0 a 3, con marcas en 0, 1, 2 y 3. Eje vertical x en metros, de 0 a 50, con marcas en 0, 10, 20, 30, 40 y 50. Curva continua de la función x = 5t², desde t = 0 hasta t = 3 (pasa por (1, 5), (2, 20) y (3, 45)). Recta tangente discontinua en t = 2, de ecuación x = 20t − 20, dibujada de t = 1 a t = 3 (de (1, 0) a (3, 40)). Recta punteada auxiliar, la secante de (2, 20) a (3, 45). El punto (2, 20) marcado con un círculo pequeño relleno, y el punto (3, 45) con otro.
+Valores: las marcas de los ejes llevan sus números.
+Flechas: ninguna.
+Etiquetas: "t (s)" junto a la punta del eje horizontal, debajo. "x (m)" encima de la punta del eje vertical. "x = 5t²" junto a la curva, cerca de t = 2.6, a la izquierda de la curva. "tangente" junto a la recta discontinua, cerca de su extremo derecho, debajo. "secante" junto a la recta punteada, a la izquierda y un poco por debajo de su mitad.
+-->
+
+## Cómo se escribe
+
+La velocidad instantánea es el límite de la velocidad media cuando el intervalo de tiempo se encoge a cero, y eso es justo la derivada de la posición respecto del tiempo:
+
+$$ v = \lim_{\Delta t \to 0} \frac{\Delta x}{\Delta t} = \frac{dx}{dt} $$
+
+Metros entre segundos da metros por segundo. Desde ahora, "velocidad" a secas quiere decir velocidad instantánea.
+
+El signo de $v$ dice hacia dónde va el objeto: positivo, en el sentido positivo de $x$; negativo, en el otro. Su tamaño, sin signo, es la **rapidez**, lo que marca el velocímetro. Cuando $v = 0$, el objeto está quieto en ese instante, y suele ser donde se da la vuelta.
+
+:::idea
+La velocidad en un instante es la derivada de la posición: $v = \dfrac{dx}{dt}$. En la gráfica x-t es la pendiente de la recta tangente.
+:::
+
+## Ejemplo guiado
+
+**Enunciado.** Un carrito se mueve con $x = 5t^2$, con $x$ en metros y $t$ en segundos. Calcula su velocidad en $t = 2$ s, primero con velocidades medias cada vez más cortas y después con la derivada.
+
+**Paso 1. Media entre 2 y 2.1 s.** $x(2) = 20$ m y $x(2.1) = 5(4.41) = 22.05$ m. $\dfrac{22.05 - 20}{0.1} = 20.5\ \text{m/s}$.
+
+**Paso 2. Media entre 2 y 2.01 s.** $x(2.01) = 5(4.0401) = 20.2005$ m. $\dfrac{20.2005 - 20}{0.01} = 20.05\ \text{m/s}$.
+
+**Paso 3. Lo que se ve.** Cada vez que el intervalo es diez veces más corto, el resultado se acerca diez veces más a 20 m/s.
+
+**Paso 4. Con la derivada.** $v = \dfrac{dx}{dt} = 10t$. En $t = 2$ s, $v = 20\ \text{m/s}$.
+
+**Comprobación.** La recta tangente de la figura, $x = 20t - 20$, tiene pendiente 20 y toca la curva en (2, 20).
+
+**Respuesta:** $\boxed{v(2) = 20\ \text{m/s}}$
+
+## Errores comunes
+
+:::cuidado
+- **Dividir la posición entre el tiempo.** $\dfrac{x}{t}$ no es la velocidad en ese instante: es, a lo sumo, una velocidad media desde $t = 0$, y solo si el objeto salió del origen. La velocidad es la derivada.
+- **Confundir velocidad con rapidez.** La velocidad lleva signo; la rapidez es su tamaño.
+- **Creer que $v = 0$ quiere decir que el objeto no se mueve.** Solo dice que está quieto en ese instante. Una pelota en lo más alto tiene velocidad cero y un instante después ya está bajando.
+- **Derivar respecto de $x$.** Se deriva la posición respecto del tiempo, $\dfrac{dx}{dt}$.
+:::
+
+## En la práctica
+
+:::practica
+En un laboratorio, la velocidad instantánea se mide con una fotocompuerta: un haz de luz que se corta cuando pasa una tarjeta de ancho conocido. El aparato mide cuánto tiempo estuvo cortado el haz y divide el ancho entre ese tiempo. Es una velocidad media en un intervalo de milésimas de segundo, tan corto que casi es la instantánea, como muestra el ejercicio 3.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+La posición de un objeto es $x = 3t^3 - 2t$, con $x$ en metros y $t$ en segundos. ¿Cuál es su velocidad en $t = 2$ s?
+
+:::solucion
+**Paso 1.** $v = \dfrac{dx}{dt} = 9t^2 - 2$.
+
+**Paso 2.** $v(2) = 9(4) - 2 = 34\ \text{m/s}$.
+
+**Comprobación.** Media entre 2 y 2.01 s: $x(2) = 20$ m, $x(2.01) = 3(8.1206) - 4.02 = 20.3418$ m; $\dfrac{0.3418}{0.01} = 34.2$ m/s, muy cerca de 34.
+
+**Respuesta:** $\boxed{v(2) = 34\ \text{m/s}}$
+:::
+
+### Ejercicio 2 (nivel 2)
+
+Un objeto se mueve con $x = 4 + 12t - 3t^2$, con $x$ en metros y $t$ en segundos. ¿En qué instante se detiene y en qué posición está entonces?
+
+:::solucion
+**Paso 1. Velocidad.** $v = \dfrac{dx}{dt} = 12 - 6t$.
+
+**Paso 2. Cuándo vale cero.** $12 - 6t = 0$ da $t = 2$ s.
+
+**Paso 3. Posición.** $x(2) = 4 + 24 - 12 = 16\ \text{m}$.
+
+**Comprobación.** $v(1) = 6$ m/s y $v(3) = -6$ m/s: antes de 2 s avanza y después retrocede, así que en $t = 2$ s se da la vuelta. $x(1) = 13$ y $x(3) = 13$, los dos por debajo de 16: es la posición más lejana.
+
+**Respuesta:** $\boxed{t = 2\ \text{s},\ x = 16\ \text{m}}$
+:::
+
+### Ejercicio 3 (nivel 3)
+
+Un carrito de laboratorio se mueve con $x = 0.6t^2$, con $x$ en metros y $t$ en segundos. Lleva una tarjeta de 25 mm de ancho que empieza a cortar el haz de una fotocompuerta justo en $t = 2$ s.
+
+a) ¿Cuál es la velocidad del carrito en $t = 2$ s?
+
+b) ¿Cuánto tiempo tarda la tarjeta en pasar y qué velocidad media mide la fotocompuerta?
+
+:::solucion
+**Paso 1. Literal a.** $v = \dfrac{dx}{dt} = 1.2t$. En $t = 2$ s, $v = 2.4\ \text{m/s}$.
+
+**Paso 2. Dónde está al empezar.** $x(2) = 0.6(4) = 2.4$ m. La tarjeta termina de pasar cuando el carrito llega a $2.4 + 0.025 = 2.425$ m.
+
+**Paso 3. Cuándo llega.** $0.6t^2 = 2.425$ da $t = \sqrt{4.0417} = 2.01039$ s. La tarjeta tarda $2.01039 - 2 = 0.01039$ s.
+
+**Paso 4. Velocidad media.** $\dfrac{0.025\ \text{m}}{0.01039\ \text{s}} = 2.41\ \text{m/s}$.
+
+**Comprobación.** La media mide 2.41 m/s contra 2.40 m/s de la instantánea: la diferencia es menor que el 0.5 %. Sale un poco mayor porque el carrito acelera mientras pasa la tarjeta.
+
+**Respuesta:** a) $\boxed{v = 2.40\ \text{m/s}}$ b) $\boxed{0.01039\ \text{s},\ 2.41\ \text{m/s}}$
+:::
+
+## Resumen
+
+- La velocidad instantánea es el límite de la velocidad media cuando el intervalo se encoge a cero.
+- Se calcula como $v = \dfrac{dx}{dt}$, y en la gráfica x-t es la pendiente de la tangente.
+- Su signo dice el sentido del movimiento; su tamaño es la rapidez.
+- Donde $v = 0$, el objeto suele darse la vuelta.

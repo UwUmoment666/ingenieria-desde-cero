@@ -1,0 +1,145 @@
+# Ley de Ampère: corriente encerrada
+
+Con la ley de Gauss, en la lección "Ley de Gauss con simetría cilíndrica y plana", encontraste el campo eléctrico de cuerpos simétricos sin integrar: bastaba contar la carga encerrada. El magnetismo tiene una ley parecida, la ley de Ampère. En vez de una superficie cerrada usa un camino cerrado, y en vez de la carga encerrada, la corriente encerrada.
+
+## La idea
+
+Dibuja un camino cerrado cualquiera, como una liga en el espacio, y recórrelo. En cada tramo pequeño, mira cuánto del campo magnético va a lo largo del camino y multiplícalo por el largo del tramo. Si sumas eso en toda la vuelta, el resultado no depende de la forma del camino: depende solo de cuánta corriente atraviesa el camino.
+
+Las corrientes que quedan afuera no cuentan: su campo ayuda en unos tramos y estorba en otros, y la suma da cero.
+
+La ley vale siempre, pero sirve para calcular solo cuando hay simetría: si puedes elegir un camino donde el campo es igual en todos los tramos y va a lo largo del camino, la suma se vuelve una multiplicación.
+
+:::analogia
+Piensa en caminar alrededor de un remolino en un río y sumar, en cada paso, cuánto te empuja el agua hacia adelante. Si el camino rodea el remolino, la suma da algo que solo depende de la fuerza del remolino, no de si tu vuelta fue grande o chica. Si el camino no lo rodea, lo que el agua te empuja de ida lo frena de vuelta, y la suma es cero.
+:::
+
+![Camino cerrado partido en tramos alrededor de dos corrientes](fig-ley-de-ampere-y-corriente-encerrada-01.svg)
+<!-- FIGURA:
+Tipo: ilustración, ancho 340.
+Elementos: un camino de Ampère, una línea punteada cerrada con forma de óvalo irregular, de unas 240 unidades de ancho y 160 de alto, en el centro. Dentro del óvalo, dos círculos pequeños, separados 80 unidades: el de la izquierda con un punto dentro (corriente que sale del papel) y el de la derecha con una X dentro (corriente que entra). Fuera del óvalo, a la derecha, un tercer círculo pequeño con un punto dentro. Sobre el óvalo, seis marcas cortas que lo parten en tramos. Uno de los tramos, arriba, es el tramo elegido: su punto medio lleva un punto negro pequeño.
+Valores: ninguno.
+Flechas: dos puntas de flecha sobre el óvalo, en sentido antihorario, para el sentido del recorrido. Desde el punto medio del tramo elegido, una flecha discontinua con punta abierta inclinada hacia arriba y a la izquierda, para el campo, y otra discontinua con punta abierta más corta a lo largo del tramo, hacia la izquierda, para la parte del campo a lo largo del camino.
+Etiquetas: "I₁" junto al círculo de la izquierda, "I₂" junto al de la derecha, "I₃" junto al de afuera, "Δℓ" junto al tramo elegido, "B" junto a la flecha inclinada, "B∥" junto a la flecha a lo largo del tramo.
+-->
+
+## Cómo se escribe
+
+### La suma a lo largo del camino
+
+Parte el camino en tramos de largo $\Delta\ell$, tan cortos que en cada uno el campo es el mismo. En cada tramo, $B_\parallel$ es la parte del campo a lo largo del camino, positiva si va en el sentido del recorrido. La ley de Ampère dice:
+
+$$ \sum B_\parallel\,\Delta\ell = \mu_0 I_{\text{enc}} $$
+
+donde $I_{\text{enc}}$ es la corriente que atraviesa el camino. En materias más avanzadas, como Teoría Electromagnética, esta suma se escribe con una integral sobre el camino cerrado, $\oint$; aquí siempre se puede hacer como suma.
+
+### El signo de las corrientes
+
+Dobla los dedos de la mano derecha en el sentido del recorrido: el pulgar marca qué corriente cuenta positiva. En la figura, con el recorrido antihorario, la que sale del papel suma y la que entra resta: $I_{\text{enc}} = I_1 - I_2$. La de afuera, $I_3$, no cuenta.
+
+### Un alambre largo, otra vez
+
+Toma como camino una circunferencia de radio $r$ alrededor del alambre. Por simetría, el campo tiene el mismo tamaño en toda ella y va a lo largo de ella. La suma es $B$ por el perímetro:
+
+$$ B(2\pi r) = \mu_0 I $$
+
+Despejando:
+
+$$ B = \frac{\mu_0 I}{2\pi r} $$
+
+Es la fórmula de la lección "Campo de un conductor recto", ahora sin integral.
+
+:::idea
+Ley de Ampère: $\sum B_\parallel\,\Delta\ell = \mu_0 I_{\text{enc}}$. Solo cuentan las corrientes que atraviesan el camino, con el signo de la mano derecha. Con un camino donde el campo es constante y va a lo largo, la suma es $B$ por el largo del camino.
+:::
+
+![Cilindro grueso con corriente y dos caminos circulares, uno dentro y otro fuera](fig-ley-de-ampere-y-corriente-encerrada-02.svg)
+<!-- FIGURA:
+Tipo: ilustración, ancho 340.
+Elementos: corte del cilindro visto de frente: un círculo continuo de radio 50 en el centro, sin relleno, con seis puntos pequeños repartidos dentro para la corriente que sale del papel. Dos caminos de Ampère, circunferencias punteadas con el mismo centro: una de radio 25, dentro del cilindro, y otra de radio 110, fuera. Una cota punteada con marca corta en cada extremo desde el centro hasta el borde del cilindro, hacia arriba.
+Valores: ninguno.
+Flechas: cada circunferencia punteada lleva una punta de flecha en sentido antihorario.
+Etiquetas: "R" junto a la cota, "r < R" junto a la circunferencia pequeña, "r > R" junto a la grande, "I saliendo" junto al cilindro.
+-->
+
+## Ejemplo guiado
+
+**Enunciado.** Un cilindro macizo de 1 cm de radio, largo y recto, lleva 20 A repartidos de forma pareja en su corte. ¿Qué campo hay a 0.5 cm del eje, dentro del cilindro? ¿Y a 3 cm, fuera?
+
+**Paso 1. Dentro: corriente encerrada.** Repartida de forma pareja, la corriente que pasa por un círculo de radio $r$ es la parte del área: $I_{\text{enc}} = I\dfrac{r^2}{R^2} = 20\cdot\dfrac{(0.005)^2}{(0.01)^2} = 20(0.25) = 5$ A.
+
+**Paso 2. Dentro: Ampère.** En la circunferencia de radio $r$, $B(2\pi r) = \mu_0 I_{\text{enc}}$, así que $B = \dfrac{\mu_0 I_{\text{enc}}}{2\pi r} = (2 \times 10^{-7})\dfrac{5}{0.005} = 2 \times 10^{-4}$ T.
+
+**Paso 3. Fuera.** La circunferencia de 3 cm encierra los 20 A: $B = (2 \times 10^{-7})\dfrac{20}{0.03} = 1.333 \times 10^{-4}$ T.
+
+**Comprobación.** Dentro, juntando los pasos, $B = \dfrac{\mu_0 I r}{2\pi R^2}$: $(2 \times 10^{-7})\dfrac{(20)(0.005)}{(0.01)^2} = 2 \times 10^{-4}$ T. Coincide. Fuera, el cilindro se ve como un alambre fino con toda la corriente en el eje.
+
+**Respuesta:** $\boxed{\text{a 0.5 cm: } 200\ \mu\text{T};\ \text{a 3 cm: } 133\ \mu\text{T}}$
+
+## Errores comunes
+
+:::cuidado
+- **Contar corrientes de afuera.** Su campo existe en el camino, pero su suma da cero: no entran en $I_{\text{enc}}$.
+- **Usar toda la corriente dentro de un conductor grueso.** Dentro, solo cuenta la parte que atraviesa el camino.
+- **Creer que si la suma es cero, el campo es cero en todo el camino.** Solo se puede concluir eso si la simetría dice que el campo es igual en todos los tramos.
+- **Olvidar el signo.** Dos corrientes opuestas dentro del camino se restan.
+:::
+
+## En la práctica
+
+:::practica
+El cable de una antena o de una cámara de seguridad suele ser coaxial: un alambre en el centro y una malla alrededor, con la corriente de ida por uno y la de vuelta por el otro. Afuera, la corriente encerrada es cero y el cable casi no crea campo ni se deja afectar por campos de afuera. Por eso se usa donde no se quiere ruido.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+Un camino cerrado encierra un alambre con 3 A en un sentido y otro con 1 A en el sentido contrario. ¿Cuánto vale $\sum B_\parallel\,\Delta\ell$ si recorres el camino de modo que la de 3 A cuente positiva?
+
+:::solucion
+**Paso 1.** $I_{\text{enc}} = 3 - 1 = 2$ A.
+
+**Paso 2.** $\sum B_\parallel\,\Delta\ell = \mu_0 I_{\text{enc}} = (1.257 \times 10^{-6})(2) = 2.514 \times 10^{-6}$ T·m.
+
+**Comprobación.** Las unidades: T·m/A por A da T·m, que es campo por largo, como la suma.
+
+**Respuesta:** $\boxed{\sum B_\parallel\,\Delta\ell = 2.51 \times 10^{-6}\ \text{T·m}}$
+:::
+
+### Ejercicio 2 (nivel 2)
+
+Un cable coaxial largo lleva 5 A de ida por el alambre del centro y 5 A de vuelta por la malla de afuera. ¿Qué campo hay fuera del cable?
+
+:::solucion
+**Paso 1.** Toma una circunferencia fuera del cable, con el mismo eje. Por simetría, el campo tiene el mismo tamaño en toda ella y va a lo largo.
+
+**Paso 2.** La corriente encerrada es $5 - 5 = 0$, así que $B(2\pi r) = 0$.
+
+**Comprobación.** Cada parte sola daría campo, pero los dos campos son iguales y opuestos afuera.
+
+**Respuesta:** $\boxed{B = 0}$
+:::
+
+### Ejercicio 3 (nivel 3)
+
+En el cilindro del ejemplo, ¿dónde es máximo el campo y cuánto vale?
+
+:::solucion
+**Paso 1. Dentro.** $B = \dfrac{\mu_0 I r}{2\pi R^2}$ crece con $r$.
+
+**Paso 2. Fuera.** $B = \dfrac{\mu_0 I}{2\pi r}$ baja con $r$.
+
+**Paso 3.** El máximo está donde se pasa de crecer a bajar, en la superficie: $B = (2 \times 10^{-7})\dfrac{20}{0.01} = 4 \times 10^{-4}$ T.
+
+**Comprobación.** Las dos fórmulas dan lo mismo en $r = R$: $\dfrac{\mu_0 I R}{2\pi R^2} = \dfrac{\mu_0 I}{2\pi R}$. Y 400 μT es mayor que los 200 μT y los 133 μT del ejemplo.
+
+**Respuesta:** $\boxed{\text{en la superficie, } B = 400\ \mu\text{T}}$
+:::
+
+## Resumen
+
+- Ley de Ampère: $\sum B_\parallel\,\Delta\ell = \mu_0 I_{\text{enc}}$, a lo largo de un camino cerrado.
+- Solo cuentan las corrientes que atraviesan el camino, con el signo de la mano derecha.
+- Con simetría, la suma es $B$ por el largo del camino y da el campo sin integrar.
+- Cilindro con corriente pareja: dentro, $B = \dfrac{\mu_0 I r}{2\pi R^2}$; fuera, $B = \dfrac{\mu_0 I}{2\pi r}$.

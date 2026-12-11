@@ -1,0 +1,139 @@
+# Fuerza de arrastre
+
+En esta lección aprendes qué fuerza hace el aire o el agua sobre algo que se mueve dentro de ellos, y por qué un cuerpo que cae no acelera para siempre: llega a una velocidad que ya no cambia.
+
+## La idea
+
+Saca la mano por la ventana de un carro en marcha. El aire la empuja hacia atrás, y más fuerte mientras más rápido va el carro. Esa fuerza de un fluido (aire o agua) contra lo que se mueve en él es la **fuerza de arrastre**.
+
+Cuando algo cae, el arrastre crece con la velocidad. Llega un momento en que iguala al peso: la fuerza neta es cero y la velocidad deja de cambiar. Esa es la **velocidad límite** (muchos libros la llaman velocidad terminal).
+
+:::analogia
+Piensa en llenar un balde con un agujero en el fondo. Al principio entra más agua de la que sale y el nivel sube. Pero mientras más alto el nivel, más rápido sale el agua, hasta que sale lo mismo que entra y el nivel se queda fijo. El peso es el agua que entra; el arrastre, la que sale.
+:::
+
+## Cómo se escribe
+
+Para cuerpos pequeños y lentos, el arrastre es proporcional a la velocidad y la apunta en contra:
+
+$$ \vec{F} = -b\,\vec{v} $$
+
+Kilogramos por segundo por metros por segundo da newtons. La constante $b$, en kg/s, depende del tamaño y la forma del cuerpo y del fluido.
+
+Un cuerpo de masa $m$ que cae, con $y$ hacia abajo para que $v$ sea positiva, cumple:
+
+$$ m\frac{dv}{dt} = m g - b v $$
+
+**Velocidad límite.** Cuando deja de acelerar, $\dfrac{dv}{dt} = 0$ y $mg = b v$:
+
+$$ v_{\text{lím}} = \frac{m g}{b} $$
+
+**Velocidad en el tiempo.** Dividiendo entre $m$ y llamando $\tau = \dfrac{m}{b}$, en segundos:
+
+$$ \frac{dv}{dt} = \frac{v_{\text{lím}} - v}{\tau} $$
+
+La aceleración depende de $v$, así que se separan variables, como en la lección "Movimiento con aceleración variable". Mientras $v < v_{\text{lím}}$:
+
+$$ \int \frac{dv}{v_{\text{lím}} - v} = \int \frac{dt}{\tau} \qquad -\ln(v_{\text{lím}} - v) = \frac{t}{\tau} + C $$
+
+Si parte del reposo, en $t = 0$ es $v = 0$, así que $C = -\ln v_{\text{lím}}$. Juntando los logaritmos, $\ln\dfrac{v_{\text{lím}} - v}{v_{\text{lím}}} = -\dfrac{t}{\tau}$, y aplicando la exponencial:
+
+$$ v = v_{\text{lím}}\left(1 - e^{-t/\tau}\right) $$
+
+$\tau$ es el **tiempo característico**: en un tiempo $\tau$ el cuerpo llega al 63 % de su velocidad límite, porque $1 - e^{-1} = 0.632$.
+
+![Velocidad de la esfera contra el tiempo](fig-fuerza-de-arrastre-01.svg)
+<!-- FIGURA:
+Tipo: gráfica, ancho 340.
+Elementos: eje horizontal "t (s)" de 0 a 2; eje vertical "v (m/s)" de 0 a 4.5. La curva v = 3.92(1 − e^(−2.5t)), que sale del origen subiendo con pendiente 9.8 y se aplana acercándose a 3.92. Una recta horizontal punteada en v = 3.92 a lo largo de toda la gráfica.
+Valores: marcas en el eje horizontal en 0.4, 1 y 2; en el eje vertical en 3.92. Un punto relleno sobre la curva en (1, 3.60).
+Flechas: ninguna.
+Etiquetas: "v_lím = 3.92" junto a la recta punteada, con "lím" como subíndice; "(1, 3.60)" junto al punto.
+-->
+
+:::idea
+Con arrastre $-b\vec{v}$, un cuerpo que cae desde el reposo cumple $v = v_{\text{lím}}\left(1 - e^{-t/\tau}\right)$, con $v_{\text{lím}} = \dfrac{mg}{b}$ y $\tau = \dfrac{m}{b}$.
+:::
+
+## Ejemplo guiado
+
+**Enunciado.** Una esfera de 0.2 kg se suelta desde el reposo en el aire. Supón que el arrastre es $-b\vec{v}$ con $b = 0.5$ kg/s. Halla su velocidad límite, su tiempo característico y su velocidad después de 1 s.
+
+**Paso 1. Velocidad límite.** $v_{\text{lím}} = \dfrac{0.2 \cdot 9.8}{0.5} = 3.92$ m/s.
+
+**Paso 2. Tiempo característico.** $\tau = \dfrac{0.2}{0.5} = 0.4$ s.
+
+**Paso 3. Velocidad en 1 s.** $v = 3.92\left(1 - e^{-1/0.4}\right) = 3.92\left(1 - e^{-2.5}\right) = 3.92 \cdot 0.9179 = 3.60$ m/s.
+
+**Comprobación.** Al soltarla, $v = 0$ y no hay arrastre: $\dfrac{dv}{dt} = \dfrac{3.92}{0.4} = 9.8$ m/s², que es $g$. Y 3.60 m/s es menos que 3.92 m/s, como debe ser.
+
+**Respuesta:** $\boxed{v_{\text{lím}} = 3.92\ \text{m/s},\ \tau = 0.4\ \text{s},\ v = 3.60\ \text{m/s en } 1\ \text{s}}$
+
+## Errores comunes
+
+:::cuidado
+- **Creer que en la velocidad límite no hay fuerzas.** Hay dos, el peso y el arrastre, y se cancelan.
+- **Usar las fórmulas de aceleración constante.** Con arrastre, la aceleración cambia con $v$; hay que separar variables.
+- **Olvidar que $\tau = m/b$ es un tiempo, no una velocidad.** Kilogramos entre kilogramos por segundo da segundos.
+:::
+
+## En la práctica
+
+:::practica
+Un paracaidista con el paracaídas cerrado llega a una velocidad límite alta. Al abrirlo, $b$ crece muchísimo, la velocidad límite baja y el paracaidista frena hasta unos pocos metros por segundo. Para cuerpos grandes y rápidos el arrastre real crece más bien con $v^2$, pero la idea de la velocidad límite es la misma.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+Supón que un paracaidista de 70 kg, con el paracaídas abierto, cae a 5 m/s constantes y que el arrastre es $-b\vec{v}$. ¿Cuánto vale $b$?
+
+:::solucion
+**Paso 1.** Velocidad constante: es la velocidad límite, y $m g = b\,v_{\text{lím}}$.
+
+**Paso 2.** $b = \dfrac{70 \cdot 9.8}{5} = \dfrac{686}{5} = 137.2$ kg/s.
+
+**Comprobación.** $137.2 \cdot 5 = 686$ N, el peso.
+
+**Respuesta:** $\boxed{b = 137\ \text{kg/s}}$
+:::
+
+### Ejercicio 2 (nivel 2)
+
+La esfera del ejemplo se suelta desde el reposo. ¿Cuánto tarda en llegar al 90 % de su velocidad límite?
+
+:::solucion
+**Paso 1.** $0.9\,v_{\text{lím}} = v_{\text{lím}}\left(1 - e^{-t/\tau}\right)$, así que $e^{-t/\tau} = 0.1$.
+
+**Paso 2.** $-\dfrac{t}{\tau} = \ln 0.1$, es decir, $t = \tau\ln 10 = 0.4 \cdot 2.303 = 0.921$ s.
+
+**Comprobación.** $1 - e^{-0.921/0.4} = 1 - e^{-2.303} = 1 - 0.1 = 0.9$.
+
+**Respuesta:** $\boxed{t = 0.921\ \text{s}}$
+:::
+
+### Ejercicio 3 (nivel 3)
+
+La misma esfera se lanza hacia abajo a 10 m/s, más rápido que su velocidad límite. Halla $v$ en función de $t$ y su valor en $t = 0.4$ s. ¿Acelera o frena?
+
+:::solucion
+**Paso 1. Separar.** Ahora $v > v_{\text{lím}}$, así que conviene escribir $\dfrac{dv}{dt} = -\dfrac{v - 3.92}{0.4}$, con $v - 3.92$ positivo.
+
+**Paso 2. Integrar.** $\int \dfrac{dv}{v - 3.92} = \int -\dfrac{dt}{0.4}$ da $\ln(v - 3.92) = -\dfrac{t}{0.4} + C$. En $t = 0$, $v = 10$, así que $C = \ln 6.08$.
+
+**Paso 3. Despejar.** $v - 3.92 = 6.08\,e^{-t/0.4}$, es decir, $v = 3.92 + 6.08\,e^{-t/0.4}$.
+
+**Paso 4. En 0.4 s.** $v = 3.92 + 6.08\,e^{-1} = 3.92 + 2.237 = 6.16$ m/s.
+
+**Comprobación.** Frena: el arrastre inicial, $0.5 \cdot 10 = 5$ N, es mayor que el peso, 1.96 N. Con el tiempo, $e^{-t/0.4}$ tiende a 0 y $v$ baja hasta 3.92 m/s, la misma velocidad límite.
+
+**Respuesta:** $\boxed{v = 3.92 + 6.08\,e^{-t/0.4};\ 6.16\ \text{m/s en } 0.4\ \text{s; frena}}$
+:::
+
+## Resumen
+
+- El arrastre de un fluido apunta contra la velocidad; para cuerpos pequeños y lentos, $\vec{F} = -b\vec{v}$.
+- Al caer, el cuerpo se acerca a la velocidad límite $v_{\text{lím}} = \dfrac{mg}{b}$.
+- Desde el reposo: $v = v_{\text{lím}}\left(1 - e^{-t/\tau}\right)$, con $\tau = \dfrac{m}{b}$.
+- Se deduce separando variables, porque la aceleración depende de $v$.

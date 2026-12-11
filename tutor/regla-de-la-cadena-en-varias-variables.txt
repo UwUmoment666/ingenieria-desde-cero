@@ -1,0 +1,170 @@
+# Regla de la cadena en varias variables
+
+En la lección "Regla de la cadena" derivaste una función dentro de otra. Con varias variables pasa lo mismo, pero el cambio puede llegar por más de un camino. En esta lección aprendes a contar todos los caminos con un diagrama de árbol.
+
+## La idea
+
+Si $z$ depende de $x$ y de $y$, y las dos dependen del tiempo $t$, un cambio en $t$ mueve a $x$ y a $y$, y cada una mueve a $z$. El cambio total de $z$ es la suma de lo que llega por $x$ y lo que llega por $y$.
+
+:::analogia
+Piensa en la temperatura que siente una persona que camina por una ciudad: depende de dónde está, y dónde está depende de la hora. Su temperatura cambia porque avanza hacia el este y porque avanza hacia el norte. Cada dirección aporta su parte, y las dos partes se suman.
+:::
+
+## Cómo se escribe
+
+**Caso 1.** Si $z = f(x, y)$ es diferenciable y $x = x(t)$, $y = y(t)$ son derivables, entonces
+
+$$ \frac{dz}{dt} = \frac{\partial z}{\partial x}\,\frac{dx}{dt} + \frac{\partial z}{\partial y}\,\frac{dy}{dt} $$
+
+Se usa $d$ recta en $\dfrac{dz}{dt}$ porque, al final, $z$ depende solo de $t$; y $\partial$ en $\dfrac{\partial z}{\partial x}$ porque $z$ depende de dos variables.
+
+**Caso 2.** Si $x = x(s, t)$ e $y = y(s, t)$, hay una fórmula para cada variable de abajo:
+
+$$ \frac{\partial z}{\partial s} = \frac{\partial z}{\partial x}\,\frac{\partial x}{\partial s} + \frac{\partial z}{\partial y}\,\frac{\partial y}{\partial s} \qquad \frac{\partial z}{\partial t} = \frac{\partial z}{\partial x}\,\frac{\partial x}{\partial t} + \frac{\partial z}{\partial y}\,\frac{\partial y}{\partial t} $$
+
+Con tres variables intermedias, o más, se añade un término por cada una.
+
+El **diagrama de árbol** ayuda a no olvidar términos. Arriba va la función, debajo las variables de las que depende y, debajo de cada una, las variables de las que depende ella. Cada rama lleva su derivada. Para hallar la derivada respecto de una variable de abajo, recorres cada camino de arriba hasta esa variable, multiplicas las derivadas de sus ramas y sumas los caminos.
+
+El caso 1 se puede escribir con el gradiente: $\dfrac{dz}{dt} = \nabla f \cdot \vec{r}\,'(t)$, donde $\vec{r}\,'(t) = \dfrac{dx}{dt}\,\hat{x} + \dfrac{dy}{dt}\,\hat{y}$ es la velocidad del punto.
+
+![Diagrama de árbol de la regla de la cadena](fig-regla-de-la-cadena-en-varias-variables-01.svg)
+<!-- FIGURA:
+Tipo: ilustración, diagrama, ancho 340.
+Elementos: arriba, en el centro, la letra z. Dos segmentos continuos bajan de z a las letras x (abajo a la izquierda) e y (abajo a la derecha). De x baja un segmento a una letra t, y de y baja otro segmento a otra letra t, en la fila de abajo.
+Valores: ninguno.
+Flechas: ninguna.
+Etiquetas: junto al segmento de z a x, "∂z/∂x"; junto al de z a y, "∂z/∂y"; junto al de x a t, "dx/dt"; junto al de y a t, "dy/dt". Todas a la parte exterior de su segmento.
+-->
+
+:::idea
+Cada camino del árbol, de la función hasta la variable final, aporta el producto de las derivadas de sus ramas, y los caminos se suman: $\dfrac{dz}{dt} = \dfrac{\partial z}{\partial x}\,\dfrac{dx}{dt} + \dfrac{\partial z}{\partial y}\,\dfrac{dy}{dt}$.
+:::
+
+## Ejemplo guiado
+
+### Ejemplo 1. Una variable al final
+
+**Enunciado.** Sea $z = x^2 y$ con $x = \cos t$ e $y = \sin t$. Halla $\dfrac{dz}{dt}$ en $t = \dfrac{\pi}{4}$.
+
+**Paso 1. Las cuatro derivadas.** $\dfrac{\partial z}{\partial x} = 2xy$, $\dfrac{\partial z}{\partial y} = x^2$, $\dfrac{dx}{dt} = -\sin t$, $\dfrac{dy}{dt} = \cos t$.
+
+**Paso 2. Fórmula.** $\dfrac{dz}{dt} = 2xy(-\sin t) + x^2\cos t$.
+
+**Paso 3. Evaluar.** En $t = \dfrac{\pi}{4}$, $x = y = \dfrac{\sqrt{2}}{2}$: $2 \cdot \dfrac{1}{2} \cdot \left(-\dfrac{\sqrt{2}}{2}\right) + \dfrac{1}{2} \cdot \dfrac{\sqrt{2}}{2} = -\dfrac{\sqrt{2}}{2} + \dfrac{\sqrt{2}}{4} = -\dfrac{\sqrt{2}}{4}$.
+
+**Comprobación.** Sustituyendo antes: $z = \cos^2 t\sin t$, y $\dfrac{dz}{dt} = -2\cos t\sin^2 t + \cos^3 t$. En $\dfrac{\pi}{4}$: $-2 \cdot \dfrac{\sqrt{2}}{2} \cdot \dfrac{1}{2} + \dfrac{2\sqrt{2}}{8} = -\dfrac{\sqrt{2}}{2} + \dfrac{\sqrt{2}}{4}$, lo mismo.
+
+**Respuesta:** $\boxed{\dfrac{dz}{dt} = -\dfrac{\sqrt{2}}{4}}$
+
+### Ejemplo 2. Dos variables al final
+
+**Enunciado.** Sea $z = x^2 + y^2$ con $x = s + t$ e $y = s - t$. Halla $\dfrac{\partial z}{\partial s}$ y $\dfrac{\partial z}{\partial t}$.
+
+**Paso 1. Derivadas de arriba.** $\dfrac{\partial z}{\partial x} = 2x$ y $\dfrac{\partial z}{\partial y} = 2y$.
+
+**Paso 2. Derivadas de abajo.** $\dfrac{\partial x}{\partial s} = 1$, $\dfrac{\partial y}{\partial s} = 1$, $\dfrac{\partial x}{\partial t} = 1$, $\dfrac{\partial y}{\partial t} = -1$.
+
+**Paso 3. Sumar caminos.** $\dfrac{\partial z}{\partial s} = 2x + 2y = 2(s + t) + 2(s - t) = 4s$. $\dfrac{\partial z}{\partial t} = 2x - 2y = 4t$.
+
+**Comprobación.** Sustituyendo: $z = (s + t)^2 + (s - t)^2 = 2s^2 + 2t^2$, con parciales $4s$ y $4t$.
+
+**Respuesta:** $\boxed{\dfrac{\partial z}{\partial s} = 4s,\ \dfrac{\partial z}{\partial t} = 4t}$
+
+## Errores comunes
+
+:::cuidado
+- **Olvidar un camino.** Si $z$ depende de $x$ y de $y$, y las dos dependen de $t$, hay dos términos. El árbol los muestra todos.
+- **Dejar el resultado con $x$ e $y$ mezcladas con $t$ sin evaluar.** Al final se sustituyen $x$ e $y$ por sus expresiones, o por sus valores en el punto.
+- **Escribir $\dfrac{\partial z}{\partial t}$ cuando $z$ depende solo de $t$ al final.** En el caso 1 va $d$ recta.
+:::
+
+## En la práctica
+
+:::practica
+La regla de la cadena calcula cómo cambia una medida a lo largo de un recorrido: la temperatura que registra un dron que vuela, la presión que siente un buzo que baja. También es la herramienta para cambiar de coordenadas, de cartesianas a polares, como en el ejercicio 5.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+Sea $z = xy^2$ con $x = t^2$ e $y = t^3$. Halla $\dfrac{dz}{dt}$.
+
+:::solucion
+**Paso 1.** $\dfrac{dz}{dt} = y^2 \cdot 2t + 2xy \cdot 3t^2$.
+
+**Paso 2.** Sustituyendo: $t^6 \cdot 2t + 2t^5 \cdot 3t^2 = 2t^7 + 6t^7 = 8t^7$.
+
+**Comprobación.** $z = t^2 \cdot t^6 = t^8$, cuya derivada es $8t^7$.
+
+**Respuesta:** $\boxed{8t^7}$
+:::
+
+### Ejercicio 2 (nivel 2)
+
+Sea $w = xyz$ con $x = t$, $y = t^2$, $z = t^3$. Halla $\dfrac{dw}{dt}$.
+
+:::solucion
+**Paso 1.** Tres caminos: $yz \cdot 1 + xz \cdot 2t + xy \cdot 3t^2$.
+
+**Paso 2.** $t^5 + t^4 \cdot 2t + t^3 \cdot 3t^2 = t^5 + 2t^5 + 3t^5 = 6t^5$.
+
+**Comprobación.** $w = t^6$, con derivada $6t^5$.
+
+**Respuesta:** $\boxed{6t^5}$
+:::
+
+### Ejercicio 3 (nivel 2)
+
+Sea $z = \dfrac{x}{y}$ con $x = s e^t$ e $y = 1 + s e^{-t}$. Halla $\dfrac{\partial z}{\partial t}$ en $s = 1$, $t = 0$.
+
+:::solucion
+**Paso 1.** En $s = 1$, $t = 0$: $x = 1$, $y = 2$.
+
+**Paso 2.** $\dfrac{\partial z}{\partial x} = \dfrac{1}{y} = \dfrac{1}{2}$ y $\dfrac{\partial z}{\partial y} = -\dfrac{x}{y^2} = -\dfrac{1}{4}$.
+
+**Paso 3.** $\dfrac{\partial x}{\partial t} = s e^t = 1$ y $\dfrac{\partial y}{\partial t} = -s e^{-t} = -1$.
+
+**Paso 4.** $\dfrac{1}{2} \cdot 1 + \left(-\dfrac{1}{4}\right)(-1) = \dfrac{3}{4}$.
+
+**Comprobación.** Con $t = 0.001$ y $s = 1$: $z = \dfrac{1.0010005}{1.9990005} \approx 0.5007505$, y $\dfrac{0.5007505 - 0.5}{0.001} \approx 0.75$.
+
+**Respuesta:** $\boxed{\dfrac{3}{4}}$
+:::
+
+### Ejercicio 4 (nivel 2)
+
+La temperatura en una placa es $T(x, y) = x^2 + 3y$, y una hormiga camina por $x = 2t$, $y = 1 + t$. ¿Qué tan rápido cambia la temperatura que siente en $t = 1$?
+
+:::solucion
+**Paso 1.** $\dfrac{dT}{dt} = 2x \cdot 2 + 3 \cdot 1 = 4x + 3$.
+
+**Paso 2.** En $t = 1$, $x = 2$: $8 + 3 = 11$.
+
+**Comprobación.** $T = 4t^2 + 3 + 3t$, con derivada $8t + 3$; en $t = 1$, 11.
+
+**Respuesta:** $\boxed{11}$
+:::
+
+### Ejercicio 5 (nivel 3)
+
+Sea $z = f(x, y)$ con $x = r\cos\theta$, $y = r\sin\theta$. Escribe $\dfrac{\partial z}{\partial r}$ con $f_x$ y $f_y$, y aplícalo a $f = x^2 + y^2$.
+
+:::solucion
+**Paso 1.** $\dfrac{\partial x}{\partial r} = \cos\theta$ y $\dfrac{\partial y}{\partial r} = \sin\theta$.
+
+**Paso 2.** $\dfrac{\partial z}{\partial r} = f_x\cos\theta + f_y\sin\theta$.
+
+**Paso 3.** Con $f = x^2 + y^2$: $2x\cos\theta + 2y\sin\theta = 2r\cos^2\theta + 2r\sin^2\theta = 2r$.
+
+**Comprobación.** En polares $f = r^2$, con derivada $2r$.
+
+**Respuesta:** $\boxed{\dfrac{\partial z}{\partial r} = f_x\cos\theta + f_y\sin\theta}$; para $x^2 + y^2$, $\boxed{2r}$
+:::
+
+## Resumen
+
+- Si $z = f(x, y)$ y $x$, $y$ dependen de $t$: $\dfrac{dz}{dt} = \dfrac{\partial z}{\partial x}\,\dfrac{dx}{dt} + \dfrac{\partial z}{\partial y}\,\dfrac{dy}{dt}$.
+- Con dos variables al final, una fórmula para cada una, con $\partial$.
+- En el árbol: un producto por cada camino, y los caminos se suman.

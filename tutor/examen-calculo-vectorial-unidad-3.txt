@@ -1,0 +1,257 @@
+# Ejercicios tipo examen: Unidad 3
+
+En las lecciones de la Unidad 3, cada ejercicio usaba una herramienta: un hessiano, un Lagrange, una región. Un examen pide elegir cuál, y a veces usar dos para el mismo problema. Aquí una constante cambia un mínimo por un máximo, una región con borde curvo esconde su mínimo en el borde, y el reparto de corrientes que gasta menos energía resulta ser el que ya conoces de Circuitos. Son ocho problemas, del más llevadero al más difícil, y están hechos para que cueste.
+
+## Cómo usar esta página
+
+- Resuelve cada ejercicio en papel antes de abrir su solución. Si te atascas más de veinte minutos en un literal, abre la solución, lee solo ese paso y sigue por tu cuenta.
+- Los literales están encadenados: casi siempre necesitas el resultado de uno para el siguiente.
+- Antes de resolver un sistema, escribe todos sus casos. En $x(1 - y) = 0$ hay dos, y el que olvides puede ser la respuesta.
+- En los problemas de máximo y mínimo absoluto, haz la lista de todos los candidatos con su valor antes de elegir. Lagrange y los puntos críticos solo dan candidatos.
+- Comprueba cada punto en las restricciones. Un candidato que no cumple la restricción viene de un error de álgebra.
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 3)
+
+Sea $f(x, y) = x\sin y + \cos x$.
+
+a) Halla la aproximación de Taylor de segundo orden de $f$ alrededor de $(0, 0)$.
+
+b) Úsala para estimar $f(0.1, 0.2)$ y compara con el valor exacto.
+
+c) Prueba que $(0, 0)$ es un punto crítico y clasifícalo usando solo la parte cuadrática de a).
+
+d) Confirma la clasificación con el criterio del hessiano.
+
+e) ¿Qué pasa en $(0, \pi)$? ¿Es crítico? ¿Qué es?
+
+:::solucion
+**Paso 1. Derivadas.** $f_x = \sin y - \sin x$ y $f_y = x\cos y$. $f_{xx} = -\cos x$, $f_{xy} = \cos y$ y $f_{yy} = -x\sin y$. En $(0, 0)$: $f = 1$, $f_x = 0$, $f_y = 0$, $f_{xx} = -1$, $f_{xy} = 1$, $f_{yy} = 0$.
+
+**Paso 2. Taylor.**
+
+$$ f(x, y) \approx 1 + \frac{1}{2}\left(-x^2 + 2xy + 0\right) = 1 - \frac{x^2}{2} + xy $$
+
+**Paso 3. Estimar.** $1 - 0.005 + 0.02 = 1.015$. Exacto: $0.1\sin 0.2 + \cos 0.1 \approx 1.0148711$. El error es de unas 13 cienmilésimas.
+
+**Paso 4. Crítico.** $f_x(0, 0) = 0$ y $f_y(0, 0) = 0$: lo es. Cerca del origen, $f - 1 \approx -\dfrac{x^2}{2} + xy$. Por el eje $x$ ($y = 0$) vale $-\dfrac{x^2}{2}$, negativo. Por la recta $y = x$ vale $-\dfrac{x^2}{2} + x^2 = \dfrac{x^2}{2}$, positivo. Cambia de signo: punto de silla.
+
+**Paso 5. Hessiano.** $D = (-1)(0) - 1^2 = -1 < 0$: silla, como en c).
+
+**Paso 6. En $(0, \pi)$.** $f_x = \sin\pi - \sin 0 = 0$ y $f_y = 0 \cdot \cos\pi = 0$: es crítico. $f_{xx} = -1$, $f_{xy} = \cos\pi = -1$, $f_{yy} = 0$: $D = 0 - 1 = -1 < 0$. Otra silla, con $f(0, \pi) = 1$.
+
+**Comprobación.** En el paso 4, la recta $y = x$ cerca del origen: $f(0.1, 0.1) = 0.1\sin 0.1 + \cos 0.1 \approx 0.00998 + 0.99500 = 1.00498$, mayor que 1; y $f(0.1, 0) = \cos 0.1 \approx 0.995$, menor.
+
+**Respuesta:** a) $\boxed{1 - \dfrac{x^2}{2} + xy}$; b) $\boxed{1.015}$ contra 1.0148711; c) y d) $\boxed{(0, 0) \text{ es silla}, \ D = -1}$; e) $\boxed{(0, \pi) \text{ es crítico y es silla}, \ D = -1}$
+:::
+
+### Ejercicio 2 (nivel 3)
+
+Sea $f(x, y) = x^3 + 3xy + cy^2$, con $c$ una constante distinta de cero.
+
+a) Halla los puntos críticos en función de $c$.
+
+b) Clasifícalos.
+
+c) Halla el valor de $f$ en el crítico que no es el origen. Da el caso $c = 1$.
+
+d) ¿Qué pasa si $c = -1$? ¿Y si $c = 0$?
+
+:::solucion
+**Paso 1. Sistema.** $f_x = 3x^2 + 3y = 0$ da $y = -x^2$. $f_y = 3x + 2cy = 0$; con $y = -x^2$: $3x - 2cx^2 = x(3 - 2cx) = 0$. Así $x = 0$ o $x = \dfrac{3}{2c}$.
+
+**Paso 2. Los puntos.** $(0, 0)$ y $\left(\dfrac{3}{2c}, -\dfrac{9}{4c^2}\right)$.
+
+**Paso 3. Hessiano.** $f_{xx} = 6x$, $f_{yy} = 2c$, $f_{xy} = 3$: $D = 12cx - 9$.
+
+- En $(0, 0)$: $D = -9 < 0$. Silla, para todo $c$.
+- En el otro: $D = 12c \cdot \dfrac{3}{2c} - 9 = 18 - 9 = 9 > 0$, y $f_{xx} = \dfrac{9}{c}$. Mínimo si $c > 0$, máximo si $c < 0$.
+
+**Paso 4. Valor.** Con $x = \dfrac{3}{2c}$ e $y = -\dfrac{9}{4c^2}$: $x^3 = \dfrac{27}{8c^3}$, $3xy = -\dfrac{81}{8c^3}$ y $cy^2 = \dfrac{81}{16c^3}$. Suman
+
+$$ \frac{54 - 162 + 81}{16c^3} = -\frac{27}{16c^3} $$
+
+Con $c = 1$: mínimo $-\dfrac{27}{16}$ en $\left(\dfrac{3}{2}, -\dfrac{9}{4}\right)$.
+
+**Paso 5. $c = -1$.** El punto es $\left(-\dfrac{3}{2}, -\dfrac{9}{4}\right)$ y $f_{xx} = -9 < 0$: máximo local, con valor $-\dfrac{27}{16(-1)} = \dfrac{27}{16}$.
+
+**Paso 6. $c = 0$.** $f = x^3 + 3xy$, y el sistema queda $3x^2 + 3y = 0$, $3x = 0$: solo $(0, 0)$, con $D = 0 \cdot 0 - 9 = -9$. Una silla y nada más. El segundo crítico se fue al infinito: su $x = \dfrac{3}{2c}$ crece sin fin cuando $c$ tiende a 0.
+
+**Comprobación.** Con $c = 1$, en $\left(\dfrac{3}{2}, -\dfrac{9}{4}\right)$: $f_x = \dfrac{27}{4} - \dfrac{27}{4} = 0$ y $f_y = \dfrac{9}{2} - \dfrac{9}{2} = 0$.
+
+**Respuesta:** a) $\boxed{(0, 0) \text{ y } \left(\dfrac{3}{2c}, -\dfrac{9}{4c^2}\right)}$; b) el origen es silla; el otro es mínimo si $c > 0$ y máximo si $c < 0$; c) $\boxed{-\dfrac{27}{16c^3}}$, y $-\dfrac{27}{16}$ con $c = 1$; d) con $c = -1$, $\boxed{\text{máximo } \dfrac{27}{16}}$; con $c = 0$, solo la silla del origen
+:::
+
+### Ejercicio 3 (nivel 3)
+
+Sea $R$ la región entre la parábola $y = x^2$ y la recta $y = 4$: $R = \{(x, y) \mid x^2 \le y \le 4\}$. Sea $f(x, y) = x^2 + y^2 - 2y$.
+
+a) ¿Por qué $f$ tiene máximo y mínimo absolutos en $R$?
+
+b) Halla los puntos críticos de dentro.
+
+c) Estudia $f$ en el borde, tramo por tramo.
+
+d) Da el máximo y el mínimo absolutos.
+
+e) ¿Qué pasa si se quita la recta $y = 4$ y la región es todo lo que está sobre la parábola?
+
+:::solucion
+**Paso 1. Existencia.** $R$ es cerrada (contiene su borde: la desigualdad es con $\le$) y acotada (cabe en el disco de radio 5). $f$ es un polinomio, continua. Por el teorema del valor extremo, hay máximo y mínimo.
+
+**Paso 2. Dentro.** $f_x = 2x$ y $f_y = 2y - 2$ se anulan en $(0, 1)$, que está dentro: $0 < 1 < 4$. $f(0, 1) = -1$.
+
+**Paso 3. Tramo de arriba, $y = 4$, con $x$ de $-2$ a $2$.** $f = x^2 + 8$: mínimo 8 en $(0, 4)$ y máximo 12 en $(\pm 2, 4)$.
+
+**Paso 4. Tramo de la parábola, $y = x^2$.** Conviene cambiar $x^2$ por $y$: $f = y + y^2 - 2y = y^2 - y$, con $y$ de 0 a 4. Su derivada, $2y - 1$, se anula en $y = \dfrac{1}{2}$: $f = -\dfrac{1}{4}$, en $\left(\pm\dfrac{\sqrt{2}}{2}, \dfrac{1}{2}\right)$. En los extremos del tramo, $f(0, 0) = 0$ y $f(\pm 2, 4) = 12$.
+
+**Paso 5. Comparar.** Candidatos: $-1$, $8$, $12$, $-\dfrac{1}{4}$ y $0$.
+
+**Paso 6. Sin la recta.** La región ya no es acotada. Por el eje $y$, $f(0, y) = y^2 - 2y$ crece sin fin: no hay máximo. El mínimo sigue siendo $-1$, porque $f = x^2 + (y - 1)^2 - 1 \ge -1$ en todo el plano.
+
+**Comprobación.** $f = x^2 + (y - 1)^2 - 1$ es la distancia al cuadrado a $(0, 1)$, menos 1. Dentro de $R$, el punto más lejano de $(0, 1)$ es una esquina de arriba, $(\pm 2, 4)$, a distancia $\sqrt{4 + 9} = \sqrt{13}$: $13 - 1 = 12$.
+
+**Respuesta:** d) $\boxed{\text{máximo } 12 \text{ en } (\pm 2, 4), \ \text{mínimo } -1 \text{ en } (0, 1)}$; e) $\boxed{\text{no hay máximo; el mínimo sigue siendo } -1}$
+:::
+
+### Ejercicio 4 (nivel 3)
+
+La elipse $x^2 + xy + y^2 = 3$ está inclinada.
+
+a) Halla sus puntos más cercanos y más lejanos del origen.
+
+b) Halla las longitudes de sus semiejes.
+
+c) Halla el máximo y el mínimo de $x + y$ sobre la elipse.
+
+d) ¿Qué pasa con a) si la elipse es $x^2 - xy + y^2 = 3$?
+
+:::solucion
+**Paso 1. Plantear a).** $f = x^2 + y^2$, $g = x^2 + xy + y^2$: $2x = \lambda(2x + y)$ y $2y = \lambda(x + 2y)$.
+
+**Paso 2. Eliminar $\lambda$.** Multiplicando en cruz: $2x(x + 2y) = 2y(2x + y)$, o sea $2x^2 + 4xy = 4xy + 2y^2$, y $x^2 = y^2$: $y = x$ o $y = -x$.
+
+**Paso 3. Con $y = x$.** $3x^2 = 3$: $(1, 1)$ y $(-1, -1)$, con $f = 2$.
+
+**Paso 4. Con $y = -x$.** $x^2 = 3$: $(\sqrt{3}, -\sqrt{3})$ y $(-\sqrt{3}, \sqrt{3})$, con $f = 6$.
+
+**Paso 5. Semiejes.** El más cercano está a $\sqrt{2}$ y el más lejano a $\sqrt{6}$: son los semiejes, sobre las rectas $y = x$ e $y = -x$.
+
+**Paso 6. $x + y$.** $1 = \lambda(2x + y)$ y $1 = \lambda(x + 2y)$: $2x + y = x + 2y$, $x = y$. Con $3x^2 = 3$: máximo 2 en $(1, 1)$ y mínimo $-2$ en $(-1, -1)$.
+
+**Paso 7. Con $-xy$.** Ahora $2x = \lambda(2x - y)$ y $2y = \lambda(2y - x)$; en cruz, $x^2 = y^2$ otra vez. Con $y = x$: $x^2 = 3$, $f = 6$. Con $y = -x$: $3x^2 = 3$, $f = 2$. Los papeles se cambian: el semieje corto está sobre $y = -x$, en $(1, -1)$ y $(-1, 1)$, y el largo sobre $y = x$.
+
+**Comprobación.** $(\sqrt{3}, -\sqrt{3})$ está en la elipse: $3 - 3 + 3 = 3$. Y $(1, 1)$: $1 + 1 + 1 = 3$.
+
+**Respuesta:** a) $\boxed{\text{más cercanos } \pm(1, 1); \ \text{más lejanos } \pm(\sqrt{3}, -\sqrt{3})}$; b) $\boxed{\sqrt{2} \text{ y } \sqrt{6}}$; c) $\boxed{\text{máximo } 2, \ \text{mínimo } -2}$; d) los semiejes miden lo mismo y cambian de recta: el corto, sobre $y = -x$
+:::
+
+### Ejercicio 5 (nivel 3)
+
+Halla el máximo y el mínimo de $f(x, y, z) = xy + yz$ sobre la esfera $x^2 + y^2 + z^2 = 8$.
+
+:::solucion
+**Paso 1. Plantear.** $y = 2\lambda x$, $x + z = 2\lambda y$, $y = 2\lambda z$, con $x^2 + y^2 + z^2 = 8$.
+
+**Paso 2. Caso $y = 0$.** La primera y la tercera se cumplen con $\lambda = 0$ o con $x = z = 0$; la segunda da $x + z = 0$. Los puntos son $(x, 0, -x)$ con $2x^2 = 8$, y en todos $f = 0$.
+
+**Paso 3. Caso $y$ distinto de cero.** De la primera y la tercera, $2\lambda x = 2\lambda z$, y $\lambda$ no es cero (si lo fuera, $y = 0$): $x = z = \dfrac{y}{2\lambda}$. En la segunda: $\dfrac{y}{\lambda} = 2\lambda y$, así que $\lambda^2 = \dfrac{1}{2}$.
+
+**Paso 4. $\lambda = \dfrac{\sqrt{2}}{2}$.** $x = z = \dfrac{y}{\sqrt{2}}$. En la esfera: $\dfrac{y^2}{2} + y^2 + \dfrac{y^2}{2} = 2y^2 = 8$, $y = \pm 2$, $x = z = \pm\sqrt{2}$ con el mismo signo. $f = xy + yz = 2\sqrt{2} + 2\sqrt{2} = 4\sqrt{2}$.
+
+**Paso 5. $\lambda = -\dfrac{\sqrt{2}}{2}$.** $x = z = -\dfrac{y}{\sqrt{2}}$, y del mismo modo $y = \pm 2$ con $x = z = \mp\sqrt{2}$. $f = -4\sqrt{2}$.
+
+**Paso 6. Comparar.** La esfera es cerrada y acotada. Valores: $0$, $4\sqrt{2}$ y $-4\sqrt{2}$.
+
+**Comprobación.** $(\sqrt{2}, 2, \sqrt{2})$ está en la esfera: $2 + 4 + 2 = 8$. Y $f = y(x + z)$; con $x^2 + z^2$ fijo, $x + z$ es mayor cuando $x = z$, como salió.
+
+**Respuesta:** $\boxed{\text{máximo } 4\sqrt{2} \text{ en } \pm(\sqrt{2}, 2, \sqrt{2}); \ \text{mínimo } -4\sqrt{2} \text{ en } \pm(\sqrt{2}, -2, \sqrt{2})}$
+:::
+
+### Ejercicio 6 (nivel 3)
+
+La esfera $x^2 + y^2 + z^2 = 6$ y el plano $x + y + z = 0$ se cortan en una circunferencia.
+
+a) Halla los puntos de la circunferencia con la mayor y la menor coordenada $x$.
+
+b) Halla el máximo y el mínimo de $f = xyz$ sobre la circunferencia.
+
+:::solucion
+**Paso 1. Plantear a).** $f = x$: $1 = 2\lambda x + \mu$, $0 = 2\lambda y + \mu$, $0 = 2\lambda z + \mu$.
+
+**Paso 2. Resolver.** Restando las dos últimas, $2\lambda(y - z) = 0$. $\lambda$ no es cero (si lo fuera, $\mu = 0$ y la primera daría $1 = 0$): $y = z$. Del plano, $x = -2y$. En la esfera, $4y^2 + y^2 + y^2 = 6$, $y = \pm 1$: los puntos $(2, -1, -1)$ y $(-2, 1, 1)$.
+
+**Paso 3. Plantear b).** $yz = 2\lambda x + \mu$, $xz = 2\lambda y + \mu$, $xy = 2\lambda z + \mu$.
+
+**Paso 4. Restar.** La primera menos la segunda: $z(y - x) = 2\lambda(x - y)$, o sea $(x - y)(z + 2\lambda) = 0$. Del mismo modo, $(y - z)(x + 2\lambda) = 0$ y $(x - z)(y + 2\lambda) = 0$.
+
+**Paso 5. Casos.** Si $x$, $y$ y $z$ fueran distintos, haría falta $z = y = x = -2\lambda$, contradicción. Así que dos son iguales. Si $y = z$, como en a): $(2, -1, -1)$ y $(-2, 1, 1)$. Si $x = y$ o $x = z$, salen los mismos puntos con las coordenadas cambiadas de lugar. Son seis candidatos: las tres maneras de ordenar $(2, -1, -1)$, con $f = 2$, y las de $(-2, 1, 1)$, con $f = -2$.
+
+**Comprobación.** $(2, -1, -1)$ cumple: $4 + 1 + 1 = 6$ y $2 - 1 - 1 = 0$. La circunferencia es cerrada y acotada, así que $f$ tiene máximo y mínimo sobre ella, y están entre los seis candidatos. Un punto cualquiera, como $(1, -1, 0)$, da $f = 0$, entre $-2$ y $2$.
+
+**Respuesta:** a) $\boxed{\text{mayor } x \text{ en } (2, -1, -1); \ \text{menor en } (-2, 1, 1)}$; b) $\boxed{\text{máximo } 2, \ \text{mínimo } -2}$, cada uno en tres puntos
+:::
+
+### Ejercicio 7 (nivel 3)
+
+Una corriente de 11 A se reparte entre tres resistencias en paralelo de 1 Ω, 2 Ω y 3 Ω. Imagina que puedes elegir cómo se reparte, con $I_1 + I_2 + I_3 = 11$ A.
+
+a) Halla el reparto que hace mínima la potencia total disipada, $P = I_1^2 R_1 + I_2^2 R_2 + I_3^2 R_3$, y esa potencia.
+
+b) Compara con el reparto que da el divisor de corriente y con la potencia $I^2 R_{eq}$.
+
+c) ¿Qué pasa si la tercera resistencia es de 6 Ω?
+
+:::solucion
+**Paso 1. Plantear.** $P = I_1^2 + 2I_2^2 + 3I_3^2$ con $g = I_1 + I_2 + I_3 = 11$. Lagrange: $2I_1 = \lambda$, $4I_2 = \lambda$, $6I_3 = \lambda$.
+
+**Paso 2. Despejar.** $I_1 = \dfrac{\lambda}{2}$, $I_2 = \dfrac{\lambda}{4}$, $I_3 = \dfrac{\lambda}{6}$. Suman $\dfrac{6 + 3 + 2}{12}\lambda = \dfrac{11}{12}\lambda = 11$: $\lambda = 12$.
+
+**Paso 3. Reparto y potencia.** $I_1 = 6$ A, $I_2 = 3$ A, $I_3 = 2$ A. $P = 36 + 18 + 12 = 66$ W.
+
+**Paso 4. Comparar.** Las corrientes salen inversas a las resistencias, $6 : 3 : 2$: es el reparto del divisor de corriente de la lección "Divisor de voltaje y divisor de corriente" de Circuitos Eléctricos. Y $R_{eq} = \dfrac{1}{1 + \frac{1}{2} + \frac{1}{3}} = \dfrac{6}{11}$ Ω, con $I^2 R_{eq} = 121 \cdot \dfrac{6}{11} = 66$ W. La corriente se reparte sola de la manera que gasta menos potencia.
+
+**Paso 5. Con 6 Ω.** Ahora $12I_3 = \lambda$, e $I_3 = \dfrac{\lambda}{12}$. Suman $\dfrac{6 + 3 + 1}{12}\lambda = \dfrac{10}{12}\lambda = 11$: $\lambda = 13.2$. $I_1 = 6.6$ A, $I_2 = 3.3$ A, $I_3 = 1.1$ A, y $P = 43.56 + 21.78 + 7.26 = 72.6$ W.
+
+**Comprobación.** Con 6 Ω, $R_{eq} = \dfrac{1}{1 + \frac{1}{2} + \frac{1}{6}} = \dfrac{6}{10} = 0.6$ Ω, y $121 \cdot 0.6 = 72.6$ W. La potencia sube porque la tercera rama conduce peor.
+
+**Respuesta:** a) $\boxed{I_1 = 6 \text{ A}, \ I_2 = 3 \text{ A}, \ I_3 = 2 \text{ A}, \ P = 66 \text{ W}}$; b) coincide con el divisor de corriente y con $I^2 R_{eq}$; c) $\boxed{6.6 \text{ A}, \ 3.3 \text{ A}, \ 1.1 \text{ A}, \ 72.6 \text{ W}}$
+:::
+
+### Ejercicio 8 (nivel 3)
+
+La parábola $y = x^2$ y la recta $y = x - 1$ no se cortan.
+
+a) Toma un punto $(a, a^2)$ de la parábola y uno $(b, b - 1)$ de la recta. Escribe el cuadrado de su distancia como función de $a$ y $b$ y halla sus puntos críticos.
+
+b) Halla la distancia mínima entre la parábola y la recta.
+
+c) Comprueba con el hessiano que es un mínimo.
+
+d) Comprueba el resultado con la fórmula de la distancia de un punto a una recta.
+
+e) ¿Qué pasa si la recta es $y = x + 1$?
+
+:::solucion
+**Paso 1. La función.** $f(a, b) = (a - b)^2 + (a^2 - b + 1)^2$.
+
+**Paso 2. Parciales.** $f_a = 2(a - b) + 4a(a^2 - b + 1)$ y $f_b = -2(a - b) - 2(a^2 - b + 1)$.
+
+**Paso 3. Resolver.** De $f_b = 0$: $a - b = -(a^2 - b + 1)$. En $f_a = 0$: $-2(a^2 - b + 1) + 4a(a^2 - b + 1) = (a^2 - b + 1)(4a - 2) = 0$.
+
+- Si $a^2 - b + 1 = 0$, entonces también $a - b = 0$, y $a^2 - a + 1 = 0$, que no tiene soluciones reales.
+- Así que $4a - 2 = 0$: $a = \dfrac{1}{2}$. Con $f_b = 0$: $\dfrac{1}{2} - b = -\left(\dfrac{1}{4} - b + 1\right)$, que da $b = \dfrac{7}{8}$.
+
+**Paso 4. Distancia.** Los puntos son $\left(\dfrac{1}{2}, \dfrac{1}{4}\right)$ y $\left(\dfrac{7}{8}, -\dfrac{1}{8}\right)$. $f = \left(-\dfrac{3}{8}\right)^2 + \left(\dfrac{3}{8}\right)^2 = \dfrac{18}{64}$, y la distancia es $\dfrac{3\sqrt{2}}{8} \approx 0.530$.
+
+**Paso 5. Hessiano.** $f_{aa} = 2 + 12a^2 - 4b + 4$, $f_{bb} = 4$ y $f_{ab} = -4$. En el punto: $f_{aa} = 6 + 3 - \dfrac{7}{2} = \dfrac{11}{2}$, y $D = \dfrac{11}{2} \cdot 4 - 16 = 6 > 0$ con $f_{aa} > 0$: mínimo.
+
+**Paso 6. Con la fórmula.** La recta es $x - y - 1 = 0$. Del punto $\left(\dfrac{1}{2}, \dfrac{1}{4}\right)$: $\dfrac{\left\lvert \frac{1}{2} - \frac{1}{4} - 1 \right\rvert}{\sqrt{2}} = \dfrac{3/4}{\sqrt{2}} = \dfrac{3\sqrt{2}}{8}$. Coincide. En ese punto la tangente a la parábola tiene pendiente $2a = 1$, la de la recta.
+
+**Paso 7. Con $y = x + 1$.** $x^2 = x + 1$ tiene dos soluciones reales, $x = \dfrac{1 \pm \sqrt{5}}{2}$: la recta corta la parábola y la distancia mínima es 0.
+
+**Comprobación.** El segmento entre los dos puntos, $\left(\dfrac{3}{8}, -\dfrac{3}{8}\right)$, es perpendicular a la recta, de dirección $(1, 1)$: $\dfrac{3}{8} - \dfrac{3}{8} = 0$.
+
+**Respuesta:** a) $\boxed{a = \dfrac{1}{2}, \ b = \dfrac{7}{8}}$; b) $\boxed{\dfrac{3\sqrt{2}}{8} \approx 0.530}$; c) $D = 6 > 0$, mínimo; e) $\boxed{0}$, porque se cortan
+:::

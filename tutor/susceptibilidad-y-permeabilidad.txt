@@ -1,0 +1,155 @@
+# Susceptibilidad y permeabilidad
+
+En la lección anterior calculaste $\vec{H}$ con las corrientes libres, pero para sacar $\vec{B}$ necesitabas conocer $\vec{M}$. En muchos materiales, $\vec{M}$ es simplemente proporcional a $\vec{H}$. Con esa proporción, $\vec{B}$ sale directo de $\vec{H}$ con un solo número del material: su permeabilidad.
+
+## La idea
+
+Mientras más intenso es $\vec{H}$, más se alinean los dipolos del material, y más grande es $\vec{M}$. En muchos materiales la relación es una recta: el doble de $\vec{H}$ da el doble de $\vec{M}$. Esos materiales se llaman lineales.
+
+El número que dice cuánto se magnetiza el material por cada amperio por metro de $\vec{H}$ es la susceptibilidad. Es pequeñísimo y negativo en un diamagnético, pequeño y positivo en un paramagnético, y enorme en un ferromagnético, aunque en ese caso la relación deja de ser una recta, como vas a ver en la lección "Materiales ferromagnéticos".
+
+:::analogia
+Piensa en un resorte. Si lo jalas el doble, se estira el doble, y la constante del resorte dice cuánto. $\vec{H}$ es el jalón, $\vec{M}$ es lo que se estira el material y la susceptibilidad es lo blando que es.
+:::
+
+## Cómo se escribe
+
+### La susceptibilidad
+
+En un material lineal:
+
+$$ \vec{M} = \chi_m\,\vec{H} $$
+
+$\chi_m$ es la susceptibilidad magnética. No tiene unidad, porque $\vec{M}$ y $\vec{H}$ se miden los dos en A/m.
+
+### La permeabilidad
+
+Con $\vec{B} = \mu_0\,(\vec{H} + \vec{M})$ de la lección anterior:
+
+$$ \vec{B} = \mu_0\,(1 + \chi_m)\,\vec{H} = \mu\,\vec{H} $$
+
+donde
+
+$$ \mu = \mu_r\,\mu_0 \qquad \mu_r = 1 + \chi_m $$
+
+$\mu$ es la permeabilidad del material, en H/m, y $\mu_r$ es la permeabilidad relativa, sin unidad, que es el dato habitual. En el vacío, $\chi_m = 0$ y $\mu_r = 1$.
+
+### El método
+
+1. Con las corrientes libres y la ley de Ampère generalizada, saca $\vec{H}$.
+2. Con $\vec{B} = \mu\,\vec{H}$, saca $\vec{B}$.
+3. Si hace falta, $\vec{M} = \chi_m\,\vec{H} = (\mu_r - 1)\,\vec{H}$.
+
+:::idea
+En un material lineal, $\vec{M} = \chi_m\,\vec{H}$ y $\vec{B} = \mu\,\vec{H}$, con $\mu = \mu_r\,\mu_0$ y $\mu_r = 1 + \chi_m$. $\vec{H}$ sale de las corrientes libres y $\vec{B}$ sale multiplicando por $\mu$.
+:::
+
+## Ejemplo guiado
+
+### Ejemplo 1. Un toroide con núcleo
+
+**Enunciado.** Un toroide de 500 vueltas lleva 0.2 A. Supón que su núcleo tiene $\mu_r = 2000$. Calcula $H$, $B$ y $M$ a 100 mm del centro.
+
+**Paso 1. $H$,** con las corrientes libres, $500 \cdot 0.2 = 100$ A:
+
+$$ H = \frac{100}{2\pi \cdot 0.1}\ \text{A/m} \approx 159\ \text{A/m} $$
+
+**Paso 2. $B$:**
+
+$$ B = \mu_r\,\mu_0\,H = 2000 \cdot 1.257 \times 10^{-6} \cdot 159.2\ \text{T} \approx 0.400\ \text{T} $$
+
+**Paso 3. $M$:** $M = (2000 - 1) \cdot 159.2\ \text{A/m} \approx 3.18 \times 10^{5}$ A/m.
+
+**Comprobación.** $\mu_0\,(H + M) = 1.257 \times 10^{-6} \cdot (159.2 + 318150)\ \text{T} \approx 0.400$ T. Casi todo el campo lo pone el material: sin núcleo, el mismo toroide daría 0.200 mT.
+
+**Respuesta:** $\boxed{H = 159\ \text{A/m}}$, $\boxed{B = 0.400\ \text{T}}$ y $\boxed{M = 3.18 \times 10^{5}\ \text{A/m}}$.
+
+### Ejemplo 2. Materiales que casi no responden
+
+**Enunciado.** Supón un material diamagnético con $\chi_m = -1 \times 10^{-5}$ y uno paramagnético con $\chi_m = 2 \times 10^{-5}$. ¿Cuánto cambia $B$ si llenan un solenoide, comparado con el vacío?
+
+**Paso 1.** $\dfrac{B}{B_{\text{vacío}}} = \mu_r = 1 + \chi_m$.
+
+**Paso 2.** Diamagnético: $\mu_r = 0.99999$, $B$ baja 10 partes por millón. Paramagnético: $\mu_r = 1.00002$, $B$ sube 20 partes por millón.
+
+**Comprobación.** El signo de $\chi_m$ dice si el material empuja $\vec{B}$ hacia abajo o hacia arriba, como en la lección "Magnetización".
+
+**Respuesta:** el diamagnético baja $B$ en $\boxed{10\ \text{partes por millón}}$ y el paramagnético lo sube en $\boxed{20\ \text{partes por millón}}$. Para casi todo cálculo, los dos son vacío.
+
+## Errores comunes
+
+:::cuidado
+- **Usar $\vec{B} = \mu\,\vec{H}$ en un imán permanente.** Un imán no es lineal: puede tener $\vec{M}$ aunque $\vec{H}$ sea cero, como el cilindro de la lección anterior.
+- **Confundir $\mu_r$ con $\chi_m$.** $\mu_r = 1 + \chi_m$. En un ferromagnético la diferencia no importa; en un paramagnético es todo.
+- **Pensar que el núcleo cambia $H$.** $H$ sale de las corrientes libres. El núcleo cambia $B$ y $M$.
+- **Dar $\mu$ sin $\mu_0$.** $\mu = \mu_r\,\mu_0$ está en H/m; $\mu_r$ no tiene unidad.
+:::
+
+## En la práctica
+
+:::practica
+Los inductores y transformadores se enrollan sobre núcleos de permeabilidad relativa alta porque con las mismas vueltas y la misma corriente consiguen cientos o miles de veces más campo $B$, como en el ejemplo 1. Los materiales con $\chi_m$ casi cero se tratan como vacío.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+En un material se mide $B = 0.6$ T cuando $H = 300$ A/m. Calcula $\mu_r$.
+
+:::solucion
+**Paso 1.** $\mu = \dfrac{B}{H} = \dfrac{0.6}{300} = 2 \times 10^{-3}$ H/m.
+
+**Paso 2.** $\mu_r = \dfrac{2 \times 10^{-3}}{1.257 \times 10^{-6}} \approx 1591$.
+
+**Comprobación.** $1591 \cdot 1.257 \times 10^{-6} \cdot 300 \approx 0.600$ T.
+
+**Respuesta:** $\boxed{\mu_r = 1591}$
+:::
+
+### Ejercicio 2 (nivel 2)
+
+Un solenoide largo con 2000 vueltas por metro lleva 0.1 A. Supón un núcleo con $\mu_r = 500$. Calcula $H$, $B$ y $M$, y el $B$ que tendría sin núcleo.
+
+:::solucion
+**Paso 1.** Con un camino rectangular y la corriente libre: $H = \dfrac{N}{\ell}\,I = 2000 \cdot 0.1 = 200$ A/m.
+
+**Paso 2.** $B = 500 \cdot 1.257 \times 10^{-6} \cdot 200\ \text{T} \approx 0.126$ T.
+
+**Paso 3.** $M = 499 \cdot 200 = 9.98 \times 10^{4}$ A/m.
+
+**Paso 4.** Sin núcleo: $B = \mu_0\,H \approx 0.251$ mT.
+
+**Comprobación.** $\dfrac{0.1257}{0.0002514} = 500 = \mu_r$.
+
+**Respuesta:** $\boxed{H = 200\ \text{A/m}}$, $\boxed{B = 0.126\ \text{T}}$, $\boxed{M = 99.8\ \text{kA/m}}$; sin núcleo, $\boxed{0.251\ \text{mT}}$.
+:::
+
+### Ejercicio 3 (nivel 3)
+
+Un hilo largo con 10 A tiene un forro de 2 mm a 6 mm del eje. Supón que el forro tiene $\mu_r = 100$. Calcula $B$ justo dentro del forro en 2 mm y en 6 mm, $B$ justo fuera en 6 mm, y el flujo por metro de largo que pasa por el forro.
+
+:::solucion
+**Paso 1. $H$** no depende del forro: $H = \dfrac{10}{2\pi r}$.
+
+**Paso 2. Dentro del forro:**
+
+$$ B(2\ \text{mm}) = \frac{100 \cdot 1.257 \times 10^{-6} \cdot 10}{2\pi \cdot 0.002}\ \text{T} \approx 0.100\ \text{T} \qquad B(6\ \text{mm}) \approx 33.3\ \text{mT} $$
+
+**Paso 3. Justo fuera en 6 mm,** en el aire: $B = \mu_0\,H \approx 0.333$ mT. Al salir del forro, $B$ cae cien veces.
+
+**Paso 4. El flujo,** con franjas de ancho $dr$ y 1 m de largo:
+
+$$ \frac{\Phi}{\ell} = \int_{0.002}^{0.006} \frac{\mu\,I}{2\pi r}\,dr = \frac{100 \cdot 1.257 \times 10^{-6} \cdot 10}{2\pi} \ln 3\ \text{Wb/m} \approx 0.220\ \text{mWb/m} $$
+
+**Comprobación.** Sin forro, el mismo tramo daría cien veces menos: 2.20 μWb/m, como la diferencia de $A_z$ entre 20 y 60 mm de la lección "Potenciales magnéticos", porque la razón de radios es la misma.
+
+**Respuesta:** $\boxed{0.100\ \text{T}}$ en 2 mm y $\boxed{33.3\ \text{mT}}$ en 6 mm dentro del forro; $\boxed{0.333\ \text{mT}}$ justo fuera; $\boxed{0.220\ \text{mWb/m}}$.
+:::
+
+## Resumen
+
+- En un material lineal, $\vec{M} = \chi_m\,\vec{H}$, con $\chi_m$ sin unidad.
+- $\vec{B} = \mu\,\vec{H}$, con $\mu = \mu_r\,\mu_0$ en H/m y $\mu_r = 1 + \chi_m$.
+- Diamagnético: $\chi_m$ pequeña y negativa. Paramagnético: pequeña y positiva. Ferromagnético: enorme, y no lineal.
+- Método: $\vec{H}$ con las corrientes libres, $\vec{B} = \mu\,\vec{H}$, y $\vec{M} = (\mu_r - 1)\,\vec{H}$.

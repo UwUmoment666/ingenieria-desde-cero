@@ -1,0 +1,148 @@
+# Primer teorema de traslación
+
+Las oscilaciones que se apagan, como $e^{-t}\cos 3t$, aparecen en todo resorte con roce y en todo RLC. La tabla no las trae, pero no hace falta una fila para cada una. Esta lección da una regla que convierte la transformada de $\cos 3t$ en la de $e^{-t}\cos 3t$ con un cambio de letra.
+
+## La idea
+
+En la integral de la transformada, multiplicar $f(t)$ por $e^{at}$ se junta con $e^{-st}$ y queda $e^{-(s - a)t}$. Es la misma integral con $s - a$ en lugar de $s$. Por eso la transformada no cambia de forma: solo se corre $a$ unidades en el eje $s$.
+
+:::analogia
+Es como cambiar de tono una canción: la melodía es la misma, solo que cada nota está corrida la misma distancia.
+:::
+
+## Cómo se escribe
+
+$$ \mathscr{L}\{e^{at}f(t)\} = F(s - a) $$
+
+Se transforma $f$ sin la exponencial y después se cambia cada $s$ por $s - a$. Al revés, para invertir:
+
+$$ \mathscr{L}^{-1}\{F(s - a)\} = e^{at}f(t) $$
+
+Cuando el denominador es un cuadrático sin raíces reales, como $s^2 + 2s + 5$, se completa el cuadrado, como en "División de polinomios y completar el cuadrado": $(s + 1)^2 + 4$. Después el numerador se escribe en términos de $s + 1$.
+
+Fila nueva para la tabla de la materia:
+
+| $f(t)$ | $F(s)$ |
+|---|---|
+| $e^{at}f(t)$ | $F(s - a)$ |
+
+:::idea
+Multiplicar por $e^{at}$ en el tiempo es cambiar $s$ por $s - a$. Para invertir, completa el cuadrado y escribe todo en términos de $s - a$.
+:::
+
+## Ejemplo guiado
+
+### Ejemplo 1. Transformar
+
+**Enunciado.** Halla $\mathscr{L}\{e^{2t}t^3\}$.
+
+**Paso 1.** $\mathscr{L}\{t^3\} = \dfrac6{s^4}$.
+
+**Paso 2.** Con $a = 2$, cada $s$ pasa a $s - 2$.
+
+**Comprobación.** Sin la exponencial ($a = 0$) vuelve a ser $\dfrac6{s^4}$.
+
+**Respuesta:** $\boxed{\dfrac6{(s - 2)^4}}$
+
+### Ejemplo 2. Invertir completando el cuadrado
+
+**Enunciado.** Halla $\mathscr{L}^{-1}\left\{\dfrac{s + 3}{s^2 + 2s + 5}\right\}$.
+
+**Paso 1.** $s^2 + 2s + 5 = (s + 1)^2 + 4$.
+
+**Paso 2.** $s + 3 = (s + 1) + 2$, así que $\dfrac{s + 3}{(s + 1)^2 + 4} = \dfrac{s + 1}{(s + 1)^2 + 4} + \dfrac{2}{(s + 1)^2 + 4}$.
+
+**Paso 3.** Sin el corrimiento serían $\cos 2t$ y $\sin 2t$. Con $s + 1 = s - (-1)$, $a = -1$.
+
+**Comprobación.** $\mathscr{L}\{e^{-t}\cos 2t\} = \dfrac{s + 1}{(s + 1)^2 + 4}$ y $\mathscr{L}\{e^{-t}\sin 2t\} = \dfrac{2}{(s + 1)^2 + 4}$; suman la fracción original.
+
+**Respuesta:** $\boxed{e^{-t}(\cos 2t + \sin 2t)}$
+
+## Errores comunes
+
+:::cuidado
+- **Correr al revés.** $e^{at}$ da $F(s - a)$: con $e^{-t}$ queda $s + 1$, no $s - 1$.
+- **Cambiar solo el denominador.** Todas las $s$ se corren, también la del numerador: $\mathscr{L}\{e^{-t}\cos 3t\}$ tiene $s + 1$ arriba.
+- **No ajustar el numerador.** Después de completar el cuadrado, el numerador debe escribirse con $s - a$; lo que sobra va al término del seno.
+:::
+
+## En la práctica
+
+:::practica
+En un resorte con roce o en un RLC subamortiguado, el denominador $s^2 + 2\lambda s + \omega_0^2$ tiene raíces complejas, y al completar el cuadrado queda $(s + \lambda)^2 + \omega_1^2$. El corrimiento $\lambda$ es lo que apaga la oscilación, igual que en "Movimiento amortiguado".
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+Halla $\mathscr{L}\{e^{-t}\cos 3t\}$.
+
+:::solucion
+**Paso 1.** $\mathscr{L}\{\cos 3t\} = \dfrac{s}{s^2 + 9}$; con $a = -1$, $s \to s + 1$.
+
+**Comprobación.** El numerador también se corre.
+
+**Respuesta:** $\boxed{\dfrac{s + 1}{(s + 1)^2 + 9}}$
+:::
+
+### Ejercicio 2 (nivel 1)
+
+Halla $\mathscr{L}\{t\,e^{4t}\}$.
+
+:::solucion
+**Paso 1.** $\mathscr{L}\{t\} = \dfrac1{s^2}$; con $a = 4$, $s \to s - 4$.
+
+**Comprobación.** Con la definición: $\int_0^\infty te^{-(s - 4)t}\,dt$ es $\mathscr{L}\{t\}$ evaluada en $s - 4$.
+
+**Respuesta:** $\boxed{\dfrac1{(s - 4)^2}}$
+:::
+
+### Ejercicio 3 (nivel 2)
+
+Halla $\mathscr{L}^{-1}\left\{\dfrac1{(s - 3)^2}\right\}$.
+
+:::solucion
+**Paso 1.** $\dfrac1{s^2} \to t$; corrida con $a = 3$.
+
+**Comprobación.** Es el ejercicio 2 con 3 en lugar de 4.
+
+**Respuesta:** $\boxed{t\,e^{3t}}$
+:::
+
+### Ejercicio 4 (nivel 2)
+
+Halla $\mathscr{L}^{-1}\left\{\dfrac{2s}{s^2 - 6s + 13}\right\}$.
+
+:::solucion
+**Paso 1.** $s^2 - 6s + 13 = (s - 3)^2 + 4$.
+
+**Paso 2.** $2s = 2(s - 3) + 6$: $\dfrac{2(s - 3)}{(s - 3)^2 + 4} + 3\cdot\dfrac{2}{(s - 3)^2 + 4}$.
+
+**Comprobación.** $2(s - 3) + 6 = 2s$.
+
+**Respuesta:** $\boxed{e^{3t}(2\cos 2t + 3\sin 2t)}$
+:::
+
+### Ejercicio 5 (nivel 3)
+
+Halla $\mathscr{L}^{-1}\left\{\dfrac1{(s + 1)(s^2 + 2s + 2)}\right\}$.
+
+:::solucion
+**Paso 1.** $\dfrac{A}{s + 1} + \dfrac{Bs + C}{s^2 + 2s + 2}$. En $s = -1$: $A = \dfrac{1}{1 - 2 + 2} = 1$.
+
+**Paso 2.** $1 = (s^2 + 2s + 2) + (Bs + C)(s + 1)$. Coeficiente de $s^2$: $0 = 1 + B$, $B = -1$. Término independiente: $1 = 2 + C$, $C = -1$.
+
+**Paso 3.** $\dfrac{-s - 1}{(s + 1)^2 + 1} = -\dfrac{s + 1}{(s + 1)^2 + 1}$, que viene de $-e^{-t}\cos t$.
+
+**Comprobación.** En $s = 0$: $\dfrac{1}{1\cdot 2} = \dfrac12$ y $1 - \dfrac{1}{2} = \dfrac12$.
+
+**Respuesta:** $\boxed{e^{-t} - e^{-t}\cos t}$
+:::
+
+## Resumen
+
+- $\mathscr{L}\{e^{at}f(t)\} = F(s - a)$: se cambia cada $s$ por $s - a$.
+- Para invertir, se completa el cuadrado y el numerador se escribe con $s - a$.
+- Con $e^{-t}$ el corrimiento es $s + 1$.
+- Así se transforman y se invierten las oscilaciones que se apagan.

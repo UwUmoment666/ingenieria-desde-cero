@@ -1,0 +1,360 @@
+# Ejercicios tipo examen: Unidad 4
+
+En las lecciones de la Unidad 4 cada ejercicio usaba una herramienta: la fuerza, Biot-Savart, Ampère, el flujo, el rotacional o el potencial vectorial. Aquí se combinan. Hay varios hilos a la vez, campos que cambian de una región a otra y flujos que se calculan por dos caminos. Son ocho problemas, del más llevadero al más difícil.
+
+## Cómo usar esta página
+
+- Resuelve cada ejercicio en papel antes de abrir su solución. Si te atascas más de veinte minutos en un literal, lee solo ese paso de la solución y sigue por tu cuenta.
+- Los literales están encadenados: casi siempre necesitas el resultado de uno para el siguiente.
+- Pasa todo a unidades sin prefijo antes de calcular. Los resultados se dan con tres cifras.
+- Antes de sumar campos o fuerzas, dibuja cada uno con su dirección. Solo se suman las magnitudes cuando todos van en el mismo sentido.
+- Haz siempre la comprobación. Casi todos los resultados se pueden sacar por dos caminos.
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 3)
+
+Una carga de 2 μC se mueve con $\vec{u} = (3\,\hat{x} + 4\,\hat{y}) \times 10^{4}$ m/s dentro de un campo $\vec{B} = 0.5\,\hat{z}$ T.
+
+![Velocidad de la carga y campo](fig-examen-teoria-electromagnetica-unidad-4-e1.svg)
+<!-- FIGURA:
+Tipo: ilustración en tres dimensiones, con los ejes de la sección 6 del 04b.
+Elementos: ejes x, y, z que nacen en el origen. En el origen, un círculo pequeño con un signo + dentro: la carga. Un vector que nace en el origen y está en el plano xy, con su caja punteada hasta los ejes x e y: va 3 unidades en x y 4 en y. Un vector sobre el eje z, hacia +z, siguiendo la viñeta "Vector sobre un eje".
+Valores: ninguno.
+Flechas: el vector del plano xy apunta hacia el punto (3, 4, 0). El vector sobre z apunta en +z.
+Etiquetas: junto a la punta del vector del plano xy, "u" con flecha encima; junto a la del vector sobre z, "B" con flecha encima. Junto a la carga, "2 μC". Los ejes con su letra.
+-->
+
+a) Calcula la fuerza sobre la carga como vector y su magnitud.
+
+b) Al campo se le añade una parte de 0.3 T en la misma dirección que $\vec{u}$. ¿Cómo cambia la fuerza?
+
+c) Un hilo recto va de (0, 0, 0) a (0.3, 0.4, 0) m y lleva 2 A en ese sentido, en el campo $\vec{B} = 0.5\,\hat{z}$ T. Calcula la fuerza sobre el hilo.
+
+d) ¿Qué fuerza total siente una espira cerrada, de cualquier forma, con corriente, dentro de un campo uniforme?
+
+:::solucion
+**Paso 1. El producto cruz,** con la tabla de los unitarios, $\hat{x} \times \hat{z} = -\hat{y}$ y $\hat{y} \times \hat{z} = \hat{x}$:
+
+$$ \vec{u} \times \vec{B} = 0.5 \times 10^{4}\,(3\,\hat{x} \times \hat{z} + 4\,\hat{y} \times \hat{z}) = (2 \times 10^{4}\,\hat{x} - 1.5 \times 10^{4}\,\hat{y}) $$
+
+**Paso 2. La fuerza:**
+
+$$ \vec{F} = 2 \times 10^{-6} \cdot (2 \times 10^{4}\,\hat{x} - 1.5 \times 10^{4}\,\hat{y})\ \text{N} = (0.04\,\hat{x} - 0.03\,\hat{y})\ \text{N} $$
+
+Su magnitud es $\sqrt{0.04^2 + 0.03^2} = 0.05$ N. Comprobación: $q\,u\,B = 2 \times 10^{-6} \cdot 5 \times 10^{4} \cdot 0.5 = 0.05$ N, porque $\vec{u}$ es perpendicular a $\vec{B}$.
+
+**Paso 3. La parte paralela.** El producto cruz de $\vec{u}$ con una parte del campo paralela a $\vec{u}$ es cero. La fuerza no cambia. Esta es la trampa: el campo crece, pero la parte nueva no empuja.
+
+**Paso 4. El hilo.** $\vec{\ell} = (0.3\,\hat{x} + 0.4\,\hat{y})$ m:
+
+$$ \vec{F} = 2 \cdot (0.3\,\hat{x} + 0.4\,\hat{y}) \times 0.5\,\hat{z}\ \text{N} = (0.4\,\hat{x} - 0.3\,\hat{y})\ \text{N} $$
+
+de magnitud 0.5 N. Comprobación: $I\,\ell\,B = 2 \cdot 0.5 \cdot 0.5 = 0.5$ N.
+
+**Paso 5. La espira cerrada.** En un campo uniforme, la fuerza es $I\,(\text{suma de los } \vec{\ell}) \times \vec{B}$, y los $\vec{\ell}$ de un camino cerrado suman cero, porque terminas donde empezaste. La fuerza total es cero, aunque cada lado sienta fuerza.
+
+**Respuesta:** a) $\boxed{\vec{F} = (0.04\,\hat{x} - 0.03\,\hat{y})\ \text{N}}$, $\boxed{0.05\ \text{N}}$; b) no cambia; c) $\boxed{\vec{F} = (0.4\,\hat{x} - 0.3\,\hat{y})\ \text{N}}$; d) $\boxed{0}$.
+:::
+
+### Ejercicio 2 (nivel 3)
+
+Un cable forma una horquilla: dos hilos rectos muy largos y paralelos, unidos por media espira de radio 20 mm. Los hilos salen de los extremos de la media espira, tangentes a ella. Lleva 5 A.
+
+![Horquilla con media espira y dos hilos largos](fig-examen-teoria-electromagnetica-unidad-4-e2.svg)
+<!-- FIGURA:
+Tipo: ilustración en dos dimensiones, vista de frente.
+Elementos: una media circunferencia de línea continua, abierta hacia la derecha, con su centro P marcado con un punto negro pequeño. Desde el extremo de arriba de la media circunferencia, un hilo recto horizontal de línea continua que sigue hacia la derecha hasta el borde de la figura; desde el extremo de abajo, otro igual, paralelo. Sobre el hilo de arriba, una flecha de corriente del 04 hacia la izquierda; sobre el de abajo, una hacia la derecha. En la media circunferencia, una flecha de corriente del 04 en su punto más a la izquierda, hacia abajo.
+Valores: ninguno.
+Flechas: la corriente entra por el hilo de arriba hacia la izquierda, baja por la media circunferencia y sale por el hilo de abajo hacia la derecha.
+Etiquetas: junto a P, "P". Una cota punteada desde P hasta la media circunferencia, a 150 grados (hacia la izquierda y arriba), con "20 mm". Junto a la flecha del hilo de arriba, "5 A".
+-->
+
+a) Calcula el campo en P que crea la media espira.
+
+b) Calcula el campo en P que crea cada hilo recto.
+
+c) Calcula el campo total en P.
+
+:::solucion
+**Paso 1. La media espira,** de la lección "Ley de Biot-Savart":
+
+$$ B_1 = \frac{\mu_0\,I}{4a} = \frac{1.257 \times 10^{-6} \cdot 5}{4 \cdot 0.02}\ \text{T} \approx 78.6\ \mu\text{T} $$
+
+**Paso 2. Cada hilo.** P está frente al extremo de cada hilo, en la perpendicular que pasa por ese extremo, a 20 mm. Un hilo muy largo que pasara por ahí se podría partir en dos mitades iguales vistas desde P, una a cada lado de esa perpendicular, y por simetría cada mitad aportaría lo mismo. Nuestro hilo es una de esas mitades, así que aporta la mitad del campo del hilo largo:
+
+$$ B_2 = \frac{1}{2} \cdot \frac{\mu_0\,I}{2\pi a} = \frac{1.257 \times 10^{-6} \cdot 5}{4\pi \cdot 0.02}\ \text{T} \approx 25.0\ \mu\text{T} $$
+
+**Paso 3. Las direcciones.** Con la mano derecha, la media espira da en P un campo que sale del dibujo. Los dos hilos llevan corrientes opuestas y están a lados opuestos de P: el de arriba, con la corriente hacia la izquierda, y el de abajo, con la corriente hacia la derecha, también dan campo saliendo del dibujo. Los tres van en el mismo sentido y se suman.
+
+**Paso 4. El total:**
+
+$$ B = 78.6 + 2 \cdot 25.0 \approx 129\ \mu\text{T} $$
+
+**La trampa.** Usar $\dfrac{\mu_0\,I}{2\pi a}$ completo para cada hilo daría $78.6 + 2 \cdot 50.0 \approx 179$ μT. Cada hilo solo tiene una mitad.
+
+**Respuesta:** a) $\boxed{78.6\ \mu\text{T}}$; b) $\boxed{25.0\ \mu\text{T}}$ cada uno; c) $\boxed{129\ \mu\text{T}}$, saliendo del dibujo.
+:::
+
+### Ejercicio 3 (nivel 3)
+
+Un hilo muy largo lleva 20 A. En el mismo plano hay una espira rectangular con lados de 100 mm paralelos al hilo y lados de 50 mm perpendiculares, que va de 50 mm a 100 mm del hilo. La espira lleva 4 A, y en su lado cercano la corriente va en el mismo sentido que la del hilo.
+
+![Espira rectangular junto a un hilo](fig-examen-teoria-electromagnetica-unidad-4-e3.svg)
+<!-- FIGURA:
+Tipo: ilustración en dos dimensiones, vista de frente (hilo y espira en el plano del dibujo).
+Elementos: a la izquierda, una línea vertical de línea continua que ocupa toda la altura: el hilo, con la flecha de corriente del 04 hacia arriba. A la derecha, un rectángulo de línea continua con sus lados largos verticales: la espira. Sobre el lado izquierdo de la espira, una flecha de corriente del 04 hacia arriba; sobre el derecho, una hacia abajo.
+Valores: ninguno.
+Flechas: corriente del hilo hacia arriba; en la espira, hacia arriba en el lado izquierdo y hacia abajo en el derecho.
+Etiquetas: junto a la flecha del hilo, "20 A"; junto a la del lado izquierdo de la espira, "4 A". Una cota punteada debajo, del hilo al lado izquierdo de la espira, con "50 mm"; otra más abajo, del hilo al lado derecho, con "100 mm". Una cota punteada a la derecha de la espira, de arriba abajo, con "100 mm".
+-->
+
+a) Calcula la fuerza sobre cada lado paralelo al hilo.
+
+b) ¿Qué pasa con las fuerzas sobre los lados de 50 mm?
+
+c) Calcula la fuerza neta sobre la espira.
+
+d) Calcula el flujo del hilo por la espira.
+
+e) ¿Qué pasa con la fuerza neta si se invierte la corriente de la espira?
+
+:::solucion
+**Paso 1. El lado cercano,** a 50 mm, con la corriente en el mismo sentido: se atraen.
+
+$$ F_1 = \frac{\mu_0 \cdot 20 \cdot 4 \cdot 0.1}{2\pi \cdot 0.05}\ \text{N} \approx 32.0\ \mu\text{N} $$
+
+**Paso 2. El lado lejano,** a 100 mm, con la corriente al revés: se repelen, con la mitad de fuerza, $F_2 \approx 16.0$ μN.
+
+**Paso 3. Los lados de 50 mm.** Llevan corrientes opuestas y están a las mismas distancias del hilo: sus fuerzas son iguales y opuestas, y se cancelan.
+
+**Paso 4. La neta.** $F_1$ apunta hacia el hilo y $F_2$ lo contrario: se restan. $32.0 - 16.0 = 16.0$ μN, hacia el hilo. La trampa es sumarlas: daría 48.0 μN.
+
+**Paso 5. El flujo,** como en la lección "Flujo magnético":
+
+$$ \Phi = \frac{\mu_0 \cdot 20 \cdot 0.1}{2\pi} \ln\frac{0.1}{0.05} = \frac{1.257 \times 10^{-6} \cdot 2}{2\pi} \cdot 0.6931\ \text{Wb} \approx 0.277\ \mu\text{Wb} $$
+
+**Paso 6. Corriente invertida.** Cada fuerza cambia de sentido: el lado cercano repele con 32.0 μN y el lejano atrae con 16.0 μN. La neta es 16.0 μN, alejándose del hilo.
+
+**Respuesta:** a) $\boxed{32.0\ \mu\text{N}}$ de atracción y $\boxed{16.0\ \mu\text{N}}$ de repulsión; b) se cancelan; c) $\boxed{16.0\ \mu\text{N}}$ hacia el hilo; d) $\boxed{\Phi = 0.277\ \mu\text{Wb}}$; e) 16.0 μN alejándose.
+:::
+
+### Ejercicio 4 (nivel 3)
+
+Tres hilos muy largos y paralelos pasan por los vértices de un triángulo equilátero de 100 mm de lado. Llevan 10 A cada uno. Los hilos A y B, en la base, llevan la corriente saliendo del dibujo; el hilo C, arriba, entrando.
+
+![Tres hilos en un triángulo](fig-examen-teoria-electromagnetica-unidad-4-e4.svg)
+<!-- FIGURA:
+Tipo: ilustración en dos dimensiones, corte perpendicular a los hilos.
+Elementos: un triángulo equilátero de línea punteada con un lado horizontal abajo. En el vértice de abajo a la izquierda, un círculo con un punto dentro; en el de abajo a la derecha, otro círculo con un punto dentro; en el de arriba, un círculo con una equis dentro. En el centro del triángulo, el punto P (punto negro pequeño).
+Valores: ninguno.
+Flechas: ninguna.
+Etiquetas: junto al hilo de abajo a la izquierda, "A"; abajo a la derecha, "B"; arriba, "C". Bajo el lado de abajo, "100 mm". Junto a P, "P". Bajo el triángulo, "10 A en cada hilo".
+-->
+
+a) Calcula el campo en el centro P del triángulo.
+
+b) Calcula la fuerza por metro sobre el hilo C.
+
+c) Calcula la fuerza por metro sobre el hilo A.
+
+:::solucion
+**Paso 1. Cada aporte en P.** El centro está a $\dfrac{100}{\sqrt{3}} \approx 57.7$ mm de cada vértice:
+
+$$ B_{\text{uno}} = \frac{1.257 \times 10^{-6} \cdot 10}{2\pi \cdot 0.05774}\ \text{T} \approx 34.65\ \mu\text{T} $$
+
+**Paso 2. Las direcciones.** Cada aporte es perpendicular a la línea que une su hilo con P. Con la mano derecha, el de A apunta hacia arriba a la izquierda, a 60° sobre la horizontal; el de B, hacia abajo a la izquierda, a 60° bajo la horizontal; el de C, que entra, apunta horizontal hacia la izquierda.
+
+![Los tres aportes en el centro](fig-examen-teoria-electromagnetica-unidad-4-e4-s1.svg)
+<!-- FIGURA:
+Tipo: ilustración en dos dimensiones. Mismo dibujo que fig-examen-teoria-electromagnetica-unidad-4-e4.svg, con estos cambios.
+Elementos: desde P salen tres vectores del mismo largo: uno hacia arriba a la izquierda, a 60 grados sobre la horizontal; uno hacia abajo a la izquierda, a 60 grados bajo la horizontal; uno horizontal hacia la izquierda.
+Valores: ninguno.
+Flechas: las tres, desde P hacia afuera en las direcciones dichas.
+Etiquetas: junto al vector hacia arriba a la izquierda, "B_A" con flecha sobre la B; junto al de abajo, "B_B" con flecha sobre la B; junto al horizontal, "B_C" con flecha sobre la B.
+-->
+
+**Paso 3. La suma.** Las partes verticales de A y B se cancelan. Las horizontales valen $34.65 \cdot \cos 60° \approx 17.33$ μT cada una, hacia la izquierda, y C aporta 34.65 μT hacia la izquierda:
+
+$$ B = 17.33 + 17.33 + 34.65 \approx 69.3\ \mu\text{T} $$
+
+hacia la izquierda, de B hacia A.
+
+**Paso 4. Fuerza sobre C.** A y B están a 100 mm y llevan corriente opuesta a la de C: cada uno lo repele con
+
+$$ \frac{F}{\ell} = \frac{1.257 \times 10^{-6} \cdot 10 \cdot 10}{2\pi \cdot 0.1}\ \text{N/m} \approx 200\ \mu\text{N/m} $$
+
+Las dos fuerzas forman 60° entre sí; sus partes horizontales se cancelan y las verticales suman: $2 \cdot 200 \cdot \cos 30° \approx 347$ μN/m, hacia arriba, alejándose de la base.
+
+**Paso 5. Fuerza sobre A.** B lo atrae con 200 μN/m hacia la derecha (mismo sentido). C lo repele con 200 μN/m, en la dirección de C hacia A, hacia abajo a la izquierda a 60° bajo la horizontal. En componentes: $(200 - 100,\ -173)$ μN/m. La magnitud es $\sqrt{100^2 + 173^2} \approx 200$ μN/m, hacia abajo a la derecha, a 60° bajo la horizontal.
+
+**Comprobación.** Sumar las magnitudes sin dirección daría 104 μT en P y 400 μN/m en C. Las direcciones importan.
+
+**Respuesta:** a) $\boxed{69.3\ \mu\text{T}}$, de B hacia A; b) $\boxed{347\ \mu\text{N/m}}$, alejándose de la base; c) $\boxed{200\ \mu\text{N/m}}$.
+:::
+
+### Ejercicio 5 (nivel 3)
+
+Un cable coaxial tiene un conductor central de radio 1 mm y una funda que va de 4 mm a 5 mm del eje. Lleva 10 A por el central y los mismos 10 A de vuelta por la funda, repartidos parejo en cada sección.
+
+![Corte de un coaxial grueso](fig-examen-teoria-electromagnetica-unidad-4-e5.svg)
+<!-- FIGURA:
+Tipo: ilustración en dos dimensiones, corte perpendicular al cable.
+Elementos: un círculo pequeño de línea continua en el centro: el conductor central, sin rayado, con un punto dentro (corriente saliendo). Alrededor, dos circunferencias concéntricas de línea continua, la interior de cuatro veces el radio del central y la exterior de cinco veces: el anillo entre ellas es la funda, sin rayado, con cuatro pequeñas equis repartidas dentro (corriente entrando).
+Valores: ninguno.
+Flechas: ninguna.
+Etiquetas: tres cotas punteadas desde el centro, cada una en una dirección distinta: una hasta el borde del central con "1 mm", otra hasta la circunferencia interior de la funda con "4 mm" y otra hasta la exterior con "5 mm". Junto al central, "10 A"; junto a la funda, "10 A".
+-->
+
+a) Calcula el campo a 0.5 mm del eje.
+
+b) Calcula el campo a 3 mm.
+
+c) Calcula el campo a 4.5 mm, dentro de la funda.
+
+d) Calcula el campo fuera del cable.
+
+e) Describe cómo cambia el campo de 0 a 6 mm.
+
+:::solucion
+**Paso 1. A 0.5 mm,** dentro del central, como el hilo grueso:
+
+$$ B = \frac{\mu_0\,I\,r}{2\pi a^2} = \frac{1.257 \times 10^{-6} \cdot 10 \cdot 0.0005}{2\pi \cdot 10^{-6}}\ \text{T} \approx 1.00\ \text{mT} $$
+
+**Paso 2. A 3 mm,** entre los conductores: $\dfrac{\mu_0 \cdot 10}{2\pi \cdot 0.003} \approx 0.667$ mT.
+
+**Paso 3. A 4.5 mm.** El círculo encierra los 10 A del central y la parte de la funda que queda dentro del camino, que va hacia el otro lado. Esa parte es la fracción de la sección de la funda entre 4 y 4.5 mm:
+
+$$ I_{\text{enc}} = 10 - 10 \cdot \frac{4.5^2 - 4^2}{5^2 - 4^2} = 10 \cdot \frac{25 - 20.25}{9} \approx 5.28\ \text{A} $$
+
+$$ B = \frac{1.257 \times 10^{-6} \cdot 5.278}{2\pi \cdot 0.0045}\ \text{T} \approx 0.235\ \text{mT} $$
+
+La trampa es olvidar la parte de la funda y usar los 10 A: daría 0.445 mT.
+
+**Paso 4. Fuera,** el círculo encierra 10 A de ida y 10 de vuelta: $B = 0$.
+
+**Paso 5. La forma.** De 0 a 1 mm crece en línea recta hasta 2.00 mT; de 1 a 4 mm baja como $\dfrac{1}{r}$ hasta 0.500 mT; de 4 a 5 mm baja más rápido, hasta cero; fuera, cero.
+
+**Respuesta:** a) $\boxed{1.00\ \text{mT}}$; b) $\boxed{0.667\ \text{mT}}$; c) $\boxed{0.235\ \text{mT}}$; d) $\boxed{0}$.
+:::
+
+### Ejercicio 6 (nivel 3)
+
+Un toroide de 200 vueltas lleva 3 A. Su sección es un rectángulo: va de 40 mm a 60 mm del centro y tiene 20 mm de alto.
+
+![Corte de un toroide de sección rectangular](fig-examen-teoria-electromagnetica-unidad-4-e6.svg)
+<!-- FIGURA:
+Tipo: ilustración en dos dimensiones, corte por un plano que contiene el eje del toroide.
+Elementos: una línea vertical punteada en el centro: el eje. A la derecha del eje, un rectángulo de línea continua sin relleno: la sección de la rosquilla, separado del eje. Dentro del rectángulo, una franja vertical delgada destacada con contorno de doble línea. A la izquierda del eje, otro rectángulo igual, reflejado.
+Valores: ninguno.
+Flechas: ninguna.
+Etiquetas: cotas punteadas desde el eje, por debajo, hasta el lado izquierdo del rectángulo de la derecha con "40 mm" y hasta su lado derecho con "60 mm". Una cota punteada a la derecha del rectángulo, de arriba abajo, con "20 mm". Sobre la franja, "dr". Arriba, "200 vueltas, 3 A".
+-->
+
+a) Calcula el campo en el borde interior y en el exterior de la sección.
+
+b) Calcula el flujo por la sección.
+
+c) Calcula el flujo usando el campo en el radio medio como si fuera parejo. ¿Cuánto se equivoca?
+
+d) ¿Cuándo funciona bien la aproximación del radio medio?
+
+:::solucion
+**Paso 1. Los bordes,** como en la lección "Aplicaciones de la ley de Ampère": 3.00 mT a 40 mm y 2.00 mT a 60 mm.
+
+**Paso 2. El flujo.** Parte la sección en franjas de ancho $dr$ y alto $h = 0.02$ m:
+
+$$ \Phi = \int_{0.04}^{0.06} \frac{\mu_0\,N\,I}{2\pi r}\,h\,dr = \frac{\mu_0\,N\,I\,h}{2\pi} \ln 1.5 = \frac{1.257 \times 10^{-6} \cdot 600 \cdot 0.02}{2\pi} \cdot 0.4055\ \text{Wb} \approx 0.973\ \mu\text{Wb} $$
+
+**Paso 3. Con el radio medio,** 50 mm: $B = \dfrac{\mu_0 \cdot 600}{2\pi \cdot 0.05} \approx 2.40$ mT, por el área $0.02 \cdot 0.02 = 4 \times 10^{-4}$ m²: 0.960 μWb. Se equivoca un 1.3 % por debajo.
+
+**Paso 4. Cuándo sirve.** El campo va como $\dfrac{1}{r}$; si la sección es delgada comparada con el radio, el campo casi no cambia de un borde al otro y el radio medio basta. Aquí cambia de 3.00 a 2.00 mT, y aun así el error es pequeño.
+
+**Respuesta:** a) $\boxed{3.00\ \text{mT}}$ y $\boxed{2.00\ \text{mT}}$; b) $\boxed{0.973\ \mu\text{Wb}}$; c) $\boxed{0.960\ \mu\text{Wb}}$, 1.3 % menos.
+:::
+
+### Ejercicio 7 (nivel 3)
+
+Dentro de un hilo de radio 5 mm se mide el campo $B_\phi = 4\,r^2$ T, con $r$ en metros. Fuera, el campo es el de un hilo largo.
+
+![Hilo con el campo que crece hacia el borde](fig-examen-teoria-electromagnetica-unidad-4-e7.svg)
+<!-- FIGURA:
+Tipo: gráfica de una curva.
+Elementos: eje horizontal de 0 a 10, con marcas en 0, 5 y 10; eje vertical de 0 a 0.1, con marcas en 0, 0.05 y 0.1. Una curva de línea continua que sube como una parábola de (0, 0) a (5, 0.1) y después baja como 1/r hasta (10, 0.05). Una línea vertical punteada en 5.
+Valores: las marcas de los ejes llevan sus números.
+Flechas: ninguna.
+Etiquetas: debajo del eje horizontal, "r (mm)"; encima del eje vertical, en horizontal, "B (mT)". Junto a la línea punteada, "borde del hilo".
+-->
+
+a) Calcula la densidad de corriente dentro del hilo y su valor en el borde.
+
+b) Calcula la corriente total sumando la densidad en la sección.
+
+c) Comprueba la corriente con la ley de Ampère en el borde.
+
+d) ¿Cuánto vale el rotacional fuera del hilo?
+
+:::solucion
+**Paso 1. El rotacional,** con el dato en cilíndricas. Primero multiplica: $r\,B_\phi = 4\,r^3$. Deriva: $12\,r^2$. Divide entre $r$: $12\,r$ T/m, en $\hat{z}$.
+
+$$ J = \frac{12\,r}{\mu_0} $$
+
+En el borde, $J = \dfrac{12 \cdot 0.005}{1.257 \times 10^{-6}} \approx 47.7$ kA/m². La trampa es derivar $B_\phi$ sin multiplicar por $r$: daría $8\,r$ y 31.8 kA/m².
+
+**Paso 2. La corriente,** con anillos de área $2\pi r\,dr$:
+
+$$ I = \int_0^{0.005} \frac{12\,r}{\mu_0} \cdot 2\pi r\,dr = \frac{8\pi \cdot 0.005^3}{\mu_0} = \frac{8\pi \cdot 1.25 \times 10^{-7}}{1.257 \times 10^{-6}}\ \text{A} \approx 2.50\ \text{A} $$
+
+**Paso 3. Con Ampère.** En el borde, $B = 4 \cdot 0.005^2 = 10^{-4}$ T:
+
+$$ I = \frac{B \cdot 2\pi a}{\mu_0} = \frac{10^{-4} \cdot 2\pi \cdot 0.005}{1.257 \times 10^{-6}}\ \text{A} \approx 2.50\ \text{A} $$
+
+**Paso 4. Fuera,** $r\,B_\phi$ no depende de $r$ y el rotacional es cero: no hay corriente.
+
+**Respuesta:** a) $\boxed{J = \dfrac{12\,r}{\mu_0}\ \text{A/m}^2}$, con $r$ en metros, y $\boxed{47.7\ \text{kA/m}^2}$ en el borde; b) y c) $\boxed{I = 2.50\ \text{A}}$; d) $\boxed{0}$.
+:::
+
+### Ejercicio 8 (nivel 3)
+
+Una línea de dos hilos muy largos y paralelos, de radio 5 mm, tiene sus ejes separados 100 mm. Lleva 10 A de ida por el hilo 1 y los mismos 10 A de vuelta por el hilo 2.
+
+![Línea de dos hilos con el rectángulo entre ellos](fig-examen-teoria-electromagnetica-unidad-4-e8.svg)
+<!-- FIGURA:
+Tipo: ilustración en dos dimensiones, vista de frente (los dos hilos en el plano del dibujo).
+Elementos: dos franjas verticales de línea continua, sin rayado, que ocupan toda la altura: los hilos, de ancho visible. Sobre la de la izquierda, la flecha de corriente del 04 hacia arriba; sobre la de la derecha, hacia abajo. Entre ellas, un rectángulo de línea punteada cuyos lados verticales tocan el borde interior de cada hilo.
+Valores: ninguno.
+Flechas: corriente hacia arriba en el hilo de la izquierda y hacia abajo en el de la derecha.
+Etiquetas: junto a la flecha de la izquierda, "10 A"; bajo la franja de la izquierda, "hilo 1"; bajo la de la derecha, "hilo 2". Una cota punteada entre los ejes de los dos hilos, por debajo, con "100 mm". Una cota punteada a la derecha, de arriba abajo, junto al rectángulo, con "1 m". Junto al ancho de una franja, "radio 5 mm".
+-->
+
+a) Escribe $A_z$ en un punto que está a $r_1$ del eje del hilo 1 y a $r_2$ del eje del hilo 2.
+
+b) Con $\oint \vec{A} \cdot d\vec{\ell}$, calcula el flujo por cada metro de línea entre los dos hilos, de la superficie de uno a la del otro.
+
+c) ¿Cuánto daría si se olvidara el hilo 2?
+
+d) ¿Por qué no se puede usar el potencial escalar $V_m$ en un camino que rodea uno de los hilos?
+
+:::solucion
+**Paso 1. $A_z$.** Cada hilo aporta $-\dfrac{\mu_0\,I}{2\pi} \ln r$ con el signo de su corriente. El hilo 2 lleva $-I$:
+
+$$ A_z = -\frac{\mu_0\,I}{2\pi} \ln r_1 + \frac{\mu_0\,I}{2\pi} \ln r_2 = \frac{\mu_0\,I}{2\pi} \ln\frac{r_2}{r_1} $$
+
+Las constantes se cancelan.
+
+**Paso 2. El rectángulo.** Tiene 1 m de largo; su lado izquierdo está en la superficie del hilo 1 ($r_1 = 0.005$ m, $r_2 = 0.095$ m) y el derecho en la del hilo 2 ($r_1 = 0.095$ m, $r_2 = 0.005$ m). Los lados cortos no aportan. Con el lado izquierdo en el sentido de la corriente del hilo 1:
+
+$$ \frac{\Phi}{\ell} = A_z(\text{izq.}) - A_z(\text{der.}) = \frac{\mu_0\,I}{2\pi} \left( \ln 19 - \ln\frac{1}{19} \right) = \frac{\mu_0\,I}{\pi} \ln 19 $$
+
+$$ \frac{\Phi}{\ell} = \frac{1.257 \times 10^{-6} \cdot 10}{\pi} \cdot 2.944\ \text{Wb/m} \approx 11.8\ \mu\text{Wb/m} $$
+
+Aquí Wb/m quiere decir webers por cada metro de línea; tiene la misma unidad que $\vec{A}$, pero es un flujo.
+
+**Comprobación.** Entre los hilos, los campos de los dos van en el mismo sentido. Cada uno da por franjas $\dfrac{\mu_0\,I}{2\pi} \ln\dfrac{0.095}{0.005} \approx 5.89$ μWb/m, y juntos, 11.8.
+
+**Paso 3. Sin el hilo 2,** la mitad: 5.89 μWb/m. Es la trampa.
+
+**Paso 4. $V_m$.** Al dar una vuelta alrededor de un hilo, $V_m$ cambia en $I$ y no vuelve a su valor. Solo sirve en zonas donde no das la vuelta a una corriente; $\vec{A}$ no tiene ese problema.
+
+**Respuesta:** a) $\boxed{A_z = \dfrac{\mu_0\,I}{2\pi} \ln\dfrac{r_2}{r_1}}$; b) $\boxed{11.8\ \mu\text{Wb/m}}$; c) $\boxed{5.89\ \mu\text{Wb/m}}$.
+:::

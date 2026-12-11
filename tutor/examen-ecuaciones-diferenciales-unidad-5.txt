@@ -1,0 +1,177 @@
+# Ejercicios tipo examen: Unidad 5
+
+En un examen de sistemas lo que más se pierde no es el método, sino un vector propio mal calculado que arrastra todo lo demás. Estos ocho problemas recorren los métodos de la unidad y terminan con tanques y resortes, donde además hay que explicar qué cambia cuando cambia un dato.
+
+## Cómo usar esta página
+
+- Resuelve cada ejercicio en papel antes de abrir su solución. Si te atascas más de veinte minutos en un literal, abre la solución, lee solo ese paso y sigue por tu cuenta.
+- Los literales están encadenados: casi siempre necesitas el resultado de uno para el siguiente.
+- Comprueba cada vector propio con $A\vec{v} = \lambda\vec{v}$ antes de seguir: es la comprobación más barata.
+- Comprueba cada solución sustituyéndola en las dos ecuaciones y en los datos.
+- En los de verdadero o falso, un contraejemplo basta para "falso". Para "verdadero" hace falta una razón que valga siempre.
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 2)
+
+a) Escribe $\dfrac{d^3x}{dt^3} + 2\dfrac{d^2x}{dt^2} - \dfrac{dx}{dt} - 2x = e^{-t}$ como sistema $\dfrac{d\vec{x}}{dt} = A\vec{x} + \vec{f}(t)$.
+
+b) Comprueba que $\det(\lambda I - A)$ es el polinomio de la ecuación auxiliar, y halla sus raíces.
+
+:::solucion
+**Paso 1 (a).** Con $x_1 = x$, $x_2 = \dfrac{dx}{dt}$, $x_3 = \dfrac{d^2x}{dt^2}$: $\dfrac{dx_3}{dt} = 2x_1 + x_2 - 2x_3 + e^{-t}$.
+
+**Paso 2 (b).** Desarrollando por la primera columna, $\det(\lambda I - A) = \lambda^3 + 2\lambda^2 - \lambda - 2$, el polinomio de la ecuación con $\lambda$ en lugar de $r$.
+
+**Paso 3 (b).** $\lambda^2(\lambda + 2) - (\lambda + 2) = (\lambda + 2)(\lambda - 1)(\lambda + 1)$.
+
+**Comprobación.** Con $\lambda = 1$: $1 + 2 - 1 - 2 = 0$.
+
+**Respuesta:** a) $\boxed{A = \begin{bmatrix} 0 & 1 & 0 \\ 0 & 0 & 1 \\ 2 & 1 & -2\end{bmatrix},\ \vec{f} = \begin{bmatrix} 0 \\ 0 \\ e^{-t}\end{bmatrix}}$ b) $\boxed{\lambda = 1,\ -1,\ -2}$
+:::
+
+### Ejercicio 2 (nivel 3)
+
+a) Resuelve con el operador $D$: $(D + 1)x + 2y = 0$, $x + Dy = 0$.
+
+b) ¿Cuántas constantes lleva la solución, y por qué?
+
+c) Verdadero o falso. Justifica: todo sistema de dos ecuaciones de primer orden tiene dos constantes arbitrarias. Usa el sistema $(D + 1)x + (D + 1)y = 0$, $Dx + (D + 2)y = 0$.
+
+:::solucion
+**Paso 1 (a).** Aplica $D$ a la primera y multiplica la segunda por 2; al restar se va $y$: $\left[D(D + 1) - 2\right]x = (D + 2)(D - 1)x = 0$, así que $x = c_1e^t + c_2e^{-2t}$.
+
+**Paso 2 (a).** De la primera, $y = -\tfrac12(Dx + x) = -\tfrac12\left(2c_1e^t - c_2e^{-2t}\right)$.
+
+**Paso 3 (b).** El determinante $D(D + 1) - 2$ es de grado 2: dos constantes.
+
+**Paso 4 (c).** Determinante: $(D + 1)(D + 2) - D(D + 1) = 2(D + 1)$, de grado 1. Restando las ecuaciones: $x - y = 0$; en la primera, $2(D + 1)x = 0$. Solo hay una constante: $x = y = ce^{-t}$.
+
+**Comprobación.** (a), segunda ecuación: $x + Dy = c_1e^t + c_2e^{-2t} - c_1e^t - c_2e^{-2t} = 0$.
+
+**Respuesta:** a) $\boxed{x = c_1e^t + c_2e^{-2t},\ y = -c_1e^t + \tfrac12c_2e^{-2t}}$ b) $\boxed{2}$ c) $\boxed{\text{Falso}}$: ese sistema da $x = y = ce^{-t}$
+:::
+
+### Ejercicio 3 (nivel 2)
+
+Resuelve con Laplace $\dfrac{dx}{dt} = -x + y$, $\dfrac{dy}{dt} = -2y + 2\,\mathcal{U}(t - 1)$, con $x(0) = 0$, $y(0) = 0$. ¿A qué valores tienden $x$ e $y$?
+
+:::solucion
+**Paso 1.** $(s + 2)Y = \dfrac{2e^{-s}}{s}$, así que $Y = e^{-s}\dfrac{2}{s(s + 2)} = e^{-s}\left(\dfrac1s - \dfrac1{s + 2}\right)$.
+
+**Paso 2.** $(s + 1)X = Y$: $X = e^{-s}\dfrac{2}{s(s + 1)(s + 2)} = e^{-s}\left(\dfrac1s - \dfrac2{s + 1} + \dfrac1{s + 2}\right)$.
+
+**Paso 3.** Al invertir, cada término va retrasado 1. Cuando $t \to \infty$, las exponenciales se apagan: $x \to 1$ e $y \to 1$.
+
+**Comprobación.** Con $x = y = 1$ constantes, $-x + y = 0$ y $-2y + 2 = 0$: es el estado final.
+
+**Respuesta:** $\boxed{x = \left(1 - 2e^{-(t - 1)} + e^{-2(t - 1)}\right)\mathcal{U}(t - 1),\ y = \left(1 - e^{-2(t - 1)}\right)\mathcal{U}(t - 1)}$; las dos tienden a $\boxed{1}$
+:::
+
+### Ejercicio 4 (nivel 2)
+
+a) Resuelve $\dfrac{d\vec{x}}{dt} = \begin{bmatrix} -2 & 1 \\ 1 & -2\end{bmatrix}\vec{x}$ con $\vec{x}(0) = \begin{bmatrix} 3 \\ 1\end{bmatrix}$.
+
+b) ¿Qué pasa con la solución cuando $t$ crece, y en qué dirección se acerca al origen?
+
+c) Verdadero o falso. Justifica: si un valor propio es positivo, toda solución crece sin límite. Usa $A = \begin{bmatrix} 1 & 2 \\ 2 & 1\end{bmatrix}$.
+
+:::solucion
+**Paso 1 (a).** $(-2 - \lambda)^2 = 1$: $\lambda = -1$ con $\begin{bmatrix} 1 \\ 1\end{bmatrix}$ y $\lambda = -3$ con $\begin{bmatrix} 1 \\ -1\end{bmatrix}$. Con los datos: $c_1 + c_2 = 3$, $c_1 - c_2 = 1$, así que $c_1 = 2$, $c_2 = 1$.
+
+**Paso 2 (b).** Los dos términos se apagan, pero $e^{-3t}$ más rápido. Para $t$ grande queda $2\begin{bmatrix} 1 \\ 1\end{bmatrix}e^{-t}$: llega al origen por la dirección de $(1, 1)$.
+
+**Paso 3 (c).** Esa matriz tiene $\lambda = 3$ con $(1, 1)$ y $\lambda = -1$ con $(1, -1)$. Con $\vec{x}(0) = (1, -1)$, la solución es $\begin{bmatrix} 1 \\ -1\end{bmatrix}e^{-t}$, que se apaga.
+
+**Comprobación.** (a): $\dfrac{dx}{dt} = -2e^{-t} - 3e^{-3t}$ y $-2x + y = -4e^{-t} - 2e^{-3t} + 2e^{-t} - e^{-3t}$, lo mismo.
+
+**Respuesta:** a) $\boxed{x = 2e^{-t} + e^{-3t},\ y = 2e^{-t} - e^{-3t}}$ b) tiende a $\vec{0}$ en la dirección $\boxed{(1, 1)}$ c) $\boxed{\text{Falso}}$
+:::
+
+### Ejercicio 5 (nivel 3)
+
+Resuelve $\dfrac{d\vec{x}}{dt} = \begin{bmatrix} 2 & -1 \\ 1 & 4\end{bmatrix}\vec{x}$ con $\vec{x}(0) = \begin{bmatrix} 1 \\ 2\end{bmatrix}$.
+
+:::solucion
+**Paso 1.** $(2 - \lambda)(4 - \lambda) + 1 = (\lambda - 3)^2$: $\lambda = 3$ doble. $A - 3I = \begin{bmatrix} -1 & -1 \\ 1 & 1\end{bmatrix}$ deja un solo vector, $\vec{v} = \begin{bmatrix} 1 \\ -1\end{bmatrix}$.
+
+**Paso 2.** $(A - 3I)\vec{p} = \vec{v}$ pide $-p_1 - p_2 = 1$: $\vec{p} = \begin{bmatrix} -1 \\ 0\end{bmatrix}$.
+
+**Paso 3.** En $t = 0$: $c_1\vec{v} + c_2\vec{p} = \begin{bmatrix} c_1 - c_2 \\ -c_1\end{bmatrix} = \begin{bmatrix} 1 \\ 2\end{bmatrix}$: $c_1 = -2$, $c_2 = -3$.
+
+**Paso 4.** $\vec{x} = -2\begin{bmatrix} 1 \\ -1\end{bmatrix}e^{3t} - 3\left(\begin{bmatrix} t \\ -t\end{bmatrix} + \begin{bmatrix} -1 \\ 0\end{bmatrix}\right)e^{3t}$.
+
+**Comprobación.** $\dfrac{dx}{dt} = -9te^{3t}$ y $2x - y = (2 - 6t - 2 - 3t)e^{3t} = -9te^{3t}$.
+
+**Respuesta:** $\boxed{x = (1 - 3t)e^{3t},\quad y = (2 + 3t)e^{3t}}$
+:::
+
+### Ejercicio 6 (nivel 3)
+
+a) Halla la solución general de $\dfrac{d\vec{x}}{dt} = \begin{bmatrix} 1 & -5 \\ 1 & -3\end{bmatrix}\vec{x}$.
+
+b) Halla la solución con $\vec{x}(0) = \begin{bmatrix} 1 \\ 1\end{bmatrix}$ y describe cómo se mueve el punto $(x, y)$.
+
+:::solucion
+**Paso 1 (a).** $(1 - \lambda)(-3 - \lambda) + 5 = \lambda^2 + 2\lambda + 2$: $\lambda = -1 \pm i$.
+
+**Paso 2 (a).** Con $\lambda = -1 + i$, la segunda fila de $A - \lambda I$ es $(1,\ -2 - i)$: $v_1 = (2 + i)v_2$. Con $v_2 = 1$: $\vec{v} = \begin{bmatrix} 2 + i \\ 1\end{bmatrix}$, $\vec{a} = \begin{bmatrix} 2 \\ 1\end{bmatrix}$, $\vec{b} = \begin{bmatrix} 1 \\ 0\end{bmatrix}$.
+
+**Paso 3 (a).** $\vec{x}_1 = e^{-t}\begin{bmatrix} 2\cos t - \sin t \\ \cos t\end{bmatrix}$ y $\vec{x}_2 = e^{-t}\begin{bmatrix} \cos t + 2\sin t \\ \sin t\end{bmatrix}$.
+
+**Paso 4 (b).** En $t = 0$: $c_1\begin{bmatrix} 2 \\ 1\end{bmatrix} + c_2\begin{bmatrix} 1 \\ 0\end{bmatrix} = \begin{bmatrix} 1 \\ 1\end{bmatrix}$: $c_1 = 1$, $c_2 = -1$. Como $\alpha = -1 < 0$, el punto gira en espiral hacia el origen.
+
+**Comprobación.** (b): $\dfrac{dy}{dt} = -e^{-t}(\cos t - \sin t) + e^{-t}(-\sin t - \cos t) = -2e^{-t}\cos t$, y $x - 3y = e^{-t}(\cos t - 3\sin t - 3\cos t + 3\sin t) = -2e^{-t}\cos t$.
+
+**Respuesta:** a) $\boxed{\vec{x} = c_1e^{-t}\begin{bmatrix} 2\cos t - \sin t \\ \cos t\end{bmatrix} + c_2e^{-t}\begin{bmatrix} \cos t + 2\sin t \\ \sin t\end{bmatrix}}$ b) $\boxed{x = e^{-t}(\cos t - 3\sin t),\ y = e^{-t}(\cos t - \sin t)}$, una espiral hacia el origen
+:::
+
+### Ejercicio 7 (nivel 3)
+
+Dos tanques de 100 L empiezan con agua pura. Al tanque 1 entra salmuera con 0.5 kg/L a 4 L/min; del tanque 1 pasan 4 L/min al tanque 2, y del 2 salen 4 L/min.
+
+a) Plantea el sistema y halla la sal de cada tanque.
+
+b) ¿Cuánta sal hay en el tanque 2 a los 25 min?
+
+c) ¿Qué pasa si los tres caudales son de 8 L/min, con la misma salmuera? Compara el estado final y la sal del tanque 2 a los 25 min.
+
+:::solucion
+**Paso 1 (a).** Entran $0.5 \cdot 4 = 2$ kg/min: $\dfrac{dx_1}{dt} = 2 - 0.04x_1$ y $\dfrac{dx_2}{dt} = 0.04x_1 - 0.04x_2$. El estado final es $x_1 = x_2 = 50$ kg.
+
+**Paso 2 (a).** La parte homogénea es la de los tanques en cascada de "Problemas de aplicación: tanques, resortes y redes": $\lambda = -0.04$ doble, $\vec{v} = (0, 1)$, $\vec{p} = (25, 0)$. Con $\vec{x}(0) = \vec{0}$: $25c_2 = -50$ y $c_1 = -50$, así que $c_2 = -2$.
+
+**Paso 3 (b).** $x_2(25) = 50 - 50e^{-1} - 2(25)e^{-1} = 50 - 100e^{-1} = 13.21$ kg.
+
+**Paso 4 (c).** Ahora entran 4 kg/min y los ritmos son $\dfrac{8}{100} = 0.08$: el estado final sigue siendo 50 kg en cada tanque, porque la concentración final es la de la salmuera. Con $\vec{p} = (12.5, 0)$ y $c_2 = -4$: $x_2 = 50 - 50e^{-0.08t} - 4te^{-0.08t}$, y $x_2(25) = 50 - 150e^{-2} = 29.70$ kg. Llega al mismo final, pero el doble de rápido.
+
+**Comprobación.** (a): $\dfrac{dx_2}{dt} = 0.08te^{-0.04t}$ y $0.04(x_1 - x_2) = 0.04 \cdot 2te^{-0.04t}$, lo mismo.
+
+**Respuesta:** a) $\boxed{x_1 = 50 - 50e^{-0.04t},\ x_2 = 50 - 50e^{-0.04t} - 2te^{-0.04t}\ \text{kg}}$ b) $\boxed{13.21\ \text{kg}}$ c) mismo estado final, 50 kg; $\boxed{29.70\ \text{kg}}$ a los 25 min
+:::
+
+### Ejercicio 8 (nivel 3)
+
+Dos masas de 1 kg están en línea entre dos paredes: pared, resorte de 2 N/m, masa 1, resorte de 1 N/m, masa 2, resorte de 2 N/m, pared.
+
+a) Escribe las ecuaciones de movimiento.
+
+b) Halla las frecuencias y los modos normales.
+
+c) Si $x_1(0) = x_2(0) = 1$ m y las dos parten del reposo, halla $x_1$ y $x_2$.
+
+d) Verdadero o falso. Justifica: si las dos masas parten del reposo con el mismo desplazamiento, el resorte del medio nunca se estira.
+
+:::solucion
+**Paso 1 (a).** Masa 1: $-2x_1 + (x_2 - x_1)$. Masa 2: $-(x_2 - x_1) - 2x_2$. Así $\dfrac{d^2x_1}{dt^2} = -3x_1 + x_2$ y $\dfrac{d^2x_2}{dt^2} = x_1 - 3x_2$.
+
+**Paso 2 (b).** $B = \begin{bmatrix} -3 & 1 \\ 1 & -3\end{bmatrix}$: $-2$ con $(1, 1)$ y $-4$ con $(1, -1)$. Así $\omega = \sqrt2$ rad/s, juntas, y $\omega = 2$ rad/s, opuestas.
+
+**Paso 3 (c).** Los datos están justo en el modo $(1, 1)$: $x_1 = x_2 = \cos\sqrt2\,t$.
+
+**Paso 4 (d).** Verdadero para este sistema: el resorte del medio se estira $x_2 - x_1$, y como solo se mueve el modo $(1, 1)$, vale 0 todo el tiempo.
+
+**Comprobación.** (c): $\dfrac{d^2x_1}{dt^2} = -2\cos\sqrt2\,t$ y $-3x_1 + x_2 = -2\cos\sqrt2\,t$.
+
+**Respuesta:** a) $\boxed{\dfrac{d^2x_1}{dt^2} = -3x_1 + x_2,\ \dfrac{d^2x_2}{dt^2} = x_1 - 3x_2}$ b) $\boxed{\sqrt2\ \text{rad/s con } (1, 1),\ 2\ \text{rad/s con } (1, -1)}$ c) $\boxed{x_1 = x_2 = \cos\sqrt2\,t\ \text{m}}$ d) $\boxed{\text{Verdadero}}$
+:::

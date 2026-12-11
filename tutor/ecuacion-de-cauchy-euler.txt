@@ -1,0 +1,156 @@
+# Ecuación de Cauchy-Euler
+
+Hasta aquí los coeficientes eran constantes. En $x^2y'' - 2xy' - 4y = 0$ no lo son, y aun así hay una forma directa de resolverla. Esta es la única ecuación con coeficientes variables de la unidad que se resuelve con una fórmula, sin series.
+
+## La idea
+
+Cada vez que derivas $x^r$ pierdes una potencia de $x$, y en esta ecuación cada derivada va multiplicada por la potencia que la devuelve: $x^2$ con $y''$, $x$ con $y'$. Por eso, si pruebas $y = x^r$, todos los términos quedan como un número por $x^r$, igual que con $e^{rx}$ en coeficientes constantes.
+
+:::analogia
+Es como una balanza en la que cada pesa trae su contrapeso: lo que la derivada le quita a $x^r$, el coeficiente se lo devuelve, y todo queda en la misma potencia.
+:::
+
+## Cómo se escribe
+
+La ecuación de Cauchy-Euler de segundo orden es
+
+$$ x^2y'' + a\,xy' + b\,y = 0, \qquad x > 0 $$
+
+Con $y = x^r$: $y' = rx^{r - 1}$, $y'' = r(r - 1)x^{r - 2}$, y al sustituir queda $x^r\left[r(r - 1) + ar + b\right] = 0$. La ecuación para $r$ es
+
+$$ r(r - 1) + ar + b = 0 $$
+
+| Raíces | Solución |
+|---|---|
+| $r_1 \neq r_2$ reales | $y = c_1x^{r_1} + c_2x^{r_2}$ |
+| $r$ doble | $y = x^r(c_1 + c_2\ln x)$ |
+| $\alpha \pm \beta i$ | $y = x^\alpha\left[c_1\cos(\beta\ln x) + c_2\sin(\beta\ln x)\right]$ |
+
+Las dos últimas filas salen del cambio $x = e^t$: convierte la ecuación en una de coeficientes constantes en $t$, y cada $t$ de esa solución se vuelve $\ln x$. Por eso aparecen $\ln x$ donde antes había $x$, y $\cos(\beta\ln x)$ donde antes había $\cos\beta x$.
+
+:::idea
+Prueba $y = x^r$ y resuelve $r(r - 1) + ar + b = 0$. Es la misma tabla de coeficientes constantes con $\ln x$ en lugar de $x$: raíz doble, $x^r\ln x$; raíces complejas, $\cos(\beta\ln x)$ y $\sin(\beta\ln x)$.
+:::
+
+## Ejemplo guiado
+
+### Ejemplo 1. Raíces reales distintas
+
+**Enunciado.** Resuelve $x^2y'' - 2xy' - 4y = 0$.
+
+**Paso 1.** $a = -2$, $b = -4$: $r(r - 1) - 2r - 4 = r^2 - 3r - 4 = (r - 4)(r + 1) = 0$.
+
+**Comprobación.** Con $y = x^4$: $12x^4 - 8x^4 - 4x^4 = 0$.
+
+**Respuesta:** $\boxed{y = c_1x^4 + c_2x^{-1}}$
+
+### Ejemplo 2. Raíz doble
+
+**Enunciado.** Resuelve $x^2y'' + 5xy' + 4y = 0$.
+
+**Paso 1.** $r(r - 1) + 5r + 4 = r^2 + 4r + 4 = (r + 2)^2$: $r = -2$ doble.
+
+**Comprobación.** Con $y = x^{-2}\ln x$: $y' = x^{-3}(1 - 2\ln x)$, $y'' = x^{-4}(6\ln x - 5)$. Entonces $x^2y'' + 5xy' + 4y = x^{-2}\left[(6 - 10 + 4)\ln x - 5 + 5\right] = 0$.
+
+**Respuesta:** $\boxed{y = x^{-2}(c_1 + c_2\ln x)}$
+
+### Ejemplo 3. Raíces complejas
+
+**Enunciado.** Resuelve $x^2y'' + xy' + 4y = 0$.
+
+**Paso 1.** $r(r - 1) + r + 4 = r^2 + 4 = 0$: $r = \pm 2i$, $\alpha = 0$, $\beta = 2$.
+
+**Comprobación.** Con $y = \cos(2\ln x)$: $y' = -\dfrac{2\sin(2\ln x)}{x}$, $y'' = \dfrac{2\sin(2\ln x) - 4\cos(2\ln x)}{x^2}$. Sumando, $2\sin - 4\cos - 2\sin + 4\cos = 0$.
+
+**Respuesta:** $\boxed{y = c_1\cos(2\ln x) + c_2\sin(2\ln x)}$
+
+## Errores comunes
+
+:::cuidado
+- **Usar $r^2 + ar + b$.** El término de $y''$ da $r(r - 1)$, no $r^2$. Ese $-r$ cambia todas las raíces.
+- **Escribir $x\,x^r$ en la raíz doble.** La segunda solución es $x^r\ln x$; el factor $x$ es de coeficientes constantes.
+- **Olvidar el intervalo.** Las soluciones viven en $x > 0$, porque $\ln x$ y $x^r$ con $r$ no entero lo piden. En $x = 0$ la ecuación pierde su término de $y''$.
+:::
+
+## En la práctica
+
+:::practica
+La Cauchy-Euler aparece en problemas con simetría circular: la temperatura en un tubo grueso o el voltaje entre dos cilindros dependen del radio con ecuaciones de esta forma. En "Puntos ordinarios y puntos singulares" verás por qué $x = 0$ es un punto especial para ella.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+Resuelve $x^2y'' - 6y = 0$.
+
+:::solucion
+**Paso 1.** $r(r - 1) - 6 = r^2 - r - 6 = (r - 3)(r + 2)$.
+
+**Comprobación.** $x^2(6x) - 6x^3 = 0$ para $y = x^3$.
+
+**Respuesta:** $\boxed{y = c_1x^3 + c_2x^{-2}}$
+:::
+
+### Ejercicio 2 (nivel 1)
+
+Resuelve $x^2y'' + 3xy' + y = 0$.
+
+:::solucion
+**Paso 1.** $r(r - 1) + 3r + 1 = r^2 + 2r + 1 = (r + 1)^2$: $r = -1$ doble.
+
+**Comprobación.** Con $y = x^{-1}$: $2x^{-1} - 3x^{-1} + x^{-1} = 0$.
+
+**Respuesta:** $\boxed{y = x^{-1}(c_1 + c_2\ln x)}$
+:::
+
+### Ejercicio 3 (nivel 2)
+
+Resuelve $x^2y'' + xy' + 9y = 0$.
+
+:::solucion
+**Paso 1.** $r^2 + 9 = 0$: $r = \pm 3i$.
+
+**Comprobación.** Igual que en el ejemplo 3 con 3 en lugar de 2: $3\sin - 9\cos - 3\sin + 9\cos = 0$.
+
+**Respuesta:** $\boxed{y = c_1\cos(3\ln x) + c_2\sin(3\ln x)}$
+:::
+
+### Ejercicio 4 (nivel 2)
+
+Resuelve $x^2y'' - 3xy' + 13y = 0$ con $y(1) = 0$, $y'(1) = 3$.
+
+:::solucion
+**Paso 1.** $r(r - 1) - 3r + 13 = r^2 - 4r + 13 = 0$: $r = 2 \pm 3i$. Entonces $y = x^2\left[c_1\cos(3\ln x) + c_2\sin(3\ln x)\right]$.
+
+**Paso 2.** En $x = 1$, $\ln 1 = 0$: $y(1) = c_1 = 0$.
+
+**Paso 3.** $y = c_2x^2\sin(3\ln x)$, $y' = c_2\left[2x\sin(3\ln x) + 3x\cos(3\ln x)\right]$, así que $y'(1) = 3c_2 = 3$ y $c_2 = 1$.
+
+**Comprobación.** $(2 + 3i)^2 - 4(2 + 3i) + 13 = -5 + 12i - 8 - 12i + 13 = 0$.
+
+**Respuesta:** $\boxed{y = x^2\sin(3\ln x)}$
+:::
+
+### Ejercicio 5 (nivel 3)
+
+Resuelve $x^2y'' - 2xy' + 2y = x^3$ en $x > 0$ con variación de parámetros.
+
+:::solucion
+**Paso 1.** $r^2 - 3r + 2 = (r - 1)(r - 2)$: $y_1 = x$, $y_2 = x^2$, $W = x(2x) - x^2(1) = x^2$.
+
+**Paso 2. Forma estándar.** Dividiendo entre $x^2$: $y'' - \dfrac2xy' + \dfrac2{x^2}y = x$, así que $f = x$.
+
+**Paso 3.** $u_1' = -\dfrac{x^2\cdot x}{x^2} = -x$, $u_1 = -\tfrac12x^2$. $u_2' = \dfrac{x\cdot x}{x^2} = 1$, $u_2 = x$. Entonces $y_p = -\tfrac12x^3 + x^3 = \tfrac12x^3$.
+
+**Comprobación.** $x^2(3x) - 2x\left(\tfrac32x^2\right) + 2\left(\tfrac12x^3\right) = 3x^3 - 3x^3 + x^3 = x^3$.
+
+**Respuesta:** $\boxed{y = c_1x + c_2x^2 + \tfrac12x^3}$
+:::
+
+## Resumen
+
+- En $x^2y'' + axy' + by = 0$ se prueba $y = x^r$ y sale $r(r - 1) + ar + b = 0$.
+- Raíces distintas: $x^{r_1}$, $x^{r_2}$. Raíz doble: $x^r$ y $x^r\ln x$. Complejas: $x^\alpha\cos(\beta\ln x)$ y $x^\alpha\sin(\beta\ln x)$.
+- Es la tabla de coeficientes constantes con $\ln x$ en lugar de $x$, porque el cambio $x = e^t$ lleva una a la otra.
+- La parte no homogénea se resuelve con variación de parámetros, en forma estándar.

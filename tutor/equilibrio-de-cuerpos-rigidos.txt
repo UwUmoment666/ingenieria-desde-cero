@@ -1,0 +1,170 @@
+# Equilibrio de cuerpos rígidos
+
+En esta lección juntas todo lo de la unidad en un método para resolver estructuras quietas: escaleras apoyadas en una pared, vigas con cables, brazos que sostienen pesos. El secreto está en elegir bien dónde tomar los torques.
+
+## La idea
+
+Una escalera apoyada en una pared tiene cuatro fuerzas encima: su peso, el empuje del piso, el de la pared y la fricción del piso. No sabes tres de ellas. Con fuerzas solas no alcanza; con los torques, sí. Y si tomas los torques en el pie de la escalera, dos de las incógnitas desaparecen de golpe.
+
+:::analogia
+Piensa en un rompecabezas de tres piezas: tres ecuaciones y tres incógnitas. Si empiezas por la pieza que tiene una sola forma posible, el resto encaja solo. La ecuación de torques, bien elegida, es esa pieza.
+:::
+
+![Escalera apoyada en una pared y su diagrama de cuerpo libre](fig-equilibrio-de-cuerpos-rigidos-01.svg)
+<!-- FIGURA:
+Tipo: ilustración en dos paneles lado a lado, ancho 340.
+Elementos: panel izquierdo: una pared vertical a la derecha con rayado corto diagonal del lado derecho y un piso horizontal con rayado corto diagonal por debajo. Una escalera como un rectángulo delgado que va del piso, a la izquierda, hasta la pared. Su pie queda separado de la pared 3/5 del largo de la escalera, y su punta queda a 4/5 de ese largo sobre el piso. Panel derecho: el diagrama de cuerpo libre: la escalera sola como un segmento inclinado igual, con su centro marcado.
+Valores: en el panel izquierdo, una cota horizontal en el piso entre el pie de la escalera y la pared, y una cota vertical junto a la pared, del piso a la punta de la escalera: líneas punteadas con una marca corta en cada extremo.
+Flechas: en el panel derecho, cuatro flechas continuas: en la punta de arriba, horizontal hacia la izquierda; en el centro, vertical hacia abajo; en el pie, vertical hacia arriba; y en el pie, horizontal hacia la derecha, hacia la pared.
+Etiquetas: en el panel izquierdo, "5 m, 20 kg" junto a la escalera, "3 m" junto a la cota del piso y "4 m" junto a la de la pared. En el derecho, "n_pared" junto a la flecha de arriba, "w" junto a la del centro, "n_piso" junto a la vertical del pie y "f_s" junto a la horizontal del pie, con sus subíndices.
+-->
+
+## Cómo se escribe
+
+Para un cuerpo rígido en equilibrio en el plano:
+
+$$ \sum F_x = 0 \qquad \sum F_y = 0 \qquad \sum \tau = 0 $$
+
+Newtons en las dos primeras y N·m en la tercera. El método:
+
+- **Diagrama de cuerpo libre** del cuerpo, con cada fuerza en el punto donde actúa y el peso en el centro de gravedad.
+- **Torques respecto del punto donde actúan más incógnitas.** Esas fuerzas no hacen torque ahí y la ecuación queda con pocas incógnitas.
+- **Brazo de palanca** de cada fuerza, $r_{\perp}$: distancia del punto a la recta de la fuerza.
+- Una **bisagra** puede empujar en cualquier dirección: su fuerza tiene dos componentes desconocidas, $R_x$ y $R_y$. Una superficie sin fricción, como una pared lisa, solo empuja perpendicular a ella.
+- Si sale una fuerza negativa, apunta al revés de como la dibujaste. No hay que rehacer nada.
+
+:::idea
+DCL, torques respecto del punto con más incógnitas y tres ecuaciones en el plano: así se resuelven vigas, escaleras y puntales.
+:::
+
+## Ejemplo guiado
+
+**Enunciado.** Una escalera uniforme de 5 m y 20 kg se apoya en una pared sin fricción, con su pie a 3 m de la pared; su punta queda a 4 m de altura. ¿Qué fuerzas hacen la pared y el piso? ¿Qué coeficiente de fricción estática mínimo necesita el piso?
+
+**Paso 1. Fuerzas.** Peso $w = 20 \cdot 9.8 = 196$ N en el centro, que está a 1.5 m del pie en horizontal. La pared empuja en horizontal, $n_{\text{pared}}$. En el pie, $n_{\text{piso}}$ hacia arriba y $f_{\text{s}}$ hacia la pared.
+
+**Paso 2. Torques respecto del pie.** $n_{\text{piso}}$ y $f_{\text{s}}$ no hacen torque ahí. El peso tiene brazo 1.5 m y la fuerza de la pared, brazo 4 m (la altura): $n_{\text{pared}} \cdot 4 = 196 \cdot 1.5$, así que $n_{\text{pared}} = 73.5$ N.
+
+**Paso 3. Fuerzas.** Vertical: $n_{\text{piso}} = 196$ N. Horizontal: $f_{\text{s}} = n_{\text{pared}} = 73.5$ N.
+
+**Paso 4. Coeficiente.** $f_{\text{s}} \le \mu_{\text{s}} n_{\text{piso}}$: $\mu_{\text{s}} \ge \dfrac{73.5}{196} = 0.375$.
+
+**Comprobación.** Torques respecto de la punta de arriba: el peso tiene brazo 1.5 m, $n_{\text{piso}}$ brazo 3 m y $f_{\text{s}}$ brazo 4 m. $196 \cdot 3 - 196 \cdot 1.5 - 73.5 \cdot 4 = 588 - 294 - 294 = 0$.
+
+**Respuesta:** $\boxed{n_{\text{pared}} = 73.5\ \text{N};\ n_{\text{piso}} = 196\ \text{N};\ f_{\text{s}} = 73.5\ \text{N};\ \mu_{\text{s}} = 0.375}$
+
+## Errores comunes
+
+:::cuidado
+- **Usar la distancia a lo largo de la escalera como brazo.** El brazo es la distancia perpendicular a la recta de la fuerza: para el peso, la distancia horizontal.
+- **Suponer que una bisagra solo empuja en una dirección.** Tiene dos componentes desconocidas.
+- **Igualar la fricción estática a $\mu_{\text{s}}n$ desde el principio.** Vale lo que haga falta; $\mu_{\text{s}}n$ es solo su máximo.
+:::
+
+## En la práctica
+
+:::practica
+Para las escaleras de mano se suele recomendar la regla de cuatro a uno: separar el pie de la pared un metro por cada cuatro metros de altura de apoyo. Mientras más inclinada la escalera, menos fricción necesita el piso, pero si se para casi vertical puede irse hacia atrás.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+Una viga uniforme de 4 m y 50 kg descansa sobre dos apoyos en sus puntas. Lleva un cuerpo de 100 kg a 1 m de la punta izquierda. ¿Qué fuerza hace cada apoyo?
+
+:::solucion
+**Paso 1. Torques respecto del apoyo izquierdo.** $n_{\text{der}} \cdot 4 = 50 \cdot 9.8 \cdot 2 + 100 \cdot 9.8 \cdot 1 = 980 + 980$, así que $n_{\text{der}} = 490$ N.
+
+**Paso 2. Vertical.** $n_{\text{izq}} = 150 \cdot 9.8 - 490 = 980$ N.
+
+**Comprobación.** Torques respecto del apoyo derecho: $980 \cdot 4 = 490 \cdot 2 + 980 \cdot 3$, es decir, $3920 = 980 + 2940$.
+
+**Respuesta:** $\boxed{n_{\text{izq}} = 980\ \text{N};\ n_{\text{der}} = 490\ \text{N}}$
+:::
+
+### Ejercicio 2 (nivel 2)
+
+Una viga uniforme de 2 m y 10 kg sale horizontal de una pared, sujeta con una bisagra. Un cable va de su punta a la pared, formando 30° con la viga. De la punta cuelga un letrero de 20 kg. ¿Cuál es la tensión del cable y qué fuerza hace la bisagra?
+
+![Viga con bisagra, cable y letrero](fig-equilibrio-de-cuerpos-rigidos-e2.svg)
+<!-- FIGURA:
+Tipo: ilustración, ancho 340.
+Elementos: una pared vertical a la izquierda con rayado corto diagonal del lado izquierdo. Una viga horizontal como un rectángulo delgado que sale de la pared hacia la derecha; en su unión con la pared, la bisagra como un círculo pequeño sin relleno con un punto dentro. Un cable como una línea continua delgada desde la punta derecha de la viga hasta un punto de la pared más arriba. Un arco entre la viga y el cable, en la punta. De la punta cuelga, con dos líneas cortas, un rectángulo sin relleno: el letrero.
+Valores: una cota horizontal debajo de la viga, de la pared a la punta: línea punteada con una marca corta en cada extremo.
+Flechas: ninguna.
+Etiquetas: "10 kg" junto a la viga, "20 kg" dentro del letrero, "2 m" junto a la cota y "30°" junto al arco.
+-->
+
+:::solucion
+**Paso 1. Torques respecto de la bisagra.** La fuerza de la bisagra no hace torque ahí. El cable tira desde la punta con brazo $2\sin 30° = 1$ m. $T \cdot 1 = 10 \cdot 9.8 \cdot 1 + 20 \cdot 9.8 \cdot 2 = 98 + 392$, así que $T = 490$ N.
+
+**Paso 2. Horizontal.** El cable tira hacia la pared con $490\cos 30° = 424$ N; la bisagra empuja hacia afuera: $R_x = 424$ N.
+
+**Paso 3. Vertical.** El cable sostiene $490 \sin 30° = 245$ N; los pesos suman 294 N. $R_y = 294 - 245 = 49$ N hacia arriba.
+
+**Comprobación.** Torques respecto de la punta: la bisagra, con $R_y$, tiene brazo 2 m y el peso de la viga, 1 m. $49 \cdot 2 = 98 \cdot 1$.
+
+**Respuesta:** $\boxed{T = 490\ \text{N};\ R_x = 424\ \text{N},\ R_y = 49\ \text{N hacia arriba}}$
+:::
+
+### Ejercicio 3 (nivel 2)
+
+En la escalera del ejemplo guiado, supón que el piso tiene $\mu_{\text{s}} = 0.5$. Una persona de 70 kg empieza a subir. ¿Hasta qué punto de la escalera puede llegar antes de que resbale?
+
+:::solucion
+**Paso 1. Normal del piso.** Sostiene todo el peso: $n_{\text{piso}} = 90 \cdot 9.8 = 882$ N. La fricción máxima es $0.5 \cdot 882 = 441$ N, y en el límite $n_{\text{pared}} = 441$ N.
+
+**Paso 2. Torques respecto del pie.** Con la persona a una distancia horizontal $x$ del pie: $441 \cdot 4 = 196 \cdot 1.5 + 686\,x$, es decir, $1764 = 294 + 686\,x$, así que $x = 2.14$ m.
+
+**Paso 3. A lo largo de la escalera.** Cada metro de escalera avanza $\dfrac{3}{5} = 0.6$ m en horizontal: $\dfrac{2.143}{0.6} = 3.57$ m.
+
+**Comprobación.** Es menos que los 5 m de la escalera: no puede llegar arriba. Mientras más sube la persona, mayor torque, más empuja la pared y más fricción hace falta.
+
+**Respuesta:** $\boxed{3.57\ \text{m a lo largo de la escalera}}$
+:::
+
+### Ejercicio 4 (nivel 3)
+
+Sostienes una pelota de 50 N en la mano con el antebrazo horizontal. Supón que el antebrazo pesa 15 N con su centro de gravedad a 0.15 m del codo, que la pelota está a 0.35 m del codo y que el bíceps tira vertical hacia arriba a 0.04 m del codo. ¿Con qué fuerza tira el bíceps? ¿Qué fuerza hace el codo?
+
+![Antebrazo horizontal con una pelota](fig-equilibrio-de-cuerpos-rigidos-e4.svg)
+<!-- FIGURA:
+Tipo: ilustración, ancho 340.
+Elementos: el antebrazo como un rectángulo delgado horizontal. En su extremo izquierdo, el codo como un círculo pequeño sin relleno con un punto dentro. En el extremo derecho, una pelota como un círculo apoyado encima. A poca distancia del codo, una línea continua vertical que sube desde el antebrazo: el bíceps. El centro de gravedad del antebrazo marcado con un círculo sin relleno con una cruz.
+Valores: tres cotas horizontales debajo del antebrazo, todas desde el codo: hasta el bíceps, hasta el centro de gravedad y hasta la pelota. Líneas punteadas con una marca corta en cada extremo.
+Flechas: una flecha continua vertical hacia arriba sobre la línea del bíceps, una vertical hacia abajo en el centro de gravedad y otra vertical hacia abajo en la pelota.
+Etiquetas: "0.04 m", "0.15 m" y "0.35 m" junto a las cotas; "15 N" junto a la flecha del centro de gravedad, "50 N" junto a la de la pelota y "F" junto a la del bíceps.
+-->
+
+:::solucion
+**Paso 1. Torques respecto del codo.** $F \cdot 0.04 = 15 \cdot 0.15 + 50 \cdot 0.35 = 2.25 + 17.5$, así que $F = \dfrac{19.75}{0.04} = 494$ N.
+
+**Paso 2. Codo.** Vertical: $494 - 15 - 50 = 429$ N. El codo empuja el antebrazo hacia abajo con 429 N.
+
+**Comprobación.** El bíceps tira con casi diez veces el peso de la pelota, porque su brazo de palanca es casi nueve veces más corto. El cuerpo gana rapidez de movimiento de la mano a cambio de mucha fuerza.
+
+**Respuesta:** $\boxed{F = 494\ \text{N};\ \text{codo } 429\ \text{N hacia abajo}}$
+:::
+
+### Ejercicio 5 (nivel 3)
+
+Una caja de 40 kg mide 0.6 m de ancho y 1.2 m de alto, con su centro de gravedad en el centro. Supón que con el piso $\mu_{\text{s}} = 0.4$. La empujas en horizontal a una altura $h$ sobre el piso. ¿Por encima de qué altura vuelca antes de deslizar?
+
+:::solucion
+**Paso 1. Deslizar.** Hace falta vencer la fricción máxima: $F = 0.4 \cdot 40 \cdot 9.8 = 156.8$ N.
+
+**Paso 2. Volcar.** A punto de volcar, la caja se apoya solo en su borde delantero. Torques respecto de ese borde: $F\,h = 40 \cdot 9.8 \cdot 0.3$, así que vuelca con $F = \dfrac{117.6}{h}$.
+
+**Paso 3. Comparar.** Vuelca primero si $\dfrac{117.6}{h} < 156.8$, es decir, si $h > 0.75$ m.
+
+**Comprobación.** La masa se cancela: $h > \dfrac{0.3}{0.4} = 0.75$ m. Empujando bajo, desliza; empujando alto, vuelca.
+
+**Respuesta:** $\boxed{h > 0.75\ \text{m}}$
+:::
+
+## Resumen
+
+- DCL con cada fuerza en su punto; el peso en el centro de gravedad.
+- Torques respecto del punto con más incógnitas; brazo = distancia perpendicular a la recta de la fuerza.
+- Bisagra: dos componentes desconocidas. Superficie lisa: solo perpendicular.

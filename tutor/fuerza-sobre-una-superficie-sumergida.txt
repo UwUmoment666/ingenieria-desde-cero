@@ -1,0 +1,126 @@
+# Fuerza sobre una superficie sumergida
+
+Si la presión fuera la misma en toda una pared, la fuerza sería presión por área. Pero en una represa, la presión abajo es mucho mayor que arriba. En esta lección calculas la fuerza total del agua sobre una pared sumando franjas delgadas, cada una con su propia presión.
+
+## La idea
+
+Parte la pared en franjas horizontales muy delgadas. En cada franja, la profundidad casi no cambia, así que la presión es casi la misma en toda ella, y su fuerza es presión por área. Las franjas de abajo empujan mucho más que las de arriba. La fuerza total es la suma de todas, y esa suma es una integral.
+
+:::analogia
+Piensa en una pila de cajas de pesos distintos. Para saber cuánto pesa la pila no basta con mirar una caja: sumas caja por caja. Con la pared es igual, solo que las "cajas" son franjas y cada una empuja según su profundidad.
+:::
+
+![Pared de una represa partida en franjas](fig-fuerza-sobre-una-superficie-sumergida-01.svg)
+<!-- FIGURA:
+Tipo: ilustración en dos paneles, uno al lado del otro, ancho 340.
+Elementos: panel izquierdo, la pared vista de lado: una pared vertical como un rectángulo delgado y alto sobre un piso con rayado corto diagonal por debajo; a su izquierda, agua (líneas horizontales cortas) hasta un poco por debajo de su borde de arriba, con un triángulo pequeño invertido en la superficie libre. Panel derecho, la pared vista de frente desde el agua: un rectángulo ancho, con una franja horizontal delgada dibujada a media altura, sin relleno.
+Valores: en el panel izquierdo, una cota vertical del fondo a la superficie del agua. En el panel derecho, una cota horizontal debajo del rectángulo, de lado a lado; una cota vertical corta junto a la franja, de su grosor; y una cota vertical desde el fondo hasta la franja. Todas son líneas punteadas con una marca corta en cada extremo.
+Flechas: en el panel izquierdo, cinco flechas continuas horizontales hacia la derecha con la punta sobre la pared, a alturas repartidas, más largas cuanto más abajo; la de abajo, unas cinco veces la de arriba.
+Etiquetas: "H" junto a la cota del panel izquierdo; en el derecho, "w" junto a la cota horizontal, "dy" junto a la del grosor e "y" junto a la que va del fondo a la franja.
+-->
+
+## Cómo se escribe
+
+Toma una pared vertical de ancho $w$, con agua hasta una altura $H$. Mide $y$ desde el fondo hacia arriba. Una franja a la altura $y$, de alto $dy$, tiene área $w\,dy$ y está a una profundidad $H - y$.
+
+Del otro lado de la pared hay aire a $p_0$, que se anula con el $p_0$ que pasa por el agua. Lo que empuja de verdad es la presión manométrica, $\rho g\,(H - y)$, como en la lección "Presión manométrica, manómetros y barómetro". La fuerza sobre la franja es:
+
+$$ dF = \rho g\,(H - y)\,w\,dy $$
+
+Y la fuerza total, con el segundo teorema fundamental, que se estudia en la lección "Segundo teorema fundamental del cálculo" de Cálculo de una variable:
+
+$$ F = \int_0^H \rho g w\,(H - y)\,dy = \rho g w \left(Hy - \frac{y^2}{2}\right)\Big|_0^H = \frac{1}{2}\rho g w H^2 $$
+
+- Es lo mismo que la presión manométrica a la profundidad media, $\rho g\dfrac{H}{2}$, por el área $wH$. Eso vale para cualquier rectángulo vertical, también si no llega a la superficie.
+- La fuerza crece con el cuadrado de la altura del agua: el doble de agua, cuatro veces la fuerza.
+- Como las franjas de abajo empujan más, la fuerza total no actúa en la mitad: actúa a $\dfrac{H}{3}$ del fondo. Lo compruebas con los torques en el ejercicio 2.
+
+:::idea
+La fuerza sobre una pared es $F = \int p\,dA$. En una pared vertical rectangular con agua hasta $H$: $F = \dfrac{1}{2}\rho g w H^2$, aplicada a $\dfrac{H}{3}$ del fondo.
+:::
+
+## Ejemplo guiado
+
+**Enunciado.** Una represa tiene una pared vertical de 30 m de ancho, con agua de 12 m de altura. ¿Con qué fuerza empuja el agua sobre la pared, sin contar la presión del aire, que actúa igual por los dos lados?
+
+**Paso 1. La franja.** Con $y$ medida desde el fondo, una franja a la altura $y$ está a $12 - y$ de profundidad: $dF = 1000 \cdot 9.8 \cdot (12 - y) \cdot 30\,dy = 2.94 \times 10^{5}\,(12 - y)\,dy$.
+
+**Paso 2. La integral.**
+
+$$ F = 2.94 \times 10^{5} \int_0^{12} (12 - y)\,dy = 2.94 \times 10^{5} \left(12y - \frac{y^2}{2}\right)\Big|_0^{12} = 2.94 \times 10^{5} \cdot 72 $$
+
+**Paso 3. Número.** $F = 2.12 \times 10^{7}$ N.
+
+**Comprobación.** Con la fórmula: $\dfrac{1}{2} \cdot 1000 \cdot 9.8 \cdot 30 \cdot 12^2 = 2.12 \times 10^{7}$ N. Y con la profundidad media, 6 m: $9800 \cdot 6 \cdot 360 = 2.12 \times 10^{7}$ N.
+
+**Respuesta:** $\boxed{F = 2.12 \times 10^{7}\ \text{N}}$
+
+## Errores comunes
+
+:::cuidado
+- **Multiplicar la presión del fondo por toda el área.** Solo el fondo tiene esa presión; arriba es casi cero. Da el doble de lo correcto.
+- **Confundir $y$ con la profundidad.** Si mides $y$ desde el fondo, la profundidad es $H - y$.
+- **Poner la fuerza en la mitad.** Para torques y vuelco, la fuerza actúa a $\dfrac{H}{3}$ del fondo, no a $\dfrac{H}{2}$.
+:::
+
+## En la práctica
+
+:::practica
+Por esta razón las represas de gravedad tienen una sección casi triangular, ancha en la base: la fuerza del agua es mayor abajo, y además el torque que tiende a volcarlas crece con el cubo de la altura. Por lo mismo, las ventanas de los acuarios profundos son mucho más gruesas que el vidrio de una pecera.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 2)
+
+La ventana de un acuario mide 1 m de ancho y 0.5 m de alto. Su borde de arriba está a 1 m de profundidad. ¿Con qué fuerza la empuja el agua, sin contar el aire?
+
+:::solucion
+**Paso 1. La franja.** Con la profundidad $h$ como variable, de 1 m a 1.5 m: $dF = 1000 \cdot 9.8 \cdot h \cdot 1\,dh$.
+
+**Paso 2. La integral.**
+
+$$ F = 9800 \int_1^{1.5} h\,dh = 9800\,\frac{h^2}{2}\Big|_1^{1.5} = 9800 \cdot \frac{2.25 - 1}{2} = 6125\ \text{N} $$
+
+**Comprobación.** Profundidad media 1.25 m: $9800 \cdot 1.25 \cdot 0.5 = 6125$ N.
+
+**Respuesta:** $\boxed{F = 6.13\ \text{kN}}$
+:::
+
+### Ejercicio 2 (nivel 3)
+
+Calcula el torque que hace el agua sobre la pared de la represa del ejemplo guiado respecto de su base. Comprueba que es igual a $F \cdot \dfrac{H}{3}$.
+
+:::solucion
+**Paso 1. Torque de una franja.** La franja a la altura $y$ tiene brazo $y$ respecto de la base: $d\tau = y\,dF = 2.94 \times 10^{5}\,(12 - y)\,y\,dy$.
+
+**Paso 2. La integral.**
+
+$$ \tau = 2.94 \times 10^{5} \int_0^{12} (12y - y^2)\,dy = 2.94 \times 10^{5} \left(6y^2 - \frac{y^3}{3}\right)\Big|_0^{12} = 2.94 \times 10^{5} \cdot 288 $$
+
+Así $\tau = 8.47 \times 10^{7}$ N·m.
+
+**Paso 3. Comparar.** $F \cdot \dfrac{H}{3} = 2.117 \times 10^{7} \cdot 4 = 8.47 \times 10^{7}$ N·m.
+
+**Comprobación.** En general, $\tau = \rho g w \dfrac{H^3}{6}$ y $F \cdot \dfrac{H}{3} = \dfrac{1}{2}\rho g w H^2 \cdot \dfrac{H}{3}$, lo mismo.
+
+**Respuesta:** $\boxed{\tau = 8.47 \times 10^{7}\ \text{N·m},\ \text{igual a } F \cdot \dfrac{H}{3}}$
+:::
+
+### Ejercicio 3 (nivel 2)
+
+Si el agua de la represa sube de 12 m a 24 m, ¿cuántas veces aumenta la fuerza sobre la pared?
+
+:::solucion
+**Paso 1.** $F = \dfrac{1}{2}\rho g w H^2$ va con $H^2$: $\dfrac{24^2}{12^2} = 4$.
+
+**Comprobación.** La presión media se duplica y el área mojada también: $2 \cdot 2 = 4$.
+
+**Respuesta:** $\boxed{4\ \text{veces}}$
+:::
+
+## Resumen
+
+- La fuerza sobre una pared sumergida es la suma de las franjas: $F = \int p\,dA$.
+- Pared vertical rectangular con agua hasta $H$: $F = \dfrac{1}{2}\rho g w H^2$, a $\dfrac{H}{3}$ del fondo.
+- La fuerza crece con el cuadrado de la altura del agua.

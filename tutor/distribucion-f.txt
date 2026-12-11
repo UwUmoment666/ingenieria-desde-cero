@@ -1,0 +1,141 @@
+# Distribución F
+
+Dos máquinas llenan botellas. Mides una muestra de cada una y la varianza de la primera sale el doble que la de la segunda. ¿Es de verdad más irregular, o fue suerte? Para comparar dos varianzas se mira su cociente, y la distribución de ese cociente se llama **F**. Es la última de las distribuciones muestrales de esta unidad, y en la Unidad 5 servirá para comparar varianzas y para el análisis de varianza.
+
+## La idea
+
+Si las dos poblaciones tienen la misma varianza, el cociente $s_1^2/s_2^2$ debería salir cerca de 1, pero por azar sale a veces mayor y a veces menor. Como cada varianza, escalada, es una ji-cuadrado ("Distribución de la varianza muestral"), el cociente tiene una forma conocida: la F. Nunca es negativa y tiene cola a la derecha.
+
+La F tiene **dos** grados de libertad: los del numerador, $\nu_1 = n_1 - 1$, y los del denominador, $\nu_2 = n_2 - 1$. El orden importa: cambiar cuál muestra va arriba cambia la distribución.
+
+![Densidad F con 5 y 10 grados de libertad y la cola desde 3.33 rayada](fig-distribucion-f-01.svg)
+
+<!-- FIGURA:
+Tipo: gráfica de una densidad continua con un área rayada, ancho 340.
+Elementos: eje horizontal "f" de 0 a 5 con marcas cada 1. Eje vertical "densidad" de 0 a 0.8 con marcas cada 0.2. Curva continua de la F con ν₁ = 5 y ν₂ = 10: empieza en 0, sube hasta 0.688 en f = 0.5 y baja despacio. Línea vertical discontinua en f = 3.33, desde el eje hasta la curva (altura 0.040). El área bajo la curva desde 3.33 hasta el borde derecho, con rayado diagonal.
+Valores: los de Elementos.
+Flechas: una flecha corta de línea continua con punta que sale del texto "0.05" y apunta al área rayada.
+Etiquetas: "0.05" arriba a la derecha del área rayada; "3.33" bajo la línea discontinua; "ν₁ = 5, ν₂ = 10" junto a la curva, cerca de su punto más alto.
+-->
+
+:::analogia
+Es como comparar el temblor del pulso de dos personas midiendo unos pocos trazos de cada una. Aunque tiemblen igual, sus trazos no van a salir idénticos; la F dice cuánta diferencia es normal antes de concluir que una tiembla más.
+:::
+
+## Cómo se escribe
+
+Si $S_1^2$ y $S_2^2$ son las varianzas de muestras aleatorias independientes de tamaños $n_1$ y $n_2$, de dos poblaciones **normales** con varianzas $\sigma_1^2$ y $\sigma_2^2$, entonces
+
+$$ F = \frac{S_1^2/\sigma_1^2}{S_2^2/\sigma_2^2} $$
+
+tiene distribución F con $\nu_1 = n_1 - 1$ y $\nu_2 = n_2 - 1$ grados de libertad. Si $\sigma_1^2 = \sigma_2^2$, se reduce a $F = S_1^2/S_2^2$.
+
+El valor crítico $f_{\alpha}(\nu_1, \nu_2)$ deja el área $\alpha$ a la derecha. La página de tablas trae dos tablas, para $\alpha = 0.05$ y $\alpha = 0.01$, con $\nu_1$ en las columnas y $\nu_2$ en las filas, y con dos decimales. Para la cola izquierda no hay tabla; se usa
+
+$$ f_{1 - \alpha}(\nu_1, \nu_2) = \frac{1}{f_{\alpha}(\nu_2, \nu_1)} $$
+
+con los grados de libertad **intercambiados**.
+
+:::idea
+Con poblaciones normales, $(S_1^2/\sigma_1^2)/(S_2^2/\sigma_2^2)$ es F con $\nu_1 = n_1 - 1$ y $\nu_2 = n_2 - 1$. $f_{\alpha}(\nu_1, \nu_2)$ deja $\alpha$ a la derecha; la cola izquierda sale con $1/f_{\alpha}(\nu_2, \nu_1)$.
+:::
+
+## Ejemplo guiado
+
+**Enunciado.** Halla $f_{0.05}(5, 10)$ y $f_{0.95}(10, 5)$.
+
+**Paso 1.** En la tabla de $\alpha = 0.05$, columna $\nu_1 = 5$ y fila $\nu_2 = 10$: $f_{0.05}(5, 10) = 3.33$.
+
+**Paso 2.** $f_{0.95}(10, 5)$ deja 0.95 a la derecha, es decir, 0.05 a la izquierda. Con el recíproco, intercambiando los grados de libertad:
+
+$$ f_{0.95}(10, 5) = \frac{1}{f_{0.05}(5, 10)} = \frac{1}{3.33} \approx 0.3003 $$
+
+**Comprobación.** R da `qf(0.05, df1 = 5, df2 = 10, lower.tail = FALSE)` = 3.325835 y $f_{0.95}(10, 5) = 0.3006764$. La pequeña diferencia en el segundo viene de usar el 3.33 de la tabla, que tiene solo dos decimales.
+
+**Respuesta:** $\boxed{f_{0.05}(5, 10) = 3.33}$ y $\boxed{f_{0.95}(10, 5) \approx 0.3003}$.
+
+## Errores comunes
+
+:::cuidado
+- **Intercambiar $\nu_1$ y $\nu_2$ al leer la tabla.** $\nu_1$ (numerador) va en la columna y $\nu_2$ (denominador) en la fila; $f_{0.05}(5, 10) \ne f_{0.05}(10, 5)$.
+- **Olvidar intercambiar en el recíproco.** $f_{1 - \alpha}(\nu_1, \nu_2) = 1/f_{\alpha}(\nu_2, \nu_1)$, con el orden al revés.
+- **Usar $n$ en lugar de $n - 1$.** Cada grado de libertad es el tamaño de su muestra menos uno.
+- **Aplicarla sin poblaciones normales.** La F es muy sensible a esa suposición.
+:::
+
+## En la práctica
+
+:::practica
+En R, `qf(a, df1 = v1, df2 = v2, lower.tail = FALSE)` da $f_{a}(v_1, v_2)$ y `pf(f, df1 = v1, df2 = v2, lower.tail = FALSE)` el área a la derecha de `f`. Con el programa no hace falta el recíproco. La F compara la variabilidad de dos máquinas, dos proveedores o dos métodos de medición, y es la base del análisis de varianza.
+:::
+
+```r
+qf(0.05, df1 = 5, df2 = 10, lower.tail = FALSE)
+qf(0.95, df1 = 10, df2 = 5, lower.tail = FALSE)
+```
+
+```salida
+[1] 3.325835
+[1] 0.3006764
+```
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+Halla $f_{0.05}(10, 15)$.
+
+:::solucion
+**Paso 1.** Tabla de $\alpha = 0.05$, columna $\nu_1 = 10$, fila $\nu_2 = 15$.
+
+**Paso 2.** La tabla da 2.54.
+
+**Comprobación.** Es mayor que 1, como todo valor crítico de la cola derecha con $\alpha$ pequeño.
+
+**Respuesta:** $\boxed{f_{0.05}(10, 15) = 2.54}$
+:::
+
+### Ejercicio 2 (nivel 2)
+
+Halla $f_{0.95}(5, 10)$.
+
+:::solucion
+**Paso 1.** Con el recíproco: $f_{0.95}(5, 10) = 1/f_{0.05}(10, 5)$.
+
+**Paso 2.** Tabla de 0.05, columna $\nu_1 = 10$, fila $\nu_2 = 5$: 4.74. Entonces $1/4.74 \approx 0.2110$.
+
+**Comprobación.** Con R, `qf(0.95, df1 = 5, df2 = 10, lower.tail = FALSE)` da 0.2111904. La diferencia en la última cifra viene de que la tabla F tiene dos decimales (R da 4.735063 en lugar de 4.74).
+
+**Respuesta:** $\boxed{f_{0.95}(5, 10) \approx 0.2110}$
+:::
+
+### Ejercicio 3 (nivel 3)
+
+Se tomaron 10 botellas de cada máquina y las varianzas salieron $s_1^2 = 2.5$ y $s_2^2 = 1.0$ mL². Si las dos máquinas tuvieran la misma varianza, ¿qué tan raro sería un cociente así o mayor? Usa la tabla y la salida de este programa.
+
+```r
+pf(2.5, df1 = 9, df2 = 9, lower.tail = FALSE)
+```
+
+```salida
+[1] 0.09422703
+```
+
+:::solucion
+**Paso 1.** Con varianzas iguales, $f = s_1^2/s_2^2 = 2.5$, con $\nu_1 = \nu_2 = 9$.
+
+**Paso 2.** La tabla de 0.05, columna 9 y fila 9, da $f_{0.05}(9, 9) = 3.18$. Como $2.5 < 3.18$, el área a la derecha de 2.5 pasa de 0.05.
+
+**Paso 3.** El programa da el área exacta: $P(F > 2.5) \approx 0.0942$.
+
+**Comprobación.** Pasa aproximadamente 9 de cada 100 veces aunque las máquinas sean iguales: con muestras de 10, una varianza 2.5 veces mayor no basta para asegurar que una máquina es más irregular.
+
+**Respuesta:** $\boxed{P(F > 2.5) \approx 0.0942}$; no es muy raro.
+:::
+
+## Resumen
+
+- Con poblaciones normales, $(S_1^2/\sigma_1^2)/(S_2^2/\sigma_2^2)$ es F con $\nu_1 = n_1 - 1$ y $\nu_2 = n_2 - 1$.
+- $f_{\alpha}(\nu_1, \nu_2)$ deja $\alpha$ a la derecha; $\nu_1$ en la columna y $\nu_2$ en la fila.
+- Cola izquierda: $f_{1 - \alpha}(\nu_1, \nu_2) = 1/f_{\alpha}(\nu_2, \nu_1)$.
+- En R, `qf` y `pf` con `lower.tail = FALSE`.

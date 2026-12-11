@@ -1,0 +1,162 @@
+# Energía en el campo magnético
+
+En la lección "Energía en el campo eléctrico" viste que cargar un capacitor cuesta trabajo y que ese trabajo queda guardado en el campo eléctrico. Con un inductor pasa lo mismo, pero con el campo magnético. Es la última lección de la materia, y cierra la comparación entre los dos campos.
+
+## La idea
+
+Cuando la corriente de un inductor empieza a crecer, su flujo crece y aparece una fuerza electromotriz (fem) que se opone, por la ley de Lenz. Para que la corriente siga subiendo, la fuente tiene que empujar contra esa fem, y eso cuesta trabajo. Ese trabajo no se pierde: queda guardado en el campo magnético. Si después la corriente baja, el campo devuelve la energía.
+
+:::analogia
+Piensa en una rueda pesada que pones a girar. Cuesta esfuerzo llevarla hasta su velocidad, pero ese esfuerzo queda en el giro. Si la conectas a algo, te lo devuelve mientras frena.
+:::
+
+## Cómo se escribe
+
+### La energía de un inductor
+
+Supón que la corriente ya vale $i$ y sube un poquito, $di$. La fem del inductor tiene tamaño $L\,\dfrac{di}{dt}$, y en ese tiempo pasa la carga $i\,dt$. El trabajo para empujarla es $L\,\dfrac{di}{dt} \cdot i\,dt = L\,i\,di$. Sumando desde cero hasta la corriente final $I$:
+
+$$ W = \int_0^I L\,i\,di = \frac{1}{2}\,L\,I^2 $$
+
+en joules. El $\dfrac{1}{2}$ aparece por la misma razón que en el capacitor: la fem no valió lo mismo todo el tiempo. Con $L = \dfrac{N\,\Phi}{I}$ y $\mathcal{F} = N\,I$, también se escribe $W = \dfrac{1}{2}\,\Phi\,\mathcal{F}$.
+
+### La energía en el campo
+
+Toma un solenoide largo, con un núcleo de permeabilidad $\mu$, $N$ vueltas, largo $\ell$ y corte $S$. Por la lección "Cálculo de la inductancia propia", $L = \dfrac{\mu\,N^2 S}{\ell}$, y dentro $B = \mu\,\dfrac{N}{\ell}\,I$. Entonces
+
+$$ W = \frac{1}{2} \cdot \frac{\mu\,N^2 S}{\ell} \cdot I^2 = \frac{B^2}{2\mu} \cdot S\,\ell $$
+
+y $S\,\ell$ es el volumen donde está el campo. La densidad de energía es
+
+$$ w = \frac{B^2}{2\mu} = \frac{1}{2}\,B\,H $$
+
+en J/m³. Como en el campo eléctrico, vale para cualquier forma del campo, en materiales lineales, y la energía total es $\int_v w\,dv$.
+
+### Por qué casi todo está en el aire
+
+En un núcleo con entrehierro, el mismo flujo pasa por el hierro y por el aire, con el mismo corte: $B$ es igual en los dos. Pero $w = \dfrac{B^2}{2\mu}$ divide entre $\mu$, y el aire tiene una permeabilidad miles de veces menor. Cada metro cúbico de aire guarda miles de veces más energía que uno de hierro.
+
+![Núcleo con entrehierro: dónde está la energía](fig-energia-en-el-campo-magnetico-01.svg)
+<!-- FIGURA:
+Tipo: ilustración de un núcleo magnético. Mide 340 unidades de ancho.
+Elementos: el núcleo con entrehierro de `fig-reluctancia-y-circuitos-magneticos-02.svg` (marco rectangular de doble línea, inductor de cuatro trazos en la columna izquierda con dos cables hacia la izquierda terminados en círculos pequeños sin relleno, y la columna derecha cortada a media altura por un entrehierro horizontal). Sin la línea punteada del camino del flujo y sin el circuito análogo. El núcleo va en la parte izquierda de la figura, para dejar sitio a los rótulos de la derecha. El entrehierro, destacado con el contorno en doble línea de la viñeta "Destacar una parte" de la sección 6 del 04b.
+Valores: ninguno.
+Flechas: ninguna.
+Etiquetas: todas en horizontal. A la derecha del núcleo, por fuera, a la altura del entrehierro, en dos renglones, "entrehierro" y debajo "91 % de la energía". Dentro del hueco del núcleo, "hierro: 9 %".
+-->
+
+:::idea
+Un inductor con corriente $I$ guarda
+
+$$ W = \frac{1}{2}\,L\,I^2 $$
+
+en su campo magnético, a razón de $w = \dfrac{B^2}{2\mu} = \dfrac{1}{2}\,B\,H$ joules por metro cúbico. Con el mismo $B$, el aire guarda mucha más energía por metro cúbico que el hierro.
+:::
+
+## Ejemplo guiado
+
+### Ejemplo 1. Un inductor con núcleo
+
+**Enunciado.** El inductor de 1.25 H de la lección "Cálculo de la inductancia propia", de 500 vueltas, lleva 0.4 A. Calcula la energía que guarda.
+
+**Paso 1.** $W = \dfrac{1}{2} \cdot 1.25 \cdot 0.4^2 = 0.100$ J.
+
+**Comprobación.** Con 0.4 A, $\mathcal{F} = 200$ Av y $\Phi = 1$ mWb: $\dfrac{1}{2} \cdot 0.001 \cdot 200 = 0.100$ J.
+
+**Respuesta:** $\boxed{W = 0.100\ \text{J}}$
+
+### Ejemplo 2. El entrehierro y el hierro
+
+**Enunciado.** En el ejemplo 2 de "Reluctancia y circuitos magnéticos", el núcleo tiene 400 mm de hierro con $\mu_r = 3978$, un entrehierro de 1 mm, corte de $4 \times 10^{-4}$ m² y 100 Av. El flujo es de 45.7 μWb. Calcula la energía en el entrehierro y en el hierro.
+
+**Paso 1. El campo,** igual en los dos: $B = \dfrac{4.568 \times 10^{-5}}{4 \times 10^{-4}} \approx 0.114$ T.
+
+**Paso 2. El entrehierro:**
+
+$$ w = \frac{0.1142^2}{2 \cdot 1.257 \times 10^{-6}}\ \text{J/m}^3 \approx 5.19 \times 10^{3}\ \text{J/m}^3 $$
+
+por un volumen de $0.001 \cdot 4 \times 10^{-4} = 4 \times 10^{-7}$ m³, que da 2.08 mJ.
+
+**Paso 3. El hierro.** Con $\mu = 5.000 \times 10^{-3}$ H/m, $w \approx 1.30$ J/m³, por $0.4 \cdot 4 \times 10^{-4} = 1.6 \times 10^{-4}$ m³: 0.209 mJ.
+
+**Paso 4. El total:** $2.08 + 0.209 \approx 2.28$ mJ. El entrehierro guarda el 91 %.
+
+**Comprobación.** $\dfrac{1}{2}\,\Phi\,\mathcal{F} = \dfrac{1}{2} \cdot 4.568 \times 10^{-5} \cdot 100 \approx 2.28$ mJ.
+
+**Respuesta:** $\boxed{2.08\ \text{mJ}}$ en el entrehierro y $\boxed{0.209\ \text{mJ}}$ en el hierro: 1 mm de aire guarda casi diez veces más que 400 mm de hierro.
+
+## Errores comunes
+
+:::cuidado
+- **Olvidar el $\dfrac{1}{2}$.** La fem fue creciendo con la corriente, no valió su valor final todo el tiempo.
+- **Dividir entre $\mu_0$ en el hierro.** Cada parte lleva su propia permeabilidad.
+- **Pensar que la energía está en el hierro porque ahí está casi todo el núcleo.** Con el mismo $B$, el aire guarda mucho más por metro cúbico.
+- **Elevar al cuadrado con el prefijo puesto.** En teslas, 0.114 al cuadrado es 0.0130; en militeslas, 114 al cuadrado es casi 13 000.
+:::
+
+## En la práctica
+
+:::practica
+Algunas fuentes de alimentación guardan energía en un inductor en cada ciclo y la sueltan en el siguiente. Esos inductores llevan entrehierro a propósito: como la energía se guarda en el aire, un entrehierro bien medido deja guardar más energía sin que el hierro se sature.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+Dentro de un solenoide de aire el campo vale 0.5 T. Calcula la densidad de energía.
+
+:::solucion
+**Paso 1.** $w = \dfrac{0.5^2}{2 \cdot 1.257 \times 10^{-6}}\ \text{J/m}^3 \approx 9.94 \times 10^{4}$ J/m³.
+
+**Comprobación.** $H = \dfrac{0.5}{1.257 \times 10^{-6}} \approx 3.98 \times 10^{5}$ A/m y $\dfrac{1}{2} \cdot 0.5 \cdot 3.98 \times 10^{5} \approx 9.94 \times 10^{4}$ J/m³.
+
+**Respuesta:** $\boxed{w = 99.4\ \text{kJ/m}^3}$
+:::
+
+### Ejercicio 2 (nivel 2)
+
+Un coaxial de aire tiene conductores de radios 1 mm y 4 mm, 10 m de largo, y lleva 100 A. Con la inductancia por metro de "Cálculo de la inductancia propia", calcula la energía entre los conductores.
+
+:::solucion
+**Paso 1.** $L = 0.2773\ \mu\text{H/m} \cdot 10\ \text{m} = 2.773\ \mu$H.
+
+**Paso 2.** $W = \dfrac{1}{2} \cdot 2.773 \times 10^{-6} \cdot 100^2\ \text{J} \approx 13.9$ mJ.
+
+**Comprobación.** Por metro: $\dfrac{1}{2} \cdot 0.2773 \times 10^{-6} \cdot 10^{4} \approx 1.39$ mJ, y por 10 m, 13.9 mJ.
+
+**Respuesta:** $\boxed{W = 13.9\ \text{mJ}}$
+:::
+
+### Ejercicio 3 (nivel 3)
+
+Un coaxial de aire de 1 m tiene conductores de radios 1 mm y 4 mm y lleva 10 A.
+
+a) Suma la energía del campo entre los conductores, por cascarones cilíndricos de radio $r$ y grosor $dr$.
+
+b) Con $W = \dfrac{1}{2}\,L\,I^2$, saca la inductancia y compárala con la de "Cálculo de la inductancia propia".
+
+:::solucion
+**Paso 1. El campo y la densidad:** $B = \dfrac{\mu_0\,I}{2\pi r}$ y $w = \dfrac{\mu_0\,I^2}{8\pi^2 r^2}$.
+
+**Paso 2. Un cascarón** de 1 m tiene volumen $2\pi r\,dr$. Su energía es $w \cdot 2\pi r\,dr = \dfrac{\mu_0\,I^2}{4\pi}\,\dfrac{dr}{r}$.
+
+**Paso 3. Sumando** de 1 mm a 4 mm:
+
+$$ W = \frac{\mu_0\,I^2}{4\pi}\ln\frac{0.004}{0.001} = \frac{1.257 \times 10^{-6} \cdot 100}{4\pi} \cdot 1.386\ \text{J} \approx 13.9\ \mu\text{J} $$
+
+**Paso 4. La inductancia:** $L = \dfrac{2W}{I^2} = \dfrac{2 \cdot 1.387 \times 10^{-5}}{100}\ \text{H} \approx 0.277$ μH.
+
+**Comprobación.** Es $\dfrac{\mu_0}{2\pi}\ln 4$ por metro, lo mismo que salió con el flujo.
+
+**Respuesta:** a) $\boxed{W = 13.9\ \mu\text{J}}$; b) $\boxed{L = 0.277\ \mu\text{H}}$, igual que con el flujo.
+:::
+
+## Resumen
+
+- Hacer crecer la corriente de un inductor cuesta trabajo contra su fem, y ese trabajo queda en el campo: $W = \dfrac{1}{2}\,L\,I^2 = \dfrac{1}{2}\,\Phi\,\mathcal{F}$.
+- La densidad de energía es $w = \dfrac{B^2}{2\mu} = \dfrac{1}{2}\,B\,H$, en J/m³, y la total es $\int_v w\,dv$.
+- Con el mismo $B$, el aire guarda miles de veces más energía por metro cúbico que el hierro: en un núcleo con entrehierro, casi toda está en el aire.
+- La energía da otro camino para calcular la inductancia: $L = \dfrac{2W}{I^2}$.
+
+Con esta lección termina la materia. Empezaste con vectores e integrales, seguiste con el campo eléctrico de las cargas quietas, las corrientes y el campo magnético, y terminaste con campos que cambian en el tiempo y se crean uno a otro. Lo que sigue, si quieres ir más allá, son las ecuaciones de Maxwell completas y las ondas electromagnéticas.

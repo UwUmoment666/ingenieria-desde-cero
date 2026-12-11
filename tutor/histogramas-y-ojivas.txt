@@ -1,0 +1,163 @@
+# Histograma, polígono de frecuencias y ojiva
+
+Una tabla de frecuencias tiene los números; una gráfica deja ver la forma de un golpe. En esta lección dibujas la tabla de "Tablas de frecuencias" de tres maneras: como histograma, como polígono de frecuencias y como ojiva, y aprendes qué pregunta responde cada una.
+
+## La idea
+
+El **histograma** pone una barra por clase, con la altura de su frecuencia. Las barras van **pegadas**, sin hueco, porque las clases son intervalos seguidos de una misma recta: donde termina una empieza la otra. En "Histogramas y gráficas de barras" de Fundamentos de programación lo dibujaste con matplotlib; aquí importa leerlo.
+
+En un histograma miras tres cosas: dónde está el **centro** (la zona de las barras altas), cuánto se **dispersan** los datos (qué tan ancha es la zona con barras) y su **forma** (si un lado tiene una cola más larga que el otro).
+
+El **polígono de frecuencias** une con segmentos los puntos (marca de clase, frecuencia), y se cierra bajando al eje en las marcas de una clase vacía a cada lado. Dibuja el mismo perfil que el histograma, y sirve para comparar dos grupos en los mismos ejes.
+
+La **ojiva** responde otra pregunta: cuántos datos quedan por debajo de un valor. Une los puntos (límite superior de cada clase, frecuencia acumulada), empezando en 0 en el límite inferior de la primera clase. Siempre sube o se queda plana, y termina en $n$.
+
+:::analogia
+El histograma es una foto de cuántos hay en cada tramo; la ojiva es un contador que va sumando mientras recorres la recta de izquierda a derecha.
+:::
+
+## Cómo se escribe
+
+Con los 20 voltajes de "Tablas de frecuencias": clases de 0.5 V desde 4.0 V, frecuencias 3, 7, 6, 3 y 1, y acumuladas 3, 10, 16, 19 y 20.
+
+![Histograma y polígono de frecuencias de los 20 voltajes](fig-histogramas-y-ojivas-01.svg)
+<!-- FIGURA:
+Tipo: gráfica, histograma con polígono de frecuencias, ancho 340.
+Elementos: eje horizontal con rótulo "voltaje (V)" debajo, marcas en 3.5, 4.0, 4.5, 5.0, 5.5, 6.0, 6.5 y 7.0. Eje vertical con rótulo "frecuencia" encima de su extremo superior, marcas en 0, 2, 4, 6 y 8. Cinco barras pegadas, sin hueco, sin relleno, con contorno de línea continua: de 4.0 a 4.5 con altura 3, de 4.5 a 5.0 con altura 7, de 5.0 a 5.5 con altura 6, de 5.5 a 6.0 con altura 3 y de 6.0 a 6.5 con altura 1. Encima, el polígono de frecuencias en línea discontinua: puntos llenos en (3.75, 0), (4.25, 3), (4.75, 7), (5.25, 6), (5.75, 3), (6.25, 1) y (6.75, 0), unidos por segmentos rectos en ese orden.
+Valores: los de las alturas.
+Flechas: ninguna.
+Etiquetas: ninguna además de los ejes.
+-->
+
+![Ojiva de los 20 voltajes](fig-histogramas-y-ojivas-02.svg)
+<!-- FIGURA:
+Tipo: gráfica, ojiva, ancho 340.
+Elementos: eje horizontal con rótulo "voltaje (V)" debajo, marcas en 4.0, 4.5, 5.0, 5.5, 6.0 y 6.5. Eje vertical con rótulo "acumulada" encima de su extremo superior, marcas en 0, 5, 10, 15 y 20. Una línea continua de segmentos rectos que une los puntos llenos (4.0, 0), (4.5, 3), (5.0, 10), (5.5, 16), (6.0, 19) y (6.5, 20).
+Valores: en x = 5.2, una línea vertical punteada desde el eje hasta la ojiva (altura 12.4) y desde ese punto una línea horizontal punteada hasta el eje vertical.
+Flechas: ninguna.
+Etiquetas: "12.4" junto al eje vertical, a la altura de la línea horizontal punteada, a la derecha del eje. "5.2" debajo del eje horizontal, en una segunda línea, debajo de los números de las marcas.
+-->
+
+Para leer la ojiva en un punto que no es un límite de clase, se une con una recta entre los dos límites vecinos. Si $x$ está en la clase que empieza en $L$, de ancho $w$, con frecuencia $f$ y acumulada $A$ hasta la clase anterior:
+
+$$ \text{datos debajo de } x \approx A + \frac{x - L}{w} \cdot f $$
+
+Es suponer que los datos de la clase están repartidos parejo dentro de ella.
+
+:::idea
+El histograma muestra centro, dispersión y forma con barras pegadas; el polígono une las marcas de clase; la ojiva acumula y dice cuántos datos quedan por debajo de un valor.
+:::
+
+## Ejemplo guiado
+
+**Enunciado.** Con la ojiva de los 20 voltajes, estima cuántas lecturas son menores que 5.2 V. Después cuéntalas en los datos: 4.1, 4.3, 4.4, 4.5, 4.6, 4.7, 4.8, 4.8, 4.9, 4.9, 5.0, 5.1, 5.2, 5.2, 5.3, 5.4, 5.6, 5.7, 5.9, 6.2.
+
+**Paso 1. Ubicar la clase.** 5.2 está en la clase de 5.0 a 5.5: $L = 5.0$, $w = 0.5$, $f = 6$, y la acumulada hasta 5.0 es $A = 10$.
+
+**Paso 2. Interpolar.** $10 + \dfrac{5.2 - 5.0}{0.5} \cdot 6 = 10 + 0.4 \cdot 6 = 12.4$, unas 12 lecturas.
+
+**Paso 3. Contar.** Menores que 5.2: de 4.1 a 5.1 hay 12 datos.
+
+**Comprobación.** En la figura de la ojiva, la línea punteada que sube desde 5.2 llega a 12.4, entre las acumuladas 10 (en 5.0) y 16 (en 5.5), como debe ser.
+
+**Respuesta:** la ojiva estima $\boxed{12}$ lecturas menores que 5.2 V, y contando son 12.
+
+## Errores comunes
+
+:::cuidado
+- **Dejar huecos entre las barras de un histograma.** Los huecos son de la gráfica de barras de una variable cualitativa; en un histograma las clases se tocan.
+- **Dibujar la ojiva en las marcas de clase.** La acumulada de una clase se alcanza al final de la clase, así que va en el límite superior, no en el punto medio.
+- **Empezar la ojiva en la primera frecuencia.** Arranca en 0, en el límite inferior de la primera clase.
+- **Leer la altura de una barra como un porcentaje.** Es una frecuencia; para el porcentaje hay que dividir entre $n$.
+:::
+
+## En la práctica
+
+:::practica
+En R, `hist` dibuja el histograma. Con `plot = FALSE` no dibuja y entrega sus números: `$mids` son las marcas de clase y `$counts` las frecuencias. Igual que con `cut`, se escribe `right = FALSE` para que cada clase incluya su límite inferior. El tallo y hojas, otra gráfica clásica para pocos datos, se pide con `stem`, pero no se usa en este sitio.
+:::
+
+```r
+v20 <- c(4.1, 4.3, 4.4, 4.5, 4.6, 4.7, 4.8, 4.8, 4.9,
+         4.9, 5.0, 5.1, 5.2, 5.2, 5.3, 5.4, 5.6, 5.7,
+         5.9, 6.2)
+h <- hist(v20, breaks = seq(4, 6.5, by = 0.5),
+          right = FALSE, plot = FALSE)
+h$mids
+h$counts
+cumsum(h$counts)
+```
+
+```salida
+[1] 4.25 4.75 5.25 5.75 6.25
+[1] 3 7 6 3 1
+[1]  3 10 16 19 20
+```
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+Dos histogramas tienen cinco clases del mismo ancho. El primero tiene frecuencias 2, 5, 9, 5 y 2; el segundo, 9, 6, 3, 2 y 1. Di para cada uno dónde está su centro y si tiene una cola más larga hacia algún lado.
+
+:::solucion
+**Paso 1.** Primero: la barra más alta está en la clase del medio y las demás bajan igual a los dos lados (5 y 5, 2 y 2). Es simétrico, con centro en la tercera clase.
+
+**Paso 2.** Segundo: la barra más alta es la primera y las frecuencias bajan poco a poco hacia la derecha (6, 3, 2, 1). Tiene el centro a la izquierda y una cola larga hacia la derecha.
+
+**Comprobación.** Los dos suman 23 y 21 datos; lo que cambia no es cuántos hay, sino cómo se reparten.
+
+**Respuesta:** el primero es simétrico, centrado en la clase del medio; el segundo tiene su centro en la primera clase y una cola larga hacia la derecha.
+:::
+
+### Ejercicio 2 (nivel 2)
+
+Una tabla tiene clases de 0 a 10, 10 a 20, 20 a 30 y 30 a 40, con frecuencias acumuladas 4, 13, 22 y 25. Con la ojiva, estima el valor que deja la mitad de los datos por debajo.
+
+:::solucion
+**Paso 1.** La mitad de $n = 25$ es 12.5. La acumulada pasa de 4 (en 10) a 13 (en 20), así que el valor está en la clase de 10 a 20, con $f = 13 - 4 = 9$.
+
+**Paso 2.** Se despeja $x$ de $4 + \dfrac{x - 10}{10} \cdot 9 = 12.5$: $x - 10 = \dfrac{8.5}{9} \cdot 10 \approx 9.444$, y $x \approx 19.44$.
+
+**Comprobación.** $4 + \dfrac{19.44 - 10}{10} \cdot 9 = 4 + 8.50 = 12.50$.
+
+**Respuesta:** la mitad de los datos queda por debajo de $\boxed{19.4}$, aproximadamente.
+:::
+
+### Ejercicio 3 (nivel 3)
+
+Este programa resume 20 tiempos de espera, en minutos (datos inventados). Con la salida: (a) da los puntos del polígono de frecuencias, incluidos los dos de cierre; (b) describe la forma; (c) di cuántos esperaron menos de 4 min y estima con la ojiva cuántos esperaron menos de 5 min.
+
+```r
+espera <- c(0.3, 0.5, 0.8, 1.1, 1.2, 1.4, 1.7, 1.9, 2.1,
+            2.4, 2.6, 3.0, 3.3, 3.8, 4.2, 4.9, 5.5, 6.1,
+            7.4, 9.6)
+h <- hist(espera, breaks = seq(0, 10, by = 2),
+          right = FALSE, plot = FALSE)
+h$mids
+h$counts
+```
+
+```salida
+[1] 1 3 5 7 9
+[1] 8 6 3 2 1
+```
+
+:::solucion
+**Paso 1 (a).** La primera línea da las marcas y la segunda las frecuencias. Los puntos son (1, 8), (3, 6), (5, 3), (7, 2) y (9, 1), y se cierra en las marcas de las clases vacías vecinas, de ancho 2: (−1, 0) y (11, 0). El −1 no es un tiempo de espera: es solo el borde donde la gráfica baja al eje.
+
+**Paso 2 (b).** La frecuencia más alta está en la primera clase y baja poco a poco: la mayoría espera poco y unos pocos esperan mucho. Cola larga a la derecha.
+
+**Paso 3 (c).** Menos de 4 min son las clases de 0 a 2 y de 2 a 4: $8 + 6 = 14$. Para 5 min: está en la clase de 4 a 6, con $f = 3$: $14 + \dfrac{5 - 4}{2} \cdot 3 = 15.5$, unos 16.
+
+**Comprobación.** Contando en el vector, los menores que 5 van de 0.3 a 4.9: 16 datos.
+
+**Respuesta:** (a) (−1, 0), (1, 8), (3, 6), (5, 3), (7, 2), (9, 1), (11, 0); (b) cola larga a la derecha; (c) 14 esperaron menos de 4 min y la ojiva estima $\boxed{16}$ con menos de 5 min.
+:::
+
+## Resumen
+
+- Histograma: barras pegadas, una por clase; se lee su centro, su dispersión y su forma.
+- Polígono de frecuencias: une (marca, frecuencia) y se cierra en el eje a los dos lados.
+- Ojiva: une (límite superior, acumulada) desde 0; sube hasta $n$.
+- Entre dos límites, la ojiva se lee con una recta: $A + \frac{x - L}{w} \cdot f$.

@@ -1,0 +1,221 @@
+# Definir y llamar una función
+
+Hasta ahora, si querías hacer lo mismo dos veces, copiabas las mismas líneas dos veces. En esta lección aprendes a darle un nombre a un grupo de instrucciones para usarlo cuantas veces quieras, escribiéndolo una sola vez.
+
+## La idea
+
+Ya usas funciones desde la primera lección: `print`, `len`, `input`. Alguien las escribió una vez, les puso nombre, y tú solo las **llamas** cuando las necesitas. Ahora vas a escribir las tuyas.
+
+Una **función** es un bloque de instrucciones con nombre. Escribirla se llama **definirla**, y definirla no ejecuta nada: solo le enseña a Python el nombre y lo que tiene que hacer. Las instrucciones se ejecutan cuando la **llamas**, y se ejecutan de nuevo cada vez que la vuelves a llamar.
+
+:::analogia
+Es como una receta escrita en un cuaderno. Escribirla no cocina nada. Cada vez que dices "haz la receta del arroz", alguien sigue los pasos desde el primero hasta el último.
+:::
+
+## Cómo se escribe
+
+```python
+def nombre_de_la_funcion():
+    instruccion_1
+    instruccion_2
+```
+
+- `def` avisa que empieza una definición.
+- Después va el nombre, con las mismas reglas que una variable. Por costumbre, empieza con un verbo, porque una función hace algo: `mostrar_menu`, `dibujar_linea`.
+- Luego van los paréntesis, que en esta lección quedan vacíos, y los dos puntos.
+- El **cuerpo** es todo lo que va debajo con sangría de 4 espacios. La función termina en la primera línea que vuelve a empezar en el borde.
+
+Para llamarla escribes su nombre con los paréntesis:
+
+```python
+nombre_de_la_funcion()
+```
+
+Python lee el programa de arriba abajo. Cuando encuentra el `def`, guarda la función sin ejecutarla. Cuando encuentra la llamada, salta al cuerpo, lo ejecuta entero y vuelve a la línea que sigue a la llamada.
+
+:::idea
+`def nombre():` con el cuerpo sangrado define una función y no ejecuta nada. `nombre()` la llama: ejecuta el cuerpo y vuelve. Se define una vez y se llama cuantas veces haga falta, siempre después de definirla.
+:::
+
+## Ejemplo guiado
+
+**Enunciado.** Un reporte de laboratorio muestra un encabezado de tres líneas antes de cada práctica: una línea de 30 signos `=`, el texto `Laboratorio de Circuitos` y otra línea de 30 signos `=`. Escribe una función que muestre el encabezado y úsala antes de las prácticas 1 y 2.
+
+**Paso 1. Definir la función.** Las tres líneas van en el cuerpo. `"=" * 30` repite el signo 30 veces, como viste con las cadenas.
+
+```python
+def mostrar_encabezado():
+    print("=" * 30)
+    print("Laboratorio de Circuitos")
+    print("=" * 30)
+```
+
+**Paso 2. Llamarla dos veces.** Debajo de la definición, sin sangría:
+
+```python
+def mostrar_encabezado():
+    print("=" * 30)
+    print("Laboratorio de Circuitos")
+    print("=" * 30)
+
+
+mostrar_encabezado()
+print("Práctica 1: ley de Ohm")
+mostrar_encabezado()
+print("Práctica 2: divisor de voltaje")
+```
+
+```salida
+==============================
+Laboratorio de Circuitos
+==============================
+Práctica 1: ley de Ohm
+==============================
+Laboratorio de Circuitos
+==============================
+Práctica 2: divisor de voltaje
+```
+
+Las dos líneas en blanco después de la definición no son obligatorias para Python, pero la guía de estilo PEP 8 las pide: separan a la vista cada función del resto del programa.
+
+**Comprobación.** El título `Laboratorio de Circuitos` aparece dos veces, una por cada llamada, y la salida tiene 8 líneas: $2 \cdot 3$ del encabezado más las 2 de las prácticas.
+
+**Respuesta:** el programa de arriba. Si mañana el encabezado cambia, se corrige en un solo lugar.
+
+## Errores comunes
+
+:::cuidado
+- **Olvidar los paréntesis al llamar.** `mostrar_encabezado` sin `()` no ejecuta la función ni da error: el programa sigue como si esa línea no estuviera.
+- **Olvidar la sangría del cuerpo.** Python espera un bloque sangrado después de los dos puntos y se detiene con `IndentationError: expected an indented block after function definition on line 1`.
+- **Llamar antes de definir.** Si la llamada está arriba del `def`, Python todavía no conoce el nombre: `NameError: name 'mostrar_encabezado' is not defined`.
+- **Olvidar los dos puntos** al final de la línea del `def`: es un `SyntaxError`.
+:::
+
+## En la práctica
+
+:::practica
+Cualquier programa más largo que una pantalla se escribe con funciones. Si te das cuenta de que estás copiando y pegando las mismas líneas, es la señal de que esas líneas quieren ser una función. En la lección siguiente las funciones reciben datos y devuelven resultados, y ahí se vuelven de verdad útiles.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+¿Qué muestra este programa?
+
+```python
+def a():
+    print("A")
+
+
+print("B")
+a()
+print("C")
+a()
+```
+
+:::solucion
+**Paso 1.** El `def` solo guarda la función: no muestra nada.
+
+**Paso 2.** Luego se ejecuta, en orden: `print("B")`, la llamada a `a` (muestra `A`), `print("C")` y otra llamada a `a`.
+
+**Comprobación.** Hay dos llamadas, así que `A` sale dos veces.
+
+**Respuesta:**
+
+```salida
+B
+A
+C
+A
+```
+:::
+
+### Ejercicio 2 (nivel 2)
+
+Este programa tiene un error a propósito. ¿Qué dice el mensaje y cómo se arregla?
+
+```python
+def saludar():
+print("Hola")
+
+
+saludar()
+```
+
+```salida
+IndentationError: expected an indented block after function definition on line 1
+```
+
+:::solucion
+**Paso 1.** El mensaje dice que, después de la definición de función de la línea 1, Python esperaba un bloque sangrado y no lo encontró.
+
+**Paso 2.** El `print` es el cuerpo de la función y tiene que ir con 4 espacios:
+
+```python
+def saludar():
+    print("Hola")
+
+
+saludar()
+```
+
+```salida
+Hola
+```
+
+**Comprobación.** Con la sangría, el `print` es parte de `saludar` y se ejecuta en la llamada.
+
+**Respuesta:** falta la sangría del cuerpo; con 4 espacios antes del `print`, el programa muestra `Hola`.
+:::
+
+### Ejercicio 3 (nivel 3)
+
+Escribe dos funciones. `dibujar_linea` muestra 30 guiones. `mostrar_tarjeta` muestra una línea de guiones, el texto `Ana Torres`, el texto `Ingeniería Eléctrica` y otra línea de guiones, y para las líneas llama a `dibujar_linea`. Llama a `mostrar_tarjeta` una vez. Debe mostrar:
+
+```salida
+------------------------------
+Ana Torres
+Ingeniería Eléctrica
+------------------------------
+```
+
+:::solucion
+**Paso 1.** `dibujar_linea` tiene una sola instrucción: `print("-" * 30)`.
+
+**Paso 2.** `mostrar_tarjeta` llama a `dibujar_linea` al principio y al final. Una función puede llamar a otra, igual que tu programa llama a `print`:
+
+```python
+def dibujar_linea():
+    print("-" * 30)
+
+
+def mostrar_tarjeta():
+    dibujar_linea()
+    print("Ana Torres")
+    print("Ingeniería Eléctrica")
+    dibujar_linea()
+
+
+mostrar_tarjeta()
+```
+
+```salida
+------------------------------
+Ana Torres
+Ingeniería Eléctrica
+------------------------------
+```
+
+**Comprobación.** Cuando Python ejecuta `mostrar_tarjeta`, en su primera línea salta a `dibujar_linea`, la termina y vuelve. Por eso los guiones salen antes que el nombre. Las dos funciones se definen antes de la llamada de la última línea, que es cuando hacen falta.
+
+**Respuesta:** el programa de arriba.
+:::
+
+## Resumen
+
+- Una función es un bloque de instrucciones con nombre.
+- `def nombre():` la define, con el cuerpo sangrado 4 espacios; definirla no ejecuta nada.
+- `nombre()` la llama: ejecuta el cuerpo entero y vuelve a la línea siguiente.
+- Se define una vez, antes de llamarla, y se llama cuantas veces haga falta.
+- Una función puede llamar a otra.

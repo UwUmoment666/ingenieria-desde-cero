@@ -1,0 +1,308 @@
+# Notación científica y redondeo
+
+Ya sabes leer una potencia de diez y usar prefijos. Pero hay números que ningún prefijo alcanza a escribir, y hay cuentas en las que las potencias de diez se multiplican y se dividen entre sí. En esta lección aprendes a escribir esos números en notación científica, a operar con ellos y a decidir con cuántas cifras entregas un resultado.
+
+## La idea
+
+Los prefijos que usa este sitio van de pico a giga. Para un número que cae fuera de ese intervalo no sirven, y tampoco sirven cuando cuentas cosas en lugar de medirlas: las gotas de una nube o los granos de arena de una playa no llevan unidad a la que pegarle un prefijo.
+
+Escribir esos números con todos sus ceros no ayuda. Son difíciles de leer, y lo que de verdad importa de ellos son dos cosas: sus primeras cifras y su tamaño. La notación científica escribe solo eso. Deja unas pocas cifras y pone al lado una potencia de diez que dice el tamaño.
+
+La misma idea responde otra pregunta: con cuántas cifras se escribe un resultado. Una calculadora te da diez, pero casi nunca hacen falta tantas. Te quedas con las primeras y redondeas.
+
+:::analogia
+Nadie dice que una ciudad tiene 3128467 habitantes. Se dice "unos 3.13 millones". Son tres cifras y una palabra que da el tamaño. La notación científica hace lo mismo, con una potencia de diez en lugar de la palabra "millones".
+:::
+
+![Las dos partes de un número en notación científica](fig-notacion-cientifica-y-redondeo-01.svg)
+<!-- FIGURA:
+Tipo: ilustración de un solo número centrado, con una llave horizontal encima y otra debajo que señalan sus dos partes. La etiqueta de la llave de arriba va encima de ella y la de la llave de abajo va debajo, así que las dos etiquetas quedan en alturas distintas y no pueden chocar. Mide 340 unidades de ancho.
+Elementos: el número "6.24 × 10¹⁸" escrito carácter por carácter, cada uno centrado en una casilla invisible. Son seis casillas seguidas y en posiciones fijas, de izquierda a derecha: "6", ".", "2", "4", "×" y "10". El "10" va entero en una sola casilla, con sus dos dígitos juntos, como se escriben normalmente. El 18 es un exponente: va en superíndice, pegado arriba a la derecha del "10", no al borde de su casilla. Hay dos llaves horizontales. La llave de las cifras va debajo del número, del borde izquierdo de la casilla del "6" al borde derecho de la casilla del "4". La llave de la potencia de diez va encima del número, del inicio del "10" hasta el final del exponente, y queda por encima del exponente, sin tocarlo. La casilla del "×" queda sin llave.
+Valores: ninguno aparte del número.
+Flechas: ninguna.
+Etiquetas: todas en horizontal y centradas en el ancho de la figura, no en su llave. Encima de la llave de arriba, en dos líneas: "la potencia de diez" y "dice el tamaño". Debajo de la llave de abajo, en tres líneas: "las cifras", "un solo dígito" y "antes del punto". Lo que nombra cada parte va en seminegrita ("la potencia de diez" y "las cifras") y el resto en letra normal.
+-->
+
+## Cómo se escribe
+
+Un número en notación científica tiene esta forma:
+
+$$ 6.24 \times 10^{18} $$
+
+- A la izquierda van las cifras, con un solo dígito distinto de cero antes del punto.
+- A la derecha va la potencia de diez.
+- Entre las dos va el signo de multiplicar.
+
+### Pasar un número a notación científica
+
+Mueves el punto decimal hasta que quede un solo dígito delante y cuentas cuántos lugares lo moviste. Ese número de lugares es el exponente:
+
+$$ 7200000 = 7.2 \times 10^{6} \qquad 0.0005 = 5 \times 10^{-4} $$
+
+En el primero, el punto se movió seis lugares a la izquierda. En el segundo, cuatro lugares a la derecha. El signo del exponente sale del tamaño del número: es positivo si el número era grande y negativo si era menor que 1.
+
+Una cantidad con prefijo se pasa cambiando el prefijo por su factor, como viste en la lección anterior: $1\ \mu\text{s} = 1 \times 10^{-6}\ \text{s}$.
+
+### Multiplicar y dividir
+
+Las dos partes del número se operan por separado:
+
+- **Para multiplicar,** multiplicas las cifras y sumas los exponentes.
+- **Para dividir,** divides las cifras y restas los exponentes: el de arriba menos el de abajo.
+
+Se ve por qué con dos potencias pequeñas:
+
+$$ 10^{2} \cdot 10^{3} = 100 \cdot 1000 = 100000 = 10^{5} \qquad \frac{10^{5}}{10^{3}} = \frac{100000}{1000} = 100 = 10^{2} $$
+
+Al multiplicar se juntan los ceros, dos más tres. Al dividir se quitan, cinco menos tres.
+
+Con exponentes negativos la regla es la misma, pero hay que cuidar los signos:
+
+- Sumar un negativo es restar: $12 + (-19) = -7$.
+- Restar un negativo es sumar: $-6 - (-19) = -6 + 19 = 13$.
+- Si los exponentes se anulan, queda $10^{0}$, que vale 1.
+
+Un producto completo se escribe con paréntesis:
+
+$$ (2 \times 10^{3}) \cdot (4 \times 10^{-8}) = 8 \times 10^{-5} $$
+
+Las cifras dan $2 \cdot 4 = 8$ y los exponentes suman $3 + (-8) = -5$.
+
+A veces las cifras del resultado no quedan con un solo dígito delante. Entonces reacomodas el número: si mueves el punto un lugar a la derecha, el exponente baja uno, y si lo mueves a la izquierda, sube uno. El número no cambia, porque lo que ganan las cifras lo pierde la potencia.
+
+$$ 0.6242 \times 10^{13} = 6.242 \times 10^{12} $$
+
+![El mismo número escrito con tres potencias de diez distintas](fig-notacion-cientifica-y-redondeo-02.svg)
+<!-- FIGURA:
+Tipo: ilustración con un título arriba, tres renglones de números, uno debajo del otro y alineados por el signo "×", y una etiqueta de cinco líneas al pie. Mide 340 unidades de ancho.
+Elementos: renglón superior: "0.6242 × 10¹³". Renglón central: "6.242 × 10¹²". Renglón inferior: "62.42 × 10¹¹". Los tres se alinean en columnas fijas: el signo "×" va centrado en la misma posición horizontal en los tres renglones, las cifras van alineadas a la derecha y terminan justo antes del "×", y el "10" empieza en la misma posición después del "×". En los tres, el número que sigue al 10 es un exponente (13, 12 y 11): va en superíndice, arriba a la derecha del 10. El renglón central se destaca de dos maneras que no dependen del color: va en seminegrita y dentro de un recuadro. Los otros dos van en letra normal y sin recuadro.
+Valores: ninguno aparte de los tres números.
+Flechas: dos flechas verticales cortas que apuntan hacia abajo, sin texto junto a ellas, a la derecha de los números: una entre el renglón superior y el central y otra entre el central y el inferior.
+Etiquetas: todas en horizontal, centradas y en letra normal. Encima del renglón superior, como título, "es el mismo número". Debajo del renglón inferior, en cinco líneas: "cada flecha: el punto va", "un lugar a la derecha", "y el exponente baja uno", "en el recuadro: un solo", "dígito antes del punto".
+-->
+
+### De notación científica a prefijo
+
+Si el resultado es una cantidad con unidad y hay un prefijo que sirve, se entrega con prefijo. Para llegar a él reacomodas el número hasta que el exponente sea el de un prefijo, que siempre es múltiplo de tres, y las cifras queden entre 1 y 999:
+
+$$ 8.01 \times 10^{-7}\ \text{m} = 801 \times 10^{-9}\ \text{m} = 801\ \text{nm} $$
+
+El punto se movió dos lugares a la derecha y el exponente bajó dos. Como $10^{-9}$ es el prefijo nano, el resultado son 801 nm.
+
+La notación científica se queda para lo demás: los conteos y los números que caen fuera de los prefijos que usa este sitio.
+
+### Cifras significativas y redondeo
+
+Las cifras significativas de un número son las que se cuentan desde el primer dígito distinto de cero. Los ceros de la izquierda solo ubican el punto y no cuentan. Los ceros que están en medio o al final sí cuentan.
+
+![Las cuatro cifras significativas del número 0.004091](fig-notacion-cientifica-y-redondeo-03.svg)
+<!-- FIGURA:
+Tipo: ilustración de un solo número centrado, escrito carácter por carácter, con una llave horizontal encima de su parte izquierda y otra debajo de su parte derecha. Las dos etiquetas quedan en alturas distintas, una arriba y otra abajo. Mide 340 unidades de ancho.
+Elementos: el número "0.004091", con cada carácter centrado en una casilla invisible. Son ocho casillas del mismo ancho, seguidas y en posiciones fijas, de izquierda a derecha: "0", ".", "0", "0", "4", "0", "9", "1". Las cuatro últimas casillas ("4", "0", "9", "1") llevan cada una un recuadro dibujado alrededor del dígito. Las cuatro primeras ("0", ".", "0", "0") van sin recuadro. Todos los caracteres van con la misma letra y el mismo trazo: lo único que distingue a los dos grupos son los recuadros. Hay dos llaves horizontales. La llave de los ceros va encima del número, del borde izquierdo de la primera casilla al borde derecho de la cuarta. La llave de las cifras va debajo del número, del borde izquierdo de la quinta casilla al borde derecho de la octava.
+Valores: encima de cada recuadro, su número de orden: "1" sobre el 4, "2" sobre el 0, "3" sobre el 9 y "4" sobre el 1. Los cuatro números quedan a la misma altura que la llave de los ceros, pero a su derecha, sobre otras casillas, así que no la tocan.
+Flechas: ninguna.
+Etiquetas: todas en horizontal y en letra normal. Encima de la llave de los ceros, "no cuentan", alineada a la izquierda con el inicio de esa llave y un renglón más arriba que los números de orden, para que no choque con ellos aunque sea más ancha que la llave. Debajo de la llave de las cifras, centrada con ella y en dos líneas, "cuatro cifras" y "significativas". Las dos etiquetas nunca quedan en el mismo renglón.
+-->
+
+En este sitio las cifras se manejan con cinco reglas:
+
+- **Tres cifras en el resultado.** Un resultado que no es exacto se entrega redondeado a tres cifras.
+- **Cómo se redondea.** Miras la cuarta cifra. Si es 5 o más, la tercera sube uno. Si es menor que 5, la tercera se queda igual. Así, 2.345 queda 2.35 y 2.344 queda 2.34.
+- **Una sola vez y al final.** Los valores intermedios se llevan con cuatro cifras, para que el redondeo no se acumule. Nunca se redondea un número ya redondeado: 2.3449 es 2.34, pero si primero lo recortas a 2.345 y redondeas otra vez, sale 2.35, que está mal.
+- **El signo del redondeo.** En el paso donde redondeas escribes $\approx$ en lugar de $=$, para avisar que el número ya no es exacto.
+- **Los ceros finales.** Un número exacto se escribe sin ceros de relleno: 2.5. Un cero final después del punto, como en 2.50, avisa que el número está redondeado a tres cifras.
+
+:::idea
+Un número en notación científica tiene dos partes: las cifras y la potencia de diez. Las cifras se operan como números normales y se entregan con tres. Los exponentes se suman al multiplicar y se restan al dividir.
+:::
+
+## Ejemplo guiado
+
+### Ejemplo 1. Una multiplicación que termina en un prefijo
+
+**Enunciado.** Una gota diminuta de agua tiene una masa de $4.2 \times 10^{-9}$ g. Calcula la masa de $5 \times 10^{4}$ gotas iguales.
+
+**Paso 1. Anota lo que conoces y lo que te piden.** Conoces la masa de una gota y cuántas gotas hay. Te piden la masa de todas juntas, que es el número de gotas por la masa de una.
+
+**Paso 2. Escribe el producto.**
+
+$$ (5 \times 10^{4}) \cdot (4.2 \times 10^{-9}\ \text{g}) $$
+
+**Paso 3. Opera cada parte por separado.** Las cifras dan $5 \cdot 4.2 = 21$. Los exponentes se suman: $4 + (-9) = -5$.
+
+$$ (5 \times 10^{4}) \cdot (4.2 \times 10^{-9}\ \text{g}) = 21 \times 10^{-5}\ \text{g} $$
+
+**Paso 4. Pasa el resultado a un prefijo.** Es una cantidad con unidad, así que buscas un exponente que sea el de un prefijo. El más cercano hacia abajo es $-6$, el de micro. Mueves el punto un lugar a la derecha y el exponente baja uno:
+
+$$ 21 \times 10^{-5}\ \text{g} = 210 \times 10^{-6}\ \text{g} = 210\ \mu\text{g} $$
+
+**Comprobación.** Haz el camino al revés: divide la masa total entre la masa de una gota y revisa que salga el número de gotas. Las cifras dan $210 / 4.2 = 50$ y los exponentes se restan: $-6 - (-9) = 3$.
+
+$$ \frac{210 \times 10^{-6}\ \text{g}}{4.2 \times 10^{-9}\ \text{g}} = 50 \times 10^{3} = 5 \times 10^{4} $$
+
+Coincide con el dato del enunciado.
+
+**Respuesta:** $\boxed{210\ \mu\text{g}}$
+
+### Ejemplo 2. Una división que termina en un redondeo
+
+**Enunciado.** Supón que un grano de sal tiene una masa de $6 \times 10^{-5}$ g. ¿Cuántos granos iguales hay en 1 g de sal?
+
+**Paso 1. Anota lo que conoces y lo que te piden.** Te piden un número de granos: la masa total dividida entre la masa de un grano.
+
+**Paso 2. Escribe la división.** El 1 se puede escribir como $1 \times 10^{0}$, porque $10^{0}$ vale 1:
+
+$$ \frac{1 \times 10^{0}\ \text{g}}{6 \times 10^{-5}\ \text{g}} $$
+
+**Paso 3. Opera cada parte por separado.** Las cifras dan $1 / 6 \approx 0.1667$, con cuatro cifras porque todavía es un valor intermedio. Los exponentes se restan: $0 - (-5) = 5$.
+
+$$ \frac{1 \times 10^{0}\ \text{g}}{6 \times 10^{-5}\ \text{g}} \approx 0.1667 \times 10^{5} $$
+
+**Paso 4. Reacomoda el número.** Las cifras tienen que empezar con un dígito distinto de cero. Mueves el punto un lugar a la derecha y el exponente baja uno:
+
+$$ 0.1667 \times 10^{5} = 1.667 \times 10^{4} $$
+
+**Paso 5. Redondea a tres cifras.** La cuarta cifra es 7, así que la tercera sube uno. Son unos $1.67 \times 10^{4}$ granos. Es un conteo, sin unidad, así que se queda en notación científica.
+
+**Comprobación.** Multiplica el número de granos por la masa de uno y revisa que salga la masa total. Las cifras dan $1.67 \cdot 6 = 10.02$ y los exponentes suman $4 + (-5) = -1$.
+
+$$ (1.67 \times 10^{4}) \cdot (6 \times 10^{-5}\ \text{g}) = 10.02 \times 10^{-1}\ \text{g} = 1.002\ \text{g} \approx 1.00\ \text{g} $$
+
+Coincide con el gramo del enunciado. La pequeña diferencia antes de redondear viene de haber redondeado el número de granos a tres cifras.
+
+**Respuesta:** $\boxed{1.67 \times 10^{4}\ \text{granos}}$
+
+## Errores comunes
+
+:::cuidado
+- **Equivocarse con el signo de un exponente negativo.** Restar un negativo es sumar: $-6 - (-19)$ es 13, no $-25$. Revisa el tamaño del resultado: si divides entre un número diminuto, tiene que salir un número enorme.
+- **Sumar los exponentes al dividir.** Al multiplicar se suman y al dividir se restan, el de arriba menos el de abajo.
+- **Redondear antes de tiempo.** Si recortas cada valor intermedio a tres cifras, el error se acumula y el resultado final sale distinto. Lleva cuatro cifras y redondea una sola vez, al final.
+- **Contar los ceros de la izquierda.** 0.0457 tiene tres cifras significativas, no cinco.
+- **Mover el punto y el exponente hacia el mismo lado.** Al reacomodar, si las cifras se hacen más grandes, el exponente baja. Si los dos suben, cambiaste el número.
+- **Dejar el resultado a medias.** $21 \times 10^{-5}$ g no es una respuesta final: una cantidad con unidad se pasa a su prefijo, y un conteo se deja con un solo dígito antes del punto.
+:::
+
+## En la práctica
+
+:::practica
+Muchas calculadoras científicas muestran la potencia de diez con una letra E: si la pantalla dice 6.24E18, el número es $6.24 \times 10^{18}$. También suelen tener una tecla para escribir la potencia directamente, sin teclear el diez. Si después de usarla escribes otra vez "por diez", el resultado queda diez veces más grande.
+
+En la lección siguiente vas a usar todo esto con la carga de un electrón, un número tan pequeño que ningún prefijo sirve para escribirlo.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+a) Escribe 93000000 en notación científica.
+
+b) Escribe 0.00032 en notación científica.
+
+c) Redondea 0.045678 a tres cifras significativas.
+
+:::solucion
+**Paso 1.** Empieza por el literal a). Mueves el punto hasta dejar un solo dígito delante, entre el 9 y el 3. Son siete lugares a la izquierda, y el número era grande, así que el exponente es positivo:
+
+$$ 93000000 = 9.3 \times 10^{7} $$
+
+**Paso 2.** Pasa al literal b). El primer dígito distinto de cero es el 3. Mueves el punto cuatro lugares a la derecha para dejarlo detrás de él. El número era menor que 1, así que el exponente es negativo:
+
+$$ 0.00032 = 3.2 \times 10^{-4} $$
+
+**Paso 3.** Pasa al literal c). Los ceros de la izquierda no cuentan, así que las tres primeras cifras son 4, 5 y 6. La cuarta es 7, que es 5 o más, y la tercera sube uno:
+
+$$ 0.045678 \approx 0.0457 $$
+
+**Comprobación.** Para a) y b), haz el camino al revés moviendo el punto lo que diga el exponente: siete lugares a la derecha en el primero y cuatro a la izquierda en el segundo.
+
+$$ 9.3 \times 10^{7} = 93000000 \qquad 3.2 \times 10^{-4} = 0.00032 $$
+
+Coinciden con los datos. Para c), el resultado tiene tres cifras significativas, 4, 5 y 7, y es el número de tres cifras más cercano a 0.045678: está más cerca de 0.0457 que de 0.0456.
+
+**Respuesta:** a) $\boxed{9.3 \times 10^{7}}$ b) $\boxed{3.2 \times 10^{-4}}$ c) $\boxed{0.0457}$
+:::
+
+### Ejercicio 2 (nivel 2)
+
+Supón que un cabello crece $4 \times 10^{-9}$ m cada segundo. ¿Cuánto crece en $3 \times 10^{5}$ s?
+
+:::solucion
+**Paso 1.** Anota los datos. Conoces lo que crece cada segundo y cuántos segundos pasan. Te piden lo que crece en total, que es el producto de los dos.
+
+**Paso 2.** Escribe el producto. Metros por segundo, multiplicados por segundos, dan metros:
+
+$$ (4 \times 10^{-9}\ \text{m/s}) \cdot (3 \times 10^{5}\ \text{s}) $$
+
+**Paso 3.** Opera cada parte por separado. Las cifras dan $4 \cdot 3 = 12$ y los exponentes suman $-9 + 5 = -4$.
+
+$$ (4 \times 10^{-9}\ \text{m/s}) \cdot (3 \times 10^{5}\ \text{s}) = 12 \times 10^{-4}\ \text{m} $$
+
+**Paso 4.** Pasa el resultado a un prefijo. El exponente de prefijo más cercano es $-3$, el de mili. Para subir el exponente uno, mueves el punto un lugar a la izquierda:
+
+$$ 12 \times 10^{-4}\ \text{m} = 1.2 \times 10^{-3}\ \text{m} = 1.2\ \text{mm} $$
+
+**Comprobación.** Divide lo que creció entre el tiempo y revisa que salga lo que crece cada segundo. Las cifras dan $1.2 / 3 = 0.4$ y los exponentes se restan: $-3 - 5 = -8$.
+
+$$ \frac{1.2 \times 10^{-3}\ \text{m}}{3 \times 10^{5}\ \text{s}} = 0.4 \times 10^{-8}\ \text{m/s} = 4 \times 10^{-9}\ \text{m/s} $$
+
+Coincide con el dato del enunciado.
+
+**Respuesta:** $\boxed{1.2\ \text{mm}}$
+:::
+
+### Ejercicio 3 (nivel 3)
+
+Un frasco contiene 7 g de semillas diminutas, todas iguales. En total son $3 \times 10^{4}$ semillas.
+
+a) ¿Qué masa tiene cada semilla?
+
+b) ¿Cuántas semillas hay en 2 kg?
+
+:::solucion
+**Paso 1.** Anota los datos. Conoces la masa de todas las semillas del frasco y cuántas son.
+
+**Paso 2.** Para el literal a), divide la masa total entre el número de semillas. Las cifras dan $7 / 3 \approx 2.333$, con cuatro cifras porque es un valor intermedio. Los exponentes se restan: $0 - 4 = -4$.
+
+$$ \frac{7\ \text{g}}{3 \times 10^{4}} \approx 2.333 \times 10^{-4}\ \text{g} $$
+
+**Paso 3.** Pasa el resultado a un prefijo y redondea. El exponente de prefijo más cercano hacia abajo es $-6$, el de micro. Mueves el punto dos lugares a la derecha y el exponente baja dos. La cuarta cifra es 3, así que la tercera se queda igual:
+
+$$ 2.333 \times 10^{-4}\ \text{g} = 233.3 \times 10^{-6}\ \text{g} \approx 233\ \mu\text{g} $$
+
+Esa es la respuesta del literal a).
+
+**Paso 4.** Para el literal b), vuelve a los datos del enunciado. No uses el resultado del literal a), porque ya está redondeado. Calcula primero cuántas semillas hay en cada gramo. Las cifras dan $3 / 7 \approx 0.4286$ y el exponente no cambia:
+
+$$ \frac{3 \times 10^{4}}{7\ \text{g}} \approx 0.4286 \times 10^{4} = 4.286 \times 10^{3}\ \text{semillas por cada gramo} $$
+
+**Paso 5.** Pasa los 2 kg a gramos, cambiando el prefijo kilo por su factor:
+
+$$ 2\ \text{kg} = 2 \times 10^{3}\ \text{g} $$
+
+**Paso 6.** Multiplica las semillas de cada gramo por los gramos. Las cifras dan $4.286 \cdot 2 = 8.572$ y los exponentes suman $3 + 3 = 6$.
+
+$$ (4.286 \times 10^{3}) \cdot (2 \times 10^{3}) = 8.572 \times 10^{6} $$
+
+Redondeado a tres cifras, son unas $8.57 \times 10^{6}$ semillas.
+
+**Comprobación.** Para el literal a), multiplica la masa de una semilla por el número de semillas y revisa que salga la masa del frasco. Las cifras dan $233 \cdot 3 = 699$ y los exponentes suman $-6 + 4 = -2$.
+
+$$ (233 \times 10^{-6}\ \text{g}) \cdot (3 \times 10^{4}) = 699 \times 10^{-2}\ \text{g} = 6.99\ \text{g} \approx 7.00\ \text{g} $$
+
+Para el literal b), calcula cuántos frascos llenan esas semillas y cuánta masa suman. Las cifras dan $8.57 / 3 \approx 2.857$ y los exponentes se restan: $6 - 4 = 2$. Son $2.857 \times 10^{2}$ frascos, es decir, 285.7 frascos de 7 g:
+
+$$ 285.7 \cdot 7\ \text{g} = 1999.9\ \text{g} \approx 2.00\ \text{kg} $$
+
+Las dos coinciden con los datos. Las pequeñas diferencias antes de redondear vienen de haber redondeado los resultados a tres cifras.
+
+**Respuesta:** a) $\boxed{233\ \mu\text{g}}$ b) $\boxed{8.57 \times 10^{6}\ \text{semillas}}$
+:::
+
+## Resumen
+
+- Un número en notación científica tiene unas cifras, con un solo dígito distinto de cero antes del punto, y una potencia de diez.
+- Al multiplicar se multiplican las cifras y se suman los exponentes. Al dividir se dividen las cifras y se restan los exponentes.
+- Reacomodar no cambia el número: si el punto va a la derecha, el exponente baja, y al revés.
+- Una cantidad con unidad se entrega con prefijo. La notación científica se queda para los conteos y para lo que ningún prefijo alcanza.
+- Los resultados se redondean a tres cifras significativas, una sola vez y al final. Los valores intermedios llevan cuatro.

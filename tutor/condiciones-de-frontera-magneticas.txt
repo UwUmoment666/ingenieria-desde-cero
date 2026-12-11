@@ -1,0 +1,158 @@
+# Condiciones de frontera magnéticas
+
+En la lección "Condiciones de frontera entre dieléctricos" viste qué pasa con $\vec{E}$ y $\vec{D}$ al cruzar de un material a otro. Con $\vec{B}$ y $\vec{H}$ pasa algo muy parecido, con los papeles cambiados. Estas reglas explican por qué el campo de un electroimán sale de su núcleo casi perpendicular a la superficie.
+
+## La idea
+
+Las líneas de $\vec{B}$ nunca se cortan ni nacen: todo lo que llega a la frontera por un lado sale por el otro. Por eso la parte de $\vec{B}$ que cruza la frontera de frente es la misma a los dos lados.
+
+$\vec{H}$ solo depende de las corrientes libres. Si en la frontera no corre ninguna corriente libre, la parte de $\vec{H}$ que va a lo largo de la frontera tampoco cambia.
+
+Como $\vec{B} = \mu\,\vec{H}$, en el material de mayor permeabilidad la parte a lo largo de $\vec{B}$ es mucho mayor, y el campo se tumba hacia la frontera. Visto desde el otro lado: el campo sale de un material de permeabilidad muy alta casi perpendicular a su superficie.
+
+:::analogia
+Piensa en gente que sale de una pista de patinaje a una alfombra. En el hielo se deslizan de lado con facilidad; en la alfombra casi no. Al pasar a la alfombra, cada uno sigue avanzando hacia adelante, pero de lado se mueve mucho menos, y su camino se endereza hacia el frente.
+:::
+
+## Cómo se escribe
+
+Pon el material 1, con $\mu_1$, a un lado y el material 2, con $\mu_2$, al otro, con $\hat{n}$ del 1 al 2.
+
+### La parte normal de B pasa igual
+
+Con una caja pequeña que cruza la frontera, como la de la lección de dieléctricos, el flujo de $\vec{B}$ por una superficie cerrada es cero, según la lección "Flujo magnético". Por los lados de la caja casi no hay área, así que lo que entra por una cara sale por la otra:
+
+$$ B_{\text{n}1} = B_{\text{n}2} $$
+
+### La parte tangencial de H pasa igual
+
+Con un camino rectangular pequeño que cruza la frontera y la ley de Ampère generalizada, $\oint \vec{H} \cdot d\vec{\ell} = I_{\text{libre}}$. Si en la frontera no corre corriente libre, el camino no encierra nada:
+
+$$ H_{\text{t}1} = H_{\text{t}2} $$
+
+Si por la frontera corriera una lámina de corriente libre, la parte tangencial de $\vec{H}$ saltaría en esa corriente por metro. En esta lección no la hay.
+
+![Caja y camino pequeños en una frontera magnética](fig-condiciones-de-frontera-magneticas-01.svg)
+<!-- FIGURA:
+Tipo: ilustración en dos dimensiones. La frontera entre dos materiales magnéticos vista de canto, con un camino y una caja pequeños que la cruzan.
+Elementos: una línea horizontal de línea continua que cruza toda la figura por la mitad: la frontera. Las dos mitades van sin relleno. En la mitad izquierda, un rectángulo de línea punteada, más ancho que alto, centrado sobre la frontera: el camino, con una punta en su lado de abajo hacia la derecha y otra en su lado de arriba hacia la izquierda. En la mitad derecha, otro rectángulo de línea punteada del mismo tamaño, centrado sobre la frontera: la caja vista en corte. Del centro del lado de arriba de la caja sale un vector vertical hacia arriba; al centro del lado de abajo llega otro vector vertical, también hacia arriba, que empieza más abajo. A la derecha, una flecha vertical corta que nace en la frontera, hacia arriba.
+Valores: ninguno.
+Flechas: las dichas en Elementos.
+Etiquetas: debajo del lado de abajo del camino, "Δℓ". Junto al vector de arriba de la caja, "B_n2" con flecha sobre la B; junto al de abajo, "B_n1" con flecha sobre la B. Junto a la flecha corta, "n" con gorro. En el margen derecho, arriba, "material 2, μ₂"; abajo, "material 1, μ₁".
+-->
+
+### El campo se quiebra
+
+Con $\theta_1$ y $\theta_2$ los ángulos de $\vec{B}$ con $\hat{n}$ a cada lado, $\tan\theta = \dfrac{B_{\text{t}}}{B_{\text{n}}}$. Las normales son iguales, y las tangenciales cumplen $\dfrac{B_{\text{t}1}}{\mu_1} = \dfrac{B_{\text{t}2}}{\mu_2}$. Al dividir:
+
+$$ \frac{\tan\theta_1}{\tan\theta_2} = \frac{\mu_{r1}}{\mu_{r2}} $$
+
+Es la misma regla que con los dieléctricos, con $\mu_r$ en lugar de $\varepsilon_r$.
+
+:::idea
+En una frontera sin corriente libre: $B_{\text{n}1} = B_{\text{n}2}$ y $H_{\text{t}1} = H_{\text{t}2}$. El campo se quiebra con $\dfrac{\tan\theta_1}{\tan\theta_2} = \dfrac{\mu_{r1}}{\mu_{r2}}$: se tumba hacia la frontera en el material de mayor permeabilidad y sale casi perpendicular de un material de permeabilidad muy alta.
+:::
+
+## Ejemplo guiado
+
+### Ejemplo 1. Del hierro al aire
+
+**Enunciado.** Supón un núcleo de hierro con $\mu_r = 1000$. Dentro, junto a su superficie, $B = 1.2$ T a 80° de la normal. Calcula $B$ en el aire, justo fuera, y su ángulo con la normal.
+
+**Paso 1. Las partes en el hierro:**
+
+$$ B_{\text{n}} = 1.2 \cos 80° \approx 0.2084\ \text{T} \qquad B_{\text{t}} = 1.2 \sin 80° \approx 1.182\ \text{T} $$
+
+**Paso 2. $H_{\text{t}}$ en el hierro:**
+
+$$ H_{\text{t}} = \frac{1.182}{1000 \cdot 1.257 \times 10^{-6}}\ \text{A/m} \approx 940\ \text{A/m} $$
+
+**Paso 3. En el aire.** $B_{\text{n}} = 0.208$ T, igual. $H_{\text{t}} = 940$ A/m, igual, así que $B_{\text{t}} = \mu_0 \cdot 940 \approx 1.18$ mT.
+
+**Paso 4. El total y el ángulo:** $B = \sqrt{0.2084^2 + 0.00118^2} \approx 0.208$ T, y $\tan\theta = \dfrac{0.00118}{0.2084}$, que da $\theta \approx 0.325°$.
+
+**Comprobación.** Con la regla de las tangentes: $\tan\theta_{\text{aire}} = \dfrac{\tan 80°}{1000} = \dfrac{5.671}{1000}$, que da 0.325°.
+
+**Respuesta:** $\boxed{B = 0.208\ \text{T}}$ a $\boxed{0.325°}$ de la normal: sale casi perpendicular.
+
+### Ejemplo 2. Dos materiales lineales
+
+**Enunciado.** Supón un material 1 con $\mu_{r1} = 2$ y un material 2 con $\mu_{r2} = 8$. En el 1, $B = 0.5$ T a 30° de la normal. Calcula $B$ y su ángulo en el 2.
+
+**Paso 1.** $B_{\text{n}} = 0.5 \cos 30° \approx 0.433$ T, igual a los dos lados.
+
+**Paso 2.** $H_{\text{t}} = \dfrac{0.5 \sin 30°}{2 \cdot 1.257 \times 10^{-6}} \approx 9.94 \times 10^{4}$ A/m, igual a los dos lados. En el 2: $B_{\text{t}2} = 8 \cdot 1.257 \times 10^{-6} \cdot 9.94 \times 10^{4} \approx 1.00$ T.
+
+**Paso 3.** $B_2 = \sqrt{0.433^2 + 1.00^2} \approx 1.09$ T, y $\tan\theta_2 = \dfrac{1.00}{0.433}$, que da $\theta_2 \approx 66.6°$.
+
+**Comprobación.** $\tan\theta_2 = \dfrac{8}{2} \tan 30° \approx 2.309$, que da 66.6°.
+
+**Respuesta:** $\boxed{B_2 = 1.09\ \text{T}}$ a $\boxed{66.6°}$ de la normal.
+
+## Errores comunes
+
+:::cuidado
+- **Poner $B_{\text{t}}$ igual a los dos lados.** La que pasa igual es la tangencial de $\vec{H}$; la de $\vec{B}$ cambia con $\mu$.
+- **Invertir la regla de las tangentes.** El ángulo con la normal es mayor en el material de mayor $\mu_r$.
+- **Olvidar que las reglas valen sin corriente libre en la frontera.** Si hay una lámina de corriente, $H_{\text{t}}$ salta.
+- **Confundir los papeles con los dieléctricos.** Allá pasaban iguales $E_{\text{t}}$ y $D_{\text{n}}$; aquí, $H_{\text{t}}$ y $B_{\text{n}}$.
+:::
+
+## En la práctica
+
+:::practica
+En un electroimán o en un motor, el campo sale del núcleo de hierro casi perpendicular a su cara. Por eso el campo en el pequeño espacio de aire entre dos piezas de hierro se puede tratar como si cruzara de frente, que es lo que usa la lección "Reluctancia y circuitos magnéticos".
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+Un campo de 0.3 T en el aire llega de frente a un material con $\mu_r = 500$ (Supón). Calcula $B$ y $H$ en el aire y dentro del material.
+
+:::solucion
+**Paso 1.** De frente, todo $\vec{B}$ es normal y pasa igual: $B = 0.3$ T a los dos lados.
+
+**Paso 2.** En el aire: $H = \dfrac{0.3}{1.257 \times 10^{-6}} \approx 2.39 \times 10^{5}$ A/m. Dentro: $H = \dfrac{0.3}{500 \cdot 1.257 \times 10^{-6}} \approx 477$ A/m.
+
+**Comprobación.** $\dfrac{238700}{477.3} \approx 500$: $H$ cae $\mu_r$ veces.
+
+**Respuesta:** $\boxed{B = 0.3\ \text{T}}$ a los dos lados; $\boxed{H = 239\ \text{kA/m}}$ en el aire y $\boxed{477\ \text{A/m}}$ dentro.
+:::
+
+### Ejercicio 2 (nivel 2)
+
+En el aire, un campo llega a una superficie de hierro con $\mu_r = 1000$ (Supón) formando 1° con la normal. ¿Qué ángulo forma dentro del hierro?
+
+:::solucion
+**Paso 1.** $\tan\theta_{\text{hierro}} = 1000 \cdot \tan 1° \approx 17.46$.
+
+**Paso 2.** $\theta_{\text{hierro}} \approx 86.7°$.
+
+**Comprobación.** Casi de frente en el aire, casi a lo largo de la superficie dentro del hierro: el hierro guía las líneas por dentro.
+
+**Respuesta:** $\boxed{\theta \approx 86.7°}$
+:::
+
+### Ejercicio 3 (nivel 3)
+
+En la cara de un electroimán, el hierro (Supón $\mu_r = 1000$) tiene $B = 1.5$ T a 60° de la normal. Calcula $B$ en el aire y su ángulo, y compara $H$ dentro y fuera.
+
+:::solucion
+**Paso 1.** En el hierro: $B_{\text{n}} = 0.750$ T y $B_{\text{t}} = 1.299$ T; $H_{\text{t}} = \dfrac{1.299}{1000 \cdot 1.257 \times 10^{-6}} \approx 1033$ A/m.
+
+**Paso 2.** En el aire: $B_{\text{n}} = 0.750$ T y $B_{\text{t}} = \mu_0 \cdot 1033 \approx 1.30$ mT. $B \approx 0.750$ T, con $\theta \approx 0.0992°$.
+
+**Paso 3. $H$.** Dentro, $H = \dfrac{1.5}{1000\,\mu_0} \approx 1193$ A/m. Fuera, casi todo es normal: $H \approx \dfrac{0.750}{\mu_0} \approx 5.97 \times 10^{5}$ A/m, unas 500 veces más.
+
+**Comprobación.** $\tan\theta_{\text{aire}} = \dfrac{\tan 60°}{1000} \approx 1.732 \times 10^{-3}$, que da 0.0992°.
+
+**Respuesta:** $\boxed{B = 0.750\ \text{T}}$ a $\boxed{0.0992°}$ de la normal; $H$ pasa de $\boxed{1193\ \text{A/m}}$ dentro a $\boxed{597\ \text{kA/m}}$ fuera.
+:::
+
+## Resumen
+
+- En una frontera sin corriente libre, $B_{\text{n}1} = B_{\text{n}2}$ y $H_{\text{t}1} = H_{\text{t}2}$.
+- El campo se quiebra con $\dfrac{\tan\theta_1}{\tan\theta_2} = \dfrac{\mu_{r1}}{\mu_{r2}}$.
+- En el material de mayor permeabilidad, el campo se tumba hacia la frontera.
+- El campo sale de un material de permeabilidad muy alta casi perpendicular a su superficie.

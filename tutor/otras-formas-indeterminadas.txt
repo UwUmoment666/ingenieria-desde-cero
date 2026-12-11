@@ -1,0 +1,173 @@
+# Otras formas indeterminadas
+
+En esta lección aprendes a calcular límites que no son un cociente, pero que también son indeterminados: un producto en que un factor va a 0 y el otro a infinito, una resta de dos infinitos, o una potencia en que la base y el exponente tiran en sentidos contrarios. La idea es siempre la misma: transformarlos en un cociente y usar L'Hôpital.
+
+## La idea
+
+En $x\ln x$ con $x \to 0^+$, el primer factor empuja hacia 0 y el segundo hacia $-\infty$. ¿Quién gana? A simple vista no se sabe. Pero si se escribe como un cociente, $\dfrac{\ln x}{1/x}$, queda una forma $\dfrac{\infty}{\infty}$, y para esas ya tienes una herramienta.
+
+:::analogia
+Es como traducir una pregunta a un idioma que sí entiendes. La pregunta es la misma, solo cambia la forma de decirla, y en la forma nueva ya sabes contestarla.
+:::
+
+## Cómo se escribe
+
+### Producto: forma $0 \cdot \infty$
+
+Si $f \to 0$ y $g \to \pm\infty$, se pasa uno de los dos factores al denominador:
+
+$$ f \cdot g = \frac{f}{1/g} \quad \left(\text{forma } \frac{0}{0}\right) \qquad \text{o} \qquad f \cdot g = \frac{g}{1/f} \quad \left(\text{forma } \frac{\infty}{\infty}\right) $$
+
+Conviene bajar el factor cuya derivada sea más sencilla. Un logaritmo casi nunca se baja.
+
+### Resta: forma $\infty - \infty$
+
+Se junta todo en una sola fracción, con común denominador, o se racionaliza. Suele salir $\dfrac{0}{0}$.
+
+### Potencias: formas $1^\infty$, $0^0$ e $\infty^0$
+
+Si $y = f(x)^{g(x)}$, se toma logaritmo:
+
+$$ \ln y = g(x)\ln f(x) $$
+
+que es una forma $0 \cdot \infty$. Se calcula $\lim \ln y = L$, y como la exponencial es continua, por "Límite de una composición":
+
+$$ \lim y = \lim e^{\ln y} = e^L $$
+
+Error típico: hallar $L$ y olvidar el último paso, $e^L$.
+
+:::idea
+Las formas $0 \cdot \infty$ e $\infty - \infty$ se reescriben como cociente, bajando un factor o con común denominador, para usar L'Hôpital. En las potencias $1^\infty$, $0^0$ e $\infty^0$ se calcula el límite de $\ln y$, y la respuesta es $e$ elevado a ese límite.
+:::
+
+## Ejemplo guiado
+
+**Enunciado.** Calcula a) $\lim_{x \to 0^+} x\ln x$ y b) $\lim_{x \to 0^+} x^x$.
+
+**Paso 1. a), forma.** $x \to 0$ y $\ln x \to -\infty$: forma $0 \cdot \infty$.
+
+**Paso 2. a), cociente.** Se baja $x$, porque el logaritmo es mejor dejarlo arriba: $x\ln x = \dfrac{\ln x}{1/x}$, forma $\dfrac{\infty}{\infty}$.
+
+**Paso 3. a), L'Hôpital.** $\lim_{x \to 0^+} \dfrac{1/x}{-1/x^2} = \lim_{x \to 0^+} (-x) = 0$.
+
+**Paso 4. b), forma.** Base y exponente van a 0: forma $0^0$.
+
+**Paso 5. b), logaritmo.** $y = x^x$, $\ln y = x\ln x$. Por a), $\ln y \to 0$.
+
+**Paso 6. b), volver.** $\lim_{x \to 0^+} x^x = e^0 = 1$.
+
+**Comprobación.** a) Con $x = 0.001$: $0.001 \cdot \ln 0.001 \approx -0.0069$. b) $0.001^{0.001} \approx 0.9931$.
+
+**Respuesta:** a) $\boxed{0}$; b) $\boxed{1}$
+
+## Errores comunes
+
+:::cuidado
+- **Decir que $1^\infty$ es 1.** $\left(1 + \dfrac{2}{x}\right)^x$ tiene base que va a 1 y su límite es $e^2$ (ejercicio 3).
+- **Decir que $0 \cdot \infty$ es 0.** Depende de quién gane: $x \cdot \dfrac{1}{x}$ es la forma $0 \cdot \infty$ con $x \to 0^+$ y vale 1.
+- **Olvidar $e^L$.** El límite de $\ln y$ no es el límite de $y$.
+- **Usar L'Hôpital sobre un producto.** Primero hay que escribirlo como cociente.
+:::
+
+## En la práctica
+
+:::practica
+El ejercicio 3 es la base del interés compuesto continuo: si un banco capitaliza cada vez más seguido, $\left(1 + \dfrac{r}{n}\right)^n$ se acerca a $e^r$. Y el ejercicio 1, junto con el ejercicio 4 de "Regla de L'Hôpital", dice algo que se usa en física e ingeniería todo el tiempo: una exponencial que decae, como $e^{-x}$, le gana a una potencia de $x$ que crece.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+Calcula $\lim_{x \to \infty} xe^{-x}$. Es el dato que se usó en "Graficar una función paso a paso".
+
+:::solucion
+**Paso 1. Forma.** $x \to \infty$ y $e^{-x} \to 0$: $0 \cdot \infty$.
+
+**Paso 2. Cociente.** $xe^{-x} = \dfrac{x}{e^x}$, forma $\dfrac{\infty}{\infty}$.
+
+**Paso 3. L'Hôpital.** $\lim_{x \to \infty} \dfrac{1}{e^x} = 0$.
+
+**Comprobación.** Con $x = 20$: $20e^{-20} \approx 4.1 \times 10^{-8}$.
+
+**Respuesta:** $\boxed{0}$
+:::
+
+### Ejercicio 2 (nivel 2)
+
+Calcula $\lim_{x \to 0^+} \left(\dfrac{1}{x} - \dfrac{1}{\sin x}\right)$.
+
+:::solucion
+**Paso 1. Forma.** Los dos términos van a $\infty$: $\infty - \infty$.
+
+**Paso 2. Común denominador.** $\dfrac{\sin x - x}{x\sin x}$, forma $\dfrac{0}{0}$.
+
+**Paso 3. Primera vez.** $\lim \dfrac{\cos x - 1}{\sin x + x\cos x}$: otra vez $\dfrac{0}{0}$.
+
+**Paso 4. Segunda vez.** $\lim \dfrac{-\sin x}{\cos x + \cos x - x\sin x} = \dfrac{0}{2} = 0$.
+
+**Comprobación.** Con $x = 0.01$: $\sin 0.01 \approx 0.0099998$ y $100 - \dfrac{1}{0.0099998} \approx 100 - 100.0017 = -0.0017$, cerca de 0.
+
+**Respuesta:** $\boxed{0}$
+:::
+
+### Ejercicio 3 (nivel 2)
+
+Calcula $\lim_{x \to \infty} \left(1 + \dfrac{2}{x}\right)^x$.
+
+:::solucion
+**Paso 1. Forma.** La base va a 1 y el exponente a $\infty$: $1^\infty$.
+
+**Paso 2. Logaritmo.** $\ln y = x\ln\left(1 + \dfrac{2}{x}\right) = \dfrac{\ln(1 + 2/x)}{1/x}$, forma $\dfrac{0}{0}$.
+
+**Paso 3. L'Hôpital.** La derivada de arriba es $\dfrac{1}{1 + 2/x} \cdot \left(-\dfrac{2}{x^2}\right)$ y la de abajo, $-\dfrac{1}{x^2}$. El cociente es $\dfrac{2}{1 + 2/x} \to 2$.
+
+**Paso 4. Volver.** $\lim y = e^2$.
+
+**Comprobación.** $e^2 \approx 7.389$. Con $x = 1000$: $1.002^{1000} \approx 7.374$.
+
+**Respuesta:** $\boxed{e^2}$
+:::
+
+### Ejercicio 4 (nivel 2)
+
+Calcula $\lim_{x \to \infty} x^{1/x}$.
+
+:::solucion
+**Paso 1. Forma.** La base va a $\infty$ y el exponente a 0: $\infty^0$.
+
+**Paso 2. Logaritmo.** $\ln y = \dfrac{\ln x}{x}$, que va a 0, por el ejemplo de "Regla de L'Hôpital".
+
+**Paso 3. Volver.** $\lim y = e^0 = 1$.
+
+**Comprobación.** Con $x = 1000$: $1000^{0.001} \approx 1.0069$.
+
+**Respuesta:** $\boxed{1}$
+:::
+
+### Ejercicio 5 (nivel 3)
+
+Calcula $\lim_{x \to 0} (\cos x)^{1/x^2}$.
+
+:::solucion
+**Paso 1. Forma.** La base va a 1 y el exponente a $\infty$: $1^\infty$.
+
+**Paso 2. Logaritmo.** $\ln y = \dfrac{\ln(\cos x)}{x^2}$, forma $\dfrac{0}{0}$, porque $\ln 1 = 0$.
+
+**Paso 3. L'Hôpital.** Arriba, por la cadena: $\dfrac{-\sin x}{\cos x} = -\tan x$. Abajo: $2x$. Queda $\lim_{x \to 0} \dfrac{-\tan x}{2x}$.
+
+**Paso 4.** $\dfrac{\tan x}{x} \to 1$ (ejercicio 5 de "Regla de L'Hôpital"), así que $\ln y \to -\dfrac{1}{2}$.
+
+**Paso 5. Volver.** $\lim y = e^{-1/2}$.
+
+**Comprobación.** $e^{-1/2} \approx 0.6065$. Con $x = 0.01$: $(\cos 0.01)^{10^4} \approx 0.6065$.
+
+**Respuesta:** $\boxed{e^{-1/2}}$
+:::
+
+## Resumen
+
+- $0 \cdot \infty$: se baja un factor al denominador para tener $\dfrac{0}{0}$ o $\dfrac{\infty}{\infty}$.
+- $\infty - \infty$: común denominador o racionalizar.
+- $1^\infty$, $0^0$, $\infty^0$: se calcula $L = \lim \ln y$, y el límite es $e^L$.
+- Ninguna de estas formas tiene un valor fijo: depende de la función.

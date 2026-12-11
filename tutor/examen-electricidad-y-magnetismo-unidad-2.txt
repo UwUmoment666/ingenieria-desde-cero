@@ -1,0 +1,316 @@
+# Ejercicios tipo examen: Unidad 2
+
+En las lecciones de la Unidad 2 cada ejercicio usaba una herramienta. Aquí se juntan: una carga que primero se acelera y después gira, un campo que cambia y a la vez crea fem en un anillo y campo eléctrico en el espacio, una varilla que se acelera hasta que el frenado la equilibra, un inductor que al abrir el interruptor saca un voltaje mayor que la fuente. Son diez problemas, del más llevadero al más difícil, y están hechos para que cueste.
+
+## Cómo usar esta página
+
+- Resuelve cada ejercicio en papel antes de abrir su solución. Si te atascas más de veinte minutos en un literal, abre la solución, lee solo ese paso y sigue por tu cuenta.
+- Dibuja siempre: el campo con la mano derecha antes de calcular una fuerza, el sentido de la corriente inducida con la ley de Lenz antes de escribir una fem, el triángulo de impedancia antes de sumar voltajes en alterna.
+- Usa $\mu_0 = 1.257 \times 10^{-6}$ T·m/A, $\dfrac{\mu_0}{2\pi} = 2 \times 10^{-7}$ T·m/A, $\varepsilon_0 = 8.854 \times 10^{-12}\ \text{C}^2/(\text{N·m}^2)$, $e = 1.602 \times 10^{-19}$ C, $m_p = 1.673 \times 10^{-27}$ kg y $g = 9.8$ m/s².
+- En un circuito con inductores, pregúntate qué no puede saltar: la corriente del inductor.
+- En alterna, trabaja con valores eficaces salvo que te pidan la amplitud, y da la impedancia como tamaño y ángulo.
+- Comprueba cada resultado por otro camino: con la energía, con un caso límite o con otra fórmula que dé lo mismo.
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 3)
+
+Un protón, en reposo al principio, se acelera con una diferencia de potencial de 2 kV y entra en una región con un campo magnético uniforme de 0.25 T, perpendicular a su velocidad.
+
+a) ¿Con qué rapidez entra?
+
+b) ¿Cuál es el radio de su trayectoria y cuánto tarda en dar una vuelta?
+
+c) Se quiere que el protón siga en línea recta, agregando un campo eléctrico perpendicular a la velocidad y al campo magnético. ¿Cuánto debe valer?
+
+d) Si en lugar de un protón entra una partícula con la misma carga, acelerada por el mismo voltaje, y describe un radio del doble, ¿cuántas veces más masa tiene?
+
+:::solucion
+**Paso 1. Literal a.** La energía cinética es $eV$: $\dfrac{1}{2}m_p v^2 = eV$, así que $v = \sqrt{\dfrac{2eV}{m_p}} = \sqrt{\dfrac{2(1.602 \times 10^{-19})(2000)}{1.673 \times 10^{-27}}} = \sqrt{3.830 \times 10^{11}} = 6.189 \times 10^{5}$ m/s.
+
+**Paso 2. Literal b.** $r = \dfrac{m_p v}{eB} = \dfrac{(1.673 \times 10^{-27})(6.189 \times 10^{5})}{(1.602 \times 10^{-19})(0.25)} = \dfrac{1.035 \times 10^{-21}}{4.005 \times 10^{-20}} = 2.585 \times 10^{-2}$ m. El período no depende de la rapidez: $T = \dfrac{2\pi m_p}{eB} = \dfrac{2\pi(1.673 \times 10^{-27})}{4.005 \times 10^{-20}} = 2.625 \times 10^{-7}$ s.
+
+**Paso 3. Literal c.** Con campos cruzados, la carga sigue recta si $qE = qvB$: $E = vB = (6.189 \times 10^{5})(0.25) = 1.547 \times 10^{5}$ V/m.
+
+**Paso 4. Literal d.** Con el mismo voltaje, $v = \sqrt{\dfrac{2eV}{m}}$, y $r = \dfrac{mv}{eB} = \dfrac{1}{B}\sqrt{\dfrac{2mV}{e}}$: el radio crece con $\sqrt{m}$. Para el doble de radio hace falta cuatro veces la masa.
+
+**Comprobación.** Literal b: $\dfrac{2\pi r}{v} = \dfrac{2\pi(2.585 \times 10^{-2})}{6.189 \times 10^{5}} = 2.624 \times 10^{-7}$ s, el mismo período con el redondeo. Literal d: con $4m_p$, $r = \dfrac{1}{0.25}\sqrt{\dfrac{2(4)(1.673 \times 10^{-27})(2000)}{1.602 \times 10^{-19}}} = 5.171 \times 10^{-2}$ m, el doble del literal b con el redondeo.
+
+**Respuesta:** a) $\boxed{6.19 \times 10^{5}\ \text{m/s}}$ b) $\boxed{r = 2.59\ \text{cm};\ T = 0.262\ \mu\text{s}}$ c) $\boxed{1.55 \times 10^{5}\ \text{V/m}}$ d) $\boxed{4\ \text{veces}}$
+:::
+
+### Ejercicio 2 (nivel 3)
+
+Una espira rectangular rígida de 8 cm de ancho y 5 cm de alto, con una masa de 20 g, cuelga de un hilo. Su lado de abajo está dentro de una región con un campo magnético uniforme de 0.5 T que sale del papel; el lado de arriba está fuera del campo. Por la espira pasa una corriente $I$.
+
+a) ¿Qué lados de la espira sienten fuerza magnética neta y por qué los lados verticales no cuentan?
+
+b) ¿Qué corriente hace que el hilo deje de jalar?
+
+c) ¿En qué sentido tiene que ir esa corriente en el lado de abajo?
+
+d) Si el campo se duplica y la corriente sigue igual, ¿con qué fuerza jala el hilo?
+
+![Espira rectangular colgada con su lado de abajo dentro de un campo que sale del papel](fig-examen-electricidad-y-magnetismo-unidad-2-e2.svg)
+<!-- FIGURA:
+Tipo: ilustración, ancho 340.
+Elementos: un hilo vertical que baja desde una línea de techo con rayado corto diagonal por encima hasta el centro del lado de arriba de una espira rectangular continua de 160 unidades de ancho y 100 de alto. Una región rectangular punteada que cubre la mitad de abajo de la espira y se extiende 60 unidades a cada lado y 40 unidades por debajo de ella; dentro de esa región, una cuadrícula de círculos pequeños con un punto dentro, cada 30 unidades, para el campo que sale del papel. Cota punteada con marca corta en cada extremo bajo el lado de abajo de la espira, de un extremo al otro.
+Valores: "8 cm" junto a la cota, "0.5 T" junto a la región.
+Flechas: ninguna.
+Etiquetas: "I" junto al lado derecho de la espira, "B saliendo" en una esquina de la región.
+-->
+
+:::solucion
+**Paso 1. Literal a.** En cada lado vertical, la parte que está dentro del campo es la misma, y las corrientes van en sentidos opuestos: las fuerzas son iguales y opuestas, horizontales, y se cancelan. El lado de arriba está fuera del campo. Solo cuenta el lado de abajo, de 8 cm, perpendicular al campo.
+
+**Paso 2. Literal b.** Si el hilo no jala, la fuerza magnética sobre el lado de abajo sostiene el peso: $I\ell B = mg$, así que $I = \dfrac{mg}{\ell B} = \dfrac{(0.02)(9.8)}{(0.08)(0.5)} = \dfrac{0.196}{0.04} = 4.9$ A.
+
+**Paso 3. Literal c.** La fuerza tiene que ir hacia arriba, $+\hat{y}$, con $\vec{B}$ hacia $+\hat{z}$. Con $\vec{F} = I\vec{\ell} \times \vec{B}$: $-\hat{x} \times \hat{z} = \hat{y}$. La corriente en el lado de abajo va hacia la izquierda.
+
+**Paso 4. Literal d.** La fuerza magnética se duplica a $2(0.196) = 0.392$ N, hacia arriba. El peso es 0.196 N. Para que la espira quede quieta, el hilo tiene que jalar hacia abajo con $0.392 - 0.196 = 0.196$ N. Un hilo no empuja ni jala hacia abajo: la espira sube hasta que su lado de abajo sale del campo, y el hilo queda flojo.
+
+**Comprobación.** Literal b: $(4.9)(0.08)(0.5) = 0.196$ N $= (0.02)(9.8)$. Literal c: con la corriente hacia la derecha, la fuerza iría hacia abajo y el hilo jalaría con el doble del peso.
+
+**Respuesta:** a) $\boxed{\text{solo el lado de abajo}}$ b) $\boxed{I = 4.9\ \text{A}}$ c) $\boxed{\text{hacia la izquierda}}$ d) $\boxed{\text{el hilo queda flojo y la espira sube}}$
+:::
+
+### Ejercicio 3 (nivel 3)
+
+Un enrollado rectangular de 100 vueltas, de 4 cm por 6 cm, lleva 0.5 A y puede girar en un campo uniforme de 0.3 T.
+
+a) ¿Cuál es su momento magnético?
+
+b) ¿Cuál es el torque máximo y en qué posición se da?
+
+c) ¿Qué torque siente cuando $\vec{m}$ forma 30° con el campo?
+
+d) ¿Cuánta energía hace falta para girarlo desde la posición estable hasta la opuesta?
+
+:::solucion
+**Paso 1. Literal a.** $m = NIA = (100)(0.5)(0.04)(0.06) = (100)(0.5)(2.4 \times 10^{-3}) = 0.12$ A·m².
+
+**Paso 2. Literal b.** El torque es $mB\sin\theta$, máximo con $\theta = 90^\circ$, cuando el plano del enrollado es paralelo al campo: $(0.12)(0.3) = 0.036$ N·m.
+
+**Paso 3. Literal c.** $(0.036)\sin 30^\circ = 0.018$ N·m.
+
+**Paso 4. Literal d.** La energía es $U = -mB\cos\theta$. Estable, $\theta = 0$: $U = -0.036$ J. Opuesta, $\theta = 180^\circ$: $U = +0.036$ J. Hacen falta $0.036 - (-0.036) = 0.072$ J.
+
+**Comprobación.** Literal d: el trabajo del torque de $0$ a $\pi$ es $\int_0^\pi mB\sin\theta\,d\theta = mB(-\cos\theta)\Big|_0^\pi = 2mB = 0.072$ J.
+
+**Respuesta:** a) $\boxed{0.12\ \text{A·m}^2}$ b) $\boxed{0.036\ \text{N·m, con el plano paralelo al campo}}$ c) $\boxed{0.018\ \text{N·m}}$ d) $\boxed{0.072\ \text{J}}$
+:::
+
+### Ejercicio 4 (nivel 3)
+
+Dos alambres largos y paralelos, perpendiculares al papel, están a 10 cm. El de la izquierda lleva 20 A saliendo del papel; el de la derecha, 10 A entrando.
+
+a) ¿Qué campo magnético hay en el punto medio entre ellos? Da su dirección.
+
+b) ¿En qué punto de la recta que los une el campo es cero?
+
+c) ¿Qué fuerza por metro se hacen? ¿Se atraen o se repelen?
+
+d) Un electrón pasa por el punto medio con $10^6$ m/s, paralelo a los alambres y en el sentido de la corriente de 20 A. ¿Qué fuerza siente y hacia dónde?
+
+![Dos alambres perpendiculares al papel con corrientes opuestas](fig-examen-electricidad-y-magnetismo-unidad-2-e4.svg)
+<!-- FIGURA:
+Tipo: ilustración, ancho 340.
+Elementos: una recta punteada horizontal. Sobre ella, dos círculos pequeños separados 160 unidades: el de la izquierda con un punto dentro (corriente que sale del papel) y el de la derecha con una X dentro (corriente que entra). Un punto negro pequeño en el punto medio entre los dos. Cota punteada con marca corta en cada extremo, debajo, entre los dos círculos.
+Valores: "20 A" junto al círculo de la izquierda, "10 A" junto al de la derecha, "10 cm" junto a la cota.
+Flechas: ninguna.
+Etiquetas: "1" sobre el círculo de la izquierda, "2" sobre el de la derecha, "P" sobre el punto medio.
+-->
+
+:::solucion
+**Paso 1. Literal a.** Pon $x$ hacia la derecha e $y$ hacia arriba. El alambre 1, con la corriente saliendo, crea a su derecha un campo hacia $+y$. El 2, con la corriente entrando, crea a su izquierda un campo también hacia $+y$. Se suman: $B = (2 \times 10^{-7})\dfrac{20}{0.05} + (2 \times 10^{-7})\dfrac{10}{0.05} = 8 \times 10^{-5} + 4 \times 10^{-5} = 1.2 \times 10^{-4}$ T, hacia arriba.
+
+**Paso 2. Literal b.** Entre los alambres no puede ser cero, porque los campos se suman. Fuera, se restan, y el punto tiene que estar más cerca del alambre de menor corriente: a la derecha del 2, a una distancia $x$ de él. $\dfrac{20}{0.1 + x} = \dfrac{10}{x}$, así que $20x = 1 + 10x$ y $x = 0.1$ m.
+
+**Paso 3. Literal c.** $\dfrac{F}{\ell} = (2 \times 10^{-7})\dfrac{(20)(10)}{0.1} = 4 \times 10^{-4}$ N/m. Las corrientes son opuestas: se repelen.
+
+**Paso 4. Literal d.** $F = evB = (1.602 \times 10^{-19})(10^6)(1.2 \times 10^{-4}) = 1.922 \times 10^{-17}$ N. Dirección: $\vec{v}$ hacia $+\hat{z}$ y $\vec{B}$ hacia $+\hat{y}$; $\hat{z} \times \hat{y} = -\hat{x}$, y como la carga es negativa, la fuerza va hacia $+\hat{x}$: hacia el alambre 2.
+
+**Comprobación.** Literal b: a 20 cm del alambre 1 y 10 cm del 2, $(2 \times 10^{-7})\dfrac{20}{0.2} = (2 \times 10^{-7})\dfrac{10}{0.1} = 2 \times 10^{-5}$ T, y los dos campos son opuestos ahí. Literal d: el electrón va en el sentido de la corriente de 20 A, así que equivale a una corriente opuesta a ella, y una corriente así es repelida por el alambre 1: hacia el 2.
+
+**Respuesta:** a) $\boxed{120\ \mu\text{T, hacia arriba}}$ b) $\boxed{\text{10 cm a la derecha del alambre de 10 A}}$ c) $\boxed{0.4\ \text{mN/m, se repelen}}$ d) $\boxed{1.92 \times 10^{-17}\ \text{N, hacia el alambre de 10 A}}$
+:::
+
+### Ejercicio 5 (nivel 3)
+
+Un solenoide de 40 cm de largo y 2 cm de radio tiene 800 vueltas. Su corriente crece como $I = 3t$ A, con $t$ en segundos. Alrededor de su centro hay un anillo de 20 vueltas y 5 cm de radio, con el mismo eje.
+
+a) ¿Qué campo hay dentro del solenoide en $t = 2$ s?
+
+b) ¿Qué fuerza electromotriz (fem) aparece en el anillo?
+
+c) ¿Cuál es la inductancia mutua? Comprueba el literal b con ella.
+
+d) ¿Qué campo eléctrico inducido hay a 1 cm del eje y a 5 cm del eje?
+
+:::solucion
+**Paso 1. Literal a.** $n = \dfrac{800}{0.4} = 2000$ por metro. En $t = 2$ s, $I = 6$ A: $B = \mu_0 nI = (1.257 \times 10^{-6})(2000)(6) = 1.508 \times 10^{-2}$ T.
+
+**Paso 2. Literal b.** Solo hay campo dentro del solenoide, de área $A = \pi(0.02)^2 = 1.257 \times 10^{-3}$ m², aunque el anillo sea más grande. El campo crece a $\dfrac{dB}{dt} = \mu_0 n\dfrac{dI}{dt} = (1.257 \times 10^{-6})(2000)(3) = 7.542 \times 10^{-3}$ T/s. $|\mathcal{E}| = NA\dfrac{dB}{dt} = (20)(1.257 \times 10^{-3})(7.542 \times 10^{-3}) = 1.896 \times 10^{-4}$ V.
+
+**Paso 3. Literal c.** $M = \dfrac{\mu_0 N_1 N_2 A}{\ell} = \dfrac{(1.257 \times 10^{-6})(800)(20)\,\pi(0.02)^2}{0.4} = 6.318 \times 10^{-5}$ H. Con ella, $|\mathcal{E}| = M\dfrac{dI}{dt} = (6.318 \times 10^{-5})(3) = 1.895 \times 10^{-4}$ V. Coincide con el literal b con el redondeo.
+
+**Paso 4. Literal d.** A 1 cm, dentro: $E = \dfrac{r}{2}\dfrac{dB}{dt} = (0.005)(7.542 \times 10^{-3}) = 3.771 \times 10^{-5}$ V/m. A 5 cm, fuera: $E = \dfrac{R^2}{2r}\dfrac{dB}{dt} = \dfrac{(0.02)^2}{2(0.05)}(7.542 \times 10^{-3}) = (4 \times 10^{-3})(7.542 \times 10^{-3}) = 3.017 \times 10^{-5}$ V/m.
+
+**Comprobación.** Literal d con el literal b: en el anillo, una vuelta da $E(2\pi r) = (3.017 \times 10^{-5})(2\pi)(0.05) = 9.478 \times 10^{-6}$ V, y 20 vueltas, $1.896 \times 10^{-4}$ V. Coincide.
+
+**Respuesta:** a) $\boxed{15.1\ \text{mT}}$ b) $\boxed{0.190\ \text{mV}}$ c) $\boxed{M = 63.2\ \mu\text{H}}$ d) $\boxed{37.7\ \mu\text{V/m};\ 30.2\ \mu\text{V/m}}$
+:::
+
+### Ejercicio 6 (nivel 3)
+
+Una varilla de 100 g y 40 cm de largo está sobre dos rieles horizontales unidos por un resistor de 0.2 Ω, en un campo vertical de 0.5 T. Se jala la varilla con una fuerza constante de 0.5 N, sin fricción, desde el reposo.
+
+a) ¿Qué aceleración tiene al principio?
+
+b) ¿Qué rapidez alcanza al final y qué corriente pasa entonces?
+
+c) Con esa rapidez, compara la potencia de la fuerza con la que gasta el resistor.
+
+d) Cuando la varilla va a esa rapidez, se deja de jalar. ¿Cuánto avanza hasta detenerse y cuánta energía se vuelve calor?
+
+![Varilla sobre rieles jalada por una fuerza, con el campo vertical](fig-examen-electricidad-y-magnetismo-unidad-2-e6.svg)
+<!-- FIGURA:
+Tipo: ilustración, ancho 340, vista desde arriba.
+Elementos: dos rieles horizontales continuos y paralelos, de 280 unidades, separados 100 unidades en vertical. En su extremo izquierdo, un resistor vertical del 04 que los une. Una varilla vertical continua, 160 unidades a la derecha del resistor, que toca los dos rieles. En toda la zona, una cuadrícula de círculos pequeños con un punto dentro, cada 40 unidades, para el campo que sale del papel (vertical hacia arriba visto desde arriba). Cota punteada con marca corta en cada extremo, a la derecha de la varilla, a lo largo de ella.
+Valores: "0.2 Ω" junto al resistor, "40 cm" junto a la cota, "0.5 T" en una esquina.
+Flechas: a media altura de la varilla, a su derecha, una flecha continua con punta llena hacia la derecha, para la fuerza que la jala.
+Etiquetas: "F = 0.5 N" junto a la flecha, "B" junto a la cuadrícula.
+-->
+
+:::solucion
+**Paso 1. Literal a.** Al principio la varilla está quieta, no hay fem ni corriente ni frenado: $a = \dfrac{F}{m} = \dfrac{0.5}{0.1} = 5$ m/s².
+
+**Paso 2. Literal b.** La fuerza que frena es $\dfrac{B^2\ell^2 v}{R}$. Al final iguala a la que jala: $v = \dfrac{FR}{B^2\ell^2} = \dfrac{(0.5)(0.2)}{(0.5)^2(0.4)^2} = \dfrac{0.1}{0.04} = 2.5$ m/s. La corriente es $\dfrac{B\ell v}{R} = \dfrac{(0.5)(0.4)(2.5)}{0.2} = 2.5$ A.
+
+**Paso 3. Literal c.** La fuerza entrega $Fv = (0.5)(2.5) = 1.25$ W, y el resistor gasta $I^2R = (2.5)^2(0.2) = 1.25$ W. Son iguales: a rapidez constante, todo lo que entrega la mano se vuelve calor.
+
+**Paso 4. Literal d: distancia.** Sin la fuerza, solo queda el frenado: $m\dfrac{dv}{dt} = -\dfrac{B^2\ell^2}{R}v$. Como $v = \dfrac{dx}{dt}$, se puede escribir $m\,dv = -\dfrac{B^2\ell^2}{R}\,dx$: cada metro que avanza le quita la misma rapidez. Sumando hasta que $v$ llega a cero: $m v_0 = \dfrac{B^2\ell^2}{R}\Delta x$, así que $\Delta x = \dfrac{m v_0 R}{B^2\ell^2} = \dfrac{(0.1)(2.5)(0.2)}{0.04} = 1.25$ m.
+
+**Paso 5. Literal d: energía.** Toda la energía cinética se vuelve calor en el resistor: $\dfrac{1}{2}(0.1)(2.5)^2 = 0.3125$ J.
+
+**Comprobación.** Literal b: a 2.5 m/s, el frenado es $I\ell B = (2.5)(0.4)(0.5) = 0.5$ N, igual a la fuerza. Literal d: la distancia no depende de cuánto tarda, que en rigor es para siempre, porque la rapidez baja cada vez más despacio; pero la distancia total es finita.
+
+**Respuesta:** a) $\boxed{5\ \text{m/s}^2}$ b) $\boxed{2.5\ \text{m/s};\ 2.5\ \text{A}}$ c) $\boxed{1.25\ \text{W las dos}}$ d) $\boxed{1.25\ \text{m};\ 0.313\ \text{J}}$
+:::
+
+### Ejercicio 7 (nivel 3)
+
+Un generador tiene 150 vueltas de 0.02 m² y gira a 50 vueltas por segundo en un campo de 0.3 T. Alimenta un resistor de 100 Ω; las espiras casi no tienen resistencia.
+
+a) ¿Cuál es la amplitud de la fem y su valor eficaz?
+
+b) ¿Qué potencia media recibe el resistor?
+
+c) ¿Qué torque medio tiene que hacer la turbina?
+
+d) En qué posición de la espira la fem es cero y en cuál es máxima. Explica por qué no coinciden con las de flujo máximo y cero.
+
+:::solucion
+**Paso 1. Literal a.** $\omega = 2\pi(50) = 314.2$ rad/s. Amplitud: $NBA\omega = (150)(0.3)(0.02)(314.2) = 282.7$ V. Valor eficaz: $\dfrac{282.7}{\sqrt{2}} = 199.9$ V.
+
+**Paso 2. Literal b.** Con una cifra más, $V_{\text{ef}} = 199.93$ V: $P = \dfrac{V_{\text{ef}}^2}{R} = \dfrac{(199.93)^2}{100} = 399.7$ W.
+
+**Paso 3. Literal c.** La potencia media que entrega la turbina es el torque medio por $\omega$: $\dfrac{399.7}{314.2} = 1.272$ N·m.
+
+**Paso 4. Literal d.** La fem es $N\dfrac{d\Phi_B}{dt}$: depende de qué tan rápido cambia el flujo, no de cuánto hay. Con la espira de frente al campo, el flujo es máximo pero por un instante no cambia: fem cero. Con la espira de canto, el flujo es cero pero cambia lo más rápido: fem máxima.
+
+**Comprobación.** Literal b con la amplitud, $V_m = 282.74$ V: $\dfrac{V_m^2}{2R} = \dfrac{(282.74)^2}{200} = 399.7$ W. Literal c: como mucho, el torque es $NI_mAB$, con $I_m = \dfrac{282.7}{100} = 2.827$ A: $(150)(2.827)(0.02)(0.3) = 2.544$ N·m, el doble del medio con el redondeo, como pasa con el promedio de $\sin^2$.
+
+**Respuesta:** a) $\boxed{V_m = 283\ \text{V};\ V_{\text{ef}} = 200\ \text{V}}$ b) $\boxed{400\ \text{W}}$ c) $\boxed{1.27\ \text{N·m}}$ d) $\boxed{\text{cero de frente al campo; máxima de canto}}$
+:::
+
+### Ejercicio 8 (nivel 3)
+
+Una fuente de 24 V, un interruptor y un resistor $R_1 = 4\ \Omega$ están en serie. Después, dos ramas en paralelo: un inductor de 0.6 H, sin resistencia, y un resistor $R_2 = 12\ \Omega$. El inductor no tiene corriente al cerrar.
+
+a) Justo al cerrar, ¿qué corriente da la fuente y qué voltaje tiene el inductor?
+
+b) Mucho tiempo después, ¿qué corrientes hay en cada rama?
+
+c) ¿Cuánta energía guarda el inductor al final?
+
+d) Se abre el interruptor. ¿Qué voltaje aparece en $R_2$ justo después? ¿Qué corriente queda 0.1 s después?
+
+e) ¿Cuánta energía se vuelve calor en $R_2$ después de abrir?
+
+![Fuente, interruptor y R1 en serie, con un inductor y R2 en paralelo](fig-examen-electricidad-y-magnetismo-unidad-2-e8.svg)
+<!-- FIGURA:
+Tipo: circuito, ancho 340.
+Elementos: a la izquierda, una fuente de voltaje vertical con el + arriba. En el cable de arriba, de izquierda a derecha, un interruptor abierto (del 04f) y un resistor horizontal. A la derecha de ese resistor, el cable de arriba llega a un punto de unión, de donde bajan dos ramas verticales: en la del medio, un inductor vertical del 04; en la de la derecha, 80 unidades más a la derecha, un resistor vertical. Las dos ramas se juntan abajo en el cable que vuelve a la fuente.
+Valores: "24 V" junto a la fuente, "4 Ω" sobre el resistor de arriba, "0.6 H" junto al inductor, "12 Ω" junto al resistor de la derecha.
+Flechas: ninguna.
+Etiquetas: "R₁" junto a "4 Ω", "R₂" junto a "12 Ω", "L" junto al inductor, "t = 0" sobre el interruptor.
+-->
+
+:::solucion
+**Paso 1. Literal a.** El inductor es un circuito abierto: la corriente pasa por $R_1$ y $R_2$: $\dfrac{24}{4 + 12} = 1.5$ A. El inductor está en paralelo con $R_2$: $v_L = (1.5)(12) = 18$ V.
+
+**Paso 2. Literal b.** El inductor es un cable y deja en corto a $R_2$: por $R_2$ no pasa nada, y por $R_1$ y el inductor, $\dfrac{24}{4} = 6$ A.
+
+**Paso 3. Literal c.** $U = \dfrac{1}{2}(0.6)(6)^2 = 10.8$ J.
+
+**Paso 4. Literal d.** Al abrir, la fuente y $R_1$ quedan fuera. La corriente del inductor sigue en 6 A y su único camino es $R_2$: $v = (6)(12) = 72$ V, tres veces la fuente. Ahora el inductor y $R_2$ forman un RL que se descarga, con $\tau = \dfrac{0.6}{12} = 0.05$ s: $i = 6e^{-0.1/0.05} = 6e^{-2} = 0.8120$ A.
+
+**Paso 5. Literal e.** Toda la energía del inductor, 10.8 J, termina como calor en $R_2$.
+
+**Comprobación.** Literal a con la regla de los lazos por fuera: $24 - (1.5)(4) - 18 = 0$. Literal e: la potencia en $R_2$ empieza en $(6)^2(12) = 432$ W y baja con $e^{-2t/\tau}$; su suma en el tiempo da $432 \cdot \dfrac{\tau}{2} = 432(0.025) = 10.8$ J.
+
+**Respuesta:** a) $\boxed{1.5\ \text{A};\ v_L = 18\ \text{V}}$ b) $\boxed{6\ \text{A por } L,\ 0 \text{ por } R_2}$ c) $\boxed{10.8\ \text{J}}$ d) $\boxed{72\ \text{V};\ 0.812\ \text{A}}$ e) $\boxed{10.8\ \text{J}}$
+:::
+
+### Ejercicio 9 (nivel 3)
+
+Un resistor de 30 Ω, un inductor de 80 mH y un capacitor de 100 μF están en serie con una fuente de 50 V eficaces cuya frecuencia se puede cambiar.
+
+a) A 60 Hz, halla $X_L$, $X_C$, $Z$, $\phi$, la corriente y la potencia media.
+
+b) ¿A qué frecuencia entra en resonancia? ¿Qué corriente y qué potencia hay entonces?
+
+c) En resonancia, ¿qué voltaje tiene el inductor?
+
+d) A 30 Hz, ¿el circuito es inductivo o capacitivo? Halla $Z$ y $\phi$.
+
+:::solucion
+**Paso 1. Literal a.** $\omega = 377.0$ rad/s. $X_L = (377.0)(0.08) = 30.16\ \Omega$ y $X_C = \dfrac{1}{(377.0)(10^{-4})} = 26.53\ \Omega$. Con una cifra más, $X_L - X_C = 30.159 - 26.526 = 3.633\ \Omega$. $Z = \sqrt{(30)^2 + (3.633)^2} = \sqrt{900 + 13.20} = 30.22\ \Omega$. $\tan\phi = \dfrac{3.633}{30} = 0.1211$, $\phi = 6.91^\circ$. $I_{\text{ef}} = \dfrac{50}{30.22} = 1.6546$ A (con cuatro cifras sale 1.655, pero la quinta decide: 1.65 A) y $P = I_{\text{ef}}^2 R = \dfrac{(50)^2(30)}{(30.22)^2} = 82.13$ W.
+
+**Paso 2. Literal b.** $\omega_0 = \dfrac{1}{\sqrt{(0.08)(10^{-4})}} = \dfrac{1}{\sqrt{8 \times 10^{-6}}} = \dfrac{1}{2.828 \times 10^{-3}} = 353.6$ rad/s, y $f_0 = \dfrac{353.6}{2\pi} = 56.27$ Hz. Ahí $Z = 30\ \Omega$: $I_{\text{ef}} = \dfrac{50}{30} = 1.667$ A y $P = (1.667)^2(30) = 83.33$ W.
+
+**Paso 3. Literal c.** $X_L = (353.6)(0.08) = 28.28\ \Omega$ y $V_L = (1.667)(28.28) = 47.14$ V.
+
+**Paso 4. Literal d.** A 30 Hz, $\omega = 188.5$ rad/s: $X_L = 15.08\ \Omega$ y $X_C = \dfrac{1}{(188.5)(10^{-4})} = 53.05\ \Omega$. $X_C > X_L$: es capacitivo. $X_L - X_C = -37.97\ \Omega$, $Z = \sqrt{900 + 1442} = \sqrt{2342} = 48.39\ \Omega$ y $\tan\phi = \dfrac{-37.97}{30} = -1.266$, $\phi = -51.69^\circ$.
+
+**Comprobación.** Literal a: 60 Hz está cerca de la resonancia, 56.3 Hz, y por eso $Z$ casi es $R$ y la potencia casi es la máxima, 83.3 W. Literal a también con el factor de potencia: $(50)(1.6546)\cos 6.91^\circ = (82.73)(0.9927) = 82.13$ W, lo mismo.
+
+**Respuesta:** a) $\boxed{X_L = 30.2\ \Omega,\ X_C = 26.5\ \Omega,\ Z = 30.2\ \Omega,\ \phi = 6.91^\circ,\ 1.65\ \text{A},\ 82.1\ \text{W}}$ b) $\boxed{f_0 = 56.3\ \text{Hz};\ 1.67\ \text{A};\ 83.3\ \text{W}}$ c) $\boxed{47.1\ \text{V}}$ d) $\boxed{\text{capacitivo};\ Z = 48.4\ \Omega,\ \phi = -51.7^\circ}$
+:::
+
+### Ejercicio 10 (nivel 3)
+
+Un generador da 2400 V eficaces y tiene que entregar 48 kW a un pueblo, por una línea de 4 Ω de resistencia total.
+
+a) Sin transformadores, ¿qué corriente va por la línea y qué potencia se pierde? ¿Qué fracción es de lo que se envía?
+
+b) Con un transformador que sube el voltaje con una razón de vueltas de 1 a 10, ¿qué voltaje y qué corriente van por la línea, y cuánto se pierde?
+
+c) En el pueblo, un transformador con razón de 10 a 1 baja el voltaje. Con la línea del literal b, ¿qué voltaje llega al primario de ese transformador y cuánto da su secundario?
+
+d) ¿Por qué la potencia perdida bajó cien veces si el voltaje solo subió diez veces?
+
+:::solucion
+**Paso 1. Literal a.** $I = \dfrac{48 \times 10^3}{2400} = 20$ A. Pérdida: $I^2R = (20)^2(4) = 1600$ W. Fracción: $\dfrac{1600}{48 \times 10^3} = 0.03333$, un 3.33 %.
+
+**Paso 2. Literal b.** El voltaje sube a $(2400)(10) = 24$ kV, y la corriente baja a $\dfrac{20}{10} = 2$ A. Pérdida: $(2)^2(4) = 16$ W.
+
+**Paso 3. Literal c.** La línea se lleva $(2)(4) = 8$ V. Llegan $24 \times 10^3 - 8 = 2.3992 \times 10^4$ V, o sea 23.99 kV. El secundario da la décima parte: 2.399 kV.
+
+**Paso 4. Literal d.** La pérdida es $I^2R$. Al subir el voltaje diez veces, la corriente baja diez veces para llevar la misma potencia, y su cuadrado baja cien veces.
+
+**Comprobación.** Literal b: la potencia en la línea es $(24 \times 10^3)(2) = 48$ kW, la misma que da el generador, como pide un transformador ideal. Y $\dfrac{1600}{16} = 100$.
+
+**Respuesta:** a) $\boxed{20\ \text{A};\ 1.6\ \text{kW};\ 3.33\ \%}$ b) $\boxed{24\ \text{kV};\ 2\ \text{A};\ 16\ \text{W}}$ c) $\boxed{23.99\ \text{kV};\ 2.40\ \text{kV}}$ d) $\boxed{\text{la pérdida va con } I^2}$
+:::

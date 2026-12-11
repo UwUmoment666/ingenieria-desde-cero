@@ -1,0 +1,299 @@
+# Divisor de voltaje y divisor de corriente
+
+Cuando dos resistores están en serie, se reparten el voltaje. Cuando están en paralelo, se reparten la corriente. En esta lección aprendes dos fórmulas que te dicen cuánto le toca a cada uno, sin tener que calcular antes la resistencia equivalente ni escribir las leyes de Kirchhoff. Son atajos de lo que ya sabes hacer, y aparecen en casi todos los circuitos.
+
+## La idea
+
+Empieza por dos resistores en serie conectados a una fuente. Por los dos pasa la misma corriente. La ley de Ohm dice entonces que el de más resistencia tiene más voltaje, y en la misma proporción: si tiene el triple de resistencia, tiene el triple de voltaje. Entre los dos se reparten todo el voltaje de la fuente.
+
+Ahora dos resistores en paralelo. Los dos tienen el mismo voltaje, así que aquí pasa lo contrario: por el de menos resistencia pasa más corriente. Si tiene la tercera parte de la resistencia, pasa por él el triple de corriente. Entre los dos se reparten toda la corriente que llega.
+
+:::analogia
+Dos amigos pagan una cuenta y cada uno pone en proporción a lo que pidió. El que pidió el triple paga el triple, y entre los dos cubren la cuenta completa. Así se reparte el voltaje entre dos resistores en serie. Para la corriente vuelve a los dos tramos de tubo lado a lado de la lección anterior: por el paso menos estrecho va más agua.
+:::
+
+En la figura, los mismos dos resistores están conectados de las dos formas. En serie, de los 12 V de la fuente le tocan 9 V al de 3 kΩ. En paralelo, de los 12 mA de la fuente le tocan 9 mA al de 1 kΩ.
+
+![Dos resistores de 1 kΩ y 3 kΩ que se reparten 12 V cuando están en serie y 12 mA cuando están en paralelo](fig-divisor-de-voltaje-y-divisor-de-corriente-01.svg)
+<!-- FIGURA:
+Tipo: dos circuitos rectangulares, uno debajo del otro, cada uno con un título encima. Mide 340 unidades de ancho. Los dos circuitos no son equivalentes entre sí, así que entre ellos no va el signo "=": solo un espacio vacío. Ninguno lleva arco de recorrido.
+Elementos: Circuito de arriba, de una sola ventana: en el lado izquierdo, una fuente de voltaje independiente vertical (círculo con el signo + dentro, en su mitad superior, y el signo − dentro, en su mitad inferior). En el lado superior, un resistor horizontal (zigzag). En el lado derecho, un resistor vertical (zigzag). El lado inferior es un cable recto, sin elementos. El extremo superior de la fuente se une con un cable, pasando por la esquina superior izquierda, al extremo izquierdo del resistor horizontal; el extremo derecho de ese resistor se une con un cable, pasando por la esquina superior derecha, al extremo superior del resistor vertical; el extremo inferior del resistor vertical se une por el cable inferior al extremo inferior de la fuente. No tiene puntos negros de unión. Circuito de abajo, de dos ventanas: en el lado izquierdo, una fuente de corriente independiente vertical (círculo con una flecha dentro). En el centro, un resistor vertical (zigzag), que va del lado superior al lado inferior y divide el rectángulo en dos ventanas. En el lado derecho, otro resistor vertical (zigzag). El lado superior y el lado inferior son cables rectos, sin elementos. Uniones: el extremo superior de la fuente de corriente se une con un cable, pasando por la esquina superior izquierda, a un punto negro de unión situado en el lado superior, en la misma vertical que el resistor del centro. De ese punto negro salen otros dos tramos de cable: uno hacia abajo, hasta el extremo superior del resistor del centro, y otro hacia la derecha, que sigue por el lado superior, pasa por la esquina superior derecha y baja hasta el extremo superior del resistor del lado derecho. Los dos tramos tienen largo suficiente para llevar una flecha. Los extremos inferiores de la fuente y de los dos resistores se unen por el cable inferior, que va de la esquina inferior izquierda a la esquina inferior derecha y tiene un punto negro de unión donde llega el resistor del centro. Hay dos puntos negros, los dos en la misma vertical que el resistor del centro.
+Valores: Circuito de arriba: la fuente lleva a su izquierda el rótulo "12 V"; el resistor horizontal lleva debajo el rótulo "1 kΩ"; el resistor vertical lleva a su derecha el rótulo "3 kΩ". Circuito de abajo: la fuente de corriente lleva a su izquierda el rótulo "12 mA", que es el rótulo del elemento; el resistor del centro lleva a su derecha el rótulo "1 kΩ", a la altura de la mitad del resistor; el resistor del lado derecho lleva a su derecha el rótulo "3 kΩ".
+Flechas: el circuito de arriba no lleva ninguna. En el circuito de abajo hay tres. La de la fuente de corriente es la que va dentro de su círculo: es vertical y apunta hacia arriba; esa rama no lleva otra flecha encima del cable. Las otras dos van cada una en el tramo de cable que pertenece solo a su rama. Primera: sobre el tramo vertical que va del punto negro de arriba al extremo superior del resistor del centro; apunta hacia abajo, alejándose del punto negro (entra al resistor por arriba); lleva a su derecha el rótulo "9 mA". Segunda: encima del tramo del lado superior que va del punto negro de arriba a la esquina superior derecha; apunta hacia la derecha, alejándose del punto negro (va hacia el extremo superior del resistor del lado derecho, al que entra por arriba); lleva encima el rótulo "3 mA".
+Etiquetas: todas en horizontal. Encima del circuito de arriba, centrado, el título "en serie se reparte el voltaje" en seminegrita. Encima del circuito de abajo, centrado, el título "en paralelo se reparte la corriente" en seminegrita. En el circuito de arriba: encima del resistor horizontal, el signo + sobre su terminal izquierdo y el signo − sobre su terminal derecho, con "3 V" entre ambos; a la izquierda del resistor vertical, dentro de la ventana, el signo + junto a su extremo superior y el signo − junto a su extremo inferior, con "9 V" entre ambos. El circuito de abajo no lleva signos de polaridad ni letras de nodos.
+-->
+
+## Cómo se escribe
+
+Un grupo de resistores en serie, visto como lo que reparte un voltaje, se llama divisor de voltaje. Un grupo de resistores en paralelo, visto como lo que reparte una corriente, se llama divisor de corriente.
+
+### Divisor de voltaje
+
+![Un circuito con una fuente de voltaje y dos resistores en serie, con la corriente y los dos voltajes marcados](fig-divisor-de-voltaje-y-divisor-de-corriente-02.svg)
+<!-- FIGURA:
+Tipo: circuito rectangular con una sola ventana, con una flecha de corriente y las polaridades de dos resistores. Mide 340 unidades de ancho. No lleva arco de recorrido.
+Elementos: tres elementos. En el lado izquierdo del rectángulo, una fuente de voltaje independiente vertical (círculo con el signo + dentro, en su mitad superior, y el signo − dentro, en su mitad inferior). En el lado superior, un resistor horizontal (zigzag), que es R_1, colocado hacia la derecha del lado superior, de modo que entre la esquina superior izquierda y el extremo izquierdo de R_1 queda un tramo de cable con largo suficiente para una flecha. En el lado derecho, un resistor vertical (zigzag), que es R_2. El lado inferior es un cable recto, sin elementos. Uniones: el extremo superior de la fuente se une con un cable, pasando por la esquina superior izquierda, al extremo izquierdo de R_1. El extremo derecho de R_1 se une con un cable, pasando por la esquina superior derecha, al extremo superior de R_2. El extremo inferior de R_2 se une por el cable inferior, pasando por las dos esquinas de abajo, al extremo inferior de la fuente. No hay ningún punto negro de unión.
+Valores: la fuente lleva a su izquierda el rótulo "V_s", donde la V es una letra de cantidad y la s es un subíndice. "R_1" debajo de su resistor. "R_2" a la derecha del suyo. En R_1 y R_2, el número es un subíndice. Ningún resistor lleva valor en ohmios.
+Flechas: una sola flecha de corriente, encima del tramo del cable superior que va de la esquina superior izquierda al extremo izquierdo de R_1; apunta hacia la derecha (sentido horario: sale de la fuente por arriba y entra a R_1 por la izquierda); lleva encima el rótulo "I". La I es una letra de cantidad, sin subíndice.
+Etiquetas: todas en horizontal. Encima de R_1, el signo + sobre su terminal izquierdo y el signo − sobre su terminal derecho, con "V_1" entre ambos. A la izquierda de R_2, dentro de la ventana, el signo + junto a su extremo superior y el signo − junto a su extremo inferior, con "V_2" entre ambos. En V_1 y V_2, la V es una letra de cantidad y el número es un subíndice.
+-->
+
+Es el circuito en serie de la lección anterior. Por la fuente, por $R_1$ y por $R_2$ pasa la misma corriente, $I$, y la resistencia equivalente es $R_1 + R_2$:
+
+$$ I = \frac{V_s}{R_1 + R_2} $$
+
+Esa corriente entra a cada resistor por su terminal +, así que la ley de Ohm va sin signo menos: $V_1 = I \cdot R_1$ y $V_2 = I \cdot R_2$. Al sustituir $I$ quedan las dos fórmulas del divisor de voltaje:
+
+$$ V_1 = V_s \cdot \frac{R_1}{R_1 + R_2} \qquad V_2 = V_s \cdot \frac{R_2}{R_1 + R_2} $$
+
+- $V_s$ es el voltaje que se reparte, en voltios (V).
+- $V_1$ y $V_2$ son los voltajes de $R_1$ y de $R_2$, en voltios (V).
+- $R_1$ y $R_2$ son las dos resistencias, en ohmios (Ω) o las dos en kiloohmios (kΩ).
+
+A cada resistor le toca la parte del voltaje que su resistencia representa en la suma. Arriba va la resistencia del resistor cuyo voltaje buscas. Por eso los voltajes guardan la misma proporción que las resistencias:
+
+$$ \frac{V_1}{V_2} = \frac{R_1}{R_2} $$
+
+### Divisor de corriente
+
+![Un circuito con una fuente de corriente y dos resistores en paralelo, con la corriente de cada resistor y el voltaje común marcados](fig-divisor-de-voltaje-y-divisor-de-corriente-03.svg)
+<!-- FIGURA:
+Tipo: circuito rectangular con dos ventanas, con la flecha de corriente de dos resistores y la polaridad de un voltaje. Mide 340 unidades de ancho. No lleva arco de recorrido.
+Elementos: tres elementos. En el lado izquierdo del rectángulo, una fuente de corriente independiente vertical (círculo con una flecha dentro). En el centro, un resistor vertical (zigzag), R_1, que va del lado superior al lado inferior y divide el rectángulo en dos ventanas. En el lado derecho, un resistor vertical (zigzag), R_2. El lado superior y el lado inferior son cables rectos, sin elementos. Uniones: el extremo superior de la fuente de corriente se une con un cable, pasando por la esquina superior izquierda, a un punto negro de unión situado en el lado superior, en la misma vertical que R_1. De ese punto negro salen otros dos tramos de cable: uno hacia abajo, hasta el extremo superior de R_1, y otro hacia la derecha, que sigue por el lado superior, pasa por la esquina superior derecha y baja hasta el extremo superior de R_2. Los dos tramos tienen largo suficiente para llevar una flecha. Los extremos inferiores de la fuente, de R_1 y de R_2 se unen por el cable inferior, que va de la esquina inferior izquierda a la esquina inferior derecha y tiene un punto negro de unión donde llega R_1. Hay dos puntos negros, los dos en la misma vertical que R_1.
+Valores: la fuente de corriente lleva a su izquierda el rótulo "I_s", que es el rótulo del elemento: la I es una letra de cantidad y la s es un subíndice. "R_1" a la derecha del resistor del centro, a la altura de la mitad del resistor, y "R_2" a la derecha del resistor del lado derecho. En R_1 y R_2, el número es un subíndice. Ningún resistor lleva valor en ohmios.
+Flechas: tres en total. La de la fuente de corriente es la que va dentro de su círculo: es vertical y apunta hacia arriba; esa rama no lleva otra flecha encima del cable. Las otras dos van cada una en el tramo de cable que pertenece solo a su rama. Primera: sobre el tramo vertical que va del punto negro de arriba al extremo superior de R_1; apunta hacia abajo, alejándose del punto negro (entra a R_1 por arriba); lleva a su derecha el rótulo "I_1". Segunda: encima del tramo del lado superior que va del punto negro de arriba a la esquina superior derecha; apunta hacia la derecha, alejándose del punto negro (va hacia el extremo superior de R_2, al que entra por arriba); lleva encima el rótulo "I_2". En I_1 e I_2, la I es una letra de cantidad y el número es un subíndice.
+Etiquetas: todas en horizontal. A la izquierda de R_1, dentro de la ventana izquierda, el signo + junto a su extremo superior y el signo − junto a su extremo inferior, con "V" entre ambos; la V es una letra de cantidad, sin subíndice. R_2 no lleva signos de polaridad. No hay letras de nodos.
+-->
+
+Aquí la fuente es de corriente, y lo que se reparte es su corriente, $I_s$. $R_1$ y $R_2$ están entre los mismos dos nodos, así que tienen el mismo voltaje, $V$, con el terminal + arriba. Juntos equivalen a un solo resistor por el que pasa toda la corriente $I_s$, que le entra por arriba. Con el producto entre la suma:
+
+$$ V = I_s \cdot \frac{R_1 \cdot R_2}{R_1 + R_2} $$
+
+Las flechas de $I_1$ e $I_2$ entran por el terminal +, así que la ley de Ohm va sin signo menos: $I_1 = \dfrac{V}{R_1}$ e $I_2 = \dfrac{V}{R_2}$. Al sustituir $V$, una de las dos resistencias de arriba se cancela, y quedan las dos fórmulas del divisor de corriente:
+
+$$ I_1 = I_s \cdot \frac{R_2}{R_1 + R_2} \qquad I_2 = I_s \cdot \frac{R_1}{R_1 + R_2} $$
+
+- $I_s$ es la corriente que se reparte, en amperios (A) o en miliamperios (mA).
+- $I_1$ e $I_2$ son las corrientes de $R_1$ y de $R_2$, en la misma unidad que $I_s$.
+
+Fíjate en lo que cambia respecto al divisor de voltaje: arriba va la resistencia de la otra rama, no la de la rama cuya corriente buscas. Es lo que decía la idea: a menos resistencia, más corriente.
+
+:::idea
+En serie, el voltaje se reparte en proporción a las resistencias: al resistor de más resistencia le toca más voltaje. En paralelo, la corriente se reparte al revés: por el resistor de menos resistencia pasa más corriente.
+:::
+
+### Más de dos resistores
+
+Las dos deducciones sirven con cualquier número de resistores si usas la resistencia equivalente del grupo. En serie, $R_{\text{eq}}$ es la suma de todas:
+
+$$ V_1 = V_s \cdot \frac{R_1}{R_{\text{eq}}} $$
+
+En paralelo, $R_{\text{eq}}$ sale de la suma de los inversos:
+
+$$ I_1 = I_s \cdot \frac{R_{\text{eq}}}{R_1} $$
+
+La fórmula con la resistencia de la otra rama vale solo para dos resistores.
+
+### Cuándo se pueden usar
+
+- Lo que se reparte no tiene que venir de una fuente. El divisor de voltaje reparte el voltaje que haya entre los dos extremos del grupo en serie. El divisor de corriente reparte la corriente que llegue al grupo en paralelo.
+- Los resistores tienen que estar de verdad en serie o en paralelo. Si al nodo que une $R_1$ con $R_2$ llega otro elemento, ya no están en serie y el divisor de voltaje no vale tal cual. Primero simplificas el circuito, como en la lección anterior.
+- Las fórmulas van sin signo menos con las polaridades y las flechas de las dos figuras. Si un voltaje está marcado con la polaridad contraria, o una flecha apunta al revés, su resultado lleva signo menos.
+
+## Ejemplo guiado
+
+### Ejemplo 1. Divisor de voltaje
+
+**Enunciado.** Vuelve al circuito de la figura de "Divisor de voltaje". Ahora la fuente es de 15 V, $R_1$ es de 2 kΩ y $R_2$ es de 3 kΩ. Calcula $V_1$ y $V_2$.
+
+**Paso 1. Reconoce la conexión.** A cada nodo llegan solo dos elementos, así que $R_1$ y $R_2$ están en serie y se reparten los 15 V de la fuente.
+
+**Paso 2. Calcula $V_1$.** Arriba va la resistencia de $R_1$. Las dos resistencias van en kiloohmios, y kiloohmios entre kiloohmios no deja unidad: el resultado sale en voltios.
+
+$$ V_1 = 15\ \text{V} \cdot \frac{2}{2 + 3} = 15\ \text{V} \cdot \frac{2}{5} = 6\ \text{V} $$
+
+**Paso 3. Calcula $V_2$.** Ahora arriba va la resistencia de $R_2$.
+
+$$ V_2 = 15\ \text{V} \cdot \frac{3}{2 + 3} = 15\ \text{V} \cdot \frac{3}{5} = 9\ \text{V} $$
+
+**Comprobación.** Llega a los dos voltajes por el camino largo. La resistencia equivalente es $2\ \text{k}\Omega + 3\ \text{k}\Omega = 5\ \text{k}\Omega$, y con ella sale la corriente:
+
+$$ I = \frac{15\ \text{V}}{5\ \text{k}\Omega} = 3\ \text{mA} $$
+
+Con la ley de Ohm, $V_1 = 3\ \text{mA} \cdot 2\ \text{k}\Omega = 6\ \text{V}$ y $V_2 = 3\ \text{mA} \cdot 3\ \text{k}\Omega = 9\ \text{V}$. Coinciden. Además se cumple la ley de voltajes de Kirchhoff (LVK): $6\ \text{V} + 9\ \text{V} = 15\ \text{V}$.
+
+**Respuesta:** $\boxed{V_1 = 6\ \text{V}}$ y $\boxed{V_2 = 9\ \text{V}}$
+
+### Ejemplo 2. Divisor de corriente
+
+**Enunciado.** Vuelve al circuito de la figura de "Divisor de corriente". Ahora la fuente es de 10 mA, $R_1$ es de 2 kΩ y $R_2$ es de 8 kΩ. Calcula $I_1$ e $I_2$.
+
+**Paso 1. Reconoce la conexión.** $R_1$ y $R_2$ están entre los mismos dos nodos, así que están en paralelo y se reparten los 10 mA de la fuente.
+
+**Paso 2. Calcula $I_1$.** Arriba va la resistencia de la otra rama, la de $R_2$. Kiloohmios entre kiloohmios no deja unidad: el resultado sale en miliamperios.
+
+$$ I_1 = 10\ \text{mA} \cdot \frac{8}{2 + 8} = 10\ \text{mA} \cdot \frac{8}{10} = 8\ \text{mA} $$
+
+**Paso 3. Calcula $I_2$.** Ahora arriba va la resistencia de $R_1$.
+
+$$ I_2 = 10\ \text{mA} \cdot \frac{2}{2 + 8} = 10\ \text{mA} \cdot \frac{2}{10} = 2\ \text{mA} $$
+
+**Comprobación.** Por el camino largo. La resistencia equivalente del paralelo y el voltaje común son:
+
+$$ R_{\text{eq}} = \frac{2 \cdot 8}{2 + 8}\ \text{k}\Omega = 1.6\ \text{k}\Omega \qquad V = 10\ \text{mA} \cdot 1.6\ \text{k}\Omega = 16\ \text{V} $$
+
+Con la ley de Ohm, $I_1 = \dfrac{16\ \text{V}}{2\ \text{k}\Omega} = 8\ \text{mA}$ e $I_2 = \dfrac{16\ \text{V}}{8\ \text{k}\Omega} = 2\ \text{mA}$. Coinciden. Además se cumple la ley de corrientes de Kirchhoff (LCK) en el nodo de arriba: $8\ \text{mA} + 2\ \text{mA} = 10\ \text{mA}$. Y por el resistor de menos resistencia pasa más corriente, como tiene que ser.
+
+**Respuesta:** $\boxed{I_1 = 8\ \text{mA}}$ e $\boxed{I_2 = 2\ \text{mA}}$
+
+## Errores comunes
+
+:::cuidado
+- **Poner arriba la resistencia de la propia rama en el divisor de corriente.** Arriba va la de la otra rama. Si te sale más corriente por el resistor de más resistencia, las cruzaste.
+- **Usar el divisor de voltaje con resistores que no están en serie.** Si al nodo que los une llega otro elemento, la corriente ya no es la misma en los dos. Primero cambias lo que está en paralelo por su resistencia equivalente.
+- **Repartir un voltaje o una corriente que no es la del grupo.** El divisor de voltaje reparte el voltaje entre los extremos del grupo en serie, que no siempre es el de la fuente. El divisor de corriente reparte la corriente que llega al grupo en paralelo.
+- **Usar la fórmula de dos ramas con tres resistores en paralelo.** Con tres o más usas la forma con $R_{\text{eq}}$.
+- **Mezclar prefijos en la fracción.** Las resistencias van todas en ohmios o todas en kiloohmios.
+- **Olvidar el signo.** Si la polaridad o la flecha de la figura van al revés de las de esta lección, el resultado lleva signo menos.
+:::
+
+## En la práctica
+
+:::practica
+En muchos equipos de sonido, la perilla de volumen es un divisor de voltaje que se ajusta. Por dentro tiene un resistor largo con un contacto que se desliza y lo parte en dos tramos en serie. Al girar la perilla cambia cuánta resistencia queda en cada tramo, y con eso cambia la parte del voltaje que sale.
+
+Un divisor de voltaje da el voltaje que calculaste solo mientras no conectes nada más a su nodo del medio. Lo que conectes ahí queda en paralelo con uno de los resistores y cambia el reparto. El ejercicio 3 lo muestra con números.
+
+En la lección siguiente verás una conexión de tres resistores que no está en serie ni en paralelo, y cómo cambiarla por otra que sí se deja simplificar: la transformación delta-estrella.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+Usa los circuitos de las figuras de "Divisor de voltaje" y "Divisor de corriente".
+
+a) En el divisor de voltaje, la fuente es de 5 V, $R_1$ es de 220 Ω y $R_2$ es de 330 Ω. Calcula $V_1$ y $V_2$.
+
+b) En el divisor de corriente, la fuente es de 12 mA, $R_1$ es de 1 kΩ y $R_2$ es de 5 kΩ. Calcula $I_1$ e $I_2$.
+
+:::solucion
+**Paso 1.** Para el literal a), usa el divisor de voltaje. Arriba va la resistencia del resistor cuyo voltaje buscas. Las dos están en ohmios, y ohmios entre ohmios no deja unidad.
+
+$$ V_1 = 5\ \text{V} \cdot \frac{220}{220 + 330} = 5\ \text{V} \cdot \frac{220}{550} = 2\ \text{V} $$
+
+$$ V_2 = 5\ \text{V} \cdot \frac{330}{220 + 330} = 5\ \text{V} \cdot \frac{330}{550} = 3\ \text{V} $$
+
+**Paso 2.** Para el literal b), usa el divisor de corriente. Arriba va la resistencia de la otra rama. Kiloohmios entre kiloohmios no deja unidad.
+
+$$ I_1 = 12\ \text{mA} \cdot \frac{5}{1 + 5} = 12\ \text{mA} \cdot \frac{5}{6} = 10\ \text{mA} $$
+
+$$ I_2 = 12\ \text{mA} \cdot \frac{1}{1 + 5} = 12\ \text{mA} \cdot \frac{1}{6} = 2\ \text{mA} $$
+
+**Comprobación.** Para el literal a), la LVK se cumple: $2\ \text{V} + 3\ \text{V} = 5\ \text{V}$. Y los voltajes guardan la proporción de las resistencias: $\dfrac{2\ \text{V}}{3\ \text{V}}$ y $\dfrac{220\ \Omega}{330\ \Omega}$ valen lo mismo, dos tercios.
+
+Para el literal b), la LCK se cumple: $10\ \text{mA} + 2\ \text{mA} = 12\ \text{mA}$. Y los dos resistores tienen el mismo voltaje, como tiene que ser en paralelo:
+
+$$ 10\ \text{mA} \cdot 1\ \text{k}\Omega = 10\ \text{V} \qquad 2\ \text{mA} \cdot 5\ \text{k}\Omega = 10\ \text{V} $$
+
+**Respuesta:** a) $\boxed{V_1 = 2\ \text{V}}$ y $\boxed{V_2 = 3\ \text{V}}$ b) $\boxed{I_1 = 10\ \text{mA}}$ e $\boxed{I_2 = 2\ \text{mA}}$
+:::
+
+### Ejercicio 2 (nivel 2)
+
+En el circuito de la figura de "Divisor de voltaje", la fuente es de 12 V y $R_1$ es de 6 kΩ. Quieres que $V_2$ sea de 3 V.
+
+a) ¿Cuánto tiene que valer $R_2$?
+
+b) ¿Qué corriente $I$ pasa entonces por el circuito?
+
+:::solucion
+**Paso 1.** Calcula $V_1$ con la LVK. Los dos resistores se reparten los 12 V, y a $R_2$ le tocan 3 V.
+
+$$ 12\ \text{V} = V_1 + 3\ \text{V} \qquad V_1 = 9\ \text{V} $$
+
+**Paso 2.** Compara los dos voltajes. Guardan la misma proporción que las resistencias.
+
+$$ \frac{V_1}{V_2} = \frac{9\ \text{V}}{3\ \text{V}} = 3 \qquad \frac{R_1}{R_2} = 3 $$
+
+**Paso 3.** Para el literal a), despeja $R_2$. $R_1$ tiene el triple de voltaje, así que tiene el triple de resistencia.
+
+$$ R_2 = \frac{R_1}{3} = \frac{6\ \text{k}\Omega}{3} = 2\ \text{k}\Omega $$
+
+**Paso 4.** Para el literal b), usa la resistencia equivalente, $6\ \text{k}\Omega + 2\ \text{k}\Omega = 8\ \text{k}\Omega$. Voltios entre kiloohmios da miliamperios.
+
+$$ I = \frac{12\ \text{V}}{8\ \text{k}\Omega} = 1.5\ \text{mA} $$
+
+**Comprobación.** Pon el resultado en la fórmula del divisor de voltaje. Kiloohmios entre kiloohmios no deja unidad.
+
+$$ V_2 = 12\ \text{V} \cdot \frac{2}{6 + 2} = 12\ \text{V} \cdot \frac{2}{8} = 3\ \text{V} $$
+
+Sale el voltaje que querías. Con la corriente también cuadra: $1.5\ \text{mA} \cdot 2\ \text{k}\Omega = 3\ \text{V}$ y $1.5\ \text{mA} \cdot 6\ \text{k}\Omega = 9\ \text{V}$.
+
+**Respuesta:** a) $\boxed{R_2 = 2\ \text{k}\Omega}$ b) $\boxed{I = 1.5\ \text{mA}}$
+:::
+
+### Ejercicio 3 (nivel 3)
+
+En el circuito de la figura, la fuente es de 12 V, $R_1$ es de 2 kΩ, $R_2$ es de 6 kΩ y $R_3$ es de 3 kΩ.
+
+a) Imagina primero el circuito sin $R_3$, con solo la fuente, $R_1$ y $R_2$. Calcula $V_2$.
+
+b) Ahora con $R_3$ conectado, como en la figura. Calcula $V_2$.
+
+c) Con $R_3$ conectado, calcula $I$, $I_2$ e $I_3$.
+
+![Un circuito con una fuente de 12 V, un resistor arriba y dos resistores verticales, con tres corrientes y un voltaje marcados](fig-divisor-de-voltaje-y-divisor-de-corriente-e3.svg)
+<!-- FIGURA:
+Tipo: circuito rectangular con dos ventanas, con tres flechas de corriente, la polaridad de un resistor y las letras de los tres nodos. Mide 340 unidades de ancho. No lleva arco de recorrido.
+Elementos: cuatro elementos. En el lado izquierdo del rectángulo, una fuente de voltaje independiente vertical (círculo con el signo + dentro, en su mitad superior, y el signo − dentro, en su mitad inferior). En el lado superior, un solo resistor horizontal (zigzag), R_1, en la mitad izquierda, colocado hacia la derecha de esa mitad, de modo que entre la esquina superior izquierda y el extremo izquierdo de R_1 queda un tramo de cable con largo suficiente para una flecha; la mitad derecha del lado superior es cable recto, sin elementos. En el centro, un resistor vertical, R_2, que va del lado superior al lado inferior y divide el rectángulo en dos ventanas. En el lado derecho, un resistor vertical, R_3. El lado inferior es un cable recto, sin elementos. Uniones: el extremo superior de la fuente se une con un cable, pasando por la esquina superior izquierda, al extremo izquierdo de R_1. El extremo derecho de R_1 llega a un punto negro de unión, situado en el lado superior, en la misma vertical que R_2. De ese punto negro salen dos tramos de cable: uno hacia abajo, hasta el extremo superior de R_2, y otro hacia la derecha, que sigue por el lado superior, pasa por la esquina superior derecha y baja hasta el extremo superior de R_3. Los dos tramos tienen largo suficiente para llevar una flecha. El extremo inferior de R_3, el extremo inferior de R_2 y el extremo inferior de la fuente se unen por el cable inferior, que va de la esquina inferior izquierda a la esquina inferior derecha y tiene un punto negro de unión donde llega R_2. Hay dos puntos negros en total, los dos en la misma vertical que R_2.
+Valores: la fuente lleva a su izquierda el rótulo "12 V". "R_1" debajo de su resistor. "R_2" a la derecha de su resistor, a la altura de la mitad del resistor, y "R_3" a la derecha del suyo. En los tres resistores, el número es un subíndice. Ningún resistor lleva su valor en ohmios en la figura: los valores están en el enunciado.
+Flechas: tres flechas de corriente. Primera: encima del tramo del cable superior que va de la esquina superior izquierda al extremo izquierdo de R_1; apunta hacia la derecha (sale de la fuente por arriba y entra a R_1 por la izquierda); lleva encima el rótulo "I", sin subíndice. Segunda: sobre el tramo vertical que va del punto negro de arriba al extremo superior de R_2; apunta hacia abajo, alejándose del punto negro (entra a R_2 por arriba); lleva a su derecha el rótulo "I_2". Tercera: encima del tramo del lado superior que va del punto negro de arriba a la esquina superior derecha; apunta hacia la derecha, alejándose del punto negro (va hacia el extremo superior de R_3, al que entra por arriba); lleva encima el rótulo "I_3". En I_2 e I_3, la I es una letra de cantidad y el número es un subíndice.
+Etiquetas: todas en horizontal. A la izquierda de R_2, dentro de la ventana izquierda, el signo + junto a su extremo superior y el signo − junto a su extremo inferior, con "V_2" entre ambos; la V es una letra de cantidad y el 2 es un subíndice. R_1 y R_3 no llevan signos de polaridad. Las letras de los tres nodos: "a" junto a la esquina superior izquierda, "b" encima del punto negro de arriba y "c" debajo del punto negro de abajo. La letra "b" va un renglón más arriba que el rótulo "I_3", para que no se lea junto a él.
+-->
+
+:::solucion
+**Paso 1.** Para el literal a), sin $R_3$ quedan la fuente, $R_1$ y $R_2$ en un solo camino: $R_1$ y $R_2$ están en serie y se reparten los 12 V. Usa el divisor de voltaje. Kiloohmios entre kiloohmios no deja unidad.
+
+$$ V_2 = 12\ \text{V} \cdot \frac{6}{2 + 6} = 12\ \text{V} \cdot \frac{6}{8} = 9\ \text{V} $$
+
+**Paso 2.** Para el literal b), mira otra vez los nodos. Con $R_3$ conectado, al nodo $b$ llegan tres elementos, así que $R_1$ y $R_2$ ya no están en serie y el divisor del paso 1 no vale. $R_2$ y $R_3$ están los dos entre los nodos $b$ y $c$: están en paralelo. Cámbialos por su resistencia equivalente. Kiloohmios por kiloohmios entre kiloohmios da kiloohmios.
+
+$$ \frac{6 \cdot 3}{6 + 3}\ \text{k}\Omega = \frac{18}{9}\ \text{k}\Omega = 2\ \text{k}\Omega $$
+
+**Paso 3.** Ahora $R_1$ sí está en serie con ese resistor de 2 kΩ, que está entre $b$ y $c$ y tiene el voltaje $V_2$. Usa el divisor de voltaje con él.
+
+$$ V_2 = 12\ \text{V} \cdot \frac{2}{2 + 2} = 12\ \text{V} \cdot \frac{2}{4} = 6\ \text{V} $$
+
+Al conectar $R_3$, $V_2$ bajó de 9 V a 6 V.
+
+**Paso 4.** Para el literal c), calcula $I$ en el circuito equivalente. La resistencia equivalente de los tres resistores es $2\ \text{k}\Omega + 2\ \text{k}\Omega = 4\ \text{k}\Omega$. Voltios entre kiloohmios da miliamperios.
+
+$$ I = \frac{12\ \text{V}}{4\ \text{k}\Omega} = 3\ \text{mA} $$
+
+**Paso 5.** Vuelve al circuito original. $I$ pasa por $R_1$ y llega al nodo $b$, donde se reparte entre $R_2$ y $R_3$, que están en paralelo. Usa el divisor de corriente con $I$ como la corriente que se reparte. Arriba va la resistencia de la otra rama.
+
+$$ I_2 = 3\ \text{mA} \cdot \frac{3}{6 + 3} = 3\ \text{mA} \cdot \frac{3}{9} = 1\ \text{mA} $$
+
+$$ I_3 = 3\ \text{mA} \cdot \frac{6}{6 + 3} = 3\ \text{mA} \cdot \frac{6}{9} = 2\ \text{mA} $$
+
+**Comprobación.** Llega a $I_2$ e $I_3$ con la ley de Ohm. $R_2$ y $R_3$ tienen los 6 V del literal b), con el + arriba:
+
+$$ I_2 = \frac{6\ \text{V}}{6\ \text{k}\Omega} = 1\ \text{mA} \qquad I_3 = \frac{6\ \text{V}}{3\ \text{k}\Omega} = 2\ \text{mA} $$
+
+Coinciden, y la LCK en el nodo $b$ se cumple: $1\ \text{mA} + 2\ \text{mA} = 3\ \text{mA}$. Las potencias también cuadran. La fuente entrega $12\ \text{V} \cdot 3\ \text{mA} = 36\ \text{mW}$, y los tres resistores disipan:
+
+$$ (3\ \text{mA})^{2} \cdot 2\ \text{k}\Omega = 18\ \text{mW} \qquad (1\ \text{mA})^{2} \cdot 6\ \text{k}\Omega = 6\ \text{mW} \qquad (2\ \text{mA})^{2} \cdot 3\ \text{k}\Omega = 12\ \text{mW} $$
+
+$$ 18\ \text{mW} + 6\ \text{mW} + 12\ \text{mW} = 36\ \text{mW} $$
+
+**Respuesta:** a) $\boxed{V_2 = 9\ \text{V}}$ b) $\boxed{V_2 = 6\ \text{V}}$ c) $\boxed{I = 3\ \text{mA}}$, $\boxed{I_2 = 1\ \text{mA}}$ e $\boxed{I_3 = 2\ \text{mA}}$
+:::
+
+## Resumen
+
+- Un divisor de voltaje son resistores en serie que se reparten un voltaje. A cada uno le toca en proporción a su resistencia: $V_1 = V_s \cdot \dfrac{R_1}{R_1 + R_2}$.
+- Un divisor de corriente son resistores en paralelo que se reparten una corriente. Por el de menos resistencia pasa más: $I_1 = I_s \cdot \dfrac{R_2}{R_1 + R_2}$.
+- En el divisor de voltaje va arriba la resistencia propia. En el de corriente, la de la otra rama.
+- Con más de dos resistores se usa la resistencia equivalente del grupo: $V_1 = V_s \cdot \dfrac{R_1}{R_{\text{eq}}}$ en serie e $I_1 = I_s \cdot \dfrac{R_{\text{eq}}}{R_1}$ en paralelo.
+- Antes de usar un divisor, revisa con los nodos que los resistores estén de verdad en serie o en paralelo.

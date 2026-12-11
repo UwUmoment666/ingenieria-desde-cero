@@ -1,0 +1,298 @@
+# Autotransformador
+
+En la lección anterior viste que un transformador ideal reparte el voltaje según las vueltas de sus dos inductores. Para eso no hacen falta dos inductores separados: basta uno solo con una conexión en medio. En esta lección aprendes a calcular los voltajes y las corrientes de un autotransformador, y a saber cuándo conviene y cuándo no.
+
+## La idea
+
+En un transformador ideal, cada vuelta de cable recibe el mismo voltaje. Entonces, en un solo inductor de 500 vueltas conectado a 120 V, entre un extremo y la vuelta 200 hay justo la parte de 120 V que les toca a 200 vueltas. Si sacas un cable de esa vuelta, tienes un voltaje más bajo sin haber enrollado un segundo inductor.
+
+Ese cable intermedio se llama toma. El inductor entero hace de un lado del transformador y el tramo entre la toma y un extremo hace del otro. Ese tramo pertenece a los dos lados a la vez: es el tramo común.
+
+:::analogia
+Piensa en una escalera apoyada en la pared. Su altura completa es el voltaje del inductor entero, y cada peldaño sube lo mismo. Si te bajas en un peldaño intermedio, estás a una parte de la altura, la que corresponde a los peldaños que tienes debajo. Se parece al divisor de voltaje, pero aquí no hay resistores que gasten energía.
+:::
+
+## Cómo se escribe
+
+En esta lección, los fasores llevan valores eficaces, y se trabaja con voltios, amperios y ohmios. El autotransformador se toma como ideal: acoplamiento perfecto y ninguna pérdida.
+
+### Las dos maneras de conectarlo
+
+![Un autotransformador conectado como reductor, arriba, y como elevador, abajo, con la fuente, la carga y las vueltas que cuentan en cada lado](fig-autotransformador-01.svg)
+<!-- FIGURA:
+Tipo: dos circuitos apilados, uno debajo del otro, sin unión entre ellos, cada uno con un título encima. Mide 400 unidades de ancho. No llevan valores numéricos, puntos de la convención de puntos, letras de nodos ni símbolo del nodo de referencia.
+Elementos: circuito de arriba (reductor), de izquierda a derecha: una fuente de voltaje independiente vertical (círculo con el signo + dentro, en su mitad superior, y el signo − dentro, en su mitad inferior); un autotransformador, que es un solo inductor vertical de seis semicírculos seguidos, uno debajo del otro y todos hacia la izquierda, con dos líneas rectas verticales y paralelas a su izquierda, del mismo alto que el inductor, muy cerca una de otra, que no tocan nada; y una impedancia cualquiera vertical (un rectángulo pequeño y vacío, de línea continua, más alto que ancho, en línea con el cable). Uniones: el extremo superior de la fuente se une por un cable superior, que pasa por encima de las dos líneas rectas sin tocarlas, al extremo superior del inductor. Un cable inferior recto, de lado a lado, une el extremo inferior de la fuente, el extremo inferior del inductor y el extremo inferior del rectángulo. La toma es un cable horizontal que sale hacia la derecha del punto del inductor que queda entre el cuarto y el quinto semicírculo, contados desde arriba, marcado con un punto negro de unión; ese cable sube en ángulo recto hasta la altura del cable superior, sin tocarlo (entre el extremo superior del inductor y el codo de este cable queda un hueco visible, para que la carga no parezca conectada al inductor entero), y sigue en horizontal hacia la derecha hasta el extremo superior del rectángulo, que ocupa todo el alto del circuito, de la altura del cable superior al cable inferior. Hay otro punto negro de unión donde el extremo inferior del inductor toca el cable inferior. En este circuito, la fuente es más baja que la carga: la carga ocupa todo el alto y la fuente queda centrada en su lado, con cable arriba y abajo. Circuito de abajo (elevador), de izquierda a derecha: la misma fuente; un autotransformador igual pero reflejado (seis semicírculos, todos hacia la derecha, con las dos líneas rectas a su derecha); y un rectángulo igual. Uniones: la toma es un cable horizontal que sale hacia la izquierda del punto del inductor que queda entre el cuarto y el quinto semicírculo, contados desde arriba, marcado con un punto negro de unión; ese cable sube o baja en ángulo recto lo necesario y llega al extremo superior de la fuente. Del extremo superior del inductor sale un cable que sube, dobla hacia la derecha, pasa por encima de las dos líneas rectas sin tocarlas y baja al extremo superior del rectángulo. Un cable inferior recto, de lado a lado, une el extremo inferior de la fuente, el extremo inferior del inductor y el extremo inferior del rectángulo, con un punto negro de unión donde lo toca el inductor.
+Valores: ninguno numérico. En los dos circuitos, la fuente lleva a su izquierda el rótulo "V_1" y el rectángulo lleva a su derecha el rótulo "Z_carga". La V y la Z van en negrita recta, el 1 es un subíndice y "carga" es un subíndice en texto recto.
+Flechas: ninguna.
+Etiquetas: todas en horizontal. Encima del circuito de arriba, centrado, el título "Reductor". Encima del circuito de abajo, centrado, el título "Elevador". En el circuito de arriba, una llave (corchete curvo vertical) a la izquierda de las dos líneas rectas, que abarca el inductor entero, con el rótulo "N_1" a su izquierda; y otra llave a la derecha del inductor, que abarca solo los dos semicírculos de abajo, entre la toma y el extremo inferior, con el rótulo "N_2" a su derecha. En el circuito de abajo, una llave a la izquierda del inductor, que abarca solo los dos semicírculos de abajo, con el rótulo "N_1" a su izquierda; y otra llave a la derecha de las dos líneas rectas, que abarca el inductor entero, con el rótulo "N_2" a su derecha. La N va en cursiva y el número es un subíndice.
+-->
+
+- **Reductor.** La fuente se conecta al inductor entero y la carga, entre la toma y un extremo.
+- **Elevador.** La fuente se conecta entre la toma y un extremo, y la carga, al inductor entero.
+
+El símbolo no lleva puntos de la convención de puntos. Es un solo inductor, enrollado todo en el mismo sentido, y no hay nada que elegir.
+
+### Cómo se cuentan las vueltas
+
+- $N_1$ son las vueltas que quedan entre los dos terminales del lado de la fuente.
+- $N_2$ son las vueltas que quedan entre los dos terminales del lado de la carga.
+
+Con eso, valen las relaciones del transformador ideal:
+
+$$ n = \frac{N_2}{N_1} \qquad \mathbf{V}_2 = n \cdot \mathbf{V}_1 \qquad \mathbf{I}_2 = \frac{\mathbf{I}_1}{n} $$
+
+$\mathbf{V}_1$ e $\mathbf{I}_1$ son el voltaje y la corriente de la fuente. $\mathbf{V}_2$ e $\mathbf{I}_2$ son los de la carga. La carga se refleja igual: la fuente ve $\dfrac{\mathbf{Z}_{\text{carga}}}{n^2}$.
+
+El tramo común se cuenta en los dos lados. En un reductor de 500 vueltas con la toma a 200 vueltas del extremo inferior, $N_1 = 500$ y $N_2 = 200$, no 300.
+
+### La corriente de cada tramo
+
+El inductor tiene dos tramos, y no llevan la misma corriente.
+
+- Por el tramo que no es común pasa la corriente del lado conectado al inductor entero: $\mathbf{I}_1$ en el reductor e $\mathbf{I}_2$ en el elevador. Es siempre la menor de las dos.
+- Por el tramo común pasa la diferencia entre las dos. Se llama $\mathbf{I}_{\text{com}}$ y sale de la ley de corrientes de Kirchhoff (LCK) en la toma.
+
+![La toma de un autotransformador reductor, con la corriente que llega por el tramo de arriba, la que llega por el tramo común y la que sale hacia la carga](fig-autotransformador-02.svg)
+<!-- FIGURA:
+Tipo: un autotransformador suelto, sin fuente ni carga, con sus tres corrientes. Mide 340 unidades de ancho. No lleva valores numéricos, puntos de la convención de puntos ni símbolo del nodo de referencia.
+Elementos: un solo inductor vertical de seis semicírculos seguidos, uno debajo del otro y todos hacia la izquierda, con dos líneas rectas verticales y paralelas a su izquierda, del mismo alto que el inductor, que no tocan nada. Del extremo superior del inductor sale un cable corto que sube, dobla hacia la izquierda pasando por encima de las dos líneas rectas y termina sin círculo, porque el cable sigue. Del extremo inferior del inductor sale un cable corto que baja y termina sin círculo. La toma es un cable horizontal que sale hacia la derecha del punto del inductor que queda entre el cuarto y el quinto semicírculo, contados desde arriba, marcado con un punto negro de unión, y termina sin círculo.
+Valores: ninguno.
+Flechas: tres flechas de corriente. Una a la derecha del inductor, junto a los cuatro semicírculos de arriba, que apunta hacia abajo, hacia la toma, con el rótulo "I_1" a su derecha. Otra a la derecha del inductor, junto a los dos semicírculos de abajo, que apunta hacia arriba, hacia la toma, con el rótulo "I_com" a su derecha. La tercera encima del cable de la toma, que apunta hacia la derecha, alejándose del inductor, con el rótulo "I_2" encima. La I va en negrita recta, los números son subíndices y "com" es un subíndice en texto recto.
+Etiquetas: todas en horizontal. Junto al extremo derecho del cable de la toma, el rótulo "a la carga". Ninguna más.
+-->
+
+En el reductor de la figura, a la toma llegan $\mathbf{I}_1$ por arriba e $\mathbf{I}_{\text{com}}$ por abajo, y sale $\mathbf{I}_2$ hacia la carga:
+
+$$ \mathbf{I}_{\text{com}} = \mathbf{I}_2 - \mathbf{I}_1 $$
+
+En el elevador, a la toma llega $\mathbf{I}_1$ desde la fuente, sube $\mathbf{I}_2$ por el tramo de arriba y baja $\mathbf{I}_{\text{com}}$ por el tramo común: $\mathbf{I}_{\text{com}} = \mathbf{I}_1 - \mathbf{I}_2$.
+
+### Qué se gana y qué se pierde
+
+**Se gana cobre.** Hay un solo inductor, y su tramo común lleva solo la diferencia de las corrientes, así que puede hacerse con cable más fino. El autotransformador sale más pequeño, más liviano y más barato que un transformador de dos inductores para el mismo trabajo. La ventaja es grande cuando los dos voltajes se parecen y se pierde cuando son muy distintos.
+
+**Se pierde la separación.** En un transformador de dos inductores, ningún cable une el circuito de la fuente con el de la carga. Aquí comparten un cable y parte del inductor. Si el tramo común de un reductor se corta, la carga queda unida a la fuente a través del otro tramo y puede llegar a recibir el voltaje completo de la fuente.
+
+### La potencia pasa entera
+
+Como en el transformador ideal, la potencia compleja que entrega la fuente es la que recibe la carga: $\mathbf{V}_1 \cdot \mathbf{I}_1^* = \mathbf{V}_2 \cdot \mathbf{I}_2^*$.
+
+:::idea
+Un autotransformador es un transformador de un solo inductor con una toma. Con $N_1$ contadas entre los terminales de la fuente y $N_2$ entre los de la carga, valen las relaciones del transformador ideal. Por el tramo común pasa la diferencia de las dos corrientes.
+:::
+
+## Ejemplo guiado
+
+### Ejemplo 1. Reductor
+
+**Enunciado.** Supón un autotransformador ideal de 500 vueltas, con la toma a 200 vueltas de su extremo inferior. El inductor entero se conecta a 120 V eficaces, y entre la toma y el extremo inferior se conecta una carga de 8 Ω, como en la figura. Calcula, en valores eficaces, el voltaje y la corriente de la carga, la corriente de la fuente y la corriente del tramo común.
+
+![Un autotransformador reductor de 500 vueltas con la toma a 200 vueltas del extremo inferior, alimentado con 120 voltios eficaces y con una carga de 8 ohmios](fig-autotransformador-03.svg)
+<!-- FIGURA:
+Tipo: circuito con una fuente, un autotransformador conectado como reductor y un resistor de carga. Mide 400 unidades de ancho. No lleva puntos de la convención de puntos, letras de nodos ni símbolo del nodo de referencia.
+Elementos: de izquierda a derecha: una fuente de voltaje independiente vertical (círculo con el signo + dentro, en su mitad superior, y el signo − dentro, en su mitad inferior); un autotransformador (un solo inductor vertical de seis semicírculos seguidos, uno debajo del otro y todos hacia la izquierda, con dos líneas rectas verticales y paralelas a su izquierda, del mismo alto que el inductor, que no tocan nada); y un resistor vertical (zigzag). Uniones: el extremo superior de la fuente se une por un cable superior, que pasa por encima de las dos líneas rectas sin tocarlas, al extremo superior del inductor. Un cable inferior recto, de lado a lado, une el extremo inferior de la fuente, el extremo inferior del inductor y el extremo inferior del resistor, con un punto negro de unión donde lo toca el inductor. La toma es un cable horizontal que sale hacia la derecha del punto del inductor que queda entre el cuarto y el quinto semicírculo, contados desde arriba, marcado con un punto negro de unión; ese cable sube en ángulo recto hasta la altura del cable superior, sin tocarlo (entre el extremo superior del inductor y el codo de este cable queda un hueco visible, para que la carga no parezca conectada al inductor entero), y sigue en horizontal hacia la derecha hasta el extremo superior del resistor, que ocupa todo el alto del circuito, de la altura del cable superior al cable inferior. El tramo de arriba (cuatro semicírculos) tiene 300 vueltas y el tramo de abajo (dos semicírculos), 200.
+Valores: la fuente lleva a su izquierda el rótulo "120 V ef". El resistor lleva a su derecha, por fuera, "8 Ω". A la derecha del inductor, junto a los cuatro semicírculos de arriba, el rótulo "300 vueltas"; a la derecha del inductor, junto a los dos semicírculos de abajo, el rótulo "200 vueltas".
+Flechas: dos flechas de corriente. Una encima del cable superior, entre la fuente y el inductor, que apunta hacia la derecha, con el rótulo "I_1" encima. Otra encima del tramo horizontal de arriba del cable de la toma, el que llega al resistor, a la derecha del rótulo de vueltas del tramo de arriba, que apunta hacia la derecha, hacia el resistor, con el rótulo "I_2" encima. La I va en cursiva y el número es un subíndice.
+Etiquetas: todas en horizontal. Ninguna más.
+-->
+
+**Paso 1. Cuenta las vueltas de cada lado.** La fuente está conectada al inductor entero: $N_1 = 500$. La carga está entre la toma y el extremo inferior: $N_2 = 200$.
+
+$$ n = \frac{N_2}{N_1} = \frac{200}{500} = 0.4 $$
+
+**Paso 2. Calcula el voltaje de la carga.**
+
+Las letras en cursiva son aquí valores eficaces.
+
+$$ V_2 = n \cdot V_1 = 0.4 \cdot 120\ \text{V} = 48\ \text{V} $$
+
+**Paso 3. Calcula la corriente de la carga** con la ley de Ohm.
+
+$$ I_2 = \frac{48\ \text{V}}{8\ \Omega} = 6\ \text{A} $$
+
+**Paso 4. Calcula la corriente de la fuente.** De $I_2 = \dfrac{I_1}{n}$ sale $I_1 = n \cdot I_2$.
+
+$$ I_1 = 0.4 \cdot 6\ \text{A} = 2.4\ \text{A} $$
+
+**Paso 5. Calcula la corriente del tramo común** con la LCK en la toma. La carga es un resistor, así que las tres corrientes están en fase y sus valores eficaces se restan directamente.
+
+$$ I_{\text{com}} = I_2 - I_1 = 6\ \text{A} - 2.4\ \text{A} = 3.6\ \text{A} $$
+
+**Comprobación.** Con la potencia aparente de los dos lados. En la fuente, $120\ \text{V} \cdot 2.4\ \text{A} = 288\ \text{VA}$. En la carga, $48\ \text{V} \cdot 6\ \text{A} = 288\ \text{VA}$. Coincide.
+
+**Respuesta:** $\boxed{V_2 = 48\ \text{V}}$, $\boxed{I_2 = 6\ \text{A}}$, $\boxed{I_1 = 2.4\ \text{A}}$ e $\boxed{I_{\text{com}} = 3.6\ \text{A}}$, en valores eficaces
+
+La carga pide 6 A, pero ningún tramo del inductor lleva tanto: el de arriba lleva 2.4 A y el común, 3.6 A.
+
+### Ejemplo 2. Elevador
+
+**Enunciado.** El mismo autotransformador se conecta ahora al revés. Una fuente de 48 V eficaces se conecta entre la toma y el extremo inferior, y una carga de 60 Ω, entre los dos extremos del inductor. Calcula, en valores eficaces, el voltaje y la corriente de la carga, la corriente de la fuente y la corriente del tramo común.
+
+**Paso 1. Cuenta las vueltas de cada lado.** Ahora la fuente está en el tramo de 200 vueltas y la carga, en el inductor entero: $N_1 = 200$ y $N_2 = 500$.
+
+$$ n = \frac{500}{200} = 2.5 $$
+
+**Paso 2. Calcula el voltaje de la carga.**
+
+$$ V_2 = n \cdot V_1 = 2.5 \cdot 48\ \text{V} = 120\ \text{V} $$
+
+**Paso 3. Calcula la corriente de la carga.**
+
+$$ I_2 = \frac{120\ \text{V}}{60\ \Omega} = 2\ \text{A} $$
+
+**Paso 4. Calcula la corriente de la fuente.**
+
+$$ I_1 = n \cdot I_2 = 2.5 \cdot 2\ \text{A} = 5\ \text{A} $$
+
+**Paso 5. Calcula la corriente del tramo común.** A la toma llegan 5 A desde la fuente y 2 A siguen hacia arriba, hacia la carga. El resto baja por el tramo común.
+
+$$ I_{\text{com}} = I_1 - I_2 = 5\ \text{A} - 2\ \text{A} = 3\ \text{A} $$
+
+**Comprobación.** En la fuente, $48\ \text{V} \cdot 5\ \text{A} = 240\ \text{VA}$. En la carga, $120\ \text{V} \cdot 2\ \text{A} = 240\ \text{VA}$. Coincide.
+
+**Respuesta:** $\boxed{V_2 = 120\ \text{V}}$, $\boxed{I_2 = 2\ \text{A}}$, $\boxed{I_1 = 5\ \text{A}}$ e $\boxed{I_{\text{com}} = 3\ \text{A}}$, en valores eficaces
+
+## Errores comunes
+
+:::cuidado
+- **Contar solo un tramo donde va el inductor entero.** El tramo común pertenece a los dos lados. Con la toma a 200 vueltas de un extremo en un inductor de 500, las vueltas son 500 y 200, no 300 y 200.
+- **Sumar las corrientes en el tramo común.** Por él pasa la diferencia, no la suma.
+- **Tratarlo como si separara los circuitos.** La fuente y la carga comparten un cable. Un transformador de dos inductores los separa; este no.
+- **Calcularlo como un divisor de voltaje con resistores.** El voltaje de la toma lo fijan las vueltas y no cambia al conectar la carga. En un divisor con resistores, sí cambia.
+- **Usarlo con corriente continua (DC).** Como todo transformador, solo funciona con corriente que cambia.
+:::
+
+## En la práctica
+
+:::practica
+En muchos laboratorios hay una fuente de corriente alterna (AC) con una perilla grande que da cualquier voltaje entre cero y el de la red. Por dentro es un autotransformador: la toma es un contacto que se desliza sobre las vueltas del inductor al girar la perilla.
+
+En la red eléctrica, los autotransformadores se usan para unir líneas de voltajes parecidos, donde ahorran mucho cobre y hierro. Donde hace falta que la carga quede separada de la red, por seguridad, se usa un transformador de dos inductores.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+Un autotransformador ideal de 800 vueltas tiene la toma a 600 vueltas de su extremo inferior. El inductor entero se conecta a 240 V eficaces y la carga, entre la toma y el extremo inferior. Calcula la relación de vueltas y el voltaje eficaz de la carga.
+
+:::solucion
+**Paso 1.** La fuente está en el inductor entero y la carga, en el tramo de 600 vueltas: $N_1 = 800$ y $N_2 = 600$.
+
+$$ n = \frac{600}{800} = 0.75 $$
+
+**Paso 2.** El voltaje de la carga:
+
+$$ V_2 = n \cdot V_1 = 0.75 \cdot 240\ \text{V} = 180\ \text{V} $$
+
+**Comprobación.** Cada vuelta recibe $\dfrac{240\ \text{V}}{800} = 0.3\ \text{V}$, y 600 vueltas reciben $600 \cdot 0.3\ \text{V} = 180\ \text{V}$. Coincide.
+
+**Respuesta:** $\boxed{n = 0.75}$ y $\boxed{V_2 = 180\ \text{V}}$ eficaces
+:::
+
+### Ejercicio 2 (nivel 2)
+
+Un autotransformador ideal de 400 vueltas tiene la toma a 100 vueltas de su extremo inferior. Una fuente de 30 V eficaces se conecta entre la toma y el extremo inferior, y una carga de 240 Ω, entre los dos extremos del inductor. Calcula, en valores eficaces, el voltaje de la carga y la corriente de cada tramo del inductor.
+
+:::solucion
+**Paso 1.** Es un elevador: $N_1 = 100$ y $N_2 = 400$.
+
+$$ n = \frac{400}{100} = 4 $$
+
+**Paso 2.** El voltaje y la corriente de la carga:
+
+$$ V_2 = 4 \cdot 30\ \text{V} = 120\ \text{V} \qquad I_2 = \frac{120\ \text{V}}{240\ \Omega} = 0.5\ \text{A} = 500\ \text{mA} $$
+
+**Paso 3.** La corriente de la fuente:
+
+$$ I_1 = n \cdot I_2 = 4 \cdot 0.5\ \text{A} = 2\ \text{A} $$
+
+**Paso 4.** Por el tramo de arriba, de 300 vueltas, pasa la corriente de la carga: 500 mA. Por el tramo común pasa la diferencia. La carga es un resistor, así que las corrientes están en fase.
+
+$$ I_{\text{com}} = I_1 - I_2 = 2\ \text{A} - 0.5\ \text{A} = 1.5\ \text{A} $$
+
+**Comprobación.** En la fuente, $30\ \text{V} \cdot 2\ \text{A} = 60\ \text{VA}$. En la carga, $120\ \text{V} \cdot 0.5\ \text{A} = 60\ \text{VA}$. Coincide.
+
+**Respuesta:** $\boxed{V_2 = 120\ \text{V}}$; por el tramo de arriba pasan $\boxed{500\ \text{mA}}$ y por el tramo común, $\boxed{1.5\ \text{A}}$, en valores eficaces
+:::
+
+### Ejercicio 3 (nivel 3)
+
+El circuito de la figura está en el dominio de la frecuencia y sus fasores llevan valores eficaces. El autotransformador es ideal, tiene 400 vueltas y su toma está a 200 vueltas del extremo inferior.
+
+a) Calcula $\mathbf{I}_1$, $\mathbf{I}_2$ y la corriente del tramo común, $\mathbf{I}_{\text{com}}$, que va del extremo inferior hacia la toma.
+
+b) Calcula la potencia compleja que entrega la fuente y la que absorben la impedancia en serie y la carga. Comprueba que cuadran.
+
+c) ¿Qué pasa si se mueve la toma a 100 vueltas del extremo inferior? Calcula la potencia activa que absorbe la carga y di si sube o baja.
+
+![Una fuente de voltaje con un resistor y un inductor en serie, conectada a un autotransformador reductor de 400 vueltas con la toma en la mitad, que alimenta una impedancia de carga](fig-autotransformador-e3.svg)
+<!-- FIGURA:
+Tipo: circuito en el dominio de la frecuencia con una fuente, dos elementos en serie, un autotransformador conectado como reductor y una impedancia de carga. Mide 520 unidades de ancho. No lleva puntos de la convención de puntos, letras de nodos, signos de polaridad fuera de la fuente ni símbolo del nodo de referencia.
+Elementos: de izquierda a derecha: una fuente de voltaje independiente vertical (círculo con el signo + dentro, en su mitad superior, y el signo − dentro, en su mitad inferior); en el cable superior, dos elementos horizontales, uno después del otro: a la izquierda, un resistor (zigzag), y a la derecha, un inductor (cuatro semicírculos seguidos, uno al lado del otro y todos hacia arriba), que no forma parte del autotransformador; un autotransformador (un solo inductor vertical de seis semicírculos seguidos, uno debajo del otro y todos hacia la izquierda, con dos líneas rectas verticales y paralelas a su izquierda, del mismo alto que el inductor, que no tocan nada); y una impedancia cualquiera vertical (un rectángulo pequeño y vacío, de línea continua, más alto que ancho, en línea con el cable). Uniones: el cable superior sale del extremo superior de la fuente, pasa por el resistor y por el inductor horizontal, pasa por encima de las dos líneas rectas sin tocarlas y llega al extremo superior del autotransformador. Un cable inferior recto, de lado a lado, une el extremo inferior de la fuente, el extremo inferior del autotransformador y el extremo inferior del rectángulo, con un punto negro de unión donde lo toca el autotransformador. La toma es un cable horizontal que sale hacia la derecha del punto del autotransformador que queda entre el tercer y el cuarto semicírculo, contados desde arriba, marcado con un punto negro de unión; ese cable sube en ángulo recto hasta la altura del cable superior, sin tocarlo (entre el extremo superior del inductor y el codo de este cable queda un hueco visible, para que la carga no parezca conectada al inductor entero), y sigue en horizontal hacia la derecha hasta el extremo superior del rectángulo, que ocupa todo el alto del circuito, de la altura del cable superior al cable inferior. Cada tramo del autotransformador (tres semicírculos) tiene 200 vueltas.
+Valores: la fuente lleva a su izquierda el rótulo "100∠0° V ef". El resistor horizontal lleva debajo "4 Ω". El inductor horizontal lleva debajo "j12 Ω". A la derecha del autotransformador, junto a los tres semicírculos de arriba, el rótulo "200 vueltas"; junto a los tres de abajo, por debajo del cable de la toma, el rótulo "200 vueltas". El rectángulo lleva a su derecha, por fuera, el rótulo "(2 + j1) Ω".
+Flechas: dos flechas de corriente. Una encima del cable superior, entre el inductor horizontal y el extremo superior del autotransformador, que apunta hacia la derecha, con el rótulo "I_1" encima. Otra encima del tramo horizontal de arriba del cable de la toma, el que llega a la carga, a la derecha del rótulo de vueltas del tramo de arriba, que apunta hacia la derecha, hacia la carga, con el rótulo "I_2" encima. La I va en negrita recta y el número es un subíndice.
+Etiquetas: todas en horizontal. Ninguna más.
+-->
+
+:::solucion
+**Paso 1.** Para el literal a), la fuente está del lado del inductor entero y la carga, en el tramo de 200 vueltas: $N_1 = 400$ y $N_2 = 200$.
+
+$$ n = \frac{200}{400} = 0.5 $$
+
+**Paso 2.** Refleja la carga al lado de la fuente.
+
+$$ \frac{\mathbf{Z}_{\text{carga}}}{n^2} = \frac{(2 + j1)\ \Omega}{0.5^2} = (8 + j4)\ \Omega $$
+
+**Paso 3.** La fuente ve $4 + j12 + 8 + j4 = (12 + j16)\ \Omega$.
+
+$$ \mathbf{I}_1 = \frac{100\ \text{V}}{(12 + j16)\ \Omega} = \frac{100 \cdot (12 - j16)}{12^2 + 16^2}\ \text{A} = (3 - j4)\ \text{A} $$
+
+**Paso 4.** La corriente de la carga.
+
+$$ \mathbf{I}_2 = \frac{\mathbf{I}_1}{n} = \frac{3 - j4}{0.5} = (6 - j8)\ \text{A} $$
+
+**Paso 5.** La corriente del tramo común, con la LCK en la toma. Aquí se restan los fasores, no los valores eficaces.
+
+$$ \mathbf{I}_{\text{com}} = \mathbf{I}_2 - \mathbf{I}_1 = (6 - j8) - (3 - j4) = (3 - j4)\ \text{A} $$
+
+Con la toma en la mitad, los dos tramos llevan la misma corriente.
+
+**Paso 6.** Para el literal b), la potencia compleja de la fuente, con el conjugado de su corriente. Voltios por amperios da voltamperios.
+
+$$ \mathbf{S}_{\text{fuente}} = 100 \cdot (3 + j4) = (300 + j400)\ \text{VA} $$
+
+**Paso 7.** El valor eficaz de $\mathbf{I}_1$ al cuadrado es $3^2 + 4^2 = 25$ y el de $\mathbf{I}_2$, $6^2 + 8^2 = 100$, en amperios al cuadrado. Cada impedancia absorbe su valor por el de su corriente al cuadrado.
+
+$$ \mathbf{S}_{\text{serie}} = (4 + j12) \cdot 25 = (100 + j300)\ \text{VA} \qquad \mathbf{S}_{\text{carga}} = (2 + j1) \cdot 100 = (200 + j100)\ \text{VA} $$
+
+La suma es $(300 + j400)\ \text{VA}$, lo que entrega la fuente. El autotransformador no absorbe nada.
+
+**Paso 8.** Para el literal c), con la toma a 100 vueltas, $n = \dfrac{100}{400} = 0.25$. La carga reflejada es
+
+$$ \frac{(2 + j1)\ \Omega}{0.25^2} = (32 + j16)\ \Omega $$
+
+y la fuente ve $(36 + j28)\ \Omega$. El valor eficaz de $\mathbf{I}_1$ al cuadrado es
+
+$$ \frac{100^2}{36^2 + 28^2} = \frac{10000}{2080} \approx 4.808 $$
+
+en amperios al cuadrado. La parte real de la carga reflejada es 32 Ω, y la potencia activa que absorbe es la de la carga de verdad:
+
+$$ P = 32 \cdot 4.808\ \text{W} \approx 153.8\ \text{W} \approx 154\ \text{W} $$
+
+Baja: antes eran 200 W.
+
+**Comprobación.** Para el literal a), con la ley de Ohm en la carga. El voltaje del lado de la fuente es el de la carga reflejada, $\mathbf{V}_1 = (8 + j4) \cdot (3 - j4) = 24 - j32 + j12 + 16 = (40 - j20)\ \text{V}$, y el de la carga, $\mathbf{V}_2 = 0.5 \cdot (40 - j20) = (20 - j10)\ \text{V}$. En la carga de verdad, $(2 + j1) \cdot (6 - j8) = 12 - j16 + j6 + 8 = (20 - j10)\ \text{V}$. Coincide. El literal b) se comprueba solo, con la suma. Para el literal c), con la carga de verdad: $I_2^2 = \dfrac{4.808}{0.25^2} \approx 76.92$, en amperios al cuadrado, y $2 \cdot 76.92\ \text{W} \approx 153.8\ \text{W}$. Coincide.
+
+**Respuesta:** a) $\boxed{\mathbf{I}_1 = (3 - j4)\ \text{A}}$, $\boxed{\mathbf{I}_2 = (6 - j8)\ \text{A}}$ e $\boxed{\mathbf{I}_{\text{com}} = (3 - j4)\ \text{A}}$ b) la fuente entrega $\boxed{(300 + j400)\ \text{VA}}$; la impedancia en serie absorbe $\boxed{(100 + j300)\ \text{VA}}$ y la carga, $\boxed{(200 + j100)\ \text{VA}}$ c) la carga absorbe unos $\boxed{154\ \text{W}}$: baja
+:::
+
+## Resumen
+
+- Un autotransformador es un transformador de un solo inductor con una toma.
+- $N_1$ son las vueltas entre los terminales del lado de la fuente y $N_2$, las del lado de la carga. El tramo común se cuenta en los dos.
+- Con eso valen las relaciones del transformador ideal: $\mathbf{V}_2 = n \cdot \mathbf{V}_1$, $\mathbf{I}_2 = \dfrac{\mathbf{I}_1}{n}$, y la carga se ve como $\dfrac{\mathbf{Z}_{\text{carga}}}{n^2}$.
+- Por el tramo común pasa la diferencia de las dos corrientes, y por el otro, la menor.
+- Gasta menos material que un transformador de dos inductores, pero no separa el circuito de la carga del de la fuente.
+
+Con esta lección termina el temario de Circuitos Eléctricos. Empezaste con las unidades y la carga, y ya puedes analizar circuitos de corriente continua y de corriente alterna, con su potencia y con inductores acoplados. Lo que sigue en la carrera, como Análisis de Redes Eléctricas, se apoya en todo esto.

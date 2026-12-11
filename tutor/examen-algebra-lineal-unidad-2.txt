@@ -1,0 +1,292 @@
+# Ejercicios tipo examen: Unidad 2
+
+En las lecciones de la Unidad 2, cada ejercicio pedía una sola cosa: probar un subespacio, sacar una base o hallar unas coordenadas. Un examen las junta. Aquí un mismo conjunto de vectores te pide una base, sus combinaciones y cómo completarlo, y una matriz de $4 \times 5$ te pide sus cuatro números a la vez. Son diez problemas y están hechos para que cueste.
+
+## Cómo usar esta página
+
+- Resuelve cada ejercicio en papel antes de abrir su solución. Si te atascas más de veinte minutos en un literal, abre la solución, lee solo ese paso y sigue por tu cuenta.
+- Los literales están encadenados: casi siempre necesitas el resultado de uno para el siguiente.
+- Para decir que algo no es subespacio, basta un ejemplo concreto que falle. Para decir que sí lo es, hay que revisar las tres condiciones en general.
+- Comprueba cada base: sus vectores tienen que cumplir las ecuaciones del subespacio, y tiene que haber tantos como la dimensión.
+- En los de verdadero o falso, un contraejemplo basta para "falso". Para "verdadero" hace falta una razón que valga siempre.
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 3)
+
+Decide si cada conjunto es un subespacio. Si lo es, da una base y su dimensión. Si no lo es, da un ejemplo que falle.
+
+a) $W_1 = \{p \text{ en } P_2 \mid p(1) = 0\}$.
+
+b) $W_2 = \{p \text{ en } P_2 \mid p(0) = 1\}$.
+
+c) Las matrices antisimétricas de $M_{2 \times 2}$, las que cumplen $A^T = -A$.
+
+d) Las matrices de $M_{2 \times 2}$ con $\det(A) = 0$.
+
+:::solucion
+**Paso 1. $W_1$ es subespacio.** El polinomio cero cumple $0 = 0$. Si $p(1) = 0$ y $q(1) = 0$, entonces $(p + q)(1) = 0$ y $(kp)(1) = k \cdot 0 = 0$.
+
+**Paso 2. Base de $W_1$.** Con $p = a + bx + cx^2$, la condición es $a + b + c = 0$, así que $a = -b - c$. Entonces $p = b(x - 1) + c(x^2 - 1)$. Los polinomios $x - 1$ y $x^2 - 1$ generan $W_1$ y no son múltiplo uno del otro: $\dim W_1 = 2$.
+
+**Paso 3. $W_2$ no es subespacio.** El polinomio cero da $0 \neq 1$: no está en $W_2$.
+
+**Paso 4. Antisimétricas.** $A^T = -A$ obliga a que la diagonal sea cero y que la entrada (2, 1) sea la opuesta de la (1, 2): $A = b\begin{bmatrix} 0 & 1 \\ -1 & 0 \end{bmatrix}$. Es el espacio generado por una matriz, así que es subespacio, con dimensión 1.
+
+**Paso 5. Determinante cero.** $\begin{bmatrix} 1 & 0 \\ 0 & 0 \end{bmatrix}$ y $\begin{bmatrix} 0 & 0 \\ 0 & 1 \end{bmatrix}$ tienen determinante 0, pero su suma es $I$, con determinante 1. Falla la suma.
+
+**Comprobación.** $x - 1$ y $x^2 - 1$ valen 0 en $x = 1$. Y $\begin{bmatrix} 0 & 1 \\ -1 & 0 \end{bmatrix}^T = \begin{bmatrix} 0 & -1 \\ 1 & 0 \end{bmatrix}$, que es su opuesta.
+
+**Respuesta:** $\boxed{\text{a) sí, } \{x - 1,\ x^2 - 1\},\ \dim 2;\ \text{b) no};\ \text{c) sí, } \left\{\begin{bmatrix} 0 & 1 \\ -1 & 0 \end{bmatrix}\right\},\ \dim 1;\ \text{d) no}}$
+:::
+
+### Ejercicio 2 (nivel 3)
+
+En $\mathbb{R}^4$, sean $U = \{(x_1, x_2, x_3, x_4) \mid x_1 + x_2 + x_3 + x_4 = 0\}$ y $W = \{(x_1, x_2, x_3, x_4) \mid x_1 - x_2 = 0,\ x_3 - x_4 = 0\}$.
+
+a) Halla $\dim U$ y una base de $W$.
+
+b) Halla $U \cap W$.
+
+c) Halla $\dim(U + W)$. ¿Qué espacio es $U + W$?
+
+d) ¿Es la suma directa?
+
+:::solucion
+**Paso 1. $U$.** Una ecuación en $\mathbb{R}^4$: $x_1 = -x_2 - x_3 - x_4$, con tres variables libres. $\dim U = 3$.
+
+**Paso 2. $W$.** $x_2 = x_1$ y $x_4 = x_3$, con $x_1$ y $x_3$ libres: $(x_1, x_1, x_3, x_3) = x_1(1, 1, 0, 0) + x_3(0, 0, 1, 1)$. $\dim W = 2$.
+
+**Paso 3. Intersección.** Un vector de $W$, $(a, a, c, c)$, está en $U$ si $2a + 2c = 0$, es decir, $c = -a$. Queda $a(1, 1, -1, -1)$: $U \cap W = \operatorname{gen}\{(1, 1, -1, -1)\}$, con dimensión 1.
+
+**Paso 4. Suma.** $\dim(U + W) = 3 + 2 - 1 = 4$. Es un subespacio de $\mathbb{R}^4$ con dimensión 4: $U + W = \mathbb{R}^4$.
+
+**Paso 5. ¿Directa?** No: la intersección no es solo $\{\vec{0}\}$.
+
+**Comprobación.** $(1, 1, -1, -1)$ cumple las tres ecuaciones: $1 + 1 - 1 - 1 = 0$, $1 - 1 = 0$ y $-1 + 1 = 0$.
+
+**Respuesta:** $\boxed{\text{a) } \dim U = 3,\ \{(1, 1, 0, 0), (0, 0, 1, 1)\};\ \text{b) } \operatorname{gen}\{(1, 1, -1, -1)\};\ \text{c) } 4,\ \mathbb{R}^4;\ \text{d) no}}$
+:::
+
+### Ejercicio 3 (nivel 3)
+
+Sea $S = \operatorname{gen}\{(1, 2, 0, 1), (0, 1, 1, 1)\}$ en $\mathbb{R}^4$.
+
+a) Halla las ecuaciones de $S$, con $(a, b, c, d)$ como vector genérico.
+
+b) ¿Cuál es la dimensión de $S$? ¿Cuadra con el número de ecuaciones?
+
+c) ¿Para qué valor de $k$ está $(1, k, 2, 3)$ en $S$? Escríbelo como combinación de los generadores.
+
+:::solucion
+**Paso 1. Primera columna.** Con $F_2 \to F_2 - 2F_1$ y $F_4 \to F_4 - F_1$:
+
+$$ \left[\begin{array}{cc|c} 1 & 0 & a \\ 2 & 1 & b \\ 0 & 1 & c \\ 1 & 1 & d \end{array}\right] \sim \left[\begin{array}{cc|c} 1 & 0 & a \\ 0 & 1 & b - 2a \\ 0 & 1 & c \\ 0 & 1 & d - a \end{array}\right] $$
+
+**Paso 2. Segunda columna.** Con $F_3 \to F_3 - F_2$ y $F_4 \to F_4 - F_2$, las filas 3 y 4 quedan $[0 \ \ 0 \mid 2a - b + c]$ y $[0 \ \ 0 \mid a - b + d]$.
+
+**Paso 3. Ecuaciones.** $2a - b + c = 0$ y $a - b + d = 0$.
+
+**Paso 4. Dimensión.** Los dos generadores no son múltiplo uno del otro: $\dim S = 2$. Cuadra: $4 - 2 = 2$, cuatro componentes menos dos ecuaciones independientes.
+
+**Paso 5. El valor de $k$.** La primera ecuación da $2 - k + 2 = 0$ y la segunda, $1 - k + 3 = 0$. Las dos piden $k = 4$.
+
+**Comprobación.** Los generadores cumplen las ecuaciones: $2 - 2 + 0 = 0$, $1 - 2 + 1 = 0$; $0 - 1 + 1 = 0$, $0 - 1 + 1 = 0$. Y $(1, 2, 0, 1) + 2(0, 1, 1, 1) = (1, 4, 2, 3)$.
+
+**Respuesta:** $\boxed{\text{a) } 2a - b + c = 0,\ a - b + d = 0;\ \text{b) } 2;\ \text{c) } k = 4,\ (1, 4, 2, 3) = (1, 2, 0, 1) + 2(0, 1, 1, 1)}$
+:::
+
+### Ejercicio 4 (nivel 3)
+
+En $P_2$, sean $1 + x$, $x + kx^2$ y $1 + x^2$.
+
+a) ¿Para qué valores de $k$ son linealmente dependientes?
+
+b) Con ese $k$, escribe una combinación de los tres, con coeficientes no todos cero, que dé el polinomio cero.
+
+c) Con ese $k$, halla la dimensión del espacio que generan y una base.
+
+d) Con $k = 0$, ¿son una base de $P_2$?
+
+:::solucion
+**Paso 1. El determinante.** Con los coeficientes de $1$, $x$ y $x^2$ en columnas, una por polinomio:
+
+$$ \begin{vmatrix} 1 & 0 & 1 \\ 1 & 1 & 0 \\ 0 & k & 1 \end{vmatrix} = 1(1 - 0) - 0 + 1(k - 0) = 1 + k $$
+
+Son dependientes si y solo si $k = -1$.
+
+**Paso 2. La combinación.** Con $k = -1$, los polinomios son $1 + x$, $x - x^2$ y $1 + x^2$. Como $(1 + x) - (x - x^2) = 1 + x^2$: $(1 + x) - (x - x^2) - (1 + x^2) = 0$.
+
+**Paso 3. Dimensión.** El tercero sobra. $1 + x$ y $x - x^2$ no son múltiplo uno del otro: generan un espacio de dimensión 2, con base $\{1 + x,\ x - x^2\}$.
+
+**Paso 4. $k = 0$.** El determinante vale $1 \neq 0$: son 3 polinomios independientes en $P_2$, que tiene dimensión 3. Son base.
+
+**Comprobación.** Con $k = 0$: $1 + x$, $x$ y $1 + x^2$. Con ellos se arma $1 = (1 + x) - x$, y después $x^2 = (1 + x^2) - 1$: generan la base canónica.
+
+**Respuesta:** $\boxed{\text{a) } k = -1;\ \text{b) } (1 + x) - (x - x^2) - (1 + x^2) = 0;\ \text{c) } 2,\ \{1 + x,\ x - x^2\};\ \text{d) sí}}$
+:::
+
+### Ejercicio 5 (nivel 3)
+
+Sean $\vec{v}_1 = (1, 1, 0, 0)$, $\vec{v}_2 = (2, 2, 0, 0)$, $\vec{v}_3 = (0, 1, 1, 0)$, $\vec{v}_4 = (1, 2, 1, 0)$ y $\vec{v}_5 = (1, 0, -1, 0)$, y sea $S$ el espacio que generan.
+
+a) Saca una base de $S$ de entre estos vectores. ¿Cuál es $\dim S$?
+
+b) Escribe los vectores que sobran como combinación de los de la base.
+
+c) Completa la base de a) hasta una base de $\mathbb{R}^4$ con vectores canónicos. ¿Cuántos hacen falta?
+
+:::solucion
+**Paso 1. Escalonar.** Con los cinco vectores en columnas, $F_2 \to F_2 - F_1$ y después $F_3 \to F_3 - F_2$:
+
+$$ \begin{bmatrix} 1 & 2 & 0 & 1 & 1 \\ 1 & 2 & 1 & 2 & 0 \\ 0 & 0 & 1 & 1 & -1 \\ 0 & 0 & 0 & 0 & 0 \end{bmatrix} \sim \begin{bmatrix} 1 & 2 & 0 & 1 & 1 \\ 0 & 0 & 1 & 1 & -1 \\ 0 & 0 & 0 & 0 & 0 \\ 0 & 0 & 0 & 0 & 0 \end{bmatrix} $$
+
+**Paso 2. Base.** Pivotes en las columnas 1 y 3: $\{\vec{v}_1, \vec{v}_3\}$, y $\dim S = 2$.
+
+**Paso 3. Los que sobran.** La escalonada dice cuánto de cada columna pivote: $\vec{v}_2 = 2\vec{v}_1$, $\vec{v}_4 = \vec{v}_1 + \vec{v}_3$ y $\vec{v}_5 = \vec{v}_1 - \vec{v}_3$.
+
+**Paso 4. Completar.** Hacen falta $4 - 2 = 2$ vectores. Con $\vec{e}_3$ y $\vec{e}_4$:
+
+$$ \begin{vmatrix} 1 & 0 & 0 & 0 \\ 1 & 1 & 0 & 0 \\ 0 & 1 & 1 & 0 \\ 0 & 0 & 0 & 1 \end{vmatrix} = 1 $$
+
+porque es triangular inferior, con diagonal 1, 1, 1, 1.
+
+**Comprobación.** $(1, 1, 0, 0) - (0, 1, 1, 0) = (1, 0, -1, 0) = \vec{v}_5$ y $(1, 1, 0, 0) + (0, 1, 1, 0) = (1, 2, 1, 0) = \vec{v}_4$.
+
+**Respuesta:** $\boxed{\text{a) } \{\vec{v}_1, \vec{v}_3\},\ \dim S = 2;\ \text{b) } \vec{v}_2 = 2\vec{v}_1,\ \vec{v}_4 = \vec{v}_1 + \vec{v}_3,\ \vec{v}_5 = \vec{v}_1 - \vec{v}_3;\ \text{c) } \{\vec{v}_1, \vec{v}_3, \vec{e}_3, \vec{e}_4\}, \text{ dos}}$
+:::
+
+### Ejercicio 6 (nivel 3)
+
+En $P_2$, sean $B = \{1,\ 1 + x,\ (1 + x)^2\}$ y la base canónica $E = \{1, x, x^2\}$.
+
+a) Halla $P_{E \leftarrow B}$.
+
+b) Halla $P_{B \leftarrow E}$ con Gauss-Jordan.
+
+c) Halla $[p]_B$ para $p = 3 - x + 2x^2$.
+
+d) Escribe $x^2$ como combinación de $1$, $1 + x$ y $(1 + x)^2$.
+
+:::solucion
+**Paso 1. Las columnas.** $[1]_E = (1, 0, 0)$, $[1 + x]_E = (1, 1, 0)$ y $(1 + x)^2 = 1 + 2x + x^2$, así que $[(1 + x)^2]_E = (1, 2, 1)$. Entonces $P_{E \leftarrow B} = \begin{bmatrix} 1 & 1 & 1 \\ 0 & 1 & 2 \\ 0 & 0 & 1 \end{bmatrix}$.
+
+**Paso 2. La inversa.** Con $[P_{E \leftarrow B} \mid I]$, $F_2 \to F_2 - 2F_3$ y $F_1 \to F_1 - F_3$, y después $F_1 \to F_1 - F_2$:
+
+$$ \left[\begin{array}{ccc|ccc} 1 & 1 & 1 & 1 & 0 & 0 \\ 0 & 1 & 2 & 0 & 1 & 0 \\ 0 & 0 & 1 & 0 & 0 & 1 \end{array}\right] \sim \left[\begin{array}{ccc|ccc} 1 & 0 & 0 & 1 & -1 & 1 \\ 0 & 1 & 0 & 0 & 1 & -2 \\ 0 & 0 & 1 & 0 & 0 & 1 \end{array}\right] $$
+
+**Paso 3. Coordenadas de $p$.** $[p]_E = (3, -1, 2)$, y
+
+$$ [p]_B = \begin{bmatrix} 1 & -1 & 1 \\ 0 & 1 & -2 \\ 0 & 0 & 1 \end{bmatrix}\begin{bmatrix} 3 \\ -1 \\ 2 \end{bmatrix} = \begin{bmatrix} 3 + 1 + 2 \\ -1 - 4 \\ 2 \end{bmatrix} = \begin{bmatrix} 6 \\ -5 \\ 2 \end{bmatrix} $$
+
+**Paso 4. $x^2$.** $[x^2]_E = (0, 0, 1)$, y $P_{B \leftarrow E}$ lo lleva a su tercera columna, $(1, -2, 1)$: $x^2 = 1 - 2(1 + x) + (1 + x)^2$.
+
+**Comprobación.** $6 - 5(1 + x) + 2(1 + 2x + x^2) = 6 - 5 - 5x + 2 + 4x + 2x^2 = 3 - x + 2x^2$. Y $1 - 2 - 2x + 1 + 2x + x^2 = x^2$.
+
+**Respuesta:** $\boxed{\text{b) } P_{B \leftarrow E} = \begin{bmatrix} 1 & -1 & 1 \\ 0 & 1 & -2 \\ 0 & 0 & 1 \end{bmatrix};\ \text{c) } [p]_B = \begin{bmatrix} 6 \\ -5 \\ 2 \end{bmatrix};\ \text{d) } x^2 = 1 - 2(1 + x) + (1 + x)^2}$
+:::
+
+### Ejercicio 7 (nivel 3)
+
+Sea
+
+$$ A = \begin{bmatrix} 1 & 2 & 0 & 1 & 3 \\ 2 & 4 & 1 & 4 & 7 \\ 1 & 2 & 1 & 4 & 5 \\ 3 & 6 & 1 & 5 & 10 \end{bmatrix} $$
+
+a) Halla el rango, la nulidad, $\dim F(A)$ y $\dim C(A)$.
+
+b) Da una base de $F(A)$, una de $C(A)$ y una de $N(A)$.
+
+c) Halla la solución general de $A\vec{x} = (1, 3, 2, 4)$.
+
+d) ¿Es $C(A) = \mathbb{R}^4$?
+
+:::solucion
+**Paso 1. Escalonar.** Con $F_2 \to F_2 - 2F_1$, $F_3 \to F_3 - F_1$ y $F_4 \to F_4 - 3F_1$, las filas 2, 3 y 4 quedan $(0, 0, 1, 2, 1)$, $(0, 0, 1, 3, 2)$ y $(0, 0, 1, 2, 1)$. Con $F_3 \to F_3 - F_2$ y $F_4 \to F_4 - F_2$:
+
+$$ \begin{bmatrix} 1 & 2 & 0 & 1 & 3 \\ 0 & 0 & 1 & 2 & 1 \\ 0 & 0 & 0 & 1 & 1 \\ 0 & 0 & 0 & 0 & 0 \end{bmatrix} $$
+
+**Paso 2. Los cuatro números.** Tres pivotes, en las columnas 1, 3 y 4. Rango 3, $\dim F(A) = \dim C(A) = 3$ y nulidad $5 - 3 = 2$.
+
+**Paso 3. Bases de $F(A)$ y $C(A)$.** $F(A)$: las tres filas no nulas de la escalonada. $C(A)$: las columnas 1, 3 y 4 de $A$, $(1, 2, 1, 3)$, $(0, 1, 1, 1)$ y $(1, 4, 4, 5)$.
+
+**Paso 4. Reducida y $N(A)$.** Con $F_2 \to F_2 - 2F_3$ y $F_1 \to F_1 - F_3$, las filas quedan $(1, 2, 0, 0, 2)$, $(0, 0, 1, 0, -1)$ y $(0, 0, 0, 1, 1)$. Libres $x_2 = s$ y $x_5 = t$: $x_1 = -2s - 2t$, $x_3 = t$ y $x_4 = -t$. Base de $N(A)$: $(-2, 1, 0, 0, 0)$ y $(-2, 0, 1, -1, 1)$.
+
+**Paso 5. El sistema.** $(1, 3, 2, 4)$ es la columna 1 más la columna 3, así que una particular es $(1, 0, 1, 0, 0)$. La general es esa más $N(A)$.
+
+**Paso 6. ¿Todo $\mathbb{R}^4$?** No: $\dim C(A) = 3 < 4$. Por ejemplo, con $(0, 0, 0, 1)$ a la derecha la última fila queda $[0 \ \cdots \ 0 \mid 1]$, porque esa columna no cambia con las operaciones del Paso 1.
+
+**Comprobación.** $A(-2, 0, 1, -1, 1)$: $-2 + 0 - 1 + 3 = 0$; $-4 + 1 - 4 + 7 = 0$; $-2 + 1 - 4 + 5 = 0$; $-6 + 1 - 5 + 10 = 0$. Y $A(1, 0, 1, 0, 0) = (1, 3, 2, 4)$.
+
+**Respuesta:** $\boxed{\text{a) } 3,\ 2,\ 3,\ 3;\ \text{b) } N(A): \{(-2, 1, 0, 0, 0), (-2, 0, 1, -1, 1)\};\ \text{c) } \vec{x} = (1, 0, 1, 0, 0) + s(-2, 1, 0, 0, 0) + t(-2, 0, 1, -1, 1);\ \text{d) no}}$
+:::
+
+### Ejercicio 8 (nivel 2)
+
+Verdadero o falso. Justifica: si $\{\vec{v}_1, \vec{v}_2, \vec{v}_3\}$ es linealmente independiente, entonces $\{\vec{v}_1 + \vec{v}_2,\ \vec{v}_2 + \vec{v}_3,\ \vec{v}_1 + \vec{v}_3\}$ también lo es.
+
+:::solucion
+**Paso 1.** Supón $a(\vec{v}_1 + \vec{v}_2) + b(\vec{v}_2 + \vec{v}_3) + c(\vec{v}_1 + \vec{v}_3) = \vec{0}$. Agrupando: $(a + c)\vec{v}_1 + (a + b)\vec{v}_2 + (b + c)\vec{v}_3 = \vec{0}$.
+
+**Paso 2.** Como los $\vec{v}_i$ son independientes: $a + c = 0$, $a + b = 0$ y $b + c = 0$.
+
+**Paso 3.** Ese homogéneo tiene determinante $\begin{vmatrix} 1 & 0 & 1 \\ 1 & 1 & 0 \\ 0 & 1 & 1 \end{vmatrix} = 1(1 - 0) - 0 + 1(1 - 0) = 2 \neq 0$: solo la trivial, $a = b = c = 0$.
+
+**Comprobación.** Con $\vec{e}_1$, $\vec{e}_2$, $\vec{e}_3$ salen $(1, 1, 0)$, $(0, 1, 1)$ y $(1, 0, 1)$, con determinante 2.
+
+**Respuesta:** $\boxed{\text{Verdadero}}$
+:::
+
+### Ejercicio 9 (nivel 2)
+
+Verdadero o falso. Justifica: si $W$ es un subespacio de $\mathbb{R}^3$ con $\dim W = 2$, dos vectores de $W$ distintos de $\vec{0}$ siempre forman una base de $W$.
+
+:::solucion
+**Paso 1.** Toma $W = \operatorname{gen}\{(1, 0, 1), (0, 1, 1)\}$, de dimensión 2.
+
+**Paso 2.** $(1, 1, 2)$ y $(2, 2, 4)$ están en $W$ y no son $\vec{0}$, pero el segundo es el doble del primero: son dependientes y solo generan una recta.
+
+**Comprobación.** $(1, 1, 2) = (1, 0, 1) + (0, 1, 1)$ y $(2, 2, 4) = 2(1, 1, 2)$.
+
+**Respuesta:** $\boxed{\text{Falso}}$
+:::
+
+### Ejercicio 10 (nivel 3)
+
+En la red de la figura hay cuatro nodos, A, B, C y D, y cinco cables con corrientes $I_1$ a $I_5$, en amperios, con el sentido de las flechas. Solo se sabe que se cumple la regla de los nodos: en cada nodo, lo que entra es igual a lo que sale.
+
+![Red de cuatro nodos y cinco cables con sus corrientes](fig-examen-algebra-lineal-unidad-2-e10.svg)
+<!-- FIGURA:
+Tipo: esquema, ancho 340.
+Elementos: cuatro puntos en los vértices de un cuadrado: A arriba a la izquierda, B arriba a la derecha, C abajo a la izquierda y D abajo a la derecha. Cinco segmentos continuos: el lado de arriba (A-B), el lado de la izquierda (A-C), el lado de la derecha (B-D), el lado de abajo (C-D) y la diagonal de B a C.
+Valores: ninguno.
+Flechas: una flecha a la mitad de cada segmento: de A hacia B en el lado de arriba, de B hacia C en la diagonal, de C hacia A en el lado de la izquierda, de B hacia D en el lado de la derecha y de D hacia C en el lado de abajo.
+Etiquetas: "A", "B", "C" y "D" junto a sus puntos, por fuera del cuadrado. "I_1" sobre A-B, "I_2" junto a la diagonal, "I_3" a la izquierda de A-C, "I_4" a la derecha de B-D e "I_5" bajo C-D, con el número como subíndice.
+-->
+
+a) Escribe la regla de los nodos en A, B, C y D como un sistema homogéneo $K\vec{I} = \vec{0}$, con $\vec{I} = (I_1, I_2, I_3, I_4, I_5)$.
+
+b) Halla el rango de $K$ y una base de $N(K)$. ¿Qué representa cada vector de la base?
+
+c) Un medidor marca $I_1 = 5$ A e $I_2 = 3$ A. Halla las demás corrientes.
+
+d) Explica por qué una de las cuatro ecuaciones sobra.
+
+:::solucion
+**Paso 1. Las ecuaciones.** En cada nodo, lo que entra menos lo que sale da 0. A: $-I_1 + I_3 = 0$. B: $I_1 - I_2 - I_4 = 0$. C: $I_2 - I_3 + I_5 = 0$. D: $I_4 - I_5 = 0$. Entonces:
+
+$$ K = \begin{bmatrix} -1 & 0 & 1 & 0 & 0 \\ 1 & -1 & 0 & -1 & 0 \\ 0 & 1 & -1 & 0 & 1 \\ 0 & 0 & 0 & 1 & -1 \end{bmatrix} $$
+
+**Paso 2. Escalonar.** Con $F_2 \to F_2 + F_1$, la fila 2 queda $(0, -1, 1, -1, 0)$. Con $F_3 \to F_3 + F_2$, la fila 3 queda $(0, 0, 0, -1, 1)$. Con $F_4 \to F_4 + F_3$, la fila 4 se anula. Rango 3 y nulidad $5 - 3 = 2$.
+
+**Paso 3. Base de $N(K)$.** Libres $I_3 = s$ e $I_5 = t$. De la fila 3, $I_4 = t$. De la fila 2, $I_2 = I_3 - I_4 = s - t$. De la fila 1, $I_1 = I_3 = s$. Queda $\vec{I} = s(1, 1, 1, 0, 0) + t(0, -1, 0, 1, 1)$.
+
+**Paso 4. Qué representan.** $(1, 1, 1, 0, 0)$ es una corriente que da la vuelta por A, B y C. $(0, -1, 0, 1, 1)$ va de B a D, de D a C y vuelve de C a B por la diagonal, contra la flecha de $I_2$. Cada vector es un lazo, y toda forma de equilibrar la red es una mezcla de los dos.
+
+**Paso 5. Con el medidor.** $I_1 = s = 5$ e $I_2 = s - t = 3$, así que $t = 2$. Entonces $I_3 = 5$, $I_4 = 2$ e $I_5 = 2$.
+
+**Paso 6. La que sobra.** Cada corriente sale de un nodo y entra en otro, así que aparece una vez con $+1$ y otra con $-1$. Sumando las cuatro ecuaciones queda $0 = 0$: cualquiera de ellas es la suma de las otras tres cambiada de signo.
+
+**Comprobación.** Con $(5, 3, 5, 2, 2)$: A, $-5 + 5 = 0$; B, $5 - 3 - 2 = 0$; C, $3 - 5 + 2 = 0$; D, $2 - 2 = 0$.
+
+**Respuesta:** $\boxed{\text{b) rango } 3,\ \{(1, 1, 1, 0, 0), (0, -1, 0, 1, 1)\};\ \text{c) } I_3 = 5,\ I_4 = 2,\ I_5 = 2 \text{ A}}$
+:::

@@ -1,0 +1,150 @@
+# Ecuación de Bernoulli
+
+En la lección "Fluido ideal y ecuación de continuidad" viste que el fluido acelera donde el tubo se angosta. Algo tiene que empujarlo para acelerar, y eso es una diferencia de presión. En esta lección juntas presión, rapidez y altura en una sola ecuación de energía.
+
+## La idea
+
+Si el agua acelera al entrar en un tramo angosto, la fuerza neta sobre ella apunta hacia adelante: la presión detrás tiene que ser mayor que la presión delante. Así que donde el fluido va más rápido, la presión es menor. Y si el tubo sube, el fluido gana energía potencial, que también sale de la presión.
+
+:::analogia
+Piensa en el dinero de una persona repartido en tres bolsillos: presión, movimiento y altura. Puede pasar dinero de un bolsillo a otro, pero el total no cambia. Si gasta en ir más rápido o en subir, le queda menos en el de la presión.
+:::
+
+![Tubo que cambia de sección y de altura](fig-ecuacion-de-bernoulli-01.svg)
+<!-- FIGURA:
+Tipo: ilustración, ancho 340.
+Elementos: un tubo dibujado con sus dos paredes: a la izquierda, un tramo horizontal ancho, de 50 de alto, abajo; en el medio, un tramo que sube en diagonal y se angosta; a la derecha, un tramo horizontal angosto, de 26 de alto, más arriba. En cada tramo horizontal, una sección marcada como una elipse vertical delgada punteada, con su centro marcado. Una línea horizontal punteada al pie de la figura, la referencia de alturas.
+Valores: dos cotas verticales desde la línea de referencia: una hasta el centro de la sección izquierda y otra hasta el centro de la sección derecha. Las dos son líneas punteadas con una marca corta en cada extremo.
+Flechas: una flecha discontinua horizontal hacia la derecha en la sección izquierda, corta, y otra en la sección derecha, más larga.
+Etiquetas: "p_1", "v_1" junto a la sección y la flecha izquierdas, "p_2", "v_2" junto a las derechas; "y_1" e "y_2" junto a las cotas. Los 1 y 2 van como subíndices.
+-->
+
+## Cómo se escribe
+
+Sigue un pedazo de fluido entre la sección 1 y la 2. En un tiempo $dt$, entra un volumen $dV$ por la sección 1 y sale el mismo $dV$ por la 2, de masa $\rho\,dV$.
+
+- **Trabajo de la presión.** Detrás, el fluido empuja con $p_1 A_1$ y avanza $v_1\,dt$: hace $p_1\,dV$. Delante, empuja en contra: $-p_2\,dV$.
+- **Cambio de energía cinética.** Es como si la masa $\rho\,dV$ hubiera pasado de $v_1$ a $v_2$: $\dfrac{1}{2}\rho\,dV\,(v_2^2 - v_1^2)$.
+- **Cambio de energía potencial.** Esa masa subió de $y_1$ a $y_2$: $\rho\,dV\,g\,(y_2 - y_1)$.
+
+Con el teorema del trabajo y la energía, y sin fricción porque el fluido es ideal: $p_1\,dV - p_2\,dV = \dfrac{1}{2}\rho\,dV\,(v_2^2 - v_1^2) + \rho\,dV\,g\,(y_2 - y_1)$. Se simplifica $dV$ y se ordena:
+
+$$ p_1 + \frac{1}{2}\rho v_1^2 + \rho g y_1 = p_2 + \frac{1}{2}\rho v_2^2 + \rho g y_2 $$
+
+Es la **ecuación de Bernoulli**. Cada término está en Pa, que también es J/m³: energía por volumen.
+
+- Vale a lo largo de una línea de flujo de un fluido ideal.
+- Con el fluido quieto, $v_1 = v_2 = 0$, y queda $p_1 - p_2 = \rho g\,(y_2 - y_1)$: la presión en un fluido en reposo.
+- Usa en los dos lados la misma clase de presión, absoluta o manométrica.
+
+:::idea
+En un fluido ideal, a lo largo de una línea de flujo, $p + \dfrac{1}{2}\rho v^2 + \rho g y$ no cambia. Donde el fluido va más rápido o más alto, la presión es menor.
+:::
+
+## Ejemplo guiado
+
+**Enunciado.** Por un tubo horizontal corre agua a 2 m/s con presión absoluta de 200 kPa. Más adelante, el tubo pasa a la mitad del área. ¿Cuál es la rapidez y la presión absoluta en el tramo angosto?
+
+**Paso 1. Continuidad.** Con la mitad del área, el doble de rapidez: $v_2 = 4$ m/s.
+
+**Paso 2. Bernoulli, con $y_1 = y_2$.** $p_2 = p_1 - \dfrac{1}{2}\rho\,(v_2^2 - v_1^2) = 2 \times 10^{5} - \dfrac{1}{2} \cdot 1000\,(16 - 4) = 2 \times 10^{5} - 6000$ Pa.
+
+**Paso 3.** $p_2 = 1.94 \times 10^{5}$ Pa.
+
+**Comprobación.** La rapidez subió, así que la presión tenía que bajar. Y el total por volumen es el mismo: $2 \times 10^{5} + 500 \cdot 4 = 2.02 \times 10^{5}$ y $1.94 \times 10^{5} + 500 \cdot 16 = 2.02 \times 10^{5}$.
+
+**Respuesta:** $\boxed{v_2 = 4\ \text{m/s};\ p_2 = 194\ \text{kPa}}$
+
+## Errores comunes
+
+:::cuidado
+- **Mezclar presión absoluta y manométrica.** En los dos lados de la ecuación tiene que ir la misma.
+- **Olvidar la continuidad.** Casi siempre hace falta $A_1 v_1 = A_2 v_2$ para sacar la rapidez que falta.
+- **Pensar que más rapidez es más presión.** Es al revés: donde el fluido va más rápido, la presión es menor.
+:::
+
+## En la práctica
+
+:::practica
+Si soplas entre dos hojas de papel que cuelgan una cerca de otra, se juntan en vez de separarse: el aire rápido entre ellas tiene menos presión que el aire quieto de afuera. Con el mismo efecto, aproximado, se explica por qué el viento fuerte puede levantar un techo.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+Aplica la ecuación de Bernoulli entre la superficie de un lago y un punto 5 m más abajo, con el agua quieta. ¿Cuánto más alta es la presión abajo?
+
+:::solucion
+**Paso 1.** Con $v_1 = v_2 = 0$: $p_2 - p_1 = \rho g\,(y_1 - y_2) = 1000 \cdot 9.8 \cdot 5 = 4.9 \times 10^{4}$ Pa.
+
+**Comprobación.** Es $\rho g h$ de la lección "Presión en un fluido en reposo".
+
+**Respuesta:** $\boxed{49\ \text{kPa más}}$
+:::
+
+### Ejercicio 2 (nivel 2)
+
+Un tubo de sección constante lleva agua y sube 5 m. Abajo, la presión absoluta es 300 kPa. ¿Cuál es la presión absoluta arriba?
+
+:::solucion
+**Paso 1. Rapidez.** La sección es la misma, así que por continuidad $v_1 = v_2$ y los términos de rapidez se cancelan.
+
+**Paso 2.** $p_2 = p_1 - \rho g\,(y_2 - y_1) = 3 \times 10^{5} - 9800 \cdot 5 = 2.51 \times 10^{5}$ Pa.
+
+**Comprobación.** Baja lo mismo que si el agua estuviera quieta: 49 kPa por 5 m.
+
+**Respuesta:** $\boxed{p_2 = 251\ \text{kPa}}$
+:::
+
+### Ejercicio 3 (nivel 2)
+
+En la planta baja de una casa, el agua entra por un tubo de 0.01 m de radio a 1.5 m/s, con presión absoluta de 300 kPa. Un baño está 6 m más arriba, con un tubo de 0.005 m de radio. ¿Con qué rapidez y qué presión absoluta llega el agua al baño?
+
+:::solucion
+**Paso 1. Continuidad.** $v_2 = 1.5 \cdot \left(\dfrac{0.01}{0.005}\right)^2 = 1.5 \cdot 4 = 6$ m/s.
+
+**Paso 2. Bernoulli.** $p_2 = p_1 - \dfrac{1}{2}\rho\,(v_2^2 - v_1^2) - \rho g\,(y_2 - y_1)$.
+
+**Paso 3. Números.** $p_2 = 3 \times 10^{5} - 500\,(36 - 2.25) - 9800 \cdot 6 = 3 \times 10^{5} - 1.6875 \times 10^{4} - 5.88 \times 10^{4}$.
+
+**Paso 4.** $p_2 = 2.24 \times 10^{5}$ Pa.
+
+**Comprobación.** De los 76 kPa que se pierden, la mayor parte, 58.8 kPa, se va en subir 6 m, y el resto en acelerar el agua.
+
+**Respuesta:** $\boxed{v_2 = 6\ \text{m/s};\ p_2 = 224\ \text{kPa}}$
+:::
+
+### Ejercicio 4 (nivel 2)
+
+Con presión absoluta de 300 kPa en la planta baja y el agua casi quieta, ¿hasta qué altura puede subir el agua por un tubo abierto arriba, donde la presión es la atmosférica?
+
+:::solucion
+**Paso 1. Bernoulli con $v$ despreciable.** $p_1 = p_0 + \rho g h$, así que $h = \dfrac{p_1 - p_0}{\rho g}$.
+
+**Paso 2.** $h = \dfrac{3 \times 10^{5} - 1.013 \times 10^{5}}{1000 \cdot 9.8} = \dfrac{1.987 \times 10^{5}}{9800} = 20.3$ m.
+
+**Comprobación.** Arriba solo llega la parte manométrica: $p_1 - p_0 = 198.7$ kPa, que equivale a una columna de agua de 20.3 m.
+
+**Respuesta:** $\boxed{h = 20.3\ \text{m}}$
+:::
+
+### Ejercicio 5 (nivel 3)
+
+Sopla un viento de 30 m/s sobre un techo plano de 150 m², y el aire dentro de la casa está quieto. Supón que la densidad del aire es 1.2 kg/m³. El aire de afuera y el de adentro no están en la misma línea de flujo, así que usa Bernoulli como aproximación, con el aire lejos de la casa quieto y a la misma presión que el de adentro. ¿Cuál es la diferencia de presión y la fuerza neta sobre el techo?
+
+:::solucion
+**Paso 1. Diferencia de presión.** A la misma altura: $p_{\text{adentro}} - p_{\text{afuera}} = \dfrac{1}{2}\rho v^2 = \dfrac{1}{2} \cdot 1.2 \cdot 30^2 = 540$ Pa.
+
+**Paso 2. Fuerza.** $F = 540 \cdot 150 = 8.1 \times 10^{4}$ N, hacia arriba.
+
+**Comprobación.** 81 kN es el peso de unos 8300 kg: una fuerza enorme, y por eso los techos se anclan a las paredes.
+
+**Respuesta:** $\boxed{540\ \text{Pa};\ 81\ \text{kN hacia arriba}}$
+:::
+
+## Resumen
+
+- Bernoulli: $p + \dfrac{1}{2}\rho v^2 + \rho g y$ no cambia a lo largo de una línea de flujo de un fluido ideal.
+- Se deduce del teorema del trabajo y la energía.
+- Donde el fluido va más rápido o más alto, la presión es menor.

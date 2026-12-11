@@ -1,0 +1,160 @@
+# Factor integrante para volverla exacta
+
+En la lección anterior viste que $(y^2 + x)\,dx + xy\,dy = 0$ no es exacta. Pero si la multiplicas por $x$, sí lo es. Ese multiplicador se llama factor integrante, como el de las ecuaciones lineales. Aquí aprendes a encontrarlo en los dos casos más comunes.
+
+## La idea
+
+Multiplicar toda la ecuación por una función $\mu$ no cambia sus soluciones: $\mu M + \mu N\,y' = 0$ se cumple donde se cumple $M + N\,y' = 0$, si $\mu \neq 0$. Pero sí cambia las derivadas parciales, y con el $\mu$ correcto las cruzadas quedan iguales.
+
+:::analogia
+Es como una receta con las proporciones mal escritas: si multiplicas cada ingrediente por el factor correcto, queda bien balanceada, y sigue siendo el mismo plato.
+:::
+
+## Cómo se escribe
+
+Buscas $\mu$ tal que $\mu M\,dx + \mu N\,dy = 0$ sea exacta, es decir, $\dfrac{\partial(\mu M)}{\partial y} = \dfrac{\partial(\mu N)}{\partial x}$. En general eso es difícil, pero hay dos casos fáciles. Para abreviar, escribe $M_y = \dfrac{\partial M}{\partial y}$ y $N_x = \dfrac{\partial N}{\partial x}$.
+
+**Factor que depende solo de $x$.** Si $\mu = \mu(x)$, la condición queda $\mu M_y = \mu' N + \mu N_x$, o sea $\dfrac{\mu'}{\mu} = \dfrac{M_y - N_x}{N}$. Eso funciona si ese cociente depende solo de $x$.
+
+**Factor que depende solo de $y$.** Si $\mu = \mu(y)$, queda $\mu' M + \mu M_y = \mu N_x$, o sea $\dfrac{\mu'}{\mu} = \dfrac{N_x - M_y}{M}$, y funciona si ese cociente depende solo de $y$.
+
+:::idea
+Si $\dfrac{M_y - N_x}{N}$ depende solo de $x$, usa $\mu(x) = e^{\int \frac{M_y - N_x}{N}dx}$. Si $\dfrac{N_x - M_y}{M}$ depende solo de $y$, usa $\mu(y) = e^{\int \frac{N_x - M_y}{M}dy}$. Multiplica, comprueba que es exacta y resuélvela como en la lección anterior.
+:::
+
+## Ejemplo guiado
+
+### Ejemplo 1. Factor en $x$
+
+**Enunciado.** Resuelve $(3xy + y^2)\,dx + (x^2 + xy)\,dy = 0$.
+
+**Paso 1. No es exacta.** $M_y = 3x + 2y$ y $N_x = 2x + y$.
+
+**Paso 2. Cociente.** $\dfrac{M_y - N_x}{N} = \dfrac{x + y}{x(x + y)} = \dfrac1x$: depende solo de $x$.
+
+**Paso 3. Factor.** $\mu = e^{\int dx/x} = e^{\ln x} = x$.
+
+**Paso 4. Multiplica.** $(3x^2 y + xy^2)\,dx + (x^3 + x^2 y)\,dy = 0$. Ahora $M_y = 3x^2 + 2xy$ y $N_x = 3x^2 + 2xy$: exacta.
+
+**Paso 5.** $F = x^3 y + \tfrac12 x^2 y^2 + g(y)$; $\dfrac{\partial F}{\partial y} = x^3 + x^2 y + g'(y)$, así que $g' = 0$.
+
+**Comprobación.** $\dfrac{\partial F}{\partial x} = 3x^2 y + xy^2$, igual al nuevo $M$.
+
+**Respuesta:** $\boxed{x^3 y + \tfrac12 x^2 y^2 = c}$
+
+### Ejemplo 2. Factor en $y$
+
+**Enunciado.** Resuelve $y\,dx + (2x - y\,e^y)\,dy = 0$.
+
+**Paso 1.** $M_y = 1$ y $N_x = 2$. El cociente en $x$, $\dfrac{-1}{2x - y\,e^y}$, tiene $y$; prueba el otro.
+
+**Paso 2.** $\dfrac{N_x - M_y}{M} = \dfrac1y$: depende solo de $y$. $\mu = e^{\ln y} = y$.
+
+**Paso 3. Multiplica.** $y^2\,dx + (2xy - y^2 e^y)\,dy = 0$; $M_y = 2y = N_x$.
+
+**Paso 4.** $F = xy^2 + g(y)$; $2xy + g'(y) = 2xy - y^2 e^y$, así que $g' = -y^2 e^y$. Por partes dos veces, $g = -(y^2 - 2y + 2)e^y$.
+
+**Comprobación.** $\dfrac{d}{dy}\left[-(y^2 - 2y + 2)e^y\right] = -(2y - 2)e^y - (y^2 - 2y + 2)e^y = -y^2 e^y$.
+
+**Respuesta:** $\boxed{xy^2 - (y^2 - 2y + 2)\,e^y = c}$
+
+## Errores comunes
+
+:::cuidado
+- **Usar el cociente equivocado.** Para $\mu(x)$ se divide entre $N$; para $\mu(y)$ se divide entre $M$, y el orden de la resta cambia.
+- **No volver a probar.** Después de multiplicar, comprueba que la nueva ecuación es exacta: un error en $\mu$ se nota ahí.
+- **Esperar que siempre funcione.** Si ninguno de los dos cocientes depende de una sola variable, el factor existe pero no es de estos tipos, y conviene probar otro método.
+:::
+
+## En la práctica
+
+:::practica
+El factor integrante de las ecuaciones lineales es un caso de este, como muestra el ejercicio 5. Por eso un mismo nombre sirve para las dos ideas: un multiplicador que vuelve la ecuación fácil de integrar.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+Resuelve $2y\,dx + x\,dy = 0$ con un factor integrante.
+
+:::solucion
+**Paso 1.** $M_y = 2$, $N_x = 1$; $\dfrac{M_y - N_x}{N} = \dfrac1x$, así que $\mu = x$.
+
+**Paso 2.** $2xy\,dx + x^2\,dy = 0$, exacta; $F = x^2 y$.
+
+**Comprobación.** $\dfrac{\partial F}{\partial x} = 2xy$ y $\dfrac{\partial F}{\partial y} = x^2$.
+
+**Respuesta:** $\boxed{x^2 y = c}$
+:::
+
+### Ejercicio 2 (nivel 2)
+
+Resuelve $(y + x^2)\,dx - x\,dy = 0$.
+
+:::solucion
+**Paso 1.** $M_y = 1$, $N_x = -1$; $\dfrac{M_y - N_x}{N} = \dfrac{2}{-x}$, así que $\mu = e^{-2\ln x} = x^{-2}$.
+
+**Paso 2.** $\left(\dfrac{y}{x^2} + 1\right)dx - \dfrac1x\,dy = 0$: $M_y = \dfrac{1}{x^2} = N_x$.
+
+**Paso 3.** $F = -\dfrac{y}{x} + x + g(y)$; $\dfrac{\partial F}{\partial y} = -\dfrac1x + g'(y)$, así que $g' = 0$.
+
+**Comprobación.** $\dfrac{\partial F}{\partial x} = \dfrac{y}{x^2} + 1$.
+
+**Respuesta:** $\boxed{-\dfrac{y}{x} + x = c}$
+:::
+
+### Ejercicio 3 (nivel 2)
+
+Resuelve $2xy\,dx + (y^2 - 3x^2)\,dy = 0$.
+
+:::solucion
+**Paso 1.** $M_y = 2x$, $N_x = -6x$. $\dfrac{N_x - M_y}{M} = \dfrac{-8x}{2xy} = -\dfrac4y$: depende solo de $y$. $\mu = e^{-4\ln y} = y^{-4}$.
+
+**Paso 2.** $\dfrac{2x}{y^3}\,dx + \left(\dfrac{1}{y^2} - \dfrac{3x^2}{y^4}\right)dy = 0$: $M_y = -\dfrac{6x}{y^4} = N_x$.
+
+**Paso 3.** $F = \dfrac{x^2}{y^3} + g(y)$; $-\dfrac{3x^2}{y^4} + g'(y) = \dfrac{1}{y^2} - \dfrac{3x^2}{y^4}$, así que $g = -\dfrac1y$.
+
+**Comprobación.** $\dfrac{\partial F}{\partial x} = \dfrac{2x}{y^3}$.
+
+**Respuesta:** $\boxed{\dfrac{x^2}{y^3} - \dfrac1y = c}$
+:::
+
+### Ejercicio 4 (nivel 2)
+
+Resuelve $(x^2 + y^2 + x)\,dx + xy\,dy = 0$.
+
+:::solucion
+**Paso 1.** $M_y = 2y$, $N_x = y$; $\dfrac{M_y - N_x}{N} = \dfrac{y}{xy} = \dfrac1x$, así que $\mu = x$.
+
+**Paso 2.** $(x^3 + xy^2 + x^2)\,dx + x^2 y\,dy = 0$: $M_y = 2xy = N_x$.
+
+**Paso 3.** $F = \tfrac14 x^4 + \tfrac12 x^2 y^2 + \tfrac13 x^3 + g(y)$; $\dfrac{\partial F}{\partial y} = x^2 y + g'$, así que $g' = 0$.
+
+**Comprobación.** $\dfrac{\partial F}{\partial x} = x^3 + xy^2 + x^2$.
+
+**Respuesta:** $\boxed{\tfrac14 x^4 + \tfrac12 x^2 y^2 + \tfrac13 x^3 = c}$
+:::
+
+### Ejercicio 5 (nivel 3)
+
+Escribe la ecuación lineal $y' + P(x)\,y = f(x)$ en la forma $M\,dx + N\,dy = 0$ y muestra que su factor integrante es $e^{\int P\,dx}$.
+
+:::solucion
+**Paso 1.** $dy = (f - Py)\,dx$, así que $(Py - f)\,dx + dy = 0$: $M = P(x)\,y - f(x)$ y $N = 1$.
+
+**Paso 2.** $M_y = P(x)$ y $N_x = 0$. $\dfrac{M_y - N_x}{N} = P(x)$, que depende solo de $x$.
+
+**Paso 3.** $\mu = e^{\int P\,dx}$, el mismo de "Ecuaciones lineales de primer orden".
+
+**Comprobación.** Con $\mu$: $\dfrac{\partial(\mu M)}{\partial y} = \mu P$ y $\dfrac{\partial(\mu N)}{\partial x} = \mu' = \mu P$.
+
+**Respuesta:** $\boxed{\mu = e^{\int P\,dx}}$
+:::
+
+## Resumen
+
+- Multiplicar por $\mu \neq 0$ no cambia las soluciones, pero puede volver exacta la ecuación.
+- Si $\dfrac{M_y - N_x}{N}$ depende solo de $x$, hay un factor $\mu(x)$.
+- Si $\dfrac{N_x - M_y}{M}$ depende solo de $y$, hay un factor $\mu(y)$.
+- El factor integrante de las lineales es un caso de este.

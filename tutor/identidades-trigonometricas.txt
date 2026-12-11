@@ -1,0 +1,206 @@
+# Identidades trigonométricas
+
+En esta lección aprendes las pocas igualdades trigonométricas que el cálculo usa de verdad. Una identidad es una igualdad que se cumple para todos los ángulos, y sirve para cambiar una expresión por otra que vale lo mismo pero es más cómoda. No hace falta memorizar decenas: con las de esta lección alcanza para toda la materia.
+
+## La idea
+
+Un billete de 10 dólares y diez monedas de 1 dólar valen lo mismo, pero para pagar un pasaje de 1 dólar te conviene tener monedas. Una identidad trigonométrica hace lo mismo: cambia una expresión por otra del mismo valor, en la forma que te conviene para el siguiente paso.
+
+:::analogia
+Es como traducir una frase a otras palabras para que alguien la entienda: el significado no cambia, solo la forma. Y para traducir bien no necesitas el diccionario entero, solo las palabras que usas a diario.
+:::
+
+## Cómo se escribe
+
+### Identidad pitagórica
+
+Del círculo de radio 1:
+
+$$ \sin^2 x + \cos^2 x = 1 $$
+
+Si divides todo entre $\cos^2 x$, o entre $\sin^2 x$, salen otras dos versiones:
+
+$$ 1 + \tan^2 x = \sec^2 x, \qquad 1 + \cot^2 x = \csc^2 x $$
+
+### Seno y coseno de una suma
+
+$$ \sin(x + y) = \sin x \cos y + \cos x \sin y $$
+
+$$ \cos(x + y) = \cos x \cos y - \sin x \sin y $$
+
+Fíjate en el signo menos del coseno. Estas dos fórmulas son la base de las demás de esta lección, y en la Unidad 2 se usan para encontrar la derivada del seno.
+
+### Ángulo doble
+
+Si en las de la suma pones $y = x$:
+
+$$ \sin 2x = 2\sin x\cos x $$
+
+$$ \cos 2x = \cos^2 x - \sin^2 x $$
+
+Con la pitagórica, el coseno del ángulo doble tiene otras dos formas: $\cos 2x = 2\cos^2 x - 1$ y $\cos 2x = 1 - 2\sin^2 x$.
+
+### Reducción de potencias
+
+Despejando $\cos^2 x$ y $\sin^2 x$ de esas dos formas:
+
+$$ \cos^2 x = \frac{1 + \cos 2x}{2}, \qquad \sin^2 x = \frac{1 - \cos 2x}{2} $$
+
+Cambian un cuadrado por una expresión sin cuadrados, con el ángulo doble. En la Unidad 3 son la clave para integrar potencias de seno y coseno.
+
+:::idea
+Con la identidad pitagórica, las del seno y el coseno de una suma, el ángulo doble y la reducción de potencias tienes todo lo que el cálculo necesita. Para simplificar, lo más seguro suele ser escribir todo con senos y cosenos.
+:::
+
+### Cómo simplificar
+
+1. Escribe todo en senos y cosenos.
+2. Busca $\sin^2 x + \cos^2 x$, o una de sus versiones, para reemplazarla.
+3. Factoriza y cancela, como con cualquier fracción.
+
+## Ejemplo guiado
+
+### Ejemplo 1. Simplificar
+
+**Enunciado.** Simplifica $\dfrac{1 - \cos^2 x}{\sin x \cos x}$.
+
+**Paso 1. Usa la pitagórica.** De $\sin^2 x + \cos^2 x = 1$ sale $1 - \cos^2 x = \sin^2 x$:
+
+$$ \frac{\sin^2 x}{\sin x \cos x} $$
+
+**Paso 2. Cancela un $\sin x$.**
+
+$$ \frac{\sin x}{\cos x} = \tan x $$
+
+**Comprobación.** Con $x = \dfrac{\pi}{4}$: arriba, $1 - \dfrac{1}{2} = \dfrac{1}{2}$; abajo, $\dfrac{\sqrt{2}}{2} \cdot \dfrac{\sqrt{2}}{2} = \dfrac{1}{2}$; el cociente es 1, y $\tan\dfrac{\pi}{4} = 1$.
+
+**Respuesta:** $\boxed{\tan x}$
+
+### Ejemplo 2. Reducción de potencias
+
+**Enunciado.** Calcula el valor exacto de $\cos^2\dfrac{\pi}{8}$.
+
+**Paso 1. Usa la reducción.** Con $x = \dfrac{\pi}{8}$, el ángulo doble es $\dfrac{\pi}{4}$, que es notable:
+
+$$ \cos^2\frac{\pi}{8} = \frac{1 + \cos\frac{\pi}{4}}{2} = \frac{1 + \frac{\sqrt{2}}{2}}{2} $$
+
+**Paso 2. Simplifica.** Multiplica arriba y abajo por 2:
+
+$$ \frac{2 + \sqrt{2}}{4} $$
+
+**Comprobación.** Con la calculadora en radianes: $\cos(0.3927) = 0.9239$, y $0.9239^2 = 0.8536$. Por otro lado, $\dfrac{2 + 1.4142}{4} = 0.8536$.
+
+**Respuesta:** $\boxed{\dfrac{2 + \sqrt{2}}{4}}$
+
+## Errores comunes
+
+:::cuidado
+- **Repartir el seno en una suma.** $\sin(x + y)$ no es $\sin x + \sin y$. Usa la fórmula de la suma.
+- **Equivocar el signo del coseno de una suma.** Es $\cos x\cos y - \sin x\sin y$, con menos.
+- **Escribir $\sin 2x = 2\sin x$.** El doble del ángulo no es el doble del seno: $\sin 2x = 2\sin x\cos x$.
+- **Confundir los signos de la reducción.** El coseno va con $1 + \cos 2x$ y el seno con $1 - \cos 2x$.
+- **Cancelar términos sueltos.** En $\dfrac{\sin x + 1}{\sin x}$ no se cancela nada: solo se cancelan factores.
+:::
+
+## En la práctica
+
+:::practica
+En la Unidad 2, para encontrar la derivada de $\sin x$ hay que calcular $\sin(x + h)$, y eso es justo la fórmula de la suma. En la Unidad 3 vas a integrar $\sin^2 x$, que no tiene una integral directa, pero $\dfrac{1 - \cos 2x}{2}$ sí. Las identidades no son un tema aparte: son herramientas que aparecen dentro de otros cálculos.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+Simplifica $\dfrac{\sec^2 x - 1}{\tan x}$.
+
+:::solucion
+**Paso 1.** De $1 + \tan^2 x = \sec^2 x$ sale $\sec^2 x - 1 = \tan^2 x$.
+
+**Paso 2.** $\dfrac{\tan^2 x}{\tan x} = \tan x$.
+
+**Comprobación.** Con $x = \dfrac{\pi}{4}$: $\sec^2\dfrac{\pi}{4} = \dfrac{1}{(\sqrt{2}/2)^2} = 2$, así que la original da $\dfrac{2 - 1}{1} = 1 = \tan\dfrac{\pi}{4}$.
+
+**Respuesta:** $\boxed{\tan x}$
+:::
+
+### Ejercicio 2 (nivel 1)
+
+Si $\sin x = \dfrac{3}{5}$ y $x$ está en el primer cuadrante, calcula $\cos x$, $\sin 2x$ y $\cos 2x$.
+
+![Triángulo rectángulo con catetos 3 y 4 e hipotenusa 5](fig-identidades-trigonometricas-e2.svg)
+<!-- FIGURA:
+Tipo: ilustración, ancho 340.
+Elementos: un triángulo rectángulo con el ángulo recto abajo a la derecha. Cateto horizontal abajo, cateto vertical a la derecha, hipotenusa de abajo a la izquierda a arriba a la derecha. El ángulo agudo de abajo a la izquierda marcado con un arco pequeño. El ángulo recto marcado con un cuadrito.
+Valores: el cateto horizontal mide 4, el vertical 3 y la hipotenusa 5.
+Flechas: ninguna.
+Etiquetas: "x" junto al arco del ángulo de abajo a la izquierda. "4" debajo del cateto horizontal, "3" a la derecha del vertical y "5" encima de la hipotenusa, en su mitad.
+-->
+
+:::solucion
+**Paso 1.** Con la pitagórica: $\cos^2 x = 1 - \dfrac{9}{25} = \dfrac{16}{25}$. En el primer cuadrante el coseno es positivo: $\cos x = \dfrac{4}{5}$. Es el triángulo de la figura.
+
+**Paso 2.** $\sin 2x = 2 \cdot \dfrac{3}{5} \cdot \dfrac{4}{5} = \dfrac{24}{25}$.
+
+**Paso 3.** $\cos 2x = \cos^2 x - \sin^2 x = \dfrac{16}{25} - \dfrac{9}{25} = \dfrac{7}{25}$.
+
+**Comprobación.** $\left(\dfrac{24}{25}\right)^2 + \left(\dfrac{7}{25}\right)^2 = \dfrac{576 + 49}{625} = \dfrac{625}{625} = 1$: el ángulo doble también cumple la pitagórica.
+
+**Respuesta:** $\boxed{\cos x = \dfrac{4}{5},\ \sin 2x = \dfrac{24}{25},\ \cos 2x = \dfrac{7}{25}}$
+:::
+
+### Ejercicio 3 (nivel 2)
+
+Usa la fórmula del seno de una suma para demostrar que $\sin\left(x + \dfrac{\pi}{2}\right) = \cos x$.
+
+:::solucion
+**Paso 1.** Con $y = \dfrac{\pi}{2}$:
+
+$$ \sin\left(x + \frac{\pi}{2}\right) = \sin x\cos\frac{\pi}{2} + \cos x\sin\frac{\pi}{2} $$
+
+**Paso 2.** $\cos\dfrac{\pi}{2} = 0$ y $\sin\dfrac{\pi}{2} = 1$:
+
+$$ \sin x \cdot 0 + \cos x \cdot 1 = \cos x $$
+
+**Comprobación.** Con $x = 0$: $\sin\dfrac{\pi}{2} = 1$ y $\cos 0 = 1$. En la figura de las gráficas de la lección anterior, la curva del coseno es la del seno movida $\dfrac{\pi}{2}$ a la izquierda.
+
+**Respuesta:** $\boxed{\sin\left(x + \dfrac{\pi}{2}\right) = \cos x}$
+:::
+
+### Ejercicio 4 (nivel 2)
+
+Escribe $\cos^2(3x)$ sin cuadrados.
+
+:::solucion
+**Paso 1.** La reducción de potencias vale para cualquier ángulo. Con el ángulo $3x$, su doble es $6x$:
+
+$$ \cos^2(3x) = \frac{1 + \cos 6x}{2} $$
+
+**Comprobación.** Con $x = 0$: $\cos^2 0 = 1$ y $\dfrac{1 + 1}{2} = 1$. Con $x = \dfrac{\pi}{6}$: $\cos^2\dfrac{\pi}{2} = 0$ y $\dfrac{1 + \cos\pi}{2} = \dfrac{1 - 1}{2} = 0$.
+
+**Respuesta:** $\boxed{\dfrac{1 + \cos 6x}{2}}$
+:::
+
+### Ejercicio 5 (nivel 3)
+
+Resuelve $2\sin^2 x - \sin x - 1 = 0$ en $[0, 2\pi)$.
+
+:::solucion
+**Paso 1.** Es una ecuación cuadrática en $\sin x$. Si llamas $s = \sin x$, queda $2s^2 - s - 1 = 0$, que factoriza como $(2s + 1)(s - 1) = 0$.
+
+**Paso 2.** Primer factor: $\sin x = -\dfrac{1}{2}$. El seno es negativo en el tercer y el cuarto cuadrante, con ángulo de referencia $\dfrac{\pi}{6}$: $x = \pi + \dfrac{\pi}{6} = \dfrac{7\pi}{6}$ y $x = 2\pi - \dfrac{\pi}{6} = \dfrac{11\pi}{6}$.
+
+**Paso 3.** Segundo factor: $\sin x = 1$, que en $[0, 2\pi)$ solo pasa en $x = \dfrac{\pi}{2}$.
+
+**Comprobación.** Con $x = \dfrac{7\pi}{6}$: $2 \cdot \dfrac{1}{4} - \left(-\dfrac{1}{2}\right) - 1 = \dfrac{1}{2} + \dfrac{1}{2} - 1 = 0$. Con $x = \dfrac{\pi}{2}$: $2 - 1 - 1 = 0$.
+
+**Respuesta:** $\boxed{x = \dfrac{\pi}{2},\ \dfrac{7\pi}{6},\ \dfrac{11\pi}{6}}$
+:::
+
+## Resumen
+
+- Pitagórica: $\sin^2 x + \cos^2 x = 1$, con sus versiones $1 + \tan^2 x = \sec^2 x$ y $1 + \cot^2 x = \csc^2 x$.
+- Suma: $\sin(x + y) = \sin x\cos y + \cos x\sin y$ y $\cos(x + y) = \cos x\cos y - \sin x\sin y$.
+- Ángulo doble: $\sin 2x = 2\sin x\cos x$ y $\cos 2x = \cos^2 x - \sin^2 x$.
+- Reducción: $\cos^2 x = \dfrac{1 + \cos 2x}{2}$ y $\sin^2 x = \dfrac{1 - \cos 2x}{2}$.
+- Para simplificar, pasa todo a senos y cosenos y busca la pitagórica.

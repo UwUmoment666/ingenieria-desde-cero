@@ -1,0 +1,235 @@
+# Potencia en un resistor
+
+Ya tienes dos herramientas para un resistor: la potencia, $P = V \cdot I$, y la ley de Ohm, $V = I \cdot R$. En esta lección las juntas. Salen dos fórmulas que te dan la potencia de un resistor cuando conoces su resistencia y solo una de las otras dos cantidades, el voltaje o la corriente.
+
+## La idea
+
+Para calcular la potencia con $P = V \cdot I$ necesitas el voltaje y la corriente. En un elemento cualquiera son dos datos distintos.
+
+En un resistor no lo son. La ley de Ohm los ata: si conoces la resistencia y el voltaje, la corriente ya está decidida, y al revés. Así que con la resistencia y una sola de las dos cantidades tienes todo lo necesario.
+
+Al juntar las dos fórmulas aparece algo que conviene ver antes de hacer cuentas. Si duplicas el voltaje de un resistor, su corriente también se duplica. La potencia es el producto de los dos, así que no se duplica: se multiplica por cuatro. La potencia de un resistor crece con el cuadrado.
+
+:::analogia
+Piensa en un cuadrado dibujado en un papel. Si haces el lado el doble de largo, el área no es el doble: es cuatro veces más grande, porque creció a lo ancho y a lo alto a la vez. Con la potencia de un resistor pasa lo mismo: al subir el voltaje sube también la corriente, y la potencia crece por los dos lados.
+:::
+
+![Gráfica de la potencia de un resistor de 1 kΩ contra su corriente](fig-potencia-en-un-resistor-01.svg)
+<!-- FIGURA:
+Tipo: gráfica cartesiana, solo el primer cuadrante, con cuadrícula. Mide 340 unidades de ancho.
+Elementos: eje horizontal de 0 a 5 con marcas cada 1. Eje vertical de 0 a 20 con marcas cada 4. Una curva continua y suave que sale del origen, sube cada vez más rápido y termina en el punto (4, 16), sin llegar al borde derecho ni al borde superior de la cuadrícula: es la curva de datos. Dos puntos marcados sobre la curva, en (2, 4) y en (4, 16); los demás puntos por donde pasa no se marcan. Desde cada punto marcado salen dos líneas punteadas, que son líneas auxiliares: una vertical que baja hasta el eje horizontal y una horizontal que va hasta el eje vertical.
+Valores: la curva pasa por (0 mA, 0 mW), (1 mA, 1 mW), (2 mA, 4 mW), (3 mA, 9 mW) y (4 mA, 16 mW).
+Flechas: ninguna.
+Etiquetas: todas en horizontal. Debajo del eje horizontal, centrado, "I (mA)". Encima del extremo superior del eje vertical, "P (mW)". En la franja que queda entre las ordenadas 16 y 20, por encima de la línea punteada horizontal del punto (4, 16) y sin tocarla, centrado sobre la abscisa 2, "R = 1 kΩ" en seminegrita. Ahí no queda encima de ninguna línea punteada ni de la curva. Las letras I, P y R son letras de cantidades.
+-->
+
+## Cómo se escribe
+
+Las dos fórmulas salen de sustituir la ley de Ohm en $P = V \cdot I$.
+
+Si conoces la corriente, cambias el voltaje por $I \cdot R$:
+
+$$ P = (I \cdot R) \cdot I \qquad P = I^{2} \cdot R $$
+
+Si conoces el voltaje, cambias la corriente por $\dfrac{V}{R}$:
+
+$$ P = V \cdot \frac{V}{R} \qquad P = \frac{V^{2}}{R} $$
+
+- $P$ es la potencia que disipa el resistor, en vatios (W).
+- $I$ es la corriente que pasa por el resistor, en amperios (A).
+- $V$ es el voltaje entre los terminales del resistor, en voltios (V).
+- $R$ es su resistencia, en ohmios (Ω).
+
+Decir que un resistor disipa potencia es decir que la absorbe y la convierte en calor.
+
+Según lo que conozcas, eliges la fórmula:
+
+| Conoces | Usas | La potencia crece con |
+|---|---|---|
+| La corriente y la resistencia | $P = I^{2} \cdot R$ | El cuadrado de la corriente |
+| El voltaje y la resistencia | $P = \dfrac{V^{2}}{R}$ | El cuadrado del voltaje |
+| El voltaje y la corriente | $P = V \cdot I$ | Los dos a la vez |
+
+Las tres dan el mismo resultado. Las dos nuevas solo te ahorran calcular primero la cantidad que falta.
+
+:::idea
+En un resistor, la potencia sale de una sola de las dos cantidades: $P = I^{2} \cdot R$ si conoces la corriente, o $P = \dfrac{V^{2}}{R}$ si conoces el voltaje. Las dos dan siempre un resultado positivo, porque un resistor solo absorbe.
+:::
+
+### Siempre positiva
+
+Un número elevado al cuadrado nunca es negativo. Por eso, con estas dos fórmulas no hay que mirar por dónde entra la flecha de la corriente ni dónde está el signo +: el resultado sale positivo de todas formas.
+
+Es lo que ya sabías del resistor: solo absorbe. Estas fórmulas valen únicamente para resistores. Para cualquier otro elemento sigues usando $P = V \cdot I$ con la convención pasiva de signos.
+
+### El atajo con las unidades
+
+El atajo de la ley de Ohm sirve también aquí. Si trabajas con voltios, miliamperios y kiloohmios, la potencia sale en milivatios:
+
+- Miliamperios al cuadrado por kiloohmios da milivatios.
+- Voltios al cuadrado entre kiloohmios da milivatios.
+
+Si mezclas los dos grupos, por ejemplo miliamperios con ohmios, convierte antes de calcular.
+
+## Ejemplo guiado
+
+**Enunciado.** Un resistor de 2 kΩ tiene 6 V entre sus terminales. Calcula la potencia que disipa.
+
+**Paso 1. Anota lo que conoces y lo que te piden.** Conoces la resistencia y el voltaje. Te piden la potencia.
+
+$$ R = 2\ \text{k}\Omega \qquad V = 6\ \text{V} \qquad P = \text{?} $$
+
+**Paso 2. Elige la fórmula.** Conoces el voltaje y no la corriente, así que usas la que lleva el voltaje:
+
+$$ P = \frac{V^{2}}{R} $$
+
+**Paso 3. Sustituye y calcula.** Voltios al cuadrado entre kiloohmios da milivatios. El cuadrado da $6 \cdot 6 = 36$.
+
+$$ P = \frac{(6\ \text{V})^{2}}{2\ \text{k}\Omega} = \frac{36}{2}\ \text{mW} = 18\ \text{mW} $$
+
+**Comprobación.** Llega al resultado por el camino largo. Primero la corriente, con la ley de Ohm, y después la potencia con $P = V \cdot I$:
+
+$$ I = \frac{V}{R} = \frac{6\ \text{V}}{2\ \text{k}\Omega} = 3\ \text{mA} \qquad P = V \cdot I = 6\ \text{V} \cdot 3\ \text{mA} = 18\ \text{mW} $$
+
+Coincide. Con esa corriente también puedes probar la otra fórmula nueva, y da lo mismo: $(3\ \text{mA})^{2} \cdot 2\ \text{k}\Omega = 18\ \text{mW}$.
+
+**Respuesta:** $\boxed{P = 18\ \text{mW}}$, el resistor disipa 18 mW
+
+## Errores comunes
+
+:::cuidado
+- **Olvidar el cuadrado.** $I \cdot R$ no es una potencia: es el voltaje. La potencia lleva la corriente dos veces, $I^{2} \cdot R$.
+- **Elevar al cuadrado el número y olvidar el prefijo.** $(20\ \text{mA})^{2}$ no son 400 A al cuadrado. Si trabajas con ohmios, pasa primero la corriente a amperios. Si trabajas con kiloohmios, usa el atajo y recuerda que el resultado sale en milivatios.
+- **Usar un voltaje que no es el del resistor.** En $P = \dfrac{V^{2}}{R}$, $V$ es el voltaje entre los terminales de ese resistor. Solo es el de la fuente si el resistor está conectado directamente a ella.
+- **Creer que más resistencia siempre da más potencia.** Depende de qué se mantiene fijo. Con la misma corriente, más resistencia da más potencia. Con el mismo voltaje, más resistencia da menos potencia.
+- **Usar estas fórmulas en un elemento que no es un resistor.** Salen de la ley de Ohm, así que solo valen donde vale la ley de Ohm.
+:::
+
+## En la práctica
+
+:::practica
+La potencia que disipa un resistor sale como calor, y por eso un resistor se calienta más cuanto más voltaje tiene. Como la potencia crece con el cuadrado, se nota rápido: con el doble de voltaje, cuatro veces más calor.
+
+Un resistor real aguanta solo hasta cierta potencia, que se llama potencia máxima. Si disipa más que eso, se calienta demasiado y se daña, así que al elegir un resistor no basta con mirar su resistencia.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+Por un resistor de 100 Ω pasa una corriente de 50 mA. Calcula la potencia que disipa.
+
+:::solucion
+**Paso 1.** Anota los datos. Conoces la resistencia y la corriente.
+
+$$ R = 100\ \Omega \qquad I = 50\ \text{mA} \qquad P = \text{?} $$
+
+**Paso 2.** Elige la fórmula. Conoces la corriente, así que usas $P = I^{2} \cdot R$.
+
+**Paso 3.** Pon las unidades en orden. La resistencia está en ohmios, así que la corriente tiene que estar en amperios:
+
+$$ I = 50\ \text{mA} = \frac{50}{1000}\ \text{A} = 0.05\ \text{A} $$
+
+**Paso 4.** Sustituye y calcula. El cuadrado da $0.05 \cdot 0.05 = 0.0025$.
+
+$$ P = (0.05\ \text{A})^{2} \cdot 100\ \Omega = 0.0025 \cdot 100\ \text{W} = 0.25\ \text{W} $$
+
+**Paso 5.** Escribe el resultado con un prefijo cómodo. Multiplicas por 1000 para pasar de vatios a milivatios:
+
+$$ P = 0.25\ \text{W} = 250\ \text{mW} $$
+
+**Comprobación.** Por el camino largo: primero el voltaje, con la ley de Ohm, y después $P = V \cdot I$.
+
+$$ V = I \cdot R = 0.05\ \text{A} \cdot 100\ \Omega = 5\ \text{V} \qquad P = 5\ \text{V} \cdot 50\ \text{mA} = 250\ \text{mW} $$
+
+Coincide.
+
+**Respuesta:** $\boxed{P = 250\ \text{mW}}$, el resistor disipa 250 mW
+:::
+
+### Ejercicio 2 (nivel 2)
+
+Un resistor de 1.5 kΩ tiene 9 V entre sus terminales.
+
+a) Calcula la potencia que disipa.
+
+b) ¿Cuánta energía absorbe en 10 minutos?
+
+:::solucion
+**Paso 1.** Anota los datos.
+
+$$ R = 1.5\ \text{k}\Omega \qquad V = 9\ \text{V} \qquad P = \text{?} $$
+
+**Paso 2.** Para el literal a), usa la fórmula que lleva el voltaje. Voltios al cuadrado entre kiloohmios da milivatios, y el cuadrado da $9 \cdot 9 = 81$.
+
+$$ P = \frac{V^{2}}{R} = \frac{(9\ \text{V})^{2}}{1.5\ \text{k}\Omega} = \frac{81}{1.5}\ \text{mW} = 54\ \text{mW} $$
+
+**Paso 3.** Para el literal b), pon las unidades en orden. Pasas el tiempo a segundos y la potencia a vatios:
+
+$$ t = 10\ \text{min} = 10 \cdot 60\ \text{s} = 600\ \text{s} \qquad P = 54\ \text{mW} = \frac{54}{1000}\ \text{W} = 0.054\ \text{W} $$
+
+**Paso 4.** Calcula la energía. Vatios por segundos da joules.
+
+$$ W = P \cdot t = 0.054\ \text{W} \cdot 600\ \text{s} = 32.4\ \text{J} $$
+
+**Comprobación.** Para el literal a), por el camino largo: la corriente con la ley de Ohm y después $P = V \cdot I$.
+
+$$ I = \frac{9\ \text{V}}{1.5\ \text{k}\Omega} = 6\ \text{mA} \qquad P = 9\ \text{V} \cdot 6\ \text{mA} = 54\ \text{mW} $$
+
+Para el literal b), divide la energía entre el tiempo y revisa que salga la potencia:
+
+$$ \frac{32.4\ \text{J}}{600\ \text{s}} = 0.054\ \text{W} = 54\ \text{mW} $$
+
+Las dos coinciden.
+
+**Respuesta:** a) $\boxed{P = 54\ \text{mW}}$, el resistor disipa 54 mW b) $\boxed{W = 32.4\ \text{J}}$
+:::
+
+### Ejercicio 3 (nivel 3)
+
+Supón que un resistor de 1 kΩ tiene una potencia máxima de 250 mW.
+
+a) ¿Qué potencia disipa si tiene 12 V entre sus terminales? ¿La aguanta?
+
+b) ¿Y si tiene 24 V?
+
+c) ¿Cuántas veces creció la potencia al duplicar el voltaje?
+
+:::solucion
+**Paso 1.** Anota los datos.
+
+$$ R = 1\ \text{k}\Omega \qquad \text{potencia máxima} = 250\ \text{mW} $$
+
+**Paso 2.** Para el literal a), usa la fórmula que lleva el voltaje. El cuadrado da $12 \cdot 12 = 144$.
+
+$$ P = \frac{(12\ \text{V})^{2}}{1\ \text{k}\Omega} = 144\ \text{mW} $$
+
+Es menos que 250 mW, así que el resistor la aguanta.
+
+**Paso 3.** Para el literal b), repite con 24 V. El cuadrado da $24 \cdot 24 = 576$.
+
+$$ P = \frac{(24\ \text{V})^{2}}{1\ \text{k}\Omega} = 576\ \text{mW} $$
+
+Es más que 250 mW, así que el resistor no la aguanta.
+
+**Paso 4.** Para el literal c), divide la segunda potencia entre la primera.
+
+$$ \frac{576\ \text{mW}}{144\ \text{mW}} = 4 $$
+
+El voltaje se multiplicó por 2 y la potencia por 4.
+
+**Comprobación.** Por el camino largo, con la corriente de cada caso. Con 12 V pasan 12 mA, y con 24 V pasan 24 mA:
+
+$$ 12\ \text{V} \cdot 12\ \text{mA} = 144\ \text{mW} \qquad 24\ \text{V} \cdot 24\ \text{mA} = 576\ \text{mW} $$
+
+Coinciden. El literal c) también tiene sentido: al duplicar el voltaje se duplicó la corriente, y dos por dos son cuatro.
+
+**Respuesta:** a) $\boxed{P = 144\ \text{mW}}$, el resistor disipa 144 mW y la aguanta b) $\boxed{P = 576\ \text{mW}}$, el resistor disipa 576 mW y no la aguanta c) $\boxed{4\ \text{veces}}$
+:::
+
+## Resumen
+
+- En un resistor, la potencia se puede calcular con la resistencia y una sola de las otras dos cantidades: $P = I^{2} \cdot R$ o $P = \dfrac{V^{2}}{R}$.
+- Las dos salen de juntar $P = V \cdot I$ con la ley de Ohm, y valen solo para resistores.
+- El resultado es siempre positivo: un resistor solo absorbe, y disipa esa potencia como calor.
+- La potencia crece con el cuadrado: con el doble de voltaje o de corriente, cuatro veces más potencia.

@@ -1,0 +1,197 @@
+# Listas: crear, leer y cambiar elementos
+
+Cuando un sensor toma cien lecturas, no vas a crear cien variables. En esta lección ves las listas, que guardan muchos valores bajo un solo nombre, y aprendes a leer y cambiar cada uno con lo que ya sabes de índices.
+
+## La idea
+
+Una **lista** es una colección de valores en orden. Cada valor es un **elemento** y tiene su índice, que empieza en 0, igual que los caracteres de una cadena. La diferencia importante es que una lista **sí se puede cambiar**: puedes reemplazar un elemento sin crear otra lista.
+
+:::analogia
+Es como una fila de casilleros, igual que la cadena, pero con candados que se abren: puedes sacar lo que hay en un casillero y poner otra cosa.
+:::
+
+## Cómo se escribe
+
+```python
+nombre = [elemento0, elemento1, elemento2]
+```
+
+Una lista va entre corchetes, con los elementos separados por comas. Puede tener números, cadenas o booleanos, incluso mezclados, y puede estar vacía: `[]`.
+
+![Una lista de cuatro lecturas con sus índices](fig-listas-01.svg)
+<!-- FIGURA:
+Tipo: ilustración, diagrama de memoria de una lista, ancho 340.
+Elementos: a la izquierda, el nombre "lecturas" en letra monoespaciada. A la derecha, una caja de lista dividida en cuatro celdas iguales, en fila, con los valores 3.2, 3.5, 3.1 y 3.8 centrados, en letra monoespaciada.
+Valores: debajo de cada celda, su índice: 0, 1, 2, 3.
+Flechas: una flecha de línea continua con punta, desde el nombre hasta el borde izquierdo de la caja.
+Etiquetas: debajo de toda la figura, centrado, en letra monoespaciada: lecturas = [3.2, 3.5, 3.1, 3.8].
+-->
+
+Lo que ya sabes de las cadenas vale igual:
+
+- `lista[0]` es el primer elemento y `lista[-1]`, el último.
+- `len(lista)` da cuántos elementos tiene.
+- `lista[inicio:fin]` es una rebanada, que es otra lista.
+
+Y lo nuevo:
+
+```python
+lista[indice] = nuevo_valor
+```
+
+cambia el elemento de esa posición. Pedir un índice que no existe da `IndexError`.
+
+:::idea
+Una lista guarda varios valores en orden, entre corchetes. Se leen con índices y rebanadas como una cadena, pero a diferencia de una cadena, un elemento se puede cambiar con `lista[i] = valor`.
+:::
+
+## Ejemplo guiado
+
+**Enunciado.** Un sensor dio cuatro lecturas, en voltios: 3.2, 3.5, 3.1 y 3.8. Guárdalas en una lista, muestra la primera y la última, y corrige la tercera, que estaba mal: era 3.3. Muestra la lista corregida.
+
+**Paso 1. La lista.**
+
+```python
+lecturas = [3.2, 3.5, 3.1, 3.8]  # V
+```
+
+**Paso 2. Primera y última.** `lecturas[0]` y `lecturas[-1]`.
+
+**Paso 3. La tercera.** Es la de índice 2, porque se cuenta desde 0. El programa completo:
+
+```python
+lecturas = [3.2, 3.5, 3.1, 3.8]  # V
+print(lecturas[0])
+print(lecturas[-1])
+lecturas[2] = 3.3
+print(lecturas)
+```
+
+```salida
+3.2
+3.8
+[3.2, 3.5, 3.3, 3.8]
+```
+
+**Comprobación.** La lista sigue teniendo 4 elementos, porque se cambió uno, no se añadió: `len(lecturas)` da 4. Y solo cambió el de índice 2.
+
+**Respuesta:** la lista corregida es `[3.2, 3.5, 3.3, 3.8]`.
+
+## Errores comunes
+
+:::cuidado
+- **Contar desde 1.** La tercera lectura es `lecturas[2]`.
+- **Pedir un índice que no existe.** En una lista de 4, `lecturas[4]` da `IndexError`: el último índice es 3.
+- **Confundir los corchetes de la lista con los de un índice.** `[3]` es una lista con un elemento; `lecturas[3]` es el elemento de índice 3.
+- **Olvidar las comas.** `[3.2 3.5]` es un error de escritura.
+:::
+
+## En la práctica
+
+:::practica
+Las listas son la forma más simple de guardar una serie de datos: lecturas de un sensor, notas de un curso, valores de resistencias de un circuito. En la Unidad 4 vas a recorrerlas con un ciclo, y en la Unidad 6 vas a conocer los arreglos de NumPy, parecidos a las listas, pero hechos para cuentas rápidas con muchos números.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+¿Qué muestra este programa?
+
+```python
+notas = [78, 92, 65, 88, 70]
+print(notas[1])
+print(notas[-2])
+print(notas[1:3])
+print(len(notas))
+```
+
+:::solucion
+**Paso 1.** `notas[1]` es el segundo elemento, 92. `notas[-2]` es el penúltimo, 88.
+
+**Paso 2.** `notas[1:3]` toma los índices 1 y 2, en una lista nueva: `[92, 65]`.
+
+**Paso 3.** La lista tiene 5 elementos.
+
+**Comprobación.** Una rebanada de una lista es otra lista; por eso sale con corchetes.
+
+**Respuesta:**
+
+```salida
+92
+88
+[92, 65]
+5
+```
+:::
+
+### Ejercicio 2 (nivel 2)
+
+Este programa tiene un error a propósito. ¿Qué dice el mensaje y cómo se arregla para mostrar la última nota?
+
+```python
+notas = [78, 92, 65, 88]
+print(notas[4])
+```
+
+```salida
+IndexError: list index out of range
+```
+
+:::solucion
+**Paso 1.** El mensaje dice que el índice de la lista está fuera de rango: no existe el índice 4.
+
+**Paso 2.** Con 4 elementos, los índices van de 0 a 3. La última nota es `notas[3]` o, sin contar, `notas[-1]`:
+
+```python
+notas = [78, 92, 65, 88]
+print(notas[-1])
+```
+
+```salida
+88
+```
+
+**Comprobación.** `len(notas) - 1` es 3, el último índice.
+
+**Respuesta:** el índice 4 no existe; la última nota es `notas[-1]`.
+:::
+
+### Ejercicio 3 (nivel 3)
+
+Una lista tiene tres resistencias, en ohmios: 220, 470 y 1000. Escribe un programa que cambie la del medio por 330, muestre la lista y muestre la suma de la primera y la última. Debe mostrar:
+
+```salida
+[220, 330, 1000]
+1220
+```
+
+:::solucion
+**Paso 1.** La del medio tiene índice 1.
+
+**Paso 2.** La primera es `[0]` y la última `[-1]`:
+
+```python
+resistencias = [220, 470, 1000]  # Ω
+resistencias[1] = 330
+print(resistencias)
+print(resistencias[0] + resistencias[-1])
+```
+
+```salida
+[220, 330, 1000]
+1220
+```
+
+**Comprobación.** $220 + 1000 = 1220$. El 330 no entra en la suma, porque está en medio.
+
+**Respuesta:** el programa de arriba.
+:::
+
+## Resumen
+
+- Una lista guarda valores en orden, entre corchetes y separados por comas.
+- Los elementos se leen con índices desde 0, índices negativos y rebanadas, como en una cadena.
+- `len` da el número de elementos.
+- A diferencia de una cadena, una lista se puede cambiar: `lista[i] = valor`.
+- Un índice que no existe da `IndexError`.

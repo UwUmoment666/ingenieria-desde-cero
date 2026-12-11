@@ -1,0 +1,259 @@
+# Sentencias anidadas
+
+Una tabla de multiplicar tiene filas y columnas: para cada fila, recorres todas las columnas. Eso es un ciclo dentro de otro. En esta lección juntas lo que ya sabes, `if`, `for` y `while`, unos dentro de otros, y aprendes a leer cuántas veces se ejecuta cada parte.
+
+## La idea
+
+Cualquier bloque puede contener otro `if` u otro ciclo. A eso se le llama **anidar**. La sangría dice qué está dentro de qué: cada nivel de anidación añade 4 espacios.
+
+En dos ciclos anidados, el de adentro se ejecuta **completo** en cada vuelta del de afuera. Si el de afuera da 3 vueltas y el de adentro 4, el cuerpo interno se ejecuta $3 \cdot 4 = 12$ veces.
+
+:::analogia
+Es como el reloj: el minutero da una vuelta completa, de 0 a 59, por cada hora que avanza el horario. El ciclo de adentro es el minutero; el de afuera, el horario.
+:::
+
+## Cómo se escribe
+
+```python
+for fila in secuencia_de_filas:
+    for columna in secuencia_de_columnas:
+        cuerpo_interno
+    lo_que_va_al_terminar_cada_fila
+lo_que_va_al_final
+```
+
+- El cuerpo interno, con 8 espacios, se ejecuta para cada par (fila, columna).
+- Lo que tiene 4 espacios se ejecuta una vez por fila, después del ciclo de adentro.
+- Lo que está en el borde se ejecuta una vez, al final.
+- Los dos ciclos usan **variables distintas**: si los dos usan `i`, el de adentro pisa al de afuera.
+
+Para mostrar varias cosas en la misma línea se usa `print(..., end="")`, de la Unidad 2, y un `print()` vacío para saltar de línea.
+
+:::idea
+Un bloque puede contener otro `if` o ciclo; la sangría dice el nivel. En ciclos anidados, el de adentro se ejecuta completo en cada vuelta del de afuera, y el cuerpo interno se ejecuta (vueltas de afuera) × (vueltas de adentro) veces.
+:::
+
+## Ejemplo guiado
+
+**Enunciado.** Muestra la tabla de multiplicar de las filas 1 a 3 por las columnas 1 a 4, con cada producto en un ancho de 3 caracteres.
+
+**Paso 1. Los dos ciclos.** Las filas, `range(1, 4)`; las columnas, `range(1, 5)`.
+
+**Paso 2. Una fila por línea.** Los productos de una fila van seguidos, con `end=""`, y al terminar la fila, un `print()` vacío salta de línea. Ese `print()` va con 4 espacios: una vez por fila.
+
+```python
+for fila in range(1, 4):
+    for columna in range(1, 5):
+        print(f"{fila * columna:>3}", end="")
+    print()
+```
+
+```salida
+  1  2  3  4
+  2  4  6  8
+  3  6  9 12
+```
+
+**Paso 3. Seguir las vueltas.**
+
+| `fila` | `columna` | se muestra |
+|---|---|---|
+| 1 | 1 a 4 | `  1  2  3  4` y salto |
+| 2 | 1 a 4 | `  2  4  6  8` y salto |
+| 3 | 1 a 4 | `  3  6  9 12` y salto |
+
+**Comprobación.** Hay $3 \cdot 4 = 12$ productos. El último es $3 \cdot 4 = 12$.
+
+**Respuesta:** la tabla de arriba.
+
+## Errores comunes
+
+:::cuidado
+- **Sangría de un nivel equivocado.** Si el `print()` vacío tiene 8 espacios, salta de línea después de cada producto; si no tiene ninguno, solo al final.
+- **Usar la misma variable en los dos ciclos.** El de adentro cambia la del de afuera.
+- **Reiniciar un acumulador en el nivel equivocado.** Para un total de toda la tabla, va antes de los dos ciclos; para un total por fila, dentro del de afuera y antes del de adentro.
+- **Anidar de más.** Con tres o cuatro niveles el programa cuesta leerse; saca el ciclo de adentro a una función.
+:::
+
+## En la práctica
+
+:::practica
+Los ciclos anidados son la forma natural de recorrer una tabla, una matriz o una imagen, que son filas de columnas. En la Unidad 5 vas a guardar tablas en listas de listas y a recorrerlas así, y en la Unidad 6 vas a ver cómo NumPy hace muchas de estas cuentas sin escribir los ciclos.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+¿Qué muestra este programa?
+
+```python
+for i in range(2):
+    for j in range(3):
+        print(i, j)
+```
+
+:::solucion
+**Paso 1.** Para `i = 0`, `j` toma 0, 1 y 2. Luego, para `i = 1`, otra vez 0, 1 y 2.
+
+**Comprobación.** $2 \cdot 3 = 6$ líneas.
+
+**Respuesta:**
+
+```salida
+0 0
+0 1
+0 2
+1 0
+1 1
+1 2
+```
+:::
+
+### Ejercicio 2 (nivel 2)
+
+Con dos ciclos anidados y `print("*", end="")`, muestra este triángulo de 4 filas:
+
+```salida
+*
+**
+***
+****
+```
+
+:::solucion
+**Paso 1.** La fila 1 tiene 1 asterisco, la 2 tiene 2, y así. El ciclo de adentro depende de la fila: `range(fila)`.
+
+```python
+for fila in range(1, 5):
+    for columna in range(fila):
+        print("*", end="")
+    print()
+```
+
+```salida
+*
+**
+***
+****
+```
+
+**Paso 2.** El ciclo de adentro no siempre tiene el mismo número de vueltas: aquí da 1, 2, 3 y 4.
+
+**Comprobación.** En total se muestran $1 + 2 + 3 + 4 = 10$ asteriscos.
+
+**Respuesta:** el programa de arriba.
+:::
+
+### Ejercicio 3 (nivel 2)
+
+Este programa debería mostrar la suma de todos los productos de la tabla de multiplicar del ejemplo, 60, pero muestra 30. ¿Qué está mal?
+
+```python
+for fila in range(1, 4):
+    total = 0
+    for columna in range(1, 5):
+        total += fila * columna
+print(total)
+```
+
+```salida
+30
+```
+
+:::solucion
+**Paso 1.** `total = 0` está dentro del ciclo de afuera: se reinicia al empezar cada fila. Al final solo queda la suma de la última fila, $3 + 6 + 9 + 12 = 30$.
+
+**Paso 2.** Para el total de toda la tabla, el acumulador va antes de los dos ciclos:
+
+```python
+total = 0
+for fila in range(1, 4):
+    for columna in range(1, 5):
+        total += fila * columna
+print(total)
+```
+
+```salida
+60
+```
+
+**Comprobación.** Las filas suman 10, 20 y 30: $10 + 20 + 30 = 60$.
+
+**Respuesta:** `total = 0` tiene que ir antes del primer `for`.
+:::
+
+### Ejercicio 4 (nivel 2)
+
+Muestra todos los pares $(i, j)$ con $i$ y $j$ entre 1 y 3 tales que $i < j$.
+
+:::solucion
+**Paso 1.** Dos ciclos de 1 a 3 y un `if` adentro que deja pasar solo los pares con `i < j`:
+
+```python
+for i in range(1, 4):
+    for j in range(1, 4):
+        if i < j:
+            print(i, j)
+```
+
+```salida
+1 2
+1 3
+2 3
+```
+
+**Paso 2.** Hay tres niveles: el `print` tiene 12 espacios y se ejecuta solo cuando el `if` se cumple.
+
+**Comprobación.** De los $3 \cdot 3 = 9$ pares, 3 tienen $i = j$ y de los otros 6, la mitad tiene $i < j$: 3.
+
+**Respuesta:** (1, 2), (1, 3) y (2, 3).
+:::
+
+### Ejercicio 5 (nivel 3)
+
+Tienes resistores de 100, 220 y 470 Ω. Escribe un programa que muestre la resistencia equivalente de cada par distinto conectado en paralelo, con un decimal, sin repetir pares. Debe mostrar:
+
+```salida
+100 y 220: 68.8 Ω
+100 y 470: 82.5 Ω
+220 y 470: 149.9 Ω
+```
+
+:::solucion
+**Paso 1.** Para no repetir pares, el índice de adentro empieza uno después del de afuera: `range(i + 1, len(resistencias))`. Así cada par sale una sola vez y nunca un resistor con él mismo.
+
+```python
+def calcular_paralelo(r1, r2):
+    return r1 * r2 / (r1 + r2)
+
+
+resistencias = [100, 220, 470]  # Ω
+for i in range(len(resistencias)):
+    for j in range(i + 1, len(resistencias)):
+        r1 = resistencias[i]
+        r2 = resistencias[j]
+        r_par = calcular_paralelo(r1, r2)  # Ω
+        print(f"{r1} y {r2}: {r_par:.1f} Ω")
+```
+
+```salida
+100 y 220: 68.8 Ω
+100 y 470: 82.5 Ω
+220 y 470: 149.9 Ω
+```
+
+**Paso 2.** Con `i = 2`, el ciclo de adentro es `range(3, 3)`, que está vacío: no da ninguna vuelta.
+
+**Comprobación.** $100 \cdot 220/320 = 68.75$, que con un decimal es 68.8; $100 \cdot 470/570 = 82.46$; y $220 \cdot 470/690 = 149.86$. Cada equivalente es menor que el menor de su par, como debe ser en paralelo.
+
+**Respuesta:** el programa de arriba.
+:::
+
+## Resumen
+
+- Un `if` o un ciclo puede ir dentro de otro; la sangría marca el nivel.
+- En ciclos anidados, el de adentro se ejecuta completo en cada vuelta del de afuera.
+- El cuerpo interno se ejecuta (vueltas de afuera) × (vueltas de adentro) veces.
+- Cada ciclo con su propia variable.
+- Un acumulador va en el nivel que corresponde a lo que suma: toda la tabla, antes de todo; cada fila, dentro del de afuera.

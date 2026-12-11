@@ -1,0 +1,153 @@
+# Coeficientes constantes de orden superior
+
+Con $y'' - 3y' + 2y = 0$ bastaba una fórmula cuadrática. Con $y''' - 6y'' + 11y' - 6y = 0$ el polinomio característico es de grado 3 y hay que factorizarlo de otra forma. La regla para pasar de raíces a soluciones, en cambio, es la misma que ya conoces.
+
+## La idea
+
+Al probar $y = e^{rx}$ en una ecuación de orden $n$ sale un polinomio de grado $n$ en $r$. Cada raíz da una exponencial, cada raíz repetida da además las mismas funciones multiplicadas por $x$, y cada par complejo da senos y cosenos. Al final hay exactamente $n$ funciones independientes, una por cada constante.
+
+:::analogia
+Es como contar las piezas de un juego armado: cada raíz es una pieza, y una raíz que se repite tres veces cuenta como tres piezas distintas, aunque tengan la misma forma de base.
+:::
+
+## Cómo se escribe
+
+Para $a_ny^{(n)} + \cdots + a_1y' + a_0y = 0$, la ecuación característica es
+
+$$ a_nr^n + \cdots + a_1r + a_0 = 0 $$
+
+Para hallar sus raíces se prueba con los divisores del término independiente y se usa la división sintética de "División de polinomios y completar el cuadrado": cada raíz encontrada baja el grado en uno.
+
+| Raíz | Veces que se repite | Funciones que aporta |
+|---|---|---|
+| $r$ real | $k$ | $e^{rx},\ x\,e^{rx},\ \dots,\ x^{k - 1}e^{rx}$ |
+| $\alpha \pm \beta i$ | $k$ | $e^{\alpha x}\cos\beta x,\ e^{\alpha x}\sin\beta x$ y las dos multiplicadas por $x, \dots, x^{k - 1}$ |
+
+Un par complejo que se repite $k$ veces aporta $2k$ funciones. Sumando todo, salen tantas funciones como el grado del polinomio.
+
+:::idea
+El polinomio de grado $n$ tiene $n$ raíces contadas con sus repeticiones, y cada una aporta una función: raíz real repetida, potencias de $x$ por la exponencial; par complejo, senos y cosenos con $e^{\alpha x}$, y con potencias de $x$ si se repite.
+:::
+
+## Ejemplo guiado
+
+### Ejemplo 1. Tres raíces reales
+
+**Enunciado.** Resuelve $y''' - 6y'' + 11y' - 6y = 0$.
+
+**Paso 1. Ecuación característica.** $r^3 - 6r^2 + 11r - 6 = 0$. Los divisores de $-6$ son $\pm1, \pm2, \pm3, \pm6$. Con $r = 1$: $1 - 6 + 11 - 6 = 0$.
+
+**Paso 2. División sintética entre $r - 1$.** Los coeficientes $1,\ -6,\ 11,\ -6$ dan $1,\ -5,\ 6$ y residuo $0$. Queda $r^2 - 5r + 6 = (r - 2)(r - 3)$.
+
+**Paso 3.** Raíces $1, 2, 3$, todas distintas.
+
+**Comprobación.** $(r - 1)(r - 2)(r - 3) = (r^2 - 3r + 2)(r - 3) = r^3 - 6r^2 + 11r - 6$.
+
+**Respuesta:** $\boxed{y = c_1e^x + c_2e^{2x} + c_3e^{3x}}$
+
+### Ejemplo 2. Par complejo repetido
+
+**Enunciado.** Resuelve $y^{(4)} + 2y'' + y = 0$.
+
+**Paso 1.** $r^4 + 2r^2 + 1 = (r^2 + 1)^2 = 0$: las raíces $\pm i$ se repiten dos veces.
+
+**Paso 2.** $\alpha = 0$, $\beta = 1$, $k = 2$: $\cos x$, $\sin x$, $x\cos x$, $x\sin x$. Son cuatro funciones para una ecuación de orden 4.
+
+**Comprobación.** Con $y = x\cos x$: $y'' = -2\sin x - x\cos x$ y $y^{(4)} = 4\sin x + x\cos x$; $y^{(4)} + 2y'' + y = 4\sin x + x\cos x - 4\sin x - 2x\cos x + x\cos x = 0$.
+
+**Respuesta:** $\boxed{y = (c_1 + c_2x)\cos x + (c_3 + c_4x)\sin x}$
+
+## Errores comunes
+
+:::cuidado
+- **Quedarse con menos funciones que el orden.** Una ecuación de orden 4 necesita 4 constantes. Si te salen 3, alguna raíz repetida se contó una sola vez.
+- **Multiplicar por $x$ cuando la raíz no se repite.** El factor $x$ solo aparece cuando la misma raíz sale dos o más veces.
+- **Olvidar el seno en un par complejo repetido.** Cada potencia de $x$ va con el coseno y con el seno.
+:::
+
+## En la práctica
+
+:::practica
+Las vigas que se doblan bajo carga obedecen ecuaciones de cuarto orden, y los sistemas de control suelen dar polinomios de grado 3 o más. En esos casos casi nunca se factoriza a mano: un programa da las raíces. Lo que no cambia es la regla de esta lección para pasar de las raíces a la solución.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+Resuelve $y''' - y' = 0$.
+
+:::solucion
+**Paso 1.** $r^3 - r = r(r - 1)(r + 1) = 0$: raíces $0, 1, -1$.
+
+**Paso 2.** La raíz $0$ da $e^{0x} = 1$.
+
+**Comprobación.** $(e^{-x})''' - (e^{-x})' = -e^{-x} + e^{-x} = 0$.
+
+**Respuesta:** $\boxed{y = c_1 + c_2e^x + c_3e^{-x}}$
+:::
+
+### Ejercicio 2 (nivel 1)
+
+Resuelve $y''' - 3y'' + 3y' - y = 0$.
+
+:::solucion
+**Paso 1.** $r^3 - 3r^2 + 3r - 1 = (r - 1)^3$: la raíz $1$ se repite tres veces.
+
+**Comprobación.** $(r - 1)^3 = r^3 - 3r^2 + 3r - 1$.
+
+**Respuesta:** $\boxed{y = (c_1 + c_2x + c_3x^2)e^x}$
+:::
+
+### Ejercicio 3 (nivel 2)
+
+Resuelve $y''' + y = 0$.
+
+:::solucion
+**Paso 1.** $r^3 + 1 = 0$ tiene la raíz $r = -1$. División sintética de $1,\ 0,\ 0,\ 1$ entre $r + 1$ (el número del esquema es $-1$): $1,\ -1,\ 1$ y residuo $0$.
+
+**Paso 2.** $r^2 - r + 1 = 0$: $r = \dfrac{1 \pm \sqrt{1 - 4}}{2} = \dfrac12 \pm \dfrac{\sqrt3}{2}i$.
+
+**Comprobación.** $(r + 1)(r^2 - r + 1) = r^3 + 1$.
+
+**Respuesta:** $\boxed{y = c_1e^{-x} + e^{x/2}\left(c_2\cos\tfrac{\sqrt3}{2}x + c_3\sin\tfrac{\sqrt3}{2}x\right)}$
+:::
+
+### Ejercicio 4 (nivel 2)
+
+Resuelve $y''' - 2y'' - y' + 2y = 0$ con $y(0) = 0$, $y'(0) = 0$, $y''(0) = 6$.
+
+:::solucion
+**Paso 1.** $r^3 - 2r^2 - r + 2 = r^2(r - 2) - (r - 2) = (r - 2)(r - 1)(r + 1)$. Entonces $y = c_1e^x + c_2e^{-x} + c_3e^{2x}$.
+
+**Paso 2. Datos.** $c_1 + c_2 + c_3 = 0$, $c_1 - c_2 + 2c_3 = 0$, $c_1 + c_2 + 4c_3 = 6$.
+
+**Paso 3.** Restando la primera de la tercera, $3c_3 = 6$ y $c_3 = 2$. Quedan $c_1 + c_2 = -2$ y $c_1 - c_2 = -4$: $c_1 = -3$, $c_2 = 1$.
+
+**Comprobación.** $y(0) = -3 + 1 + 2 = 0$, $y'(0) = -3 - 1 + 4 = 0$, $y''(0) = -3 + 1 + 8 = 6$.
+
+**Respuesta:** $\boxed{y = -3e^x + e^{-x} + 2e^{2x}}$
+:::
+
+### Ejercicio 5 (nivel 3)
+
+Resuelve $y^{(4)} - 16y = 0$ y di cuáles de sus soluciones se quedan acotadas para todo $x$.
+
+:::solucion
+**Paso 1.** $r^4 - 16 = (r^2 - 4)(r^2 + 4) = (r - 2)(r + 2)(r^2 + 4)$: raíces $2$, $-2$, $\pm 2i$.
+
+**Paso 2.** $y = c_1e^{2x} + c_2e^{-2x} + c_3\cos 2x + c_4\sin 2x$.
+
+**Paso 3.** $e^{2x}$ crece cuando $x \to \infty$ y $e^{-2x}$ cuando $x \to -\infty$. Solo la parte con seno y coseno se queda acotada: hace falta $c_1 = c_2 = 0$.
+
+**Comprobación.** $(\cos 2x)^{(4)} = 16\cos 2x$ y $(e^{2x})^{(4)} = 16e^{2x}$.
+
+**Respuesta:** $\boxed{y = c_1e^{2x} + c_2e^{-2x} + c_3\cos 2x + c_4\sin 2x}$; acotadas para todo $x$ solo las de la forma $c_3\cos 2x + c_4\sin 2x$.
+:::
+
+## Resumen
+
+- La ecuación característica de orden $n$ se factoriza probando divisores del término independiente y con división sintética.
+- Una raíz real repetida $k$ veces aporta $e^{rx}, x\,e^{rx}, \dots, x^{k - 1}e^{rx}$.
+- Un par $\alpha \pm \beta i$ repetido $k$ veces aporta senos y cosenos con $e^{\alpha x}$ y las potencias de $x$ hasta $x^{k - 1}$.
+- Siempre salen tantas funciones como el orden de la ecuación.

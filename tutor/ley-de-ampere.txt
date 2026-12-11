@@ -1,0 +1,171 @@
+# Ley de Ampère
+
+La ley de Gauss relaciona el campo eléctrico sobre una superficie cerrada con la carga de adentro. La ley de Ampère hace lo mismo con el campo magnético: lo relaciona, a lo largo de un camino cerrado, con la corriente que atraviesa ese camino. En la lección siguiente la vas a usar para sacar campos sin integrar trozo por trozo.
+
+## La idea
+
+Alrededor de un hilo, el campo magnético da vueltas. Si recorres un camino cerrado alrededor del hilo y vas sumando cuánto del campo va a tu favor, el total solo depende de cuánta corriente pasa por dentro del camino. No importa la forma del camino ni si está más cerca o más lejos del hilo.
+
+Las corrientes que pasan por fuera del camino también crean campo sobre él, pero en una vuelta completa su aporte se cancela: en una parte del camino el campo va a favor y en otra, en contra.
+
+:::analogia
+Piensa en un remolino en una piscina. Si nadas en una vuelta cerrada que encierra el remolino, el agua te ayuda en todo el recorrido. Si tu vuelta no lo encierra, el agua te ayuda de un lado y te frena del otro, y al final no ganas nada.
+:::
+
+## Cómo se escribe
+
+La ley de Ampère dice que, para cualquier camino cerrado,
+
+$$ \oint \vec{B} \cdot d\vec{\ell} = \mu_0\,I_{\text{enc}} $$
+
+donde $I_{\text{enc}}$ es la corriente que atraviesa cualquier superficie que tenga el camino como borde. Es una integral de línea en un camino cerrado, como en la lección "Integral de línea de un campo vectorial y trabajo" de Cálculo vectorial. Su unidad es el tesla metro, T·m.
+
+Más adelante, en la Unidad 5, aparece una versión de esta ley sin $\mu_0$, para cuando hay materiales magnéticos. En esta unidad solo hay vacío.
+
+### El signo de cada corriente
+
+Cierra los dedos de la mano derecha en el sentido en que recorres el camino. El pulgar marca qué sentido cuenta como positivo. Una corriente que atraviesa el camino en el sentido del pulgar suma; una que lo atraviesa al revés, resta.
+
+### Comprobación con el hilo largo
+
+Toma un círculo de radio $r$ alrededor de un hilo largo con corriente $I$, recorrido en el sentido de los dedos cuando el pulgar sigue la corriente. En todo el círculo, el campo vale $\dfrac{\mu_0\,I}{2\pi r}$ y va a lo largo del camino, así que $\vec{B} \cdot d\vec{\ell} = B\,d\ell$:
+
+$$ \oint \vec{B} \cdot d\vec{\ell} = \frac{\mu_0\,I}{2\pi r} \cdot 2\pi r = \mu_0\,I $$
+
+El radio se cancela: da lo mismo con cualquier círculo, como dice la ley.
+
+![Camino circular alrededor de un hilo](fig-ley-de-ampere-01.svg)
+<!-- FIGURA:
+Tipo: ilustración en dos dimensiones, corte perpendicular al hilo.
+Elementos: en el centro, un círculo pequeño con un punto dentro: el hilo, con la corriente saliendo del dibujo. Alrededor, una circunferencia de línea punteada, con una punta en su parte de arriba que indica sentido antihorario: el camino. Sobre la circunferencia, en su parte derecha, un vector corto tangente que apunta hacia arriba.
+Valores: ninguno.
+Flechas: la punta del camino, en sentido antihorario. El vector tangente, hacia arriba.
+Etiquetas: junto al hilo, "I". Junto al camino, "camino". Junto al vector tangente, "B" con flecha encima. Una cota punteada desde el hilo hasta la circunferencia, hacia abajo a la derecha, con "r".
+-->
+
+:::idea
+Para cualquier camino cerrado,
+
+$$ \oint \vec{B} \cdot d\vec{\ell} = \mu_0\,I_{\text{enc}} $$
+
+donde $I_{\text{enc}}$ es la corriente que atraviesa el camino, con signo según la mano derecha. Las corrientes de fuera no cuentan en el total, aunque sí crean campo sobre el camino.
+:::
+
+## Ejemplo guiado
+
+### Ejemplo 1. Un círculo alrededor de un hilo
+
+**Enunciado.** Un hilo largo lleva 10 A. Calcula $\oint \vec{B} \cdot d\vec{\ell}$ en un círculo de radio 50 mm alrededor del hilo, de dos maneras.
+
+**Paso 1. Con el campo.** A 50 mm, el campo es 40.0 μT, como en la lección "Campo magnético de un hilo recto y de una espira". La longitud del círculo es $2\pi \cdot 0.05 \approx 0.3142$ m:
+
+$$ \oint \vec{B} \cdot d\vec{\ell} = 4.001 \times 10^{-5} \cdot 0.3142\ \text{T·m} \approx 1.26 \times 10^{-5}\ \text{T·m} $$
+
+**Paso 2. Con la ley:**
+
+$$ \mu_0\,I = 1.257 \times 10^{-6} \cdot 10\ \text{T·m} \approx 1.26 \times 10^{-5}\ \text{T·m} = 12.6\ \mu\text{T·m} $$
+
+**Comprobación.** Las dos maneras dan lo mismo.
+
+**Respuesta:** $\boxed{\oint \vec{B} \cdot d\vec{\ell} = 12.6\ \mu\text{T·m}}$
+
+### Ejemplo 2. Varios hilos
+
+**Enunciado.** Tres hilos largos y paralelos atraviesan el dibujo: el hilo 1 lleva 10 A saliendo, el hilo 2 lleva 4 A entrando y el hilo 3 lleva 7 A saliendo. El camino A encierra los hilos 1 y 2 y se recorre en sentido antihorario. El camino B no encierra ninguno. Calcula $\oint \vec{B} \cdot d\vec{\ell}$ en los dos.
+
+**Paso 1. Los signos del camino A.** Con los dedos en sentido antihorario, el pulgar sale del dibujo. El hilo 1 sale: suma. El hilo 2 entra: resta. El hilo 3 está fuera: no cuenta.
+
+**Paso 2. El camino A:**
+
+$$ \oint \vec{B} \cdot d\vec{\ell} = 1.257 \times 10^{-6} \cdot (10 - 4)\ \text{T·m} \approx 7.54\ \mu\text{T·m} $$
+
+**Paso 3. El camino B.** No encierra corriente, así que la integral es cero, aunque los tres hilos crean campo sobre él.
+
+**Comprobación.** Si el camino A se recorriera en sentido horario, el pulgar entraría y los signos se invertirían: $-7.54$ μT·m.
+
+**Respuesta:** $\boxed{7.54\ \mu\text{T·m}}$ en el camino A y $\boxed{0}$ en el camino B.
+
+![Tres hilos y dos caminos](fig-ley-de-ampere-02.svg)
+<!-- FIGURA:
+Tipo: ilustración en dos dimensiones, corte perpendicular a los hilos.
+Elementos: tres hilos vistos de punta. A la izquierda, un círculo con un punto dentro (hilo 1, saliendo) y, a su derecha y un poco más abajo, un círculo con una equis dentro (hilo 2, entrando). Más a la derecha, separado, un círculo con un punto dentro (hilo 3, saliendo). Una curva cerrada de línea punteada, con forma de óvalo, que rodea los hilos 1 y 2 y deja fuera al hilo 3, con una punta que indica sentido antihorario: el camino A. Abajo a la derecha, lejos de los tres hilos, una circunferencia pequeña de línea punteada que no encierra ningún hilo, con una punta en sentido antihorario: el camino B.
+Valores: ninguno.
+Flechas: las puntas de los dos caminos, en sentido antihorario.
+Etiquetas: junto al hilo 1, "10 A"; junto al hilo 2, "4 A"; junto al hilo 3, "7 A". Junto al óvalo, "camino A". Junto a la circunferencia pequeña, "camino B".
+-->
+
+## Errores comunes
+
+:::cuidado
+- **Pensar que si la integral es cero, el campo sobre el camino es cero.** En el camino B del ejemplo 2 hay campo; lo que da cero es la suma de una vuelta completa.
+- **Olvidar el signo de las corrientes.** Usa la mano derecha con el sentido del camino, y resta las que lo atraviesan al revés.
+- **Sacar $B$ de la ley sin simetría.** La ley siempre se cumple, pero solo te da $B$ si el campo tiene el mismo tamaño en todo el camino y va a lo largo de él. Eso pasa en pocos casos, que son los de la lección siguiente.
+- **Contar las corrientes de fuera.** Crean campo sobre el camino, pero no entran en $I_{\text{enc}}$.
+:::
+
+## En la práctica
+
+:::practica
+Las pinzas amperimétricas miden la corriente de un cable sin cortarlo. Su mordaza cierra un camino alrededor del cable, y lo que miden depende solo de la corriente que pasa por dentro, como dice esta ley. Por eso hay que meter un solo cable: si metes la ida y la vuelta de un mismo aparato, las corrientes se restan y la pinza marca casi cero.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+Un camino recorrido en sentido antihorario encierra dos hilos que llevan 3 A y 5 A, los dos saliendo del dibujo. Calcula $\oint \vec{B} \cdot d\vec{\ell}$.
+
+:::solucion
+**Paso 1.** Con los dedos en sentido antihorario, el pulgar sale del dibujo: las dos corrientes suman, $I_{\text{enc}} = 8$ A.
+
+**Paso 2.** $\oint \vec{B} \cdot d\vec{\ell} = 1.257 \times 10^{-6} \cdot 8\ \text{T·m} \approx 1.01 \times 10^{-5}$ T·m.
+
+**Comprobación.** Es $\dfrac{8}{10}$ del resultado del ejemplo 1: $0.8 \cdot 12.57 \approx 10.1$ μT·m.
+
+**Respuesta:** $\boxed{\oint \vec{B} \cdot d\vec{\ell} = 10.1\ \mu\text{T·m}}$
+:::
+
+### Ejercicio 2 (nivel 2)
+
+Alrededor del hilo de 10 A del ejemplo 1 se toma un camino cuadrado de 100 mm de lado, centrado en el hilo. ¿Cuánto vale $\oint \vec{B} \cdot d\vec{\ell}$? Alguien calcula el campo en el centro de un lado, a 50 mm del hilo, y lo multiplica por el perímetro. ¿Qué obtiene y por qué está mal?
+
+:::solucion
+**Paso 1. Con la ley.** El cuadrado encierra los mismos 10 A, así que $\oint \vec{B} \cdot d\vec{\ell} = \mu_0 \cdot 10 \approx 12.6$ μT·m, igual que el círculo.
+
+**Paso 2. El cálculo equivocado.** En el centro de un lado, $B = 40.0$ μT, y el perímetro es 0.4 m: $40.0 \times 10^{-6} \cdot 0.4 = 16.0$ μT·m.
+
+**Paso 3. Por qué está mal.** Sobre el cuadrado, el campo no vale lo mismo en todos los puntos: hacia las esquinas el hilo queda más lejos y el campo es más débil. Además, fuera del centro de cada lado el campo ya no va a lo largo del camino, y solo cuenta su parte a lo largo. Multiplicar $B$ por la longitud solo vale si el campo es igual y va a lo largo en todo el camino.
+
+**Comprobación.** El resultado correcto, 12.6 μT·m, es menor que 16.0: el campo es más débil fuera del centro de los lados.
+
+**Respuesta:** $\boxed{\oint \vec{B} \cdot d\vec{\ell} = 12.6\ \mu\text{T·m}}$. El otro cálculo da 16.0 μT·m y está mal porque el campo no es igual ni va a lo largo en todo el cuadrado.
+:::
+
+### Ejercicio 3 (nivel 3)
+
+Un hilo muy largo lleva 15 A. Usa la ley de Ampère con un círculo para calcular el campo a 30 mm del hilo. Después explica por qué el mismo truco no sirve para un hilo de 100 mm aislado.
+
+:::solucion
+**Paso 1. La simetría.** Con un hilo muy largo, el campo tiene el mismo tamaño en todo el círculo y va a lo largo de él. Entonces $\oint \vec{B} \cdot d\vec{\ell} = B \cdot 2\pi r$.
+
+**Paso 2. La ley:**
+
+$$ B \cdot 2\pi r = \mu_0\,I $$
+
+Despejando:
+
+$$ B = \frac{\mu_0\,I}{2\pi r} = \frac{1.257 \times 10^{-6} \cdot 15}{2\pi \cdot 0.03}\ \text{T} \approx 1.00 \times 10^{-4}\ \text{T} $$
+
+**Paso 3. El hilo corto.** Un hilo de 100 mm no puede llevar corriente solo: la corriente tiene que llegar y salir por otros cables, que también crean campo, y el campo ya no es igual en todo el círculo. La ley se sigue cumpliendo, pero no deja despejar $B$. Para ese caso hay que sumar con la ley de Biot-Savart.
+
+**Comprobación.** La fórmula del hilo largo de la lección anterior da lo mismo: $\dfrac{\mu_0 \cdot 15}{2\pi \cdot 0.03} \approx 100$ μT.
+
+**Respuesta:** $\boxed{B = 100\ \mu\text{T}}$. Con el hilo corto no hay simetría y la ley no deja despejar $B$.
+:::
+
+## Resumen
+
+- Ley de Ampère: $\oint \vec{B} \cdot d\vec{\ell} = \mu_0\,I_{\text{enc}}$, para cualquier camino cerrado, en T·m.
+- $I_{\text{enc}}$ es la corriente que atraviesa el camino, con signo según la mano derecha y el sentido del recorrido.
+- Las corrientes de fuera crean campo sobre el camino, pero su aporte se cancela en la vuelta completa.
+- La ley siempre se cumple, pero solo da $B$ cuando el campo es igual y va a lo largo en todo el camino.

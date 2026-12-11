@@ -1,0 +1,133 @@
+# Convergencia absoluta y condicional
+
+Ya sabes tratar series de términos positivos y series alternantes. En esta lección juntas las dos cosas: miras la serie sin sus signos y decides si converge porque sus términos son chicos o solo porque los signos se compensan.
+
+## La idea
+
+Quita todos los signos menos de una serie y súmala así. Si aun así converge, los términos son tan chicos que cualquier mezcla de signos también converge: los signos no eran los que la salvaban. Si sin signos diverge pero con ellos converge, la serie depende de que los positivos y los negativos se compensen.
+
+:::analogia
+Piensa en pasos hacia adelante y hacia atrás. Si la distancia total que caminas, sin importar la dirección, es finita, terminas en algún lugar fijo. Pero también puedes caminar una distancia infinita y quedarte cerca de un punto si vas y vuelves con cuidado: eso es lo condicional.
+:::
+
+## Cómo se escribe
+
+Una serie $\sum a_n$ es **absolutamente convergente** si $\sum \lvert a_n \rvert$ converge.
+
+:::idea
+Si $\sum \lvert a_n \rvert$ converge, entonces $\sum a_n$ converge.
+:::
+
+Una serie es **condicionalmente convergente** si $\sum a_n$ converge pero $\sum \lvert a_n \rvert$ diverge.
+
+Orden de trabajo:
+
+1. Mira $\sum \lvert a_n \rvert$, que es de términos positivos: usa comparación, integral o serie p. Si converge, terminaste: absolutamente convergente.
+2. Si $\sum \lvert a_n \rvert$ diverge y la serie es alternante, prueba Leibniz. Si se cumple, es condicionalmente convergente.
+
+El teorema sirve también cuando los signos no se alternan en orden, como en $\sum \dfrac{\sin n}{n^2}$, donde Leibniz no se puede usar.
+
+## Ejemplo guiado
+
+### Ejemplo 1. Absoluta
+
+**Enunciado.** Clasifica $\displaystyle\sum_{n=1}^{\infty} \frac{(-1)^n}{n^2}$.
+
+**Paso 1.** $\left\lvert \dfrac{(-1)^n}{n^2} \right\rvert = \dfrac{1}{n^2}$, y $\sum 1/n^2$ converge (serie p, $p = 2$).
+
+**Paso 2.** Es absolutamente convergente, y por eso converge.
+
+**Comprobación.** También cumple Leibniz: $\dfrac{1}{n^2}$ decrece y va a 0.
+
+**Respuesta:** $\boxed{\text{Absolutamente convergente}}$
+
+### Ejemplo 2. Signos sin orden
+
+**Enunciado.** Clasifica $\displaystyle\sum_{n=1}^{\infty} \frac{\sin n}{n^2}$.
+
+**Paso 1.** Los signos de $\sin n$ no se alternan en orden: $\sin 1 > 0$, $\sin 2 > 0$, $\sin 3 > 0$, $\sin 4 < 0$. Leibniz no sirve.
+
+**Paso 2.** $\lvert \sin n \rvert \le 1$, así que $\left\lvert \dfrac{\sin n}{n^2} \right\rvert \le \dfrac{1}{n^2}$. Por comparación directa, $\sum \lvert a_n \rvert$ converge.
+
+**Paso 3.** Absolutamente convergente.
+
+**Comprobación.** $\sin 4 \approx -0.757$, negativo, y $\lvert a_4 \rvert \approx 0.047 \le \tfrac1{16} = 0.0625$.
+
+**Respuesta:** $\boxed{\text{Absolutamente convergente}}$
+
+### Ejemplo 3. Condicional
+
+**Enunciado.** Clasifica $\displaystyle\sum_{n=1}^{\infty} \frac{(-1)^{n+1}}{n}$.
+
+**Paso 1.** Sin signos es la armónica: diverge.
+
+**Paso 2.** Con signos converge, por Leibniz (lección "Series alternantes").
+
+**Comprobación.** Las dos cosas están probadas en lecciones anteriores.
+
+**Respuesta:** $\boxed{\text{Condicionalmente convergente}}$
+
+## Errores comunes
+
+:::cuidado
+- **Usar el teorema al revés.** Que $\sum a_n$ converja no dice que $\sum \lvert a_n \rvert$ converja: la armónica alternante es el ejemplo.
+- **Concluir "diverge" porque $\sum \lvert a_n \rvert$ diverge.** Todavía falta probar Leibniz.
+- **Usar Leibniz cuando los signos no se alternan en orden.** En ese caso, solo la convergencia absoluta decide.
+:::
+
+## En la práctica
+
+:::practica
+Una serie absolutamente convergente se puede sumar en cualquier orden y da lo mismo; una condicional, no: reordenando sus términos se puede hacer que sume otro número. Por eso, cuando un programa suma una serie, conviene saber de qué tipo es.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+Clasifica $\displaystyle\sum_{n=1}^{\infty} \frac{(-1)^n}{n^{3/2}}$.
+
+:::solucion
+**Paso 1.** $\sum \dfrac{1}{n^{3/2}}$ es serie p con $p = \tfrac32 > 1$: converge.
+
+**Paso 2.** Absolutamente convergente.
+
+**Comprobación.** Leibniz también se cumple, como debe ser.
+
+**Respuesta:** $\boxed{\text{Absolutamente convergente}}$
+:::
+
+### Ejercicio 2 (nivel 2)
+
+Clasifica $\displaystyle\sum_{n=1}^{\infty} \frac{(-1)^{n+1}}{\sqrt n}$.
+
+:::solucion
+**Paso 1.** $\sum \dfrac{1}{\sqrt n}$ es serie p con $p = \tfrac12 \le 1$: diverge.
+
+**Paso 2.** $\dfrac{1}{\sqrt n}$ decrece y va a 0: por Leibniz, la serie converge.
+
+**Comprobación.** Diverge sin signos y converge con ellos: condicional.
+
+**Respuesta:** $\boxed{\text{Condicionalmente convergente}}$
+:::
+
+### Ejercicio 3 (nivel 3)
+
+Clasifica $\displaystyle\sum_{n=2}^{\infty} \frac{(-1)^n}{n \ln n}$.
+
+:::solucion
+**Paso 1. Sin signos.** $\sum_{n=2}^{\infty} \dfrac{1}{n \ln n}$ diverge, como en la lección "Criterio de la integral y series p" (la integral da $\ln(\ln b)$, que crece sin tope).
+
+**Paso 2. Con signos.** $b_n = \dfrac{1}{n \ln n}$ decrece, porque $n \ln n$ crece, y va a 0. Por Leibniz, converge.
+
+**Comprobación.** $b_2 = \tfrac{1}{2\ln 2} \approx 0.721$, $b_3 = \tfrac{1}{3\ln 3} \approx 0.303$: bajan.
+
+**Respuesta:** $\boxed{\text{Condicionalmente convergente}}$
+:::
+
+## Resumen
+
+- Absolutamente convergente: $\sum \lvert a_n \rvert$ converge. Entonces $\sum a_n$ converge.
+- Condicionalmente convergente: $\sum a_n$ converge pero $\sum \lvert a_n \rvert$ no.
+- Primero se mira $\sum \lvert a_n \rvert$; si diverge y la serie es alternante, se prueba Leibniz.
+- La armónica alternante es condicionalmente convergente.

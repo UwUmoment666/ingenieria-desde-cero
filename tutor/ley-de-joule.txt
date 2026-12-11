@@ -1,0 +1,152 @@
+# Ley de Joule
+
+En esta lección ves de dónde sale el calor de un conductor con corriente, punto por punto. Con eso sabes en qué parte de un conductor se calienta más, y recuperas la potencia $I^2 R$ de Circuitos.
+
+## La idea
+
+El campo empuja a los electrones y les da energía. Pero los electrones no se aceleran sin fin: chocan con los átomos y les pasan esa energía, que los hace vibrar más. Eso es calor. Así que, mientras haya corriente, el campo le está entregando energía al conductor y el conductor se está calentando.
+
+Donde la corriente está más apretada, el campo es más fuerte, y cada metro cúbico recibe más energía.
+
+:::analogia
+Piensa otra vez en la canica que baja por una tabla llena de clavos. En cada choque, la canica le da un golpecito al clavo. Si bajan muchas canicas y la tabla está muy inclinada, los clavos reciben muchos golpes fuertes. Los clavos son los átomos, y los golpes, el calor.
+:::
+
+## Cómo se escribe
+
+### La potencia por metro cúbico
+
+Una carga $dQ$ que avanza $d\vec{\ell}$ en un campo $\vec{E}$ recibe un trabajo $dQ\,\vec{E} \cdot d\vec{\ell}$. Si la carga es $\rho_v\,dv$ y avanza con velocidad $\vec{u}$, en cada segundo recibe $\rho_v\,dv\,\vec{u} \cdot \vec{E}$. Como $\rho_v\,\vec{u} = \vec{J}$, la potencia que recibe cada metro cúbico es
+
+$$ \frac{dP}{dv} = \vec{J} \cdot \vec{E} $$
+
+Esto se lee "potencia por metro cúbico", en vatios por metro cúbico, W/m³: no es una derivada que haya que calcular. Con $\vec{J} = \sigma\,\vec{E}$, los dos vectores van juntos y queda
+
+$$ \frac{dP}{dv} = \sigma\,E^2 = \frac{J^2}{\sigma} $$
+
+### La potencia total
+
+La potencia que se convierte en calor en todo el conductor es la suma de la de cada trocito, con la integral de volumen:
+
+$$ P = \int_v \vec{J} \cdot \vec{E}\,dv $$
+
+En una barra uniforme de largo $\ell$ y sección $S$, $J = \dfrac{I}{S}$ y $E = \dfrac{V}{\ell}$ son iguales en todo el volumen, $S\,\ell$:
+
+$$ P = \frac{I}{S} \cdot \frac{V}{\ell} \cdot S\,\ell = V\,I = I^2 R $$
+
+que es la potencia en un resistor de Circuitos.
+
+![Un trocito de conductor que recibe potencia](fig-ley-de-joule-01.svg)
+<!-- FIGURA:
+Tipo: ilustración en dos dimensiones. Un tramo de conductor visto de lado, con un trocito de volumen.
+Elementos: dos líneas horizontales de línea continua, paralelas, que son los bordes del conductor visto de lado. Entre ellas, cuatro flechas horizontales de línea continua hacia la derecha, en fila, a distintas alturas. En el centro, un cuadrado pequeño destacado con contorno de doble línea: es el trocito. Sobre el cuadrado, tres líneas onduladas cortas, verticales, que suben desde su lado de arriba: representan el calor.
+Valores: ninguno.
+Flechas: las cuatro horizontales, hacia la derecha.
+Etiquetas: junto a una flecha de arriba, "J" con flecha encima; junto a una de abajo, "E" con flecha encima. A la derecha del cuadrado, unido a él por una línea punteada corta, "J·E dv", con flecha sobre la J y sobre la E.
+-->
+
+:::idea
+El campo le entrega al conductor una potencia por metro cúbico
+
+$$ \frac{dP}{dv} = \vec{J} \cdot \vec{E} = \sigma\,E^2 = \frac{J^2}{\sigma} $$
+
+en W/m³, que se vuelve calor. La potencia total es $\int_v \vec{J} \cdot \vec{E}\,dv$, y en una barra uniforme es $I^2 R$.
+:::
+
+## Ejemplo guiado
+
+### Ejemplo 1. El calor del cable
+
+**Enunciado.** El cable de radio 1 mm de la lección anterior lleva 5 A, con $J = 1.59$ MA/m² y $E = 27.4$ mV/m. Calcula la potencia por metro cúbico y la potencia en 10 m de cable. Comprueba con $I^2 R$.
+
+**Paso 1. La potencia por metro cúbico,** con los valores sin prefijo:
+
+$$ \frac{dP}{dv} = J\,E = 1.592 \times 10^{6} \cdot 0.02744\ \text{W/m}^3 \approx 4.37 \times 10^{4}\ \text{W/m}^3 = 43.7\ \text{kW/m}^3 $$
+
+**Paso 2. El volumen** de 10 m de cable: $\pi \cdot 0.001^2 \cdot 10 \approx 3.142 \times 10^{-5}$ m³.
+
+**Paso 3. La potencia total.** $J\,E$ es igual en todo el cable, así que basta multiplicar:
+
+$$ P = 4.368 \times 10^{4} \cdot 3.142 \times 10^{-5}\ \text{W} \approx 1.37\ \text{W} $$
+
+**Comprobación.** Con la resistencia de la lección anterior, 54.9 mΩ: $I^2 R = 25 \cdot 0.05488 \approx 1.37$ W.
+
+**Respuesta:** $\boxed{\dfrac{dP}{dv} = 43.7\ \text{kW/m}^3}$ y $\boxed{P = 1.37\ \text{W}}$
+
+## Errores comunes
+
+:::cuidado
+- **Usar $\sigma\,E^2$ con el campo de fuera del conductor.** El campo es el de dentro, el que empuja la corriente.
+- **Pensar que más conductividad siempre calienta más.** Con el mismo campo, sí: $\sigma\,E^2$. Con la misma corriente, al revés: $\dfrac{J^2}{\sigma}$. Un cable de buen conductor se calienta poco con la corriente que lleva.
+- **Olvidar elevar al cuadrado.** Si la densidad de corriente se duplica, la potencia por metro cúbico se multiplica por cuatro.
+- **Leer $\dfrac{dP}{dv}$ como una derivada.** Es la potencia de cada metro cúbico; se calcula con $\vec{J} \cdot \vec{E}$.
+:::
+
+## En la práctica
+
+:::practica
+Los fusibles aprovechan esto: tienen un tramo más delgado que el resto, donde la densidad de corriente es mayor. Ahí la potencia por metro cúbico crece con el cuadrado, y ese tramo se funde antes que el resto del circuito.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+La barra del ejemplo 2 de la lección anterior, de 10 mm de largo y 1 mm por 1 mm, tiene $J = 20$ kA/m² y $E = 200$ V/m. Calcula la potencia por metro cúbico y la potencia total.
+
+:::solucion
+**Paso 1.** $\dfrac{dP}{dv} = 2 \times 10^{4} \cdot 200 = 4 \times 10^{6}$ W/m³ $= 4$ MW/m³.
+
+**Paso 2.** El volumen: $0.01 \cdot 10^{-6} = 10^{-8}$ m³. Entonces $P = 4 \times 10^{6} \cdot 10^{-8} = 0.04$ W $= 40$ mW.
+
+**Comprobación.** Con 2 V y 20 mA: $V\,I = 2 \cdot 0.02 = 0.04$ W.
+
+**Respuesta:** $\boxed{\dfrac{dP}{dv} = 4\ \text{MW/m}^3}$ y $\boxed{P = 40\ \text{mW}}$
+:::
+
+### Ejercicio 2 (nivel 2)
+
+Un cable lleva 5 A y cambia de radio: de 1 mm a 0.5 mm. Supón que su metal tiene $\sigma = 5.8 \times 10^{7}$ S/m. Calcula la potencia por metro cúbico y la potencia por metro de cable en cada tramo. ¿Dónde se calienta más?
+
+:::solucion
+**Paso 1.** Las densidades, de la lección "Ecuación de continuidad": 1.59 MA/m² y 6.37 MA/m².
+
+**Paso 2.** Con $\dfrac{J^2}{\sigma}$:
+
+$$ \text{grueso:}\ \ \frac{(1.592 \times 10^{6})^2}{5.8 \times 10^{7}}\ \text{W/m}^3 \approx 43.7\ \text{kW/m}^3 $$
+
+$$ \text{delgado:}\ \ \frac{(6.366 \times 10^{6})^2}{5.8 \times 10^{7}}\ \text{W/m}^3 \approx 699\ \text{kW/m}^3 $$
+
+**Paso 3.** Por metro de cable, multiplica por la sección: $4.368 \times 10^{4} \cdot 3.142 \times 10^{-6} \approx 0.137$ W en el grueso y $6.987 \times 10^{5} \cdot 7.854 \times 10^{-7} \approx 0.549$ W en el delgado.
+
+**Comprobación.** La densidad es 4 veces mayor en el delgado, así que la potencia por metro cúbico es 16 veces mayor. Como el delgado tiene la cuarta parte de volumen por metro, por metro calienta 4 veces más: $4 \cdot 0.137 \approx 0.549$.
+
+**Respuesta:** $\boxed{43.7\ \text{kW/m}^3}$ y $\boxed{0.137\ \text{W}}$ por metro en el grueso; $\boxed{699\ \text{kW/m}^3}$ y $\boxed{0.549\ \text{W}}$ por metro en el delgado, que se calienta más.
+:::
+
+### Ejercicio 3 (nivel 3)
+
+El cable del ejercicio 3 de la lección "Densidad de corriente", de radio 1 mm, lleva 12.6 A repartidos con $J = 6 \times 10^{9}\,r$ A/m², con $r$ en metros. Supón $\sigma = 5.8 \times 10^{7}$ S/m. Calcula la potencia por metro de cable y compárala con la que tendría la misma corriente repartida de manera pareja.
+
+:::solucion
+**Paso 1. La potencia por metro cúbico** cambia con $r$:
+
+$$ \frac{dP}{dv} = \frac{J^2}{\sigma} = \frac{36 \times 10^{18}\,r^2}{5.8 \times 10^{7}} \approx 6.207 \times 10^{11}\,r^2\ \text{W/m}^3 $$
+
+**Paso 2. La integral.** En un metro de cable, el trocito es un tubo de radio $r$, ancho $dr$ y largo 1 m, de volumen $2\pi r\,dr$:
+
+$$ P = \int_0^{0.001} 6.207 \times 10^{11}\,r^2 \cdot 2\pi r\,dr = 6.207 \times 10^{11} \cdot 2\pi \cdot \frac{0.001^4}{4}\ \text{W} \approx 0.975\ \text{W} $$
+
+**Paso 3. Repartida pareja.** La resistencia de un metro es $\dfrac{1}{5.8 \times 10^{7} \cdot 3.142 \times 10^{-6}} \approx 5.488 \times 10^{-3}\ \Omega$, y con $I = 12.57$ A, $I^2 R \approx 157.9 \cdot 5.488 \times 10^{-3} \approx 0.867$ W.
+
+**Comprobación.** $\dfrac{0.975}{0.867} \approx 1.125$. Con la misma corriente, repartirla dispareja calienta más: lo que se gana en el centro, con poca densidad, se pierde con creces en el borde, porque la potencia va con el cuadrado.
+
+**Respuesta:** $\boxed{P = 0.975\ \text{W}}$ por metro, contra $\boxed{0.867\ \text{W}}$ repartida pareja: un 12.5 % más.
+:::
+
+## Resumen
+
+- La corriente calienta al conductor porque el campo les da energía a los electrones y ellos se la pasan a los átomos al chocar.
+- La potencia por metro cúbico es $\dfrac{dP}{dv} = \vec{J} \cdot \vec{E} = \sigma\,E^2 = \dfrac{J^2}{\sigma}$, en W/m³.
+- La potencia total es $\int_v \vec{J} \cdot \vec{E}\,dv$, que en una barra uniforme es $V\,I = I^2 R$.
+- Donde la corriente se aprieta, el calor crece con el cuadrado de la densidad.

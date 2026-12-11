@@ -1,0 +1,201 @@
+# Salir antes o saltar una vuelta: break y continue
+
+Si buscas la primera lectura que pasa de un límite, cuando la encuentras ya no tiene sentido revisar las demás. Y si una lista trae datos que no sirven, quieres saltarlos sin detener el ciclo. En esta lección ves las dos instrucciones que cambian el curso de un ciclo: `break` y `continue`.
+
+## La idea
+
+- `break` **termina el ciclo** en ese momento. El programa sigue en la primera línea después del ciclo, aunque queden elementos o la condición del `while` siga siendo verdadera.
+- `continue` **termina solo la vuelta actual**. Lo que queda del cuerpo se salta y el ciclo pasa al siguiente elemento (en un `for`) o vuelve a revisar la condición (en un `while`).
+
+Los dos van casi siempre dentro de un `if`: salir o saltar solo cuando pasa algo.
+
+:::analogia
+Estás revisando una pila de exámenes. `break` es encontrar el que buscabas y dejar la pila. `continue` es encontrar uno en blanco, ponerlo a un lado sin corregirlo y tomar el siguiente.
+:::
+
+## Cómo se escribe
+
+```python
+for elemento in secuencia:
+    if condicion_para_salir:
+        break
+    if condicion_para_saltar:
+        continue
+    resto_del_cuerpo
+```
+
+Con `while True` se arma un ciclo que solo termina por un `break`. Es la forma habitual de pedir datos hasta que el usuario escribe una palabra de salida:
+
+```python
+while True:
+    dato = input("Dato: ")
+    if dato == "fin":
+        break
+    usar_el_dato
+```
+
+`break` y `continue` actúan sobre el ciclo más cercano que los contiene.
+
+:::idea
+`break` termina el ciclo y el programa sigue después de él. `continue` salta el resto de la vuelta y pasa a la siguiente. Van dentro de un `if`. `while True` con un `break` repite hasta que pase algo.
+:::
+
+## Ejemplo guiado
+
+**Enunciado.** Un sensor dio las lecturas 48.2, 49.7, 51.3, 47.9 y 52.8. Encuentra la primera que pasa de 50.0 y en qué posición está, sin revisar las que vienen después.
+
+**Paso 1. Recorrer con la posición.** Hace falta el índice, así que el ciclo va sobre `range(len(lecturas))`.
+
+**Paso 2. Salir al encontrarla.** Cuando una lectura pasa de 50.0, se muestra y `break` termina el ciclo:
+
+```python
+lecturas = [48.2, 49.7, 51.3, 47.9, 52.8]
+for i in range(len(lecturas)):
+    print(f"Reviso la posición {i}")
+    if lecturas[i] > 50.0:
+        print(f"Primera sobre 50: {lecturas[i]} en {i}")
+        break
+print("Fin")
+```
+
+```salida
+Reviso la posición 0
+Reviso la posición 1
+Reviso la posición 2
+Primera sobre 50: 51.3 en 2
+Fin
+```
+
+**Paso 3. Lo que no se revisó.** Las posiciones 3 y 4 no aparecen: el `break` cortó el ciclo en la posición 2. El 52.8 también pasa de 50, pero no es el primero.
+
+**Comprobación.** 48.2 y 49.7 no pasan de 50.0; 51.3 sí, y está en la posición 2 contando desde 0.
+
+**Respuesta:** la primera es 51.3, en la posición 2.
+
+## Errores comunes
+
+:::cuidado
+- **`break` fuera de un `if`.** El ciclo termina en la primera vuelta, siempre.
+- **`continue` antes de actualizar el contador de un `while`.** Se salta la línea que avanza, y el ciclo queda infinito.
+- **Creer que `break` sale de todos los ciclos.** Solo sale del más cercano.
+- **`while True` sin ningún `break` posible.** Es un ciclo infinito a propósito: revisa que la condición de salida se pueda cumplir.
+:::
+
+## En la práctica
+
+:::practica
+`break` aparece en toda búsqueda: el primer resistor que no cumple, el primer día con lluvia. `continue` sirve para limpiar datos al vuelo: saltar las líneas vacías de un archivo o las lecturas que el sensor marcó como erróneas. Úsalos con moderación: un ciclo con muchos `break` y `continue` cuesta seguir.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+¿Qué muestra este programa?
+
+```python
+for n in range(1, 8):
+    if n % 2 == 0:
+        continue
+    print(n)
+```
+
+:::solucion
+**Paso 1.** Cuando `n` es par, `continue` salta el `print` y pasa al siguiente número.
+
+**Paso 2.** Solo se muestran los impares de 1 a 7.
+
+**Comprobación.** `range(1, 8)` llega a 7, que es impar y se muestra.
+
+**Respuesta:**
+
+```salida
+1
+3
+5
+7
+```
+:::
+
+### Ejercicio 2 (nivel 2)
+
+Escribe una función `sumar_positivos(valores)` que sume solo los valores positivos de la lista, usando `continue` para saltar los negativos. Con `[4, -2, 7, -1, 3]` debe dar 14.
+
+:::solucion
+**Paso 1.** Si el valor es negativo, `continue` salta la suma:
+
+```python
+def sumar_positivos(valores):
+    """Suma solo los valores que no son negativos."""
+    suma = 0
+    for valor in valores:
+        if valor < 0:
+            continue
+        suma += valor
+    return suma
+
+
+print(sumar_positivos([4, -2, 7, -1, 3]))
+```
+
+```salida
+14
+```
+
+**Paso 2.** Lo mismo se puede escribir sin `continue`, con `if valor >= 0:` y la suma dentro. Las dos formas son correctas.
+
+**Comprobación.** $4 + 7 + 3 = 14$.
+
+**Respuesta:** 14.
+:::
+
+### Ejercicio 3 (nivel 3)
+
+Escribe un programa que pida números hasta que el usuario escriba `fin` y muestre la suma. Pruébalo con estos dos casos:
+
+```salida
+Número o fin: 5
+Número o fin: 2.5
+Número o fin: fin
+Suma: 7.5
+```
+
+```salida
+Número o fin: fin
+Suma: 0
+```
+
+:::solucion
+**Paso 1.** Como no se sabe cuántos números vendrán, el ciclo es `while True`, y la salida es el `break` cuando llega `fin`. La comparación va antes de convertir a número, porque `float("fin")` daría error.
+
+```python
+suma = 0
+while True:
+    dato = input("Número o fin: ")
+    if dato == "fin":
+        break
+    suma += float(dato)
+print(f"Suma: {suma}")
+```
+
+```salida
+Número o fin: 5
+Número o fin: 2.5
+Número o fin: fin
+Suma: 7.5
+```
+
+**Paso 2.** En el segundo caso, el `break` llega en la primera vuelta y la suma se queda en el 0 entero del principio.
+
+**Comprobación.** $5 + 2.5 = 7.5$.
+
+**Respuesta:** el programa de arriba.
+:::
+
+## Resumen
+
+- `break` termina el ciclo más cercano; el programa sigue después de él.
+- `continue` salta el resto de la vuelta y pasa a la siguiente.
+- Los dos van dentro de un `if`.
+- `while True` con un `break` repite hasta que se cumple la condición de salida.
+- Cuidado con `continue` en un `while`: no te saltes la línea que avanza.

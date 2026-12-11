@@ -1,0 +1,280 @@
+# Ley de Ohm
+
+En esta lección aprendes la relación que une el voltaje, la corriente y la resistencia en un resistor. Con ella, si conoces dos de esas tres cantidades, calculas la tercera. La vas a usar en casi todos los circuitos que resuelvas de aquí en adelante.
+
+## La idea
+
+Ya sabes que el voltaje es lo que empuja a las cargas y que la corriente dice cuánta carga pasa cada segundo. Falta ver cómo se relacionan cuando en el camino hay un resistor.
+
+Un resistor se opone al paso de la corriente, y su resistencia dice qué tanto se opone. De ahí salen dos reglas que puedes adivinar sin hacer cuentas:
+
+- Con el mismo resistor, si aumentas el voltaje pasa más corriente.
+- Con el mismo voltaje, si aumentas la resistencia pasa menos corriente.
+
+La ley de Ohm dice algo más preciso que "más" y "menos": la relación es proporcional. Si duplicas el voltaje, la corriente se duplica. Si duplicas la resistencia, la corriente baja a la mitad.
+
+:::analogia
+Piensa en un tanque de agua elevado conectado a un tubo. La presión del agua hace el papel del voltaje, el caudal que sale hace el papel de la corriente y lo estrecho del tubo hace el papel de la resistencia. Con más presión sale más agua. Con un tubo más estrecho sale menos, aunque la presión sea la misma.
+:::
+
+![Comparación entre un tanque con un tubo estrecho y un circuito con una fuente y un resistor](fig-ley-de-ohm-01.svg)
+<!-- FIGURA:
+Tipo: ilustración comparativa en dos paneles del mismo tamaño, lado a lado, separados por una línea vertical tenue. El panel izquierdo es un dibujo de un sistema de agua y el panel derecho es un circuito de un solo lazo.
+Elementos: Panel izquierdo: un tanque rectangular elevado, lleno de agua hasta tres cuartos, en la parte superior izquierda. De su base sale un tubo que baja y luego corre horizontal hacia la derecha. En la mitad del tramo horizontal el tubo se estrecha a un tercio de su diámetro durante un tramo corto y después vuelve a su diámetro original. Panel derecho: un lazo rectangular con una fuente de voltaje independiente (círculo con + arriba y − abajo) en el lado izquierdo y un resistor vertical (zigzag) en el lado derecho, unidos por un cable arriba y otro abajo.
+Valores: ninguno. La fuente lleva el rótulo "V" a su izquierda y el resistor lleva el rótulo "R" a su derecha.
+Flechas: Panel izquierdo: tres flechas pequeñas dentro del tubo, todas apuntando hacia la derecha, en el sentido del flujo. Panel derecho: una flecha encima del cable superior que apunta hacia la derecha (sentido horario), rotulada "I".
+Etiquetas: título "Agua" sobre el panel izquierdo y "Circuito" sobre el derecho. En el panel izquierdo: "presión" junto al tanque, "caudal" junto a las flechas y "tubo estrecho" debajo del estrechamiento. Debajo de los dos paneles, tres pares alineados en una fila: "presión ↔ voltaje (V)", "caudal ↔ corriente (I)", "tubo estrecho ↔ resistencia (R)".
+-->
+
+## Cómo se escribe
+
+$$ V = I \cdot R $$
+
+- $V$ es el voltaje entre los dos terminales del resistor, en voltios (V).
+- $I$ es la corriente que atraviesa el resistor, en amperios (A).
+- $R$ es la resistencia del resistor, en ohmios (Ω).
+
+La fórmula también define la unidad de resistencia: $1\ \Omega = 1\ \text{V/A}$. Un resistor de 1 Ω es el que deja pasar 1 A cuando tiene 1 V entre sus terminales.
+
+Según lo que te pidan, despejas la cantidad que falta:
+
+$$ V = I \cdot R \qquad I = \frac{V}{R} \qquad R = \frac{V}{I} $$
+
+**Un atajo con las unidades.** En circuitos pequeños casi nunca verás amperios y ohmios a secas. Lo normal son miliamperios y kiloohmios. Como "mili" divide entre mil y "kilo" multiplica por mil, los dos prefijos se cancelan:
+
+$$ 1\ \text{mA} \cdot 1\ \text{k}\Omega = 1\ \text{V} $$
+
+Así que puedes trabajar con V, mA y kΩ sin convertir nada. Lo que no puedes hacer es mezclar: mA con Ω, o A con kΩ.
+
+Si dibujas la corriente de un resistor contra su voltaje, sale una línea recta que pasa por el origen. Cada resistor tiene su propia recta, y mientras más resistencia tiene, menos inclinada es.
+
+![Gráfica de corriente contra voltaje para un resistor de 1 kΩ y otro de 2 kΩ](fig-ley-de-ohm-02.svg)
+<!-- FIGURA:
+Tipo: gráfica cartesiana, solo el primer cuadrante, con cuadrícula tenue.
+Elementos: eje horizontal de 0 a 10 con marcas cada 2. Eje vertical de 0 a 10 con marcas cada 2. Dos rectas que salen del origen, con trazos distintos (una continua y otra discontinua) para que se distingan sin color. Una línea vertical punteada en la abscisa 10 que corta a las dos rectas, con un punto marcado en cada corte.
+Valores: recta A, de (0 V, 0 mA) a (10 V, 10 mA). Recta B, de (0 V, 0 mA) a (10 V, 5 mA).
+Flechas: ninguna.
+Etiquetas: eje horizontal "V (V)". Eje vertical "I (mA)". Recta A rotulada "R = 1 kΩ" y recta B rotulada "R = 2 kΩ", cada rótulo junto a su recta. Junto al punto de corte de la recta A, "10 mA". Junto al punto de corte de la recta B, "5 mA".
+-->
+
+:::idea
+En un resistor, el voltaje y la corriente son proporcionales: $V = I \cdot R$. La resistencia es una propiedad del resistor. Si cambias el voltaje, cambia la corriente, pero $R$ se queda igual.
+:::
+
+### El signo
+
+La fórmula $V = I \cdot R$ vale tal cual cuando usas la convención pasiva de signos: la flecha de la corriente entra al resistor por el terminal +.
+
+Si en tu dibujo la flecha entra por el terminal −, la fórmula lleva un signo menos:
+
+$$ V = -I \cdot R $$
+
+Un resultado negativo no es un error. Solo dice que la corriente real va en sentido contrario al de la flecha que dibujaste.
+
+![Un mismo resistor con la corriente entrando por el terminal positivo y por el terminal negativo](fig-ley-de-ohm-03.svg)
+<!-- FIGURA:
+Tipo: dos diagramas de un solo elemento, uno al lado del otro, con el mismo tamaño.
+Elementos: en cada diagrama, un resistor horizontal (zigzag) con un tramo corto de cable a cada lado, sin nada más conectado. Los dos resistores son idénticos.
+Valores: ninguno. Cada resistor lleva el rótulo "R" debajo.
+Flechas: Diagrama izquierdo: una flecha encima del cable izquierdo que apunta hacia la derecha (entra al resistor por el terminal +), rotulada "I". Diagrama derecho: una flecha encima del cable derecho que apunta hacia la izquierda (entra al resistor por el terminal −), rotulada "I".
+Etiquetas: en los dos diagramas, encima del resistor, el signo + sobre el terminal izquierdo y el signo − sobre el terminal derecho, con la letra "V" entre ambos. Título "Convención pasiva" sobre el diagrama izquierdo y "Flecha al revés" sobre el derecho. Debajo del rótulo "R" del diagrama izquierdo, la fórmula "V = I·R". Debajo del rótulo "R" del diagrama derecho, la fórmula "V = −I·R".
+-->
+
+### Conductancia
+
+A veces conviene hablar de qué tan fácil pasa la corriente en lugar de qué tanto se frena. Para eso se usa la conductancia, $G = \dfrac{1}{R}$, que se mide en siemens (S). Con ella la ley de Ohm queda $I = G \cdot V$. Por ejemplo, un resistor de 1 kΩ tiene una conductancia de 1 mS.
+
+## Ejemplo guiado
+
+**Enunciado.** Una fuente de 9 V está conectada a un resistor de 2.2 kΩ. Calcula la corriente que pasa por el resistor.
+
+![Fuente de 9 V conectada a un resistor de 2.2 kΩ](fig-ley-de-ohm-04.svg)
+<!-- FIGURA:
+Tipo: circuito de un solo lazo rectangular.
+Elementos: en el lado izquierdo, una fuente de voltaje independiente (círculo con + arriba y − abajo). En el lado derecho, un resistor vertical (zigzag). Un cable recto arriba y otro abajo cierran el lazo.
+Valores: fuente "9 V", con el rótulo a su izquierda. Resistor "2.2 kΩ", con el rótulo a su derecha.
+Flechas: una flecha encima del cable superior, cerca del resistor, que apunta hacia la derecha (sentido horario), rotulada "I".
+Etiquetas: a la izquierda del resistor, el signo + junto a su terminal superior y el signo − junto a su terminal inferior, con la letra "V" entre ambos.
+-->
+
+**Paso 1. Anota lo que conoces y lo que te piden.** Conoces el voltaje y la resistencia. Te piden la corriente.
+
+$$ V = 9\ \text{V} \qquad R = 2.2\ \text{k}\Omega \qquad I = \text{?} $$
+
+El resistor está conectado directamente a la fuente, así que el voltaje entre sus terminales es el de la fuente: 9 V.
+
+**Paso 2. Revisa el signo.** La flecha de $I$ entra al resistor por arriba, que es su terminal +. Se cumple la convención pasiva de signos, así que usas la fórmula sin signo menos.
+
+**Paso 3. Elige la forma de la fórmula.** Como buscas la corriente, usas la forma que la tiene despejada:
+
+$$ I = \frac{V}{R} $$
+
+**Paso 4. Pon las unidades en orden.** Esta primera vez vas por el camino largo, con voltios, amperios y ohmios, para que veas de dónde sale cada número. El atajo de mA y kΩ lo usas después, en la comprobación. Pasas entonces la resistencia a ohmios:
+
+$$ R = 2.2\ \text{k}\Omega = 2.2 \times 1000\ \Omega = 2200\ \Omega $$
+
+**Paso 5. Sustituye y calcula.**
+
+$$ I = \frac{9\ \text{V}}{2200\ \Omega} \approx 0.004091\ \text{A} $$
+
+**Paso 6. Escribe el resultado con un prefijo cómodo.** Multiplicas por 1000 para pasar de amperios a miliamperios y redondeas a tres cifras:
+
+$$ I \approx 4.09\ \text{mA} $$
+
+**Comprobación.** Vuelve a la fórmula original con el resultado, ahora con el atajo de mA y kΩ:
+
+$$ V = I \cdot R = 4.09\ \text{mA} \cdot 2.2\ \text{k}\Omega = 8.998\ \text{V} \approx 9.00\ \text{V} $$
+
+Coincide con los 9 V de la fuente, así que el resultado es correcto. La pequeña diferencia antes de redondear viene de haber redondeado la corriente a tres cifras. También tiene sentido a ojo: con 1 kΩ pasarían 9 mA, y con algo más del doble de resistencia pasa algo menos de la mitad.
+
+**Respuesta:** $\boxed{I = 4.09\ \text{mA}}$
+
+## Errores comunes
+
+:::cuidado
+- **Mezclar unidades.** Si divides 9 V entre 2.2 sin fijarte en que son kiloohmios, obtienes 4.09 y crees que son amperios. El resultado queda mil veces más grande de lo que es. Usa V, A y Ω, o usa V, mA y kΩ, pero no mezcles los dos grupos.
+- **Usar un voltaje que no es el del resistor.** En la fórmula, $V$ es el voltaje entre los terminales de ese resistor. Solo coincide con el de la fuente cuando el resistor está conectado directamente a ella, como en el ejemplo. En circuitos con más elementos casi nunca coincide.
+- **Olvidar el signo.** Si la flecha de la corriente entra por el terminal −, la fórmula es $V = -I \cdot R$.
+- **Pensar que la resistencia cambia con el voltaje.** $R = V / I$ sirve para calcular la resistencia, pero no significa que la resistencia dependa de $V$ o de $I$. Si subes el voltaje, la corriente sube en la misma proporción y el cociente no cambia.
+- **Aplicarla a cualquier componente.** La ley de Ohm describe a los resistores. Hay componentes, como los diodos y los LED, en los que la corriente no es proporcional al voltaje, y con ellos esta fórmula no funciona.
+:::
+
+## En la práctica
+
+:::practica
+La ley de Ohm permite medir corriente sin medirla directamente. Se coloca un resistor de valor conocido en el camino de la corriente, se mide el voltaje entre sus terminales y se divide entre la resistencia.
+
+Un caso con números: pones un resistor de 10 Ω en el camino de la corriente y mides 250 mV entre sus terminales. Pasas el voltaje a voltios, $250\ \text{mV} = 0.25\ \text{V}$, y divides:
+
+$$ I = \frac{V}{R} = \frac{0.25\ \text{V}}{10\ \Omega} = 0.025\ \text{A} = 25\ \text{mA} $$
+
+Se usa un resistor de valor pequeño para que el circuito cambie lo menos posible al agregarlo.
+
+Además, los métodos que verás más adelante para resolver circuitos completos, como el análisis nodal y el análisis de mallas, consisten en combinar la ley de Ohm con las leyes de Kirchhoff.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+Por un resistor de 330 Ω pasa una corriente de 20 mA. Calcula el voltaje entre sus terminales.
+
+![Resistor de 330 Ω con una corriente de 20 mA](fig-ley-de-ohm-e1.svg)
+<!-- FIGURA:
+Tipo: diagrama de un solo elemento.
+Elementos: un resistor horizontal (zigzag) con un tramo corto de cable a cada lado, sin nada más conectado.
+Valores: resistor "330 Ω", con el rótulo debajo.
+Flechas: una flecha encima del cable izquierdo que apunta hacia la derecha (entra al resistor por el terminal +), rotulada "20 mA".
+Etiquetas: encima del resistor, el signo + sobre el terminal izquierdo y el signo − sobre el terminal derecho, con la letra "V" entre ambos.
+-->
+
+:::solucion
+**Paso 1.** Anota los datos. Conoces la corriente y la resistencia, y te piden el voltaje.
+
+$$ I = 20\ \text{mA} \qquad R = 330\ \Omega \qquad V = \text{?} $$
+
+**Paso 2.** Revisa el signo. La flecha entra por el terminal +, así que usas $V = I \cdot R$.
+
+**Paso 3.** Pon las unidades en orden. La resistencia está en ohmios, así que la corriente tiene que estar en amperios:
+
+$$ I = 20\ \text{mA} = \frac{20}{1000}\ \text{A} = 0.02\ \text{A} $$
+
+**Paso 4.** Sustituye y calcula.
+
+$$ V = 0.02\ \text{A} \cdot 330\ \Omega = 6.6\ \text{V} $$
+
+**Comprobación.** Con el voltaje obtenido, recalcula la corriente:
+
+$$ I = \frac{V}{R} = \frac{6.6\ \text{V}}{330\ \Omega} = 0.02\ \text{A} = 20\ \text{mA} $$
+
+Coincide con el dato del enunciado.
+
+**Respuesta:** $\boxed{V = 6.6\ \text{V}}$
+:::
+
+### Ejercicio 2 (nivel 2)
+
+Conectas un resistor de valor desconocido directamente a una fuente de 5 V y mides una corriente de 2.5 mA.
+
+a) ¿Cuánto vale la resistencia?
+
+b) Si cambias la fuente por una de 12 V y dejas el mismo resistor, ¿qué corriente pasa?
+
+:::solucion
+**Paso 1.** Anota los datos del literal a). El resistor está conectado directamente a la fuente, así que su voltaje es 5 V.
+
+$$ V = 5\ \text{V} \qquad I = 2.5\ \text{mA} \qquad R = \text{?} $$
+
+**Paso 2.** Elige la forma de la fórmula que tiene despejada la resistencia.
+
+$$ R = \frac{V}{I} $$
+
+**Paso 3.** Sustituye y calcula. Aquí puedes usar el atajo: voltios entre miliamperios da kiloohmios.
+
+$$ R = \frac{5\ \text{V}}{2.5\ \text{mA}} = 2\ \text{k}\Omega $$
+
+**Paso 4.** Pasa al literal b). El resistor es el mismo, así que su resistencia sigue siendo 2 kΩ. Lo único que cambia es el voltaje.
+
+$$ V = 12\ \text{V} \qquad R = 2\ \text{k}\Omega \qquad I = \text{?} $$
+
+**Paso 5.** Usa la forma que tiene despejada la corriente y calcula. Voltios entre kiloohmios da miliamperios.
+
+$$ I = \frac{V}{R} = \frac{12\ \text{V}}{2\ \text{k}\Omega} = 6\ \text{mA} $$
+
+**Comprobación.** Multiplica la resistencia por cada corriente y revisa que salga el voltaje de cada fuente:
+
+$$ 2\ \text{k}\Omega \cdot 2.5\ \text{mA} = 5\ \text{V} \qquad 2\ \text{k}\Omega \cdot 6\ \text{mA} = 12\ \text{V} $$
+
+Además, el voltaje se multiplicó por $12 / 5 = 2.4$ y la corriente también: $2.5\ \text{mA} \cdot 2.4 = 6\ \text{mA}$. Es lo que se espera de una relación proporcional.
+
+**Respuesta:** $\boxed{R = 2\ \text{k}\Omega}$ y $\boxed{I = 6\ \text{mA}}$
+:::
+
+### Ejercicio 3 (nivel 3)
+
+En un resistor de 1.5 kΩ se mide un voltaje de 6 V con la polaridad que muestra la figura. La flecha de referencia de la corriente está dibujada entrando por el terminal −. Calcula $I$ y explica qué significa su signo.
+
+![Resistor de 1.5 kΩ con la flecha de corriente entrando por el terminal negativo](fig-ley-de-ohm-e3.svg)
+<!-- FIGURA:
+Tipo: diagrama de un solo elemento.
+Elementos: un resistor horizontal (zigzag) con un tramo corto de cable a cada lado, sin nada más conectado.
+Valores: resistor "1.5 kΩ", con el rótulo debajo.
+Flechas: una flecha encima del cable derecho que apunta hacia la izquierda (entra al resistor por el terminal −), rotulada "I".
+Etiquetas: encima del resistor, el signo + sobre el terminal izquierdo y el signo − sobre el terminal derecho, con el texto "6 V" entre ambos.
+-->
+
+:::solucion
+**Paso 1.** Anota los datos.
+
+$$ V = 6\ \text{V} \qquad R = 1.5\ \text{k}\Omega \qquad I = \text{?} $$
+
+**Paso 2.** Revisa el signo. La flecha de $I$ entra por el terminal −. No se cumple la convención pasiva de signos, así que la fórmula lleva signo menos:
+
+$$ V = -I \cdot R $$
+
+**Paso 3.** Despeja la corriente. Divides los dos lados entre $R$ y pasas el signo menos al otro lado:
+
+$$ I = -\frac{V}{R} $$
+
+**Paso 4.** Sustituye y calcula. Voltios entre kiloohmios da miliamperios.
+
+$$ I = -\frac{6\ \text{V}}{1.5\ \text{k}\Omega} = -4\ \text{mA} $$
+
+**Paso 5.** Interpreta el signo. El valor negativo dice que la corriente real va en sentido contrario al de la flecha. La flecha apunta hacia la izquierda, así que la corriente real es de 4 mA hacia la derecha: entra por el terminal + y sale por el terminal −, como en cualquier resistor.
+
+**Comprobación.** Sustituye el resultado en la fórmula del paso 2:
+
+$$ V = -I \cdot R = -(-4\ \text{mA}) \cdot 1.5\ \text{k}\Omega = 6\ \text{V} $$
+
+Sale el voltaje del enunciado, con su signo.
+
+**Respuesta:** $\boxed{I = -4\ \text{mA}}$
+:::
+
+## Resumen
+
+- En un resistor, el voltaje y la corriente son proporcionales: $V = I \cdot R$.
+- El voltaje va en voltios, la corriente en amperios y la resistencia en ohmios. También puedes usar V, mA y kΩ, sin mezclar los dos grupos.
+- $V$ es siempre el voltaje entre los terminales del resistor que estás analizando.
+- La fórmula vale tal cual si la flecha de la corriente entra por el terminal +. Si entra por el terminal −, lleva signo menos.
+- La resistencia es propia del resistor: no cambia al cambiar el voltaje o la corriente.

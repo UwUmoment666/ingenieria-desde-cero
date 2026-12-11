@@ -1,0 +1,136 @@
+# Un dipolo en un campo eléctrico
+
+Muchas moléculas, como la del agua, tienen un lado un poco positivo y otro un poco negativo. En esta lección ves qué le pasa a un par de cargas así dentro de un campo uniforme: no se mueve de lugar, pero gira, y esa rotación tiene un torque y una energía que se calculan con los productos de vectores.
+
+## La idea
+
+Un **dipolo eléctrico** son dos cargas iguales y opuestas, $+q$ y $-q$, separadas una distancia $d$. Ponlo en un campo uniforme. La carga positiva siente una fuerza $q\vec{E}$ en la dirección del campo, y la negativa, una fuerza igual hacia el lado contrario. Las dos fuerzas suman cero: el dipolo no se traslada.
+
+Pero las dos fuerzas no actúan en el mismo punto. Si el dipolo está inclinado respecto al campo, forman un par que lo hace girar, hasta que queda alineado con el campo: la carga positiva del lado hacia donde apunta el campo.
+
+:::analogia
+Es como una brújula. La aguja no se va hacia el norte: se queda en su eje y gira hasta apuntar al norte. Si la sueltas desalineada, gira; si la sueltas alineada, se queda quieta.
+:::
+
+![Dipolo inclinado en un campo uniforme](fig-dipolo-en-un-campo-electrico-01.svg)
+<!-- FIGURA:
+Tipo: ilustración, ancho 340.
+Elementos: al fondo, tres líneas de campo horizontales, rectas y paralelas, de lado a lado de la figura, con una punta abierta a media línea hacia la derecha. En el centro, una carga puntual con − dentro y otra con + dentro, unidas por un segmento continuo de 100 unidades que está inclinado 30° sobre la horizontal, con la + arriba a la derecha. Una línea punteada horizontal que pasa por el centro del segmento. Un arco entre la línea punteada y el segmento.
+Valores: ninguno aparte de las etiquetas.
+Flechas: en la carga +, una flecha continua de punta llena de 40 unidades hacia la derecha. En la carga −, una flecha continua de punta llena de 40 unidades hacia la izquierda. Sobre el segmento, desde la carga − hasta la carga +, una flecha discontinua de punta abierta: el momento dipolar.
+Etiquetas: "+q" junto a la carga positiva y "−q" junto a la negativa. "qE" junto a cada flecha continua. "p" con flecha encima junto a la flecha discontinua. "θ" junto al arco. "E" con flecha encima junto a la línea de campo de arriba, a la derecha.
+-->
+
+## Cómo se escribe
+
+### El momento dipolar
+
+El dipolo se describe con un vector, el **momento dipolar** $\vec{p}$: tamaño $p = qd$, en C·m, y dirección de la carga negativa a la positiva. En Física: Mecánica, $\vec{p}$ era la cantidad de movimiento; aquí no aparece, y la letra queda para el dipolo.
+
+### El torque
+
+Toma el torque respecto al centro del dipolo. Cada fuerza mide $qE$ y su brazo de palanca es $\dfrac{d}{2}\sin\theta$, donde $\theta$ es el ángulo entre $\vec{p}$ y $\vec{E}$. Las dos hacen girar hacia el mismo lado, así que $\tau = 2\,qE\,\dfrac{d}{2}\sin\theta = pE\sin\theta$. Con dirección, como en la lección "Torque":
+
+$$ \vec{\tau} = \vec{p} \times \vec{E} \qquad\qquad \tau = pE\sin\theta $$
+
+El torque siempre hace girar a $\vec{p}$ hacia $\vec{E}$.
+
+### La energía
+
+En la lección "Energía en la rotación" viste que un torque que gira un cuerpo un ángulo $d\theta$ hace un trabajo $\tau\,d\theta$. El torque del campo va contra el aumento de $\theta$, así que al girar el dipolo de $\theta_1$ a $\theta_2$ el campo hace el trabajo
+
+$$ W = -\int_{\theta_1}^{\theta_2} pE\sin\theta\,d\theta = pE\cos\theta\Big|_{\theta_1}^{\theta_2} = pE\cos\theta_2 - pE\cos\theta_1 $$
+
+Como en toda fuerza conservativa, la energía potencial baja lo que el campo hace de trabajo: $U_2 - U_1 = -W$. Con el cero en $\theta = 90°$, eso da
+
+$$ U = -pE\cos\theta = -\vec{p}\cdot\vec{E} $$
+
+La energía potencial eléctrica en general, para cargas que se acercan o se alejan, llega en la lección "Energía potencial eléctrica".
+
+:::idea
+En un campo uniforme, un dipolo no se traslada pero gira: $\vec{\tau} = \vec{p} \times \vec{E}$ y $U = -\vec{p}\cdot\vec{E}$. Su energía es mínima cuando $\vec{p}$ apunta como el campo.
+:::
+
+## Ejemplo guiado
+
+**Enunciado.** Un dipolo tiene cargas de $\pm 2$ nC separadas 4 mm. Está en un campo uniforme de $5 \times 10^4$ N/C, inclinado 30° respecto al campo. ¿Cuánto valen su torque y su energía potencial?
+
+**Paso 1. Momento dipolar.** $p = qd = (2 \times 10^{-9})(0.004) = 8 \times 10^{-12}$ C·m.
+
+**Paso 2. Torque.** $\tau = pE\sin\theta = (8 \times 10^{-12})(5 \times 10^4)\sin 30° = 2.00 \times 10^{-7}$ N·m, girando $\vec{p}$ hacia $\vec{E}$.
+
+**Paso 3. Energía.** $U = -pE\cos\theta = -(4 \times 10^{-7})\cos 30° = -3.464 \times 10^{-7}$ J.
+
+**Comprobación.** Con las fuerzas: cada una mide $qE = 10^{-4}$ N y su brazo es $0.002\sin 30° = 0.001$ m; las dos suman $2(10^{-4})(0.001) = 2 \times 10^{-7}$ N·m.
+
+**Respuesta:** $\boxed{\tau = 2.00 \times 10^{-7}\ \text{N·m};\ U = -3.46 \times 10^{-7}\ \text{J}}$
+
+## Errores comunes
+
+:::cuidado
+- **Creer que el dipolo se mueve hacia algún lado.** En un campo uniforme, la fuerza total es cero: solo gira.
+- **Dibujar $\vec{p}$ de la positiva a la negativa.** Va de la carga negativa a la positiva.
+- **Confundir los ángulos.** $\theta$ es el ángulo entre $\vec{p}$ y $\vec{E}$, no el que forma el dipolo con otra línea del dibujo.
+- **Pensar que la energía negativa es un error.** $U$ es negativa cuando $\vec{p}$ apunta más o menos como el campo: es menor que en 90°, donde se puso el cero.
+:::
+
+## En la práctica
+
+:::practica
+El horno de microondas usa esto. La molécula de agua es un dipolo, y el horno produce un campo que cambia de sentido miles de millones de veces por segundo. Las moléculas intentan girar para seguirlo, chocan con las vecinas y la comida se calienta. En la lección "Dipolo eléctrico" de Teoría Electromagnética se calcula el campo que produce un dipolo; es una buena lectura para profundizar.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+Para el dipolo del ejemplo, ¿en qué ángulo es máximo el torque y cuánto vale?
+
+:::solucion
+**Paso 1.** $\sin\theta$ es máximo, 1, en $\theta = 90°$.
+
+**Paso 2.** $\tau_{\text{máx}} = pE = (8 \times 10^{-12})(5 \times 10^4) = 4.00 \times 10^{-7}$ N·m.
+
+**Comprobación.** En 30° el torque fue $2.00 \times 10^{-7}$ N·m, que es $\sin 30° = 0.5$ veces este máximo.
+
+**Respuesta:** $\boxed{\theta = 90°,\ \tau_{\text{máx}} = 4.00 \times 10^{-7}\ \text{N·m}}$
+:::
+
+### Ejercicio 2 (nivel 2)
+
+¿Cuánto trabajo hay que hacer para girar el dipolo del ejemplo desde alineado con el campo (0°) hasta apuntar al revés (180°), lentamente?
+
+:::solucion
+**Paso 1.** Lentamente quiere decir sin ganar energía cinética: el trabajo que hace quien lo gira es el cambio de energía potencial.
+
+**Paso 2.** $U(0°) = -pE = -4 \times 10^{-7}$ J y $U(180°) = +pE = 4 \times 10^{-7}$ J.
+
+**Paso 3.** $W = U(180°) - U(0°) = 8.00 \times 10^{-7}$ J.
+
+**Comprobación.** Con la integral: el campo hace $pE\cos 180° - pE\cos 0° = -2pE$, y quien gira hace lo contrario, $2pE = 8 \times 10^{-7}$ J.
+
+**Respuesta:** $\boxed{W = 8.00 \times 10^{-7}\ \text{J}}$
+:::
+
+### Ejercicio 3 (nivel 3)
+
+Un dipolo en un campo uniforme tiene dos posiciones en las que el torque es cero. ¿Cuáles son? ¿En cuál se queda si lo empujas un poco?
+
+:::solucion
+**Paso 1. Torque cero.** $\tau = pE\sin\theta = 0$ en $\theta = 0°$ y en $\theta = 180°$.
+
+**Paso 2. Con la energía.** $U = -pE\cos\theta$ es mínima en 0° ($-pE$) y máxima en 180° ($+pE$).
+
+**Paso 3. Qué pasa al empujarlo.** Desde 0°, si se inclina un poco, la energía sube y el torque lo devuelve: es **estable**. Desde 180°, si se inclina un poco, la energía baja y el torque lo aleja más: es **inestable**, y termina girando hasta 0°.
+
+**Comprobación.** Es como un péndulo: abajo, energía mínima y estable; arriba, energía máxima e inestable.
+
+**Respuesta:** $\boxed{0°\ \text{estable};\ 180°\ \text{inestable}}$
+:::
+
+## Resumen
+
+- Dipolo: $+q$ y $-q$ a distancia $d$; $\vec{p}$ de tamaño $qd$, de la negativa a la positiva.
+- En un campo uniforme, la fuerza total es cero, pero hay torque: $\vec{\tau} = \vec{p} \times \vec{E}$.
+- Energía: $U = -\vec{p}\cdot\vec{E}$, con el cero en 90°.
+- Alineado con el campo es estable; al revés, inestable.

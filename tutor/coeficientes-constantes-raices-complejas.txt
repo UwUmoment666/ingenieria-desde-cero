@@ -1,0 +1,144 @@
+# Coeficientes constantes: raíces complejas
+
+La ecuación característica de $y'' + 4y = 0$ es $r^2 + 4 = 0$, sin raíces reales. Sin embargo, $\cos 2x$ y $\sin 2x$ son soluciones, como viste al comprobarlas. En esta lección ves de dónde salen y cómo escribir la solución cuando las raíces son complejas.
+
+## La idea
+
+Las raíces complejas dan exponenciales con exponente complejo, como $e^{2ix}$. La fórmula de Euler de la Unidad 1 dice que eso es $\cos 2x + i\sin 2x$. La parte real y la parte imaginaria de esa función son, cada una, soluciones reales. Así los números complejos aparecen en el camino pero no en la respuesta.
+
+:::analogia
+Es como cruzar un río por un puente que pasa por una isla: la isla (los complejos) te sirve para llegar, pero empiezas y terminas en tierra firme (los reales).
+:::
+
+## Cómo se escribe
+
+Si $ar^2 + br + c = 0$ tiene raíces $r = \alpha \pm \beta i$ (con $\beta > 0$), una solución compleja es
+
+$$ e^{(\alpha + \beta i)x} = e^{\alpha x}e^{i\beta x} = e^{\alpha x}\left(\cos\beta x + i\sin\beta x\right) $$
+
+por "La fórmula de Euler a partir de las series". Si una función compleja resuelve una ecuación con coeficientes reales, al sustituirla queda "parte real $+ i\,$parte imaginaria $= 0$", y entonces cada parte es cero: las dos partes son soluciones. Por eso
+
+$$ y = e^{\alpha x}\left(c_1\cos\beta x + c_2\sin\beta x\right) $$
+
+La otra raíz, $\alpha - \beta i$, no aporta nada nuevo: da las mismas dos funciones.
+
+:::idea
+Raíces $\alpha \pm \beta i$ dan $y = e^{\alpha x}(c_1\cos\beta x + c_2\sin\beta x)$. El número $\alpha$ dice si la solución crece o se apaga; $\beta$ dice qué tan rápido oscila.
+:::
+
+## Ejemplo guiado
+
+### Ejemplo 1
+
+**Enunciado.** Resuelve $y'' + 2y' + 5y = 0$.
+
+**Paso 1.** $r^2 + 2r + 5 = 0$: $r = \dfrac{-2 \pm \sqrt{4 - 20}}{2} = \dfrac{-2 \pm 4i}{2} = -1 \pm 2i$.
+
+**Paso 2.** $\alpha = -1$, $\beta = 2$: $y = e^{-x}(c_1\cos 2x + c_2\sin 2x)$.
+
+**Comprobación.** Con $y = e^{-x}\cos 2x$: $y' = e^{-x}(-\cos 2x - 2\sin 2x)$, $y'' = e^{-x}(-3\cos 2x + 4\sin 2x)$; $y'' + 2y' + 5y = e^{-x}\left[(-3 - 2 + 5)\cos 2x + (4 - 4)\sin 2x\right] = 0$.
+
+**Respuesta:** $\boxed{y = e^{-x}(c_1\cos 2x + c_2\sin 2x)}$
+
+### Ejemplo 2. Con datos
+
+**Enunciado.** Resuelve $y'' + 4y = 0$ con $y(0) = 1$, $y'(0) = 6$.
+
+**Paso 1.** $r = \pm 2i$: $\alpha = 0$, $\beta = 2$. $y = c_1\cos 2x + c_2\sin 2x$.
+
+**Paso 2.** $y(0) = c_1 = 1$. $y' = -2c_1\sin 2x + 2c_2\cos 2x$, así que $y'(0) = 2c_2 = 6$ y $c_2 = 3$.
+
+**Comprobación.** $y = \cos 2x + 3\sin 2x$: $y'' = -4y$, $y(0) = 1$, $y'(0) = 6$.
+
+**Respuesta:** $\boxed{y = \cos 2x + 3\sin 2x}$
+
+## Errores comunes
+
+:::cuidado
+- **Dejar $i$ en la respuesta.** La solución de una ecuación con coeficientes reales y datos reales es real: va con senos y cosenos.
+- **Meter el signo de $\beta$ en el seno.** Con $\alpha \pm \beta i$ se usa $\beta > 0$; el $\pm$ ya está cubierto por las dos constantes.
+- **Olvidar $e^{\alpha x}$.** Si $\alpha \neq 0$, la oscilación crece o se apaga; sin ese factor la respuesta está mal.
+:::
+
+## En la práctica
+
+:::practica
+Un resorte con poco roce o un circuito RLC con poca resistencia dan raíces complejas: oscilan con amplitud que se apaga como $e^{\alpha x}$, con $\alpha < 0$. Esto es lo que verás en "Movimiento amortiguado", con las letras de la física en vez de $\alpha$ y $\beta$.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+Resuelve $y'' + 9y = 0$.
+
+:::solucion
+**Paso 1.** $r^2 + 9 = 0$: $r = \pm 3i$, $\alpha = 0$, $\beta = 3$.
+
+**Comprobación.** $(\cos 3x)'' = -9\cos 3x$ y $(\sin 3x)'' = -9\sin 3x$.
+
+**Respuesta:** $\boxed{y = c_1\cos 3x + c_2\sin 3x}$
+:::
+
+### Ejercicio 2 (nivel 1)
+
+Resuelve $y'' - 4y' + 13y = 0$.
+
+:::solucion
+**Paso 1.** $r = \dfrac{4 \pm \sqrt{16 - 52}}{2} = \dfrac{4 \pm 6i}{2} = 2 \pm 3i$.
+
+**Comprobación.** $(2 + 3i)^2 - 4(2 + 3i) + 13 = (-5 + 12i) - 8 - 12i + 13 = 0$.
+
+**Respuesta:** $\boxed{y = e^{2x}(c_1\cos 3x + c_2\sin 3x)}$
+:::
+
+### Ejercicio 3 (nivel 2)
+
+Resuelve $y'' + y' + y = 0$.
+
+:::solucion
+**Paso 1.** $r = \dfrac{-1 \pm \sqrt{1 - 4}}{2} = -\dfrac12 \pm \dfrac{\sqrt3}{2}i$.
+
+**Paso 2.** $\alpha = -\tfrac12$, $\beta = \tfrac{\sqrt3}{2}$.
+
+**Comprobación.** Suma de las raíces $-1$ y producto $\tfrac14 + \tfrac34 = 1$: son las de $r^2 + r + 1$.
+
+**Respuesta:** $\boxed{y = e^{-x/2}\left(c_1\cos\tfrac{\sqrt3}{2}x + c_2\sin\tfrac{\sqrt3}{2}x\right)}$
+:::
+
+### Ejercicio 4 (nivel 2)
+
+Resuelve $y'' + 2y' + 2y = 0$ con $y(0) = 0$, $y'(0) = 1$.
+
+:::solucion
+**Paso 1.** $r = -1 \pm i$: $y = e^{-x}(c_1\cos x + c_2\sin x)$.
+
+**Paso 2.** $y(0) = c_1 = 0$. Entonces $y = c_2e^{-x}\sin x$ y $y' = c_2e^{-x}(\cos x - \sin x)$, así que $y'(0) = c_2 = 1$.
+
+**Comprobación.** $y = e^{-x}\sin x$: $y'' = -2e^{-x}\cos x$; $y'' + 2y' + 2y = e^{-x}(-2\cos x + 2\cos x - 2\sin x + 2\sin x) = 0$.
+
+**Respuesta:** $\boxed{y = e^{-x}\sin x}$
+:::
+
+### Ejercicio 5 (nivel 3)
+
+Halla una ecuación $y'' + by' + cy = 0$ que tenga a $e^{3x}\cos x$ como solución, y explica con la fórmula de Euler de dónde sale esa solución.
+
+:::solucion
+**Paso 1.** $e^{3x}\cos x$ viene de $\alpha = 3$, $\beta = 1$: raíces $3 \pm i$.
+
+**Paso 2.** $(r - 3 - i)(r - 3 + i) = (r - 3)^2 + 1 = r^2 - 6r + 10$. La ecuación es $y'' - 6y' + 10y = 0$.
+
+**Paso 3.** $e^{(3 + i)x} = e^{3x}(\cos x + i\sin x)$: su parte real es $e^{3x}\cos x$.
+
+**Comprobación.** $y = e^{3x}\cos x$: $y' = e^{3x}(3\cos x - \sin x)$, $y'' = e^{3x}(8\cos x - 6\sin x)$; $y'' - 6y' + 10y = e^{3x}\left[(8 - 18 + 10)\cos x + (-6 + 6)\sin x\right] = 0$.
+
+**Respuesta:** $\boxed{y'' - 6y' + 10y = 0}$
+:::
+
+## Resumen
+
+- Si las raíces son $\alpha \pm \beta i$, la solución es $y = e^{\alpha x}(c_1\cos\beta x + c_2\sin\beta x)$.
+- Sale de $e^{(\alpha + \beta i)x}$ con la fórmula de Euler: la parte real y la imaginaria son soluciones.
+- $\alpha$ decide si la oscilación crece o se apaga; $\beta$, qué tan rápido oscila.
+- La respuesta final siempre es real.

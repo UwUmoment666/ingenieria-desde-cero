@@ -1,0 +1,147 @@
+# Regla del producto y del cociente
+
+En esta lección aprendes a derivar funciones que se multiplican o se dividen. La regla de la suma era la esperada; estas dos no. La derivada de un producto no es el producto de las derivadas, y la de un cociente tampoco es el cociente.
+
+## La idea
+
+Piensa en un rectángulo cuyos lados crecen con el tiempo: uno mide $f$ y el otro $g$. Su área es $fg$. Si los dos lados crecen un poco, el área gana dos franjas: una larga de $f$ por lo que creció $g$, y otra de $g$ por lo que creció $f$. Además gana un cuadradito en la esquina, el producto de los dos crecimientos, que es tan pequeño que en el límite no cuenta. Por eso la derivada del producto tiene dos términos.
+
+:::analogia
+Es como el ingreso de una tienda: precio por cantidad vendida. Si sube el precio y también suben las ventas, el ingreso crece por dos caminos: por el precio nuevo con las ventas de antes, y por las ventas nuevas con el precio de antes.
+:::
+
+## Cómo se escribe
+
+**Regla del producto.**
+
+$$ \frac{d}{dx}[f(x)\,g(x)] = f'(x)\,g(x) + f(x)\,g'(x) $$
+
+**Por qué.** En la definición, se suma y se resta $f(x + h)\,g(x)$ en el numerador:
+
+$$ \frac{f(x + h)g(x + h) - f(x)g(x)}{h} = f(x + h)\frac{g(x + h) - g(x)}{h} + g(x)\frac{f(x + h) - f(x)}{h} $$
+
+Cuando $h \to 0$, $f(x + h) \to f(x)$ (porque $f$ es derivable y, por la lección "Derivabilidad y continuidad", continua) y los cocientes van a $g'(x)$ y $f'(x)$.
+
+**Regla del cociente.** Si $g(x) \ne 0$:
+
+$$ \frac{d}{dx}\left[\frac{f(x)}{g(x)}\right] = \frac{f'(x)\,g(x) - f(x)\,g'(x)}{[g(x)]^2} $$
+
+Sale con el mismo truco de sumar y restar. El orden de arriba importa por el signo menos: "la de arriba derivada por la de abajo, menos la de arriba por la de abajo derivada, entre la de abajo al cuadrado".
+
+:::idea
+$(fg)' = f'g + fg'$ y $\left(\dfrac{f}{g}\right)' = \dfrac{f'g - fg'}{g^2}$. En el cociente, el orden del numerador importa. La derivada de un producto no es el producto de las derivadas.
+:::
+
+## Ejemplo guiado
+
+**Enunciado.** Deriva $(x^2 + 1)(x^3 - x)$ y $\dfrac{x + 1}{x - 1}$.
+
+**Paso 1. Producto.** $f = x^2 + 1$, $f' = 2x$; $g = x^3 - x$, $g' = 3x^2 - 1$.
+
+$$ 2x(x^3 - x) + (x^2 + 1)(3x^2 - 1) $$
+
+**Paso 2. Desarrollar.** $2x^4 - 2x^2 + 3x^4 - x^2 + 3x^2 - 1 = 5x^4 - 1$.
+
+**Paso 3. Cociente.** Arriba $f = x + 1$, $f' = 1$; abajo $g = x - 1$, $g' = 1$.
+
+$$ \frac{1 \cdot (x - 1) - (x + 1) \cdot 1}{(x - 1)^2} = \frac{-2}{(x - 1)^2} $$
+
+**Comprobación.** Desarrollando antes de derivar: $(x^2 + 1)(x^3 - x) = x^5 - x$, y su derivada es $5x^4 - 1$. Coincide.
+
+**Respuesta:** $\boxed{5x^4 - 1}$ y $\boxed{-\dfrac{2}{(x - 1)^2}}$
+
+## Errores comunes
+
+:::cuidado
+- **Multiplicar las derivadas.** $(fg)' = f'g'$ está mal: en el ejemplo daría $2x(3x^2 - 1)$, que no es $5x^4 - 1$.
+- **Cambiar el orden del cociente.** $fg' - f'g$ da el resultado con el signo cambiado.
+- **Olvidar el cuadrado de abajo.** El denominador es $g^2$, no $g$.
+- **Usar el cociente cuando hay una constante abajo.** $\dfrac{x^2}{5} = \dfrac{1}{5}x^2$: basta la regla del múltiplo.
+:::
+
+## En la práctica
+
+:::practica
+Una placa metálica rectangular se dilata al calentarse: su largo y su ancho crecen a la vez. El ritmo de cambio de su área, largo por ancho, sale con la regla del producto: el ritmo del largo por el ancho, más el largo por el ritmo del ancho. Cada término dice cuánto aporta cada lado por separado, como las dos franjas de la idea del principio.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+Deriva $(3x - 2)(x^2 + 5)$.
+
+:::solucion
+**Paso 1.** $3(x^2 + 5) + (3x - 2)(2x) = 3x^2 + 15 + 6x^2 - 4x$.
+
+**Paso 2.** $9x^2 - 4x + 15$.
+
+**Comprobación.** Desarrollado: $3x^3 - 2x^2 + 15x - 10$, de derivada $9x^2 - 4x + 15$.
+
+**Respuesta:** $\boxed{9x^2 - 4x + 15}$
+:::
+
+### Ejercicio 2 (nivel 1)
+
+Deriva $\dfrac{x}{x^2 + 1}$.
+
+:::solucion
+**Paso 1.** $\dfrac{1 \cdot (x^2 + 1) - x \cdot 2x}{(x^2 + 1)^2} = \dfrac{1 - x^2}{(x^2 + 1)^2}$.
+
+**Comprobación.** En $x = 1$ la derivada es 0: la función, $\frac{1}{2}$ en $x = 1$, tiene ahí su punto más alto.
+
+**Respuesta:** $\boxed{\dfrac{1 - x^2}{(x^2 + 1)^2}}$
+:::
+
+### Ejercicio 3 (nivel 2)
+
+Deriva $\dfrac{x^2}{2x + 1}$.
+
+:::solucion
+**Paso 1.** $\dfrac{2x(2x + 1) - x^2 \cdot 2}{(2x + 1)^2} = \dfrac{4x^2 + 2x - 2x^2}{(2x + 1)^2}$.
+
+**Paso 2.** $\dfrac{2x^2 + 2x}{(2x + 1)^2}$.
+
+**Comprobación.** En $x = 0$ la derivada vale 0, y la función $x^2$ arriba hace que la gráfica sea plana en el origen.
+
+**Respuesta:** $\boxed{\dfrac{2x^2 + 2x}{(2x + 1)^2}}$
+:::
+
+### Ejercicio 4 (nivel 2)
+
+Deriva $\sqrt{x}\,(x^2 - 1)$ y escríbela con un solo denominador.
+
+:::solucion
+**Paso 1.** $\dfrac{1}{2\sqrt{x}}(x^2 - 1) + \sqrt{x} \cdot 2x$.
+
+**Paso 2. Común denominador** $2\sqrt{x}$: el segundo término es $\dfrac{2x \cdot \sqrt{x} \cdot 2\sqrt{x}}{2\sqrt{x}} = \dfrac{4x^2}{2\sqrt{x}}$.
+
+**Paso 3.** $\dfrac{x^2 - 1 + 4x^2}{2\sqrt{x}} = \dfrac{5x^2 - 1}{2\sqrt{x}}$.
+
+**Comprobación.** Reescrito, $x^{5/2} - x^{1/2}$, de derivada $\dfrac{5}{2}x^{3/2} - \dfrac{1}{2}x^{-1/2}$. En $x = 1$: $2.5 - 0.5 = 2$, y $\dfrac{5 - 1}{2} = 2$.
+
+**Respuesta:** $\boxed{\dfrac{5x^2 - 1}{2\sqrt{x}}}$
+:::
+
+### Ejercicio 5 (nivel 3)
+
+Halla la tangente a $y = \dfrac{x - 1}{x + 2}$ en $x = 1$.
+
+:::solucion
+**Paso 1. Punto.** En $x = 1$, $y = 0$: $(1, 0)$.
+
+**Paso 2. Derivada.** $\dfrac{1 \cdot (x + 2) - (x - 1) \cdot 1}{(x + 2)^2} = \dfrac{3}{(x + 2)^2}$. En 1: $\dfrac{3}{9} = \dfrac{1}{3}$.
+
+**Paso 3. Recta.** $y - 0 = \dfrac{1}{3}(x - 1)$.
+
+**Comprobación.** Con $x = 1.01$: $\dfrac{0.01}{3.01} \approx 0.003322$, y la recta da $0.003333$.
+
+**Respuesta:** $\boxed{y = \dfrac{x - 1}{3}}$
+:::
+
+## Resumen
+
+- $(fg)' = f'g + fg'$.
+- $\left(\dfrac{f}{g}\right)' = \dfrac{f'g - fg'}{g^2}$, con el orden fijo arriba.
+- Ni el producto ni el cociente se derivan pieza por pieza.
+- Si hay una constante abajo, basta la regla del múltiplo.

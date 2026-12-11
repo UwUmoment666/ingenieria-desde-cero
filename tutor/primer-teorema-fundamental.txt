@@ -1,0 +1,148 @@
+# Primer teorema fundamental del cálculo
+
+En esta lección aprendes la conexión entre las dos mitades del cálculo: la derivada, que mide cómo cambia algo, y la integral definida, que suma áreas. Si dejas libre el límite de arriba de una integral, obtienes una función, y su derivada es justo la función que estabas integrando.
+
+## La idea
+
+Fija $a$ y mira el área bajo $f$ desde $a$ hasta $x$. Llámala $F(x)$. Si mueves $x$ un poquito, $h$, el área crece una tira delgada de ancho $h$ y altura casi $f(x)$. Así que el área crece a razón de $f(x)$ por cada unidad que avanzas: $F'(x) = f(x)$.
+
+![El área bajo f desde a hasta x, y la tira delgada que se agrega al mover x](fig-primer-teorema-fundamental-01.svg)
+<!-- FIGURA:
+Tipo: gráfica, ancho 340.
+Elementos: eje x de −0.3 a 5.5, sin marcas numéricas. Eje y de −0.3 a 3.5, sin marcas. La curva y = 1.2 + 0.4 sin(1.2x) + 0.15x en línea continua, de x = 0.3 a x = 5. Región con rayado diagonal entre la curva y el eje x, de x = 1 a x = 3.5. Un rectángulo de contorno punteado, sin relleno, de x = 3.5 a x = 3.9, desde el eje x hasta la altura de la curva en x = 3.5.
+Valores: ninguno aparte de las etiquetas.
+Flechas: solo las puntas de los ejes.
+Etiquetas: "a" debajo del eje en x = 1. "x" debajo del eje en x = 3.5. "x + h" debajo del eje en x = 3.9. "F(x)" dentro de la región rayada. "f(x)" a la izquierda del lado vertical izquierdo del rectángulo punteado, a media altura. "f" junto a la curva, arriba a la derecha. Ejes con su letra junto a la punta.
+-->
+
+:::analogia
+Es como llenar un tanque con una manguera. El agua acumulada depende del tiempo, y lo rápido que sube el total es justo el caudal de la manguera en ese momento. El caudal es $f$; el agua acumulada, $F$.
+:::
+
+## Cómo se escribe
+
+Dentro de la integral la variable se llama $t$, porque $x$ ya es el límite de arriba. La $t$ es solo un nombre: $\int_a^x f(t)\,dt$ no depende de $t$, depende de $x$.
+
+**Primer teorema fundamental.** Si $f$ es continua en un intervalo que contiene a $a$, la función $F(x) = \int_a^x f(t)\,dt$ es derivable y
+
+$$ \frac{d}{dx}\int_a^x f(t)\,dt = f(x) $$
+
+La razón es la de la figura. Por la propiedad aditiva, $F(x + h) - F(x) = \int_x^{x + h} f(t)\,dt$, el área de la tira, que es casi $f(x) \cdot h$. Dividiendo entre $h$ y haciendo $h \to 0$ queda $f(x)$.
+
+### Con la regla de la cadena
+
+Si el límite de arriba es una función $g(x)$, se deriva como una composición:
+
+$$ \frac{d}{dx}\int_a^{g(x)} f(t)\,dt = f(g(x))\,g'(x) $$
+
+Si la $x$ está en el límite de abajo, primero se invierten los límites, lo que cambia el signo: $\dfrac{d}{dx}\int_x^b f(t)\,dt = -f(x)$.
+
+:::idea
+La derivada de $\int_a^x f(t)\,dt$ es $f(x)$: se cambia $t$ por $x$ y la integral desaparece. Si el límite es $g(x)$, se multiplica por $g'(x)$. Si la variable está abajo, cambia el signo.
+:::
+
+## Ejemplo guiado
+
+**Enunciado.** Calcula a) $\dfrac{d}{dx}\int_1^x \sqrt{1 + t^3}\,dt$ y b) $\dfrac{d}{dx}\int_0^{x^2}\sin t\,dt$.
+
+**Paso 1. a).** El límite de arriba es $x$ y el integrando es continuo: la derivada es el integrando con $t$ cambiada por $x$, $\sqrt{1 + x^3}$. No hace falta calcular la integral, y de hecho $\sqrt{1 + t^3}$ no tiene una antiderivada que se pueda escribir.
+
+**Paso 2. b), la cadena.** El límite de arriba es $g(x) = x^2$, con $g'(x) = 2x$. Se cambia $t$ por $x^2$ y se multiplica por $2x$: $\sin(x^2) \cdot 2x$.
+
+**Comprobación.** En b) la integral sí se puede calcular: $\int_0^{x^2}\sin t\,dt = 1 - \cos(x^2)$, como se verá en la próxima lección. Su derivada es $\sin(x^2) \cdot 2x$.
+
+**Respuesta:** a) $\boxed{\sqrt{1 + x^3}}$; b) $\boxed{2x\sin(x^2)}$
+
+## Errores comunes
+
+:::cuidado
+- **Dejar la $t$.** La respuesta va en $x$: se cambia $t$ por el límite de arriba.
+- **Olvidar la cadena.** Con límite $x^2$, falta el factor $2x$.
+- **Olvidar el signo.** Si la $x$ está en el límite de abajo, la derivada lleva un menos.
+- **Derivar también el límite fijo.** El límite constante $a$ no aporta nada.
+:::
+
+## En la práctica
+
+:::practica
+En física, la posición de un auto es la posición inicial más la velocidad acumulada desde el arranque, que es una integral con el tiempo como límite de arriba. El teorema dice que la derivada de esa posición es la velocidad, como debe ser. Lo mismo vale para la carga acumulada en un capacitor y la corriente que llega a él.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+Calcula $\dfrac{d}{dx}\int_2^x \cos(t^2)\,dt$.
+
+:::solucion
+**Paso 1.** Límite de arriba $x$: se cambia $t$ por $x$.
+
+**Comprobación.** El límite fijo, 2, no aparece en la respuesta: solo decide desde dónde se mide el área.
+
+**Respuesta:** $\boxed{\cos(x^2)}$
+:::
+
+### Ejercicio 2 (nivel 2)
+
+Calcula $\dfrac{d}{dx}\int_x^\pi t\sin t\,dt$.
+
+:::solucion
+**Paso 1. Invertir.** $\int_x^\pi t\sin t\,dt = -\int_\pi^x t\sin t\,dt$.
+
+**Paso 2. Derivar.** $-x\sin x$.
+
+**Comprobación.** Si $x$ crece un poco, el intervalo $[x, \pi]$ se achica y se pierde una tira de altura $x\sin x$: la integral baja a ese ritmo.
+
+**Respuesta:** $\boxed{-x\sin x}$
+:::
+
+### Ejercicio 3 (nivel 2)
+
+Calcula $\dfrac{d}{dx}\int_0^{3x} e^{-t^2}\,dt$.
+
+:::solucion
+**Paso 1.** Límite $g(x) = 3x$, $g'(x) = 3$.
+
+**Paso 2.** $e^{-(3x)^2} \cdot 3 = 3e^{-9x^2}$.
+
+**Comprobación.** En $x = 0$ la derivada es 3: cerca de 0 el integrando vale casi 1, y el intervalo crece 3 veces más rápido que $x$.
+
+**Respuesta:** $\boxed{3e^{-9x^2}}$
+:::
+
+### Ejercicio 4 (nivel 3)
+
+Calcula $\dfrac{d}{dx}\int_x^{x^2}\ln t\,dt$, con $x > 0$.
+
+:::solucion
+**Paso 1. Partir.** Con la propiedad aditiva, $\int_x^{x^2}\ln t\,dt = \int_1^{x^2}\ln t\,dt - \int_1^{x}\ln t\,dt$.
+
+**Paso 2. Derivar cada una.** La primera da $\ln(x^2) \cdot 2x = 4x\ln x$. La segunda, $\ln x$.
+
+**Comprobación.** En $x = 1$ la derivada es $4 \cdot 0 - 0 = 0$, y tiene sentido: cerca de $t = 1$ el integrando $\ln t$ vale casi 0.
+
+**Respuesta:** $\boxed{4x\ln x - \ln x}$
+:::
+
+### Ejercicio 5 (nivel 3)
+
+Sea $F(x) = \int_0^x (t - 1)(t - 3)\,dt$. Halla dónde $F$ tiene máximo local y mínimo local, sin calcular la integral.
+
+:::solucion
+**Paso 1. Derivada.** Por el teorema, $F'(x) = (x - 1)(x - 3)$. Se anula en 1 y en 3.
+
+**Paso 2. Signos.** Para $x < 1$, los dos factores son negativos: $F' > 0$. Entre 1 y 3, $F' < 0$. Para $x > 3$, $F' > 0$.
+
+**Paso 3. Clasificar.** Con "Monotonía y primera derivada": $F$ sube hasta 1 y luego baja, así que en 1 hay un máximo local; baja hasta 3 y luego sube, así que en 3 hay un mínimo local.
+
+**Comprobación.** Con $x = 2$: $F'(2) = (1)(-1) = -1 < 0$, el integrando es negativo entre 1 y 3 y el área acumulada baja.
+
+**Respuesta:** máximo local en $\boxed{x = 1}$ y mínimo local en $\boxed{x = 3}$. Los valores de $F$ ahí se calculan en la próxima lección.
+:::
+
+## Resumen
+
+- $F(x) = \int_a^x f(t)\,dt$ es el área acumulada desde $a$ hasta $x$.
+- Si $f$ es continua, $\dfrac{d}{dx}\int_a^x f(t)\,dt = f(x)$.
+- Con límite $g(x)$: $f(g(x))\,g'(x)$. Con la variable abajo, cambia el signo.
+- Derivar deshace la integral definida con límite variable.

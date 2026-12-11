@@ -1,0 +1,150 @@
+# Coordenadas de un vector en una base
+
+En esta lección aprendes qué son las coordenadas de un vector en una base: los coeficientes que lo arman con los vectores de esa base. Con otra base, el mismo vector tiene otros números.
+
+## La idea
+
+Para decirle a alguien dónde queda una tienda, puedes decir "3 cuadras al este y 2 al norte". En un barrio con avenidas en diagonal, otra persona diría "4 cuadras por la avenida A y 1 por la avenida B". Las dos llegan al mismo lugar, pero usan números distintos porque miden con direcciones distintas.
+
+Una base es un juego de direcciones para medir. Las coordenadas son los números que dices con esas direcciones.
+
+## Cómo se escribe
+
+Si $B = \{\vec{b}_1, \dots, \vec{b}_n\}$ es una base de $V$, todo vector $\vec{v}$ de $V$ se escribe **de una sola manera** como
+
+$$ \vec{v} = c_1\vec{b}_1 + c_2\vec{b}_2 + \cdots + c_n\vec{b}_n $$
+
+Se escribe de alguna manera porque la base genera $V$. Y de una sola porque si hubiera dos, al restarlas saldría una combinación igual a $\vec{0}$ con coeficientes que no son todos cero, y la base es independiente.
+
+Los números $c_1, \dots, c_n$ son las **coordenadas** de $\vec{v}$ en la base $B$, y se escriben en columna:
+
+$$ [\vec{v}]_B = \begin{bmatrix} c_1 \\ \vdots \\ c_n \end{bmatrix} $$
+
+Para hallarlas se resuelve el sistema con los vectores de $B$ en columnas y $\vec{v}$ a la derecha, como en la lección "Combinación lineal". Como $B$ es base, la solución es única.
+
+**El orden importa.** $[\vec{v}]_B$ es una lista ordenada: la primera coordenada va con $\vec{b}_1$, la segunda con $\vec{b}_2$. Si cambias el orden de la base, cambia el orden de las coordenadas.
+
+En la base canónica, las coordenadas de un vector de $\mathbb{R}^n$ son sus propias componentes.
+
+:::idea
+$[\vec{v}]_B$ es la columna de coeficientes que arman $\vec{v}$ con los vectores de $B$, en ese orden. Se halla con el sistema que tiene a la base en columnas y a $\vec{v}$ a la derecha.
+:::
+
+## Ejemplo guiado
+
+### Ejemplo 1. Coordenadas en $\mathbb{R}^2$
+
+**Enunciado.** Con $B = \{(1, 1), (1, -1)\}$, halla $[\vec{v}]_B$ para $\vec{v} = (5, 1)$. ¿Qué pasa si la base se escribe en el otro orden?
+
+**Paso 1.** $c_1(1, 1) + c_2(1, -1) = (5, 1)$ da $c_1 + c_2 = 5$ y $c_1 - c_2 = 1$.
+
+**Paso 2.** Sumando, $2c_1 = 6$: $c_1 = 3$ y $c_2 = 2$.
+
+**Paso 3.** Con la base $\{(1, -1), (1, 1)\}$, los mismos números van al revés: $(2, 3)$.
+
+**Comprobación.** $3(1, 1) + 2(1, -1) = (5, 1)$.
+
+**Respuesta:** $\boxed{[\vec{v}]_B = \begin{bmatrix} 3 \\ 2 \end{bmatrix}}$, y $\begin{bmatrix} 2 \\ 3 \end{bmatrix}$ con la base en el otro orden.
+
+### Ejemplo 2. Coordenadas de un polinomio
+
+**Enunciado.** En $P_2$, con $B = \{1,\ 1 + x,\ 1 + x + x^2\}$, halla $[p]_B$ para $p = 2 + 3x + x^2$.
+
+**Paso 1.** $a \cdot 1 + b(1 + x) + c(1 + x + x^2) = (a + b + c) + (b + c)x + cx^2$.
+
+**Paso 2.** Igualando coeficientes, de abajo hacia arriba: $c = 1$; $b + c = 3$, así que $b = 2$; $a + b + c = 2$, así que $a = -1$.
+
+**Comprobación.** $-1 + 2(1 + x) + (1 + x + x^2) = 2 + 3x + x^2$.
+
+**Respuesta:** $\boxed{[p]_B = \begin{bmatrix} -1 \\ 2 \\ 1 \end{bmatrix}}$
+
+## Errores comunes
+
+:::cuidado
+- **Dar las componentes en vez de las coordenadas.** $(5, 1)$ son las componentes de $\vec{v}$, que son sus coordenadas en la base canónica. En $B$ son $(3, 2)$.
+- **Cambiar el orden sin darse cuenta.** Si la base es $\{\vec{b}_1, \vec{b}_2\}$, la primera coordenada siempre acompaña a $\vec{b}_1$.
+- **Buscar coordenadas en un conjunto que no es base.** Si los vectores no son independientes, hay muchas maneras de armar $\vec{v}$, y las coordenadas no quedan definidas.
+:::
+
+## En la práctica
+
+:::practica
+Un GPS da tu posición en latitud y longitud, pero un plano de construcción la da en metros desde una esquina del terreno, con ejes alineados a las paredes. Son dos juegos de coordenadas para el mismo punto. Los programas de topografía pasan todo el tiempo de unas a otras.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+Halla las coordenadas de $(4, -3, 2)$ en la base canónica $E$ de $\mathbb{R}^3$.
+
+:::solucion
+**Paso 1.** $(4, -3, 2) = 4\vec{e}_1 - 3\vec{e}_2 + 2\vec{e}_3$.
+
+**Comprobación.** $4(1, 0, 0) - 3(0, 1, 0) + 2(0, 0, 1) = (4, -3, 2)$.
+
+**Respuesta:** $\boxed{[\vec{v}]_E = \begin{bmatrix} 4 \\ -3 \\ 2 \end{bmatrix}}$
+:::
+
+### Ejercicio 2 (nivel 2)
+
+Con $B = \{(2, 1), (1, 1)\}$, halla $[\vec{v}]_B$ para $\vec{v} = (3, 4)$.
+
+:::solucion
+**Paso 1.** $2a + b = 3$ y $a + b = 4$.
+
+**Paso 2.** Restando, $a = -1$, y entonces $b = 5$.
+
+**Comprobación.** $-(2, 1) + 5(1, 1) = (3, 4)$.
+
+**Respuesta:** $\boxed{[\vec{v}]_B = \begin{bmatrix} -1 \\ 5 \end{bmatrix}}$
+:::
+
+### Ejercicio 3 (nivel 2)
+
+Con $B = \{(1, 0, 0), (1, 1, 0), (1, 1, 1)\}$, halla $[\vec{v}]_B$ para $\vec{v} = (3, 2, 5)$.
+
+:::solucion
+**Paso 1.** $a(1, 0, 0) + b(1, 1, 0) + c(1, 1, 1) = (a + b + c,\ b + c,\ c)$.
+
+**Paso 2.** De abajo hacia arriba: $c = 5$; $b + 5 = 2$, así que $b = -3$; $a - 3 + 5 = 3$, así que $a = 1$.
+
+**Comprobación.** $(1, 0, 0) - 3(1, 1, 0) + 5(1, 1, 1) = (3, 2, 5)$.
+
+**Respuesta:** $\boxed{[\vec{v}]_B = \begin{bmatrix} 1 \\ -3 \\ 5 \end{bmatrix}}$
+:::
+
+### Ejercicio 4 (nivel 2)
+
+Si $B = \{(1, 2), (3, 1)\}$ y $[\vec{v}]_B = \begin{bmatrix} 2 \\ -1 \end{bmatrix}$, ¿cuál es $\vec{v}$?
+
+:::solucion
+**Paso 1.** Las coordenadas dicen cuánto de cada vector de la base: $\vec{v} = 2(1, 2) - (3, 1)$.
+
+**Paso 2.** $(2, 4) - (3, 1) = (-1, 3)$.
+
+**Comprobación.** Al revés: $a + 3b = -1$ y $2a + b = 3$ dan $a = 2$ y $b = -1$.
+
+**Respuesta:** $\boxed{\vec{v} = (-1, 3)}$
+:::
+
+### Ejercicio 5 (nivel 3)
+
+En $P_1$, con $B = \{1 + x,\ 1 - x\}$, halla $[p]_B$ para $p = 3 + 5x$.
+
+:::solucion
+**Paso 1.** $a(1 + x) + b(1 - x) = (a + b) + (a - b)x$.
+
+**Paso 2.** $a + b = 3$ y $a - b = 5$. Sumando, $2a = 8$: $a = 4$ y $b = -1$.
+
+**Comprobación.** $4(1 + x) - (1 - x) = 3 + 5x$.
+
+**Respuesta:** $\boxed{[p]_B = \begin{bmatrix} 4 \\ -1 \end{bmatrix}}$
+:::
+
+## Resumen
+
+- Con una base $B$, cada vector se escribe de una sola manera como combinación de sus vectores.
+- Esos coeficientes son las coordenadas $[\vec{v}]_B$, en columna y en el orden de la base.
+- Se hallan resolviendo el sistema con la base en columnas y $\vec{v}$ a la derecha.
+- En la base canónica, las coordenadas son las componentes.

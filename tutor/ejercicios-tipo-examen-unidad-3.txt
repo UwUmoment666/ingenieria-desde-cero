@@ -1,0 +1,710 @@
+# Ejercicios tipo examen: Unidad 3
+
+En las lecciones de la Unidad 3, cada circuito tenía pocos elementos y nunca quedaban más de dos incógnitas. Un examen de corriente alterna (AC) no es así. El circuito es grande, viene en el dominio del tiempo, mezcla fuentes con fases o frecuencias distintas, esconde un supernodo o una supermalla, y el sistema que sale tiene coeficientes complejos. Aquí tienes cinco circuitos así. No son amables, y están hechos para que cueste.
+
+## Cómo usar esta página
+
+- Resuelve cada ejercicio en papel antes de abrir su solución. Si te atascas más de veinte minutos en un literal, abre la solución, lee solo ese paso y sigue por tu cuenta.
+- Los literales están encadenados: casi siempre necesitas el resultado de uno para el siguiente. Si un número te sale raro, revisa el anterior.
+- Aquí no vale el tope de dos incógnitas de las lecciones. Los ejercicios 2 y 3 llevan a sistemas de cuatro ecuaciones con coeficientes complejos. Necesitas una calculadora que resuelva sistemas de ecuaciones con números complejos. Si la tuya no lo hace, usa las ecuaciones cortas para despejar incógnitas, cámbialas en las demás y resuelve a mano lo que quede.
+- Pon la calculadora en grados. Un ángulo en radianes es el error más difícil de encontrar después.
+- El trabajo de verdad está en plantear. Primero se pasa el circuito al dominio de la frecuencia. Cada ecuación se escribe con sus unidades, después se le quitan los denominadores y al final se ordena, con las incógnitas siempre en el mismo orden.
+- Las soluciones escriben cada sistema dos veces: ordenado, ecuación por ecuación, y en forma matricial. La forma matricial es una tabla con los mismos números: cada fila es una ecuación y cada columna es una incógnita, en el orden de la lista que tiene al lado. Donde una ecuación no tiene una incógnita, va un cero. A la derecha del signo igual van los números sueltos. Es lo que le escribes a la calculadora, y nada más: aquí no se hacen cuentas con matrices.
+- En el circuito original de cada ejercicio, los voltajes y las corrientes que se piden salen con partes reales e imaginarias enteras. Si uno de esos resultados te sale con decimales, revisa el planteo. Por el camino sí puede haber decimales, y en los literales que cambian algo del circuito también: ahí se dan con tres cifras.
+- Los fasores y las impedancias se entregan en forma rectangular. Si el literal pide una función del tiempo, la respuesta es un coseno.
+- En las ecuaciones de nodo, las corrientes que salen del nodo son positivas. Las corrientes de malla giran en sentido horario.
+- En el ejercicio 3, $\mathbf{I}_1$ a $\mathbf{I}_4$ son corrientes de malla: las mallas 1 a 4 son las ventanas, de izquierda a derecha.
+- Las impedancias están en kiloohmios (kΩ), así que conviene trabajar con voltios, miliamperios y kiloohmios.
+- En las figuras resueltas, cada flecha conserva el sentido de referencia y lleva el fasor de su corriente. Un fasor no tiene un "sentido real": si le das la vuelta a la flecha, el fasor cambia de signo.
+- Si tienes un simulador a mano, úsalo solo al final, para comprobar. En el examen no lo vas a tener.
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 3)
+
+En el circuito de la figura, $v_s(t) = 50\cos(5000t)\ \text{V}$.
+
+a) Pasa el circuito al dominio de la frecuencia y calcula la impedancia equivalente que ve la fuente. Di si es inductiva o capacitiva.
+
+b) Calcula $i(t)$.
+
+c) Calcula los fasores $\mathbf{V}_a$ y $\mathbf{V}_b$, escribe $v_b(t)$ y di cuántos grados atrasa o adelanta a $v_s(t)$.
+
+d) Calcula el fasor $\mathbf{I}_L$ y el de la corriente que baja por el capacitor de 20 nF. La amplitud de $\mathbf{I}_L$ sale mayor que la de la corriente de la fuente. Explica por qué eso no contradice la ley de corrientes de Kirchhoff (LCK).
+
+e) La frecuencia de la fuente se duplica y su amplitud no cambia. Calcula la nueva impedancia equivalente, di si es inductiva o capacitiva y calcula la nueva amplitud de $i(t)$.
+
+![Un circuito en escalera con una fuente sinusoidal, un resistor en serie, un capacitor, un inductor en serie y, al final, un resistor y un capacitor en paralelo, en el dominio del tiempo](fig-ejercicios-tipo-examen-unidad-3-e1.svg)
+<!-- FIGURA:
+Tipo: circuito en escalera, en el dominio del tiempo, con las letras de dos nodos y dos flechas de corriente. Mide 520 unidades de ancho: es más ancha que una figura de lección y se ve con desplazamiento horizontal dentro de su contenedor. Los tramos van con aire y el texto va al mismo tamaño que en las lecciones. El circuito tiene una línea de arriba, una línea de abajo y cuatro verticales repartidas a distancias iguales: columna 1 (el lado izquierdo), columna 2, columna 3 y columna 4 (el lado derecho). La línea de arriba tiene tres tramos: el primero entre las columnas 1 y 2, el segundo entre las columnas 2 y 3 y el tercero entre las columnas 3 y 4. No lleva símbolo del nodo de referencia, arcos ni signos de polaridad fuera de la fuente.
+Elementos: seis elementos. Columna 1: una fuente de voltaje independiente vertical (círculo con el signo + dentro, en su mitad superior, y el signo − dentro, en su mitad inferior). Columna 2: un capacitor vertical (dos líneas rectas paralelas, horizontales y del mismo largo, separadas por un espacio pequeño, con un cable que llega a cada una por fuera). Columna 3: un resistor vertical (zigzag). Columna 4: otro capacitor vertical, igual al primero. Línea de arriba: en el primer tramo, un resistor horizontal (zigzag), colocado hacia la derecha del tramo, de modo que a su izquierda queda cable con largo suficiente para una flecha; en el segundo tramo, un inductor horizontal (cuatro semicírculos seguidos, uno al lado del otro y todos hacia arriba), colocado hacia la derecha del tramo, de modo que a su izquierda queda cable con largo suficiente para una flecha; el tercer tramo es cable recto. La línea de abajo es un cable recto, sin elementos. Uniones: en cada cruce de una vertical con una línea horizontal, los elementos que llegan quedan unidos por cable. Llevan punto negro de unión los cruces de las columnas 2 y 3 con la línea de arriba y con la línea de abajo. Las cuatro esquinas son codos de cable, sin punto negro. Hay cuatro puntos negros.
+Valores: la fuente lleva a su izquierda el rótulo "v_s(t)", con la v minúscula y la s como subíndice. El resistor de la línea de arriba lleva debajo "5 kΩ". El inductor lleva debajo "1.2 H". El capacitor de la columna 2 lleva a su derecha "20 nF", a la altura de su mitad. El resistor de la columna 3 lleva a su derecha "4 kΩ", a la altura de su mitad. El capacitor de la columna 4 lleva a su derecha "50 nF", por fuera del circuito.
+Flechas: dos flechas de corriente. Primera: encima del cable de la línea de arriba que queda entre la esquina superior izquierda y el extremo izquierdo del resistor de 5 kΩ; apunta hacia la derecha; lleva encima el rótulo "i(t)", en minúscula. Segunda: encima del cable de la línea de arriba que queda entre el punto negro de la columna 2 y el extremo izquierdo del inductor; apunta hacia la derecha; lleva encima el rótulo "i_L(t)", con la i minúscula y la L como subíndice en cursiva.
+Etiquetas: todas en horizontal. La letra "a" encima del punto negro de arriba de la columna 2, un renglón más arriba que el rótulo "i_L(t)". La letra "b" encima del punto negro de arriba de la columna 3. Las dos en minúscula y cursiva.
+-->
+
+:::solucion
+**Paso 1.** Para el literal a), calcula la impedancia de cada elemento, con $\omega = 5000\ \text{rad/s}$ y los valores en henrios y en faradios.
+
+$$ \mathbf{Z}_L = j \cdot 5000\ \text{rad/s} \cdot 1.2\ \text{H} = j6000\ \Omega = j6\ \text{k}\Omega $$
+
+$$ 5000\ \text{rad/s} \cdot (20 \times 10^{-9}\ \text{F}) = 0.0001\ \text{S} \qquad -j \cdot \frac{1}{0.0001\ \text{S}} = -j10\ \text{k}\Omega $$
+
+$$ 5000\ \text{rad/s} \cdot (50 \times 10^{-9}\ \text{F}) = 0.00025\ \text{S} \qquad -j \cdot \frac{1}{0.00025\ \text{S}} = -j4\ \text{k}\Omega $$
+
+El fasor de la fuente es $\mathbf{V}_s = 50 \angle 0^\circ\ \text{V}$.
+
+![El circuito del ejercicio 1 en el dominio de la frecuencia, con el fasor de la fuente y la impedancia de cada elemento](fig-ejercicios-tipo-examen-unidad-3-e1-s1.svg)
+<!-- FIGURA:
+Tipo: circuito en escalera en el dominio de la frecuencia. Mismo dibujo que fig-ejercicios-tipo-examen-unidad-3-e1.svg, con los cambios que se indican en los otros campos. Todo lo que no se nombra queda igual: posiciones, símbolos, puntos negros y letras de nodos. Mide lo mismo de ancho que la figura del enunciado.
+Elementos: los mismos seis elementos, sin cambios.
+Valores: la fuente pasa a llevar "50∠0° V". El inductor pasa a llevar debajo "j6 kΩ". El capacitor de la columna 2 pasa a llevar "−j10 kΩ". El capacitor de la columna 4 pasa a llevar "−j4 kΩ". Los dos resistores conservan "5 kΩ" y "4 kΩ".
+Flechas: las mismas dos flechas, en el mismo lugar y con el mismo sentido. El rótulo de la primera pasa a ser "I" y el de la segunda, "I_L": la I va en negrita recta y la L es un subíndice en cursiva.
+Etiquetas: sin cambios.
+-->
+
+**Paso 2.** Reduce el circuito de derecha a izquierda. El resistor de 4 kΩ y el capacitor de $-j4\ \text{k}\Omega$ están en paralelo.
+
+$$ \frac{4 \cdot (-j4)}{4 - j4}\ \text{k}\Omega = \frac{-j16 \cdot (4 + j4)}{4^2 + 4^2}\ \text{k}\Omega = \frac{64 - j64}{32}\ \text{k}\Omega = (2 - j2)\ \text{k}\Omega $$
+
+**Paso 3.** Ese paralelo está en serie con el inductor.
+
+$$ (2 - j2) + j6 = (2 + j4)\ \text{k}\Omega $$
+
+**Paso 4.** Esa rama está en paralelo con el capacitor de $-j10\ \text{k}\Omega$.
+
+$$ \frac{-j10 \cdot (2 + j4)}{2 + j4 - j10}\ \text{k}\Omega = \frac{40 - j20}{2 - j6}\ \text{k}\Omega = \frac{(40 - j20) \cdot (2 + j6)}{2^2 + 6^2}\ \text{k}\Omega = \frac{200 + j200}{40}\ \text{k}\Omega = (5 + j5)\ \text{k}\Omega $$
+
+**Paso 5.** Y eso queda en serie con el resistor de 5 kΩ.
+
+$$ \mathbf{Z}_{\text{eq}} = 5 + (5 + j5) = (10 + j5)\ \text{k}\Omega $$
+
+La reactancia es positiva: la impedancia es inductiva.
+
+![Las tres reducciones del circuito del ejercicio 1, hasta dejar la fuente con una sola impedancia](fig-ejercicios-tipo-examen-unidad-3-e1-s2.svg)
+<!-- FIGURA:
+Tipo: tres circuitos equivalentes apilados, uno debajo del otro, con el signo "=" grande entre cada dos. Todos en el dominio de la frecuencia. Mide 520 unidades de ancho. En los tres, la fuente y el resistor de 5 kΩ ocupan la misma posición. Una impedancia que sale de una combinación se dibuja como un rectángulo pequeño y vacío, de línea continua, en línea con el cable.
+Elementos: Circuito de arriba, con tres verticales: a la izquierda, una fuente de voltaje independiente vertical (círculo con el signo + arriba y el signo − abajo); en la línea de arriba, primero un resistor horizontal (zigzag) y después un inductor horizontal (cuatro semicírculos hacia arriba); en la vertical del centro, un capacitor vertical (dos líneas paralelas horizontales); en la vertical de la derecha, un rectángulo vertical. El extremo derecho del resistor llega a un punto negro en la línea de arriba, sobre el capacitor; de ese punto sale el cable hacia el inductor, y el extremo derecho del inductor baja por la esquina superior derecha al rectángulo. La línea de abajo es cable y tiene un punto negro donde llega el capacitor. Circuito del medio, con tres verticales: la misma fuente y el mismo resistor; en la vertical del centro, el mismo capacitor; en la vertical de la derecha, un rectángulo vertical; el tramo de arriba entre el centro y la derecha es cable recto. Mismos dos puntos negros. Circuito de abajo, de una sola ventana: la misma fuente, el mismo resistor en la línea de arriba y un rectángulo vertical en el lado derecho. Sin puntos negros.
+Valores: en los tres, la fuente lleva a su izquierda "50∠0° V" y el resistor lleva debajo "5 kΩ". Circuito de arriba: el inductor lleva debajo "j6 kΩ", el capacitor lleva a su derecha "−j10 kΩ" y el rectángulo lleva a su derecha "(2 − j2) kΩ". Circuito del medio: el capacitor lleva a su derecha "−j10 kΩ" y el rectángulo lleva a su derecha "(2 + j4) kΩ". Circuito de abajo: el rectángulo lleva a su derecha "(5 + j5) kΩ".
+Flechas: ninguna.
+Etiquetas: todas en horizontal. Un signo "=" grande, centrado, entre el circuito de arriba y el del medio, y otro entre el del medio y el de abajo. La letra "a" encima del punto negro de arriba en los dos primeros circuitos. No hay más letras.
+-->
+
+**Paso 6.** Para el literal b), usa la ley de Ohm. Voltios entre kiloohmios da miliamperios.
+
+$$ \mathbf{I} = \frac{50}{10 + j5} = \frac{50 \cdot (10 - j5)}{10^2 + 5^2} = \frac{500 - j250}{125} = (4 - j2)\ \text{mA} $$
+
+En forma polar, $|\mathbf{I}| = \sqrt{4^2 + 2^2} \approx 4.472\ \text{mA}$ y el ángulo es $\arctan\dfrac{-2}{4} \approx -26.57^\circ$.
+
+$$ i(t) = 4.47\cos(5000t - 26.6^\circ)\ \text{mA} $$
+
+**Paso 7.** Para el literal c), el voltaje del nodo $a$ es el de la fuente menos el del resistor de 5 kΩ. Kiloohmios por miliamperios da voltios.
+
+$$ \mathbf{V}_a = 50 - 5 \cdot (4 - j2) = (30 + j10)\ \text{V} $$
+
+**Paso 8.** La corriente del inductor es ese voltaje entre la impedancia de la rama de la derecha, $(2 + j4)\ \text{k}\Omega$.
+
+$$ \mathbf{I}_L = \frac{30 + j10}{2 + j4} = \frac{(30 + j10) \cdot (2 - j4)}{2^2 + 4^2} = \frac{100 - j100}{20} = (5 - j5)\ \text{mA} $$
+
+**Paso 9.** El voltaje del nodo $b$ es esa corriente por el paralelo del final, $(2 - j2)\ \text{k}\Omega$.
+
+$$ \mathbf{V}_b = (2 - j2) \cdot (5 - j5) = 10 - j10 - j10 + j^2 \cdot 10 = -j20\ \text{V} = 20 \angle -90^\circ\ \text{V} $$
+
+$$ v_b(t) = 20\cos(5000t - 90^\circ)\ \text{V} $$
+
+La fase de $v_s(t)$ es 0°, así que $v_b(t)$ atrasa 90° a $v_s(t)$.
+
+**Paso 10.** Para el literal d), la corriente del inductor ya está: $\mathbf{I}_L = (5 - j5)\ \text{mA}$. La del capacitor de 20 nF, hacia abajo, sale de la ley de Ohm. Dividir entre $-j$ es multiplicar por $j$.
+
+$$ \frac{30 + j10}{-j10} = \frac{j \cdot (30 + j10)}{10} = (-1 + j3)\ \text{mA} $$
+
+**Paso 11.** Compara las amplitudes. $|\mathbf{I}_L| = \sqrt{5^2 + 5^2} \approx 7.07\ \text{mA}$ y $|\mathbf{I}| \approx 4.47\ \text{mA}$. Por el inductor pasa una corriente de más amplitud que la que entrega la fuente. La LCK habla de fasores, no de amplitudes: en el nodo $a$ entra $\mathbf{I}$ y salen la del capacitor y la del inductor.
+
+$$ (-1 + j3) + (5 - j5) = (4 - j2)\ \text{mA} $$
+
+Las partes imaginarias de las dos corrientes tienen signos contrarios y se restan. Buena parte de la corriente del inductor va y viene entre él y el capacitor, sin pasar por la fuente.
+
+**Paso 12.** Para el literal e), la frecuencia angular pasa a 10000 rad/s. La impedancia del inductor se duplica y la de cada capacitor baja a la mitad: $j12\ \text{k}\Omega$, $-j5\ \text{k}\Omega$ y $-j2\ \text{k}\Omega$. Los resistores no cambian. Repite las reducciones.
+
+$$ \frac{4 \cdot (-j2)}{4 - j2}\ \text{k}\Omega = \frac{-j8 \cdot (4 + j2)}{4^2 + 2^2}\ \text{k}\Omega = (0.8 - j1.6)\ \text{k}\Omega $$
+
+$$ (0.8 - j1.6) + j12 = (0.8 + j10.4)\ \text{k}\Omega $$
+
+$$ \frac{-j5 \cdot (0.8 + j10.4)}{0.8 + j10.4 - j5}\ \text{k}\Omega = \frac{52 - j4}{0.8 + j5.4}\ \text{k}\Omega = \frac{(52 - j4) \cdot (0.8 - j5.4)}{0.8^2 + 5.4^2}\ \text{k}\Omega = \frac{20 - j284}{29.8}\ \text{k}\Omega \approx (0.671 - j9.53)\ \text{k}\Omega $$
+
+$$ \mathbf{Z}_{\text{eq}} \approx 5 + (0.671 - j9.53) \approx (5.67 - j9.53)\ \text{k}\Omega $$
+
+Ahora la reactancia es negativa: la impedancia es capacitiva. Parece raro, porque al subir la frecuencia crece la reactancia del inductor. Pero el inductor está en una rama en paralelo con el capacitor de 20 nF. Al crecer su impedancia, la corriente deja de ir por esa rama y pasa casi toda por el capacitor.
+
+**Paso 13.** La nueva amplitud es la de la fuente entre el módulo de la impedancia.
+
+$$ |\mathbf{Z}_{\text{eq}}| \approx \sqrt{5.671^2 + 9.530^2} \approx 11.09\ \text{k}\Omega \qquad \frac{50\ \text{V}}{11.09\ \text{k}\Omega} \approx 4.51\ \text{mA} $$
+
+**Comprobación.** Con la ley de voltajes de Kirchhoff (LVK) en el circuito original. El voltaje del inductor, con el + en $a$, es $j6 \cdot (5 - j5) = (30 + j30)\ \text{V}$, y $\mathbf{V}_a - \mathbf{V}_b = 30 + j10 + j20 = (30 + j30)\ \text{V}$. Coincide. En el nodo $b$, por el resistor de 4 kΩ baja $\dfrac{-j20}{4} = -j5\ \text{mA}$ y por el capacitor de 50 nF, $\dfrac{-j20}{-j4} = 5\ \text{mA}$. Suman $(5 - j5)\ \text{mA}$, que es $\mathbf{I}_L$. Coincide.
+
+**Respuesta:** a) $-j10\ \text{k}\Omega$, $j6\ \text{k}\Omega$ y $-j4\ \text{k}\Omega$; $\boxed{\mathbf{Z}_{\text{eq}} = (10 + j5)\ \text{k}\Omega}$, inductiva. b) $\boxed{i(t) = 4.47\cos(5000t - 26.6^\circ)\ \text{mA}}$ c) $\boxed{\mathbf{V}_a = (30 + j10)\ \text{V}}$, $\boxed{\mathbf{V}_b = -j20\ \text{V}}$ y $\boxed{v_b(t) = 20\cos(5000t - 90^\circ)\ \text{V}}$, que atrasa 90° a $v_s(t)$. d) $\boxed{\mathbf{I}_L = (5 - j5)\ \text{mA}}$ y $\boxed{(-1 + j3)\ \text{mA}}$ por el capacitor; la LCK se cumple con los fasores, no con las amplitudes. e) $\boxed{\mathbf{Z}_{\text{eq}} \approx (5.67 - j9.53)\ \text{k}\Omega}$, capacitiva, y $\boxed{4.51\ \text{mA}}$ de amplitud.
+:::
+
+### Ejercicio 2 (nivel 3)
+
+En el circuito de la figura, $v_1(t) = 40\cos(10000t)\ \text{V}$ y $v_2(t) = 10\cos(10000t + 90^\circ)\ \text{V}$. La fuente de voltaje dependiente vale $3\ \text{k}\Omega \cdot i_x(t)$, donde $i_x(t)$ es la corriente de $R_1$, de $s$ hacia $a$. $R_1$ es de 4 kΩ, $R_2$ es de 5 kΩ y $R_3$ es de 4 kΩ.
+
+a) Pasa el circuito al dominio de la frecuencia, plantea las ecuaciones de nodo, ordena el sistema y calcula los fasores $\mathbf{V}_a$, $\mathbf{V}_b$, $\mathbf{V}_c$ y $\mathbf{V}_d$.
+
+b) Calcula el fasor $\mathbf{I}_x$, el de la corriente de $R_3$, de $c$ hacia $d$, y el fasor $\mathbf{I}_2$ de la corriente que pasa por la fuente $v_2$, de $b$ hacia $c$.
+
+c) Escribe $v_a(t)$ y $v_d(t)$. Di cuál adelanta y cuántos grados.
+
+d) La fase de $v_2(t)$ pasa a ser 0°: $v_2(t) = 10\cos(10000t)\ \text{V}$. Di qué cambia en el sistema del literal a) y calcula los nuevos voltajes de nodo.
+
+![Un circuito de cuatro ventanas en fila con dos fuentes sinusoidales, una fuente de voltaje dependiente, tres resistores, dos capacitores y un inductor, en el dominio del tiempo](fig-ejercicios-tipo-examen-unidad-3-e2.svg)
+<!-- FIGURA:
+Tipo: circuito de cuatro ventanas en fila, en el dominio del tiempo, con las letras de cinco nodos, dos flechas de corriente y el símbolo del nodo de referencia debajo. Mide 520 unidades de ancho: es más ancha que una figura de lección y se ve con desplazamiento horizontal dentro de su contenedor. El circuito tiene una línea de arriba, una línea de abajo y cinco verticales repartidas a distancias iguales: columna 1 (el lado izquierdo), columnas 2, 3 y 4, y columna 5 (el lado derecho). La línea de arriba tiene cuatro tramos, uno entre cada dos columnas vecinas, numerados de izquierda a derecha. No lleva contorno de supernodo, arcos ni signos de polaridad fuera de las fuentes.
+Elementos: nueve elementos. Columna 1: una fuente de voltaje independiente vertical (círculo con el signo + dentro, en su mitad superior, y el signo − dentro, en su mitad inferior). Columna 2: un capacitor vertical (dos líneas rectas paralelas, horizontales y del mismo largo, separadas por un espacio pequeño, con un cable que llega a cada una por fuera). Columna 3: un resistor vertical (zigzag), R_2. Columna 4: otro capacitor vertical. Columna 5: una fuente de voltaje dependiente vertical (rombo con el signo + dentro, en su mitad superior, y el signo − dentro, en su mitad inferior). Línea de arriba: en el primer tramo, un resistor horizontal (zigzag), R_1, colocado hacia la derecha del tramo, de modo que a su izquierda queda cable con largo suficiente para una flecha; en el segundo tramo, un inductor horizontal (cuatro semicírculos seguidos, uno al lado del otro y todos hacia arriba); en el tercer tramo, una fuente de voltaje independiente horizontal (círculo con el signo + dentro, en su mitad izquierda, y el signo − dentro, en su mitad derecha), colocada hacia la izquierda del tramo, de modo que a su derecha queda cable con largo suficiente para una flecha; en el cuarto tramo, un resistor horizontal, R_3. La línea de abajo es un cable recto, sin elementos. Uniones: en cada cruce de una vertical con una línea horizontal, los elementos que llegan quedan unidos por cable. Llevan punto negro de unión los cruces de las columnas 2, 3 y 4 con la línea de arriba y con la línea de abajo. Las cuatro esquinas son codos de cable, sin punto negro. Hay seis puntos negros. El símbolo del nodo de referencia cuelga una sola vez de la línea de abajo, bajo el punto negro de la columna 3: un tramo corto de cable vertical que termina en tres rayas horizontales, cada una más corta que la de arriba.
+Valores: la fuente de la columna 1 lleva a su izquierda "v_1(t)". La fuente horizontal lleva debajo "v_2(t)". En las dos, la v es minúscula y el número es un subíndice. La fuente dependiente lleva a su derecha, por fuera del circuito, el rótulo "3 kΩ · i_x": el 3 kΩ es la ganancia con su unidad, después va un punto de multiplicar, la i es minúscula y la x es un subíndice. "R_1" debajo de su resistor, "R_3" debajo del suyo y "R_2" a la derecha del suyo, a la altura de su mitad; el número es un subíndice. Ningún resistor lleva su valor: los valores están en el enunciado. El inductor lleva debajo "500 mH". El capacitor de la columna 2 lleva a su derecha "50 nF" y el de la columna 4 lleva a su derecha "20 nF", los dos a la altura de su mitad.
+Flechas: dos flechas de corriente. Primera: encima del cable de la línea de arriba que queda entre la esquina superior izquierda y el extremo izquierdo de R_1; apunta hacia la derecha; lleva encima el rótulo "i_x", con la i minúscula y la x como subíndice. Segunda: encima del cable de la línea de arriba que queda entre el extremo derecho de la fuente horizontal y el punto negro de la columna 4; apunta hacia la derecha, hacia el nodo c; lleva encima el rótulo "i_2", con la i minúscula y el 2 como subíndice.
+Etiquetas: todas en horizontal. Las letras de cinco nodos, en minúscula y cursiva: "s" junto a la esquina superior izquierda, por fuera del circuito; "a" encima del punto negro de arriba de la columna 2; "b" encima del punto negro de arriba de la columna 3; "c" encima del punto negro de arriba de la columna 4, un renglón más arriba que el rótulo "i_2"; "d" junto a la esquina superior derecha, por fuera del circuito. El nodo de referencia no lleva letra.
+-->
+
+:::solucion
+**Paso 1.** Pasa al dominio de la frecuencia, con $\omega = 10000\ \text{rad/s}$. Los fasores de las fuentes son $\mathbf{V}_1 = 40 \angle 0^\circ\ \text{V} = 40\ \text{V}$ y $\mathbf{V}_2 = 10 \angle 90^\circ\ \text{V} = j10\ \text{V}$.
+
+$$ j \cdot 10000\ \text{rad/s} \cdot 0.5\ \text{H} = j5000\ \Omega = j5\ \text{k}\Omega $$
+
+$$ 10000\ \text{rad/s} \cdot (50 \times 10^{-9}\ \text{F}) = 0.0005\ \text{S} \qquad -j \cdot \frac{1}{0.0005\ \text{S}} = -j2\ \text{k}\Omega $$
+
+$$ 10000\ \text{rad/s} \cdot (20 \times 10^{-9}\ \text{F}) = 0.0002\ \text{S} \qquad -j \cdot \frac{1}{0.0002\ \text{S}} = -j5\ \text{k}\Omega $$
+
+**Paso 2.** Mira qué fijan las fuentes de voltaje. El nodo de referencia es el cable de abajo. La fuente $v_1$ fija el nodo $s$: $\mathbf{V}_s = 40\ \text{V}$. La fuente $v_2$ está entre $b$ y $c$, y ninguno es el de referencia: forman un supernodo. Su ecuación lleva primero el nodo del terminal +.
+
+$$ \mathbf{V}_b - \mathbf{V}_c = j10\ \text{V} $$
+
+La fuente dependiente está entre $d$ y el nodo de referencia, así que fija $\mathbf{V}_d$. Con la ecuación de control, $\mathbf{I}_x = \dfrac{40\ \text{V} - \mathbf{V}_a}{4\ \text{k}\Omega}$:
+
+$$ \mathbf{V}_d = 3\ \text{k}\Omega \cdot \frac{40\ \text{V} - \mathbf{V}_a}{4\ \text{k}\Omega} $$
+
+Solo con los números, y multiplicando por 4: $3\,\mathbf{V}_a + 4\,\mathbf{V}_d = 120$.
+
+Hay cuatro incógnitas, $\mathbf{V}_a$, $\mathbf{V}_b$, $\mathbf{V}_c$ y $\mathbf{V}_d$. Ya hay dos ecuaciones. Faltan la del nodo $a$ y la del supernodo.
+
+![El circuito del ejercicio 2 en el dominio de la frecuencia, con el supernodo de b y c marcado](fig-ejercicios-tipo-examen-unidad-3-e2-s1.svg)
+<!-- FIGURA:
+Tipo: circuito en el dominio de la frecuencia, con un contorno de supernodo. Mismo dibujo que fig-ejercicios-tipo-examen-unidad-3-e2.svg, con los cambios que se indican en los otros campos. Todo lo que no se nombra queda igual: posiciones, símbolos, puntos negros, letras de nodos y símbolo del nodo de referencia. Mide lo mismo de ancho que la figura del enunciado.
+Elementos: los mismos nueve elementos, sin cambios.
+Valores: la fuente de la columna 1 pasa a llevar "40 V". La fuente horizontal pasa a llevar debajo "j10 V". La fuente dependiente pasa a llevar "3 kΩ · I_x", con la I en negrita recta y la x como subíndice. R_1 pasa a llevar debajo "4 kΩ", R_2 a su derecha "5 kΩ" y R_3 debajo "4 kΩ", en lugar de sus nombres. El inductor pasa a llevar debajo "j5 kΩ". El capacitor de la columna 2 pasa a llevar "−j2 kΩ" y el de la columna 4, "−j5 kΩ".
+Flechas: las mismas dos flechas, en el mismo lugar y con el mismo sentido. Sus rótulos pasan a ser "I_x" e "I_2", con la I en negrita recta y la x y el 2 como subíndices.
+Etiquetas: las mismas letras de nodos. Se añade un contorno punteado cerrado, como línea auxiliar, que encierra el punto negro b, el punto negro c y la fuente horizontal que los une, con el cable entre ellos, y también las letras b y c, el rótulo "j10 V" y la flecha de I_2 con su rótulo. Quedan fuera el inductor, R_2, el capacitor de la columna 4 y R_3, que lo cruzan. El contorno lleva encima, por fuera, la palabra "supernodo".
+-->
+
+**Paso 3.** Ecuación del nodo $a$. Salen tres corrientes: por $R_1$, por el capacitor de $-j2\ \text{k}\Omega$ y por el inductor.
+
+$$ \frac{\mathbf{V}_a - 40\ \text{V}}{4\ \text{k}\Omega} + \frac{\mathbf{V}_a}{-j2\ \text{k}\Omega} + \frac{\mathbf{V}_a - \mathbf{V}_b}{j5\ \text{k}\Omega} = 0\ \text{mA} $$
+
+Con los voltajes en voltios y las impedancias en kiloohmios, cada término sale en miliamperios. Multiplica todo por 20. Dividir entre $-j$ es multiplicar por $j$, y dividir entre $j$ es multiplicar por $-j$.
+
+$$ 5 \cdot (\mathbf{V}_a - 40) + j10\,\mathbf{V}_a - j4 \cdot (\mathbf{V}_a - \mathbf{V}_b) = 0 \qquad (5 + j6)\,\mathbf{V}_a + j4\,\mathbf{V}_b = 200 $$
+
+**Paso 4.** Ecuación del supernodo de $b$ y $c$. Desde $b$ salen el inductor y $R_2$. Desde $c$ salen el capacitor de $-j5\ \text{k}\Omega$ y $R_3$. La fuente $v_2$ no pone ningún término.
+
+$$ \frac{\mathbf{V}_b - \mathbf{V}_a}{j5\ \text{k}\Omega} + \frac{\mathbf{V}_b}{5\ \text{k}\Omega} + \frac{\mathbf{V}_c}{-j5\ \text{k}\Omega} + \frac{\mathbf{V}_c - \mathbf{V}_d}{4\ \text{k}\Omega} = 0\ \text{mA} $$
+
+Multiplica todo por 20:
+
+$$ -j4 \cdot (\mathbf{V}_b - \mathbf{V}_a) + 4\,\mathbf{V}_b + j4\,\mathbf{V}_c + 5 \cdot (\mathbf{V}_c - \mathbf{V}_d) = 0 $$
+
+$$ j4\,\mathbf{V}_a + (4 - j4)\,\mathbf{V}_b + (5 + j4)\,\mathbf{V}_c - 5\,\mathbf{V}_d = 0 $$
+
+**Paso 5.** Ordena el sistema, con las incógnitas en el orden $\mathbf{V}_a$, $\mathbf{V}_b$, $\mathbf{V}_c$, $\mathbf{V}_d$.
+
+$$ (5 + j6)\,\mathbf{V}_a + j4\,\mathbf{V}_b = 200 $$
+
+$$ j4\,\mathbf{V}_a + (4 - j4)\,\mathbf{V}_b + (5 + j4)\,\mathbf{V}_c - 5\,\mathbf{V}_d = 0 $$
+
+$$ \mathbf{V}_b - \mathbf{V}_c = j10 $$
+
+$$ 3\,\mathbf{V}_a + 4\,\mathbf{V}_d = 120 $$
+
+En forma matricial:
+
+$$ \begin{bmatrix} 5 + j6 & j4 & 0 & 0 \\ j4 & 4 - j4 & 5 + j4 & -5 \\ 0 & 1 & -1 & 0 \\ 3 & 0 & 0 & 4 \end{bmatrix} \begin{bmatrix} \mathbf{V}_a \\ \mathbf{V}_b \\ \mathbf{V}_c \\ \mathbf{V}_d \end{bmatrix} = \begin{bmatrix} 200 \\ 0 \\ j10 \\ 120 \end{bmatrix} $$
+
+Con la calculadora:
+
+$$ \mathbf{V}_a = (20 - j20)\ \text{V} \qquad \mathbf{V}_b = (-5 + j5)\ \text{V} \qquad \mathbf{V}_c = (-5 - j5)\ \text{V} \qquad \mathbf{V}_d = (15 + j15)\ \text{V} $$
+
+Prueba el resultado en la segunda ecuación, que usa las cuatro incógnitas. $j4 \cdot (20 - j20) = 80 + j80$. $(4 - j4) \cdot (-5 + j5) = j40$. $(5 + j4) \cdot (-5 - j5) = -5 - j45$. $-5 \cdot (15 + j15) = -75 - j75$. La suma es $80 + j80 + j40 - 5 - j45 - 75 - j75 = 0$. Cumple.
+
+**Paso 6.** Para el literal b), empieza por la corriente de control. Voltios entre kiloohmios da miliamperios.
+
+$$ \mathbf{I}_x = \frac{40 - (20 - j20)}{4} = (5 + j5)\ \text{mA} $$
+
+La fuente dependiente vale $3\ \text{k}\Omega \cdot (5 + j5)\ \text{mA} = (15 + j15)\ \text{V}$, que es justo $\mathbf{V}_d$.
+
+**Paso 7.** La corriente de $R_3$, de $c$ hacia $d$.
+
+$$ \frac{\mathbf{V}_c - \mathbf{V}_d}{4} = \frac{-20 - j20}{4} = (-5 - j5)\ \text{mA} $$
+
+**Paso 8.** La corriente de la fuente $v_2$ sale de la LCK en el nodo $b$. Al nodo llega la corriente del inductor, de $a$ hacia $b$, y de él salen la de $R_2$, hacia abajo, e $\mathbf{I}_2$.
+
+$$ \frac{\mathbf{V}_a - \mathbf{V}_b}{j5} = \frac{25 - j25}{j5} = (-5 - j5)\ \text{mA} \qquad \frac{\mathbf{V}_b}{5} = (-1 + j1)\ \text{mA} $$
+
+$$ \mathbf{I}_2 = (-5 - j5) - (-1 + j1) = (-4 - j6)\ \text{mA} $$
+
+**Paso 9.** Para el literal c), pasa los dos fasores a forma polar.
+
+$$ |\mathbf{V}_a| = \sqrt{20^2 + 20^2} \approx 28.28\ \text{V} \qquad \arctan\frac{-20}{20} = -45^\circ $$
+
+$$ |\mathbf{V}_d| = \sqrt{15^2 + 15^2} \approx 21.21\ \text{V} \qquad \arctan\frac{15}{15} = 45^\circ $$
+
+$$ v_a(t) = 28.3\cos(10000t - 45^\circ)\ \text{V} \qquad v_d(t) = 21.2\cos(10000t + 45^\circ)\ \text{V} $$
+
+El desfase es $45^\circ - (-45^\circ) = 90^\circ$: $v_d(t)$ adelanta 90° a $v_a(t)$.
+
+![El circuito del ejercicio 2 resuelto, con el fasor del voltaje de cada nodo y el de cada corriente](fig-ejercicios-tipo-examen-unidad-3-e2-s2.svg)
+<!-- FIGURA:
+Tipo: circuito resuelto en el dominio de la frecuencia, con el fasor del voltaje de cada nodo y una flecha con su fasor en cada rama. Mismo dibujo que fig-ejercicios-tipo-examen-unidad-3-e2.svg, con los cambios que se indican en los otros campos. Todo lo que no se nombra queda igual: posiciones, símbolos, puntos negros y símbolo del nodo de referencia. Mide lo mismo de ancho que la figura del enunciado. No lleva contorno de supernodo.
+Elementos: los mismos nueve elementos, sin cambios.
+Valores: los mismos de la figura fig-ejercicios-tipo-examen-unidad-3-e2-s1.svg para las fuentes independientes, los resistores, el inductor y los capacitores: "40 V", "j10 V", "4 kΩ", "5 kΩ", "4 kΩ", "j5 kΩ", "−j2 kΩ" y "−j5 kΩ". La fuente dependiente pasa a llevar a su derecha "(15 + j15) V".
+Flechas: siete flechas de corriente, cada una con el sentido de referencia que se indica y con su fasor como único rótulo, sin nombre. En la línea de arriba, todas apuntan hacia la derecha y llevan el rótulo encima: sobre el cable a la izquierda de R_1, "(5 + j5) mA"; sobre el cable entre el punto negro de la columna 2 y el inductor, "(−5 − j5) mA"; sobre el cable entre la fuente horizontal y el punto negro de la columna 4, "(−4 − j6) mA"; sobre el cable entre el punto negro de la columna 4 y R_3, "(−5 − j5) mA". En las verticales, todas apuntan hacia abajo, van sobre el cable que queda entre el punto negro de arriba y el elemento, y llevan el rótulo a su izquierda: en la columna 2, "(10 + j10) mA"; en la columna 3, "(−1 + j1) mA"; en la columna 4, "(1 − j1) mA".
+Etiquetas: todas en horizontal. Cada letra de nodo lleva su voltaje a continuación, en el mismo renglón: "s = 40 V", "a = (20 − j20) V", "b = (−5 + j5) V", "c = (−5 − j5) V" y "d = (15 + j15) V". Los rótulos van en dos alturas para que no se monten. Los cinco fasores de nodo van en una fila encima de la línea de arriba, bien separada del cable, cada uno centrado sobre su punto negro o su esquina. Los cuatro rótulos de las flechas de la línea de arriba van pegados al cable, entre el cable y esa fila. Si aun así dos rótulos de nodo vecinos no caben uno al lado del otro, se alternan en dos renglones (a y c en el de arriba, b en el de abajo) y se avisa.
+-->
+
+**Paso 10.** Para el literal d), el fasor de $v_2$ pasa a ser $10\ \text{V}$. Solo cambia la ecuación de la fuente, que ahora es $\mathbf{V}_b - \mathbf{V}_c = 10$. En la forma matricial, la tabla de la izquierda es la misma, y en la columna de la derecha el $j10$ pasa a ser 10. Con la calculadora:
+
+$$ \mathbf{V}_a \approx (16.9 - j23.9)\ \text{V} \qquad \mathbf{V}_b \approx (4.58 + j6.91)\ \text{V} \qquad \mathbf{V}_c \approx (-5.42 + j6.91)\ \text{V} \qquad \mathbf{V}_d \approx (17.4 + j17.9)\ \text{V} $$
+
+Un cambio de fase en una sola fuente mueve todos los voltajes del circuito, en módulo y en ángulo.
+
+**Comprobación.** Con la LCK en el nodo $c$ del circuito original. Llega $\mathbf{I}_2 = (-4 - j6)\ \text{mA}$. Salen la del capacitor, $\dfrac{-5 - j5}{-j5} = (1 - j1)\ \text{mA}$, y la de $R_3$, $(-5 - j5)\ \text{mA}$. Suman $(-4 - j6)\ \text{mA}$. Coincide. En el literal d), $\mathbf{V}_b - \mathbf{V}_c \approx 4.58 + 5.42 = 10\ \text{V}$, como pide la fuente.
+
+**Respuesta:** a) $\boxed{\mathbf{V}_a = (20 - j20)\ \text{V}}$, $\boxed{\mathbf{V}_b = (-5 + j5)\ \text{V}}$, $\boxed{\mathbf{V}_c = (-5 - j5)\ \text{V}}$ y $\boxed{\mathbf{V}_d = (15 + j15)\ \text{V}}$ b) $\boxed{\mathbf{I}_x = (5 + j5)\ \text{mA}}$, $\boxed{(-5 - j5)\ \text{mA}}$ por $R_3$ e $\boxed{\mathbf{I}_2 = (-4 - j6)\ \text{mA}}$ c) $\boxed{v_a(t) = 28.3\cos(10000t - 45^\circ)\ \text{V}}$ y $\boxed{v_d(t) = 21.2\cos(10000t + 45^\circ)\ \text{V}}$; $v_d(t)$ adelanta 90°. d) Cambia un solo número del lado derecho: $\boxed{\mathbf{V}_a \approx (16.9 - j23.9)\ \text{V}}$, $\boxed{\mathbf{V}_b \approx (4.58 + j6.91)\ \text{V}}$, $\boxed{\mathbf{V}_c \approx (-5.42 + j6.91)\ \text{V}}$ y $\boxed{\mathbf{V}_d \approx (17.4 + j17.9)\ \text{V}}$
+:::
+
+### Ejercicio 3 (nivel 3)
+
+El circuito de la figura está en el dominio de la frecuencia. La fuente de voltaje dependiente vale $2\ \text{k}\Omega \cdot \mathbf{I}_x$, donde $\mathbf{I}_x$ es la corriente del resistor de 4 kΩ, de izquierda a derecha. En este ejercicio, $\mathbf{I}_1$, $\mathbf{I}_2$, $\mathbf{I}_3$ e $\mathbf{I}_4$ son las corrientes de malla de las cuatro ventanas, de izquierda a derecha, en sentido horario.
+
+a) Plantea las ecuaciones de malla, ordena el sistema y calcula las cuatro corrientes de malla.
+
+b) Calcula el fasor de la corriente que baja por el capacitor de $-j3\ \text{k}\Omega$ y el de la que baja por el inductor de $j2\ \text{k}\Omega$.
+
+c) Calcula el fasor del voltaje de la fuente de corriente, con el + arriba, por dos caminos distintos.
+
+d) Las fuentes tienen una frecuencia angular de 2000 rad/s. Escribe en el tiempo la corriente de la malla 4 y la del resistor de 3 kΩ, de izquierda a derecha.
+
+e) La fuente de corriente se quita y su rama queda abierta. Plantea el sistema que queda, resuélvelo a mano y di qué tiene de especial la corriente de la malla 4.
+
+![Un circuito de cuatro ventanas en fila con una fuente de voltaje, una fuente de corriente entre la segunda y la tercera ventana, una fuente de voltaje dependiente, dos resistores, dos inductores y dos capacitores, en el dominio de la frecuencia](fig-ejercicios-tipo-examen-unidad-3-e3.svg)
+<!-- FIGURA:
+Tipo: circuito de cuatro ventanas en fila, en el dominio de la frecuencia, con una flecha de corriente de control. Mide 520 unidades de ancho: es más ancha que una figura de lección y se ve con desplazamiento horizontal dentro de su contenedor. El circuito tiene una línea de arriba, una línea de abajo y cinco verticales repartidas a distancias iguales: columna 1 (el lado izquierdo), columnas 2, 3 y 4, y columna 5 (el lado derecho). La línea de arriba tiene cuatro tramos, uno entre cada dos columnas vecinas, numerados de izquierda a derecha. No lleva arcos de corriente de malla, letras de nodos, símbolo del nodo de referencia ni signos de polaridad fuera de las fuentes de voltaje.
+Elementos: nueve elementos. Columna 1: una fuente de voltaje independiente vertical (círculo con el signo + dentro, en su mitad superior, y el signo − dentro, en su mitad inferior). Columna 2: un capacitor vertical (dos líneas rectas paralelas, horizontales y del mismo largo, separadas por un espacio pequeño, con un cable que llega a cada una por fuera). Columna 3: una fuente de corriente independiente vertical (círculo con una flecha dentro). Columna 4: un inductor vertical (cuatro semicírculos seguidos, uno debajo del otro y todos hacia la derecha). Columna 5: una fuente de voltaje dependiente vertical (rombo con el signo + dentro, en su mitad superior, y el signo − dentro, en su mitad inferior). Línea de arriba: en el primer tramo, un resistor horizontal (zigzag), colocado hacia la derecha del tramo, de modo que a su izquierda queda cable con largo suficiente para una flecha; en el segundo tramo, un inductor horizontal (cuatro semicírculos seguidos, uno al lado del otro y todos hacia arriba); en el tercer tramo, un resistor horizontal; en el cuarto tramo, un capacitor horizontal (dos líneas rectas paralelas, verticales). La línea de abajo es un cable recto, sin elementos. Uniones: en cada cruce de una vertical con una línea horizontal, los elementos que llegan quedan unidos por cable. Llevan punto negro de unión los cruces de las columnas 2, 3 y 4 con la línea de arriba y con la línea de abajo. Las cuatro esquinas son codos de cable, sin punto negro. Hay seis puntos negros.
+Valores: la fuente de la columna 1 lleva a su izquierda "30∠0° V". El resistor del primer tramo lleva debajo "4 kΩ". El inductor del segundo tramo lleva debajo "j1 kΩ". El resistor del tercer tramo lleva debajo "3 kΩ". El capacitor del cuarto tramo lleva debajo "−j2 kΩ". El capacitor de la columna 2 lleva a su derecha "−j3 kΩ", a la altura de su mitad. La fuente de corriente lleva a su derecha "4∠0° mA", a la altura de su mitad. El inductor de la columna 4 lleva a su derecha "j2 kΩ", a la altura de su mitad. La fuente dependiente lleva a su derecha, por fuera del circuito, el rótulo "2 kΩ · I_x": el 2 kΩ es la ganancia con su unidad, después va un punto de multiplicar, la I va en negrita recta y la x es un subíndice.
+Flechas: dos. La de la fuente de corriente va dentro de su círculo y apunta hacia arriba. La flecha de la corriente de control va encima del cable de la línea de arriba que queda entre la esquina superior izquierda y el extremo izquierdo del resistor de 4 kΩ; apunta hacia la derecha; lleva encima el rótulo "I_x", con la I en negrita recta y la x como subíndice.
+Etiquetas: ninguna más. Todos los rótulos van en horizontal.
+-->
+
+:::solucion
+**Paso 1.** Mira la fuente de corriente. Está en la rama que comparten las mallas 2 y 3, así que esas dos mallas forman una supermalla. Su flecha apunta hacia arriba: va en el sentido de la malla 3 y en contra de la malla 2. La ecuación de la fuente lleva primero la corriente de la malla que pasa por ella en el sentido de la flecha.
+
+$$ \mathbf{I}_3 - \mathbf{I}_2 = 4\ \text{mA} $$
+
+**Paso 2.** Escribe la ecuación de control. Por el resistor de 4 kΩ solo pasa la corriente de la malla 1, de izquierda a derecha: $\mathbf{I}_x = \mathbf{I}_1$. La fuente dependiente vale $2\ \text{k}\Omega \cdot \mathbf{I}_1$.
+
+**Paso 3.** Ecuación de la malla 1. El recorrido entra a la fuente por el terminal −, pasa por el resistor de 4 kΩ y baja por el capacitor de $-j3\ \text{k}\Omega$, que comparte con la malla 2.
+
+$$ -30\ \text{V} + 4\ \text{k}\Omega \cdot \mathbf{I}_1 - j3\ \text{k}\Omega \cdot (\mathbf{I}_1 - \mathbf{I}_2) = 0\ \text{V} $$
+
+Con las impedancias en kiloohmios y las corrientes en miliamperios, cada término sale en voltios.
+
+$$ (4 - j3)\,\mathbf{I}_1 + j3\,\mathbf{I}_2 = 30 $$
+
+**Paso 4.** Ecuación de la supermalla. El recorrido da la vuelta al borde de las ventanas 2 y 3 juntas: sube por el capacitor de $-j3\ \text{k}\Omega$, pasa por el inductor de $j1\ \text{k}\Omega$ y por el resistor de 3 kΩ, y baja por el inductor de $j2\ \text{k}\Omega$. La fuente de corriente no pone ningún término.
+
+![El circuito del ejercicio 3 sin la rama de la fuente de corriente, con las ventanas 2 y 3 unidas en una sola](fig-ejercicios-tipo-examen-unidad-3-e3-s1.svg)
+<!-- FIGURA:
+Tipo: circuito redibujado sin una rama, con tres ventanas. No es un circuito equivalente: es el circuito sobre el que se escribe la LVK de la supermalla. Mismo dibujo que fig-ejercicios-tipo-examen-unidad-3-e3.svg, con los cambios que se indican en los otros campos. Todo lo que no se nombra queda igual. Mide lo mismo de ancho que la figura del enunciado.
+Elementos: se quita la fuente de corriente de la columna 3, con toda su rama vertical. En su lugar no queda nada: ni cable ni terminales. La línea de arriba y la línea de abajo siguen rectas por donde estaba esa rama, y desaparecen los dos puntos negros de la columna 3. Quedan ocho elementos y cuatro puntos negros, los de las columnas 2 y 4. Las ventanas 2 y 3 del original forman ahora una sola ventana ancha, entre el capacitor vertical y el inductor vertical.
+Valores: los mismos de los ocho elementos que quedan. Desaparece el rótulo "4∠0° mA".
+Flechas: la flecha de I_x queda igual. Se añaden cuatro arcos de corriente de malla, de línea continua, casi círculos completos, con punta de flecha, en sentido horario: uno centrado en la ventana 1, con el rótulo "I_1" en su centro; uno en la mitad izquierda de la ventana ancha, con el rótulo "I_2" en su centro; uno en la mitad derecha de la ventana ancha, con el rótulo "I_3" en su centro; y uno centrado en la última ventana, con el rótulo "I_4" en su centro. En los rótulos, la I va en negrita recta y el número es un subíndice.
+Etiquetas: todas en horizontal. Dentro de la ventana ancha, centrada y debajo de los dos arcos, la palabra "supermalla".
+-->
+
+$$ -j3\ \text{k}\Omega \cdot (\mathbf{I}_2 - \mathbf{I}_1) + j1\ \text{k}\Omega \cdot \mathbf{I}_2 + 3\ \text{k}\Omega \cdot \mathbf{I}_3 + j2\ \text{k}\Omega \cdot (\mathbf{I}_3 - \mathbf{I}_4) = 0\ \text{V} $$
+
+$$ j3\,\mathbf{I}_1 - j2\,\mathbf{I}_2 + (3 + j2)\,\mathbf{I}_3 - j2\,\mathbf{I}_4 = 0 $$
+
+**Paso 5.** Ecuación de la malla 4. El recorrido sube por el inductor de $j2\ \text{k}\Omega$, pasa por el capacitor de $-j2\ \text{k}\Omega$ y entra a la fuente dependiente por su terminal +.
+
+$$ j2\ \text{k}\Omega \cdot (\mathbf{I}_4 - \mathbf{I}_3) - j2\ \text{k}\Omega \cdot \mathbf{I}_4 + 2\ \text{k}\Omega \cdot \mathbf{I}_1 = 0\ \text{V} $$
+
+Los términos $j2\,\mathbf{I}_4$ y $-j2\,\mathbf{I}_4$ se cancelan: la impedancia del inductor y la del capacitor de esa malla suman cero. La ecuación de la malla 4 se queda sin su propia corriente. No es un error, y el sistema se resuelve igual.
+
+$$ 2\,\mathbf{I}_1 - j2\,\mathbf{I}_3 = 0 $$
+
+**Paso 6.** Ordena el sistema, con las incógnitas en el orden $\mathbf{I}_1$, $\mathbf{I}_2$, $\mathbf{I}_3$, $\mathbf{I}_4$.
+
+$$ (4 - j3)\,\mathbf{I}_1 + j3\,\mathbf{I}_2 = 30 $$
+
+$$ j3\,\mathbf{I}_1 - j2\,\mathbf{I}_2 + (3 + j2)\,\mathbf{I}_3 - j2\,\mathbf{I}_4 = 0 $$
+
+$$ -\mathbf{I}_2 + \mathbf{I}_3 = 4 $$
+
+$$ 2\,\mathbf{I}_1 - j2\,\mathbf{I}_3 = 0 $$
+
+En forma matricial:
+
+$$ \begin{bmatrix} 4 - j3 & j3 & 0 & 0 \\ j3 & -j2 & 3 + j2 & -j2 \\ 0 & -1 & 1 & 0 \\ 2 & 0 & -j2 & 0 \end{bmatrix} \begin{bmatrix} \mathbf{I}_1 \\ \mathbf{I}_2 \\ \mathbf{I}_3 \\ \mathbf{I}_4 \end{bmatrix} = \begin{bmatrix} 30 \\ 0 \\ 4 \\ 0 \end{bmatrix} $$
+
+Con la calculadora:
+
+$$ \mathbf{I}_1 = (3 + j3)\ \text{mA} \qquad \mathbf{I}_2 = (-1 - j3)\ \text{mA} \qquad \mathbf{I}_3 = (3 - j3)\ \text{mA} \qquad \mathbf{I}_4 = 4\ \text{mA} $$
+
+Prueba el resultado en la segunda ecuación, que usa las cuatro incógnitas. $j3 \cdot (3 + j3) = -9 + j9$. $-j2 \cdot (-1 - j3) = -6 + j2$. $(3 + j2) \cdot (3 - j3) = 15 - j3$. $-j2 \cdot 4 = -j8$. La suma es $-9 + j9 - 6 + j2 + 15 - j3 - j8 = 0$. Cumple.
+
+**Paso 7.** Para el literal b), cada corriente de rama es la diferencia de dos corrientes de malla. Por el capacitor de $-j3\ \text{k}\Omega$ baja la de la malla 1 y sube la de la malla 2. Por el inductor de $j2\ \text{k}\Omega$ baja la de la malla 3 y sube la de la malla 4.
+
+$$ \mathbf{I}_1 - \mathbf{I}_2 = (3 + j3) - (-1 - j3) = (4 + j6)\ \text{mA} \qquad \mathbf{I}_3 - \mathbf{I}_4 = (3 - j3) - 4 = (-1 - j3)\ \text{mA} $$
+
+**Paso 8.** Para el literal c), el voltaje de la fuente de corriente es el del punto negro de arriba de la columna 3 respecto al cable de abajo. Primer camino, por la derecha: baja por el resistor de 3 kΩ y por el inductor de $j2\ \text{k}\Omega$.
+
+$$ 3 \cdot (3 - j3) + j2 \cdot (-1 - j3) = 9 - j9 - j2 + 6 = (15 - j11)\ \text{V} $$
+
+Segundo camino, por la izquierda. El voltaje del capacitor de $-j3\ \text{k}\Omega$, con el + arriba, es $-j3 \cdot (4 + j6) = (18 - j12)\ \text{V}$. De ahí al punto de la fuente se pasa por el inductor de $j1\ \text{k}\Omega$ en el sentido de $\mathbf{I}_2$, así que su voltaje se resta.
+
+$$ (18 - j12) - j1 \cdot (-1 - j3) = 18 - j12 + j1 - 3 = (15 - j11)\ \text{V} $$
+
+Los dos caminos coinciden.
+
+**Paso 9.** Para el literal d), la corriente de la malla 4 es $4 \angle 0^\circ\ \text{mA}$. Por el resistor de 3 kΩ solo pasa la corriente de la malla 3, $(3 - j3)\ \text{mA}$, con módulo $\sqrt{3^2 + 3^2} \approx 4.243\ \text{mA}$ y ángulo $-45^\circ$.
+
+$$ i_4(t) = 4\cos(2000t)\ \text{mA} \qquad 4.24\cos(2000t - 45^\circ)\ \text{mA} $$
+
+![El circuito del ejercicio 3 resuelto, con el fasor de la corriente de cada rama](fig-ejercicios-tipo-examen-unidad-3-e3-s2.svg)
+<!-- FIGURA:
+Tipo: circuito resuelto en el dominio de la frecuencia, con una flecha con su fasor en cada rama. Mismo dibujo que fig-ejercicios-tipo-examen-unidad-3-e3.svg, con los cambios que se indican en los otros campos. Todo lo que no se nombra queda igual: posiciones, símbolos y puntos negros. Mide lo mismo de ancho que la figura del enunciado. No lleva arcos de corriente de malla.
+Elementos: los mismos nueve elementos, sin cambios.
+Valores: los mismos, salvo el de la fuente dependiente, que pasa a ser "(6 + j6) V".
+Flechas: la flecha de dentro de la fuente de corriente queda igual. La flecha de I_x se sustituye por la primera de las siguientes. Hay seis flechas de corriente, cada una con el sentido de referencia que se indica y con su fasor como único rótulo, sin nombre. En la línea de arriba, las cuatro apuntan hacia la derecha, van sobre el cable que queda a la izquierda del elemento de su tramo y llevan el rótulo encima: en el primer tramo, "(3 + j3) mA"; en el segundo, "(−1 − j3) mA"; en el tercero, "(3 − j3) mA"; en el cuarto, "4 mA". En las verticales, las dos apuntan hacia abajo, van sobre el cable que queda entre el punto negro de arriba y el elemento, y llevan el rótulo a su izquierda: en la columna 2, "(4 + j6) mA"; en la columna 4, "(−1 − j3) mA".
+Etiquetas: todas en horizontal. Junto a la fuente de corriente, a su izquierda, el signo + a la altura de su extremo superior y el signo − a la altura de su extremo inferior, con "(15 − j11) V" entre los dos.
+-->
+
+**Paso 10.** Para el literal e), sin la fuente de corriente no hay rama entre las ventanas 2 y 3: son una sola malla, con una sola corriente, $\mathbf{I}_2$. Desaparece la ecuación de la fuente, y en las demás $\mathbf{I}_3$ pasa a ser $\mathbf{I}_2$.
+
+$$ (4 - j3)\,\mathbf{I}_1 + j3\,\mathbf{I}_2 = 30 $$
+
+$$ j3\,\mathbf{I}_1 + 3\,\mathbf{I}_2 - j2\,\mathbf{I}_4 = 0 $$
+
+$$ 2\,\mathbf{I}_1 - j2\,\mathbf{I}_2 = 0 $$
+
+En la segunda, el coeficiente de $\mathbf{I}_2$ es $-j2 + 3 + j2 = 3$.
+
+**Paso 11.** De la tercera, $\mathbf{I}_1 = j1 \cdot \mathbf{I}_2$, que es lo mismo que $\mathbf{I}_2 = -j1 \cdot \mathbf{I}_1$. Cambia $\mathbf{I}_2$ por eso en la primera.
+
+$$ (4 - j3)\,\mathbf{I}_1 + j3 \cdot (-j1) \cdot \mathbf{I}_1 = 30 \qquad (7 - j3)\,\mathbf{I}_1 = 30 $$
+
+$$ \mathbf{I}_1 = \frac{30 \cdot (7 + j3)}{7^2 + 3^2} = \frac{210 + j90}{58} \approx (3.62 + j1.55)\ \text{mA} \qquad \mathbf{I}_2 = -j1 \cdot \mathbf{I}_1 \approx (1.55 - j3.62)\ \text{mA} $$
+
+**Paso 12.** En la segunda ecuación, $3\,\mathbf{I}_2 = -j3\,\mathbf{I}_1$, que cancela exactamente a $j3\,\mathbf{I}_1$. Queda $-j2\,\mathbf{I}_4 = 0$.
+
+$$ \mathbf{I}_4 = 0\ \text{mA} $$
+
+Por la malla 4 no pasa corriente, sea cual sea el valor de la fuente de 30 V. La fuente dependiente vale en cada instante lo mismo que el voltaje del inductor de $j2\ \text{k}\Omega$, y por el capacitor de $-j2\ \text{k}\Omega$ no queda voltaje que empuje corriente.
+
+**Comprobación.** Con la ecuación de la malla 4 del circuito original, tal como salió en el paso 5: $j2 \cdot (4 - 3 + j3) - j2 \cdot 4 + 2 \cdot (3 + j3) = (-6 + j2) - j8 + (6 + j6) = 0$. Cumple. En el literal e), la fuente dependiente vale $2 \cdot (3.62 + j1.55) \approx (7.24 + j3.10)\ \text{V}$ y el voltaje del inductor vertical, $j2 \cdot (1.55 - j3.62) \approx (7.24 + j3.10)\ \text{V}$. Coinciden.
+
+**Respuesta:** a) $\boxed{\mathbf{I}_1 = (3 + j3)\ \text{mA}}$, $\boxed{\mathbf{I}_2 = (-1 - j3)\ \text{mA}}$, $\boxed{\mathbf{I}_3 = (3 - j3)\ \text{mA}}$ e $\boxed{\mathbf{I}_4 = 4\ \text{mA}}$ b) $\boxed{(4 + j6)\ \text{mA}}$ por el capacitor y $\boxed{(-1 - j3)\ \text{mA}}$ por el inductor. c) $\boxed{(15 - j11)\ \text{V}}$ d) $\boxed{i_4(t) = 4\cos(2000t)\ \text{mA}}$ y $\boxed{4.24\cos(2000t - 45^\circ)\ \text{mA}}$ por el resistor de 3 kΩ. e) $\boxed{\mathbf{I}_1 \approx (3.62 + j1.55)\ \text{mA}}$, $\boxed{\mathbf{I}_2 \approx (1.55 - j3.62)\ \text{mA}}$ e $\boxed{\mathbf{I}_4 = 0\ \text{mA}}$: por la malla 4 no pasa corriente.
+:::
+
+### Ejercicio 4 (nivel 3)
+
+En el circuito de la figura hay tres fuentes: $v_1(t) = 40\cos(5000t)\ \text{V}$, $i_s(t) = 8\cos(10000t)\ \text{mA}$ y una fuente de corriente continua (DC) de 16 V. $R_1$ es de 10 kΩ, $R_2$ es de 2 kΩ y $R_3$ es de 1 kΩ.
+
+a) Calcula el aporte de la fuente de DC al voltaje del nodo $b$.
+
+b) Calcula el aporte de $v_1$: plantea las ecuaciones de nodo y calcula los fasores $\mathbf{V}_a$ y $\mathbf{V}_b$.
+
+c) Calcula el aporte de $i_s$, con las impedancias de su frecuencia.
+
+d) Escribe $v_b(t)$.
+
+e) ¿Puede $v_b(t)$ ser negativo en algún instante?
+
+f) Si $i_s(t)$ tuviera la frecuencia de $v_1(t)$, es decir, $i_s(t) = 8\cos(5000t)\ \text{mA}$, ¿cómo quedaría $v_b(t)$?
+
+![Un circuito con una fuente de voltaje sinusoidal, una fuente de corriente sinusoidal de otra frecuencia y una fuente de DC, con tres resistores, un capacitor y un inductor, en el dominio del tiempo](fig-ejercicios-tipo-examen-unidad-3-e4.svg)
+<!-- FIGURA:
+Tipo: circuito de cuatro ventanas en fila, en el dominio del tiempo, con las letras de dos nodos y el símbolo del nodo de referencia debajo. Mide 520 unidades de ancho: es más ancha que una figura de lección y se ve con desplazamiento horizontal dentro de su contenedor. El circuito tiene una línea de arriba, una línea de abajo y cinco verticales repartidas a distancias iguales: columna 1 (el lado izquierdo), columnas 2, 3 y 4, y columna 5 (el lado derecho). La línea de arriba tiene cuatro tramos, uno entre cada dos columnas vecinas, numerados de izquierda a derecha. No lleva flechas encima de los cables, arcos ni signos de polaridad fuera de las fuentes de voltaje.
+Elementos: ocho elementos. Columna 1: una fuente de voltaje independiente vertical (círculo con el signo + dentro, en su mitad superior, y el signo − dentro, en su mitad inferior): es la fuente sinusoidal. Columna 2: un capacitor vertical (dos líneas rectas paralelas, horizontales y del mismo largo, separadas por un espacio pequeño, con un cable que llega a cada una por fuera). Columna 3: una fuente de corriente independiente vertical (círculo con una flecha dentro). Columna 4: un resistor vertical (zigzag), R_2. Columna 5: otra fuente de voltaje independiente vertical, con el mismo símbolo y también con el signo + en su mitad superior: es la fuente de DC. Línea de arriba: en el primer tramo, un resistor horizontal (zigzag), R_1; el segundo tramo es cable recto; en el tercer tramo, un inductor horizontal (cuatro semicírculos seguidos, uno al lado del otro y todos hacia arriba); en el cuarto tramo, un resistor horizontal, R_3. La línea de abajo es un cable recto, sin elementos. Uniones: en cada cruce de una vertical con una línea horizontal, los elementos que llegan quedan unidos por cable. Llevan punto negro de unión los cruces de las columnas 2, 3 y 4 con la línea de arriba y con la línea de abajo. Las cuatro esquinas son codos de cable, sin punto negro. Hay seis puntos negros. Los puntos negros de arriba de las columnas 2 y 3 están unidos por cable: son el mismo nodo. El símbolo del nodo de referencia cuelga una sola vez de la línea de abajo, bajo el punto negro de la columna 3: un tramo corto de cable vertical que termina en tres rayas horizontales, cada una más corta que la de arriba.
+Valores: la fuente de la columna 1 lleva a su izquierda "v_1(t)", con la v minúscula y el 1 como subíndice. La fuente de corriente lleva a su derecha "i_s(t)", a la altura de su mitad, con la i minúscula y la s como subíndice. La fuente de la columna 5 lleva a su derecha, por fuera del circuito, "16 V". "R_1" debajo de su resistor, "R_3" debajo del suyo y "R_2" a la derecha del suyo, a la altura de su mitad; el número es un subíndice. Ningún resistor lleva su valor: los valores están en el enunciado. El capacitor lleva a su derecha "40 nF", a la altura de su mitad. El inductor lleva debajo "800 mH".
+Flechas: solo la que va dentro del círculo de la fuente de corriente: es vertical y apunta hacia arriba, hacia la línea de arriba.
+Etiquetas: todas en horizontal. Las letras de dos nodos, en minúscula y cursiva: "a" encima del punto negro de arriba de la columna 2 y "b" encima del punto negro de arriba de la columna 4. El nodo de referencia no lleva letra.
+-->
+
+:::solucion
+Las tres fuentes tienen frecuencias distintas: 5000 rad/s, 10000 rad/s y cero. Hay que usar la superposición, con un circuito por cada frecuencia.
+
+**Paso 1.** Para el literal a), deja encendida solo la fuente de DC. La fuente $v_1$ se cambia por un cable y la fuente $i_s$, por un circuito abierto. En DC, el inductor es un cable y el capacitor, un circuito abierto. Los nodos $a$ y $b$ quedan unidos, y de ellos al nodo de referencia hay dos resistores en paralelo: $R_1$ y $R_2$.
+
+![El circuito parcial del ejercicio 4 con solo la fuente de DC encendida](fig-ejercicios-tipo-examen-unidad-3-e4-s1.svg)
+<!-- FIGURA:
+Tipo: circuito parcial de una superposición, en DC, con un rótulo encima. Mismo dibujo que fig-ejercicios-tipo-examen-unidad-3-e4.svg, con los cambios que se indican en los otros campos. Todo lo que no se nombra queda igual: posiciones, puntos negros, letras de nodos y símbolo del nodo de referencia. Mide lo mismo de ancho que la figura del enunciado.
+Elementos: la fuente de voltaje de la columna 1 se sustituye por un cable recto vertical, sin símbolo. La fuente de corriente de la columna 3 se sustituye por un circuito abierto: dos círculos pequeños sin relleno donde estaban sus extremos, con el hueco entre los dos, cada uno unido por un tramo corto de cable a su punto negro. El capacitor de la columna 2 se sustituye también por un circuito abierto, dibujado igual. El inductor del tercer tramo se sustituye por un cable recto. Quedan R_1, R_2, R_3 y la fuente de la columna 5, sin cambios.
+Valores: R_1 pasa a llevar debajo "10 kΩ", R_3 debajo "1 kΩ" y R_2 a su derecha "2 kΩ", en lugar de sus nombres. La fuente de la columna 5 conserva "16 V". Desaparecen los rótulos de los elementos que se quitaron.
+Flechas: ninguna.
+Etiquetas: todas en horizontal. Encima del circuito, centrado, el rótulo "solo la fuente de DC". Las letras "a" y "b" quedan igual.
+-->
+
+$$ \frac{10 \cdot 2}{10 + 2}\ \text{k}\Omega = \frac{5}{3}\ \text{k}\Omega $$
+
+Ese paralelo forma un divisor de voltaje con $R_3$. El aporte de la fuente de DC es
+
+$$ 16\ \text{V} \cdot \frac{5/3}{1 + 5/3} = 16\ \text{V} \cdot \frac{5}{8} = 10\ \text{V} $$
+
+**Paso 2.** Para el literal b), deja encendida solo $v_1$. La fuente de DC se cambia por un cable y la fuente $i_s$, por un circuito abierto. Pasa al dominio de la frecuencia con $\omega = 5000\ \text{rad/s}$. El fasor de la fuente es $40\ \text{V}$.
+
+$$ j \cdot 5000\ \text{rad/s} \cdot 0.8\ \text{H} = j4000\ \Omega = j4\ \text{k}\Omega $$
+
+$$ 5000\ \text{rad/s} \cdot (40 \times 10^{-9}\ \text{F}) = 0.0002\ \text{S} \qquad -j \cdot \frac{1}{0.0002\ \text{S}} = -j5\ \text{k}\Omega $$
+
+![El circuito parcial del ejercicio 4 con solo la fuente v_1 encendida, en el dominio de la frecuencia a 5000 rad/s](fig-ejercicios-tipo-examen-unidad-3-e4-s2.svg)
+<!-- FIGURA:
+Tipo: circuito parcial de una superposición, en el dominio de la frecuencia, con un rótulo encima. Mismo dibujo que fig-ejercicios-tipo-examen-unidad-3-e4.svg, con los cambios que se indican en los otros campos. Todo lo que no se nombra queda igual: posiciones, puntos negros, letras de nodos y símbolo del nodo de referencia. Mide lo mismo de ancho que la figura del enunciado.
+Elementos: la fuente de corriente de la columna 3 se sustituye por un circuito abierto: dos círculos pequeños sin relleno donde estaban sus extremos, con el hueco entre los dos, cada uno unido por un tramo corto de cable a su punto negro. La fuente de voltaje de la columna 5 se sustituye por un cable recto vertical, sin símbolo. Los demás elementos quedan igual.
+Valores: la fuente de la columna 1 pasa a llevar "40 V". R_1 pasa a llevar debajo "10 kΩ", R_3 debajo "1 kΩ" y R_2 a su derecha "2 kΩ", en lugar de sus nombres. El capacitor pasa a llevar "−j5 kΩ" y el inductor, "j4 kΩ". Desaparecen los rótulos "i_s(t)" y "16 V".
+Flechas: ninguna.
+Etiquetas: todas en horizontal. Encima del circuito, centrado, el rótulo "solo v_1, a 5000 rad/s", con la v minúscula y el 1 como subíndice. Las letras "a" y "b" quedan igual.
+-->
+
+**Paso 3.** Ecuación del nodo $a$. Salen tres corrientes: por $R_1$, por el capacitor y por el inductor.
+
+$$ \frac{\mathbf{V}_a - 40\ \text{V}}{10\ \text{k}\Omega} + \frac{\mathbf{V}_a}{-j5\ \text{k}\Omega} + \frac{\mathbf{V}_a - \mathbf{V}_b}{j4\ \text{k}\Omega} = 0\ \text{mA} $$
+
+Con los voltajes en voltios y las impedancias en kiloohmios, cada término sale en miliamperios. Multiplica todo por 20.
+
+$$ 2 \cdot (\mathbf{V}_a - 40) + j4\,\mathbf{V}_a - j5 \cdot (\mathbf{V}_a - \mathbf{V}_b) = 0 \qquad (2 - j1)\,\mathbf{V}_a + j5\,\mathbf{V}_b = 80 $$
+
+**Paso 4.** Ecuación del nodo $b$. Salen tres corrientes: por el inductor, por $R_2$ y por $R_3$, que ahora llega al nodo de referencia por el cable que sustituye a la fuente de DC.
+
+$$ \frac{\mathbf{V}_b - \mathbf{V}_a}{j4\ \text{k}\Omega} + \frac{\mathbf{V}_b}{2\ \text{k}\Omega} + \frac{\mathbf{V}_b}{1\ \text{k}\Omega} = 0\ \text{mA} $$
+
+Multiplica todo por 4.
+
+$$ -j1 \cdot (\mathbf{V}_b - \mathbf{V}_a) + 2\,\mathbf{V}_b + 4\,\mathbf{V}_b = 0 \qquad j1\,\mathbf{V}_a + (6 - j1)\,\mathbf{V}_b = 0 $$
+
+**Paso 5.** El sistema, en el orden $\mathbf{V}_a$, $\mathbf{V}_b$, y en forma matricial:
+
+$$ \begin{bmatrix} 2 - j1 & j5 \\ j1 & 6 - j1 \end{bmatrix} \begin{bmatrix} \mathbf{V}_a \\ \mathbf{V}_b \end{bmatrix} = \begin{bmatrix} 80 \\ 0 \end{bmatrix} $$
+
+Con la calculadora:
+
+$$ \mathbf{V}_a = (26 + j8)\ \text{V} \qquad \mathbf{V}_b = (2 - j4)\ \text{V} $$
+
+Prueba en la primera ecuación: $(2 - j1) \cdot (26 + j8) = 60 - j10$ y $j5 \cdot (2 - j4) = 20 + j10$. Suman 80. Cumple.
+
+**Paso 6.** Devuelve el aporte al tiempo. $|\mathbf{V}_b| = \sqrt{2^2 + 4^2} \approx 4.472\ \text{V}$ y el ángulo es $\arctan\dfrac{-4}{2} \approx -63.43^\circ$. El aporte de $v_1$ es $4.47\cos(5000t - 63.4^\circ)\ \text{V}$.
+
+**Paso 7.** Para el literal c), deja encendida solo $i_s$. Las dos fuentes de voltaje se cambian por cables. Ahora $\omega = 10000\ \text{rad/s}$, y las impedancias son otras: la del inductor se duplica y la del capacitor baja a la mitad.
+
+$$ j \cdot 10000\ \text{rad/s} \cdot 0.8\ \text{H} = j8\ \text{k}\Omega \qquad -j \cdot \frac{1}{10000\ \text{rad/s} \cdot (40 \times 10^{-9}\ \text{F})} = -j2.5\ \text{k}\Omega $$
+
+El fasor de la fuente es $8\ \text{mA}$.
+
+![El circuito parcial del ejercicio 4 con solo la fuente i_s encendida, en el dominio de la frecuencia a 10000 rad/s](fig-ejercicios-tipo-examen-unidad-3-e4-s3.svg)
+<!-- FIGURA:
+Tipo: circuito parcial de una superposición, en el dominio de la frecuencia, con un rótulo encima. Mismo dibujo que fig-ejercicios-tipo-examen-unidad-3-e4.svg, con los cambios que se indican en los otros campos. Todo lo que no se nombra queda igual: posiciones, puntos negros, letras de nodos y símbolo del nodo de referencia. Mide lo mismo de ancho que la figura del enunciado.
+Elementos: la fuente de voltaje de la columna 1 y la de la columna 5 se sustituyen cada una por un cable recto vertical, sin símbolo. Los demás elementos quedan igual.
+Valores: la fuente de corriente pasa a llevar a su derecha "8 mA". R_1 pasa a llevar debajo "10 kΩ", R_3 debajo "1 kΩ" y R_2 a su derecha "2 kΩ", en lugar de sus nombres. El capacitor pasa a llevar "−j2.5 kΩ" y el inductor, "j8 kΩ". Desaparecen los rótulos "v_1(t)" y "16 V".
+Flechas: solo la de dentro de la fuente de corriente, hacia arriba, sin cambios.
+Etiquetas: todas en horizontal. Encima del circuito, centrado, el rótulo "solo i_s, a 10000 rad/s", con la i minúscula y la s como subíndice. Las letras "a" y "b" quedan igual.
+-->
+
+**Paso 8.** Ecuación del nodo $a$. Salen la de $R_1$, que ahora llega al nodo de referencia, la del capacitor y la del inductor. La fuente de corriente entra al nodo: signo −.
+
+$$ \frac{\mathbf{V}_a}{10\ \text{k}\Omega} + \frac{\mathbf{V}_a}{-j2.5\ \text{k}\Omega} + \frac{\mathbf{V}_a - \mathbf{V}_b}{j8\ \text{k}\Omega} - 8\ \text{mA} = 0\ \text{mA} $$
+
+Multiplica todo por 40.
+
+$$ 4\,\mathbf{V}_a + j16\,\mathbf{V}_a - j5 \cdot (\mathbf{V}_a - \mathbf{V}_b) - 320 = 0 \qquad (4 + j11)\,\mathbf{V}_a + j5\,\mathbf{V}_b = 320 $$
+
+**Paso 9.** Ecuación del nodo $b$. Multiplica todo por 8.
+
+$$ \frac{\mathbf{V}_b - \mathbf{V}_a}{j8\ \text{k}\Omega} + \frac{\mathbf{V}_b}{2\ \text{k}\Omega} + \frac{\mathbf{V}_b}{1\ \text{k}\Omega} = 0\ \text{mA} \qquad j1\,\mathbf{V}_a + (12 - j1)\,\mathbf{V}_b = 0 $$
+
+**Paso 10.** El sistema, en forma matricial:
+
+$$ \begin{bmatrix} 4 + j11 & j5 \\ j1 & 12 - j1 \end{bmatrix} \begin{bmatrix} \mathbf{V}_a \\ \mathbf{V}_b \end{bmatrix} = \begin{bmatrix} 320 \\ 0 \end{bmatrix} $$
+
+Con la calculadora:
+
+$$ \mathbf{V}_a = (10 - j25)\ \text{V} \qquad \mathbf{V}_b = (-2 - j1)\ \text{V} $$
+
+Prueba en la primera ecuación: $(4 + j11) \cdot (10 - j25) = 315 + j10$ y $j5 \cdot (-2 - j1) = 5 - j10$. Suman 320. Cumple.
+
+**Paso 11.** Devuelve el aporte al tiempo. $|\mathbf{V}_b| = \sqrt{2^2 + 1^2} \approx 2.236\ \text{V}$. El número está en el tercer cuadrante: $\arctan\dfrac{-1}{-2} \approx 26.57^\circ$, y el ángulo es $26.57^\circ - 180^\circ = -153.43^\circ$. El aporte de $i_s$ es $2.24\cos(10000t - 153.4^\circ)\ \text{V}$.
+
+**Paso 12.** Para el literal d), suma los tres aportes en el tiempo, con la parte de DC primero.
+
+$$ v_b(t) = 10\ \text{V} + 4.47\cos(5000t - 63.4^\circ)\ \text{V} + 2.24\cos(10000t - 153.4^\circ)\ \text{V} $$
+
+**Paso 13.** Para el literal e), cada coseno vale como mínimo $-1$. Aunque los dos llegaran a $-1$ en el mismo instante, el voltaje valdría
+
+$$ 10\ \text{V} - 4.47\ \text{V} - 2.24\ \text{V} = 3.29\ \text{V} $$
+
+$v_b(t)$ nunca puede bajar de 3.29 V, así que no es negativo en ningún instante. Por la misma razón, nunca pasa de $10 + 4.47 + 2.24 = 16.71\ \text{V}$.
+
+**Paso 14.** Para el literal f), las dos fuentes sinusoidales tendrían la misma frecuencia, 5000 rad/s. Entonces sus aportes sí se suman como fasores, y las impedancias son las del literal b). No hace falta otro sistema. La fuente $v_1$ en serie con $R_1$ se puede transformar en una fuente de corriente de $\dfrac{40\ \text{V}}{10\ \text{k}\Omega} = 4\ \text{mA}$ en paralelo con $R_1$, con la flecha hacia el nodo $a$. La fuente $i_s$ entra al mismo nodo, con el mismo $R_1$ hacia el nodo de referencia cuando $v_1$ está apagada, y vale 8 mA: el doble. Como el circuito es lineal, su aporte es el doble del de $v_1$.
+
+$$ 2 \cdot (2 - j4) = (4 - j8)\ \text{V} \qquad (2 - j4) + (4 - j8) = (6 - j12)\ \text{V} $$
+
+$|6 - j12| = \sqrt{6^2 + 12^2} \approx 13.42\ \text{V}$, con el mismo ángulo de $-63.43^\circ$.
+
+$$ v_b(t) = 10\ \text{V} + 13.4\cos(5000t - 63.4^\circ)\ \text{V} $$
+
+**Comprobación.** El aporte de $v_1$, con la LCK en el nodo $b$: llega por el inductor $\dfrac{(26 + j8) - (2 - j4)}{j4} = \dfrac{24 + j12}{j4} = (3 - j6)\ \text{mA}$, y salen $\dfrac{2 - j4}{2} = (1 - j2)\ \text{mA}$ por $R_2$ y $(2 - j4)\ \text{mA}$ por $R_3$, que suman $(3 - j6)\ \text{mA}$. Coincide. El aporte de $i_s$: llega $\dfrac{(10 - j25) - (-2 - j1)}{j8} = \dfrac{12 - j24}{j8} = (-3 - j1.5)\ \text{mA}$, y salen $(-1 - j0.5)\ \text{mA}$ y $(-2 - j1)\ \text{mA}$, que suman lo mismo. Coincide.
+
+**Respuesta:** a) $\boxed{10\ \text{V}}$ b) $\boxed{\mathbf{V}_a = (26 + j8)\ \text{V}}$ y $\boxed{\mathbf{V}_b = (2 - j4)\ \text{V}}$ c) $\boxed{\mathbf{V}_b = (-2 - j1)\ \text{V}}$, con $\mathbf{V}_a = (10 - j25)\ \text{V}$. d) $\boxed{v_b(t) = 10\ \text{V} + 4.47\cos(5000t - 63.4^\circ)\ \text{V} + 2.24\cos(10000t - 153.4^\circ)\ \text{V}}$ e) No: nunca puede bajar de 3.29 V. f) $\boxed{v_b(t) = 10\ \text{V} + 13.4\cos(5000t - 63.4^\circ)\ \text{V}}$
+:::
+
+### Ejercicio 5 (nivel 3)
+
+En el circuito de la figura, $v_s(t) = 60\cos(2000t)\ \text{V}$. La fuente de corriente dependiente vale $0.25\ \text{mS} \cdot v_x(t)$, donde $v_x(t)$ es el voltaje del capacitor, con el + en el nodo $c$. Entre los terminales $a$ y $b$ no hay nada conectado.
+
+a) Pasa el circuito al dominio de la frecuencia y calcula $\mathbf{V}_{\text{Th}}$, el voltaje de circuito abierto entre $a$ y $b$.
+
+b) Calcula $\mathbf{I}_{\text{N}}$, la corriente de cortocircuito de $a$ hacia $b$.
+
+c) Calcula $\mathbf{Z}_{\text{Th}}$. Di si es inductiva o capacitiva y a qué resistor y qué inductor o capacitor en serie equivale a esta frecuencia.
+
+d) Un compañero calcula $\mathbf{Z}_{\text{Th}}$ de otra manera: apaga la fuente $v_s$, borra la fuente dependiente y combina las impedancias que quedan. Calcula lo que obtiene y explica por qué está mal.
+
+e) Entre $a$ y $b$ se conecta un capacitor. Calcula la capacitancia que deja su corriente en fase con $\mathbf{V}_{\text{Th}}$. Con ese capacitor, escribe su corriente $i(t)$, de $a$ hacia $b$, y calcula el fasor de su voltaje.
+
+f) Si en lugar del capacitor se conecta un resistor de 3 kΩ, ¿cuál es el fasor de su corriente y qué amplitud tiene?
+
+![Un circuito con una fuente sinusoidal, un resistor, un capacitor, un inductor y una fuente de corriente dependiente, con los terminales a y b a la derecha, en el dominio del tiempo](fig-ejercicios-tipo-examen-unidad-3-e5.svg)
+<!-- FIGURA:
+Tipo: circuito de dos ventanas con dos terminales sueltos a la derecha, en el dominio del tiempo, con la letra de un nodo y un par de signos de voltaje de control. Mide 520 unidades de ancho: es más ancha que una figura de lección y se ve con desplazamiento horizontal dentro de su contenedor. El circuito tiene una línea de arriba, una línea de abajo y tres verticales repartidas a distancias iguales: columna 1 (el lado izquierdo), columna 2 y columna 3. A la derecha de la columna 3, la línea de arriba y la línea de abajo siguen un tramo más y terminan cada una en un terminal suelto. La línea de arriba tiene dos tramos con elementos: el primero entre las columnas 1 y 2 y el segundo entre las columnas 2 y 3. No lleva símbolo del nodo de referencia, arcos ni flechas encima de los cables.
+Elementos: cinco elementos. Columna 1: una fuente de voltaje independiente vertical (círculo con el signo + dentro, en su mitad superior, y el signo − dentro, en su mitad inferior). Columna 2: un capacitor vertical (dos líneas rectas paralelas, horizontales y del mismo largo, separadas por un espacio pequeño, con un cable que llega a cada una por fuera). Columna 3: una fuente de corriente dependiente vertical (rombo con una flecha dentro). Línea de arriba: en el primer tramo, un resistor horizontal (zigzag); en el segundo tramo, un inductor horizontal (cuatro semicírculos seguidos, uno al lado del otro y todos hacia arriba). La línea de abajo es un cable recto, sin elementos. Uniones: el extremo superior de la fuente se une, pasando por la esquina superior izquierda, al extremo izquierdo del resistor. El extremo derecho del resistor llega a un punto negro de unión en la línea de arriba, sobre la columna 2; de ahí baja un cable al capacitor y sigue otro hacia el inductor. El extremo derecho del inductor llega a otro punto negro en la línea de arriba, sobre la columna 3; de ahí baja un cable al extremo superior de la fuente dependiente y sigue otro, horizontal, hacia la derecha, que termina en un círculo pequeño sin relleno: el terminal a. La línea de abajo va de la esquina inferior izquierda hacia la derecha, tiene un punto negro donde llega el capacitor y otro donde llega la fuente dependiente, y sigue hasta otro círculo pequeño sin relleno, en la misma vertical que el terminal a: el terminal b. Entre los dos terminales no hay nada conectado. Hay cuatro puntos negros.
+Valores: la fuente de la columna 1 lleva a su izquierda "v_s(t)", con la v minúscula y la s como subíndice. El resistor lleva debajo "2 kΩ". El inductor lleva debajo "1 H". El capacitor lleva a su derecha "125 nF", a la altura de su mitad. La fuente dependiente lleva a su izquierda, dentro de la segunda ventana, el rótulo "0.25 mS · v_x" partido en dos líneas: "0.25 mS ·" arriba y "v_x" debajo; la v es minúscula y la x es un subíndice.
+Flechas: solo la que va dentro del rombo de la fuente dependiente: es vertical y apunta hacia arriba, hacia la línea de arriba.
+Etiquetas: todas en horizontal. El capacitor lleva a su izquierda, dentro de la primera ventana, el signo + junto a su extremo superior y el signo − junto a su extremo inferior, con "v_x" entre los dos. La letra "c" encima del punto negro de arriba de la columna 2. La letra "a" a la derecha del terminal de arriba y la letra "b" a la derecha del terminal de abajo. Las tres en minúscula y cursiva.
+-->
+
+:::solucion
+**Paso 1.** Pasa al dominio de la frecuencia, con $\omega = 2000\ \text{rad/s}$. El fasor de la fuente es $60\ \text{V}$.
+
+$$ j \cdot 2000\ \text{rad/s} \cdot 1\ \text{H} = j2000\ \Omega = j2\ \text{k}\Omega $$
+
+$$ 2000\ \text{rad/s} \cdot (125 \times 10^{-9}\ \text{F}) = 0.00025\ \text{S} \qquad -j \cdot \frac{1}{0.00025\ \text{S}} = -j4\ \text{k}\Omega $$
+
+El nodo de referencia es el cable de abajo, que es también el terminal $b$. El voltaje de control es el del nodo $c$: $\mathbf{V}_x = \mathbf{V}_c$. La fuente dependiente vale $0.25\ \text{mS} \cdot \mathbf{V}_c$ y entra al nodo $a$.
+
+**Paso 2.** Para el literal a), entre $a$ y $b$ no hay nada. Ecuación del nodo $c$: salen tres corrientes, por el resistor, por el capacitor y por el inductor.
+
+$$ \frac{\mathbf{V}_c - 60\ \text{V}}{2\ \text{k}\Omega} + \frac{\mathbf{V}_c}{-j4\ \text{k}\Omega} + \frac{\mathbf{V}_c - \mathbf{V}_a}{j2\ \text{k}\Omega} = 0\ \text{mA} $$
+
+Con los voltajes en voltios y las impedancias en kiloohmios, cada término sale en miliamperios. Multiplica todo por 4.
+
+$$ 2 \cdot (\mathbf{V}_c - 60) + j1\,\mathbf{V}_c - j2 \cdot (\mathbf{V}_c - \mathbf{V}_a) = 0 \qquad (2 - j1)\,\mathbf{V}_c + j2\,\mathbf{V}_a = 120 $$
+
+**Paso 3.** Ecuación del nodo $a$. Sale la corriente del inductor y entra la de la fuente dependiente, con signo −. Milisiemens por voltios da miliamperios.
+
+$$ \frac{\mathbf{V}_a - \mathbf{V}_c}{j2\ \text{k}\Omega} - 0.25\ \text{mS} \cdot \mathbf{V}_c = 0\ \text{mA} $$
+
+Multiplica todo por 4.
+
+$$ -j2 \cdot (\mathbf{V}_a - \mathbf{V}_c) - \mathbf{V}_c = 0 \qquad (-1 + j2)\,\mathbf{V}_c - j2\,\mathbf{V}_a = 0 $$
+
+**Paso 4.** El sistema, en el orden $\mathbf{V}_c$, $\mathbf{V}_a$, y en forma matricial:
+
+$$ \begin{bmatrix} 2 - j1 & j2 \\ -1 + j2 & -j2 \end{bmatrix} \begin{bmatrix} \mathbf{V}_c \\ \mathbf{V}_a \end{bmatrix} = \begin{bmatrix} 120 \\ 0 \end{bmatrix} $$
+
+Con la calculadora:
+
+$$ \mathbf{V}_c = (60 - j60)\ \text{V} \qquad \mathbf{V}_a = (90 - j30)\ \text{V} $$
+
+Prueba en la primera ecuación: $(2 - j1) \cdot (60 - j60) = 60 - j180$ y $j2 \cdot (90 - j30) = 60 + j180$. Suman 120. Cumple. El voltaje de circuito abierto es el del nodo $a$: $\mathbf{V}_{\text{Th}} = (90 - j30)\ \text{V}$.
+
+**Paso 5.** Para el literal b), une $a$ y $b$ con un cable. Ahora $\mathbf{V}_a = 0$, y el voltaje del nodo $c$ cambia: hay que calcularlo otra vez.
+
+![El circuito del ejercicio 5 en el dominio de la frecuencia, con los terminales a y b unidos por un cable](fig-ejercicios-tipo-examen-unidad-3-e5-s1.svg)
+<!-- FIGURA:
+Tipo: circuito en el dominio de la frecuencia con un cable de cortocircuito entre los terminales. Mismo dibujo que fig-ejercicios-tipo-examen-unidad-3-e5.svg, con los cambios que se indican en los otros campos. Todo lo que no se nombra queda igual: posiciones, símbolos, puntos negros y la letra c. Mide lo mismo de ancho que la figura del enunciado.
+Elementos: los mismos cinco elementos. Se añade un cable recto vertical que une el terminal a con el terminal b.
+Valores: la fuente pasa a llevar "60 V". El inductor pasa a llevar debajo "j2 kΩ" y el capacitor, a su derecha, "−j4 kΩ". El resistor conserva "2 kΩ". El rótulo de la fuente dependiente pasa a ser "0.25 mS ·" arriba y "V_x" debajo, con la V en negrita recta y la x como subíndice.
+Flechas: la de dentro del rombo queda igual. Se añade una flecha sobre el cable nuevo, que apunta hacia abajo, de a hacia b, con el rótulo "I_N" a su derecha: la I va en negrita recta y la N es un subíndice en texto recto.
+Etiquetas: todas en horizontal. Entre los signos + y − del capacitor, el rótulo pasa a ser "V_x", con la V en negrita recta. La letra "a" pasa a ir encima de su terminal y la letra "b", debajo del suyo.
+-->
+
+$$ \frac{\mathbf{V}_c - 60\ \text{V}}{2\ \text{k}\Omega} + \frac{\mathbf{V}_c}{-j4\ \text{k}\Omega} + \frac{\mathbf{V}_c}{j2\ \text{k}\Omega} = 0\ \text{mA} $$
+
+Multiplica todo por 4.
+
+$$ 2 \cdot (\mathbf{V}_c - 60) + j1\,\mathbf{V}_c - j2\,\mathbf{V}_c = 0 \qquad (2 - j1)\,\mathbf{V}_c = 120 $$
+
+$$ \mathbf{V}_c = \frac{120 \cdot (2 + j1)}{2^2 + 1^2} = (48 + j24)\ \text{V} $$
+
+**Paso 6.** Por el cable pasan la corriente del inductor, de $c$ hacia $a$, y la de la fuente dependiente.
+
+$$ \frac{48 + j24}{j2} = (12 - j24)\ \text{mA} \qquad 0.25 \cdot (48 + j24) = (12 + j6)\ \text{mA} $$
+
+$$ \mathbf{I}_{\text{N}} = (12 - j24) + (12 + j6) = (24 - j18)\ \text{mA} $$
+
+**Paso 7.** Para el literal c), divide. Voltios entre miliamperios da kiloohmios.
+
+$$ \mathbf{Z}_{\text{Th}} = \frac{\mathbf{V}_{\text{Th}}}{\mathbf{I}_{\text{N}}} = \frac{90 - j30}{24 - j18} = \frac{(90 - j30) \cdot (24 + j18)}{24^2 + 18^2} = \frac{2700 + j900}{900} = (3 + j1)\ \text{k}\Omega $$
+
+La reactancia es positiva: es inductiva. Equivale a un resistor de 3 kΩ en serie con un inductor de reactancia $1\ \text{k}\Omega = 1000\ \Omega$. Ohmios entre radianes por segundo da henrios.
+
+$$ L = \frac{1000\ \Omega}{2000\ \text{rad/s}} = 0.5\ \text{H} = 500\ \text{mH} $$
+
+![El equivalente de Thévenin y el equivalente de Norton del circuito del ejercicio 5](fig-ejercicios-tipo-examen-unidad-3-e5-s2.svg)
+<!-- FIGURA:
+Tipo: dos circuitos equivalentes apilados, uno debajo del otro, con el signo "=" grande entre los dos. Los dos en el dominio de la frecuencia y con dos terminales sueltos a la derecha. Mide 340 unidades de ancho. Arriba va el equivalente de Thévenin y abajo, el de Norton.
+Elementos: Circuito de arriba: a la izquierda, una fuente de voltaje independiente vertical (círculo con el signo + dentro, en su mitad superior, y el signo − dentro, en su mitad inferior); arriba, en horizontal, una impedancia cualquiera (rectángulo pequeño y vacío, de línea continua, en línea con el cable). El extremo superior de la fuente se une, pasando por la esquina superior izquierda, al extremo izquierdo del rectángulo; del extremo derecho del rectángulo sale un cable horizontal hasta un círculo pequeño sin relleno, el terminal a. Del extremo inferior de la fuente sale un cable que pasa por la esquina inferior izquierda y sigue en horizontal hasta otro círculo pequeño sin relleno, el terminal b, en la misma vertical que a. Sin puntos negros. Circuito de abajo: a la izquierda, una fuente de corriente independiente vertical (círculo con una flecha dentro); a su derecha, una impedancia cualquiera vertical (rectángulo pequeño y vacío). El cable superior une el extremo superior de la fuente con un punto negro situado sobre el rectángulo, del que baja un cable al rectángulo, y sigue hasta el terminal a. El cable inferior une el extremo inferior de la fuente con un punto negro situado bajo el rectángulo y sigue hasta el terminal b. Dos puntos negros. Los terminales están en la misma vertical en los dos circuitos.
+Valores: Circuito de arriba: la fuente lleva a su izquierda "(90 − j30) V" y el rectángulo lleva debajo "(3 + j1) kΩ". Circuito de abajo: la fuente lleva a su izquierda "(24 − j18) mA" y el rectángulo lleva a su derecha "(3 + j1) kΩ".
+Flechas: solo la de dentro de la fuente de corriente, que apunta hacia arriba.
+Etiquetas: todas en horizontal. Un signo "=" grande, centrado, entre los dos circuitos. En los dos, la letra "a" a la derecha del terminal de arriba y la letra "b" a la derecha del terminal de abajo.
+-->
+
+**Paso 8.** Para el literal d), haz lo que hizo el compañero. Con la fuente $v_s$ cambiada por un cable y sin la fuente dependiente, desde $a$ y $b$ se ve el inductor en serie con el paralelo del resistor y el capacitor.
+
+$$ \frac{2 \cdot (-j4)}{2 - j4}\ \text{k}\Omega = \frac{-j8 \cdot (2 + j4)}{2^2 + 4^2}\ \text{k}\Omega = (1.6 - j0.8)\ \text{k}\Omega \qquad (1.6 - j0.8) + j2 = (1.6 + j1.2)\ \text{k}\Omega $$
+
+No es $(3 + j1)\ \text{k}\Omega$. El error es borrar la fuente dependiente. Una fuente dependiente no se apaga: mientras haya voltaje en el capacitor, sigue entregando corriente, y esa corriente cambia lo que se ve desde los terminales. Con fuentes dependientes, la impedancia de Thévenin sale de dividir el voltaje de circuito abierto entre la corriente de cortocircuito.
+
+**Paso 9.** Para el literal e), usa el equivalente de Thévenin. El capacitor queda en serie con $\mathbf{Z}_{\text{Th}}$. La corriente está en fase con $\mathbf{V}_{\text{Th}}$ si la impedancia total es real, es decir, si la reactancia del capacitor cancela la de $\mathbf{Z}_{\text{Th}}$: tiene que ser de $-1\ \text{k}\Omega$.
+
+$$ \frac{1}{\omega C} = 1000\ \Omega \qquad C = \frac{1}{2000\ \text{rad/s} \cdot 1000\ \Omega} = 5 \times 10^{-7}\ \text{F} = 500\ \text{nF} $$
+
+![El equivalente de Thévenin del ejercicio 5 con un capacitor conectado entre a y b](fig-ejercicios-tipo-examen-unidad-3-e5-s3.svg)
+<!-- FIGURA:
+Tipo: circuito de una sola ventana en el dominio de la frecuencia: el equivalente de Thévenin con un capacitor conectado entre sus terminales. Mide 340 unidades de ancho. No lleva arco de recorrido ni símbolo del nodo de referencia.
+Elementos: tres elementos. En el lado izquierdo, una fuente de voltaje independiente vertical (círculo con el signo + dentro, en su mitad superior, y el signo − dentro, en su mitad inferior). En el lado superior, una impedancia cualquiera horizontal (rectángulo pequeño y vacío, de línea continua, en línea con el cable), colocada hacia la izquierda, de modo que entre su extremo derecho y la esquina superior derecha queda cable con largo suficiente para una flecha. En el lado derecho, un capacitor vertical (dos líneas rectas paralelas, horizontales). El lado inferior es un cable recto. Los tres elementos quedan en serie. En la esquina superior derecha y en la esquina inferior derecha hay un círculo pequeño sin relleno sobre el cable: son los terminales a y b, por los que el cable sigue hasta el capacitor. No hay puntos negros.
+Valores: la fuente lleva a su izquierda "(90 − j30) V". El rectángulo lleva debajo "(3 + j1) kΩ". El capacitor lleva a su derecha "−j1 kΩ", a la altura de su mitad.
+Flechas: una flecha de corriente encima del cable del lado superior que queda entre el rectángulo y el terminal a; apunta hacia la derecha; lleva encima el rótulo "I", en negrita recta.
+Etiquetas: todas en horizontal. La letra "a" encima del terminal de arriba y la letra "b" debajo del terminal de abajo. A la izquierda del capacitor, dentro de la ventana, el signo + junto a su extremo superior y el signo − junto a su extremo inferior, con "V" en negrita recta entre los dos.
+-->
+
+**Paso 10.** Con ese capacitor, la impedancia total es $3 + j1 - j1 = 3\ \text{k}\Omega$.
+
+$$ \mathbf{I} = \frac{90 - j30}{3} = (30 - j10)\ \text{mA} $$
+
+$|\mathbf{I}| = \sqrt{30^2 + 10^2} \approx 31.62\ \text{mA}$ y el ángulo es $\arctan\dfrac{-10}{30} \approx -18.43^\circ$, el mismo de $\mathbf{V}_{\text{Th}}$.
+
+$$ i(t) = 31.6\cos(2000t - 18.4^\circ)\ \text{mA} $$
+
+**Paso 11.** El voltaje del capacitor, con el + en $a$.
+
+$$ \mathbf{V} = -j1 \cdot (30 - j10) = (-10 - j30)\ \text{V} $$
+
+**Paso 12.** Para el literal f), el resistor queda en serie con $\mathbf{Z}_{\text{Th}}$: la impedancia total es $(6 + j1)\ \text{k}\Omega$.
+
+$$ \mathbf{I} = \frac{90 - j30}{6 + j1} = \frac{(90 - j30) \cdot (6 - j1)}{6^2 + 1^2} = \frac{510 - j270}{37} \approx (13.8 - j7.30)\ \text{mA} $$
+
+$$ |\mathbf{I}| \approx \sqrt{13.78^2 + 7.297^2} \approx 15.6\ \text{mA} $$
+
+**Comprobación.** El literal e), en el circuito original, con el capacitor de $-j1\ \text{k}\Omega$ entre $a$ y $b$ y $\mathbf{V}_a = (-10 - j30)\ \text{V}$. Si el equivalente es correcto, la LCK se tiene que cumplir en los dos nodos. En el nodo $a$, la corriente del capacitor nuevo es $(30 - j10)\ \text{mA}$, y tiene que ser la del inductor más la de la fuente dependiente: $\dfrac{\mathbf{V}_c - \mathbf{V}_a}{j2} + 0.25\,\mathbf{V}_c = 30 - j10$. Multiplica por 4: $(1 - j2)\,\mathbf{V}_c + j2\,\mathbf{V}_a = 120 - j40$, y como $j2 \cdot (-10 - j30) = 60 - j20$, queda $(1 - j2)\,\mathbf{V}_c = 60 - j20$, de donde $\mathbf{V}_c = \dfrac{(60 - j20) \cdot (1 + j2)}{5} = (20 + j20)\ \text{V}$. En el nodo $c$, con ese valor: $\dfrac{20 + j20 - 60}{2} = (-20 + j10)\ \text{mA}$, $\dfrac{20 + j20}{-j4} = (-5 + j5)\ \text{mA}$ y $\dfrac{(20 + j20) - (-10 - j30)}{j2} = (25 - j15)\ \text{mA}$. La suma es cero. Cumple.
+
+**Respuesta:** a) $\boxed{\mathbf{V}_{\text{Th}} = (90 - j30)\ \text{V}}$ b) $\boxed{\mathbf{I}_{\text{N}} = (24 - j18)\ \text{mA}}$ c) $\boxed{\mathbf{Z}_{\text{Th}} = (3 + j1)\ \text{k}\Omega}$, inductiva: 3 kΩ en serie con 500 mH. d) Obtiene $(1.6 + j1.2)\ \text{k}\Omega$, que está mal: una fuente dependiente no se apaga ni se borra. e) $\boxed{C = 500\ \text{nF}}$, $\boxed{i(t) = 31.6\cos(2000t - 18.4^\circ)\ \text{mA}}$ y $\boxed{\mathbf{V} = (-10 - j30)\ \text{V}}$ f) $\boxed{\mathbf{I} \approx (13.8 - j7.30)\ \text{mA}}$, con $\boxed{15.6\ \text{mA}}$ de amplitud.
+:::

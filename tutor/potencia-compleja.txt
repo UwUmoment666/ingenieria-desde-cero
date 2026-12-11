@@ -1,0 +1,274 @@
+# Potencia compleja
+
+Ya tienes dos potencias para cada elemento: la activa, $P$, y la reactiva, $Q$. Calcularlas por separado, con un coseno y un seno, es lento. En esta lección aprendes a sacarlas juntas, con una sola multiplicación de fasores, y a usarlas para comprobar un circuito entero.
+
+## La idea
+
+En la Unidad 3, un número complejo te sirvió para guardar dos datos de una sinusoide, la amplitud y la fase, en un solo fasor. Aquí pasa lo mismo con la potencia. $P$ y $Q$ son dos números reales que siempre van juntos, y un número complejo puede llevar uno en su parte real y el otro en su parte imaginaria. Ese número es la potencia compleja.
+
+:::analogia
+Para decirle a alguien dónde queda una casa puedes darle dos datos sueltos: "tres cuadras al este" y "cuatro cuadras al norte". O puedes marcarle un punto en el mapa, que guarda los dos datos a la vez y además le muestra la distancia en línea recta. La potencia compleja es ese punto: guarda $P$ y $Q$, y su distancia al origen también significa algo.
+:::
+
+Lo mejor es que no hace falta calcular primero $P$ y $Q$: la potencia compleja sale directamente de los fasores del voltaje y de la corriente.
+
+## Cómo se escribe
+
+### La definición
+
+$$ \mathbf{S} = \mathbf{V}_{\text{ef}} \cdot \mathbf{I}_{\text{ef}}^* $$
+
+- $\mathbf{S}$ es la potencia compleja, en voltamperios (VA).
+- $\mathbf{V}_{\text{ef}}$ es el fasor eficaz del voltaje del elemento.
+- $\mathbf{I}_{\text{ef}}^*$ es el conjugado del fasor eficaz de su corriente.
+
+El voltaje y la corriente se marcan con la convención pasiva de signos, y entonces $\mathbf{S}$ es la potencia compleja que el elemento absorbe.
+
+Si los fasores llevan amplitudes en lugar de valores eficaces, la fórmula lleva un $\dfrac{1}{2}$ delante, como todas las de potencia:
+
+$$ \mathbf{S} = \frac{1}{2}\,\mathbf{V} \cdot \mathbf{I}^* $$
+
+### Por qué el conjugado
+
+Escribe los dos fasores en forma polar: $\mathbf{V}_{\text{ef}} = V_{\text{ef}} \angle \phi_v$ e $\mathbf{I}_{\text{ef}} = I_{\text{ef}} \angle \phi_i$. Al multiplicar dos números complejos, los ángulos se suman. Pero el ángulo que importa en la potencia es la resta, $\theta = \phi_v - \phi_i$. El conjugado le cambia el signo al ángulo de la corriente, y así el producto lleva la resta:
+
+$$ \mathbf{S} = V_{\text{ef}} \angle \phi_v \cdot I_{\text{ef}} \angle -\phi_i = V_{\text{ef}} \cdot I_{\text{ef}} \angle \theta $$
+
+### Sus dos partes
+
+Al pasar ese resultado a forma rectangular aparecen las dos fórmulas de la lección anterior:
+
+$$ \mathbf{S} = V_{\text{ef}} \cdot I_{\text{ef}} \cdot \cos\theta + j\,V_{\text{ef}} \cdot I_{\text{ef}} \cdot \sin\theta = P + jQ $$
+
+La parte real de $\mathbf{S}$ es la potencia activa y la parte imaginaria es la potencia reactiva.
+
+### La potencia aparente
+
+El módulo de la potencia compleja se llama potencia aparente:
+
+$$ |\mathbf{S}| = V_{\text{ef}} \cdot I_{\text{ef}} = \sqrt{P^2 + Q^2} $$
+
+Es el producto de los dos valores eficaces, sin mirar el desfase: lo que parecería que el elemento absorbe si solo midieras su voltaje y su corriente. Se mide en voltamperios (VA).
+
+Las tres potencias tienen la misma clase de unidad, voltios por amperios, pero cada una se escribe con su nombre para saber de cuál se habla: vatios para $P$, var para $Q$ y voltamperios para $\mathbf{S}$ y para $|\mathbf{S}|$.
+
+### El triángulo de potencias
+
+Dibujada en el plano, $\mathbf{S}$ forma un triángulo rectángulo: $P$ es el cateto horizontal, $Q$ es el vertical, $|\mathbf{S}|$ es la hipotenusa y el ángulo es $\theta$.
+
+![El triángulo de potencias de una carga de 480 W y 360 var: la potencia compleja es la hipotenusa, de 600 VA, con un ángulo de 36.9 grados](fig-potencia-compleja-01.svg)
+<!-- FIGURA:
+Tipo: triángulo de potencias, dibujado como un plano con dos ejes que se cruzan en el origen y la misma escala en los dos. Mide 340 unidades de ancho. Solo se dibuja el primer cuadrante, con un pequeño margen a la izquierda y debajo del origen.
+Elementos: eje horizontal de 0 a 600 con marcas cada 200. Eje vertical de 0 a 400 con marcas cada 200. Una flecha de línea continua con punta, del origen al punto (480, 360): es la potencia compleja. Una línea auxiliar punteada, vertical, del punto (480, 0) al punto (480, 360): es el cateto de la potencia reactiva. El cateto horizontal es el propio eje, del origen al punto (480, 0), sin línea añadida. Un arco punteado, cerca del origen, que va del eje horizontal a la flecha, girando en sentido antihorario.
+Valores: las marcas de los ejes llevan sus números: "0", "200", "400" y "600" en el horizontal; "200" y "400" en el vertical.
+Flechas: solo la descrita en Elementos. No es una flecha de corriente.
+Etiquetas: todas en horizontal. Junto al extremo derecho del eje horizontal, debajo, "P (W)". Encima del extremo superior del eje vertical, "Q (var)". Junto a la punta de la flecha, encima y a la izquierda, "S", en negrita recta. A lo largo de la flecha no va texto girado: a la izquierda de su punto medio, por encima de la flecha, "600 VA". A la derecha de la línea punteada vertical, a la altura de su mitad, "360 var". Debajo del eje horizontal, centrado en x = 240, un renglón por debajo de los números de las marcas, "480 W". Junto al arco, a su derecha, "36.9°".
+-->
+
+### Con la impedancia
+
+Si el elemento es una impedancia, $\mathbf{V}_{\text{ef}} = \mathbf{Z} \cdot \mathbf{I}_{\text{ef}}$. Al sustituir, y recordando que un número por su conjugado da el módulo al cuadrado:
+
+$$ \mathbf{S} = \mathbf{Z} \cdot I_{\text{ef}}^2 \qquad \mathbf{S} = \frac{V_{\text{ef}}^2}{\mathbf{Z}^*} $$
+
+La primera sirve cuando conoces la corriente y la segunda, cuando conoces el voltaje. En las dos, $I_{\text{ef}}$ y $V_{\text{ef}}$ son valores eficaces, números reales. Con $\mathbf{Z} = R + jX$, la primera repite lo que ya sabías: $P = R \cdot I_{\text{ef}}^2$ y $Q = X \cdot I_{\text{ef}}^2$.
+
+### Se conserva
+
+En un circuito, la suma de las potencias complejas que absorben todos los elementos es cero. Dicho de otra forma: la potencia compleja que entregan las fuentes es la suma de las que absorben los demás elementos.
+
+Como un número complejo es cero solo si sus dos partes lo son, eso vale por separado para la potencia activa y para la reactiva. Es el balance de potencias de AC, y sirve para comprobar un circuito resuelto.
+
+Lo que no se conserva es la potencia aparente. Los módulos no se suman, igual que no se sumaban las amplitudes.
+
+:::idea
+La potencia compleja de un elemento es $\mathbf{S} = \mathbf{V}_{\text{ef}} \cdot \mathbf{I}_{\text{ef}}^* = P + jQ$. Su módulo es la potencia aparente. En un circuito, lo que entregan las fuentes es lo que absorben los demás elementos, tanto en potencia activa como en reactiva.
+:::
+
+## Ejemplo guiado
+
+### Ejemplo 1. De los fasores a la potencia
+
+**Enunciado.** En una carga, con la convención pasiva de signos y fasores eficaces, $\mathbf{V}_{\text{ef}} = 120 \angle 0^\circ\ \text{V}$ e $\mathbf{I}_{\text{ef}} = 5 \angle -36.87^\circ\ \text{A}$. Calcula su potencia compleja y su potencia aparente.
+
+**Paso 1. Pasa la corriente a forma rectangular.** $5\cos(-36.87^\circ) = 4$ y $5\sin(-36.87^\circ) = -3$, así que $\mathbf{I}_{\text{ef}} = (4 - j3)\ \text{A}$.
+
+**Paso 2. Conjuga la corriente.** $\mathbf{I}_{\text{ef}}^* = (4 + j3)\ \text{A}$.
+
+**Paso 3. Multiplica.** Voltios por amperios da voltamperios.
+
+$$ \mathbf{S} = 120\ \text{V} \cdot (4 + j3)\ \text{A} = (480 + j360)\ \text{VA} $$
+
+La carga absorbe 480 W y 360 var.
+
+**Paso 4. Calcula la potencia aparente.**
+
+$$ |\mathbf{S}| = \sqrt{480^2 + 360^2}\ \text{VA} = 600\ \text{VA} $$
+
+**Comprobación.** Es la carga del Ejemplo 1 de "Potencia activa y potencia reactiva", donde salieron 480 W y 360 var con el coseno y el seno. Y la potencia aparente, por su otra fórmula: $120\ \text{V} \cdot 5\ \text{A} = 600\ \text{VA}$. Coinciden.
+
+**Respuesta:** $\boxed{\mathbf{S} = (480 + j360)\ \text{VA}}$ y $\boxed{|\mathbf{S}| = 600\ \text{VA}}$
+
+### Ejemplo 2. El balance de potencias
+
+**Enunciado.** El circuito de la figura es el del Ejemplo 2 de "Análisis de circuitos en estado sinusoidal estable", con fasores de amplitud. Allí salieron las corrientes de malla $\mathbf{I}_1 = (2 - j2)\ \text{mA}$ e $\mathbf{I}_2 = j2\ \text{mA}$. Calcula la potencia compleja de cada elemento y comprueba el balance de potencias.
+
+![Un circuito de dos mallas con una fuente de voltaje, dos resistores, un inductor y un capacitor, en el dominio de la frecuencia, con las dos corrientes de malla](fig-potencia-compleja-02.svg)
+<!-- FIGURA:
+Tipo: circuito rectangular con dos ventanas, en el dominio de la frecuencia, con dos arcos de corriente de malla. Mide 340 unidades de ancho. No lleva flechas encima de los cables, letras de nodos, símbolo del nodo de referencia ni signos de polaridad fuera de la fuente.
+Elementos: cinco elementos. En el lado izquierdo del rectángulo, una fuente de voltaje independiente vertical (círculo con el signo + dentro, en su mitad superior, y el signo − dentro, en su mitad inferior). En el lado superior hay dos elementos horizontales: en la mitad izquierda, un resistor (zigzag); en la mitad derecha, un capacitor horizontal (dos líneas rectas paralelas, verticales y del mismo largo, separadas por un espacio pequeño, con un cable que llega a cada una por fuera). En el centro, un inductor vertical (cuatro semicírculos seguidos, uno debajo del otro y todos hacia la derecha), que va del lado superior al lado inferior y divide el rectángulo en dos ventanas. En el lado derecho del rectángulo, un resistor vertical. El lado inferior es un cable recto, sin elementos. Uniones: el extremo superior de la fuente se une, pasando por la esquina superior izquierda, al extremo izquierdo del resistor horizontal. El extremo derecho de ese resistor llega a un punto negro de unión en el lado superior, en la misma vertical que el inductor. De ese punto sale un tramo hacia abajo, hasta el extremo superior del inductor, y otro hacia la derecha, hasta el extremo izquierdo del capacitor. El extremo derecho del capacitor se une, pasando por la esquina superior derecha, al extremo superior del resistor vertical. Los extremos inferiores de la fuente, del inductor y del resistor vertical se unen por el cable inferior, que tiene un punto negro de unión donde llega el inductor. Hay dos puntos negros en total.
+Valores: la fuente lleva a su izquierda el rótulo "12∠0° V". El resistor horizontal lleva debajo "2 kΩ". El capacitor lleva debajo "−j4 kΩ". El inductor lleva a su derecha "j2 kΩ", a la altura de su tercio superior. El resistor vertical lleva a su derecha, por fuera del rectángulo, "2 kΩ".
+Flechas: dos arcos de corriente de malla, de línea continua con punta, casi un círculo completo cada uno, en sentido horario, uno centrado en cada ventana, sin tocar elementos, cables ni rótulos. El de la ventana izquierda lleva en su centro el rótulo "I_1" y el de la ventana derecha, "I_2", con la I en negrita recta y el número como subíndice. El rótulo "j2 kΩ" del inductor queda fuera del arco de la ventana derecha.
+Etiquetas: ninguna más. Todos los rótulos van en horizontal. No hay contorno alrededor de las ventanas.
+-->
+
+Los fasores llevan amplitudes, así que todas las potencias llevan el $\dfrac{1}{2}$. Con voltios, miliamperios y kiloohmios, salen en mVA.
+
+**Paso 1. Calcula lo que entrega la fuente.** La corriente $\mathbf{I}_1$ sale por su terminal +: no se cumple la convención pasiva de signos, así que la fuente absorbe $-\dfrac{1}{2}\,\mathbf{V} \cdot \mathbf{I}_1^*$ y entrega lo mismo con signo positivo.
+
+$$ \frac{1}{2} \cdot 12\ \text{V} \cdot (2 + j2)\ \text{mA} = (12 + j12)\ \text{mVA} $$
+
+La fuente entrega 12 mW y 12 mvar.
+
+**Paso 2. Calcula la potencia de cada impedancia.** Con amplitudes, $\mathbf{S} = \dfrac{1}{2}\,\mathbf{Z} \cdot I_m^2$, donde $I_m$ es el módulo del fasor de la corriente del elemento. Hacen falta tres módulos al cuadrado:
+
+- Resistor de la izquierda, con $\mathbf{I}_1 = (2 - j2)\ \text{mA}$: $2^2 + 2^2 = 8$.
+- Inductor, con $\mathbf{I}_1 - \mathbf{I}_2 = (2 - j4)\ \text{mA}$: $2^2 + 4^2 = 20$.
+- Capacitor y resistor de la derecha, con $\mathbf{I}_2 = j2\ \text{mA}$: $2^2 = 4$.
+
+| Elemento | $\dfrac{1}{2}\,\mathbf{Z} \cdot I_m^2$ | $\mathbf{S}$ |
+|---|---|---|
+| Resistor de la izquierda | $\dfrac{1}{2} \cdot 2 \cdot 8$ | 8 mVA |
+| Inductor | $\dfrac{1}{2} \cdot j2 \cdot 20$ | $j20$ mVA |
+| Capacitor | $\dfrac{1}{2} \cdot (-j4) \cdot 4$ | $-j8$ mVA |
+| Resistor de la derecha | $\dfrac{1}{2} \cdot 2 \cdot 4$ | 4 mVA |
+
+La parte real de cada una es su potencia activa y la imaginaria, su potencia reactiva: los resistores absorben 8 mW y 4 mW; el inductor, 20 mvar; el capacitor, −8 mvar.
+
+**Paso 3. Suma lo que absorben.** Potencia activa: $8 + 4 = 12\ \text{mW}$. Potencia reactiva: $20 + (-8) = 12\ \text{mvar}$.
+
+**Comprobación.** Lo que absorben las cuatro impedancias, $(12 + j12)\ \text{mVA}$, es lo que entrega la fuente. El balance se cumple en la potencia activa y en la reactiva, y eso confirma las corrientes de malla.
+
+**Respuesta:** la fuente entrega $\boxed{(12 + j12)\ \text{mVA}}$; los resistores absorben $\boxed{8\ \text{mW}}$ y $\boxed{4\ \text{mW}}$; el inductor, $\boxed{20\ \text{mvar}}$; el capacitor, $\boxed{-8\ \text{mvar}}$
+
+## Errores comunes
+
+:::cuidado
+- **Olvidar el conjugado.** $\mathbf{V}_{\text{ef}} \cdot \mathbf{I}_{\text{ef}}$, sin conjugar, suma los ángulos y no da ninguna potencia.
+- **Conjugar el voltaje en lugar de la corriente.** $P$ sale igual, pero $Q$ sale con el signo cambiado.
+- **Olvidar el $\dfrac{1}{2}$ con fasores de amplitud.** O ponerlo con fasores eficaces.
+- **Sumar potencias aparentes.** Se suman las potencias complejas, parte real con parte real e imaginaria con imaginaria. El módulo se calcula al final.
+- **Escribir la potencia compleja o la aparente en vatios.** Van en voltamperios.
+- **Usar un fasor dentro de $\mathbf{Z} \cdot I_{\text{ef}}^2$.** Ahí $I_{\text{ef}}$ es el valor eficaz, un número real. El cuadrado de un fasor no sirve.
+:::
+
+## En la práctica
+
+:::practica
+Los transformadores y los generadores se describen por su potencia aparente, en voltamperios, y no por su potencia activa. La razón es que lo que los limita es cuánto voltaje aguantan y cuánta corriente pueden llevar, sea cual sea el desfase entre los dos.
+
+El balance de potencias es la comprobación más completa de un circuito de AC: usa todos los voltajes y todas las corrientes a la vez. Si la potencia activa cuadra y la reactiva no, casi siempre hay un signo mal puesto en un capacitor o un conjugado olvidado.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+En un elemento, con la convención pasiva de signos y fasores de amplitud, $\mathbf{V} = 10 \angle 30^\circ\ \text{V}$ e $\mathbf{I} = 4 \angle -15^\circ\ \text{mA}$. Calcula su potencia compleja.
+
+:::solucion
+**Paso 1.** Conjuga la corriente: $\mathbf{I}^* = 4 \angle 15^\circ\ \text{mA}$.
+
+**Paso 2.** Multiplica en forma polar, con el $\dfrac{1}{2}$ de las amplitudes. Voltios por miliamperios da milivoltamperios.
+
+$$ \mathbf{S} = \frac{1}{2} \cdot 10 \angle 30^\circ\ \text{V} \cdot 4 \angle 15^\circ\ \text{mA} = 20 \angle 45^\circ\ \text{mVA} $$
+
+**Paso 3.** Pasa a forma rectangular: $20\cos(45^\circ) \approx 14.14$ y $20\sin(45^\circ) \approx 14.14$.
+
+**Comprobación.** Con las fórmulas de la lección anterior y $\theta = 30^\circ - (-15^\circ) = 45^\circ$: $P = \dfrac{1}{2} \cdot 10 \cdot 4 \cdot \cos(45^\circ) \approx 14.1\ \text{mW}$, y lo mismo con el seno. Coincide.
+
+**Respuesta:** $\boxed{\mathbf{S} = (14.1 + j14.1)\ \text{mVA}}$, el elemento absorbe 14.1 mW y 14.1 mvar
+:::
+
+### Ejercicio 2 (nivel 2)
+
+Una carga conectada a 120 V eficaces absorbe 1.2 kW y 900 var.
+
+a) Calcula su potencia aparente.
+
+b) Calcula el valor eficaz de su corriente.
+
+c) Calcula su impedancia.
+
+:::solucion
+**Paso 1.** Para el literal a), escribe la potencia compleja, $\mathbf{S} = (1200 + j900)\ \text{VA}$, y calcula su módulo.
+
+$$ |\mathbf{S}| = \sqrt{1200^2 + 900^2}\ \text{VA} = 1500\ \text{VA} = 1.5\ \text{kVA} $$
+
+**Paso 2.** Para el literal b), despeja de $|\mathbf{S}| = V_{\text{ef}} \cdot I_{\text{ef}}$. Voltamperios entre voltios da amperios.
+
+$$ I_{\text{ef}} = \frac{1500\ \text{VA}}{120\ \text{V}} = 12.5\ \text{A} $$
+
+**Paso 3.** Para el literal c), despeja de $\mathbf{S} = \dfrac{V_{\text{ef}}^2}{\mathbf{Z}^*}$: $\mathbf{Z}^* = \dfrac{V_{\text{ef}}^2}{\mathbf{S}}$. Se divide con el conjugado del denominador.
+
+$$ \mathbf{Z}^* = \frac{120^2}{1200 + j900} = \frac{14400 \cdot (1200 - j900)}{1200^2 + 900^2} = \frac{14400 \cdot (1200 - j900)}{2250000} = (7.68 - j5.76)\ \Omega $$
+
+Se conjuga otra vez para llegar a $\mathbf{Z}$.
+
+**Comprobación.** El módulo de la impedancia tiene que ser el voltaje entre la corriente: $\sqrt{7.68^2 + 5.76^2} = 9.6\ \Omega$ y $\dfrac{120\ \text{V}}{12.5\ \text{A}} = 9.6\ \Omega$. Coincide. Y la reactancia sale positiva, como corresponde a una carga que absorbe potencia reactiva.
+
+**Respuesta:** a) $\boxed{|\mathbf{S}| = 1.5\ \text{kVA}}$ b) $\boxed{I_{\text{ef}} = 12.5\ \text{A}}$ c) $\boxed{\mathbf{Z} = (7.68 + j5.76)\ \Omega}$
+:::
+
+### Ejercicio 3 (nivel 3)
+
+En el circuito de la figura, una fuente de 100 V eficaces alimenta dos cargas en paralelo: $\mathbf{Z}_1 = (8 + j6)\ \Omega$ y $\mathbf{Z}_2 = (12 - j16)\ \Omega$. Los fasores llevan valores eficaces.
+
+a) Calcula la potencia compleja de cada carga.
+
+b) Calcula la potencia compleja que entrega la fuente, su potencia aparente y el valor eficaz de su corriente.
+
+c) ¿Es la potencia aparente de la fuente la suma de las potencias aparentes de las dos cargas?
+
+![Una fuente de voltaje con dos impedancias de carga en paralelo, en el dominio de la frecuencia](fig-potencia-compleja-e3.svg)
+<!-- FIGURA:
+Tipo: circuito con tres ramas verticales en paralelo, en el dominio de la frecuencia. Mide 340 unidades de ancho. El circuito tiene una línea de arriba, una línea de abajo y tres verticales repartidas a distancias iguales: columna 1 (el lado izquierdo), columna 2 y columna 3 (el lado derecho). No lleva flechas, letras de nodos ni símbolo del nodo de referencia.
+Elementos: tres elementos. Columna 1: una fuente de voltaje independiente vertical (círculo con el signo + dentro, en su mitad superior, y el signo − dentro, en su mitad inferior). Columna 2: una impedancia cualquiera, dibujada como un rectángulo pequeño y vacío, de línea continua, más alto que ancho, en línea con el cable vertical. Columna 3: otra impedancia cualquiera, igual a la anterior. La línea de arriba y la línea de abajo son cables rectos, sin elementos. Uniones: el extremo superior de cada elemento llega a la línea de arriba y el inferior, a la línea de abajo. Llevan punto negro de unión los cruces de la columna 2 con la línea de arriba y con la línea de abajo. Las cuatro esquinas son codos de cable, sin punto negro. Hay dos puntos negros.
+Valores: la fuente lleva a su izquierda el rótulo "100∠0° V ef", en dos renglones si hace falta: "100∠0°" arriba y "V ef" debajo. El rectángulo de la columna 2 lleva a su derecha el rótulo "Z_1" y el de la columna 3 lleva a su derecha, por fuera del circuito, "Z_2", con la Z en negrita recta y el número como subíndice. Las impedancias no llevan valor en la figura: sus valores están en el enunciado.
+Flechas: ninguna.
+Etiquetas: ninguna más. Todos los rótulos van en horizontal.
+-->
+
+:::solucion
+**Paso 1.** Para el literal a), cada carga tiene los 100 V eficaces de la fuente. Usa $\mathbf{S} = \dfrac{V_{\text{ef}}^2}{\mathbf{Z}^*}$ con $\mathbf{Z}_1^* = (8 - j6)\ \Omega$. Voltios al cuadrado entre ohmios da voltamperios.
+
+$$ \mathbf{S}_1 = \frac{100^2}{8 - j6} = \frac{10000 \cdot (8 + j6)}{8^2 + 6^2} = \frac{10000 \cdot (8 + j6)}{100} = (800 + j600)\ \text{VA} $$
+
+**Paso 2.** Lo mismo con $\mathbf{Z}_2^* = (12 + j16)\ \Omega$.
+
+$$ \mathbf{S}_2 = \frac{100^2}{12 + j16} = \frac{10000 \cdot (12 - j16)}{12^2 + 16^2} = \frac{10000 \cdot (12 - j16)}{400} = (300 - j400)\ \text{VA} $$
+
+La primera carga es inductiva y la segunda, capacitiva.
+
+**Paso 3.** Para el literal b), la fuente entrega la suma.
+
+$$ (800 + j600) + (300 - j400) = (1100 + j200)\ \text{VA} = (1.1 + j0.2)\ \text{kVA} $$
+
+**Paso 4.** Calcula la potencia aparente y la corriente de la fuente.
+
+$$ |\mathbf{S}| = \sqrt{1100^2 + 200^2}\ \text{VA} \approx 1118\ \text{VA} \approx 1.12\ \text{kVA} \qquad I_{\text{ef}} = \frac{1118\ \text{VA}}{100\ \text{V}} \approx 11.18\ \text{A} \approx 11.2\ \text{A} $$
+
+**Paso 5.** Para el literal c), calcula las dos potencias aparentes: $\sqrt{800^2 + 600^2} = 1000\ \text{VA}$ y $\sqrt{300^2 + 400^2} = 500\ \text{VA}$. Suman 1500 VA, y la fuente entrega 1118 VA. No coinciden: parte de la potencia reactiva que pide la primera carga se la da la segunda, y esa parte no pasa por la fuente.
+
+**Comprobación.** Con las corrientes. $\dfrac{100}{8 + j6} = \dfrac{100 \cdot (8 - j6)}{100} = (8 - j6)\ \text{A}$ y $\dfrac{100}{12 - j16} = \dfrac{100 \cdot (12 + j16)}{400} = (3 + j4)\ \text{A}$. La corriente de la fuente es la suma, $(11 - j2)\ \text{A}$, y lo que entrega es $100 \cdot (11 + j2) = (1100 + j200)\ \text{VA}$. Coincide. Su módulo, $\sqrt{11^2 + 2^2} \approx 11.18\ \text{A}$, también.
+
+**Respuesta:** a) $\boxed{\mathbf{S}_1 = (800 + j600)\ \text{VA}}$ y $\boxed{\mathbf{S}_2 = (300 - j400)\ \text{VA}}$ b) la fuente entrega $\boxed{(1.1 + j0.2)\ \text{kVA}}$, con $\boxed{|\mathbf{S}| = 1.12\ \text{kVA}}$ e $\boxed{I_{\text{ef}} = 11.2\ \text{A}}$ c) No: 1.5 kVA frente a 1.12 kVA. Se suman las potencias complejas, no las aparentes
+:::
+
+## Resumen
+
+- La potencia compleja es $\mathbf{S} = \mathbf{V}_{\text{ef}} \cdot \mathbf{I}_{\text{ef}}^*$, o $\dfrac{1}{2}\,\mathbf{V} \cdot \mathbf{I}^*$ con fasores de amplitud. Se mide en voltamperios.
+- $\mathbf{S} = P + jQ$: la parte real es la potencia activa y la imaginaria, la reactiva.
+- Su módulo es la potencia aparente, $|\mathbf{S}| = V_{\text{ef}} \cdot I_{\text{ef}}$.
+- En una impedancia, $\mathbf{S} = \mathbf{Z} \cdot I_{\text{ef}}^2 = \dfrac{V_{\text{ef}}^2}{\mathbf{Z}^*}$.
+- La potencia compleja se conserva: lo que entregan las fuentes es lo que absorben los demás elementos, en $P$ y en $Q$. La potencia aparente no se suma.

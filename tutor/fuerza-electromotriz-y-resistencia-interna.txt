@@ -1,0 +1,164 @@
+# Fuerza electromotriz y resistencia interna
+
+Hasta ahora la fuente de un circuito daba siempre el mismo voltaje. Una batería de verdad no: cuando le pides mucha corriente, su voltaje baja. En esta lección ves por qué y cómo se calcula.
+
+## La idea
+
+Dentro de un resistor las cargas bajan de potencial. Para que la corriente siga dando vueltas, algo tiene que subirlas otra vez: dentro de una batería, una reacción química empuja las cargas positivas desde el terminal − hasta el +, contra el campo. El trabajo que hace por cada coulomb se llama **fuerza electromotriz**, o **fem**, y se escribe $\mathcal{E}$. A pesar del nombre no es una fuerza: es energía por carga, en voltios.
+
+Una fem **ideal** da siempre el mismo voltaje. Una batería real además tiene una **resistencia interna** $r$: las cargas también chocan al cruzar los materiales de adentro. Por eso se dibuja como una fem ideal con un resistor $r$ en serie, los dos dentro de la misma caja.
+
+:::analogia
+Es como una bomba de agua que sube el agua a un tanque por un tubo angosto. La bomba da siempre el mismo empuje, pero mientras más agua pides, más empuje se pierde en el tubo y menos altura gana el agua al salir.
+:::
+
+![Fuente real, con su fem y su resistencia interna, conectada a un resistor](fig-fuerza-electromotriz-y-resistencia-interna-01.svg)
+<!-- FIGURA:
+Tipo: circuito, ancho 340.
+Elementos: un solo lazo rectangular. En el lado izquierdo, una batería real: una fuente de voltaje con el + arriba y, encima de ella en el mismo lado, un resistor vertical pequeño; los dos dentro de un rectángulo punteado. Un terminal (círculo pequeño sin relleno) donde el cable de arriba sale del rectángulo y otro donde sale el cable de abajo. En el lado derecho, un resistor vertical.
+Valores: ninguno.
+Flechas: flecha de corriente sobre el cable de arriba, hacia la derecha.
+Etiquetas: "ℰ" a la izquierda de la fuente y "r" a la izquierda del resistor pequeño. "a" junto al terminal de arriba y "b" junto al de abajo. "R" a la derecha del resistor de la derecha. "I" junto a la flecha.
+-->
+
+## Cómo se escribe
+
+### Voltaje entre terminales
+
+Recorre la batería desde b hasta a, en el sentido de la corriente. La fem sube el potencial en $\mathcal{E}$ y la resistencia interna lo baja en $Ir$:
+
+$$ V_{ab} = \mathcal{E} - Ir $$
+
+Si la batería alimenta un resistor $R$, el voltaje de $R$ es $V_{ab} = IR$. Igualando, $\mathcal{E} - Ir = IR$:
+
+$$ I = \frac{\mathcal{E}}{R + r} $$
+
+Es lo mismo que decir que $r$ y $R$ están en serie.
+
+### Potencias
+
+Multiplica $\mathcal{E} = V_{ab} + Ir$ por $I$:
+
+$$ \mathcal{E}I = V_{ab}I + I^2r $$
+
+$\mathcal{E}I$ es la potencia que convierte la reacción química, $I^2r$ la que se vuelve calor dentro de la batería y $V_{ab}I$ la que llega al resto del circuito.
+
+:::idea
+Una batería real es una fem $\mathcal{E}$ con una resistencia interna $r$ en serie. Su voltaje entre terminales es $V_{ab} = \mathcal{E} - Ir$: igual a la fem solo si no pasa corriente.
+:::
+
+## Ejemplo guiado
+
+**Enunciado.** Una batería de fem 12 V y resistencia interna 0.5 Ω alimenta un resistor de 5.5 Ω. Halla la corriente, el voltaje entre terminales y las tres potencias.
+
+**Paso 1. Corriente.** $I = \dfrac{12}{5.5 + 0.5} = \dfrac{12}{6} = 2$ A.
+
+**Paso 2. Voltaje entre terminales.** $V_{ab} = 12 - (2)(0.5) = 11$ V.
+
+**Paso 3. Potencias.** La fem convierte $\mathcal{E}I = (12)(2) = 24$ W. Dentro de la batería se pierden $I^2r = (2)^2(0.5) = 2$ W. Al resistor llegan $V_{ab}I = (11)(2) = 22$ W.
+
+**Comprobación.** $IR = (2)(5.5) = 11$ V, igual a $V_{ab}$. Y $22 + 2 = 24$ W.
+
+**Respuesta:** $\boxed{I = 2\ \text{A};\ V_{ab} = 11\ \text{V};\ 24\ \text{W generados},\ 2\ \text{W perdidos},\ 22\ \text{W entregados}}$
+
+## Errores comunes
+
+:::cuidado
+- **Creer que una batería da siempre su fem.** Solo sin corriente. Con corriente, $V_{ab}$ es menor.
+- **Olvidar $r$ al calcular la corriente.** La corriente la fija $R + r$, no $R$ sola.
+- **Pensar que la fem es una fuerza.** Es energía por carga y se mide en voltios.
+- **Usar siempre el signo menos.** $V_{ab} = \mathcal{E} - Ir$ vale cuando la corriente sale por el +. Si se le obliga a entrar por el +, como al cargarla, es $\mathcal{E} + Ir$.
+:::
+
+## En la práctica
+
+:::practica
+Por la resistencia interna, las luces de un carro bajan un poco cuando arranca el motor: el motor de arranque pide mucha corriente y el voltaje de la batería cae. Una batería vieja tiene una resistencia interna mayor; un multímetro sin carga puede marcar casi su fem y aun así la batería no alcanza para arrancar.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+La batería del ejemplo está desconectada. ¿Qué voltaje hay entre sus terminales?
+
+:::solucion
+**Paso 1.** Sin nada conectado, $I = 0$.
+
+**Paso 2.** $V_{ab} = 12 - (0)(0.5) = 12$ V.
+
+**Comprobación.** Sin corriente no hay caída en $r$: el voltaje es la fem.
+
+**Respuesta:** $\boxed{V_{ab} = \mathcal{E} = 12\ \text{V}}$
+:::
+
+### Ejercicio 2 (nivel 1)
+
+Por accidente se unen con un cable los dos terminales de la batería del ejemplo. Supón que el cable no tiene resistencia. ¿Qué corriente pasa?
+
+:::solucion
+**Paso 1.** Con $R = 0$, $I = \dfrac{\mathcal{E}}{r} = \dfrac{12}{0.5} = 24$ A.
+
+**Comprobación.** $V_{ab} = 12 - (24)(0.5) = 0$, que es lo que mide un cable sin resistencia.
+
+**Respuesta:** $\boxed{I = 24\ \text{A}}$
+:::
+
+### Ejercicio 3 (nivel 2)
+
+Sin carga, una batería marca 12 V entre terminales. Con una carga que toma 1.2 A, marca 11.4 V. ¿Cuánto vale su resistencia interna?
+
+:::solucion
+**Paso 1.** Sin carga, $V_{ab} = \mathcal{E} = 12$ V.
+
+**Paso 2.** $11.4 = 12 - (1.2)r$, así que $r = \dfrac{0.6}{1.2} = 0.5$ Ω.
+
+**Comprobación.** $12 - (1.2)(0.5) = 11.4$ V.
+
+**Respuesta:** $\boxed{r = 0.5\ \Omega}$
+:::
+
+### Ejercicio 4 (nivel 2)
+
+Un cargador hace que entren 3 A por el terminal + de una batería de 12 V y 0.5 Ω. ¿Qué voltaje tiene que haber entre los terminales?
+
+:::solucion
+**Paso 1.** La corriente va al revés: entra por el + y recorre la batería de a hacia b. Cruzando $r$ en ese sentido el potencial baja $Ir$, así que de b hacia a sube: $V_{ab} = \mathcal{E} + Ir$.
+
+**Paso 2.** $V_{ab} = 12 + (3)(0.5) = 13.5$ V.
+
+**Comprobación.** El cargador entrega $(13.5)(3) = 40.5$ W: se guardan $(12)(3) = 36$ W y se pierden $(3)^2(0.5) = 4.5$ W, y $36 + 4.5 = 40.5$ W.
+
+**Respuesta:** $\boxed{V_{ab} = 13.5\ \text{V}}$
+:::
+
+### Ejercicio 5 (nivel 3)
+
+Con la batería del ejemplo, ¿qué resistor $R$ recibe la mayor potencia? Calcula la potencia en $R$ para 0.25, 0.5, 1 y 2 Ω.
+
+:::solucion
+**Paso 1. Potencia en $R$.** $I = \dfrac{12}{R + 0.5}$ y $P = I^2R$.
+
+**Paso 2. Tabla.**
+
+| $R$ | $I$ | $P = I^2R$ |
+|---|---|---|
+| 0.25 Ω | 16 A | 64 W |
+| 0.5 Ω | 12 A | 72 W |
+| 1 Ω | 8 A | 64 W |
+| 2 Ω | 4.8 A | 46.08 W |
+
+**Paso 3. Lectura.** La potencia sube y luego baja, y es la misma en 0.25 Ω y en 1 Ω. El máximo está entre los dos, en $R = r = 0.5$ Ω. Con derivadas se demuestra que el máximo cae justo en $R = r$, para cualquier batería.
+
+**Comprobación.** Con $R = r$, $I = \dfrac{\mathcal{E}}{2r}$ y $P = \dfrac{\mathcal{E}^2}{4r} = \dfrac{144}{2} = 72$ W.
+
+**Respuesta:** $\boxed{R = r = 0.5\ \Omega;\ P_{\text{máx}} = 72\ \text{W}}$
+:::
+
+## Resumen
+
+- La fem $\mathcal{E}$ es la energía por carga que da la batería, en voltios.
+- Una batería real es una fem con una resistencia interna $r$ en serie.
+- Voltaje entre terminales: $V_{ab} = \mathcal{E} - Ir$; vale $\mathcal{E}$ solo sin corriente.
+- Potencias: $\mathcal{E}I = V_{ab}I + I^2r$.
+- La máxima potencia llega a un resistor igual a $r$.

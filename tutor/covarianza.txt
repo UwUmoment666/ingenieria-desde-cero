@@ -1,0 +1,190 @@
+# Covarianza
+
+Ya sabes decir si dos variables son independientes o no. Pero cuando no lo son, conviene saber cómo se relacionan: ¿cuando una sale grande, la otra también tiende a salir grande, o al revés? La **covarianza** resume eso en un número.
+
+## La idea
+
+Mira la desviación de cada variable respecto a su media. Si cuando $X$ queda por encima de su media $Y$ también suele quedar por encima, y lo mismo por debajo, el producto de las dos desviaciones suele ser positivo, y su promedio también. Si una tiende a subir cuando la otra baja, el producto suele ser negativo. Ese promedio es la covarianza.
+
+Para calcularla hace falta el valor esperado de una función de las dos variables, como $XY$. Es lo mismo que en "Valor esperado", pero recorriendo toda la tabla o integrando sobre todo el plano.
+
+:::analogia
+Es como ver si dos amigos llegan tarde los mismos días. Si los días que uno se atrasa el otro también, la covarianza es positiva; si cuando uno llega tarde el otro llega temprano, es negativa; si no hay patrón, sale cerca de cero.
+:::
+
+## Cómo se escribe
+
+**Valor esperado de una función** $u(X, Y)$:
+
+$$ E[u(X, Y)] = \sum_x \sum_y u(x, y)\,f(x, y) \qquad E[u(X, Y)] = \iint u(x, y)\,f(x, y)\,dA $$
+
+la primera para variables discretas y la segunda para continuas.
+
+**Covarianza:**
+
+$$ \operatorname{Cov}(X, Y) = E\big[(X - \mu_X)(Y - \mu_Y)\big] = E(XY) - \mu_X\,\mu_Y $$
+
+La segunda forma es la fórmula abreviada, igual que $\sigma^2 = E(X^2) - \mu^2$, y es la que se usa para calcular. Sus unidades son las de $X$ por las de $Y$.
+
+**Independencia y covarianza.** Si $X$ y $Y$ son independientes, $E(XY) = \mu_X\,\mu_Y$ y la covarianza es 0. El revés no vale: hay variables dependientes con covarianza 0, porque la covarianza solo detecta relaciones en línea recta.
+
+:::idea
+$\operatorname{Cov}(X, Y) = E(XY) - \mu_X\,\mu_Y$. Positiva: tienden a subir juntas; negativa: en sentidos opuestos. Independientes da 0, pero 0 no da independientes.
+:::
+
+## Ejemplo guiado
+
+**Enunciado.** Con la tabla de defectos de "Distribución conjunta de dos variables discretas", calcula $\operatorname{Cov}(X, Y)$.
+
+| | $x = 0$ | $x = 1$ | $x = 2$ |
+|---|---|---|---|
+| $y = 0$ | 0.30 | 0.20 | 0.10 |
+| $y = 1$ | 0.15 | 0.15 | 0.10 |
+
+**Paso 1.** Con las marginales $g = 0.45,\ 0.35,\ 0.20$ y $h = 0.6,\ 0.4$:
+
+$$ \mu_X = 0(0.45) + 1(0.35) + 2(0.20) = 0.75 \qquad \mu_Y = 0(0.6) + 1(0.4) = 0.4 $$
+
+**Paso 2.** $E(XY)$: solo cuentan las celdas con $x$ y $y$ distintos de 0, que son las de la fila $y = 1$:
+
+$$ E(XY) = (1)(1)(0.15) + (2)(1)(0.10) = 0.35 $$
+
+**Paso 3.** $\operatorname{Cov}(X, Y) = 0.35 - 0.75 \cdot 0.4 = 0.35 - 0.30 = 0.05$.
+
+**Comprobación.** Es positiva, como se adelantó en "Distribuciones condicionales e independencia": con un defecto de soldadura eran más probables los de pintura.
+
+**Respuesta:** $\boxed{\operatorname{Cov}(X, Y) = 0.05}$
+
+## Errores comunes
+
+:::cuidado
+- **Restar $\mu_X + \mu_Y$.** Se resta el producto de las medias, $\mu_X\,\mu_Y$.
+- **Calcular $E(XY)$ como $E(X)\,E(Y)$.** Eso solo vale si son independientes, y entonces la covarianza sale 0 por construcción.
+- **Concluir independencia de una covarianza 0.** Puede haber una relación que no sea lineal.
+- **Comparar covarianzas con unidades distintas.** Su tamaño depende de las unidades; para comparar se usa la correlación de la próxima lección.
+:::
+
+## En la práctica
+
+:::practica
+En R, con la tabla en una matriz con $Y$ en las filas y $X$ en las columnas, `outer(y, x)` arma la matriz de productos $y \cdot x$ con la misma orientación, y `sum(outer(y, x) * f)` da $E(XY)$. Si pones `outer(x, y)`, la matriz sale volteada y no se puede multiplicar celda por celda con `f`. La covarianza aparece en la calidad: dos medidas de una pieza con covarianza positiva tienden a desviarse juntas.
+:::
+
+```r
+f <- matrix(c(0.30, 0.15, 0.20, 0.15, 0.10, 0.10), nrow = 2)
+x <- c(0, 1, 2)
+y <- c(0, 1)
+sum(x * colSums(f))
+sum(y * rowSums(f))
+sum(outer(y, x) * f)
+```
+
+```salida
+[1] 0.75
+[1] 0.4
+[1] 0.35
+```
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+Si $E(XY) = 10$, $\mu_X = 2$ y $\mu_Y = 3$, calcula $\operatorname{Cov}(X, Y)$.
+
+:::solucion
+**Paso 1.** $\operatorname{Cov}(X, Y) = E(XY) - \mu_X\,\mu_Y = 10 - 2 \cdot 3$.
+
+**Paso 2.** $10 - 6 = 4$.
+
+**Comprobación.** Es positiva: $E(XY)$ pasa del producto de las medias.
+
+**Respuesta:** $\boxed{4}$
+:::
+
+### Ejercicio 2 (nivel 1)
+
+Calcula la covarianza de la tabla del ejercicio 2 de "Distribuciones condicionales e independencia", en la que $X$ y $Y$ son independientes.
+
+| | $x = 0$ | $x = 1$ |
+|---|---|---|
+| $y = 1$ | 0.12 | 0.28 |
+| $y = 2$ | 0.18 | 0.42 |
+
+:::solucion
+**Paso 1.** $\mu_X = 0.7$ y $\mu_Y = 1(0.4) + 2(0.6) = 1.6$.
+
+**Paso 2.** $E(XY) = (1)(1)(0.28) + (1)(2)(0.42) = 0.28 + 0.84 = 1.12$, y $\operatorname{Cov} = 1.12 - 0.7 \cdot 1.6 = 1.12 - 1.12 = 0$.
+
+**Comprobación.** Sale 0, como debe salir con variables independientes.
+
+**Respuesta:** $\boxed{0}$
+:::
+
+### Ejercicio 3 (nivel 2)
+
+$X$ toma los valores −1, 0 y 1, cada uno con probabilidad 1/3, y $Y = X^2$. Calcula $\operatorname{Cov}(X, Y)$ y di si $X$ y $Y$ son independientes.
+
+:::solucion
+**Paso 1.** $\mu_X = (-1 + 0 + 1)/3 = 0$. $XY = X^3$, que vale −1, 0 y 1 con probabilidad 1/3: $E(XY) = 0$.
+
+**Paso 2.** $\operatorname{Cov} = 0 - 0 \cdot \mu_Y = 0$.
+
+**Paso 3.** Pero $Y$ depende por completo de $X$: si $X = 0$, seguro $Y = 0$. Con las marginales, $P(Y = 0) = 1/3$, y $P(X = 0,\ Y = 0) = 1/3 \ne P(X = 0)\,P(Y = 0) = 1/9$.
+
+**Comprobación.** La relación es una parábola, no una recta, y la covarianza no la ve.
+
+**Respuesta:** $\boxed{\operatorname{Cov}(X, Y) = 0}$, pero $X$ y $Y$ $\boxed{\text{no son independientes}}$.
+:::
+
+### Ejercicio 4 (nivel 2)
+
+Una tabla conjunta está en la matriz `p`, con $Y$ en las filas ($y = 0, 1$) y $X$ en las columnas ($x = 1, 2, 3$). Explica qué calcula cada línea y di la covarianza.
+
+```r
+p <- matrix(c(0.1, 0.2, 0.3, 0.1, 0.2, 0.1), nrow = 2)
+x <- c(1, 2, 3)
+y <- c(0, 1)
+exy <- sum(outer(y, x) * p)
+mx <- sum(x * colSums(p))
+my <- sum(y * rowSums(p))
+c(exy, mx, my)
+exy - mx * my
+```
+
+```salida
+[1] 0.7 2.0 0.4
+[1] -0.1
+```
+
+:::solucion
+**Paso 1.** `exy` es $E(XY) = 0.7$; `mx` es $\mu_X = 2$, con la marginal de $X$ (sumas de columnas); `my` es $\mu_Y = 0.4$, con la marginal de $Y$ (sumas de filas).
+
+**Paso 2.** La última línea es la fórmula abreviada: $0.7 - 2 \cdot 0.4 = -0.1$.
+
+**Comprobación.** A mano: la fila $y = 1$ tiene 0.2, 0.1 y 0.1, así que $E(XY) = 1(0.2) + 2(0.1) + 3(0.1) = 0.7$.
+
+**Respuesta:** $\boxed{\operatorname{Cov}(X, Y) = -0.1}$
+:::
+
+### Ejercicio 5 (nivel 3)
+
+Con $f(x, y) = x + y$ en el cuadrado unidad, de "Densidad conjunta de dos variables continuas", calcula $\operatorname{Cov}(X, Y)$.
+
+:::solucion
+**Paso 1.** Con $g(x) = x + 1/2$: $\mu_X = \displaystyle\int_0^1 x\left(x + \frac{1}{2}\right)dx = \frac{1}{3} + \frac{1}{4} = \frac{7}{12}$. Por simetría, $\mu_Y = 7/12$.
+
+**Paso 2.** $E(XY) = \displaystyle\int_0^1\int_0^1 xy(x + y)\,dx\,dy = \int_0^1\int_0^1 (x^2 y + x y^2)\,dx\,dy = \frac{1}{6} + \frac{1}{6} = \frac{1}{3}$.
+
+**Paso 3.** $\operatorname{Cov} = \dfrac{1}{3} - \dfrac{49}{144} = \dfrac{48 - 49}{144} = -\dfrac{1}{144} \approx -0.0069$.
+
+**Comprobación.** Con la condicional del ejercicio 3 de "Distribuciones condicionales e independencia", la media de $Y$ dado $X = x$ es $\dfrac{x/2 + 1/3}{x + 1/2}$: vale 0.6111 con $x = 0.25$ y 0.5556 con $x = 1$. Cuando $X$ sube, $Y$ tiende a bajar un poco, y por eso la covarianza es negativa y pequeña.
+
+**Respuesta:** $\boxed{\operatorname{Cov}(X, Y) = -1/144 \approx -0.0069}$
+:::
+
+## Resumen
+
+- $E[u(X, Y)]$ se calcula sumando sobre la tabla o integrando sobre el plano.
+- $\operatorname{Cov}(X, Y) = E(XY) - \mu_X\,\mu_Y$; su signo dice si tienden a moverse juntas o en sentidos opuestos.
+- Independientes da covarianza 0; covarianza 0 no da independientes.
+- En R, `sum(outer(y, x) * f)` da $E(XY)$ con $Y$ en las filas.

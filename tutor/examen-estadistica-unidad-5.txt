@@ -1,0 +1,299 @@
+# Ejercicios tipo examen: Unidad 5
+
+En la Unidad 5 aprendiste a sacar conclusiones sobre una población a partir de una muestra. Aquí lo primero es elegir el método: qué parámetro, cuántas poblaciones, si los datos van en pares, qué se sabe de $\sigma$. Son diez problemas, todos con datos inventados, y dos de ellos te dan la salida de un programa de R para que la leas.
+
+## Cómo usar esta página
+
+- Resuelve cada ejercicio en papel, con calculadora y la página de tablas, antes de abrir su solución. Si te atascas en un literal, abre la solución, lee solo ese paso y sigue por tu cuenta.
+- Antes de calcular, escribe el método y por qué, como en "Qué intervalo o prueba usar".
+- En cada prueba, escribe las hipótesis con la igualdad en $H_0$, el estadístico, la región de rechazo o el valor p, y la conclusión con "se rechaza $H_0$" o "no se rechaza $H_0$".
+- Guarda al menos cuatro cifras en los cálculos intermedios y redondea solo al final. Con la tabla de la normal, usa $z$ con dos decimales; con las demás, si un valor cae entre dos columnas, acota el valor p.
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 3)
+
+La tensión de ruptura de un cable tiene $\sigma = 15$ N. Una muestra de 50 cables dio $\bar{x} = 480$ N.
+
+a) Calcula un intervalo de 95 % para la media.
+
+b) Calcula el de 99 % y compara los anchos.
+
+c) ¿Cuántos cables hay que ensayar para estimar la media con un margen de 3 N y 95 % de confianza?
+
+d) Si $\sigma$ no se conociera y la muestra diera $s = 15$ N, ¿cambiaría el intervalo de (a)? ¿Y si la muestra fuera de 12 cables?
+
+:::solucion
+**Paso 1 (a).** Error estándar $15/\sqrt{50} \approx 2.1213$ N. Margen $1.960 \cdot 2.1213 \approx 4.1578$. Intervalo de 475.8422 a 484.1578 N.
+
+**Paso 2 (b).** Margen $2.576 \cdot 2.1213 \approx 5.4645$: de 474.5355 a 485.4645 N. Ancho 10.9290 frente a 8.3156: más confianza, más ancho.
+
+**Paso 3 (c).** $n = (1.960 \cdot 15/3)^2 = 9.8^2 = 96.04$; hacia arriba, 97.
+
+**Paso 4 (d).** Con $n = 50 \ge 30$ se usa $s$ con $z$: el intervalo no cambia. Con 12 cables, $\sigma$ desconocida y población normal, se usaría la t con $\nu = 11$ y $s/\sqrt{12}$, y el intervalo saldría más ancho.
+
+**Comprobación.** En (c), con 97 cables $B = 1.960 \cdot 15/\sqrt{97} \approx 2.985$ N, que no pasa de 3.
+
+**Respuesta:** a) $\boxed{475.8422 < \mu < 484.1578 \text{ N}}$; b) $474.5355 < \mu < 485.4645$ N; c) 97 cables; d) no cambia con 50; con 12, t.
+:::
+
+### Ejercicio 2 (nivel 3)
+
+Una máquina llena botellas de 500 mL con $\sigma = 4$ mL. Se toman 36 botellas para revisar si está bien ajustada, con $\alpha = 0.05$.
+
+a) Plantea las hipótesis y halla la región de rechazo en términos de $\bar{x}$.
+
+b) La muestra dio $\bar{x} = 501.5$ mL. Decide con $z_0$ y con el valor p.
+
+c) Si en realidad $\mu = 501.5$ mL, ¿cuál es la probabilidad de no detectarlo? ¿Y la potencia?
+
+d) Comprueba la decisión de (b) con un intervalo de 95 %.
+
+:::solucion
+**Paso 1 (a).** "Bien ajustada" puede fallar hacia los dos lados: $H_0\!: \mu = 500$ contra $H_1\!: \mu \ne 500$. Error estándar $4/6 = 0.6667$. Se rechaza si $\bar{x}$ sale de $500 \pm 1.960 \cdot 0.6667 = 500 \pm 1.3067$: $\bar{x} < 498.6933$ o $\bar{x} > 501.3067$.
+
+**Paso 2 (b).** $z_0 = 1.5/0.6667 = 2.25 > 1.960$: se rechaza $H_0$. Valor p $= 2(1 - 0.9878) = 0.0244 \le 0.05$: misma decisión. La máquina está desajustada.
+
+**Paso 3 (c).** Con $\mu = 501.5$: $(501.3067 - 501.5)/0.6667 = -0.29$ y $(498.6933 - 501.5)/0.6667 = -4.21$. $\beta = \Phi(-0.29) - \Phi(-4.21) = 0.3859 - 0 = 0.3859$ ($\Phi(-4.21)$ es menor que 0.0003 y se toma como 0). Potencia $0.6141$.
+
+**Paso 4 (d).** $501.5 \pm 1.3067$: de 500.1933 a 502.8067. El 500 queda fuera, coherente con el rechazo.
+
+**Comprobación.** En (c), un desajuste de 1.5 mL se escapa casi 4 de cada 10 veces con 36 botellas: para detectarlo mejor hacen falta más datos.
+
+**Respuesta:** a) $\bar{x} < 498.6933$ o $\bar{x} > 501.3067$; b) $z_0 = 2.25$, valor p 0.0244, se rechaza $H_0$; c) $\boxed{\beta = 0.3859}$, potencia 0.6141; d) 500.1933 a 502.8067.
+:::
+
+### Ejercicio 3 (nivel 3)
+
+Calcula el valor p de cada prueba y decide con $\alpha = 0.05$ y con $\alpha = 0.01$.
+
+a) $H_1\!: \mu > \mu_0$ con $z_0 = 1.20$.
+
+b) $H_1\!: \mu \ne \mu_0$ con $z_0 = -2.81$.
+
+c) $H_1\!: \mu < \mu_0$ con $z_0 = 0.50$.
+
+d) Una colega dice: "Me salió valor p 0.03, así que hay 97 % de probabilidad de que $H_1$ sea cierta". Corrígela.
+
+:::solucion
+**Paso 1 (a).** $1 - \Phi(1.20) = 1 - 0.8849 = 0.1151$. No se rechaza con ninguno.
+
+**Paso 2 (b).** $2\Phi(-2.81) = 2 \cdot 0.0025 = 0.0050$. Se rechaza con los dos.
+
+**Paso 3 (c).** $\Phi(0.50) = 0.6915$. No se rechaza: el estadístico ni siquiera va en la dirección de $H_1$.
+
+**Paso 4 (d).** El valor p es la probabilidad de un resultado tan extremo como el suyo, o más, **si $H_0$ fuera cierta**. No es una probabilidad de $H_0$ ni de $H_1$. Lo correcto: "si $H_0$ fuera cierta, un resultado así saldría en el 3 % de las muestras".
+
+**Comprobación.** En (c), un valor p mayor que 0.5 en una cola indica que $z_0$ cae del lado contrario al de $H_1$.
+
+**Respuesta:** a) 0.1151; b) $\boxed{0.0050}$; c) 0.6915; d) el valor p no es la probabilidad de una hipótesis.
+:::
+
+### Ejercicio 4 (nivel 3)
+
+Un fabricante dice que su cargador llena una batería en 90 min de media. Se midieron 10 cargas, con datos aproximadamente normales, y se corrió esto:
+
+```r
+x <- c(94, 88, 97, 92, 95, 91, 99, 93, 96, 90)
+r <- t.test(x, mu = 90)
+r$statistic
+r$p.value
+r$conf.int
+```
+
+```salida
+       t 
+3.279649 
+[1] 0.009534613
+[1] 91.08585 95.91415
+attr(,"conf.level")
+[1] 0.95
+```
+
+a) ¿Qué hipótesis prueba el programa? ¿Qué decide con $\alpha = 0.05$?
+
+b) Con $\bar{x} = 93.5$ y $s = 3.3747$, comprueba $t_0$ y el intervalo a mano.
+
+c) Acota el valor p con la tabla.
+
+d) Si la pregunta fuera "¿tarda más de lo que dice el fabricante?", ¿cuál sería el valor p?
+
+:::solucion
+**Paso 1 (a).** $H_0\!: \mu = 90$ contra $H_1\!: \mu \ne 90$, con la t y $\nu = 9$. Valor p $0.0095 \le 0.05$: se rechaza $H_0$.
+
+**Paso 2 (b).** Error estándar $3.3747/\sqrt{10} \approx 1.0672$. $t_0 = 3.5/1.0672 = 3.28$. Margen $t_{0.025,\,9} \cdot 1.0672 = 2.262 \cdot 1.0672 \approx 2.4140$: de 91.0860 a 95.9140 min.
+
+**Paso 3 (c).** En la fila 9, 3.28 queda entre $t_{0.005} = 3.250$ y $t_{0.001} = 4.297$: una cola entre 0.001 y 0.005; dos colas, entre 0.002 y 0.01.
+
+**Paso 4 (d).** $H_1\!: \mu > 90$, una cola, y $t_0$ va en esa dirección: la mitad, $0.009534613/2 \approx 0.0048$.
+
+**Comprobación.** El 90 queda fuera del intervalo de R (91.08585 a 95.91415), coherente con el rechazo a dos colas.
+
+**Respuesta:** a) se rechaza $H_0$; b) $t_0 = 3.28$, $\boxed{91.0860 < \mu < 95.9140 \text{ min}}$; c) entre 0.002 y 0.01; d) 0.0048.
+:::
+
+### Ejercicio 5 (nivel 3)
+
+El espesor de unas láminas debe tener $\sigma \le 0.7$ mm. Una muestra de 15 láminas, de una población normal, dio $s = 0.9$ mm.
+
+a) Con $\alpha = 0.05$, ¿hay pruebas de que la variabilidad pasa del límite?
+
+b) Acota el valor p. ¿Qué decidirías con $\alpha = 0.10$?
+
+c) Calcula un intervalo de 95 % para $\sigma$.
+
+:::solucion
+**Paso 1 (a).** $H_0\!: \sigma^2 = 0.49$ contra $H_1\!: \sigma^2 > 0.49$. $\chi^2_0 = 14 \cdot 0.81/0.49 = 11.34/0.49 = 23.14$. Con $\chi^2_{0.05,\,14} = 23.685$: $23.14 < 23.685$, no se rechaza $H_0$.
+
+**Paso 2 (b).** $\chi^2_{0.10,\,14} = 21.064 < 23.14 < 23.685$: valor p entre 0.05 y 0.10. Con $\alpha = 0.10$ se rechazaría.
+
+**Paso 3 (c).** $\chi^2_{0.025,\,14} = 26.119$ y $\chi^2_{0.975,\,14} = 5.629$. Para $\sigma^2$: $11.34/26.119 = 0.4342$ y $11.34/5.629 = 2.0146$. Para $\sigma$, raíces: de 0.6589 a 1.4194 mm.
+
+**Comprobación.** R da `pchisq(23.14286, 14, lower.tail = FALSE)` = 0.0580, dentro de la cota. El 0.7 está dentro del intervalo de (c).
+
+**Respuesta:** a) $\chi^2_0 = 23.14$, no se rechaza $H_0$; b) entre 0.05 y 0.10, se rechazaría con 0.10; c) $\boxed{0.6589 < \sigma < 1.4194 \text{ mm}}$.
+:::
+
+### Ejercicio 6 (nivel 3)
+
+Un proveedor garantiza a lo sumo 5 % de piezas defectuosas. En 600 piezas hubo 39 defectuosas.
+
+a) Con $\alpha = 0.05$, ¿hay pruebas de que pasa del 5 %?
+
+b) Calcula un intervalo de 95 % para la proporción. ¿Contradice el resultado de (a)?
+
+c) ¿Cuántas piezas habría que revisar para estimar $p$ con un margen de 0.01 y 95 %, usando la $\hat{p}$ de esta muestra?
+
+:::solucion
+**Paso 1 (a).** $\hat{p} = 39/600 = 0.065$. $H_0\!: p = 0.05$ contra $H_1\!: p > 0.05$. $z_0 = 0.015/\sqrt{0.05 \cdot 0.95/600} = 0.015/0.008898 = 1.69$. Valor p $= 1 - 0.9545 = 0.0455 \le 0.05$: se rechaza $H_0$.
+
+**Paso 2 (b).** Error estándar con $\hat{p}$: $\sqrt{0.065 \cdot 0.935/600} \approx 0.010064$; margen $0.0197$. Intervalo de 0.0453 a 0.0847, que contiene a 0.05.
+
+**Paso 3 (b, sigue).** No hay contradicción: la prueba es de una cola con $\alpha = 0.05$, que corresponde a una cota de 90 % de dos colas, no al intervalo de 95 %; además la prueba usa $p_0$ en el error estándar y el intervalo, $\hat{p}$. Es un caso al límite.
+
+**Paso 4 (c).** $n = 1.960^2 \cdot 0.065 \cdot 0.935/0.01^2 = 2334.73$; hacia arriba, 2335.
+
+**Comprobación.** R, sin redondear $z_0$ (1.685854), da valor p 0.0459: la misma decisión.
+
+**Respuesta:** a) $z_0 = 1.69$, valor p 0.0455, se rechaza $H_0$; b) $\boxed{0.0453 < p < 0.0847}$, sin contradicción; c) 2335.
+:::
+
+### Ejercicio 7 (nivel 3)
+
+Se compara la resistencia de dos aleaciones, de poblaciones normales. A: $n_1 = 10$, $\bar{x}_1 = 52.1$ MPa, $s_1 = 1.2$ MPa. B: $n_2 = 13$, $\bar{x}_2 = 50.4$ MPa, $s_2 = 3.1$ MPa.
+
+a) Con $\alpha = 0.10$ a dos colas, ¿las varianzas son iguales?
+
+b) Según (a), elige el método y prueba si las medias son distintas, con $\alpha = 0.05$.
+
+c) Con el mismo método, ¿hay pruebas de que A es más resistente?
+
+d) ¿Qué habría concluido en (c) alguien que usara la varianza combinada?
+
+:::solucion
+**Paso 1 (a).** Con la varianza mayor arriba: $f_0 = 9.61/1.44 = 6.67$, con $(12, 9)$ grados de libertad. $f_{0.05}(12, 9) = 3.07$ y $6.67 > 3.07$: se rechaza que las varianzas sean iguales.
+
+**Paso 2 (b).** Welch. $s_1^2/n_1 = 0.144$ y $s_2^2/n_2 = 0.7392$; error estándar $\sqrt{0.8832} \approx 0.9398$. $\nu = 0.8832^2/(0.144^2/9 + 0.7392^2/12) \approx 16.31$, hacia abajo 16. $t_0 = 1.7/0.9398 = 1.81$. Con $t_{0.025,\,16} = 2.120$: no se rechaza $H_0$.
+
+**Paso 3 (c).** $H_1\!: \mu_1 > \mu_2$: $t_0 = 1.81 > t_{0.05,\,16} = 1.746$: se rechaza $H_0$; A es más resistente.
+
+**Paso 4 (d).** $s_p^2 = (9 \cdot 1.44 + 12 \cdot 9.61)/21 = 6.1086$; error estándar $2.4716\sqrt{1/10 + 1/13} \approx 1.0397$; $t_0 = 1.64$ con $\nu = 21$ y $t_{0.05,\,21} = 1.721$: no habría rechazado. Juntar varianzas tan distintas da otro resultado.
+
+**Comprobación.** En (a), $6.67$ pasa incluso de $f_{0.01}(12, 9) = 5.11$: la diferencia de varianzas es clara.
+
+**Respuesta:** a) se rechaza igualdad de varianzas; b) Welch, $t_0 = 1.81 < 2.120$, no se rechaza; c) $\boxed{t_0 = 1.81 > 1.746}$, se rechaza; d) con $s_p$, $t_0 = 1.64$, no rechazaría.
+:::
+
+### Ejercicio 8 (nivel 3)
+
+Un sensor de presión se compara con un patrón en 7 puntos. Sensor: 10.3, 20.6, 30.2, 40.9, 50.5, 60.8 y 70.4 kPa; patrón: 10.0, 20.0, 30.0, 40.0, 50.0, 60.0 y 70.0 kPa.
+
+a) ¿Por qué estos datos van en pares?
+
+b) Con $\alpha = 0.05$, ¿el sensor tiene un sesgo (diferencia media distinta de 0)?
+
+c) Calcula un intervalo de 95 % para el sesgo medio.
+
+d) ¿Qué pasaría si se compararan las dos columnas como muestras independientes?
+
+:::solucion
+**Paso 1 (a).** Cada lectura del sensor tiene una lectura del patrón en el mismo punto: son pares definidos.
+
+**Paso 2 (b).** Diferencias: 0.3, 0.6, 0.2, 0.9, 0.5, 0.8 y 0.4. $\bar{d} = 3.7/7 = 0.5286$ kPa y $s_d = 0.2563$ kPa. Error estándar $0.2563/\sqrt{7} \approx 0.09689$. $t_0 = 0.5286/0.09689 = 5.46 > t_{0.025,\,6} = 2.447$: se rechaza $H_0$; el sensor tiene sesgo.
+
+**Paso 3 (c).** Margen $2.447 \cdot 0.09689 \approx 0.2371$: de 0.2915 a 0.7657 kPa.
+
+**Paso 4 (d).** Las dos columnas van de 10 a 70: su enorme variación (los distintos puntos) entraría en el error estándar y taparía un sesgo de medio kPa. La prueba no lo detectaría.
+
+**Comprobación.** En la fila 6, 5.46 pasa de $t_{0.001} = 5.208$: valor p de dos colas menor que 0.002. R con `paired = TRUE` da $t_0 = 5.455352$ y valor p 0.001579438.
+
+**Respuesta:** b) $\boxed{t_0 = 5.46}$, se rechaza $H_0$; c) $0.2915 < \mu_d < 0.7657$ kPa; d) no se vería el sesgo.
+:::
+
+### Ejercicio 9 (nivel 3)
+
+Se clasificaron las fallas de equipos de dos proveedores por tipo:
+
+| | Eléctrica | Mecánica | Otra | Total |
+|---|---|---|---|---|
+| Proveedor A | 30 | 15 | 5 | 50 |
+| Proveedor B | 40 | 35 | 25 | 100 |
+| Total | 70 | 50 | 30 | 150 |
+
+a) Calcula las esperadas si el tipo de falla no depende del proveedor.
+
+b) Con $\alpha = 0.05$, ¿el tipo de falla depende del proveedor? ¿Y con $\alpha = 0.01$?
+
+c) ¿Qué casilla aporta más y qué dice eso?
+
+:::solucion
+**Paso 1 (a).** A: $50 \cdot 70/150 = 23.33$, $50 \cdot 50/150 = 16.67$, $50 \cdot 30/150 = 10$. B: 46.67, 33.33 y 20. Todas al menos 5.
+
+**Paso 2 (b).** Aportes: A, $6.67^2/23.33 = 1.9048$, $1.67^2/16.67 = 0.1667$, $25/10 = 2.5$; B, $0.9524$, $0.0833$ y $25/20 = 1.25$. $\chi^2_0 = 6.8571$. $\nu = 1 \cdot 2 = 2$: $6.8571 > 5.991$, se rechaza la independencia con 0.05; $6.8571 < 9.210$, no con 0.01.
+
+**Paso 3 (c).** La mayor es A con "otra" (2.5): A tiene muchas menos fallas de tipo "otra" de lo esperado (5 contra 10). Le sigue A con "eléctrica" (1.9048), por encima de lo esperado.
+
+**Comprobación.** Esperadas de cada fila suman 50 y 100. R da `chisq.test` con $\chi^2_0 = 6.857143$ y valor p 0.03243324, entre 0.01 y 0.05.
+
+**Respuesta:** a) la tabla del paso 1; b) $\boxed{\chi^2_0 = 6.8571}$: se rechaza con 0.05, no con 0.01; c) A con "otra".
+:::
+
+### Ejercicio 10 (nivel 3)
+
+Se probaron cuatro catalizadores, con 4 corridas cada uno, midiendo el rendimiento en %. Las medias fueron 82, 87, 82 y 86.5. Se corrió esto:
+
+```r
+y <- c(81, 84, 83, 80, 86, 88, 85, 89,
+       82, 80, 84, 82, 87, 85, 88, 86)
+g <- factor(rep(c("C1", "C2", "C3", "C4"), each = 4))
+options(show.signif.stars = FALSE)
+summary(aov(y ~ g))
+```
+
+```salida
+            Df Sum Sq Mean Sq F value   Pr(>F)
+g            3  90.75   30.25      11 0.000926
+Residuals   12  33.00    2.75                 
+```
+
+a) Di $k$, $N$ y los grados de libertad, y explica de dónde salen.
+
+b) Comprueba $SC_{trat} = 90.75$ con las medias, y el `F value`.
+
+c) Decide con $\alpha = 0.05$ y con $\alpha = 0.01$, con la tabla y con el valor p.
+
+d) ¿Qué catalizadores parecen distintos? ¿Lo prueba ANOVA?
+
+:::solucion
+**Paso 1 (a).** $k = 4$ catalizadores y $N = 16$ datos. Tratamientos $k - 1 = 3$; error $N - k = 12$; total 15.
+
+**Paso 2 (b).** Media general $(82 + 87 + 82 + 86.5)/4 = 84.375$. $SC_{trat} = 4[(-2.375)^2 + 2.625^2 + (-2.375)^2 + 2.125^2] = 4 \cdot 22.6875 = 90.75$. $f_0 = 30.25/2.75 = 11$.
+
+**Paso 3 (c).** $f_{0.05}(3, 12) = 3.49$ y $f_{0.01}(3, 12) = 5.95$: $11$ pasa de los dos. Valor p 0.000926: se rechaza $H_0$ con los dos niveles.
+
+**Paso 4 (d).** A ojo, C2 y C4 (87 y 86.5) rinden más que C1 y C3 (82). ANOVA solo dice que no todas las medias son iguales; para saber cuáles difieren hace falta un método de comparaciones múltiples, como el de Tukey.
+
+**Comprobación.** $SCT = 90.75 + 33 = 123.75$ con 15 grados de libertad. Con estrellas, R marcaría el valor p con tres (menor que 0.001).
+
+**Respuesta:** a) 4, 16; 3, 12 y 15; b) $90.75$ y $f_0 = 11$; c) $\boxed{\text{se rechaza } H_0 \text{ con 0.05 y con 0.01}}$; d) C2 y C4 parecen mayores, pero ANOVA no lo prueba.
+:::

@@ -1,0 +1,214 @@
+# Ejercicios tipo examen: Unidad 4
+
+En la Unidad 4 viste que cada estadístico tiene su propia distribución. Aquí lo primero es reconocer cuál toca: si la pregunta es sobre un dato o sobre un promedio, si conoces $\sigma$ o solo $s$, si hablas de una media, de una proporción o de una varianza. Son ocho problemas, todos con datos inventados, y dos de ellos te dan la salida de un programa de R para que la leas.
+
+## Cómo usar esta página
+
+- Resuelve cada ejercicio en papel, con calculadora y la página de tablas, antes de abrir su solución. Si te atascas en un literal, abre la solución, lee solo ese paso y sigue por tu cuenta.
+- Antes de calcular, escribe qué estadístico es, qué distribución sigue y por qué: población normal, teorema del límite central o binomial con muchos ensayos.
+- Revisa los grados de libertad: $n - 1$ para $S^2$ y para la t; dos, en orden, para la F.
+- Guarda al menos cuatro cifras en los cálculos intermedios y redondea solo al final. Con la tabla de la normal, usa $z$ con dos decimales; si un valor cae entre dos columnas de las otras tablas, da el intervalo.
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 3)
+
+Un servicio tarda 1, 2 o 6 min, cada valor con probabilidad 1/3. Se toman muestras de $n = 2$ con reemplazo.
+
+a) Halla la distribución muestral de $\bar{X}$.
+
+b) Comprueba que $E(\bar{X}) = \mu$ y que $\operatorname{Var}(\bar{X}) = \sigma^2/2$.
+
+c) Calcula $P(\bar{X} > 3)$.
+
+d) ¿Cuánto valdría $\operatorname{Var}(\bar{X})$ si las muestras se tomaran sin reemplazo?
+
+:::solucion
+**Paso 1 (a).** Las 9 muestras ordenadas dan: $\bar{x} = 1$ (1, 1), 1.5 (1, 2 y 2, 1), 2 (2, 2), 3.5 (1, 6 y 6, 1), 4 (2, 6 y 6, 2) y 6 (6, 6). Probabilidades 1/9, 2/9, 1/9, 2/9, 2/9 y 1/9.
+
+**Paso 2 (b).** $\mu = 3$ y $\sigma^2 = (4 + 1 + 9)/3 = 14/3$. $E(\bar{X}) = (1 + 3 + 2 + 7 + 8 + 6)/9 = 27/9 = 3$. $\operatorname{Var}(\bar{X}) = \big(4 + 2(2.25) + 1 + 2(0.25) + 2(1) + 9\big)/9 = 21/9 = 7/3 \approx 2.3333$, que es $\sigma^2/2 = 7/3$.
+
+**Paso 3 (c).** $\bar{X} > 3$ en 3.5, 4 y 6: $P = (2 + 2 + 1)/9 = 5/9 \approx 0.5556$.
+
+**Paso 4 (d).** Sin reemplazo hay 3 muestras: {1, 2}, {1, 6} y {2, 6}, con medias 1.5, 3.5 y 4. $\operatorname{Var}(\bar{X}) = (2.25 + 0.25 + 1)/3 = 7/6 \approx 1.1667$.
+
+**Comprobación.** En (d), el factor de población finita da lo mismo: $\dfrac{3 - 2}{3 - 1} \cdot \dfrac{7}{3} = \dfrac{7}{6}$.
+
+**Respuesta:** a) la tabla del paso 1; b) 3 y 7/3; c) $\boxed{0.5556}$; d) 7/6 ≈ 1.1667.
+:::
+
+### Ejercicio 2 (nivel 3)
+
+De una población con media $\mu$ y varianza $\sigma^2$ se toma una muestra aleatoria $X_1, X_2, X_3$. Se proponen tres estimadores de $\mu$:
+
+$$ \bar{X} = \frac{X_1 + X_2 + X_3}{3} \qquad T = \frac{X_1 + 2X_2 + 3X_3}{6} \qquad W = \frac{X_1 + X_2 + X_3}{4} $$
+
+a) ¿Cuáles son insesgados?
+
+b) Calcula la varianza de cada uno.
+
+c) ¿Cuál elegirías y por qué? ¿Qué tiene de engañoso la varianza de $W$?
+
+:::solucion
+**Paso 1 (a).** $E(\bar{X}) = \mu$; $E(T) = (1 + 2 + 3)\mu/6 = \mu$; $E(W) = 3\mu/4$. Son insesgados $\bar{X}$ y $T$; $W$ subestima $\mu$.
+
+**Paso 2 (b).** Con "Media y varianza de una combinación lineal": $\operatorname{Var}(\bar{X}) = 3\sigma^2/9 \approx 0.3333\sigma^2$; $\operatorname{Var}(T) = (1 + 4 + 9)\sigma^2/36 \approx 0.3889\sigma^2$; $\operatorname{Var}(W) = 3\sigma^2/16 = 0.1875\sigma^2$.
+
+**Paso 3 (c).** Entre los insesgados, $\bar{X}$ tiene menor varianza: se elige $\bar{X}$. $W$ varía menos, pero alrededor de $0.75\mu$, no de $\mu$: es preciso pero apunta al lugar equivocado.
+
+**Comprobación.** $T$ da más peso a $X_3$ sin ninguna razón, y eso le sube la varianza.
+
+**Respuesta:** a) $\bar{X}$ y $T$; b) $0.3333\sigma^2$, $0.3889\sigma^2$ y $0.1875\sigma^2$; c) $\boxed{\bar{X}}$; $W$ está sesgado.
+:::
+
+### Ejercicio 3 (nivel 3)
+
+Una máquina llena botellas con un volumen normal de media 500 mL y desviación estándar 4 mL. Cada hora se toma una muestra de 16 botellas.
+
+a) Calcula la probabilidad de que la media de la muestra quede bajo 498 mL.
+
+b) Halla los límites simétricos alrededor de 500 mL que contienen al 95 % de las medias muestrales.
+
+c) ¿Qué tamaño de muestra hace falta para que la media quede a menos de 1 mL de 500 con probabilidad 0.95?
+
+d) Si la desviación estándar del llenado se duplicara, ¿qué tamaño haría falta en (c)?
+
+:::solucion
+**Paso 1 (a).** $\sigma_{\bar{X}} = 4/\sqrt{16} = 1$ mL. $z = (498 - 500)/1 = -2.00$. $P = \Phi(-2.00) = 0.0228$.
+
+**Paso 2 (b).** $500 \pm 1.960 \cdot 1$: de 498.04 mL a 501.96 mL.
+
+**Paso 3 (c).** Hace falta $1.960 \cdot 4/\sqrt{n} \le 1$, así que $\sqrt{n} \ge 7.84$ y $n \ge 61.47$. Hacia arriba: $n = 62$.
+
+**Paso 4 (d).** Con $\sigma = 8$: $\sqrt{n} \ge 15.68$, $n \ge 245.86$: $n = 246$, unas cuatro veces más.
+
+**Comprobación.** Con $n = 62$, $1.960 \cdot 4/\sqrt{62} \approx 0.9957$ mL, que cumple; con 61, 1.0038 mL, que no.
+
+**Respuesta:** a) 0.0228; b) 498.04 mL y 501.96 mL; c) $\boxed{n = 62}$; d) 246.
+:::
+
+### Ejercicio 4 (nivel 3)
+
+El peso de un tornillo tiene media 12 g y desviación estándar 1.5 g, con una distribución que no es normal. Una caja trae 50 tornillos.
+
+a) ¿Por qué se puede usar la normal para el peso total de la caja?
+
+b) Calcula la probabilidad de que una caja pase de 620 g.
+
+c) Calcula la probabilidad de que el peso medio de los tornillos de una caja pase de 12.3 g.
+
+:::solucion
+**Paso 1 (a).** Con $n = 50 \ge 30$, por el teorema del límite central la suma y la media son aproximadamente normales, aunque cada tornillo no lo sea.
+
+**Paso 2 (b).** El total tiene media $50 \cdot 12 = 600$ g y desviación $\sqrt{50} \cdot 1.5 \approx 10.6066$ g. $z = 20/10.6066 \approx 1.89$. $P = 1 - \Phi(1.89) = 1 - 0.9706 = 0.0294$.
+
+**Paso 3 (c).** $\sigma_{\bar{X}} = 1.5/\sqrt{50} \approx 0.2121$ g. $z = 0.3/0.2121 \approx 1.41$. $P = 1 - \Phi(1.41) = 1 - 0.9207 = 0.0793$.
+
+**Comprobación.** (b) es lo mismo que pedir una media mayor que $620/50 = 12.4$ g: $z = 0.4/0.2121 \approx 1.89$, la misma cuenta.
+
+**Respuesta:** a) teorema del límite central; b) $\boxed{0.0294}$; c) 0.0793.
+:::
+
+### Ejercicio 5 (nivel 3)
+
+El 25 % de los clientes de una tienda paga con tarjeta. Se observan 80 clientes.
+
+a) Calcula de forma aproximada la probabilidad de que al menos 25 paguen con tarjeta, con corrección por continuidad.
+
+b) Repite (a) sin corrección y compara las dos con la exacta, que da este programa:
+
+```r
+1 - pbinom(24, size = 80, prob = 0.25)
+```
+
+```salida
+[1] 0.1238525
+```
+
+c) Calcula la probabilidad de que la proporción muestral quede entre 0.20 y 0.30.
+
+:::solucion
+**Paso 1 (a).** $np = 20$, $nq = 60$: se puede aproximar. $\sigma = \sqrt{80 \cdot 0.25 \cdot 0.75} = \sqrt{15} \approx 3.8730$. $z = (24.5 - 20)/3.8730 \approx 1.16$. $P \approx 1 - \Phi(1.16) = 1 - 0.8770 = 0.1230$.
+
+**Paso 2 (b).** Sin corrección: $z = 5/3.8730 \approx 1.29$, $P \approx 1 - 0.9015 = 0.0985$. El programa calcula $1 - P(X \le 24) = P(X \ge 25)$ exacta: 0.1239. La corrección deja la aproximación a menos de 0.001; sin ella se aleja 0.025.
+
+**Paso 3 (c).** $\sigma_{\hat{p}} = \sqrt{0.25 \cdot 0.75/80} \approx 0.04841$. $z = \pm 0.05/0.04841 \approx \pm 1.03$. $P = 0.8485 - 0.1515 = 0.6970$.
+
+**Comprobación.** En (b), "al menos 25" incluye el escalón del 25 completo, que empieza en 24.5: por eso la corrección mejora tanto.
+
+**Respuesta:** a) $\boxed{0.1230}$; b) 0.0985 sin corrección, exacta 0.1239; c) 0.6970.
+:::
+
+### Ejercicio 6 (nivel 3)
+
+El espesor de una película es normal con $\sigma = 0.5$ µm. Se miden 15 piezas.
+
+a) ¿Entre qué valores de la tabla queda $P(S^2 > 0.4)$?
+
+b) Halla el valor $c$ que $S^2$ supera solo el 1 % de las veces.
+
+c) Halla el valor $c$ con $P(S^2 < c) = 0.05$.
+
+:::solucion
+**Paso 1 (a).** $\nu = 14$ y $\sigma^2 = 0.25$ µm². $\chi^2 = 14 \cdot 0.4/0.25 = 22.4$. En la fila 14: 21.064 (columna 0.10) y 23.685 (columna 0.05). Entonces $0.05 < P(S^2 > 0.4) < 0.10$.
+
+**Paso 2 (b).** $c = 0.25 \cdot \chi^2_{0.01,\,14}/14 = 0.25 \cdot 29.141/14 \approx 0.5204$ µm².
+
+**Paso 3 (c).** Área 0.05 a la izquierda es la columna 0.95: $c = 0.25 \cdot 6.571/14 \approx 0.1173$ µm².
+
+**Comprobación.** Con R, `pchisq(22.4, df = 14, lower.tail = FALSE)` da 0.07076049, dentro del intervalo de (a).
+
+**Respuesta:** a) $\boxed{0.05 < P < 0.10}$; b) 0.5204 µm²; c) 0.1173 µm².
+:::
+
+### Ejercicio 7 (nivel 3)
+
+Unas tabletas deberían tener 250 mg de principio activo. Se analizan 12 y dan $\bar{x} = 246$ mg y $s = 5$ mg. Supón población normal y $\mu = 250$ mg.
+
+a) Calcula $t$ y acota con la tabla la probabilidad de obtener una media así de baja o menor.
+
+b) Con $s = 5$ mg, ¿entre qué valores de $\bar{x}$ queda $t$ dentro del 95 % central de la t con 11 grados de libertad?
+
+c) Si se supiera que $\sigma = 5$ mg, ¿qué probabilidad tendría (a)? Explica la diferencia.
+
+:::solucion
+**Paso 1 (a).** $t = (246 - 250)/(5/\sqrt{12}) \approx -2.771$, con $\nu = 11$. En la fila 11, $t_{0.01,\,11} = 2.718$ y $t_{0.005,\,11} = 3.106$. Por la simetría, $0.005 < P(T < -2.771) < 0.01$.
+
+**Paso 2 (b).** $t_{0.025,\,11} = 2.201$: $250 \pm 2.201 \cdot 5/\sqrt{12} = 250 \pm 3.177$, de 246.82 mg a 253.18 mg.
+
+**Paso 3 (c).** Con $\sigma$ conocida se usa $Z$: $\Phi(-2.77) = 0.0028$. Es menor porque la normal tiene colas más delgadas que la t con 11 grados de libertad.
+
+**Comprobación.** Con R, `pt(-2.771, df = 11)` da 0.009097211, dentro del intervalo de (a). Y 246 queda fuera de (b), coherente con una probabilidad tan baja.
+
+**Respuesta:** a) $t \approx -2.771$, $\boxed{0.005 < P < 0.01}$; b) 246.82 mg a 253.18 mg; c) 0.0028.
+:::
+
+### Ejercicio 8 (nivel 3)
+
+Se comparan dos proveedores de resistores. Con 8 piezas del primero, $s_1^2 = 3.2$ Ω²; con 11 del segundo, $s_2^2 = 1.1$ Ω². Supón poblaciones normales.
+
+a) Si los dos proveedores tuvieran la misma varianza, ¿qué distribución tendría $S_1^2/S_2^2$? Calcula el valor observado.
+
+b) Compara con la tabla y con la salida de este programa. ¿Es raro un cociente así si las varianzas son iguales?
+
+```r
+pf(3.2 / 1.1, df1 = 7, df2 = 10, lower.tail = FALSE)
+```
+
+```salida
+[1] 0.06161568
+```
+
+c) Halla $f_{0.95}(7, 10)$ con la regla del recíproco.
+
+:::solucion
+**Paso 1 (a).** F con $\nu_1 = 7$ y $\nu_2 = 10$. $f = 3.2/1.1 \approx 2.909$.
+
+**Paso 2 (b).** En la tabla de 0.05, columna 7 y fila 10: $f_{0.05}(7, 10) = 3.14$. Como $2.909 < 3.14$, el área a la derecha pasa de 0.05; el programa da 0.0616. Pasa unas 6 de cada 100 veces: algo raro, pero no lo suficiente para asegurar que el primer proveedor varía más.
+
+**Paso 3 (c).** $f_{0.95}(7, 10) = 1/f_{0.05}(10, 7) = 1/3.64 \approx 0.2747$.
+
+**Comprobación.** Con R, `qf(0.95, df1 = 7, df2 = 10, lower.tail = FALSE)` da 0.2749879; la diferencia viene de los dos decimales de la tabla F.
+
+**Respuesta:** a) F(7, 10), $f \approx 2.909$; b) $\boxed{P(F > 2.909) \approx 0.0616}$, no es muy raro; c) 0.2747.
+:::

@@ -1,0 +1,172 @@
+# Densidad de corriente
+
+Esta es la primera lección de la Unidad 3, donde la carga ya no está quieta: se mueve por un conductor sin cambiar con el tiempo. Aquí conoces el vector que describe cómo se reparte la corriente dentro de un conductor.
+
+## La idea
+
+En la lección "Corriente eléctrica" de Circuitos, la corriente era cuánta carga cruza una sección por segundo. Es un solo número para todo el cable. Pero no dice cómo se reparte la carga que pasa: si va pareja por toda la sección, o más por el centro, o más por el borde.
+
+La **densidad de corriente** dice eso. En cada punto, es la corriente que cruza un metro cuadrado puesto de frente al movimiento, y apunta hacia donde se mueve la carga.
+
+:::analogia
+Piensa en la gente que sale de un estadio por una puerta ancha. "Mil personas por minuto" es la corriente. Pero en el centro de la puerta puede pasar mucha más gente por cada metro de ancho que en los bordes. Esa gente por minuto y por metro, punto a punto, es la densidad.
+:::
+
+## Cómo se escribe
+
+### El vector
+
+La densidad de corriente es $\vec{J}$, en amperios por metro cuadrado, A/m². Apunta hacia donde se movería la carga positiva, el mismo sentido que la flecha de corriente de Circuitos.
+
+Si $\vec{J}$ es igual en toda una sección de área $S$ y la cruza de frente, la corriente es
+
+$$ I = J\,S $$
+
+### La corriente como flujo
+
+Si $\vec{J}$ cambia de un punto a otro, o cruza la sección inclinado, se parte la sección en trocitos $d\vec{S}$, perpendiculares a ella. Por cada trocito pasa solo la parte de $\vec{J}$ que lo atraviesa, $\vec{J} \cdot d\vec{S}$. Sumando todos, como en la lección "Superficies orientadas y flujo de un campo vectorial" de Cálculo vectorial:
+
+$$ I = \int_S \vec{J} \cdot d\vec{S} $$
+
+La corriente es el flujo de $\vec{J}$ por la sección. Si $\vec{J}$ es paralelo a la sección, no la cruza y no aporta corriente.
+
+![La densidad de corriente en la sección de un cable](fig-densidad-de-corriente-01.svg)
+<!-- FIGURA:
+Tipo: ilustración en tres dimensiones. Un tramo de cable con una sección y la densidad de corriente.
+Elementos: un cilindro horizontal dibujado en perspectiva, con su eje de izquierda a derecha: es el tramo de cable. A media longitud, una elipse de línea punteada que lo corta de lado a lado: es la sección. Dentro del cilindro, cinco flechas horizontales de línea continua, paralelas al eje, que cruzan la sección, repartidas a distintas alturas. Sobre la elipse, un cuadrado pequeño destacado con contorno de doble línea, y de su centro sale un vector corto de línea continua hacia la derecha, perpendicular a la sección.
+Valores: ninguno.
+Flechas: las cinco horizontales, hacia la derecha. El vector corto, hacia la derecha.
+Etiquetas: junto a la flecha de más arriba, "J" con flecha encima. Junto al vector corto, "dS" con flecha sobre la S. Debajo de la elipse, "S". A la derecha del cilindro, fuera de él, una flecha de corriente hacia la derecha con "I".
+-->
+
+### Carga que se mueve
+
+Si hay una densidad de carga $\rho_v$ que avanza con velocidad $\vec{u}$, en un tiempo $dt$ cruza la sección toda la carga de una cajita de largo $u\,dt$ detrás de ella. Su volumen es $S\,u\,dt$, y su carga, $\rho_v\,S\,u\,dt$. Dividiendo entre $dt$, la corriente es $\rho_v\,u\,S$, así que
+
+$$ \vec{J} = \rho_v\,\vec{u} $$
+
+En un metal, lo que se mueve son electrones libres: su $\rho_v$ es negativa, y por eso $\vec{u}$ va al revés de $\vec{J}$. Aquí $\rho_v$ es solo la carga de los electrones que se mueven. El cable sigue neutro, porque los núcleos y el resto de los electrones, que no se mueven, compensan esa carga.
+
+![Una cajita de carga que cruza la sección](fig-densidad-de-corriente-02.svg)
+<!-- FIGURA:
+Tipo: ilustración en dos dimensiones. Un tramo de cable visto de lado, con la carga que cruza una sección en un tiempo dt.
+Elementos: dos líneas horizontales de línea continua, paralelas, que son los bordes del cable visto de lado. Una línea vertical de línea punteada que los une a media longitud: es la sección. A su izquierda, un rectángulo con contorno de doble línea que va de borde a borde del cable y termina en la sección: es la cajita. Dentro de la cajita, ocho puntos negros pequeños repartidos. Encima del cable, una flecha horizontal corta de línea continua hacia la derecha.
+Valores: ninguno.
+Flechas: la de encima del cable, hacia la derecha.
+Etiquetas: junto a la flecha de encima, "u" con flecha encima. Debajo de la cajita, una cota horizontal de línea punteada con marcas cortas en sus extremos, del largo de la cajita, con "u dt". Junto a la sección, abajo, "S". Dentro de la cajita, arriba, "ρ_v" con la v como subíndice.
+-->
+
+:::idea
+La densidad de corriente $\vec{J}$, en A/m², dice cuánta corriente cruza cada metro cuadrado y hacia dónde. La corriente por una sección es su flujo, $I = \int_S \vec{J} \cdot d\vec{S}$, que vale $J\,S$ si $\vec{J}$ es uniforme y de frente. Con carga que se mueve, $\vec{J} = \rho_v\,\vec{u}$.
+:::
+
+## Ejemplo guiado
+
+### Ejemplo 1. Un cable
+
+**Enunciado.** Un cable de radio 1 mm lleva 5 A repartidos de manera pareja en su sección. Calcula la densidad de corriente.
+
+**Paso 1. El área,** con el radio en metros: $S = \pi \cdot 0.001^2\ \text{m}^2 \approx 3.142 \times 10^{-6}\ \text{m}^2$.
+
+**Paso 2. Divide.**
+
+$$ J = \frac{I}{S} = \frac{5}{3.142 \times 10^{-6}}\ \text{A/m}^2 \approx 1.59 \times 10^{6}\ \text{A/m}^2 = 1.59\ \text{MA/m}^2 $$
+
+**Comprobación.** Por cada milímetro cuadrado pasan $\dfrac{5}{3.142} \approx 1.59$ A, y un metro cuadrado tiene un millón de milímetros cuadrados.
+
+**Respuesta:** $\boxed{J = 1.59\ \text{MA/m}^2}$, a lo largo del cable.
+
+### Ejemplo 2. Qué tan rápido van los electrones
+
+**Enunciado.** Supón que el metal del cable tiene $8.5 \times 10^{28}$ electrones libres por metro cúbico. ¿Con qué velocidad media avanzan en el cable del ejemplo 1?
+
+**Paso 1. La densidad de carga que se mueve,** con $e = 1.602 \times 10^{-19}\ \text{C}$ y signo negativo:
+
+$$ \rho_v = -1.602 \times 10^{-19} \cdot 8.5 \times 10^{28}\ \text{C/m}^3 \approx -1.36 \times 10^{10}\ \text{C/m}^3 $$
+
+**Paso 2. Despeja la velocidad** de $J = \rho_v\,u$:
+
+$$ u = \frac{J}{\rho_v} = \frac{1.592 \times 10^{6}}{-1.362 \times 10^{10}}\ \text{m/s} \approx -1.17 \times 10^{-4}\ \text{m/s} $$
+
+El signo menos dice que los electrones van al revés de $\vec{J}$.
+
+**Comprobación.** $1.17 \times 10^{-4}$ m/s son 0.117 mm por segundo: un electrón tarda más de dos horas en recorrer un metro de cable. La luz se enciende al instante porque el campo empuja a todos los electrones del cable a la vez, no porque cada uno llegue rápido.
+
+**Respuesta:** $\boxed{u = 117\ \mu\text{m/s}}$, en sentido contrario a la corriente.
+
+## Errores comunes
+
+:::cuidado
+- **Usar el área en milímetros cuadrados.** Pasa el área a metros cuadrados antes de dividir: 1 mm² son $10^{-6}$ m².
+- **Multiplicar $J$ por el área aunque $\vec{J}$ esté inclinado.** Solo cuenta la parte que cruza la sección: $\vec{J} \cdot d\vec{S}$.
+- **Poner $\vec{J}$ hacia donde van los electrones.** $\vec{J}$ va hacia donde iría la carga positiva. Los electrones van al revés.
+- **Pensar que un cable con corriente está cargado.** La carga de los electrones que se mueven está compensada por la de los núcleos. El cable sigue neutro.
+:::
+
+## En la práctica
+
+:::practica
+Los fabricantes de cables dan la corriente máxima de cada calibre, y lo que la limita es cuánto se calienta el cable. Ese calentamiento depende de la densidad de corriente, como verás en la lección "Ley de Joule": un cable más grueso reparte la misma corriente en más área y se calienta menos.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+Una barra de sección rectangular de 2 mm por 3 mm lleva 12 A repartidos de manera pareja. Calcula la densidad de corriente.
+
+:::solucion
+**Paso 1.** El área en metros cuadrados: $S = 0.002 \cdot 0.003\ \text{m}^2 = 6 \times 10^{-6}\ \text{m}^2$.
+
+**Paso 2.** Divide.
+
+$$ J = \frac{12}{6 \times 10^{-6}}\ \text{A/m}^2 = 2 \times 10^{6}\ \text{A/m}^2 = 2\ \text{MA/m}^2 $$
+
+**Comprobación.** La sección tiene 6 mm² y por cada uno pasan 2 A.
+
+**Respuesta:** $\boxed{J = 2\ \text{MA/m}^2}$
+:::
+
+### Ejercicio 2 (nivel 2)
+
+Una densidad de corriente uniforme de 3 MA/m² cruza una superficie plana de 1 mm por 2 mm, formando 60° con su normal. ¿Cuánta corriente cruza la superficie?
+
+:::solucion
+**Paso 1.** El área en metros cuadrados: $S = 0.001 \cdot 0.002 = 2 \times 10^{-6}\ \text{m}^2$.
+
+**Paso 2.** Solo cuenta la parte de $\vec{J}$ que atraviesa la superficie: $J\cos 60° = 3 \times 10^{6} \cdot 0.5 = 1.5 \times 10^{6}$ A/m².
+
+**Paso 3.** Multiplica.
+
+$$ I = 1.5 \times 10^{6} \cdot 2 \times 10^{-6}\ \text{A} = 3\ \text{A} $$
+
+**Comprobación.** De frente cruzarían 6 A; a 60°, la mitad.
+
+**Respuesta:** $\boxed{I = 3\ \text{A}}$
+:::
+
+### Ejercicio 3 (nivel 3)
+
+En un cable de radio 1 mm la corriente no se reparte pareja: la densidad, a lo largo del cable, vale $J = 6 \times 10^{9}\,r$ A/m², con $r$ en metros, la distancia al eje. Calcula la corriente total y la densidad en el borde.
+
+:::solucion
+**Paso 1. El trocito.** $J$ solo depende de $r$, así que conviene partir la sección en anillos delgados de radio $r$ y ancho $dr$. Su área es $2\pi r\,dr$, y $\vec{J}$ los cruza de frente.
+
+**Paso 2. La integral.**
+
+$$ I = \int_0^{0.001} 6 \times 10^{9}\,r \cdot 2\pi r\,dr = 12\pi \times 10^{9} \int_0^{0.001} r^2\,dr = 12\pi \times 10^{9} \cdot \frac{0.001^3}{3}\ \text{A} $$
+
+**Paso 3. Calcula:** $12\pi \times 10^{9} \cdot 3.333 \times 10^{-10} \approx 12.6$ A.
+
+**Paso 4. En el borde,** $J = 6 \times 10^{9} \cdot 0.001 = 6 \times 10^{6}$ A/m² $= 6$ MA/m².
+
+**Comprobación.** Si los 12.6 A fueran parejos, la densidad sería $\dfrac{12.57}{3.142 \times 10^{-6}} = 4$ MA/m². En el borde es mayor y en el centro, cero: el promedio queda en medio, como debe.
+
+**Respuesta:** $\boxed{I = 12.6\ \text{A}}$ y $\boxed{J = 6\ \text{MA/m}^2}$ en el borde.
+:::
+
+## Resumen
+
+- La densidad de corriente $\vec{J}$, en A/m², dice cuánta corriente cruza cada metro cuadrado y hacia dónde va la carga positiva.
+- La corriente por una sección es el flujo de $\vec{J}$: $I = \int_S \vec{J} \cdot d\vec{S}$. Si $\vec{J}$ es uniforme y de frente, $I = J\,S$.
+- Con carga que se mueve, $\vec{J} = \rho_v\,\vec{u}$. En un metal, los electrones van al revés de $\vec{J}$, despacio, y el cable sigue neutro.

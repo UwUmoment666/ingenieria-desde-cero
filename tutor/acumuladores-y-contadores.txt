@@ -1,0 +1,257 @@
+# Acumuladores y contadores
+
+`sum` y `len` te dan el total y la cantidad de una lista. Pero ¿cómo sumas solo las notas aprobadas, o cuentas cuántas lecturas pasan de un límite? Ninguna función de Python lo hace por ti. En esta lección aprendes las dos recetas que hay detrás de casi todos los cálculos con ciclos: el acumulador y el contador.
+
+## La idea
+
+Un **acumulador** es una variable que empieza en 0 antes del ciclo y en cada vuelta suma el elemento que toca. Al terminar el ciclo, guarda el total. Es lo que hace `sum` por dentro.
+
+Un **contador** es un acumulador que suma 1 en lugar del elemento, y casi siempre dentro de un `if`: cuenta solo los elementos que cumplen algo.
+
+Para multiplicar se usa la misma idea, pero el valor de partida es 1, porque multiplicar por 0 lo borraría todo.
+
+:::analogia
+El acumulador es el carrito del supermercado: empieza vacío y en cada pasillo echas algo. El contador es el portero de una discoteca con su contador de mano: hace clic solo cuando entra alguien con entrada.
+:::
+
+## Cómo se escribe
+
+```python
+total = 0
+cantidad = 0
+for elemento in secuencia:
+    total += elemento
+    if condicion:
+        cantidad += 1
+```
+
+- `total += elemento` es una forma corta de `total = total + elemento`. Igual, `-=` resta y `*=` multiplica: `x *= 2` es `x = x * 2`.
+- El valor de partida va **antes** del ciclo. Dentro, se borraría en cada vuelta.
+- Un producto empieza en 1: `producto = 1` y luego `producto *= elemento`.
+
+:::idea
+Acumulador: empieza en 0 antes del ciclo y suma cada elemento con `+=`. Contador: empieza en 0 y suma 1 cuando se cumple una condición. Producto: empieza en 1 y multiplica con `*=`. El valor inicial va siempre antes del ciclo.
+:::
+
+## Ejemplo guiado
+
+**Enunciado.** Las notas de un curso son 72, 55, 90, 48 y 81. Calcula el promedio y, en este ejemplo, cuántos aprobaron con 60 o más, en un solo recorrido de la lista.
+
+**Paso 1. Las variables.** Un acumulador `suma` para el promedio y un contador `aprobados`. Los dos empiezan en 0 antes del ciclo.
+
+**Paso 2. El programa.**
+
+```python
+notas = [72, 55, 90, 48, 81]
+suma = 0
+aprobados = 0
+for nota in notas:
+    suma += nota
+    if nota >= 60:
+        aprobados += 1
+promedio = suma / len(notas)
+print(f"Promedio: {promedio}")
+print(f"Aprobados: {aprobados}")
+```
+
+```salida
+Promedio: 69.2
+Aprobados: 3
+```
+
+**Paso 3. La tabla de seguimiento.** Con las dos variables al terminar cada vuelta:
+
+| `nota` | `suma` | `aprobados` |
+|---|---|---|
+| 72 | 72 | 1 |
+| 55 | 127 | 1 |
+| 90 | 217 | 2 |
+| 48 | 265 | 2 |
+| 81 | 346 | 3 |
+
+**Comprobación.** `sum(notas)` da 346, y $346/5 = 69.2$. Los aprobados son 72, 90 y 81: tres.
+
+**Respuesta:** promedio 69.2 y 3 aprobados.
+
+## Errores comunes
+
+:::cuidado
+- **Iniciar el acumulador dentro del ciclo.** Se vuelve a 0 en cada vuelta y al final solo guarda el último elemento.
+- **Iniciar un producto en 0.** Todo lo que se multiplique da 0.
+- **Dividir sin revisar que haya elementos.** Con una lista vacía, `suma / len(notas)` da `ZeroDivisionError`.
+- **Contar fuera del `if`.** `aprobados += 1` sin sangría de más cuenta todas las notas.
+:::
+
+## En la práctica
+
+:::practica
+Casi todo cálculo con datos es un acumulador o un contador con otra cara: el consumo total de una casa, cuántas mediciones salieron fuera de tolerancia, la energía de un día sumando potencias por hora. En la Unidad 6 vas a ver que NumPy hace estas sumas sin ciclo, pero por dentro hace lo mismo.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+¿Qué muestra este programa?
+
+```python
+x = 5
+x += 3
+x *= 2
+x -= 4
+print(x)
+```
+
+:::solucion
+**Paso 1.** $5 + 3 = 8$.
+
+**Paso 2.** $8 \cdot 2 = 16$.
+
+**Paso 3.** $16 - 4 = 12$.
+
+**Comprobación.** Es lo mismo que `x = (5 + 3) * 2 - 4`.
+
+**Respuesta:**
+
+```salida
+12
+```
+:::
+
+### Ejercicio 2 (nivel 1)
+
+El factorial de 5 es $5! = 1 \cdot 2 \cdot 3 \cdot 4 \cdot 5$. ¿Qué muestra este programa?
+
+```python
+factorial = 1
+for k in range(1, 6):
+    factorial *= k
+print(factorial)
+```
+
+:::solucion
+**Paso 1.** `range(1, 6)` da 1, 2, 3, 4 y 5.
+
+**Paso 2.** El producto pasa por 1, 2, 6, 24 y 120.
+
+**Comprobación.** $5! = 120$.
+
+**Respuesta:**
+
+```salida
+120
+```
+:::
+
+### Ejercicio 3 (nivel 2)
+
+Este programa debería mostrar la suma de las notas, 346, pero muestra 81. ¿Qué está mal?
+
+```python
+notas = [72, 55, 90, 48, 81]
+for nota in notas:
+    suma = 0
+    suma += nota
+print(suma)
+```
+
+```salida
+81
+```
+
+:::solucion
+**Paso 1.** `suma = 0` está dentro del ciclo: en cada vuelta el acumulador vuelve a 0 y solo suma la nota de esa vuelta. Al final guarda la última, 81.
+
+**Paso 2.** El valor inicial va antes del ciclo:
+
+```python
+notas = [72, 55, 90, 48, 81]
+suma = 0
+for nota in notas:
+    suma += nota
+print(suma)
+```
+
+```salida
+346
+```
+
+**Comprobación.** $72 + 55 + 90 + 48 + 81 = 346$.
+
+**Respuesta:** `suma = 0` tiene que ir antes del `for`.
+:::
+
+### Ejercicio 4 (nivel 2)
+
+Escribe una función `contar_sobre(lecturas, limite)` que devuelva cuántas lecturas pasan del límite. Con `[4.8, 5.1, 5.3, 4.9, 5.2]` y límite 5.0 debe dar 3.
+
+:::solucion
+**Paso 1.** Un contador que empieza en 0 y suma 1 cuando la lectura pasa del límite:
+
+```python
+def contar_sobre(lecturas, limite):
+    """Cuántas lecturas pasan del límite."""
+    cantidad = 0
+    for lectura in lecturas:
+        if lectura > limite:
+            cantidad += 1
+    return cantidad
+
+
+print(contar_sobre([4.8, 5.1, 5.3, 4.9, 5.2], 5.0))
+```
+
+```salida
+3
+```
+
+**Paso 2.** El `return` va fuera del ciclo, cuando ya se revisaron todas.
+
+**Comprobación.** Pasan de 5.0: 5.1, 5.3 y 5.2.
+
+**Respuesta:** 3.
+:::
+
+### Ejercicio 5 (nivel 3)
+
+Una casa tiene cargas de 60, 150, 9, 1200 y 100 W. Escribe un programa que, en un solo recorrido, calcule la potencia total y cuántas cargas pasan de 100 W. Debe mostrar:
+
+```salida
+Potencia total: 1519 W
+Cargas de más de 100 W: 2
+```
+
+:::solucion
+**Paso 1.** Un acumulador para la potencia y un contador con `if`:
+
+```python
+potencias = [60, 150, 9, 1200, 100]  # W
+total = 0
+grandes = 0
+for potencia in potencias:
+    total += potencia
+    if potencia > 100:
+        grandes += 1
+print(f"Potencia total: {total} W")
+print(f"Cargas de más de 100 W: {grandes}")
+```
+
+```salida
+Potencia total: 1519 W
+Cargas de más de 100 W: 2
+```
+
+**Paso 2.** La carga de 100 W no cuenta: "más de 100" es `> 100`.
+
+**Comprobación.** $60 + 150 + 9 + 1200 + 100 = 1519$ W; pasan de 100 W la de 150 y la de 1200.
+
+**Respuesta:** 1519 W y 2 cargas.
+:::
+
+## Resumen
+
+- Un acumulador empieza en 0 antes del ciclo y suma cada elemento.
+- Un contador empieza en 0 y suma 1 cuando se cumple una condición.
+- Un producto empieza en 1.
+- `+=`, `-=` y `*=` son formas cortas de `x = x + ...`, `x = x - ...` y `x = x * ...`.
+- El valor inicial va antes del ciclo y el resultado se usa después.

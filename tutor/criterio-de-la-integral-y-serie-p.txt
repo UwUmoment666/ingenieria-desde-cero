@@ -1,0 +1,161 @@
+# Criterio de la integral y series p
+
+En la lección anterior viste que la serie armónica diverge aunque sus términos van a cero. En esta lección aprendes un criterio que decide casos así comparando la serie con una integral impropia, y lo usas para saber exactamente cuándo converge la serie $\sum 1/n^p$.
+
+## La idea
+
+Cada término $f(n)$ de una serie se puede ver como el área de un rectángulo de base 1 y altura $f(n)$. Si la función $f$ baja, esos rectángulos quedan casi pegados a la curva $y = f(x)$. Entonces la suma de las áreas de los rectángulos y el área bajo la curva hacen lo mismo: las dos son finitas o las dos crecen sin tope.
+
+![Rectángulos bajo la curva 1/x²](fig-criterio-de-la-integral-y-serie-p-01.svg)
+<!-- FIGURA:
+Tipo: gráfica, ancho 340. Eje x de 0 a 6.5 con marcas en 1, 2, 3, 4, 5 y 6, con números. Eje y de 0 a 1.15 con marcas en 0.5 y 1, con números. Sin unidad.
+Elementos: la curva y = 1/x² en línea continua, de x = 0.95 a x = 6.5; pasa por (1, 1), (2, 0.25), (3, 0.111), (4, 0.0625), (5, 0.04) y (6, 0.028). Cinco rectángulos con contorno continuo y rayado diagonal, sin relleno de color, apoyados en el eje x: de x = 1 a 2 con altura 0.25, de 2 a 3 con altura 0.111, de 3 a 4 con altura 0.0625, de 4 a 5 con altura 0.04 y de 5 a 6 con altura 0.028. La esquina superior derecha de cada rectángulo toca la curva y el resto del rectángulo queda debajo de ella. Un punto relleno en (1, 1).
+Valores: ninguno aparte de las marcas.
+Flechas: ninguna.
+Etiquetas: "x" junto al extremo derecho del eje horizontal; "y" encima del extremo superior del vertical. "y = 1/x²" junto a la curva, cerca de (1.6, 0.6), a su derecha, con el 2 como exponente.
+-->
+
+En la figura, los rectángulos tienen alturas $\tfrac14, \tfrac19, \tfrac1{16}, \dots$ y quedan bajo la curva desde $x = 1$. Su suma no pasa del área bajo la curva, que es finita.
+
+## Cómo se escribe
+
+:::idea
+**Criterio de la integral.** Si $f$ es positiva, continua y decreciente para $x \ge N$, y $a_n = f(n)$, entonces $\displaystyle\sum_{n=N}^{\infty} a_n$ y $\displaystyle\int_N^{\infty} f(x)\,dx$ convergen las dos o divergen las dos.
+:::
+
+Las tres hipótesis importan. Si $f$ no decrece, los rectángulos pueden separarse de la curva. Y aunque la serie y la integral convergen juntas, la integral **no** es la suma de la serie: solo dice si converge.
+
+**Serie p.** Es $\displaystyle\sum_{n=1}^{\infty} \frac{1}{n^p}$. Con $f(x) = x^{-p}$, la integral $\int_1^\infty x^{-p}\,dx$ converge si $p > 1$ y diverge si $p \le 1$, como viste en la lección "Integrales impropias con límites infinitos". Por el criterio:
+
+$$ \sum_{n=1}^{\infty} \frac{1}{n^p} \ \text{converge si } p > 1 \text{ y diverge si } p \le 1 $$
+
+La armónica es la serie p con $p = 1$: diverge.
+
+## Ejemplo guiado
+
+### Ejemplo 1. Una que converge
+
+**Enunciado.** ¿Converge $\displaystyle\sum_{n=1}^{\infty} \frac{1}{n^2 + 1}$?
+
+**Paso 1. Hipótesis.** $f(x) = \dfrac{1}{x^2 + 1}$ es positiva y continua, y decrece para $x \ge 1$ porque el denominador crece.
+
+**Paso 2. Integral.** $\displaystyle\int_1^{\infty} \frac{dx}{x^2 + 1} = \lim_{b \to \infty} \left(\arctan b - \arctan 1\right) = \frac{\pi}{2} - \frac{\pi}{4} = \frac{\pi}{4}$.
+
+**Paso 3.** La integral converge, así que la serie converge.
+
+**Comprobación.** $\arctan b$ se acerca a $\dfrac{\pi}{2}$ cuando $b \to \infty$; la integral da un número.
+
+**Respuesta:** $\boxed{\text{Converge}}$
+
+### Ejemplo 2. Una que diverge
+
+**Enunciado.** ¿Converge $\displaystyle\sum_{n=2}^{\infty} \frac{1}{n \ln n}$?
+
+**Paso 1. Hipótesis.** $f(x) = \dfrac{1}{x \ln x}$ es positiva y continua para $x \ge 2$, y decrece porque $x \ln x$ crece.
+
+**Paso 2. Integral.** Con $u = \ln x$, $du = \dfrac{dx}{x}$: $\displaystyle\int_2^{b} \frac{dx}{x \ln x} = \ln(\ln b) - \ln(\ln 2)$, que crece sin tope.
+
+**Paso 3.** La integral diverge, así que la serie diverge.
+
+**Comprobación.** La derivada de $\ln(\ln x)$ es $\dfrac{1}{\ln x} \cdot \dfrac1x$, el integrando.
+
+**Respuesta:** $\boxed{\text{Diverge}}$
+
+## Errores comunes
+
+:::cuidado
+- **Dar la integral como suma de la serie.** En el ejemplo 1 la serie no suma $\dfrac{\pi}{4}$; el criterio solo dice que converge.
+- **Olvidar comprobar que $f$ decrece.** Sin esa hipótesis el criterio no vale.
+- **Confundir la serie p con la geométrica.** En $\sum 1/n^p$ la $n$ está en la base; en una geométrica, $r^n$, está en el exponente.
+:::
+
+## En la práctica
+
+:::practica
+Las series p son, junto con las geométricas, las series de referencia de toda la unidad: el criterio de comparación, en la lección siguiente, decide muchas series comparándolas con una serie p. Saber de memoria que la frontera está en $p = 1$ ahorra muchas cuentas.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+Clasifica $\displaystyle\sum_{n=1}^{\infty} \frac{1}{n^4}$ y $\displaystyle\sum_{n=1}^{\infty} \frac{1}{\sqrt[3]{n}}$.
+
+:::solucion
+**Paso 1.** La primera es serie p con $p = 4 > 1$: converge.
+
+**Paso 2.** La segunda es $\dfrac{1}{n^{1/3}}$, serie p con $p = \tfrac13 \le 1$: diverge.
+
+**Comprobación.** Los términos de la segunda van a 0 muy despacio: $\dfrac{1}{\sqrt[3]{1000}} = 0.1$.
+
+**Respuesta:** $\boxed{\text{La primera converge y la segunda diverge}}$
+:::
+
+### Ejercicio 2 (nivel 1)
+
+¿Converge $\displaystyle\sum_{n=1}^{\infty} \frac{1}{n\sqrt{n}}$?
+
+:::solucion
+**Paso 1.** $n\sqrt n = n^{3/2}$: es serie p con $p = \tfrac32$.
+
+**Paso 2.** $p > 1$: converge.
+
+**Comprobación.** $\displaystyle\int_1^\infty x^{-3/2}\,dx = \lim_{b \to \infty}\left(2 - \frac{2}{\sqrt b}\right) = 2$, finita.
+
+**Respuesta:** $\boxed{\text{Converge}}$
+:::
+
+### Ejercicio 3 (nivel 2)
+
+¿Converge $\displaystyle\sum_{n=1}^{\infty} n e^{-n^2}$?
+
+:::solucion
+**Paso 1. Hipótesis.** $f(x) = x e^{-x^2}$ es positiva y continua. $f'(x) = e^{-x^2}(1 - 2x^2)$, negativa para $x \ge 1$: decreciente.
+
+**Paso 2. Integral.** Con $u = x^2$: $\displaystyle\int_1^{\infty} x e^{-x^2}\,dx = \lim_{b \to \infty}\left(\frac{e^{-1}}{2} - \frac{e^{-b^2}}{2}\right) = \frac{1}{2e}$.
+
+**Paso 3.** Converge la integral, converge la serie.
+
+**Comprobación.** La derivada de $-\dfrac{e^{-x^2}}{2}$ es $x e^{-x^2}$.
+
+**Respuesta:** $\boxed{\text{Converge}}$
+:::
+
+### Ejercicio 4 (nivel 2)
+
+¿Converge $\displaystyle\sum_{n=1}^{\infty} \frac{1}{2n + 3}$?
+
+:::solucion
+**Paso 1.** $f(x) = \dfrac{1}{2x + 3}$ es positiva, continua y decreciente para $x \ge 1$.
+
+**Paso 2.** $\displaystyle\int_1^{b} \frac{dx}{2x + 3} = \frac12\ln(2b + 3) - \frac12\ln 5$, que crece sin tope.
+
+**Paso 3.** Diverge la integral, diverge la serie.
+
+**Comprobación.** La derivada de $\tfrac12 \ln(2x + 3)$ es $\dfrac{1}{2x + 3}$.
+
+**Respuesta:** $\boxed{\text{Diverge}}$
+:::
+
+### Ejercicio 5 (nivel 3)
+
+¿Converge $\displaystyle\sum_{n=2}^{\infty} \frac{1}{n(\ln n)^2}$? Compárala con la del ejemplo 2.
+
+:::solucion
+**Paso 1. Hipótesis.** $f(x) = \dfrac{1}{x(\ln x)^2}$ es positiva y continua para $x \ge 2$, y decrece porque $x(\ln x)^2$ crece.
+
+**Paso 2. Integral.** Con $u = \ln x$: $\displaystyle\int_2^{b} \frac{dx}{x(\ln x)^2} = \frac{1}{\ln 2} - \frac{1}{\ln b} \to \frac{1}{\ln 2}$.
+
+**Paso 3.** Converge. El cuadrado en el logaritmo basta para que los términos bajen lo suficiente, cosa que en el ejemplo 2 no pasaba.
+
+**Comprobación.** La derivada de $-\dfrac{1}{\ln x}$ es $\dfrac{1}{(\ln x)^2} \cdot \dfrac1x$.
+
+**Respuesta:** $\boxed{\text{Converge}}$
+:::
+
+## Resumen
+
+- Si $f$ es positiva, continua y decreciente, $\sum f(n)$ y $\int f(x)\,dx$ convergen o divergen juntas.
+- La integral no da la suma de la serie: solo decide si converge.
+- La serie p, $\sum 1/n^p$, converge si $p > 1$ y diverge si $p \le 1$.
+- La armónica es la serie p con $p = 1$.

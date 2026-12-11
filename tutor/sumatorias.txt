@@ -1,0 +1,156 @@
+# Sumatorias
+
+En esta lección aprendes a escribir y a calcular sumas de muchos términos sin escribirlos todos. Es la herramienta que hace falta para la Unidad 4: el área bajo una curva se calcula sumando las áreas de muchos rectángulos, y para eso hay que saber sumar cien o mil términos de golpe.
+
+## La idea
+
+Una suma como $1 + 2 + 3 + \dots + 100$ tiene un patrón: el término número $i$ es $i$. Si conoces el patrón y dónde empieza y termina, no hace falta escribir los cien términos. Basta una línea que diga "suma $i$, desde $i = 1$ hasta $i = 100$".
+
+:::analogia
+Es como una receta que dice "repite este paso diez veces" en vez de copiar el paso diez veces. El símbolo de la sumatoria es esa instrucción: qué se suma y cuántas veces.
+:::
+
+## Cómo se escribe
+
+### El símbolo
+
+$$ \sum_{i=1}^{n} a_i = a_1 + a_2 + \dots + a_n $$
+
+Se lee "sumatoria de $a_i$ desde $i = 1$ hasta $n$". La letra $i$ es el **índice**: toma los valores enteros 1, 2, 3, hasta $n$, y en cada uno se calcula el término. Por ejemplo, $\sum_{i=1}^{4} i^2 = 1 + 4 + 9 + 16 = 30$.
+
+### Propiedades
+
+Como una sumatoria es una suma normal, cumple:
+
+- **Constante afuera:** $\sum_{i=1}^{n} c\,a_i = c\sum_{i=1}^{n} a_i$.
+- **Suma de sumas:** $\sum_{i=1}^{n} (a_i + b_i) = \sum_{i=1}^{n} a_i + \sum_{i=1}^{n} b_i$.
+- **Una constante sumada $n$ veces:** $\sum_{i=1}^{n} c = nc$.
+
+### Tres fórmulas
+
+$$ \sum_{i=1}^{n} i = \frac{n(n + 1)}{2} \qquad \sum_{i=1}^{n} i^2 = \frac{n(n + 1)(2n + 1)}{6} \qquad \sum_{i=1}^{n} i^3 = \left[\frac{n(n + 1)}{2}\right]^2 $$
+
+La primera se ve con un dibujo. Pon $1 + 2 + 3 + 4$ como una escalera de cuadros y otra escalera igual, girada, encima. Juntas forman un rectángulo de 4 por 5, así que cada escalera tiene la mitad: $\dfrac{4 \cdot 5}{2} = 10$. Con $n$ escalones, el rectángulo es de $n$ por $n + 1$.
+
+![Dos escaleras de 1 + 2 + 3 + 4 cuadros que juntas forman un rectángulo de 4 por 5](fig-sumatorias-01.svg)
+<!-- FIGURA:
+Tipo: ilustración, ancho 340.
+Elementos: una cuadrícula de 4 filas por 5 columnas de cuadros iguales. La escalera de abajo a la izquierda ocupa 1 cuadro en la fila de arriba, 2 en la segunda, 3 en la tercera y 4 en la de abajo, todos pegados al borde izquierdo; sus cuadros van con rayado diagonal. Los otros 10 cuadros (4 en la fila de arriba, 3, 2 y 1 en la de abajo, pegados al borde derecho) van sin relleno. Un solo grosor de línea.
+Valores: ninguno aparte de las etiquetas.
+Flechas: ninguna.
+Etiquetas: "4" a la izquierda del rectángulo, en su mitad vertical. "5" debajo del rectángulo, en su mitad horizontal. "1 + 2 + 3 + 4" a la derecha del rectángulo.
+-->
+
+Las otras dos se dan como dato; se pueden demostrar, pero eso no es parte de este curso. Puedes comprobarlas: con $n = 3$, $1 + 4 + 9 = 14$ y $\dfrac{3 \cdot 4 \cdot 7}{6} = 14$; $1 + 8 + 27 = 36$ y $6^2 = 36$.
+
+:::idea
+$\sum_{i=1}^{n} a_i$ suma los términos $a_i$ con $i$ de 1 a $n$. Las constantes salen afuera y la sumatoria de una suma se parte. Con eso, toda suma de potencias de $i$ se reduce a las tres fórmulas.
+:::
+
+## Ejemplo guiado
+
+**Enunciado.** Calcula $\sum_{i=1}^{10}(2i + 3)$.
+
+**Paso 1. Partir.** $\sum_{i=1}^{10}(2i + 3) = 2\sum_{i=1}^{10} i + \sum_{i=1}^{10} 3$.
+
+**Paso 2. Usar las fórmulas.** $\sum_{i=1}^{10} i = \dfrac{10 \cdot 11}{2} = 55$, y $\sum_{i=1}^{10} 3 = 10 \cdot 3 = 30$.
+
+**Paso 3. Juntar.** $2 \cdot 55 + 30 = 140$.
+
+**Comprobación.** Los términos van de 5 ($i = 1$) a 23 ($i = 10$), subiendo de 2 en 2. Diez términos con promedio $\dfrac{5 + 23}{2} = 14$ suman $10 \cdot 14 = 140$.
+
+**Respuesta:** $\boxed{140}$
+
+## Errores comunes
+
+:::cuidado
+- **Olvidar que la constante también se suma $n$ veces.** $\sum_{i=1}^{10} 3$ es 30, no 3.
+- **Sacar el índice afuera.** $\sum i^2$ no es $i\sum i$: solo salen las constantes.
+- **Multiplicar sumatorias.** $\sum a_i b_i$ no es $\left(\sum a_i\right)\left(\sum b_i\right)$.
+- **Empezar donde no es.** Las fórmulas son para $i$ desde 1. Si la suma empieza en otro número, hay que restar lo que sobra.
+:::
+
+## En la práctica
+
+:::practica
+Una hoja de cálculo hace sumatorias todo el tiempo: la celda que suma una columna de 1000 datos es $\sum_{i=1}^{1000} a_i$. En la próxima lección la usas para algo nuevo: sumar las áreas de muchos rectángulos debajo de una curva.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+Calcula $\sum_{i=1}^{5} i^2$ sumando los términos y con la fórmula.
+
+:::solucion
+**Paso 1. A mano.** $1 + 4 + 9 + 16 + 25 = 55$.
+
+**Paso 2. Con la fórmula.** $\dfrac{5 \cdot 6 \cdot 11}{6} = 55$.
+
+**Comprobación.** Los dos caminos dan lo mismo.
+
+**Respuesta:** $\boxed{55}$
+:::
+
+### Ejercicio 2 (nivel 2)
+
+Calcula $\sum_{i=1}^{20}(4i - 1)$.
+
+:::solucion
+**Paso 1. Partir.** $4\sum_{i=1}^{20} i - \sum_{i=1}^{20} 1 = 4 \cdot \dfrac{20 \cdot 21}{2} - 20$.
+
+**Paso 2.** $4 \cdot 210 - 20 = 820$.
+
+**Comprobación.** Los términos van de 3 a 79; veinte términos con promedio 41 suman 820.
+
+**Respuesta:** $\boxed{820}$
+:::
+
+### Ejercicio 3 (nivel 2)
+
+Calcula $\sum_{i=1}^{10} i^3$.
+
+:::solucion
+**Paso 1.** $\left[\dfrac{10 \cdot 11}{2}\right]^2 = 55^2$.
+
+**Paso 2.** $55^2 = 3025$.
+
+**Comprobación.** Fíjate en algo curioso: la suma de los cubos es el cuadrado de la suma de los números, $55^2$.
+
+**Respuesta:** $\boxed{3025}$
+:::
+
+### Ejercicio 4 (nivel 2)
+
+Demuestra que $\sum_{i=1}^{n}(2i - 1) = n^2$: la suma de los primeros $n$ impares es un cuadrado.
+
+:::solucion
+**Paso 1. Partir.** $2\sum_{i=1}^{n} i - \sum_{i=1}^{n} 1 = 2 \cdot \dfrac{n(n + 1)}{2} - n$.
+
+**Paso 2. Simplificar.** $n(n + 1) - n = n^2$.
+
+**Comprobación.** Con $n = 4$: $1 + 3 + 5 + 7 = 16 = 4^2$.
+
+**Respuesta:** $\boxed{n^2}$
+:::
+
+### Ejercicio 5 (nivel 3)
+
+Calcula $\lim_{n \to \infty} \dfrac{1}{n^3}\sum_{i=1}^{n} i^2$.
+
+:::solucion
+**Paso 1. Fórmula.** $\dfrac{1}{n^3} \cdot \dfrac{n(n + 1)(2n + 1)}{6} = \dfrac{2n^3 + 3n^2 + n}{6n^3}$.
+
+**Paso 2. Límite al infinito.** Dividiendo arriba y abajo entre $n^3$, como en "Límites al infinito": $\dfrac{2 + \frac{3}{n} + \frac{1}{n^2}}{6} \to \dfrac{2}{6}$.
+
+**Comprobación.** Con $n = 100$: $\dfrac{3.3835 \times 10^5}{10^6} = 0.33835$, cerca de $\dfrac{1}{3}$.
+
+**Respuesta:** $\boxed{\dfrac{1}{3}}$
+:::
+
+## Resumen
+
+- $\sum_{i=1}^{n} a_i$ es $a_1 + a_2 + \dots + a_n$; $i$ es el índice.
+- Las constantes salen, las sumas se parten y $\sum_{i=1}^{n} c = nc$.
+- $\sum i = \dfrac{n(n + 1)}{2}$, $\sum i^2 = \dfrac{n(n + 1)(2n + 1)}{6}$, $\sum i^3 = \left[\dfrac{n(n + 1)}{2}\right]^2$.
+- Dividida entre una potencia de $n$, una sumatoria puede tener límite cuando $n \to \infty$: es lo que define el área.

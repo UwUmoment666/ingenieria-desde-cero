@@ -1,0 +1,140 @@
+# Corriente de desplazamiento y ecuaciones de Maxwell
+
+En la lección anterior viste que un campo magnético que cambia crea un campo eléctrico. James Clerk Maxwell se preguntó si pasa también al revés, y encontró que sí: un campo eléctrico que cambia crea un campo magnético. Con esa idea la ley de Ampère deja de fallar, y las leyes de la electricidad y el magnetismo quedan completas en cuatro ecuaciones.
+
+## La idea
+
+Mira un capacitor que se carga. Por el cable llega una corriente $I$, pero entre las placas no pasa ninguna carga: hay vacío. Toma un camino circular alrededor del cable. La ley de Ampère dice que la suma del campo a lo largo del camino es $\mu_0$ por la corriente que atraviesa el camino. ¿Pero atraviesa qué? Si imaginas una superficie plana con ese borde, el cable la cruza y la corriente es $I$. Si imaginas una bolsa con el mismo borde que pasa entre las placas, nada la cruza y la corriente es cero. El mismo camino daría dos respuestas.
+
+Lo que sí pasa entre las placas es que el campo eléctrico crece mientras el capacitor se carga. Maxwell propuso que ese cambio cuenta como una corriente, la corriente de desplazamiento. Con ella, las dos superficies dan lo mismo.
+
+:::analogia
+Piensa en una fila de personas que se pasan baldes de agua hasta una piscina inflable. Entre el último de la fila y el fondo de la piscina no pasa ningún balde, pero el nivel del agua sube al mismo ritmo con que llegan los baldes. La corriente de desplazamiento es ese "nivel que sube" entre las placas: no son cargas que cruzan, pero sigue el ritmo de la corriente del cable.
+:::
+
+![Capacitor que se carga, con dos superficies del mismo borde: una cruza el cable y otra pasa entre las placas](fig-corriente-de-desplazamiento-01.svg)
+<!-- FIGURA:
+Tipo: ilustración, ancho 340.
+Elementos: un cable horizontal que llega desde la izquierda a la placa izquierda de un capacitor de canto (dos líneas verticales paralelas de 120 unidades, separadas 40, con + en la izquierda y − en la derecha), y otro cable que sale de la placa derecha hacia la derecha. Sobre el cable de la izquierda, 60 unidades antes de la placa, el camino de Ampère: una elipse punteada vertical de 30 × 90 que rodea el cable. Dos superficies con ese mismo borde: una plana, que es el interior de la elipse y no lleva más trazo que su borde; y otra en forma de bolsa, una curva discontinua que sale de lo más alto de la elipse, se abre hacia la derecha pasando entre las dos placas sin tocarlas y vuelve a lo más bajo de la elipse. Entre las placas, tres líneas de campo eléctrico continuas, horizontales, de la placa + a la −.
+Valores: ninguno.
+Flechas: flecha de corriente sobre cada cable, hacia la derecha. Una punta de flecha sobre la elipse, para el sentido del camino. Cada línea de campo lleva una punta de flecha hacia la derecha.
+Etiquetas: "I" junto a la flecha del cable izquierdo, "superficie 1: cruza el cable" junto a la elipse, "superficie 2: pasa entre las placas" junto a la bolsa, "E crece" entre las placas.
+-->
+
+## Cómo se escribe
+
+### Corriente de desplazamiento
+
+Entre las placas, el flujo eléctrico es $\Phi_E = EA$, y cambia mientras el capacitor se carga. La corriente de desplazamiento es
+
+$$ I_{\text{d}} = \varepsilon_0\frac{d\Phi_E}{dt} $$
+
+Entre las placas de un capacitor plano es igual a la corriente del cable. Por la lección "Capacitores y capacitancia", el campo es $E = \dfrac{Q}{\varepsilon_0 A}$, así que $\varepsilon_0\dfrac{d(EA)}{dt} = \dfrac{dQ}{dt} = I$.
+
+### Ley de Ampère completa
+
+$$ \sum B_\parallel\,\Delta\ell = \mu_0\left(I_{\text{enc}} + \varepsilon_0\frac{d\Phi_E}{dt}\right) $$
+
+Con la superficie que cruza el cable cuenta $I$; con la que pasa entre las placas cuenta $I_{\text{d}}$; y las dos son iguales. Entre las placas hay campo magnético en círculos, como alrededor de un cable.
+
+### Las cuatro ecuaciones de Maxwell
+
+Todo lo que viste en esta materia se resume en cuatro leyes. En materias más avanzadas, como Teoría Electromagnética, se escriben con integrales, $\oint$, sobre una superficie cerrada o un camino cerrado. Aquí se leen como las sumas que ya conoces: por las caras de una superficie cerrada, o por los tramos de un camino cerrado.
+
+| Ley | Como suma | Como se escribe con integrales | Qué dice |
+|---|---|---|---|
+| Gauss eléctrica | $\sum EA\cos\theta = \dfrac{Q_{\text{enc}}}{\varepsilon_0}$ | $\oint \vec{E} \cdot d\vec{A} = \dfrac{Q_{\text{enc}}}{\varepsilon_0}$ | Las cargas crean campo eléctrico. |
+| Gauss magnética | $\sum BA\cos\theta = 0$ | $\oint \vec{B} \cdot d\vec{A} = 0$ | No hay polos magnéticos sueltos. |
+| Faraday | $\sum E_\parallel\,\Delta\ell = -\dfrac{d\Phi_B}{dt}$ | $\oint \vec{E} \cdot d\vec{\ell} = -\dfrac{d\Phi_B}{dt}$ | Un campo magnético que cambia crea campo eléctrico. |
+| Ampère y Maxwell | $\sum B_\parallel\,\Delta\ell = \mu_0\left(I_{\text{enc}} + \varepsilon_0\dfrac{d\Phi_E}{dt}\right)$ | $\oint \vec{B} \cdot d\vec{\ell} = \mu_0\left(I_{\text{enc}} + \varepsilon_0\dfrac{d\Phi_E}{dt}\right)$ | Las corrientes y un campo eléctrico que cambia crean campo magnético. |
+
+:::idea
+Un campo eléctrico que cambia crea campo magnético como una corriente, $I_{\text{d}} = \varepsilon_0\dfrac{d\Phi_E}{dt}$. Con ella, la ley de Ampère queda completa y, con las leyes de Gauss y de Faraday, forma las cuatro ecuaciones de Maxwell.
+:::
+
+## Ejemplo guiado
+
+**Enunciado.** Un capacitor de placas paralelas de 0.01 m² se carga con una corriente de 2 A. ¿A qué ritmo crece el campo eléctrico entre las placas?
+
+**Paso 1.** La corriente de desplazamiento es igual a la del cable: $\varepsilon_0 A\dfrac{dE}{dt} = I$.
+
+**Paso 2.** $\dfrac{dE}{dt} = \dfrac{I}{\varepsilon_0 A} = \dfrac{2}{(8.854 \times 10^{-12})(0.01)} = \dfrac{2}{8.854 \times 10^{-14}} = 2.259 \times 10^{13}$ V/(m·s).
+
+**Comprobación.** Con $E = \dfrac{Q}{\varepsilon_0 A}$, la carga crece a 2 C/s y el campo a $\dfrac{2}{\varepsilon_0 A}$ por segundo: lo mismo. El número es enorme porque $\varepsilon_0$ es muy pequeño.
+
+**Respuesta:** $\boxed{\dfrac{dE}{dt} = 2.26 \times 10^{13}\ \text{V/(m·s)}}$
+
+## Errores comunes
+
+:::cuidado
+- **Pensar que entre las placas pasan cargas.** No pasa ninguna: la corriente de desplazamiento es un campo que cambia, no un movimiento de cargas.
+- **Usar $I_{\text{d}}$ con un campo eléctrico constante.** Si $E$ no cambia, $I_{\text{d}} = 0$.
+- **Sumar la corriente del cable y la de desplazamiento en la misma superficie.** Cada superficie ve una u otra; en el ejemplo, nunca las dos.
+- **Tomar las integrales de la tabla como algo nuevo.** Son las mismas sumas, escritas como en materias más avanzadas.
+:::
+
+## En la práctica
+
+:::practica
+La corriente de desplazamiento fue la pieza que hizo falta para que las ecuaciones de Maxwell predijeran las ondas electromagnéticas: un campo eléctrico que cambia crea uno magnético que cambia, que crea otro eléctrico, y así se propagan por el espacio a la rapidez de la luz. La luz, la radio y el wifi son esas ondas. Se estudian en materias más avanzadas.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 2)
+
+Un capacitor de placas circulares de 5 cm de radio se carga con 2 A. ¿Qué campo magnético hay entre las placas, a 2 cm del eje? Supón que el campo eléctrico es uniforme entre ellas.
+
+:::solucion
+**Paso 1. Corriente encerrada.** Toma una circunferencia de 2 cm entre las placas. Con el campo uniforme, encierra la parte del área: $I_{\text{d,enc}} = I\dfrac{r^2}{R^2} = 2\cdot\dfrac{(0.02)^2}{(0.05)^2} = 2(0.16) = 0.32$ A.
+
+**Paso 2. Ampère.** $B(2\pi r) = \mu_0 I_{\text{d,enc}}$, así que $B = (2 \times 10^{-7})\dfrac{0.32}{0.02} = 3.2 \times 10^{-6}$ T.
+
+**Comprobación.** Es igual que dentro de un cilindro con corriente pareja, como en la lección "Ley de Ampère: corriente encerrada": $B = \dfrac{\mu_0 I r}{2\pi R^2} = (2 \times 10^{-7})\dfrac{(2)(0.02)}{0.0025} = 3.2 \times 10^{-6}$ T.
+
+**Respuesta:** $\boxed{B = 3.2\ \mu\text{T}}$
+:::
+
+### Ejercicio 2 (nivel 1)
+
+Muestra que en un capacitor $I_{\text{d}} = C\dfrac{dV}{dt}$, y úsalo para un capacitor de 1 nF cuyo voltaje sube a $10^6$ V/s.
+
+:::solucion
+**Paso 1.** $I_{\text{d}}$ es igual a $\dfrac{dQ}{dt}$, y $Q = CV$: $I_{\text{d}} = C\dfrac{dV}{dt}$.
+
+**Paso 2.** $I_{\text{d}} = (10^{-9})(10^6) = 10^{-3}$ A.
+
+**Comprobación.** Es la corriente que llega por el cable, como debe ser entre las placas.
+
+**Respuesta:** $\boxed{I_{\text{d}} = 1\ \text{mA}}$
+:::
+
+### Ejercicio 3 (nivel 2)
+
+¿Qué ecuación de Maxwell explica cada caso?
+
+a) Un imán que se acerca a una espira produce corriente.
+b) Si partes un imán, cada pedazo tiene norte y sur.
+c) El campo de una esfera cargada sale de la carga que tiene dentro.
+d) Hay campo magnético entre las placas de un capacitor que se carga.
+
+:::solucion
+**Paso 1.** a) Un flujo magnético que cambia crea campo eléctrico: Faraday.
+
+**Paso 2.** b) No hay polos sueltos: Gauss magnética.
+
+**Paso 3.** c) Las cargas crean campo eléctrico: Gauss eléctrica.
+
+**Paso 4.** d) Un campo eléctrico que cambia crea campo magnético: Ampère y Maxwell, con la corriente de desplazamiento.
+
+**Comprobación.** Cada ley se usa una vez, y cada caso coincide con la columna "Qué dice" de la tabla.
+
+**Respuesta:** $\boxed{\text{a) Faraday; b) Gauss magnética; c) Gauss eléctrica; d) Ampère y Maxwell}}$
+:::
+
+## Resumen
+
+- Un campo eléctrico que cambia crea campo magnético: $I_{\text{d}} = \varepsilon_0\dfrac{d\Phi_E}{dt}$.
+- Entre las placas de un capacitor que se carga, $I_{\text{d}}$ es igual a la corriente del cable.
+- Ley de Ampère completa: $\sum B_\parallel\,\Delta\ell = \mu_0\left(I_{\text{enc}} + \varepsilon_0\dfrac{d\Phi_E}{dt}\right)$.
+- Gauss eléctrica, Gauss magnética, Faraday y Ampère con Maxwell son las cuatro ecuaciones de Maxwell.

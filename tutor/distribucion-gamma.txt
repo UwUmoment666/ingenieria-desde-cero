@@ -1,0 +1,171 @@
+# Distribución gamma
+
+La normal es simétrica y admite valores negativos, pero un tiempo de reparación o la vida de un componente no pueden ser negativos y suelen tener una cola larga a la derecha: la mayoría termina pronto y unos pocos tardan mucho. Para esas variables hay un modelo flexible, la **distribución gamma**, que con dos parámetros toma formas muy distintas.
+
+## La idea
+
+La gamma vive en los números positivos. Tiene un parámetro de **forma**, $\alpha$, y uno de **escala**, $\beta$. La forma decide el dibujo: con $\alpha = 1$ la densidad empieza alta y baja (es la exponencial de la próxima lección); con $\alpha$ más grande sube, hace una joroba y baja con una cola a la derecha, cada vez más parecida a una campana. La escala estira el dibujo a lo largo del eje sin cambiarle la forma.
+
+Con $\alpha$ entero tiene una lectura concreta: si los eventos de un proceso de Poisson llegan con un tiempo medio $\beta$ entre uno y otro, el tiempo hasta el evento número $\alpha$ es gamma.
+
+![Densidades gamma con β = 1 y α = 1, 2 y 4](fig-distribucion-gamma-01.svg)
+
+<!-- FIGURA:
+Tipo: gráfica de tres densidades continuas superpuestas, ancho 340.
+Elementos: eje horizontal "x" de 0 a 10 con marcas cada 2. Eje vertical "f(x)" de 0 a 1 con marcas cada 0.2. Tres curvas del mismo grosor, todas con β = 1: α = 1, f(x) = e^(−x), con línea continua, que empieza en 1 sobre x = 0 y baja; α = 2, f(x) = x e^(−x), con línea discontinua, que empieza en 0, sube hasta 0.368 en x = 1 y baja; α = 4, f(x) = x³ e^(−x)/6, con línea de trazo y punto, que empieza en 0, sube hasta 0.224 en x = 3 y baja despacio.
+Valores: los de Elementos.
+Flechas: ninguna.
+Etiquetas: junto a cada curva: "α = 1", "α = 2", "α = 4".
+-->
+
+:::analogia
+Es como el tiempo que tarda en llegar tu cuarto bus si pasan al azar con cierto ritmo. Esperar uno puede ser corto o largo; esperar cuatro casi nunca es muy corto y a veces es bastante largo.
+:::
+
+## Cómo se escribe
+
+$X$ tiene **distribución gamma** con forma $\alpha > 0$ y escala $\beta > 0$ si
+
+$$ f(x) = \frac{x^{\alpha - 1} e^{-x/\beta}}{\beta^{\alpha}\,\Gamma(\alpha)}, \quad x > 0 $$
+
+y 0 si $x \le 0$. El denominador es la integral de "La función gamma", $\int_0^\infty x^{\alpha - 1}e^{-x/\beta}\,dx = \beta^{\alpha}\Gamma(\alpha)$: hace que el área total sea 1.
+
+$$ \mu = \alpha\beta \qquad \sigma^2 = \alpha\beta^2 $$
+
+**Probabilidades con $\alpha$ entero.** La integral de la densidad no sale con una fórmula sencilla en general, pero si $\alpha$ es entero vale:
+
+$$ P(X \le x) = 1 - \sum_{j=0}^{\alpha - 1} e^{-x/\beta}\,\frac{(x/\beta)^j}{j!} $$
+
+La suma es la probabilidad de que en un tiempo $x$ lleguen menos de $\alpha$ eventos de una Poisson con $\lambda = x/\beta$. Con $\alpha$ no entero se usa un programa.
+
+Ojo con la letra: aquí $\beta$ es la escala de la gamma. En la Unidad 5 la misma letra será la probabilidad de un error, y en la Unidad 6, con subíndice, un coeficiente de regresión. Además, algunos libros y programas usan la **tasa** $1/\beta$ en lugar de la escala.
+
+Hay otros modelos para tiempos de vida, como la Weibull, la beta o la lognormal; no se ven en este curso, pero los encontrarás en libros de confiabilidad.
+
+:::idea
+Gamma con forma $\alpha$ y escala $\beta$: $f(x) = x^{\alpha - 1}e^{-x/\beta}/(\beta^{\alpha}\Gamma(\alpha))$ para $x > 0$, con media $\alpha\beta$ y varianza $\alpha\beta^2$.
+:::
+
+## Ejemplo guiado
+
+**Enunciado.** El tiempo de reparación de un equipo, en horas, es gamma con $\alpha = 2$ y $\beta = 3$. Calcula su media, su varianza y la probabilidad de que la reparación tome 3 horas o menos.
+
+**Paso 1.** $\mu = 2 \cdot 3 = 6$ h y $\sigma^2 = 2 \cdot 3^2 = 18$ h², $\sigma \approx 4.2426$ h.
+
+**Paso 2.** $\alpha = 2$ es entero y $x/\beta = 3/3 = 1$:
+
+$$ P(X \le 3) = 1 - e^{-1}\left(1 + 1\right) = 1 - 2e^{-1} \approx 0.2642 $$
+
+**Comprobación.** Integrando la densidad $f(x) = \dfrac{x\,e^{-x/3}}{9}$ por partes de 0 a 3 sale lo mismo, y R da `pgamma(3, shape = 2, scale = 3)` = 0.2642411.
+
+**Respuesta:** $\mu = 6$ h, $\sigma^2 = 18$ h² y $\boxed{P(X \le 3) \approx 0.2642}$.
+
+## Errores comunes
+
+:::cuidado
+- **Confundir escala con tasa.** Si un libro da la tasa $\lambda$, la escala es $\beta = 1/\lambda$, y la media es $\alpha/\lambda$.
+- **Olvidar un término de la suma.** Con $\alpha = 3$ la suma tiene tres términos: $j = 0, 1, 2$.
+- **Usar la fórmula de la suma con $\alpha$ no entero.** Solo vale con $\alpha$ entero.
+- **Poner $\sigma^2 = \alpha\beta$.** La varianza lleva $\beta^2$.
+:::
+
+## En la práctica
+
+:::practica
+En R, `pgamma(x, shape = a, scale = b)` da $P(X \le x)$. Escribe siempre `scale`: si escribes la escala sin el nombre `scale`, R la toma como la tasa y da otra cosa. La gamma se usa para tiempos de reparación, tiempos de espera hasta varios eventos y cantidades de lluvia, entre otras.
+:::
+
+```r
+pgamma(3, shape = 2, scale = 3)
+```
+
+```salida
+[1] 0.2642411
+```
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+$X$ es gamma con $\alpha = 3$ y $\beta = 2$. Calcula su media y su desviación estándar.
+
+:::solucion
+**Paso 1.** $\mu = 3 \cdot 2 = 6$.
+
+**Paso 2.** $\sigma^2 = 3 \cdot 4 = 12$ y $\sigma = \sqrt{12} \approx 3.4641$.
+
+**Comprobación.** $\sigma$ es menor que la media, como pasa en la gamma cuando $\alpha > 1$ ($\sigma/\mu = 1/\sqrt{\alpha}$).
+
+**Respuesta:** $\mu = 6$ y $\boxed{\sigma \approx 3.4641}$.
+:::
+
+### Ejercicio 2 (nivel 2)
+
+$X$ es gamma con $\alpha = 3$ y $\beta = 1$. Calcula $P(X \le 2)$.
+
+:::solucion
+**Paso 1.** $x/\beta = 2$ y la suma va de $j = 0$ a $j = 2$.
+
+**Paso 2.** $P(X \le 2) = 1 - e^{-2}\left(1 + 2 + \dfrac{4}{2}\right) = 1 - 5e^{-2} \approx 0.3233$.
+
+**Comprobación.** $e^{-2} \approx 0.135335$ y $5 \cdot 0.135335 = 0.676676$; $1 - 0.676676 = 0.323324$.
+
+**Respuesta:** $\boxed{0.3233}$
+:::
+
+### Ejercicio 3 (nivel 2)
+
+Un tiempo con distribución gamma tiene media 10 min y varianza 50 min². Halla $\alpha$ y $\beta$.
+
+:::solucion
+**Paso 1.** $\dfrac{\sigma^2}{\mu} = \dfrac{\alpha\beta^2}{\alpha\beta} = \beta$, así que $\beta = 50/10 = 5$ min.
+
+**Paso 2.** $\alpha = \mu/\beta = 10/5 = 2$.
+
+**Comprobación.** $\alpha\beta = 10$ y $\alpha\beta^2 = 2 \cdot 25 = 50$.
+
+**Respuesta:** $\boxed{\alpha = 2}$ y $\boxed{\beta = 5 \text{ min}}$.
+:::
+
+### Ejercicio 4 (nivel 2)
+
+Con el tiempo del ejercicio 3, este programa calcula una probabilidad. Di cuál es y compruébala con la suma.
+
+```r
+pgamma(10, shape = 2, scale = 5)
+```
+
+```salida
+[1] 0.5939942
+```
+
+:::solucion
+**Paso 1.** Es $P(X \le 10) \approx 0.5940$: la probabilidad de que el tiempo no pase de su media.
+
+**Paso 2.** Con la suma, $x/\beta = 2$: $1 - e^{-2}(1 + 2) = 1 - 3e^{-2} \approx 0.5940$.
+
+**Comprobación.** Pasa del 0.5 porque la cola larga a la derecha corre la media por encima de la mediana.
+
+**Respuesta:** $\boxed{P(X \le 10) \approx 0.5940}$
+:::
+
+### Ejercicio 5 (nivel 3)
+
+$X$ es gamma con $\alpha = 3$ y $\beta = 2$. Calcula $P(X > 8)$.
+
+:::solucion
+**Paso 1.** $x/\beta = 4$. $P(X > 8) = 1 - P(X \le 8) = e^{-4}\left(1 + 4 + \dfrac{16}{2}\right) = 13e^{-4}$.
+
+**Paso 2.** $13e^{-4} \approx 13 \cdot 0.018316 \approx 0.2381$.
+
+**Comprobación.** Con R, `pgamma(8, shape = 3, scale = 2, lower.tail = FALSE)` da 0.2381033. Y 8 está a $(8 - 6)/3.4641 \approx 0.58$ desviaciones sobre la media del ejercicio 1, así que una probabilidad de alrededor de un cuarto es razonable.
+
+**Respuesta:** $\boxed{P(X > 8) \approx 0.2381}$
+:::
+
+## Resumen
+
+- Gamma: $f(x) = x^{\alpha - 1}e^{-x/\beta}/(\beta^{\alpha}\Gamma(\alpha))$, $x > 0$, forma $\alpha$ y escala $\beta$.
+- $\mu = \alpha\beta$, $\sigma^2 = \alpha\beta^2$.
+- Con $\alpha$ entero: $P(X \le x) = 1 - \sum_{j=0}^{\alpha - 1} e^{-x/\beta}(x/\beta)^j/j!$.
+- En R, `pgamma(x, shape = a, scale = b)`, siempre con `scale`.

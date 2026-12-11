@@ -1,0 +1,347 @@
+# Ejercicios tipo examen: Unidad 5
+
+En las lecciones de la Unidad 5 cada ejercicio usaba una herramienta: el dipolo, la magnetización, las corrientes de magnetización, $\vec{H}$, la permeabilidad, la frontera, la curva del hierro o la reluctancia. Aquí se combinan. Hay materiales junto al aire, campos que se quiebran y núcleos con más de un camino. Son ocho problemas, del más llevadero al más difícil.
+
+## Cómo usar esta página
+
+- Resuelve cada ejercicio en papel antes de abrir su solución. Si te atascas más de veinte minutos en un literal, lee solo ese paso de la solución y sigue por tu cuenta.
+- Los literales están encadenados: casi siempre necesitas el resultado de uno para el siguiente.
+- Pasa todo a unidades sin prefijo antes de calcular. Los resultados se dan con tres cifras.
+- Dentro de un material, saca primero $H$ con las corrientes libres y después $B$. Al revés casi siempre falla.
+- Haz siempre la comprobación. Casi todos los resultados se pueden sacar por dos caminos.
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 3)
+
+Una espira rectangular de 30 mm por 40 mm está en el plano $xy$ y lleva 2 A en el sentido que da la normal $\hat{n} = \hat{z}$. Puede girar alrededor de su centro. Está en un campo uniforme $\vec{B} = (0.3\,\hat{x} + 0.4\,\hat{z})$ T.
+
+![Espira en un campo inclinado](fig-examen-teoria-electromagnetica-unidad-5-e1.svg)
+<!-- FIGURA:
+Tipo: ilustración en tres dimensiones, con los ejes de la sección 6 del 04b.
+Elementos: ejes x, y, z que nacen en el origen. Un rectángulo de línea continua en el plano xy, con una esquina en el origen, sus lados de 30 mm sobre el eje x y de 40 mm sobre el eje y: la espira. Sobre el lado que está sobre el eje x, una flecha de corriente del 04 que apunta en +x. Desde el centro del rectángulo, un vector que va en +z. Desde el mismo centro, otro vector que sube en z y avanza en x, con su caja punteada hasta la vertical y la horizontal: avanza 3 unidades en x por cada 4 que sube en z.
+Valores: ninguno.
+Flechas: corriente sobre el lado del eje x hacia +x, de modo que la espira se recorre en sentido antihorario visto desde +z. El vector vertical apunta en +z; el inclinado, hacia +x y +z.
+Etiquetas: junto a la flecha de corriente, "2 A". Junto a la punta del vector vertical, "n" con gorro encima; junto a la del inclinado, "B" con flecha encima. Cotas punteadas a lo largo de los lados: "30 mm" en el lado del eje x y "40 mm" en el del eje y. Los ejes con su letra.
+-->
+
+a) Calcula el momento dipolar $\vec{m}$.
+
+b) Calcula el torque sobre la espira como vector.
+
+c) Calcula su energía en esta posición.
+
+d) Se suelta. Con algo de rozamiento, termina quieta. ¿Hacia dónde apunta $\vec{m}$ al final, cuánto vale la energía ahí y cuánta se perdió en el camino?
+
+:::solucion
+**Paso 1. El momento:** $\vec{m} = I\,S\,\hat{n} = 2 \cdot 0.03 \cdot 0.04\,\hat{z}\ \text{A·m}^2 = 2.4 \times 10^{-3}\,\hat{z}$ A·m².
+
+**Paso 2. El torque,** con $\hat{z} \times \hat{x} = \hat{y}$ y $\hat{z} \times \hat{z} = 0$:
+
+$$ \vec{\tau} = \vec{m} \times \vec{B} = 2.4 \times 10^{-3} \cdot 0.3\,(\hat{z} \times \hat{x})\ \text{N·m} = 0.72 \times 10^{-3}\,\hat{y}\ \text{N·m} $$
+
+La parte de $\vec{B}$ en $\hat{z}$ no da torque, porque es paralela a $\vec{m}$. Esta es la trampa: usar $m\,B$ con $B$ = 0.5 T daría 1.2 mN·m.
+
+**Paso 3. La energía:** $W = -\vec{m} \cdot \vec{B} = -2.4 \times 10^{-3} \cdot 0.4\ \text{J} = -0.96$ mJ.
+
+**Paso 4. Al final.** La espira se queda donde la energía es mínima, con $\vec{m}$ en la dirección de $\vec{B}$. Ahí $W = -m\,B$, con $B = \sqrt{0.3^2 + 0.4^2} = 0.5$ T:
+
+$$ W = -2.4 \times 10^{-3} \cdot 0.5\ \text{J} = -1.20\ \text{mJ} $$
+
+Se perdieron $-0.96 - (-1.20) = 0.24$ mJ.
+
+**Comprobación.** El ángulo inicial entre $\vec{m}$ y $\vec{B}$ cumple $\cos\theta = 0.4/0.5$ y $\sin\theta = 0.3/0.5$: $m\,B\sin\theta = 2.4 \times 10^{-3} \cdot 0.3 = 0.72$ mN·m.
+
+**Respuesta:** a) $\boxed{\vec{m} = 2.4 \times 10^{-3}\,\hat{z}\ \text{A·m}^2}$; b) $\boxed{\vec{\tau} = 0.72\,\hat{y}\ \text{mN·m}}$; c) $\boxed{W = -0.96\ \text{mJ}}$; d) $\vec{m}$ en la dirección de $\vec{B}$, $\boxed{W = -1.20\ \text{mJ}}$, se pierden $\boxed{0.24\ \text{mJ}}$.
+:::
+
+### Ejercicio 2 (nivel 3)
+
+Supón que un imán cilíndrico de radio 5 mm y largo 100 mm tiene una magnetización uniforme de $6 \times 10^{5}$ A/m a lo largo de su eje. Trátalo como largo.
+
+![Imán cilíndrico magnetizado a lo largo](fig-examen-teoria-electromagnetica-unidad-5-e2.svg)
+<!-- FIGURA:
+Tipo: ilustración en dos dimensiones, vista de lado.
+Elementos: un rectángulo horizontal de línea continua, largo y delgado (unas seis veces más largo que alto): el imán visto de lado. Dentro, tres flechas horizontales cortas, iguales y paralelas, repartidas a lo largo. A la derecha del imán, sobre la prolongación de su eje, una línea auxiliar punteada horizontal que termina en un punto negro pequeño P.
+Valores: ninguno.
+Flechas: las tres flechas de dentro apuntan hacia la derecha.
+Etiquetas: encima de la flecha del centro, "M" con flecha encima. Una cota punteada debajo del imán, de un extremo al otro, con "100 mm". Una cota punteada vertical a la izquierda, de la mitad de la altura al borde de arriba, con "5 mm". Junto a P, "P"; sobre la línea punteada, desde el centro del imán hasta P, una cota con "0.5 m".
+-->
+
+a) Calcula la corriente de magnetización por metro y la corriente total que da la vuelta al imán.
+
+b) Calcula $B$ y $H$ dentro, lejos de los extremos.
+
+c) Calcula el momento dipolar del imán.
+
+d) Calcula el campo en el punto P, sobre el eje, a 0.5 m del centro.
+
+:::solucion
+**Paso 1. La corriente.** En la cara lateral, $K_{\text{mag}} = M = 6 \times 10^{5}$ A/m, dando vueltas. En las tapas, $\vec{M}$ es paralela a la normal y no hay corriente. La total es $K_{\text{mag}} \cdot \ell = 6 \times 10^{5} \cdot 0.1 = 60$ kA. La trampa es poner corriente en las tapas.
+
+**Paso 2. Dentro.** El imán es un solenoide de 60 kA repartidos en 0.1 m: $B = \mu_0\,K_{\text{mag}} = 1.257 \times 10^{-6} \cdot 6 \times 10^{5}\ \text{T} \approx 0.754$ T. No hay corriente libre, y como en la lección "Intensidad de campo magnético y ley de Ampère generalizada", $H = 0$.
+
+**Paso 3. El momento.** Es la magnetización por el volumen:
+
+$$ m = M\,\pi a^2 \ell = 6 \times 10^{5} \cdot \pi \cdot 0.005^2 \cdot 0.1\ \text{A·m}^2 \approx 4.71\ \text{A·m}^2 $$
+
+**Comprobación.** Como solenoide: corriente total por área, $60\,000 \cdot \pi \cdot 0.005^2 \approx 4.71$ A·m².
+
+**Paso 4. Lejos, en el eje.** 0.5 m es cinco veces el largo, así que vale el dipolo:
+
+$$ B = \frac{\mu_0\,m}{2\pi z^3} = \frac{1.257 \times 10^{-6} \cdot 4.712}{2\pi \cdot 0.5^3}\ \text{T} \approx 7.54\ \mu\text{T} $$
+
+**Respuesta:** a) $\boxed{6 \times 10^{5}\ \text{A/m}}$ y $\boxed{60\ \text{kA}}$; b) $\boxed{B = 0.754\ \text{T}}$ y $\boxed{H = 0}$; c) $\boxed{m = 4.71\ \text{A·m}^2}$; d) $\boxed{7.54\ \mu\text{T}}$.
+:::
+
+### Ejercicio 3 (nivel 3)
+
+Un toroide de 300 vueltas lleva 0.5 A. Su núcleo tiene sección rectangular: radio interior 40 mm, radio exterior 60 mm y alto 20 mm. Supón que el núcleo es lineal con $\mu_r = 1000$.
+
+![Toroide de sección rectangular](fig-examen-teoria-electromagnetica-unidad-5-e3.svg)
+<!-- FIGURA:
+Tipo: ilustración en dos dimensiones con dos vistas lado a lado: a la izquierda, el toroide visto desde arriba; a la derecha, su corte.
+Elementos: a la izquierda, dos circunferencias concéntricas de línea continua; el anillo entre ellas es el núcleo. Sobre el anillo, doce trazos cortos radiales repartidos por igual, que lo cruzan de la circunferencia de dentro a la de fuera: las vueltas. A la derecha, el corte: un cuadrado de línea continua (el núcleo mide 20 mm de ancho y 20 mm de alto), separado de una línea auxiliar punteada vertical que es el eje del toroide.
+Valores: ninguno.
+Flechas: ninguna.
+Etiquetas: debajo de la vista de arriba, "300 vueltas, 0.5 A". En el corte, una cota punteada horizontal del eje al lado izquierdo del cuadrado con "40 mm", otra más abajo del eje al lado derecho con "60 mm", y una cota vertical junto al lado derecho con "20 mm". Junto a la línea punteada, "eje". Encima del cuadrado, "μr = 1000", unido a él por una línea punteada corta.
+-->
+
+a) Calcula $H$ en el borde interior y en el exterior del núcleo.
+
+b) Calcula $B$ en esos dos bordes.
+
+c) Calcula el flujo por la sección del núcleo.
+
+d) Calcula la magnetización en el borde interior.
+
+:::solucion
+**Paso 1. $H$.** Por Ampère generalizada en una circunferencia de radio $r$ dentro del núcleo, $H \cdot 2\pi r = N\,I = 150$ A:
+
+$$ H(0.04) = \frac{150}{2\pi \cdot 0.04} \approx 597\ \text{A/m} \qquad H(0.06) = \frac{150}{2\pi \cdot 0.06} \approx 398\ \text{A/m} $$
+
+**Paso 2. $B$,** con $\mu = 1000 \cdot 1.257 \times 10^{-6} = 1.257 \times 10^{-3}$ H/m: $B(0.04) \approx 0.750$ T y $B(0.06) \approx 0.500$ T. La trampa es usar $B = \mu_0 H$, que daría 0.750 mT, mil veces menos.
+
+**Paso 3. El flujo.** $B$ cambia con $r$, así que se suma por franjas de ancho $dr$ y alto 0.02 m:
+
+$$ \Phi = \int_{0.04}^{0.06} \frac{\mu\,N\,I}{2\pi r}\,0.02\,dr = \frac{1.257 \times 10^{-3} \cdot 150 \cdot 0.02}{2\pi} \ln 1.5\ \text{Wb} \approx 243\ \mu\text{Wb} $$
+
+**Comprobación.** Con el $B$ del radio medio, 50 mm: $B = 0.600$ T y $\Phi \approx 0.600 \cdot 4 \times 10^{-4} = 240$ μWb, muy cerca.
+
+**Paso 4. La magnetización:** $M = \chi_m H = 999 \cdot 597\ \text{A/m} \approx 5.96 \times 10^{5}$ A/m.
+
+**Respuesta:** a) $\boxed{597\ \text{A/m}}$ y $\boxed{398\ \text{A/m}}$; b) $\boxed{0.750\ \text{T}}$ y $\boxed{0.500\ \text{T}}$; c) $\boxed{\Phi = 243\ \mu\text{Wb}}$; d) $\boxed{M = 5.96 \times 10^{5}\ \text{A/m}}$.
+:::
+
+### Ejercicio 4 (nivel 3)
+
+Un hilo recto y muy largo de radio 1 mm lleva 5 A en $+\hat{z}$. Tiene un forro magnético grueso: un tubo que va de 2 mm a 4 mm del eje. Supón que el forro es lineal con $\mu_r = 200$. Entre el hilo y el forro, y fuera de él, hay aire.
+
+![Hilo con forro magnético, en corte](fig-examen-teoria-electromagnetica-unidad-5-e4.svg)
+<!-- FIGURA:
+Tipo: ilustración en dos dimensiones, corte transversal.
+Elementos: en el centro, un círculo pequeño de línea continua, sin rayado, con "σ" dentro: el hilo. Alrededor, separadas de él, dos circunferencias concéntricas de línea continua; el anillo entre ellas, sin relleno, es el forro. Dentro del círculo del hilo, junto a σ, el símbolo de corriente que sale del dibujo (un punto en un círculo) de la sección 6 del 04b.
+Valores: ninguno.
+Flechas: ninguna.
+Etiquetas: junto al hilo, "5 A". Debajo del corte, tres cotas punteadas horizontales, una debajo de otra, todas desde la vertical del centro hacia la derecha: "1 mm" hasta el borde del hilo, "2 mm" hasta la circunferencia de dentro del forro y "4 mm" hasta la de fuera. Dentro del anillo del forro, "μr = 200". Entre el hilo y el forro, "aire".
+-->
+
+a) Calcula $H$ a una distancia $r$ del eje, fuera del hilo. ¿Cambia si se quita el forro?
+
+b) Calcula $B$ a 1.5 mm y a 3 mm del eje.
+
+c) Calcula las corrientes de magnetización en las dos caras del forro, por metro y en total.
+
+d) Calcula el flujo por cada metro de hilo que pasa por dentro del forro, entre 2 mm y 4 mm.
+
+:::solucion
+**Paso 1. $H$.** Por Ampère generalizada, solo cuenta la corriente libre, 5 A: $H = \dfrac{I}{2\pi r}$ en $\hat{\phi}$, en el aire y en el forro. No cambia si se quita el forro.
+
+**Paso 2. $B$.** A 1.5 mm, en aire: $B = \mu_0 \cdot \dfrac{5}{2\pi \cdot 0.0015} \approx 0.667$ mT. A 3 mm, en el forro: $B = 200\,\mu_0 \cdot \dfrac{5}{2\pi \cdot 0.003} \approx 66.7$ mT.
+
+**Paso 3. La magnetización** en las caras, con $\chi_m = 199$:
+
+$$ M(0.002) = 199 \cdot \frac{5}{2\pi \cdot 0.002} \approx 7.92 \times 10^{4}\ \text{A/m} \qquad M(0.004) \approx 3.96 \times 10^{4}\ \text{A/m} $$
+
+**Paso 4. Las láminas,** con $\vec{K}_{\text{mag}} = \vec{M} \times \hat{n}$ y $\vec{M}$ en $\hat{\phi}$. En la cara de dentro, $\hat{n} = -\hat{r}$ y $\hat{\phi} \times (-\hat{r}) = \hat{z}$: va en $+\hat{z}$. En la de fuera, $\hat{n} = \hat{r}$: va en $-\hat{z}$. En total:
+
+$$ 7.92 \times 10^{4} \cdot 2\pi \cdot 0.002 \approx 995\ \text{A} \qquad 3.96 \times 10^{4} \cdot 2\pi \cdot 0.004 \approx 995\ \text{A} $$
+
+Iguales y opuestas: fuera del forro se anulan y $B$ vuelve a ser el del hilo solo. Dentro del forro, el hilo y la lámina de dentro suman $5 + 995 = 1000$ A, que es $200 \cdot 5$. Ahí está el factor 200 de $B$. En el volumen no hay corriente: $M$ es proporcional a $1/r$ y $\vec{J}_{\text{mag}} = 0$.
+
+**Paso 5. El flujo,** por franjas de ancho $dr$ y largo 1 m:
+
+$$ \frac{\Phi}{\ell} = \int_{0.002}^{0.004} \frac{200\,\mu_0 \cdot 5}{2\pi r}\,dr = \frac{200 \cdot 1.257 \times 10^{-6} \cdot 5}{2\pi} \ln 2\ \text{Wb/m} \approx 0.139\ \text{mWb/m} $$
+
+**Respuesta:** a) $\boxed{H = \dfrac{I}{2\pi r}}$, igual sin forro; b) $\boxed{0.667\ \text{mT}}$ y $\boxed{66.7\ \text{mT}}$; c) $\boxed{7.92 \times 10^{4}\ \text{A/m}}$ en $+\hat{z}$ y $\boxed{3.96 \times 10^{4}\ \text{A/m}}$ en $-\hat{z}$, $\boxed{995\ \text{A}}$ cada una; d) $\boxed{0.139\ \text{mWb/m}}$.
+:::
+
+### Ejercicio 5 (nivel 3)
+
+Supón que una placa plana de caras paralelas tiene $\mu_r = 500$ y está en el aire, sin corriente libre en sus caras. Por encima, en el aire, el campo vale 2 mT y forma 10° con la normal a la placa.
+
+![Campo que entra a una placa](fig-examen-teoria-electromagnetica-unidad-5-e5.svg)
+<!-- FIGURA:
+Tipo: ilustración en dos dimensiones, vista de lado.
+Elementos: una banda horizontal entre dos líneas continuas paralelas: la placa, sin relleno. Por encima y por debajo, aire. Una línea auxiliar punteada vertical que cruza la cara de arriba: la normal. Desde arriba, un vector que baja casi vertical hasta la cara de arriba, apenas inclinado hacia la derecha, junto a la normal. Dentro de la placa, desde el punto donde llega el vector, una línea casi horizontal que avanza hacia la derecha y baja muy poco hasta la cara de abajo. Desde la cara de abajo, otro vector que sale hacia abajo, con la misma inclinación que el de arriba.
+Valores: ninguno.
+Flechas: el vector de arriba apunta hacia abajo y un poco a la derecha; la línea de dentro, hacia la derecha; el de abajo, hacia abajo y un poco a la derecha.
+Etiquetas: junto al vector de arriba, "2 mT". Entre la normal y el vector de arriba, un arco pequeño con "10°". Dentro de la placa, "μr = 500"; encima y debajo de ella, "aire".
+-->
+
+a) Calcula la parte normal y la tangencial de $\vec{B}$ dentro de la placa, su magnitud y el ángulo con la normal.
+
+b) ¿Con qué ángulo y qué magnitud sale el campo por la cara de abajo?
+
+:::solucion
+**Paso 1. En el aire:** $B_{\text{n}} = 2\cos 10° \approx 1.970$ mT y $B_{\text{t}} = 2\sin 10° \approx 0.3473$ mT.
+
+**Paso 2. La normal pasa igual:** dentro, $B_{\text{n}} \approx 1.97$ mT.
+
+**Paso 3. La tangencial.** Pasa igual $H_{\text{t}}$, así que $B_{\text{t}}$ se multiplica por $\mu_r$: $500 \cdot 0.3473 \approx 174$ mT.
+
+**Paso 4. El total:** $B = \sqrt{1.970^2 + 173.6^2} \approx 174$ mT $= 0.174$ T, y $\tan\theta = \dfrac{173.6}{1.970}$, que da $\theta \approx 89.4°$. Dentro, el campo va casi paralelo a las caras.
+
+**Comprobación.** Con la regla de las tangentes: $\tan\theta = 500 \tan 10° \approx 88.2$, que da 89.4°. Aplicarla al revés daría $\tan\theta = \tan 10°/500$ y un campo casi perpendicular. Esa es la trampa.
+
+**Paso 5. La salida.** En la cara de abajo se aplica lo mismo al revés: la normal sigue siendo 1.97 mT y la tangencial vuelve a 0.347 mT. Sale con 10° y 2 mT, igual que entró.
+
+**Respuesta:** a) $\boxed{B_{\text{n}} = 1.97\ \text{mT}}$, $\boxed{B_{\text{t}} = 174\ \text{mT}}$, $\boxed{B = 0.174\ \text{T}}$ a $\boxed{89.4°}$; b) $\boxed{10°}$ y $\boxed{2\ \text{mT}}$.
+:::
+
+### Ejercicio 6 (nivel 3)
+
+Un toroide de 400 vueltas tiene radio medio 80 mm y sección de $4 \times 10^{-4}$ m². Supón que la curva de su núcleo pasa por (200 A/m, 1.0 T) y (2000 A/m, 1.5 T), la misma de la lección "Materiales ferromagnéticos". Toma $H$ y $B$ como uniformes en el núcleo, con el radio medio.
+
+![Toroide con núcleo de hierro](fig-examen-teoria-electromagnetica-unidad-5-e6.svg)
+<!-- FIGURA:
+Tipo: ilustración en dos dimensiones, vista desde arriba.
+Elementos: dos circunferencias concéntricas de línea continua; el anillo entre ellas, sin relleno, es el núcleo. Sobre el anillo, doce trazos cortos radiales repartidos por igual, que lo cruzan de la circunferencia de dentro a la de fuera: las vueltas. Una circunferencia auxiliar punteada a mitad del anillo: el radio medio. Una línea punteada del centro a la circunferencia punteada.
+Valores: ninguno.
+Flechas: ninguna.
+Etiquetas: sobre la línea punteada del centro, "80 mm". Debajo de la figura, "400 vueltas". Dentro del anillo, "núcleo". Junto al anillo, por fuera, "S = 4 × 10⁻⁴ m²", con la S en cursiva.
+-->
+
+a) ¿Qué corriente da un flujo de 400 μWb?
+
+b) ¿Y uno de 600 μWb?
+
+c) Supón ahora que el lazo de histéresis del núcleo es un rectángulo con $H$ entre −80 y 80 A/m y $B$ entre −1.2 y 1.2 T. Calcula la energía por metro cúbico de cada ciclo, el volumen del núcleo y la potencia que se vuelve calor si se recorren 60 ciclos por segundo.
+
+:::solucion
+**Paso 1. 400 μWb:** $B = \dfrac{4 \times 10^{-4}}{4 \times 10^{-4}} = 1.0$ T. En la curva, $H = 200$ A/m. Por Ampère generalizada, $N\,I = H \cdot 2\pi r$:
+
+$$ I = \frac{200 \cdot 2\pi \cdot 0.08}{400}\ \text{A} \approx 0.251\ \text{A} $$
+
+**Paso 2. 600 μWb:** $B = 1.5$ T, $H = 2000$ A/m e $I \approx 2.51$ A. Para un 50 % más de flujo hace falta diez veces más corriente: el núcleo está cerca de saturarse.
+
+**La trampa.** Sacar $\mu$ del punto de a), $\mu = 1.0/200 = 5 \times 10^{-3}$ H/m, y usarla en b) daría $H = 300$ A/m e $I \approx 0.377$ A. En un ferromagnético $\mu$ no es fija.
+
+**Paso 3. El lazo.** El área del rectángulo es $(80 + 80) \cdot (1.2 + 1.2) = 160 \cdot 2.4 = 384$ J/m³.
+
+**Paso 4. El volumen y la potencia:** el volumen es $2\pi \cdot 0.08 \cdot 4 \times 10^{-4} \approx 2.01 \times 10^{-4}$ m³. Cada ciclo gasta $384 \cdot 2.011 \times 10^{-4} \approx 0.0772$ J, y con 60 ciclos por segundo, $0.0772 \cdot 60 \approx 4.63$ W.
+
+**Respuesta:** a) $\boxed{I = 0.251\ \text{A}}$; b) $\boxed{I = 2.51\ \text{A}}$; c) $\boxed{384\ \text{J/m}^3}$, $\boxed{2.01 \times 10^{-4}\ \text{m}^3}$ y $\boxed{4.63\ \text{W}}$.
+:::
+
+### Ejercicio 7 (nivel 3)
+
+Un núcleo cerrado tiene dos tramos en serie. Tramo A: 300 mm de hierro de largo medio y $4 \times 10^{-4}$ m² de sección. Tramo B: 100 mm de largo medio y $2 \times 10^{-4}$ m² de sección. Supón que el hierro es lineal con $\mu_r = 3978$. El tramo A está cortado por un entrehierro de 0.5 mm, con la misma sección que A. El inductor tiene 250 vueltas y lleva 1 A.
+
+![Núcleo con dos secciones y entrehierro](fig-examen-teoria-electromagnetica-unidad-5-e7.svg)
+<!-- FIGURA:
+Tipo: ilustración de un núcleo magnético. Mide 340 unidades de ancho.
+Elementos: un marco rectangular de doble línea como el de `fig-reluctancia-y-circuitos-magneticos-01.svg` (un rectángulo exterior y otro interior, de línea continua), pero con la columna derecha de la mitad de ancho que las otras tres partes de la banda: la columna derecha es el tramo B y el resto del marco (columna izquierda, lado de arriba y lado de abajo) es el tramo A. En la columna izquierda, a media altura, el inductor: cuatro trazos cortos e inclinados, paralelos, que cruzan la columna, con dos cables horizontales hacia la izquierda terminados cada uno en un círculo pequeño sin relleno. El lado de abajo del marco está cortado en su centro por un entrehierro: un hueco estrecho y vertical que lo atraviesa de borde a borde; las líneas del marco se interrumpen en el hueco y cada lado del corte se cierra con una línea vertical corta. La línea auxiliar punteada del camino del flujo da la vuelta completa por el centro de la banda, cruza el entrehierro sin interrumpirse y lleva una punta de flecha en su tramo superior, hacia la derecha.
+Valores: a la izquierda de las vueltas, entre los dos cables, "250 vueltas".
+Flechas: una flecha de corriente encima del cable de arriba del inductor, hacia la derecha, hacia el núcleo, con "1 A" encima.
+Etiquetas: todas en horizontal. Dentro del hueco del núcleo, junto a la columna izquierda, "A"; junto a la columna derecha, "B". Debajo del núcleo, por fuera, a la altura del corte, "entrehierro 0.5 mm". Dentro del hueco, junto al tramo superior de la línea punteada, "Φ".
+-->
+
+a) Calcula la reluctancia de cada tramo, la del entrehierro y la total.
+
+b) Calcula el flujo.
+
+c) Calcula $B$ en el tramo A y en el tramo B.
+
+d) ¿Qué flujo daría el cálculo sin entrehierro? ¿Se puede creer ese resultado?
+
+:::solucion
+**Paso 1. Las reluctancias,** con $\mu = 3978 \cdot 1.257 \times 10^{-6} \approx 5.000 \times 10^{-3}$ H/m:
+
+$$ \mathcal{R}_A = \frac{0.3}{5.000 \times 10^{-3} \cdot 4 \times 10^{-4}} = 150\ \text{kAv/Wb} \qquad \mathcal{R}_B = \frac{0.1}{5.000 \times 10^{-3} \cdot 2 \times 10^{-4}} = 100\ \text{kAv/Wb} $$
+
+$$ \mathcal{R}_{\text{aire}} = \frac{0.0005}{1.257 \times 10^{-6} \cdot 4 \times 10^{-4}}\ \text{Av/Wb} \approx 994\ \text{kAv/Wb} $$
+
+En serie se suman: $\mathcal{R} \approx 1.24$ MAv/Wb.
+
+**La trampa.** Dar a B la sección de A daría $\mathcal{R}_B = 50$ kAv/Wb y un flujo de 209 μWb.
+
+**Paso 2. El flujo:** $\Phi = \dfrac{250}{1.244 \times 10^{6}}\ \text{Wb} \approx 201$ μWb.
+
+**Paso 3. $B$.** El mismo flujo pasa por los dos tramos, con secciones distintas: $B_A = \dfrac{2.009 \times 10^{-4}}{4 \times 10^{-4}} \approx 0.502$ T y $B_B \approx 1.00$ T.
+
+**Comprobación.** Por Ampère generalizada, sumando $H\,\ell$ de cada parte: $\dfrac{0.502}{5 \times 10^{-3}} \cdot 0.3 + \dfrac{1.00}{5 \times 10^{-3}} \cdot 0.1 + \dfrac{0.502}{1.257 \times 10^{-6}} \cdot 0.0005 \approx 30 + 20 + 200 = 250$ Av.
+
+**Paso 4. Sin entrehierro:** $\Phi = \dfrac{250}{250 \times 10^{3}} = 1.00$ mWb. Eso pide $B_A = 2.5$ T y $B_B = 5$ T. Ningún hierro llega a eso: se satura antes, $\mu_r$ cae y el resultado lineal no vale.
+
+**Respuesta:** a) $\boxed{150}$, $\boxed{100}$ y $\boxed{994\ \text{kAv/Wb}}$, total $\boxed{1.24\ \text{MAv/Wb}}$; b) $\boxed{\Phi = 201\ \mu\text{Wb}}$; c) $\boxed{0.502\ \text{T}}$ y $\boxed{1.00\ \text{T}}$; d) 1.00 mWb, que no se puede creer: el hierro estaría saturado.
+:::
+
+### Ejercicio 8 (nivel 3)
+
+Un núcleo tiene tres columnas verticales unidas arriba y abajo. La central lleva 500 vueltas con 0.4 A. Supón estas reluctancias, cada una con su parte de los lados de arriba y de abajo: columna central, 100 kAv/Wb; izquierda, 200 kAv/Wb; derecha, 200 kAv/Wb de hierro más un entrehierro de 1 MAv/Wb.
+
+![Núcleo de tres columnas](fig-examen-teoria-electromagnetica-unidad-5-e8.svg)
+<!-- FIGURA:
+Tipo: ilustración de un núcleo magnético. Mide 340 unidades de ancho.
+Elementos: un bloque rectangular de línea continua con dos huecos rectangulares iguales, uno a cada lado del centro, de modo que quedan tres columnas verticales del mismo ancho (izquierda, central y derecha) unidas por un lado de arriba y uno de abajo. En la columna central, a media altura, el inductor: cuatro trazos cortos e inclinados, paralelos, que la cruzan de borde a borde; de la vuelta de arriba y de la de abajo salen dos cables que suben juntos por el hueco izquierdo y terminan, encima del bloque, en dos círculos pequeños sin relleno. La columna derecha está cortada a media altura por un entrehierro: un hueco estrecho y horizontal de borde a borde, con cada lado del corte cerrado por una línea horizontal corta. Dos líneas auxiliares punteadas: una sube por el centro de la columna central, gira a la izquierda por el lado de arriba, baja por la columna izquierda y vuelve por el lado de abajo; la otra sube por la central, gira a la derecha, baja por la columna derecha cruzando el entrehierro y vuelve por abajo.
+Valores: junto a las vueltas, "500 vueltas, 0.4 A".
+Flechas: en cada línea punteada, una punta de flecha en el tramo que sube por la columna central, hacia arriba, y otra en el tramo que baja por la columna lateral, hacia abajo.
+Etiquetas: todas en horizontal. Junto a la columna central, "Φc"; junto a la izquierda, por fuera, "ΦL"; junto a la derecha, por fuera, "ΦR". A la derecha del bloque, a la altura del corte, "entrehierro".
+-->
+
+a) Calcula la reluctancia que ven las vueltas.
+
+b) Calcula el flujo por la columna central.
+
+c) ¿Cómo se reparte ese flujo entre las columnas laterales?
+
+d) ¿Qué parte de $N\,I$ se gasta en la columna central?
+
+:::solucion
+**Paso 1. Las columnas laterales están en paralelo.** La lección "Reluctancia y circuitos magnéticos" solo tenía un camino. Aquí hay dos, y se justifican con dos ideas de la unidad:
+
+- En la unión de arriba, todo el flujo que sube por la central sale por las laterales, porque el flujo por una superficie cerrada es cero (lección "Flujo magnético"): $\Phi_c = \Phi_L + \Phi_R$.
+- Toma un camino cerrado que da la vuelta a las dos ventanas por las columnas laterales. Las vueltas cruzan un hueco hacia dentro y el otro hacia fuera, y la corriente encerrada suma cero: $\oint \vec{H} \cdot d\vec{\ell} = 0$. Bajando por la izquierda y subiendo por la derecha, $\Phi_L\,\mathcal{R}_L - \Phi_R\,\mathcal{R}_R = 0$. Las dos laterales tienen el mismo $\Phi\,\mathcal{R}$.
+
+Son las mismas reglas que la LCK y la LVK con dos resistores en paralelo. Con $\mathcal{R}_R = 1.2$ MAv/Wb:
+
+$$ \mathcal{R}_p = \frac{0.2 \cdot 1.2}{0.2 + 1.2}\ \text{MAv/Wb} \approx 171\ \text{kAv/Wb} $$
+
+y la total es $100 + 171 = 271$ kAv/Wb.
+
+**La trampa.** Sumar las tres en serie da 1.5 MAv/Wb y 133 μWb.
+
+**Paso 2. El flujo central:** $\Phi_c = \dfrac{500 \cdot 0.4}{271.4 \times 10^{3}}\ \text{Wb} \approx 737$ μWb.
+
+![Circuito análogo del núcleo de tres columnas](fig-examen-teoria-electromagnetica-unidad-5-e8-s1.svg)
+<!-- FIGURA:
+Tipo: circuito de dos ventanas, con el rótulo "circuito análogo" encima. Mide 340 unidades de ancho.
+Elementos: tres ramas verticales unidas por un cable de arriba y uno de abajo. Rama izquierda: una fuente de voltaje independiente vertical (círculo con + dentro en su mitad superior y − en la inferior) y, encima de ella en la misma rama, un resistor vertical. Rama del medio: un resistor vertical. Rama derecha: un resistor vertical. Dos puntos negros donde la rama del medio toca el cable de arriba y el de abajo. Los cables de arriba y de abajo son rectos.
+Valores: junto a la fuente, a su izquierda, "F = 200 Av", con la F en letra caligráfica. Junto al resistor de la rama izquierda, a su izquierda, en dos renglones, "Rc =" y "100 kAv/Wb". Junto al de la rama del medio, a su derecha, en dos renglones, "RL =" y "200 kAv/Wb". Junto al de la rama derecha, a su derecha, en dos renglones, "RR =" y "1.2 MAv/Wb". Las R en letra caligráfica, con la letra del subíndice en texto recto.
+Flechas: una flecha encima del cable de arriba, entre la rama izquierda y la del medio, hacia la derecha, con "Φc"; una flecha junto a la rama del medio, hacia abajo, con "ΦL"; una junto a la rama derecha, hacia abajo, con "ΦR".
+Etiquetas: encima del circuito, centrado, "circuito análogo".
+-->
+
+**Comprobación con el análogo.** La figura es el circuito que da la analogía de la lección: la fuente $N\,I$, la central en serie y las laterales en paralelo. Da los mismos números.
+
+**Paso 3. El reparto,** como un divisor de corriente:
+
+$$ \Phi_L = 737 \cdot \frac{1.2}{1.4} \approx 632\ \mu\text{Wb} \qquad \Phi_R = 737 \cdot \frac{0.2}{1.4} \approx 105\ \mu\text{Wb} $$
+
+Comprobación: $632 \cdot 0.2 \approx 105 \cdot 1.2 \approx 126$ Av, el mismo $\Phi\,\mathcal{R}$ en las dos laterales.
+
+**Paso 4. La parte central:** $\Phi_c\,\mathcal{R}_c = 7.368 \times 10^{-4} \cdot 10^{5} \approx 73.7$ Av. Con los 126.3 Av de las laterales, suma 200 Av.
+
+**Respuesta:** a) $\boxed{271\ \text{kAv/Wb}}$; b) $\boxed{\Phi_c = 737\ \mu\text{Wb}}$; c) $\boxed{632\ \mu\text{Wb}}$ por la izquierda y $\boxed{105\ \mu\text{Wb}}$ por la derecha; d) $\boxed{73.7\ \text{Av}}$.
+:::

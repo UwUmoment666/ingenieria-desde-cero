@@ -1,0 +1,204 @@
+# Ley de Gauss generalizada
+
+En esta lección escribes la ley de Gauss para materiales. Con ella, el campo dentro de un dieléctrico sale en dos pasos: primero $\vec{D}$, con la carga libre, y después $\vec{E}$, dividiendo entre la permitividad.
+
+## La idea
+
+En la Unidad 1 no había materiales: toda la carga era libre, y la ley de Gauss con $\vec{E}$ bastaba. Dentro de un dieléctrico, la carga encerrada incluye la de polarización, que no conoces hasta saber el campo.
+
+El desplazamiento $\vec{D}$ resuelve eso. Su flujo solo cuenta la carga libre, así que puedes usar Gauss con la carga que tú pusiste y olvidarte del material hasta el final.
+
+:::analogia
+Piensa en contar cuánta gente entró a un estadio por las puertas. Dentro hay gente que se mueve de asiento, se junta y se separa, pero eso no cambia cuántas personas hay. Para saber el total no miras los movimientos de dentro: cuentas las entradas. Las cargas de polarización son los cambios de asiento; la carga libre es la gente que entró.
+:::
+
+## Cómo se escribe
+
+### De dónde sale
+
+Toma una superficie cerrada $S$ dentro de un dieléctrico. La ley de Gauss de la Unidad 1 sigue valiendo si cuentas toda la carga encerrada, la libre y la de polarización. Aquí va multiplicada por $\varepsilon_0$, que allá dividía a la carga:
+
+$$ \varepsilon_0 \oint_S \vec{E} \cdot d\vec{S} = Q_{\text{libre}} + Q_{\text{pol}} $$
+
+En la lección "Cargas de polarización" viste que la carga de polarización encerrada es $Q_{\text{pol}} = -\oint_S \vec{P} \cdot d\vec{S}$. Pásala al otro lado y junta las dos integrales:
+
+$$ \oint_S \left( \varepsilon_0\,\vec{E} + \vec{P} \right) \cdot d\vec{S} = Q_{\text{libre}} $$
+
+y lo de dentro del paréntesis es $\vec{D}$.
+
+### La ley
+
+La **ley de Gauss generalizada** dice:
+
+$$ \oint_S \vec{D} \cdot d\vec{S} = Q_{\text{libre}} $$
+
+El flujo de $\vec{D}$ por cualquier superficie cerrada es la carga libre encerrada. No hay $\varepsilon_0$, porque ya va dentro de $\vec{D}$.
+
+Con el teorema de la divergencia, igual que en la lección "Divergencia", se escribe punto por punto:
+
+$$ \nabla \cdot \vec{D} = \rho_v $$
+
+donde $\rho_v$ es la densidad de carga **libre**. La carga de polarización no aparece en ninguna de las dos formas.
+
+### Cómo se usa
+
+Con simetría, el método es el de la lección "Aplicaciones de la ley de Gauss", con un paso más al final:
+
+1. Elige la superficie gaussiana por la simetría, igual que antes.
+2. Saca $D$ con la carga libre encerrada. En este paso el material no importa.
+3. En cada región, divide: $E = \dfrac{D}{\varepsilon}$, con la permitividad de esa región.
+
+![Una carga dentro de una esfera de dieléctrico, con dos superficies gaussianas](fig-ley-de-gauss-generalizada-01.svg)
+<!-- FIGURA:
+Tipo: ilustración en dos dimensiones. Corte de una esfera de dieléctrico con una carga puntual en el centro.
+Elementos: un círculo grande de línea continua, sin rayado, centrado en la figura: es el borde de la esfera de dieléctrico. En su centro, un punto negro con un signo + al lado. Un círculo de línea punteada, concéntrico, de la mitad del radio del grande: es la primera superficie gaussiana. Otro círculo de línea punteada, concéntrico, con el doble del radio del grande: es la segunda superficie gaussiana. Dentro del círculo grande, entre el punto y el borde, tres segmentos radiales cortos de línea continua, igual espaciados, con punta hacia fuera.
+Valores: ninguno.
+Flechas: las tres radiales, hacia fuera.
+Etiquetas: junto al punto, "Q". Dentro del círculo grande, abajo, "ε_r = 4" con "r" como subíndice. Junto a una de las flechas radiales, "D" con flecha encima. Fuera del círculo grande, arriba a la derecha, "r = 50 mm", unido al círculo punteado pequeño por una línea punteada corta; junto al punteado grande, arriba a la derecha, "r = 200 mm". Una cota de línea punteada, con marcas cortas en sus extremos, del centro al borde del círculo grande, hacia abajo a la izquierda, con "100 mm" a su lado.
+-->
+
+:::idea
+El flujo de $\vec{D}$ por una superficie cerrada es la carga libre encerrada:
+
+$$ \oint_S \vec{D} \cdot d\vec{S} = Q_{\text{libre}} \qquad \nabla \cdot \vec{D} = \rho_v \ (\text{libre}) $$
+
+Con simetría, saca $D$ con la carga libre y después $E = \dfrac{D}{\varepsilon}$ en cada región.
+:::
+
+## Ejemplo guiado
+
+### Ejemplo 1. Una carga dentro de una esfera de dieléctrico
+
+**Enunciado.** Una carga puntual de 5 nC está en el centro de una esfera de dieléctrico de radio 100 mm, con $\varepsilon_r = 4$. Fuera de la esfera hay vacío. Calcula $D$ y $E$ a 50 mm y a 200 mm del centro.
+
+**Paso 1. La superficie gaussiana.** Por simetría, $\vec{D}$ es radial y del mismo tamaño en una esfera centrada en la carga. Toma una esfera de radio $r$: el flujo es $D \cdot 4\pi r^2$.
+
+**Paso 2. $D$ con la carga libre.** La única carga libre es la de 5 nC, dentro de las dos superficies:
+
+$$ D = \frac{Q_{\text{libre}}}{4\pi r^2} $$
+
+Con $Q_{\text{libre}} = 5 \times 10^{-9}\ \text{C}$:
+
+$$ \text{a 50 mm:}\ \ D = \frac{5 \times 10^{-9}}{4\pi \cdot 0.05^2}\ \text{C/m}^2 \approx 1.592 \times 10^{-7}\ \text{C/m}^2 $$
+
+$$ \text{a 200 mm:}\ \ D = \frac{5 \times 10^{-9}}{4\pi \cdot 0.2^2}\ \text{C/m}^2 \approx 9.947 \times 10^{-9}\ \text{C/m}^2 $$
+
+**Paso 3. $E$ en cada región.** A 50 mm estás en el dieléctrico, con $\varepsilon = 4\varepsilon_0 = 3.542 \times 10^{-11}$ F/m. A 200 mm estás en el vacío:
+
+$$ \text{a 50 mm:}\ \ E = \frac{1.592 \times 10^{-7}}{3.542 \times 10^{-11}}\ \text{V/m} \approx 4.49\ \text{kV/m} $$
+
+$$ \text{a 200 mm:}\ \ E = \frac{9.947 \times 10^{-9}}{8.854 \times 10^{-12}}\ \text{V/m} \approx 1.12\ \text{kV/m} $$
+
+**Comprobación.** Fuera de la esfera el resultado es el de una carga sola en el vacío: $8.988 \times 10^{9} \cdot \dfrac{5 \times 10^{-9}}{0.04} \approx 1.12$ kV/m. El material no cambia el campo de fuera.
+
+**Respuesta:** a 50 mm, $\boxed{D = 159\ \text{nC/m}^2}$ y $\boxed{E = 4.49\ \text{kV/m}}$; a 200 mm, $\boxed{D = 9.95\ \text{nC/m}^2}$ y $\boxed{E = 1.12\ \text{kV/m}}$
+
+### Ejemplo 2. Las cargas de polarización de la esfera
+
+**Enunciado.** En la esfera del ejemplo 1, calcula la carga de polarización de la superficie de la esfera y la que queda junto a la carga del centro.
+
+**Paso 1. La polarización dentro.** Con $\vec{P} = \vec{D} - \varepsilon_0\,\vec{E}$ y $\vec{E} = \dfrac{\vec{D}}{4\varepsilon_0}$, queda $\vec{P} = \dfrac{3}{4}\,\vec{D}$: radial, hacia fuera.
+
+**Paso 2. La superficie,** en $r = 0.1\ \text{m}$. Ahí $D = \dfrac{5 \times 10^{-9}}{4\pi \cdot 0.01} \approx 3.979 \times 10^{-8}$ C/m², y $\hat{n} = \hat{r}$:
+
+$$ \rho_{S\,\text{pol}} = \frac{3}{4} \cdot 3.979 \times 10^{-8}\ \text{C/m}^2 \approx 2.98 \times 10^{-8}\ \text{C/m}^2 = 29.8\ \text{nC/m}^2 $$
+
+Por toda el área, $4\pi \cdot 0.1^2$ m², la carga es $\dfrac{3}{4} \cdot 5 = 3.75$ nC.
+
+**Paso 3. Dentro.** $\vec{P}$ baja con $\dfrac{1}{r^2}$, como el campo de una carga puntual, y en la lección "Divergencia" viste que ese campo tiene divergencia cero fuera de la carga. No hay carga de polarización repartida dentro.
+
+**Paso 4. Junto a la carga.** La carga de polarización total es cero, así que los $-3.75$ nC que faltan quedan pegados a la carga libre del centro.
+
+**Comprobación.** Cerca del centro, la carga total es $5 - 3.75 = 1.25$ nC. Con la ley de Gauss de la Unidad 1, a 50 mm: $8.988 \times 10^{9} \cdot \dfrac{1.25 \times 10^{-9}}{0.0025} \approx 4.49$ kV/m, igual que en el ejemplo 1.
+
+**Respuesta:** $\boxed{+3.75\ \text{nC}}$ en la superficie, con $\boxed{\rho_{S\,\text{pol}} = 29.8\ \text{nC/m}^2}$, y $\boxed{-3.75\ \text{nC}}$ pegados a la carga del centro.
+
+Esta es la razón de que el campo sea cuatro veces menor dentro: los átomos del material rodean la carga libre con carga del signo contrario y tapan tres cuartas partes de ella.
+
+## Errores comunes
+
+:::cuidado
+- **Contar la carga de polarización en $Q_{\text{libre}}$.** Con $\vec{D}$ solo cuenta la carga que pusiste tú.
+- **Poner $\varepsilon_0$ en la ley con $\vec{D}$.** Es $\oint_S \vec{D} \cdot d\vec{S} = Q_{\text{libre}}$, sin dividir entre nada.
+- **Usar la misma $\varepsilon$ en todas las regiones.** $D$ es el mismo a un lado y al otro del borde de la esfera, pero $E$ cambia: en cada región se divide entre su propia permitividad.
+- **Creer que el material cambia el campo de fuera.** En el ejemplo 1, fuera de la esfera el campo es el de la carga sola, porque la carga de polarización total es cero.
+:::
+
+## En la práctica
+
+:::practica
+Con esta ley se calculan los capacitores con dieléctrico de la lección que sigue y los cables con aislante, como el coaxial: la carga libre está en los conductores, y el aislante solo entra al final, al dividir entre su permitividad.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+En el ejemplo 1, quitas el dieléctrico y dejas la carga de 5 nC sola en el vacío. ¿Cuánto valen $D$ y $E$ a 50 mm?
+
+:::solucion
+**Paso 1.** La carga libre no cambió, así que $D$ tampoco: $D = 1.592 \times 10^{-7}\ \text{C/m}^2$.
+
+**Paso 2.** Ahora a 50 mm hay vacío:
+
+$$ E = \frac{1.592 \times 10^{-7}}{8.854 \times 10^{-12}}\ \text{V/m} \approx 1.80 \times 10^{4}\ \text{V/m} = 18.0\ \text{kV/m} $$
+
+**Comprobación.** Es cuatro veces el campo con el dieléctrico: $4 \cdot 4.49 \approx 18.0$.
+
+**Respuesta:** $\boxed{D = 159\ \text{nC/m}^2}$, igual que antes, y $\boxed{E = 18.0\ \text{kV/m}}$
+:::
+
+### Ejercicio 2 (nivel 2)
+
+Un plano muy grande con carga libre uniforme de 1 μC/m² está dentro de un dieléctrico con $\varepsilon_r = 5$ que llena todo el espacio. Calcula $D$ y $E$ a cada lado del plano.
+
+:::solucion
+**Paso 1.** Usa la caja que atraviesa el plano, como en la lección "Aplicaciones de la ley de Gauss". El flujo de $\vec{D}$ sale por las dos caras de área $S$: $2\,D\,S$. La carga libre encerrada es $\rho_S\,S$.
+
+**Paso 2.** Despeja: $D = \dfrac{\rho_S}{2} = 0.5\ \mu\text{C/m}^2$.
+
+**Paso 3.** Divide entre la permitividad, con $D = 5 \times 10^{-7}\ \text{C/m}^2$:
+
+$$ E = \frac{5 \times 10^{-7}}{5 \cdot 8.854 \times 10^{-12}}\ \text{V/m} \approx 1.13 \times 10^{4}\ \text{V/m} = 11.3\ \text{kV/m} $$
+
+**Comprobación.** En el vacío sería $\dfrac{\rho_S}{2\varepsilon_0} \approx 56.5$ kV/m. Con el dieléctrico, la quinta parte.
+
+**Respuesta:** $\boxed{D = 0.5\ \mu\text{C/m}^2}$ y $\boxed{E = 11.3\ \text{kV/m}}$, alejándose del plano a los dos lados.
+:::
+
+### Ejercicio 3 (nivel 3)
+
+Una línea muy larga con carga libre de 20 nC/m está en el eje de un cilindro de dieléctrico de radio 50 mm, con $\varepsilon_r = 2.5$. Fuera hay vacío. Calcula $D$ y $E$ a 20 mm y a 100 mm del eje, y la densidad de carga de polarización en la superficie del cilindro.
+
+:::solucion
+**Paso 1.** La superficie gaussiana es un cilindro de radio $r$ y largo $L$. Por las tapas no hay flujo. Por el lado sale $D \cdot 2\pi r L$, y la carga libre encerrada es $\rho_\ell\,L$:
+
+$$ D = \frac{\rho_\ell}{2\pi r} $$
+
+**Paso 2.** Con $\rho_\ell = 2 \times 10^{-8}\ \text{C/m}$:
+
+$$ \text{a 20 mm:}\ \ D = \frac{2 \times 10^{-8}}{2\pi \cdot 0.02}\ \text{C/m}^2 \approx 1.592 \times 10^{-7}\ \text{C/m}^2 $$
+
+$$ \text{a 100 mm:}\ \ D = \frac{2 \times 10^{-8}}{2\pi \cdot 0.1}\ \text{C/m}^2 \approx 3.183 \times 10^{-8}\ \text{C/m}^2 $$
+
+**Paso 3.** A 20 mm estás en el dieléctrico, con $\varepsilon = 2.5\,\varepsilon_0 = 2.214 \times 10^{-11}$ F/m. A 100 mm, en el vacío:
+
+$$ \text{a 20 mm:}\ \ E = \frac{1.592 \times 10^{-7}}{2.214 \times 10^{-11}}\ \text{V/m} \approx 7.19\ \text{kV/m} $$
+
+$$ \text{a 100 mm:}\ \ E = \frac{3.183 \times 10^{-8}}{8.854 \times 10^{-12}}\ \text{V/m} \approx 3.60\ \text{kV/m} $$
+
+**Paso 4.** En la superficie, $r = 0.05\ \text{m}$, $D = \dfrac{2 \times 10^{-8}}{2\pi \cdot 0.05} \approx 6.366 \times 10^{-8}$ C/m². Dentro, $\vec{P} = \vec{D} - \dfrac{\vec{D}}{2.5} = 0.6\,\vec{D}$, radial hacia fuera, y $\hat{n} = \hat{r}$:
+
+$$ \rho_{S\,\text{pol}} = 0.6 \cdot 6.366 \times 10^{-8}\ \text{C/m}^2 \approx 3.82 \times 10^{-8}\ \text{C/m}^2 = 38.2\ \text{nC/m}^2 $$
+
+**Comprobación.** Por metro de cilindro, la superficie tiene $3.82 \times 10^{-8} \cdot 2\pi \cdot 0.05 \approx 1.2 \times 10^{-8}$ C, es decir, 12 nC: las 0.6 partes de los 20 nC de la línea. Los otros $-12$ nC por metro quedan pegados a la línea, y la carga total vista desde fuera es $20 - 12 + 12 = 20$ nC por metro. Por eso a 100 mm el campo es el de la línea sola.
+
+**Respuesta:** a 20 mm, $\boxed{D = 159\ \text{nC/m}^2}$ y $\boxed{E = 7.19\ \text{kV/m}}$; a 100 mm, $\boxed{D = 31.8\ \text{nC/m}^2}$ y $\boxed{E = 3.60\ \text{kV/m}}$; en la superficie, $\boxed{\rho_{S\,\text{pol}} = 38.2\ \text{nC/m}^2}$
+:::
+
+## Resumen
+
+- Dentro de un material, la carga encerrada incluye la de polarización, que no conoces de antemano.
+- La ley de Gauss generalizada solo cuenta la carga libre: $\oint_S \vec{D} \cdot d\vec{S} = Q_{\text{libre}}$, y punto por punto, $\nabla \cdot \vec{D} = \rho_v$, con $\rho_v$ libre.
+- Con simetría: primero $D$ con la carga libre, después $E = \dfrac{D}{\varepsilon}$ en cada región.
+- Un dieléctrico rodea la carga libre con carga de polarización del signo contrario, y por eso el campo dentro es $\varepsilon_r$ veces menor.

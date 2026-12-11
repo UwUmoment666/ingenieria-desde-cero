@@ -1,0 +1,174 @@
+# Capacitores en serie y en paralelo
+
+En un circuito casi nunca hay un capacitor solo. En esta lección aprendes las dos formas básicas de conectarlos, en serie y en paralelo, y a reemplazar cada grupo por un solo capacitor equivalente. Es el primer paso para analizar circuitos, que siguen en esta unidad.
+
+## La idea
+
+Hay dos formas sencillas de conectar dos capacitores a una fuente.
+
+**En serie**, uno detrás de otro, como vagones de un tren: la carga que sale de la fuente tiene que pasar por la placa de uno para llegar al otro. La placa de en medio de cada pareja estaba neutra y sigue neutra en total: lo que gana una placa lo pierde la vecina. Por eso los dos capacitores quedan con **la misma carga**, y el voltaje de la fuente se reparte entre ellos.
+
+**En paralelo**, lado a lado, cada uno conectado directo a los dos terminales de la fuente: los dos tienen **el mismo voltaje**, el de la fuente, y la carga total se reparte entre ellos.
+
+:::analogia
+En paralelo es como poner dos tanques de agua uno al lado del otro, conectados abajo: el nivel es el mismo en los dos y caben más litros que en uno. En serie es como apilar dos esponjas en un mismo tubo: el agua que entra a una es la que sale de la otra.
+:::
+
+![Dos capacitores en serie con una fuente](fig-capacitores-en-serie-y-en-paralelo-01.svg)
+<!-- FIGURA:
+Tipo: circuito, ancho 340.
+Elementos: un solo lazo rectangular. En el lado izquierdo, una fuente de voltaje con el + arriba. En el cable de arriba, dos capacitores horizontales uno detrás de otro, con el símbolo de capacitor del 04.
+Valores: "12 V" junto a la fuente. "2 μF" sobre el primer capacitor y "3 μF" sobre el segundo.
+Flechas: ninguna.
+Etiquetas: "C₁" bajo el primer capacitor y "C₂" bajo el segundo.
+-->
+
+## Cómo se escribe
+
+### En serie
+
+Misma carga $Q$ en los dos, y los voltajes se suman: $V = V_1 + V_2 = \dfrac{Q}{C_1} + \dfrac{Q}{C_2}$. Un capacitor equivalente con la misma carga y el mismo voltaje total cumple
+
+$$ \frac{1}{C_{\text{eq}}} = \frac{1}{C_1} + \frac{1}{C_2} + \cdots $$
+
+El equivalente es **menor** que el más pequeño de ellos.
+
+### En paralelo
+
+Mismo voltaje $V$ en los dos, y las cargas se suman: $Q = Q_1 + Q_2 = C_1V + C_2V$. El equivalente es
+
+$$ C_{\text{eq}} = C_1 + C_2 + \cdots $$
+
+Es **mayor** que el más grande de ellos.
+
+![Dos capacitores en paralelo con una fuente](fig-capacitores-en-serie-y-en-paralelo-02.svg)
+<!-- FIGURA:
+Tipo: circuito, ancho 340.
+Elementos: tres ramas verticales entre un cable de arriba y uno de abajo, con un punto de unión donde cada rama toca los cables. Rama izquierda: una fuente de voltaje con el + arriba. Rama central: un capacitor vertical. Rama derecha: otro capacitor vertical.
+Valores: "12 V" junto a la fuente, "2 μF" a la derecha del capacitor central y "3 μF" a la derecha del de la derecha.
+Flechas: ninguna.
+Etiquetas: "C₁" a la izquierda del capacitor central y "C₂" a la izquierda del de la derecha.
+-->
+
+:::idea
+En serie, misma carga y $\dfrac{1}{C_{\text{eq}}} = \dfrac{1}{C_1} + \dfrac{1}{C_2}$. En paralelo, mismo voltaje y $C_{\text{eq}} = C_1 + C_2$.
+:::
+
+## Ejemplo guiado
+
+**Enunciado.** Un capacitor de 2 μF y otro de 3 μF están en serie con una fuente de 12 V, como en la figura 01. ¿Cuánto vale el equivalente? ¿Qué carga y qué voltaje tiene cada uno?
+
+**Paso 1. Equivalente.** $\dfrac{1}{C_{\text{eq}}} = \dfrac{1}{2} + \dfrac{1}{3} = \dfrac{5}{6}$, así que $C_{\text{eq}} = 1.2$ μF.
+
+**Paso 2. Carga.** $Q = C_{\text{eq}}V = (1.2\ \mu\text{F})(12\ \text{V}) = 14.4\ \mu$C, la misma en los dos.
+
+**Paso 3. Voltajes.** $V_1 = \dfrac{14.4}{2} = 7.2$ V y $V_2 = \dfrac{14.4}{3} = 4.8$ V.
+
+**Comprobación.** $7.2 + 4.8 = 12$ V, el de la fuente. El capacitor pequeño se lleva más voltaje.
+
+**Respuesta:** $\boxed{C_{\text{eq}} = 1.2\ \mu\text{F};\ Q = 14.4\ \mu\text{C};\ V_1 = 7.2\ \text{V},\ V_2 = 4.8\ \text{V}}$
+
+## Errores comunes
+
+:::cuidado
+- **Cambiar las fórmulas con las de los resistores.** Con capacitores, en paralelo se suman directo y en serie se suman los inversos: al revés que los resistores, que se ven en la lección "Resistores en serie y en paralelo".
+- **Olvidar invertir al final.** $\dfrac{1}{2} + \dfrac{1}{3} = \dfrac{5}{6}$ es $\dfrac{1}{C_{\text{eq}}}$; el equivalente es $\dfrac{6}{5}$.
+- **Repartir la carga en serie.** En serie todos tienen la misma carga; lo que se reparte es el voltaje.
+- **Creer que dos capacitores en el mismo cable están siempre en serie.** Están en serie solo si por el punto de unión entre ellos no sale ningún otro cable.
+:::
+
+## En la práctica
+
+:::practica
+Si necesitas una capacitancia que no venden, la armas: en paralelo para sumar, en serie para bajar. En serie, además, el voltaje se reparte, y así varios capacitores que aguantan poco voltaje cada uno pueden trabajar juntos en un voltaje alto.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+Los mismos capacitores del ejemplo, de 2 μF y 3 μF, se conectan en paralelo a 12 V. ¿Cuánto vale el equivalente y qué carga tiene cada uno?
+
+:::solucion
+**Paso 1.** $C_{\text{eq}} = 2 + 3 = 5$ μF.
+
+**Paso 2.** Los dos tienen 12 V: $Q_1 = (2)(12) = 24\ \mu$C y $Q_2 = (3)(12) = 36\ \mu$C.
+
+**Comprobación.** $24 + 36 = 60\ \mu$C, y $C_{\text{eq}}V = (5)(12) = 60\ \mu$C.
+
+**Respuesta:** $\boxed{C_{\text{eq}} = 5\ \mu\text{F};\ Q_1 = 24\ \mu\text{C},\ Q_2 = 36\ \mu\text{C}}$
+:::
+
+### Ejercicio 2 (nivel 1)
+
+Tres capacitores de 6 μF están en serie. ¿Cuánto vale el equivalente?
+
+:::solucion
+**Paso 1.** $\dfrac{1}{C_{\text{eq}}} = \dfrac{1}{6} + \dfrac{1}{6} + \dfrac{1}{6} = \dfrac{1}{2}$.
+
+**Comprobación.** Con $n$ capacitores iguales en serie, el equivalente es uno dividido entre $n$: $6/3 = 2$.
+
+**Respuesta:** $\boxed{C_{\text{eq}} = 2\ \mu\text{F}}$
+:::
+
+### Ejercicio 3 (nivel 2)
+
+¿Qué capacitor hay que poner en serie con uno de 10 μF para tener 4 μF?
+
+:::solucion
+**Paso 1.** $\dfrac{1}{4} = \dfrac{1}{10} + \dfrac{1}{C}$, así que $\dfrac{1}{C} = 0.25 - 0.1 = 0.15$.
+
+**Paso 2.** $C = \dfrac{1}{0.15} = 6.667$ μF.
+
+**Comprobación.** $\dfrac{1}{10} + \dfrac{1}{6.667} = 0.1 + 0.15 = 0.25$, y $\dfrac{1}{0.25} = 4$ μF.
+
+**Respuesta:** $\boxed{C = 6.67\ \mu\text{F}}$
+:::
+
+### Ejercicio 4 (nivel 2)
+
+En el circuito de la figura, ¿cuánto vale la capacitancia equivalente que ve la fuente? ¿Qué carga entrega la fuente?
+
+![Combinación de tres capacitores](fig-capacitores-en-serie-y-en-paralelo-e4.svg)
+<!-- FIGURA:
+Tipo: circuito, ancho 340.
+Elementos: tres ramas verticales entre un cable de arriba y uno de abajo, con un punto de unión donde cada rama toca los cables. Rama izquierda: una fuente de voltaje con el + arriba. Rama central: dos capacitores verticales uno encima del otro. Rama derecha: un capacitor vertical.
+Valores: "12 V" junto a la fuente. En la rama central, "2 μF" junto al de arriba y "3 μF" junto al de abajo, a la derecha de cada uno. "4 μF" a la derecha del capacitor de la rama derecha.
+Flechas: ninguna.
+Etiquetas: ninguna aparte de los valores.
+-->
+
+:::solucion
+**Paso 1. Rama central.** 2 μF y 3 μF en serie: 1.2 μF, como en el ejemplo.
+
+**Paso 2. Con la rama derecha.** 1.2 μF en paralelo con 4 μF: $C_{\text{eq}} = 5.2$ μF.
+
+**Paso 3. Carga.** $Q = (5.2)(12) = 62.4\ \mu$C.
+
+**Comprobación.** Por ramas: la central tiene 14.4 μC (el ejemplo) y la de 4 μF, $(4)(12) = 48\ \mu$C; $14.4 + 48 = 62.4\ \mu$C.
+
+**Respuesta:** $\boxed{C_{\text{eq}} = 5.2\ \mu\text{F};\ Q = 62.4\ \mu\text{C}}$
+:::
+
+### Ejercicio 5 (nivel 3)
+
+Un capacitor de 2 μF se carga a 12 V y se desconecta de la fuente. Después se conecta en paralelo con otro de 4 μF que estaba descargado, + con +. ¿Qué voltaje queda y qué carga tiene cada uno?
+
+:::solucion
+**Paso 1. Carga inicial.** $Q = (2)(12) = 24\ \mu$C, toda en el de 2 μF.
+
+**Paso 2. Conservación.** No hay fuente: la carga total de las placas positivas, unidas por un cable, se conserva. Al final se reparte entre los dos, que quedan con el mismo voltaje porque están en paralelo.
+
+**Paso 3. Voltaje final.** $V = \dfrac{24}{2 + 4} = 4$ V. Cargas: $Q_1 = (2)(4) = 8\ \mu$C y $Q_2 = (4)(4) = 16\ \mu$C.
+
+**Comprobación.** $8 + 16 = 24\ \mu$C, la carga del inicio. Lo que no se conserva es la energía: en la lección "Energía guardada en un capacitor" se ve que se pierde una parte, y que esa pérdida no depende de la resistencia de los cables.
+
+**Respuesta:** $\boxed{V = 4\ \text{V};\ Q_1 = 8\ \mu\text{C},\ Q_2 = 16\ \mu\text{C}}$
+:::
+
+## Resumen
+
+- En serie: misma carga, voltajes que se suman, $\dfrac{1}{C_{\text{eq}}} = \dfrac{1}{C_1} + \dfrac{1}{C_2} + \cdots$
+- En paralelo: mismo voltaje, cargas que se suman, $C_{\text{eq}} = C_1 + C_2 + \cdots$
+- En serie el equivalente es menor que todos; en paralelo, mayor que todos.
+- Al conectar capacitores sin fuente, se conserva la carga.

@@ -1,0 +1,420 @@
+# Ejercicios tipo examen: Unidad 2
+
+En las lecciones de la Unidad 2, cada ejercicio usaba una herramienta: un límite, un gradiente, una curvatura. Un examen las mezcla. Aquí una función tiene todas sus derivadas direccionales y aun así no es continua, un gradiente decide hacia dónde camina un insecto, y un campo deja de girar solo con los valores justos de sus constantes. Son diez problemas, del más llevadero al más difícil, y están hechos para que cueste.
+
+## Cómo usar esta página
+
+- Resuelve cada ejercicio en papel antes de abrir su solución. Si te atascas más de veinte minutos en un literal, abre la solución, lee solo ese paso y sigue por tu cuenta.
+- Los literales están encadenados: casi siempre necesitas el resultado de uno para el siguiente.
+- Para probar que un límite no existe, basta con dos trayectorias que den valores distintos. Para probar que existe, ninguna cantidad de trayectorias alcanza: hace falta una cota.
+- Comprueba cada gradiente, cada plano y cada curvatura con algo independiente: un punto que debe estar en el plano, un producto punto que debe dar cero, un número que no puede pasar de otro.
+- Cuando una pregunta empiece con "¿qué pasa si…?", no repitas todo: mira qué cambia en lo que ya hiciste.
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 3)
+
+Sea
+
+$$ f(x, y) = \begin{cases} \dfrac{xy^2}{x^2 + y^4} & \text{si } (x, y) \neq (0, 0) \\ 0 & \text{si } (x, y) = (0, 0) \end{cases} $$
+
+a) Calcula el límite de $f$ al acercarte al origen por cualquier recta que pase por él.
+
+b) Calcula el límite por la parábola $x = y^2$. ¿Existe $\lim_{(x, y) \to (0, 0)} f(x, y)$? ¿Es $f$ continua en el origen?
+
+c) Prueba que $f$ tiene derivada direccional en el origen en toda dirección $\hat{u} = a\,\hat{x} + b\,\hat{y}$ y hállala. Da su valor para $\hat{u} = \dfrac{3}{5}\,\hat{x} + \dfrac{4}{5}\,\hat{y}$.
+
+d) ¿Es $f$ diferenciable en el origen? Da dos razones distintas.
+
+e) ¿Qué pasa si se cambia $f$ por $g(x, y) = \dfrac{x^2 y^2}{x^2 + y^4}$ fuera del origen, con $g(0, 0) = 0$? ¿Es $g$ continua en el origen? ¿Es diferenciable?
+
+:::solucion
+**Paso 1. Rectas $y = mx$.** $f(x, mx) = \dfrac{m^2 x^3}{x^2 + m^4 x^4} = \dfrac{m^2 x}{1 + m^4 x^2}$, que tiende a 0 cuando $x$ tiende a 0. Sobre los ejes, $f(x, 0) = 0$ y $f(0, y) = 0$. Por todas las rectas, el límite es 0.
+
+**Paso 2. La parábola $x = y^2$.** $f(y^2, y) = \dfrac{y^4}{y^4 + y^4} = \dfrac{1}{2}$ para todo $y$ distinto de cero. Por la parábola el límite es $\dfrac{1}{2}$ y por las rectas es 0: el límite no existe, y $f$ no es continua en el origen.
+
+**Paso 3. Derivada direccional.** Con $a$ distinto de cero:
+
+$$ \frac{f(ha, hb) - f(0, 0)}{h} = \frac{1}{h} \cdot \frac{h^3 ab^2}{h^2 a^2 + h^4 b^4} = \frac{ab^2}{a^2 + h^2 b^4} $$
+
+que tiende a $\dfrac{ab^2}{a^2} = \dfrac{b^2}{a}$ cuando $h$ tiende a 0. Con $a = 0$, $f(0, hb) = 0$ y la derivada es 0. Existe en toda dirección.
+
+**Paso 4. El caso pedido.** Con $a = \dfrac{3}{5}$ y $b = \dfrac{4}{5}$: $\dfrac{16/25}{3/5} = \dfrac{16}{15}$.
+
+**Paso 5. Diferenciable.** No lo es. Primera razón: una función diferenciable en un punto es continua ahí (lección "Diferenciabilidad"), y $f$ no es continua en el origen. Segunda razón: si lo fuera, toda derivada direccional sería $\nabla f(0, 0) \cdot \hat{u}$. Como $f_x(0, 0) = 0$ (dirección $a = 1$, $b = 0$) y $f_y(0, 0) = 0$ (dirección $a = 0$), daría 0 en toda dirección, y en el paso 4 dio $\dfrac{16}{15}$.
+
+**Paso 6. La función $g$.** Fuera del origen, $x^2 + y^4$ es al menos $x^2$, así que $0 \le g(x, y) \le \dfrac{x^2 y^2}{x^2} = y^2$ cuando $x$ no es cero; y cuando $x = 0$, $g = 0$. Como $y^2$ tiende a 0, por el emparedado $g$ tiende a 0 $= g(0, 0)$: es continua.
+
+**Paso 7. ¿Diferenciable?** $g(x, 0) = 0$ y $g(0, y) = 0$, así que $g_x(0, 0) = g_y(0, 0) = 0$. El plano candidato es $z = 0$, y el error dividido entre la distancia cumple
+
+$$ \frac{\lvert g(x, y) - 0 \rvert}{\sqrt{x^2 + y^2}} \le \frac{y^2}{\sqrt{x^2 + y^2}} \le \frac{y^2}{\lvert y \rvert} = \lvert y \rvert $$
+
+para $y$ distinto de cero (con $y = 0$ el error es 0). Tiende a 0: $g$ es diferenciable en el origen.
+
+**Comprobación.** Por la parábola $x = y^2$, $g(y^2, y) = \dfrac{y^6}{2y^4} = \dfrac{y^2}{2}$, que tiende a 0: la trayectoria que rompía a $f$ ya no rompe a $g$. El factor $x$ de más hace la diferencia.
+
+**Respuesta:** a) $\boxed{0}$; b) $\boxed{\dfrac{1}{2}}$, el límite no existe y $f$ no es continua; c) $\boxed{D_{\hat{u}} f(0, 0) = \dfrac{b^2}{a}}$ si $a$ no es cero y 0 si $a = 0$, y $\boxed{\dfrac{16}{15}}$ en la dirección pedida; d) $\boxed{\text{no es diferenciable}}$; e) $\boxed{g \text{ es continua y diferenciable en el origen}}$
+:::
+
+### Ejercicio 2 (nivel 3)
+
+Sea
+
+$$ f(x, y) = \frac{\ln(y - x^2)}{\sqrt{4 - x^2 - y^2}} $$
+
+a) Halla el dominio $S$ de $f$ y dibújalo.
+
+b) ¿Es $S$ abierto? ¿Cerrado? ¿Acotado?
+
+c) Di si cada uno de estos puntos es interior a $S$, de su frontera o ninguna de las dos: $(0, 0)$, $(0, 1)$, $(1, 1)$, $(0, 2)$ y $(0, 3)$.
+
+d) ¿En qué puntos de $S$ vale $f$ cero? ¿Dónde es positiva?
+
+e) ¿Qué pasa con $f(x, y)$ cuando $(x, y)$ se acerca a $(0, 2)$ desde dentro de $S$? ¿Y cuando se acerca a $(1, 1)$?
+
+:::solucion
+**Paso 1. Condiciones.** El logaritmo pide $y - x^2 > 0$. La raíz del denominador pide $4 - x^2 - y^2 > 0$, estricto porque no puede valer cero. Entonces
+
+$$ S = \{(x, y) \mid y > x^2,\ x^2 + y^2 < 4\} $$
+
+los puntos por encima de la parábola $y = x^2$ y dentro del círculo de radio 2.
+
+**Paso 2. Dónde se cortan los bordes.** Con $x^2 = y$ en $x^2 + y^2 = 4$: $y^2 + y - 4 = 0$, y la raíz positiva es $y = \dfrac{-1 + \sqrt{17}}{2} \approx 1.56$, con $x \approx \pm 1.25$.
+
+![Dominio entre la parábola y el círculo](fig-examen-calculo-vectorial-unidad-2-e2-s1.svg)
+<!-- FIGURA:
+Tipo: gráfica, ancho 340, con la misma escala en los dos ejes.
+Elementos: eje x de −2.5 a 2.5 con marcas en −2, −1, 1 y 2. Eje y de −0.5 a 2.5 con marcas en 1 y 2. La parábola y = x² de x = −1.25 a x = 1.25 y el arco del círculo x² + y² = 4 por encima de ella, de (−1.25, 1.56) a (1.25, 1.56) pasando por (0, 2), los dos en línea discontinua. La región entre los dos, rayada. Dos círculos vacíos en (−1.25, 1.56) y (1.25, 1.56).
+Valores: las marcas llevan sus números.
+Flechas: ninguna.
+Etiquetas: "x" y "y" junto a la punta de cada eje. "y = x²" junto a la parábola, abajo a la derecha, cerca de (1, 1). "x² + y² = 4" junto al arco, arriba a la derecha, cerca de (1, 1.9). "S" dentro de la región rayada.
+-->
+
+**Paso 3. Abierto, cerrado, acotado.** Las dos desigualdades son estrictas: ningún punto de la parábola ni del círculo está en $S$. Todo el borde va en discontinua, así que $S$ no contiene ningún punto de su frontera: es **abierto**. No es **cerrado**, porque le falta su frontera. Es **acotado**: cabe en la bola de radio 2 con centro en el origen.
+
+**Paso 4. Los puntos.**
+
+- $(0, 0)$: está en la parábola ($0 = 0^2$) y dentro del círculo. Es de la **frontera**.
+- $(0, 1)$: $1 > 0$ y $0 + 1 < 4$, con desigualdades estrictas; un disco chico alrededor sigue cumpliéndolas. Es **interior**.
+- $(1, 1)$: está en la parábola ($1 = 1^2$) y $1 + 1 < 4$. Es de la **frontera**.
+- $(0, 2)$: está en el círculo y por encima de la parábola. Es de la **frontera**.
+- $(0, 3)$: está fuera del círculo, y un disco de radio $\dfrac{1}{2}$ alrededor no toca $S$. **Ninguna** de las dos.
+
+**Paso 5. Signo.** El denominador es positivo en todo $S$, así que el signo es el del logaritmo. $\ln(y - x^2) = 0$ cuando $y - x^2 = 1$: $f$ vale cero en los puntos de la parábola $y = x^2 + 1$ que están en $S$, y es positiva por encima de ella, donde $y > x^2 + 1$.
+
+**Paso 6. Hacia $(0, 2)$.** El numerador tiende a $\ln(2 - 0) = \ln 2 \approx 0.693$, positivo. El denominador tiende a $\sqrt{4 - 4} = 0$ con valores positivos. El cociente crece sin límite: $f$ tiende a $+\infty$.
+
+**Paso 7. Hacia $(1, 1)$.** Ahora $y - x^2$ tiende a 0 con valores positivos y el logaritmo tiende a $-\infty$, mientras el denominador tiende a $\sqrt{4 - 1 - 1} = \sqrt{2}$. $f$ tiende a $-\infty$.
+
+**Comprobación.** $(0, 1)$, interior, cumple con margen: $y - x^2 = 1$ y $x^2 + y^2 = 1$. Y en él $f = \dfrac{\ln 1}{\sqrt{3}} = 0$: está sobre la curva $y = x^2 + 1$ del paso 5, como debe.
+
+**Respuesta:** a) $\boxed{S = \{(x, y) \mid y > x^2,\ x^2 + y^2 < 4\}}$; b) $\boxed{\text{abierto, no cerrado, acotado}}$; c) $(0, 1)$ interior; $(0, 0)$, $(1, 1)$ y $(0, 2)$ de la frontera; $(0, 3)$ ninguna; d) $f = 0$ sobre $y = x^2 + 1$ y $f > 0$ por encima; e) $\boxed{+\infty}$ hacia $(0, 2)$ y $\boxed{-\infty}$ hacia $(1, 1)$
+:::
+
+### Ejercicio 3 (nivel 3)
+
+La temperatura en un punto del espacio es $T(x, y, z) = x^2 y + y z^2$. Sea $\text{P} = (1, 2, -1)$.
+
+a) ¿Con qué razón cambia $T$ en P si te mueves hacia el punto $\text{Q} = (3, 3, 1)$?
+
+b) ¿En qué dirección crece más rápido $T$ desde P, y con qué razón?
+
+c) Halla una dirección horizontal (sin componente $\hat{z}$) en la que $T$ no cambia en P.
+
+d) Un insecto camina por la curva $\vec{r}(t) = t\,\hat{x} + 2t^2\,\hat{y} - t^3\,\hat{z}$ y pasa por P en $t = 1$. ¿Con qué rapidez cambia la temperatura que siente, por unidad de tiempo?
+
+e) ¿Y por unidad de distancia recorrida? Compara con b).
+
+:::solucion
+**Paso 1. Gradiente.** $T_x = 2xy$, $T_y = x^2 + z^2$, $T_z = 2yz$. En P: $\nabla T(\text{P}) = 4\,\hat{x} + 2\,\hat{y} - 4\,\hat{z}$, de tamaño $\sqrt{16 + 4 + 16} = 6$.
+
+**Paso 2. Hacia Q.** $\overrightarrow{\text{PQ}} = 2\,\hat{x} + \hat{y} + 2\,\hat{z}$, de tamaño 3. Con $\hat{u} = \dfrac{1}{3}(2\,\hat{x} + \hat{y} + 2\,\hat{z})$:
+
+$$ D_{\hat{u}} T = \frac{8 + 2 - 8}{3} = \frac{2}{3} $$
+
+**Paso 3. Máximo.** La dirección del gradiente, $\dfrac{1}{6}(4\,\hat{x} + 2\,\hat{y} - 4\,\hat{z}) = \dfrac{2}{3}\,\hat{x} + \dfrac{1}{3}\,\hat{y} - \dfrac{2}{3}\,\hat{z}$, con razón $\lvert \nabla T \rvert = 6$.
+
+**Paso 4. Sin cambio.** Hace falta $\hat{u}$ perpendicular al gradiente: con $\hat{u} = a\,\hat{x} + b\,\hat{y}$, $4a + 2b = 0$, o sea $b = -2a$. Con $a = 1$ y normalizando: $\hat{u} = \dfrac{1}{\sqrt{5}}(\hat{x} - 2\,\hat{y}) = \dfrac{\sqrt{5}}{5}(\hat{x} - 2\,\hat{y})$. La opuesta también sirve.
+
+**Paso 5. El insecto.** $\vec{r}(1) = \hat{x} + 2\,\hat{y} - \hat{z}$, que es P. $\vec{r}\,'(t) = \hat{x} + 4t\,\hat{y} - 3t^2\,\hat{z}$, y $\vec{r}\,'(1) = \hat{x} + 4\,\hat{y} - 3\,\hat{z}$. Por la regla de la cadena:
+
+$$ \frac{dT}{dt} = \nabla T \cdot \vec{r}\,'(1) = 4 + 8 + 12 = 24 $$
+
+**Paso 6. Por unidad de distancia.** La rapidez del insecto es $\lvert \vec{r}\,'(1) \rvert = \sqrt{1 + 16 + 9} = \sqrt{26}$. Por unidad de distancia: $\dfrac{24}{\sqrt{26}} = \dfrac{12\sqrt{26}}{13} \approx 4.71$. Es la derivada direccional en la dirección de su velocidad, y no pasa de 6, el máximo de b).
+
+**Comprobación.** Sustituyendo la curva en $T$: $T = t^2 \cdot 2t^2 + 2t^2 \cdot t^6 = 2t^4 + 2t^8$, cuya derivada $8t^3 + 16t^7$ vale 24 en $t = 1$.
+
+**Respuesta:** a) $\boxed{\dfrac{2}{3}}$; b) $\boxed{\dfrac{2}{3}\,\hat{x} + \dfrac{1}{3}\,\hat{y} - \dfrac{2}{3}\,\hat{z}}$, con razón $\boxed{6}$; c) $\boxed{\dfrac{\sqrt{5}}{5}(\hat{x} - 2\,\hat{y})}$ o su opuesta; d) $\boxed{24}$; e) $\boxed{\dfrac{12\sqrt{26}}{13} \approx 4.71}$
+:::
+
+### Ejercicio 4 (nivel 3)
+
+Sea el elipsoide $x^2 + 2y^2 + 3z^2 = 21$.
+
+a) Halla los puntos del elipsoide donde el plano tangente es paralelo al plano $x + 4y + 6z = 0$.
+
+b) Escribe los dos planos tangentes.
+
+c) Calcula la distancia entre ellos.
+
+d) Halla dónde corta al plano $z = 0$ la recta normal al elipsoide en el punto de a) con coordenadas positivas.
+
+e) ¿Pasa esa recta normal por el centro del elipsoide? ¿Qué pasaría si fuera una esfera?
+
+:::solucion
+**Paso 1. Gradiente.** Con $F = x^2 + 2y^2 + 3z^2$, $\nabla F = 2x\,\hat{x} + 4y\,\hat{y} + 6z\,\hat{z}$. El plano tangente es paralelo al dado cuando sus normales son paralelas: $\nabla F = k\,(\hat{x} + 4\,\hat{y} + 6\,\hat{z})$ para algún número $k$.
+
+**Paso 2. Despejar.** $2x = k$, $4y = 4k$ y $6z = 6k$: $x = \dfrac{k}{2}$, $y = k$, $z = k$. En el elipsoide: $\dfrac{k^2}{4} + 2k^2 + 3k^2 = \dfrac{21}{4}k^2 = 21$, así que $k^2 = 4$ y $k = \pm 2$. Los puntos: $(1, 2, 2)$ y $(-1, -2, -2)$.
+
+**Paso 3. Planos.** En $(1, 2, 2)$, $\nabla F = 2\,\hat{x} + 8\,\hat{y} + 12\,\hat{z}$, que es 2 veces $\hat{x} + 4\,\hat{y} + 6\,\hat{z}$. El plano: $(x - 1) + 4(y - 2) + 6(z - 2) = 0$, o sea $x + 4y + 6z = 21$. Por simetría, en $(-1, -2, -2)$: $x + 4y + 6z = -21$.
+
+**Paso 4. Distancia.** Son paralelos, con la fórmula de la lección "Distancia entre rectas y entre planos":
+
+$$ \frac{\lvert 21 - (-21) \rvert}{\sqrt{1 + 16 + 36}} = \frac{42}{\sqrt{53}} = \frac{42\sqrt{53}}{53} \approx 5.77 $$
+
+**Paso 5. Recta normal.** Por $(1, 2, 2)$ con dirección $\hat{x} + 4\,\hat{y} + 6\,\hat{z}$: $x = 1 + t$, $y = 2 + 4t$, $z = 2 + 6t$. Con $z = 0$, $t = -\dfrac{1}{3}$, y el punto es $\left(\dfrac{2}{3}, \dfrac{2}{3}, 0\right)$.
+
+**Paso 6. ¿Pasa por el centro?** Para pasar por $(0, 0, 0)$ haría falta un $t$ con $1 + t = 0$, $2 + 4t = 0$ y $2 + 6t = 0$: el primero pide $t = -1$, el segundo $t = -\dfrac{1}{2}$. No hay tal $t$: no pasa. En una esfera $x^2 + y^2 + z^2 = k$, el gradiente $2x\,\hat{x} + 2y\,\hat{y} + 2z\,\hat{z}$ es el doble del vector posición, así que toda recta normal pasa por el centro. En el elipsoide, los coeficientes 1, 2 y 3 tuercen la normal.
+
+**Comprobación.** $(1, 2, 2)$ está en el elipsoide: $1 + 8 + 12 = 21$. Y está en su plano tangente: $1 + 8 + 12 = 21$. El punto del paso 5 está en la recta: $\dfrac{2}{3} = 1 - \dfrac{1}{3}$ y $\dfrac{2}{3} = 2 - \dfrac{4}{3}$.
+
+**Respuesta:** a) $\boxed{(1, 2, 2) \text{ y } (-1, -2, -2)}$; b) $\boxed{x + 4y + 6z = 21}$ y $\boxed{x + 4y + 6z = -21}$; c) $\boxed{\dfrac{42\sqrt{53}}{53} \approx 5.77}$; d) $\boxed{\left(\dfrac{2}{3}, \dfrac{2}{3}, 0\right)}$; e) no pasa; en una esfera sí pasaría
+:::
+
+### Ejercicio 5 (nivel 3)
+
+La ecuación $xyz + z^3 = 10$ define $z$ como función de $x$ e $y$ cerca del punto $(1, 1, 2)$.
+
+a) Halla $\dfrac{\partial z}{\partial x}$ y $\dfrac{\partial z}{\partial y}$ en $(1, 1)$.
+
+b) Escribe el plano tangente a la superficie en $(1, 1, 2)$.
+
+c) Si $x = s^2$ e $y = st$, halla $\dfrac{\partial z}{\partial s}$ en $s = 1$, $t = 1$.
+
+d) Aproxima $z$ en $(1.02, 0.97)$ y compara con el valor que da resolver la ecuación.
+
+e) ¿En qué puntos de la superficie no sirve la fórmula de la derivación implícita?
+
+:::solucion
+**Paso 1. El punto.** $1 \cdot 1 \cdot 2 + 8 = 10$: está.
+
+**Paso 2. Parciales de $F = xyz + z^3 - 10$.** $F_x = yz = 2$, $F_y = xz = 2$, $F_z = xy + 3z^2 = 1 + 12 = 13$. Entonces
+
+$$ \frac{\partial z}{\partial x} = -\frac{F_x}{F_z} = -\frac{2}{13}, \qquad \frac{\partial z}{\partial y} = -\frac{F_y}{F_z} = -\frac{2}{13} $$
+
+**Paso 3. Plano tangente.** Con normal $\nabla F = 2\,\hat{x} + 2\,\hat{y} + 13\,\hat{z}$: $2(x - 1) + 2(y - 1) + 13(z - 2) = 0$, o sea $2x + 2y + 13z = 30$.
+
+**Paso 4. Cadena.** En $s = t = 1$: $x = 1$, $y = 1$, y $\dfrac{\partial x}{\partial s} = 2s = 2$, $\dfrac{\partial y}{\partial s} = t = 1$.
+
+$$ \frac{\partial z}{\partial s} = \frac{\partial z}{\partial x}\,\frac{\partial x}{\partial s} + \frac{\partial z}{\partial y}\,\frac{\partial y}{\partial s} = -\frac{2}{13} \cdot 2 - \frac{2}{13} \cdot 1 = -\frac{6}{13} $$
+
+**Paso 5. Aproximar.** $dx = 0.02$, $dy = -0.03$: $dz = -\dfrac{2}{13}(0.02) - \dfrac{2}{13}(-0.03) = \dfrac{2}{13}(0.01) = \dfrac{1}{650} \approx 0.0015$. Así que $z \approx 2.0015$. Resolviendo $0.9894\,z + z^3 = 10$ por tanteo, $z \approx 2.0016$: la aproximación acierta hasta la milésima.
+
+**Paso 6. Dónde falla.** La fórmula divide entre $F_z = xy + 3z^2$, así que falla donde $xy = -3z^2$. En la superficie, $xyz + z^3 = 10$ se vuelve $-3z^3 + z^3 = -2z^3 = 10$, o sea $z^3 = -5$ y $z = -\sqrt[3]{5}$. Son los puntos de la superficie con $z = -\sqrt[3]{5}$ y $xy = -3\sqrt[3]{25}$.
+
+**Comprobación.** El plano del paso 3 pasa por $(1, 1, 2)$: $2 + 2 + 26 = 30$. Y su pendiente en $x$, despejando $z = \dfrac{30 - 2x - 2y}{13}$, es $-\dfrac{2}{13}$, como en a).
+
+**Respuesta:** a) $\boxed{\dfrac{\partial z}{\partial x} = \dfrac{\partial z}{\partial y} = -\dfrac{2}{13}}$; b) $\boxed{2x + 2y + 13z = 30}$; c) $\boxed{-\dfrac{6}{13}}$; d) $\boxed{z \approx 2.0015}$, contra 2.0016; e) donde $\boxed{z = -\sqrt[3]{5}, \ xy = -3\sqrt[3]{25}}$
+:::
+
+### Ejercicio 6 (nivel 3)
+
+Un depósito tiene forma de cono, de radio $r = 3$ m y altura $h = 8$ m. Las medidas pueden tener un error de hasta 0.02 m en el radio y 0.05 m en la altura.
+
+a) Estima con la diferencial el mayor error posible en el volumen $V = \dfrac{1}{3}\pi r^2 h$.
+
+b) ¿Qué porcentaje del volumen es ese error?
+
+c) Estima el mayor error en la generatriz, $L = \sqrt{r^2 + h^2}$.
+
+d) Se quiere bajar el error del volumen a la mitad mejorando una sola de las dos medidas. ¿Se puede con la altura? ¿Y con el radio? ¿Hasta qué error habría que bajar esa medida?
+
+:::solucion
+**Paso 1. Diferencial del volumen.** $V_r = \dfrac{2}{3}\pi r h = 16\pi$ y $V_h = \dfrac{1}{3}\pi r^2 = 3\pi$. El peor caso suma los dos errores con el mismo signo:
+
+$$ dV = 16\pi \cdot 0.02 + 3\pi \cdot 0.05 = 0.32\pi + 0.15\pi = 0.47\pi \approx 1.48 \text{ m}^3 $$
+
+**Paso 2. Porcentaje.** $V = \dfrac{1}{3}\pi \cdot 9 \cdot 8 = 24\pi$ m³. $\dfrac{0.47\pi}{24\pi} \approx 0.0196$, un 1.96 %.
+
+**Paso 3. Generatriz.** $L = \sqrt{73} \approx 8.544$ m. $L_r = \dfrac{r}{L}$ y $L_h = \dfrac{h}{L}$:
+
+$$ dL = \frac{3 \cdot 0.02 + 8 \cdot 0.05}{\sqrt{73}} = \frac{0.46}{\sqrt{73}} \approx 0.054 \text{ m} $$
+
+**Paso 4. A la mitad.** La meta es $0.235\pi$. Mejorando solo la altura, el radio sigue aportando $0.32\pi$, que ya pasa de la meta: no se puede. Mejorando solo el radio, la altura aporta $0.15\pi$ y al radio le quedan $0.085\pi$: $16\pi \cdot dr = 0.085\pi$ da $dr \approx 0.0053$ m.
+
+**Comprobación.** Con $r = 3.02$ y $h = 8.05$, $V = \dfrac{1}{3}\pi \cdot 9.1204 \cdot 8.05 \approx 24.473\pi$, que se pasa de $24\pi$ en $0.473\pi$, casi el $0.47\pi$ estimado. Y $\sqrt{3.02^2 + 8.05^2} - \sqrt{73} \approx 0.054$.
+
+**Respuesta:** a) $\boxed{dV = 0.47\pi \approx 1.48 \text{ m}^3}$; b) $\boxed{1.96\ \%}$; c) $\boxed{dL \approx 0.054 \text{ m}}$; d) con la altura no se puede; con el radio, bajando su error a $\boxed{0.0053 \text{ m}}$
+:::
+
+### Ejercicio 7 (nivel 3)
+
+Sea $\vec{r}(t) = e^t \cos t\,\hat{x} + e^t \sin t\,\hat{y} + e^t\,\hat{z}$.
+
+a) Halla la velocidad y la rapidez.
+
+b) Halla la longitud de la curva de $t = 0$ a $t = 1$.
+
+c) Prueba que el ángulo entre $\vec{r}(t)$ y $\vec{r}\,'(t)$ no depende de $t$, y hállalo.
+
+d) Halla la curvatura en función de $t$. ¿Qué pasa con ella cuando $t$ crece?
+
+e) Parametriza la curva por longitud de arco desde $t = 0$.
+
+:::solucion
+**Paso 1. Velocidad.** Derivando cada producto:
+
+$$ \vec{r}\,'(t) = e^t(\cos t - \sin t)\,\hat{x} + e^t(\sin t + \cos t)\,\hat{y} + e^t\,\hat{z} $$
+
+**Paso 2. Rapidez.** $(\cos t - \sin t)^2 + (\sin t + \cos t)^2 = 2$, así que $\lvert \vec{r}\,' \rvert = e^t\sqrt{2 + 1} = \sqrt{3}\,e^t$.
+
+**Paso 3. Longitud.** $L = \int_0^1 \sqrt{3}\,e^t\,dt = \sqrt{3}\,(e - 1) \approx 2.98$.
+
+**Paso 4. Ángulo.** $\vec{r} \cdot \vec{r}\,' = e^{2t}\left[\cos t(\cos t - \sin t) + \sin t(\sin t + \cos t) + 1\right] = e^{2t}(1 + 1) = 2e^{2t}$. Además $\lvert \vec{r} \rvert = e^t\sqrt{\cos^2 t + \sin^2 t + 1} = \sqrt{2}\,e^t$. Entonces
+
+$$ \cos\theta = \frac{2e^{2t}}{\sqrt{2}\,e^t \cdot \sqrt{3}\,e^t} = \frac{2}{\sqrt{6}} = \frac{\sqrt{6}}{3} $$
+
+sin $t$: el ángulo es fijo, $\theta = \arccos\dfrac{\sqrt{6}}{3} \approx 35.3°$.
+
+**Paso 5. Curvatura.** $\vec{r}\,'' = e^t(-2\sin t)\,\hat{x} + e^t(2\cos t)\,\hat{y} + e^t\,\hat{z}$. Sacando $e^t$ de cada fila:
+
+$$ \vec{r}\,' \times \vec{r}\,'' = e^{2t} \begin{vmatrix} \hat{x} & \hat{y} & \hat{z} \\ \cos t - \sin t & \sin t + \cos t & 1 \\ -2\sin t & 2\cos t & 1 \end{vmatrix} = e^{2t}\left[(\sin t - \cos t)\,\hat{x} - (\cos t + \sin t)\,\hat{y} + 2\,\hat{z}\right] $$
+
+La $\hat{z}$: $2\cos^2 t - 2\sin t\cos t + 2\sin^2 t + 2\sin t\cos t = 2$. El tamaño: $e^{2t}\sqrt{2 + 4} = \sqrt{6}\,e^{2t}$. Y
+
+$$ \kappa = \frac{\sqrt{6}\,e^{2t}}{(\sqrt{3}\,e^t)^3} = \frac{\sqrt{6}}{3\sqrt{3}\,e^t} = \frac{\sqrt{2}}{3e^t} $$
+
+Cuando $t$ crece, $\kappa$ tiende a 0: la espiral se abre y se dobla cada vez menos.
+
+**Paso 6. Por longitud de arco.** $s = \int_0^t \sqrt{3}\,e^u\,du = \sqrt{3}\,(e^t - 1)$. Despejando, $e^t = 1 + \dfrac{s}{\sqrt{3}}$ y $t = \ln\left(1 + \dfrac{s}{\sqrt{3}}\right)$. Sustituyendo:
+
+$$ \vec{r}(s) = \left(1 + \frac{s}{\sqrt{3}}\right)\left[\cos\left(\ln\left(1 + \frac{s}{\sqrt{3}}\right)\right)\hat{x} + \sin\left(\ln\left(1 + \frac{s}{\sqrt{3}}\right)\right)\hat{y} + \hat{z}\right] $$
+
+**Comprobación.** En $t = 0$: $\vec{r}\,' = \hat{x} + \hat{y} + \hat{z}$, $\vec{r}\,'' = 2\,\hat{y} + \hat{z}$, el producto cruz es $-\hat{x} - \hat{y} + 2\,\hat{z}$, de tamaño $\sqrt{6}$, y $\kappa = \dfrac{\sqrt{6}}{3\sqrt{3}} = \dfrac{\sqrt{2}}{3}$, lo que da la fórmula con $t = 0$. Además, $x^2 + y^2 = e^{2t} = z^2$: la curva va sobre el cono $z = \sqrt{x^2 + y^2}$.
+
+**Respuesta:** a) $\boxed{\lvert \vec{r}\,' \rvert = \sqrt{3}\,e^t}$; b) $\boxed{\sqrt{3}\,(e - 1) \approx 2.98}$; c) $\boxed{\arccos\dfrac{\sqrt{6}}{3} \approx 35.3°}$; d) $\boxed{\kappa = \dfrac{\sqrt{2}}{3e^t}}$, que tiende a 0; e) $\boxed{t = \ln\left(1 + \dfrac{s}{\sqrt{3}}\right)}$ en $\vec{r}$
+:::
+
+### Ejercicio 8 (nivel 3)
+
+Una partícula tiene aceleración $\vec{r}\,''(t) = 2\,\hat{x} + 6t\,\hat{y} - 2\,\hat{z}$, velocidad inicial $\vec{r}\,'(0) = \hat{x} - \hat{z}$ y posición inicial $\vec{r}(0) = \hat{y}$.
+
+a) Halla $\vec{r}(t)$.
+
+b) Prueba que la trayectoria está en un plano y halla su ecuación.
+
+c) Halla la curvatura en $t = 0$ y en $t = 1$. ¿Qué tiene de especial $t = 0$?
+
+d) Halla $\hat{T}$ y $\hat{N}$ en $t = 1$.
+
+:::solucion
+**Paso 1. Velocidad.** Integrando, $\vec{r}\,'(t) = 2t\,\hat{x} + 3t^2\,\hat{y} - 2t\,\hat{z} + \vec{C}$, y en $t = 0$, $\vec{C} = \hat{x} - \hat{z}$. Así:
+
+$$ \vec{r}\,'(t) = (2t + 1)\,\hat{x} + 3t^2\,\hat{y} - (2t + 1)\,\hat{z} $$
+
+**Paso 2. Posición.** Integrando otra vez, con $\vec{r}(0) = \hat{y}$:
+
+$$ \vec{r}(t) = (t^2 + t)\,\hat{x} + (t^3 + 1)\,\hat{y} - (t^2 + t)\,\hat{z} $$
+
+**Paso 3. El plano.** La componente $\hat{z}$ es siempre la opuesta de la $\hat{x}$: $x + z = 0$ para todo $t$. La trayectoria está en el plano $x + z = 0$, que contiene al eje $y$.
+
+**Paso 4. En $t = 0$.** $\vec{r}\,'(0) = \hat{x} - \hat{z}$ y $\vec{r}\,''(0) = 2\,\hat{x} - 2\,\hat{z}$, que es el doble: son paralelos, el producto cruz es $\vec{0}$ y $\kappa = 0$. En ese instante la partícula no gira: la aceleración va en la dirección del movimiento.
+
+**Paso 5. En $t = 1$.** $\vec{r}\,'(1) = 3\,\hat{x} + 3\,\hat{y} - 3\,\hat{z}$, de tamaño $3\sqrt{3}$, y $\vec{r}\,''(1) = 2\,\hat{x} + 6\,\hat{y} - 2\,\hat{z}$.
+
+$$ \vec{r}\,' \times \vec{r}\,'' = \begin{vmatrix} \hat{x} & \hat{y} & \hat{z} \\ 3 & 3 & -3 \\ 2 & 6 & -2 \end{vmatrix} = \hat{x}\,(-6 + 18) - \hat{y}\,(-6 + 6) + \hat{z}\,(18 - 6) = 12\,\hat{x} + 12\,\hat{z} $$
+
+de tamaño $12\sqrt{2}$. Entonces
+
+$$ \kappa = \frac{12\sqrt{2}}{(3\sqrt{3})^3} = \frac{12\sqrt{2}}{81\sqrt{3}} = \frac{4\sqrt{6}}{81} \approx 0.121 $$
+
+**Paso 6. $\hat{T}$ en $t = 1$.** $\hat{T} = \dfrac{3\,\hat{x} + 3\,\hat{y} - 3\,\hat{z}}{3\sqrt{3}} = \dfrac{1}{\sqrt{3}}(\hat{x} + \hat{y} - \hat{z})$.
+
+**Paso 7. $\hat{N}$ en $t = 1$.** Derivar $\hat{T}$ en general es largo. Más corto: por el paso 2 de la deducción de la lección "Vectores tangente y normal, y curvatura", $\vec{r}\,''$ es una parte en la dirección de $\hat{T}$ más una parte en la de $\hat{N}$. Quitando a $\vec{r}\,''$ su parte en $\hat{T}$, lo que queda apunta como $\hat{N}$. $\vec{r}\,'' \cdot \hat{T} = \dfrac{2 + 6 + 2}{\sqrt{3}} = \dfrac{10}{\sqrt{3}}$, y
+
+$$ \vec{r}\,'' - \frac{10}{\sqrt{3}}\,\hat{T} = (2\,\hat{x} + 6\,\hat{y} - 2\,\hat{z}) - \frac{10}{3}(\hat{x} + \hat{y} - \hat{z}) = -\frac{4}{3}\,\hat{x} + \frac{8}{3}\,\hat{y} + \frac{4}{3}\,\hat{z} $$
+
+Es $\dfrac{4}{3}(-\hat{x} + 2\,\hat{y} + \hat{z})$, y normalizando, $\hat{N} = \dfrac{1}{\sqrt{6}}(-\hat{x} + 2\,\hat{y} + \hat{z})$.
+
+**Comprobación.** $\hat{T} \cdot \hat{N} = \dfrac{-1 + 2 - 1}{\sqrt{18}} = 0$. Los dos están en el plano $x + z = 0$: $1 + (-1) = 0$ y $-1 + 1 = 0$. Y su producto cruz, la binormal, sale $\dfrac{1}{\sqrt{2}}(\hat{x} + \hat{z})$, la normal del plano de la curva.
+
+**Respuesta:** a) $\boxed{\vec{r}(t) = (t^2 + t)\,\hat{x} + (t^3 + 1)\,\hat{y} - (t^2 + t)\,\hat{z}}$; b) $\boxed{x + z = 0}$; c) $\boxed{\kappa(0) = 0}$ y $\boxed{\kappa(1) = \dfrac{4\sqrt{6}}{81} \approx 0.121}$; d) $\boxed{\hat{T} = \dfrac{\sqrt{3}}{3}(\hat{x} + \hat{y} - \hat{z}), \quad \hat{N} = \dfrac{\sqrt{6}}{6}(-\hat{x} + 2\,\hat{y} + \hat{z})}$
+:::
+
+### Ejercicio 9 (nivel 3)
+
+Sea $\vec{F}(x, y) = e^x \cos y\,\hat{x} + e^x \sin y\,\hat{y}$.
+
+a) Halla la jacobiana de $\vec{F}$ y su jacobiano. ¿Se anula en algún punto?
+
+b) Evalúa $\vec{F}$ y su jacobiana en $\left(0, \dfrac{\pi}{2}\right)$.
+
+c) Sea $g(u, v) = u^2 + v^2$. Halla las parciales de $g(\vec{F}(x, y))$ respecto de $x$ y de $y$ como producto de tablas, y compruébalas derivando directo.
+
+d) Llama $P$ y $Q$ a las componentes de $\vec{F}$. Prueba que $P_x = Q_y$, que $P_y = -Q_x$ y que $P_{xx} + P_{yy} = 0$.
+
+e) Sea $\vec{G}(u, v) = (u + v)\,\hat{x} + (u - v)\,\hat{y}$. Halla la jacobiana de $\vec{G}(\vec{F}(x, y))$ en $(0, 0)$ como producto de tablas, y su determinante.
+
+:::solucion
+**Paso 1. Jacobiana.**
+
+$$ \begin{bmatrix} e^x \cos y & -e^x \sin y \\ e^x \sin y & e^x \cos y \end{bmatrix} $$
+
+**Paso 2. Jacobiano.** $e^{2x}\cos^2 y + e^{2x}\sin^2 y = e^{2x}$. Es positivo en todo punto: nunca se anula.
+
+**Paso 3. En $\left(0, \dfrac{\pi}{2}\right)$.** $\vec{F} = \cos\dfrac{\pi}{2}\,\hat{x} + \sin\dfrac{\pi}{2}\,\hat{y} = \hat{y}$, y la jacobiana es $\begin{bmatrix} 0 & -1 \\ 1 & 0 \end{bmatrix}$.
+
+**Paso 4. Cadena.** La jacobiana de $g$ es $\begin{bmatrix} 2u & 2v \end{bmatrix}$, evaluada en $u = e^x \cos y$, $v = e^x \sin y$:
+
+$$ \begin{bmatrix} 2e^x \cos y & 2e^x \sin y \end{bmatrix} \begin{bmatrix} e^x \cos y & -e^x \sin y \\ e^x \sin y & e^x \cos y \end{bmatrix} = \begin{bmatrix} 2e^{2x}(\cos^2 y + \sin^2 y) & 2e^{2x}(-\cos y \sin y + \sin y \cos y) \end{bmatrix} = \begin{bmatrix} 2e^{2x} & 0 \end{bmatrix} $$
+
+Directo: $g(\vec{F}) = e^{2x}\cos^2 y + e^{2x}\sin^2 y = e^{2x}$, con derivada $2e^{2x}$ respecto de $x$ y 0 respecto de $y$. Coinciden.
+
+**Paso 5. Las relaciones.** De la jacobiana: $P_x = e^x \cos y = Q_y$, y $P_y = -e^x \sin y = -Q_x$. Derivando otra vez, $P_{xx} = e^x \cos y$ y $P_{yy} = -e^x \cos y$, que suman 0.
+
+**Paso 6. Composición.** $\vec{F}(0, 0) = \hat{x}$, o sea $(u, v) = (1, 0)$. La jacobiana de $\vec{G}$ es constante, $\begin{bmatrix} 1 & 1 \\ 1 & -1 \end{bmatrix}$, y la de $\vec{F}$ en $(0, 0)$ es $\begin{bmatrix} 1 & 0 \\ 0 & 1 \end{bmatrix}$. La de fuera a la izquierda:
+
+$$ \begin{bmatrix} 1 & 1 \\ 1 & -1 \end{bmatrix} \begin{bmatrix} 1 & 0 \\ 0 & 1 \end{bmatrix} = \begin{bmatrix} 1 & 1 \\ 1 & -1 \end{bmatrix} $$
+
+con determinante $-1 - 1 = -2$.
+
+**Comprobación.** Directo: $\vec{G}(\vec{F}) = (e^x \cos y + e^x \sin y)\,\hat{x} + (e^x \cos y - e^x \sin y)\,\hat{y}$. Sus parciales en $(0, 0)$: la primera fila da $1$ y $1$, la segunda $1$ y $-1$. Coincide.
+
+**Respuesta:** a) $\boxed{\text{jacobiano } e^{2x}}$, que nunca se anula; b) $\boxed{\vec{F} = \hat{y}, \ \begin{bmatrix} 0 & -1 \\ 1 & 0 \end{bmatrix}}$; c) $\boxed{\begin{bmatrix} 2e^{2x} & 0 \end{bmatrix}}$; d) se cumplen las tres; e) $\boxed{\begin{bmatrix} 1 & 1 \\ 1 & -1 \end{bmatrix}, \ \text{determinante } -2}$
+:::
+
+### Ejercicio 10 (nivel 3)
+
+Sea $\vec{F} = (y^2 + az)\,\hat{x} + (bxy + z)\,\hat{y} + (x + cy)\,\hat{z}$, con $a$, $b$ y $c$ constantes.
+
+a) Halla $\nabla \times \vec{F}$.
+
+b) Halla $a$, $b$ y $c$ para que el rotacional sea $\vec{0}$ en todo punto, y comprueba que entonces $\vec{F}$ es el gradiente de $f = xy^2 + xz + yz$.
+
+c) Con esos valores, halla $\nabla \cdot \vec{F}$. ¿Dónde sale más fluido del que entra? Comprueba que coincide con $f_{xx} + f_{yy} + f_{zz}$.
+
+d) ¿Qué pasa si $b = 2$ y $c = 1$, pero $a = 0$? ¿Alrededor de qué eje giraría una ruedita puesta en el campo?
+
+e) Comprueba que $\nabla \cdot (\nabla \times \vec{F}) = 0$ para cualesquiera $a$, $b$ y $c$.
+
+:::solucion
+**Paso 1. Rotacional.** Con $P = y^2 + az$, $Q = bxy + z$ y $R = x + cy$, desarrollando por la primera fila:
+
+- $\hat{x}$: $\dfrac{\partial R}{\partial y} - \dfrac{\partial Q}{\partial z} = c - 1$.
+- $\hat{y}$: $-\left(\dfrac{\partial R}{\partial x} - \dfrac{\partial P}{\partial z}\right) = -(1 - a) = a - 1$.
+- $\hat{z}$: $\dfrac{\partial Q}{\partial x} - \dfrac{\partial P}{\partial y} = by - 2y = (b - 2)y$.
+
+$$ \nabla \times \vec{F} = (c - 1)\,\hat{x} + (a - 1)\,\hat{y} + (b - 2)y\,\hat{z} $$
+
+**Paso 2. Rotacional cero.** Hace falta $c = 1$, $a = 1$ y, para que $(b - 2)y$ sea cero en todo $y$, $b = 2$. Entonces $\vec{F} = (y^2 + z)\,\hat{x} + (2xy + z)\,\hat{y} + (x + y)\,\hat{z}$, y con $f = xy^2 + xz + yz$: $f_x = y^2 + z$, $f_y = 2xy + z$, $f_z = x + y$. Es $\nabla f$.
+
+**Paso 3. Divergencia.** $\dfrac{\partial}{\partial x}(y^2 + z) + \dfrac{\partial}{\partial y}(2xy + z) + \dfrac{\partial}{\partial z}(x + y) = 0 + 2x + 0 = 2x$. Sale más de lo que entra donde $x > 0$; donde $x < 0$, entra más. Y $f_{xx} + f_{yy} + f_{zz} = 0 + 2x + 0 = 2x$: es la divergencia del gradiente, el laplaciano.
+
+**Paso 4. Con $a = 0$.** El paso 1 da $\nabla \times \vec{F} = -\hat{y}$ en todo punto. La ruedita gira alrededor de un eje paralelo al eje $y$, en el sentido que da la regla de la mano derecha con el pulgar hacia $-\hat{y}$, con la misma rapidez en todas partes. El campo ya no es un gradiente: un gradiente tiene rotacional cero.
+
+**Paso 5. Divergencia del rotacional.** $\dfrac{\partial}{\partial x}(c - 1) + \dfrac{\partial}{\partial y}(a - 1) + \dfrac{\partial}{\partial z}\big((b - 2)y\big) = 0 + 0 + 0 = 0$, sean cuales sean $a$, $b$ y $c$.
+
+**Comprobación.** Con $a = 1$, $b = 2$, $c = 1$, las mixtas de $f$ coinciden como deben: $f_{xy} = 2y$ y $f_{yx} = 2y$; $f_{xz} = 1 = f_{zx}$; $f_{yz} = 1 = f_{zy}$. Son las restas del rotacional, todas cero.
+
+**Respuesta:** a) $\boxed{\nabla \times \vec{F} = (c - 1)\,\hat{x} + (a - 1)\,\hat{y} + (b - 2)y\,\hat{z}}$; b) $\boxed{a = 1, \ b = 2, \ c = 1}$; c) $\boxed{\nabla \cdot \vec{F} = 2x}$, sale más donde $x > 0$; d) $\boxed{\nabla \times \vec{F} = -\hat{y}}$; e) $\boxed{0}$
+:::

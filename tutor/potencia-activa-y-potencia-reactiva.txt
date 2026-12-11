@@ -1,0 +1,254 @@
+# Potencia activa y potencia reactiva
+
+En la lección anterior viste que un inductor y un capacitor tienen potencia promedio cero, aunque por ellos pasa corriente y tienen voltaje. Esa potencia que entra y sale sin quedarse también se mide. En esta lección aprendes a separar la potencia de cualquier elemento en dos partes, la activa y la reactiva, y a calcular cada una.
+
+## La idea
+
+Toma un elemento cualquiera de un circuito de corriente alterna (AC), con su voltaje y su corriente desfasados un ángulo $\theta$. La corriente se puede partir en dos porciones:
+
+- Una porción en fase con el voltaje. Se comporta como la corriente de un resistor: lleva energía que el elemento absorbe y no devuelve.
+- Una porción a 90° del voltaje. Se comporta como la corriente de un inductor o de un capacitor: lleva energía que entra durante un cuarto de periodo y sale durante el siguiente.
+
+Cada porción tiene su potencia. La de la primera es la potencia activa, que es la potencia promedio que ya conoces. La de la segunda es la potencia reactiva, que mide el tamaño de ese ir y venir.
+
+:::analogia
+Piensa en un vaso de gaseosa recién servida. Una parte del vaso es líquido y otra es espuma. Lo que te tomas es el líquido, pero el vaso tiene que ser lo bastante grande para las dos cosas. La potencia activa es el líquido. La potencia reactiva es la espuma: no es lo que aprovechas, pero aparece al servir y ocupa su sitio en el vaso, que aquí son los cables.
+:::
+
+![Diagrama fasorial con el voltaje sobre el eje real y la corriente atrasada, partida en una porción en fase con el voltaje y otra a 90 grados](fig-potencia-activa-y-potencia-reactiva-01.svg)
+<!-- FIGURA:
+Tipo: diagrama fasorial en el plano complejo, con la misma escala en los dos ejes. Mide 340 unidades de ancho. Los ejes no llevan números.
+Elementos: eje horizontal de −1 a 7 y eje vertical de −4 a 2, que se cruzan en el origen. Dos flechas de línea continua con punta, que salen del origen: la del voltaje, del origen al punto (6, 0), sobre el lado positivo del eje real; y la de la corriente, del origen al punto (4, −3). Dos líneas auxiliares punteadas: una vertical, del punto (4, 0) al punto (4, −3), que es la porción de la corriente a 90° del voltaje; y una horizontal, dibujada un poco por debajo del eje real para que no se confunda con él, del punto (0, −0.4) al punto (4, −0.4), que es la porción de la corriente en fase con el voltaje. Un arco punteado, cerca del origen, que va del lado positivo del eje real a la flecha de la corriente, girando en sentido horario.
+Valores: ninguno. Las marcas de los ejes no llevan números.
+Flechas: las dos descritas en Elementos. No son flechas de corriente de un circuito.
+Etiquetas: todas en horizontal. Junto al extremo derecho del eje horizontal, debajo, "Re". Encima del extremo superior del eje vertical, "Im". Junto a la punta de la flecha del voltaje, encima, "V_ef". Junto a la punta de la flecha de la corriente, a su derecha y debajo, "I_ef". En los dos rótulos, la primera letra va en negrita recta y "ef" es un subíndice en texto recto. Debajo de la línea punteada horizontal, centrado hacia x = 2.8, para que no lo cruce la flecha de la corriente, "I_ef cos θ". A la derecha de la línea punteada vertical, a la altura de y = −1.5, "I_ef sin θ". En estos dos rótulos, la I va en cursiva, sin negrita, y "ef" es un subíndice en texto recto. Junto al arco, a su derecha, debajo de la línea punteada horizontal, entre ella y la flecha de la corriente, la letra "θ".
+-->
+
+## Cómo se escribe
+
+### El ángulo
+
+En toda la lección, el voltaje y la corriente del elemento se marcan con la convención pasiva de signos, y
+
+$$ \theta = \phi_v - \phi_i $$
+
+es la fase del voltaje menos la de la corriente. Si el elemento es una impedancia, $\theta$ es el ángulo de $\mathbf{Z}$. En la figura, la corriente atrasa al voltaje, así que $\theta$ es positivo.
+
+### La potencia activa
+
+La porción de la corriente que está en fase con el voltaje vale $I_{\text{ef}} \cos\theta$. Multiplicada por el voltaje da la potencia activa:
+
+$$ P = V_{\text{ef}} \cdot I_{\text{ef}} \cdot \cos\theta $$
+
+Es la potencia promedio de la lección anterior, con otro nombre. Se llama activa cuando va junto a la reactiva, y otros textos la llaman potencia real. Se mide en vatios (W).
+
+### La potencia reactiva
+
+La porción que está a 90° vale $I_{\text{ef}} \sin\theta$. Multiplicada por el voltaje da la potencia reactiva:
+
+$$ Q = V_{\text{ef}} \cdot I_{\text{ef}} \cdot \sin\theta $$
+
+- $Q$ es la potencia reactiva, en voltamperios reactivos (var).
+- $V_{\text{ef}}$ e $I_{\text{ef}}$ son los valores eficaces del voltaje y de la corriente.
+- $\theta$ es el ángulo entre los dos.
+
+La unidad tiene nombre propio para que nunca se confunda con una potencia que se aprovecha. Un var es un voltio por un amperio, igual que un vatio, pero los vatios se reservan para la potencia activa. El símbolo var va siempre en minúscula y lleva los prefijos de siempre: mvar, kvar.
+
+La letra $Q$ era la carga eléctrica en la Unidad 1. En esta unidad la carga no aparece, y $Q$ es siempre la potencia reactiva.
+
+### El signo de la potencia reactiva
+
+La potencia activa de un resistor, un inductor o un capacitor nunca es negativa. La reactiva sí puede serlo, y su signo dice de qué clase es el elemento:
+
+- Si $\theta$ es positivo, el elemento es inductivo y $Q$ es positiva. Se dice que absorbe potencia reactiva.
+- Si $\theta$ es negativo, el elemento es capacitivo y $Q$ es negativa. Se dice que entrega potencia reactiva.
+
+Es una manera de hablar. Ninguno de los dos gana ni pierde energía en promedio. El signo indica en qué momento del periodo recibe cada uno la energía: el capacitor la recibe justo cuando el inductor la devuelve. Por eso, si están en el mismo circuito, se la pasan entre ellos y sus potencias reactivas se restan.
+
+### Con la impedancia
+
+Para una impedancia $\mathbf{Z} = R + jX$ por la que pasa una corriente de valor eficaz $I_{\text{ef}}$:
+
+$$ P = R \cdot I_{\text{ef}}^2 \qquad Q = X \cdot I_{\text{ef}}^2 $$
+
+La parte real pone la potencia activa y la reactancia pone la reactiva. Sale de sustituir $V_{\text{ef}} = |\mathbf{Z}| \cdot I_{\text{ef}}$, $\cos\theta = \dfrac{R}{|\mathbf{Z}|}$ y $\sin\theta = \dfrac{X}{|\mathbf{Z}|}$. Como la reactancia lleva signo, el signo de $Q$ sale solo.
+
+| Elemento | $P$ | $Q$ |
+|---|---|---|
+| Resistor | $R \cdot I_{\text{ef}}^2$ | 0 |
+| Inductor | 0 | $X_L \cdot I_{\text{ef}}^2$, positiva |
+| Capacitor | 0 | $X_C \cdot I_{\text{ef}}^2$, negativa |
+
+Si de un inductor o de un capacitor conoces el voltaje en lugar de la corriente, con $I_{\text{ef}} = \dfrac{V_{\text{ef}}}{|X|}$ queda
+
+$$ Q = \frac{V_{\text{ef}}^2}{X} $$
+
+Con amplitudes en lugar de valores eficaces, todas las fórmulas de esta lección llevan un $\dfrac{1}{2}$ delante.
+
+### Por qué importa si no se queda
+
+La potencia reactiva no gasta energía en el elemento. Pero la corriente que la lleva es real: pasa por los cables y por la fuente, y los cables tienen resistencia. Un elemento con mucha potencia reactiva obliga a mover más corriente para entregar la misma potencia activa.
+
+:::idea
+La potencia activa, $P = V_{\text{ef}} \cdot I_{\text{ef}} \cdot \cos\theta$, es la que el elemento absorbe y no devuelve. Se mide en vatios. La potencia reactiva, $Q = V_{\text{ef}} \cdot I_{\text{ef}} \cdot \sin\theta$, es la que va y vuelve. Se mide en var, y es positiva en un elemento inductivo y negativa en uno capacitivo.
+:::
+
+## Ejemplo guiado
+
+### Ejemplo 1. Desde el voltaje y la corriente
+
+**Enunciado.** Un elemento tiene un voltaje eficaz de 120 V y una corriente eficaz de 5 A, y la corriente atrasa 36.87° al voltaje. Calcula su potencia activa y su potencia reactiva.
+
+**Paso 1. Escribe el ángulo.** La corriente atrasa, así que la fase del voltaje es la mayor: $\theta = 36.87^\circ$. Con ese ángulo, $\cos\theta = 0.8$ y $\sin\theta = 0.6$.
+
+**Paso 2. Calcula la potencia activa.** Voltios por amperios da vatios.
+
+$$ P = 120\ \text{V} \cdot 5\ \text{A} \cdot 0.8 = 480\ \text{W} $$
+
+**Paso 3. Calcula la potencia reactiva.** La cuenta es igual, con el seno, y la unidad es el var.
+
+$$ Q = 120\ \text{V} \cdot 5\ \text{A} \cdot 0.6 = 360\ \text{var} $$
+
+Es positiva: el elemento es inductivo.
+
+**Comprobación.** Con las dos porciones de la corriente. La que está en fase vale $5\ \text{A} \cdot 0.8 = 4\ \text{A}$, y $120\ \text{V} \cdot 4\ \text{A} = 480\ \text{W}$. La que está a 90° vale $5\ \text{A} \cdot 0.6 = 3\ \text{A}$, y $120 \cdot 3 = 360\ \text{var}$. Coinciden.
+
+**Respuesta:** $\boxed{P = 480\ \text{W}}$ y $\boxed{Q = 360\ \text{var}}$, el elemento absorbe 480 W y es inductivo
+
+### Ejemplo 2. Desde la impedancia
+
+**Enunciado.** Por una impedancia $\mathbf{Z} = (3 - j4)\ \text{k}\Omega$ pasa una corriente de 2 mA eficaces. Calcula su potencia activa y su potencia reactiva.
+
+**Paso 1. Separa las dos partes.** $R = 3\ \text{k}\Omega$ y $X = -4\ \text{k}\Omega$.
+
+**Paso 2. Calcula la potencia activa.** Kiloohmios por miliamperios al cuadrado da milivatios.
+
+$$ P = R \cdot I_{\text{ef}}^2 = 3\ \text{k}\Omega \cdot (2\ \text{mA})^2 = 12\ \text{mW} $$
+
+**Paso 3. Calcula la potencia reactiva.** Con la reactancia, la misma cuenta sale en mvar.
+
+$$ Q = X \cdot I_{\text{ef}}^2 = -4\ \text{k}\Omega \cdot (2\ \text{mA})^2 = -16\ \text{mvar} $$
+
+Es negativa: la impedancia es capacitiva.
+
+**Comprobación.** Por las otras fórmulas. $|\mathbf{Z}| = \sqrt{3^2 + 4^2} = 5\ \text{k}\Omega$, así que $V_{\text{ef}} = 5\ \text{k}\Omega \cdot 2\ \text{mA} = 10\ \text{V}$. El ángulo es $\theta = \arctan\dfrac{-4}{3} \approx -53.13^\circ$, con $\cos\theta = 0.6$ y $\sin\theta = -0.8$. Entonces $10 \cdot 2 \cdot 0.6 = 12\ \text{mW}$ y $10 \cdot 2 \cdot (-0.8) = -16\ \text{mvar}$. Coinciden.
+
+**Respuesta:** $\boxed{P = 12\ \text{mW}}$ y $\boxed{Q = -16\ \text{mvar}}$, la impedancia absorbe 12 mW y es capacitiva
+
+## Errores comunes
+
+:::cuidado
+- **Dar la potencia reactiva en vatios.** $Q$ va en var. Los vatios son solo para la potencia activa.
+- **Perder el signo de la potencia reactiva de un capacitor.** Es negativa. Si la calculas con $X_C$, que ya es negativa, el signo sale solo.
+- **Cambiar el seno por el coseno.** El coseno va con la activa y el seno con la reactiva.
+- **Restar las fases al revés.** $\theta$ es la fase del voltaje menos la de la corriente. Al revés, $P$ sale igual, pero $Q$ cambia de signo.
+- **Creer que la potencia reactiva es energía que se pierde.** No se pierde ni se gasta: va y vuelve. Lo que cuesta es la corriente que hace falta para moverla.
+- **Usar amplitudes en estas fórmulas sin el $\dfrac{1}{2}$.**
+:::
+
+## En la práctica
+
+:::practica
+Los motores y los transformadores llevan por dentro bobinados que se comportan como inductores, así que son cargas inductivas: además de potencia activa, piden potencia reactiva. La fuente y los cables tienen que llevar la corriente de las dos, aunque solo la activa haga girar el motor.
+
+Por eso $P$ sola no basta para describir lo que un elemento le exige a un circuito. Hacen falta las dos, y la lección que sigue las junta en un solo número complejo.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+Un elemento tiene un voltaje eficaz de 220 V y una corriente eficaz de 10 A. El voltaje adelanta 60° a la corriente. Calcula su potencia activa y su potencia reactiva.
+
+:::solucion
+**Paso 1.** Escribe el ángulo. El voltaje adelanta: $\theta = 60^\circ$, con $\cos\theta = 0.5$ y $\sin\theta \approx 0.8660$.
+
+**Paso 2.** Calcula la potencia activa.
+
+$$ P = 220\ \text{V} \cdot 10\ \text{A} \cdot 0.5 = 1100\ \text{W} = 1.1\ \text{kW} $$
+
+**Paso 3.** Calcula la potencia reactiva.
+
+$$ Q = 220\ \text{V} \cdot 10\ \text{A} \cdot 0.8660 \approx 1905\ \text{var} \approx 1.91\ \text{kvar} $$
+
+**Comprobación.** $P$ y $Q$ son los catetos de un triángulo cuya hipotenusa es $V_{\text{ef}} \cdot I_{\text{ef}} = 2200$: $\sqrt{1100^2 + 1905^2} \approx 2200$. Coincide.
+
+**Respuesta:** $\boxed{P = 1.1\ \text{kW}}$ y $\boxed{Q = 1.91\ \text{kvar}}$, el elemento es inductivo
+:::
+
+### Ejercicio 2 (nivel 2)
+
+El voltaje $v(t) = 30\cos(2000t)\ \text{V}$ se aplica a un resistor de 3 kΩ en serie con un inductor de 2 H. Calcula la potencia activa y la potencia reactiva del conjunto.
+
+:::solucion
+**Paso 1.** Calcula la impedancia del inductor. Radianes por segundo por henrios da ohmios.
+
+$$ \mathbf{Z}_L = j \cdot 2000\ \text{rad/s} \cdot 2\ \text{H} = j4000\ \Omega = j4\ \text{k}\Omega $$
+
+**Paso 2.** Suma las impedancias en serie y calcula su módulo.
+
+$$ \mathbf{Z} = (3 + j4)\ \text{k}\Omega \qquad |\mathbf{Z}| = \sqrt{3^2 + 4^2} = 5\ \text{k}\Omega $$
+
+**Paso 3.** Calcula la amplitud de la corriente y su valor eficaz. Voltios entre kiloohmios da miliamperios.
+
+$$ I_m = \frac{30\ \text{V}}{5\ \text{k}\Omega} = 6\ \text{mA} \qquad I_{\text{ef}} = \frac{6\ \text{mA}}{\sqrt{2}} \approx 4.243\ \text{mA} $$
+
+Su cuadrado es exacto: $I_{\text{ef}}^2 = \dfrac{(6\ \text{mA})^2}{2}$, la mitad del cuadrado de la amplitud.
+
+**Paso 4.** Calcula las dos potencias. Kiloohmios por miliamperios al cuadrado da milivatios con la resistencia y mvar con la reactancia.
+
+$$ P = 3\ \text{k}\Omega \cdot \frac{(6\ \text{mA})^2}{2} = 54\ \text{mW} \qquad Q = 4\ \text{k}\Omega \cdot \frac{(6\ \text{mA})^2}{2} = 72\ \text{mvar} $$
+
+**Comprobación.** Por las otras fórmulas. $V_{\text{ef}} = \dfrac{30}{\sqrt{2}} \approx 21.21\ \text{V}$, y el ángulo de $\mathbf{Z}$ es 53.13°, con coseno 0.6 y seno 0.8. $21.21 \cdot 4.243 \cdot 0.6 \approx 54.0\ \text{mW}$ y $21.21 \cdot 4.243 \cdot 0.8 \approx 72.0\ \text{mvar}$. Coinciden.
+
+**Respuesta:** $\boxed{P = 54\ \text{mW}}$ y $\boxed{Q = 72\ \text{mvar}}$
+:::
+
+### Ejercicio 3 (nivel 3)
+
+El circuito de la figura está en el dominio de la frecuencia. La fuente es de 120 V eficaces.
+
+a) Calcula la potencia activa del resistor y la potencia reactiva del inductor y del capacitor.
+
+b) Calcula la potencia activa y la potencia reactiva que entrega la fuente. El conjunto de los tres elementos, ¿es inductivo o capacitivo?
+
+![Una fuente de voltaje con un resistor, un inductor y un capacitor en paralelo, en el dominio de la frecuencia](fig-potencia-activa-y-potencia-reactiva-e3.svg)
+<!-- FIGURA:
+Tipo: circuito con cuatro ramas verticales en paralelo, en el dominio de la frecuencia. Mide 340 unidades de ancho. El circuito tiene una línea de arriba, una línea de abajo y cuatro verticales repartidas a distancias iguales: columna 1 (el lado izquierdo), columna 2, columna 3 y columna 4 (el lado derecho). No lleva flechas, letras de nodos ni símbolo del nodo de referencia.
+Elementos: cuatro elementos. Columna 1: una fuente de voltaje independiente vertical (círculo con el signo + dentro, en su mitad superior, y el signo − dentro, en su mitad inferior). Columna 2: un resistor vertical (zigzag). Columna 3: un inductor vertical (cuatro semicírculos seguidos, uno debajo del otro y todos hacia la derecha). Columna 4: un capacitor vertical (dos líneas rectas paralelas, horizontales y del mismo largo, separadas por un espacio pequeño, con un cable que llega a cada una por fuera). La línea de arriba y la línea de abajo son cables rectos, sin elementos. Uniones: el extremo superior de cada elemento llega a la línea de arriba y el inferior, a la línea de abajo. Llevan punto negro de unión los cruces de las columnas 2 y 3 con la línea de arriba y con la línea de abajo. Las cuatro esquinas son codos de cable, sin punto negro. Hay cuatro puntos negros.
+Valores: la fuente lleva a su izquierda el rótulo "120∠0° V ef", en dos renglones si hace falta: "120∠0°" arriba y "V ef" debajo. El resistor lleva a su derecha "60 Ω". El inductor lleva a su derecha "j40 Ω". El capacitor lleva a su derecha, por fuera del circuito, "−j120 Ω". Los tres, a la altura de la mitad de su elemento.
+Flechas: ninguna.
+Etiquetas: ninguna más. Todos los rótulos van en horizontal.
+-->
+
+:::solucion
+**Paso 1.** Para el literal a), los tres elementos están en paralelo con la fuente: cada uno tiene 120 V eficaces. La potencia del resistor, como en DC. Voltios al cuadrado entre ohmios da vatios.
+
+$$ P = \frac{V_{\text{ef}}^2}{R} = \frac{(120\ \text{V})^2}{60\ \Omega} = 240\ \text{W} $$
+
+**Paso 2.** La potencia reactiva del inductor, con su reactancia, $X_L = 40\ \Omega$.
+
+$$ Q_L = \frac{V_{\text{ef}}^2}{X_L} = \frac{(120\ \text{V})^2}{40\ \Omega} = 360\ \text{var} $$
+
+**Paso 3.** La del capacitor, con $X_C = -120\ \Omega$.
+
+$$ Q_C = \frac{V_{\text{ef}}^2}{X_C} = \frac{(120\ \text{V})^2}{-120\ \Omega} = -120\ \text{var} $$
+
+**Paso 4.** Para el literal b), lo que entrega la fuente es lo que absorben los demás. El resistor es el único con potencia activa: la fuente entrega 240 W. Las potencias reactivas se suman con su signo:
+
+$$ Q = 360\ \text{var} + (-120\ \text{var}) = 240\ \text{var} $$
+
+Es positiva: el conjunto es inductivo. El capacitor cubre 120 de los 360 var que pide el inductor, y la fuente solo tiene que poner el resto.
+
+**Comprobación.** Con la corriente total, en fasores eficaces. $\dfrac{120}{60} = 2\ \text{A}$ por el resistor, $\dfrac{120}{j40} = -j3\ \text{A}$ por el inductor y $\dfrac{120}{-j120} = j1\ \text{A}$ por el capacitor. La suma es $(2 - j2)\ \text{A}$, con módulo $\sqrt{2^2 + 2^2} \approx 2.828\ \text{A}$ y ángulo −45°. Entonces $\theta = 0^\circ - (-45^\circ) = 45^\circ$, y $120 \cdot 2.828 \cdot \cos(45^\circ) \approx 240\ \text{W}$ y $120 \cdot 2.828 \cdot \sin(45^\circ) \approx 240\ \text{var}$. Coinciden.
+
+**Respuesta:** a) $\boxed{P = 240\ \text{W}}$, $\boxed{Q_L = 360\ \text{var}}$ y $\boxed{Q_C = -120\ \text{var}}$ b) la fuente entrega $\boxed{240\ \text{W}}$ y $\boxed{240\ \text{var}}$, y el conjunto es inductivo
+:::
+
+## Resumen
+
+- La potencia activa es $P = V_{\text{ef}} \cdot I_{\text{ef}} \cdot \cos\theta$, en vatios. Es la potencia promedio.
+- La potencia reactiva es $Q = V_{\text{ef}} \cdot I_{\text{ef}} \cdot \sin\theta$, en var. Mide la potencia que va y vuelve.
+- $\theta$ es la fase del voltaje menos la de la corriente. $Q$ es positiva en un elemento inductivo y negativa en uno capacitivo.
+- En una impedancia $R + jX$, $P = R \cdot I_{\text{ef}}^2$ y $Q = X \cdot I_{\text{ef}}^2$.
+- La potencia reactiva no gasta energía, pero su corriente ocupa los cables.

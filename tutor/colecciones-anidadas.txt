@@ -1,0 +1,276 @@
+# Colecciones anidadas: listas de listas y listas de diccionarios
+
+Una lista puede guardar cualquier cosa, también otras listas. Así se guarda una **tabla**: cada elemento de la lista grande es una fila. Y una lista también puede guardar diccionarios, uno por persona o por aparato: así se guardan **registros**. En esta lección aprendes a escribir, leer y recorrer estas colecciones dentro de otras.
+
+## La idea
+
+En `m = [[1, 2, 3], [4, 5, 6]]`, la lista `m` tiene **dos** elementos, y cada uno es una lista de tres números. Se lee como una tabla de 2 filas y 3 columnas:
+
+- `m[1]` es la fila de posición 1: `[4, 5, 6]`.
+- `m[1][2]` es el elemento de posición 2 dentro de esa fila: `6`.
+
+El primer índice elige la fila y el segundo, la columna. Los dos empiezan en 0.
+
+![Una lista de listas de 2 filas y 3 columnas con sus índices](fig-colecciones-anidadas-01.svg)
+<!-- FIGURA:
+Tipo: diagrama de una tabla, ancho 340.
+Elementos: una cuadrícula de 2 filas por 3 columnas de celdas cuadradas iguales. Fila de arriba: 1, 2, 3. Fila de abajo: 4, 5, 6. A la izquierda de cada fila, fuera de la cuadrícula, su índice de fila: 0 arriba y 1 abajo. Encima de cada columna, fuera de la cuadrícula, su índice de columna: 0, 1 y 2 de izquierda a derecha. La celda del 6 (fila 1, columna 2) con un recuadro de doble borde, sin color.
+Valores: los seis números de las celdas y los índices.
+Flechas: una sola, de línea continua con punta, desde el texto "m[1][2]" escrito a la derecha de la cuadrícula, a la altura de la fila de abajo, hasta el borde derecho de la celda del 6.
+Etiquetas: "fila" junto a los índices de fila (a la izquierda, arriba del 0), "columna" sobre los índices de columna, y "m[1][2]" en letra monoespaciada.
+-->
+
+Una lista de diccionarios funciona igual, pero el segundo índice es una clave: en `estudiantes[0]["nombre"]`, el `0` elige el registro y `"nombre"` elige el dato.
+
+:::analogia
+Es una hoja de cálculo. Para encontrar un dato dices primero la fila y después la columna. Con una lista de diccionarios, las columnas tienen nombre en lugar de número.
+:::
+
+## Cómo se escribe
+
+```python
+m = [[1, 2, 3],
+     [4, 5, 6]]
+filas = len(m)
+columnas = len(m[0])
+
+for fila in m:
+    for x in fila:
+        hacer_algo_con(x)
+
+columna_0 = [fila[0] for fila in m]
+
+estudiantes = [{"nombre": "Ana", "nota": 72},
+               {"nombre": "Luis", "nota": 55}]
+for e in estudiantes:
+    print(e["nombre"], e["nota"])
+```
+
+- `len(m)` es el número de filas y `len(m[0])`, el de columnas.
+- Para recorrer una tabla, dos `for` anidados: el de afuera da cada fila y el de adentro cada elemento de esa fila, como en "Sentencias anidadas".
+- Una fila se toma con un índice, `m[i]`. Una columna no: se arma con una comprensión que saca el mismo elemento de cada fila.
+- Escribir cada fila en su propia línea hace la tabla fácil de leer.
+
+:::idea
+En una lista de listas, `m[i][j]` es el elemento de la fila `i` y la columna `j`. En una lista de diccionarios, `lista[i][clave]` es el dato `clave` del registro `i`. El primer índice elige el elemento de la lista de afuera; el segundo busca dentro de él.
+:::
+
+## Ejemplo guiado
+
+**Enunciado.** Con `m = [[1, 2, 3], [4, 5, 6]]`, obtén el elemento de la fila 1 y la columna 2, la primera columna completa y la suma de todos los elementos.
+
+**Paso 1. Doble índice.** `m[1]` es `[4, 5, 6]`, y su posición 2 es el 6.
+
+**Paso 2. Columna.** Se toma `fila[0]` de cada fila con una comprensión.
+
+**Paso 3. Suma.** Dos `for` anidados y un acumulador:
+
+```python
+m = [[1, 2, 3],
+     [4, 5, 6]]
+print(m[1][2])
+columna_0 = [fila[0] for fila in m]
+print(columna_0)
+total = 0
+for fila in m:
+    for x in fila:
+        total += x
+print(total)
+```
+
+```salida
+6
+[1, 4]
+21
+```
+
+**Comprobación.** La fila 1 es 4, 5, 6 y su posición 2 es el 6. La primera columna es 1 y 4. Suma: $1 + 2 + 3 + 4 + 5 + 6 = 21$.
+
+**Respuesta:** `6`, `[1, 4]` y `21`.
+
+## Errores comunes
+
+:::cuidado
+- **Cambiar el orden de los índices.** `m[i][j]` es fila y después columna. En `m` de 2 filas, `m[2][1]` da `IndexError`, porque no hay fila 2.
+- **Creer que `m[0]` es la primera columna.** Es la primera fila. La columna se arma con `[fila[0] for fila in m]`.
+- **Usar `len(m)` como número de columnas.** `len(m)` cuenta filas; las columnas son `len(m[0])`.
+- **Usar un índice de posición con un diccionario.** En `estudiantes[0][0]`, el segundo `0` se busca como clave y da `KeyError`. Va el nombre de la clave: `estudiantes[0]["nombre"]`.
+:::
+
+## En la práctica
+
+:::practica
+Una lista de listas es la forma más simple de guardar una matriz, y una lista de diccionarios es como llegan muchos datos de internet. Si quieres repasar qué es una matriz, la lección "Matrices: qué son y sus tipos" de Álgebra lineal la explica. Para cálculo con matrices grandes se usa NumPy, que empieza en la Unidad 6: guarda la tabla en un solo bloque y escribe `m[1, 2]` en lugar de `m[1][2]`.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+¿Qué muestra este programa?
+
+```python
+t = [[2, 7], [5, 1], [8, 3]]
+print(t[2][0], t[0][1])
+print(len(t), len(t[0]))
+print(t[1])
+```
+
+:::solucion
+**Paso 1.** `t` tiene 3 filas de 2 elementos. `t[2]` es `[8, 3]` y su posición 0 es 8; `t[0]` es `[2, 7]` y su posición 1 es 7.
+
+**Paso 2.** `len(t)` cuenta las filas, 3, y `len(t[0])` las columnas, 2. `t[1]` es una fila entera.
+
+**Comprobación.** Al ejecutarlo:
+
+```salida
+8 7
+3 2
+[5, 1]
+```
+
+**Respuesta:** `8 7`, `3 2` y `[5, 1]`.
+:::
+
+### Ejercicio 2 (nivel 1)
+
+Con `m = [[1, 2, 3], [4, 5, 6]]`, un estudiante quiere mostrar el 6 y escribe `print(m[2][1])`. ¿Qué pasa y cómo se arregla?
+
+:::solucion
+**Paso 1.** El primer índice es la fila, y `m` solo tiene las filas 0 y 1:
+
+```python
+m = [[1, 2, 3], [4, 5, 6]]
+print(m[2][1])
+```
+
+```salida
+IndexError: list index out of range
+```
+
+**Paso 2.** El 6 está en la fila 1, columna 2: `m[1][2]`.
+
+```python
+m = [[1, 2, 3], [4, 5, 6]]
+print(m[1][2])
+```
+
+```salida
+6
+```
+
+**Comprobación.** `m[1]` es `[4, 5, 6]` y su posición 2 es el 6.
+
+**Respuesta:** da `IndexError` porque no existe la fila 2; se arregla con `m[1][2]`.
+:::
+
+### Ejercicio 3 (nivel 2)
+
+Tres casas anotaron su consumo eléctrico de cuatro semanas, en kWh. Cada fila es una casa:
+
+```python
+consumo = [[12, 15, 11, 14],
+           [20, 18, 22, 19],
+           [8, 9, 7, 10]]
+```
+
+Arma con una comprensión la lista del consumo total de cada casa y di cuál consumió más.
+
+:::solucion
+**Paso 1.** Cada fila es una casa, así que el total de una casa es `sum(fila)`:
+
+```python
+consumo = [[12, 15, 11, 14],
+           [20, 18, 22, 19],
+           [8, 9, 7, 10]]  # kWh
+totales = [sum(fila) for fila in consumo]
+print(totales)
+print(totales.index(max(totales)))
+```
+
+```salida
+[52, 79, 34]
+1
+```
+
+**Paso 2.** `max(totales)` es 79 e `index` da su posición: la casa 1, que es la segunda.
+
+**Comprobación.** $12 + 15 + 11 + 14 = 52$, $20 + 18 + 22 + 19 = 79$, $8 + 9 + 7 + 10 = 34$.
+
+**Respuesta:** `[52, 79, 34]` kWh; consumió más la segunda casa (posición 1), con 79 kWh.
+:::
+
+### Ejercicio 4 (nivel 2)
+
+Guarda estas notas como una lista de diccionarios con las claves `"nombre"` y `"nota"`: Ana 72, Luis 55, Eva 90, Juan 64. Muestra el promedio del curso y, con una comprensión, la lista de nombres de quienes aprobaron con 60 o más.
+
+:::solucion
+**Paso 1.** Un diccionario por estudiante, dentro de una lista:
+
+```python
+curso = [{"nombre": "Ana", "nota": 72},
+         {"nombre": "Luis", "nota": 55},
+         {"nombre": "Eva", "nota": 90},
+         {"nombre": "Juan", "nota": 64}]
+notas = [e["nota"] for e in curso]
+print(sum(notas) / len(notas))
+aprobados = [e["nombre"] for e in curso
+             if e["nota"] >= 60]
+print(aprobados)
+```
+
+```salida
+70.25
+['Ana', 'Eva', 'Juan']
+```
+
+**Paso 2.** La comprensión de `aprobados` ocupa dos líneas: dentro de corchetes, Python permite partirla.
+
+**Comprobación.** $72 + 55 + 90 + 64 = 281$ y $281 / 4 = 70.25$. Solo Luis queda por debajo de 60.
+
+**Respuesta:** promedio 70.25; aprobaron Ana, Eva y Juan.
+:::
+
+### Ejercicio 5 (nivel 3)
+
+La **transpuesta** de una tabla cambia filas por columnas: la fila `i` de la transpuesta es la columna `i` de la original. Escribe una función `transponer(m)` que devuelva la transpuesta de una lista de listas, y pruébala con `[[1, 2, 3], [4, 5, 6]]`.
+
+:::solucion
+**Paso 1.** La tabla nueva tiene una fila por cada columna de la original, es decir `len(m[0])` filas. Cada una se arma con la comprensión de una columna:
+
+```python
+def transponer(m):
+    """Devuelve la tabla con filas y columnas cambiadas."""
+    nueva = []
+    for j in range(len(m[0])):
+        columna = [fila[j] for fila in m]
+        nueva.append(columna)
+    return nueva
+
+
+m = [[1, 2, 3], [4, 5, 6]]
+t = transponer(m)
+print(t)
+print(len(t), len(t[0]))
+print(m)
+```
+
+```salida
+[[1, 4], [2, 5], [3, 6]]
+3 2
+[[1, 2, 3], [4, 5, 6]]
+```
+
+**Paso 2.** La original es de 2 × 3 y la transpuesta, de 3 × 2. La función arma listas nuevas, así que `m` no cambia.
+
+**Comprobación.** En la transpuesta, el elemento `t[j][i]` es `m[i][j]`: por ejemplo, `t[2][1]` es 6, igual que `m[1][2]`.
+
+**Respuesta:** `[[1, 4], [2, 5], [3, 6]]`.
+:::
+
+## Resumen
+
+- Una lista de listas guarda una tabla: `m[i]` es la fila `i` y `m[i][j]`, el elemento de la fila `i` y la columna `j`.
+- `len(m)` cuenta filas y `len(m[0])` columnas.
+- Se recorre con dos `for` anidados; una columna se arma con `[fila[j] for fila in m]`.
+- Una lista de diccionarios guarda registros: `lista[i][clave]`.

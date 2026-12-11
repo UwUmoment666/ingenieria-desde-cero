@@ -1,0 +1,167 @@
+# Eventos independientes
+
+A veces saber que un evento ocurrió no cambia nada sobre el otro: que un ventilador de un tablero falle no le dice nada a un sensor de otro edificio. Esos eventos son **independientes**, y su probabilidad conjunta se calcula multiplicando. En esta lección lo usas para calcular qué tan confiable es un sistema hecho de varios componentes.
+
+## La idea
+
+En "Probabilidad condicional" viste que una condición puede cambiar una probabilidad: saber que la pieza venía de M2 subía la de defectuosa de 0.07 a 0.1. Si la condición no cambia nada, $P(A \mid B) = P(A)$, los eventos son independientes.
+
+En un sistema, los componentes se conectan de dos maneras. En **serie**, el sistema funciona solo si funcionan todos: una cadena se rompe por el eslabón más débil. En **paralelo**, basta con que funcione uno: es un respaldo. La figura muestra los dos casos.
+
+![Tres bloques en serie arriba y dos bloques en paralelo abajo](fig-eventos-independientes-01.svg)
+
+<!-- FIGURA:
+Tipo: dos diagramas de bloques, uno arriba y otro abajo, ancho 340.
+Elementos: arriba, una línea horizontal continua que entra por la izquierda, pasa por tres rectángulos iguales puestos uno tras otro y sale por la derecha. Abajo, una línea horizontal entra por la izquierda y se abre en dos ramas, una arriba y otra abajo; cada rama pasa por un rectángulo y las dos ramas se vuelven a juntar en una sola línea que sale por la derecha.
+Valores: dentro de los tres rectángulos de arriba, de izquierda a derecha: "0.95", "0.90", "0.98". Dentro de los dos rectángulos de abajo: "0.9" y "0.9".
+Flechas: ninguna.
+Etiquetas: a la izquierda del diagrama de arriba: "serie"; a la izquierda del de abajo: "paralelo". Encima de los rectángulos de arriba, de izquierda a derecha: "C1", "C2", "C3"; a la izquierda de los rectángulos de abajo, de arriba hacia abajo: "R1", "R2".
+-->
+
+:::analogia
+Las luces de un árbol de Navidad viejo están en serie: se quema un foco y se apaga la tira entera. Las luces de una casa están en paralelo: se quema un foco y los demás siguen encendidos.
+:::
+
+## Cómo se escribe
+
+$A$ y $B$ son **independientes** si
+
+$$ P(A \cap B) = P(A)\,P(B) $$
+
+Si $P(B) > 0$, es lo mismo que $P(A \mid B) = P(A)$. Si $A$ y $B$ son independientes, también lo son $A$ y $B^c$, $A^c$ y $B$, y $A^c$ y $B^c$. Varios eventos son independientes si la probabilidad de que ocurran cualesquiera de ellos a la vez es el producto de sus probabilidades.
+
+**Independientes no es lo mismo que excluyentes.** Si $A$ y $B$ son mutuamente excluyentes y los dos tienen probabilidad positiva, saber que ocurrió $A$ asegura que $B$ no ocurrió: $P(B \mid A) = 0 \ne P(B)$. Son lo más dependiente que hay.
+
+**Confiabilidad.** La confiabilidad de un componente es la probabilidad de que funcione. Con componentes que fallan de forma independiente, de confiabilidades $p_1, p_2, \dots, p_n$:
+
+$$ \text{serie: } p_1\,p_2 \cdots p_n \qquad \text{paralelo: } 1 - (1 - p_1)(1 - p_2) \cdots (1 - p_n) $$
+
+En paralelo el sistema falla solo si fallan todos, y por eso se calcula con el complemento.
+
+:::idea
+Independientes: $P(A \cap B) = P(A)\,P(B)$. En serie se multiplican las confiabilidades; en paralelo, uno menos el producto de las probabilidades de falla.
+:::
+
+## Ejemplo guiado
+
+**Enunciado.** (a) Tres componentes en serie tienen confiabilidades 0.95, 0.90 y 0.98, y fallan de forma independiente. ¿Cuál es la confiabilidad del sistema? (b) Dos componentes de confiabilidad 0.9 se ponen en paralelo. ¿Cuál es la confiabilidad del conjunto? Son los dos diagramas de la figura.
+
+**Paso 1 (a). Serie.** Funciona si funcionan los tres:
+
+$$ 0.95 \cdot 0.90 \cdot 0.98 = 0.855 \cdot 0.98 = 0.8379 $$
+
+**Paso 2 (b). Probabilidad de falla de cada uno.** $1 - 0.9 = 0.1$.
+
+**Paso 3 (b). Paralelo.** Falla solo si fallan los dos: $0.1 \cdot 0.1 = 0.01$. Funciona con probabilidad $1 - 0.01 = 0.99$.
+
+**Comprobación.** En serie el sistema es menos confiable que su peor componente: $0.8379 < 0.90$. En paralelo es más confiable que cada uno: $0.99 > 0.9$.
+
+**Respuesta:** (a) $\boxed{0.8379}$; (b) $\boxed{0.99}$.
+
+## Errores comunes
+
+:::cuidado
+- **Confundir independientes con excluyentes.** Excluyentes con probabilidad positiva nunca son independientes.
+- **Multiplicar sin saber si son independientes.** $P(A \cap B) = P(A)\,P(B)$ solo vale si lo son; si no, se usa $P(B)\,P(A \mid B)$.
+- **En paralelo, multiplicar las confiabilidades.** Eso es serie. En paralelo se multiplican las probabilidades de falla y se resta de 1.
+- **Sacar piezas sin reemplazo y tratarlas como independientes.** Al no devolver la pieza, la segunda extracción depende de la primera.
+:::
+
+## En la práctica
+
+:::practica
+La redundancia es poner en paralelo lo que no puede fallar: dos fuentes de alimentación en un servidor, una UPS junto a la red eléctrica, dos bombas en un sistema contra incendios. El cálculo en paralelo supone que los componentes fallan de forma independiente. Si una misma causa puede tumbar a los dos, como una sobretensión que llega a ambas fuentes, la confiabilidad real es menor que la calculada.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+Se sabe que $P(A) = 0.4$, $P(B) = 0.5$ y $P(A \cap B) = 0.2$. ¿Son independientes $A$ y $B$?
+
+:::solucion
+**Paso 1.** $P(A)\,P(B) = 0.4 \cdot 0.5 = 0.2$, que es igual a $P(A \cap B)$.
+
+**Comprobación.** $P(A \mid B) = 0.2/0.5 = 0.4 = P(A)$: saber $B$ no cambia nada.
+
+**Respuesta:** $\boxed{\text{sí, son independientes}}$
+:::
+
+### Ejercicio 2 (nivel 1)
+
+Se lanza un dado. $A$ es "sale 1" y $B$ es "sale 2". ¿Son independientes?
+
+:::solucion
+**Paso 1.** No pueden ocurrir a la vez: $P(A \cap B) = 0$.
+
+**Paso 2.** $P(A)\,P(B) = \dfrac{1}{6} \cdot \dfrac{1}{6} = \dfrac{1}{36} \ne 0$.
+
+**Comprobación.** $P(B \mid A) = 0$: si salió 1, seguro no salió 2, pero $P(B) = 1/6$.
+
+**Respuesta:** $\boxed{\text{no son independientes}}$: son excluyentes.
+:::
+
+### Ejercicio 3 (nivel 2)
+
+Tres componentes independientes tienen confiabilidad 0.9 cada uno. ¿Cuál es la probabilidad de que falle al menos uno?
+
+:::solucion
+**Paso 1.** "Al menos uno falla" es el complemento de "funcionan los tres".
+
+**Paso 2.** Funcionan los tres: $0.9^3 = 0.729$.
+
+**Paso 3.** $1 - 0.729 = 0.271$.
+
+**Comprobación.** Es la probabilidad de que falle un sistema en serie de los tres, y es mayor que la de que falle uno solo, $0.1$.
+
+**Respuesta:** $\boxed{0.271}$
+:::
+
+### Ejercicio 4 (nivel 2)
+
+En el sistema de la figura, dos componentes en paralelo, de confiabilidades 0.9 y 0.8, están en serie con un tercero de confiabilidad 0.95. Todos fallan de forma independiente. ¿Cuál es la confiabilidad del sistema?
+
+![Dos bloques en paralelo seguidos de un bloque en serie](fig-eventos-independientes-e4.svg)
+
+<!-- FIGURA:
+Tipo: diagrama de bloques, ancho 340.
+Elementos: una línea horizontal continua entra por la izquierda y se abre en dos ramas, una arriba y otra abajo; cada rama pasa por un rectángulo y las dos se vuelven a juntar en una sola línea. Esa línea sigue hacia la derecha, pasa por un tercer rectángulo y sale por la derecha.
+Valores: dentro del rectángulo de arriba: "0.9"; dentro del de abajo: "0.8"; dentro del tercero: "0.95".
+Flechas: ninguna.
+Etiquetas: a la izquierda de los rectángulos en paralelo, de arriba hacia abajo: "A", "B"; encima del tercer rectángulo: "C".
+-->
+
+:::solucion
+**Paso 1. El paralelo.** Falla si fallan los dos: $0.1 \cdot 0.2 = 0.02$. Funciona con $1 - 0.02 = 0.98$.
+
+**Paso 2. En serie con C.** $0.98 \cdot 0.95 = 0.931$.
+
+**Comprobación.** El sistema es menos confiable que C solo ($0.931 < 0.95$), porque se suma el riesgo del paralelo, que es pequeño.
+
+**Respuesta:** $\boxed{0.931}$
+:::
+
+### Ejercicio 5 (nivel 3)
+
+Un componente tiene confiabilidad 0.8. ¿Cuántos hay que poner en paralelo, como mínimo, para que el conjunto tenga una confiabilidad de al menos 0.999?
+
+:::solucion
+**Paso 1.** Con $n$ en paralelo, la confiabilidad es $1 - 0.2^n$. Se pide $1 - 0.2^n \ge 0.999$, es decir, $0.2^n \le 0.001$.
+
+**Paso 2.** Con logaritmo natural, que cambia el sentido de la desigualdad al dividir entre $\ln 0.2 < 0$:
+
+$$ n \ge \frac{\ln 0.001}{\ln 0.2} \approx 4.29 $$
+
+**Paso 3.** $n$ es entero: el menor que cumple es 5.
+
+**Comprobación.** Con 4: $1 - 0.2^4 = 1 - 0.0016 = 0.9984$, no llega. Con 5: $1 - 0.2^5 = 1 - 0.00032 = 0.99968$, sí llega.
+
+**Respuesta:** $\boxed{5 \text{ componentes}}$
+:::
+
+## Resumen
+
+- Independientes: $P(A \cap B) = P(A)\,P(B)$, o $P(A \mid B) = P(A)$.
+- Excluyentes con probabilidad positiva no son independientes.
+- Serie: se multiplican las confiabilidades. Paralelo: $1 - $ producto de las probabilidades de falla.
+- "Al menos uno" sale por complemento.

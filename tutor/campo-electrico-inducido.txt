@@ -1,0 +1,130 @@
+# Campo eléctrico inducido
+
+Cuando el flujo por una espira cambia, aparece una corriente. Pero ¿qué empuja a las cargas, si la espira está quieta? No es la fuerza magnética, porque las cargas estaban quietas. Es un campo eléctrico, y lo crea el campo magnético al cambiar. Está ahí aunque no haya alambre: la espira solo lo hace visible.
+
+## La idea
+
+Imagina una región circular con un campo magnético uniforme que crece. Alrededor de esa región aparece un campo eléctrico cuyas líneas son círculos cerrados, con el centro en el eje de la región. Si pones una espira de alambre a lo largo de uno de esos círculos, las cargas del alambre siguen ese campo y forman la corriente inducida.
+
+Este campo es distinto del que crean las cargas. Las líneas del campo de una carga empiezan y terminan en cargas; estas no tienen principio ni fin. Y por eso no es conservativo: una carga que da una vuelta completa gana energía, cosa que nunca pasa con el campo de cargas quietas.
+
+:::analogia
+El campo de cargas quietas es como un terreno con lomas: si das una vuelta y regresas al mismo punto, subiste tanto como bajaste. El campo inducido es como el agua de un remolino: si nadas una vuelta a favor de la corriente, te empuja todo el camino y llegas con más energía de la que tenías.
+:::
+
+## Cómo se escribe
+
+### La fem como suma a lo largo del camino
+
+En la lección "El potencial a partir del campo" la diferencia de potencial entre dos puntos era una suma del campo a lo largo del camino. La fem de una espira es esa misma suma, pero en una vuelta cerrada:
+
+$$ \mathcal{E} = \sum E_\parallel\,\Delta\ell $$
+
+Con la ley de Faraday:
+
+$$ \sum E_\parallel\,\Delta\ell = -\frac{d\Phi_B}{dt} $$
+
+Para el campo de cargas quietas esa suma da cero, porque el potencial vuelve a su valor al cerrar la vuelta. Aquí no da cero: por eso no hay un potencial para este campo.
+
+### Región circular
+
+Toma un campo uniforme $B$ dentro de una región circular de radio $R$, que cambia a ritmo $\dfrac{dB}{dt}$. Por simetría, a una distancia $r$ del centro el campo eléctrico tiene el mismo tamaño en toda la circunferencia y va a lo largo de ella. La suma es $E$ por el perímetro, $2\pi r$.
+
+Dentro ($r < R$), el flujo encerrado es $B\pi r^2$:
+
+$$ E(2\pi r) = \pi r^2\frac{dB}{dt} \qquad E = \frac{r}{2}\,\frac{dB}{dt} $$
+
+Fuera ($r > R$), el flujo es solo el de la región, $B\pi R^2$:
+
+$$ E(2\pi r) = \pi R^2\frac{dB}{dt} \qquad E = \frac{R^2}{2r}\,\frac{dB}{dt} $$
+
+El sentido de las líneas es el de la corriente que diría la ley de Lenz.
+
+:::idea
+Un campo magnético que cambia crea un campo eléctrico en círculos cerrados, con $\sum E_\parallel\,\Delta\ell = -\dfrac{d\Phi_B}{dt}$. No es conservativo: no tiene potencial, y una carga que da una vuelta gana energía.
+:::
+
+![Región circular con el campo magnético que crece y las líneas del campo eléctrico inducido](fig-campo-electrico-inducido-01.svg)
+<!-- FIGURA:
+Tipo: ilustración, ancho 340.
+Elementos: una circunferencia punteada de radio 70 en el centro, el borde de la región con campo. Dentro de ella, una cuadrícula de círculos pequeños con una X dentro, cada 30 unidades, para el campo magnético que entra en el papel. Tres líneas de campo eléctrico, circunferencias continuas con el mismo centro: una de radio 35 (dentro de la región), una de radio 100 y otra de radio 130 (fuera).
+Valores: ninguno.
+Flechas: cada línea de campo eléctrico lleva una punta de flecha en sentido antihorario.
+Etiquetas: "B entrando, crece" junto a la región, arriba a la izquierda, "E" junto a la línea de radio 100, "R" junto a una cota punteada con marca corta en cada extremo desde el centro hasta la circunferencia punteada.
+-->
+
+## Ejemplo guiado
+
+**Enunciado.** En una región circular de 5 cm de radio, un campo magnético uniforme crece a 0.2 T/s. ¿Qué campo eléctrico hay a 2 cm del centro? ¿Y a 10 cm?
+
+**Paso 1. A 2 cm, dentro.** $E = \dfrac{r}{2}\,\dfrac{dB}{dt} = \dfrac{0.02}{2}(0.2) = 2 \times 10^{-3}$ V/m.
+
+**Paso 2. A 10 cm, fuera.** $E = \dfrac{R^2}{2r}\,\dfrac{dB}{dt} = \dfrac{(0.05)^2}{2(0.1)}(0.2) = \dfrac{0.0025}{0.2}(0.2) = 2.5 \times 10^{-3}$ V/m.
+
+**Comprobación.** En el borde, $r = R$, las dos fórmulas dan lo mismo: $\dfrac{0.05}{2}(0.2) = 5 \times 10^{-3}$ V/m. Fuera, el campo baja como $\dfrac{1}{r}$: a 10 cm, el doble del radio, es la mitad del borde.
+
+**Respuesta:** $\boxed{\text{a 2 cm: } 2\ \text{mV/m};\ \text{a 10 cm: } 2.5\ \text{mV/m}}$
+
+## Errores comunes
+
+:::cuidado
+- **Creer que fuera de la región no hay campo eléctrico.** Hay, aunque ahí $B$ sea cero: lo que cuenta es el flujo que encierra el camino.
+- **Usar un potencial para este campo.** No tiene: la suma en una vuelta no es cero.
+- **Pensar que hace falta un alambre.** El campo existe en el espacio; el alambre solo deja que las cargas lo sigan.
+- **Tomar todo el flujo cuando el camino está dentro.** Dentro, solo cuenta el área $\pi r^2$ que encierra el camino.
+:::
+
+## En la práctica
+
+:::practica
+En un betatrón, un aparato para acelerar electrones, un campo magnético que crece crea un campo eléctrico en círculos, y los electrones que dan vueltas dentro ganan energía en cada vuelta. Las cocinas de inducción usan la misma idea: el campo magnético que cambia bajo la olla crea un campo eléctrico en el fondo de metal, ahí circulan corrientes y el metal se calienta.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+En la región del ejemplo, ¿cuánto vale el campo eléctrico en el borde?
+
+:::solucion
+**Paso 1.** Con $r = R = 0.05$ m: $E = \dfrac{0.05}{2}(0.2) = 5 \times 10^{-3}$ V/m.
+
+**Comprobación.** Con la fórmula de fuera: $\dfrac{(0.05)^2}{2(0.05)}(0.2) = 5 \times 10^{-3}$ V/m.
+
+**Respuesta:** $\boxed{E = 5\ \text{mV/m}}$
+:::
+
+### Ejercicio 2 (nivel 2)
+
+Un anillo de alambre de 10 cm de radio rodea la región del ejemplo, con el mismo centro. ¿Qué fem aparece en él?
+
+:::solucion
+**Paso 1.** Solo hay campo magnético dentro de la región de 5 cm: el flujo por el anillo es $B\pi R^2$, con $R = 0.05$ m.
+
+**Paso 2.** $|\mathcal{E}| = \pi R^2\dfrac{dB}{dt} = \pi(0.0025)(0.2) = 1.571 \times 10^{-3}$ V.
+
+**Comprobación.** Con el campo eléctrico del ejemplo: $E(2\pi r) = (2.5 \times 10^{-3})(2\pi)(0.1) = 1.571 \times 10^{-3}$ V.
+
+**Respuesta:** $\boxed{|\mathcal{E}| = 1.57\ \text{mV}}$
+:::
+
+### Ejercicio 3 (nivel 2)
+
+Un electrón da una vuelta completa a lo largo de ese anillo, en el sentido en que el campo lo empuja. ¿Cuánta energía gana? ¿Cuánto ganaría si el campo fuera el de unas cargas quietas?
+
+:::solucion
+**Paso 1.** La fem es el trabajo por unidad de carga en una vuelta: $W = e|\mathcal{E}| = (1.602 \times 10^{-19})(1.571 \times 10^{-3}) = 2.517 \times 10^{-22}$ J.
+
+**Paso 2.** Con el campo de cargas quietas, volver al mismo punto es volver al mismo potencial: ganaría cero.
+
+**Comprobación.** En electronvoltios, $W = 1.571 \times 10^{-3}$ eV, una vuelta de 1.57 mV. Es poco, pero se repite en cada vuelta, como en el betatrón.
+
+**Respuesta:** $\boxed{W = 2.52 \times 10^{-22}\ \text{J por vuelta; con cargas quietas, } 0}$
+:::
+
+## Resumen
+
+- Un campo magnético que cambia crea un campo eléctrico en círculos cerrados.
+- $\sum E_\parallel\,\Delta\ell = -\dfrac{d\Phi_B}{dt}$: la fem es la suma del campo en una vuelta.
+- Región circular: dentro, $E = \dfrac{r}{2}\dfrac{dB}{dt}$; fuera, $E = \dfrac{R^2}{2r}\dfrac{dB}{dt}$.
+- No es conservativo: no tiene potencial y una carga gana energía en cada vuelta.

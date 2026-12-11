@@ -1,0 +1,250 @@
+# Corrección del factor de potencia
+
+Una carga con factor de potencia bajo pide más corriente de la que sus vatios justifican, y esa corriente de más calienta los cables. La carga no se puede cambiar: un motor necesita su potencia reactiva para funcionar. En esta lección aprendes a dársela desde al lado, con un capacitor, para que no tenga que venir desde la fuente.
+
+## La idea
+
+Una carga inductiva absorbe potencia reactiva positiva. Un capacitor absorbe potencia reactiva negativa: hace lo contrario. Si pones los dos juntos, la energía que la carga devuelve en un cuarto de periodo la toma el capacitor, y en el cuarto siguiente el capacitor se la da de vuelta. Ese ir y venir se queda entre los dos y deja de pasar por la fuente y por los cables.
+
+:::analogia
+En una obra hace falta agua todo el día. Una forma de tenerla es un camión cisterna que va y viene por la calle sin parar. Otra es poner un tanque junto a la obra: el agua se mueve igual, pero solo entre el tanque y la obra, y la calle queda libre. El capacitor es ese tanque para la potencia reactiva. La obra recibe lo mismo que antes; lo que cambia es lo que circula por la calle.
+:::
+
+Eso es corregir el factor de potencia: la carga queda igual y el conjunto de la carga con su capacitor, visto desde la fuente, tiene un factor de potencia más alto.
+
+## Cómo se escribe
+
+### Dónde va el capacitor
+
+El capacitor se conecta en paralelo con la carga, como en la figura.
+
+![Una fuente de 120 V eficaces con una carga de 1.2 kW y factor de potencia 0.6 en atraso, y un capacitor en paralelo con ella](fig-correccion-del-factor-de-potencia-01.svg)
+<!-- FIGURA:
+Tipo: circuito con tres ramas verticales en paralelo, en el dominio de la frecuencia. Mide 340 unidades de ancho. El circuito tiene una línea de arriba, una línea de abajo y tres verticales: columna 1 (el lado izquierdo), columna 2 y columna 3 (el lado derecho). La separación entre la columna 2 y la columna 3 es mayor que entre la 1 y la 2, para que quepa el rótulo de la columna 2. No lleva flechas, letras de nodos ni símbolo del nodo de referencia.
+Elementos: tres elementos. Columna 1: una fuente de voltaje independiente vertical (círculo con el signo + dentro, en su mitad superior, y el signo − dentro, en su mitad inferior). Columna 2: una carga, dibujada como el rectángulo de la impedancia cualquiera: pequeño, vacío, de línea continua, más alto que ancho, en línea con el cable vertical. Columna 3: un capacitor vertical (dos líneas rectas paralelas, horizontales y del mismo largo, separadas por un espacio pequeño, con un cable que llega a cada una por fuera). La línea de arriba y la línea de abajo son cables rectos, sin elementos. Uniones: el extremo superior de cada elemento llega a la línea de arriba y el inferior, a la línea de abajo. Llevan punto negro de unión los cruces de la columna 2 con la línea de arriba y con la línea de abajo. Las cuatro esquinas son codos de cable, sin punto negro. Hay dos puntos negros.
+Valores: la fuente lleva a su izquierda el rótulo "120∠0° V ef", en dos renglones si hace falta: "120∠0°" arriba y "V ef" debajo. El rectángulo de la columna 2 lleva a su derecha, dentro de la ventana, un rótulo de dos renglones: "1.2 kW" y, debajo, "fp 0.6 en atraso". El capacitor lleva a su derecha, por fuera del circuito, a la altura de su mitad, la letra "C", en cursiva. El capacitor no lleva número.
+Flechas: ninguna.
+Etiquetas: ninguna más. Todos los rótulos van en horizontal.
+-->
+
+En paralelo, la carga sigue teniendo el voltaje de la fuente. Por eso nada cambia para ella: su corriente, su $P$ y su $Q$ son las mismas con el capacitor que sin él.
+
+### Lo que absorbe el capacitor
+
+El capacitor tiene el voltaje eficaz de la fuente, $V_{\text{ef}}$, y su reactancia es $X_C = -\dfrac{1}{\omega C}$. Su corriente eficaz es el voltaje entre el módulo de la reactancia, $I_{\text{ef}} = \omega C \cdot V_{\text{ef}}$, y con $Q = X \cdot I_{\text{ef}}^2$ queda
+
+$$ Q_C = -\omega C \cdot V_{\text{ef}}^2 $$
+
+- $Q_C$ es la potencia reactiva que absorbe el capacitor, en var. Siempre es negativa.
+- $\omega$ es la frecuencia angular de la fuente, en rad/s.
+- $C$ es la capacitancia, en faradios (F).
+- $V_{\text{ef}}$ es el voltaje eficaz del capacitor, en voltios (V).
+
+Su potencia activa es cero: el capacitor no gasta.
+
+### Lo que ve la fuente
+
+La fuente entrega la suma de lo que absorben la carga y el capacitor. La potencia activa es la de la carga, igual que antes. La reactiva cambia:
+
+$$ Q_{\text{nueva}} = Q_{\text{carga}} + Q_C $$
+
+Como $Q_C$ es negativa, $Q_{\text{nueva}}$ es menor que $Q_{\text{carga}}$. La figura lo muestra para una carga de 1.2 kW y 1.6 kvar: con un capacitor que absorbe $-0.7$ kvar, la fuente pasa a entregar 0.9 kvar.
+
+![Dos triángulos de potencias con la misma potencia activa: antes de corregir, con 1.6 kvar, y después, con 0.9 kvar; la diferencia es la potencia reactiva del capacitor](fig-correccion-del-factor-de-potencia-02.svg)
+<!-- FIGURA:
+Tipo: triángulos de potencias, dos en el mismo plano, antes y después de corregir, con dos ejes que se cruzan en el origen y la misma escala en los dos. Mide 340 unidades de ancho. Solo se dibuja el primer cuadrante, con un pequeño margen a la izquierda y debajo del origen. La figura es más alta que ancha: el plano ocupa más o menos la mitad izquierda del ancho y los rótulos de la derecha, el resto.
+Elementos: eje horizontal de 0 a 1.2 con marcas en 0.4, 0.8 y 1.2. Eje vertical de 0 a 1.6 con marcas en 0.4, 0.8, 1.2 y 1.6. Una flecha de línea continua con punta, del origen al punto (1.2, 1.6): es la potencia compleja antes de corregir. Una flecha de línea discontinua con punta, del origen al punto (1.2, 0.9): es la potencia compleja después de corregir. Una línea auxiliar punteada, vertical, del punto (1.2, 0) al punto (1.2, 0.9). Una tercera flecha, de línea continua con punta, vertical y hacia abajo, del punto (1.2, 1.6) al punto (1.2, 0.9): es la potencia reactiva del capacitor. Dos arcos punteados cerca del origen, los dos desde el eje horizontal y en sentido antihorario: uno de radio menor, hasta la flecha discontinua, y otro de radio mayor, hasta la flecha continua.
+Valores: las marcas de los ejes llevan sus números: "0", "0.4", "0.8" y "1.2" en el horizontal; "0.4", "0.8", "1.2" y "1.6" en el vertical.
+Flechas: las tres descritas en Elementos. No son flechas de corriente.
+Etiquetas: todas en horizontal. Junto al extremo derecho del eje horizontal, debajo y a la derecha del número "1.2", "P (kW)". Encima del extremo superior del eje vertical, "Q (kvar)". A la derecha del punto (1.2, 1.6), "antes". A la derecha del punto (1.2, 0.9), un poco por debajo de la punta de la flecha vertical, "después". A la derecha de la flecha vertical, a la altura de su mitad, "Q_C", con la Q en cursiva y la C como subíndice en cursiva. Junto al arco de radio menor, a su derecha, "36.9°". Junto al arco de radio mayor, a su derecha y más arriba, "53.1°". No hay texto girado ni rótulo "S".
+-->
+
+El cateto horizontal no se mueve. El vertical se acorta, y con él bajan el ángulo y la hipotenusa: menos potencia aparente y un factor de potencia más alto.
+
+### La receta
+
+Para llevar una carga de potencia activa $P$ desde su factor de potencia hasta el que quieres:
+
+1. Saca los dos ángulos con el arcocoseno, el de la carga y el nuevo.
+2. Calcula $Q_{\text{carga}} = P \cdot \tan\theta_{\text{carga}}$ y $Q_{\text{nueva}} = P \cdot \tan\theta_{\text{nueva}}$.
+3. La diferencia es lo que tiene que absorber el capacitor: $Q_C = Q_{\text{nueva}} - Q_{\text{carga}}$. Sale negativa.
+4. Despeja la capacitancia:
+
+$$ C = \frac{-Q_C}{\omega \cdot V_{\text{ef}}^2} $$
+
+La fórmula pide $\omega$, no $f$. En una red eléctrica de 60 Hz, como la de Ecuador, $\omega = 2\pi \cdot 60 = 120\pi\ \text{rad/s} \approx 377\ \text{rad/s}$.
+
+### Lo que se gana y lo que no cambia
+
+Se gana en todo lo que está antes de la carga: la fuente entrega menos voltamperios y los cables llevan menos corriente. No cambia nada en la carga, ni cambia la potencia activa: los vatios son los mismos.
+
+### Pasarse
+
+Si el capacitor absorbe más potencia reactiva de la que pide la carga, $Q_{\text{nueva}}$ sale negativa. El conjunto pasa a ser capacitivo, con el factor de potencia en adelanto, y la corriente de la fuente vuelve a crecer. Un capacitor más grande no siempre es mejor.
+
+:::idea
+Un capacitor en paralelo con una carga inductiva absorbe $Q_C = -\omega C \cdot V_{\text{ef}}^2$ y deja la carga como estaba. La fuente entrega la misma $P$ y solo $Q_{\text{nueva}} = Q_{\text{carga}} + Q_C$: sube el factor de potencia del conjunto y baja la corriente de la fuente.
+:::
+
+## Ejemplo guiado
+
+### Ejemplo 1. Llevar el factor de potencia a 1
+
+**Enunciado.** Supón que la carga de la primera figura, de 1.2 kW con un factor de potencia de 0.6 en atraso, está conectada a 120 V eficaces y 60 Hz. Calcula el capacitor que lleva el factor de potencia del conjunto a 1, y el valor eficaz de la corriente de la fuente antes y después de conectarlo.
+
+**Paso 1. Calcula la potencia reactiva de la carga.** $\arccos(0.6) \approx 53.13^\circ$, positivo porque es en atraso, y $\tan(53.13^\circ) \approx 1.333$.
+
+$$ Q_{\text{carga}} = P \cdot \tan\theta_{\text{carga}} \approx 1200 \cdot 1.333 = 1600\ \text{var} = 1.6\ \text{kvar} $$
+
+**Paso 2. Calcula la potencia reactiva nueva.** Con un factor de potencia de 1, $\theta_{\text{nueva}} = 0^\circ$ y $Q_{\text{nueva}} = 0$.
+
+**Paso 3. Calcula lo que tiene que absorber el capacitor.**
+
+$$ Q_C = Q_{\text{nueva}} - Q_{\text{carga}} = 0 - 1600 = -1600\ \text{var} $$
+
+**Paso 4. Despeja la capacitancia.** Voltamperios reactivos entre radianes por segundo por voltios al cuadrado da faradios.
+
+$$ C = \frac{-Q_C}{\omega \cdot V_{\text{ef}}^2} = \frac{1600}{120\pi \cdot 120^2}\ \text{F} \approx 294.7\ \mu\text{F} \approx 295\ \mu\text{F} $$
+
+**Paso 5. Calcula la corriente de la fuente antes y después.** Antes, $I_{\text{ef}} = \dfrac{P}{V_{\text{ef}} \cdot \text{fp}} = \dfrac{1200}{120 \cdot 0.6} \approx 16.67\ \text{A}$. Después, con factor de potencia 1, $\dfrac{1200}{120 \cdot 1} = 10\ \text{A}$.
+
+**Comprobación.** Por el camino de ida, con 294.7 μF: $Q_C = -\omega C \cdot V_{\text{ef}}^2 = -120\pi \cdot 294.7 \times 10^{-6} \cdot 120^2 \approx -1600\ \text{var}$. Coincide.
+
+**Respuesta:** $\boxed{C = 295\ \mu\text{F}}$. La corriente de la fuente baja de $\boxed{16.7\ \text{A}}$ a $\boxed{10\ \text{A}}$
+
+La carga sigue tomando sus 16.7 A. Lo que bajó es la corriente de la fuente y de los cables que llegan hasta el capacitor.
+
+### Ejemplo 2. Llevarlo a 0.8
+
+**Enunciado.** Con la misma carga y la misma fuente, calcula el capacitor que deja el factor de potencia del conjunto en 0.8 en atraso, y la corriente de la fuente.
+
+**Paso 1. Calcula la potencia reactiva nueva.** $\arccos(0.8) \approx 36.87^\circ$ y $\tan(36.87^\circ) \approx 0.75$.
+
+$$ Q_{\text{nueva}} = P \cdot \tan\theta_{\text{nueva}} \approx 1200 \cdot 0.75 = 900\ \text{var} $$
+
+**Paso 2. Calcula lo que tiene que absorber el capacitor.** $Q_{\text{carga}}$ es la del Ejemplo 1.
+
+$$ Q_C = Q_{\text{nueva}} - Q_{\text{carga}} = 900 - 1600 = -700\ \text{var} $$
+
+**Paso 3. Despeja la capacitancia.**
+
+$$ C = \frac{700}{120\pi \cdot 120^2}\ \text{F} \approx 128.9\ \mu\text{F} \approx 129\ \mu\text{F} $$
+
+**Paso 4. Calcula la corriente de la fuente.** $I_{\text{ef}} = \dfrac{1200}{120 \cdot 0.8} = 12.5\ \text{A}$.
+
+**Comprobación.** Con el triángulo nuevo: $|\mathbf{S}| = \sqrt{1200^2 + 900^2} = 1500\ \text{VA}$, y $\dfrac{1500\ \text{VA}}{120\ \text{V}} = 12.5\ \text{A}$. Coincide. Es el triángulo discontinuo de la segunda figura.
+
+**Respuesta:** $\boxed{C = 129\ \mu\text{F}}$ y la corriente de la fuente queda en $\boxed{12.5\ \text{A}}$
+
+Compara con el Ejemplo 1. Con menos de la mitad del capacitor, la corriente ya bajó de 16.7 A a 12.5 A. Llegar hasta 10 A cuesta más del doble. Por eso muchas veces se corrige hasta un valor alto y no hasta 1.
+
+## Errores comunes
+
+:::cuidado
+- **Poner el capacitor en serie.** En serie cambia el voltaje de la carga, y la carga deja de trabajar como debe. Va en paralelo.
+- **Creer que la corrección cambia la carga.** Su corriente, su $P$ y su $Q$ no cambian. Tampoco cambia la potencia activa que entrega la fuente.
+- **Usar $f$ en lugar de $\omega$.** La fórmula lleva rad/s. Con 60 Hz, $\omega = 120\pi\ \text{rad/s}$.
+- **Usar la amplitud en $V_{\text{ef}}^2$.** Es el valor eficaz. Con la amplitud, el capacitor sale la mitad de lo que hace falta.
+- **Restar factores de potencia.** Lo que se resta son potencias reactivas: $Q_C = Q_{\text{nueva}} - Q_{\text{carga}}$.
+- **Perder el signo de $Q_C$.** Es negativa. La capacitancia, que lleva $-Q_C$, sale positiva.
+:::
+
+## En la práctica
+
+:::practica
+Las fábricas con muchos motores instalan grupos de capacitores, que se llaman bancos de capacitores, junto a sus cargas o a la entrada de la instalación. Suelen conectarse por pasos, más o menos capacitores según cuántos motores estén trabajando, justamente para no pasarse.
+
+Los capacitores de estos ejemplos son de papel: sirven para aprender la cuenta. En una instalación real, el capacitor se elige de catálogo, por su potencia reactiva en kvar y su voltaje.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+¿Qué capacitancia tiene un capacitor que, conectado a 220 V eficaces y 60 Hz, absorbe $-500$ var?
+
+:::solucion
+**Paso 1.** La frecuencia angular es $\omega = 2\pi \cdot 60 = 120\pi\ \text{rad/s}$.
+
+**Paso 2.** Despeja de $Q_C = -\omega C \cdot V_{\text{ef}}^2$. Voltamperios reactivos entre radianes por segundo por voltios al cuadrado da faradios.
+
+$$ C = \frac{-Q_C}{\omega \cdot V_{\text{ef}}^2} = \frac{500}{120\pi \cdot 220^2}\ \text{F} \approx 27.40\ \mu\text{F} \approx 27.4\ \mu\text{F} $$
+
+**Comprobación.** Por el camino de ida: $-120\pi \cdot 27.40 \times 10^{-6} \cdot 220^2 \approx -500\ \text{var}$. Coincide.
+
+**Respuesta:** $\boxed{C = 27.4\ \mu\text{F}}$
+:::
+
+### Ejercicio 2 (nivel 2)
+
+Una carga de 4 kW con un factor de potencia de 0.8 en atraso está conectada a 240 V eficaces y 60 Hz.
+
+a) Calcula el capacitor en paralelo que lleva el factor de potencia del conjunto a 1.
+
+b) Calcula el valor eficaz de la corriente de la fuente antes y después.
+
+:::solucion
+**Paso 1.** Para el literal a), la potencia reactiva de la carga: $\arccos(0.8) \approx 36.87^\circ$ y $\tan(36.87^\circ) \approx 0.75$.
+
+$$ Q_{\text{carga}} \approx 4000 \cdot 0.75 = 3000\ \text{var} = 3\ \text{kvar} $$
+
+**Paso 2.** Con factor de potencia 1, $Q_{\text{nueva}} = 0$, así que $Q_C = 0 - 3000 = -3000\ \text{var}$.
+
+**Paso 3.** Despeja la capacitancia.
+
+$$ C = \frac{3000}{120\pi \cdot 240^2}\ \text{F} \approx 138.2\ \mu\text{F} \approx 138\ \mu\text{F} $$
+
+**Paso 4.** Para el literal b), antes: $I_{\text{ef}} = \dfrac{4000}{240 \cdot 0.8} \approx 20.83\ \text{A}$. Después: $\dfrac{4000}{240 \cdot 1} \approx 16.67\ \text{A}$.
+
+**Comprobación.** Las dos corrientes tienen que estar en la proporción del factor de potencia: $20.83 \cdot 0.8 \approx 16.67$. Coincide. Y el capacitor, por el camino de ida: $-120\pi \cdot 138.2 \times 10^{-6} \cdot 240^2 \approx -3000\ \text{var}$.
+
+**Respuesta:** a) $\boxed{C = 138\ \mu\text{F}}$ b) la corriente de la fuente baja de $\boxed{20.8\ \text{A}}$ a $\boxed{16.7\ \text{A}}$
+:::
+
+### Ejercicio 3 (nivel 3)
+
+Una carga de impedancia $\mathbf{Z} = (6 + j8)\ \Omega$ está conectada a una fuente de 100 V eficaces con $\omega = 1000\ \text{rad/s}$.
+
+a) Calcula la potencia compleja de la carga y su factor de potencia.
+
+b) Calcula el capacitor en paralelo que deja el factor de potencia del conjunto en 0.9 en atraso.
+
+c) ¿Qué pasa si en su lugar se conecta un capacitor de 100 μF?
+
+:::solucion
+**Paso 1.** Para el literal a), usa $\mathbf{S} = \dfrac{V_{\text{ef}}^2}{\mathbf{Z}^*}$ con $\mathbf{Z}^* = (6 - j8)\ \Omega$.
+
+$$ \mathbf{S} = \frac{100^2}{6 - j8} = \frac{10000 \cdot (6 + j8)}{6^2 + 8^2} = \frac{10000 \cdot (6 + j8)}{100} = (600 + j800)\ \text{VA} $$
+
+Su módulo es $\sqrt{600^2 + 800^2} = 1000\ \text{VA}$, y $\text{fp} = \dfrac{600}{1000} = 0.6$, en atraso porque $Q$ es positiva.
+
+**Paso 2.** Para el literal b), la potencia reactiva nueva: $\arccos(0.9) \approx 25.84^\circ$ y $\tan(25.84^\circ) \approx 0.4843$.
+
+$$ Q_{\text{nueva}} \approx 600 \cdot 0.4843 \approx 290.6\ \text{var} $$
+
+**Paso 3.** Lo que absorbe el capacitor y su capacitancia.
+
+$$ Q_C = 290.6 - 800 = -509.4\ \text{var} \qquad C = \frac{509.4}{1000 \cdot 100^2}\ \text{F} \approx 50.94\ \mu\text{F} \approx 50.9\ \mu\text{F} $$
+
+**Paso 4.** Para el literal c), calcula lo que absorbe el capacitor de 100 μF.
+
+$$ Q_C = -\omega C \cdot V_{\text{ef}}^2 = -1000 \cdot 100 \times 10^{-6} \cdot 100^2 = -1000\ \text{var} $$
+
+**Paso 5.** Suma: $Q_{\text{nueva}} = 800 + (-1000) = -200\ \text{var}$. La fuente entrega $(600 - j200)\ \text{VA}$, con módulo $\sqrt{600^2 + 200^2} \approx 632.5\ \text{VA}$.
+
+$$ \text{fp} = \frac{600}{632.5} \approx 0.949 $$
+
+$Q$ es negativa: es en adelanto. El capacitor es demasiado grande y el conjunto quedó capacitivo.
+
+**Comprobación.** Para el literal b), el triángulo nuevo: $\sqrt{600^2 + 290.6^2} \approx 666.7\ \text{VA}$ y $\dfrac{600}{666.7} \approx 0.9$. Coincide. Para el literal c), la corriente de la fuente es $\dfrac{632.5\ \text{VA}}{100\ \text{V}} \approx 6.32\ \text{A}$, menos que los 10 A de la carga sola pero más que los 6 A que bastarían con factor de potencia 1.
+
+**Respuesta:** a) $\boxed{\mathbf{S} = (600 + j800)\ \text{VA}}$ y $\boxed{\text{fp} = 0.6\ \text{en atraso}}$ b) $\boxed{C = 50.9\ \mu\text{F}}$ c) el conjunto queda con $\boxed{\text{fp} = 0.949\ \text{en adelanto}}$: se pasó
+:::
+
+## Resumen
+
+- El factor de potencia de una carga inductiva se corrige con un capacitor en paralelo. La carga no cambia.
+- El capacitor absorbe $Q_C = -\omega C \cdot V_{\text{ef}}^2$, negativa, y nada de potencia activa.
+- La fuente entrega la misma $P$ y $Q_{\text{nueva}} = Q_{\text{carga}} + Q_C$.
+- Para un factor de potencia deseado: $Q_C = P \cdot \tan\theta_{\text{nueva}} - P \cdot \tan\theta_{\text{carga}}$ y $C = \dfrac{-Q_C}{\omega \cdot V_{\text{ef}}^2}$.
+- Se gana una corriente menor en la fuente y en los cables. Con un capacitor demasiado grande, el conjunto queda en adelanto.

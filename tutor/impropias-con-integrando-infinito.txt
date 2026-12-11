@@ -1,0 +1,148 @@
+# Integrales impropias con integrando infinito
+
+En esta lección aprendes el otro tipo de integral impropia: el intervalo es finito, pero la función se dispara al infinito en algún punto, como $\dfrac{1}{\sqrt{x}}$ en $x = 0$. La región es infinitamente alta y, otra vez, su área puede ser un número.
+
+## La idea
+
+La idea es la misma de la lección anterior. Te detienes un poco antes del punto malo, integras y acercas ese punto de corte al punto malo con un límite. Si el área se acerca a un número, converge.
+
+![y = 1/√x entre 0 y 1, con la asíntota x = 0](fig-impropias-con-integrando-infinito-01.svg)
+<!-- FIGURA:
+Tipo: gráfica, ancho 340.
+Elementos: eje x de −0.2 a 1.4 con marcas en 0.5 y 1. Eje y de −0.3 a 6 con marcas en 1, 2, 3, 4 y 5. La curva y = 1/√x en línea continua, de x = 0.03 (y ≈ 5.77) a x = 1.3. Región con rayado diagonal entre la curva y el eje x, de x = 0.03 a x = 1. La asíntota x = 0 es el propio eje y: no se dibuja aparte.
+Valores: las marcas de los ejes llevan sus números.
+Flechas: solo las puntas de los ejes.
+Etiquetas: "x = 0" junto a la asíntota, arriba a la izquierda. "área = 2" dentro de la región, cerca de (0.6, 0.6). "y = 1/√x" junto a la curva, arriba a la derecha. Ejes con su letra junto a la punta.
+-->
+
+:::analogia
+Es como una antena muy delgada que se pierde de vista hacia arriba. Es infinitamente alta, pero tan delgada que la pintura que necesita es una cantidad fija.
+:::
+
+## Cómo se escribe
+
+Si $f$ se va al infinito en $a$:
+
+$$ \int_a^b f(x)\,dx = \lim_{c \to a^+}\int_c^b f(x)\,dx $$
+
+Si se va al infinito en $b$, el límite es $c \to b^-$. Si el punto malo está **dentro** del intervalo, en $d$, se parte en $d$ y las dos partes deben converger:
+
+$$ \int_a^b f(x)\,dx = \int_a^d f(x)\,dx + \int_d^b f(x)\,dx $$
+
+Antes de integrar, revisa siempre si el integrando tiene una asíntota vertical entre $a$ y $b$. El segundo teorema fundamental solo vale para funciones continuas en todo el intervalo.
+
+:::idea
+Si $f$ se va al infinito en un punto del intervalo, la integral es un límite que se acerca a ese punto. Si el punto está adentro, se parte ahí. Converge solo si cada parte converge.
+:::
+
+## Ejemplo guiado
+
+**Enunciado.** Decide si convergen a) $\int_0^1 \dfrac{dx}{\sqrt{x}}$ y b) $\int_0^1 \dfrac{dx}{x}$.
+
+**Paso 1. a).** $\int_c^1 x^{-1/2}\,dx = 2\sqrt{x}\Big|_c^1 = 2 - 2\sqrt{c}$. Con $c \to 0^+$: 2.
+
+**Paso 2. b).** $\int_c^1 \dfrac{dx}{x} = \ln 1 - \ln c = -\ln c$. Con $c \to 0^+$, $\ln c \to -\infty$: diverge.
+
+**Comprobación.** En a), con $c = 0.0001$: $2 - 2(0.01) = 1.98$. En b), con $c = 0.0001$: $-\ln 0.0001 \approx 9.2$, y sigue creciendo.
+
+**Respuesta:** a) $\boxed{\text{converge a } 2}$; b) $\boxed{\text{diverge}}$
+
+## Errores comunes
+
+:::cuidado
+- **No ver el punto malo.** Una asíntota dentro del intervalo convierte la integral en impropia, aunque los límites sean números normales.
+- **Evaluar la antiderivada en el punto malo.** Se evalúa en $c$ y se toma el límite.
+- **Juntar las dos partes antes de ver si cada una converge.** Si una diverge, la integral diverge, aunque la otra dé un número.
+:::
+
+## En la práctica
+
+:::practica
+El campo eléctrico de una carga puntual crece sin fin al acercarse a ella. Una integral que suma su efecto hasta la carga misma tiene ese tipo de punto, y decidir si converge dice si el modelo da un número con sentido físico o si hay que cambiarlo cerca de la carga.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+Calcula $\int_0^8 x^{-1/3}\,dx$.
+
+:::solucion
+**Paso 1.** El integrando se va al infinito en 0. $\int_c^8 x^{-1/3}\,dx = \dfrac{3}{2}x^{2/3}\Big|_c^8 = \dfrac{3}{2}\left(4 - c^{2/3}\right)$.
+
+**Paso 2.** Con $c \to 0^+$: $\dfrac{3}{2} \cdot 4 = 6$.
+
+**Comprobación.** $8^{2/3} = \left(\sqrt[3]{8}\right)^2 = 4$.
+
+**Respuesta:** $\boxed{6}$
+:::
+
+### Ejercicio 2 (nivel 2)
+
+Calcula $\int_0^1 \ln x\,dx$.
+
+:::solucion
+**Paso 1.** $\ln x \to -\infty$ en 0. Una antiderivada es $x\ln x - x$ (de "Integración por partes").
+
+**Paso 2.** $\int_c^1 \ln x\,dx = (0 - 1) - (c\ln c - c)$.
+
+**Paso 3. Límite.** $c\ln c \to 0$ ("Otras formas indeterminadas") y $c \to 0$: queda $-1$.
+
+**Comprobación.** $\ln x$ es negativo en $(0, 1)$: la integral debe ser negativa, y lo es.
+
+**Respuesta:** $\boxed{-1}$
+:::
+
+### Ejercicio 3 (nivel 2)
+
+Un compañero calcula $\int_{-1}^{1}\dfrac{dx}{x^2} = -\dfrac{1}{x}\Big|_{-1}^{1} = -1 - 1 = -2$. ¿Qué está mal? ¿Converge?
+
+:::solucion
+**Paso 1. La señal.** $\dfrac{1}{x^2}$ es positiva, así que su integral no puede ser negativa. Algo falla.
+
+**Paso 2. El punto malo.** $\dfrac{1}{x^2}$ se va al infinito en 0, que está dentro del intervalo. Hay que partir en 0.
+
+**Paso 3. Una mitad.** $\int_c^1 x^{-2}\,dx = -1 + \dfrac{1}{c} \to \infty$ cuando $c \to 0^+$. Esa mitad diverge, así que toda la integral diverge.
+
+**Comprobación.** El segundo teorema fundamental pide $f$ continua en todo $[-1, 1]$, y $\dfrac{1}{x^2}$ no lo es en 0.
+
+**Respuesta:** se usó el teorema donde no vale; la integral $\boxed{\text{diverge}}$.
+:::
+
+### Ejercicio 4 (nivel 2)
+
+Calcula $\int_0^1 \dfrac{dx}{\sqrt{1 - x^2}}$.
+
+:::solucion
+**Paso 1.** El integrando se va al infinito en $x = 1$. $\int_0^c \dfrac{dx}{\sqrt{1 - x^2}} = \arcsin c - 0$.
+
+**Paso 2.** Con $c \to 1^-$: $\arcsin 1 = \dfrac{\pi}{2}$.
+
+**Comprobación.** $\dfrac{\pi}{2} \approx 1.571$: mayor que 1, porque el integrando vale al menos 1 en todo el intervalo.
+
+**Respuesta:** $\boxed{\dfrac{\pi}{2}}$
+:::
+
+### Ejercicio 5 (nivel 3)
+
+Calcula $\int_0^2 \dfrac{dx}{(x - 1)^{2/3}}$.
+
+:::solucion
+**Paso 1. Punto malo.** En $x = 1$, adentro. Se parte en 1. Una antiderivada es $3(x - 1)^{1/3}$, que existe también para $x < 1$ (la raíz cúbica de un negativo es negativa).
+
+**Paso 2. Izquierda.** $\int_0^c = 3(c - 1)^{1/3} - 3(-1)^{1/3} = 3(c - 1)^{1/3} + 3 \to 3$ cuando $c \to 1^-$.
+
+**Paso 3. Derecha.** $\int_c^2 = 3(1)^{1/3} - 3(c - 1)^{1/3} \to 3$ cuando $c \to 1^+$.
+
+**Paso 4.** Las dos convergen: total 6.
+
+**Comprobación.** El integrando es simétrico respecto de $x = 1$, así que las dos mitades debían ser iguales.
+
+**Respuesta:** $\boxed{6}$
+:::
+
+## Resumen
+
+- Si $f$ se va al infinito en un extremo, se integra hasta $c$ y se toma el límite.
+- Si el punto malo está adentro, se parte ahí; cada parte debe converger.
+- Antes de usar $F(b) - F(a)$, revisa que $f$ sea continua en todo el intervalo.

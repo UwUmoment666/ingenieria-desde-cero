@@ -1,0 +1,212 @@
+# Tuplas
+
+Un punto del plano son dos números, $x$ e $y$, que siempre van juntos y en ese orden. Una fecha son tres. Para datos así, que forman una unidad y no cambian, Python tiene la tupla. En esta lección ves cómo se usa y por fin escribes funciones que devuelven más de un valor.
+
+## La idea
+
+Una **tupla** guarda valores en orden, como una lista, pero **no se puede cambiar**: no se le añaden, quitan ni reemplazan elementos. Si necesitas otra tupla, creas una nueva.
+
+Que no cambie es una ventaja. Una tupla dice "estos valores van juntos y así quedan": las coordenadas de un punto, el día, mes y año de una fecha, el resultado de una función que calcula dos cosas.
+
+:::analogia
+Una lista es una pizarra: puedes borrar y escribir. Una tupla es una placa grabada: se lee igual que la pizarra, pero lo grabado no se cambia.
+:::
+
+## Cómo se escribe
+
+```python
+punto = (3.0, 4.0)
+fecha = (10, 12, 2026)
+solo_uno = (5,)
+```
+
+- Los elementos van entre paréntesis, separados por comas. Una tupla de un elemento necesita la coma final: `(5)` es solo el número 5 entre paréntesis.
+- Se lee como una lista: `punto[0]`, `punto[-1]`, rebanadas, `len`, `in`, `for`.
+- Asignar un elemento da `TypeError: 'tuple' object does not support item assignment`.
+
+**Desempaquetar.** Una tupla se puede repartir en variables, una por elemento:
+
+```python
+x, y = punto
+```
+
+Así funciona también el intercambio de dos variables sin auxiliar: `a, b = b, a`.
+
+**Devolver varios valores.** `return a, b` devuelve una tupla con los dos valores, y quien llama la desempaqueta: `minimo, maximo = calcular_minimo_y_maximo(lista)`.
+
+:::idea
+Una tupla es como una lista, pero no se puede cambiar. Se escribe entre paréntesis, con coma final si tiene un solo elemento. `x, y = punto` la desempaqueta, y `return a, b` devuelve una tupla con varios valores.
+:::
+
+## Ejemplo guiado
+
+**Enunciado.** Un punto está a una distancia $r = 10$ del origen, con un ángulo de 30° respecto al eje x. Escribe una función que reciba $r$ y el ángulo en grados y devuelva las coordenadas $(x, y)$, con $x = r\cos\theta$ e $y = r\sin\theta$, redondeadas a tres decimales.
+
+**Paso 1. La función.** Calcula las dos coordenadas y las devuelve juntas, en una tupla:
+
+```python
+import math
+
+
+def convertir_polar_a_rectangular(r, angulo):
+    """Pasa coordenadas polares a rectangulares.
+
+    Recibe la distancia r y el ángulo en grados.
+    Devuelve (x, y) redondeadas a tres decimales.
+    """
+    theta = math.radians(angulo)  # rad
+    x = round(r * math.cos(theta), 3)
+    y = round(r * math.sin(theta), 3)
+    return x, y
+
+
+punto = convertir_polar_a_rectangular(10, 30)
+print(punto)
+x, y = convertir_polar_a_rectangular(10, 30)
+print(f"x = {x}, y = {y}")
+```
+
+```salida
+(8.66, 5.0)
+x = 8.66, y = 5.0
+```
+
+**Paso 2. Las dos formas de recibirla.** `punto` guarda la tupla entera, que se muestra entre paréntesis. `x, y = ...` la reparte en dos variables.
+
+**Comprobación.** $10 \cos 30° = 10 \cdot 0.86603 = 8.660$ y $10 \sin 30° = 5$. Además $8.66^2 + 5^2 = 74.996 + 25 = 99.996$, casi exactamente $r^2 = 100$: la diferencia viene del redondeo a tres decimales.
+
+**Respuesta:** $(8.66, 5.0)$.
+
+## Errores comunes
+
+:::cuidado
+- **Querer cambiar un elemento.** Da `TypeError`. Si hace falta cambiar, la colección es una lista.
+- **Olvidar la coma de una tupla de un elemento.** `(5)` es un número; `(5,)` es una tupla.
+- **Desempaquetar con el número equivocado de variables.** `x, y = (1, 2, 3)` da `ValueError: too many values to unpack (expected 2, got 3)`; las versiones viejas de Python no dicen el `got 3`.
+- **Recibir una tupla y usarla como número.** Si la función devuelve dos valores, `resultado + 1` falla: hay que desempaquetar primero.
+:::
+
+## En la práctica
+
+:::practica
+Las tuplas aparecen sin que las pidas: cada `return a, b` crea una, y `for clave, valor in diccionario.items()`, que verás en la lección de diccionarios, desempaqueta tuplas en cada vuelta. Cuando un dato tenga partes fijas, como (hora, lectura) o (fila, columna), una tupla lo deja claro.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+¿Qué muestra este programa?
+
+```python
+p = (3, 4)
+x, y = p
+print(x, y)
+print(p[0], p[-1], len(p))
+a, b = 1, 2
+a, b = b, a
+print(a, b)
+```
+
+:::solucion
+**Paso 1.** `x, y = p` reparte: `x` vale 3 e `y` vale 4.
+
+**Paso 2.** `p[0]` es 3, `p[-1]` es 4 y la tupla tiene 2 elementos.
+
+**Paso 3.** `a, b = b, a` arma la tupla `(2, 1)` y la desempaqueta: los valores se intercambian.
+
+**Comprobación.** El intercambio funciona sin variable auxiliar porque la tupla de la derecha se arma completa antes de asignar.
+
+**Respuesta:**
+
+```salida
+3 4
+3 4 2
+2 1
+```
+:::
+
+### Ejercicio 2 (nivel 2)
+
+Este programa tiene un error a propósito. ¿Qué dice el mensaje y cómo se consigue el punto (3, 5)?
+
+```python
+punto = (3, 4)
+punto[1] = 5
+print(punto)
+```
+
+```salida
+TypeError: 'tuple' object does not support item assignment
+```
+
+:::solucion
+**Paso 1.** El mensaje dice que una tupla no admite asignar un elemento: no se puede cambiar.
+
+**Paso 2.** Se crea una tupla nueva con el valor que se quiere, y se asigna al mismo nombre:
+
+```python
+punto = (3, 4)
+punto = (punto[0], 5)
+print(punto)
+```
+
+```salida
+(3, 5)
+```
+
+**Comprobación.** La tupla `(3, 4)` no cambió: el nombre `punto` pasó a apuntar a otra tupla, como en la reasignación de la Unidad 3.
+
+**Respuesta:** una tupla no se cambia; se crea otra, `(punto[0], 5)`.
+:::
+
+### Ejercicio 3 (nivel 3)
+
+Escribe una función `calcular_minimo_y_maximo(lista)` que, con un solo `for`, devuelva el mínimo y el máximo. Úsala con las lecturas `[12.5, 11.9, 13.2, 12.1]` y muestra el rango (máximo menos mínimo) con un decimal. Debe mostrar:
+
+```salida
+Mínimo: 11.9, máximo: 13.2
+Rango: 1.3
+```
+
+:::solucion
+**Paso 1.** Las recetas del máximo y del mínimo van en el mismo ciclo, y la función devuelve los dos:
+
+```python
+def calcular_minimo_y_maximo(lista):
+    """Devuelve (mínimo, máximo) de una lista no vacía."""
+    minimo = lista[0]
+    maximo = lista[0]
+    for valor in lista:
+        if valor < minimo:
+            minimo = valor
+        if valor > maximo:
+            maximo = valor
+    return minimo, maximo
+
+
+lecturas = [12.5, 11.9, 13.2, 12.1]
+minimo, maximo = calcular_minimo_y_maximo(lecturas)
+print(f"Mínimo: {minimo}, máximo: {maximo}")
+print(f"Rango: {maximo - minimo:.1f}")
+```
+
+```salida
+Mínimo: 11.9, máximo: 13.2
+Rango: 1.3
+```
+
+**Paso 2.** El rango se muestra con un decimal porque $13.2 - 11.9$ como flotante no da 1.3 exacto.
+
+**Comprobación.** `min(lecturas)` y `max(lecturas)` dan 11.9 y 13.2.
+
+**Respuesta:** el programa de arriba.
+:::
+
+## Resumen
+
+- Una tupla guarda valores en orden y no se puede cambiar.
+- Se escribe entre paréntesis; con un solo elemento, `(5,)`.
+- Se lee como una lista: índices, rebanadas, `len`, `in`, `for`.
+- `x, y = punto` desempaqueta; `a, b = b, a` intercambia.
+- `return a, b` devuelve una tupla, y quien llama la desempaqueta.

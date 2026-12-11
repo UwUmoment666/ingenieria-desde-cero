@@ -1,0 +1,151 @@
+# Fracciones parciales con factores lineales
+
+En esta lección aprendes a integrar fracciones como $\dfrac{5x - 1}{x^2 - x - 2}$. La técnica es la contraria de sumar fracciones: en vez de juntar $\dfrac{3}{x - 2} + \dfrac{2}{x + 1}$ en una sola, se parte una fracción complicada en varias simples, y cada simple se integra con un logaritmo.
+
+## La idea
+
+Si sumas $\dfrac{3}{x - 2} + \dfrac{2}{x + 1}$ con común denominador, obtienes $\dfrac{5x - 1}{(x - 2)(x + 1)}$. Integrar la suma es fácil: cada término da un logaritmo. Integrar la fracción junta no lo es. Así que se hace el camino de vuelta: dada la fracción junta, se buscan los numeradores de las simples.
+
+:::analogia
+Es como deshacer una mezcla de pinturas. Si sabes que el verde salió de azul y amarillo, puedes averiguar cuánto de cada uno se usó. El denominador te dice qué colores hay; los numeradores, cuánto de cada uno.
+:::
+
+## Cómo se escribe
+
+Para $\int\dfrac{p(x)}{q(x)}\,dx$, con $p$ y $q$ polinomios:
+
+1. **Grados.** Si el grado de $p$ es mayor o igual que el de $q$, primero se divide (como en "División de polinomios y completar el cuadrado"): queda un polinomio más una fracción con el grado de arriba menor.
+2. **Factorizar** $q(x)$.
+3. **Escribir la forma**, con coeficientes por hallar. Los coeficientes se llaman $A$, $B$ y $D$, saltando la $C$, que es la de integración.
+   - Por cada factor $(x - r)$ distinto: $\dfrac{A}{x - r}$.
+   - Por un factor repetido $(x - r)^2$: $\dfrac{A}{x - r} + \dfrac{B}{(x - r)^2}$.
+4. **Hallar los coeficientes.** Se multiplica todo por $q(x)$ y se dan a $x$ los valores de las raíces: cada raíz anula todos los términos menos uno. Si falta alguno, se comparan coeficientes de una potencia de $x$.
+5. **Integrar.** $\int\dfrac{A}{x - r}\,dx = A\ln\lvert x - r\rvert$ y $\int\dfrac{B}{(x - r)^2}\,dx = -\dfrac{B}{x - r}$.
+
+:::idea
+Una fracción con denominador en factores lineales se parte en una suma de fracciones simples: $\dfrac{A}{x - r}$ por cada factor y, si se repite, también $\dfrac{B}{(x - r)^2}$. Los coeficientes salen dando a $x$ los valores de las raíces. Cada simple se integra con un logaritmo o una potencia.
+:::
+
+## Ejemplo guiado
+
+**Enunciado.** Calcula a) $\int\dfrac{5x - 1}{x^2 - x - 2}\,dx$ y b) $\int\dfrac{x + 3}{(x - 1)^2}\,dx$.
+
+**Paso 1. a), factorizar.** $x^2 - x - 2 = (x - 2)(x + 1)$. Grado de arriba 1, de abajo 2: no se divide.
+
+**Paso 2. a), forma.** $\dfrac{5x - 1}{(x - 2)(x + 1)} = \dfrac{A}{x - 2} + \dfrac{B}{x + 1}$, así que $5x - 1 = A(x + 1) + B(x - 2)$.
+
+**Paso 3. a), raíces.** Con $x = 2$: $9 = 3A$, $A = 3$. Con $x = -1$: $-6 = -3B$, $B = 2$.
+
+**Paso 4. a), integrar.** $3\ln\lvert x - 2\rvert + 2\ln\lvert x + 1\rvert + C$.
+
+**Paso 5. b), forma.** $\dfrac{x + 3}{(x - 1)^2} = \dfrac{A}{x - 1} + \dfrac{B}{(x - 1)^2}$, así que $x + 3 = A(x - 1) + B$.
+
+**Paso 6. b), coeficientes.** Con $x = 1$: $B = 4$. Comparando lo que multiplica a $x$: $A = 1$.
+
+**Paso 7. b), integrar.** $\ln\lvert x - 1\rvert + 4\int(x - 1)^{-2}\,dx = \ln\lvert x - 1\rvert - \dfrac{4}{x - 1} + C$.
+
+**Comprobación.** a) $\dfrac{3}{x - 2} + \dfrac{2}{x + 1} = \dfrac{3(x + 1) + 2(x - 2)}{(x - 2)(x + 1)} = \dfrac{5x - 1}{x^2 - x - 2}$. b) $\dfrac{d}{dx}\left[\ln\lvert x - 1\rvert - \dfrac{4}{x - 1}\right] = \dfrac{1}{x - 1} + \dfrac{4}{(x - 1)^2} = \dfrac{x - 1 + 4}{(x - 1)^2}$.
+
+**Respuesta:** a) $\boxed{3\ln\lvert x - 2\rvert + 2\ln\lvert x + 1\rvert + C}$; b) $\boxed{\ln\lvert x - 1\rvert - \dfrac{4}{x - 1} + C}$
+
+## Errores comunes
+
+:::cuidado
+- **No dividir primero.** Si el grado de arriba no es menor, las fracciones simples no alcanzan (ejercicio 4).
+- **Olvidar un término del factor repetido.** $(x - 1)^2$ pide $\dfrac{A}{x - 1}$ **y** $\dfrac{B}{(x - 1)^2}$.
+- **Integrar $\dfrac{B}{(x - r)^2}$ como logaritmo.** Es una potencia: da $-\dfrac{B}{x - r}$.
+- **Llamar $C$ a un coeficiente.** Choca con la constante de integración; por eso se usa $D$.
+:::
+
+## En la práctica
+
+:::practica
+En ingeniería de control y en el análisis de señales, que vienen en materias posteriores a Circuitos, las respuestas de un sistema se escriben como fracciones de polinomios. Partirlas en fracciones simples separa la respuesta en sus partes: cada factor del denominador da una parte que crece, decae u oscila a su propio ritmo. Las cuentas son las de esta lección.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+Calcula $\int\dfrac{dx}{x^2 - 1}$.
+
+:::solucion
+**Paso 1.** $\dfrac{1}{(x - 1)(x + 1)} = \dfrac{A}{x - 1} + \dfrac{B}{x + 1}$: $1 = A(x + 1) + B(x - 1)$.
+
+**Paso 2.** $x = 1$: $A = \dfrac{1}{2}$. $x = -1$: $B = -\dfrac{1}{2}$.
+
+**Paso 3.** $\dfrac{1}{2}\ln\lvert x - 1\rvert - \dfrac{1}{2}\ln\lvert x + 1\rvert$, que con las leyes del logaritmo es $\dfrac{1}{2}\ln\left\lvert\dfrac{x - 1}{x + 1}\right\rvert$.
+
+**Comprobación.** $\dfrac{1}{2}\left(\dfrac{1}{x - 1} - \dfrac{1}{x + 1}\right) = \dfrac{1}{2} \cdot \dfrac{2}{x^2 - 1} = \dfrac{1}{x^2 - 1}$.
+
+**Respuesta:** $\boxed{\dfrac{1}{2}\ln\left\lvert\dfrac{x - 1}{x + 1}\right\rvert + C}$
+:::
+
+### Ejercicio 2 (nivel 2)
+
+Calcula $\int\dfrac{x + 5}{x^2 + x - 2}\,dx$.
+
+:::solucion
+**Paso 1.** $x^2 + x - 2 = (x - 1)(x + 2)$; $x + 5 = A(x + 2) + B(x - 1)$.
+
+**Paso 2.** $x = 1$: $6 = 3A$, $A = 2$. $x = -2$: $3 = -3B$, $B = -1$.
+
+**Comprobación.** $\dfrac{2}{x - 1} - \dfrac{1}{x + 2} = \dfrac{2(x + 2) - (x - 1)}{(x - 1)(x + 2)} = \dfrac{x + 5}{x^2 + x - 2}$.
+
+**Respuesta:** $\boxed{2\ln\lvert x - 1\rvert - \ln\lvert x + 2\rvert + C}$
+:::
+
+### Ejercicio 3 (nivel 2)
+
+Calcula $\int\dfrac{dx}{x^2(x + 1)}$.
+
+:::solucion
+**Paso 1. Forma.** $x^2$ es repetido: $\dfrac{A}{x} + \dfrac{B}{x^2} + \dfrac{D}{x + 1}$. Así $1 = Ax(x + 1) + B(x + 1) + Dx^2$.
+
+**Paso 2.** $x = 0$: $B = 1$. $x = -1$: $D = 1$. Lo que multiplica a $x^2$: $A + D = 0$, así que $A = -1$.
+
+**Paso 3. Integrar.** $-\ln\lvert x\rvert - \dfrac{1}{x} + \ln\lvert x + 1\rvert + C$.
+
+**Comprobación.** En $x = 1$: $-\dfrac{1}{1} + \dfrac{1}{1} + \dfrac{1}{2} = \dfrac{1}{2}$, y $\dfrac{1}{1^2 \cdot 2} = \dfrac{1}{2}$.
+
+**Respuesta:** $\boxed{-\ln\lvert x\rvert - \dfrac{1}{x} + \ln\lvert x + 1\rvert + C}$
+:::
+
+### Ejercicio 4 (nivel 2)
+
+Calcula $\int\dfrac{x^3}{x^2 - 1}\,dx$.
+
+:::solucion
+**Paso 1. Dividir.** Grado 3 arriba y 2 abajo. $x^3 = x(x^2 - 1) + x$, así que $\dfrac{x^3}{x^2 - 1} = x + \dfrac{x}{x^2 - 1}$.
+
+**Paso 2. La fracción.** Con $u = x^2 - 1$, $du = 2x\,dx$: $\int\dfrac{x}{x^2 - 1}\,dx = \dfrac{1}{2}\ln\lvert x^2 - 1\rvert$. (Con fracciones parciales sale lo mismo: $\dfrac{1}{2}\ln\lvert x - 1\rvert + \dfrac{1}{2}\ln\lvert x + 1\rvert$.)
+
+**Comprobación.** $\dfrac{d}{dx}\left[\dfrac{x^2}{2} + \dfrac{1}{2}\ln\lvert x^2 - 1\rvert\right] = x + \dfrac{x}{x^2 - 1} = \dfrac{x^3 - x + x}{x^2 - 1}$.
+
+**Respuesta:** $\boxed{\dfrac{x^2}{2} + \dfrac{1}{2}\ln\lvert x^2 - 1\rvert + C}$
+:::
+
+### Ejercicio 5 (nivel 3)
+
+Calcula $\int\dfrac{x^2 + 2x - 1}{x^3 - x}\,dx$.
+
+:::solucion
+**Paso 1. Factorizar.** $x^3 - x = x(x - 1)(x + 1)$.
+
+**Paso 2. Forma.** $x^2 + 2x - 1 = A(x - 1)(x + 1) + Bx(x + 1) + Dx(x - 1)$.
+
+**Paso 3. Raíces.** $x = 0$: $-1 = -A$, $A = 1$. $x = 1$: $2 = 2B$, $B = 1$. $x = -1$: $-2 = 2D$, $D = -1$.
+
+**Paso 4. Integrar.** $\ln\lvert x\rvert + \ln\lvert x - 1\rvert - \ln\lvert x + 1\rvert + C$.
+
+**Comprobación.** Lo que multiplica a $x^2$ en el paso 2: $A + B + D = 1 + 1 - 1 = 1$, igual que a la izquierda.
+
+**Respuesta:** $\boxed{\ln\lvert x\rvert + \ln\lvert x - 1\rvert - \ln\lvert x + 1\rvert + C}$
+:::
+
+## Resumen
+
+- Si el grado de arriba no es menor que el de abajo, primero se divide.
+- Cada factor $(x - r)$ da $\dfrac{A}{x - r}$; un factor $(x - r)^2$ da además $\dfrac{B}{(x - r)^2}$.
+- Los coeficientes salen dando a $x$ las raíces; si falta uno, se comparan coeficientes.
+- $\dfrac{A}{x - r}$ se integra con logaritmo, y $\dfrac{B}{(x - r)^2}$ con la regla de la potencia.

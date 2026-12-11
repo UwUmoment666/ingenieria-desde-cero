@@ -1,0 +1,143 @@
+# Integración por cambio de variable
+
+En esta lección aprendes la técnica de integración que más se usa. Sirve cuando el integrando tiene una función "dentro" de otra, como $(x^2 + 1)^5$ o $e^{x^2}$, y por fuera aparece la derivada de la de dentro. Un cambio de nombre convierte la integral en una de la tabla.
+
+## La idea
+
+La regla de la cadena dice que $\dfrac{d}{dx}\left[F(g(x))\right] = F'(g(x))\,g'(x)$. Leída al revés: si el integrando tiene la forma $f(g(x))\,g'(x)$, su antiderivada es $F(g(x))$. La señal es ver una función y, multiplicando, su derivada.
+
+:::analogia
+Es como reconocer una palabra escrita con otra letra. Si en un texto ves "kasa", sabes que es "casa" y la entiendes. El cambio de variable cambia una letra rara ($g(x)$) por una sola, $u$, y la integral se vuelve una que ya sabes leer.
+:::
+
+## Cómo se escribe
+
+Si $u = g(x)$, entonces $du = g'(x)\,dx$, y
+
+$$ \int f(g(x))\,g'(x)\,dx = \int f(u)\,du $$
+
+### Los pasos
+
+1. **Elige $u$**: casi siempre lo de dentro de una potencia, una raíz, una exponencial o una función trigonométrica.
+2. **Calcula $du$**: $du = g'(x)\,dx$.
+3. **Reescribe** toda la integral en $u$. No debe quedar ninguna $x$. Si a $du$ le falta una constante, se ajusta: si $du = 2x\,dx$, entonces $x\,dx = \dfrac{1}{2}du$.
+4. **Integra** en $u$.
+5. **Vuelve a $x$** cambiando $u$ por $g(x)$.
+
+Solo se pueden ajustar constantes. Si a $du$ le falta una $x$, el cambio no sirve tal cual (a veces se despeja $x$ en función de $u$, como en el ejercicio 4).
+
+:::idea
+Si en la integral aparecen $g(x)$ y $g'(x)\,dx$, con $u = g(x)$ y $du = g'(x)\,dx$ la integral queda en $u$. Se integra y se vuelve a $x$. Toda $x$ debe desaparecer antes de integrar.
+:::
+
+## Ejemplo guiado
+
+**Enunciado.** Calcula a) $\int 2x(x^2 + 1)^5\,dx$ y b) $\int\dfrac{x}{x^2 + 4}\,dx$.
+
+**Paso 1. a), elegir $u$.** Lo de dentro de la potencia: $u = x^2 + 1$, $du = 2x\,dx$. El $2x\,dx$ ya está.
+
+**Paso 2. a), integrar.** $\int u^5\,du = \dfrac{u^6}{6} + C = \dfrac{(x^2 + 1)^6}{6} + C$.
+
+**Paso 3. b), elegir $u$.** El denominador: $u = x^2 + 4$, $du = 2x\,dx$. Arriba solo hay $x\,dx = \dfrac{1}{2}du$.
+
+**Paso 4. b), integrar.** $\int\dfrac{1}{u} \cdot \dfrac{1}{2}du = \dfrac{1}{2}\ln\lvert u \rvert + C = \dfrac{1}{2}\ln(x^2 + 4) + C$. Sin valor absoluto, porque $x^2 + 4 > 0$.
+
+**Comprobación.** a) $\dfrac{d}{dx}\left[\dfrac{(x^2 + 1)^6}{6}\right] = \dfrac{6(x^2 + 1)^5 \cdot 2x}{6} = 2x(x^2 + 1)^5$. b) $\dfrac{d}{dx}\left[\dfrac{1}{2}\ln(x^2 + 4)\right] = \dfrac{1}{2} \cdot \dfrac{2x}{x^2 + 4} = \dfrac{x}{x^2 + 4}$.
+
+**Respuesta:** a) $\boxed{\dfrac{(x^2 + 1)^6}{6} + C}$; b) $\boxed{\dfrac{1}{2}\ln(x^2 + 4) + C}$
+
+## Errores comunes
+
+:::cuidado
+- **Dejar $x$ y $u$ mezcladas.** $\int u^5 \cdot x\,dx$ no se puede integrar: toda la integral debe quedar en $u$.
+- **Olvidar el $du$.** Cambiar $(x^2 + 1)^5$ por $u^5$ sin cambiar el $dx$ da un resultado falso.
+- **Ajustar una variable como si fuera constante.** Se puede compensar un 2, no una $x$.
+- **No volver a $x$.** La respuesta va en la variable del enunciado.
+:::
+
+## En la práctica
+
+:::practica
+El cambio de variable es la técnica que más aparece en física e ingeniería, porque muchas cantidades dependen de una función de otra: una señal que se apaga como $e^{-t^2}$, la energía de un resorte que depende del cuadrado de su estiramiento. También es el primer intento cuando no se sabe qué técnica usar.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+Calcula $\int\cos 3x\,dx$.
+
+:::solucion
+**Paso 1.** $u = 3x$, $du = 3\,dx$, así que $dx = \dfrac{1}{3}du$.
+
+**Paso 2.** $\int\cos u \cdot \dfrac{1}{3}du = \dfrac{1}{3}\sin u + C$.
+
+**Comprobación.** $\dfrac{d}{dx}\left[\dfrac{\sin 3x}{3}\right] = \dfrac{3\cos 3x}{3} = \cos 3x$.
+
+**Respuesta:** $\boxed{\dfrac{\sin 3x}{3} + C}$
+:::
+
+### Ejercicio 2 (nivel 2)
+
+Calcula $\int xe^{x^2}\,dx$.
+
+:::solucion
+**Paso 1.** $u = x^2$, $du = 2x\,dx$, así que $x\,dx = \dfrac{1}{2}du$.
+
+**Paso 2.** $\int e^u \cdot \dfrac{1}{2}du = \dfrac{1}{2}e^u + C$.
+
+**Comprobación.** $\dfrac{d}{dx}\left[\dfrac{1}{2}e^{x^2}\right] = \dfrac{1}{2}e^{x^2} \cdot 2x = xe^{x^2}$.
+
+**Respuesta:** $\boxed{\dfrac{1}{2}e^{x^2} + C}$
+:::
+
+### Ejercicio 3 (nivel 2)
+
+Calcula $\int\dfrac{\ln x}{x}\,dx$.
+
+:::solucion
+**Paso 1.** $u = \ln x$, $du = \dfrac{1}{x}dx$. La integral es $\int u\,du$.
+
+**Paso 2.** $\dfrac{u^2}{2} + C$.
+
+**Comprobación.** $\dfrac{d}{dx}\left[\dfrac{(\ln x)^2}{2}\right] = \dfrac{2\ln x}{2} \cdot \dfrac{1}{x} = \dfrac{\ln x}{x}$.
+
+**Respuesta:** $\boxed{\dfrac{(\ln x)^2}{2} + C}$
+:::
+
+### Ejercicio 4 (nivel 2)
+
+Calcula $\int x\sqrt{x - 1}\,dx$.
+
+:::solucion
+**Paso 1.** $u = x - 1$, $du = dx$. Queda una $x$ suelta: de $u = x - 1$, $x = u + 1$.
+
+**Paso 2. Reescribir.** $\int(u + 1)u^{1/2}\,du = \int\left(u^{3/2} + u^{1/2}\right)du$.
+
+**Paso 3. Integrar.** $\dfrac{2}{5}u^{5/2} + \dfrac{2}{3}u^{3/2} + C$.
+
+**Comprobación.** Con $x = 2$ ($u = 1$), la derivada de la respuesta es $u^{3/2} + u^{1/2} = 1 + 1 = 2$, y el integrando es $2\sqrt{1} = 2$.
+
+**Respuesta:** $\boxed{\dfrac{2}{5}(x - 1)^{5/2} + \dfrac{2}{3}(x - 1)^{3/2} + C}$
+:::
+
+### Ejercicio 5 (nivel 3)
+
+Calcula $\int\dfrac{e^x}{1 + e^{2x}}\,dx$.
+
+:::solucion
+**Paso 1. Reconocer.** $e^{2x} = (e^x)^2$. Con $u = e^x$, $du = e^x\,dx$, que está arriba.
+
+**Paso 2.** $\int\dfrac{du}{1 + u^2} = \arctan u + C$.
+
+**Comprobación.** $\dfrac{d}{dx}\left[\arctan(e^x)\right] = \dfrac{e^x}{1 + (e^x)^2} = \dfrac{e^x}{1 + e^{2x}}$.
+
+**Respuesta:** $\boxed{\arctan(e^x) + C}$
+:::
+
+## Resumen
+
+- Señal: dentro del integrando hay una $g(x)$ y, multiplicando, su derivada.
+- $u = g(x)$, $du = g'(x)\,dx$; toda la integral pasa a $u$.
+- Solo se ajustan constantes; una $x$ que sobra se despeja de $u$.
+- Se integra en $u$, se vuelve a $x$ y se comprueba derivando.

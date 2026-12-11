@@ -1,0 +1,154 @@
+# Ley de enfriamiento de Newton
+
+Un café recién servido se enfría rápido al principio y cada vez más despacio. Un refresco sacado de la nevera se calienta igual, al revés. Los dos siguen la misma ley, que es una variante del decaimiento de la lección anterior.
+
+## La idea
+
+Lo que se enfría no es la temperatura sino la diferencia con el ambiente. Si el café está 70 °C por encima del cuarto, pierde calor rápido; si está 5 °C por encima, apenas. La diferencia decae como una exponencial.
+
+:::analogia
+Es como dos tanques de agua conectados por un tubo: cuanto mayor la diferencia de nivel, más rápido pasa el agua, y el flujo se frena a medida que los niveles se igualan.
+:::
+
+## Cómo se escribe
+
+Si $T(t)$ es la temperatura del cuerpo y $T_a$ la del ambiente, constante,
+
+$$ \frac{dT}{dt} = k\,(T - T_a), \qquad k < 0 $$
+
+Con $T(0) = T_0$, es separable en $T - T_a$:
+
+$$ T(t) = T_a + (T_0 - T_a)\,e^{kt} $$
+
+Si el cuerpo está más caliente que el ambiente, $T - T_a > 0$ y $\dfrac{dT}{dt} < 0$: se enfría. Si está más frío, se calienta. En los dos casos se acerca a $T_a$.
+
+:::idea
+$\dfrac{dT}{dt} = k(T - T_a)$ con $k < 0$ da $T = T_a + (T_0 - T_a)\,e^{kt}$. La diferencia con el ambiente decae como una exponencial. Una medición más sirve para hallar $k$.
+:::
+
+## Ejemplo guiado
+
+### Ejemplo 1. Un café
+
+**Enunciado.** Sirves un café a 90 °C en un cuarto a 20 °C. A los 5 min está a 70 °C. ¿Cuándo llega a 40 °C?
+
+**Paso 1. La diferencia.** Empieza en $70$ °C y a los 5 min es $50$ °C: $50 = 70\,e^{5k}$.
+
+**Paso 2.** $k = \tfrac15\ln\dfrac57 = -0.0673$ por minuto.
+
+**Paso 3.** A 40 °C la diferencia es 20 °C: $20 = 70\,e^{kt}$, así que $t = \dfrac{\ln(2/7)}{-0.0673} = 18.6$ min.
+
+**Comprobación.** $T(18.6) = 20 + 70\,e^{-0.0673 \cdot 18.6} = 20 + 70 \cdot 0.286 = 40.0$ °C.
+
+**Respuesta:** $\boxed{18.6 \text{ min}}$
+
+### Ejemplo 2. Hora de la muerte
+
+**Enunciado.** En un cuarto a 20 °C encuentran un cuerpo a 30 °C, y una hora después está a 28 °C. Si al morir estaba a 37 °C, ¿hace cuánto murió?
+
+**Paso 1. $k$.** La diferencia pasó de 10 °C a 8 °C en una hora: $e^{k} = 0.8$, $k = \ln 0.8 = -0.2231$ por hora.
+
+**Paso 2.** Desde la muerte, la diferencia bajó de 17 °C a 10 °C: $10 = 17\,e^{kt}$.
+
+**Paso 3.** $t = \dfrac{\ln(10/17)}{\ln 0.8} = \dfrac{-0.531}{-0.2231} = 2.38$ h.
+
+**Comprobación.** $20 + 17\,e^{-0.2231 \cdot 2.38} = 20 + 17 \cdot 0.588 = 30.0$ °C.
+
+**Respuesta:** $\boxed{2.38 \text{ h antes, unas 2 h 23 min}}$
+
+## Errores comunes
+
+:::cuidado
+- **Poner $T$ donde va $T - T_a$.** La exponencial afecta a la diferencia, no a la temperatura.
+- **Equivocar el signo de $k$.** Con $k < 0$ la diferencia baja; si te sale $k > 0$, revisa el orden de los datos.
+- **Mezclar unidades.** Si mides en minutos, $k$ queda en "por minuto".
+:::
+
+## En la práctica
+
+:::practica
+La ley es una aproximación: vale bien cuando el cuerpo tiene la misma temperatura por dentro y el ambiente no cambia. Por eso los forenses la usan como una estimación, junto con otros datos, y los ingenieros la usan para calcular cuánto tarda en enfriarse una pieza recién fundida.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+Sacas un refresco a 5 °C a un cuarto a 25 °C, con $k = -0.2$ por minuto. ¿A qué temperatura está a los 10 min?
+
+:::solucion
+**Paso 1.** $T = 25 + (5 - 25)\,e^{-0.2 \cdot 10} = 25 - 20\,e^{-2}$.
+
+**Paso 2.** $e^{-2} = 0.1353$, así que $T = 25 - 2.71 = 22.3$ °C.
+
+**Comprobación.** Está entre 5 °C y 25 °C, más cerca del ambiente.
+
+**Respuesta:** $\boxed{22.3 \text{ °C}}$
+:::
+
+### Ejercicio 2 (nivel 1)
+
+Un objeto a 80 °C se deja en un ambiente a 20 °C, con $k = -0.1$ por minuto. ¿Qué temperatura tiene a los 10 min?
+
+:::solucion
+**Paso 1.** $T = 20 + 60\,e^{-1}$.
+
+**Paso 2.** $60 \cdot 0.3679 = 22.1$, así que $T = 42.1$ °C.
+
+**Comprobación.** La diferencia bajó de 60 °C a 22.1 °C, el 36.8 %, que es $e^{-1}$.
+
+**Respuesta:** $\boxed{42.1 \text{ °C}}$
+:::
+
+### Ejercicio 3 (nivel 2)
+
+Una sopa a 80 °C está a 65 °C a los 10 min, en un cuarto a 20 °C. ¿Cuándo llega a 50 °C?
+
+:::solucion
+**Paso 1.** La diferencia pasa de 60 °C a 45 °C en 10 min: $e^{10k} = 0.75$.
+
+**Paso 2.** A 50 °C la diferencia es 30 °C, la mitad: $e^{kt} = 0.5$.
+
+**Paso 3.** $t = 10\,\dfrac{\ln 0.5}{\ln 0.75} = 10 \cdot \dfrac{-0.693}{-0.288} = 24.1$ min.
+
+**Comprobación.** $0.75^{2.41} = 0.500$.
+
+**Respuesta:** $\boxed{24.1 \text{ min}}$
+:::
+
+### Ejercicio 4 (nivel 2)
+
+Verdadero o falso. Justifica. "Según la ley de Newton, un objeto caliente llega exactamente a la temperatura del ambiente en un tiempo finito."
+
+:::solucion
+**Paso 1.** $T - T_a = (T_0 - T_a)\,e^{kt}$.
+
+**Paso 2.** $e^{kt}$ nunca vale cero, así que la diferencia nunca es exactamente cero: se acerca sin llegar.
+
+**Comprobación.** En la práctica la diferencia se vuelve tan pequeña que no se puede medir, pero el modelo no la hace cero.
+
+**Respuesta:** $\boxed{\text{Falso}}$
+:::
+
+### Ejercicio 5 (nivel 3)
+
+Un termómetro marca 100 °C, 70 °C y 50 °C en tres lecturas a intervalos iguales. No conoces la temperatura del ambiente. Hállala.
+
+:::solucion
+**Paso 1.** En cada intervalo la diferencia se multiplica por el mismo número $e^{k\Delta t}$: $\dfrac{70 - T_a}{100 - T_a} = \dfrac{50 - T_a}{70 - T_a}$.
+
+**Paso 2.** $(70 - T_a)^2 = (100 - T_a)(50 - T_a)$, es decir, $4900 - 140T_a + T_a^2 = 5000 - 150T_a + T_a^2$.
+
+**Paso 3.** $10\,T_a = 100$, así que $T_a = 10$ °C.
+
+**Comprobación.** Diferencias 90, 60 y 40 °C: $\dfrac{60}{90} = \dfrac{40}{60} = \dfrac23$.
+
+**Respuesta:** $\boxed{T_a = 10 \text{ °C}}$
+:::
+
+## Resumen
+
+- La rapidez con que cambia la temperatura es proporcional a la diferencia con el ambiente.
+- $\dfrac{dT}{dt} = k(T - T_a)$, con $k < 0$, da $T = T_a + (T_0 - T_a)\,e^{kt}$.
+- Una medición extra da $k$; dos extras pueden dar también $T_a$.
+- La temperatura se acerca a la del ambiente sin alcanzarla.

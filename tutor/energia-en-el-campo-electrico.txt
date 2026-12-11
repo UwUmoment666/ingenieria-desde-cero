@@ -1,0 +1,160 @@
+# Energía en el campo eléctrico
+
+En esta lección calculas cuánta energía guarda un capacitor cargado y descubres dónde está guardada: no en las placas, sino en el campo que hay entre ellas. Es la última lección de la Unidad 1.
+
+## La idea
+
+Cargar un capacitor cuesta trabajo. Al principio es fácil pasar carga de una placa a la otra, porque no hay nada que lo impida. Pero cada carga que pasas aumenta la diferencia de potencial, y la siguiente cuesta un poco más, porque las que ya están la empujan de vuelta.
+
+Ese trabajo no se pierde: queda guardado y el capacitor lo devuelve cuando se descarga, por ejemplo encendiendo el flash de una cámara.
+
+:::analogia
+Piensa en inflar un globo. El primer soplo entra fácil, pero cada soplo nuevo cuesta más, porque el aire que ya está dentro empuja hacia fuera. Todo ese trabajo que hiciste queda guardado en el globo estirado, y sale de golpe si lo sueltas.
+:::
+
+¿Dónde queda guardada la energía? En el campo. Donde hay campo eléctrico hay energía, y donde el campo es más fuerte hay más.
+
+## Cómo se escribe
+
+### La energía de un capacitor
+
+Supón que el capacitor ya tiene una carga $q$, y por eso una diferencia de potencial $\dfrac{q}{C}$. Pasar un poquito más de carga, $dq$, cuesta un trabajo $\dfrac{q}{C}\,dq$, por la lección "Potencial eléctrico". Sumando desde la carga cero hasta la carga final $Q$, con la regla de la potencia:
+
+$$ W = \int_0^Q \frac{q}{C}\,dq = \frac{Q^2}{2C} $$
+
+Con $Q = C\,V$ se puede escribir de tres maneras:
+
+$$ W = \frac{Q^2}{2C} = \frac{1}{2}\,C\,V^2 = \frac{1}{2}\,Q\,V $$
+
+La energía está en joules. El $\dfrac{1}{2}$ aparece porque la diferencia de potencial no valió $V$ todo el tiempo: fue subiendo de cero a $V$.
+
+### La energía en el campo
+
+Toma un capacitor de placas, con área $S$ y separación $d$. Su campo es uniforme, $E = \dfrac{V}{d}$, y su capacitancia es $\dfrac{\varepsilon_0 S}{d}$. Entonces
+
+$$ W = \frac{1}{2} \cdot \frac{\varepsilon_0 S}{d} \cdot (E\,d)^2 = \frac{\varepsilon_0 E^2}{2} \cdot S\,d $$
+
+y $S\,d$ es el volumen entre las placas, donde está el campo. La energía por metro cúbico, la **densidad de energía**, es
+
+$$ w = \frac{\varepsilon_0 E^2}{2} $$
+
+en J/m³. Aunque salió de un capacitor de placas, vale para cualquier campo. Si el campo cambia de un punto a otro, la energía total es la integral en el volumen:
+
+$$ W = \int_v w\,dv $$
+
+![Un capacitor de placas con el campo dentro y una cajita](fig-energia-en-el-campo-electrico-01.svg)
+<!-- FIGURA:
+Tipo: ilustración. Un capacitor de placas visto de canto, su campo y una cajita de volumen.
+Elementos: dos rectángulos horizontales delgados, uno encima del otro, del mismo largo, con su sección rayada en diagonal: son las placas, la de arriba con seis signos + encima y la de abajo con seis signos − debajo. Entre ellas, seis líneas de campo verticales de línea continua, paralelas y a la misma distancia, cada una con una punta de flecha a media línea hacia abajo. Entre la tercera y la cuarta línea de campo, a media altura entre las placas, un cuadrado pequeño destacado con contorno de doble línea: es la cajita.
+Valores: ninguno.
+Flechas: ninguna flecha de corriente. Las puntas de las líneas de campo, ya dichas.
+Etiquetas: a la derecha de la cajita, unido a ella por una línea punteada corta, el texto "w dv". Junto a la línea de campo de más a la derecha, a su derecha, la letra "E" con flecha encima.
+-->
+
+:::idea
+Un capacitor cargado guarda $W = \dfrac{1}{2}\,C\,V^2 = \dfrac{Q^2}{2C}$. Esa energía está en el campo, a razón de $w = \dfrac{\varepsilon_0 E^2}{2}$ joules por metro cúbico, y la total es $\int_v w\,dv$.
+:::
+
+## Ejemplo guiado
+
+### Ejemplo 1. Por los dos caminos
+
+**Enunciado.** El capacitor de placas del ejemplo 1 de la lección "Cálculo de capacitancia", de 0.01 m² y 1 mm, con 88.54 pF, está cargado a 100 V. Calcula su energía con la capacitancia y con la densidad de energía.
+
+**Paso 1. Con la capacitancia,** $C = 8.854 \times 10^{-11}\ \text{F}$:
+
+$$ W = \frac{1}{2} \cdot 8.854 \times 10^{-11} \cdot 100^2\ \text{J} = 4.427 \times 10^{-7}\ \text{J} \approx 443\ \text{nJ} $$
+
+**Paso 2. Con el campo.** El campo es uniforme: $E = \dfrac{100}{0.001}\ \text{V/m} = 10^{5}\ \text{V/m}$. La densidad de energía es
+
+$$ w = \frac{8.854 \times 10^{-12} \cdot (10^{5})^2}{2}\ \text{J/m}^3 = 0.04427\ \text{J/m}^3 \approx 44.3\ \text{mJ/m}^3 $$
+
+**Paso 3. Multiplica por el volumen,** $0.01 \cdot 0.001\ \text{m}^3 = 10^{-5}\ \text{m}^3$:
+
+$$ W = 0.04427 \cdot 10^{-5}\ \text{J} = 4.427 \times 10^{-7}\ \text{J} \approx 443\ \text{nJ} $$
+
+**Comprobación.** Los dos caminos dan lo mismo, como tiene que ser: son la misma energía vista desde el capacitor y vista desde el campo.
+
+**Respuesta:** $\boxed{W = 443\ \text{nJ}}$, con $\boxed{w = 44.3\ \text{mJ/m}^3}$ entre las placas.
+
+## Errores comunes
+
+:::cuidado
+- **Olvidar el $\dfrac{1}{2}$.** La energía es $\dfrac{1}{2}\,C\,V^2$, no $C\,V^2$: la diferencia de potencial fue subiendo durante la carga.
+- **Dejar la capacitancia en picofaradios.** Pasa a faradios antes de multiplicar: 88.5 pF son $8.85 \times 10^{-11}$ F.
+- **Elevar al cuadrado con el prefijo puesto.** En $w = \dfrac{\varepsilon_0 E^2}{2}$, el campo va en V/m. 100 kV/m al cuadrado son $10^{10}$, no $10^{4}$.
+- **Pensar que la energía está en las placas.** Está en el campo, en el espacio entre ellas. Donde no hay campo, no hay energía guardada.
+:::
+
+## En la práctica
+
+:::practica
+El flash de una cámara guarda energía en un capacitor y la suelta de golpe en la lámpara. Los desfibriladores hacen lo mismo con mucha más energía.
+
+Como el aire solo aguanta cierto campo antes de que salte una chispa, también hay un máximo de energía que se puede guardar por cada metro cúbico de aire. En la Unidad 2 verás que un material aislante entre las placas permite guardar mucha más.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+Un capacitor de 10 nF está cargado a 50 V. ¿Cuánta energía guarda?
+
+:::solucion
+**Paso 1.** Pasa la capacitancia a faradios: $10 \times 10^{-9}\ \text{F} = 10^{-8}\ \text{F}$.
+
+**Paso 2.** Usa $W = \dfrac{1}{2}\,C\,V^2$.
+
+$$ W = \frac{1}{2} \cdot 10^{-8} \cdot 50^2\ \text{J} = 1.25 \times 10^{-5}\ \text{J} = 12.5\ \mu\text{J} $$
+
+**Comprobación.** Con la carga: $Q = C\,V = 5 \times 10^{-7}\ \text{C}$, y $\dfrac{1}{2}\,Q\,V = \dfrac{1}{2} \cdot 5 \times 10^{-7} \cdot 50\ \text{J} = 1.25 \times 10^{-5}\ \text{J}$.
+
+**Respuesta:** $\boxed{W = 12.5\ \mu\text{J}}$
+:::
+
+### Ejercicio 2 (nivel 2)
+
+Supón que el aire aguanta 3 MV/m antes de que salte una chispa. ¿Cuál es la energía máxima que puede guardar un metro cúbico de aire en un campo eléctrico?
+
+:::solucion
+**Paso 1.** El campo máximo sin prefijo es $3 \times 10^{6}\ \text{V/m}$.
+
+**Paso 2.** Calcula la densidad de energía.
+
+$$ w = \frac{8.854 \times 10^{-12} \cdot (3 \times 10^{6})^2}{2}\ \text{J/m}^3 = \frac{8.854 \times 10^{-12} \cdot 9 \times 10^{12}}{2}\ \text{J/m}^3 \approx 39.8\ \text{J/m}^3 $$
+
+**Comprobación.** El campo es 30 veces el del ejemplo 1, así que la densidad es 900 veces mayor: $0.04427 \cdot 900 \approx 39.8$. Coincide.
+
+**Respuesta:** $\boxed{w = 39.8\ \text{J/m}^3}$
+:::
+
+### Ejercicio 3 (nivel 3)
+
+Una esfera conductora de radio 100 mm tiene una carga de 5 nC. Calcula la energía de su campo de dos maneras: con su capacitancia y con la integral de la densidad de energía fuera de la esfera.
+
+:::solucion
+**Paso 1.** Con la capacitancia de la esfera sola, $C = 4\pi\varepsilon_0\,a \approx 1.113 \times 10^{-11}\ \text{F}$, de la lección "Cálculo de capacitancia":
+
+$$ W = \frac{Q^2}{2C} = \frac{(5 \times 10^{-9})^2}{2 \cdot 1.113 \times 10^{-11}}\ \text{J} \approx 1.123 \times 10^{-6}\ \text{J} \approx 1.12\ \mu\text{J} $$
+
+**Paso 2.** Con el campo. Dentro de la esfera el campo es cero y no hay energía. Fuera, $E = \dfrac{1}{4\pi\varepsilon_0} \cdot \dfrac{Q}{r^2}$, y como $8.988 \times 10^{9} \cdot 5 \times 10^{-9} = 44.94$, queda $E = \dfrac{44.94}{r^2}$ V/m, con $r$ en metros.
+
+**Paso 3.** Toma como trocito una cáscara delgada de radio $r$ y grosor $dr$, de volumen $4\pi r^2\,dr$. Su energía es
+
+$$ w\,dv = \frac{\varepsilon_0}{2} \cdot \frac{44.94^2}{r^4} \cdot 4\pi r^2\,dr = 2\pi\varepsilon_0 \cdot 44.94^2 \cdot \frac{dr}{r^2} $$
+
+**Paso 4.** Integra desde la superficie, $r = 0.1\ \text{m}$, hasta muy lejos. La integral de $\dfrac{1}{r^2}$ es $-\dfrac{1}{r}$, y muy lejos $\dfrac{1}{r}$ es casi cero, así que queda $\dfrac{1}{0.1} = 10$:
+
+$$ W = 2\pi \cdot 8.854 \times 10^{-12} \cdot 44.94^2 \cdot 10\ \text{J} \approx 1.124 \times 10^{-6}\ \text{J} \approx 1.12\ \mu\text{J} $$
+
+**Comprobación.** Los dos caminos dan 1.12 μJ. La pequeña diferencia en la cuarta cifra viene del redondeo de $C$.
+
+**Respuesta:** $\boxed{W = 1.12\ \mu\text{J}}$ por los dos caminos.
+:::
+
+## Resumen
+
+- Cargar un capacitor cuesta trabajo, y el capacitor lo guarda: $W = \dfrac{Q^2}{2C} = \dfrac{1}{2}\,C\,V^2 = \dfrac{1}{2}\,Q\,V$.
+- Esa energía está en el campo, con densidad $w = \dfrac{\varepsilon_0 E^2}{2}$ en J/m³.
+- La energía total es $W = \int_v w\,dv$.
+- Donde no hay campo, como dentro de un conductor, no hay energía guardada.

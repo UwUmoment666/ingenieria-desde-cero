@@ -1,0 +1,171 @@
+# Ley de Biot-Savart
+
+En la lección anterior el campo magnético ya estaba ahí. En esta ves cómo lo crea una corriente: cada trozo de cable aporta un poco, y el campo total es la suma. Es la misma idea que usaste con la ley de Coulomb para sumar cargas.
+
+## La idea
+
+Para el campo eléctrico partiste una carga grande en cargas pequeñas, calculaste el campo de cada una con la ley de Coulomb y sumaste. Con la corriente se hace igual: partes el cable en trozos cortos, calculas lo que aporta cada trozo y sumas.
+
+La diferencia está en la dirección. El campo de una carga apunta hacia afuera de ella. El aporte de un trozo de corriente no apunta hacia el punto ni hacia afuera: es perpendicular al trozo y a la línea que lo une con el punto. Por eso el campo magnético da vueltas alrededor del cable.
+
+:::analogia
+Agarra el cable con la mano derecha, con el pulgar en el sentido de la corriente. Los dedos, al cerrarse, dan vueltas alrededor del cable: así gira el campo magnético que crea.
+:::
+
+## Cómo se escribe
+
+Un trozo de cable de largo $d\ell$ con corriente $I$ se escribe como el vector $I\,d\vec{\ell}$, que apunta en el sentido de la corriente. Su aporte al campo en un punto P es
+
+$$ d\vec{B} = \frac{\mu_0}{4\pi} \cdot \frac{I\,d\vec{\ell} \times \hat{R}}{R^2} $$
+
+donde $\vec{R}$ va del trozo al punto P, $R$ es su magnitud y $\hat{R}$ su unitario. $\mu_0$ es la permeabilidad del vacío, $4\pi \times 10^{-7}$ H/m, que al calcular se usa como $1.257 \times 10^{-6}$ H/m. El factor completo vale
+
+$$ \frac{\mu_0}{4\pi} = 1.000 \times 10^{-7}\ \text{H/m} $$
+
+y, como $\dfrac{1}{4\pi\varepsilon_0}$ en la ley de Coulomb, no lleva letra.
+
+La magnitud del aporte es $\dfrac{\mu_0}{4\pi} \cdot \dfrac{I\,d\ell\,\sin\theta}{R^2}$, con $\theta$ el ángulo entre el trozo y $\vec{R}$. Igual que en Coulomb, el aporte baja con el cuadrado de la distancia. A diferencia de Coulomb, un trozo no aporta nada en los puntos que están sobre su propia línea, porque ahí $\sin\theta = 0$.
+
+El campo total es la suma de todos los aportes, una integral a lo largo del cable:
+
+$$ \vec{B} = \frac{\mu_0}{4\pi} \int \frac{I\,d\vec{\ell} \times \hat{R}}{R^2} $$
+
+![Aporte de un trozo de corriente](fig-ley-de-biot-savart-01.svg)
+<!-- FIGURA:
+Tipo: ilustración en dos dimensiones, vista de frente.
+Elementos: un cable recto vertical de línea continua. Sobre él, en su parte media, un tramo corto destacado con contorno de doble línea: el trozo. Sobre ese tramo, la flecha de corriente del 04, hacia arriba. A la derecha del cable, a una distancia de unas tres veces el largo del trozo y un poco más arriba que él, el punto P (punto negro pequeño). Un vector de línea continua desde el trozo hasta P. Junto a P, a su lado, un círculo con una equis dentro, que dice que el aporte entra en el dibujo.
+Valores: ninguno.
+Flechas: la flecha de corriente sobre el trozo, hacia arriba. El vector del trozo a P apunta hacia P.
+Etiquetas: junto al trozo, a su izquierda, "I dℓ", con flecha sobre la ℓ. Junto al vector, a media longitud, "R" con flecha encima. Junto a P, "P". Junto al círculo con equis, "dB" con flecha sobre la B. Un arco pequeño entre el trozo y el vector, con "θ".
+-->
+
+:::idea
+Cada trozo de corriente aporta
+
+$$ d\vec{B} = \frac{\mu_0}{4\pi} \cdot \frac{I\,d\vec{\ell} \times \hat{R}}{R^2} $$
+
+con $\vec{R}$ del trozo al punto y $\dfrac{\mu_0}{4\pi} = 1.000 \times 10^{-7}$ H/m. El aporte es perpendicular al trozo y a $\vec{R}$, y el campo total es la integral de todos los aportes.
+:::
+
+## Ejemplo guiado
+
+### Ejemplo 1. Un solo trozo
+
+**Enunciado.** Un trozo de cable de 1 mm en el origen lleva 10 A en el sentido $+\hat{z}$. Calcula su aporte al campo en el punto P = (100 mm, 0, 0).
+
+**Paso 1. Sin prefijos:** $d\ell = 0.001$ m y $R = 0.1$ m. El vector del trozo a P es $\vec{R} = 0.1\,\hat{x}$ m, así que $\hat{R} = \hat{x}$.
+
+**Paso 2. La dirección.** $\hat{z} \times \hat{x} = \hat{y}$.
+
+**Paso 3. La magnitud.** El trozo y $\vec{R}$ son perpendiculares:
+
+$$ dB = 1.000 \times 10^{-7} \cdot \frac{10 \cdot 0.001}{0.1^2}\ \text{T} = 1.000 \times 10^{-7}\ \text{T} = 0.100\ \mu\text{T} $$
+
+**Comprobación.** La mano derecha con el pulgar en $+\hat{z}$: en el lado $+\hat{x}$ del cable, los dedos van hacia $+\hat{y}$.
+
+**Respuesta:** $\boxed{d\vec{B} = 0.100\,\hat{y}\ \mu\text{T}}$
+
+### Ejemplo 2. El centro de una espira
+
+**Enunciado.** Una espira circular de radio 50 mm, en el plano $xy$, lleva 2 A en sentido antihorario visto desde arriba. Calcula el campo en su centro.
+
+**Paso 1. Cada trozo.** Desde cualquier trozo de la espira, el centro está a la distancia $a$, y el trozo es perpendicular a $\vec{R}$. Con la mano derecha, todos los aportes apuntan hacia $+\hat{z}$. Todos aportan lo mismo:
+
+$$ dB = \frac{\mu_0}{4\pi} \cdot \frac{I\,d\ell}{a^2} $$
+
+**Paso 2. La suma.** Como todos apuntan igual, se suman las magnitudes. La suma de los $d\ell$ es la longitud de la espira, $2\pi a$:
+
+$$ B = \frac{\mu_0}{4\pi} \cdot \frac{I}{a^2} \cdot 2\pi a = \frac{\mu_0\,I}{2a} $$
+
+**Paso 3. Los números,** con $a = 0.05$ m:
+
+$$ B = \frac{1.257 \times 10^{-6} \cdot 2}{2 \cdot 0.05}\ \text{T} \approx 2.51 \times 10^{-5}\ \text{T} = 25.1\ \mu\text{T} $$
+
+**Comprobación.** Con los dedos de la mano derecha siguiendo la corriente en sentido antihorario, el pulgar apunta hacia arriba, $+\hat{z}$.
+
+**Respuesta:** $\boxed{\vec{B} = 25.1\,\hat{z}\ \mu\text{T}}$
+
+![Espira circular y el aporte de un trozo en el centro](fig-ley-de-biot-savart-02.svg)
+<!-- FIGURA:
+Tipo: ilustración en dos dimensiones, vista desde arriba (plano xy).
+Elementos: una circunferencia de línea continua: la espira. Sobre ella, a la derecha, un tramo corto destacado con contorno de doble línea: el trozo. Sobre la circunferencia, dos flechas de corriente del 04 que siguen el sentido antihorario: una arriba y otra abajo. En el centro, un círculo con un punto dentro: el campo sale del dibujo. Un vector de línea continua desde el trozo hasta el centro.
+Valores: ninguno.
+Flechas: las flechas de corriente siguen el sentido antihorario. El vector va del trozo al centro.
+Etiquetas: junto a una flecha de corriente, "2 A". Junto al trozo, "I dℓ", con flecha sobre la ℓ. Junto al vector, "R" con flecha encima. Junto al círculo con punto, "B" con flecha encima. Una cota punteada desde el centro hasta la circunferencia, hacia abajo a la izquierda, con "a = 50 mm".
+-->
+
+## Errores comunes
+
+:::cuidado
+- **Poner el campo apuntando hacia el punto o hacia afuera del cable.** El aporte es perpendicular al trozo y a $\vec{R}$: da vueltas alrededor del cable.
+- **Poner $\vec{R}$ al revés.** Va del trozo al punto donde se calcula, como en la ley de Coulomb.
+- **Sumar magnitudes cuando los aportes apuntan distinto.** En el centro de la espira todos van igual y se pueden sumar así. En general hay que sumar componentes.
+- **Olvidar que un trozo no aporta sobre su propia línea.** Si el punto está en la prolongación del trozo, $d\vec{\ell}$ y $\hat{R}$ son paralelos y el producto cruz es cero.
+:::
+
+## En la práctica
+
+:::practica
+Las bobinas con forma de anillo que se usan para producir un campo parejo en un laboratorio se diseñan con esta ley: se suman los aportes de cada vuelta, como en el ejemplo 2, y se elige el radio y la separación para que el campo cambie poco en la zona de trabajo.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+La corriente de 2 A recorre media espira de radio 50 mm, en sentido antihorario visto desde arriba, y llega y se va por dos tramos rectos que apuntan al centro. Calcula el campo en el centro.
+
+:::solucion
+**Paso 1. Los tramos rectos.** Están sobre líneas que pasan por el centro: para cada trozo, $d\vec{\ell}$ y $\hat{R}$ son paralelos, y no aportan nada.
+
+**Paso 2. La media espira.** Aporta como la espira entera, pero con la mitad de la longitud, $\pi a$:
+
+$$ B = \frac{\mu_0}{4\pi} \cdot \frac{I}{a^2} \cdot \pi a = \frac{\mu_0\,I}{4a} = \frac{1.257 \times 10^{-6} \cdot 2}{4 \cdot 0.05}\ \text{T} \approx 12.6\ \mu\text{T} $$
+
+**Comprobación.** Es la mitad de los 25.1 μT de la espira entera del ejemplo 2.
+
+**Respuesta:** $\boxed{B = 12.6\ \mu\text{T}}$, hacia arriba.
+:::
+
+### Ejercicio 2 (nivel 2)
+
+Un cuarto de espira de radio 100 mm lleva 3 A, y la corriente llega y se va por dos tramos rectos que apuntan al centro. Calcula la magnitud del campo en el centro.
+
+:::solucion
+**Paso 1.** Los tramos rectos no aportan, como en el ejercicio 1.
+
+**Paso 2.** El cuarto de espira tiene longitud $\dfrac{2\pi a}{4} = \dfrac{\pi a}{2}$:
+
+$$ B = \frac{\mu_0}{4\pi} \cdot \frac{I}{a^2} \cdot \frac{\pi a}{2} = \frac{\mu_0\,I}{8a} = \frac{1.257 \times 10^{-6} \cdot 3}{8 \cdot 0.1}\ \text{T} \approx 4.71\ \mu\text{T} $$
+
+**Comprobación.** Una espira entera de 100 mm con 3 A daría $\dfrac{\mu_0 \cdot 3}{2 \cdot 0.1} \approx 18.9$ μT, y la cuarta parte es $4.71$ μT.
+
+**Respuesta:** $\boxed{B = 4.71\ \mu\text{T}}$
+:::
+
+### Ejercicio 3 (nivel 3)
+
+Dos espiras circulares en el mismo plano tienen el mismo centro. Vistas desde arriba, la de radio 50 mm lleva 2 A en sentido antihorario y la de radio 100 mm lleva 3 A en sentido horario. Calcula el campo en el centro.
+
+:::solucion
+**Paso 1. La pequeña,** del ejemplo 2: 25.1 μT, hacia arriba, porque gira en sentido antihorario.
+
+**Paso 2. La grande,** con $\dfrac{\mu_0\,I}{2a}$:
+
+$$ B = \frac{1.257 \times 10^{-6} \cdot 3}{2 \cdot 0.1}\ \text{T} \approx 18.9\ \mu\text{T} $$
+
+hacia abajo, porque gira en sentido horario.
+
+**Paso 3. La suma.** Los dos campos están sobre la misma recta y en sentidos opuestos: $25.14 - 18.86 \approx 6.29$ μT, hacia arriba.
+
+**Comprobación.** Si las dos giraran en el mismo sentido, se sumarían: $25.14 + 18.86 = 44.0$ μT. Al girar al revés, la grande resta.
+
+**Respuesta:** $\boxed{B = 6.29\ \mu\text{T}}$, hacia arriba.
+:::
+
+## Resumen
+
+- Cada trozo de corriente aporta $d\vec{B} = \dfrac{\mu_0}{4\pi} \cdot \dfrac{I\,d\vec{\ell} \times \hat{R}}{R^2}$, con $\dfrac{\mu_0}{4\pi} = 1.000 \times 10^{-7}$ H/m.
+- El aporte es perpendicular al trozo y a la línea que lo une con el punto: el campo da vueltas alrededor de la corriente.
+- El campo total es la suma de todos los aportes, una integral a lo largo del cable.
+- En el centro de una espira de radio $a$: $B = \dfrac{\mu_0\,I}{2a}$. Un arco aporta la parte que le toca de ese valor.

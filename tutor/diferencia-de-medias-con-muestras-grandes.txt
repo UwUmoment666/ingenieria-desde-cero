@@ -1,0 +1,175 @@
+# Diferencia de dos medias con muestras grandes
+
+Probaste 40 baterías de la marca 1 y duraron 82 h de media; 50 de la marca 2 duraron 79 h. ¿La marca 1 dura más, o esas 3 h son ruido de las muestras? Ya no se compara una media con un número fijo, sino **dos medias entre sí**, y las dos tienen su propia incertidumbre.
+
+## La idea
+
+Lo natural es mirar la diferencia $\bar{x}_1 - \bar{x}_2$. Si las dos poblaciones tuvieran la misma media, esa diferencia rondaría 0; la pregunta es si 3 h está lejos de 0 medido en errores estándar.
+
+El error estándar de una diferencia sale de "Combinaciones lineales de variables aleatorias": si las muestras son **independientes**, las varianzas se **suman**, aunque se esté restando. Cada muestra aporta su propia incertidumbre a la diferencia.
+
+:::analogia
+Es como medir la diferencia de altura entre dos personas con dos cintas métricas imprecisas. El error de la diferencia no se cancela: se acumula el de las dos mediciones.
+:::
+
+## Cómo se escribe
+
+Con dos muestras **independientes** de tamaños $n_1$ y $n_2$, los dos de 30 o más, medias $\bar{x}_1$ y $\bar{x}_2$ y desviaciones $s_1$ y $s_2$ (o $\sigma_1$ y $\sigma_2$ si se conocen), el error estándar de $\bar{X}_1 - \bar{X}_2$ es
+
+$$ \sqrt{\frac{s_1^2}{n_1} + \frac{s_2^2}{n_2}} $$
+
+**Intervalo** de nivel $1 - \alpha$:
+
+$$ (\bar{x}_1 - \bar{x}_2) - z_{\alpha/2}\sqrt{\frac{s_1^2}{n_1} + \frac{s_2^2}{n_2}} < \mu_1 - \mu_2 < (\bar{x}_1 - \bar{x}_2) + z_{\alpha/2}\sqrt{\frac{s_1^2}{n_1} + \frac{s_2^2}{n_2}} $$
+
+**Prueba** de $H_0\!: \mu_1 = \mu_2$, que es lo mismo que $\mu_1 - \mu_2 = 0$:
+
+$$ z_0 = \frac{\bar{x}_1 - \bar{x}_2}{\sqrt{s_1^2/n_1 + s_2^2/n_2}} $$
+
+con las regiones y valores p de siempre. $H_1$ puede ser $\mu_1 \ne \mu_2$, $\mu_1 > \mu_2$ o $\mu_1 < \mu_2$.
+
+:::idea
+Muestras grandes e independientes: error estándar $\sqrt{s_1^2/n_1 + s_2^2/n_2}$, con las varianzas sumadas. Intervalo $(\bar{x}_1 - \bar{x}_2) \pm z_{\alpha/2}$ por ese error; prueba con $z_0$ igual a la diferencia entre ese error.
+:::
+
+## Ejemplo guiado
+
+**Enunciado.** Marca 1: $n_1 = 40$, $\bar{x}_1 = 82$ h, $s_1 = 6$ h. Marca 2: $n_2 = 50$, $\bar{x}_2 = 79$ h, $s_2 = 5$ h. Las muestras son independientes. a) Calcula un intervalo de 95 % para $\mu_1 - \mu_2$. b) Con $\alpha = 0.05$, ¿las medias son distintas?
+
+**Paso 1.** Error estándar: $\sqrt{36/40 + 25/50} = \sqrt{0.9 + 0.5} = \sqrt{1.4} \approx 1.1832$ h.
+
+**Paso 2.** Margen: $1.960 \cdot 1.1832 \approx 2.3191$. Intervalo: $3 \pm 2.3191$, de 0.6809 a 5.3191 h.
+
+**Paso 3.** $H_0\!: \mu_1 = \mu_2$ contra $H_1\!: \mu_1 \ne \mu_2$. $z_0 = 3/1.1832 = 2.54$.
+
+**Paso 4.** Valor p $= 2(1 - \Phi(2.54)) = 2(1 - 0.9945) = 0.0110 \le 0.05$: se rechaza $H_0$. Las duraciones medias de las dos marcas son distintas.
+
+**Comprobación.** El 0 queda fuera del intervalo de 95 %, coherente con rechazar a dos colas. R, sin redondear $z_0$ (2.535463), da valor p 0.01122989; la diferencia en la cuarta cifra viene de redondear $z_0$ para la tabla.
+
+**Respuesta:** a) $\boxed{0.6809 < \mu_1 - \mu_2 < 5.3191 \text{ h}}$; b) $z_0 = 2.54$, valor p 0.0110: se rechaza $H_0$.
+
+## Errores comunes
+
+:::cuidado
+- **Restar las varianzas.** Se suman: $s_1^2/n_1 + s_2^2/n_2$.
+- **Sumar las desviaciones.** Se suman las varianzas divididas entre su $n$ y luego se saca raíz; $s_1/\sqrt{n_1} + s_2/\sqrt{n_2}$ da otro número.
+- **Usarlo con muestras emparejadas.** Si cada dato de una muestra va con uno de la otra (el mismo equipo antes y después), no son independientes; ese caso se verá en "Muestras pareadas".
+- **Cambiar el orden a mitad de camino.** Si defines $\mu_1 - \mu_2$, el intervalo y $z_0$ van con $\bar{x}_1 - \bar{x}_2$.
+:::
+
+## En la práctica
+
+:::practica
+Con datos resumidos (medias, desviaciones y tamaños), R no tiene una función que los acepte: se hace la cuenta con `pnorm` y `qnorm`. Es el caso típico de los informes técnicos que solo publican la media y la desviación de cada grupo. Con los datos crudos y muestras pequeñas se usa `t.test`, en "Diferencia de dos medias con t".
+:::
+
+```r
+ee <- sqrt(6^2 / 40 + 5^2 / 50)
+z0 <- (82 - 79) / ee
+2 * pnorm(z0, lower.tail = FALSE)
+(82 - 79) + c(-1, 1) * qnorm(0.975) * ee
+```
+
+```salida
+[1] 0.01122989
+[1] 0.6809393 5.3190607
+```
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+Dos muestras independientes: $n_1 = 60$ con $s_1 = 4$, y $n_2 = 80$ con $s_2 = 5$. Calcula el error estándar de $\bar{x}_1 - \bar{x}_2$.
+
+:::solucion
+**Paso 1.** $s_1^2/n_1 = 16/60 \approx 0.2667$ y $s_2^2/n_2 = 25/80 = 0.3125$.
+
+**Paso 2.** Suma $0.5792$; raíz $\approx 0.7610$.
+
+**Comprobación.** Sale mayor que el error estándar de cada media por separado ($0.5164$ y $0.5590$), como debe: la diferencia acumula las dos incertidumbres.
+
+**Respuesta:** $\boxed{0.7610}$
+:::
+
+### Ejercicio 2 (nivel 2)
+
+Con los datos del ejemplo, prueba ahora que la marca 1 dura más: $H_1\!: \mu_1 > \mu_2$, con $\alpha = 0.05$.
+
+:::solucion
+**Paso 1.** $H_0\!: \mu_1 = \mu_2$ contra $H_1\!: \mu_1 > \mu_2$. $z_0 = 2.54$, igual que antes.
+
+**Paso 2.** Una cola: valor p $= 1 - 0.9945 = 0.0055$.
+
+**Paso 3.** $0.0055 \le 0.05$: se rechaza $H_0$; la marca 1 dura más en promedio.
+
+**Comprobación.** Con la región: $2.54 > 1.645$. Y el valor p de una cola es la mitad del de dos.
+
+**Respuesta:** $\boxed{\text{valor p} = 0.0055}$: se rechaza $H_0$.
+:::
+
+### Ejercicio 3 (nivel 2)
+
+Con los datos del ejemplo, calcula el intervalo de 99 % para $\mu_1 - \mu_2$. ¿Qué dice sobre la prueba de dos colas con $\alpha = 0.01$?
+
+:::solucion
+**Paso 1.** Margen $2.576 \cdot 1.1832 \approx 3.0480$.
+
+**Paso 2.** $3 \pm 3.0480$: de $-0.0480$ a $6.0480$ h.
+
+**Paso 3.** El 0 queda dentro: con $\alpha = 0.01$ a dos colas no se rechaza $H_0$.
+
+**Comprobación.** El valor p de dos colas, 0.0110, es mayor que 0.01: misma decisión.
+
+**Respuesta:** $\boxed{-0.0480 < \mu_1 - \mu_2 < 6.0480 \text{ h}}$; con $\alpha = 0.01$ no se rechaza $H_0$.
+:::
+
+### Ejercicio 4 (nivel 2)
+
+Para comparar la resistencia de dos lotes de cable se corrió esto. Di qué datos se usaron, qué prueba es y qué decide con $\alpha = 0.05$.
+
+```r
+ee <- sqrt(12^2 / 45 + 10^2 / 36)
+z0 <- (250 - 244) / ee
+c(ee, z0)
+2 * pnorm(z0, lower.tail = FALSE)
+```
+
+```salida
+[1] 2.444949 2.454038
+[1] 0.01412619
+```
+
+:::solucion
+**Paso 1.** Lote 1: $n_1 = 45$, $\bar{x}_1 = 250$, $s_1 = 12$. Lote 2: $n_2 = 36$, $\bar{x}_2 = 244$, $s_2 = 10$.
+
+**Paso 2.** Error estándar 2.4449 y $z_0 = 2.45$. El valor p duplica una cola: prueba de dos colas, $H_1\!: \mu_1 \ne \mu_2$.
+
+**Paso 3.** $0.0141 \le 0.05$: se rechaza $H_0$; las resistencias medias de los dos lotes son distintas.
+
+**Comprobación.** Con la tabla: $2(1 - \Phi(2.45)) = 2(1 - 0.9929) = 0.0142$; la cuarta cifra difiere de R (0.0141) por redondear $z_0$ a dos decimales.
+
+**Respuesta:** $\boxed{z_0 = 2.45,\ \text{valor p} = 0.0141}$: se rechaza $H_0$.
+:::
+
+### Ejercicio 5 (nivel 3)
+
+Para comparar dos programas de ahorro de energía, se midió el consumo de las mismas 40 oficinas con el programa A en enero y con el B en febrero. Alguien aplicó la fórmula de esta lección. ¿Qué está mal y qué debería hacer?
+
+:::solucion
+**Paso 1.** La fórmula pide muestras independientes. Aquí las dos muestras son las mismas oficinas: una oficina grande consume mucho con A y con B. Los datos van en pares.
+
+**Paso 2.** Al sumar las varianzas como si fueran independientes, el error estándar incluye la enorme diferencia entre oficinas, que no tiene nada que ver con los programas, y la prueba pierde potencia.
+
+**Paso 3.** Lo correcto es restar oficina por oficina y trabajar con esas 40 diferencias, como verás en "Muestras pareadas". También conviene pensar si enero y febrero son comparables.
+
+**Comprobación.** Con pares, la variación entre oficinas se cancela en cada resta, y lo que queda es el efecto del programa.
+
+**Respuesta:** $\boxed{\text{las muestras no son independientes}}$: hay que usar la prueba para muestras pareadas.
+:::
+
+## Resumen
+
+- Dos muestras grandes e independientes: error estándar $\sqrt{s_1^2/n_1 + s_2^2/n_2}$.
+- Intervalo para $\mu_1 - \mu_2$ con $z_{\alpha/2}$; prueba de $H_0\!: \mu_1 = \mu_2$ con $z_0 = (\bar{x}_1 - \bar{x}_2)/\text{error estándar}$.
+- Las varianzas se suman, aunque se reste.
+- Si los datos van en pares, no se usa: se pasa a muestras pareadas.

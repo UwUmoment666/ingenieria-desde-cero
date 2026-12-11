@@ -1,0 +1,163 @@
+# Series de potencias: radio e intervalo de convergencia
+
+Hasta ahora cada serie era un solo número. En esta lección los términos llevan $x$, y la serie se convierte en una función: para cada $x$ converge o no. Aprendes a hallar el tramo de valores de $x$ donde converge, que es lo primero que hay que saber de una serie así.
+
+## La idea
+
+Una serie de potencias es como un polinomio que no termina: $c_0 + c_1 x + c_2 x^2 + \cdots$. Para cada número que pongas en $x$, queda una serie numérica que converge o diverge. Lo sorprendente es que siempre converge en un intervalo centrado en un punto, y diverge fuera de él. Solo los dos extremos quedan por decidir uno por uno.
+
+![Intervalo de convergencia de -1 a 5](fig-series-de-potencias-01.svg)
+<!-- FIGURA:
+Tipo: recta numérica, ancho 340. Recta horizontal de −2.5 a 6.5 con marcas en los enteros de −2 a 6, con números debajo.
+Elementos: el tramo de x = −1 a x = 5 resaltado con rayado diagonal en una franja fina sobre la recta. Un círculo pequeño relleno en x = −1 (el extremo entra) y uno vacío en x = 5 (el extremo no entra). Un punto relleno pequeño en x = 2, el centro.
+Valores: ninguno aparte de las marcas.
+Flechas: una llave horizontal encima de la recta, de x = 2 a x = 5.
+Etiquetas: "R = 3" encima de la llave, centrado. "centro" debajo del número 2, en una segunda línea bajo la marca. "x" junto al extremo derecho de la recta.
+-->
+
+En la figura, la serie del ejemplo 1 converge en $[-1, 5)$: centro 2, radio 3, el extremo izquierdo entra y el derecho no.
+
+## Cómo se escribe
+
+Una **serie de potencias** centrada en $a$ es
+
+$$ \sum_{n=0}^{\infty} c_n (x - a)^n = c_0 + c_1(x - a) + c_2(x - a)^2 + \cdots $$
+
+Los $c_n$ son sus coeficientes. En $x = a$ todos los términos menos el primero son cero, así que siempre converge en su centro.
+
+Siempre pasa una de tres cosas:
+
+- converge solo en $x = a$;
+- converge para todo $x$;
+- hay un número $R > 0$, el **radio de convergencia**, tal que converge (absolutamente) si $\lvert x - a \rvert < R$ y diverge si $\lvert x - a \rvert > R$.
+
+En el primer caso se dice $R = 0$ y en el segundo $R = \infty$. El **intervalo de convergencia** es el tramo donde converge: de $a - R$ a $a + R$, con o sin sus extremos.
+
+:::idea
+El radio sale del criterio de la razón aplicado a los términos completos, con la $x$ dentro: $\left\lvert \dfrac{c_{n+1}(x - a)^{n+1}}{c_n(x - a)^n} \right\rvert \to L(x)$, y converge donde $L(x) < 1$. En los dos extremos el criterio da $L = 1$, así que se prueban aparte con los criterios de las lecciones anteriores.
+:::
+
+## Ejemplo guiado
+
+### Ejemplo 1. Un extremo de cada tipo
+
+**Enunciado.** Halla el intervalo de convergencia de $\displaystyle\sum_{n=1}^{\infty} \frac{(x - 2)^n}{n\,3^n}$.
+
+**Paso 1. Razón.** $\left\lvert \dfrac{(x - 2)^{n+1}}{(n + 1)3^{n+1}} \cdot \dfrac{n\,3^n}{(x - 2)^n} \right\rvert = \dfrac{n}{n + 1} \cdot \dfrac{\lvert x - 2 \rvert}{3} \to \dfrac{\lvert x - 2 \rvert}{3}$.
+
+**Paso 2. Radio.** Converge si $\dfrac{\lvert x - 2 \rvert}{3} < 1$, es decir, $\lvert x - 2 \rvert < 3$: $R = 3$, de $-1$ a 5.
+
+**Paso 3. Extremo $x = 5$.** Queda $\sum \dfrac{3^n}{n\,3^n} = \sum \dfrac1n$, la armónica: diverge.
+
+**Paso 4. Extremo $x = -1$.** Queda $\sum \dfrac{(-3)^n}{n\,3^n} = \sum \dfrac{(-1)^n}{n}$, alternante: converge por Leibniz.
+
+**Comprobación.** Un punto dentro, $x = 2$: la serie es $0 + 0 + \cdots$, converge. Un punto fuera, $x = 8$: queda $\sum \dfrac{2^n}{n}$, cuyos términos no van a 0, y diverge.
+
+**Respuesta:** $\boxed{[-1, 5)}$
+
+### Ejemplo 2. Converge en todas partes
+
+**Enunciado.** Halla el radio de $\displaystyle\sum_{n=0}^{\infty} \frac{x^n}{n!}$.
+
+**Paso 1. Razón.** $\left\lvert \dfrac{x^{n+1}}{(n + 1)!} \cdot \dfrac{n!}{x^n} \right\rvert = \dfrac{\lvert x \rvert}{n + 1} \to 0$ para cualquier $x$.
+
+**Paso 2.** $L = 0 < 1$ siempre: converge para todo $x$.
+
+**Comprobación.** Con $x = 10$, los términos crecen hasta $n = 10$ pero después el factorial gana: $\tfrac{10^{20}}{20!} \approx 41.1$, $\tfrac{10^{30}}{30!} \approx 0.0038$.
+
+**Respuesta:** $\boxed{R = \infty}$
+
+## Errores comunes
+
+:::cuidado
+- **Olvidar los extremos.** El criterio de la razón no los decide. Cada uno es una serie numérica distinta.
+- **Confundir radio con intervalo.** El radio es la mitad del ancho; el intervalo dice dónde empieza, dónde termina y qué extremos entran.
+- **Sacar la $x$ del valor absoluto mal.** $\lvert 2x - 1 \rvert < 5$ no es $\lvert x - 1 \rvert < 5$: hay que dividir entre 2 y el centro es $\tfrac12$.
+:::
+
+## En la práctica
+
+:::practica
+Las calculadoras y los programas evalúan funciones como $e^x$ o $\sin x$ con series de potencias. El radio dice para qué valores de $x$ se puede confiar en esa serie. En la Unidad 3 vas a resolver ecuaciones diferenciales buscando la solución como una serie de potencias.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+Halla el intervalo de convergencia de $\displaystyle\sum_{n=1}^{\infty} n x^n$.
+
+:::solucion
+**Paso 1.** $\left\lvert \dfrac{(n + 1)x^{n+1}}{n x^n} \right\rvert = \dfrac{n + 1}{n}\lvert x \rvert \to \lvert x \rvert$: $R = 1$.
+
+**Paso 2.** En $x = 1$: $\sum n$, términos que no van a 0, diverge. En $x = -1$: $\sum (-1)^n n$, tampoco van a 0, diverge.
+
+**Comprobación.** Dentro, $x = \tfrac12$: $\sum \dfrac{n}{2^n}$ converge por la razón ($L = \tfrac12$).
+
+**Respuesta:** $\boxed{(-1, 1)}$
+:::
+
+### Ejercicio 2 (nivel 1)
+
+¿Dónde converge $\displaystyle\sum_{n=0}^{\infty} n!\,x^n$?
+
+:::solucion
+**Paso 1.** $\left\lvert \dfrac{(n + 1)!\,x^{n+1}}{n!\,x^n} \right\rvert = (n + 1)\lvert x \rvert$, que va a $\infty$ si $x \neq 0$.
+
+**Paso 2.** Solo converge en el centro, $x = 0$.
+
+**Comprobación.** En $x = 0$ la serie es $1 + 0 + 0 + \cdots = 1$.
+
+**Respuesta:** $\boxed{\text{solo en } x = 0\ (R = 0)}$
+:::
+
+### Ejercicio 3 (nivel 2)
+
+Halla el intervalo de convergencia de $\displaystyle\sum_{n=0}^{\infty} \frac{(x + 1)^n}{2^n}$.
+
+:::solucion
+**Paso 1.** Es geométrica de razón $\dfrac{x + 1}{2}$: converge si $\lvert x + 1 \rvert < 2$, de $-3$ a 1.
+
+**Paso 2.** En $x = 1$ la razón es 1 y en $x = -3$ es $-1$: en los dos los términos no van a 0, divergen.
+
+**Comprobación.** Centro $-1$, radio 2: de $-3$ a 1.
+
+**Respuesta:** $\boxed{(-3, 1)}$
+:::
+
+### Ejercicio 4 (nivel 2)
+
+Halla el intervalo de convergencia de $\displaystyle\sum_{n=1}^{\infty} \frac{x^n}{n^2}$.
+
+:::solucion
+**Paso 1.** $\dfrac{n^2}{(n + 1)^2}\lvert x \rvert \to \lvert x \rvert$: $R = 1$.
+
+**Paso 2.** En $x = 1$: $\sum \dfrac1{n^2}$, serie p, converge. En $x = -1$: $\sum \dfrac{(-1)^n}{n^2}$, absolutamente convergente.
+
+**Comprobación.** Fuera, $x = 2$: $\dfrac{2^n}{n^2}$ no va a 0, diverge.
+
+**Respuesta:** $\boxed{[-1, 1]}$
+:::
+
+### Ejercicio 5 (nivel 3)
+
+Halla el intervalo de convergencia de $\displaystyle\sum_{n=1}^{\infty} \frac{(2x - 1)^n}{n\,5^n}$.
+
+:::solucion
+**Paso 1.** La razón da $\dfrac{n}{n + 1}\cdot\dfrac{\lvert 2x - 1 \rvert}{5} \to \dfrac{\lvert 2x - 1 \rvert}{5}$.
+
+**Paso 2.** $\lvert 2x - 1 \rvert < 5$ es $2\left\lvert x - \tfrac12 \right\rvert < 5$, o sea $\left\lvert x - \tfrac12 \right\rvert < \tfrac52$: centro $\tfrac12$, $R = \tfrac52$, de $-2$ a 3.
+
+**Paso 3.** En $x = 3$, $2x - 1 = 5$: queda $\sum \dfrac1n$, diverge. En $x = -2$, $2x - 1 = -5$: queda $\sum \dfrac{(-1)^n}{n}$, converge.
+
+**Comprobación.** Dentro, $x = 0$: $\sum \dfrac{(-1)^n}{n\,5^n}$, absolutamente convergente por comparación con una geométrica.
+
+**Respuesta:** $\boxed{[-2, 3)}$
+:::
+
+## Resumen
+
+- Una serie de potencias $\sum c_n (x - a)^n$ siempre converge en su centro $a$.
+- Converge solo en $a$ ($R = 0$), en todo $\mathbb{R}$ ($R = \infty$) o si $\lvert x - a \rvert < R$.
+- El radio sale del criterio de la razón con la $x$ dentro.
+- Los extremos $a \pm R$ se prueban aparte, con los criterios de las series numéricas.

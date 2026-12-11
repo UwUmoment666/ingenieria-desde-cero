@@ -1,0 +1,154 @@
+# Rango y existencia de soluciones
+
+En esta lección aprendes qué es el rango de una matriz y cómo usarlo para saber, sin terminar de resolver, si un sistema tiene una solución, infinitas o ninguna.
+
+## La idea
+
+En las dos lecciones anteriores, la forma escalonada ya mostraba qué iba a pasar antes de despejar nada. Si aparecía una fila $[0 \ \cdots \ 0 \mid c]$ con $c$ distinto de 0, no había solución. Si sobraban columnas sin pivote, había infinitas.
+
+Todo eso se resume en contar pivotes. Se cuentan los de la matriz de coeficientes, los de la aumentada y las incógnitas, y con esos tres números se sabe la respuesta.
+
+## Cómo se escribe
+
+El **rango** de una matriz $A$, $\operatorname{rango}(A)$, es el número de pivotes de cualquiera de sus formas escalonadas. Aunque la escalonada puede salir distinta según las operaciones, el número de pivotes es siempre el mismo.
+
+En un sistema $A\vec{x} = \vec{b}$ con $n$ incógnitas se comparan $\operatorname{rango}(A)$ y $\operatorname{rango}([A \mid \vec{b}])$. La aumentada tiene una columna más, así que su rango es igual o una unidad mayor.
+
+:::idea
+En un sistema con $n$ incógnitas:
+
+- si $\operatorname{rango}(A)$ es menor que $\operatorname{rango}([A \mid \vec{b}])$, no hay solución;
+- si los dos rangos son iguales a $n$, hay una sola solución;
+- si los dos rangos son iguales y menores que $n$, hay infinitas, con $n - \operatorname{rango}(A)$ parámetros.
+:::
+
+Este resultado se conoce como **teorema de Rouché-Frobenius**. Cuando el rango de la aumentada es mayor, el pivote de más está en la última columna: esa es la fila $[0 \ \cdots \ 0 \mid c]$ con $c$ distinto de 0. Y $n - \operatorname{rango}(A)$ es el número de columnas sin pivote, es decir, de variables libres.
+
+Los tres casos en una tabla:
+
+| Rangos | Comparación con $n$ | Soluciones |
+|---|---|---|
+| distintos | | ninguna |
+| iguales | iguales a $n$ | una |
+| iguales | menores que $n$ | infinitas |
+
+## Ejemplo guiado
+
+### Ejemplo 1. Ninguna e infinitas
+
+**Enunciado.** Usa los rangos para decir cuántas soluciones tienen dos sistemas ya escalonados: el del ejemplo 2 de "Eliminación de Gauss y forma escalonada" y el del ejemplo 1 de "Método de Gauss-Jordan y forma escalonada reducida".
+
+$$ \left[\begin{array}{ccc|c} 1 & -1 & 2 & 1 \\ 0 & 3 & -3 & 3 \\ 0 & 0 & 0 & -2 \end{array}\right] \qquad \left[\begin{array}{ccc|c} 1 & 0 & 3 & 3 \\ 0 & 1 & -1 & 1 \\ 0 & 0 & 0 & 0 \end{array}\right] $$
+
+**Paso 1. El primero.** A la izquierda de la barra hay 2 pivotes: $\operatorname{rango}(A) = 2$. Contando la última columna hay 3, porque el $-2$ de la fila 3 es un pivote: $\operatorname{rango}([A \mid \vec{b}]) = 3$. Son distintos.
+
+**Paso 2. El segundo.** Los dos rangos valen 2, y hay $n = 3$ incógnitas. Son iguales y menores que 3, así que hay infinitas soluciones con $3 - 2 = 1$ parámetro.
+
+**Comprobación.** Coincide con lo que salió en esas lecciones: el primero llegó a $0 = -2$, y el segundo dio $(3 - 3t, 1 + t, t)$, con un parámetro.
+
+**Respuesta:** $\boxed{\text{El primero no tiene solución; el segundo tiene infinitas, con 1 parámetro}}$
+
+### Ejemplo 2. Una sola
+
+**Enunciado.** Haz lo mismo con la escalonada del ejemplo 1 de "Eliminación de Gauss y forma escalonada", $\left[\begin{array}{ccc|c} 1 & 2 & -1 & -1 \\ 0 & 1 & 3 & 2 \\ 0 & 0 & -6 & -6 \end{array}\right]$.
+
+**Paso 1.** Hay 3 pivotes a la izquierda y ninguno en la última columna: los dos rangos valen 3.
+
+**Paso 2.** Son iguales a $n = 3$: una sola solución.
+
+**Comprobación.** Era $(2, -1, 1)$, que se encontró en esa lección.
+
+**Respuesta:** $\boxed{\text{Una sola solución}}$
+
+## Errores comunes
+
+:::cuidado
+- **Contar filas en vez de pivotes.** Una matriz de 3 filas puede tener rango 2 si una fila se vuelve de ceros. El rango se cuenta en la escalonada, no en la matriz original.
+- **Comparar el rango con el número de ecuaciones.** Para decidir entre una e infinitas, el rango se compara con el número de incógnitas, $n$.
+- **Pensar que muchas ecuaciones aseguran una sola solución.** Si varias ecuaciones dicen lo mismo, no aportan pivotes nuevos.
+:::
+
+## En la práctica
+
+:::practica
+En ingeniería se arman sistemas con datos medidos, y a veces dos ecuaciones resultan ser la misma información dicha dos veces. El rango dice cuántas ecuaciones de verdad independientes tienes. Si es menor que las incógnitas, faltan datos para fijar la respuesta.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+¿Cuál es el rango de $\begin{bmatrix} 1 & 2 & 3 \\ 0 & 1 & 4 \\ 0 & 0 & 0 \end{bmatrix}$?
+
+:::solucion
+**Paso 1.** Ya está escalonada. Las filas 1 y 2 tienen pivote y la 3 es de ceros.
+
+**Comprobación.** Hay 2 pivotes, el 1 de la fila 1 y el 1 de la fila 2.
+
+**Respuesta:** $\boxed{2}$
+:::
+
+### Ejercicio 2 (nivel 1)
+
+Un sistema de 3 incógnitas tiene $\operatorname{rango}(A) = 3$ y $\operatorname{rango}([A \mid \vec{b}]) = 3$. ¿Cuántas soluciones tiene?
+
+:::solucion
+**Paso 1.** Los rangos son iguales y valen lo mismo que $n = 3$.
+
+**Comprobación.** No hay columnas sin pivote, así que no hay variables libres.
+
+**Respuesta:** $\boxed{\text{Una sola}}$
+:::
+
+### Ejercicio 3 (nivel 2)
+
+Halla el rango de $\begin{bmatrix} 1 & 2 & 1 \\ 2 & 4 & 3 \\ 3 & 6 & 4 \end{bmatrix}$.
+
+:::solucion
+**Paso 1.** Con $F_2 \to F_2 - 2F_1$ y $F_3 \to F_3 - 3F_1$, las filas 2 y 3 quedan $(0, 0, 1)$ y $(0, 0, 1)$.
+
+**Paso 2.** Con $F_3 \to F_3 - F_2$ la fila 3 queda de ceros. Pivotes: el 1 de la fila 1 y el 1 de la columna 3 en la fila 2.
+
+**Comprobación.** La fila 3 original es la suma de las otras dos: $(1 + 2, 2 + 4, 1 + 3) = (3, 6, 4)$. No aporta nada nuevo.
+
+**Respuesta:** $\boxed{2}$
+:::
+
+### Ejercicio 4 (nivel 2)
+
+Usa los rangos para decidir cuántas soluciones tiene $x + y + z = 1$, $x + 2y + 3z = 2$, $2x + 3y + 4z = 4$.
+
+:::solucion
+**Paso 1.** Con $F_2 \to F_2 - F_1$ y $F_3 \to F_3 - 2F_1$, las filas 2 y 3 quedan $(0, 1, 2, 1)$ y $(0, 1, 2, 2)$.
+
+**Paso 2.** Con $F_3 \to F_3 - F_2$, la fila 3 queda $(0, 0, 0, 1)$.
+
+**Paso 3.** $\operatorname{rango}(A) = 2$ y $\operatorname{rango}([A \mid \vec{b}]) = 3$. Son distintos.
+
+**Comprobación.** La suma de las dos primeras ecuaciones es $2x + 3y + 4z = 3$, pero la tercera dice 4.
+
+**Respuesta:** $\boxed{\text{Ninguna}}$
+:::
+
+### Ejercicio 5 (nivel 3)
+
+Verdadero o falso. Justifica: un sistema con más ecuaciones que incógnitas nunca tiene solución.
+
+:::solucion
+**Paso 1.** Basta un ejemplo que tenga solución. Toma $x + y = 2$, $x - y = 0$, $2x + y = 3$: tres ecuaciones y dos incógnitas.
+
+**Paso 2.** Con $F_2 \to F_2 - F_1$ y $F_3 \to F_3 - 2F_1$, las filas 2 y 3 quedan $(0, -2, -2)$ y $(0, -1, -1)$. Con $F_3 \to F_3 - \frac{1}{2}F_2$ la fila 3 queda de ceros.
+
+**Paso 3.** Los dos rangos valen 2, igual que $n$: una sola solución. De $-2y = -2$, $y = 1$, y $x = 1$.
+
+**Comprobación.** $(1, 1)$ cumple las tres: $1 + 1 = 2$; $1 - 1 = 0$; $2 + 1 = 3$.
+
+**Respuesta:** $\boxed{\text{Falso}}$
+:::
+
+## Resumen
+
+- El rango de una matriz es el número de pivotes de una forma escalonada.
+- Si el rango de $A$ es menor que el de la aumentada, no hay solución.
+- Si son iguales a $n$, hay una sola; si son iguales y menores que $n$, hay infinitas, con $n - \operatorname{rango}(A)$ parámetros.
+- Lo que cuenta es la información distinta, no el número de ecuaciones.

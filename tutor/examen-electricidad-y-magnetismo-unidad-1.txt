@@ -1,0 +1,343 @@
+# Ejercicios tipo examen: Unidad 1
+
+En las lecciones de la Unidad 1, cada ejercicio usaba una sola herramienta. En un examen se mezclan: una ley de Gauss que termina en un potencial, un capacitor al que se le mete un aislante con la fuente conectada o sin ella, un circuito con una fuente real que pierde un resistor a mitad del problema. Son diez problemas, del más llevadero al más difícil, y están hechos para que cueste.
+
+## Cómo usar esta página
+
+- Resuelve cada ejercicio en papel antes de abrir su solución. Si te atascas más de veinte minutos en un literal, abre la solución, lee solo ese paso y sigue por tu cuenta.
+- Dibuja siempre: las fuerzas o los campos con su dirección antes de sumar, la superficie gaussiana antes de aplicar Gauss, el sentido supuesto de cada corriente antes de escribir un lazo.
+- Usa $\dfrac{1}{4\pi\varepsilon_0} = 8.988 \times 10^9\ \text{N·m}^2/\text{C}^2$, $\varepsilon_0 = 8.854 \times 10^{-12}\ \text{C}^2/(\text{N·m}^2)$, $e = 1.602 \times 10^{-19}$ C, $m_e = 9.109 \times 10^{-31}$ kg y $m_p = 1.673 \times 10^{-27}$ kg. El campo eléctrico va en N/C, que es lo mismo que V/m.
+- En un capacitor, antes de calcular, pregúntate qué se queda fijo: si la fuente sigue conectada, el voltaje; si se desconectó, la carga.
+- En los circuitos, el balance de potencias es la mejor comprobación: lo que entregan las fuentes es lo que se vuelve calor en los resistores, más lo que reciba alguna fuente.
+- Comprueba cada resultado por otro camino: con la simetría, con un caso límite o con una regla que ya conoces.
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 3)
+
+Dos cargas de $+2$ nC están en $(0, 0)$ y en $(6, 0)$ cm. Una carga de $-1$ nC está en $(3, 4)$ cm.
+
+a) ¿Qué fuerza siente la carga de $-1$ nC?
+
+b) ¿Cuánto vale el campo eléctrico en el punto medio entre las dos positivas, $(3, 0)$ cm?
+
+c) ¿Qué carga habría que poner en $(3, -4)$ cm para que el campo en $(3, 0)$ cm se anule? ¿Y qué pasa si se pone ahí una de $+1$ nC?
+
+![Tres cargas en los vértices de un triángulo](fig-examen-electricidad-y-magnetismo-unidad-1-e1.svg)
+<!-- FIGURA:
+Tipo: ilustración, ancho 340.
+Elementos: ejes x e y, sin cuadrícula. Una carga positiva en el origen, otra positiva en (6, 0) y una negativa en (3, 4), con las coordenadas en centímetros a escala. Una marca pequeña (un punto sin caja) en (3, 0). Segmentos punteados de la carga negativa a cada positiva.
+Valores: "+2 nC" junto a cada positiva y "−1 nC" junto a la negativa.
+Flechas: ninguna.
+Etiquetas: "x" e "y" al final de los ejes. "(3, 0)" bajo la marca. "6 cm" bajo el eje x, entre las dos positivas; "4 cm" a la derecha del segmento vertical imaginario de (3, 0) a (3, 4), dibujado punteado.
+-->
+
+:::solucion
+**Paso 1. Literal a: cada fuerza.** La negativa está a $\sqrt{3^2 + 4^2} = 5$ cm de cada positiva. Cada una la atrae con $F = 8.988 \times 10^9 \cdot \dfrac{(2 \times 10^{-9})(1 \times 10^{-9})}{(0.05)^2} = 7.190 \times 10^{-6}$ N, hacia la positiva.
+
+**Paso 2. Literal a: suma.** Por la simetría, las componentes $x$ se anulan: una tira hacia $-x$ y la otra hacia $+x$ con $7.190 \cdot \dfrac{3}{5} = 4.314\ \mu$N. Las componentes $y$ van las dos hacia $-y$, con $7.190 \cdot \dfrac{4}{5} = 5.752\ \mu$N cada una: $F = 2 \cdot 5.752 = 11.50\ \mu$N.
+
+**Paso 3. Literal b.** En $(3, 0)$, los campos de las dos positivas son iguales y opuestos y se anulan. Queda el de la negativa, a 4 cm, que apunta hacia ella, es decir, hacia $+y$: $E = 8.988 \times 10^9 \cdot \dfrac{1 \times 10^{-9}}{(0.04)^2} = 5618$ N/C.
+
+**Paso 4. Literal c.** Hace falta un campo de 5618 N/C hacia $-y$ en $(3, 0)$, desde 4 cm por debajo. Una carga negativa atrae el campo hacia ella: $-1$ nC en $(3, -4)$ cm. Si se pone $+1$ nC, su campo apunta alejándose de ella, hacia $+y$, y se suma al otro: el campo se duplica a 11.24 kN/C.
+
+**Comprobación.** El literal a se puede rehacer con el campo: en $(3, 4)$, el campo de las dos positivas apunta hacia $+y$ y vale $\dfrac{11.50 \times 10^{-6}}{1 \times 10^{-9}} = 1.150 \times 10^4$ N/C; sobre una carga negativa, la fuerza va al revés, hacia $-y$.
+
+**Respuesta:** a) $\boxed{11.5\ \mu\text{N hacia } -y}$ b) $\boxed{5.62\ \text{kN/C hacia } +y}$ c) $\boxed{-1\ \text{nC};\ \text{con } +1\ \text{nC el campo se duplica}}$
+:::
+
+### Ejercicio 2 (nivel 3)
+
+Un electrón entra con $1 \times 10^7$ m/s, en dirección horizontal, a mitad de camino entre dos placas horizontales de 5 cm de largo separadas 2 cm. Entre las placas hay un campo uniforme de 2000 N/C hacia arriba.
+
+a) ¿Qué aceleración tiene el electrón entre las placas, y hacia dónde?
+
+b) ¿Cuánto se ha desviado al salir? ¿Choca con alguna placa?
+
+c) ¿Con qué ángulo sale, medido desde la horizontal?
+
+d) ¿Qué pasa si en lugar del electrón entra un protón con la misma velocidad?
+
+![Electrón que entra entre dos placas horizontales](fig-examen-electricidad-y-magnetismo-unidad-1-e2.svg)
+<!-- FIGURA:
+Tipo: ilustración, ancho 340.
+Elementos: dos placas horizontales de 200 unidades, separadas 110, con signos cada 20 a 13 de la placa: − sobre la de arriba y + bajo la de abajo. Entre las placas, cuadrícula de 2 filas de flechas de campo, todas hacia arriba. A la izquierda, a media altura entre las placas y fuera de ellas, un electrón (círculo con −).
+Valores: ninguno aparte de las etiquetas.
+Flechas: flechas de campo discontinuas con punta abierta, hacia arriba. Una flecha discontinua horizontal saliendo del electrón hacia la derecha, para su velocidad.
+Etiquetas: "E" a la derecha de las placas, fuera. "v₀" sobre la flecha de la velocidad. "5 cm" bajo la placa de abajo, con cota punteada. "2 cm" a la derecha, con cota punteada vertical entre las placas.
+-->
+
+:::solucion
+**Paso 1. Literal a.** La fuerza sobre el electrón va al revés del campo, hacia abajo: $a = \dfrac{eE}{m_e} = \dfrac{(1.602 \times 10^{-19})(2000)}{9.109 \times 10^{-31}} = 3.517 \times 10^{14}$ m/s². El peso es despreciable a su lado.
+
+**Paso 2. Literal b: tiempo.** La velocidad horizontal no cambia: $t = \dfrac{0.05}{1 \times 10^7} = 5 \times 10^{-9}$ s.
+
+**Paso 3. Literal b: desviación.** Parte sin velocidad vertical: $y = \dfrac{1}{2}at^2 = \dfrac{1}{2}(3.517 \times 10^{14})(5 \times 10^{-9})^2 = 4.397 \times 10^{-3}$ m, es decir, 4.40 mm hacia abajo. Tenía 1 cm de espacio hasta la placa de abajo: no choca.
+
+**Paso 4. Literal c.** Al salir, $v_y = at = (3.517 \times 10^{14})(5 \times 10^{-9}) = 1.759 \times 10^6$ m/s hacia abajo. El ángulo es $\arctan\dfrac{1.759 \times 10^6}{1 \times 10^7} = 9.97^\circ$ bajo la horizontal.
+
+**Paso 5. Literal d.** El protón tiene la misma carga en tamaño pero positiva: la fuerza va hacia arriba. Su masa es $\dfrac{1.673 \times 10^{-27}}{9.109 \times 10^{-31}} = 1837$ veces mayor, así que su aceleración es $1.915 \times 10^{11}$ m/s² y en el mismo tiempo se desvía $\dfrac{1}{2}(1.915 \times 10^{11})(5 \times 10^{-9})^2 = 2.394 \times 10^{-6}$ m: 2.39 μm hacia arriba, casi nada.
+
+**Comprobación.** En un movimiento con aceleración constante desde velocidad vertical cero, la recta de salida, prolongada hacia atrás, corta la recta de entrada en la mitad de las placas: $\tan(9.97^\circ) \cdot 2.5\ \text{cm} = 0.439$ cm, igual a la desviación.
+
+**Respuesta:** a) $\boxed{3.52 \times 10^{14}\ \text{m/s}^2\ \text{hacia abajo}}$ b) $\boxed{4.40\ \text{mm hacia abajo; no choca}}$ c) $\boxed{9.97^\circ\ \text{bajo la horizontal}}$ d) $\boxed{\text{se desvía hacia arriba solo } 2.39\ \mu\text{m}}$
+:::
+
+### Ejercicio 3 (nivel 3)
+
+Una esfera maciza aislante de radio 4 cm tiene $+6$ nC repartidos de manera uniforme en su volumen. La rodea un cascarón esférico conductor, con el mismo centro, de radio interior 8 cm y radio exterior 10 cm, que tiene una carga neta de $-2$ nC.
+
+a) ¿Cuánta carga hay en la superficie interior del cascarón y cuánta en la exterior?
+
+b) ¿Cuánto vale el campo a 2 cm, 6 cm, 9 cm y 12 cm del centro?
+
+c) ¿Qué pasa con la carga del cascarón y con el campo de afuera si se une el cascarón a tierra con un cable?
+
+![Esfera aislante dentro de un cascarón conductor](fig-examen-electricidad-y-magnetismo-unidad-1-e3.svg)
+<!-- FIGURA:
+Tipo: ilustración, ancho 340.
+Elementos: corte por el centro. Un círculo de radio 4 a escala, sin rayado, para la esfera aislante. Alrededor, un anillo entre los radios 8 y 10, con rayado diagonal por ser conductor macizo. Un punto en el centro.
+Valores: "+6 nC" dentro de la esfera. "−2 nC (neta)" junto al anillo, afuera.
+Flechas: ninguna.
+Etiquetas: "4 cm", "8 cm" y "10 cm" en tres radios punteados desde el centro, en direcciones distintas, cada uno con su número al final.
+-->
+
+:::solucion
+**Paso 1. Literal a.** Dentro del metal del cascarón el campo es cero. Una gaussiana esférica dentro del metal no debe encerrar carga, así que la superficie interior tiene $-6$ nC, para anular los $+6$ nC de la esfera. La exterior lleva el resto: $-2 - (-6) = +4$ nC.
+
+**Paso 2. Literal b: a 2 cm, dentro de la esfera.** La gaussiana encierra la fracción $\left(\dfrac{2}{4}\right)^3$ de la carga: $E = 8.988 \times 10^9 \cdot \dfrac{(6 \times 10^{-9})(0.02)}{(0.04)^3} = 1.685 \times 10^4$ N/C, hacia afuera.
+
+**Paso 3. Literal b: a 6 cm, entre la esfera y el cascarón.** Encierra los 6 nC: $E = 8.988 \times 10^9 \cdot \dfrac{6 \times 10^{-9}}{(0.06)^2} = 1.498 \times 10^4$ N/C, hacia afuera.
+
+**Paso 4. Literal b: a 9 cm, dentro del metal.** $E = 0$.
+
+**Paso 5. Literal b: a 12 cm, afuera.** Encierra $6 - 2 = 4$ nC: $E = 8.988 \times 10^9 \cdot \dfrac{4 \times 10^{-9}}{(0.12)^2} = 2497$ N/C, hacia afuera.
+
+**Paso 6. Literal c.** Unido a tierra, la carga de la superficie exterior se va: el cascarón queda con sus $-6$ nC en la superficie interior, que siguen ahí porque los atrae la esfera. Afuera la carga encerrada es $6 - 6 = 0$ y el campo se anula. Adentro nada cambia.
+
+**Comprobación.** En el borde de la esfera, $r = 4$ cm, las dos fórmulas deben dar lo mismo: $8.988 \times 10^9 \cdot \dfrac{6 \times 10^{-9}}{(0.04)^2} = 3.371 \times 10^4$ N/C y $8.988 \times 10^9 \cdot \dfrac{(6 \times 10^{-9})(0.04)}{(0.04)^3} = 3.371 \times 10^4$ N/C.
+
+**Respuesta:** a) $\boxed{-6\ \text{nC adentro};\ +4\ \text{nC afuera}}$ b) $\boxed{16.9\ \text{kN/C};\ 15.0\ \text{kN/C};\ 0;\ 2.50\ \text{kN/C, todos hacia afuera}}$ c) $\boxed{\text{se van los } +4\ \text{nC y el campo de afuera se anula}}$
+:::
+
+### Ejercicio 4 (nivel 3)
+
+Un alambre conductor recto, muy largo, de radio 1 cm, tiene $\rho_\ell = +5$ nC/m. Lo rodea un tubo delgado, también muy largo y con el alambre en su eje, de radio 4 cm y carga $-5$ nC por cada metro.
+
+a) ¿Cuánto vale el campo a 1 cm del eje y a 5 cm del eje?
+
+b) ¿Qué diferencia de potencial hay entre la superficie del alambre y el tubo? ¿Cuál está a mayor potencial?
+
+c) El conjunto es un capacitor. ¿Cuánta capacitancia tiene por cada metro de largo?
+
+:::solucion
+**Paso 1. Literal a: a 1 cm.** Un cilindro gaussiano de radio 1 cm y largo $\ell$ encierra $\rho_\ell\ell$: $E = 2 \cdot 8.988 \times 10^9 \cdot \dfrac{\rho_\ell}{r} = \dfrac{89.88}{0.01} = 8988$ V/m, hacia afuera.
+
+**Paso 2. Literal a: a 5 cm.** El cilindro encierra $+5 - 5 = 0$ nC por metro: $E = 0$.
+
+**Paso 3. Literal b.** Entre 1 y 4 cm, $E = \dfrac{89.88}{r}$. El potencial baja al alejarse: $V_{\text{alambre}} - V_{\text{tubo}} = \int_{0.01}^{0.04} \dfrac{89.88}{r}\,dr = 89.88 \ln r \Big|_{0.01}^{0.04} = 89.88 \ln 4 = 89.88 \cdot 1.386 = 124.6$ V. El alambre está a mayor potencial.
+
+**Paso 4. Literal c.** Por cada metro hay 5 nC en cada conductor y 124.6 V entre ellos: $\dfrac{C}{\ell} = \dfrac{5 \times 10^{-9}}{124.6} = 4.013 \times 10^{-11}$ F/m, es decir, 40.1 pF/m.
+
+**Comprobación.** Sin números, $\dfrac{C}{\ell} = \dfrac{\rho_\ell}{2 \cdot \frac{1}{4\pi\varepsilon_0}\rho_\ell \ln 4} = \dfrac{2\pi\varepsilon_0}{\ln 4} = \dfrac{2\pi(8.854 \times 10^{-12})}{1.3863} = 4.013 \times 10^{-11}$ F/m: no depende de la carga, como debe ser.
+
+**Respuesta:** a) $\boxed{8.99\ \text{kV/m hacia afuera};\ 0}$ b) $\boxed{125\ \text{V, el alambre más alto}}$ c) $\boxed{40.1\ \text{pF/m}}$
+:::
+
+### Ejercicio 5 (nivel 3)
+
+Una carga de $+4$ nC está en $x = 0$ y una de $-2$ nC en $x = 6$ cm, sobre el eje $x$.
+
+a) ¿Cuánto vale el potencial en $x = 3$ cm? ¿Qué trabajo hay que hacer para traer una carga de $+1$ nC desde muy lejos hasta ahí, sin que gane rapidez?
+
+b) ¿En qué puntos del eje $x$ el potencial es cero?
+
+c) En el punto del literal b que está entre las dos cargas, ¿el campo también es cero?
+
+:::solucion
+**Paso 1. Literal a: potencial.** $V = 8.988 \times 10^9\left(\dfrac{4 \times 10^{-9}}{0.03} - \dfrac{2 \times 10^{-9}}{0.03}\right) = 8.988 \times 10^9 \cdot \dfrac{2 \times 10^{-9}}{0.03} = 599.2$ V.
+
+**Paso 2. Literal a: trabajo.** El potencial lejos es cero, así que $W = qV = (1 \times 10^{-9})(599.2) = 5.992 \times 10^{-7}$ J.
+
+**Paso 3. Literal b: entre las dos.** En $x$ entre 0 y 6 cm: $\dfrac{4}{x} = \dfrac{2}{0.06 - x}$, así que $0.24 - 4x = 2x$ y $x = 0.04$ m.
+
+**Paso 4. Literal b: afuera.** A la izquierda de 0, la positiva está siempre más cerca y es más grande: el potencial no se anula. A la derecha de 6 cm: $\dfrac{4}{x} = \dfrac{2}{x - 0.06}$, así que $4x - 0.24 = 2x$ y $x = 0.12$ m.
+
+**Paso 5. Literal c.** En $x = 4$ cm, la positiva está a 4 cm y su campo apunta hacia $+x$: $8.988 \times 10^9 \cdot \dfrac{4 \times 10^{-9}}{(0.04)^2} = 2.247 \times 10^4$ V/m. La negativa está a 2 cm y su campo apunta hacia ella, también hacia $+x$: $8.988 \times 10^9 \cdot \dfrac{2 \times 10^{-9}}{(0.02)^2} = 4.494 \times 10^4$ V/m. Suman $6.741 \times 10^4$ V/m hacia $+x$. Potencial cero no significa campo cero.
+
+**Comprobación.** En $x = 12$ cm: $\dfrac{4 \times 10^{-9}}{0.12} - \dfrac{2 \times 10^{-9}}{0.06} = 0$. En $x = 4$ cm: $\dfrac{4 \times 10^{-9}}{0.04} - \dfrac{2 \times 10^{-9}}{0.02} = 0$.
+
+**Respuesta:** a) $\boxed{599\ \text{V};\ 5.99 \times 10^{-7}\ \text{J}}$ b) $\boxed{x = 4\ \text{cm y } x = 12\ \text{cm}}$ c) $\boxed{\text{no: } 67.4\ \text{kV/m hacia } +x}$
+:::
+
+### Ejercicio 6 (nivel 3)
+
+Un capacitor de 6 μF está en serie con un grupo de dos capacitores en paralelo, de 2 μF y 4 μF. El conjunto se conecta a una fuente de 18 V.
+
+a) ¿Cuánto vale la capacitancia equivalente y qué carga entrega la fuente?
+
+b) ¿Qué voltaje y qué carga tiene cada capacitor?
+
+c) ¿Cuánta energía guarda el conjunto?
+
+d) Con la fuente conectada, se llena el de 6 μF con un aislante. Supón que su permitividad relativa es 2. ¿Qué carga entrega ahora la fuente, qué voltaje queda en cada parte y cuánta energía se guarda?
+
+![Un capacitor en serie con dos en paralelo](fig-examen-electricidad-y-magnetismo-unidad-1-e6.svg)
+<!-- FIGURA:
+Tipo: circuito, ancho 340.
+Elementos: tres ramas verticales entre un cable de arriba y uno de abajo, con un punto de unión donde la rama central y la derecha tocan cada cable. Rama izquierda: una fuente de voltaje con el + arriba. Rama central: un capacitor vertical. Rama derecha: un capacitor vertical. En el cable de arriba, entre la rama izquierda y la central, un capacitor horizontal.
+Valores: "18 V" a la izquierda de la fuente. "6 μF" sobre el capacitor horizontal. "2 μF" a la derecha del capacitor central y "4 μF" a la derecha del de la derecha.
+Flechas: ninguna.
+Etiquetas: "C₁" bajo el capacitor horizontal, "C₂" a la izquierda del central y "C₃" a la izquierda del de la derecha.
+-->
+
+:::solucion
+**Paso 1. Literal a.** En paralelo: $2 + 4 = 6$ μF. En serie con 6 μF: $C_{\text{eq}} = \dfrac{(6)(6)}{6 + 6} = 3$ μF. La fuente entrega $Q = (3\ \mu\text{F})(18) = 54$ μC.
+
+**Paso 2. Literal b.** El de 6 μF, en serie, tiene los 54 μC y $\dfrac{54}{6} = 9$ V. El grupo en paralelo tiene $18 - 9 = 9$ V: el de 2 μF guarda $(2)(9) = 18$ μC y el de 4 μF, $(4)(9) = 36$ μC.
+
+**Paso 3. Literal c.** $U = \dfrac{1}{2}C_{\text{eq}}V^2 = \dfrac{1}{2}(3 \times 10^{-6})(18)^2 = 4.86 \times 10^{-4}$ J $= 486$ μJ.
+
+**Paso 4. Literal d.** El de 6 μF pasa a $2 \cdot 6 = 12$ μF. Equivalente: $\dfrac{(12)(6)}{12 + 6} = 4$ μF. Carga: $(4)(18) = 72$ μC. Voltajes: $\dfrac{72}{12} = 6$ V en el de 12 μF y $\dfrac{72}{6} = 12$ V en el grupo en paralelo. Energía: $\dfrac{1}{2}(4 \times 10^{-6})(18)^2 = 648$ μJ. Con la fuente conectada, el aislante hace que entre más carga y que se guarde más energía.
+
+**Comprobación.** Literal c, capacitor por capacitor con $\dfrac{1}{2}CV^2$: $\dfrac{1}{2}(6)(81) + \dfrac{1}{2}(2)(81) + \dfrac{1}{2}(4)(81) = 243 + 81 + 162 = 486$ μJ. Y $18 + 36 = 54$ μC: lo que pasa por el de 6 μF se reparte en el grupo.
+
+**Respuesta:** a) $\boxed{3\ \mu\text{F};\ 54\ \mu\text{C}}$ b) $\boxed{6\ \mu\text{F}: 9\ \text{V}, 54\ \mu\text{C};\ 2\ \mu\text{F}: 9\ \text{V}, 18\ \mu\text{C};\ 4\ \mu\text{F}: 9\ \text{V}, 36\ \mu\text{C}}$ c) $\boxed{486\ \mu\text{J}}$ d) $\boxed{72\ \mu\text{C};\ 6\ \text{V y } 12\ \text{V};\ 648\ \mu\text{J}}$
+:::
+
+### Ejercicio 7 (nivel 3)
+
+Un capacitor de placas paralelas tiene placas de 50 cm² separadas 0.4 mm, con aire entre ellas. Se carga con una fuente de 20 V y después se desconecta de la fuente. Luego se llena el espacio entre las placas con un aislante. Supón que su permitividad relativa es 3.
+
+a) ¿Cuánto vale la capacitancia antes y después del aislante?
+
+b) ¿Qué carga tiene y qué voltaje queda entre las placas después?
+
+c) ¿Cuánto vale el campo entre las placas antes y después?
+
+d) ¿Cuánta energía guarda antes y después? ¿A dónde se fue la diferencia?
+
+:::solucion
+**Paso 1. Literal a.** $C_0 = \dfrac{\varepsilon_0 A}{d} = \dfrac{(8.854 \times 10^{-12})(5 \times 10^{-3})}{4 \times 10^{-4}} = 1.107 \times 10^{-10}$ F $= 110.7$ pF. Con el aislante, $C = 3C_0 = 332.0$ pF.
+
+**Paso 2. Literal b.** Desconectado, la carga no tiene por dónde irse: $Q = C_0(20) = 2.214 \times 10^{-9}$ C, antes y después. El voltaje después es $V = \dfrac{Q}{C} = \dfrac{20}{3} = 6.667$ V.
+
+**Paso 3. Literal c.** Antes: $E_0 = \dfrac{20}{4 \times 10^{-4}} = 5 \times 10^4$ V/m. Después: $E = \dfrac{6.667}{4 \times 10^{-4}} = 1.667 \times 10^4$ V/m, la tercera parte.
+
+**Paso 4. Literal d.** Antes: $U_0 = \dfrac{1}{2}C_0V_0^2 = \dfrac{1}{2}(1.107 \times 10^{-10})(400) = 2.214 \times 10^{-8}$ J. Después, con $Q$ fija: $U = \dfrac{Q^2}{2C} = \dfrac{U_0}{3} = 7.378 \times 10^{-9}$ J. Faltan $1.476 \times 10^{-8}$ J: el campo atrae al aislante hacia adentro y hace trabajo sobre él mientras entra. Quien lo sostiene tiene que frenarlo, o el aislante gana energía cinética.
+
+**Comprobación.** Literal c con Gauss: antes, $E_0 = \dfrac{Q}{\varepsilon_0 A} = \dfrac{2.214 \times 10^{-9}}{(8.854 \times 10^{-12})(5 \times 10^{-3})} = 5.000 \times 10^4$ V/m.
+
+**Respuesta:** a) $\boxed{111\ \text{pF y } 332\ \text{pF}}$ b) $\boxed{2.21\ \text{nC};\ 6.67\ \text{V}}$ c) $\boxed{50.0\ \text{kV/m y } 16.7\ \text{kV/m}}$ d) $\boxed{22.1\ \text{nJ y } 7.38\ \text{nJ};\ \text{la diferencia es el trabajo del campo sobre el aislante}}$
+:::
+
+### Ejercicio 8 (nivel 3)
+
+Una fuente real de fem 24 V y resistencia interna 1 Ω alimenta un resistor de 3 Ω en serie con dos resistores en paralelo, de 6 Ω y 12 Ω.
+
+a) ¿Qué corriente entrega la fuente y qué voltaje hay entre sus terminales?
+
+b) ¿Qué corriente pasa por cada resistor en paralelo?
+
+c) Haz el balance de potencias.
+
+d) ¿Qué pasa si el resistor de 12 Ω se quema y queda abierto? Halla la nueva corriente, el voltaje entre terminales y la potencia del de 6 Ω.
+
+![Fuente real con un resistor en serie y dos en paralelo](fig-examen-electricidad-y-magnetismo-unidad-1-e8.svg)
+<!-- FIGURA:
+Tipo: circuito, ancho 340.
+Elementos: tres ramas verticales entre un cable de arriba y uno de abajo, con un punto de unión donde la rama central y la derecha tocan cada cable. Rama izquierda: una fuente real, es decir, una fuente de voltaje con el + arriba y, encima de ella, un resistor vertical pequeño, los dos dentro de un rectángulo punteado. Un terminal (círculo pequeño sin relleno) donde cada cable sale del rectángulo. Rama central: un resistor vertical. Rama derecha: un resistor vertical. En el cable de arriba, entre la rama izquierda y la central, un resistor horizontal.
+Valores: "24 V" a la izquierda de la fuente y "1 Ω" a la izquierda del resistor pequeño. "3 Ω" sobre el resistor horizontal. "6 Ω" a la derecha del central y "12 Ω" a la derecha del de la derecha.
+Flechas: flecha de corriente sobre el cable de arriba, antes del resistor horizontal, hacia la derecha.
+Etiquetas: "I" junto a la flecha. "a" junto al terminal de arriba y "b" junto al de abajo.
+-->
+
+:::solucion
+**Paso 1. Literal a.** En paralelo: $\dfrac{(6)(12)}{6 + 12} = 4$ Ω. En total, con la interna: $3 + 4 + 1 = 8$ Ω. $I = \dfrac{24}{8} = 3$ A. $V_{ab} = 24 - (3)(1) = 21$ V.
+
+**Paso 2. Literal b.** El grupo en paralelo tiene $(3)(4) = 12$ V: $\dfrac{12}{6} = 2$ A por el de 6 Ω y $\dfrac{12}{12} = 1$ A por el de 12 Ω.
+
+**Paso 3. Literal c.** La fem convierte $(24)(3) = 72$ W. Calor: en la interna $(3)^2(1) = 9$ W, en el de 3 Ω $(3)^2(3) = 27$ W, en el de 6 Ω $(2)^2(6) = 24$ W, en el de 12 Ω $(1)^2(12) = 12$ W. Suma: $9 + 27 + 24 + 12 = 72$ W.
+
+**Paso 4. Literal d.** Sin el de 12 Ω, todo queda en serie: $3 + 6 + 1 = 10$ Ω. $I = \dfrac{24}{10} = 2.4$ A, $V_{ab} = 24 - 2.4 = 21.6$ V. El de 6 Ω tiene $(2.4)(6) = 14.4$ V y disipa $(2.4)^2(6) = 34.56$ W: más que antes, porque ahora toda la corriente pasa por él.
+
+**Comprobación.** Literal a: $V_{ab}$ también es la suma de los voltajes de afuera: $(3)(3) + 12 = 21$ V. Literal d: $(2.4)(3) + 14.4 = 21.6$ V.
+
+**Respuesta:** a) $\boxed{3\ \text{A};\ 21\ \text{V}}$ b) $\boxed{2\ \text{A y } 1\ \text{A}}$ c) $\boxed{72\ \text{W} = 9 + 27 + 24 + 12\ \text{W}}$ d) $\boxed{2.4\ \text{A};\ 21.6\ \text{V};\ 34.6\ \text{W}}$
+:::
+
+### Ejercicio 9 (nivel 3)
+
+En el circuito de la figura, la rama izquierda tiene un resistor de 2 Ω y una fuente de 10 V con el + arriba; la central, un resistor de 4 Ω; la derecha, un resistor de 3 Ω y una fuente de 5 V con el + abajo.
+
+a) Halla las tres corrientes.
+
+b) ¿Cuál de las dos fuentes entrega energía y cuál la recibe? Haz el balance de potencias.
+
+c) ¿Qué marca un voltímetro ideal conectado entre a y b?
+
+d) ¿Qué pasa si se da vuelta la fuente de 5 V, con el + arriba? Halla otra vez las tres corrientes.
+
+![Dos fuentes en ramas distintas, una con el + abajo](fig-examen-electricidad-y-magnetismo-unidad-1-e9.svg)
+<!-- FIGURA:
+Tipo: circuito, ancho 340.
+Elementos: tres ramas verticales en paralelo entre un cable de arriba y uno de abajo, con un punto de unión en cada extremo de la rama central (arriba y abajo). Rama izquierda, de arriba hacia abajo: un resistor y una fuente de voltaje con el + arriba. Rama central: un resistor. Rama derecha, de arriba hacia abajo: un resistor y una fuente de voltaje con el + abajo.
+Valores: rama izquierda "2 Ω" y "10 V"; rama central "4 Ω"; rama derecha "3 Ω" y "5 V". Cada valor a la derecha de su elemento.
+Flechas: I_1 en la rama izquierda, hacia arriba; I_2 en la rama derecha, hacia arriba; I_3 en la rama central, hacia abajo.
+Etiquetas: "I_1", "I_2" e "I_3" junto a su flecha, con 1, 2 y 3 como subíndices. Los puntos de unión de arriba y de abajo con "a" y "b" a su izquierda.
+-->
+
+:::solucion
+**Paso 1. Literal a: ecuaciones.** Nodo a: $I_1 + I_2 = I_3$. Lazo izquierdo, desde b subiendo por la izquierda y bajando por el centro: $10 - 2I_1 - 4I_3 = 0$. Lazo derecho, desde b subiendo por la derecha y bajando por el centro: la fuente se cruza del + al −, así que $-5 - 3I_2 - 4I_3 = 0$.
+
+**Paso 2. Literal a: sustituir.** $I_1 = 5 - 2I_3$ e $I_2 = \dfrac{-5 - 4I_3}{3}$. En el nodo, multiplicando por 3: $15 - 6I_3 - 5 - 4I_3 = 3I_3$, así que $10 = 13I_3$ e $I_3 = \dfrac{10}{13} = 0.7692$ A. Luego $I_1 = 5 - \dfrac{20}{13} = \dfrac{45}{13} = 3.462$ A e $I_2 = \dfrac{-5 - \frac{40}{13}}{3} = -\dfrac{35}{13} = -2.692$ A: baja por la rama derecha.
+
+**Paso 3. Literal b.** La de 10 V lleva 3.462 A de − a + por dentro: entrega $(10)(3.462) = 34.62$ W. Por la de 5 V pasan 2.692 A hacia abajo, del − de arriba al + de abajo: también entrega, $(5)(2.692) = 13.46$ W. Ninguna recibe. Resistores: $(3.462)^2(2) + (0.7692)^2(4) + (2.692)^2(3) = 23.96 + 2.367 + 21.75 = 48.08$ W, y $34.62 + 13.46 = 48.08$ W.
+
+**Paso 4. Literal c.** $V_a - V_b = 4I_3 = (4)(0.7692) = 3.077$ V. El voltímetro ideal no toma corriente y no cambia nada.
+
+**Paso 5. Literal d.** Ahora el lazo derecho es $5 - 3I_2 - 4I_3 = 0$, e $I_2 = \dfrac{5 - 4I_3}{3}$. En el nodo: $15 - 6I_3 + 5 - 4I_3 = 3I_3$, así que $I_3 = \dfrac{20}{13} = 1.538$ A, $I_1 = 5 - \dfrac{40}{13} = \dfrac{25}{13} = 1.923$ A e $I_2 = \dfrac{5 - \frac{80}{13}}{3} = -\dfrac{5}{13} = -0.3846$ A. Ahora la de 5 V sí recibe energía: la corriente le entra por el +.
+
+**Comprobación.** Literal a, con el lazo de afuera, desde b subiendo por la izquierda y bajando por la derecha: $10 - 2(3.462) + 3(-2.692) + 5 = 10 - 6.924 - 8.076 + 5 = 0$.
+
+**Respuesta:** a) $\boxed{I_1 = 3.46\ \text{A};\ I_2 = -2.69\ \text{A};\ I_3 = 0.769\ \text{A}}$ b) $\boxed{\text{las dos entregan: } 34.6\ \text{W y } 13.5\ \text{W};\ \text{resistores } 48.1\ \text{W}}$ c) $\boxed{3.08\ \text{V}}$ d) $\boxed{I_1 = 1.92\ \text{A};\ I_2 = -0.385\ \text{A};\ I_3 = 1.54\ \text{A}}$
+:::
+
+### Ejercicio 10 (nivel 3)
+
+Un capacitor de 50 μF, descargado, se conecta en serie con un resistor de 20 kΩ, un interruptor y una fuente de 9 V. En $t = 0$ se cierra el interruptor.
+
+a) ¿Cuánto valen la constante de tiempo, la corriente al cerrar, la carga final y la energía final del capacitor?
+
+b) ¿En qué instante llega el capacitor a 6 V?
+
+c) Mientras se carga, ¿cuánta energía entrega la fuente y cuánta se vuelve calor en el resistor?
+
+d) Ya cargado, el capacitor se desconecta y se conecta solo a un resistor de 5 kΩ. ¿Qué corriente pasa al conectarlo y en qué instante llega el capacitor a 1 V?
+
+e) ¿Qué pasa con la carga final y con el tiempo de carga si el resistor de 20 kΩ se cambia por uno de 40 kΩ?
+
+![Fuente, interruptor, resistor y capacitor en serie](fig-examen-electricidad-y-magnetismo-unidad-1-e10.svg)
+<!-- FIGURA:
+Tipo: circuito, ancho 340.
+Elementos: un solo lazo rectangular. En el lado izquierdo, una fuente de voltaje con el + arriba. En el cable de arriba, de izquierda a derecha, un interruptor abierto (del 04f) y un resistor horizontal. En el lado derecho, un capacitor vertical.
+Valores: "9 V" a la izquierda de la fuente. "20 kΩ" sobre el resistor. "50 μF" a la derecha del capacitor.
+Flechas: ninguna.
+Etiquetas: "t = 0" sobre el interruptor.
+-->
+
+:::solucion
+**Paso 1. Literal a.** $\tau = RC = (2 \times 10^4)(5 \times 10^{-5}) = 1$ s. Al cerrar, el capacitor vacío es como un cable: $i(0) = \dfrac{9}{2 \times 10^4} = 4.5 \times 10^{-4}$ A $= 0.45$ mA. Al final, $Q_{\text{f}} = C\mathcal{E} = (5 \times 10^{-5})(9) = 4.5 \times 10^{-4}$ C $= 450$ μC, y $U = \dfrac{1}{2}C\mathcal{E}^2 = \dfrac{1}{2}(5 \times 10^{-5})(81) = 2.025 \times 10^{-3}$ J.
+
+**Paso 2. Literal b.** $6 = 9\left(1 - e^{-t/1}\right)$, así que $e^{-t} = \dfrac{1}{3}$ y $t = \ln 3 = 1.099$ s.
+
+**Paso 3. Literal c.** Toda la carga $Q_{\text{f}}$ sale de la fuente subiendo 9 V: entrega $Q_{\text{f}}\mathcal{E} = (4.5 \times 10^{-4})(9) = 4.05 \times 10^{-3}$ J. El capacitor guarda $2.025 \times 10^{-3}$ J; el resto, $4.05 - 2.025 = 2.025$ mJ, se vuelve calor en el resistor. La mitad, sea cual sea $R$.
+
+**Paso 4. Literal d.** La nueva constante es $(5 \times 10^3)(5 \times 10^{-5}) = 0.25$ s. Al conectarlo, $i = \dfrac{9}{5 \times 10^3} = 1.8 \times 10^{-3}$ A $= 1.8$ mA. Para 1 V: $9e^{-t/0.25} = 1$, así que $t = 0.25\ln 9 = 0.25 \cdot 2.197 = 0.5493$ s.
+
+**Paso 5. Literal e.** La carga final es $C\mathcal{E}$: no cambia. La constante de tiempo se duplica a 2 s, así que todo tarda el doble; por ejemplo, llega a 6 V en $2\ln 3 = 2.197$ s.
+
+**Comprobación.** Literal b: $9\left(1 - e^{-\ln 3}\right) = 9\left(1 - \dfrac{1}{3}\right) = 6.000$ V. Literal d: $9e^{-\ln 9} = \dfrac{9}{9} = 1.000$ V.
+
+**Respuesta:** a) $\boxed{\tau = 1\ \text{s};\ 0.45\ \text{mA};\ 450\ \mu\text{C};\ 2.03\ \text{mJ}}$ b) $\boxed{1.10\ \text{s}}$ c) $\boxed{4.05\ \text{mJ entregados};\ 2.03\ \text{mJ de calor}}$ d) $\boxed{1.8\ \text{mA};\ 0.549\ \text{s}}$ e) $\boxed{\text{la misma carga, en el doble de tiempo}}$
+:::

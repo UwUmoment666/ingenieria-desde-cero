@@ -1,0 +1,591 @@
+# Ejercicios tipo examen: Unidad 3
+
+En los exámenes de funciones se repiten tres trampas: una función que muestra en lugar de devolver, una variable que se usa fuera de su alcance y una lista que cambia sin que nadie lo pida. Estos ocho problemas las juntan con el resto de la unidad, y en cada uno hay un literal que pregunta qué pasa si algo cambia.
+
+## Cómo usar esta página
+
+- Resuelve cada ejercicio en papel y después escríbelo en IDLE para ejecutarlo. Abre la solución solo cuando tu programa funcione o cuando lleves veinte minutos atascado en un literal.
+- En los de "qué muestra", escribe la salida exacta, línea por línea, antes de ejecutar.
+- Cada función que escribas lleva su docstring y al menos dos pruebas con `assert`, una de ellas en un caso borde.
+- Todavía no hay `if` ni ciclos: todo se resuelve con lo de las Unidades 1 a 3.
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 3)
+
+Un cronómetro marca la duración de una prueba en segundos.
+
+a) Escribe la función `formatear_tiempo(segundos)`, que devuelva un texto como `"2 h 3 min 4 s"`. Pruébala con `assert` para 7384, 59 y 3600 segundos.
+
+b) Un compañero escribe la función con `print(f"...")` en lugar de `return f"..."`. ¿Qué pasa con la primera prueba?
+
+c) Usa la función para mostrar `La prueba duró 2 h 3 min 4 s`.
+
+:::solucion
+**Paso 1 (literal a).** Las cuentas son las de la Unidad 2 con `//` y `%`; la función arma el texto y lo devuelve:
+
+```python
+def formatear_tiempo(segundos):
+    """Pasa segundos a horas, minutos y segundos.
+
+    Recibe un entero de segundos y devuelve un texto
+    como "2 h 3 min 4 s".
+    """
+    horas = segundos // 3600
+    minutos = segundos % 3600 // 60
+    resto = segundos % 60
+    return f"{horas} h {minutos} min {resto} s"
+
+
+assert formatear_tiempo(7384) == "2 h 3 min 4 s"
+assert formatear_tiempo(59) == "0 h 0 min 59 s"
+assert formatear_tiempo(3600) == "1 h 0 min 0 s"
+print("Pruebas superadas")
+```
+
+```salida
+Pruebas superadas
+```
+
+59 es un caso borde porque no llega al minuto; 3600 porque es exactamente una hora y los minutos y segundos tienen que salir 0.
+
+**Paso 2 (literal b).** Con `print`, la función muestra el texto y devuelve `None`. La primera prueba compara `None` con el texto, da `False` y el programa se detiene:
+
+```python
+def formatear_tiempo(segundos):
+    horas = segundos // 3600
+    minutos = segundos % 3600 // 60
+    resto = segundos % 60
+    print(f"{horas} h {minutos} min {resto} s")
+
+
+assert formatear_tiempo(7384) == "2 h 3 min 4 s"
+```
+
+```salida
+2 h 3 min 4 s
+AssertionError
+```
+
+El texto sale bien en pantalla y aun así la prueba falla: justo para eso sirve la prueba.
+
+**Paso 3 (literal c).** Como la función devuelve el texto, se puede meter en una f-string:
+
+```python
+def formatear_tiempo(segundos):
+    horas = segundos // 3600
+    minutos = segundos % 3600 // 60
+    resto = segundos % 60
+    return f"{horas} h {minutos} min {resto} s"
+
+
+print(f"La prueba duró {formatear_tiempo(7384)}")
+```
+
+```salida
+La prueba duró 2 h 3 min 4 s
+```
+
+**Comprobación.** $2 \cdot 3600 + 3 \cdot 60 + 4 = 7384$ y $1 \cdot 3600 = 3600$.
+
+**Respuesta:** a) la función y las pruebas de arriba. b) se ve el texto y luego `AssertionError`, porque la función devuelve `None`. c) `print(f"La prueba duró {formatear_tiempo(7384)}")`.
+:::
+
+### Ejercicio 2 (nivel 3)
+
+```python
+def a():
+    print("a empieza")
+    b()
+    print("a termina")
+
+
+def b():
+    print("b")
+
+
+def c():
+    a()
+    b()
+
+
+print("inicio")
+c()
+print("fin")
+```
+
+a) ¿Qué muestra?
+
+b) ¿Cuántas veces se ejecuta cada función?
+
+c) `a` llama a `b`, pero `b` se define después de `a`. ¿Por qué no da `NameError`?
+
+d) ¿Qué pasa si la línea `c()` se mueve justo debajo de la definición de `a`, antes de `def b():`?
+
+:::solucion
+**Paso 1 (literal a).** Los tres `def` no muestran nada. Luego: `inicio`; la llamada a `c` llama a `a`, que muestra `a empieza`, llama a `b` (`b`), vuelve y muestra `a termina`; de vuelta en `c`, la llamada a `b` muestra otra `b`; al final, `fin`.
+
+```salida
+inicio
+a empieza
+b
+a termina
+b
+fin
+```
+
+**Paso 2 (literal b).** `c` una vez, `a` una vez y `b` dos veces: una desde `a` y otra desde `c`.
+
+**Paso 3 (literal c).** Lo que importa no es el orden de los `def`, sino que cada función ya esté definida **en el momento de la llamada**. Cuando se ejecuta `c()`, en la penúltima línea, las tres ya existen.
+
+**Paso 4 (literal d).** En ese punto solo está definida `a`. `c()` falla antes de empezar, porque `c` todavía no existe: el programa se detiene con `NameError: name 'c' is not defined`, y ni siquiera llega a mostrar `inicio`.
+
+**Comprobación.** Contando `print`: `a` muestra 2 líneas, cada `b` una, y el programa principal 2: $2 + 2 + 2 = 6$ líneas.
+
+**Respuesta:** a) la salida de arriba. b) `a` y `c` una vez, `b` dos. c) porque `b` ya está definida cuando se llama. d) `NameError` por `c`, sin mostrar nada.
+:::
+
+### Ejercicio 3 (nivel 3)
+
+Una tienda lleva el total de sus ventas del día con este programa, que falla.
+
+```python
+total = 0
+
+
+def registrar_venta(monto):
+    total = total + monto
+    return total
+
+
+registrar_venta(15)
+registrar_venta(20)
+print(total)
+```
+
+```salida
+UnboundLocalError: cannot access local variable 'total' where it is not associated with a value
+```
+
+a) Explica el mensaje.
+
+b) Arréglalo sin `global`, para que muestre `35`.
+
+c) También se puede arreglar con `global total`. ¿Por qué se recomienda la forma del literal b?
+
+:::solucion
+**Paso 1 (literal a).** Dentro de la función se asigna `total`, así que para Python `total` es una variable local. Para calcular `total + monto` necesita su valor, y la local todavía no tiene ninguno. La global del mismo nombre no cuenta.
+
+**Paso 2 (literal b).** El total entra por un parámetro y sale con `return`; el programa principal lo guarda:
+
+```python
+def registrar_venta(total, monto):
+    return total + monto
+
+
+total = 0
+total = registrar_venta(total, 15)
+total = registrar_venta(total, 20)
+print(total)
+```
+
+```salida
+35
+```
+
+**Paso 3 (literal c).** Con `global total`, la función cambia una variable que no recibió, y al leer el programa principal no se ve dónde cambia `total`. Con parámetro y `return`, cada cambio está a la vista en una asignación, y la función sirve igual para otra tienda con otro total. Por eso la forma recomendada es la del literal b.
+
+**Comprobación.** $0 + 15 + 20 = 35$.
+
+**Respuesta:** a) `total` es local dentro de la función y se usa antes de tener valor. b) el programa de arriba. c) porque los cambios quedan a la vista y la función no depende de nada de fuera.
+:::
+
+### Ejercicio 4 (nivel 3)
+
+```python
+def pasar_a_porcentaje(lecturas):
+    mayor = max(lecturas)
+    lecturas[0] = lecturas[0] / mayor * 100
+    return lecturas
+
+
+datos = [2.0, 8.0, 4.0]
+resultado = pasar_a_porcentaje(datos)
+print(datos)
+print(resultado)
+```
+
+a) ¿Qué muestra? ¿Por qué cambió `datos`?
+
+b) Dibuja el diagrama de memoria después de la llamada, con los nombres `datos` y `resultado`.
+
+c) Reescribe la función para que `datos` no cambie y `resultado` sí tenga el porcentaje.
+
+:::solucion
+**Paso 1 (literal a).** El parámetro `lecturas` apunta a la misma lista que `datos`. La asignación `lecturas[0] = ...` cambia esa lista por dentro, y la función devuelve la misma lista, así que `resultado` también apunta a ella. El mayor es 8.0 y $2.0/8.0 \cdot 100 = 25.0$:
+
+```salida
+[25.0, 8.0, 4.0]
+[25.0, 8.0, 4.0]
+```
+
+**Paso 2 (literal b).** Los dos nombres apuntan a una sola lista.
+
+![Dos nombres que apuntan a la misma lista después de la llamada](fig-examen-fundamentos-de-programacion-unidad-3-e4-s1.svg)
+<!-- FIGURA:
+Tipo: ilustración, diagrama de memoria, ancho 340.
+Elementos: a la izquierda, dos nombres en letra monoespaciada, uno debajo del otro: datos y resultado. A la derecha, una sola caja de lista con tres celdas: 25.0, 8.0 y 4.0, con los índices 0, 1 y 2 debajo.
+Valores: los de las celdas.
+Flechas: dos flechas de línea continua con punta, una desde cada nombre, que llegan las dos al borde izquierdo de la misma caja.
+Etiquetas: ninguna.
+-->
+
+**Paso 3 (literal c).** La función trabaja sobre una copia, `lecturas[:]`, y devuelve la copia:
+
+```python
+def pasar_a_porcentaje(lecturas):
+    copia = lecturas[:]
+    mayor = max(copia)
+    copia[0] = copia[0] / mayor * 100
+    return copia
+
+
+datos = [2.0, 8.0, 4.0]
+resultado = pasar_a_porcentaje(datos)
+print(datos)
+print(resultado)
+```
+
+```salida
+[2.0, 8.0, 4.0]
+[25.0, 8.0, 4.0]
+```
+
+**Comprobación.** Ahora hay dos listas: `datos` conserva el 2.0 y `resultado` tiene el 25.0.
+
+**Respuesta:** a) las dos líneas muestran `[25.0, 8.0, 4.0]`, porque la función cambió por dentro la lista que recibió. b) dos flechas a la misma lista. c) la función con `copia = lecturas[:]`.
+:::
+
+### Ejercicio 5 (nivel 3)
+
+Un proyectil se lanza desde el suelo con rapidez $v$ y ángulo $\theta$. Sin rozamiento, cae a una distancia $R = v^2 \sin(2\theta)/g$, con $g = 9.81$ m/s².
+
+a) Escribe `calcular_alcance(rapidez, angulo)`, con el ángulo en grados, y muestra el alcance con dos decimales para 20 m/s y 30°, 45° y 60°.
+
+b) ¿Por qué 30° y 60° dan lo mismo?
+
+c) ¿Qué alcance da a 45° si se olvida `math.radians`?
+
+d) Escribe una prueba con `assert` que use un valor que conoces sin la fórmula completa.
+
+:::solucion
+**Paso 1 (literal a).** `GRAVEDAD` es una constante global; el ángulo se duplica y se pasa a radianes antes del seno:
+
+```python
+import math
+
+GRAVEDAD = 9.81  # m/s²
+
+
+def calcular_alcance(rapidez, angulo):
+    """Alcance de un proyectil lanzado desde el suelo.
+
+    Recibe la rapidez en m/s y el ángulo en grados.
+    Devuelve el alcance en m.
+    """
+    doble = math.radians(2 * angulo)  # rad
+    return rapidez**2 * math.sin(doble) / GRAVEDAD
+
+
+print(f"30°: {calcular_alcance(20, 30):.2f} m")
+print(f"45°: {calcular_alcance(20, 45):.2f} m")
+print(f"60°: {calcular_alcance(20, 60):.2f} m")
+```
+
+```salida
+30°: 35.31 m
+45°: 40.77 m
+60°: 35.31 m
+```
+
+**Paso 2 (literal b).** Con 30° se calcula $\sin 60°$ y con 60°, $\sin 120°$, y $\sin 120° = \sin(180° - 60°) = \sin 60°$. Dos ángulos que suman 90° dan el mismo alcance.
+
+**Paso 3 (literal c).** Sin `math.radians`, `math.sin(90)` toma 90 radianes:
+
+```python
+import math
+
+print(f"{20**2 * math.sin(2 * 45) / 9.81:.2f}")
+```
+
+```salida
+36.45
+```
+
+Un número creíble y falso: este error no da ningún mensaje.
+
+**Paso 4 (literal d).** A 45° el seno vale 1, así que $R = v^2/g$ exactamente:
+
+```python
+import math
+
+GRAVEDAD = 9.81  # m/s²
+
+
+def calcular_alcance(rapidez, angulo):
+    doble = math.radians(2 * angulo)  # rad
+    return rapidez**2 * math.sin(doble) / GRAVEDAD
+
+
+esperado = 20**2 / GRAVEDAD  # m
+resultado = calcular_alcance(20, 45)  # m
+assert abs(resultado - esperado) < 1e-9, "a 45°"
+print("Prueba superada")
+```
+
+```salida
+Prueba superada
+```
+
+Esta prueba atrapa justo el error del literal c: sin `radians`, el resultado sería 36.45 y no 40.77.
+
+**Comprobación.** $400/9.81 = 40.775$ m y $400 \cdot \sin 60°/9.81 = 400 \cdot 0.86603/9.81 = 35.312$ m.
+
+**Respuesta:** a) 35.31 m, 40.77 m y 35.31 m. b) porque $\sin 60° = \sin 120°$. c) 36.45 m, sin aviso de error. d) la prueba con $v^2/g$ a 45°.
+:::
+
+### Ejercicio 6 (nivel 3)
+
+```python
+import random
+
+
+def lanzar_dados():
+    """Devuelve la suma de dos dados de seis caras."""
+    return random.randint(1, 6) + random.randint(1, 6)
+
+
+random.seed(7)
+print(lanzar_dados())
+print(lanzar_dados())
+print(lanzar_dados())
+```
+
+a) Ejecútalo. ¿Qué muestra?
+
+b) ¿Qué pasa si se borra la línea `random.seed(7)`?
+
+c) ¿Qué muestra si `random.seed(7)` se mueve dentro de la función, como primera línea de su cuerpo?
+
+d) ¿Entre qué valores puede estar lo que devuelve `lanzar_dados`?
+
+:::solucion
+**Paso 1 (literal a).** Con semilla 7, los primeros números de la serie son 3, 2, 4, 6, 1, 1, así que las sumas son $3 + 2$, $4 + 6$ y $1 + 1$:
+
+```salida
+5
+10
+2
+```
+
+Los números no se deducen: salen de ejecutar, y con la misma semilla salen siempre iguales.
+
+**Paso 2 (literal b).** Sin semilla fija, cada ejecución da otros tres números.
+
+**Paso 3 (literal c).** Cada llamada vuelve a poner la serie al principio, así que las tres llamadas suman los dos primeros números de la serie, 3 y 2:
+
+```python
+import random
+
+
+def lanzar_dados():
+    random.seed(7)
+    return random.randint(1, 6) + random.randint(1, 6)
+
+
+print(lanzar_dados())
+print(lanzar_dados())
+print(lanzar_dados())
+```
+
+```salida
+5
+5
+5
+```
+
+Unos dados que siempre suman 5 no sirven: la semilla se fija una vez, al principio del programa.
+
+**Paso 4 (literal d).** Cada dado da de 1 a 6, así que la suma va de $1 + 1 = 2$ a $6 + 6 = 12$.
+
+**Comprobación.** En el literal a, el 3, el 2 y el 4 de la serie son los mismos que dio `random.seed(7)` en la lección "Usar módulos: math y random".
+
+**Respuesta:** a) 5, 10 y 2. b) otros números en cada ejecución. c) 5 tres veces. d) de 2 a 12.
+:::
+
+### Ejercicio 7 (nivel 3)
+
+Un circuito tiene R1 = 330 Ω en serie con dos resistores en paralelo, R2 = R3 = 470 Ω, conectado a una fuente de 9 V.
+
+a) Escribe un módulo `electrica.py` con `calcular_serie`, `calcular_paralelo` y `calcular_corriente`, cada una con docstring.
+
+b) Escribe un programa que use el módulo y muestre la resistencia total, la corriente en mA con dos decimales y la potencia que entrega la fuente, $P = V \cdot I$, en W con tres decimales.
+
+c) Si `electrica.py` se guarda en otra carpeta, ¿qué pasa?
+
+:::solucion
+**Paso 1 (literal a).** Guarda este archivo como `electrica.py`:
+
+```python
+def calcular_serie(r1, r2):
+    """Resistencia equivalente de dos en serie, en Ω."""
+    return r1 + r2
+
+
+def calcular_paralelo(r1, r2):
+    """Resistencia equivalente de dos en paralelo, en Ω."""
+    return r1 * r2 / (r1 + r2)
+
+
+def calcular_corriente(voltaje, resistencia):
+    """Corriente en A (voltaje en V, resistencia en Ω)."""
+    return voltaje / resistencia
+```
+
+**Paso 2 (literal b).** El programa, en la misma carpeta:
+
+```python
+import electrica
+
+
+def main():
+    r_par = electrica.calcular_paralelo(470, 470)  # Ω
+    r_total = electrica.calcular_serie(330, r_par)  # Ω
+    i = electrica.calcular_corriente(9, r_total)  # A
+    potencia = 9 * i  # W
+    print(f"Resistencia total: {r_total} Ω")
+    print(f"Corriente: {i * 1000:.2f} mA")
+    print(f"Potencia: {potencia:.3f} W")
+
+
+main()
+```
+
+```salida
+Resistencia total: 565.0 Ω
+Corriente: 15.93 mA
+Potencia: 0.143 W
+```
+
+**Paso 3 (literal c).** Python busca el módulo en la carpeta del programa y no lo encuentra: el programa se detiene en la primera línea con `ModuleNotFoundError: No module named 'electrica'`.
+
+**Comprobación.** Dos resistores iguales en paralelo dan la mitad: $470/2 = 235$ Ω. $330 + 235 = 565$ Ω, $9/565 = 0.015929$ A $= 15.93$ mA y $9 \cdot 0.015929 = 0.14336$ W.
+
+**Respuesta:** a) el módulo de arriba. b) 565.0 Ω, 15.93 mA y 0.143 W. c) `ModuleNotFoundError`.
+:::
+
+### Ejercicio 8 (nivel 3)
+
+En este ejemplo, la nota final de un curso se calcula con tres notas sobre 100: la primera pesa 30 %, la segunda 30 % y la tercera 40 %, y se aprueba con 60.
+
+a) Escribe `calcular_nota_final(nota1, nota2, nota3)` y `calcular_nota_necesaria(nota1, nota2)`, que devuelva cuánto hace falta en la tercera para llegar a 60. Cada una con docstring y una prueba.
+
+b) Escribe un programa que pida las dos primeras notas y muestre la nota necesaria con dos decimales. Pruébalo con estos dos casos:
+
+```salida
+Nota 1: 55
+Nota 2: 70
+Necesitas 56.25 en la tercera
+```
+
+```salida
+Nota 1: 40
+Nota 2: 45
+Necesitas 86.25 en la tercera
+```
+
+c) ¿Qué muestra con 20 y 20? ¿Qué le falta al programa para responder bien?
+
+:::solucion
+**Paso 1 (literal a).** Para la necesaria se despeja $n_3$ de $0.3 n_1 + 0.3 n_2 + 0.4 n_3 = 60$: $n_3 = (60 - 0.3 n_1 - 0.3 n_2)/0.4$. `NOTA_MINIMA` es una constante:
+
+```python
+NOTA_MINIMA = 60
+
+
+def calcular_nota_final(nota1, nota2, nota3):
+    """Nota final con pesos de 30 %, 30 % y 40 %."""
+    return 0.3 * nota1 + 0.3 * nota2 + 0.4 * nota3
+
+
+def calcular_nota_necesaria(nota1, nota2):
+    """Nota de la tercera para llegar a NOTA_MINIMA."""
+    falta = NOTA_MINIMA - 0.3 * nota1 - 0.3 * nota2
+    return falta / 0.4
+
+
+final = calcular_nota_final(80, 70, 90)
+assert abs(final - 81) < 1e-9, "nota final"
+necesaria = calcular_nota_necesaria(60, 60)
+assert abs(necesaria - 60) < 1e-9, "todo en 60"
+print("Pruebas superadas")
+```
+
+```salida
+Pruebas superadas
+```
+
+La primera prueba sale de una cuenta a mano, $24 + 21 + 36 = 81$. La segunda es un caso borde con respuesta obvia: si sacaste 60 en las dos primeras, necesitas 60 en la tercera.
+
+**Paso 2 (literal b).** El programa pide, llama y muestra:
+
+```python
+NOTA_MINIMA = 60
+
+
+def calcular_nota_necesaria(nota1, nota2):
+    """Nota de la tercera para llegar a NOTA_MINIMA."""
+    falta = NOTA_MINIMA - 0.3 * nota1 - 0.3 * nota2
+    return falta / 0.4
+
+
+def main():
+    nota1 = float(input("Nota 1: "))
+    nota2 = float(input("Nota 2: "))
+    necesaria = calcular_nota_necesaria(nota1, nota2)
+    print(f"Necesitas {necesaria:.2f} en la tercera")
+
+
+main()
+```
+
+```salida
+Nota 1: 55
+Nota 2: 70
+Necesitas 56.25 en la tercera
+```
+
+**Paso 3 (literal c).** Con 20 y 20 la cuenta da $(60 - 6 - 6)/0.4 = 120$:
+
+```python
+NOTA_MINIMA = 60
+
+
+def calcular_nota_necesaria(nota1, nota2):
+    falta = NOTA_MINIMA - 0.3 * nota1 - 0.3 * nota2
+    return falta / 0.4
+
+
+print(f"Necesitas {calcular_nota_necesaria(20, 20):.2f}")
+```
+
+```salida
+Necesitas 120.00
+```
+
+La cuenta está bien, pero la respuesta no tiene sentido: la nota máxima es 100, así que con esas notas ya no se puede aprobar. Para decirlo, el programa tiene que decidir según el valor, y eso es lo que hace `if`, en la unidad siguiente.
+
+**Comprobación.** $0.3 \cdot 55 + 0.3 \cdot 70 = 37.5$ y $(60 - 37.5)/0.4 = 56.25$. $0.3 \cdot 40 + 0.3 \cdot 45 = 25.5$ y $(60 - 25.5)/0.4 = 86.25$. Con 56.25: $37.5 + 0.4 \cdot 56.25 = 37.5 + 22.5 = 60$.
+
+**Respuesta:** a) las funciones y las pruebas de arriba. b) 56.25 y 86.25. c) 120.00, que es imposible; falta una decisión, que llega con `if`.
+:::

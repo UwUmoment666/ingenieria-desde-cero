@@ -1,0 +1,144 @@
+# Qué técnica usar
+
+En esta lección no aprendes una técnica nueva. Aprendes a elegir. En un examen nadie te dice "integra por partes": ves una integral y tienes que reconocer qué la resuelve. Aquí tienes una lista de preguntas para hacerte en orden, y práctica con integrales mezcladas.
+
+## La idea
+
+Cada técnica tiene una señal. Una función y su derivada multiplicando: cambio de variable. Un producto de dos tipos distintos, como $x$ por $e^x$: partes. Una raíz de $a^2 \pm x^2$: sustitución trigonométrica. Una fracción de polinomios: fracciones parciales. Lo difícil es mirar primero lo más sencillo, porque muchas integrales que parecen difíciles se resuelven con un cambio de variable.
+
+:::analogia
+Es como un mecánico que oye un ruido en un auto. No desarma el motor de entrada: primero revisa lo más común y barato, y solo si no es eso pasa a lo siguiente. El orden de las revisiones ahorra tiempo.
+:::
+
+## Cómo se escribe
+
+Ante $\int f(x)\,dx$, pregúntate en este orden:
+
+1. **¿Se puede simplificar?** Multiplicar, separar una fracción, usar una identidad, sumar y restar. A veces queda una integral de la tabla.
+2. **¿Aparece una función y su derivada?** Cambio de variable. Es el más común; pruébalo siempre antes que lo demás.
+3. **¿Son potencias de funciones trigonométricas?** Seno y coseno, o tangente y secante: guardar un factor o reducir potencias.
+4. **¿Es un producto de dos tipos distintos?** Potencia por exponencial, por trigonométrica o por logaritmo; o un logaritmo o una inversa solos: partes.
+5. **¿Hay una raíz de $a^2 - x^2$, $a^2 + x^2$ o $x^2 - a^2$?** Sustitución trigonométrica, si el cambio de variable no sirvió.
+6. **¿Es una fracción de polinomios?** Fracciones parciales, si el numerador no es la derivada del denominador.
+
+Si nada funciona, se prueba otro cambio de variable para llevarla a uno de estos casos (ejercicio 5). Y hay integrales que ninguna técnica resuelve con funciones conocidas, como $\int e^{-x^2}\,dx$.
+
+:::idea
+Primero simplifica y prueba un cambio de variable. Después mira la forma: potencias trigonométricas, producto de tipos distintos (partes), raíz de $a^2 \pm x^2$ (sustitución trigonométrica) o fracción de polinomios (fracciones parciales).
+:::
+
+## Ejemplo guiado
+
+**Enunciado.** Di qué técnica resuelve cada integral y calcúlala: a) $\int x\cos(x^2)\,dx$; b) $\int x\cos x\,dx$; c) $\int\dfrac{dx}{\sqrt{9 - x^2}}$; d) $\int\dfrac{x}{x^2 - 9}\,dx$.
+
+**Paso 1. a).** Está $x^2$ y, afuera, $x$, que es casi su derivada: cambio de variable, $u = x^2$. Da $\dfrac{1}{2}\sin(x^2) + C$.
+
+**Paso 2. b).** Producto de potencia por trigonométrica, sin la derivada de una dentro de la otra: partes. Es el ejercicio 1 de "Integración por partes": $x\sin x + \cos x + C$.
+
+**Paso 3. c).** Parece sustitución trigonométrica, pero es más corto: con $u = \dfrac{x}{3}$, $dx = 3\,du$ y $\sqrt{9 - x^2} = 3\sqrt{1 - u^2}$, queda $\int\dfrac{du}{\sqrt{1 - u^2}} = \arcsin u$. Resultado: $\arcsin\dfrac{x}{3} + C$.
+
+**Paso 4. d).** Parece de fracciones parciales, pero arriba está casi la derivada de abajo: cambio de variable, $u = x^2 - 9$. Da $\dfrac{1}{2}\ln\lvert x^2 - 9\rvert + C$.
+
+**Comprobación.** a) $\dfrac{d}{dx}\left[\dfrac{1}{2}\sin(x^2)\right] = x\cos(x^2)$. c) $\dfrac{d}{dx}\left[\arcsin\dfrac{x}{3}\right] = \dfrac{1/3}{\sqrt{1 - x^2/9}} = \dfrac{1}{\sqrt{9 - x^2}}$. d) $\dfrac{d}{dx}\left[\dfrac{1}{2}\ln\lvert x^2 - 9\rvert\right] = \dfrac{x}{x^2 - 9}$.
+
+**Respuesta:** a) $\boxed{\dfrac{1}{2}\sin(x^2) + C}$; b) $\boxed{x\sin x + \cos x + C}$; c) $\boxed{\arcsin\dfrac{x}{3} + C}$; d) $\boxed{\dfrac{1}{2}\ln\lvert x^2 - 9\rvert + C}$
+
+## Errores comunes
+
+:::cuidado
+- **Saltar a la técnica más larga.** En d) las fracciones parciales funcionan, pero el cambio de variable es más corto.
+- **Confundir $x\cos(x^2)$ con $x\cos x$.** Se parecen, pero la primera es cambio de variable y la segunda, partes.
+- **No simplificar antes.** $\int\dfrac{x^2}{x^2 + 1}\,dx$ es inmediata al sumar y restar 1.
+- **Rendirse si la primera idea falla.** Se prueba la siguiente de la lista.
+:::
+
+## En la práctica
+
+:::practica
+Los programas de álgebra de una computadora siguen una lista parecida: prueban primero lo barato y después lo costoso. Aun así, saber reconocer la técnica sirve para revisar sus respuestas, que a veces vienen en una forma rara, y para resolver en un examen o en una prueba de campo donde no hay computadora.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+Calcula $\int x\sin(x^2)\,dx$.
+
+:::solucion
+**Paso 1. Técnica.** $x^2$ dentro y $x$ afuera: cambio de variable, $u = x^2$, $x\,dx = \dfrac{1}{2}du$.
+
+**Paso 2.** $\dfrac{1}{2}\int\sin u\,du = -\dfrac{1}{2}\cos u + C$.
+
+**Comprobación.** $\dfrac{d}{dx}\left[-\dfrac{\cos(x^2)}{2}\right] = \dfrac{\sin(x^2) \cdot 2x}{2} = x\sin(x^2)$.
+
+**Respuesta:** $\boxed{-\dfrac{\cos(x^2)}{2} + C}$
+:::
+
+### Ejercicio 2 (nivel 2)
+
+Calcula $\int x^2\ln x\,dx$.
+
+:::solucion
+**Paso 1. Técnica.** Potencia por logaritmo: partes, con $u = \ln x$ y $dv = x^2\,dx$; $du = \dfrac{dx}{x}$, $v = \dfrac{x^3}{3}$.
+
+**Paso 2.** $\dfrac{x^3\ln x}{3} - \int\dfrac{x^3}{3} \cdot \dfrac{1}{x}\,dx = \dfrac{x^3\ln x}{3} - \dfrac{x^3}{9} + C$.
+
+**Comprobación.** $\dfrac{d}{dx}\left[\dfrac{x^3\ln x}{3} - \dfrac{x^3}{9}\right] = x^2\ln x + \dfrac{x^2}{3} - \dfrac{x^2}{3} = x^2\ln x$.
+
+**Respuesta:** $\boxed{\dfrac{x^3\ln x}{3} - \dfrac{x^3}{9} + C}$
+:::
+
+### Ejercicio 3 (nivel 2)
+
+Calcula $\int\dfrac{dx}{x^2 - 4x + 3}$.
+
+:::solucion
+**Paso 1. Técnica.** Fracción de polinomios, y arriba no está la derivada de abajo: fracciones parciales. $x^2 - 4x + 3 = (x - 1)(x - 3)$.
+
+**Paso 2.** $1 = A(x - 3) + B(x - 1)$. $x = 1$: $A = -\dfrac{1}{2}$. $x = 3$: $B = \dfrac{1}{2}$.
+
+**Paso 3.** $-\dfrac{1}{2}\ln\lvert x - 1\rvert + \dfrac{1}{2}\ln\lvert x - 3\rvert = \dfrac{1}{2}\ln\left\lvert\dfrac{x - 3}{x - 1}\right\rvert$.
+
+**Comprobación.** $\dfrac{1}{2}\left(\dfrac{1}{x - 3} - \dfrac{1}{x - 1}\right) = \dfrac{1}{2} \cdot \dfrac{2}{(x - 3)(x - 1)} = \dfrac{1}{x^2 - 4x + 3}$.
+
+**Respuesta:** $\boxed{\dfrac{1}{2}\ln\left\lvert\dfrac{x - 3}{x - 1}\right\rvert + C}$
+:::
+
+### Ejercicio 4 (nivel 2)
+
+Calcula $\int\sin^2 x\cos^2 x\,dx$.
+
+:::solucion
+**Paso 1. Técnica.** Potencias pares de seno y coseno. Más corto con el ángulo doble: $\sin x\cos x = \dfrac{\sin 2x}{2}$, así que $\sin^2 x\cos^2 x = \dfrac{\sin^2 2x}{4}$.
+
+**Paso 2. Reducir.** $\sin^2 2x = \dfrac{1 - \cos 4x}{2}$: el integrando es $\dfrac{1 - \cos 4x}{8}$.
+
+**Paso 3.** $\dfrac{x}{8} - \dfrac{\sin 4x}{32} + C$.
+
+**Comprobación.** En $x = \dfrac{\pi}{4}$: el integrando es $\dfrac{1}{2} \cdot \dfrac{1}{2} = \dfrac{1}{4}$, y la derivada de la respuesta es $\dfrac{1 - \cos\pi}{8} = \dfrac{2}{8} = \dfrac{1}{4}$.
+
+**Respuesta:** $\boxed{\dfrac{x}{8} - \dfrac{\sin 4x}{32} + C}$
+:::
+
+### Ejercicio 5 (nivel 3)
+
+Calcula $\int e^{\sqrt{x}}\,dx$.
+
+:::solucion
+**Paso 1. Cambio de variable.** La raíz molesta: $u = \sqrt{x}$, $x = u^2$, $dx = 2u\,du$. Queda $\int 2ue^u\,du$.
+
+**Paso 2. Partes.** Por el ejemplo de "Integración por partes", $\int ue^u\,du = (u - 1)e^u$. Así: $2(u - 1)e^u + C$.
+
+**Paso 3. Volver.** $2(\sqrt{x} - 1)e^{\sqrt{x}} + C$.
+
+**Comprobación.** $\dfrac{d}{dx}\left[2(\sqrt{x} - 1)e^{\sqrt{x}}\right] = 2 \cdot \dfrac{1}{2\sqrt{x}}e^{\sqrt{x}} + 2(\sqrt{x} - 1)e^{\sqrt{x}} \cdot \dfrac{1}{2\sqrt{x}} = \dfrac{e^{\sqrt{x}}}{\sqrt{x}}\left(1 + \sqrt{x} - 1\right) = e^{\sqrt{x}}$.
+
+**Respuesta:** $\boxed{2(\sqrt{x} - 1)e^{\sqrt{x}} + C}$
+:::
+
+## Resumen
+
+- Primero simplifica y prueba un cambio de variable.
+- Potencias trigonométricas: guardar un factor o reducir.
+- Producto de tipos distintos, o un logaritmo o inversa solos: partes.
+- Raíz de $a^2 \pm x^2$: sustitución trigonométrica. Fracción de polinomios: fracciones parciales.

@@ -1,0 +1,278 @@
+# Ley de corrientes de Kirchhoff
+
+Ya leíste esta idea más de una vez. En la lección de carga: la carga que llega a un punto de un circuito tiene que salir de él. En la de corriente: la corriente que entra por un extremo de un foco es la misma que sale por el otro. En esta lección esa idea recibe su nombre, ley de corrientes de Kirchhoff, y se convierte en una ecuación que puedes escribir en cualquier nodo de un circuito.
+
+## La idea
+
+Hasta ahora la idea se usó con un solo camino: lo que entra por un lado sale por el otro. En un nodo pueden juntarse tres ramas o más, y la corriente se reparte entre ellas.
+
+La regla no cambia. Un nodo es solo cable, y en un cable la carga no se queda guardada. Toda la que llega por unas ramas se va, en ese mismo momento, por las otras. Dicho con corrientes: lo que entra a un nodo es igual a lo que sale de él.
+
+:::analogia
+Piensa en una rotonda. Por unas calles entran carros y por otras salen. Ningún carro se queda a vivir en la rotonda y ninguno aparece dentro de ella, así que los carros que entran cada minuto son los mismos que salen cada minuto. No importa cuántas calles tenga ni cómo se repartan los carros entre ellas.
+:::
+
+![Un nodo con dos corrientes que entran y una que sale](fig-ley-de-corrientes-de-kirchhoff-01.svg)
+<!-- FIGURA:
+Tipo: diagrama de un nodo suelto, con una fórmula debajo. Mide 340 unidades de ancho.
+Elementos: un punto negro de unión en el centro. De él salen tres tramos cortos de cable rectos, del mismo largo: uno hacia la izquierda, uno hacia la derecha y uno hacia abajo. Los tres tramos terminan cortados, sin círculo, porque el cable sigue. No hay ningún elemento.
+Valores: ninguno.
+Flechas: tres flechas, una encima de cada tramo, a media distancia entre el punto negro y el final del tramo. En el tramo izquierdo, una flecha que apunta hacia la derecha, hacia el punto negro (entra al nodo); lleva encima el rótulo "I_1". En el tramo inferior, una flecha que apunta hacia arriba, hacia el punto negro (entra al nodo); lleva a su derecha el rótulo "I_2". En el tramo derecho, una flecha que apunta hacia la derecha, alejándose del punto negro (sale del nodo); lleva encima el rótulo "I_3". En los tres rótulos, la I es una letra de cantidad y el número es un subíndice.
+Etiquetas: todas en horizontal. Debajo del diagrama, centrada, la fórmula "I_1 + I_2 = I_3" en seminegrita, con los números como subíndices.
+-->
+
+## Cómo se escribe
+
+La ley de corrientes de Kirchhoff (LCK) dice que, en un nodo, la suma de las corrientes que entran es igual a la suma de las corrientes que salen:
+
+$$ \text{suma de las corrientes que entran} = \text{suma de las corrientes que salen} $$
+
+En el nodo de la figura entran $I_1$ e $I_2$ y sale $I_3$, así que la LCK queda:
+
+$$ I_1 + I_2 = I_3 $$
+
+Para escribirla en un nodo haces siempre lo mismo:
+
+- Miras todas las ramas que llegan al nodo, sin dejar ninguna.
+- Decides si cada corriente entra o sale. Lo dice su flecha de referencia: si apunta hacia el nodo, entra. Si apunta alejándose de él, sale.
+- Pones las que entran a un lado de la igualdad y las que salen al otro.
+
+La LCK se escribe en el nodo completo. Si el nodo es un cable largo con varios puntos negros, cuentan todas las ramas que llegan a ese cable.
+
+### La misma ley con signos
+
+Si pasas todo a un lado de la igualdad, la ley queda como una suma igual a cero. Para escribirla así hace falta un acuerdo de signos, y en este sitio es este: las corrientes que salen del nodo cuentan como positivas y las que entran cuentan como negativas.
+
+$$ I_3 - I_1 - I_2 = 0 $$
+
+Es la ecuación de antes, ordenada de otra manera, y da siempre el mismo resultado. Esta forma es la que vas a usar más adelante, cuando resuelvas circuitos completos nodo por nodo.
+
+### Si una corriente sale negativa
+
+Antes de resolver un nodo casi nunca sabes hacia dónde va cada corriente. No importa. Dibujas cada flecha de referencia hacia cualquier lado y escribes la ley con las flechas tal como están.
+
+Si al resolver una corriente da negativa, no hay ningún error y la flecha no se cambia. El signo dice que la corriente real va en sentido contrario al de la flecha. Una corriente de −4 mA que sale de un nodo es una corriente de 4 mA que entra a él.
+
+![Una corriente de −4 mA que sale de un nodo es la misma que una de 4 mA que entra](fig-ley-de-corrientes-de-kirchhoff-02.svg)
+<!-- FIGURA:
+Tipo: dos diagramas de un nodo suelto, uno al lado del otro, con el signo "=" grande entre los dos y una etiqueta de una línea debajo. Mide 340 unidades de ancho.
+Elementos: en cada diagrama, un punto negro de unión del que salen tres tramos cortos de cable rectos, del mismo largo: uno hacia la izquierda, uno hacia arriba y uno hacia la derecha. Los tres tramos terminan cortados, sin círculo. Los dos diagramas son idénticos salvo por la flecha y su rótulo. No hay ningún elemento.
+Valores: ninguno aparte de los rótulos de las flechas.
+Flechas: una sola flecha en cada diagrama, encima del tramo derecho, a media distancia entre el punto negro y el final del tramo. Los tramos izquierdo y superior no llevan flecha. Diagrama izquierdo: la flecha apunta hacia la derecha, alejándose del punto negro (sale del nodo), y lleva encima el rótulo "−4 mA". Diagrama derecho: la flecha apunta hacia la izquierda, hacia el punto negro (entra al nodo), y lleva encima el rótulo "4 mA".
+Etiquetas: todas en horizontal. Entre los dos diagramas, el signo "=" grande. Debajo de los dos diagramas, centrada en el ancho de la figura, "es la misma corriente" en seminegrita.
+-->
+
+:::idea
+Ley de corrientes de Kirchhoff (LCK): en un nodo, la suma de las corrientes que entran es igual a la suma de las corrientes que salen. La carga no se acumula en un nodo ni desaparece en él.
+:::
+
+### Un nodo con solo dos elementos
+
+Hay un caso que aparece en casi todos los circuitos. Si a un nodo llegan solo dos elementos, la LCK tiene una sola corriente a cada lado: la que entra por uno es la que sale por el otro.
+
+Por eso, por dos elementos unidos en un nodo al que no llega ningún otro elemento pasa la misma corriente. No hace falta escribir la ecuación cada vez. Basta con ver que el nodo tiene solo dos ramas.
+
+## Ejemplo guiado
+
+### Ejemplo 1. Una corriente que sale positiva
+
+**Enunciado.** A un nodo llegan cuatro ramas. Las flechas de dos de ellas entran al nodo, con 5 mA y 2 mA. Las flechas de las otras dos salen del nodo, con 4 mA y con una corriente desconocida, $I$. Calcula $I$.
+
+**Paso 1. Separa las corrientes que entran de las que salen.** Entran 5 mA y 2 mA. Salen 4 mA e $I$.
+
+**Paso 2. Escribe la LCK.** Lo que entra a un lado y lo que sale al otro:
+
+$$ 5\ \text{mA} + 2\ \text{mA} = 4\ \text{mA} + I $$
+
+**Paso 3. Despeja y calcula.** Restas 4 mA en los dos lados:
+
+$$ I = 5\ \text{mA} + 2\ \text{mA} - 4\ \text{mA} = 3\ \text{mA} $$
+
+Es positiva: la corriente real sale del nodo, como indica su flecha.
+
+**Comprobación.** Sustituye el resultado en la otra forma de la ley, con las corrientes que salen como positivas y las que entran como negativas:
+
+$$ 4\ \text{mA} + 3\ \text{mA} - 5\ \text{mA} - 2\ \text{mA} = 0\ \text{mA} $$
+
+La suma da cero, así que las dos formas coinciden.
+
+**Respuesta:** $\boxed{I = 3\ \text{mA}}$
+
+### Ejemplo 2. Una corriente que sale negativa
+
+**Enunciado.** A un nodo llegan tres ramas. La flecha de una entra al nodo, con 2 mA. Las flechas de las otras dos salen del nodo, con 6 mA y con una corriente desconocida, $I$. Calcula $I$.
+
+**Paso 1. Escribe la LCK.** Entran 2 mA. Salen 6 mA e $I$.
+
+$$ 2\ \text{mA} = 6\ \text{mA} + I $$
+
+**Paso 2. Despeja y calcula.**
+
+$$ I = 2\ \text{mA} - 6\ \text{mA} = -4\ \text{mA} $$
+
+**Paso 3. Lee el signo.** La flecha de $I$ sale del nodo y el resultado es negativo, así que la corriente real entra al nodo, con 4 mA. Tiene sentido: por una rama salen 6 mA y por otra solo entran 2 mA, así que los 4 mA que faltan tienen que llegar por la tercera.
+
+**Comprobación.** Con signos, las que salen como positivas y la que entra como negativa:
+
+$$ 6\ \text{mA} + (-4\ \text{mA}) - 2\ \text{mA} = 0\ \text{mA} $$
+
+La suma da cero.
+
+**Respuesta:** $\boxed{I = -4\ \text{mA}}$, la corriente real entra al nodo con 4 mA
+
+## Errores comunes
+
+:::cuidado
+- **Decidir si una corriente entra o sale por su signo.** Lo decide la flecha de referencia. Una corriente de −4 mA con la flecha saliendo del nodo va del lado de las que salen, con su −4.
+- **Cambiar la flecha al ver un resultado negativo.** El signo ya dice hacia dónde va la corriente real. Si inviertes la flecha y dejas el mismo número, la respuesta queda mal.
+- **Olvidar una rama.** La ley solo vale si cuentas todas las ramas que llegan al nodo, también las que tienen una fuente.
+- **Escribir la ley en un punto negro y no en el nodo.** Dos puntos negros unidos solo por cable son el mismo nodo y les toca una sola ecuación.
+- **Mezclar unidades.** Todas las corrientes de la ecuación van en la misma unidad: todas en miliamperios o todas en amperios.
+:::
+
+## En la práctica
+
+:::practica
+La LCK da una ecuación por cada nodo de un circuito. Sola no alcanza para resolverlo, porque habla de corrientes y no dice nada de los voltajes. La ley que le hace pareja es el tema de la lección siguiente, y con las dos, junto con la ley de Ohm, se resuelve cualquier circuito.
+
+También sirve para revisar. Cuando ya calculaste todas las corrientes de un circuito, vas a cualquier nodo y compruebas que lo que entra es igual a lo que sale. Si en algún nodo no cuadra, hay un error en alguna parte.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+Al nodo de la figura entran dos corrientes, de 8 mA y de 3 mA, y sale una sola, $I$. Calcula $I$.
+
+![Un nodo con dos corrientes que entran, de 8 mA y de 3 mA, y una corriente I que sale](fig-ley-de-corrientes-de-kirchhoff-e1.svg)
+<!-- FIGURA:
+Tipo: diagrama de un nodo suelto. Mide 340 unidades de ancho.
+Elementos: un punto negro de unión en el centro. De él salen tres tramos cortos de cable rectos, del mismo largo: uno hacia la izquierda, uno hacia la derecha y uno hacia abajo. Los tres tramos terminan cortados, sin círculo. No hay ningún elemento.
+Valores: ninguno aparte de los rótulos de las flechas.
+Flechas: tres flechas, una encima de cada tramo, a media distancia entre el punto negro y el final del tramo. En el tramo izquierdo, una flecha que apunta hacia la derecha, hacia el punto negro (entra al nodo), con el rótulo "8 mA" encima. En el tramo inferior, una flecha que apunta hacia arriba, hacia el punto negro (entra al nodo), con el rótulo "3 mA" a su derecha. En el tramo derecho, una flecha que apunta hacia la derecha, alejándose del punto negro (sale del nodo), con el rótulo "I" encima; la I es una letra de cantidad.
+Etiquetas: ninguna.
+-->
+
+:::solucion
+**Paso 1.** Separa las corrientes. Entran 8 mA y 3 mA. Sale $I$.
+
+**Paso 2.** Escribe la LCK y calcula.
+
+$$ 8\ \text{mA} + 3\ \text{mA} = I \qquad I = 11\ \text{mA} $$
+
+Es positiva: la corriente real sale del nodo, como indica su flecha.
+
+**Comprobación.** Con signos, la que sale como positiva y las que entran como negativas:
+
+$$ 11\ \text{mA} - 8\ \text{mA} - 3\ \text{mA} = 0\ \text{mA} $$
+
+La suma da cero.
+
+**Respuesta:** $\boxed{I = 11\ \text{mA}}$
+:::
+
+### Ejercicio 2 (nivel 2)
+
+En el circuito de la figura, $I_1 = 10\ \text{mA}$. El resistor $R_2$ es de 2 kΩ y tiene 12 V entre sus terminales, con la polaridad de la figura. El resistor $R_3$ es de 1.5 kΩ.
+
+a) Calcula $I_2$.
+
+b) Calcula $I_3$.
+
+c) Calcula $V_3$, el voltaje de $R_3$ con la polaridad de la figura.
+
+![Un circuito con una fuente de voltaje y cuatro resistores, con las tres corrientes del nodo b marcadas](fig-ley-de-corrientes-de-kirchhoff-e2.svg)
+<!-- FIGURA:
+Tipo: circuito rectangular con dos ventanas, con tres flechas de corriente junto al nodo b. Mide 340 unidades de ancho.
+Elementos: cinco elementos. En el lado izquierdo del rectángulo, una fuente de voltaje independiente vertical (círculo con el signo + dentro, en su mitad superior, y el signo − dentro, en su mitad inferior). En el lado superior, dos resistores horizontales (zigzag): R_1 en la mitad izquierda y R_3 en la mitad derecha. En el lado derecho, un resistor vertical, R_4. En el centro, un resistor vertical, R_2, que va del lado superior al lado inferior y divide el rectángulo en dos ventanas. El lado inferior es un cable recto, sin elementos. Uniones: el extremo superior de la fuente se une con un cable, pasando por la esquina superior izquierda, al extremo izquierdo de R_1. El extremo derecho de R_1, el extremo izquierdo de R_3 y el extremo superior de R_2 se unen en un punto negro de unión, situado en el lado superior, entre R_1 y R_3. Del punto negro salen tres tramos de cable: uno hacia la izquierda, hasta el extremo derecho de R_1; uno hacia la derecha, hasta el extremo izquierdo de R_3; y uno hacia abajo, hasta el extremo superior de R_2. Los tres tramos tienen largo suficiente para llevar una flecha. El extremo derecho de R_3 se une con un cable, pasando por la esquina superior derecha, al extremo superior de R_4. El extremo inferior de R_4, el extremo inferior de R_2 y el extremo inferior de la fuente se unen por el cable inferior, que va de la esquina inferior izquierda a la esquina inferior derecha y tiene un punto negro de unión donde llega R_2. Hay dos puntos negros en total: el de arriba y el de abajo, los dos en la misma vertical que R_2.
+Valores: la fuente lleva a su izquierda el rótulo "V_s". "R_1" debajo de su resistor y "R_3" debajo del suyo. "R_2" a la derecha de su resistor y "R_4" a la derecha del suyo. A la izquierda de R_2, entre sus signos de polaridad, "12 V". En V_s, la s es un subíndice; en los cuatro resistores, el número es un subíndice. Ningún resistor lleva su valor en ohmios en la figura: los valores están en el enunciado.
+Flechas: tres flechas, cada una en el tramo de cable que pertenece solo a su rama. Primera: encima del tramo que va del extremo derecho de R_1 al punto negro de arriba; apunta hacia la derecha, hacia el punto negro (entra al nodo b); lleva encima el rótulo "I_1". Segunda: sobre el tramo vertical que va del punto negro de arriba al extremo superior de R_2; apunta hacia abajo, alejándose del punto negro (sale del nodo b y entra a R_2 por arriba); lleva a su derecha el rótulo "I_2". Tercera: encima del tramo que va del punto negro de arriba al extremo izquierdo de R_3; apunta hacia la derecha, alejándose del punto negro (sale del nodo b y entra a R_3 por la izquierda); lleva encima el rótulo "I_3". En los tres rótulos, la I es una letra de cantidad y el número es un subíndice. No hay más flechas: la fuente y R_4 no llevan ninguna.
+Etiquetas: todas en horizontal. Las letras de los cuatro nodos: "a" junto a la esquina superior izquierda, "b" encima del punto negro de arriba, "c" junto a la esquina superior derecha y "d" debajo del punto negro de abajo. La letra "b" va un renglón más arriba que los rótulos "I_1" e "I_3", para que no se lea junto a ellos. A la izquierda de R_2, el signo + junto a su extremo superior y el signo − junto a su extremo inferior, con "12 V" entre ambos. Encima de R_3, el signo + sobre su terminal izquierdo y el signo − sobre su terminal derecho, con "V_3" entre ambos: la V es una letra de cantidad y el 3 es un subíndice.
+-->
+
+:::solucion
+**Paso 1.** Para el literal a), usa la ley de Ohm en $R_2$. La flecha de $I_2$ entra a $R_2$ por arriba, que es su terminal +, así que se cumple la convención pasiva de signos. Voltios entre kiloohmios da miliamperios.
+
+$$ I_2 = \frac{12\ \text{V}}{2\ \text{k}\Omega} = 6\ \text{mA} $$
+
+**Paso 2.** Para el literal b), escribe la LCK en el nodo $b$. A él llegan tres ramas: $R_1$, $R_2$ y $R_3$. Entra $I_1$. Salen $I_2$ e $I_3$.
+
+$$ I_1 = I_2 + I_3 $$
+
+**Paso 3.** Sustituye y despeja $I_3$.
+
+$$ 10\ \text{mA} = 6\ \text{mA} + I_3 \qquad I_3 = 10\ \text{mA} - 6\ \text{mA} = 4\ \text{mA} $$
+
+Es positiva: la corriente real va hacia la derecha, como indica su flecha.
+
+**Paso 4.** Para el literal c), usa la ley de Ohm en $R_3$. La flecha de $I_3$ entra a $R_3$ por la izquierda, que es su terminal +, así que la fórmula va sin signo menos. Miliamperios por kiloohmios da voltios.
+
+$$ V_3 = I_3 \cdot R_3 = 4\ \text{mA} \cdot 1.5\ \text{k}\Omega = 6\ \text{V} $$
+
+**Comprobación.** Sustituye en la otra forma de la ley, con las corrientes que salen del nodo $b$ como positivas y la que entra como negativa:
+
+$$ I_2 + I_3 - I_1 = 6\ \text{mA} + 4\ \text{mA} - 10\ \text{mA} = 0\ \text{mA} $$
+
+La suma da cero. Además, el resto del circuito cuadra. Al nodo $c$ llegan solo $R_3$ y $R_4$, así que por $R_4$ bajan los mismos 4 mA. Al nodo $d$ llegan esos 4 mA y los 6 mA de $R_2$: son 10 mA, que vuelven a la fuente. Y al nodo $a$ llegan solo la fuente y $R_1$, así que por la fuente pasan los mismos 10 mA de $I_1$.
+
+**Respuesta:** a) $\boxed{I_2 = 6\ \text{mA}}$ b) $\boxed{I_3 = 4\ \text{mA}}$ c) $\boxed{V_3 = 6\ \text{V}}$
+:::
+
+### Ejercicio 3 (nivel 3)
+
+El circuito de la figura tiene una fuente de corriente de 12 mA, cuatro resistores y una fuente de voltaje. Se conocen $I_2 = 5\ \text{mA}$ e $I_4 = 9\ \text{mA}$. Calcula $I_1$, $I_3$ e $I$, que es la corriente de la rama de la fuente de voltaje.
+
+![Un circuito con una fuente de corriente, cuatro resistores y una fuente de voltaje, con la corriente de cada rama marcada](fig-ley-de-corrientes-de-kirchhoff-e3.svg)
+<!-- FIGURA:
+Tipo: circuito rectangular con tres ventanas, con la corriente de cada rama marcada. Mide 340 unidades de ancho. Los cuatro elementos verticales se reparten a lo ancho con la misma separación.
+Elementos: seis elementos. En el lado izquierdo del rectángulo, una fuente de corriente independiente vertical (círculo con una flecha dentro). En el lado superior hay dos resistores horizontales (zigzag): R_1 en el primer tercio, contando desde la izquierda, y R_3 en el segundo tercio; el último tercio del lado superior es cable recto, sin elementos. Hay dos resistores verticales, que van del lado superior al lado inferior: R_2, entre el primer tercio y el segundo, y R_4, entre el segundo tercio y el tercero. En el lado derecho del rectángulo, una fuente de voltaje independiente vertical (círculo con el signo + dentro, en su mitad superior, y el signo − dentro, en su mitad inferior). R_2 y R_4 dividen el rectángulo en tres ventanas. El lado inferior es un cable recto, sin elementos. Uniones: el extremo superior de la fuente de corriente se une con un cable, pasando por la esquina superior izquierda, al extremo izquierdo de R_1. El extremo derecho de R_1, el extremo izquierdo de R_3 y el extremo superior de R_2 se unen en un primer punto negro de unión, situado en el lado superior, en la misma vertical que R_2. De ese primer punto salen tres tramos de cable: uno hacia la izquierda, hasta el extremo derecho de R_1; uno hacia la derecha, hasta el extremo izquierdo de R_3; y uno hacia abajo, hasta el extremo superior de R_2. El extremo derecho de R_3 llega a un segundo punto negro de unión, situado en el lado superior, en la misma vertical que R_4. De ese segundo punto salen otros dos tramos de cable: uno hacia abajo, hasta el extremo superior de R_4, y otro hacia la derecha, que sigue por el lado superior, pasa por la esquina superior derecha y baja hasta el extremo superior de la fuente de voltaje. Todos los tramos que llevan flecha tienen largo suficiente para ella. Los extremos inferiores de la fuente de corriente, de R_2, de R_4 y de la fuente de voltaje se unen todos por el cable inferior, que va de la esquina inferior izquierda a la esquina inferior derecha y tiene dos puntos negros de unión: uno donde llega R_2 y otro donde llega R_4. Hay cuatro puntos negros en total: dos arriba y dos abajo.
+Valores: la fuente de corriente lleva a su izquierda el rótulo "12 mA". La fuente de voltaje lleva a su derecha el rótulo "V_s". "R_1" y "R_3" debajo de sus resistores. "R_2" y "R_4" a la derecha de los suyos. En V_s, la s es un subíndice; en los cuatro resistores, el número es un subíndice. Ningún resistor lleva valor en ohmios.
+Flechas: seis en total, una por rama. La de la fuente de corriente es la que va dentro de su círculo: es vertical y apunta hacia arriba; esa rama no lleva otra flecha encima del cable. Las otras cinco van cada una en el tramo de cable que pertenece solo a su rama. Primera: encima del tramo que va del extremo derecho de R_1 al primer punto negro de arriba; apunta hacia la derecha, hacia ese punto (sale de R_1 y entra al nodo b); lleva encima el rótulo "I_1". Segunda: sobre el tramo vertical que va del primer punto negro de arriba al extremo superior de R_2; apunta hacia abajo, alejándose de ese punto (sale del nodo b y entra a R_2 por arriba); lleva a su derecha el rótulo "I_2". Tercera: encima del tramo que va del primer punto negro de arriba al extremo izquierdo de R_3; apunta hacia la derecha, alejándose de ese punto (sale del nodo b y entra a R_3 por la izquierda); lleva encima el rótulo "I_3". Cuarta: sobre el tramo vertical que va del segundo punto negro de arriba al extremo superior de R_4; apunta hacia abajo, alejándose de ese punto (sale del nodo c y entra a R_4 por arriba); lleva a su derecha el rótulo "I_4". Quinta: encima del tramo horizontal del lado superior que va del segundo punto negro de arriba a la esquina superior derecha; apunta hacia la derecha, alejándose de ese punto (sale del nodo c y va hacia el extremo superior de la fuente de voltaje); lleva encima el rótulo "I". En I_1, I_2, I_3 e I_4, el número es un subíndice. La I de la quinta flecha va sola, sin subíndice.
+Etiquetas: todas en horizontal. Las letras de los cuatro nodos: "a" junto a la esquina superior izquierda, "b" encima del primer punto negro de arriba, "c" encima del segundo punto negro de arriba y "d" debajo del cable inferior, centrada entre los dos puntos negros de abajo. Las letras "b" y "c" van un renglón más arriba que los rótulos de las flechas, para que no se lean junto a ellos.
+-->
+
+:::solucion
+**Paso 1.** Empieza por el nodo $a$. A él llegan solo dos elementos, la fuente de corriente y $R_1$, así que por los dos pasa la misma corriente. La fuente fija 12 mA hacia arriba. Esa corriente llega a $R_1$ por su extremo izquierdo y lo atraviesa hacia la derecha, que es el sentido de la flecha de $I_1$:
+
+$$ I_1 = 12\ \text{mA} $$
+
+**Paso 2.** Escribe la LCK en el nodo $b$. Entra $I_1$. Salen $I_2$ e $I_3$.
+
+$$ I_1 = I_2 + I_3 $$
+
+**Paso 3.** Sustituye y despeja $I_3$.
+
+$$ 12\ \text{mA} = 5\ \text{mA} + I_3 \qquad I_3 = 12\ \text{mA} - 5\ \text{mA} = 7\ \text{mA} $$
+
+**Paso 4.** Escribe la LCK en el nodo $c$. A él llegan tres ramas: $R_3$, $R_4$ y la fuente de voltaje. Entra $I_3$. Salen $I_4$ e $I$.
+
+$$ I_3 = I_4 + I $$
+
+**Paso 5.** Sustituye y despeja $I$.
+
+$$ 7\ \text{mA} = 9\ \text{mA} + I \qquad I = 7\ \text{mA} - 9\ \text{mA} = -2\ \text{mA} $$
+
+**Paso 6.** Lee el signo. La flecha de $I$ sale del nodo $c$ y el resultado es negativo, así que la corriente real entra al nodo $c$, con 2 mA, y viene de la fuente de voltaje. Tiene sentido: por $R_4$ salen 9 mA y por $R_3$ solo llegan 7 mA, así que los 2 mA que faltan los pone la fuente de voltaje.
+
+**Comprobación.** Primero, la otra forma de la ley en los dos nodos que usaste, con las corrientes que salen como positivas y la que entra como negativa:
+
+$$ I_2 + I_3 - I_1 = 5\ \text{mA} + 7\ \text{mA} - 12\ \text{mA} = 0\ \text{mA} $$
+
+$$ I_4 + I - I_3 = 9\ \text{mA} + (-2\ \text{mA}) - 7\ \text{mA} = 0\ \text{mA} $$
+
+Las dos sumas dan cero. Después, el nodo que no usaste, el $d$, que es todo el cable de abajo. A él llegan cuatro ramas. Entran $I_2$, $I_4$ e $I$, porque sus flechas atraviesan $R_2$, $R_4$ y la fuente de voltaje hacia abajo. Salen los 12 mA que suben por la fuente de corriente.
+
+$$ I_2 + I_4 + I = 5\ \text{mA} + 9\ \text{mA} + (-2\ \text{mA}) = 12\ \text{mA} $$
+
+Coincide con la corriente de la fuente.
+
+**Respuesta:** $\boxed{I_1 = 12\ \text{mA}}$, $\boxed{I_3 = 7\ \text{mA}}$ e $\boxed{I = -2\ \text{mA}}$, la corriente real de esa rama entra al nodo $c$ con 2 mA
+:::
+
+## Resumen
+
+- Ley de corrientes de Kirchhoff (LCK): en un nodo, la suma de las corrientes que entran es igual a la suma de las que salen.
+- Si una corriente entra o sale lo decide su flecha de referencia, no su signo.
+- La misma ley con signos: la suma da cero si las corrientes que salen cuentan como positivas y las que entran como negativas.
+- Un resultado negativo dice que la corriente real va al revés de su flecha. La flecha no se cambia.
+- Por dos elementos unidos en un nodo al que no llega ningún otro elemento pasa la misma corriente.

@@ -1,0 +1,157 @@
+# Convolución y transformada de una integral
+
+En "Transformada inversa" viste que $\mathscr{L}^{-1}\{F\,G\}$ no es $f\,g$. Entonces, ¿qué función tiene por transformada un producto? La respuesta es una operación nueva, la convolución. Con ella se invierten productos sin fracciones parciales y se resuelven ecuaciones donde la incógnita aparece dentro de una integral.
+
+## La idea
+
+La convolución de $f$ y $g$ en el instante $t$ suma, con una integral, los efectos de $f$ en todos los instantes anteriores $\sigma$, cada uno pesado por $g$ evaluada en el tiempo que ha pasado desde entonces, $t - \sigma$. Es la forma natural de describir un sistema que acumula lo que recibe. Y su transformada resulta ser el simple producto $F(s)G(s)$.
+
+:::analogia
+Es como la cantidad de medicina en tu cuerpo: cada dosis que tomaste en el instante $\sigma$ todavía aporta algo, según el tiempo $t - \sigma$ que lleva haciéndose efecto. Lo que tienes ahora es la suma de todas.
+:::
+
+## Cómo se escribe
+
+$$ (f * g)(t) = \int_0^t f(\sigma)\,g(t - \sigma)\,d\sigma $$
+
+La variable de integración es $\sigma$, no $\tau$, porque $\tau$ es la constante de tiempo de los circuitos. Se cumple $f * g = g * f$.
+
+**Teorema de convolución.**
+
+$$ \mathscr{L}\{f * g\} = F(s)\,G(s), \qquad \mathscr{L}^{-1}\{F(s)\,G(s)\} = f * g $$
+
+**Transformada de una integral.** Con $g = 1$, $(f * 1)(t) = \displaystyle\int_0^t f(\sigma)\,d\sigma$, así que
+
+$$ \mathscr{L}\left\{\int_0^t f(\sigma)\,d\sigma\right\} = \frac{F(s)}{s} $$
+
+Esto permite transformar ecuaciones donde $y$ aparece dentro de una integral: **ecuaciones integrales** si no hay derivadas, e **integro-diferenciales** si hay derivadas e integrales a la vez.
+
+Filas nuevas para la tabla de la materia:
+
+| $f(t)$ | $F(s)$ |
+|---|---|
+| $(f * g)(t)$ | $F(s)\,G(s)$ |
+| $\displaystyle\int_0^t f(\sigma)\,d\sigma$ | $\dfrac{F(s)}{s}$ |
+
+:::idea
+$(f * g)(t) = \int_0^t f(\sigma)g(t - \sigma)\,d\sigma$ y $\mathscr{L}\{f * g\} = FG$. Dividir por $s$ es integrar desde 0 hasta $t$.
+:::
+
+## Ejemplo guiado
+
+### Ejemplo 1. Una convolución por los dos caminos
+
+**Enunciado.** Calcula $e^t * e^{2t}$ con la integral y comprueba con transformadas.
+
+**Paso 1.** $\displaystyle\int_0^t e^{\sigma}e^{2(t - \sigma)}\,d\sigma = e^{2t}\int_0^t e^{-\sigma}\,d\sigma = e^{2t}(1 - e^{-t})$.
+
+**Paso 2.** $= e^{2t} - e^t$.
+
+**Comprobación.** $\dfrac1{s - 1}\cdot\dfrac1{s - 2} = \dfrac1{s - 2} - \dfrac1{s - 1}$, cuya inversa es $e^{2t} - e^t$.
+
+**Respuesta:** $\boxed{e^t * e^{2t} = e^{2t} - e^t}$
+
+### Ejemplo 2. Una ecuación integral
+
+**Enunciado.** Halla $y$ si $y(t) = t - \displaystyle\int_0^t (t - \sigma)\,y(\sigma)\,d\sigma$.
+
+**Paso 1.** La integral es $t * y$: su transformada es $\dfrac1{s^2}Y$.
+
+**Paso 2.** $Y = \dfrac1{s^2} - \dfrac{Y}{s^2}$, así que $Y\left(1 + \dfrac1{s^2}\right) = \dfrac1{s^2}$ y $Y = \dfrac1{s^2 + 1}$.
+
+**Comprobación.** Con $y = \sin t$: $\int_0^t(t - \sigma)\sin\sigma\,d\sigma = t - \sin t$, y $t - (t - \sin t) = \sin t$.
+
+**Respuesta:** $\boxed{y = \sin t}$
+
+## Errores comunes
+
+:::cuidado
+- **Confundir la convolución con el producto.** $f * g$ es una integral; $\mathscr{L}\{f\,g\}$ no es $FG$.
+- **Integrar hasta infinito.** La convolución va de 0 a $t$.
+- **Evaluar mal $g(t - \sigma)$.** Dentro de la integral la variable es $\sigma$; $t$ queda fijo y sale de la integral cuando se puede.
+:::
+
+## En la práctica
+
+:::practica
+En un circuito o un resorte que parte del reposo, la respuesta a una fuerza cualquiera es la convolución de esa fuerza con la respuesta a un golpe instantáneo. Ese golpe llega en "La delta de Dirac", y la idea se usa en procesamiento de señales para describir filtros.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+Calcula $1 * t$.
+
+:::solucion
+**Paso 1.** $\displaystyle\int_0^t 1\cdot(t - \sigma)\,d\sigma = \left[t\sigma - \frac{\sigma^2}{2}\right]_0^t = t^2 - \frac{t^2}{2}$.
+
+**Comprobación.** $\dfrac1s\cdot\dfrac1{s^2} = \dfrac1{s^3}$, cuya inversa es $\dfrac{t^2}{2}$.
+
+**Respuesta:** $\boxed{\dfrac{t^2}{2}}$
+:::
+
+### Ejercicio 2 (nivel 1)
+
+Halla $\mathscr{L}^{-1}\left\{\dfrac1{s(s^2 + 1)}\right\}$ con la transformada de una integral.
+
+:::solucion
+**Paso 1.** $\dfrac1{s^2 + 1} \to \sin t$, y dividir por $s$ es integrar: $\displaystyle\int_0^t\sin\sigma\,d\sigma$.
+
+**Paso 2.** $= 1 - \cos t$.
+
+**Comprobación.** $\dfrac1s - \dfrac{s}{s^2 + 1} = \dfrac{s^2 + 1 - s^2}{s(s^2 + 1)}$.
+
+**Respuesta:** $\boxed{1 - \cos t}$
+:::
+
+### Ejercicio 3 (nivel 2)
+
+Halla $\mathscr{L}\left\{\displaystyle\int_0^t e^{-\sigma}\cos\sigma\,d\sigma\right\}$.
+
+:::solucion
+**Paso 1.** $\mathscr{L}\{e^{-t}\cos t\} = \dfrac{s + 1}{(s + 1)^2 + 1}$, por traslación.
+
+**Paso 2.** Se divide entre $s$.
+
+**Comprobación.** La función vale 0 en $t = 0$, como debe ser una integral desde 0.
+
+**Respuesta:** $\boxed{\dfrac{s + 1}{s\left[(s + 1)^2 + 1\right]}}$
+:::
+
+### Ejercicio 4 (nivel 2)
+
+Resuelve $y' + 2y + \displaystyle\int_0^t y(\sigma)\,d\sigma = 0$ con $y(0) = 1$.
+
+:::solucion
+**Paso 1.** $sY - 1 + 2Y + \dfrac Ys = 0$. Multiplicando por $s$: $(s^2 + 2s + 1)Y = s$.
+
+**Paso 2.** $Y = \dfrac{s}{(s + 1)^2} = \dfrac1{s + 1} - \dfrac1{(s + 1)^2}$.
+
+**Comprobación.** $y = (1 - t)e^{-t}$: $y' = (t - 2)e^{-t}$, $\int_0^t(1 - \sigma)e^{-\sigma}\,d\sigma = te^{-t}$, y $(t - 2) + 2(1 - t) + t = 0$.
+
+**Respuesta:** $\boxed{y = (1 - t)e^{-t}}$
+:::
+
+### Ejercicio 5 (nivel 3)
+
+Halla $\mathscr{L}^{-1}\left\{\dfrac1{(s^2 + 1)^2}\right\}$ con convolución.
+
+:::solucion
+**Paso 1.** $\dfrac1{s^2 + 1}\cdot\dfrac1{s^2 + 1}$: la inversa es $\sin t * \sin t = \displaystyle\int_0^t\sin\sigma\sin(t - \sigma)\,d\sigma$.
+
+**Paso 2.** $\sin A\sin B = \tfrac12[\cos(A - B) - \cos(A + B)]$: el integrando es $\tfrac12[\cos(2\sigma - t) - \cos t]$.
+
+**Paso 3.** $\tfrac12\left[\tfrac12\sin(2\sigma - t)\right]_0^t - \tfrac12t\cos t = \tfrac12\sin t - \tfrac12t\cos t$.
+
+**Comprobación.** Con la derivada de la transformada: $\mathscr{L}\{t\cos t\} = \dfrac{s^2 - 1}{(s^2 + 1)^2}$ y $\mathscr{L}\{\sin t\} = \dfrac{s^2 + 1}{(s^2 + 1)^2}$; la resta entre 2 da $\dfrac{1}{(s^2 + 1)^2}$.
+
+**Respuesta:** $\boxed{\tfrac12(\sin t - t\cos t)}$
+:::
+
+## Resumen
+
+- $(f * g)(t) = \int_0^t f(\sigma)g(t - \sigma)\,d\sigma$, con $f * g = g * f$.
+- $\mathscr{L}\{f * g\} = F(s)G(s)$: la inversa de un producto es una convolución.
+- $\mathscr{L}\{\int_0^t f(\sigma)\,d\sigma\} = F(s)/s$.
+- Con eso se resuelven ecuaciones integrales e integro-diferenciales.

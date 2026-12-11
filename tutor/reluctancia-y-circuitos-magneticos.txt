@@ -1,0 +1,212 @@
+# Reluctancia y circuitos magnéticos
+
+En las lecciones anteriores calculaste $\vec{H}$ y $\vec{B}$ dentro de un núcleo con la ley de Ampère generalizada. Cuando el núcleo tiene una forma cualquiera, como un marco con un corte, ese cálculo se vuelve largo. Aquí lo conviertes en algo que ya sabes hacer: resolver un circuito de un solo lazo con una ley igual a la de Ohm.
+
+## La idea
+
+El campo magnético de un inductor al aire se reparte por todo el espacio que lo rodea. Con un núcleo de hierro pasa otra cosa: el hierro tiene una permeabilidad miles de veces mayor que la del aire, y casi todo el flujo se queda dentro del núcleo y sigue su forma.
+
+Eso se parece mucho a lo que hace un cable con la corriente. Si el núcleo es cerrado, como un marco, el flujo da la vuelta completa por él, igual que la corriente da la vuelta a un lazo. Por ese parecido, un núcleo con su inductor se llama circuito magnético.
+
+:::analogia
+Piensa en agua que baja por una acequia. El agua sigue la acequia porque por ahí le cuesta mucho menos avanzar que por la tierra de alrededor. Cuánta agua pasa depende de cuánto la empuja la pendiente y de cuánto le estorba la acequia, que estorba más si es larga y estrecha. En un núcleo, lo que pasa es el flujo, lo que empuja es la corriente del inductor y lo que estorba es el propio núcleo.
+:::
+
+## Cómo se escribe
+
+### De la ley de Ampère a la ley del circuito
+
+Un inductor de $N$ vueltas con corriente $I$ está enrollado en un núcleo de largo $\ell$ (la vuelta completa por el centro del núcleo), área de corte $S$ y permeabilidad $\mu$. Toma como camino la vuelta por el centro del núcleo. Atraviesa las $N$ vueltas, y $H$ es casi igual en todo el camino:
+
+$$ H\,\ell = N\,I $$
+
+Dentro del núcleo, $B = \mu\,H$, y el flujo por el corte es $\Phi = B\,S$. Juntando:
+
+$$ \Phi = \mu\,S\,\frac{N\,I}{\ell} = \frac{N\,I}{\ell / (\mu\,S)} $$
+
+Eso tiene la forma de la ley de Ohm. Al numerador se le llama fuerza magnetomotriz y al denominador, reluctancia:
+
+$$ \mathcal{F} = N\,I \qquad \mathcal{R} = \frac{\ell}{\mu\,S} \qquad \Phi = \frac{\mathcal{F}}{\mathcal{R}} $$
+
+- $\mathcal{F}$ se mide en amperios-vuelta, Av. Un inductor de 100 vueltas con 2 A empuja igual que uno de 200 vueltas con 1 A: los dos dan 200 Av.
+- $\mathcal{R}$ se mide en amperios-vuelta por weber, Av/Wb. Con $\ell$ en metros, $\mu$ en H/m y $S$ en m², sale en esa unidad.
+- $\Phi$ sale en webers.
+
+![Un núcleo de hierro en forma de marco con un inductor de N vueltas, el camino del flujo magnético por dentro del núcleo y, debajo, el circuito eléctrico con el que se compara](fig-reluctancia-y-circuitos-magneticos-01.svg)
+<!-- FIGURA:
+Tipo: ilustración de un núcleo magnético, arriba, y un circuito de un solo lazo, debajo, con el rótulo "circuito análogo" encima del circuito. Mide 340 unidades de ancho. No son equivalentes en el sentido de los circuitos: no lleva el signo "=" grande.
+Elementos: arriba, el núcleo: un marco rectangular de doble línea, es decir, un rectángulo exterior y otro rectángulo interior centrado dentro de él, los dos de línea continua, de modo que entre los dos queda una banda del mismo ancho en los cuatro lados; la banda es el hierro y el rectángulo interior es el hueco. Alrededor de la columna izquierda del marco, a media altura, el inductor: cuatro vueltas dibujadas como cuatro trazos cortos e inclinados, paralelos entre sí, que cruzan la columna de un borde al otro. Del extremo de la vuelta de arriba sale un cable horizontal hacia la izquierda, y del extremo de la vuelta de abajo, otro cable horizontal hacia la izquierda; cada uno termina en un círculo pequeño sin relleno, que es un terminal suelto. Por el centro de la banda, una línea auxiliar punteada y cerrada, de forma rectangular, que da la vuelta completa al marco pasando por debajo de las vueltas: es el camino del flujo. Lleva una punta de flecha en su tramo superior, que apunta hacia la derecha. Debajo del núcleo, separado, el circuito análogo: un rectángulo de una sola ventana con una fuente de voltaje independiente vertical en el lado izquierdo (círculo con el signo + dentro, en su mitad superior, y el signo − dentro, en su mitad inferior) y un resistor vertical (zigzag) en el lado derecho; los lados superior e inferior son cables rectos. No hay puntos negros.
+Valores: en el núcleo, a la izquierda de las vueltas y entre los dos cables, el rótulo "N vueltas", con la N en cursiva. En el circuito análogo, la fuente lleva a su izquierda el rótulo "F = N · I", con la F en letra caligráfica y la N y la I en cursiva; el resistor lleva a su derecha el rótulo "R", en letra caligráfica.
+Flechas: una flecha de corriente encima del cable de arriba del inductor, que apunta hacia la derecha, hacia el núcleo, con el rótulo "I" encima, en cursiva. En el circuito análogo, una flecha encima del cable superior, centrada, que apunta hacia la derecha, con el rótulo "Φ" encima.
+Etiquetas: todas en horizontal. Dentro del hueco del núcleo, junto al tramo superior de la línea punteada y por debajo de ella, el rótulo "Φ". Encima del circuito de abajo, centrado, el rótulo "circuito análogo".
+-->
+
+La comparación con un circuito eléctrico:
+
+| Circuito eléctrico | Circuito magnético | Unidad magnética |
+|---|---|---|
+| Voltaje de la fuente, $V$ | Fuerza magnetomotriz, $\mathcal{F}$ | Av |
+| Corriente, $I$ | Flujo, $\Phi$ | Wb |
+| Resistencia, $R$ | Reluctancia, $\mathcal{R}$ | Av/Wb |
+
+La reluctancia dice lo mismo que la acequia: un núcleo más largo estorba más, uno más grueso estorba menos, y el material manda, porque la permeabilidad del hierro es miles de veces la del aire.
+
+### Un corte de aire
+
+Algunos núcleos tienen un corte, un tramo corto en el que el flujo tiene que cruzar aire: el entrehierro. Por la lección "Condiciones de frontera magnéticas", el campo sale del hierro casi perpendicular a su cara, así que cruza el entrehierro de frente y $B_{\text{n}}$ pasa igual: el flujo es el mismo en el hierro y en el aire. La ley de Ampère suma $H$ por largo en los dos tramos:
+
+$$ H_{\text{hierro}}\,\ell_{\text{hierro}} + H_{\text{aire}}\,\ell_{\text{aire}} = N\,I $$
+
+y cada término es $\Phi$ por su reluctancia. Las reluctancias en serie se suman, como las resistencias:
+
+$$ \mathcal{R} = \mathcal{R}_{\text{hierro}} + \mathcal{R}_{\text{aire}} $$
+
+Cada una se calcula con su largo y su permeabilidad. El área del entrehierro se toma igual a la del núcleo.
+
+![Un núcleo de hierro con un entrehierro en su columna derecha y, debajo, el circuito con el que se compara, con dos resistores en serie](fig-reluctancia-y-circuitos-magneticos-02.svg)
+<!-- FIGURA:
+Tipo: ilustración de un núcleo magnético con entrehierro, arriba, y un circuito de un solo lazo, debajo, con el rótulo "circuito análogo" encima del circuito. Mide 340 unidades de ancho. No lleva el signo "=" grande.
+Elementos: arriba, el mismo núcleo de `fig-reluctancia-y-circuitos-magneticos-01.svg`: un marco rectangular de doble línea (un rectángulo exterior y otro interior centrado, de línea continua, con una banda del mismo ancho entre los dos), con el inductor en la columna izquierda dibujado como cuatro trazos cortos e inclinados, paralelos, que cruzan la columna, y dos cables horizontales hacia la izquierda terminados cada uno en un círculo pequeño sin relleno. Único cambio en el núcleo: la columna derecha está cortada a media altura por un entrehierro, un hueco estrecho y horizontal que la atraviesa de un borde al otro; las líneas del marco se interrumpen en el hueco y cada lado del corte se cierra con una línea horizontal corta. La línea auxiliar punteada del camino del flujo da la vuelta completa por el centro de la banda y cruza el entrehierro sin interrumpirse, con una punta de flecha en su tramo superior, hacia la derecha. Debajo del núcleo, separado, el circuito análogo: un rectángulo de una sola ventana con una fuente de voltaje independiente vertical en el lado izquierdo (círculo con el signo + dentro, en su mitad superior, y el signo − dentro, en su mitad inferior), un resistor horizontal (zigzag) en el lado superior y otro resistor vertical (zigzag) en el lado derecho; el lado inferior es un cable recto. No hay puntos negros.
+Valores: en el núcleo, a la izquierda de las vueltas y entre los dos cables, el rótulo "N vueltas", con la N en cursiva. En el circuito análogo, la fuente lleva a su izquierda el rótulo "F = N · I", con la F en letra caligráfica y la N y la I en cursiva; el resistor horizontal lleva debajo el rótulo "R_hierro" y el resistor vertical lleva a su derecha el rótulo "R_aire", los dos con la R en letra caligráfica y la palabra como subíndice en texto recto.
+Flechas: una flecha de corriente encima del cable de arriba del inductor, que apunta hacia la derecha, hacia el núcleo, con el rótulo "I" encima, en cursiva. En el circuito análogo, una flecha encima del cable superior, entre la esquina superior izquierda y el resistor horizontal, que apunta hacia la derecha, con el rótulo "Φ" encima.
+Etiquetas: todas en horizontal. A la derecha del núcleo, por fuera, a la altura del corte, el rótulo "entrehierro". Dentro del hueco del núcleo, junto al tramo superior de la línea punteada y por debajo de ella, el rótulo "Φ". Encima del circuito de abajo, centrado, el rótulo "circuito análogo".
+-->
+
+### Hasta dónde llega la comparación
+
+La comparación sirve para calcular, pero no es completa. En un resistor la corriente disipa energía; el flujo no disipa nada al pasar por una reluctancia. Y, por la lección "Materiales ferromagnéticos", la permeabilidad del hierro no es fija: cerca de la saturación baja, y el flujo deja de crecer en proporción. En esta lección se toma $\mu_r$ como un dato fijo.
+
+:::idea
+Un núcleo con su inductor se calcula como un circuito de un lazo: la fuerza magnetomotriz $\mathcal{F} = N\,I$ empuja, la reluctancia $\mathcal{R} = \dfrac{\ell}{\mu\,S}$ estorba y el flujo es $\Phi = \dfrac{\mathcal{F}}{\mathcal{R}}$. Sale de $\oint \vec{H} \cdot d\vec{\ell} = N\,I$. Las reluctancias en serie se suman, y un entrehierro pequeño puede estorbar más que todo el hierro.
+:::
+
+## Ejemplo guiado
+
+### Ejemplo 1. Un núcleo cerrado
+
+**Enunciado.** Supón un núcleo de hierro cerrado, con un camino de 400 mm de largo, un corte de 20 mm por 20 mm y $\mu_r = 3978$. Lleva un inductor de 200 vueltas por el que pasan 500 mA. Calcula la reluctancia y el flujo.
+
+**Paso 1. Sin prefijos:** $\ell = 0.4$ m, $S = 0.02 \cdot 0.02 = 4 \times 10^{-4}$ m², $I = 0.5$ A. La permeabilidad: $\mu = 3978 \cdot 1.257 \times 10^{-6} \approx 5.000 \times 10^{-3}$ H/m.
+
+**Paso 2. La reluctancia:**
+
+$$ \mathcal{R} = \frac{0.4}{5.000 \times 10^{-3} \cdot 4 \times 10^{-4}}\ \text{Av/Wb} = 2.00 \times 10^{5}\ \text{Av/Wb} = 200\ \text{kAv/Wb} $$
+
+**Paso 3. La fuerza magnetomotriz:** $\mathcal{F} = 200 \cdot 0.5 = 100$ Av.
+
+**Paso 4. El flujo:**
+
+$$ \Phi = \frac{100}{2 \times 10^{5}}\ \text{Wb} = 5 \times 10^{-4}\ \text{Wb} = 500\ \mu\text{Wb} $$
+
+**Comprobación.** Por Ampère: $H = \dfrac{100}{0.4} = 250$ A/m, $B = 5 \times 10^{-3} \cdot 250 = 1.25$ T y $\Phi = 1.25 \cdot 4 \times 10^{-4} = 500$ μWb.
+
+**Respuesta:** $\boxed{\mathcal{R} = 200\ \text{kAv/Wb}}$ y $\boxed{\Phi = 500\ \mu\text{Wb}}$
+
+### Ejemplo 2. El mismo núcleo con un entrehierro
+
+**Enunciado.** Al núcleo del ejemplo 1 se le hace un entrehierro de 1 mm. El inductor y la corriente son los mismos. Calcula el flujo. Toma el largo del hierro igual que antes, porque 1 mm casi no lo cambia.
+
+**Paso 1. La reluctancia del entrehierro,** con $\ell = 0.001$ m y la permeabilidad del aire:
+
+$$ \mathcal{R}_{\text{aire}} = \frac{0.001}{1.257 \times 10^{-6} \cdot 4 \times 10^{-4}}\ \text{Av/Wb} \approx 1.989 \times 10^{6}\ \text{Av/Wb} $$
+
+**Paso 2. La total:** $\mathcal{R} = 0.2 + 1.989 = 2.189$ MAv/Wb.
+
+**Paso 3. El flujo:**
+
+$$ \Phi = \frac{100}{2.189 \times 10^{6}}\ \text{Wb} \approx 4.57 \times 10^{-5}\ \text{Wb} = 45.7\ \mu\text{Wb} $$
+
+**Comprobación.** El entrehierro, de 1 mm, estorba casi diez veces más que los 400 mm de hierro, y el flujo baja de 500 a 45.7 μWb.
+
+**Respuesta:** $\boxed{\Phi = 45.7\ \mu\text{Wb}}$
+
+## Errores comunes
+
+:::cuidado
+- **Olvidar las vueltas.** La fuerza magnetomotriz es $N\,I$, no la corriente sola.
+- **No pasar los milímetros a metros.** Un área de 20 mm por 20 mm son $4 \times 10^{-4}$ m², no 400.
+- **Despreciar el entrehierro por pequeño.** Es corto, pero su permeabilidad es miles de veces menor que la del hierro. Suele ser lo que más estorba.
+- **Calcular el entrehierro con la permeabilidad del hierro.** Cada tramo lleva la de su material.
+- **Usar un $\mu_r$ fijo cerca de la saturación.** Ahí el hierro deja de ayudar y el cálculo sobrestima el flujo.
+:::
+
+## En la práctica
+
+:::practica
+Por esto los transformadores llevan un núcleo de hierro cerrado: su reluctancia es pequeña y da mucho flujo con pocas vueltas. Y algunos inductores llevan un entrehierro a propósito: como el aire manda en la reluctancia total y su permeabilidad no cambia, el flujo depende menos del hierro, que con corrientes grandes se acerca a la saturación.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+Un inductor de 300 vueltas está enrollado en un núcleo cuya reluctancia es de 150 kAv/Wb. Por el inductor pasan 200 mA. Calcula la fuerza magnetomotriz y el flujo.
+
+:::solucion
+**Paso 1.** $\mathcal{F} = 300 \cdot 0.2 = 60$ Av.
+
+**Paso 2.** $\Phi = \dfrac{60}{1.5 \times 10^{5}}\ \text{Wb} = 4 \times 10^{-4}$ Wb $= 400$ μWb.
+
+**Comprobación.** $4 \times 10^{-4} \cdot 1.5 \times 10^{5} = 60$ Av.
+
+**Respuesta:** $\boxed{\mathcal{F} = 60\ \text{Av}}$ y $\boxed{\Phi = 400\ \mu\text{Wb}}$
+:::
+
+### Ejercicio 2 (nivel 2)
+
+Supón un núcleo de hierro cerrado, con un camino de 300 mm de largo, un corte de 10 mm por 30 mm y $\mu_r = 3182$. Lleva un inductor de 500 vueltas.
+
+a) Calcula la reluctancia del núcleo.
+
+b) ¿Qué corriente hace falta para que el flujo sea de 600 μWb?
+
+:::solucion
+**Paso 1.** $S = 0.01 \cdot 0.03 = 3 \times 10^{-4}$ m² y $\mu = 3182 \cdot 1.257 \times 10^{-6} \approx 4.000 \times 10^{-3}$ H/m.
+
+**Paso 2.** $\mathcal{R} = \dfrac{0.3}{4.000 \times 10^{-3} \cdot 3 \times 10^{-4}}\ \text{Av/Wb} = 2.50 \times 10^{5}$ Av/Wb.
+
+**Paso 3.** $\mathcal{F} = \Phi\,\mathcal{R} = 6 \times 10^{-4} \cdot 2.5 \times 10^{5} = 150$ Av.
+
+**Paso 4.** $I = \dfrac{150}{500} = 0.3$ A.
+
+**Comprobación.** Con 0.3 A: $\mathcal{F} = 150$ Av y $\Phi = \dfrac{150}{2.5 \times 10^{5}} = 600$ μWb.
+
+**Respuesta:** a) $\boxed{\mathcal{R} = 250\ \text{kAv/Wb}}$ b) $\boxed{I = 300\ \text{mA}}$
+:::
+
+### Ejercicio 3 (nivel 3)
+
+Al núcleo del ejercicio 2 se le hace un entrehierro de 0.5 mm y se le enrolla un inductor de 400 vueltas con 0.5 A. Toma el largo del hierro igual que antes.
+
+a) Calcula la reluctancia total.
+
+b) Calcula el flujo.
+
+c) ¿Qué pasa con el flujo si el entrehierro se duplica?
+
+:::solucion
+**Paso 1. El entrehierro:**
+
+$$ \mathcal{R}_{\text{aire}} = \frac{0.0005}{1.257 \times 10^{-6} \cdot 3 \times 10^{-4}}\ \text{Av/Wb} \approx 1.326 \times 10^{6}\ \text{Av/Wb} $$
+
+**Paso 2. La total:** $0.25 + 1.326 = 1.576$ MAv/Wb.
+
+**Paso 3. El flujo,** con $\mathcal{F} = 400 \cdot 0.5 = 200$ Av:
+
+$$ \Phi = \frac{200}{1.576 \times 10^{6}}\ \text{Wb} \approx 1.27 \times 10^{-4}\ \text{Wb} = 127\ \mu\text{Wb} $$
+
+**Paso 4. Entrehierro de 1 mm.** Su reluctancia se duplica, 2.652 MAv/Wb, y la total pasa a $0.25 + 2.652 = 2.902$ MAv/Wb:
+
+$$ \Phi = \frac{200}{2.902 \times 10^{6}}\ \text{Wb} \approx 68.9\ \mu\text{Wb} $$
+
+**Comprobación.** El flujo baja a un poco más de la mitad, $\dfrac{68.9}{127} \approx 0.54$: el entrehierro es casi toda la reluctancia, y al duplicarlo la total casi se duplica.
+
+**Respuesta:** a) $\boxed{\mathcal{R} = 1.58\ \text{MAv/Wb}}$ b) $\boxed{\Phi = 127\ \mu\text{Wb}}$ c) baja a $\boxed{68.9\ \mu\text{Wb}}$.
+:::
+
+## Resumen
+
+- Un núcleo de hierro guía el flujo como un cable guía la corriente, y se calcula como un circuito.
+- De $\oint \vec{H} \cdot d\vec{\ell} = N\,I$ sale $\Phi = \dfrac{\mathcal{F}}{\mathcal{R}}$, con $\mathcal{F} = N\,I$ en Av y $\mathcal{R} = \dfrac{\ell}{\mu\,S}$ en Av/Wb.
+- Las reluctancias en serie se suman. Un entrehierro pequeño puede estorbar más que todo el hierro.
+- La comparación no es completa: el flujo no disipa energía, y la permeabilidad del hierro cambia cerca de la saturación.

@@ -1,0 +1,165 @@
+# Crecimiento y decaimiento
+
+Una colonia de bacterias, un medicamento que el cuerpo elimina, el dinero en una cuenta con interés continuo: los tres cambian según la misma ecuación diferencial. En esta lección la planteas, la resuelves y la corriges cuando hay un límite de crecimiento.
+
+## La idea
+
+Si cada bacteria se divide a un ritmo fijo, cuantas más hay, más nacen por hora. El ritmo de cambio es proporcional a la cantidad. Con un medicamento pasa al revés: el cuerpo elimina por hora una fracción fija de lo que hay, así que la cantidad baja cada vez más despacio.
+
+:::analogia
+Es como una bola de nieve que rueda: cuanto más grande es, más nieve recoge en cada vuelta, y por eso crece cada vez más rápido.
+:::
+
+## Cómo se escribe
+
+Si $P(t)$ es la cantidad en el tiempo $t$ y su ritmo de cambio es proporcional a ella,
+
+$$ \frac{dP}{dt} = kP $$
+
+Es separable: $\dfrac{dP}{P} = k\,dt$, $\ln P = kt + C$, y con $P(0) = P_0$:
+
+$$ P(t) = P_0\,e^{kt} $$
+
+Si $k > 0$ hay crecimiento; si $k < 0$, decaimiento. En el decaimiento, la **vida media** es el tiempo en que queda la mitad: $e^{k t_{1/2}} = \tfrac12$, así que $t_{1/2} = \dfrac{\ln 2}{\lvert k\rvert}$. Con interés continuo a una tasa anual $k$, el dinero cumple la misma ecuación. Ya viste un caso parecido en "Fuerza de arrastre", donde una separable dio una exponencial que se acerca a la velocidad límite.
+
+Ninguna población crece sin fin: se acaban el espacio o la comida. El **modelo logístico** frena el crecimiento al acercarse a un tope $P_{\max}$:
+
+$$ \frac{dP}{dt} = kP\left(1 - \frac{P}{P_{\max}}\right) $$
+
+Separando y con fracciones parciales, $\dfrac{P_{\max}}{P(P_{\max} - P)} = \dfrac1P + \dfrac{1}{P_{\max} - P}$, sale
+
+$$ P(t) = \frac{P_{\max}}{1 + c\,e^{-kt}}, \qquad c = \frac{P_{\max} - P_0}{P_0} $$
+
+:::idea
+$\dfrac{dP}{dt} = kP$ da $P = P_0 e^{kt}$; en decaimiento, $t_{1/2} = \dfrac{\ln 2}{\lvert k\rvert}$. Con un tope, $\dfrac{dP}{dt} = kP\left(1 - \dfrac{P}{P_{\max}}\right)$ da $P = \dfrac{P_{\max}}{1 + c\,e^{-kt}}$, que se acerca a $P_{\max}$ sin pasarlo.
+:::
+
+![Crecimiento exponencial y logístico desde el mismo valor inicial](fig-crecimiento-y-decaimiento-01.svg)
+<!-- FIGURA:
+Tipo: gráfica, ancho 340. Eje horizontal t de 0 a 10, eje vertical P de 0 a 1100, sin unidad. Marcas en t = 2, 4, 6, 8, 10 y en P = 200, 400, 600, 800, 1000, con números.
+Elementos: dos curvas que salen del mismo punto relleno (0, 100). (a) Exponencial P = 100e^(0.5t), en línea continua negra: pasa por (1, 165), (2, 272), (3, 448), (4, 739) y sale de la ventana por arriba en t = 4.8. (b) Logística P = 1000/(1 + 9e^(−0.5t)), en línea discontinua negra del mismo grosor: pasa por (2, 232), (4, 451), (6, 691), (8, 858), (10, 943). Recta horizontal P = 1000 en línea punteada gris, de t = 0 a t = 10.
+Valores: ninguno aparte de los dados.
+Flechas: ninguna.
+Etiquetas: "t" junto al extremo derecho del eje horizontal; "P" encima del extremo superior del eje vertical. "exponencial" a la izquierda de la curva (a), cerca de t = 3.5. "logística" debajo de la curva (b), cerca de t = 7. "P_max", con max como subíndice, encima de la recta punteada, junto a su extremo derecho.
+-->
+
+En la figura, las dos curvas empiezan igual. La exponencial se dispara; la logística se dobla y se acerca a $P_{\max} = 1000$.
+
+## Ejemplo guiado
+
+### Ejemplo 1. Bacterias
+
+**Enunciado.** Un cultivo se multiplica por 1.6 en 2 h. ¿Cuál es $k$ y en cuánto tiempo se cuadruplica?
+
+**Paso 1.** $P_0 e^{2k} = 1.6\,P_0$, así que $k = \tfrac12\ln 1.6 = 0.2350$ por hora.
+
+**Paso 2.** $e^{kt} = 4$: $t = \dfrac{\ln 4}{k} = \dfrac{1.386}{0.2350} = 5.90$ h.
+
+**Comprobación.** $e^{0.2350 \cdot 5.90} = e^{1.387} = 4.00$.
+
+**Respuesta:** $\boxed{k = 0.2350 \text{ h}^{-1};\ t = 5.90 \text{ h}}$
+
+### Ejemplo 2. Un medicamento
+
+**Enunciado.** Tomas 400 mg de un medicamento con vida media de 6 h. ¿Cuánto queda a las 24 h, y cuándo baja de 10 mg?
+
+**Paso 1.** 24 h son cuatro vidas medias: $400 \cdot \left(\tfrac12\right)^4 = 25$ mg.
+
+**Paso 2.** $400\left(\tfrac12\right)^{t/6} = 10$, así que $2^{t/6} = 40$ y $t = \dfrac{6\ln 40}{\ln 2} = 31.9$ h.
+
+**Comprobación.** $k = -\dfrac{\ln 2}{6} = -0.1155$ por hora y $400\,e^{-0.1155 \cdot 31.9} = 400\,e^{-3.684} = 10.0$ mg.
+
+**Respuesta:** $\boxed{25 \text{ mg};\ 31.9 \text{ h}}$
+
+## Errores comunes
+
+:::cuidado
+- **Usar el signo equivocado de $k$.** Si la cantidad baja, $k < 0$. La vida media usa $\lvert k\rvert$.
+- **Mezclar unidades de tiempo.** Si $k$ está en "por hora", $t$ va en horas.
+- **Usar la exponencial cuando hay un tope.** Si el enunciado habla de capacidad máxima, es logística.
+:::
+
+## En la práctica
+
+:::practica
+La datación por carbono 14, la descarga de un capacitor y la eliminación de un fármaco usan el decaimiento exponencial. El modelo logístico describe epidemias, la venta de un producto nuevo y poblaciones en un espacio limitado.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+Una población de 1000 crece con $k = 0.1$ por año. ¿Cuántos hay a los 3 años?
+
+:::solucion
+**Paso 1.** $P = 1000\,e^{0.1 \cdot 3} = 1000\,e^{0.3}$.
+
+**Paso 2.** $e^{0.3} = 1.350$.
+
+**Comprobación.** Crece un poco más que el 10 % por año durante 3 años: $1000 \cdot 1.1^3 = 1331$ sería con interés anual; el continuo da algo más.
+
+**Respuesta:** $\boxed{1350}$
+:::
+
+### Ejercicio 2 (nivel 1)
+
+Una sustancia decae con $k = -0.1$ por día. ¿Cuál es su vida media?
+
+:::solucion
+**Paso 1.** $t_{1/2} = \dfrac{\ln 2}{0.1} = 6.93$ días.
+
+**Comprobación.** $e^{-0.1 \cdot 6.93} = e^{-0.693} = 0.500$.
+
+**Respuesta:** $\boxed{6.93 \text{ días}}$
+:::
+
+### Ejercicio 3 (nivel 2)
+
+Depositas 2000 dólares al 5 % anual con interés continuo. ¿En cuánto tiempo se duplican? ¿Cuánto hay a los 10 años?
+
+:::solucion
+**Paso 1.** $e^{0.05t} = 2$: $t = \dfrac{\ln 2}{0.05} = 13.9$ años.
+
+**Paso 2.** $2000\,e^{0.05 \cdot 10} = 2000\,e^{0.5} = 3297$ dólares.
+
+**Comprobación.** A los 10 años no se ha duplicado todavía: $3297 < 4000$, y $10 < 13.9$.
+
+**Respuesta:** $\boxed{13.9 \text{ años};\ 3297 \text{ dólares}}$
+:::
+
+### Ejercicio 4 (nivel 2)
+
+Una población logística tiene $k = 0.5$ por año y empieza en la décima parte de $P_{\max}$. ¿Cuándo llega a la mitad de $P_{\max}$?
+
+:::solucion
+**Paso 1.** $c = \dfrac{P_{\max} - P_{\max}/10}{P_{\max}/10} = 9$.
+
+**Paso 2.** $\dfrac{P_{\max}}{1 + 9e^{-0.5t}} = \dfrac{P_{\max}}{2}$ cuando $9e^{-0.5t} = 1$: $t = \dfrac{\ln 9}{0.5} = 2\ln 9 = 4.39$ años.
+
+**Comprobación.** $9e^{-0.5 \cdot 4.39} = 9e^{-2.197} = 1.00$.
+
+**Respuesta:** $\boxed{4.39 \text{ años}}$
+:::
+
+### Ejercicio 5 (nivel 3)
+
+Una población logística con $P_{\max} = 1000$ tiene 200 individuos al empezar y 400 al año. Halla $k$ y la población a los 3 años.
+
+:::solucion
+**Paso 1.** $c = \dfrac{1000 - 200}{200} = 4$.
+
+**Paso 2.** $\dfrac{1000}{1 + 4e^{-k}} = 400$: $1 + 4e^{-k} = 2.5$, $e^{-k} = \dfrac38$, así que $k = \ln\dfrac83 = 0.981$ por año.
+
+**Paso 3.** $P(3) = \dfrac{1000}{1 + 4\left(\frac38\right)^3} = \dfrac{1000}{1 + 0.2109} = 826$.
+
+**Comprobación.** $826 < 1000$, y entre el año 1 y el 3 creció menos que el doble, porque ya se acerca al tope.
+
+**Respuesta:** $\boxed{k = 0.981 \text{ año}^{-1};\ P(3) = 826}$
+:::
+
+## Resumen
+
+- Si el ritmo de cambio es proporcional a la cantidad, $\dfrac{dP}{dt} = kP$ y $P = P_0 e^{kt}$.
+- $k > 0$ es crecimiento y $k < 0$ decaimiento; la vida media es $\dfrac{\ln 2}{\lvert k\rvert}$.
+- El modelo logístico añade un tope $P_{\max}$ y da $P = \dfrac{P_{\max}}{1 + c\,e^{-kt}}$.
+- Un dato extra sirve para hallar $k$.

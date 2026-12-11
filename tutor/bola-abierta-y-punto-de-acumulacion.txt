@@ -1,0 +1,156 @@
+# Distancia, bola abierta y punto de acumulación
+
+En esta lección aprendes a decir con precisión "cerca de $a$". En la lección anterior el límite se describió con palabras como "se acerca". Para definirlo con rigor, en la lección siguiente, hacen falta tres herramientas: la distancia entre dos números, la bola abierta y el punto de acumulación.
+
+## La idea
+
+"Estar cerca" no dice nada si no dices qué tan cerca. Un punto a 1 kilómetro de tu casa está cerca si vas en carro y lejos si vas a pie. En matemáticas, "cerca de $a$" se precisa diciendo un radio: los puntos que están a menos de esa distancia de $a$.
+
+:::analogia
+Es como la señal de una antena: cubre todo lo que está a menos de cierto radio. Si quieres más precisión, achicas el radio. La antena no tiene que cubrir el lugar exacto donde está ella misma para servir.
+:::
+
+## Cómo se escribe
+
+### Distancia
+
+La **distancia** entre dos números $x$ y $y$ es
+
+$$ d(x, y) = \lvert x - y \rvert $$
+
+Cumple tres propiedades que esperarías de cualquier distancia:
+
+1. $d(x, y) \ge 0$, y vale 0 solo si $x = y$.
+2. $d(x, y) = d(y, x)$: de $x$ a $y$ hay lo mismo que de $y$ a $x$.
+3. $d(x, z) \le d(x, y) + d(y, z)$: ir directo nunca es más largo que pasar por otro punto. Se llama **desigualdad triangular**.
+
+Un conjunto con una distancia que cumple estas tres propiedades se llama **espacio métrico**. La recta con $\lvert x - y \rvert$ es el ejemplo más sencillo. El plano y el espacio, con la distancia de Pitágoras, también lo son, y se llaman espacios métricos euclidianos.
+
+### Bola abierta
+
+La **bola abierta** de centro $a$ y radio $r > 0$ es el conjunto de los números a menos de $r$ de $a$:
+
+$$ B(a; r) = (a - r, a + r) $$
+
+Son los $x$ que cumplen $\lvert x - a \rvert < r$.
+
+Una bola abierta en la recta es un intervalo abierto con $a$ en el medio. Se escribe con punto y coma para no confundirla con el intervalo $(a, r)$. En otros libros también se llama vecindad o entorno.
+
+La **bola reducida** es la bola sin su centro: $(a - r, a) \cup (a, a + r)$. Son los $x$ con $0 < \lvert x - a \rvert < r$. Es justo la zona que mira un límite: cerca de $a$, pero sin $a$.
+
+![Bola abierta B(a; r) y bola reducida en la recta](fig-bola-abierta-y-punto-de-acumulacion-01.svg)
+<!-- FIGURA:
+Tipo: ilustración, ancho 340.
+Elementos: dos rectas numéricas horizontales, una encima de otra, separadas. En las dos hay tres marcas: a − r, a y a + r, con a en el medio. Recta de arriba: el tramo de a − r a a + r resaltado con doble línea, con círculos vacíos en a − r y a + r, y un punto marcado (círculo relleno) en a. Recta de abajo: el mismo tramo resaltado, con círculos vacíos en a − r, a y a + r.
+Valores: ninguno.
+Flechas: ninguna.
+Etiquetas: "a − r", "a" y "a + r" bajo sus marcas en las dos rectas. A la izquierda de la recta de arriba, "B(a; r)". A la izquierda de la recta de abajo, "bola reducida".
+-->
+
+### Punto de acumulación
+
+Un número $a$ es un **punto de acumulación** de un conjunto $A$ si toda bola reducida alrededor de $a$, por pequeña que sea, tiene puntos de $A$. Dicho de otro modo, desde dentro de $A$ puedes llegar tan cerca de $a$ como quieras sin pisar $a$.
+
+Un punto de $A$ que no es de acumulación se llama **punto aislado**: hay una bola a su alrededor donde no hay ningún otro punto de $A$.
+
+Dos detalles:
+
+- Un punto de acumulación **no tiene que estar en $A$.** El 0 es de acumulación de $(0, 1)$, aunque el 0 no esté en el intervalo.
+- **El límite solo tiene sentido en un punto de acumulación del dominio.** Si $a$ es aislado, no hay ningún $x$ del dominio que se acerque a $a$, y "$x$ se acerca a $a$" no quiere decir nada.
+
+:::idea
+$d(x, y) = \lvert x - y \rvert$. La bola abierta $B(a; r) = (a - r, a + r)$ son los puntos a menos de $r$ de $a$; sin el centro, es la bola reducida. $a$ es punto de acumulación de $A$ si toda bola reducida alrededor de $a$ toca $A$. Solo en esos puntos se calcula un límite.
+:::
+
+## Ejemplo guiado
+
+**Enunciado.** Escribe $B(3; 0.5)$ como intervalo. Después, en el conjunto $A = (0, 1) \cup \{2\}$, di si 0, 1 y 2 son puntos de acumulación o aislados.
+
+**Paso 1. La bola.** $B(3; 0.5) = (3 - 0.5, 3 + 0.5) = (2.5, 3.5)$.
+
+**Paso 2. El 0.** Cualquier bola reducida alrededor de 0, por ejemplo $(-0.01, 0) \cup (0, 0.01)$, contiene números de $(0, 1)$, como 0.005. Es de acumulación, aunque no esté en $A$.
+
+**Paso 3. El 1.** Lo mismo por la izquierda: en $(0.99, 1)$ hay puntos de $A$. Es de acumulación.
+
+**Paso 4. El 2.** La bola $B(2; 0.5) = (1.5, 2.5)$ no tiene ningún punto de $A$ salvo el propio 2. Es aislado.
+
+**Comprobación.** La bola del paso 4 se puede achicar todo lo que quieras y sigue sin tocar $(0, 1)$, que termina en 1, a distancia 1 de 2.
+
+**Respuesta:** $\boxed{B(3; 0.5) = (2.5, 3.5)}$; 0 y 1 son puntos de acumulación de $A$ y 2 es aislado.
+
+## Errores comunes
+
+:::cuidado
+- **Usar corchetes en una bola abierta.** Los extremos no entran: $\lvert x - a \rvert < r$ es una desigualdad estricta.
+- **Pensar que un punto de acumulación tiene que estar en el conjunto.** No: el 0 es de acumulación de $(0, 1)$.
+- **Confundir $B(a; r)$ con el intervalo $(a, r)$.** $B(1; 3)$ es $(-2, 4)$, no $(1, 3)$.
+- **Calcular un límite en un punto aislado.** Si ningún punto del dominio se acerca a $a$, no hay límite que calcular.
+:::
+
+## En la práctica
+
+:::practica
+Cuando un instrumento da una medida "con una tolerancia de 0.1", está diciendo que el valor real está en una bola de radio 0.1 alrededor de la lectura. Toda la precisión de la ingeniería se expresa así: un valor central y un radio. La definición de límite de la lección siguiente usa justo eso, dos tolerancias.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+Calcula la distancia entre $-2$ y 5.
+
+:::solucion
+**Paso 1.** $d(-2, 5) = \lvert -2 - 5 \rvert = \lvert -7 \rvert = 7$.
+
+**Comprobación.** En el otro orden: $\lvert 5 - (-2) \rvert = \lvert 7 \rvert = 7$, como dice la segunda propiedad.
+
+**Respuesta:** $\boxed{d(-2, 5) = 7}$
+:::
+
+### Ejercicio 2 (nivel 2)
+
+Escribe como intervalos la bola $B(-1; 0.2)$ y su bola reducida.
+
+:::solucion
+**Paso 1. La bola.** $B(-1; 0.2) = (-1 - 0.2, -1 + 0.2) = (-1.2, -0.8)$.
+
+**Paso 2. La bola reducida.** Se quita el centro, $-1$: $(-1.2, -1) \cup (-1, -0.8)$.
+
+**Comprobación.** El punto $-0.9$ está en la bola: $\lvert -0.9 - (-1) \rvert = 0.1 < 0.2$. El punto $-0.7$ no: $\lvert -0.7 + 1 \rvert = 0.3$.
+
+**Respuesta:** $\boxed{B(-1; 0.2) = (-1.2, -0.8)}$ y la bola reducida es $\boxed{(-1.2, -1) \cup (-1, -0.8)}$.
+:::
+
+### Ejercicio 3 (nivel 3)
+
+Sea $A = (1, 4] \cup \{6\}$. Halla todos los puntos de acumulación de $A$, di qué puntos de $A$ son aislados y explica si tiene sentido $\lim_{x \to 6} f(x)$ para una función con dominio $A$.
+
+:::solucion
+**Paso 1. Dentro del intervalo.** Todo punto de $[1, 4]$ es de acumulación: cualquier bola reducida a su alrededor toca $(1, 4]$. Eso incluye el 1, que no está en $A$, y el 4, que sí.
+
+**Paso 2. Fuera del intervalo.** Un número menor que 1 o mayor que 4 (salvo el 6) tiene una bola sin puntos de $A$. Por ejemplo, alrededor de 5, $B(5; 0.5) = (4.5, 5.5)$ no toca $A$.
+
+**Paso 3. El 6.** $B(6; 1) = (5, 7)$ solo contiene, de $A$, al propio 6. Su bola reducida no toca $A$: el 6 es aislado.
+
+![El conjunto A en la recta: un intervalo de 1 a 4 y un punto suelto en 6](fig-bola-abierta-y-punto-de-acumulacion-02.svg)
+<!-- FIGURA:
+Tipo: ilustración, ancho 340.
+Elementos: una recta numérica horizontal de 0 a 7 con marcas en 1, 2, 3, 4, 5 y 6. El tramo de 1 a 4 resaltado con doble línea, con círculo vacío en 1 y círculo relleno en 4. Un punto marcado (círculo relleno) suelto en 6.
+Valores: las marcas llevan sus números debajo.
+Flechas: ninguna.
+Etiquetas: "aislado" encima del punto en 6.
+-->
+
+**Paso 4. El límite en 6.** No hay puntos del dominio que se acerquen a 6. "$x$ se acerca a 6" no se puede hacer dentro de $A$, así que ese límite no tiene sentido.
+
+**Comprobación.** El 1 cumple la definición aunque no esté en $A$: en $(0.999, 1) \cup (1, 1.001)$ está 1.0005, que es de $A$.
+
+**Respuesta:** puntos de acumulación $\boxed{[1, 4]}$; el único punto aislado es $\boxed{6}$, y $\lim_{x \to 6} f(x)$ no tiene sentido.
+:::
+
+## Resumen
+
+- La distancia en la recta es $d(x, y) = \lvert x - y \rvert$ y cumple tres propiedades, entre ellas la desigualdad triangular.
+- $B(a; r) = (a - r, a + r)$; la bola reducida es la misma sin el centro.
+- $a$ es punto de acumulación de $A$ si toda bola reducida alrededor de $a$ toca $A$; puede no estar en $A$.
+- Un punto aislado no es de acumulación, y en él no se calcula un límite.

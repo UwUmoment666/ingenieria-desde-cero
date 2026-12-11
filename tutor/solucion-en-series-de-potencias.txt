@@ -1,0 +1,158 @@
+# Solución en series de potencias
+
+En "Puntos ordinarios y puntos singulares" viste que alrededor de un punto ordinario hay dos soluciones en serie. Ahora toca calcularlas. El método es mecánico: escribir la solución como serie, derivarla término a término como en "Derivar e integrar series de potencias" y obligar a que la ecuación se cumpla potencia por potencia.
+
+## La idea
+
+Si $y = c_0 + c_1x + c_2x^2 + \cdots$, cada derivada es otra serie con los mismos coeficientes corridos. Al sustituir en la ecuación sale una sola serie que debe valer cero para todo $x$, y eso solo pasa si cada coeficiente es cero. De ahí sale una **relación de recurrencia**: una regla que da $c_{n + 2}$ a partir de los anteriores. Con $c_0$ y $c_1$ libres se arman todos los demás.
+
+:::analogia
+Es como una fila de fichas de dominó: no necesitas saber dónde cae cada una, solo la regla con que una empuja a la siguiente y las dos primeras.
+:::
+
+## Cómo se escribe
+
+Alrededor de $x_0 = 0$, ordinario:
+
+$$ y = \sum_{n = 0}^{\infty} c_nx^n, \qquad y' = \sum_{n = 1}^{\infty} nc_nx^{n - 1}, \qquad y'' = \sum_{n = 2}^{\infty} n(n - 1)c_nx^{n - 2} $$
+
+**Correr índices.** Para sumar series hay que tenerlas con la misma potencia, $x^k$. En $y''$, con $k = n - 2$ (es decir, $n = k + 2$):
+
+$$ y'' = \sum_{k = 0}^{\infty}(k + 2)(k + 1)c_{k + 2}x^k $$
+
+Después se igualan a cero los coeficientes de cada $x^k$. Una ventaja: $c_0 = y(0)$ y $c_1 = y'(0)$ quedan libres, así que son a la vez los primeros coeficientes y las dos constantes arbitrarias de la solución general. Con datos en $x = 0$ se leen directo.
+
+:::idea
+Sustituye $y = \sum c_nx^n$, corre índices hasta que todo vaya con $x^k$, iguala a cero cada coeficiente y despeja la recurrencia. $c_0$ y $c_1$ son libres: dan las dos soluciones y son, a la vez, $y(0)$ y $y'(0)$.
+:::
+
+## Ejemplo guiado
+
+### Ejemplo 1. Una ecuación que ya conoces
+
+**Enunciado.** Resuelve $y'' + y = 0$ con series alrededor de 0.
+
+**Paso 1.** $\displaystyle\sum_{k = 0}^{\infty}\left[(k + 2)(k + 1)c_{k + 2} + c_k\right]x^k = 0$.
+
+**Paso 2. Recurrencia.** $c_{k + 2} = -\dfrac{c_k}{(k + 2)(k + 1)}$.
+
+**Paso 3.** Pares: $c_2 = -\dfrac{c_0}{2}$, $c_4 = \dfrac{c_0}{24}$. Impares: $c_3 = -\dfrac{c_1}{6}$, $c_5 = \dfrac{c_1}{120}$.
+
+**Comprobación.** $1 - \dfrac{x^2}{2} + \dfrac{x^4}{24} - \cdots$ es la serie de $\cos x$, y $x - \dfrac{x^3}{6} + \dfrac{x^5}{120} - \cdots$ la de $\sin x$, de "Series de Taylor y de Maclaurin".
+
+**Respuesta:** $\boxed{y = c_0\cos x + c_1\sin x}$
+
+### Ejemplo 2. La ecuación de Airy
+
+**Enunciado.** Resuelve $y'' - xy = 0$ con series alrededor de 0, hasta $x^7$.
+
+**Paso 1.** $xy = \displaystyle\sum_{n = 0}^{\infty} c_nx^{n + 1}$. Con $k = n + 1$: $\displaystyle\sum_{k = 1}^{\infty} c_{k - 1}x^k$. Empieza en $k = 1$.
+
+**Paso 2.** Para $k = 0$ solo está $y''$: $2c_2 = 0$, así que $c_2 = 0$. Para $k \geq 1$: $c_{k + 2} = \dfrac{c_{k - 1}}{(k + 2)(k + 1)}$.
+
+**Paso 3.** $c_3 = \dfrac{c_0}{6}$, $c_4 = \dfrac{c_1}{12}$, $c_5 = \dfrac{c_2}{20} = 0$, $c_6 = \dfrac{c_3}{30} = \dfrac{c_0}{180}$, $c_7 = \dfrac{c_4}{42} = \dfrac{c_1}{504}$.
+
+**Comprobación.** Con $y_1 = 1 + \dfrac{x^3}{6} + \dfrac{x^6}{180}$: $y_1'' = x + \dfrac{x^4}{6}$ y $xy_1 = x + \dfrac{x^4}{6} + \cdots$; coinciden hasta $x^4$.
+
+**Respuesta:** $\boxed{y = c_0\left(1 + \tfrac{x^3}{6} + \tfrac{x^6}{180} + \cdots\right) + c_1\left(x + \tfrac{x^4}{12} + \tfrac{x^7}{504} + \cdots\right)}$
+
+La ecuación no tiene puntos singulares, así que las dos series convergen para todo $x$. Sus sumas no son funciones conocidas: llevan nombre propio, funciones de Airy, y salen en óptica y en mecánica cuántica.
+
+## Errores comunes
+
+:::cuidado
+- **Sumar series con potencias distintas.** Antes de juntar, todas deben ir con $x^k$ y empezar en el mismo $k$; los términos sueltos (como $k = 0$ en Airy) se tratan aparte.
+- **Correr el índice solo en el exponente.** Con $k = n - 2$ cambian a la vez el exponente, el coeficiente y el inicio de la suma.
+- **Dar valores a $c_0$ y $c_1$ sin datos.** Son las constantes arbitrarias: se quedan como letras hasta que haya $y(0)$ y $y'(0)$.
+:::
+
+## En la práctica
+
+:::practica
+Muchas ecuaciones de la física con coeficientes variables solo se resuelven así, y sus series reciben nombre propio: Bessel en vibraciones de un tambor, Legendre en campos alrededor de una esfera, Airy en óptica. Una calculadora o un programa evalúa esas funciones sumando justo estas series.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+Resuelve $y' - 2xy = 0$ con series alrededor de 0.
+
+:::solucion
+**Paso 1.** $y' = \displaystyle\sum_{k = 0}^{\infty}(k + 1)c_{k + 1}x^k$ y $2xy = \displaystyle\sum_{k = 1}^{\infty}2c_{k - 1}x^k$.
+
+**Paso 2.** $k = 0$: $c_1 = 0$. $k \geq 1$: $c_{k + 1} = \dfrac{2c_{k - 1}}{k + 1}$. Los impares son cero; $c_2 = c_0$, $c_4 = \dfrac{c_0}{2}$, $c_6 = \dfrac{c_0}{6}$.
+
+**Comprobación.** $e^{x^2} = 1 + x^2 + \dfrac{x^4}{2!} + \dfrac{x^6}{3!} + \cdots$, y separando variables $y = c_0e^{x^2}$.
+
+**Respuesta:** $\boxed{y = c_0\left(1 + x^2 + \tfrac{x^4}{2} + \tfrac{x^6}{6} + \cdots\right) = c_0e^{x^2}}$
+:::
+
+### Ejercicio 2 (nivel 2)
+
+Resuelve $y'' - y = 0$ con series alrededor de 0.
+
+:::solucion
+**Paso 1.** $c_{k + 2} = \dfrac{c_k}{(k + 2)(k + 1)}$.
+
+**Paso 2.** $c_2 = \dfrac{c_0}{2}$, $c_4 = \dfrac{c_0}{24}$; $c_3 = \dfrac{c_1}{6}$, $c_5 = \dfrac{c_1}{120}$.
+
+**Comprobación.** $\dfrac{e^x + e^{-x}}{2} = 1 + \dfrac{x^2}{2} + \dfrac{x^4}{24} + \cdots$ y $\dfrac{e^x - e^{-x}}{2} = x + \dfrac{x^3}{6} + \dfrac{x^5}{120} + \cdots$: las dos series son combinaciones de $e^x$ y $e^{-x}$, como da "Coeficientes constantes: raíces reales".
+
+**Respuesta:** $\boxed{y = c_0\left(1 + \tfrac{x^2}{2} + \tfrac{x^4}{24} + \cdots\right) + c_1\left(x + \tfrac{x^3}{6} + \tfrac{x^5}{120} + \cdots\right)}$
+:::
+
+### Ejercicio 3 (nivel 2)
+
+Resuelve $y'' + xy' + y = 0$ con series alrededor de 0.
+
+:::solucion
+**Paso 1.** $xy' = \displaystyle\sum_{k = 0}^{\infty}kc_kx^k$. El coeficiente de $x^k$ es $(k + 2)(k + 1)c_{k + 2} + kc_k + c_k = 0$.
+
+**Paso 2.** Dividiendo entre $k + 1$: $c_{k + 2} = -\dfrac{c_k}{k + 2}$.
+
+**Paso 3.** Pares: $c_2 = -\dfrac{c_0}{2}$, $c_4 = \dfrac{c_0}{8}$, $c_6 = -\dfrac{c_0}{48}$. Impares: $c_3 = -\dfrac{c_1}{3}$, $c_5 = \dfrac{c_1}{15}$.
+
+**Comprobación.** La serie par es la de $e^{-x^2/2} = 1 - \dfrac{x^2}{2} + \dfrac{x^4}{8} - \dfrac{x^6}{48} + \cdots$, que resuelve la ecuación: $y' = -xe^{-x^2/2}$, $y'' = (x^2 - 1)e^{-x^2/2}$, y $y'' + xy' + y = (x^2 - 1 - x^2 + 1)e^{-x^2/2} = 0$.
+
+**Respuesta:** $\boxed{y = c_0\left(1 - \tfrac{x^2}{2} + \tfrac{x^4}{8} - \cdots\right) + c_1\left(x - \tfrac{x^3}{3} + \tfrac{x^5}{15} - \cdots\right)}$
+:::
+
+### Ejercicio 4 (nivel 2)
+
+Halla, hasta $x^6$, la solución de Airy, $y'' - xy = 0$, con $y(0) = 1$, $y'(0) = 0$.
+
+:::solucion
+**Paso 1.** $c_0 = y(0) = 1$ y $c_1 = y'(0) = 0$.
+
+**Paso 2.** Del ejemplo 2, solo queda la primera serie.
+
+**Comprobación.** $c_4 = c_1/12 = 0$ y $c_5 = 0$: entre $x^3$ y $x^6$ no hay términos.
+
+**Respuesta:** $\boxed{y \approx 1 + \tfrac{x^3}{6} + \tfrac{x^6}{180}}$
+:::
+
+### Ejercicio 5 (nivel 3)
+
+Resuelve $(1 - x^2)y'' - 2xy' + 2y = 0$ con series alrededor de 0 y di hasta dónde convergen las series.
+
+:::solucion
+**Paso 1.** El coeficiente de $x^k$: $(k + 2)(k + 1)c_{k + 2} - k(k - 1)c_k - 2kc_k + 2c_k = 0$. Como $k^2 + k - 2 = (k + 2)(k - 1)$: $c_{k + 2} = \dfrac{k - 1}{k + 1}c_k$.
+
+**Paso 2. Impares.** $c_3 = 0\cdot c_1 = 0$, y todos los siguientes también: $y_2 = x$, un polinomio.
+
+**Paso 3. Pares.** $c_2 = -c_0$, $c_4 = \tfrac13c_2 = -\tfrac13c_0$, $c_6 = \tfrac35c_4 = -\tfrac15c_0$.
+
+**Paso 4. Radio.** Forma estándar con denominador $1 - x^2$: singulares $\pm 1$, radio de al menos 1.
+
+**Comprobación.** $y = x$: $0 - 2x + 2x = 0$.
+
+**Respuesta:** $\boxed{y = c_0\left(1 - x^2 - \tfrac{x^4}{3} - \tfrac{x^6}{5} - \cdots\right) + c_1x}$, con la serie convergente al menos en $-1 < x < 1$.
+:::
+
+## Resumen
+
+- Se sustituye $y = \sum c_nx^n$ y se deriva término a término.
+- Se corren índices hasta que todo vaya con $x^k$, y cada coeficiente se iguala a cero.
+- La recurrencia da cada $c_{k + 2}$ a partir de los anteriores; $c_0 = y(0)$ y $c_1 = y'(0)$ quedan libres.
+- El radio es por lo menos la distancia al punto singular más cercano.

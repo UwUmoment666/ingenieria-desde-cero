@@ -1,0 +1,172 @@
+# Graficar una función paso a paso
+
+En esta lección juntas todo lo que sabes de límites y derivadas para dibujar la gráfica de una función con muy pocos cálculos. El resultado no es una gráfica exacta punto por punto, sino una que tiene bien todo lo importante: dónde se corta, a qué se acerca, dónde sube, dónde baja y hacia dónde se curva.
+
+## La idea
+
+Una calculadora gráfica dibuja calculando cientos de puntos, y aun así puede engañarte: si la ventana es mala, no ves una asíntota o un mínimo. Con el cálculo haces lo contrario: encuentras primero los pocos puntos y rectas que mandan, y la curva se dibuja sola entre ellos.
+
+:::analogia
+Es como dibujar un rostro. Primero se ubican los ojos, la nariz y la boca, y el contorno se ajusta a ellos. Si los puntos clave están bien, el dibujo se parece aunque el trazo sea a mano.
+:::
+
+## Cómo se escribe
+
+### El método
+
+1. **Dominio.** Dónde está definida $f$. Los puntos que faltan son candidatos a asíntota vertical.
+2. **Cortes y simetría.** Con el eje $y$: $f(0)$. Con el eje $x$: $f(x) = 0$. Si $f(-x) = f(x)$, la gráfica es simétrica respecto del eje $y$.
+3. **Asíntotas.** Verticales, con límites laterales; horizontales u oblicuas, con límites al infinito.
+4. **Primera derivada.** Puntos críticos, tabla de signos, dónde crece y decrece, extremos locales.
+5. **Segunda derivada.** Dónde es cóncava hacia arriba o hacia abajo, y puntos de inflexión.
+6. **Dibujo.** Primero las asíntotas, punteadas. Después los puntos encontrados. Por último, la curva, siguiendo la tabla de crecimiento y de concavidad.
+
+Si un paso no da nada (sin asíntotas, sin inflexión), se dice y se sigue con el siguiente.
+
+:::idea
+Para graficar $f$: dominio, cortes, asíntotas, signos de $f'$ y de $f''$, y después el dibujo, empezando por las asíntotas y los puntos clave. Cada paso usa una herramienta que ya conoces.
+:::
+
+## Ejemplo guiado
+
+**Enunciado.** Grafica $f(x) = \dfrac{x^2}{x - 1}$.
+
+**Paso 1. Dominio.** Todo $x$ menos 1.
+
+**Paso 2. Cortes.** $f(0) = 0$, y $f(x) = 0$ solo si $x = 0$: el único corte es $(0, 0)$. No hay simetría: $f(-1) = -\dfrac{1}{2}$ y $f(1)$ no existe.
+
+**Paso 3. Asíntotas.** Vertical en $x = 1$: cerca de 1 el numerador vale casi 1. Con $x$ un poco menor que 1, el denominador es negativo y pequeño, y $f \to -\infty$; con $x$ un poco mayor, $f \to \infty$. Oblicua: dividiendo, $\dfrac{x^2}{x - 1} = x + 1 + \dfrac{1}{x - 1}$, y la fracción tiende a 0. Asíntota $y = x + 1$.
+
+**Paso 4. Primera derivada.** Por el cociente:
+
+$$ f'(x) = \frac{2x(x - 1) - x^2}{(x - 1)^2} = \frac{x(x - 2)}{(x - 1)^2} $$
+
+Críticos: 0 y 2. El denominador es positivo. Signos: $+$ si $x < 0$, $-$ en $(0, 1)$ y en $(1, 2)$, $+$ si $x > 2$. Máximo local $(0, 0)$ y mínimo local $(2, 4)$.
+
+**Paso 5. Segunda derivada.** Es más fácil desde la forma dividida: $f(x) = x + 1 + (x - 1)^{-1}$, así que $f'(x) = 1 - (x - 1)^{-2}$ y $f''(x) = \dfrac{2}{(x - 1)^3}$. Negativa si $x < 1$, cóncava hacia abajo; positiva si $x > 1$, cóncava hacia arriba. No hay inflexión, porque 1 no está en el dominio.
+
+**Paso 6. Dibujo.**
+
+![La gráfica de x²/(x − 1) con sus dos asíntotas](fig-graficar-una-funcion-01.svg)
+<!-- FIGURA:
+Tipo: gráfica, ancho 340.
+Elementos: eje x de −3 a 5 con marcas en −2, 1, 2, 3 y 4. Eje y de −6 a 10 con marcas en −4, 4 y 8. La curva y = x²/(x − 1) en línea continua, en dos ramas recortadas a la ventana: una de x = −3 a x = 0.87 y otra de x = 1.13 a x = 5. Recta punteada y = x + 1, de x = −3 a x = 5. Recta punteada vertical x = 1, de y = −6 a y = 10. Puntos marcados en (0, 0) y (2, 4). Comprobación: la rama izquierda pasa por (−3, −2.25) y (−1, −0.5), con su punto más alto en (0, 0); la rama derecha pasa por (1.5, 4.5), (3, 4.5) y (5, 6.25), con su punto más bajo en (2, 4).
+Valores: las marcas de los ejes llevan sus números.
+Flechas: solo las puntas de los ejes.
+Etiquetas: "y = x + 1" junto a la recta inclinada, cerca de su extremo izquierdo, debajo. "x = 1" junto a la recta vertical, arriba, a su derecha. "(2, 4)" debajo de su punto, a la derecha. Ejes con su letra junto a la punta.
+-->
+
+**Comprobación.** $f(3) = \dfrac{9}{2} = 4.5$, mayor que el mínimo 4, y $f(-1) = -0.5$, menor que el máximo 0. La forma dividida da la misma derivada: $1 - \dfrac{1}{(x - 1)^2} = \dfrac{x^2 - 2x}{(x - 1)^2}$.
+
+**Respuesta:** asíntotas $\boxed{x = 1}$ y $\boxed{y = x + 1}$; máximo local $\boxed{(0, 0)}$ y mínimo local $\boxed{(2, 4)}$; cóncava hacia abajo si $x < 1$ y hacia arriba si $x > 1$, sin inflexión.
+
+## Errores comunes
+
+:::cuidado
+- **Unir las ramas a través de una asíntota vertical.** La curva no cruza $x = 1$: ahí no está definida.
+- **Marcar inflexión donde $f$ no existe.** La concavidad cambia en $x = 1$, pero no hay punto de la gráfica ahí.
+- **Saltarse el dominio.** Sin él, no sabes dónde buscar asíntotas verticales ni qué puntos parten las tablas de signos.
+- **Dibujar sin seguir la concavidad.** Entre dos puntos clave, la curva se dobla como dice $f''$, no en línea recta.
+:::
+
+## En la práctica
+
+:::practica
+Cuando un ingeniero ve una fórmula nueva, por ejemplo la potencia que entrega una fuente según la carga, este análisis le dice en un minuto lo que importa: dónde está el máximo, qué pasa con valores muy grandes y dónde el comportamiento cambia. Los programas de gráficas sirven para confirmar, pero el análisis evita mirar en la ventana equivocada.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+Grafica $f(x) = x^3 - 3x^2$.
+
+:::solucion
+**Paso 1. Dominio y cortes.** Todos los reales, sin asíntotas. $f(0) = 0$. $x^2(x - 3) = 0$ en $x = 0$ y $x = 3$.
+
+**Paso 2. Primera derivada.** $f'(x) = 3x^2 - 6x = 3x(x - 2)$: $+$ si $x < 0$, $-$ en $(0, 2)$, $+$ si $x > 2$. Máximo local $(0, 0)$ y mínimo local $(2, 8 - 12) = (2, -4)$.
+
+**Paso 3. Segunda derivada.** $f''(x) = 6x - 6$: cóncava hacia abajo si $x < 1$ y hacia arriba si $x > 1$. Inflexión en $(1, 1 - 3) = (1, -2)$.
+
+**Paso 4. Dibujo.**
+
+![La gráfica de x³ − 3x²](fig-graficar-una-funcion-02.svg)
+<!-- FIGURA:
+Tipo: gráfica, ancho 340.
+Elementos: eje x de −1.5 a 3.5 con marcas en −1, 1, 2 y 3. Eje y de −5 a 3 con marcas en −4, −2 y 2. La curva y = x³ − 3x² en línea continua, de x = −1 a x = 3.2 (ahí vale −4 y 2.05). Puntos marcados en (0, 0), (1, −2), (2, −4) y (3, 0).
+Valores: las marcas de los ejes llevan sus números.
+Flechas: solo las puntas de los ejes.
+Etiquetas: "máximo local" arriba de (0, 0). "inflexión" a la derecha de (1, −2). "mínimo local" debajo de (2, −4). Ejes con su letra junto a la punta.
+-->
+
+**Comprobación.** La inflexión está a mitad de camino entre el máximo y el mínimo: $\left(\dfrac{0 + 2}{2}, \dfrac{0 - 4}{2}\right) = (1, -2)$.
+
+**Respuesta:** máximo local $\boxed{(0, 0)}$, mínimo local $\boxed{(2, -4)}$, inflexión $\boxed{(1, -2)}$; cortes en $x = 0$ y $x = 3$.
+:::
+
+### Ejercicio 2 (nivel 2)
+
+Grafica $f(x) = xe^{-x}$. Usa como dato que $\lim_{x \to \infty} xe^{-x} = 0$; se prueba en "Otras formas indeterminadas".
+
+:::solucion
+**Paso 1. Dominio y cortes.** Todos los reales. El único corte es $(0, 0)$, porque $e^{-x}$ nunca es 0.
+
+**Paso 2. Asíntotas.** Sin verticales. Con el dato, $y = 0$ es asíntota horizontal hacia la derecha. Hacia la izquierda, $x \to -\infty$ y $e^{-x} \to \infty$: $f \to -\infty$, sin asíntota.
+
+**Paso 3. Primera derivada.** $f'(x) = e^{-x}(1 - x)$: crece si $x < 1$, decrece si $x > 1$. Máximo local $\left(1, \dfrac{1}{e}\right)$.
+
+**Paso 4. Segunda derivada.** $f''(x) = -e^{-x}(1 - x) - e^{-x} = e^{-x}(x - 2)$: cóncava hacia abajo si $x < 2$ y hacia arriba si $x > 2$. Inflexión en $\left(2, \dfrac{2}{e^2}\right)$.
+
+**Paso 5. Dibujo.**
+
+![La gráfica de x por e elevado a menos x](fig-graficar-una-funcion-03.svg)
+<!-- FIGURA:
+Tipo: gráfica, ancho 340.
+Elementos: eje x de −1 a 6.5 con marcas en 1, 2, 3, 4, 5 y 6. Eje y de −1 a 0.6 con marcas en −0.5, 0.2 y 0.4. La curva y = xe^(−x) en línea continua, de x = −0.5 a x = 6 (ahí vale −0.82 y 0.015). Puntos marcados en (0, 0), (1, 0.368) y (2, 0.271). La asíntota y = 0 es el propio eje x: no se dibuja aparte.
+Valores: las marcas de los ejes llevan sus números.
+Flechas: solo las puntas de los ejes.
+Etiquetas: "máximo local" arriba de (1, 0.368). "inflexión" arriba de (2, 0.271), a la derecha. Ejes con su letra junto a la punta.
+-->
+
+**Comprobación.** $\dfrac{1}{e} \approx 0.368$ y $\dfrac{2}{e^2} \approx 0.271$. $f(4) = 4e^{-4} \approx 0.073$: ya está cerca de 0.
+
+**Respuesta:** máximo local $\boxed{\left(1, \dfrac{1}{e}\right)}$, inflexión $\boxed{\left(2, \dfrac{2}{e^2}\right)}$, asíntota horizontal $\boxed{y = 0}$ hacia la derecha.
+:::
+
+### Ejercicio 3 (nivel 3)
+
+Grafica $f(x) = \dfrac{x^2 - 4}{x^2 - 1}$, sabiendo que $f''(x) = -\dfrac{6(3x^2 + 1)}{(x^2 - 1)^3}$.
+
+:::solucion
+**Paso 1. Dominio y simetría.** Todo $x$ menos $\pm 1$. $f(-x) = f(x)$: simétrica respecto del eje $y$.
+
+**Paso 2. Cortes.** $f(0) = \dfrac{-4}{-1} = 4$. $f(x) = 0$ en $x = \pm 2$.
+
+**Paso 3. Asíntotas.** Verticales en $x = \pm 1$. Con $x$ un poco menor que 1: numerador cerca de $-3$, denominador negativo pequeño, $f \to \infty$; un poco mayor: $f \to -\infty$. En $-1$, al revés, por la simetría. Horizontal: $f \to 1$ cuando $x \to \pm\infty$, porque los dos polinomios tienen grado 2 y coeficiente principal 1.
+
+**Paso 4. Primera derivada.** Escribiendo $f(x) = 1 - \dfrac{3}{x^2 - 1}$: $f'(x) = \dfrac{6x}{(x^2 - 1)^2}$. Negativa si $x < 0$ y positiva si $x > 0$ (salvo en $\pm 1$). Mínimo local $(0, 4)$.
+
+**Paso 5. Segunda derivada.** El numerador $-6(3x^2 + 1)$ siempre es negativo. Si $-1 < x < 1$, $(x^2 - 1)^3 < 0$ y $f'' > 0$: cóncava hacia arriba. Si $\lvert x \rvert > 1$, $f'' < 0$: cóncava hacia abajo. Sin inflexión: el cambio pasa en $\pm 1$, fuera del dominio.
+
+**Paso 6. Dibujo.**
+
+![La gráfica de (x² − 4)/(x² − 1) con sus tres asíntotas](fig-graficar-una-funcion-04.svg)
+<!-- FIGURA:
+Tipo: gráfica, ancho 340.
+Elementos: eje x de −4 a 4 con marcas en −3, −2, −1, 1, 2 y 3. Eje y de −6 a 8 con marcas en −4, −2, 1, 2, 4 y 6. La curva y = (x² − 4)/(x² − 1) en línea continua, en tres ramas recortadas a la ventana: una de x = −4 a x = −1.2, otra de x = −0.75 a x = 0.75 (ahí vale 7.86) y otra de x = 1.2 a x = 4. Rectas punteadas verticales x = −1 y x = 1, de y = −6 a y = 8. Recta punteada horizontal y = 1, de x = −4 a x = 4. Puntos marcados en (0, 4), (−2, 0) y (2, 0). Comprobación: la rama del centro tiene forma de U con su punto más bajo en (0, 4) y sube hacia las dos asíntotas verticales; la rama derecha sube desde abajo junto a x = 1, pasa por (2, 0) y (3, 0.625) y se acerca a y = 1 por debajo; la izquierda es su reflejo.
+Valores: las marcas de los ejes llevan sus números.
+Flechas: solo las puntas de los ejes.
+Etiquetas: "x = −1" y "x = 1" arriba de cada recta vertical, a su izquierda y a su derecha. "y = 1" junto a la recta horizontal, a la derecha, arriba. "(0, 4)" a la derecha de su punto. Ejes con su letra junto a la punta.
+-->
+
+**Comprobación.** $f(3) = \dfrac{5}{8} = 0.625$, debajo de 1, como dice la forma $1 - \dfrac{3}{x^2 - 1}$. $f(0.5) = \dfrac{-3.75}{-0.75} = 5$, mayor que el mínimo 4.
+
+**Respuesta:** asíntotas $\boxed{x = \pm 1}$ y $\boxed{y = 1}$; mínimo local $\boxed{(0, 4)}$; cortes en $x = \pm 2$; sin inflexión.
+:::
+
+## Resumen
+
+- Método: dominio, cortes y simetría, asíntotas, primera derivada, segunda derivada, dibujo.
+- Las asíntotas y los puntos clave se dibujan primero; la curva, al final.
+- Una curva no cruza una asíntota vertical, y en ella no hay extremos ni inflexiones.
+- Escribir $f$ de otra forma, dividiendo o separando una fracción, puede simplificar las derivadas.

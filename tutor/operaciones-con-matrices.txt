@@ -1,0 +1,156 @@
+# Suma de matrices y producto por un escalar
+
+En esta lección aprendes las dos operaciones más sencillas con matrices: sumarlas y multiplicarlas por un número. Las dos se hacen casilla por casilla y siguen las mismas reglas que con números, así que también vas a poder despejar una matriz en una ecuación.
+
+## La idea
+
+La tienda de la lección anterior tiene dos sucursales, y cada una anota sus ventas en una matriz del mismo tamaño: una fila por día y una columna por producto. Para saber cuánto vendieron entre las dos, se suman las casillas que están en el mismo lugar. Si el mes siguiente todas las ventas suben un 10 %, cada casilla se multiplica por 1.1.
+
+:::analogia
+Es como sumar dos cartones de huevos del mismo tamaño hueco por hueco: el hueco de arriba a la izquierda con el de arriba a la izquierda. Con cartones de tamaños distintos no hay forma de emparejar los huecos, y la suma no se puede hacer.
+:::
+
+## Cómo se escribe
+
+Si $A$ y $B$ son del mismo tamaño, su **suma** se hace entrada por entrada:
+
+$$ A + B = [a_{ij} + b_{ij}] $$
+
+Con tamaños distintos, la suma no existe.
+
+El **producto por un escalar** $k$ (un número) multiplica todas las entradas:
+
+$$ kA = [k\,a_{ij}] $$
+
+La **opuesta** es $-A = (-1)A$ y la **resta**, $A - B = A + (-B)$: también entrada por entrada.
+
+Estas operaciones cumplen las mismas reglas que los números: $A + B = B + A$; $(A + B) + C = A + (B + C)$; $A + O = A$; $A + (-A) = O$; $k(A + B) = kA + kB$; $(k + c)A = kA + cA$. Por eso una ecuación como $2X + A = B$ se despeja igual que con números.
+
+:::idea
+La suma y el producto por un número se hacen casilla por casilla, y la suma solo existe entre matrices del mismo tamaño. Se despejan como con números.
+:::
+
+## Ejemplo guiado
+
+### Ejemplo 1. Sumar y combinar
+
+**Enunciado.** Con $A = \begin{bmatrix} 1 & -2 \\ 3 & 0 \end{bmatrix}$ y $B = \begin{bmatrix} 4 & 1 \\ -1 & 2 \end{bmatrix}$, calcula $A + B$ y $2A - 3B$.
+
+**Paso 1. La suma.** Casilla por casilla: $\begin{bmatrix} 1 + 4 & -2 + 1 \\ 3 - 1 & 0 + 2 \end{bmatrix} = \begin{bmatrix} 5 & -1 \\ 2 & 2 \end{bmatrix}$.
+
+**Paso 2. Los productos por un número.** $2A = \begin{bmatrix} 2 & -4 \\ 6 & 0 \end{bmatrix}$ y $3B = \begin{bmatrix} 12 & 3 \\ -3 & 6 \end{bmatrix}$.
+
+**Paso 3. La resta.** $2A - 3B = \begin{bmatrix} 2 - 12 & -4 - 3 \\ 6 + 3 & 0 - 6 \end{bmatrix} = \begin{bmatrix} -10 & -7 \\ 9 & -6 \end{bmatrix}$.
+
+**Comprobación.** $B + A$ da lo mismo que $A + B$: por ejemplo, la casilla (2, 1) es $-1 + 3 = 2$.
+
+**Respuesta:** $\boxed{A + B = \begin{bmatrix} 5 & -1 \\ 2 & 2 \end{bmatrix},\ 2A - 3B = \begin{bmatrix} -10 & -7 \\ 9 & -6 \end{bmatrix}}$
+
+### Ejemplo 2. Despejar una matriz
+
+**Enunciado.** Con las mismas $A$ y $B$, halla $X$ en $2X + A = B$.
+
+**Paso 1. Despeja como con números.** $2X = B - A$, así que $X = \dfrac{1}{2}(B - A)$.
+
+**Paso 2. Calcula.** $B - A = \begin{bmatrix} 3 & 3 \\ -4 & 2 \end{bmatrix}$ y la mitad es $X = \begin{bmatrix} \frac{3}{2} & \frac{3}{2} \\ -2 & 1 \end{bmatrix}$.
+
+**Comprobación.** $2X + A = \begin{bmatrix} 3 & 3 \\ -4 & 2 \end{bmatrix} + \begin{bmatrix} 1 & -2 \\ 3 & 0 \end{bmatrix} = \begin{bmatrix} 4 & 1 \\ -1 & 2 \end{bmatrix} = B$.
+
+**Respuesta:** $\boxed{X = \begin{bmatrix} \frac{3}{2} & \frac{3}{2} \\ -2 & 1 \end{bmatrix}}$
+
+## Errores comunes
+
+:::cuidado
+- **Sumar matrices de tamaños distintos.** Una de 2 × 2 y una de 2 × 3 no se suman: no hay con qué emparejar la tercera columna.
+- **Multiplicar solo una fila por el número.** $kA$ multiplica todas las entradas.
+- **Olvidar el signo al restar.** $A - B$ resta cada entrada de $B$, también las negativas: $0 - (-3) = 3$.
+- **Dividir entre una matriz.** No existe: para despejar $X$ en $2X = B - A$ se multiplica por el número $\dfrac{1}{2}$.
+:::
+
+## En la práctica
+
+:::practica
+En una hoja de cálculo, sumar dos tablas del mismo tamaño o aplicar un aumento a toda una tabla son estas dos operaciones. En la Unidad 2 vas a ver que justo por cumplir estas reglas las matrices forman un espacio vectorial.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+Calcula $C + D$ con $C = \begin{bmatrix} 1 & 0 & -2 \\ 3 & 1 & 4 \end{bmatrix}$ y $D = \begin{bmatrix} 2 & 5 & 1 \\ -1 & 0 & 3 \end{bmatrix}$.
+
+:::solucion
+**Paso 1.** Las dos son de 2 × 3, así que se pueden sumar.
+
+**Paso 2.** Fila 1: $1 + 2$, $0 + 5$, $-2 + 1$. Fila 2: $3 - 1$, $1 + 0$, $4 + 3$.
+
+**Comprobación.** La suma de todas las entradas de $C$ es 7 y la de $D$ es 10; la del resultado es $3 + 5 - 1 + 2 + 1 + 7 = 17$.
+
+**Respuesta:** $\boxed{\begin{bmatrix} 3 & 5 & -1 \\ 2 & 1 & 7 \end{bmatrix}}$
+:::
+
+### Ejercicio 2 (nivel 1)
+
+Con la $C$ del ejercicio 1, calcula $-3C$.
+
+:::solucion
+**Paso 1.** Cada entrada se multiplica por $-3$: $-3 \cdot 1 = -3$, $-3 \cdot 0 = 0$, $-3 \cdot (-2) = 6$; $-9$, $-3$, $-12$.
+
+**Comprobación.** $-3C + 3C$ tiene que dar $O$: por ejemplo, $6 + 3 \cdot (-2) = 0$.
+
+**Respuesta:** $\boxed{\begin{bmatrix} -3 & 0 & 6 \\ -9 & -3 & -12 \end{bmatrix}}$
+:::
+
+### Ejercicio 3 (nivel 2)
+
+Con la $A$ del ejemplo guiado y las $C$ y $D$ del ejercicio 1: ¿se puede calcular $A + C$? Calcula $C - 2D$.
+
+:::solucion
+**Paso 1.** $A$ es de 2 × 2 y $C$ de 2 × 3: la suma no existe.
+
+**Paso 2.** $2D = \begin{bmatrix} 4 & 10 & 2 \\ -2 & 0 & 6 \end{bmatrix}$.
+
+**Paso 3.** $C - 2D$: fila 1, $1 - 4$, $0 - 10$, $-2 - 2$; fila 2, $3 + 2$, $1 - 0$, $4 - 6$.
+
+**Comprobación.** $C - 2D + 2D$ devuelve $C$: casilla (1, 1), $-3 + 4 = 1$.
+
+**Respuesta:** $\boxed{A + C \text{ no existe},\ C - 2D = \begin{bmatrix} -3 & -10 & -4 \\ 5 & 1 & -2 \end{bmatrix}}$
+:::
+
+### Ejercicio 4 (nivel 2)
+
+Con las $A$ y $B$ del ejemplo guiado, halla $X$ en $3X - B = 2A$.
+
+:::solucion
+**Paso 1.** $3X = 2A + B$, así que $X = \dfrac{1}{3}(2A + B)$.
+
+**Paso 2.** $2A + B = \begin{bmatrix} 2 + 4 & -4 + 1 \\ 6 - 1 & 0 + 2 \end{bmatrix} = \begin{bmatrix} 6 & -3 \\ 5 & 2 \end{bmatrix}$.
+
+**Paso 3.** Un tercio de cada entrada: $2$, $-1$, $\dfrac{5}{3}$, $\dfrac{2}{3}$.
+
+**Comprobación.** $3X - B = \begin{bmatrix} 6 & -3 \\ 5 & 2 \end{bmatrix} - \begin{bmatrix} 4 & 1 \\ -1 & 2 \end{bmatrix} = \begin{bmatrix} 2 & -4 \\ 6 & 0 \end{bmatrix} = 2A$.
+
+**Respuesta:** $\boxed{X = \begin{bmatrix} 2 & -1 \\ \frac{5}{3} & \frac{2}{3} \end{bmatrix}}$
+:::
+
+### Ejercicio 5 (nivel 3)
+
+Halla los números $a$ y $b$ que cumplen $a\begin{bmatrix} 1 & 2 \\ 0 & 1 \end{bmatrix} + b\begin{bmatrix} 0 & 1 \\ 1 & -1 \end{bmatrix} = \begin{bmatrix} 3 & 4 \\ -2 & 5 \end{bmatrix}$.
+
+:::solucion
+**Paso 1.** La izquierda vale $\begin{bmatrix} a & 2a + b \\ b & a - b \end{bmatrix}$. Igualando casilla por casilla salen cuatro ecuaciones.
+
+**Paso 2.** La casilla (1, 1) da $a = 3$ y la (2, 1) da $b = -2$.
+
+**Paso 3.** Las otras dos tienen que cumplirse con esos valores: $2a + b = 6 - 2 = 4$ y $a - b = 3 + 2 = 5$. Se cumplen.
+
+**Comprobación.** $3\begin{bmatrix} 1 & 2 \\ 0 & 1 \end{bmatrix} - 2\begin{bmatrix} 0 & 1 \\ 1 & -1 \end{bmatrix} = \begin{bmatrix} 3 & 6 - 2 \\ -2 & 3 + 2 \end{bmatrix}$, que es la matriz pedida.
+
+**Respuesta:** $\boxed{a = 3,\ b = -2}$
+:::
+
+## Resumen
+
+- $A + B$ se hace entrada por entrada y solo existe si $A$ y $B$ tienen el mismo tamaño.
+- $kA$ multiplica todas las entradas por $k$; $A - B = A + (-B)$.
+- Valen las reglas de los números, así que una ecuación como $2X + A = B$ se despeja igual.

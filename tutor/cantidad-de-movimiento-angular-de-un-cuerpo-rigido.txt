@@ -1,0 +1,118 @@
+# Cantidad de movimiento angular de un cuerpo rígido
+
+En esta lección pasas de una partícula a un cuerpo entero que gira, como una rueda o un disco. Sumando las cantidades de movimiento angular de todos sus pedazos llegas a una fórmula muy corta.
+
+## La idea
+
+Un disco que gira es un montón de partículas que dan vueltas alrededor del eje, cada una con su $r\,m\,v$. Como todas tienen la misma $\omega$ y $v = r\omega$, la suma junta $\sum m r^2$, que ya conoces: es el momento de inercia.
+
+:::analogia
+Piensa en la relación entre $p = mv$ y $L = I\omega$. Son la misma idea en dos idiomas: lo que cuesta poner en marcha (masa o momento de inercia) por lo rápido que va (velocidad o velocidad angular).
+:::
+
+![Disco que gira y su cantidad de movimiento angular](fig-cantidad-de-movimiento-angular-de-un-cuerpo-rigido-01.svg)
+<!-- FIGURA:
+Tipo: ilustración, ancho 340.
+Elementos: un disco visto un poco desde arriba, dibujado como una elipse horizontal con un poco de grosor. Su eje vertical como una línea punteada que sale por debajo del disco desde su centro; encima del disco, sobre la misma vertical, va la flecha de L. A la derecha, una mano derecha dibujada de forma simple, como un puño de cuatro dedos curvados en el sentido del giro y el pulgar hacia arriba.
+Valores: ninguno aparte de las etiquetas.
+Flechas: un arco con punta discontinua alrededor del disco, en sentido antihorario visto desde arriba. Una flecha discontinua vertical hacia arriba sobre el eje, saliendo del centro del disco.
+Etiquetas: "ω" junto al arco y "L" junto a la flecha vertical.
+-->
+
+## Cómo se escribe
+
+Para un cuerpo que gira alrededor de un eje de simetría fijo, como una rueda, un disco o una varilla alrededor de su centro:
+
+$$ L = I\omega $$
+
+Kilogramos por metros al cuadrado por radianes sobre segundo: kg·m²/s. El vector $\vec{L}$ apunta a lo largo del eje, en el sentido que da la regla de la mano derecha: dedos en el sentido del giro, pulgar en el sentido de $\vec{L}$.
+
+De la lección anterior, $\sum \tau = \dfrac{dL}{dt}$. Si el torque es constante:
+
+$$ \tau\,\Delta t = \Delta L $$
+
+- Es el impulso de la lección "Impulso y cantidad de movimiento", en versión de giro: el torque por el tiempo cambia $L$ como la fuerza por el tiempo cambia $p$.
+- Con $I$ fijo, $\dfrac{dL}{dt} = I\alpha$, y vuelves a $\sum \tau = I\alpha$.
+- En esta materia solo se usan ejes de simetría fijos. En otros ejes, $\vec{L}$ puede no apuntar a lo largo del eje, y eso queda fuera.
+
+:::idea
+Para un cuerpo que gira alrededor de un eje de simetría fijo, $L = I\omega$, y el torque la cambia: $\tau\,\Delta t = \Delta L$ si $\tau$ es constante.
+:::
+
+## Ejemplo guiado
+
+**Enunciado.** Un disco uniforme de 3 kg y 0.2 m de radio gira a 10 rad/s alrededor de su eje. ¿Cuánto vale su cantidad de movimiento angular?
+
+**Paso 1. Momento de inercia.** $I = \dfrac{1}{2} \cdot 3 \cdot 0.2^2 = 0.06$ kg·m².
+
+**Paso 2.** $L = 0.06 \cdot 10 = 0.6$ kg·m²/s.
+
+**Comprobación.** Un punto del borde va a $0.2 \cdot 10 = 2$ m/s. Si toda la masa estuviera en el borde, $L = 0.2 \cdot 3 \cdot 2 = 1.2$ kg·m²/s. El disco tiene la mitad, porque gran parte de su masa está más cerca del eje.
+
+**Respuesta:** $\boxed{L = 0.6\ \text{kg·m}^2/\text{s}}$
+
+## Errores comunes
+
+:::cuidado
+- **Usar $L = I\omega$ con $\omega$ en vueltas por segundo.** Va en rad/s.
+- **Usar el $I$ de otro eje.** $I$ y $\omega$ son respecto del mismo eje.
+- **Olvidar que $\vec{L}$ es un vector.** Tiene dirección, la del eje, y eso será clave en la lección "Giróscopos y precesión".
+:::
+
+## En la práctica
+
+:::practica
+Una bicicleta en marcha es más fácil de mantener derecha que una quieta. Las ruedas que giran tienen cantidad de movimiento angular, y cambiar la dirección de su eje pide un torque. No es la única razón, pero ayuda.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+Una varilla uniforme de 1 kg y 1 m gira a 6 rad/s alrededor de un eje perpendicular que pasa por su centro. ¿Cuánto vale su cantidad de movimiento angular?
+
+:::solucion
+**Paso 1.** $I = \dfrac{1}{12} \cdot 1 \cdot 1^2 = 0.0833$ kg·m².
+
+**Paso 2.** $L = 0.0833 \cdot 6 = 0.5$ kg·m²/s.
+
+**Comprobación.** $\dfrac{6}{12} = 0.5$ exacto.
+
+**Respuesta:** $\boxed{L = 0.5\ \text{kg·m}^2/\text{s}}$
+:::
+
+### Ejercicio 2 (nivel 2)
+
+Al disco del ejemplo guiado se le aplica un torque constante de 0.3 N·m, en el sentido de su giro, durante 4 s. ¿Cuánto vale su cantidad de movimiento angular al final? ¿Con qué velocidad angular gira?
+
+:::solucion
+**Paso 1. Cambio.** $\Delta L = 0.3 \cdot 4 = 1.2$ kg·m²/s.
+
+**Paso 2. Final.** $L = 0.6 + 1.2 = 1.8$ kg·m²/s.
+
+**Paso 3.** $\omega = \dfrac{1.8}{0.06} = 30$ rad/s.
+
+**Comprobación.** Con la segunda ley: $\alpha = \dfrac{0.3}{0.06} = 5$ rad/s², y $\omega = 10 + 5 \cdot 4 = 30$ rad/s.
+
+**Respuesta:** $\boxed{L = 1.8\ \text{kg·m}^2/\text{s};\ \omega = 30\ \text{rad/s}}$
+:::
+
+### Ejercicio 3 (nivel 2)
+
+La Tierra no es uniforme: es más densa en el centro. Supón que su momento de inercia es $I = 0.33\,M_{\text{T}}R_{\text{T}}^2$, con $M_{\text{T}} = 5.97 \times 10^{24}$ kg y $R_{\text{T}} = 6.37 \times 10^6$ m, y que gira a $7.27 \times 10^{-5}$ rad/s. ¿Cuánto vale su cantidad de movimiento angular de giro?
+
+:::solucion
+**Paso 1. Momento de inercia.** $I = 0.33 \cdot 5.97 \times 10^{24} \cdot (6.37 \times 10^6)^2 = 7.99 \times 10^{37}$ kg·m².
+
+**Paso 2.** $L = 7.99 \times 10^{37} \cdot 7.27 \times 10^{-5} = 5.81 \times 10^{33}$ kg·m²/s.
+
+**Comprobación.** Una esfera uniforme tendría $\dfrac{2}{5}MR^2 = 0.4\,MR^2$, el dato de la lección "Rodadura". El 0.33 es menor porque la Tierra tiene más masa cerca del centro.
+
+**Respuesta:** $\boxed{L = 5.81 \times 10^{33}\ \text{kg·m}^2/\text{s}}$
+:::
+
+## Resumen
+
+- Eje de simetría fijo: $L = I\omega$, en kg·m²/s.
+- $\vec{L}$ apunta a lo largo del eje, por la regla de la mano derecha.
+- Con torque constante, $\tau\,\Delta t = \Delta L$.

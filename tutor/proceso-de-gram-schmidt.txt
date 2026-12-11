@@ -1,0 +1,164 @@
+# Proceso de Gram-Schmidt
+
+En esta lección aprendes a fabricar una base ortogonal a partir de cualquier base. Es un proceso paso a paso, el de Gram-Schmidt, que funciona igual con vectores de $\mathbb{R}^n$ y con polinomios.
+
+## La idea
+
+La lección anterior mostró que una base ortogonal es la más cómoda. Pero las bases que te dan casi nunca lo son. La solución es enderezarlas.
+
+El primer vector se queda como está. Al segundo se le quita la parte que apunta en la dirección del primero, y lo que queda es perpendicular a él. Al tercero se le quitan las partes que apuntan en las direcciones de los dos primeros. Y así hasta el final. Cada vector nuevo genera lo mismo que antes, así que el espacio no cambia: solo la base.
+
+## Cómo se escribe
+
+Dada una base $\{\vec{v}_1, \vec{v}_2, \vec{v}_3, \dots\}$:
+
+$$ \vec{u}_1 = \vec{v}_1 $$
+
+$$ \vec{u}_2 = \vec{v}_2 - \frac{\langle \vec{v}_2, \vec{u}_1 \rangle}{\langle \vec{u}_1, \vec{u}_1 \rangle}\,\vec{u}_1 $$
+
+$$ \vec{u}_3 = \vec{v}_3 - \frac{\langle \vec{v}_3, \vec{u}_1 \rangle}{\langle \vec{u}_1, \vec{u}_1 \rangle}\,\vec{u}_1 - \frac{\langle \vec{v}_3, \vec{u}_2 \rangle}{\langle \vec{u}_2, \vec{u}_2 \rangle}\,\vec{u}_2 $$
+
+y así: cada $\vec{u}_k$ es $\vec{v}_k$ menos un término por cada $\vec{u}$ anterior. Cada término restado es la parte de $\vec{v}_k$ en la dirección de un $\vec{u}$ anterior; en la lección "Proyección ortogonal sobre un subespacio" le vas a poner nombre.
+
+$\{\vec{u}_1, \vec{u}_2, \dots\}$ es una base ortogonal del mismo espacio. Para que sea ortonormal, al final se divide cada $\vec{u}_k$ para su norma.
+
+**Truco para no arrastrar fracciones.** Multiplicar un $\vec{u}_k$ por un número distinto de cero no cambia su dirección, así que sigue siendo ortogonal a los demás. Puedes multiplicarlo, por ejemplo por 2, antes de usarlo en el paso siguiente.
+
+:::idea
+Gram-Schmidt deja el primer vector y a cada uno de los siguientes le resta lo que tiene en la dirección de los anteriores. Lo que queda es perpendicular a todos ellos.
+:::
+
+## Ejemplo guiado
+
+### Ejemplo 1. En $\mathbb{R}^3$
+
+**Enunciado.** Aplica Gram-Schmidt a $\vec{v}_1 = (1, 1, 0)$, $\vec{v}_2 = (1, 0, 1)$, $\vec{v}_3 = (0, 1, 1)$ y da una base ortonormal.
+
+**Paso 1.** $\vec{u}_1 = (1, 1, 0)$, con $\langle \vec{u}_1, \vec{u}_1 \rangle = 2$.
+
+**Paso 2.** $\langle \vec{v}_2, \vec{u}_1 \rangle = 1$, así que $\vec{u}_2 = (1, 0, 1) - \frac{1}{2}(1, 1, 0) = \left(\frac{1}{2}, -\frac{1}{2}, 1\right)$. Con el truco, se usa $\vec{u}_2 = (1, -1, 2)$, con $\langle \vec{u}_2, \vec{u}_2 \rangle = 6$.
+
+**Paso 3.** $\langle \vec{v}_3, \vec{u}_1 \rangle = 1$ y $\langle \vec{v}_3, \vec{u}_2 \rangle = 0 - 1 + 2 = 1$:
+
+$$ \vec{u}_3 = (0, 1, 1) - \tfrac{1}{2}(1, 1, 0) - \tfrac{1}{6}(1, -1, 2) = \left(-\tfrac{2}{3}, \tfrac{2}{3}, \tfrac{2}{3}\right) $$
+
+Con el truco, $\vec{u}_3 = (-1, 1, 1)$.
+
+**Paso 4. Normalizar.** Las normas son $\sqrt{2}$, $\sqrt{6}$ y $\sqrt{3}$.
+
+**Comprobación.** $(1, 1, 0) \cdot (1, -1, 2) = 0$, $(1, 1, 0) \cdot (-1, 1, 1) = 0$ y $(1, -1, 2) \cdot (-1, 1, 1) = -1 - 1 + 2 = 0$.
+
+**Respuesta:** $\boxed{\left\{\tfrac{1}{\sqrt{2}}(1, 1, 0),\ \tfrac{1}{\sqrt{6}}(1, -1, 2),\ \tfrac{1}{\sqrt{3}}(-1, 1, 1)\right\}}$
+
+### Ejemplo 2. Con polinomios
+
+**Enunciado.** En $P_2$ con $\langle f, g \rangle = \int_{-1}^{1} f(x)\,g(x)\,dx$, aplica Gram-Schmidt a $1, x, x^2$. Los polinomios van sin flecha: los nuevos se llaman $q_1$, $q_2$, $q_3$.
+
+**Paso 1.** $q_1 = 1$, con $\langle 1, 1 \rangle = \int_{-1}^{1} 1\,dx = 2$.
+
+**Paso 2.** $\langle x, 1 \rangle = 0$: $x$ ya es ortogonal a 1, y $q_2 = x$.
+
+**Paso 3.** $\langle x^2, 1 \rangle = \frac{2}{3}$ y $\langle x^2, x \rangle = 0$, así que $q_3 = x^2 - \frac{2/3}{2} \cdot 1 = x^2 - \frac{1}{3}$.
+
+**Comprobación.** $\left\langle x^2 - \frac{1}{3}, 1 \right\rangle = \frac{2}{3} - \frac{2}{3} = 0$ y $\left\langle x^2 - \frac{1}{3}, x \right\rangle = \int_{-1}^{1}\left(x^3 - \frac{x}{3}\right)dx = 0$.
+
+**Respuesta:** $\boxed{\left\{1,\ x,\ x^2 - \tfrac{1}{3}\right\}}$
+
+## Errores comunes
+
+:::cuidado
+- **Restar contra los $\vec{v}$ en vez de los $\vec{u}$.** Los productos del denominador y del término restado son con los $\vec{u}$ ya enderezados, no con los vectores originales.
+- **Normalizar a mitad de camino y olvidarlo.** Si normalizas un $\vec{u}$ antes de tiempo, su $\langle \vec{u}, \vec{u} \rangle$ es 1; si no, hay que dividir. Lo más seguro es normalizar todo al final.
+- **Asustarse si un $\vec{u}$ sale cero.** Quiere decir que ese $\vec{v}$ era combinación de los anteriores: el conjunto no era independiente. Se descarta y se sigue.
+:::
+
+## En la práctica
+
+:::practica
+Los programas que resuelven sistemas grandes y ajustan datos usan una versión de este proceso, porque con bases ortonormales los errores de redondeo crecen menos. Los polinomios del ejemplo 2 son, salvo un factor, los primeros polinomios de Legendre, que aparecen al resolver problemas de potencial eléctrico.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+Aplica Gram-Schmidt a $(3, 4)$ y $(1, 0)$.
+
+:::solucion
+**Paso 1.** $\vec{u}_1 = (3, 4)$, con $\langle \vec{u}_1, \vec{u}_1 \rangle = 25$.
+
+**Paso 2.** $\langle (1, 0), \vec{u}_1 \rangle = 3$, así que $\vec{u}_2 = (1, 0) - \frac{3}{25}(3, 4) = \left(\frac{16}{25}, -\frac{12}{25}\right)$, que por el truco es $(4, -3)$.
+
+**Comprobación.** $(3, 4) \cdot (4, -3) = 12 - 12 = 0$.
+
+**Respuesta:** $\boxed{\{(3, 4), (4, -3)\}}$
+:::
+
+### Ejercicio 2 (nivel 2)
+
+Aplica Gram-Schmidt a $(1, 0, 1)$ y $(1, 1, 1)$.
+
+:::solucion
+**Paso 1.** $\vec{u}_1 = (1, 0, 1)$, con $\langle \vec{u}_1, \vec{u}_1 \rangle = 2$.
+
+**Paso 2.** $\langle (1, 1, 1), \vec{u}_1 \rangle = 2$, así que $\vec{u}_2 = (1, 1, 1) - \frac{2}{2}(1, 0, 1) = (0, 1, 0)$.
+
+**Comprobación.** $(1, 0, 1) \cdot (0, 1, 0) = 0$.
+
+**Respuesta:** $\boxed{\{(1, 0, 1), (0, 1, 0)\}}$
+:::
+
+### Ejercicio 3 (nivel 2)
+
+El plano $x + y + z = 0$ tiene la base $\{(1, -1, 0), (1, 0, -1)\}$. Conviértela en una base ortogonal del plano.
+
+:::solucion
+**Paso 1.** $\vec{u}_1 = (1, -1, 0)$, con $\langle \vec{u}_1, \vec{u}_1 \rangle = 2$.
+
+**Paso 2.** $\langle (1, 0, -1), \vec{u}_1 \rangle = 1$, así que $\vec{u}_2 = (1, 0, -1) - \frac{1}{2}(1, -1, 0) = \left(\frac{1}{2}, \frac{1}{2}, -1\right)$, que por el truco es $(1, 1, -2)$.
+
+**Comprobación.** $(1, -1, 0) \cdot (1, 1, -2) = 0$, y $(1, 1, -2)$ está en el plano: $1 + 1 - 2 = 0$.
+
+**Respuesta:** $\boxed{\{(1, -1, 0), (1, 1, -2)\}}$
+:::
+
+### Ejercicio 4 (nivel 2)
+
+En $P_1$ con $\langle f, g \rangle = \int_0^1 f(x)\,g(x)\,dx$, aplica Gram-Schmidt a $1, x$.
+
+:::solucion
+**Paso 1.** $q_1 = 1$, con $\langle 1, 1 \rangle = 1$.
+
+**Paso 2.** $\langle x, 1 \rangle = \frac{1}{2}$, así que $q_2 = x - \frac{1}{2}$.
+
+**Comprobación.** $\int_0^1 \left(x - \frac{1}{2}\right)dx = \frac{1}{2} - \frac{1}{2} = 0$.
+
+**Respuesta:** $\boxed{\left\{1,\ x - \tfrac{1}{2}\right\}}$
+:::
+
+### Ejercicio 5 (nivel 3)
+
+En $\mathbb{R}^4$, aplica Gram-Schmidt a $(1, 1, 1, 1)$, $(1, 1, 0, 0)$ y $(1, 0, 0, 0)$.
+
+:::solucion
+**Paso 1.** $\vec{u}_1 = (1, 1, 1, 1)$, con $\langle \vec{u}_1, \vec{u}_1 \rangle = 4$.
+
+**Paso 2.** $\langle (1, 1, 0, 0), \vec{u}_1 \rangle = 2$, así que $\vec{u}_2 = (1, 1, 0, 0) - \frac{2}{4}(1, 1, 1, 1) = \left(\frac{1}{2}, \frac{1}{2}, -\frac{1}{2}, -\frac{1}{2}\right)$. Por el truco, $\vec{u}_2 = (1, 1, -1, -1)$, con $\langle \vec{u}_2, \vec{u}_2 \rangle = 4$.
+
+**Paso 3.** $\langle (1, 0, 0, 0), \vec{u}_1 \rangle = 1$ y $\langle (1, 0, 0, 0), \vec{u}_2 \rangle = 1$:
+
+$$ \vec{u}_3 = (1, 0, 0, 0) - \tfrac{1}{4}(1, 1, 1, 1) - \tfrac{1}{4}(1, 1, -1, -1) = \left(\tfrac{1}{2}, -\tfrac{1}{2}, 0, 0\right) $$
+
+Por el truco, $\vec{u}_3 = (1, -1, 0, 0)$.
+
+**Comprobación.** Los tres productos de dos en dos: $1 + 1 - 1 - 1 = 0$, $1 - 1 + 0 + 0 = 0$ y $1 - 1 + 0 + 0 = 0$.
+
+**Respuesta:** $\boxed{\{(1, 1, 1, 1),\ (1, 1, -1, -1),\ (1, -1, 0, 0)\}}$
+:::
+
+## Resumen
+
+- Gram-Schmidt: $\vec{u}_1 = \vec{v}_1$, y cada $\vec{u}_k$ es $\vec{v}_k$ menos $\dfrac{\langle \vec{v}_k, \vec{u}_j \rangle}{\langle \vec{u}_j, \vec{u}_j \rangle}\vec{u}_j$ por cada $\vec{u}_j$ anterior.
+- El resultado es una base ortogonal del mismo espacio; dividiendo para las normas queda ortonormal.
+- Multiplicar un $\vec{u}_k$ por un número distinto de cero no cambia su dirección y evita fracciones.
+- Funciona igual con polinomios y el producto interno de funciones.

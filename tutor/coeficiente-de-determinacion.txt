@@ -1,0 +1,168 @@
+# Coeficiente de determinación
+
+La recta $\hat{y} = 73.5576 - 0.1603x$ de "Regresión lineal simple por mínimos cuadrados" no pasa por todos los puntos. Las vidas de la herramienta varían, y una parte de esa variación se debe a la velocidad y otra a todo lo demás: el lote del acero, la máquina, el operario. ¿Qué fracción explica la velocidad? Ese número es el **coeficiente de determinación**.
+
+## La idea
+
+Si no supieras nada de la velocidad, tu mejor predicción para cualquier prueba sería la media $\bar{y} = 43.1$ min, y te equivocarías tanto como varían los datos alrededor de ella. Con la recta, el error baja a los residuos. La diferencia entre "cuánto te equivocas sin la recta" y "cuánto con la recta" es lo que la recta explica.
+
+Esas tres cantidades se miden con sumas de cuadrados, y encajan exactamente: la variación total es la explicada más la que queda.
+
+:::analogia
+Es como un presupuesto: el gasto total del mes se reparte entre lo que ya sabes a qué se fue (la parte explicada) y lo que no sabes (el resto). $R^2$ es la fracción del gasto que tienes justificada.
+:::
+
+## Cómo se escribe
+
+Con la recta ajustada $\hat{y}_i$ y los residuos $e_i = y_i - \hat{y}_i$:
+
+$$ SCT = \sum (y_i - \bar{y})^2 = S_{yy} \qquad SCE = \sum e_i^2 \qquad SCR = \sum (\hat{y}_i - \bar{y})^2 $$
+
+$SCT$ es la variación total de $y$; $SCE$, la que queda en los residuos (el error); $SCR$, la que explica la regresión. Siempre
+
+$$ SCT = SCR + SCE $$
+
+El **coeficiente de determinación** es la fracción explicada:
+
+$$ R^2 = \frac{SCR}{SCT} = 1 - \frac{SCE}{SCT} $$
+
+Va de 0 (la recta no explica nada) a 1 (todos los puntos están en la recta). En la regresión lineal simple, $R^2 = r^2$, el cuadrado de la correlación muestral.
+
+:::idea
+$SCT = SCR + SCE$. $R^2 = SCR/SCT = 1 - SCE/SCT$ es la fracción de la variación de $y$ que explica la recta. En regresión simple, $R^2 = r^2$.
+:::
+
+## Ejemplo guiado
+
+**Enunciado.** Con los datos de velocidad y vida ($S_{yy} = 872.9$), los diez residuos de la recta son 0.4727, 0.6788, −2.1152, 2.0909, −1.7030, −1.4970, 2.7091, −1.0848, 1.1212 y −0.6727. Calcula $SCE$, $SCR$ y $R^2$, e interpreta.
+
+**Paso 1.** $SCT = S_{yy} = 872.9$.
+
+**Paso 2.** $SCE$ = suma de los residuos al cuadrado $= 24.8970$.
+
+**Paso 3.** $SCR = 872.9 - 24.8970 = 848.0030$.
+
+**Paso 4.** $R^2 = 848.0030/872.9 = 0.9715$.
+
+**Comprobación.** Con la correlación de "Diagrama de dispersión y correlación muestral": $r^2 = (-0.9856)^2 = 0.9715$. R da `summary(m)$r.squared` = 0.9714779.
+
+**Respuesta:** $\boxed{R^2 = 0.9715}$: la velocidad explica cerca del 97 % de la variación en la vida de la herramienta.
+
+## Errores comunes
+
+:::cuidado
+- **Leer $R^2$ como la probabilidad de que el modelo sea correcto.** Es una fracción de variación explicada, no una probabilidad.
+- **Creer que $R^2$ alto garantiza que la recta es el modelo adecuado.** Una relación curva puede dar $R^2$ alto; hay que mirar los residuos.
+- **Olvidar el signo al pasar de $R^2$ a $r$.** $r = \pm\sqrt{R^2}$, con el signo de la pendiente.
+- **Comparar $R^2$ de modelos con variables $y$ distintas.** Solo tiene sentido comparar con la misma $y$.
+:::
+
+## En la práctica
+
+:::practica
+En R, `summary(m)$r.squared` da $R^2$ sin imprimir el resumen completo, que es ancho. Lo que se considera un $R^2$ "bueno" depende del campo: en una calibración de laboratorio se espera más de 0.99; en datos de campo, con muchas causas mezcladas, 0.6 puede ser útil.
+:::
+
+```r
+x <- c(100, 120, 140, 160, 180, 200, 220, 240, 260, 280)
+y <- c(58, 55, 49, 50, 43, 40, 41, 34, 33, 28)
+m <- lm(y ~ x)
+summary(m)$r.squared
+```
+
+```salida
+[1] 0.9714779
+```
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+En el ensayo de tracción, $r = 0.9889$. Calcula $R^2$ e interprétalo.
+
+:::solucion
+**Paso 1.** $R^2 = 0.9889^2 = 0.9779$.
+
+**Paso 2.** La carga explica cerca del 98 % de la variación del alargamiento.
+
+**Comprobación.** Está entre 0 y 1 y es cercano a 1, como corresponde a una nube casi recta.
+
+**Respuesta:** $\boxed{R^2 = 0.9779}$
+:::
+
+### Ejercicio 2 (nivel 2)
+
+En el ensayo de tracción, los residuos fueron −0.2, 0.9, −1.0, 0.1 y 0.2, y $S_{yy} = 86$. Calcula $SCE$, $SCR$ y $R^2$ con las sumas de cuadrados.
+
+:::solucion
+**Paso 1.** $SCE = 0.04 + 0.81 + 1 + 0.01 + 0.04 = 1.9$.
+
+**Paso 2.** $SCR = 86 - 1.9 = 84.1$.
+
+**Paso 3.** $R^2 = 84.1/86 = 0.9779$.
+
+**Comprobación.** Coincide con $r^2$ del ejercicio 1.
+
+**Respuesta:** $SCE = 1.9$, $SCR = 84.1$, $\boxed{R^2 = 0.9779}$.
+:::
+
+### Ejercicio 3 (nivel 2)
+
+Una regresión del consumo eléctrico de un edificio sobre la temperatura exterior dio $R^2 = 0.40$ y pendiente positiva. Interpreta $R^2$ y halla $r$.
+
+:::solucion
+**Paso 1.** La temperatura explica el 40 % de la variación del consumo; el 60 % restante se debe a otras causas (ocupación, horario, equipos).
+
+**Paso 2.** $r = +\sqrt{0.40} = 0.6325$, positivo como la pendiente.
+
+**Comprobación.** $0.6325^2 = 0.4000$.
+
+**Respuesta:** explica el 40 %; $\boxed{r = 0.6325}$.
+:::
+
+### Ejercicio 4 (nivel 2)
+
+Para el ensayo de tracción se corrió esto. ¿Coincide con tus cálculos? ¿Qué parte de la variación queda sin explicar?
+
+```r
+x <- c(2, 4, 6, 8, 10)
+y <- c(5, 9, 10, 14, 17)
+summary(lm(y ~ x))$r.squared
+```
+
+```salida
+[1] 0.977907
+```
+
+:::solucion
+**Paso 1.** 0.977907 redondeado da 0.9779: coincide.
+
+**Paso 2.** Sin explicar: $1 - 0.9779 = 0.0221$, cerca del 2 %, que es $SCE/SCT = 1.9/86$.
+
+**Comprobación.** $1.9/86 = 0.0221$.
+
+**Respuesta:** coincide; $\boxed{\text{2.21 \% sin explicar}}$.
+:::
+
+### Ejercicio 5 (nivel 3)
+
+Para $x$ = 1, 2, 3, 4, 5, 6 se mide $y = x^2$: 1, 4, 9, 16, 25, 36. Una recta da $\hat{y} = -9.3333 + 7x$ con $R^2 = 0.9583$. ¿Es un buen modelo? Mira los residuos: 3.3333, −0.6667, −2.6667, −2.6667, −0.6667 y 3.3333.
+
+:::solucion
+**Paso 1.** $R^2 = 0.9583$ es alto: la recta explica casi toda la variación.
+
+**Paso 2.** Pero los residuos tienen un patrón claro: positivos en los extremos y negativos en el medio, en forma de U. La relación es curva.
+
+**Paso 3.** La recta subestima en los extremos y sobrestima en el medio; si se usara para predecir en $x = 8$, daría $46.67$ en lugar de 64.
+
+**Comprobación.** $-9.3333 + 7 \cdot 8 = 46.67$, lejos de $8^2 = 64$.
+
+**Respuesta:** $\boxed{\text{no}}$: $R^2$ alto, pero los residuos muestran una curva.
+:::
+
+## Resumen
+
+- $SCT = S_{yy}$, $SCE = \sum e_i^2$, $SCR = SCT - SCE$; siempre $SCT = SCR + SCE$.
+- $R^2 = SCR/SCT = 1 - SCE/SCT$, entre 0 y 1: la fracción de la variación de $y$ que explica la recta.
+- En regresión simple, $R^2 = r^2$; $r$ lleva el signo de la pendiente.
+- $R^2$ alto no basta: hay que mirar los residuos.

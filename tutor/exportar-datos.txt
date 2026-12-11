@@ -1,0 +1,210 @@
+# Exportar datos
+
+Un resumen que solo aparece en la pantalla se pierde al cerrar IDLE. Para ponerlo en un informe, mandarlo a otra persona o abrirlo en una hoja de cálculo, hay que guardarlo en un archivo. En esta lección vas a exportar tablas de datos a CSV y a Excel, y a dejarlas limpias para quien las abra.
+
+## La idea
+
+Exportar es el camino de vuelta de "Leer datos de distintas fuentes": `to_csv` escribe la tabla como CSV y `to_excel`, como hoja de Excel. Lo que hay que cuidar son tres detalles:
+
+- **El índice.** Si no dices nada, pandas guarda también la columna del índice (0, 1, 2…), que casi nunca sirve para nada en el archivo.
+- **Los decimales.** Un promedio como 25.525 o 23.566666666666666 se ve mal en un informe. Se redondea antes de guardar.
+- **Los resúmenes de `groupby`.** Tienen los nombres de los grupos en el índice, no en una columna. Para que salgan como columna en el archivo, se pasan antes a columna.
+
+:::analogia
+Es como pasar en limpio un borrador antes de entregarlo: quitas las anotaciones que solo te servían a ti (el índice), redondeas las cuentas y lo dejas listo para que otro lo lea.
+:::
+
+## Cómo se escribe
+
+```python
+tabla.to_csv(nombre, index=False)
+tabla.round(2).to_csv(nombre, index=False)
+resumen.reset_index()
+tabla.to_excel(nombre, index=False)
+```
+
+- `to_csv(nombre, index=False)` guarda la tabla en un CSV con su encabezado, sin la columna del índice. Si el archivo existe, lo reemplaza, como el modo `"w"` de "Escribir y añadir a un archivo".
+- `round(2)` da una tabla con los números redondeados a 2 decimales; se guarda esa.
+- `reset_index()` pasa el índice a una columna normal y deja un índice nuevo 0, 1, 2… Con un resumen de `groupby`, los nombres de los grupos quedan como la primera columna.
+- `sep=";"` y `decimal=","`, los mismos de `read_csv`, guardan un CSV para una hoja de cálculo en español.
+- `to_excel(nombre, index=False)` guarda un `.xlsx` (necesita openpyxl).
+
+:::idea
+`tabla.round(2).to_csv(nombre, index=False)` guarda una tabla redondeada sin la columna del índice. Un resumen de `groupby` se pasa antes por `reset_index()` para que los nombres de los grupos queden como columna.
+:::
+
+## Ejemplo guiado
+
+**Enunciado.** Con `lecturas.csv`, la tabla de "Seleccionar y filtrar datos", guarda en `resumen.csv` el promedio, el máximo y la cantidad de lecturas de cada sensor, con dos decimales. Comprueba el archivo leyéndolo otra vez.
+
+**Paso 1. El archivo de datos.** Guárdalo como `lecturas.csv`:
+
+```texto
+sensor,hora,temperatura
+A,08:00,22.4
+B,08:00,24.1
+C,08:00,23.0
+A,10:00,25.3
+B,10:00,26.8
+C,10:00,24.6
+A,12:00,27.9
+B,12:00,29.5
+C,12:00,26.2
+A,14:00,26.5
+B,14:00,28.7
+C,14:00,25.8
+```
+
+**Paso 2. El resumen.** Es el de "Agrupar y resumir datos". Con `reset_index()`, la columna `sensor` deja de ser el índice.
+
+**Paso 3. Guardar y comprobar.** Se guarda redondeado y sin índice, y se muestra el texto del archivo:
+
+```python
+import pandas as pd
+
+lecturas = pd.read_csv("lecturas.csv")
+grupos = lecturas.groupby("sensor")["temperatura"]
+resumen = grupos.agg(["mean", "max", "count"])
+resumen = resumen.reset_index()
+resumen.round(2).to_csv("resumen.csv", index=False)
+
+with open("resumen.csv", encoding="utf-8") as archivo:
+    print(archivo.read(), end="")
+```
+
+```salida
+sensor,mean,max,count
+A,25.52,27.9,4
+B,27.28,29.5,4
+C,24.9,26.2,4
+```
+
+**Comprobación.** Los promedios eran 25.525, 27.275 y 24.9. Los dos primeros quedan justo en la mitad entre dos valores de dos decimales, y `round` de pandas, como el de NumPy, los manda al que termina en cifra par: 25.525 queda en 25.52 y 27.275 en 27.28. pandas no escribe los ceros del final: 24.9 y no 24.90.
+
+**Respuesta:** `resumen.csv` queda con el encabezado y una fila por sensor, como arriba.
+
+## Errores comunes
+
+:::cuidado
+- **Olvidar `index=False`.** El archivo empieza con una columna sin nombre con 0, 1, 2…; al leerlo otra vez, aparece como una columna llamada `Unnamed: 0`.
+- **Guardar un resumen de `groupby` con `index=False` sin `reset_index()`.** Los nombres de los grupos estaban en el índice, así que se pierden: el archivo queda con números y sin saber de qué sensor es cada fila.
+- **Redondear y no guardar el resultado.** `tabla.round(2)` da una tabla nueva; si después guardas `tabla`, se guarda sin redondear. Encadena: `tabla.round(2).to_csv(...)`.
+- **Sobrescribir los datos originales.** `to_csv("lecturas.csv", ...)` reemplaza el archivo que leíste. Guarda con otro nombre.
+- **Guardar con el archivo abierto en Excel.** En Windows da `PermissionError`. Ciérralo antes de ejecutar.
+:::
+
+## En la práctica
+
+:::practica
+Así se pasan los resultados de un análisis a quien no programa: tu jefe abre `resumen.xlsx` en Excel, o lo pegas en el informe de laboratorio. Un buen hábito es guardar el resultado en un archivo nuevo, con un nombre que diga qué es, y no tocar nunca el archivo de datos original.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 2)
+
+¿Qué tiene el archivo `prueba.csv` después de este programa? ¿Qué cambia con `index=False`?
+
+```python
+import pandas as pd
+
+tabla = pd.DataFrame({"sensor": ["A", "B"],
+                      "temperatura": [22.4, 24.1]})
+tabla.to_csv("prueba.csv")
+
+with open("prueba.csv", encoding="utf-8") as archivo:
+    print(archivo.read(), end="")
+```
+
+:::solucion
+**Paso 1.** Sin `index=False`, la primera columna del archivo es el índice, y su nombre en el encabezado queda vacío: por eso la línea empieza con una coma.
+
+```salida
+,sensor,temperatura
+0,A,22.4
+1,B,24.1
+```
+
+**Paso 2.** Con `tabla.to_csv("prueba.csv", index=False)`, el archivo queda solo con las dos columnas de datos: `sensor,temperatura`, `A,22.4` y `B,24.1`.
+
+**Comprobación.** Si lees el primer archivo con `read_csv`, la tabla tiene 3 columnas, y la primera se llama `Unnamed: 0`.
+
+**Respuesta:** el archivo tiene una columna de más con el índice; con `index=False`, solo `sensor` y `temperatura`.
+:::
+
+### Ejercicio 2 (nivel 2)
+
+Con `lecturas.csv`, guarda en `calientes.csv` las lecturas de más de 26 °C, sin índice, y comprueba leyéndolo con `read_csv` cuántas filas tiene y cuál es su temperatura mínima.
+
+:::solucion
+**Paso 1.** El filtro de "Seleccionar y filtrar datos" y `to_csv` con `index=False`.
+
+**Paso 2.** El programa:
+
+```python
+import pandas as pd
+
+lecturas = pd.read_csv("lecturas.csv")
+calientes = lecturas[lecturas["temperatura"] > 26]
+calientes.to_csv("calientes.csv", index=False)
+
+leida = pd.read_csv("calientes.csv")
+print(leida.shape)
+print(leida["temperatura"].min())
+```
+
+```salida
+(6, 3)
+26.2
+```
+
+**Comprobación.** Son las seis lecturas del ejemplo de "Seleccionar y filtrar datos", y la menor de ellas es 26.2 °C, del sensor C a las 12:00. La forma tiene 3 columnas y no 4: no se guardó el índice.
+
+**Respuesta:** 6 filas y mínima de 26.2 °C.
+:::
+
+### Ejercicio 3 (nivel 3)
+
+Guarda el resumen del ejemplo guiado de dos formas: en `resumen.xlsx`, para Excel, y en `resumen_es.csv`, con punto y coma y coma decimal para una hoja de cálculo en español. Muestra el texto del CSV.
+
+:::solucion
+**Paso 1.** Para Excel, `to_excel` con `index=False`. Este fragmento va al final del programa del ejemplo guiado; no muestra nada, porque un `.xlsx` no es texto:
+
+```python
+resumen.round(2).to_excel("resumen.xlsx", index=False)
+```
+
+**Paso 2.** Para el CSV en español, `sep=";"` y `decimal=","`, como al leer:
+
+```python
+import pandas as pd
+
+lecturas = pd.read_csv("lecturas.csv")
+grupos = lecturas.groupby("sensor")["temperatura"]
+resumen = grupos.agg(["mean", "max", "count"]).reset_index()
+resumen.round(2).to_csv("resumen_es.csv", index=False,
+                        sep=";", decimal=",")
+
+with open("resumen_es.csv", encoding="utf-8") as archivo:
+    print(archivo.read(), end="")
+```
+
+```salida
+sensor;mean;max;count
+A;25,52;27,9;4
+B;27,28;29,5;4
+C;24,9;26,2;4
+```
+
+**Comprobación.** Leído con `pd.read_csv("resumen_es.csv", sep=";", decimal=",")`, da otra vez 25.52, 27.9 y 4 en la fila de A. El `.xlsx` se lee de vuelta con `pd.read_excel("resumen.xlsx")` y da la misma tabla.
+
+**Respuesta:** `resumen.xlsx` con la tabla, y `resumen_es.csv` con el texto de arriba.
+:::
+
+## Resumen
+
+- `tabla.to_csv(nombre, index=False)` guarda la tabla en un CSV sin la columna del índice; `to_excel` la guarda en Excel.
+- `round(2)` antes de guardar deja los números con dos decimales.
+- Un resumen de `groupby` se pasa por `reset_index()` para que los nombres de los grupos queden como columna.
+- `sep=";"` y `decimal=","` sirven también para escribir.
+- Guarda con un nombre nuevo, sin tocar el archivo de datos original.

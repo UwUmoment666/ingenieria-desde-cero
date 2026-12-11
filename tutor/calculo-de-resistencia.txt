@@ -1,0 +1,160 @@
+# Cálculo de resistencia
+
+En esta lección calculas la resistencia de objetos que no son barras: el aislante de un cable, una cáscara esférica, un electrodo enterrado. La receta es la misma que para la capacitancia, con la corriente en lugar de la carga.
+
+## La idea
+
+En la lección "Conductividad y forma puntual de la ley de Ohm" sacaste $R = \dfrac{\ell}{\sigma S}$ para una barra, donde la corriente va derecha y su sección no cambia. En otras formas la corriente se abre o se cierra, y la densidad cambia de un punto a otro. La resistencia sigue siendo $\dfrac{V}{I}$, pero hay que sacar el voltaje sumando el campo por el camino.
+
+:::analogia
+Piensa en el agua que sale de un aspersor en el centro de un jardín y se mete en la tierra. Cerca del aspersor, toda el agua pasa por poca tierra y le cuesta. Lejos, la misma agua se reparte en mucha más tierra y pasa fácil. Casi toda la dificultad está cerca del centro.
+:::
+
+## Cómo se escribe
+
+### La receta
+
+1. Supón que por el objeto pasa una corriente $I$.
+2. Con la simetría, saca $\vec{J}$: la misma corriente $I$ cruza cada superficie que separa los dos electrodos.
+3. Divide: $\vec{E} = \dfrac{\vec{J}}{\sigma}$.
+4. Integra el campo de un electrodo al otro para sacar $V$.
+5. Divide: $R = \dfrac{V}{I}$. La $I$ se cancela.
+
+### Tres formas
+
+- **Coaxial.** Entre un conductor de dentro de radio $a$ y una malla de radio $b$, de largo $\ell$, con un material de conductividad $\sigma$ entre los dos. La corriente que se escapa va radial: cruza cilindros de área $2\pi r\ell$, así que $J = \dfrac{I}{2\pi r \ell}$. Integrando $\dfrac{J}{\sigma}$ de $a$ a $b$:
+
+$$ R = \frac{\ln(b/a)}{2\pi\sigma\,\ell} $$
+
+- **Cáscara esférica.** Entre una esfera de radio $a$ y una cáscara de radio $b$, la corriente cruza esferas de área $4\pi r^2$:
+
+$$ R = \frac{1}{4\pi\sigma} \left( \frac{1}{a} - \frac{1}{b} \right) $$
+
+- **Electrodo semiesférico enterrado.** Una semiesfera de radio $a$ hundida en el suelo, con el plano en la superficie. La corriente baja y se reparte en semiesferas de área $2\pi r^2$ hasta muy lejos, donde $\dfrac{1}{b}$ es casi cero:
+
+$$ R = \frac{1}{2\pi\sigma\,a} $$
+
+![Un coaxial con fugas y un electrodo semiesférico](fig-calculo-de-resistencia-01.svg)
+<!-- FIGURA:
+Tipo: ilustración en dos dimensiones, en dos paneles lado a lado.
+Elementos: panel de la izquierda: un círculo pequeño con su sección rayada en diagonal en el centro (el conductor de dentro) y un anillo delgado concéntrico con su sección rayada (la malla), con radio de dentro tres veces y media el del círculo pequeño. Entre los dos, sin relleno. Ocho flechas radiales cortas de línea continua, cada 45°, en el espacio entre los dos, con la punta hacia fuera. Panel de la derecha: una línea horizontal de línea continua en el tercio de arriba del panel: es la superficie del suelo. Debajo de ella, centrada, una semicircunferencia hacia abajo con su sección rayada en diagonal: es el electrodo. Encima del electrodo, un segmento vertical corto de línea continua que sube desde su centro y pasa la línea del suelo. Debajo de la línea del suelo, siete flechas radiales de línea continua que salen del borde del electrodo hacia abajo y hacia los lados, repartidas en media vuelta. Dos semicircunferencias de línea punteada, concéntricas con el electrodo, de dos y de tres veces su radio.
+Valores: ninguno.
+Flechas: las ocho radiales del panel de la izquierda, hacia fuera. Las siete del panel de la derecha, hacia fuera. Junto al segmento vertical del electrodo, una flecha de corriente hacia abajo.
+Etiquetas: panel de la izquierda: "a" junto al círculo pequeño, "b" junto a la malla, "σ" entre los dos y "J" con flecha encima junto a una flecha radial. Panel de la derecha: "I" junto a la flecha de corriente, "a" junto al electrodo, "suelo, σ" debajo de las semicircunferencias punteadas, y "J" con flecha encima junto a una flecha radial. Debajo de cada panel: "coaxial" y "electrodo".
+-->
+
+### Resistencia y capacitancia
+
+Compara el coaxial con el de la lección "Cálculo de capacitancia": $C = \dfrac{2\pi\varepsilon\,\ell}{\ln(b/a)}$. Al multiplicar,
+
+$$ R\,C = \frac{\varepsilon}{\sigma} $$
+
+Pasa lo mismo en cualquier forma, si el mismo material llena todo el espacio entre los electrodos: las dos cuentas son iguales con $\sigma$ en lugar de $\varepsilon$, como viste en la lección anterior. Si ya conoces la capacitancia de una forma, su resistencia es $R = \dfrac{\varepsilon}{\sigma\,C}$.
+
+:::idea
+Para sacar una resistencia: supón $I$, saca $\vec{J}$ con la simetría, $\vec{E} = \dfrac{\vec{J}}{\sigma}$, integra para $V$ y divide. Coaxial: $\dfrac{\ln(b/a)}{2\pi\sigma\ell}$. Cáscara esférica: $\dfrac{1}{4\pi\sigma}\left(\dfrac{1}{a} - \dfrac{1}{b}\right)$. Electrodo semiesférico: $\dfrac{1}{2\pi\sigma a}$. Con un solo material entre los electrodos, $R\,C = \dfrac{\varepsilon}{\sigma}$.
+:::
+
+## Ejemplo guiado
+
+### Ejemplo 1. Las fugas de un cable coaxial
+
+**Enunciado.** El coaxial de la Unidad 2, con conductor de dentro de 1 mm, malla de 3.5 mm y un aislante con $\varepsilon_r = 2.3$, tiene 102 pF por metro. Supón que el aislante deja pasar un poco de corriente, con $\sigma = 10^{-10}$ S/m. Calcula la resistencia de fugas de 1 m de cable y comprueba $RC = \dfrac{\varepsilon}{\sigma}$.
+
+**Paso 1. Con la fórmula del coaxial,** $\ln 3.5 \approx 1.253$ y $\ell = 1$ m:
+
+$$ R = \frac{1.253}{2\pi \cdot 10^{-10} \cdot 1}\ \Omega \approx 1.99 \times 10^{9}\ \Omega = 1.99\ \text{G}\Omega $$
+
+**Paso 2. El producto,** con $C = 1.021 \times 10^{-10}$ F: $R\,C \approx 1.994 \times 10^{9} \cdot 1.021 \times 10^{-10} \approx 0.204$ s.
+
+**Comprobación.** $\dfrac{\varepsilon}{\sigma} = \dfrac{2.3 \cdot 8.854 \times 10^{-12}}{10^{-10}} \approx 0.204$ s. Coincide.
+
+**Respuesta:** $\boxed{R = 1.99\ \text{G}\Omega}$ por cada metro, y $\boxed{RC = 0.204\ \text{s}}$
+
+Con 10 m de cable, la resistencia de fugas es diez veces menor: los metros quedan uno al lado del otro y la corriente tiene diez veces más camino para escapar.
+
+### Ejemplo 2. Un electrodo enterrado
+
+**Enunciado.** Un electrodo semiesférico de radio 0.5 m está enterrado con su cara plana en la superficie. Supón que el suelo tiene $\sigma = 0.01$ S/m. Calcula su resistencia.
+
+**Paso 1. Con la fórmula del electrodo:**
+
+$$ R = \frac{1}{2\pi \cdot 0.01 \cdot 0.5}\ \Omega = \frac{1}{0.03142}\ \Omega \approx 31.8\ \Omega $$
+
+**Comprobación.** Una esfera entera rodeada de suelo tendría $\dfrac{1}{4\pi\sigma a}$. Aquí la corriente solo tiene la mitad de abajo para escapar, así que la resistencia es el doble.
+
+**Respuesta:** $\boxed{R = 31.8\ \Omega}$
+
+## Errores comunes
+
+:::cuidado
+- **Usar $\dfrac{\ell}{\sigma S}$ cuando la sección cambia.** Solo vale si la corriente va derecha por una sección constante. Si se abre, integra.
+- **Usar $\log$ en base 10.** En el coaxial va $\ln$, el logaritmo natural.
+- **Olvidar la mitad en el electrodo.** La corriente solo baja al suelo: el área es $2\pi r^2$, no $4\pi r^2$.
+- **Aplicar $RC = \dfrac{\varepsilon}{\sigma}$ con dos materiales.** Solo vale si el mismo material llena todo el espacio entre los electrodos.
+:::
+
+## En la práctica
+
+:::practica
+Las instalaciones eléctricas llevan una puesta a tierra: un electrodo enterrado que lleva al suelo la corriente de una falla. Su resistencia depende sobre todo del suelo cerca del electrodo, como dice la fórmula, y por eso se mide en cada lugar. Las normas de cada país fijan cuánto puede valer.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+Una barra de 50 mm de largo, con sección de 2 mm por 5 mm, es de un material con $\sigma = 10^{4}$ S/m. Calcula su resistencia.
+
+:::solucion
+**Paso 1.** Pasa a metros: $\ell = 0.05$ m y $S = 0.002 \cdot 0.005 = 10^{-5}$ m².
+
+**Paso 2.** La corriente va derecha y la sección no cambia:
+
+$$ R = \frac{0.05}{10^{4} \cdot 10^{-5}}\ \Omega = \frac{0.05}{0.1}\ \Omega = 0.5\ \Omega $$
+
+**Comprobación.** Con 1 A, $J = 10^{5}$ A/m², $E = 10$ V/m, y en 0.05 m hay 0.5 V.
+
+**Respuesta:** $\boxed{R = 0.5\ \Omega}$
+:::
+
+### Ejercicio 2 (nivel 2)
+
+Entre una esfera conductora de radio 10 mm y una cáscara conductora de radio 20 mm, concéntrica, hay un material con $\sigma = 1$ mS/m. Calcula la resistencia entre las dos.
+
+:::solucion
+**Paso 1.** Con $\sigma = 10^{-3}$ S/m, $a = 0.01$ m y $b = 0.02$ m:
+
+$$ R = \frac{1}{4\pi \cdot 10^{-3}} \left( \frac{1}{0.01} - \frac{1}{0.02} \right)\ \Omega = \frac{50}{0.01257}\ \Omega \approx 3.98\ \text{k}\Omega $$
+
+**Comprobación.** Con $RC = \dfrac{\varepsilon}{\sigma}$: el capacitor esférico de la lección "Cálculo de capacitancia" con estos radios, en vacío, tiene $C = \dfrac{4\pi\varepsilon_0 \cdot 0.01 \cdot 0.02}{0.01} \approx 2.225$ pF. Con un material de $\varepsilon = \varepsilon_0$ para la prueba, $R = \dfrac{8.854 \times 10^{-12}}{10^{-3} \cdot 2.225 \times 10^{-12}} \approx 3.98$ kΩ. Coincide.
+
+**Respuesta:** $\boxed{R = 3.98\ \text{k}\Omega}$
+:::
+
+### Ejercicio 3 (nivel 3)
+
+Por el electrodo del ejemplo 2, de radio 0.5 m en un suelo con $\sigma = 0.01$ S/m, entran 100 A durante una falla. Calcula el potencial del electrodo respecto de muy lejos, y la diferencia de potencial entre dos puntos de la superficie del suelo a 1 m y a 2 m del centro del electrodo, en la misma línea.
+
+:::solucion
+**Paso 1. El potencial del electrodo:** $V = I\,R = 100 \cdot 31.83\ \text{V} \approx 3.18$ kV.
+
+**Paso 2. El potencial en el suelo.** A una distancia $r$ del centro, la corriente cruza una semiesfera de área $2\pi r^2$: $J = \dfrac{I}{2\pi r^2}$ y $E = \dfrac{I}{2\pi\sigma r^2}$. Integrando desde $r$ hasta muy lejos:
+
+$$ V(r) = \frac{I}{2\pi\sigma\,r} = \frac{100}{2\pi \cdot 0.01}\,\frac{1}{r} \approx \frac{1592}{r}\ \text{V} $$
+
+con $r$ en metros. Con $r = 0.5$ m da 3.18 kV, el potencial del electrodo.
+
+**Paso 3. Entre 1 m y 2 m:** $V(1) - V(2) \approx 1592 - 796 \approx 796$ V.
+
+**Comprobación.** La mitad del potencial del electrodo cae entre 0.5 m y 1 m, y la cuarta parte entre 1 m y 2 m: el voltaje se concentra cerca del electrodo, como en la analogía del aspersor.
+
+**Respuesta:** $\boxed{V = 3.18\ \text{kV}}$ en el electrodo y $\boxed{796\ \text{V}}$ entre los puntos a 1 m y a 2 m.
+:::
+
+## Resumen
+
+- La resistencia de cualquier forma sale con la receta: supón $I$, saca $\vec{J}$ con la simetría, $\vec{E} = \dfrac{\vec{J}}{\sigma}$, integra para $V$ y divide.
+- Coaxial: $R = \dfrac{\ln(b/a)}{2\pi\sigma\ell}$. Cáscara esférica: $R = \dfrac{1}{4\pi\sigma}\left(\dfrac{1}{a} - \dfrac{1}{b}\right)$. Electrodo semiesférico: $R = \dfrac{1}{2\pi\sigma a}$.
+- Con un solo material entre los electrodos, $R\,C = \dfrac{\varepsilon}{\sigma}$.
+- En formas que se abren, casi todo el voltaje cae cerca del electrodo más pequeño.

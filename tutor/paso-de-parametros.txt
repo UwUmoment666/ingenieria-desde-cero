@@ -1,0 +1,284 @@
+# Paso de parámetros: valores y referencias
+
+Si le pasas una lista a una función y la función le hace `append`, la lista de fuera también cambia. Si le pasas un número y la función le suma 1, el de fuera queda igual. En esta lección ves por qué, con un dibujo de la memoria, y cómo evitar que una función cambie tus datos sin que te des cuenta.
+
+## La idea
+
+Desde la Unidad 2 sabes que una variable es un nombre que apunta a un valor guardado en la memoria. A ese valor guardado se le llama **objeto**. Cuando llamas a una función, el parámetro no recibe una copia del objeto: recibe **otro nombre que apunta al mismo objeto**.
+
+Lo que pasa después depende de qué haga la función con ese nombre:
+
+- Si **cambia el objeto por dentro** (`append`, `sort`, `lista[0] = ...`), el cambio se ve desde los dos nombres, porque el objeto es uno solo. Las listas se pueden cambiar así.
+- Si **reasigna el nombre** (`n = n + 1`, `lista = [0]`), el parámetro pasa a apuntar a otro objeto, y el nombre de fuera sigue apuntando al de antes. Los números y las cadenas no se pueden cambiar por dentro: con ellos solo se puede reasignar, así que la función nunca toca la variable de fuera.
+
+![Dos nombres que apuntan a la misma lista](fig-paso-de-parametros-01.svg)
+<!-- FIGURA:
+Tipo: ilustración, diagrama de memoria, ancho 340.
+Elementos: a la izquierda, dos nombres en letra monoespaciada, uno debajo del otro: lecturas, con el rótulo pequeño "fuera" a su izquierda, y lista, con el rótulo pequeño "dentro de registrar" a su izquierda. A la derecha, una sola caja de lista con tres celdas: 12.1, 12.4 y 12.2, con los índices 0, 1 y 2 debajo.
+Valores: los de las celdas.
+Flechas: dos flechas de línea continua con punta, una desde cada nombre, que llegan las dos al borde izquierdo de la misma caja.
+Etiquetas: debajo de la figura, centrado: "un solo objeto, dos nombres".
+-->
+
+![Un número reasignado dentro de la función](fig-paso-de-parametros-02.svg)
+<!-- FIGURA:
+Tipo: ilustración, diagrama de memoria, ancho 340.
+Elementos: a la izquierda, dos nombres en letra monoespaciada, uno debajo del otro: contador, con el rótulo pequeño "fuera", y n, con el rótulo pequeño "dentro de incrementar". A la derecha, dos cajas, una arriba con el valor 3 y otra abajo con el valor 4.
+Valores: 3 y 4.
+Flechas: una flecha de línea continua con punta desde contador hasta la caja del 3. Desde n, una flecha de línea punteada con punta hasta la caja del 3, con la etiqueta "antes", y una flecha de línea continua con punta hasta la caja del 4, con la etiqueta "después de n = n + 1".
+Etiquetas: ninguna además de las de las flechas.
+-->
+
+:::analogia
+Es como compartir un documento en la nube. Si tu compañero escribe en el documento, tú ves el cambio, porque es el mismo documento. Si tu compañero crea un documento nuevo, el tuyo no cambia.
+:::
+
+## Cómo se escribe
+
+No hay nada nuevo que escribir. Lo que cambia es lo que debes esperar:
+
+| Dentro de la función | Con una lista | Con un número o una cadena |
+|---|---|---|
+| `x.append(…)`, `x.sort()`, `x[0] = …` | cambia también fuera | no existe para números |
+| `x = otra_cosa` | fuera no cambia | fuera no cambia |
+
+Si una función necesita trabajar con una lista sin cambiar la de fuera, trabaja con una copia (`lista[:]`) o con algo que devuelve una lista nueva (`sorted(lista)`, `lista + [valor]`), y devuelve el resultado con `return`.
+
+En muchos cursos esto se llama paso **por valor** (para los números) y paso **por referencia** (para las listas). Python en realidad hace lo mismo con todo: pasa el objeto, y a eso se le llama paso **por referencia a objeto**. La diferencia que ves viene de que unos objetos se pueden cambiar y otros no.
+
+:::idea
+El parámetro es otro nombre para el mismo objeto. Si la función cambia una lista por dentro, el cambio se ve fuera. Si reasigna el parámetro, fuera no cambia nada. Para no tocar la lista de fuera, trabaja con una copia o con `sorted` y devuelve el resultado.
+:::
+
+## Ejemplo guiado
+
+**Enunciado.** Un programa guarda las lecturas de un sensor en la lista `[12.1, 12.4]` y un contador de revisiones en 3. Una función `registrar` añade una lectura nueva, 12.2, y otra función `incrementar` suma 1 a un número. Llama a las dos y muestra la lista y el contador. ¿Cuál cambió?
+
+**Paso 1. Las funciones.**
+
+```python
+def registrar(lista, valor):
+    lista.append(valor)
+
+
+def incrementar(n):
+    n = n + 1
+
+
+lecturas = [12.1, 12.4]  # V
+contador = 3
+registrar(lecturas, 12.2)
+incrementar(contador)
+print(lecturas)
+print(contador)
+```
+
+```salida
+[12.1, 12.4, 12.2]
+3
+```
+
+**Paso 2. La lista cambió.** Dentro de `registrar`, `lista` y `lecturas` apuntan al mismo objeto (figura 01). `append` cambia ese objeto, y el cambio se ve desde `lecturas`.
+
+**Paso 3. El número no.** Dentro de `incrementar`, `n = n + 1` hace que `n` apunte a un objeto nuevo, el 4. `contador` sigue apuntando al 3 (figura 02). Para que el contador cambie, la función tiene que devolver el valor y el programa guardarlo: `contador = incrementar(contador)`, con `return n + 1` dentro.
+
+**Comprobación.** `len(lecturas)` era 2 antes de la llamada y es 3 después.
+
+**Respuesta:** la lista cambió y el contador no.
+
+## Errores comunes
+
+:::cuidado
+- **Esperar que un número cambie dentro de una función.** No cambia: hay que devolverlo y guardarlo.
+- **No esperar que una lista cambie.** Una función que hace `sort` o `append` sobre su parámetro cambia la lista de quien la llamó.
+- **Creer que `lista = []` dentro vacía la de fuera.** Solo hace que el parámetro apunte a una lista vacía nueva.
+- **Copiar con `copia = lista`.** Eso es otro nombre para el mismo objeto, no una copia. La copia es `lista[:]`.
+:::
+
+## En la práctica
+
+:::practica
+Una función que cambia los datos que recibe sin decirlo es una fuente clásica de errores difíciles: el programa falla lejos de donde está el problema. Por eso la costumbre es que una función no cambie su parámetro, salvo que ese sea justamente su trabajo y su nombre lo diga, como `registrar` o como el `sort` de las listas.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+¿Qué muestra este programa?
+
+```python
+def duplicar(x):
+    x = x * 2
+    print(x)
+
+
+valor = 5
+duplicar(valor)
+print(valor)
+```
+
+:::solucion
+**Paso 1.** Dentro, `x` pasa a apuntar a 10, y el `print` de adentro lo muestra.
+
+**Paso 2.** `valor` sigue apuntando a 5.
+
+**Comprobación.** La función no tiene `return` y no hay ninguna asignación a `valor` fuera.
+
+**Respuesta:**
+
+```salida
+10
+5
+```
+:::
+
+### Ejercicio 2 (nivel 1)
+
+¿Qué muestra este programa?
+
+```python
+def agregar_cero(numeros):
+    numeros.append(0)
+
+
+datos = [4, 7]
+agregar_cero(datos)
+agregar_cero(datos)
+print(datos)
+```
+
+:::solucion
+**Paso 1.** Cada llamada hace `append` sobre el mismo objeto al que apunta `datos`.
+
+**Paso 2.** Hay dos llamadas, así que se añaden dos ceros.
+
+**Comprobación.** La lista pasa de 2 a 4 elementos.
+
+**Respuesta:**
+
+```salida
+[4, 7, 0, 0]
+```
+:::
+
+### Ejercicio 3 (nivel 2)
+
+¿Qué muestra este programa? ¿Por qué la lista no quedó vacía?
+
+```python
+def vaciar(lista):
+    lista = []
+    print(lista)
+
+
+notas = [70, 85]
+vaciar(notas)
+print(notas)
+```
+
+:::solucion
+**Paso 1.** `lista = []` hace que el parámetro apunte a una lista vacía nueva. El `print` de adentro muestra esa.
+
+**Paso 2.** `notas` sigue apuntando a la lista de antes, que nadie cambió.
+
+**Comprobación.** Si dentro se escribiera `lista.clear()`, un método de las listas que vacía el objeto por dentro, `notas` sí quedaría vacía.
+
+**Respuesta:**
+
+```salida
+[]
+[70, 85]
+```
+
+La lista no quedó vacía porque se reasignó el parámetro, no se cambió el objeto.
+:::
+
+### Ejercicio 4 (nivel 2)
+
+Esta función tiene un problema: calcula bien la mediana de tres valores, pero cambia algo que no debería. ¿Qué cambia y cómo se arregla?
+
+```python
+def calcular_mediana(datos):
+    datos.sort()
+    return datos[len(datos) // 2]
+
+
+mediciones = [12.5, 11.9, 12.3]
+print(calcular_mediana(mediciones))
+print(mediciones)
+```
+
+```salida
+12.3
+[11.9, 12.3, 12.5]
+```
+
+:::solucion
+**Paso 1.** `datos.sort()` ordena el objeto que recibió, que es la lista de `mediciones`. Después de la llamada, la lista original quedó ordenada y se perdió el orden en que se midió.
+
+**Paso 2.** `sorted` devuelve una lista nueva y deja la original como estaba:
+
+```python
+def calcular_mediana(datos):
+    ordenados = sorted(datos)
+    return ordenados[len(ordenados) // 2]
+
+
+mediciones = [12.5, 11.9, 12.3]
+print(calcular_mediana(mediciones))
+print(mediciones)
+```
+
+```salida
+12.3
+[12.5, 11.9, 12.3]
+```
+
+**Comprobación.** Ordenados, los valores son 11.9, 12.3 y 12.5; el del medio, de índice $3 // 2 = 1$, es 12.3, igual que antes.
+
+**Respuesta:** la función desordenaba la lista de fuera; con `sorted` la deja intacta.
+:::
+
+### Ejercicio 5 (nivel 3)
+
+Escribe una función `agregar_sin_cambiar(lista, valor)` que devuelva una lista nueva con el valor al final, sin cambiar la lista que recibe. Pruébala con `[1, 2]` y 3, y muestra las dos listas. Debe mostrar:
+
+```salida
+[1, 2]
+[1, 2, 3]
+```
+
+:::solucion
+**Paso 1.** `lista + [valor]` crea una lista nueva: no toca `lista`.
+
+```python
+def agregar_sin_cambiar(lista, valor):
+    return lista + [valor]
+
+
+original = [1, 2]
+nueva = agregar_sin_cambiar(original, 3)
+print(original)
+print(nueva)
+```
+
+```salida
+[1, 2]
+[1, 2, 3]
+```
+
+**Paso 2.** Con `lista.append(valor)` y `return lista`, las dos variables apuntarían al mismo objeto y las dos mostrarían `[1, 2, 3]`.
+
+**Comprobación.** `original` conserva sus 2 elementos y `nueva` tiene 3.
+
+**Respuesta:** `return lista + [valor]`.
+:::
+
+## Resumen
+
+- El parámetro es otro nombre para el mismo objeto que pasaste.
+- Cambiar una lista por dentro (`append`, `sort`, `lista[i] = ...`) se ve fuera.
+- Reasignar el parámetro (`x = ...`) no cambia nada fuera; con números y cadenas siempre pasa eso.
+- Lo que se suele llamar paso por valor y por referencia, en Python es paso por referencia a objeto.
+- Para no tocar la lista de fuera: copia con `[:]`, `sorted` o `lista + [valor]`, y `return`.

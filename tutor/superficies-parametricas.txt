@@ -1,0 +1,174 @@
+# Superficies paramétricas
+
+En la lección "Funciones vectoriales y curvas en el espacio" una curva se describió con un solo parámetro: $\vec{r}(t)$ recorre la curva cuando $t$ avanza. Una superficie es más ancha que una curva y necesita dos parámetros. En esta lección aprendes a escribirla así y a sacar de esa descripción un vector perpendicular a ella, que es lo que piden el área, el flujo y los teoremas de esta unidad.
+
+## La idea
+
+Una superficie paramétrica es una función que a cada par $(u, v)$ de una región $G$ del plano $uv$ le asigna un punto del espacio:
+
+$$ \vec{r}(u, v) = x(u, v)\,\hat{x} + y(u, v)\,\hat{y} + z(u, v)\,\hat{z} $$
+
+Si fijas $v$ y mueves $u$, el punto recorre una curva sobre la superficie. Si fijas $u$ y mueves $v$, recorre otra. Así la superficie queda cubierta por dos familias de curvas, como una red.
+
+:::analogia
+Piensa en un globo terráqueo. Con la latitud fija y la longitud libre recorres un paralelo; con la longitud fija, un meridiano. Dos números, latitud y longitud, ubican cualquier punto de la Tierra. Eso es una superficie con dos parámetros.
+:::
+
+Las derivadas parciales de $\vec{r}$ son los vectores tangentes a esas curvas:
+
+$$ \vec{r}_u = \frac{\partial x}{\partial u}\,\hat{x} + \frac{\partial y}{\partial u}\,\hat{y} + \frac{\partial z}{\partial u}\,\hat{z}, \qquad \vec{r}_v = \frac{\partial x}{\partial v}\,\hat{x} + \frac{\partial y}{\partial v}\,\hat{y} + \frac{\partial z}{\partial v}\,\hat{z} $$
+
+Los dos son tangentes a la superficie. Por eso su producto cruz, que según la lección "Producto cruz" de Física: Mecánica es perpendicular a los dos, es perpendicular a la superficie.
+
+## La fórmula
+
+$$ \vec{N} = \vec{r}_u \times \vec{r}_v \quad \text{es un vector normal a la superficie en el punto } \vec{r}(u, v) $$
+
+Si $\vec{N}$ vale cero en un punto, ahí la parametrización no da normal; suele pasar en una punta o en un polo.
+
+Las superficies que más se usan:
+
+| Superficie | Parámetros | $\vec{r}$ |
+|---|---|---|
+| Plano por $\vec{r}_0$ con direcciones $\vec{a}$ y $\vec{b}$ | $u$, $v$ | $\vec{r}_0 + u\,\vec{a} + v\,\vec{b}$ |
+| Cilindro $x^2 + y^2 = 4$ | $\theta$, $z$ | $2\cos\theta\,\hat{x} + 2\sin\theta\,\hat{y} + z\,\hat{z}$ |
+| Esfera de radio 2 | $\phi$, $\theta$ | $2\sin\phi\cos\theta\,\hat{x} + 2\sin\phi\sin\theta\,\hat{y} + 2\cos\phi\,\hat{z}$ |
+| Cono $z = \sqrt{x^2 + y^2}$ | $r$, $\theta$ | $r\cos\theta\,\hat{x} + r\sin\theta\,\hat{y} + r\,\hat{z}$ |
+| Gráfica $z = f(x, y)$ | $x$, $y$ | $x\,\hat{x} + y\,\hat{y} + f(x, y)\,\hat{z}$ |
+
+Los parámetros del cilindro, la esfera y el cono son los de las lecciones "Coordenadas cilíndricas" y "Coordenadas esféricas", con el radio fijo escrito como número. En la esfera, $0 \le \phi \le \pi$ y $0 \le \theta \le 2\pi$.
+
+Para una gráfica, $\vec{r}_x = \hat{x} + f_x\,\hat{z}$ y $\vec{r}_y = \hat{y} + f_y\,\hat{z}$, y su producto cruz da siempre
+
+$$ \vec{r}_x \times \vec{r}_y = -f_x\,\hat{x} - f_y\,\hat{y} + \hat{z} $$
+
+un vector normal que apunta hacia arriba, porque su componente $\hat{z}$ es 1.
+
+![Un cilindro con una recta vertical y una circunferencia marcadas, y los dos vectores tangentes en su cruce](fig-superficies-parametricas-01.svg)
+<!-- FIGURA:
+Tipo: ilustración, ancho 340, con los ejes y la perspectiva de la §6 del 04e.
+Elementos: ejes x, y y z con punta. El cilindro x² + y² = 4 de z = 0 a z = 3, dibujado con su contorno lateral (las rectas verticales y = −2 y y = 2 del plano x = 0, de z = 0 a z = 3) y sus bordes de abajo y de arriba, las circunferencias de radio 2 en z = 0 y z = 3 dibujadas como elipses de perspectiva. Sobre el cilindro, en doble línea, dos curvas de parámetro: la recta vertical θ = π/4, de (1.414, 1.414, 0) a (1.414, 1.414, 3), y la circunferencia z = 1.5, también como elipse de perspectiva. Las partes de las circunferencias que quedan detrás, en línea discontinua. En el cruce de las dos curvas, el punto (1.414, 1.414, 1.5), sin caja porque está sobre las curvas.
+Valores: marcas en y = 2 y en z = 3, con sus números.
+Flechas: desde el punto de cruce, dos vectores en línea continua: r_θ = (−1.414, 1.414, 0), horizontal y tangente a la circunferencia, de largo 2; y r_z = (0, 0, 1), vertical hacia arriba, de largo 1, dibujado sobre la recta θ = π/4.
+Etiquetas: "x", "y" y "z" junto a las puntas. "r_θ" junto a la punta del vector horizontal. "r_z" junto a la punta del vector vertical. "θ = π/4" junto a la recta vertical, abajo. "z = 1.5" junto a la circunferencia, a la izquierda.
+-->
+
+En la figura, el cilindro del ejemplo 1 con sus dos familias de curvas: rectas verticales, donde $\theta$ está fija, y circunferencias, donde $z$ está fija. En cada cruce, $\vec{r}_\theta$ y $\vec{r}_z$ son tangentes al cilindro.
+
+:::idea
+Una superficie se describe con dos parámetros, $\vec{r}(u, v)$. Los vectores $\vec{r}_u$ y $\vec{r}_v$ son tangentes a ella, y $\vec{r}_u \times \vec{r}_v$ es un vector normal.
+:::
+
+## Ejemplo guiado
+
+### Ejemplo 1. Un cilindro
+
+**Enunciado.** Parametriza el cilindro $x^2 + y^2 = 4$ y halla su vector normal $\vec{r}_\theta \times \vec{r}_z$.
+
+**Paso 1. Parametrizar.** En cilíndricas, el cilindro es $r = 2$: $\vec{r}(\theta, z) = 2\cos\theta\,\hat{x} + 2\sin\theta\,\hat{y} + z\,\hat{z}$.
+
+**Paso 2. Derivar.** $\vec{r}_\theta = -2\sin\theta\,\hat{x} + 2\cos\theta\,\hat{y}$ y $\vec{r}_z = \hat{z}$.
+
+**Paso 3. Producto cruz.**
+
+$$ \vec{r}_\theta \times \vec{r}_z = \begin{vmatrix} \hat{x} & \hat{y} & \hat{z} \\ -2\sin\theta & 2\cos\theta & 0 \\ 0 & 0 & 1 \end{vmatrix} = +\,\hat{x}(2\cos\theta) - \hat{y}(-2\sin\theta) + \hat{z}(0) = 2\cos\theta\,\hat{x} + 2\sin\theta\,\hat{y} $$
+
+**Comprobación.** En $\theta = 0$, el punto es $(2, 0, z)$ y el normal es $2\,\hat{x}$: sale del eje del cilindro hacia afuera. Su magnitud es $\sqrt{4\cos^2\theta + 4\sin^2\theta} = 2$ en todos los puntos.
+
+**Respuesta:** $\boxed{\vec{r}_\theta \times \vec{r}_z = 2\cos\theta\,\hat{x} + 2\sin\theta\,\hat{y}}$
+
+### Ejemplo 2. Una esfera
+
+**Enunciado.** Con $\vec{r}(\phi, \theta) = 2\sin\phi\cos\theta\,\hat{x} + 2\sin\phi\sin\theta\,\hat{y} + 2\cos\phi\,\hat{z}$, halla $\vec{r}_\phi \times \vec{r}_\theta$ en la esfera de radio 2.
+
+**Paso 1. Derivar.**
+
+$$ \vec{r}_\phi = 2\cos\phi\cos\theta\,\hat{x} + 2\cos\phi\sin\theta\,\hat{y} - 2\sin\phi\,\hat{z}, \qquad \vec{r}_\theta = -2\sin\phi\sin\theta\,\hat{x} + 2\sin\phi\cos\theta\,\hat{y} $$
+
+**Paso 2. Producto cruz, componente por componente.**
+
+- $\hat{x}$: $(2\cos\phi\sin\theta)(0) - (-2\sin\phi)(2\sin\phi\cos\theta) = 4\sin^2\phi\cos\theta$.
+- $\hat{y}$, con el signo menos: $-\left[(2\cos\phi\cos\theta)(0) - (-2\sin\phi)(-2\sin\phi\sin\theta)\right] = 4\sin^2\phi\sin\theta$.
+- $\hat{z}$: $(2\cos\phi\cos\theta)(2\sin\phi\cos\theta) - (2\cos\phi\sin\theta)(-2\sin\phi\sin\theta) = 4\sin\phi\cos\phi$.
+
+**Paso 3. Factorizar.** Sale $4\sin\phi$ de las tres:
+
+$$ \vec{r}_\phi \times \vec{r}_\theta = 4\sin\phi\,(\sin\phi\cos\theta\,\hat{x} + \sin\phi\sin\theta\,\hat{y} + \cos\phi\,\hat{z}) $$
+
+Lo que queda en el paréntesis es el punto dividido entre 2, un vector unitario que sale del centro.
+
+**Comprobación.** En $\phi = \dfrac{\pi}{2}$, $\theta = 0$, el punto es $(2, 0, 0)$ y el normal es $4\,\hat{x}$, hacia afuera. Su magnitud es $4\sin\phi$, que vale 0 en los polos, donde todos los meridianos se juntan.
+
+**Respuesta:** $\boxed{\vec{r}_\phi \times \vec{r}_\theta = 4\sin\phi\,(\sin\phi\cos\theta\,\hat{x} + \sin\phi\sin\theta\,\hat{y} + \cos\phi\,\hat{z})}$
+
+## Errores comunes
+
+:::cuidado
+- **Medir $\phi$ desde el plano $xy$.** En esta materia, $\phi$ se mide desde el eje $z$, como en la lección "Coordenadas esféricas". En Teoría Electromagnética las letras $\theta$ y $\phi$ van al revés; aquí se sigue la convención de esta materia.
+- **Cambiar el orden del producto cruz.** $\vec{r}_v \times \vec{r}_u = -\vec{r}_u \times \vec{r}_v$: el normal apunta al otro lado. El orden importa cuando se pide un lado.
+- **Olvidar que el normal puede valer cero.** En el polo de la esfera o la punta del cono, $\vec{r}_u \times \vec{r}_v = \vec{0}$. No es un error de cuentas: la parametrización no da normal ahí.
+:::
+
+## En la práctica
+
+:::practica
+Los programas de dibujo 3D y de simulación guardan las piezas curvas como superficies paramétricas: la carrocería de un carro o el álabe de una turbina son trozos de $\vec{r}(u, v)$ pegados. El normal de cada punto decide cómo se ilumina la pieza en pantalla y hacia dónde empuja el aire sobre ella.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+La superficie $\vec{r}(u, v) = (1 + u)\,\hat{x} + v\,\hat{y} + (2u - v)\,\hat{z}$ es un plano. Halla un vector normal y su ecuación.
+
+:::solucion
+**Paso 1.** $\vec{r}_u = \hat{x} + 2\,\hat{z}$ y $\vec{r}_v = \hat{y} - \hat{z}$.
+
+**Paso 2.** $\vec{r}_u \times \vec{r}_v = \begin{vmatrix} \hat{x} & \hat{y} & \hat{z} \\ 1 & 0 & 2 \\ 0 & 1 & -1 \end{vmatrix} = +\,\hat{x}(0 - 2) - \hat{y}(-1 - 0) + \hat{z}(1 - 0) = -2\,\hat{x} + \hat{y} + \hat{z}$.
+
+**Paso 3.** Con $u = v = 0$ el plano pasa por $(1, 0, 0)$: $-2(x - 1) + y + z = 0$.
+
+**Comprobación.** Con $u = 1$, $v = 0$ sale $(2, 0, 2)$: $-2 + 0 + 2 = 0$. Con $u = 0$, $v = 1$ sale $(1, 1, -1)$: $0 + 1 - 1 = 0$.
+
+**Respuesta:** $\boxed{\vec{N} = -2\,\hat{x} + \hat{y} + \hat{z};\ -2(x - 1) + y + z = 0}$
+:::
+
+### Ejercicio 2 (nivel 2)
+
+Halla $\vec{r}_x \times \vec{r}_y$ para la gráfica $z = x^2 + y$ y evalúalo en el punto $(1, 0, 1)$.
+
+:::solucion
+**Paso 1.** $\vec{r}(x, y) = x\,\hat{x} + y\,\hat{y} + (x^2 + y)\,\hat{z}$, con $\vec{r}_x = \hat{x} + 2x\,\hat{z}$ y $\vec{r}_y = \hat{y} + \hat{z}$.
+
+**Paso 2.** $\vec{r}_x \times \vec{r}_y = \begin{vmatrix} \hat{x} & \hat{y} & \hat{z} \\ 1 & 0 & 2x \\ 0 & 1 & 1 \end{vmatrix} = +\,\hat{x}(0 - 2x) - \hat{y}(1 - 0) + \hat{z}(1 - 0) = -2x\,\hat{x} - \hat{y} + \hat{z}$.
+
+**Paso 3.** En $x = 1$: $-2\,\hat{x} - \hat{y} + \hat{z}$.
+
+**Comprobación.** Con la fórmula de la gráfica, $f_x = 2x$ y $f_y = 1$ dan $-f_x\,\hat{x} - f_y\,\hat{y} + \hat{z}$, lo mismo.
+
+**Respuesta:** $\boxed{\vec{r}_x \times \vec{r}_y = -2x\,\hat{x} - \hat{y} + \hat{z};\ \text{en } (1, 0, 1):\ -2\,\hat{x} - \hat{y} + \hat{z}}$
+:::
+
+### Ejercicio 3 (nivel 3)
+
+El cono $z = \sqrt{x^2 + y^2}$ se parametriza con $\vec{r}(r, \theta) = r\cos\theta\,\hat{x} + r\sin\theta\,\hat{y} + r\,\hat{z}$. Halla $\vec{r}_r \times \vec{r}_\theta$, su magnitud y dónde vale cero.
+
+:::solucion
+**Paso 1.** $\vec{r}_r = \cos\theta\,\hat{x} + \sin\theta\,\hat{y} + \hat{z}$ y $\vec{r}_\theta = -r\sin\theta\,\hat{x} + r\cos\theta\,\hat{y}$.
+
+**Paso 2.** $\vec{r}_r \times \vec{r}_\theta = \begin{vmatrix} \hat{x} & \hat{y} & \hat{z} \\ \cos\theta & \sin\theta & 1 \\ -r\sin\theta & r\cos\theta & 0 \end{vmatrix} = +\,\hat{x}(0 - r\cos\theta) - \hat{y}(0 + r\sin\theta) + \hat{z}(r\cos^2\theta + r\sin^2\theta)$.
+
+**Paso 3.** Queda $-r\cos\theta\,\hat{x} - r\sin\theta\,\hat{y} + r\,\hat{z}$, de magnitud $\sqrt{r^2 + r^2} = r\sqrt{2}$.
+
+**Paso 4.** Vale cero en $r = 0$, la punta del cono. Ahí el cono no es liso y no tiene plano tangente.
+
+**Comprobación.** El normal apunta hacia arriba y hacia el eje. El coseno del ángulo que forma con $\hat{z}$ es $\dfrac{r}{r\sqrt{2}} = \dfrac{1}{\sqrt{2}}$, así que ese ángulo es $\dfrac{\pi}{4}$. Es lo esperado, porque la pared del cono forma $\dfrac{\pi}{4}$ con el eje $z$.
+
+**Respuesta:** $\boxed{\vec{r}_r \times \vec{r}_\theta = -r\cos\theta\,\hat{x} - r\sin\theta\,\hat{y} + r\,\hat{z},\ \text{de magnitud } r\sqrt{2}}$
+:::
+
+## Resumen
+
+- Una superficie paramétrica es $\vec{r}(u, v)$ con $(u, v)$ en una región $G$ del plano $uv$.
+- $\vec{r}_u$ y $\vec{r}_v$ son tangentes a la superficie; $\vec{r}_u \times \vec{r}_v$ es un vector normal.
+- Para una gráfica $z = f(x, y)$, el normal $-f_x\,\hat{x} - f_y\,\hat{y} + \hat{z}$ apunta hacia arriba.

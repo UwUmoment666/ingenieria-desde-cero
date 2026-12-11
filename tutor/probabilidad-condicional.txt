@@ -1,0 +1,205 @@
+# Probabilidad condicional
+
+Una información nueva cambia las probabilidades. Si sabes que una pieza salió de la máquina más vieja, la probabilidad de que sea defectuosa ya no es la de toda la planta. En esta lección aprendes a calcular esa **probabilidad condicional**, a leerla en una tabla y a usarla para encadenar eventos que ocurren uno después de otro.
+
+## La idea
+
+Saber que ocurrió $B$ reduce el mundo de lo posible: ya no importa todo $S$, solo lo que está dentro de $B$. La pregunta "¿qué tan probable es $A$?" pasa a ser "¿qué parte de $B$ es también $A$?".
+
+En la figura, el borde doble marca $B$, el nuevo espacio muestral, y el rayado marca la parte de $A$ que queda dentro de él.
+
+![Diagrama de Venn de A y B con B en doble borde y la intersección rayada](fig-probabilidad-condicional-01.svg)
+
+<!-- FIGURA:
+Tipo: diagrama de Venn, ancho 340.
+Elementos: un rectángulo de línea continua y dentro dos círculos sin relleno que se cortan: A a la izquierda con línea continua sencilla y B a la derecha con línea continua doble (dos trazos paralelos muy juntos). Solo la parte común de A y B lleva rayado diagonal de un solo color.
+Valores: ninguno.
+Flechas: ninguna.
+Etiquetas: "S" en la esquina superior izquierda dentro del rectángulo; "A" arriba a la izquierda del círculo A y "B" arriba a la derecha del círculo B, fuera de los círculos. Debajo del rectángulo, centrado: "P(A | B): parte rayada entre todo B".
+-->
+
+:::analogia
+Es como preguntar qué fracción de un curso aprobó, pero solo entre los que asistieron a todas las clases. Ya no divides entre todo el curso, sino entre los que asistieron.
+:::
+
+## Cómo se escribe
+
+La probabilidad de $A$ **dado** $B$ se escribe $P(A \mid B)$ y, si $P(B) > 0$:
+
+$$ P(A \mid B) = \frac{P(A \cap B)}{P(B)} $$
+
+Con conteos de resultados igualmente probables, es $n(A \cap B)/n(B)$. En una **tabla de contingencia**, la que cuenta cuántos casos hay de cada combinación de dos variables, $P(A \mid B)$ es la celda de $A$ y $B$ entre el total de $B$.
+
+Ojo con el orden: $P(A \mid B)$ y $P(B \mid A)$ casi nunca son iguales, porque dividen entre totales distintos.
+
+**Regla de la multiplicación.** Despejando:
+
+$$ P(A \cap B) = P(B)\,P(A \mid B) = P(A)\,P(B \mid A) $$
+
+Sirve para eventos que ocurren uno tras otro, como sacar piezas de un lote **sin reemplazo** (sin devolver la pieza): la segunda probabilidad se calcula con el lote como quedó después de la primera.
+
+:::idea
+$P(A \mid B) = P(A \cap B)/P(B)$: la parte de $B$ que también es $A$. Al revés, $P(A \cap B) = P(B)\,P(A \mid B)$, que encadena eventos uno tras otro.
+:::
+
+## Ejemplo guiado
+
+**Enunciado.** En una planta se revisaron 200 piezas. La máquina M1 hizo 120 (114 buenas y 6 defectuosas) y la máquina M2 hizo 80 (72 buenas y 8 defectuosas). Se elige una pieza al azar; $D$ es "defectuosa". Calcula $P(D)$, $P(D \mid M2)$ y $P(M2 \mid D)$, y comprueba la regla de la multiplicación con $P(M2 \cap D)$.
+
+**Paso 1. La tabla.**
+
+| | Buena | Defectuosa | Total |
+|---|---|---|---|
+| M1 | 114 | 6 | 120 |
+| M2 | 72 | 8 | 80 |
+| Total | 186 | 14 | 200 |
+
+**Paso 2. Sin condición.** $P(D) = 14/200 = 0.07$.
+
+**Paso 3. Dado M2.** Solo cuentan las 80 de M2: $P(D \mid M2) = 8/80 = 0.1$. Saber que viene de M2 sube la probabilidad de 0.07 a 0.1.
+
+**Paso 4. Al revés.** Solo cuentan las 14 defectuosas: $P(M2 \mid D) = 8/14 \approx 0.5714$.
+
+**Paso 5. Multiplicación.** $P(M2) = 80/200 = 0.4$, así que $P(M2 \cap D) = 0.4 \cdot 0.1 = 0.04$.
+
+**Comprobación.** Contando directo, $P(M2 \cap D) = 8/200 = 0.04$. Y con la fórmula, $P(D \mid M2) = 0.04/0.4 = 0.1$, como en el paso 3.
+
+**Respuesta:** $P(D) = 0.07$, $P(D \mid M2) = 0.1$, $\boxed{P(M2 \mid D) \approx 0.5714}$ y $P(M2 \cap D) = 0.04$.
+
+## Errores comunes
+
+:::cuidado
+- **Confundir $P(A \mid B)$ con $P(B \mid A)$.** En el ejemplo, $P(D \mid M2) = 0.1$ pero $P(M2 \mid D) = 0.5714$.
+- **Dividir entre el total general.** En una condicional se divide entre el total de la condición, no entre 200.
+- **Confundir $P(A \mid B)$ con $P(A \cap B)$.** La intersección divide entre todo $S$; la condicional, solo entre $B$.
+- **Olvidar que sin reemplazo el lote cambia.** Después de sacar una defectuosa de 10 piezas, quedan 9 piezas y una defectuosa menos.
+:::
+
+## En la práctica
+
+:::practica
+En R, una tabla de contingencia se escribe con `matrix`, dando los conteos por columnas, y `dimnames` les pone nombre a las filas y a las columnas. `prop.table(tabla, margin = 1)` divide cada fila entre su total: da las probabilidades condicionales dada la fila. Con `margin = 2` divide cada columna entre el suyo.
+:::
+
+```r
+tabla <- matrix(c(114, 72, 6, 8), nrow = 2)
+dimnames(tabla) <- list(maquina = c("M1", "M2"),
+                        estado = c("buena", "defect"))
+prop.table(tabla, margin = 1)
+prop.table(tabla, margin = 2)
+```
+
+```salida
+       estado
+maquina buena defect
+     M1  0.95   0.05
+     M2  0.90   0.10
+       estado
+maquina     buena    defect
+     M1 0.6129032 0.4285714
+     M2 0.3870968 0.5714286
+```
+
+La primera salida tiene $P(D \mid M2) = 0.1$ en la fila M2; la segunda, $P(M2 \mid D) \approx 0.5714$ en la columna `defect`.
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+Se sabe que $P(B) = 0.4$ y $P(A \cap B) = 0.12$. Calcula $P(A \mid B)$.
+
+:::solucion
+**Paso 1.** $P(A \mid B) = \dfrac{0.12}{0.4} = 0.3$.
+
+**Comprobación.** Con la regla de la multiplicación, $0.4 \cdot 0.3 = 0.12$.
+
+**Respuesta:** $\boxed{P(A \mid B) = 0.3}$
+:::
+
+### Ejercicio 2 (nivel 1)
+
+Un lote tiene 10 piezas, 2 de ellas defectuosas. Se sacan dos, una tras otra, sin reemplazo. ¿Cuál es la probabilidad de que las dos sean defectuosas?
+
+:::solucion
+**Paso 1.** Primera defectuosa: $2/10$.
+
+**Paso 2.** Dado que la primera fue defectuosa, quedan 9 piezas y 1 defectuosa: $1/9$.
+
+**Paso 3.** $P = \dfrac{2}{10} \cdot \dfrac{1}{9} = \dfrac{2}{90} \approx 0.0222$.
+
+**Comprobación.** Contando sin orden: hay $\binom{2}{2} = 1$ pareja de defectuosas entre $\binom{10}{2} = 45$ parejas, y $1/45 \approx 0.0222$.
+
+**Respuesta:** $\boxed{0.0222}$
+:::
+
+### Ejercicio 3 (nivel 2)
+
+De 150 sensores, 90 vienen del proveedor X (81 funcionan y 9 fallan) y 60 del proveedor Y (51 funcionan y 9 fallan). Se elige uno al azar. Calcula $P(\text{falla})$, $P(\text{falla} \mid X)$, $P(\text{falla} \mid Y)$ y $P(Y \mid \text{falla})$.
+
+:::solucion
+**Paso 1.** Fallan $9 + 9 = 18$: $P(\text{falla}) = 18/150 = 0.12$.
+
+**Paso 2.** $P(\text{falla} \mid X) = 9/90 = 0.1$ y $P(\text{falla} \mid Y) = 9/60 = 0.15$.
+
+**Paso 3.** Entre los 18 que fallan, 9 son de Y: $P(Y \mid \text{falla}) = 9/18 = 0.5$.
+
+**Comprobación.** Regla de la multiplicación: $P(Y)\,P(\text{falla} \mid Y) = 0.4 \cdot 0.15 = 0.06 = 9/150$.
+
+**Respuesta:** $0.12$, $0.1$, $0.15$ y $\boxed{P(Y \mid \text{falla}) = 0.5}$.
+:::
+
+### Ejercicio 4 (nivel 2)
+
+Este programa cuenta las piezas de dos turnos. Con la salida, di cuál es la probabilidad de una defectuosa en cada turno y cuál turno es peor. Después calcula $P(\text{nocturno} \mid \text{defectuosa})$ con los conteos.
+
+```r
+t2 <- matrix(c(95, 44, 5, 6), nrow = 2)
+dimnames(t2) <- list(turno = c("diurno", "nocturno"),
+                     estado = c("buena", "defect"))
+t2
+prop.table(t2, margin = 1)
+```
+
+```salida
+          estado
+turno      buena defect
+  diurno      95      5
+  nocturno    44      6
+          estado
+turno      buena defect
+  diurno    0.95   0.05
+  nocturno  0.88   0.12
+```
+
+:::solucion
+**Paso 1.** `margin = 1` divide entre el total de cada turno: $P(\text{defectuosa} \mid \text{diurno}) = 0.05$ y $P(\text{defectuosa} \mid \text{nocturno}) = 0.12$. El nocturno es peor.
+
+**Paso 2.** La otra condicional no está en esa salida: divide entre el total de defectuosas, $5 + 6 = 11$. $P(\text{nocturno} \mid \text{defectuosa}) = 6/11 \approx 0.5455$.
+
+**Comprobación.** Fila nocturno: $6/(44 + 6) = 6/50 = 0.12$, como en la salida.
+
+**Respuesta:** 0.05 en el diurno y 0.12 en el nocturno (peor), y $\boxed{P(\text{nocturno} \mid \text{defectuosa}) \approx 0.5455}$.
+:::
+
+### Ejercicio 5 (nivel 3)
+
+Del lote de 10 piezas con 2 defectuosas se sacan piezas una por una, sin reemplazo, hasta encontrar una defectuosa. ¿Cuál es la probabilidad de que la primera defectuosa salga en la tercera extracción?
+
+:::solucion
+**Paso 1.** Hace falta buena, buena y defectuosa, en ese orden.
+
+**Paso 2.** Primera buena: $8/10$. Segunda buena, dado lo anterior: $7/9$. Tercera defectuosa, con 8 piezas y las 2 defectuosas aún dentro: $2/8$.
+
+**Paso 3.** $P = \dfrac{8}{10} \cdot \dfrac{7}{9} \cdot \dfrac{2}{8} = \dfrac{112}{720} \approx 0.1556$.
+
+**Comprobación.** Hay ${}_{10}P_3 = 720$ ordenamientos de las tres primeras piezas, y los de la forma buena, buena, defectuosa son $8 \cdot 7 \cdot 2 = 112$.
+
+**Respuesta:** $\boxed{0.1556}$
+:::
+
+## Resumen
+
+- $P(A \mid B) = P(A \cap B)/P(B)$: la parte de $B$ que también es $A$.
+- En una tabla de contingencia, la celda entre el total de la condición.
+- $P(A \mid B)$ y $P(B \mid A)$ son distintas.
+- Multiplicación: $P(A \cap B) = P(B)\,P(A \mid B)$; sin reemplazo, cada paso con el lote como quedó.

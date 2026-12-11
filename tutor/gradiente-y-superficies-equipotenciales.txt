@@ -1,0 +1,226 @@
+# Gradiente y superficies equipotenciales
+
+En esta lección aprendes a hacer el camino de vuelta: si conoces el potencial, sacas el campo. Para eso necesitas una herramienta nueva, la derivada, que mide qué tan rápido cambia algo. Con ella se construye el gradiente, y con el gradiente, el campo.
+
+## La idea
+
+En la lección "Potencial eléctrico" el potencial era como la altura y el campo como la pendiente. Piensa ahora en un mapa de montaña con curvas de nivel: cada curva une los puntos que están a la misma altura.
+
+:::analogia
+Si estás en la ladera de un cerro y sueltas una pelota, rueda hacia donde el terreno baja más rápido. Esa dirección siempre cruza las curvas de nivel en ángulo recto: si caminas a lo largo de una curva de nivel, no subes ni bajas. Y donde las curvas están más juntas, la pendiente es más fuerte.
+:::
+
+Con el campo eléctrico pasa exactamente eso. El campo apunta hacia donde el potencial baja más rápido, cruza en ángulo recto las superficies donde el potencial vale lo mismo, y es más fuerte donde esas superficies están más juntas.
+
+## Cómo se escribe
+
+### Cómo se calcula un ritmo de cambio
+
+La **derivada** de $V$ respecto a $x$, que se escribe $\dfrac{dV}{dx}$, dice cuánto cambia $V$ por cada metro que avanzas en $x$, cuando avanzas muy poco. Si $V$ está en voltios y $x$ en metros, la derivada está en V/m.
+
+Derivar es el camino de vuelta de integrar. Lo viste en la lección "Reglas básicas de derivación" de Cálculo de una variable: la derivada de una potencia baja el exponente en uno. Estas son las reglas que vas a usar:
+
+- **Una constante.** La derivada de una constante es 0: lo que no cambia, no tiene ritmo de cambio.
+- **Una potencia.** Baja el exponente adelante y réstale uno: la derivada de $x^n$ es $n \cdot x^{n-1}$. Vale también con exponentes negativos. Por ejemplo, $\dfrac{1}{r} = r^{-1}$, y su derivada es $-1 \cdot r^{-2} = -\dfrac{1}{r^2}$.
+- **Una constante que multiplica** sale fuera: la derivada de $5x^2$ es $5 \cdot 2x = 10x$.
+- **Una suma** se deriva término a término.
+- **El logaritmo.** La derivada de $\ln r$ es $\dfrac{1}{r}$: es el camino de vuelta de la integral de $\dfrac{1}{r}$ de la tabla.
+
+Para comprobar una derivada, intégrala: tienes que volver a la función de partida, salvo una constante.
+
+La **segunda derivada**, $\dfrac{d^2V}{dx^2}$, es derivar dos veces. Por ejemplo, la de $x^3$ es primero $3x^2$ y después $6x$. La vas a necesitar en la lección "Ecuaciones de Poisson y de Laplace".
+
+### La derivada parcial
+
+El potencial suele depender de $x$, $y$ y $z$ a la vez. La **derivada parcial** $\dfrac{\partial V}{\partial x}$ es el ritmo de cambio al moverte solo en $x$: se deriva en $x$ y se tratan $y$ y $z$ como constantes. Por ejemplo, si $V = 3xy$, entonces $\dfrac{\partial V}{\partial x} = 3y$ y $\dfrac{\partial V}{\partial y} = 3x$.
+
+### El gradiente
+
+El **gradiente** de $V$ junta los tres ritmos de cambio en un vector. Se escribe con el símbolo $\nabla$ (nabla):
+
+$$ \nabla V = \frac{\partial V}{\partial x}\,\hat{x} + \frac{\partial V}{\partial y}\,\hat{y} + \frac{\partial V}{\partial z}\,\hat{z} $$
+
+Apunta hacia donde $V$ sube más rápido, y su magnitud es ese ritmo de subida. El campo va al revés, hacia donde el potencial baja:
+
+$$ \vec{E} = -\nabla V $$
+
+En cilíndricas y en esféricas el gradiente lleva factores extra, porque al moverte un ángulo $d\phi$ avanzas $r\,d\phi$ metros. Se dan como dato:
+
+$$ \nabla V = \frac{\partial V}{\partial r}\,\hat{r} + \frac{1}{r}\frac{\partial V}{\partial \phi}\,\hat{\phi} + \frac{\partial V}{\partial z}\,\hat{z} \qquad \text{(cilíndricas)} $$
+
+$$ \nabla V = \frac{\partial V}{\partial r}\,\hat{r} + \frac{1}{r}\frac{\partial V}{\partial \theta}\,\hat{\theta} + \frac{1}{r \sin\theta}\frac{\partial V}{\partial \phi}\,\hat{\phi} \qquad \text{(esféricas)} $$
+
+### Superficies equipotenciales
+
+Una **superficie equipotencial** une los puntos donde el potencial vale lo mismo. Para una carga puntual son esferas con centro en la carga; vistas en un corte, círculos.
+
+- El campo es perpendicular a las superficies equipotenciales en cada punto.
+- Mover una carga a lo largo de una de ellas no cuesta trabajo, porque el potencial no cambia.
+- Donde están más juntas, para el mismo salto de potencial, el campo es más fuerte.
+
+![Superficies equipotenciales y líneas de campo de una carga positiva](fig-gradiente-y-superficies-equipotenciales-01.svg)
+<!-- FIGURA:
+Tipo: ilustración. Una carga puntual, sus equipotenciales y sus líneas de campo.
+Elementos: una carga con el signo + dentro de un círculo pequeño, en el centro de la figura. Cuatro circunferencias de línea discontinua con centro en la carga, de radios 1, 1.5, 3 y 6 en una escala en la que la más grande casi toca el borde de la figura. Ocho líneas de campo rectas de línea continua que salen del borde de la carga hacia fuera, repartidas cada 45 grados, hasta el borde de la figura, cada una con una punta de flecha justo después de la segunda circunferencia, alejándose de la carga.
+Valores: ninguno.
+Flechas: ninguna flecha de corriente. Las puntas de las líneas de campo, ya dichas.
+Etiquetas: "120 V" a la derecha de la carga, entre las líneas de campo de 0 y 45 grados, fuera de la circunferencia de radio 1 y unido a ella por una línea punteada corta. "80 V" y "40 V" entre las líneas de 45 y 90 grados, cada uno por fuera de su circunferencia (radio 1.5 y radio 3). "20 V" arriba a la derecha, junto a la circunferencia de radio 6.
+-->
+
+![Superficies equipotenciales y líneas de campo de dos cargas iguales de signo distinto](fig-gradiente-y-superficies-equipotenciales-02.svg)
+<!-- FIGURA:
+Tipo: ilustración. Dos cargas iguales de signo distinto, sus equipotenciales y algunas líneas de campo.
+Elementos: dos cargas puntuales en la misma horizontal, separadas por la mitad del ancho de la figura: a la izquierda un círculo pequeño con el signo +, a la derecha uno con el signo −. Alrededor de cada carga, dos curvas cerradas de línea discontinua que la rodean: la de dentro casi circular y la de fuera un poco achatada del lado que mira a la otra carga. Una línea recta vertical de línea discontinua a mitad de camino entre las dos cargas, de arriba abajo de la figura. Cinco líneas de campo de línea continua, cada una con una punta de flecha a media línea que apunta de la carga + hacia la carga −: una recta que une las dos cargas por el centro, y cuatro curvas, dos por arriba y dos por abajo, simétricas. Cada línea de campo cruza las curvas discontinuas en ángulo recto.
+Valores: ninguno.
+Flechas: ninguna flecha de corriente. Las puntas de las líneas de campo, ya dichas.
+Etiquetas: junto a la línea vertical discontinua, arriba, a su derecha, "0 V".
+-->
+
+:::idea
+El campo es menos el gradiente del potencial: $\vec{E} = -\nabla V$. Apunta hacia donde el potencial baja más rápido y cruza en ángulo recto las superficies equipotenciales.
+:::
+
+## Ejemplo guiado
+
+### Ejemplo 1. Un potencial en cartesianas
+
+**Enunciado.** En una región el potencial es $V = 50x^2 - 20y$, en voltios, con $x$ e $y$ en metros. Calcula el campo en el punto $(2, 1)\ \text{m}$.
+
+**Paso 1. Deriva en $x$.** El término $-20y$ no tiene $x$: es una constante y su derivada es 0. La de $50x^2$ es $50 \cdot 2x$.
+
+$$ \frac{\partial V}{\partial x} = 100x $$
+
+**Paso 2. Deriva en $y$.** Ahora $50x^2$ es la constante.
+
+$$ \frac{\partial V}{\partial y} = -20 $$
+
+**Paso 3. Deriva en $z$.** No hay $z$: la derivada es 0.
+
+**Paso 4. Evalúa en el punto y cambia el signo.** En $x = 2$, $\dfrac{\partial V}{\partial x} = 200$.
+
+$$ \vec{E} = -(200\,\hat{x} - 20\,\hat{y})\ \text{V/m} = (-200\,\hat{x} + 20\,\hat{y})\ \text{V/m} $$
+
+**Comprobación.** Al avanzar en $x$ desde $x = 2$, el potencial sube, así que el campo tiene que apuntar hacia $-\hat{x}$. Al avanzar en $y$, el potencial baja, así que el campo tiene que apuntar hacia $+\hat{y}$. Coincide.
+
+**Respuesta:** $\boxed{\vec{E} = (-200\,\hat{x} + 20\,\hat{y})\ \text{V/m}}$
+
+### Ejemplo 2. La carga puntual, de vuelta
+
+**Enunciado.** El potencial de una carga puntual es $V = \dfrac{1}{4\pi\varepsilon_0} \cdot \dfrac{Q}{r}$, en esféricas. Saca su campo con el gradiente, y calcúlalo para 6 nC a 300 mm.
+
+**Paso 1. Mira de qué depende $V$.** Solo de $r$. Las derivadas en $\theta$ y en $\phi$ son 0.
+
+**Paso 2. Deriva en $r$.** Lo de delante es una constante. La derivada de $\dfrac{1}{r}$ es $-\dfrac{1}{r^2}$.
+
+$$ \frac{\partial V}{\partial r} = -\frac{1}{4\pi\varepsilon_0} \cdot \frac{Q}{r^2} $$
+
+**Paso 3. Cambia el signo.**
+
+$$ \vec{E} = \frac{1}{4\pi\varepsilon_0} \cdot \frac{Q}{r^2}\,\hat{r} $$
+
+Es el campo de la ley de Coulomb, de vuelta.
+
+**Paso 4. Calcula con los datos sin prefijo,** $Q = 6 \times 10^{-9}\ \text{C}$ y $r = 0.3\ \text{m}$.
+
+$$ E = 8.988 \times 10^{9} \cdot \frac{6 \times 10^{-9}}{0.09}\ \text{V/m} \approx 599.2\ \text{V/m} \approx 599\ \text{V/m} $$
+
+**Comprobación.** En la lección "Potencial eléctrico", el potencial de esta carga a 300 mm era 180 V, y para una carga puntual el campo es el potencial entre la distancia: $\dfrac{179.8}{0.3} \approx 599$. Coincide.
+
+**Respuesta:** $\boxed{E = 599\ \text{V/m}}$, hacia fuera.
+
+## Errores comunes
+
+:::cuidado
+- **Olvidar el signo menos.** $\vec{E} = -\nabla V$. El gradiente apunta cuesta arriba y el campo, cuesta abajo.
+- **Derivar las otras letras en una parcial.** En $\dfrac{\partial V}{\partial x}$, la $y$ y la $z$ son constantes.
+- **Olvidar el $\dfrac{1}{r}$ del gradiente en cilíndricas o en esféricas.** La parte en un ángulo lleva ese factor, porque un ángulo no se mide en metros.
+- **Pensar que campo cero quiere decir potencial cero.** Lo que dice el campo cero es que el potencial no cambia alrededor de ese punto, no que valga cero. En el centro de un anillo cargado el campo es cero y el potencial no.
+- **Dibujar el campo a lo largo de una equipotencial.** El campo siempre la cruza en ángulo recto.
+:::
+
+## En la práctica
+
+:::practica
+En el laboratorio es más fácil medir potenciales que campos: un voltímetro mide diferencias de potencial. Si mides el potencial en una cuadrícula de puntos y dibujas las curvas de igual potencial, el campo sale de ellas: perpendicular a las curvas y más fuerte donde están más juntas.
+
+La tierra de un circuito se diseña para ser casi una equipotencial: en un circuito bien hecho, entre dos puntos de su tierra casi no hay diferencia de potencial.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+En una región el potencial es $V = 300 - 400z$, en voltios, con $z$ en metros. Calcula el campo.
+
+:::solucion
+**Paso 1.** Deriva. El 300 es una constante y su derivada es 0. La de $-400z$ es $-400$. No hay $x$ ni $y$.
+
+$$ \nabla V = -400\,\hat{z}\ \text{V/m} $$
+
+**Paso 2.** Cambia el signo.
+
+$$ \vec{E} = 400\,\hat{z}\ \text{V/m} $$
+
+**Comprobación.** El potencial baja al subir en $z$, así que el campo apunta hacia $+\hat{z}$. Como la derivada no depende de nada, el campo es el mismo en toda la región: es un campo uniforme.
+
+**Respuesta:** $\boxed{\vec{E} = 400\,\hat{z}\ \text{V/m}}$ en toda la región.
+:::
+
+### Ejercicio 2 (nivel 2)
+
+En una región el potencial es $V = 10xy + 5z^2$, en voltios, con las distancias en metros. Calcula el campo y su magnitud en el punto $(1, 2, 3)\ \text{m}$.
+
+:::solucion
+**Paso 1.** Deriva en cada coordenada, tratando las otras como constantes.
+
+$$ \frac{\partial V}{\partial x} = 10y \qquad \frac{\partial V}{\partial y} = 10x \qquad \frac{\partial V}{\partial z} = 10z $$
+
+**Paso 2.** Evalúa en $(1, 2, 3)$: 20, 10 y 30.
+
+**Paso 3.** Cambia el signo.
+
+$$ \vec{E} = (-20\,\hat{x} - 10\,\hat{y} - 30\,\hat{z})\ \text{V/m} $$
+
+**Paso 4.** Calcula la magnitud.
+
+$$ E = \sqrt{20^2 + 10^2 + 30^2}\ \text{V/m} = \sqrt{1400}\ \text{V/m} \approx 37.4\ \text{V/m} $$
+
+**Comprobación.** Integra cada derivada para volver: la de $10y$ en $x$ da $10xy$, la de $10z$ en $z$ da $5z^2$. Se recupera el potencial.
+
+**Respuesta:** $\boxed{\vec{E} = (-20\,\hat{x} - 10\,\hat{y} - 30\,\hat{z})\ \text{V/m}}$, de magnitud $\boxed{37.4\ \text{V/m}}$
+:::
+
+### Ejercicio 3 (nivel 3)
+
+En una región el potencial es $V = \dfrac{100}{r}$, en voltios, con $r$ en metros, en esféricas.
+
+a) Calcula el campo en $r = 0.5\ \text{m}$.
+
+b) Este potencial es el de una carga puntual en el origen. ¿Cuánto vale esa carga?
+
+:::solucion
+**Paso 1.** Solo hay $r$. Deriva: la de $\dfrac{100}{r}$ es $-\dfrac{100}{r^2}$.
+
+**Paso 2.** Cambia el signo.
+
+$$ \vec{E} = \frac{100}{r^2}\,\hat{r}\ \text{V/m} $$
+
+**Paso 3.** Para el literal a), evalúa en $r = 0.5$.
+
+$$ \vec{E} = \frac{100}{0.25}\,\hat{r}\ \text{V/m} = 400\,\hat{r}\ \text{V/m} $$
+
+**Paso 4.** Para el literal b), compara con $V = \dfrac{1}{4\pi\varepsilon_0} \cdot \dfrac{Q}{r}$: tiene que ser $8.988 \times 10^{9} \cdot Q = 100$, en V·m.
+
+$$ Q = \frac{100}{8.988 \times 10^{9}}\ \text{C} \approx 1.113 \times 10^{-8}\ \text{C} \approx 11.1\ \text{nC} $$
+
+**Comprobación.** Con 11.13 nC a 0.5 m, la ley de Coulomb da $8.988 \times 10^{9} \cdot \dfrac{1.113 \times 10^{-8}}{0.25}\ \text{V/m} \approx 400\ \text{V/m}$. Coincide con el literal a).
+
+**Respuesta:** a) $\boxed{\vec{E} = 400\,\hat{r}\ \text{V/m}}$. b) $\boxed{Q = 11.1\ \text{nC}}$
+:::
+
+## Resumen
+
+- La derivada $\dfrac{dV}{dx}$ es el ritmo de cambio de $V$ por cada metro en $x$. La de una constante es 0, la de $x^n$ es $n \cdot x^{n-1}$, las constantes salen fuera, las sumas se derivan término a término y la de $\ln r$ es $\dfrac{1}{r}$.
+- La derivada parcial $\dfrac{\partial V}{\partial x}$ deriva en $x$ con las otras letras como constantes.
+- El gradiente junta las tres parciales en un vector, y el campo es $\vec{E} = -\nabla V$.
+- Las superficies equipotenciales unen puntos de igual potencial. El campo las cruza en ángulo recto, y moverse por ellas no cuesta trabajo.

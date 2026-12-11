@@ -1,0 +1,152 @@
+# Ecuación diferencial de Bernoulli
+
+La ecuación $y' + y = x\,y^2$ se parece a una lineal, pero el $y^2$ lo estropea. Con un cambio de variable bien elegido, se vuelve lineal. El título dice "diferencial" para no confundirla con la ecuación de Bernoulli de los fluidos, que es otra cosa y lleva el nombre de otro miembro de la misma familia de matemáticos.
+
+## La idea
+
+Si divides toda la ecuación entre $y^n$, aparece $y^{1 - n}$ y su derivada casi completa. Llamando $u$ a $y^{1 - n}$, la ecuación en $u$ ya no tiene potencias raras: es lineal.
+
+:::analogia
+Es como un texto en otro idioma que se parece mucho al tuyo: con una sola regla de traducción, palabra por palabra, se vuelve algo que ya sabes leer.
+:::
+
+## Cómo se escribe
+
+Una **ecuación de Bernoulli** es
+
+$$ y' + P(x)\,y = f(x)\,y^n $$
+
+con $n$ cualquier número. Si $n = 0$ o $n = 1$ ya es lineal; si no, divide entre $y^n$:
+
+$$ y^{-n}y' + P(x)\,y^{1 - n} = f(x) $$
+
+Con $u = y^{1 - n}$, la regla de la cadena da $u' = (1 - n)\,y^{-n}y'$, así que $y^{-n}y' = \dfrac{u'}{1 - n}$. Sustituyendo y multiplicando por $1 - n$:
+
+$$ u' + (1 - n)P(x)\,u = (1 - n)f(x) $$
+
+:::idea
+Para $y' + P(x)\,y = f(x)\,y^n$ con $n \neq 0, 1$: cambia a $u = y^{1 - n}$. Queda la lineal $u' + (1 - n)P\,u = (1 - n)f$. Resuélvela con el factor integrante y regresa a $y$.
+:::
+
+Al dividir entre $y^n$ con $n > 0$ se pierde la solución $y = 0$, que cumple la ecuación; revísala aparte.
+
+## Ejemplo guiado
+
+**Enunciado.** Resuelve $y' + y = x\,y^2$.
+
+**Paso 1. Identifica.** $P = 1$, $f = x$, $n = 2$. Cambio $u = y^{1 - 2} = y^{-1}$.
+
+**Paso 2. Ecuación en $u$.** $u' + (1 - 2)(1)\,u = (1 - 2)\,x$, es decir, $u' - u = -x$.
+
+**Paso 3. Factor integrante.** $\mu = e^{-x}$: $(e^{-x}u)' = -x\,e^{-x}$.
+
+**Paso 4. Integra por partes.** $\displaystyle\int -x\,e^{-x}dx = x\,e^{-x} + e^{-x} + c$. Entonces $u = x + 1 + c\,e^x$.
+
+**Paso 5. Regresa.** $y = \dfrac1u = \dfrac{1}{x + 1 + c\,e^x}$. Además, $y = 0$ es solución.
+
+**Comprobación.** Con $c = 0$: $y = \dfrac{1}{x + 1}$, $y' = -\dfrac{1}{(x + 1)^2}$ y $y' + y = \dfrac{-1 + x + 1}{(x + 1)^2} = \dfrac{x}{(x + 1)^2} = x\,y^2$.
+
+**Respuesta:** $\boxed{y = \dfrac{1}{x + 1 + c\,e^x}}$
+
+## Errores comunes
+
+:::cuidado
+- **Olvidar el factor $1 - n$.** Multiplica a $P$ y a $f$ en la ecuación de $u$. Con $n = 2$ es $-1$, y cambia signos.
+- **Quedarse en $u$.** La respuesta es $y$: si $u = y^{-1}$, $y = 1/u$; si $u = y^{1/2}$, $y = u^2$.
+- **Confundirla con la de fluidos.** Esta es una ecuación diferencial; la "Ecuación de Bernoulli" de Física habla de presión y velocidad en un fluido.
+:::
+
+## En la práctica
+
+:::practica
+El modelo logístico de poblaciones, que verás en "Crecimiento y decaimiento", es una ecuación de Bernoulli con $n = 2$. El modelo de von Bertalanffy para el peso de un pez usa $n = \tfrac23$, y se resuelve igual.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+Para cada ecuación di $n$ y la sustitución: (a) $y' - y = y^3$; (b) $y' + \dfrac yx = \sqrt y$; (c) $y' = 2y + y^2$.
+
+:::solucion
+**Paso 1.** (a) $n = 3$, $u = y^{1 - 3} = y^{-2}$.
+
+**Paso 2.** (b) $\sqrt y = y^{1/2}$: $n = \tfrac12$, $u = y^{1/2} = \sqrt y$.
+
+**Paso 3.** (c) $y' - 2y = y^2$: $n = 2$, $u = y^{-1}$.
+
+**Comprobación.** En los tres, $1 - n$ es $-2$, $\tfrac12$ y $-1$.
+
+**Respuesta:** $\boxed{\text{(a) } u = y^{-2};\ \text{(b) } u = \sqrt y;\ \text{(c) } u = y^{-1}}$
+:::
+
+### Ejercicio 2 (nivel 2)
+
+Resuelve $y' + \dfrac yx = y^2$ para $x > 0$.
+
+:::solucion
+**Paso 1.** $n = 2$, $u = y^{-1}$: $u' - \dfrac ux = -1$.
+
+**Paso 2.** $\mu = e^{-\ln x} = \dfrac1x$: $\left(\dfrac ux\right)' = -\dfrac1x$, así que $\dfrac ux = -\ln x + c$.
+
+**Paso 3.** $u = x(c - \ln x)$ y $y = \dfrac{1}{x(c - \ln x)}$.
+
+**Comprobación.** Con $c = 0$: $y = -\dfrac{1}{x\ln x}$. Entonces $y' = \dfrac{\ln x + 1}{(x\ln x)^2}$ y $y' + \dfrac yx = \dfrac{\ln x + 1 - \ln x}{(x\ln x)^2} = y^2$.
+
+**Respuesta:** $\boxed{y = \dfrac{1}{x(c - \ln x)}}$
+:::
+
+### Ejercicio 3 (nivel 2)
+
+Resuelve $y' = y + e^{2x}y^3$.
+
+:::solucion
+**Paso 1.** $y' - y = e^{2x}y^3$: $n = 3$, $u = y^{-2}$.
+
+**Paso 2.** $u' + (-2)(-1)\,u = (-2)\,e^{2x}$, es decir, $u' + 2u = -2e^{2x}$.
+
+**Paso 3.** $\mu = e^{2x}$: $(e^{2x}u)' = -2e^{4x}$, así que $e^{2x}u = -\tfrac12 e^{4x} + c$ y $u = c\,e^{-2x} - \tfrac12 e^{2x}$.
+
+**Comprobación.** $u' + 2u = -2c\,e^{-2x} - e^{2x} + 2c\,e^{-2x} - e^{2x} = -2e^{2x}$.
+
+**Respuesta:** $\boxed{y^{-2} = c\,e^{-2x} - \tfrac12 e^{2x}}$
+:::
+
+### Ejercicio 4 (nivel 2)
+
+Resuelve $y' + 2y = 2\sqrt y$ con $y(0) = 4$.
+
+:::solucion
+**Paso 1.** $n = \tfrac12$, $u = \sqrt y$: $u' + \tfrac12 \cdot 2\,u = \tfrac12 \cdot 2$, es decir, $u' + u = 1$.
+
+**Paso 2.** $u = 1 + c\,e^{-x}$. Dato: $u(0) = \sqrt4 = 2$, así que $c = 1$.
+
+**Paso 3.** $y = u^2 = (1 + e^{-x})^2$.
+
+**Comprobación.** $y' = -2e^{-x}(1 + e^{-x})$; $y' + 2y = (1 + e^{-x})(-2e^{-x} + 2 + 2e^{-x}) = 2(1 + e^{-x}) = 2\sqrt y$. Y $y(0) = 4$.
+
+**Respuesta:** $\boxed{y = (1 + e^{-x})^2}$
+:::
+
+### Ejercicio 5 (nivel 3)
+
+Resuelve $y' = 2y - y^2$ con $y(0) = 1$. ¿A qué valor se acerca $y$ cuando $x$ crece?
+
+:::solucion
+**Paso 1.** $y' - 2y = -y^2$: $n = 2$, $u = y^{-1}$; $u' + 2u = 1$.
+
+**Paso 2.** $u = \tfrac12 + c\,e^{-2x}$. Dato: $u(0) = 1$, así que $c = \tfrac12$ y $u = \dfrac{1 + e^{-2x}}{2}$.
+
+**Paso 3.** $y = \dfrac{2}{1 + e^{-2x}}$. Cuando $x \to \infty$, $e^{-2x} \to 0$ y $y \to 2$.
+
+**Comprobación.** $y(0) = \dfrac22 = 1$. En $x = 2$: $y = 1.964$, cerca de 2.
+
+**Respuesta:** $\boxed{y = \dfrac{2}{1 + e^{-2x}};\ y \to 2}$
+:::
+
+## Resumen
+
+- La ecuación de Bernoulli es $y' + P(x)\,y = f(x)\,y^n$.
+- Con $u = y^{1 - n}$ se vuelve lineal: $u' + (1 - n)P\,u = (1 - n)f$.
+- Se resuelve con el factor integrante y se regresa a $y$.
+- Si $n > 0$, $y = 0$ también es solución.

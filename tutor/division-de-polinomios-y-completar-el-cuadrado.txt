@@ -1,0 +1,231 @@
+# División de polinomios y completar el cuadrado
+
+En esta lección aprendes dos maneras más de reescribir un polinomio. La primera es dividirlo entre otro, como divides números, para quedarte con un cociente y un resto. La segunda es completar el cuadrado: escribir un trinomio como un cuadrado perfecto más un número. Las dos vuelven en la Unidad 1, para las asíntotas oblicuas, y en la Unidad 3, para integrar.
+
+## La idea
+
+Si repartes 17 caramelos entre 5 niños, a cada uno le tocan 3 y sobran 2. Eso se escribe $17 = 5 \cdot 3 + 2$, o también
+
+$$ \frac{17}{5} = 3 + \frac{2}{5} $$
+
+Con polinomios pasa exactamente lo mismo. Al dividir un polinomio entre otro sale un **cociente** y un **resto**, y la fracción queda como "cociente más resto entre divisor". El resto siempre tiene grado menor que el divisor, igual que el 2 es menor que el 5.
+
+:::analogia
+Completar el cuadrado es como acomodar baldosas: tienes unas cuantas y quieres formar un cuadrado perfecto. Si te faltan algunas, las pones y anotas que las debes. Al final tienes un cuadrado más una cuenta pendiente.
+:::
+
+## Cómo se escribe
+
+### División larga
+
+Se divide como con números, término a término:
+
+1. Ordena los dos polinomios de mayor a menor potencia. Si falta una potencia, escribe un 0 en su lugar.
+2. Divide el primer término del dividendo entre el primer término del divisor. Eso es el primer término del cociente.
+3. Multiplica ese término por todo el divisor y réstalo del dividendo.
+4. Repite con lo que quedó, hasta que su grado sea menor que el del divisor. Eso es el resto.
+
+El resultado se escribe:
+
+$$ \frac{p(x)}{d(x)} = q(x) + \frac{r(x)}{d(x)} $$
+
+con $q(x)$ el cociente y $r(x)$ el resto. Aquí $p(x)$, $d(x)$, $q(x)$ y $r(x)$ son solo nombres para los polinomios, para no escribirlos enteros; en la lección siguiente verás que esa forma de escribir tiene un sentido más general. Se comprueba multiplicando: $p(x) = d(x) \cdot q(x) + r(x)$.
+
+### División sintética
+
+Cuando el divisor es de la forma $x - c$, hay un atajo que usa solo los coeficientes:
+
+1. Escribe en una fila los coeficientes del dividendo, con 0 donde falte una potencia. A la izquierda, el número $c$.
+2. Baja el primer coeficiente.
+3. Multiplícalo por $c$, escribe el resultado debajo del siguiente coeficiente y suma.
+4. Repite hasta el final. El último número es el resto; los demás son los coeficientes del cociente, que tiene un grado menos.
+
+Si el resto es 0, entonces $c$ es raíz del polinomio y $x - c$ es uno de sus factores.
+
+![Esquema de la división sintética de 2x³ − 3x² + x − 5 entre x − 2](fig-division-de-polinomios-y-completar-el-cuadrado-01.svg)
+<!-- FIGURA:
+Tipo: ilustración. Un esquema de tres filas de números, de ancho 340.
+Elementos: fila 1: los números 2, −3, 1 y −5, separados en cuatro columnas iguales. A la izquierda de la fila 1, el número 2, separado de los demás por una línea vertical continua que baja hasta la fila 2. Fila 2: columna 1 vacía, y en las columnas 2, 3 y 4 los números 4, 2 y 6. Una línea horizontal continua bajo la fila 2, de lado a lado de las cuatro columnas. Fila 3, debajo de esa línea: 2, 1, 3 y 1. El 1 de la columna 4 de la fila 3 va dentro de un recuadro.
+Valores: los números indicados.
+Flechas: ninguna.
+Etiquetas: a la derecha de la fila 1, "coeficientes"; a la derecha de la fila 3, "cociente y resto". Debajo del recuadro, "resto".
+-->
+
+:::idea
+Dividir un polinomio es lo mismo que dividir números: sale un cociente y un resto de grado menor que el divisor. Completar el cuadrado es sumar y restar lo que falta para que aparezca un cuadrado perfecto.
+:::
+
+### Completar el cuadrado
+
+Un cuadrado perfecto se desarrolla así:
+
+$$ (x + k)^2 = x^2 + 2kx + k^2 $$
+
+Si tienes $x^2 + bx$, el número que juega el papel de $k$ es la mitad de $b$. Te falta $\left(\dfrac{b}{2}\right)^2$ para tener el cuadrado completo, así que lo sumas y lo restas:
+
+$$ x^2 + bx + c = \left(x + \frac{b}{2}\right)^2 + c - \frac{b^2}{4} $$
+
+No tienes que memorizar la fórmula: basta recordar "la mitad de $b$, al cuadrado, se suma y se resta".
+
+Si delante de $x^2$ hay un número $a$, primero se saca de los dos términos con $x$:
+
+$$ ax^2 + bx + c = a\left(x^2 + \frac{b}{a}x\right) + c $$
+
+y se completa el cuadrado dentro del paréntesis, sin olvidar que lo que se resta dentro va multiplicado por $a$.
+
+## Ejemplo guiado
+
+### Ejemplo 1. División sintética
+
+**Enunciado.** Divide $2x^3 - 3x^2 + x - 5$ entre $x - 2$.
+
+**Paso 1. Prepara el esquema.** El divisor es $x - 2$, así que $c = 2$. Los coeficientes son 2, $-3$, 1 y $-5$.
+
+**Paso 2. Baja el primero.** Baja el 2.
+
+**Paso 3. Multiplica y suma, columna a columna.**
+
+- $2 \cdot 2 = 4$; $-3 + 4 = 1$.
+- $1 \cdot 2 = 2$; $1 + 2 = 3$.
+- $3 \cdot 2 = 6$; $-5 + 6 = 1$.
+
+La última fila es 2, 1, 3 y 1, como en la figura.
+
+**Paso 4. Lee el resultado.** El dividendo era de grado 3, así que el cociente es de grado 2, con coeficientes 2, 1 y 3. El resto es 1:
+
+$$ \frac{2x^3 - 3x^2 + x - 5}{x - 2} = 2x^2 + x + 3 + \frac{1}{x - 2} $$
+
+**Comprobación.** $(x - 2)(2x^2 + x + 3) + 1 = 2x^3 + x^2 + 3x - 4x^2 - 2x - 6 + 1 = 2x^3 - 3x^2 + x - 5$. Además, el resto es lo que vale el polinomio en $x = 2$: $16 - 12 + 2 - 5 = 1$.
+
+**Respuesta:** cociente $\boxed{2x^2 + x + 3}$, resto $\boxed{1}$
+
+### Ejemplo 2. Completar el cuadrado
+
+**Enunciado.** Escribe $x^2 - 6x + 13$ como un cuadrado más un número.
+
+**Paso 1. Toma la mitad de $b$.** $b = -6$, la mitad es $-3$ y su cuadrado es 9.
+
+**Paso 2. Suma y resta 9.**
+
+$$ x^2 - 6x + 9 - 9 + 13 = (x - 3)^2 + 4 $$
+
+**Comprobación.** $(x - 3)^2 + 4 = x^2 - 6x + 9 + 4 = x^2 - 6x + 13$.
+
+**Respuesta:** $\boxed{(x - 3)^2 + 4}$
+
+## Errores comunes
+
+:::cuidado
+- **Saltarse un 0** en la división cuando falta una potencia. En $x^3 + 2x - 1$ falta $x^2$: los coeficientes son 1, 0, 2 y $-1$.
+- **Usar el signo equivocado en la división sintética.** Si divides entre $x + 3$, el número del esquema es $-3$, porque $x + 3 = x - (-3)$.
+- **Restar mal en la división larga.** Al restar el producto, cambia el signo de todos sus términos, no solo del primero.
+- **Olvidar el número de fuera** al completar el cuadrado con $a \ne 1$. Lo que restas dentro del paréntesis sale multiplicado por $a$.
+- **Sumar sin restar.** Si sumas $\left(\dfrac{b}{2}\right)^2$, tienes que restarlo también, o cambias el valor de la expresión.
+:::
+
+## En la práctica
+
+:::practica
+En la Unidad 1, una fracción como $\dfrac{x^2 + 1}{x - 1}$ se divide para ver a qué recta se parece cuando $x$ es muy grande: eso será su asíntota oblicua. En la Unidad 3, completar el cuadrado convierte $\dfrac{1}{x^2 - 6x + 13}$ en $\dfrac{1}{(x - 3)^2 + 4}$, que tiene una integral conocida.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+Completa el cuadrado en $x^2 + 4x$.
+
+:::solucion
+**Paso 1.** La mitad de 4 es 2, y su cuadrado es 4.
+
+**Paso 2.** Suma y resta 4: $x^2 + 4x + 4 - 4 = (x + 2)^2 - 4$.
+
+**Comprobación.** $(x + 2)^2 - 4 = x^2 + 4x + 4 - 4 = x^2 + 4x$.
+
+**Respuesta:** $\boxed{(x + 2)^2 - 4}$
+:::
+
+### Ejercicio 2 (nivel 1)
+
+Completa el cuadrado en $2x^2 - 8x + 3$.
+
+:::solucion
+**Paso 1.** Saca el 2 de los términos con $x$: $2(x^2 - 4x) + 3$.
+
+**Paso 2.** Dentro del paréntesis, la mitad de $-4$ es $-2$ y su cuadrado es 4. Suma y resta 4 dentro:
+
+$$ 2(x^2 - 4x + 4 - 4) + 3 = 2(x - 2)^2 - 8 + 3 = 2(x - 2)^2 - 5 $$
+
+El $-4$ salió del paréntesis multiplicado por 2.
+
+**Comprobación.** $2(x - 2)^2 - 5 = 2x^2 - 8x + 8 - 5 = 2x^2 - 8x + 3$.
+
+**Respuesta:** $\boxed{2(x - 2)^2 - 5}$
+:::
+
+### Ejercicio 3 (nivel 2)
+
+Divide $x^3 + 2x - 1$ entre $x^2 + 1$.
+
+:::solucion
+**Paso 1.** El dividendo, con el 0 que falta, es $x^3 + 0x^2 + 2x - 1$. El divisor es de grado 2, así que va división larga.
+
+**Paso 2.** Primer término del cociente: $\dfrac{x^3}{x^2} = x$. Multiplica: $x(x^2 + 1) = x^3 + x$. Resta:
+
+$$ (x^3 + 0x^2 + 2x - 1) - (x^3 + x) = 0x^2 + x - 1 $$
+
+**Paso 3.** Lo que queda, $x - 1$, es de grado 1, menor que el del divisor. Ese es el resto.
+
+$$ \frac{x^3 + 2x - 1}{x^2 + 1} = x + \frac{x - 1}{x^2 + 1} $$
+
+**Comprobación.** $(x^2 + 1) \cdot x + (x - 1) = x^3 + x + x - 1 = x^3 + 2x - 1$.
+
+**Respuesta:** $\boxed{x + \dfrac{x - 1}{x^2 + 1}}$
+:::
+
+### Ejercicio 4 (nivel 2)
+
+Comprueba con división sintética que 1 es raíz de $x^3 - 2x^2 - 5x + 6$ y factoriza el polinomio por completo.
+
+:::solucion
+**Paso 1.** Esquema con $c = 1$ y coeficientes 1, $-2$, $-5$, 6. Baja el 1. Después: $1 \cdot 1 = 1$, $-2 + 1 = -1$; $-1 \cdot 1 = -1$, $-5 - 1 = -6$; $-6 \cdot 1 = -6$, $6 - 6 = 0$.
+
+**Paso 2.** El resto es 0, así que 1 es raíz. El cociente es $x^2 - x - 6$:
+
+$$ x^3 - 2x^2 - 5x + 6 = (x - 1)(x^2 - x - 6) $$
+
+**Paso 3.** Factoriza el trinomio: dos números que multiplicados den $-6$ y sumados $-1$ son $-3$ y 2.
+
+**Comprobación.** $(x - 1)(x - 3)(x + 2)$: primero $(x - 3)(x + 2) = x^2 - x - 6$, y luego $(x - 1)(x^2 - x - 6) = x^3 - x^2 - 6x - x^2 + x + 6 = x^3 - 2x^2 - 5x + 6$.
+
+**Respuesta:** $\boxed{(x - 1)(x - 3)(x + 2)}$
+:::
+
+### Ejercicio 5 (nivel 3)
+
+La ecuación $(x - h)^2 + (y - k)^2 = r^2$ describe una circunferencia de centro $(h, k)$ y radio $r$. Lleva la ecuación $x^2 + y^2 - 4x + 6y - 3 = 0$ a esa forma completando el cuadrado, y da el centro y el radio.
+
+:::solucion
+**Paso 1.** Agrupa los términos de $x$ y los de $y$, y pasa el número al otro lado:
+
+$$ (x^2 - 4x) + (y^2 + 6y) = 3 $$
+
+**Paso 2.** Completa el cuadrado en cada grupo. Para $x$: la mitad de $-4$ es $-2$, su cuadrado es 4. Para $y$: la mitad de 6 es 3, su cuadrado es 9. Lo que sumas a la izquierda lo sumas también a la derecha:
+
+$$ (x^2 - 4x + 4) + (y^2 + 6y + 9) = 3 + 4 + 9 $$
+
+$$ (x - 2)^2 + (y + 3)^2 = 16 $$
+
+**Paso 3.** Compara con la forma dada: $h = 2$, $k = -3$ (porque $y + 3 = y - (-3)$) y $r^2 = 16$, así que $r = 4$.
+
+**Comprobación.** El punto $(6, -3)$ está a 4 del centro, a la derecha. En la ecuación original: $36 + 9 - 24 - 18 - 3 = 0$.
+
+**Respuesta:** $\boxed{(x - 2)^2 + (y + 3)^2 = 16}$, centro $(2, -3)$ y radio 4.
+:::
+
+## Resumen
+
+- Dividir polinomios da cociente y resto: $\dfrac{p(x)}{d(x)} = q(x) + \dfrac{r(x)}{d(x)}$, con el resto de grado menor que el divisor.
+- La división sintética es el atajo para dividir entre $x - c$; si el resto es 0, $c$ es raíz.
+- Completar el cuadrado: la mitad de $b$, al cuadrado, se suma y se resta.
+- Con un número delante de $x^2$, primero se saca, y lo que se resta dentro sale multiplicado por él.

@@ -1,0 +1,192 @@
+# Matriz inversa y la forma Ax = b
+
+En esta lección aprendes qué es la inversa de una matriz cuadrada, cuándo existe y cómo se calcula con el método de Gauss-Jordan. También ves cómo resuelve el sistema $A\vec{x} = \vec{b}$ en un solo paso, y juntas todo lo que ya sabes de las matrices que tienen inversa.
+
+## La idea
+
+Con números, $3x = 6$ se resuelve multiplicando los dos lados por $\frac{1}{3}$, el número que deshace la multiplicación por 3: $\frac{1}{3} \cdot 3 = 1$.
+
+El sistema $A\vec{x} = \vec{b}$ tiene la misma forma, con una matriz en lugar del 3. Si existe una matriz que deshaga lo que hace $A$, se multiplica por ella y $\vec{x}$ queda despejada. Esa matriz es la inversa. No todas las matrices la tienen, igual que el 0 no tiene un número que lo deshaga.
+
+## Cómo se escribe
+
+La **inversa** de una matriz cuadrada $A$ de $n \times n$ es una matriz $A^{-1}$ del mismo tamaño que cumple
+
+$$ A A^{-1} = A^{-1} A = I $$
+
+Si $A$ tiene inversa es **invertible**; en otros libros se dice no singular. Si no la tiene es **singular**. Una matriz cuadrada es invertible exactamente cuando $\det(A)$ es distinto de 0.
+
+**Inversa por Gauss-Jordan.** Escribe $A$ y a su lado la identidad, $[A \mid I]$, y lleva la parte izquierda a la forma escalonada reducida. Si a la izquierda llegas a $I$, a la derecha queda $A^{-1}$. Si a la izquierda aparece una fila de ceros, $A$ no tiene inversa.
+
+$$ [A \mid I] \sim [I \mid A^{-1}] $$
+
+**Fórmula de 2 × 2.** Si $ad - bc$ no es 0:
+
+$$ \begin{bmatrix} a & b \\ c & d \end{bmatrix}^{-1} = \frac{1}{ad - bc} \begin{bmatrix} d & -b \\ -c & a \end{bmatrix} $$
+
+Se cambian de lugar los de la diagonal, se les cambia el signo a los otros dos y se divide entre el determinante.
+
+Existe también una fórmula para cualquier tamaño, con la **matriz adjunta**, $\operatorname{adj}(A)$, que es la transpuesta de la matriz de los cofactores de la lección "Determinantes de cualquier orden por cofactores": $A^{-1} = \dfrac{1}{\det(A)} \operatorname{adj}(A)$. Para matrices de 3 × 3 o más grandes, Gauss-Jordan da menos cuentas.
+
+**Propiedades.** Si $A$ y $B$ son invertibles del mismo tamaño:
+
+- $(AB)^{-1} = B^{-1}A^{-1}$, con el orden al revés, como en la transpuesta;
+- $(A^T)^{-1} = (A^{-1})^T$;
+- $\det(A^{-1}) = \dfrac{1}{\det(A)}$.
+
+**El sistema.** Si $A$ es invertible, se multiplica $A\vec{x} = \vec{b}$ por $A^{-1}$ a la izquierda:
+
+$$ \vec{x} = A^{-1}\vec{b} $$
+
+Así se ve por qué un sistema cuadrado con $\det(A)$ distinto de 0 tiene una sola solución, como se usó en la lección "Sistemas con un parámetro".
+
+:::idea
+Una matriz cuadrada tiene inversa si y solo si su determinante no es 0. La inversa se saca llevando $[A \mid I]$ a $[I \mid A^{-1}]$, y con ella la solución de $A\vec{x} = \vec{b}$ es $\vec{x} = A^{-1}\vec{b}$.
+:::
+
+## Ejemplo guiado
+
+### Ejemplo 1. Inversa de 3 × 3 por Gauss-Jordan
+
+**Enunciado.** Halla la inversa de $A = \begin{bmatrix} 2 & 1 & 0 \\ 1 & 1 & 0 \\ 0 & 1 & 1 \end{bmatrix}$.
+
+**Paso 1. Determinante.** Por la tercera columna, $\det(A) = 1 \cdot \begin{vmatrix} 2 & 1 \\ 1 & 1 \end{vmatrix} = 1$. Tiene inversa.
+
+**Paso 2. Pivote 1 arriba.** Con $F_1 \leftrightarrow F_2$:
+
+$$ \left[\begin{array}{ccc|ccc} 1 & 1 & 0 & 0 & 1 & 0 \\ 2 & 1 & 0 & 1 & 0 & 0 \\ 0 & 1 & 1 & 0 & 0 & 1 \end{array}\right] $$
+
+**Paso 3. Segunda columna.** Con $F_2 \to F_2 - 2F_1$ la fila 2 queda $(0, -1, 0 \mid 1, -2, 0)$, y con $F_2 \to -F_2$, $(0, 1, 0 \mid -1, 2, 0)$.
+
+**Paso 4. Ceros arriba y abajo del segundo pivote.** Con $F_1 \to F_1 - F_2$ y $F_3 \to F_3 - F_2$:
+
+$$ \left[\begin{array}{ccc|ccc} 1 & 0 & 0 & 1 & -1 & 0 \\ 0 & 1 & 0 & -1 & 2 & 0 \\ 0 & 0 & 1 & 1 & -2 & 1 \end{array}\right] $$
+
+A la izquierda está $I$, así que a la derecha está $A^{-1}$.
+
+**Comprobación.** $AA^{-1}$: la fila 1 de $A$ por las columnas de $A^{-1}$ da $(2 - 1 + 0,\ -2 + 2 + 0,\ 0) = (1, 0, 0)$; la fila 2 da $(1 - 1,\ -1 + 2,\ 0) = (0, 1, 0)$; la fila 3 da $(0 - 1 + 1,\ 0 + 2 - 2,\ 1) = (0, 0, 1)$. Sale $I$.
+
+**Respuesta:** $\boxed{A^{-1} = \begin{bmatrix} 1 & -1 & 0 \\ -1 & 2 & 0 \\ 1 & -2 & 1 \end{bmatrix}}$
+
+### Ejemplo 2. Un sistema con la inversa
+
+**Enunciado.** Resuelve $2x + y = 3$, $x + y = 2$, $y + z = 4$.
+
+**Paso 1.** La matriz del sistema es la $A$ del ejemplo 1, con $\vec{b} = \begin{bmatrix} 3 \\ 2 \\ 4 \end{bmatrix}$.
+
+**Paso 2.** $\vec{x} = A^{-1}\vec{b} = \begin{bmatrix} 1 & -1 & 0 \\ -1 & 2 & 0 \\ 1 & -2 & 1 \end{bmatrix}\begin{bmatrix} 3 \\ 2 \\ 4 \end{bmatrix} = \begin{bmatrix} 3 - 2 \\ -3 + 4 \\ 3 - 4 + 4 \end{bmatrix} = \begin{bmatrix} 1 \\ 1 \\ 3 \end{bmatrix}$
+
+**Comprobación.** $2 + 1 = 3$; $1 + 1 = 2$; $1 + 3 = 4$.
+
+**Respuesta:** $\boxed{(x, y, z) = (1, 1, 3)}$
+
+## Todo lo que ya sabes de una matriz invertible
+
+Para una matriz cuadrada $A$ de $n \times n$, las seis frases siguientes dicen lo mismo. Si una es verdadera, son verdaderas todas; si una es falsa, son falsas todas:
+
+1. $A$ tiene inversa.
+2. $\det(A)$ es distinto de 0.
+3. La forma escalonada reducida de $A$ es $I$.
+4. $\operatorname{rango}(A) = n$.
+5. $A\vec{x} = \vec{b}$ tiene una sola solución para cualquier $\vec{b}$.
+6. $A\vec{x} = \vec{0}$ solo tiene la solución trivial.
+
+Esta lista va a crecer en la Unidad 2, en la Unidad 3 y en la Unidad 5, con cosas nuevas que también son equivalentes.
+
+## Errores comunes
+
+:::cuidado
+- **Escribir $\vec{x} = \vec{b}A^{-1}$.** La inversa va a la izquierda, porque $A$ estaba a la izquierda de $\vec{x}$. Además, $\vec{b}A^{-1}$ ni siquiera tiene los tamaños que encajan.
+- **Escribir $(AB)^{-1} = A^{-1}B^{-1}$.** El orden se invierte (ejercicio 5).
+- **Dividir entre una matriz.** No existe $\dfrac{\vec{b}}{A}$. Lo que existe es multiplicar por $A^{-1}$.
+- **Buscar la inversa de una matriz que no es cuadrada.** Solo las cuadradas pueden tener inversa.
+:::
+
+## En la práctica
+
+:::practica
+Calcular la inversa cuesta más cuentas que resolver el sistema con Gauss, así que los programas casi nunca la calculan para resolver un sistema solo. Vale la pena cuando se resuelven muchos sistemas con la misma $A$ y distintos $\vec{b}$, por ejemplo cuando un mismo circuito se prueba con varias fuentes.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+Halla la inversa de $\begin{bmatrix} 3 & 5 \\ 1 & 2 \end{bmatrix}$.
+
+:::solucion
+**Paso 1.** $ad - bc = 6 - 5 = 1$.
+
+**Paso 2.** Cambia el 3 y el 2 de lugar y el signo del 5 y del 1, y divide entre 1.
+
+**Comprobación.** $\begin{bmatrix} 3 & 5 \\ 1 & 2 \end{bmatrix}\begin{bmatrix} 2 & -5 \\ -1 & 3 \end{bmatrix} = \begin{bmatrix} 6 - 5 & -15 + 15 \\ 2 - 2 & -5 + 6 \end{bmatrix} = I$.
+
+**Respuesta:** $\boxed{\begin{bmatrix} 2 & -5 \\ -1 & 3 \end{bmatrix}}$
+:::
+
+### Ejercicio 2 (nivel 1)
+
+¿Por qué $\begin{bmatrix} 1 & 2 \\ 2 & 4 \end{bmatrix}$ no tiene inversa?
+
+:::solucion
+**Paso 1.** $\det = 4 - 4 = 0$.
+
+**Paso 2.** Con Gauss-Jordan sobre $[A \mid I]$, $F_2 \to F_2 - 2F_1$ deja la fila 2 en $(0, 0 \mid -2, 1)$: a la izquierda hay una fila de ceros y no se puede llegar a $I$.
+
+**Comprobación.** La fila 2 es el doble de la fila 1, y por eso el determinante vale 0.
+
+**Respuesta:** $\boxed{\text{Su determinante es 0: es singular}}$
+:::
+
+### Ejercicio 3 (nivel 2)
+
+Halla la inversa de $\begin{bmatrix} 1 & 0 & 2 \\ 2 & 1 & 3 \\ 0 & 1 & -2 \end{bmatrix}$.
+
+:::solucion
+**Paso 1.** En $[A \mid I]$, con $F_2 \to F_2 - 2F_1$ la fila 2 queda $(0, 1, -1 \mid -2, 1, 0)$.
+
+**Paso 2.** Con $F_3 \to F_3 - F_2$ la fila 3 queda $(0, 0, -1 \mid 2, -1, 1)$, y con $F_3 \to -F_3$, $(0, 0, 1 \mid -2, 1, -1)$.
+
+**Paso 3.** Con $F_2 \to F_2 + F_3$ queda $(0, 1, 0 \mid -4, 2, -1)$. Con $F_1 \to F_1 - 2F_3$ queda $(1, 0, 0 \mid 5, -2, 2)$.
+
+**Comprobación.** La fila 1 de $A$ por las columnas de la inversa: $(5 - 4,\ -2 + 2,\ 2 - 2) = (1, 0, 0)$. La fila 2: $(10 - 4 - 6,\ -4 + 2 + 3,\ 4 - 1 - 3) = (0, 1, 0)$. La fila 3: $(-4 + 4,\ 2 - 2,\ -1 + 2) = (0, 0, 1)$.
+
+**Respuesta:** $\boxed{\begin{bmatrix} 5 & -2 & 2 \\ -4 & 2 & -1 \\ -2 & 1 & -1 \end{bmatrix}}$
+:::
+
+### Ejercicio 4 (nivel 2)
+
+Usa la inversa del ejercicio 3 para resolver $x + 2z = 1$, $2x + y + 3z = 0$, $y - 2z = 1$.
+
+:::solucion
+**Paso 1.** La matriz es la del ejercicio 3, con $\vec{b} = (1, 0, 1)$ en columna.
+
+**Paso 2.** $\vec{x} = A^{-1}\vec{b} = \begin{bmatrix} 5 + 0 + 2 \\ -4 + 0 - 1 \\ -2 + 0 - 1 \end{bmatrix} = \begin{bmatrix} 7 \\ -5 \\ -3 \end{bmatrix}$
+
+**Comprobación.** $7 - 6 = 1$; $14 - 5 - 9 = 0$; $-5 + 6 = 1$.
+
+**Respuesta:** $\boxed{(7, -5, -3)}$
+:::
+
+### Ejercicio 5 (nivel 3)
+
+Verdadero o falso. Justifica: si $A$ y $B$ son invertibles, $(AB)^{-1} = A^{-1}B^{-1}$.
+
+:::solucion
+**Paso 1.** Prueba con $A = \begin{bmatrix} 1 & 1 \\ 0 & 1 \end{bmatrix}$ y $B = \begin{bmatrix} 1 & 0 \\ 1 & 1 \end{bmatrix}$. Con la fórmula de 2 × 2, $A^{-1} = \begin{bmatrix} 1 & -1 \\ 0 & 1 \end{bmatrix}$ y $B^{-1} = \begin{bmatrix} 1 & 0 \\ -1 & 1 \end{bmatrix}$.
+
+**Paso 2.** $AB = \begin{bmatrix} 2 & 1 \\ 1 & 1 \end{bmatrix}$, con determinante 1, así que $(AB)^{-1} = \begin{bmatrix} 1 & -1 \\ -1 & 2 \end{bmatrix}$.
+
+**Paso 3.** $A^{-1}B^{-1} = \begin{bmatrix} 2 & -1 \\ -1 & 1 \end{bmatrix}$, que es distinta.
+
+**Comprobación.** $B^{-1}A^{-1} = \begin{bmatrix} 1 & -1 \\ -1 & 2 \end{bmatrix}$, que sí coincide con $(AB)^{-1}$: el orden correcto es el inverso.
+
+**Respuesta:** $\boxed{\text{Falso: } (AB)^{-1} = B^{-1}A^{-1}}$
+:::
+
+## Resumen
+
+- La inversa cumple $AA^{-1} = A^{-1}A = I$, y existe solo si $A$ es cuadrada con $\det(A)$ distinto de 0.
+- Se calcula llevando $[A \mid I]$ a $[I \mid A^{-1}]$, o con la fórmula en el caso de 2 × 2.
+- $(AB)^{-1} = B^{-1}A^{-1}$.
+- Si $A$ es invertible, la solución de $A\vec{x} = \vec{b}$ es $\vec{x} = A^{-1}\vec{b}$, y es única.

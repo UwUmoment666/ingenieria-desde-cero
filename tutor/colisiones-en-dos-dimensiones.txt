@@ -1,0 +1,168 @@
+# Colisiones en dos dimensiones
+
+En esta lección aprendes a resolver choques en los que los cuerpos no van por la misma recta, como dos carros en un cruce o dos discos que se golpean de lado. La cantidad de movimiento es un vector, así que se conserva en cada eje por separado.
+
+## La idea
+
+Cuando dos bolas de billar se golpean de lado, salen en direcciones distintas. Lo que se conserva es el vector cantidad de movimiento: la suma de flechas antes es la misma suma de flechas después. Igual que en la lección "Movimiento en el plano", un vector se trata por componentes, y cada componente se conserva por su cuenta.
+
+:::analogia
+Piensa en dos personas que empujan un carrito, una hacia el norte y otra hacia el este. El carrito sale en diagonal, pero lo que avanza hacia el norte depende solo de quien empuja al norte. En un choque pasa lo mismo: lo que ocurre en el eje x no se mezcla con lo que ocurre en el eje y.
+:::
+
+![Disco que golpea de lado a otro disco quieto](fig-colisiones-en-dos-dimensiones-01.svg)
+<!-- FIGURA:
+Tipo: ilustración, ancho 340.
+Elementos: un eje horizontal x en línea punteada, como línea auxiliar, que se corta al pasar por los discos y pasa por el centro de un círculo, el disco B, en el centro de la figura. A la izquierda, sobre el eje, otro círculo del mismo tamaño, el disco A. A la derecha del disco B, dos círculos del mismo tamaño dibujados con trazo de líneas cortas: uno arriba a la derecha, a 30° por encima del eje, y otro abajo a la derecha, a 60° por debajo del eje, los dos a la misma distancia del centro del disco B. Dos arcos pequeños con los ángulos, uno entre el eje y la dirección del círculo de arriba y otro entre el eje y la dirección del de abajo.
+Valores: "30°" junto al arco de arriba y "60°" junto al de abajo.
+Flechas: una flecha discontinua horizontal hacia la derecha delante del disco A. Una flecha discontinua desde el borde del disco B hacia el círculo de arriba, a 30° por encima del eje, y otra desde el borde del disco B hacia el círculo de abajo, a 60° por debajo, más corta que la de arriba.
+Etiquetas: "A" dentro del disco de la izquierda, "B" dentro del disco del centro, "A" dentro del círculo de arriba y "B" dentro del de abajo. "3 m/s" junto a la flecha horizontal, "v_A,f" junto a la flecha de arriba y "v_B,f" junto a la de abajo.
+-->
+
+## Cómo se escribe
+
+Para dos cuerpos A y B en el plano, la conservación de la cantidad de movimiento son dos ecuaciones:
+
+$$ m_{\text{A}} v_{\text{A,i},x} + m_{\text{B}} v_{\text{B,i},x} = m_{\text{A}} v_{\text{A,f},x} + m_{\text{B}} v_{\text{B,f},x} $$
+
+$$ m_{\text{A}} v_{\text{A,i},y} + m_{\text{B}} v_{\text{B,i},y} = m_{\text{A}} v_{\text{A,f},y} + m_{\text{B}} v_{\text{B,f},y} $$
+
+Kilogramos por metros sobre segundo en cada lado, en cada eje. Si la colisión es elástica, se suma la conservación de la energía cinética, que no se parte por ejes porque la energía no es un vector:
+
+$$ \frac{1}{2} m_{\text{A}} v_{\text{A,i}}^2 + \frac{1}{2} m_{\text{B}} v_{\text{B,i}}^2 = \frac{1}{2} m_{\text{A}} v_{\text{A,f}}^2 + \frac{1}{2} m_{\text{B}} v_{\text{B,f}}^2 $$
+
+- En el plano hay cuatro incógnitas al final (dos componentes de cada velocidad). Con tres ecuaciones, el enunciado siempre tiene que dar un dato más, como un ángulo de salida.
+- **Regla de los 90°.** Si las masas son iguales, el choque es elástico y B está quieto, A y B salen formando 90° entre sí. Con masas iguales, la cantidad de movimiento dice $\vec{v}_{\text{A,i}} = \vec{v}_{\text{A,f}} + \vec{v}_{\text{B,f}}$. Si elevas al cuadrado con el producto punto, que se estudia en la lección "Producto punto" de la Unidad 0, sale $v_{\text{A,i}}^2 = v_{\text{A,f}}^2 + v_{\text{B,f}}^2 + 2\,\vec{v}_{\text{A,f}} \cdot \vec{v}_{\text{B,f}}$. La energía dice que los tres primeros términos ya son iguales, así que $\vec{v}_{\text{A,f}} \cdot \vec{v}_{\text{B,f}} = 0$.
+
+:::idea
+En el plano, la cantidad de movimiento se conserva por componentes: dos ecuaciones, una por eje. La energía cinética, si se conserva, da una tercera.
+:::
+
+## Ejemplo guiado
+
+**Enunciado.** Un disco A de 0.2 kg se desliza a 3 m/s sobre hielo y golpea de lado a un disco B igual que está quieto. La colisión es elástica. A sale a 30° por encima de su dirección inicial. ¿Hacia dónde sale B, y con qué rapidez sale cada uno?
+
+**Paso 1. Dirección de B.** Masas iguales, elástica y B quieto: salen a 90° entre sí. B sale a $90° - 30° = 60°$ por debajo de la dirección inicial.
+
+**Paso 2. Eje y.** Antes no hay cantidad de movimiento en y: $0 = 0.2\, v_{\text{A,f}} \sin 30° - 0.2\, v_{\text{B,f}} \sin 60°$, así que $v_{\text{A,f}} \cdot 0.5 = v_{\text{B,f}} \cdot 0.866$.
+
+**Paso 3. Eje x.** $0.2 \cdot 3 = 0.2\, v_{\text{A,f}} \cos 30° + 0.2\, v_{\text{B,f}} \cos 60°$, es decir, $3 = 0.866\, v_{\text{A,f}} + 0.5\, v_{\text{B,f}}$.
+
+**Paso 4. Resolver.** Del paso 2, $v_{\text{A,f}} = 1.732\, v_{\text{B,f}}$. En el paso 3: $3 = 1.5\, v_{\text{B,f}} + 0.5\, v_{\text{B,f}} = 2\, v_{\text{B,f}}$. Así $v_{\text{B,f}} = 1.50$ m/s y $v_{\text{A,f}} = 2.60$ m/s.
+
+**Comprobación.** Energía: $3^2 = 9$ antes y $2.60^2 + 1.50^2 = 6.75 + 2.25 = 9$ después (en m²/s², con la misma masa en todos los términos). Además, $3 \cos 30° = 2.60$ y $3 \cos 60° = 1.50$: el triángulo de velocidades es rectángulo.
+
+**Respuesta:** $\boxed{\text{B a } 60°\ \text{del otro lado};\ v_{\text{A,f}} = 2.60\ \text{m/s},\ v_{\text{B,f}} = 1.50\ \text{m/s}}$
+
+## Errores comunes
+
+:::cuidado
+- **Sumar rapideces en vez de componentes.** $3 = 2.60 + 1.50$ es falso; lo que se conserva es cada componente.
+- **Partir la energía por ejes.** La energía cinética es un número, sin dirección. Va en una sola ecuación con las rapideces al cuadrado.
+- **Usar la regla de los 90° fuera de su caso.** Solo vale con masas iguales, colisión elástica y B quieto.
+:::
+
+## En la práctica
+
+:::practica
+Los peritos de accidentes de tránsito usan esta idea al revés. Miden las marcas de frenado y hacia dónde terminaron los carros después de un choque en un cruce, y con la conservación por componentes estiman a qué velocidad venía cada uno.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+Un carro de 1000 kg va hacia el este a 20 m/s y otro de 1500 kg va hacia el norte a 10 m/s. Chocan en un cruce y quedan pegados. ¿Con qué velocidad y en qué dirección salen?
+
+![Cruce de dos calles visto desde arriba](fig-colisiones-en-dos-dimensiones-e1.svg)
+<!-- FIGURA:
+Tipo: ilustración, ancho 340.
+Elementos: dos calles que se cruzan en ángulo recto, vistas desde arriba, dibujadas como dos franjas con sus bordes en línea continua: una horizontal y una vertical. Un rectángulo pequeño en la calle horizontal, a la izquierda del cruce, y otro rectángulo un poco más grande en la calle vertical, debajo del cruce. Una rosa de los vientos pequeña en una esquina libre, con las letras N y E.
+Valores: ninguno aparte de las etiquetas.
+Flechas: una flecha discontinua hacia la derecha delante del rectángulo de la izquierda y una flecha discontinua hacia arriba delante del rectángulo de abajo.
+Etiquetas: "A, 1000 kg" debajo de la calle horizontal, junto al rectángulo de la izquierda, "B, 1500 kg" junto al de abajo, "20 m/s" encima de la flecha hacia la derecha y "10 m/s" junto a la flecha hacia arriba.
+-->
+
+:::solucion
+**Paso 1. Ejes.** $x$ hacia el este y $y$ hacia el norte.
+
+**Paso 2. Eje x.** $1000 \cdot 20 = 2500\, v_{\text{f},x}$, así que $v_{\text{f},x} = 8$ m/s.
+
+**Paso 3. Eje y.** $1500 \cdot 10 = 2500\, v_{\text{f},y}$, así que $v_{\text{f},y} = 6$ m/s.
+
+**Paso 4. Rapidez y ángulo.** $v_{\text{f}} = \sqrt{8^2 + 6^2} = 10$ m/s y $\theta = \arctan\dfrac{6}{8} = 36.9°$ al norte del este.
+
+**Comprobación.** Las cantidades de movimiento son $2.0 \times 10^4$ y $1.5 \times 10^4$ kg·m/s: la del este es mayor, así que el ángulo queda más cerca del este que del norte.
+
+**Respuesta:** $\boxed{10\ \text{m/s a } 36.9°\ \text{al norte del este}}$
+:::
+
+### Ejercicio 2 (nivel 2)
+
+Un cuerpo A de 2 kg va a $3\,\hat{x}$ m/s y golpea a un cuerpo B de 1 kg quieto. A sale con $(2\,\hat{x} + \hat{y})$ m/s. ¿Con qué velocidad sale B? ¿La colisión es elástica?
+
+:::solucion
+**Paso 1. Eje x.** $2 \cdot 3 = 2 \cdot 2 + 1\, v_{\text{B,f},x}$, así que $v_{\text{B,f},x} = 2$ m/s.
+
+**Paso 2. Eje y.** $0 = 2 \cdot 1 + 1\, v_{\text{B,f},y}$, así que $v_{\text{B,f},y} = -2$ m/s.
+
+**Paso 3. Energía.** Antes: $\dfrac{1}{2} \cdot 2 \cdot 3^2 = 9$ J. Después: $\dfrac{1}{2} \cdot 2 \cdot (2^2 + 1^2) + \dfrac{1}{2} \cdot 1 \cdot (2^2 + 2^2) = 5 + 4 = 9$ J.
+
+**Comprobación.** La cantidad de movimiento total después es $2(2\,\hat{x} + \hat{y}) + (2\,\hat{x} - 2\,\hat{y}) = 6\,\hat{x}$ kg·m/s, la misma de antes.
+
+**Respuesta:** $\boxed{\vec{v}_{\text{B,f}} = (2\,\hat{x} - 2\,\hat{y})\ \text{m/s; sí es elástica}}$
+:::
+
+### Ejercicio 3 (nivel 2)
+
+Un cuerpo de 3 kg en reposo explota en tres pedazos de 1 kg. Uno sale a 10 m/s en la dirección $+x$ y otro a 10 m/s en la dirección $+y$. ¿Con qué velocidad sale el tercero?
+
+:::solucion
+**Paso 1. Antes.** El cuerpo está quieto: la cantidad de movimiento total es cero, y sigue siéndolo porque la explosión es interna.
+
+**Paso 2. Por ejes.** En x: $10 + 0 + v_x = 0$, así que $v_x = -10$ m/s. En y: $0 + 10 + v_y = 0$, así que $v_y = -10$ m/s.
+
+**Paso 3. Rapidez y ángulo.** $v = \sqrt{10^2 + 10^2} = 14.1$ m/s, apuntando entre $-x$ y $-y$: 225° medidos desde $+x$.
+
+**Comprobación.** Las tres flechas de cantidad de movimiento, puestas una tras otra, cierran un triángulo: la suma es cero.
+
+**Respuesta:** $\boxed{14.1\ \text{m/s a } 225°}$
+:::
+
+### Ejercicio 4 (nivel 3)
+
+En el choque del ejercicio 1, ¿cuánta energía cinética se pierde?
+
+:::solucion
+**Paso 1. Antes.** $K_{\text{i}} = \dfrac{1}{2} \cdot 1000 \cdot 20^2 + \dfrac{1}{2} \cdot 1500 \cdot 10^2 = 200 + 75 = 275$ kJ.
+
+**Paso 2. Después.** $K_{\text{f}} = \dfrac{1}{2} \cdot 2500 \cdot 10^2 = 125$ kJ.
+
+**Paso 3.** Se pierden $275 - 125 = 150$ kJ.
+
+**Comprobación.** Quedaron pegados, así que tenía que perderse energía. Lo que queda, 125 kJ, es justo la energía del movimiento del centro de masa, que no se puede perder.
+
+**Respuesta:** $\boxed{150\ \text{kJ}}$
+:::
+
+### Ejercicio 5 (nivel 3)
+
+Un disco A a 5 m/s golpea de lado a un disco B igual que está quieto. La colisión es elástica y A sale a 40° de su dirección inicial. ¿Hacia dónde sale B y con qué rapidez sale cada uno?
+
+:::solucion
+**Paso 1. Dirección de B.** Por la regla de los 90°, B sale a $90° - 40° = 50°$ del otro lado de la dirección inicial.
+
+**Paso 2. Triángulo de velocidades.** $\vec{v}_{\text{A,i}} = \vec{v}_{\text{A,f}} + \vec{v}_{\text{B,f}}$ con $\vec{v}_{\text{A,f}}$ y $\vec{v}_{\text{B,f}}$ perpendiculares: un triángulo rectángulo con hipotenusa 5 m/s.
+
+**Paso 3.** $v_{\text{A,f}} = 5 \cos 40° = 3.83$ m/s y $v_{\text{B,f}} = 5 \cos 50° = 3.21$ m/s.
+
+**Comprobación.** En y: $3.83 \sin 40° = 2.46$ y $3.21 \sin 50° = 2.46$, se cancelan. Energía: $3.83^2 + 3.21^2 = 14.7 + 10.3 = 25 = 5^2$.
+
+**Respuesta:** $\boxed{\text{B a } 50°\ \text{del otro lado};\ v_{\text{A,f}} = 3.83\ \text{m/s},\ v_{\text{B,f}} = 3.21\ \text{m/s}}$
+:::
+
+## Resumen
+
+- En el plano, la cantidad de movimiento se conserva en x y en y por separado.
+- La energía cinética, si se conserva, da una sola ecuación más, con rapideces.
+- Masas iguales, elástica y B quieto: salen a 90° entre sí.

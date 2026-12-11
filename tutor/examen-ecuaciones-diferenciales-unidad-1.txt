@@ -1,0 +1,234 @@
+# Ejercicios tipo examen: Unidad 1
+
+En las lecciones de la Unidad 1, cada ejercicio usaba un solo criterio o una sola serie. Un examen los mezcla: tienes que elegir el criterio sin que te lo digan, cortar una serie con un error dado y usar una serie de potencias para sumar otra que parece no tener nada que ver. Son ocho problemas y están hechos para que cueste.
+
+## Cómo usar esta página
+
+- Resuelve cada ejercicio en papel antes de abrir su solución. Si te atascas más de veinte minutos en un literal, abre la solución, lee solo ese paso y sigue por tu cuenta.
+- Los literales están encadenados: casi siempre necesitas el resultado de uno para el siguiente.
+- Antes de clasificar una serie, di en una frase qué criterio vas a usar y por qué. Es lo que más se evalúa.
+- Comprueba una suma con una suma parcial grande y un intervalo con un punto dentro y uno fuera.
+- En los de verdadero o falso, un contraejemplo basta para "falso". Para "verdadero" hace falta una razón que valga siempre.
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 3)
+
+Sea la sucesión $a_1 = 1$, $a_{n+1} = \dfrac{a_n + 8}{3}$.
+
+a) Calcula $a_2$, $a_3$ y $a_4$.
+
+b) Muestra que si $a_n < 4$, entonces $a_{n+1} < 4$ y $a_{n+1} > a_n$. Concluye que la sucesión es creciente y acotada.
+
+c) Halla su límite.
+
+d) ¿Qué pasaría si empezara en $a_1 = 7$? Di si sube o baja, si está acotada y a qué converge.
+
+![Las dos sucesiones del ejercicio 1](fig-examen-ecuaciones-diferenciales-unidad-1-e1.svg)
+<!-- FIGURA:
+Tipo: gráfica, ancho 340. Eje horizontal n de 0 a 6.5, eje vertical de 0 a 8, sin unidad. Marcas en n = 1, 2, ..., 6 y en 2, 4, 6 y 8 del eje vertical, con números.
+Elementos: dos grupos de puntos sueltos (no unidos por ninguna línea). Puntos rellenos en (1, 1), (2, 3), (3, 3.667), (4, 3.889), (5, 3.963) y (6, 3.988). Puntos vacíos, del mismo tamaño, en (1, 7), (2, 5), (3, 4.333), (4, 4.111), (5, 4.037) y (6, 4.012). La recta horizontal y = 4 en línea discontinua, de n = 0 a n = 6.5.
+Valores: ninguno aparte de los puntos.
+Flechas: ninguna.
+Etiquetas: "n" junto al extremo derecho del eje horizontal; "aₙ", con la n como subíndice, encima del extremo superior del eje vertical. "a₁ = 1" junto al punto (1, 1), a su derecha, y "a₁ = 7" junto al punto (1, 7), a su derecha, con el 1 como subíndice en los dos. "y = 4" encima de la recta discontinua, junto a su extremo derecho.
+-->
+
+:::solucion
+**Paso 1 (a).** $a_2 = \dfrac{1 + 8}{3} = 3$, $a_3 = \dfrac{3 + 8}{3} = \dfrac{11}{3}$, $a_4 = \dfrac{11/3 + 8}{3} = \dfrac{35}{9}$.
+
+**Paso 2 (b), la cota.** Si $a_n < 4$, entonces $a_n + 8 < 12$ y $a_{n+1} < \dfrac{12}{3} = 4$.
+
+**Paso 3 (b), la monotonía.** $a_{n+1} - a_n = \dfrac{a_n + 8}{3} - a_n = \dfrac{8 - 2a_n}{3}$, que es positivo cuando $a_n < 4$.
+
+**Paso 4 (b), conclusión.** $a_1 = 1 < 4$; por el paso 2, $a_2 < 4$, y así cada término queda bajo 4. Por el paso 3, cada uno es mayor que el anterior. Creciente y acotada ($1 \le a_n < 4$): converge.
+
+**Paso 5 (c).** Con $L$ el límite, $L = \dfrac{L + 8}{3}$, así que $3L = L + 8$ y $L = 4$.
+
+**Paso 6 (d).** Con $a_1 = 7 > 4$ todo se invierte: si $a_n > 4$, entonces $a_{n+1} > 4$ y $a_{n+1} - a_n = \dfrac{8 - 2a_n}{3} < 0$. Es decreciente y acotada inferiormente por 4, así que converge, y la ecuación del paso 5 da otra vez $L = 4$. En la figura, los puntos vacíos bajan hacia 4.
+
+**Comprobación.** $a_4 = \tfrac{35}{9} \approx 3.889 < 4$, y con $a_1 = 7$: $a_2 = 5$, $a_3 = \tfrac{13}{3} \approx 4.333$, bajando hacia 4.
+
+**Respuesta:** a) $\boxed{3,\ \tfrac{11}{3},\ \tfrac{35}{9}}$ b) creciente y $1 \le a_n < 4$ c) $\boxed{4}$ d) $\boxed{\text{decreciente, acotada por 4, converge a 4}}$
+:::
+
+### Ejercicio 2 (nivel 3)
+
+Sea la serie $\displaystyle\sum_{n=1}^{\infty} \frac{1}{n(n + 2)}$.
+
+a) Escribe el término con fracciones parciales.
+
+b) Halla una fórmula para $S_n$.
+
+c) Halla la suma de la serie.
+
+d) ¿Cuál es el menor $n$ para el que $S - S_n < 0.01$?
+
+:::solucion
+**Paso 1 (a).** $\dfrac{1}{n(n + 2)} = \dfrac{1}{2}\left(\dfrac1n - \dfrac{1}{n + 2}\right)$.
+
+**Paso 2 (b).** La resta salta de dos en dos. Sobreviven $1$ y $\tfrac12$ al principio y $-\dfrac{1}{n + 1}$, $-\dfrac{1}{n + 2}$ al final: $S_n = \dfrac12\left(\dfrac32 - \dfrac{1}{n + 1} - \dfrac{1}{n + 2}\right)$.
+
+**Paso 3 (c).** Los dos últimos términos van a 0: $S = \dfrac12 \cdot \dfrac32 = \dfrac34$.
+
+**Paso 4 (d).** $S - S_n = \dfrac12\left(\dfrac{1}{n + 1} + \dfrac{1}{n + 2}\right) < 0.01$ pide $\dfrac{1}{n + 1} + \dfrac{1}{n + 2} < 0.02$.
+
+**Paso 5 (d).** Con $n = 98$: $\tfrac{1}{99} + \tfrac{1}{100} \approx 0.0201$, no alcanza. Con $n = 99$: $\tfrac{1}{100} + \tfrac{1}{101} \approx 0.0199$, sí.
+
+**Comprobación.** $S_2 = \tfrac13 + \tfrac18 = \tfrac{11}{24}$, y la fórmula da $\tfrac12\left(\tfrac32 - \tfrac13 - \tfrac14\right) = \tfrac{11}{24}$.
+
+**Respuesta:** a) $\dfrac12\left(\dfrac1n - \dfrac{1}{n + 2}\right)$ b) $S_n = \dfrac12\left(\dfrac32 - \dfrac{1}{n + 1} - \dfrac{1}{n + 2}\right)$ c) $\boxed{\dfrac34}$ d) $\boxed{n = 99}$
+:::
+
+### Ejercicio 3 (nivel 3)
+
+Sueltas una pelota desde 3 m. En cada rebote sube una fracción $r$ de la altura anterior.
+
+a) Con $r = \tfrac23$, halla la distancia vertical total que recorre.
+
+b) ¿Qué $r$ haría que la distancia total fuera 21 m?
+
+c) ¿Qué pasaría con $r = 1$?
+
+d) Aparte: escribe $0.41818\ldots$ (el 18 se repite) como fracción.
+
+:::solucion
+**Paso 1 (a).** Baja 3 m. Cada rebote sube y baja su altura; las alturas son $3r, 3r^2, \dots$, geométrica de primer término $3r = 2\ \text{m}$ y razón $\tfrac23$. Total: $3\ \text{m} + 2 \cdot \dfrac{2\ \text{m}}{1 - 2/3} = 3\ \text{m} + 12\ \text{m} = 15\ \text{m}$.
+
+**Paso 2 (b).** En general, total $= 3 + 2 \cdot \dfrac{3r}{1 - r}$ (en metros). Iguala a 21: $\dfrac{6r}{1 - r} = 18$, así que $6r = 18 - 18r$ y $r = \dfrac34$.
+
+**Paso 3 (c).** Con $r = 1$ rebota siempre a 3 m: la razón no cumple $\lvert r \rvert < 1$ y la serie diverge. La distancia crece sin tope.
+
+**Paso 4 (d).** $0.41818\ldots = 0.4 + 0.01818\ldots = \dfrac25 + \dfrac{18/1000}{1 - 1/100} = \dfrac25 + \dfrac{18}{990} = \dfrac25 + \dfrac1{55} = \dfrac{23}{55}$.
+
+**Comprobación.** Con $r = \tfrac34$: $3 + 2 \cdot \dfrac{2.25}{0.25} = 3 + 18 = 21$. Y $23 \div 55 = 0.41818\ldots$
+
+**Respuesta:** a) $\boxed{15\ \text{m}}$ b) $\boxed{r = \tfrac34}$ c) la distancia crece sin tope d) $\boxed{\dfrac{23}{55}}$
+:::
+
+### Ejercicio 4 (nivel 3)
+
+Clasifica cada serie como convergente o divergente, y di qué criterio usas. Si es alternante, di si converge absoluta o condicionalmente.
+
+a) $\displaystyle\sum_{n=1}^{\infty} \frac{n + 1}{n\sqrt n}$ b) $\displaystyle\sum_{n=1}^{\infty} (-1)^n \frac{n}{n^2 + 3}$ c) $\displaystyle\sum_{n=1}^{\infty} \frac{2^n\,n!}{n^n}$ d) $\displaystyle\sum_{n=1}^{\infty} \left(1 - \frac1n\right)^{n^2}$ e) $\displaystyle\sum_{n=1}^{\infty} \ln\left(1 + \frac{1}{n^2}\right)$
+
+:::solucion
+**Paso 1 (a).** Cociente de potencias: compara con $\dfrac{1}{\sqrt n}$. $\dfrac{n + 1}{n^{3/2}} \cdot n^{1/2} = \dfrac{n + 1}{n} \to 1$. Como $\sum 1/\sqrt n$ diverge ($p = \tfrac12$), diverge.
+
+**Paso 2 (b), sin signos.** $\dfrac{n}{n^2 + 3}$ frente a $\dfrac1n$: el cociente $\dfrac{n^2}{n^2 + 3} \to 1$, así que $\sum \lvert a_n \rvert$ diverge.
+
+**Paso 3 (b), Leibniz.** Con $f(x) = \dfrac{x}{x^2 + 3}$, $f'(x) = \dfrac{3 - x^2}{(x^2 + 3)^2} < 0$ para $x > \sqrt3$: decrece desde $n = 2$ ($b_1 = \tfrac14 < b_2 = \tfrac27$, y después baja). Va a 0. Converge: condicional.
+
+**Paso 4 (c).** Factorial: razón. $\dfrac{2^{n+1}(n + 1)!}{(n + 1)^{n+1}} \cdot \dfrac{n^n}{2^n\,n!} = 2\left(\dfrac{n}{n + 1}\right)^n = \dfrac{2}{(1 + 1/n)^n} \to \dfrac2e \approx 0.736 < 1$. Converge.
+
+**Paso 5 (d).** Todo a la $n$: raíz. $\sqrt[n]{a_n} = \left(1 - \dfrac1n\right)^n \to e^{-1} \approx 0.368 < 1$. Converge.
+
+**Paso 6 (e).** Compara con $\dfrac{1}{n^2}$: con $u = \dfrac{1}{n^2} \to 0$, $\dfrac{\ln(1 + u)}{u} \to 1$ (L'Hôpital). Como $\sum 1/n^2$ converge, converge.
+
+**Comprobación.** En (b), $b_3 = \tfrac{3}{12} = 0.25 < b_2 \approx 0.286$: ya baja. En (e), $\ln(1 + 0.01) \approx 0.00995$, casi $0.01$.
+
+**Respuesta:** a) $\boxed{\text{diverge}}$ b) $\boxed{\text{condicional}}$ c) $\boxed{\text{converge}}$ d) $\boxed{\text{converge}}$ e) $\boxed{\text{converge}}$
+:::
+
+### Ejercicio 5 (nivel 3)
+
+a) Halla la serie de Maclaurin de $\cos(x^2)$.
+
+b) Estima $\displaystyle\int_0^1 \cos(x^2)\,dx$ con un error menor que 0.001. Di cuántos términos usaste y por qué basta.
+
+c) Calcula $\displaystyle\lim_{x \to 0} \frac{1 - \cos(x^2)}{x^4}$ con la serie.
+
+:::solucion
+**Paso 1 (a).** Cambia $x$ por $x^2$ en la serie del coseno: $\cos(x^2) = \displaystyle\sum_{n=0}^{\infty} (-1)^n \frac{x^{4n}}{(2n)!} = 1 - \frac{x^4}{2} + \frac{x^8}{24} - \frac{x^{12}}{720} + \cdots$, para todo $x$.
+
+**Paso 2 (b).** Integra término a término de 0 a 1: $1 - \dfrac{1}{10} + \dfrac{1}{216} - \dfrac{1}{9360} + \cdots$ (cada término es $\dfrac{1}{(4n + 1)(2n)!}$).
+
+**Paso 3 (b).** Es alternante con términos que decrecen. El cuarto, $\tfrac{1}{9360} \approx 0.000107$, ya es menor que 0.001: basta con tres. $1 - \dfrac1{10} + \dfrac1{216} = \dfrac{1080 - 108 + 5}{1080} = \dfrac{977}{1080} \approx 0.9046$, con error menor que 0.000107.
+
+**Paso 4 (c).** $1 - \cos(x^2) = \dfrac{x^4}{2} - \dfrac{x^8}{24} + \cdots$. Entre $x^4$: $\dfrac12 - \dfrac{x^4}{24} + \cdots \to \dfrac12$.
+
+**Comprobación.** Un programa da $\int_0^1 \cos(x^2)\,dx \approx 0.90452$, a menos de 0.0001 de 0.9046.
+
+**Respuesta:** a) $\displaystyle\sum_{n=0}^{\infty} (-1)^n \frac{x^{4n}}{(2n)!}$ b) $\boxed{\dfrac{977}{1080} \approx 0.9046}$ con tres términos c) $\boxed{\dfrac12}$
+:::
+
+### Ejercicio 6 (nivel 3)
+
+Sea $\displaystyle\sum_{n=1}^{\infty} \frac{(x + 2)^n}{\sqrt n\,4^n}$.
+
+a) Halla el centro y el radio de convergencia.
+
+b) Estudia los dos extremos y da el intervalo de convergencia.
+
+c) ¿En cuál de los extremos converge condicionalmente?
+
+d) ¿Qué cambiaría si en el denominador estuviera $n^2$ en vez de $\sqrt n$?
+
+:::solucion
+**Paso 1 (a).** Centro $-2$. Razón: $\sqrt{\dfrac{n}{n + 1}} \cdot \dfrac{\lvert x + 2 \rvert}{4} \to \dfrac{\lvert x + 2 \rvert}{4}$. Converge si $\lvert x + 2 \rvert < 4$: $R = 4$, de $-6$ a 2.
+
+**Paso 2 (b), $x = 2$.** $x + 2 = 4$: queda $\sum \dfrac{1}{\sqrt n}$, serie p con $p = \tfrac12$: diverge.
+
+**Paso 3 (b), $x = -6$.** $x + 2 = -4$: queda $\sum \dfrac{(-1)^n}{\sqrt n}$, que converge por Leibniz.
+
+**Paso 4 (c).** En $x = -6$ converge, pero sin signos es $\sum 1/\sqrt n$, que diverge: es condicional.
+
+**Paso 5 (d).** El radio no cambia (la razón da el mismo límite). En los extremos quedarían $\sum \dfrac1{n^2}$ y $\sum \dfrac{(-1)^n}{n^2}$, que convergen las dos, absolutamente: el intervalo sería $[-6, 2]$.
+
+**Comprobación.** Un punto fuera, $x = 3$: $\dfrac{(5/4)^n}{\sqrt n}$ no va a 0, diverge. Un punto dentro, $x = 0$: $\sum \dfrac{1}{\sqrt n\,2^n}$ converge por comparación con $\left(\tfrac12\right)^n$.
+
+**Respuesta:** a) $\boxed{\text{centro } -2,\ R = 4}$ b) $\boxed{[-6, 2)}$ c) en $x = -6$ d) $\boxed{[-6, 2]}$, mismo radio
+:::
+
+### Ejercicio 7 (nivel 3)
+
+Sea $f(x) = \dfrac{1}{4 + x^2}$.
+
+a) Escribe $f$ como serie de potencias y halla su radio.
+
+b) Integra de 0 a $x$ y halla la serie de $\dfrac12 \arctan\dfrac{x}{2}$.
+
+c) Usa b) para hallar la suma exacta de $\displaystyle\sum_{n=0}^{\infty} \frac{(-1)^n}{(2n + 1)\,4^n}$, y estímala con tres términos acotando el error.
+
+:::solucion
+**Paso 1 (a).** $\dfrac{1}{4 + x^2} = \dfrac14 \cdot \dfrac{1}{1 + x^2/4} = \dfrac14 \displaystyle\sum_{n=0}^{\infty} \left(-\frac{x^2}{4}\right)^n = \sum \frac{(-1)^n x^{2n}}{4^{n+1}}$, si $\dfrac{x^2}{4} < 1$: $R = 2$.
+
+**Paso 2 (b).** $\displaystyle\int_0^x \frac{dt}{4 + t^2} = \frac12\arctan\frac{x}{2}$ (con $t = 2u$). Término a término: $\displaystyle\sum \frac{(-1)^n x^{2n+1}}{(2n + 1)4^{n+1}}$, con el mismo radio.
+
+**Paso 3 (c).** Con $x = 1$, dentro del radio: $\dfrac12\arctan\dfrac12 = \displaystyle\sum \frac{(-1)^n}{(2n + 1)4^{n+1}} = \frac14 \sum \frac{(-1)^n}{(2n + 1)4^n}$. Multiplica por 4: la suma pedida es $2\arctan\dfrac12$.
+
+**Paso 4 (c).** Tres términos: $1 - \dfrac1{12} + \dfrac{1}{80} = \dfrac{240 - 20 + 3}{240} = \dfrac{223}{240} \approx 0.9292$. Es alternante y decrece: el error es menor que el cuarto término, $\dfrac{1}{7 \cdot 64} = \dfrac1{448} \approx 0.00223$.
+
+**Comprobación.** $2\arctan 0.5 \approx 0.9273$, a 0.0019 de 0.9292, dentro de la cota.
+
+**Respuesta:** a) $\displaystyle\sum \frac{(-1)^n x^{2n}}{4^{n+1}}$, $\boxed{R = 2}$ b) $\displaystyle\sum \frac{(-1)^n x^{2n+1}}{(2n + 1)4^{n+1}}$ c) $\boxed{2\arctan\tfrac12 \approx 0.9273}$, estimación $\tfrac{223}{240}$ con error menor que 0.00223
+:::
+
+### Ejercicio 8 (nivel 3)
+
+Verdadero o falso. Justifica cada uno.
+
+a) Si $\sum a_n$ converge y $\sum b_n$ diverge, entonces $\sum (a_n + b_n)$ diverge.
+
+b) Si $a_n > 0$ y $\lim \dfrac{a_{n+1}}{a_n} = 1$, la serie $\sum a_n$ diverge.
+
+c) Si $\sum c_n x^n$ converge en $x = 3$, entonces converge en $x = -2$.
+
+d) Si $\sum a_n$ converge condicionalmente, entonces $\sum a_n^2$ converge.
+
+e) $e^{(1 + i)\pi}$ es un número real negativo.
+
+:::solucion
+**Paso 1 (a).** Si $\sum (a_n + b_n)$ convergiera, por linealidad $\sum b_n = \sum (a_n + b_n) - \sum a_n$ convergería, y no lo hace. Verdadero.
+
+**Paso 2 (b).** $\sum \dfrac1{n^2}$ tiene $\dfrac{a_{n+1}}{a_n} = \dfrac{n^2}{(n + 1)^2} \to 1$ y converge. Falso: con $L = 1$ el criterio no decide.
+
+**Paso 3 (c).** Si converge en $x = 3$, el radio cumple $R \ge 3$. Como $\lvert -2 \rvert = 2 < 3 \le R$, $x = -2$ está dentro: converge (absolutamente). Verdadero.
+
+**Paso 4 (d).** $a_n = \dfrac{(-1)^n}{\sqrt n}$ converge condicionalmente, pero $a_n^2 = \dfrac1n$ y la armónica diverge. Falso.
+
+**Paso 5 (e).** $e^{(1 + i)\pi} = e^{\pi}(\cos\pi + i\sin\pi) = -e^{\pi}$, real y negativo. Verdadero.
+
+**Comprobación.** En (e), $-e^\pi \approx -23.1$. En (b), $\sum 1/n^2$ es serie p con $p = 2$.
+
+**Respuesta:** a) $\boxed{\text{Verdadero}}$ b) $\boxed{\text{Falso}}$ c) $\boxed{\text{Verdadero}}$ d) $\boxed{\text{Falso}}$ e) $\boxed{\text{Verdadero}}$
+:::

@@ -1,0 +1,254 @@
+# Capacitancia e inductancia
+
+En "Elementos pasivos" conociste el capacitor y el inductor, y quedaron guardados porque en corriente continua (DC) no hacían falta. En corriente alterna (AC) sí. En esta lección aprendes la cantidad de cada uno, su ley y qué hacen cuando el voltaje es una sinusoide.
+
+## La idea
+
+En un resistor, el voltaje y la corriente van juntos en cada instante: si uno sube, el otro sube en ese mismo momento. Eso es la ley de Ohm.
+
+El capacitor y el inductor no funcionan así. No les importa cuánto vale una cantidad, sino qué tan rápido está cambiando.
+
+- Por un capacitor pasa corriente solo mientras su voltaje cambia. Si el voltaje se queda quieto, la corriente es cero.
+- En un inductor hay voltaje solo mientras su corriente cambia. Si la corriente se queda quieta, el voltaje es cero.
+
+:::analogia
+Piensa en un tanque de agua. El nivel hace el papel del voltaje y el chorro que entra, el de la corriente. El nivel solo sube mientras entra agua: si cierras la llave, se queda donde está. Y cuanto más ancho es el tanque, más agua hace falta para subir el nivel lo mismo. Ese ancho hace el papel de la capacitancia.
+:::
+
+Para el inductor sirve una rueda pesada. Su velocidad hace el papel de la corriente y tu empujón, el del voltaje. Si la rueda gira a velocidad fija, no hay que empujarla. Solo pide empuje cuando quieres que cambie de velocidad, y más cuanto más pesada es.
+
+![Un capacitor y un inductor, cada uno con su voltaje y su corriente marcados con la convención pasiva de signos](fig-capacitancia-e-inductancia-01.svg)
+<!-- FIGURA:
+Tipo: dos diagramas de un solo elemento, uno al lado del otro, cada uno con su nombre debajo. Mide 340 unidades de ancho. No hay circuito completo.
+Elementos: dos diagramas del mismo alto, con un espacio amplio entre los dos. En cada uno, un símbolo dibujado en vertical, con un tramo de cable que sale hacia arriba y otro hacia abajo, y cada cable terminado en un círculo pequeño sin relleno, que es un terminal suelto. Diagrama izquierdo: un capacitor (dos líneas rectas paralelas, horizontales y del mismo largo, separadas por un espacio pequeño, con un cable que llega a cada una por fuera). Diagrama derecho: un inductor (cuatro semicírculos seguidos, uno debajo del otro y todos hacia la derecha).
+Valores: a la derecha del capacitor, a la altura de su mitad, la letra "C". A la derecha del inductor, a la altura de su mitad, la letra "L". Son letras de cantidad, en cursiva. Ningún elemento lleva número.
+Flechas: en cada diagrama, una flecha encima del cable superior, entre el terminal de arriba y el símbolo, que apunta hacia abajo, hacia el elemento. Lleva el rótulo "i" a su derecha, en minúscula.
+Etiquetas: todas en horizontal. En cada diagrama, a la izquierda del símbolo, el signo + junto a su extremo superior y el signo − junto a su extremo inferior, con la letra "v" minúscula entre los dos. Debajo del diagrama izquierdo, centrado con él, "capacitor". Debajo del diagrama derecho, centrado con él, "inductor".
+-->
+
+## Cómo se escribe
+
+### El ritmo de cambio
+
+El ritmo de cambio de un voltaje dice cuántos voltios cambia por cada segundo. Se escribe $\dfrac{dv}{dt}$ y se mide en voltios por segundo (V/s). Es la misma escritura que viste en "Corriente eléctrica" con la carga.
+
+Si un voltaje sube 6 V en 3 ms, siempre al mismo ritmo, su ritmo de cambio es
+
+$$ \frac{dv}{dt} = \frac{6\ \text{V}}{0.003\ \text{s}} = 2000\ \text{V/s} $$
+
+Si el voltaje baja, el ritmo de cambio es negativo. Si no cambia, es cero. Para una corriente es igual: $\dfrac{di}{dt}$, en amperios por segundo (A/s).
+
+### El capacitor
+
+$$ i = C \cdot \frac{dv}{dt} $$
+
+- $i$ es la corriente del capacitor, en amperios (A).
+- $C$ es la capacitancia, en faradios (F).
+- $\dfrac{dv}{dt}$ es el ritmo de cambio de su voltaje, en voltios por segundo (V/s).
+
+La capacitancia es la cantidad propia del capacitor, como la resistencia lo es del resistor. El faradio es una unidad muy grande, así que en los ejercicios vas a ver microfaradios (μF) y nanofaradios (nF).
+
+### El inductor
+
+$$ v = L \cdot \frac{di}{dt} $$
+
+- $v$ es el voltaje del inductor, en voltios (V).
+- $L$ es la inductancia, en henrios (H).
+- $\dfrac{di}{dt}$ es el ritmo de cambio de su corriente, en amperios por segundo (A/s).
+
+La inductancia es la cantidad propia del inductor. Lo habitual en los ejercicios son milihenrios (mH).
+
+Las dos leyes están escritas con la convención pasiva de signos: la flecha de la corriente entra por el terminal +, como en la figura. Fíjate en que son la misma ley con el voltaje y la corriente cambiados de lugar.
+
+### En corriente continua
+
+En DC, cuando todo lleva un rato encendido, nada cambia: todos los ritmos de cambio valen cero. Entonces:
+
+- La corriente del capacitor es cero, haya el voltaje que haya. Se comporta como un circuito abierto.
+- El voltaje del inductor es cero, pase la corriente que pase. Se comporta como un cortocircuito.
+
+Por eso no aparecieron en las Unidades 1 y 2: en DC, uno es un hueco y el otro es un cable.
+
+### Con una sinusoide
+
+Una sinusoide cambia todo el tiempo, pero no siempre al mismo ritmo. En sus máximos y en sus mínimos está quieta por un instante: su ritmo de cambio es cero. Al cruzar por cero es cuando cambia más rápido.
+
+El ritmo de cambio de una sinusoide resulta ser otra sinusoide, y sigue esta regla:
+
+$$ \frac{d}{dt}\left[ V_m \cos(\omega t + \phi) \right] = \omega V_m \cos(\omega t + \phi + 90^\circ) $$
+
+Dice tres cosas: la frecuencia es la misma, la amplitud queda multiplicada por $\omega$ y la fase gana 90°. Aquí no se deduce. Si ya sabes derivar, es la derivada del coseno. Si no, la figura te deja comprobarla.
+
+![El voltaje de un capacitor y su corriente: la corriente llega a su máximo un cuarto de vuelta antes](fig-capacitancia-e-inductancia-02.svg)
+<!-- FIGURA:
+Tipo: gráfica cartesiana con valores positivos y negativos en el eje vertical, con cuadrícula tenue. Mide 340 unidades de ancho.
+Elementos: eje horizontal de 0 a 360 con marcas cada 90. Eje vertical de −10 a 10 con marcas en −10, −5, 0, 5 y 10. El eje vertical cruza al horizontal en el origen, y el eje horizontal está a la altura del valor 0. Las dos curvas comparten el eje vertical: sus números valen en voltios para la curva del voltaje y en miliamperios para la curva de la corriente. Dos curvas continuas y suaves, dibujadas para todo el eje horizontal, con el ángulo x del eje en grados. Curva del voltaje, de línea continua: 10·cos(x). Comprobación: vale 10 en x = 0° y 360°, vale 0 en x = 90° y 270°, vale −10 en x = 180°. Curva de la corriente, de línea discontinua: 5·cos(x + 90°). Comprobación: vale 0 en x = 0°, 180° y 360°, vale −5 en x = 90°, vale 5 en x = 270°.
+Valores: las marcas de los dos ejes llevan sus números; las del eje horizontal llevan el signo de grado: "0°", "90°", "180°", "270°", "360°".
+Flechas: ninguna.
+Etiquetas: todas en horizontal. Junto al extremo derecho del eje horizontal, debajo del eje, "ωt". Encima del extremo superior del eje vertical, en dos renglones, "v (V)" y debajo "i (mA)". Junto a la curva continua, cerca de su máximo en x = 360°, a su izquierda, "v". Junto a la curva discontinua, cerca de su máximo en x = 270°, encima, "i". Las dos letras en minúscula.
+-->
+
+Mira dos instantes de la figura. En $\omega t = 0^\circ$, el voltaje está en su máximo y no cambia: la corriente vale cero. En $\omega t = 90^\circ$, el voltaje cruza por cero bajando lo más rápido que puede: la corriente está en su valor más negativo. La corriente sigue al ritmo de cambio del voltaje, y llega a su máximo un cuarto de vuelta antes que él.
+
+Al meter la regla en las dos leyes sale lo que vas a usar en el resto de la unidad:
+
+- **Capacitor.** La amplitud de la corriente es $I_m = \omega C \cdot V_m$, y la corriente adelanta 90° al voltaje.
+- **Inductor.** La amplitud del voltaje es $V_m = \omega L \cdot I_m$, y el voltaje adelanta 90° a la corriente.
+
+$\omega L$ sale en ohmios: radianes por segundo por henrios da ohmios. $\omega C$ sale en siemens: radianes por segundo por faradios da siemens. Antes de multiplicar, pasa $L$ a henrios y $C$ a faradios.
+
+### El estado sinusoidal estable
+
+Cuando un circuito con fuentes sinusoidales lleva un rato encendido, el arranque ya pasó y todos sus voltajes y corrientes son sinusoides que se repiten igual en cada periodo, con la frecuencia de la fuente. Esa situación se llama estado sinusoidal estable, y es la única que estudia esta unidad.
+
+:::idea
+En un capacitor, la corriente depende del ritmo de cambio del voltaje. En un inductor, el voltaje depende del ritmo de cambio de la corriente. En DC nada cambia, y son un circuito abierto y un cortocircuito. Con una sinusoide, la corriente y el voltaje quedan a 90° uno del otro.
+:::
+
+## Ejemplo guiado
+
+### Ejemplo 1. Un cambio a ritmo constante
+
+**Enunciado.** El voltaje de un capacitor de 2 μF sube de 0 V a 6 V en 3 ms, siempre al mismo ritmo, y después se queda en 6 V. Calcula la corriente del capacitor durante la subida y después de ella.
+
+**Paso 1. Calcula el ritmo de cambio durante la subida.**
+
+$$ \frac{dv}{dt} = \frac{6\ \text{V}}{0.003\ \text{s}} = 2000\ \text{V/s} $$
+
+**Paso 2. Usa la ley del capacitor.** Con la capacitancia en faradios: $2\ \mu\text{F} = 2 \times 10^{-6}\ \text{F}$. Faradios por voltios por segundo da amperios.
+
+$$ i = (2 \times 10^{-6}\ \text{F}) \cdot (2000\ \text{V/s}) = 0.004\ \text{A} = 4\ \text{mA} $$
+
+**Paso 3. Mira qué pasa después.** El voltaje se queda en 6 V. Su ritmo de cambio es cero y la corriente también:
+
+$$ i = (2 \times 10^{-6}\ \text{F}) \cdot (0\ \text{V/s}) = 0\ \text{A} $$
+
+El capacitor sigue teniendo 6 V, pero ya no pasa corriente por él.
+
+**Comprobación.** Al revés: con 4 mA, el ritmo de cambio es $\dfrac{i}{C} = \dfrac{0.004\ \text{A}}{2 \times 10^{-6}\ \text{F}} = 2000\ \text{V/s}$, y en 3 ms el voltaje cambia $2000\ \text{V/s} \cdot 0.003\ \text{s} = 6\ \text{V}$. Coincide con el enunciado.
+
+**Respuesta:** $\boxed{i = 4\ \text{mA}}$ durante la subida y $\boxed{i = 0\ \text{mA}}$ después
+
+### Ejemplo 2. Un inductor con una sinusoide
+
+**Enunciado.** Por un inductor de 50 mH pasa la corriente $i(t) = 4\cos(1000t)\ \text{mA}$. Escribe su voltaje, $v(t)$.
+
+**Paso 1. Calcula $\omega L$.** Con la inductancia en henrios. Radianes por segundo por henrios da ohmios.
+
+$$ \omega L = 1000\ \text{rad/s} \cdot 0.05\ \text{H} = 50\ \Omega $$
+
+**Paso 2. Calcula la amplitud del voltaje.** Ohmios por miliamperios da milivoltios.
+
+$$ V_m = \omega L \cdot I_m = 50\ \Omega \cdot 4\ \text{mA} = 200\ \text{mV} $$
+
+**Paso 3. Calcula la fase.** En un inductor, el voltaje adelanta 90° a la corriente. La fase de la corriente es 0°, así que la del voltaje es 90°.
+
+**Comprobación.** En $t = 0$ la corriente está en su máximo, donde no cambia. El voltaje tiene que valer cero en ese instante: $200\cos(90^\circ) = 0$. Coincide.
+
+**Respuesta:** $\boxed{v(t) = 200\cos(1000t + 90^\circ)\ \text{mV}}$
+
+## Errores comunes
+
+:::cuidado
+- **Adelantar al revés.** En el capacitor, la corriente adelanta al voltaje. En el inductor, el voltaje adelanta a la corriente.
+- **Multiplicar sin pasar a henrios y a faradios.** 50 mH son 0.05 H, y 2 μF son $2 \times 10^{-6}$ F.
+- **Usar $f$ en lugar de $\omega$.** Las fórmulas llevan la frecuencia angular, en radianes por segundo.
+- **Tratar al capacitor o al inductor como un resistor.** $\omega L$ sale en ohmios, pero el voltaje y la corriente no van juntos: hay 90° entre los dos.
+- **Creer que por un capacitor nunca pasa corriente.** No pasa en DC. Mientras su voltaje cambia, sí.
+- **Creer que un voltaje de cero en un inductor significa corriente cero.** Significa que la corriente no cambia.
+:::
+
+## En la práctica
+
+:::practica
+Las dos fórmulas de amplitud dicen cómo responde cada elemento a la frecuencia. En un capacitor, con el mismo voltaje, pasa más corriente cuanto mayor es la frecuencia. En un inductor es al revés: cuanto mayor es la frecuencia, menos corriente deja pasar el mismo voltaje. Con esa diferencia se construyen los circuitos que dejan pasar unas frecuencias y frenan otras.
+
+Trabajar con ritmos de cambio en un circuito completo es pesado. Las lecciones que siguen arman un atajo, con números complejos, para no tener que hacerlo nunca.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+La corriente de un inductor de 20 mH sube de 0 mA a 30 mA en 2 ms, siempre al mismo ritmo. Calcula el voltaje del inductor durante la subida.
+
+:::solucion
+**Paso 1.** Calcula el ritmo de cambio de la corriente, en amperios por segundo.
+
+$$ \frac{di}{dt} = \frac{0.03\ \text{A}}{0.002\ \text{s}} = 15\ \text{A/s} $$
+
+**Paso 2.** Usa la ley del inductor, con la inductancia en henrios. Henrios por amperios por segundo da voltios.
+
+$$ v = 0.02\ \text{H} \cdot 15\ \text{A/s} = 0.3\ \text{V} = 300\ \text{mV} $$
+
+**Comprobación.** Al revés: con 0.3 V, el ritmo de cambio es $\dfrac{v}{L} = \dfrac{0.3\ \text{V}}{0.02\ \text{H}} = 15\ \text{A/s}$, y en 2 ms la corriente cambia $15\ \text{A/s} \cdot 0.002\ \text{s} = 0.03\ \text{A} = 30\ \text{mA}$. Coincide.
+
+**Respuesta:** $\boxed{v = 300\ \text{mV}}$
+:::
+
+### Ejercicio 2 (nivel 2)
+
+El voltaje de un capacitor de 5 μF es $v(t) = 12\cos(400t - 30^\circ)\ \text{V}$. Escribe su corriente, $i(t)$.
+
+:::solucion
+**Paso 1.** Calcula $\omega C$, con la capacitancia en faradios. Radianes por segundo por faradios da siemens.
+
+$$ \omega C = 400\ \text{rad/s} \cdot (5 \times 10^{-6}\ \text{F}) = 0.002\ \text{S} $$
+
+**Paso 2.** Calcula la amplitud de la corriente. Siemens por voltios da amperios.
+
+$$ I_m = \omega C \cdot V_m = 0.002\ \text{S} \cdot 12\ \text{V} = 0.024\ \text{A} = 24\ \text{mA} $$
+
+**Paso 3.** Calcula la fase. En un capacitor, la corriente adelanta 90° al voltaje.
+
+$$ -30^\circ + 90^\circ = 60^\circ $$
+
+**Comprobación.** El voltaje llega a su máximo cuando $400t - 30^\circ = 0^\circ$. En ese instante no cambia, y la corriente tiene que valer cero. Ahí $400t = 30^\circ$, y la corriente es $24\cos(30^\circ + 60^\circ) = 24\cos(90^\circ) = 0$. Coincide.
+
+**Respuesta:** $\boxed{i(t) = 24\cos(400t + 60^\circ)\ \text{mA}}$
+:::
+
+### Ejercicio 3 (nivel 3)
+
+El circuito de la figura es de DC y lleva mucho tiempo encendido. La fuente es de 12 V, $R_1$ es de 2 kΩ y $R_2$ es de 4 kΩ.
+
+a) Calcula la corriente que pasa por $R_1$, el voltaje del capacitor, $V_C$, y el voltaje del inductor, $V_L$, con las polaridades de la figura.
+
+b) Aparte de este circuito: un capacitor tiene un voltaje sinusoidal de amplitud fija. Si la frecuencia se duplica, ¿qué le pasa a la amplitud de su corriente?
+
+![Un circuito con una fuente de voltaje de 12 V, dos resistores, un inductor y un capacitor](fig-capacitancia-e-inductancia-e3.svg)
+<!-- FIGURA:
+Tipo: circuito rectangular con dos ventanas. Mide 340 unidades de ancho. No lleva flechas, letras de nodos ni símbolo del nodo de referencia.
+Elementos: cinco elementos. En el lado izquierdo del rectángulo, una fuente de voltaje independiente vertical (círculo con el signo + dentro, en su mitad superior, y el signo − dentro, en su mitad inferior). En el lado superior hay dos elementos horizontales: en la mitad izquierda, un resistor (zigzag), R_1; en la mitad derecha, un inductor (cuatro semicírculos seguidos, uno al lado del otro y todos hacia arriba). En el centro, un resistor vertical, R_2, que va del lado superior al lado inferior y divide el rectángulo en dos ventanas. En el lado derecho del rectángulo, un capacitor vertical (dos líneas rectas paralelas, horizontales y del mismo largo, separadas por un espacio pequeño, con un cable que llega a cada una por fuera). El lado inferior es un cable recto, sin elementos. Uniones: el extremo superior de la fuente se une, pasando por la esquina superior izquierda, al extremo izquierdo de R_1. El extremo derecho de R_1 llega a un punto negro de unión en el lado superior, en la misma vertical que R_2. De ese punto sale un tramo hacia abajo, hasta el extremo superior de R_2, y otro hacia la derecha, hasta el extremo izquierdo del inductor. El extremo derecho del inductor se une, pasando por la esquina superior derecha, al extremo superior del capacitor. Los extremos inferiores de la fuente, de R_2 y del capacitor se unen por el cable inferior, que tiene un punto negro de unión donde llega R_2. Hay dos puntos negros en total, los dos en la misma vertical que R_2.
+Valores: la fuente lleva a su izquierda el rótulo "12 V". "R_1" debajo de su resistor. "R_2" a la derecha de su resistor, a la altura de la mitad del resistor. En los dos, el número es un subíndice. Debajo del inductor, la letra "L". A la derecha del capacitor, a la altura de su mitad, la letra "C". L y C son letras de cantidad, en cursiva. Ningún elemento lleva su valor con número, salvo la fuente: los valores de los resistores están en el enunciado.
+Flechas: ninguna.
+Etiquetas: todas en horizontal. Encima del inductor, el signo + sobre su extremo izquierdo y el signo − sobre su extremo derecho, con "V_L" entre los dos. A la izquierda del capacitor, dentro de la ventana derecha, el signo + junto a su extremo superior y el signo − junto a su extremo inferior, con "V_C" entre los dos. En V_L y V_C, la segunda letra es un subíndice en cursiva.
+-->
+
+:::solucion
+**Paso 1.** Para el literal a), cambia cada elemento por lo que es en DC. Nada cambia con el tiempo, así que el inductor se comporta como un cable y el capacitor como un circuito abierto.
+
+**Paso 2.** Mira el circuito que queda. Por la rama del capacitor no pasa corriente, y como el inductor está en serie con él, por el inductor tampoco. Quedan la fuente, $R_1$ y $R_2$ en un solo lazo. En DC vuelven las mayúsculas.
+
+$$ I = \frac{12\ \text{V}}{2\ \text{k}\Omega + 4\ \text{k}\Omega} = 2\ \text{mA} $$
+
+**Paso 3.** Calcula el voltaje de $R_2$.
+
+$$ V_2 = 4\ \text{k}\Omega \cdot 2\ \text{mA} = 8\ \text{V} $$
+
+**Paso 4.** Calcula los voltajes pedidos. El del inductor es cero, porque su corriente no cambia: $V_L = 0\ \text{V}$. Entonces el capacitor queda con el mismo voltaje que $R_2$, que tiene el + arriba, igual que la polaridad marcada: $V_C = 8\ \text{V}$.
+
+**Paso 5.** Para el literal b), usa $I_m = \omega C \cdot V_m$. Con $C$ y $V_m$ fijos, $I_m$ es proporcional a $\omega$, y $\omega = 2\pi f$. Si la frecuencia se duplica, la amplitud de la corriente se duplica.
+
+**Comprobación.** Para el literal a), la ley de voltajes de Kirchhoff en el lazo de la fuente, $R_1$ y $R_2$: $2\ \text{k}\Omega \cdot 2\ \text{mA} + 8\ \text{V} = 12\ \text{V}$. Coincide con la fuente.
+
+**Respuesta:** a) $\boxed{I = 2\ \text{mA}}$, $\boxed{V_C = 8\ \text{V}}$ y $\boxed{V_L = 0\ \text{V}}$ b) $\boxed{\text{se duplica}}$
+:::
+
+## Resumen
+
+- La cantidad del capacitor es la capacitancia $C$, en faradios, y su ley es $i = C \cdot \dfrac{dv}{dt}$.
+- La cantidad del inductor es la inductancia $L$, en henrios, y su ley es $v = L \cdot \dfrac{di}{dt}$.
+- En DC, el capacitor es un circuito abierto y el inductor es un cortocircuito.
+- Con una sinusoide, en el capacitor $I_m = \omega C \cdot V_m$ y la corriente adelanta 90° al voltaje.
+- Con una sinusoide, en el inductor $V_m = \omega L \cdot I_m$ y el voltaje adelanta 90° a la corriente.

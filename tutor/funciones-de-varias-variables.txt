@@ -1,0 +1,175 @@
+# Funciones de varias variables: dominio, rango y campos
+
+En esta lección empiezas con el tema central de la materia: funciones que dependen de más de una variable. Aprendes a evaluarlas, a encontrar su dominio, que ahora es una región del plano o del espacio, y a distinguir un campo escalar de uno vectorial.
+
+## La idea
+
+La temperatura de un cuarto no es la misma en todos lados: cerca de la ventana hace más calor que junto al aire acondicionado. Para saber la temperatura necesitas decir dónde estás, y eso son tres números. La temperatura es una función de tres variables.
+
+:::analogia
+En un mapa del clima, cada punto del país tiene una temperatura (un número) y un viento (una flecha con su fuerza y su dirección). La temperatura es un campo escalar; el viento, un campo vectorial. Los dos dependen de dónde estás.
+:::
+
+## Cómo se escribe
+
+### Funciones de dos y tres variables
+
+Una **función de dos variables** $f(x, y)$ le asigna a cada punto $(x, y)$ de una región un solo número. Una de tres variables, $f(x, y, z)$, se lo asigna a cada punto del espacio. Se evalúan igual que las de una variable, cambiando cada letra por su número:
+
+Por ejemplo, con $f(x, y) = x + 2y^2$:
+
+$$ f(3, 1) = 3 + 2 \cdot 1^2 = 5 $$
+
+El **dominio** son los puntos donde la fórmula tiene sentido, con las mismas reglas de la lección "Qué es una función: dominio, rango y gráfica": no dividir entre cero, no sacar raíz par de un negativo, no sacar logaritmo de algo que no sea positivo. La diferencia es que ahora el dominio es una **región**, y se dibuja.
+
+Una región se escribe con llaves: $\{(x, y) \mid y > x^2\}$ se lee "los puntos $(x, y)$ tales que $y > x^2$". Si la desigualdad es estricta, el borde no entra y se dibuja discontinuo; si lleva igual, entra y se dibuja continuo.
+
+El **rango** son los valores que salen.
+
+### Campos escalares y vectoriales
+
+- Un **campo escalar** da un número en cada punto: $f(x, y)$, $f(x, y, z)$. La temperatura, la presión, la altura de un terreno.
+- Un **campo vectorial** da un vector en cada punto: $\vec{F}(x, y) = P(x, y)\,\hat{x} + Q(x, y)\,\hat{y}$. La velocidad del viento, la fuerza de gravedad, el campo eléctrico de la Teoría Electromagnética.
+
+Por ahora los campos vectoriales solo se evalúan en un punto. Dibujarlos y derivarlos llega en la Unidad 2.
+
+:::idea
+Una función de varias variables da un número por cada punto de una región. Su dominio se halla con las reglas de siempre, pero se dibuja como región, con borde continuo si entra y discontinuo si no.
+:::
+
+## Ejemplo guiado
+
+### Ejemplo 1. Dominio y rango de una raíz
+
+**Enunciado.** Para $f(x, y) = \sqrt{9 - x^2 - y^2}$, calcula $f(1, 2)$ y halla el dominio y el rango.
+
+**Paso 1. Evalúa.** $f(1, 2) = \sqrt{9 - 1 - 4} = \sqrt{4} = 2$.
+
+**Paso 2. Dominio.** Dentro de la raíz no puede haber negativos: $9 - x^2 - y^2 \ge 0$, es decir, $x^2 + y^2 \le 9$. Es el disco de radio 3 con su borde.
+
+![Dominio de la función: el disco de radio 3 con su borde](fig-funciones-de-varias-variables-01.svg)
+<!-- FIGURA:
+Tipo: gráfica, ancho 340, con la misma escala en los dos ejes.
+Elementos: eje x de −4 a 4 y eje y de −4 a 4, con marcas en −3 y 3 en cada eje. El círculo de centro (0, 0) y radio 3 en línea continua. El interior del círculo con rayado diagonal.
+Valores: las marcas llevan sus números.
+Flechas: solo las puntas de los ejes.
+Etiquetas: "x" y "y" junto a la punta de cada eje. "x² + y² ≤ 9" fuera del círculo, arriba a la derecha.
+-->
+
+**Paso 3. Rango.** Lo de dentro de la raíz va de 0 (en el borde) a 9 (en el origen), así que $f$ va de 0 a 3.
+
+**Comprobación.** En el origen, $f(0, 0) = 3$; en $(3, 0)$, $f = 0$.
+
+**Respuesta:** $f(1, 2) = 2$; dominio $\boxed{\{(x, y) \mid x^2 + y^2 \le 9\}}$; rango $\boxed{[0, 3]}$
+
+### Ejemplo 2. Un dominio sin borde y un campo vectorial
+
+**Enunciado.** a) Halla el dominio de $g(x, y) = \ln(y - x^2)$. b) Evalúa $\vec{F}(x, y) = -y\,\hat{x} + x\,\hat{y}$ en $(1, 2)$.
+
+**Paso 1. a).** El logaritmo pide algo positivo: $y - x^2 > 0$, es decir, $y > x^2$. Son los puntos de encima de la parábola, sin la parábola.
+
+![Dominio de ln(y − x²): la región encima de la parábola, sin el borde](fig-funciones-de-varias-variables-02.svg)
+<!-- FIGURA:
+Tipo: gráfica, ancho 340, con la misma escala en los dos ejes.
+Elementos: eje x de −2.5 a 2.5 con marcas en −2, −1, 1 y 2. Eje y de −1 a 5 con marcas de 1 a 4. La parábola y = x², de x = −2.2 a x = 2.2, en línea discontinua. La región encima de la parábola, dentro de la ventana, con rayado diagonal.
+Valores: las marcas llevan sus números.
+Flechas: solo las puntas de los ejes.
+Etiquetas: "x" y "y" junto a la punta de cada eje. "y = x²" junto a la rama derecha de la parábola, por fuera. "y > x²" dentro de la región rayada, arriba.
+-->
+
+**Paso 2. b).** $\vec{F}(1, 2) = -2\,\hat{x} + 1\,\hat{y}$.
+
+**Comprobación.** a) El punto $(0, 1)$ cumple $1 > 0$ y $\ln 1 = 0$ existe; el punto $(1, 1)$ está en la parábola y da $\ln 0$, que no existe. b) El vector es perpendicular al de posición: $(-2)(1) + (1)(2) = 0$.
+
+**Respuesta:** a) $\boxed{\{(x, y) \mid y > x^2\}}$; b) $\boxed{\vec{F}(1, 2) = -2\,\hat{x} + \hat{y}}$
+
+## Errores comunes
+
+:::cuidado
+- **Dar el dominio como intervalo.** Con dos variables es una región del plano.
+- **Dibujar continuo un borde que no entra.** Con $>$ o $<$ el borde va discontinuo.
+- **Confundir dominio y rango.** El dominio son puntos $(x, y)$; el rango, números.
+- **Tratar un campo vectorial como un número.** $\vec{F}(1, 2)$ es un vector, con sus componentes.
+:::
+
+## En la práctica
+
+:::practica
+El costo de producir algo depende de varias cosas a la vez: horas de trabajo, materia prima, energía. Por eso los problemas de optimización de la Unidad 3 usan funciones de varias variables. En Teoría Electromagnética, el potencial es un campo escalar y el campo eléctrico, uno vectorial.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+Calcula $f(2, -1)$ para $f(x, y) = x^2 y - 3y$.
+
+:::solucion
+**Paso 1.** $f(2, -1) = 4 \cdot (-1) - 3 \cdot (-1) = -4 + 3$.
+
+**Comprobación.** Sacando $y$ de factor común: $y\,(x^2 - 3) = (-1)(4 - 3) = -1$.
+
+**Respuesta:** $\boxed{-1}$
+:::
+
+### Ejercicio 2 (nivel 1)
+
+Halla el dominio de $f(x, y) = \dfrac{1}{x - y}$.
+
+:::solucion
+**Paso 1.** El denominador no puede ser cero: $x - y \neq 0$, es decir, $y \neq x$.
+
+**Comprobación.** En $(2, 2)$ la fórmula da $\dfrac{1}{0}$; en $(2, 1)$ da 1.
+
+**Respuesta:** $\boxed{\text{todo el plano menos la recta } y = x}$
+:::
+
+### Ejercicio 3 (nivel 2)
+
+Halla el dominio de $f(x, y) = \dfrac{\sqrt{x + y}}{x - 1}$.
+
+:::solucion
+**Paso 1. Raíz.** $x + y \ge 0$, es decir, $y \ge -x$: encima de la recta $y = -x$, con ella.
+
+**Paso 2. Denominador.** $x \neq 1$: se quita la recta vertical $x = 1$.
+
+**Comprobación.** $(0, 0)$ entra: $\dfrac{0}{-1} = 0$. $(1, 3)$ no: divide entre cero. $(0, -1)$ no: raíz de $-1$.
+
+**Respuesta:** $\boxed{\{(x, y) \mid y \ge -x,\ x \neq 1\}}$
+:::
+
+### Ejercicio 4 (nivel 2)
+
+Halla el rango de $f(x, y) = x^2 + y^2 + 1$.
+
+:::solucion
+**Paso 1.** $x^2 + y^2$ es cero en el origen y crece sin tope al alejarse.
+
+**Paso 2.** Entonces $f$ vale 1 en el origen y toma todos los valores mayores.
+
+**Comprobación.** Para un valor $c > 1$, el punto $(\sqrt{c - 1}, 0)$ da $c - 1 + 1 = c$.
+
+**Respuesta:** $\boxed{[1, \infty)}$
+:::
+
+### Ejercicio 5 (nivel 3)
+
+Describe el dominio de $f(x, y, z) = \sqrt{1 - x^2 - y^2 - z^2} + \ln z$.
+
+:::solucion
+**Paso 1. Raíz.** $x^2 + y^2 + z^2 \le 1$: la esfera maciza de radio 1 con su superficie.
+
+**Paso 2. Logaritmo.** $z > 0$: solo la parte de arriba del plano $xy$, sin el plano.
+
+**Paso 3. Las dos a la vez.** La mitad de arriba de la esfera maciza, con la superficie curva pero sin el disco plano de abajo.
+
+**Comprobación.** $(0, 0, 0.5)$ entra; $(0, 0, 0)$ no, por el logaritmo; $(0, 0, 1)$ sí, porque $\sqrt{0} = 0$ y $\ln 1 = 0$.
+
+**Respuesta:** $\boxed{\{(x, y, z) \mid x^2 + y^2 + z^2 \le 1,\ z > 0\}}$
+:::
+
+## Resumen
+
+- $f(x, y)$ y $f(x, y, z)$ dan un número por cada punto; se evalúan como siempre.
+- El dominio es una región, escrita con llaves y dibujada con borde continuo si entra y discontinuo si no.
+- Un campo escalar da un número en cada punto; un campo vectorial, un vector.

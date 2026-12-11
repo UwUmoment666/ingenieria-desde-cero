@@ -1,0 +1,183 @@
+# Optimización
+
+En esta lección aprendes a resolver problemas en los que hay que encontrar la mejor opción: la caja que guarda más, la cerca más corta, la lata que gasta menos material. Son los problemas donde el cálculo se vuelve más útil, y todos se resuelven con el mismo método.
+
+## La idea
+
+Si cortas cuadrados pequeños en las esquinas de una lámina y doblas los bordes, sale una caja baja y ancha. Si los cortas grandes, una caja alta y angosta. Las dos guardan poco. En algún tamaño intermedio está la caja que guarda más, y la derivada dice cuál es: donde el volumen deja de crecer y empieza a bajar.
+
+:::analogia
+Es como ajustar el volumen de la música en una fiesta. Muy bajo, nadie la oye; muy alto, los vecinos se quejan. Hay un punto justo, y lo encuentras subiendo hasta que empeora y retrocediendo un poco.
+:::
+
+## Cómo se escribe
+
+### El método
+
+1. **Dibuja** y pon nombre a las cantidades, con unidades.
+2. **Escribe la fórmula** de la cantidad que hay que optimizar.
+3. **Déjala en una sola variable.** Si tiene dos, usa la condición del problema (el área dada, el perímetro dado) para despejar una.
+4. **Fija el dominio**: los valores con sentido físico (longitudes positivas, que el material alcance).
+5. **Deriva** e iguala a 0 para hallar los puntos críticos dentro del dominio.
+6. **Comprueba** que es el máximo o el mínimo pedido: con el método del intervalo cerrado si el dominio es cerrado, o con el signo de la derivada a cada lado si no lo es.
+7. **Responde** a lo que se pregunta, con unidades.
+
+:::idea
+Optimizar es buscar el extremo absoluto de una fórmula en su dominio físico. Se escribe la fórmula, se deja en una variable con la condición del problema, se deriva, y se comprueba que el punto crítico es el máximo o el mínimo pedido.
+:::
+
+## Ejemplo guiado
+
+**Enunciado.** Con una lámina cuadrada de 1.2 m de lado se hace una caja sin tapa: se cortan cuadrados iguales en las cuatro esquinas y se doblan los bordes hacia arriba. ¿De qué lado deben ser los cuadrados para que la caja tenga el mayor volumen?
+
+![Lámina cuadrada con los cuatro cuadrados de las esquinas y la caja doblada](fig-optimizacion-01.svg)
+<!-- FIGURA:
+Tipo: ilustración, ancho 340.
+Elementos: a la izquierda, un cuadrado grande (la lámina) con un cuadrado pequeño sombreado en cada esquina; las líneas de doblez, discontinuas, unen las esquinas interiores de los cuadrados pequeños. A la derecha, la caja ya doblada, en perspectiva, abierta por arriba.
+Valores: ninguno aparte de las etiquetas.
+Flechas: una flecha horizontal entre las dos partes, apuntando a la caja. En la lámina, una cota con punta en los dos extremos a lo largo del lado de arriba.
+Etiquetas: "1.2 m" sobre la cota del lado de la lámina. "x" junto a un lado de un cuadrado pequeño. En la caja: "x" junto a una arista vertical y "1.2 − 2x" junto a una arista de la base.
+-->
+
+**Paso 1. Nombres.** $x$ es el lado de los cuadrados, en m. La base de la caja mide $1.2 - 2x$ por lado y la altura es $x$.
+
+**Paso 2. Fórmula.** $V = x(1.2 - 2x)^2$, en m³. Ya está en una sola variable.
+
+**Paso 3. Dominio.** $x > 0$ y $1.2 - 2x > 0$: $0 < x < 0.6$. Se puede incluir los bordes, donde $V = 0$, para usar el intervalo cerrado $[0, 0.6]$.
+
+**Paso 4. Derivar.** Por el producto y la cadena:
+
+$$ \frac{dV}{dx} = (1.2 - 2x)^2 + x \cdot 2(1.2 - 2x)(-2) = (1.2 - 2x)(1.2 - 2x - 4x) = (1.2 - 2x)(1.2 - 6x) $$
+
+Se anula en $x = 0.6$ (un borde) y en $x = 0.2$.
+
+**Paso 5. Comprobar.** $V(0) = 0$, $V(0.6) = 0$ y $V(0.2) = 0.2(0.8)^2 = 0.128$. El máximo es en $x = 0.2$.
+
+**Comprobación.** $V(0.15) = 0.15(0.9)^2 = 0.1215$ y $V(0.25) = 0.25(0.7)^2 = 0.1225$, los dos menores que 0.128.
+
+**Respuesta:** cuadrados de $\boxed{0.2 \text{ m}}$ de lado, para un volumen de $\boxed{0.128 \text{ m}^3}$.
+
+## Errores comunes
+
+:::cuidado
+- **Derivar con dos variables.** Antes de derivar, la condición del problema debe dejar una sola.
+- **No revisar el dominio.** En el ejemplo, $x = 0.6$ también anula la derivada, pero da una caja sin base.
+- **No comprobar que es máximo o mínimo.** Un punto crítico puede ser lo contrario de lo pedido.
+- **Responder otra cosa.** Si se pide la cerca, se da el largo de la cerca, no solo el lado $x$.
+:::
+
+## En la práctica
+
+:::practica
+Las latas de bebida, las cajas de cartón y los tanques se diseñan pensando en cuánto material gastan para el volumen que guardan. En ingeniería eléctrica, "Máxima transferencia de potencia", de Circuitos Eléctricos, es un problema de optimización: la potencia en la carga como función de su resistencia, con su máximo donde la derivada se anula.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+Dos números positivos suman 20. ¿Cuáles son, si su producto debe ser el mayor posible?
+
+:::solucion
+**Paso 1.** Si uno es $x$, el otro es $20 - x$, con $0 < x < 20$. Producto: $P = x(20 - x) = 20x - x^2$.
+
+**Paso 2.** $\dfrac{dP}{dx} = 20 - 2x = 0$ en $x = 10$.
+
+**Paso 3.** $\dfrac{dP}{dx} > 0$ antes de 10 y $< 0$ después: máximo.
+
+**Comprobación.** $9 \cdot 11 = 99$ y $8 \cdot 12 = 96$, menores que $10 \cdot 10 = 100$.
+
+**Respuesta:** $\boxed{10 \text{ y } 10}$, con producto 100.
+:::
+
+### Ejercicio 2 (nivel 1)
+
+Un rectángulo tiene 40 m de perímetro. ¿Qué medidas le dan la mayor área?
+
+:::solucion
+**Paso 1.** Lados $x$ y $y$, en m: $2x + 2y = 40$, así que $y = 20 - x$, con $0 < x < 20$.
+
+**Paso 2.** $A = x(20 - x)$, en m². $\dfrac{dA}{dx} = 20 - 2x = 0$ en $x = 10$, y $y = 10$.
+
+**Paso 3.** La derivada pasa de $+$ a $-$: máximo. $A = 100$ m².
+
+**Comprobación.** Un rectángulo de 12 m por 8 m tiene el mismo perímetro y 96 m².
+
+**Respuesta:** un cuadrado de $\boxed{10 \text{ m}}$ de lado, con $\boxed{100 \text{ m}^2}$.
+:::
+
+### Ejercicio 3 (nivel 2)
+
+Se quiere cercar un corral rectangular de 600 m² junto a una pared larga, que hace de cuarto lado: solo se cercan tres lados. ¿Qué medidas gastan menos cerca?
+
+:::solucion
+![Corral rectangular apoyado en una pared](fig-optimizacion-02.svg)
+<!-- FIGURA:
+Tipo: ilustración, ancho 340.
+Elementos: una pared horizontal arriba, dibujada como una franja rayada. Debajo, un rectángulo apoyado en ella: los tres lados que no tocan la pared en doble línea (la cerca) y el cuarto lado sobre la pared.
+Valores: ninguno aparte de las etiquetas.
+Flechas: ninguna.
+Etiquetas: "pared" sobre la franja. "x" junto a cada uno de los dos lados perpendiculares a la pared. "y" bajo el lado paralelo a la pared. "600 m²" en el centro del rectángulo.
+-->
+
+**Paso 1. Nombres.** $x$: cada lado perpendicular a la pared; $y$: el lado paralelo. En m.
+
+**Paso 2. Fórmula.** Cerca: $L = 2x + y$. Condición: $xy = 600$, así que $y = \dfrac{600}{x}$ y $L = 2x + \dfrac{600}{x}$, con $x > 0$.
+
+**Paso 3. Derivar.** $\dfrac{dL}{dx} = 2 - \dfrac{600}{x^2} = 0$ cuando $x^2 = 300$: $x = 10\sqrt{3} \approx 17.3$ m.
+
+**Paso 4. Comprobar.** Para $x$ menor, $\dfrac{600}{x^2} > 2$ y la derivada es negativa; para $x$ mayor, positiva. Es un mínimo, y como es el único punto crítico en $x > 0$, es el mínimo absoluto.
+
+**Paso 5. Medidas.** $y = \dfrac{600}{10\sqrt{3}} = 20\sqrt{3} \approx 34.6$ m. $L = 20\sqrt{3} + 20\sqrt{3} = 40\sqrt{3} \approx 69.3$ m.
+
+**Comprobación.** Con $x = 15$: $y = 40$ y $L = 70$. Con $x = 20$: $y = 30$ y $L = 70$. Los dos gastan más.
+
+**Respuesta:** lados perpendiculares de $\boxed{10\sqrt{3} \approx 17.3 \text{ m}}$ y lado paralelo de $\boxed{20\sqrt{3} \approx 34.6 \text{ m}}$; cerca de $\boxed{40\sqrt{3} \approx 69.3 \text{ m}}$.
+:::
+
+### Ejercicio 4 (nivel 2)
+
+¿Qué punto de la curva $y = \sqrt{x}$ está más cerca del punto $(3, 0)$? ¿A qué distancia?
+
+:::solucion
+**Paso 1. Distancia.** Un punto de la curva es $(x, \sqrt{x})$, con $x \ge 0$. Su distancia a $(3, 0)$ es $d = \sqrt{(x - 3)^2 + x}$.
+
+**Paso 2. Truco.** $d$ es mínima donde $d^2$ es mínima, y $d^2 = (x - 3)^2 + x$ no tiene raíz.
+
+**Paso 3. Derivar.** $\dfrac{d}{dx}\left[d^2\right] = 2(x - 3) + 1 = 2x - 5 = 0$ en $x = 2.5$.
+
+**Paso 4. Comprobar.** La derivada pasa de $-$ a $+$: mínimo. En el borde, $x = 0$: $d^2 = 9$, mayor.
+
+**Paso 5.** El punto es $(2.5, \sqrt{2.5})$ y $d^2 = 0.25 + 2.5 = 2.75 = \dfrac{11}{4}$, así que $d = \dfrac{\sqrt{11}}{2}$.
+
+**Comprobación.** $\sqrt{2.5} \approx 1.581$ y $\dfrac{\sqrt{11}}{2} \approx 1.658$. Con $x = 3$, el punto $(3, 1.732)$ está a 1.732, más lejos.
+
+**Respuesta:** el punto $\boxed{(2.5, \sqrt{2.5}) \approx (2.5,\ 1.581)}$, a $\boxed{\dfrac{\sqrt{11}}{2} \approx 1.66}$.
+:::
+
+### Ejercicio 5 (nivel 3)
+
+Una lata cilíndrica cerrada debe guardar $2\pi$ m³. ¿Qué radio y qué altura gastan menos material?
+
+:::solucion
+**Paso 1. Fórmulas.** Radio $r$ y altura $h$, en m. Volumen: $\pi r^2 h = 2\pi$, así que $h = \dfrac{2}{r^2}$. Material: el área de las dos tapas y del costado, $A = 2\pi r^2 + 2\pi rh$.
+
+**Paso 2. Una variable.** $A = 2\pi r^2 + 2\pi r \cdot \dfrac{2}{r^2} = 2\pi r^2 + \dfrac{4\pi}{r}$, con $r > 0$.
+
+**Paso 3. Derivar.** $\dfrac{dA}{dr} = 4\pi r - \dfrac{4\pi}{r^2} = 0$ cuando $r^3 = 1$: $r = 1$ m.
+
+**Paso 4. Comprobar.** Para $r < 1$ la derivada es negativa y para $r > 1$, positiva: mínimo absoluto en $r > 0$.
+
+**Paso 5.** $h = \dfrac{2}{1} = 2$ m y $A = 2\pi + 4\pi = 6\pi \approx 18.8$ m².
+
+**Comprobación.** Con $r = 0.8$: $A = 2\pi(0.64) + \dfrac{4\pi}{0.8} \approx 4.02 + 15.71 = 19.73$ m², más. La altura sale igual al diámetro, algo que pasa siempre en la lata cerrada óptima.
+
+**Respuesta:** $\boxed{r = 1 \text{ m}}$ y $\boxed{h = 2 \text{ m}}$, con $\boxed{6\pi \approx 18.8 \text{ m}^2}$ de material.
+:::
+
+## Resumen
+
+- Se escribe la fórmula de lo que se optimiza y se deja en una variable con la condición del problema.
+- El dominio sale del sentido físico; los puntos críticos fuera de él no sirven.
+- Se comprueba que el punto es el máximo o el mínimo pedido: intervalo cerrado o signo de la derivada.
+- La respuesta es lo que pide el problema, con unidades.

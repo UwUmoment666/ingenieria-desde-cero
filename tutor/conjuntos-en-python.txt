@@ -1,0 +1,237 @@
+# Conjuntos
+
+¿Qué materias tienen en común dos estudiantes? ¿Quién fue a una sesión y no a la otra? Con listas harías dos ciclos anidados. Con conjuntos es una sola operación, la misma que en matemáticas. En esta lección ves cómo se usan.
+
+## La idea
+
+Un **conjunto** guarda valores **sin orden y sin repetidos**. Si añades un valor que ya está, no pasa nada: sigue habiendo uno. Y no tiene índices: no existe "el primer elemento".
+
+A cambio, un conjunto responde muy rápido si un valor está o no, y hace las operaciones de conjuntos de matemáticas:
+
+- **Unión** ($A \cup B$): los que están en alguno de los dos.
+- **Intersección** ($A \cap B$): los que están en los dos.
+- **Diferencia** ($A - B$): los que están en $A$ y no en $B$.
+- **Diferencia simétrica**: los que están en uno solo de los dos.
+
+:::analogia
+Es como una bolsa de fichas con nombres: no importa en qué orden caen, y si metes una ficha con un nombre que ya está, la bolsa no cambia. Para saber quién está en dos bolsas, las comparas, sin ordenarlas.
+:::
+
+## Cómo se escribe
+
+```python
+materias = {"FISG1005", "MATG1045"}
+vacio = set()
+```
+
+| Lo que escribes | Qué hace |
+|---|---|
+| `a.add(x)` | añade `x`, si no está |
+| `a.remove(x)` | quita `x`; si no está, `KeyError` |
+| `a.discard(x)` | quita `x` si está; si no, no hace nada |
+| `x in a` | dice si `x` está |
+| `a \| b` | unión |
+| `a & b` | intersección |
+| `a - b` | diferencia |
+| `a ^ b` | diferencia simétrica |
+
+- El conjunto vacío es `set()`, porque `{}` es un diccionario vacío.
+- `set(lista)` crea un conjunto con los elementos de una lista, sin repetidos.
+- **Al mostrar un conjunto de cadenas, pásalo por `sorted()`.** Python guarda las cadenas en un orden que cambia de una ejecución a otra, así que `print(conjunto)` podría mostrarlas distinto cada vez. `sorted(conjunto)` devuelve una lista ordenada, siempre igual. Con números enteros pequeños, el orden al mostrar no cambia y se pueden mostrar tal cual.
+
+:::idea
+Un conjunto no tiene orden ni repetidos; el vacío es `set()`. `add`, `remove`, `discard` e `in` lo manejan, y `|`, `&`, `-` y `^` dan unión, intersección, diferencia y diferencia simétrica. Un conjunto de cadenas se muestra con `sorted()`.
+:::
+
+## Ejemplo guiado
+
+**Enunciado.** Ana cursa FISG1005, MATG1045 y CCPG1043. Luis cursa MATG1045, MATG1046 y CCPG1043. Muestra todas las materias que cursa alguno de los dos, las que comparten, las que solo cursa Ana y las que cursa uno solo.
+
+**Paso 1. Los conjuntos.** Cada estudiante, un conjunto con sus códigos.
+
+**Paso 2. Las operaciones.** Cada pregunta es una operación, y el resultado se muestra con `sorted`:
+
+```python
+ana = {"FISG1005", "MATG1045", "CCPG1043"}
+luis = {"MATG1045", "MATG1046", "CCPG1043"}
+print(sorted(ana | luis))
+print(sorted(ana & luis))
+print(sorted(ana - luis))
+print(sorted(ana ^ luis))
+```
+
+```salida
+['CCPG1043', 'FISG1005', 'MATG1045', 'MATG1046']
+['CCPG1043', 'MATG1045']
+['FISG1005']
+['FISG1005', 'MATG1046']
+```
+
+**Comprobación.** La unión tiene 4 códigos: $3 + 3 - 2$, porque los 2 comunes no se cuentan dos veces. Los de uno solo son la unión sin los comunes: FISG1005 y MATG1046.
+
+**Respuesta:** la salida de arriba.
+
+## Errores comunes
+
+:::cuidado
+- **Crear un conjunto vacío con `{}`.** Es un diccionario, y `add` da `AttributeError: 'dict' object has no attribute 'add'`.
+- **Pedir un elemento por índice.** `materias[0]` da `TypeError`: un conjunto no tiene posiciones.
+- **Esperar que conserve el orden.** `set(lista)` quita los repetidos, pero el orden de la lista se pierde.
+- **Mostrar un conjunto de cadenas sin `sorted`.** El orden puede cambiar de una ejecución a otra.
+- **`remove` de un valor que no está.** Da `KeyError`; si no sabes si está, usa `discard`.
+:::
+
+## En la práctica
+
+:::practica
+Los conjuntos sirven cada vez que la pregunta es "¿está o no?" o "¿qué tienen en común?": materias aprobadas frente a requisitos, códigos de componentes de dos listas de compras, quién no ha entregado una tarea. Y `len(set(lista))` es la forma rápida de contar cuántos valores distintos hay en una lista.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+¿Qué muestra este programa?
+
+```python
+numeros = set([3, 1, 3, 2, 1])
+print(numeros)
+print(len(numeros))
+```
+
+:::solucion
+**Paso 1.** Los repetidos se guardan una vez: quedan 1, 2 y 3.
+
+**Paso 2.** Son enteros pequeños, y Python los muestra en orden.
+
+**Comprobación.** La lista tenía 5 elementos y 3 valores distintos.
+
+**Respuesta:**
+
+```salida
+{1, 2, 3}
+3
+```
+:::
+
+### Ejercicio 2 (nivel 1)
+
+¿Cuántas letras distintas tiene la palabra "ingenieria"? ¿Cuáles son? Escribe el programa que lo responde.
+
+:::solucion
+**Paso 1.** `set` aplicado a una cadena da sus caracteres sin repetir. Como son cadenas, se muestran con `sorted`:
+
+```python
+letras = set("ingenieria")
+print(len(letras))
+print(sorted(letras))
+```
+
+```salida
+6
+['a', 'e', 'g', 'i', 'n', 'r']
+```
+
+**Comprobación.** i-n-g-e-n-i-e-r-i-a: la i sale 3 veces, la n y la e 2 veces, y la g, la r y la a una vez. Son 6 letras distintas.
+
+**Respuesta:** 6 letras: a, e, g, i, n y r.
+:::
+
+### Ejercicio 3 (nivel 2)
+
+Este programa tiene un error a propósito. ¿Qué dice el mensaje y cómo se arregla?
+
+```python
+codigos = {}
+codigos.add("CCPG1043")
+print(sorted(codigos))
+```
+
+```salida
+AttributeError: 'dict' object has no attribute 'add'
+```
+
+:::solucion
+**Paso 1.** El mensaje dice que un `dict` no tiene `add`. `{}` no es un conjunto vacío: es un diccionario vacío.
+
+**Paso 2.** El conjunto vacío se crea con `set()`:
+
+```python
+codigos = set()
+codigos.add("CCPG1043")
+print(sorted(codigos))
+```
+
+```salida
+['CCPG1043']
+```
+
+**Comprobación.** `type(set())` es `set`; `type({})` es `dict`.
+
+**Respuesta:** el conjunto vacío es `set()`, no `{}`.
+:::
+
+### Ejercicio 4 (nivel 2)
+
+La lista de inscritos de un taller tiene nombres repetidos: `["Luis", "Ana", "Luis", "Eva", "Ana"]`. Muestra los nombres sin repetir, en orden alfabético, y cuántos son. ¿Se puede saber, con el conjunto, en qué orden se inscribieron?
+
+:::solucion
+**Paso 1.** `set` quita los repetidos y `sorted` los ordena:
+
+```python
+inscritos = ["Luis", "Ana", "Luis", "Eva", "Ana"]
+unicos = set(inscritos)
+print(sorted(unicos))
+print(len(unicos))
+```
+
+```salida
+['Ana', 'Eva', 'Luis']
+3
+```
+
+**Paso 2.** El conjunto no guarda el orden: no se sabe, con él, que Luis se inscribió primero. Ese dato solo está en la lista original.
+
+**Comprobación.** Los nombres distintos son Luis, Ana y Eva: 3.
+
+**Respuesta:** `['Ana', 'Eva', 'Luis']`, 3 nombres; el orden de inscripción se pierde.
+:::
+
+### Ejercicio 5 (nivel 3)
+
+A la primera sesión de un curso fueron Ana, Luis, Eva y Juan; a la segunda, Eva, Ana y Marta. Escribe un programa que muestre quiénes fueron a las dos sesiones y quiénes fueron a una sola. Debe mostrar:
+
+```salida
+A las dos: ['Ana', 'Eva']
+A una sola: ['Juan', 'Luis', 'Marta']
+```
+
+:::solucion
+**Paso 1.** "A las dos" es la intersección; "a una sola", la diferencia simétrica.
+
+```python
+sesion1 = {"Ana", "Luis", "Eva", "Juan"}
+sesion2 = {"Eva", "Ana", "Marta"}
+print(f"A las dos: {sorted(sesion1 & sesion2)}")
+print(f"A una sola: {sorted(sesion1 ^ sesion2)}")
+```
+
+```salida
+A las dos: ['Ana', 'Eva']
+A una sola: ['Juan', 'Luis', 'Marta']
+```
+
+**Paso 2.** Con listas habría que revisar cada nombre de una contra todos los de la otra, con dos ciclos anidados.
+
+**Comprobación.** Juan y Luis solo fueron a la primera, Marta solo a la segunda. En total hay 5 personas: 2 en las dos y 3 en una.
+
+**Respuesta:** el programa de arriba.
+:::
+
+## Resumen
+
+- Un conjunto guarda valores sin orden y sin repetidos; el vacío es `set()`.
+- `add`, `remove`, `discard` e `in` para manejarlo.
+- `|` unión, `&` intersección, `-` diferencia, `^` diferencia simétrica.
+- `set(lista)` quita repetidos, pero pierde el orden.
+- Un conjunto de cadenas se muestra con `sorted()`.

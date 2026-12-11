@@ -1,0 +1,165 @@
+# Transformación lineal: la definición
+
+En esta lección aprendes qué es una transformación lineal: una regla que convierte vectores en vectores respetando las sumas y los múltiplos. También aprendes a probar si una regla es lineal y a descartarla rápido cuando no lo es.
+
+## La idea
+
+Piensa en una máquina: le das un vector y te devuelve otro. Algunas máquinas son ordenadas. Si le das la suma de dos vectores, te devuelve la suma de lo que habría devuelto con cada uno. Si le das el doble de un vector, te devuelve el doble.
+
+Con esas máquinas da igual sumar antes o después de usarlas. Eso es lo que hace que se puedan describir con una matriz y que todo lo de la Unidad 2 sirva para estudiarlas.
+
+## Cómo se escribe
+
+Una **transformación** $T: V \to W$, que se lee "$T$ de $V$ en $W$", es una regla que a cada vector $\vec{v}$ de $V$ le asigna un vector $T(\vec{v})$ de $W$. $V$ es el espacio de salida y $W$, el de llegada.
+
+$T$ es una **transformación lineal** si cumple dos condiciones para todos los vectores $\vec{u}$, $\vec{v}$ de $V$ y todo número $k$:
+
+1. $T(\vec{u} + \vec{v}) = T(\vec{u}) + T(\vec{v})$.
+2. $T(k\vec{v}) = kT(\vec{v})$.
+
+Las dos juntas se pueden revisar de una vez: $T(a\vec{u} + b\vec{v}) = aT(\vec{u}) + bT(\vec{v})$. Cuando $V$ y $W$ son el mismo espacio, algunos libros la llaman operador lineal.
+
+**La prueba rápida.** Con $k = 0$ en la condición 2: $T(\vec{0}) = 0 \cdot T(\vec{v}) = \vec{0}$. Toda transformación lineal manda el cero al cero. Si $T(\vec{0}) \neq \vec{0}$, no es lineal. Ojo: que $T(\vec{0}) = \vec{0}$ no basta para decir que sí lo es.
+
+**Multiplicar por una matriz.** Si $A$ es de $m \times n$, $T(\vec{x}) = A\vec{x}$ es lineal de $\mathbb{R}^n$ en $\mathbb{R}^m$. Cada componente de $A\vec{x}$ es una fila de $A$ por $\vec{x}$, una suma de productos, y en ella las sumas se reparten y los números salen: $A(\vec{u} + \vec{v}) = A\vec{u} + A\vec{v}$ y $A(k\vec{v}) = kA\vec{v}$.
+
+:::idea
+$T$ es lineal si $T(\vec{u} + \vec{v}) = T(\vec{u}) + T(\vec{v})$ y $T(k\vec{v}) = kT(\vec{v})$. Si $T(\vec{0}) \neq \vec{0}$, ya sabes que no lo es.
+:::
+
+## Ejemplo guiado
+
+### Ejemplo 1. Una transformación lineal de $\mathbb{R}^2$ en $\mathbb{R}^2$
+
+**Enunciado.** ¿Es lineal $T(x, y) = (x + 2y,\ 3x - y)$?
+
+**Paso 1. La suma.** Con $\vec{u} = (a, b)$ y $\vec{v} = (c, d)$:
+
+$$ T(a + c,\ b + d) = \big((a + c) + 2(b + d),\ 3(a + c) - (b + d)\big) = (a + 2b,\ 3a - b) + (c + 2d,\ 3c - d) $$
+
+que es $T(\vec{u}) + T(\vec{v})$.
+
+**Paso 2. El múltiplo.** $T(ka, kb) = (ka + 2kb,\ 3ka - kb) = k(a + 2b,\ 3a - b) = kT(\vec{u})$.
+
+**Comprobación.** También se ve escribiéndola con una matriz:
+
+$$ T(x, y) = \begin{bmatrix} 1 & 2 \\ 3 & -1 \end{bmatrix}\begin{bmatrix} x \\ y \end{bmatrix} $$
+
+**Respuesta:** $\boxed{\text{Sí, es lineal}}$
+
+### Ejemplo 2. Dos que no lo son
+
+**Enunciado.** ¿Son lineales $T_1(x, y) = (x + 1,\ y)$ y $T_2(x, y) = (xy,\ x)$?
+
+**Paso 1. $T_1$.** $T_1(0, 0) = (1, 0) \neq (0, 0)$. No es lineal.
+
+**Paso 2. $T_2$.** $T_2(0, 0) = (0, 0)$: la prueba rápida no decide. Se busca un caso que falle: $T_2(2, 2) = (4, 2)$, pero $2T_2(1, 1) = 2(1, 1) = (2, 2)$. Falla el múltiplo.
+
+**Comprobación.** $(4, 2) \neq (2, 2)$.
+
+**Respuesta:** $\boxed{\text{Ninguna de las dos es lineal}}$
+
+### Ejemplo 3. La derivada
+
+**Enunciado.** Sea $D: P_2 \to P_1$, $D(p) = p'(x)$. ¿Es lineal? Calcula $D(3 + 2x - x^2)$.
+
+**Paso 1.** Por la lección "Reglas básicas de derivación" de Cálculo de una variable, la derivada de una suma es la suma de las derivadas y las constantes que multiplican se quedan: $(p + q)' = p' + q'$ y $(kp)' = kp'$. Son justo las dos condiciones.
+
+**Paso 2.** $D(3 + 2x - x^2) = 0 + 2 - 2x = 2 - 2x$.
+
+**Comprobación.** Derivar un polinomio de grado 2 da uno de grado 1 o menos: está en $P_1$.
+
+**Respuesta:** $\boxed{\text{Es lineal};\ D(3 + 2x - x^2) = 2 - 2x}$
+
+## Errores comunes
+
+:::cuidado
+- **Creer que $T(\vec{0}) = \vec{0}$ prueba que es lineal.** Solo sirve para descartar. $T_2$ del ejemplo 2 manda el cero al cero y no es lineal.
+- **Revisar con un solo ejemplo para decir que sí.** Para afirmar que es lineal hay que revisar las condiciones con vectores cualesquiera, como en el ejemplo 1. Un ejemplo con números solo sirve para decir que no.
+- **Pensar que "lineal" significa que la gráfica es una recta.** $T(x) = x + 1$ tiene una recta por gráfica y no es lineal en este sentido: no manda el 0 al 0.
+:::
+
+## En la práctica
+
+:::practica
+Un circuito con resistores y fuentes cumple que, si duplicas todas las fuentes, se duplican todas las corrientes, y que el efecto de dos fuentes juntas es la suma de sus efectos por separado. Por eso se le dice circuito lineal, y es la misma idea de esta lección.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+Muestra que $T(x, y, z) = (x - z,\ 2y)$ es lineal y calcula $T(1, 2, 3)$.
+
+:::solucion
+**Paso 1.** Es multiplicar por una matriz: $T(x, y, z) = \begin{bmatrix} 1 & 0 & -1 \\ 0 & 2 & 0 \end{bmatrix}\begin{bmatrix} x \\ y \\ z \end{bmatrix}$. Por eso es lineal.
+
+**Paso 2.** $T(1, 2, 3) = (1 - 3,\ 2 \cdot 2) = (-2, 4)$.
+
+**Comprobación.** Con la matriz: $(1 \cdot 1 + 0 - 3,\ 0 + 2 \cdot 2 + 0) = (-2, 4)$.
+
+**Respuesta:** $\boxed{T(1, 2, 3) = (-2, 4)}$
+:::
+
+### Ejercicio 2 (nivel 2)
+
+¿Es lineal $T(x, y) = (x^2,\ y)$?
+
+:::solucion
+**Paso 1.** $T(0, 0) = (0, 0)$: la prueba rápida no decide.
+
+**Paso 2.** $T(2, 0) = (4, 0)$, pero $2T(1, 0) = 2(1, 0) = (2, 0)$.
+
+**Comprobación.** $(4, 0) \neq (2, 0)$: falla el múltiplo.
+
+**Respuesta:** $\boxed{\text{No es lineal}}$
+:::
+
+### Ejercicio 3 (nivel 2)
+
+Sea $T: M_{2 \times 2} \to M_{2 \times 2}$, $T(A) = A^T$. Muestra que es lineal y calcula $T\left(\begin{bmatrix} 1 & 2 \\ 3 & 4 \end{bmatrix}\right)$.
+
+:::solucion
+**Paso 1.** Por la lección "Matriz transpuesta y matrices simétricas": $(A + B)^T = A^T + B^T$ y $(kA)^T = kA^T$. Son las dos condiciones.
+
+**Paso 2.** La transpuesta cambia filas por columnas: $\begin{bmatrix} 1 & 3 \\ 2 & 4 \end{bmatrix}$.
+
+**Comprobación.** La fila 1 de la original, $(1, 2)$, es la columna 1 del resultado.
+
+**Respuesta:** $\boxed{T\left(\begin{bmatrix} 1 & 2 \\ 3 & 4 \end{bmatrix}\right) = \begin{bmatrix} 1 & 3 \\ 2 & 4 \end{bmatrix}}$
+:::
+
+### Ejercicio 4 (nivel 2)
+
+$T$ es lineal, con $T(1, 0) = (2, 1)$ y $T(0, 1) = (-1, 3)$. Calcula $T(3, 2)$.
+
+:::solucion
+**Paso 1.** $(3, 2) = 3(1, 0) + 2(0, 1)$.
+
+**Paso 2.** Por ser lineal: $T(3, 2) = 3T(1, 0) + 2T(0, 1) = 3(2, 1) + 2(-1, 3) = (6 - 2,\ 3 + 6)$.
+
+**Comprobación.** $(6, 3) + (-2, 6) = (4, 9)$.
+
+**Respuesta:** $\boxed{T(3, 2) = (4, 9)}$
+:::
+
+### Ejercicio 5 (nivel 3)
+
+Sea $T: P_2 \to \mathbb{R}$, $T(p) = p(1)$, que evalúa el polinomio en $x = 1$. Muestra que es lineal y calcula $T(2 - x + 3x^2)$.
+
+:::solucion
+**Paso 1.** $(p + q)(1) = p(1) + q(1)$, porque así se suman los polinomios. Y $(kp)(1) = k\,p(1)$.
+
+**Paso 2.** $T(2 - x + 3x^2) = 2 - 1 + 3 = 4$.
+
+**Comprobación.** $T$ manda el polinomio cero al número 0.
+
+**Respuesta:** $\boxed{T(2 - x + 3x^2) = 4}$
+:::
+
+## Resumen
+
+- $T: V \to W$ es lineal si respeta sumas, $T(\vec{u} + \vec{v}) = T(\vec{u}) + T(\vec{v})$, y múltiplos, $T(k\vec{v}) = kT(\vec{v})$.
+- Toda transformación lineal cumple $T(\vec{0}) = \vec{0}$; si no lo cumple, no es lineal.
+- Multiplicar por una matriz es lineal, y también derivar, transponer y evaluar un polinomio.
+- Para decir que no es lineal basta un ejemplo con números que falle.

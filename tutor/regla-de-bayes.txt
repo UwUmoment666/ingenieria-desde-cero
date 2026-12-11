@@ -1,0 +1,181 @@
+# Regla de Bayes
+
+En "Probabilidad total" calculaste, desde las tasas de cada máquina, qué fracción de la producción sale defectuosa. Ahora la pregunta va al revés: encontraste una pieza defectuosa, ¿de qué máquina es más probable que venga? La **regla de Bayes** responde eso, y explica un resultado que sorprende a casi todos: una prueba muy buena puede dar muchos positivos falsos.
+
+## La idea
+
+Antes de mirar la pieza, la probabilidad de que venga de la máquina A es 0.6, porque A hace el 60 % de la producción. Es la probabilidad **previa**. Después de saber que es defectuosa, esa probabilidad cambia, porque B hace más defectuosas que A. La nueva es la probabilidad **posterior**, $P(A \mid D)$.
+
+Con el árbol de "Probabilidad total" se ve así: de todos los caminos que terminan en $D$, ¿qué parte pasa por A? Los caminos que llevan a $D$ valen 0.018 (por A) y 0.02 (por B). La parte que pasa por A es $0.018/0.038$.
+
+:::analogia
+Si en tu casa la mitad de los platos los lava tu hermano y la otra mitad tú, pero él deja platos mal lavados mucho más seguido, al encontrar uno sucio sospechas de él. No porque lave más, sino porque se equivoca más.
+:::
+
+## Cómo se escribe
+
+Si $B_1, \dots, B_k$ forman una partición de $S$ y $P(A) > 0$:
+
+$$ P(B_i \mid A) = \frac{P(B_i)\,P(A \mid B_i)}{P(B_1)\,P(A \mid B_1) + \cdots + P(B_k)\,P(A \mid B_k)} $$
+
+El numerador es el camino del árbol que pasa por $B_i$ y llega a $A$. El denominador es $P(A)$, por probabilidad total: todos los caminos que llegan a $A$. Las posteriores de todos los casos suman 1.
+
+**Pruebas de detección.** Para una prueba que busca un defecto se usan tres números: la **prevalencia**, la fracción de piezas que de verdad tienen el defecto; la **sensibilidad**, $P(+ \mid \text{defecto})$, la probabilidad de que la prueba dé positivo si hay defecto; y la **especificidad**, $P(- \mid \text{sin defecto})$, la de que dé negativo si no lo hay. Lo que interesa al que hace la prueba es $P(\text{defecto} \mid +)$, y eso sale con Bayes.
+
+:::idea
+$P(B_i \mid A)$ es el camino que pasa por $B_i$ y llega a $A$, dividido entre todos los caminos que llegan a $A$. El denominador es la probabilidad total.
+:::
+
+## Ejemplo guiado
+
+**Enunciado.** (a) En la planta de "Probabilidad total" (A hace el 60 % con 3 % defectuosas; B el 40 % con 5 %), se encuentra una pieza defectuosa. ¿Cuál es la probabilidad de que venga de A? (b) Una prueba rápida busca un defecto interno que tiene el 2 % de los componentes. Su sensibilidad es 95 % y su especificidad 90 %. Si un componente da positivo, ¿cuál es la probabilidad de que tenga el defecto?
+
+**Paso 1 (a).** Por probabilidad total, $P(D) = 0.6 \cdot 0.03 + 0.4 \cdot 0.05 = 0.018 + 0.02 = 0.038$.
+
+**Paso 2 (a).**
+
+$$ P(A \mid D) = \frac{0.018}{0.038} \approx 0.4737 $$
+
+A hace más piezas, pero entre las defectuosas pesa menos que B.
+
+**Paso 3 (b). Los caminos a $+$.** Con defecto y positivo: $0.02 \cdot 0.95 = 0.019$. Sin defecto y positivo: la probabilidad de un positivo sin defecto es $1 - 0.90 = 0.10$, y el camino vale $0.98 \cdot 0.10 = 0.098$.
+
+**Paso 4 (b).**
+
+$$ P(\text{defecto} \mid +) = \frac{0.019}{0.019 + 0.098} = \frac{0.019}{0.117} \approx 0.1624 $$
+
+**Comprobación.** (a) $P(B \mid D) = 0.02/0.038 \approx 0.5263$, y $0.4737 + 0.5263 = 1$. (b) De cada 1000 componentes, 20 tienen el defecto y 19 dan positivo; de los 980 sanos, 98 dan positivo. De los $19 + 98 = 117$ positivos, solo 19 tienen el defecto: $19/117 \approx 0.1624$.
+
+**Respuesta:** (a) $\boxed{P(A \mid D) \approx 0.4737}$; (b) $\boxed{P(\text{defecto} \mid +) \approx 0.1624}$.
+
+En (b), con una prueba que acierta el 95 % y el 90 % de las veces, solo 1 de cada 6 positivos tiene de verdad el defecto. Pasa porque el defecto es raro: los pocos falsos positivos de los muchísimos sanos superan a los positivos verdaderos.
+
+## Errores comunes
+
+:::cuidado
+- **Confundir $P(+ \mid \text{defecto})$ con $P(\text{defecto} \mid +)$.** La sensibilidad es 0.95, pero la probabilidad de defecto con un positivo es 0.1624.
+- **Olvidar la prevalencia.** Sin la previa no se puede calcular la posterior.
+- **Dividir entre la probabilidad del caso en vez de la del efecto.** El denominador es $P(A)$, la probabilidad total de lo que se observó.
+- **Usar la especificidad como probabilidad de un positivo.** Un positivo sin defecto tiene probabilidad $1 - \text{especificidad}$.
+:::
+
+## En la práctica
+
+:::practica
+En R, Bayes con varios casos se hace con vectores con nombre: uno con las previas y otro con las tasas. Su producto da los caminos del árbol, `sum` da la probabilidad total y la división da todas las posteriores de una vez.
+:::
+
+```r
+previa <- c(A = 0.6, B = 0.4)
+tasa <- c(A = 0.03, B = 0.05)
+conjunta <- previa * tasa
+sum(conjunta)
+conjunta / sum(conjunta)
+```
+
+```salida
+[1] 0.038
+        A         B 
+0.4736842 0.5263158 
+```
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+El 70 % de las resistencias viene del proveedor 1 (2 % fuera de tolerancia) y el 30 % del proveedor 2 (6 %). En "Probabilidad total" salió que la probabilidad de que una esté fuera de tolerancia es 0.032. Si una resistencia está fuera de tolerancia, ¿cuál es la probabilidad de que venga del proveedor 2?
+
+:::solucion
+**Paso 1.** Camino por el proveedor 2: $0.3 \cdot 0.06 = 0.018$.
+
+**Paso 2.** $P(\text{proveedor 2} \mid F) = \dfrac{0.018}{0.032} = 0.5625$.
+
+**Comprobación.** Proveedor 1: $0.014/0.032 = 0.4375$, y $0.5625 + 0.4375 = 1$.
+
+**Respuesta:** $\boxed{0.5625}$
+:::
+
+### Ejercicio 2 (nivel 2)
+
+El 5 % de las soldaduras de una estructura tiene una fisura. Una prueba de ultrasonido detecta el 90 % de las fisuras, pero da una falsa alarma en el 8 % de las soldaduras sin fisura. Si la prueba da alarma en una soldadura, ¿cuál es la probabilidad de que tenga fisura?
+
+:::solucion
+**Paso 1.** Fisura y alarma: $0.05 \cdot 0.90 = 0.045$. Sin fisura y alarma: $0.95 \cdot 0.08 = 0.076$.
+
+**Paso 2.** $P(\text{fisura} \mid \text{alarma}) = \dfrac{0.045}{0.045 + 0.076} = \dfrac{0.045}{0.121} \approx 0.3719$.
+
+**Comprobación.** De 1000 soldaduras, 50 tienen fisura y 45 dan alarma; de 950 sin fisura, 76 dan alarma. $45/121 \approx 0.3719$.
+
+**Respuesta:** $\boxed{0.3719}$
+:::
+
+### Ejercicio 3 (nivel 2)
+
+Tres máquinas hacen el 50 %, el 30 % y el 20 % de las piezas, con el 1 %, el 2 % y el 4 % de defectuosas (el ejercicio 2 de "Probabilidad total", donde $P(D) = 0.019$). Si una pieza es defectuosa, ¿cuál es la probabilidad de que venga de la máquina 3?
+
+:::solucion
+**Paso 1.** Camino por la máquina 3: $0.2 \cdot 0.04 = 0.008$.
+
+**Paso 2.** $P(M3 \mid D) = \dfrac{0.008}{0.019} \approx 0.4211$.
+
+**Comprobación.** $P(M1 \mid D) = 0.005/0.019 \approx 0.2632$ y $P(M2 \mid D) = 0.006/0.019 \approx 0.3158$; las tres suman $0.2632 + 0.3158 + 0.4211 = 1.0001$, que es 1 salvo el redondeo.
+
+**Respuesta:** $\boxed{0.4211}$. La máquina que menos produce es la más probable para una defectuosa.
+:::
+
+### Ejercicio 4 (nivel 2)
+
+Este programa resuelve el ejercicio 3 con vectores. Con la salida, di cuál es la probabilidad total de defectuosa, cuál es la máquina más probable para una pieza defectuosa y qué hace `round`.
+
+```r
+previa <- c(M1 = 0.5, M2 = 0.3, M3 = 0.2)
+tasa <- c(M1 = 0.01, M2 = 0.02, M3 = 0.04)
+conjunta <- previa * tasa
+sum(conjunta)
+round(conjunta / sum(conjunta), 4)
+```
+
+```salida
+[1] 0.019
+    M1     M2     M3 
+0.2632 0.3158 0.4211 
+```
+
+:::solucion
+**Paso 1.** `sum(conjunta)` es la probabilidad total: $P(D) = 0.019$.
+
+**Paso 2.** La segunda línea son las posteriores $P(M_i \mid D)$. La mayor es la de M3, $0.4211$.
+
+**Paso 3.** `round(..., 4)` redondea a cuatro decimales, la regla de las probabilidades del sitio.
+
+**Comprobación.** Coinciden con el ejercicio 3: $0.008/0.019 \approx 0.4211$.
+
+**Respuesta:** $P(D) = 0.019$ y la más probable es $\boxed{M3, \text{ con } 0.4211}$.
+:::
+
+### Ejercicio 5 (nivel 3)
+
+En el ejemplo (b), un componente dio positivo y se le repite la misma prueba. Dado que el componente tiene el defecto, las dos pruebas son independientes, y lo mismo dado que no lo tiene. Si la segunda también da positivo, ¿cuál es ahora la probabilidad de que tenga el defecto?
+
+:::solucion
+**Paso 1.** Después del primer positivo, la previa para la segunda prueba es la posterior del ejemplo: $P(\text{defecto}) = 0.019/0.117 \approx 0.1624$.
+
+**Paso 2.** Caminos a un segundo positivo: con defecto, $0.1624 \cdot 0.95$; sin defecto, $0.8376 \cdot 0.10$.
+
+**Paso 3.**
+
+$$ P(\text{defecto} \mid ++) = \frac{0.1624 \cdot 0.95}{0.1624 \cdot 0.95 + 0.8376 \cdot 0.10} \approx 0.6481 $$
+
+(con la fracción $0.019/0.117$ sin redondear en los pasos).
+
+**Comprobación.** De una sola vez, con la previa 0.02 y los dos positivos: $\dfrac{0.02 \cdot 0.95^2}{0.02 \cdot 0.95^2 + 0.98 \cdot 0.10^2} = \dfrac{0.01805}{0.01805 + 0.0098} \approx 0.6481$.
+
+**Respuesta:** $\boxed{0.6481}$. Un segundo positivo sube la probabilidad de 0.1624 a 0.6481.
+:::
+
+## Resumen
+
+- Bayes: $P(B_i \mid A)$ es el camino por $B_i$ que llega a $A$ entre la probabilidad total de $A$.
+- Previa $P(B_i)$, posterior $P(B_i \mid A)$; las posteriores suman 1.
+- Sensibilidad $P(+ \mid \text{defecto})$, especificidad $P(- \mid \text{sin defecto})$; lo que se quiere es $P(\text{defecto} \mid +)$.
+- Con un defecto raro, la mayoría de los positivos pueden ser falsos.

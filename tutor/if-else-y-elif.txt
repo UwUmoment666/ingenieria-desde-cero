@@ -1,0 +1,297 @@
+# Varios caminos: else y elif
+
+Con `if` solo, el programa decide entre hacer algo o no hacerlo. Muchas veces la decisión es entre dos cosas, o entre varias: aprobado o reprobado; sólido, líquido o gas. En esta lección añades a `if` sus dos compañeros, `else` y `elif`.
+
+## La idea
+
+`else` ("si no") da el camino para cuando la condición es falsa. Con `if` y `else`, el programa toma siempre exactamente uno de los dos caminos.
+
+`elif` ("si no, si") encadena otra condición. Python revisa las condiciones **en orden, de arriba abajo**, ejecuta el bloque de la **primera** que sea verdadera y salta todas las demás, aunque también se cumplan. Si ninguna se cumple, ejecuta el `else`, si lo hay.
+
+![Diagrama de flujo con dos decisiones encadenadas](fig-if-else-y-elif-01.svg)
+<!-- FIGURA:
+Tipo: diagrama de flujo, de arriba hacia abajo, ancho 340.
+Elementos: en una columna a la izquierda, de arriba hacia abajo: óvalo "inicio"; paralelogramo "leer t"; rombo "t <= 0"; rombo "t < 100"; rectángulo "estado = gas". A la derecha del primer rombo, un rectángulo "estado = sólido"; a la derecha del segundo rombo, un rectángulo "estado = líquido". Abajo, centrados, un paralelogramo "mostrar estado" y un óvalo "fin". Los textos de código, en letra monoespaciada.
+Valores: ninguno.
+Flechas: flechas de línea continua con punta hacia abajo en la columna izquierda. De cada rombo sale una flecha horizontal hacia su rectángulo de la derecha, con el rótulo "sí", y una flecha hacia abajo con el rótulo "no". De los tres rectángulos de estado salen flechas que se juntan y entran por arriba a "mostrar estado", y de ahí una flecha baja a "fin".
+Etiquetas: solo los rótulos "sí" y "no".
+-->
+
+:::analogia
+Es como la ventanilla de un banco con un letrero de turnos: primero pasan los adultos mayores; si no, las embarazadas; si no, el resto. Quien cumple la primera regla pasa por ahí, aunque cumpla otra más abajo.
+:::
+
+## Cómo se escribe
+
+```python
+if condicion:
+    bloque_si_es_verdadera
+else:
+    bloque_si_es_falsa
+```
+
+```python
+if condicion_1:
+    bloque_1
+elif condicion_2:
+    bloque_2
+elif condicion_3:
+    bloque_3
+else:
+    bloque_si_ninguna
+```
+
+- `else` no lleva condición, solo los dos puntos.
+- Puede haber tantos `elif` como hagan falta. El `else` es opcional y va siempre al final.
+- Como gana el primero, el **orden importa**: los casos más estrictos van arriba.
+- Si un bloque tiene que existir pero no hacer nada, se escribe `pass`. Por ejemplo, `if nota >= 0:` con `pass` en su bloque y un `else:` que avisa del error: el caso bueno no necesita hacer nada.
+
+:::idea
+`else` da el camino de cuando la condición es falsa. `elif` encadena más condiciones: se revisan de arriba abajo y se ejecuta solo el bloque de la primera verdadera; si ninguna lo es, el `else`. El orden de los casos importa.
+:::
+
+## Ejemplo guiado
+
+**Enunciado.** Escribe una función que reciba la temperatura del agua en °C a presión normal y devuelva su estado: `sólido` si está a 0 °C o menos, `líquido` por debajo de 100 °C y `gas` desde 100 °C. En los bordes, en este ejemplo, 0 °C cuenta como sólido y 100 °C como gas. Pruébala con −5, 25 y 100.
+
+**Paso 1. Los casos en orden.** Primero el más bajo, `t <= 0`. Si no se cumple, ya se sabe que `t > 0`, así que el segundo solo pregunta `t < 100`. Lo que queda es gas:
+
+```python
+def describir_estado_del_agua(temperatura):
+    """Estado del agua en °C a presión normal."""
+    if temperatura <= 0:
+        return "sólido"
+    elif temperatura < 100:
+        return "líquido"
+    else:
+        return "gas"
+
+
+print(describir_estado_del_agua(-5))
+print(describir_estado_del_agua(25))
+print(describir_estado_del_agua(100))
+```
+
+```salida
+sólido
+líquido
+gas
+```
+
+**Paso 2. Seguir el 25.** `25 <= 0` es `False`, así que pasa al `elif`: `25 < 100` es `True` y devuelve `líquido`. El `else` ni se mira.
+
+**Comprobación.** Los bordes: con 0, `0 <= 0` es `True` y sale `sólido`; con 100, `100 < 100` es `False` y sale `gas`, como pide el enunciado.
+
+**Respuesta:** −5 °C es `sólido`, 25 °C es `líquido` y 100 °C es `gas`.
+
+## Errores comunes
+
+:::cuidado
+- **Poner primero el caso más general.** Si `>= 60` va antes que `>= 90`, un 95 entra por el primero y nunca llega al segundo.
+- **Escribir `else if`.** En Python es `elif`. `else if x > 1:` da `SyntaxError: expected ':'`, porque después de `else` Python espera los dos puntos.
+- **Ponerle condición al `else`.** `else temperatura > 100:` es un error: el `else` toma todo lo que sobra.
+- **Usar varios `if` sueltos donde va `elif`.** Con `if` separados, se revisan todos y pueden cumplirse varios.
+:::
+
+## En la práctica
+
+:::practica
+Las cadenas de `elif` aparecen en todo programa que clasifica: tramos de una tarifa, rangos de una medición, menús de opciones. Cuando el orden de los casos no es obvio, escribe al lado de cada uno, en un comentario, qué valores le llegan, y prueba con `assert` cada borde, como en el ejercicio 5.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+¿Qué muestra este programa con `n = 7`? ¿Y con `n = 10`?
+
+```python
+n = 7
+if n % 2 == 0:
+    print("par")
+else:
+    print("impar")
+```
+
+:::solucion
+**Paso 1.** `7 % 2` es 1, así que la condición es `False` y se ejecuta el `else`: `impar`.
+
+**Paso 2.** Con 10, `10 % 2` es 0, la condición es `True` y sale `par`.
+
+**Comprobación.** Siempre sale exactamente una de las dos palabras.
+
+**Respuesta:** con 7:
+
+```salida
+impar
+```
+
+Con 10, `par`.
+:::
+
+### Ejercicio 2 (nivel 1)
+
+¿Qué muestra este programa?
+
+```python
+x = 15
+if x > 20:
+    print("A")
+elif x > 10:
+    print("B")
+elif x > 5:
+    print("C")
+else:
+    print("D")
+```
+
+:::solucion
+**Paso 1.** `15 > 20` es `False`. `15 > 10` es `True`: se muestra `B`.
+
+**Paso 2.** `15 > 5` también es verdadero, pero ya no se revisa: gana el primero.
+
+**Comprobación.** Solo se ejecuta un bloque de la cadena.
+
+**Respuesta:**
+
+```salida
+B
+```
+:::
+
+### Ejercicio 3 (nivel 2)
+
+En este ejemplo, una nota de 90 o más es `excelente`, de 60 o más es `aprobado` y menos de 60 es `reprobado`. Esta función da `aprobado` para un 95. ¿Qué está mal? Arréglala.
+
+```python
+def clasificar_nota(nota):
+    if nota >= 60:
+        return "aprobado"
+    elif nota >= 90:
+        return "excelente"
+    else:
+        return "reprobado"
+
+
+print(clasificar_nota(95))
+```
+
+```salida
+aprobado
+```
+
+:::solucion
+**Paso 1.** 95 cumple `nota >= 60`, que está primero, así que la función devuelve `aprobado` y el `elif` nunca se revisa. Ninguna nota puede llegar a `excelente`.
+
+**Paso 2.** El caso más estricto va arriba:
+
+```python
+def clasificar_nota(nota):
+    if nota >= 90:
+        return "excelente"
+    elif nota >= 60:
+        return "aprobado"
+    else:
+        return "reprobado"
+
+
+print(clasificar_nota(95))
+print(clasificar_nota(75))
+print(clasificar_nota(40))
+```
+
+```salida
+excelente
+aprobado
+reprobado
+```
+
+**Comprobación.** El 75 no cumple `>= 90` y sí `>= 60`; el 40 no cumple ninguno.
+
+**Respuesta:** el orden de los casos; `>= 90` tiene que ir antes que `>= 60`.
+:::
+
+### Ejercicio 4 (nivel 2)
+
+Este programa tiene un error a propósito. ¿Qué dice el mensaje y cómo se arregla?
+
+```python
+x = 5
+if x > 10:
+    print("grande")
+else if x > 3:
+    print("mediano")
+```
+
+```salida
+SyntaxError: expected ':'
+```
+
+:::solucion
+**Paso 1.** Después de `else`, Python espera los dos puntos de inmediato. Encontró `if` y avisa que esperaba `:`.
+
+**Paso 2.** En Python se escribe `elif`:
+
+```python
+x = 5
+if x > 10:
+    print("grande")
+elif x > 3:
+    print("mediano")
+```
+
+```salida
+mediano
+```
+
+**Comprobación.** `5 > 10` es falso y `5 > 3` es verdadero.
+
+**Respuesta:** `else if` se escribe `elif`.
+:::
+
+### Ejercicio 5 (nivel 3)
+
+Escribe una función `describir_signo(n)` que devuelva `positivo`, `negativo` o `cero`, con docstring, y pruébala con `assert` para 8, −3 y 0. Al final debe mostrar:
+
+```salida
+Pruebas superadas
+```
+
+:::solucion
+**Paso 1.** Tres casos que no se pisan: mayor que 0, menor que 0 y lo que queda.
+
+```python
+def describir_signo(n):
+    """Devuelve el signo de n como texto."""
+    if n > 0:
+        return "positivo"
+    elif n < 0:
+        return "negativo"
+    else:
+        return "cero"
+
+
+assert describir_signo(8) == "positivo"
+assert describir_signo(-3) == "negativo"
+assert describir_signo(0) == "cero"
+print("Pruebas superadas")
+```
+
+```salida
+Pruebas superadas
+```
+
+**Paso 2.** El 0 es el caso borde: no es mayor ni menor que 0, y llega al `else`.
+
+**Comprobación.** Aquí el orden de los dos primeros casos no importa, porque ningún número cumple los dos a la vez.
+
+**Respuesta:** el programa de arriba.
+:::
+
+## Resumen
+
+- `else` da el camino para cuando la condición es falsa; no lleva condición.
+- `elif` encadena condiciones; se revisan de arriba abajo y gana la primera verdadera.
+- El orden importa: los casos más estrictos van arriba.
+- En Python es `elif`, no `else if`.
+- `pass` sirve para un bloque que no hace nada.

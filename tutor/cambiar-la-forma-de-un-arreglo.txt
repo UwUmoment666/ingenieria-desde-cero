@@ -1,0 +1,245 @@
+# Cambiar la forma de un arreglo
+
+Los datos no siempre llegan con la forma que necesitas. Doce lecturas seguidas pueden ser, en realidad, tres días de cuatro lecturas cada uno; una fila puede tener que ser una columna para el broadcasting. En esta lección aprendes a reacomodar los mismos números en otra forma, sin cambiar ninguno.
+
+## La idea
+
+Un arreglo guarda sus números en orden, uno tras otro. La forma solo dice cómo se agrupan. Tres operaciones cambian esa agrupación:
+
+- `a.reshape(filas, columnas)` reparte los números en la forma nueva, **por filas**: llena la primera fila, después la segunda, y así. La forma nueva tiene que tener **el mismo número de elementos**.
+- Uno de los números de `reshape` puede ser `-1`, que quiere decir "calcúlalo tú": `a.reshape(3, -1)` con 6 elementos da 3 filas de 2.
+- `a.flatten()` hace lo contrario: devuelve todos los elementos en una sola dimensión.
+- `a.T` es la **transpuesta**: cambia filas por columnas, como la función `transponer` que escribiste en "Colecciones anidadas".
+
+:::analogia
+Es como acomodar 12 huevos: en una fila de 12, en una caja de 2 × 6 o en una de 3 × 4. Los huevos son los mismos; solo cambia cómo están agrupados. Lo que no se puede es acomodar 12 huevos en una caja de 5.
+:::
+
+## Cómo se escribe
+
+```python
+a.reshape(2, 3)    # 2 filas y 3 columnas
+a.reshape(3, -1)   # 3 filas; las columnas, solas
+a.reshape(-1, 1)   # una columna
+a.flatten()        # todo en una dimensión
+a.T                # transpuesta
+```
+
+- `reshape` y `.T` devuelven el arreglo con otra forma y no cambian la forma del original, pero son **vistas**, como las rebanadas: comparten los números, y cambiar un elemento del resultado lo cambia en el original. `flatten`, en cambio, devuelve una copia.
+- `.T` se escribe sin paréntesis, como `shape`.
+- `a.reshape(-1, 1)` es la forma corta de convertir una fila en columna para el broadcasting.
+- En un arreglo de una dimensión, `.T` no hace nada: no hay filas que cambiar por columnas.
+
+:::idea
+`reshape` reacomoda los mismos números en otra forma con el mismo total, llenando por filas; `-1` deja que NumPy calcule una dimensión. `flatten` vuelve a una dimensión y `.T` cambia filas por columnas.
+:::
+
+## Ejemplo guiado
+
+**Enunciado.** Con los números del 0 al 5, arma una tabla de 2 × 3, una de 3 filas dejando que NumPy calcule las columnas, la transpuesta de la primera y, desde ella, otra vez una sola dimensión.
+
+**Paso 1. Los números.** `np.arange(6)` da del 0 al 5.
+
+**Paso 2. Las formas.**
+
+```python
+import numpy as np
+
+a = np.arange(6)
+t = a.reshape(2, 3)
+print(t)
+print(a.reshape(3, -1))
+print(t.T)
+print(t.flatten())
+```
+
+```salida
+[[0 1 2]
+ [3 4 5]]
+[[0 1]
+ [2 3]
+ [4 5]]
+[[0 3]
+ [1 4]
+ [2 5]]
+[0 1 2 3 4 5]
+```
+
+**Paso 3. Leer.** `reshape` llena por filas: 0, 1, 2 en la primera fila y 3, 4, 5 en la segunda. Con `(3, -1)`, NumPy calcula $6/3 = 2$ columnas. La transpuesta pone la primera fila de `t` como primera columna.
+
+**Comprobación.** Las tres tablas tienen 6 elementos: $2 \cdot 3 = 3 \cdot 2 = 6$. `flatten` devuelve los números en el orden original.
+
+**Respuesta:** las cuatro salidas de arriba.
+
+## Errores comunes
+
+:::cuidado
+- **Una forma con otro total.** `np.arange(6).reshape(4)` da `ValueError: cannot reshape array of size 6 into shape (4,)`. El producto de la forma nueva tiene que ser igual a `size`.
+- **Confundir `reshape` con la transpuesta.** `a.reshape(3, 2)` de una tabla de 2 × 3 no es su transpuesta: reparte por filas y da otro orden. Para cambiar filas por columnas, `.T`.
+- **Dos `-1`.** `a.reshape(-1, -1)` da `ValueError`: NumPy solo puede calcular una dimensión.
+- **Esperar que `reshape` cambie el arreglo.** `a.reshape(2, 3)` sola no hace nada visible: hay que guardar el resultado, `t = a.reshape(2, 3)`.
+:::
+
+## En la práctica
+
+:::practica
+Con tablas aparece también el **producto de matrices** de Álgebra lineal, que en NumPy se escribe `A @ B`, y la solución de un sistema de ecuaciones lineales $A\mathbf{x} = \mathbf{b}$, que se calcula con `np.linalg.solve(A, b)`. Si quieres saber qué son, la lección "Sistemas de ecuaciones lineales y sus soluciones" de Álgebra lineal lo explica. En Métodos numéricos los usarás todo el tiempo.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+¿Qué forma tiene `np.arange(12).reshape(4, -1)`? ¿Y `np.arange(12).reshape(-1, 6)`?
+
+:::solucion
+**Paso 1.** Con 12 elementos y 4 filas, las columnas son $12/4 = 3$: forma `(4, 3)`.
+
+**Paso 2.** Con 6 columnas, las filas son $12/6 = 2$: forma `(2, 6)`.
+
+```python
+import numpy as np
+
+print(np.arange(12).reshape(4, -1).shape)
+print(np.arange(12).reshape(-1, 6).shape)
+```
+
+```salida
+(4, 3)
+(2, 6)
+```
+
+**Comprobación.** $4 \cdot 3 = 2 \cdot 6 = 12$.
+
+**Respuesta:** `(4, 3)` y `(2, 6)`.
+:::
+
+### Ejercicio 2 (nivel 1)
+
+Un compañero intenta repartir los 6 números de `np.arange(6)` en 4 columnas. ¿Qué pasa? ¿Con cuántas columnas sí funciona?
+
+:::solucion
+**Paso 1.** 6 no se puede repartir en filas de 4 sin que sobren:
+
+```python
+import numpy as np
+
+print(np.arange(6).reshape(-1, 4))
+```
+
+```salida
+ValueError: cannot reshape array of size 6 into shape (4)
+```
+
+**Paso 2.** Funciona con los divisores de 6: 1, 2, 3 o 6 columnas.
+
+**Comprobación.** $6/4 = 1.5$ no es entero.
+
+**Respuesta:** da `ValueError`; funciona con 1, 2, 3 o 6 columnas.
+:::
+
+### Ejercicio 3 (nivel 2)
+
+Con la tabla `[[1, 2, 3], [4, 5, 6]]`, muestra su transpuesta y su forma, y compárala con `reshape(3, 2)`. ¿Por qué no son iguales?
+
+:::solucion
+**Paso 1.** La transpuesta pone cada fila como columna. `reshape(3, 2)` reparte los números en orden, por filas:
+
+```python
+import numpy as np
+
+m = np.array([[1, 2, 3],
+              [4, 5, 6]])
+print(m.T)
+print(m.T.shape)
+print(m.reshape(3, 2))
+```
+
+```salida
+[[1 4]
+ [2 5]
+ [3 6]]
+(3, 2)
+[[1 2]
+ [3 4]
+ [5 6]]
+```
+
+**Paso 2.** Las dos tienen forma `(3, 2)`, pero la transpuesta conserva las columnas originales como filas (1 y 4 van juntos), y `reshape` solo vuelve a cortar la fila 1, 2, 3, 4, 5, 6 en trozos de 2.
+
+**Comprobación.** `m.T` da lo mismo que la función `transponer` de "Colecciones anidadas": `[[1, 4], [2, 5], [3, 6]]`.
+
+**Respuesta:** misma forma, distinto orden; para cambiar filas por columnas se usa `.T`.
+:::
+
+### Ejercicio 4 (nivel 2)
+
+Un sensor tomó 12 lecturas de temperatura, cuatro por día durante tres días: 21, 23, 26, 24, 22, 25, 28, 27, 20, 22, 24 y 23 °C. Acomódalas con una fila por día y muestra la máxima de cada día.
+
+:::solucion
+**Paso 1.** Las lecturas llegan en orden, día por día, así que `reshape(3, 4)` las reparte bien: cada fila es un día.
+
+```python
+import numpy as np
+
+lecturas = np.array([21, 23, 26, 24, 22, 25,
+                     28, 27, 20, 22, 24, 23])  # °C
+dias = lecturas.reshape(3, 4)
+print(dias)
+print(dias.max(axis=1))
+```
+
+```salida
+[[21 23 26 24]
+ [22 25 28 27]
+ [20 22 24 23]]
+[26 28 24]
+```
+
+**Paso 2.** El máximo por día es por fila: `axis=1`.
+
+**Comprobación.** Día 1: 21, 23, 26, 24, máximo 26. Día 2: máximo 28. Día 3: máximo 24.
+
+**Respuesta:** 26 °C, 28 °C y 24 °C.
+:::
+
+### Ejercicio 5 (nivel 3)
+
+En "Broadcasting" escribiste una columna como `np.array([[10], [100]])`. Créala ahora desde la fila `np.array([10, 100])` con `reshape`, y úsala para sumar 10 a la primera fila y 100 a la segunda de `[[1, 2, 3], [4, 5, 6]]`.
+
+:::solucion
+**Paso 1.** `reshape(-1, 1)` pide una sola columna y deja que NumPy calcule las filas:
+
+```python
+import numpy as np
+
+fila = np.array([10, 100])
+columna = fila.reshape(-1, 1)
+print(columna)
+print(columna.shape)
+tabla = np.array([[1, 2, 3],
+                  [4, 5, 6]])
+print(tabla + columna)
+```
+
+```salida
+[[ 10]
+ [100]]
+(2, 1)
+[[ 11  12  13]
+ [104 105 106]]
+```
+
+**Paso 2.** Con forma `(2, 1)`, la columna encaja con la tabla `(2, 3)` y se repite en las tres columnas.
+
+**Comprobación.** Es el mismo resultado que el ejemplo de "Broadcasting".
+
+**Respuesta:** `fila.reshape(-1, 1)`, y la suma de arriba.
+:::
+
+## Resumen
+
+- `reshape(filas, columnas)` reacomoda los números por filas; el total tiene que ser el mismo.
+- `-1` en una dimensión deja que NumPy la calcule.
+- `flatten()` devuelve todo en una dimensión; `.T`, la transpuesta.
+- `reshape(-1, 1)` convierte una fila en columna.

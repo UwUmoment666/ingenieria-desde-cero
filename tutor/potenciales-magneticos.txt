@@ -1,0 +1,189 @@
+# Potenciales magnéticos
+
+Con el campo eléctrico, muchas veces fue más fácil calcular primero el potencial y después sacar el campo con el gradiente. Con el campo magnético hay algo parecido: el potencial vectorial magnético, $\vec{A}$. En esta lección ves qué es, cómo da el campo y cómo da el flujo, y al final un potencial escalar que sirve solo donde no hay corriente.
+
+## La idea
+
+El potencial eléctrico es un número en cada punto, y el campo sale de cómo cambia ese número. Para el campo magnético, un número no alcanza, porque el campo magnético da vueltas. Hace falta un potencial que también sea un vector: $\vec{A}$.
+
+Ese vector va en la misma dirección que las corrientes que lo crean. Alrededor de un hilo recto, $\vec{A}$ es paralelo al hilo, y es más grande cerca del hilo que lejos. El campo magnético sale de cómo gira $\vec{A}$, es decir, de su rotacional.
+
+:::analogia
+Piensa en un río ancho cuya corriente es más rápida en el centro. El agua va recta, pero una hoja que flota entre una zona rápida y una lenta gira. $\vec{A}$ es como la velocidad del agua: va en una dirección, y el campo magnético es el giro que produce donde cambia de un lado a otro.
+:::
+
+## Cómo se escribe
+
+### El potencial vectorial
+
+El campo magnético es el rotacional de $\vec{A}$:
+
+$$ \vec{B} = \nabla \times \vec{A} $$
+
+$\vec{A}$ se mide en webers por metro, Wb/m. Siempre existe, porque el flujo de $\vec{B}$ por una superficie cerrada es cero; aquí eso se da por sabido, sin demostrarlo.
+
+Igual que el potencial de una carga se arma sumando $\dfrac{1}{4\pi\varepsilon_0} \cdot \dfrac{dQ}{R}$, el potencial vectorial se arma sumando trozos de corriente:
+
+$$ \vec{A} = \frac{\mu_0}{4\pi} \int \frac{I\,d\vec{\ell}}{R} $$
+
+Cada trozo aporta en la dirección de su propia corriente, y el aporte baja con $R$, no con $R^2$. Esta fórmula se da como dato.
+
+### El hilo largo
+
+Para un hilo muy largo sobre el eje $z$ con corriente $I$ hacia $+\hat{z}$, $\vec{A}$ va en $\hat{z}$ y vale
+
+$$ A_z = -\frac{\mu_0\,I}{2\pi} \ln r + \text{una constante} $$
+
+La constante no cambia el campo, igual que el punto de referencia del potencial eléctrico. Se comprueba con el rotacional en cilíndricas: si $\vec{A}$ solo tiene $A_z$ y solo depende de $r$, queda solo la parte en $\hat{\phi}$, $-\dfrac{dA_z}{dr}$. Con la derivada de $\ln r$, que es $\dfrac{1}{r}$:
+
+$$ B_\phi = -\frac{dA_z}{dr} = \frac{\mu_0\,I}{2\pi r} $$
+
+que es el campo del hilo largo de la lección "Campo magnético de un hilo recto y de una espira".
+
+### El flujo con una integral de línea
+
+Con el teorema de Stokes, el flujo por una superficie es la integral de $\vec{A}$ en el camino que la bordea:
+
+$$ \Phi = \int_S \vec{B} \cdot d\vec{S} = \int_S (\nabla \times \vec{A}) \cdot d\vec{S} = \oint \vec{A} \cdot d\vec{\ell} $$
+
+A veces es más fácil integrar $\vec{A}$ en un borde que $\vec{B}$ en toda una superficie.
+
+![Potencial vectorial alrededor de un hilo](fig-potenciales-magneticos-01.svg)
+<!-- FIGURA:
+Tipo: ilustración en dos dimensiones, vista de frente (el hilo en el plano del dibujo).
+Elementos: en el centro, una línea vertical de línea continua que ocupa toda la altura: el hilo. Sobre ella, la flecha de corriente del 04, hacia arriba. A la derecha del hilo, tres vectores verticales hacia arriba, a distintas distancias del hilo y a la misma altura: el más cercano al hilo es el más largo, el del medio es más corto y el más lejano es el más corto. A la izquierda del hilo, otros tres vectores iguales a los de la derecha, a las mismas distancias, como un reflejo.
+Valores: ninguno.
+Flechas: la flecha de corriente, hacia arriba. Los seis vectores, hacia arriba.
+Etiquetas: junto a la flecha de corriente, "I". Junto a la punta del vector de la derecha más cercano al hilo, "A" con flecha encima.
+-->
+
+### El potencial escalar magnético
+
+Donde no hay corriente, $\nabla \times \vec{B} = 0$, y ahí el campo magnético también se puede sacar de un potencial escalar, como el eléctrico:
+
+$$ \vec{B} = -\mu_0\,\nabla V_m $$
+
+$V_m$ es el potencial escalar magnético y se mide en amperios. Para un hilo largo, fuera del hilo, vale
+
+$$ V_m = -\frac{I\,\phi}{2\pi} $$
+
+con $\phi$ en radianes. Con el gradiente en cilíndricas, la parte en $\hat{\phi}$ es $\dfrac{1}{r}\dfrac{\partial V_m}{\partial \phi} = -\dfrac{I}{2\pi r}$, y queda $B_\phi = \dfrac{\mu_0\,I}{2\pi r}$, otra vez el campo del hilo.
+
+Tiene una trampa: si das una vuelta completa al hilo, $\phi$ crece $2\pi$ y $V_m$ baja $I$, aunque estés en el mismo punto. $V_m$ da otro valor en cada vuelta. Por eso solo sirve en zonas donde no das la vuelta alrededor de una corriente. $\vec{A}$ no tiene ese problema.
+
+:::idea
+El potencial vectorial magnético $\vec{A}$, en Wb/m, da el campo con $\vec{B} = \nabla \times \vec{A}$ y el flujo con $\Phi = \oint \vec{A} \cdot d\vec{\ell}$. Va en la dirección de la corriente. Para un hilo largo, $A_z = -\dfrac{\mu_0\,I}{2\pi} \ln r$ más una constante. Donde no hay corriente sirve también $\vec{B} = -\mu_0\,\nabla V_m$, con $V_m$ en amperios, pero $V_m$ cambia en cada vuelta alrededor de una corriente.
+:::
+
+## Ejemplo guiado
+
+### Ejemplo 1. Diferencia de potencial vectorial
+
+**Enunciado.** Un hilo muy largo lleva 10 A. Calcula cuánto más vale $A_z$ a 20 mm del hilo que a 60 mm.
+
+**Paso 1. La resta.** La constante se cancela:
+
+$$ A_z(0.02) - A_z(0.06) = \frac{\mu_0\,I}{2\pi} \left( \ln 0.06 - \ln 0.02 \right) = \frac{\mu_0\,I}{2\pi} \ln 3 $$
+
+**Paso 2. Los números:**
+
+$$ \frac{1.257 \times 10^{-6} \cdot 10}{2\pi} \cdot 1.0986\ \text{Wb/m} \approx 2.20 \times 10^{-6}\ \text{Wb/m} = 2.20\ \mu\text{Wb/m} $$
+
+**Comprobación.** Es positivo: $\vec{A}$ es mayor cerca del hilo, como en la figura 01.
+
+**Respuesta:** $\boxed{2.20\ \mu\text{Wb/m}}$
+
+### Ejemplo 2. El flujo con el borde
+
+**Enunciado.** Con el mismo hilo, calcula el flujo por el rectángulo de la lección "Flujo magnético": 200 mm de largo, paralelo al hilo, de 20 mm a 60 mm del hilo, en el mismo plano. Usa $\oint \vec{A} \cdot d\vec{\ell}$.
+
+**Paso 1. Los lados cortos** son perpendiculares al hilo, y $\vec{A}$ es paralelo al hilo: $\vec{A} \cdot d\vec{\ell} = 0$. No aportan.
+
+**Paso 2. Los lados largos.** El cercano se recorre en el sentido de la corriente y el lejano al revés, que es el sentido que da la mano derecha con el campo atravesando el rectángulo. En cada uno, $A_z$ es el mismo en todo el lado:
+
+$$ \oint \vec{A} \cdot d\vec{\ell} = \ell \left[ A_z(0.02) - A_z(0.06) \right] = 0.2 \cdot 2.198 \times 10^{-6}\ \text{Wb} \approx 4.40 \times 10^{-7}\ \text{Wb} $$
+
+**Comprobación.** En la lección "Flujo magnético" el mismo rectángulo dio 0.440 μWb integrando $\vec{B}$ en franjas.
+
+**Respuesta:** $\boxed{\Phi = 0.440\ \mu\text{Wb}}$
+
+![Rectángulo junto al hilo con el potencial vectorial en cada lado](fig-potenciales-magneticos-02.svg)
+<!-- FIGURA:
+Tipo: ilustración en dos dimensiones, vista de frente (el hilo y el rectángulo en el plano del dibujo).
+Elementos: a la izquierda, una línea vertical de línea continua que ocupa toda la altura: el hilo. Sobre ella, la flecha de corriente del 04, hacia arriba. A la derecha, un rectángulo de línea punteada con sus lados largos verticales, paralelos al hilo: es el camino. Lleva una punta en su lado izquierdo hacia arriba y otra en su lado derecho hacia abajo. Junto al lado izquierdo del rectángulo, por fuera, un vector vertical hacia arriba; junto al lado derecho, por fuera, otro vector vertical hacia arriba, más corto que el primero.
+Valores: ninguno.
+Flechas: la flecha de corriente, hacia arriba. Las puntas del camino: hacia arriba en el lado izquierdo y hacia abajo en el lado derecho. Los dos vectores, hacia arriba.
+Etiquetas: junto a la flecha de corriente, "10 A". Junto al vector de la izquierda, "A(20 mm)", con flecha sobre la A; junto al de la derecha, "A(60 mm)", con flecha sobre la A. Una cota punteada a la derecha del rectángulo, de arriba abajo, con "200 mm". Junto al rectángulo, "camino".
+-->
+
+## Errores comunes
+
+:::cuidado
+- **Dibujar $\vec{A}$ dando vueltas como $\vec{B}$.** $\vec{A}$ va en la dirección de la corriente; el que da vueltas es $\vec{B}$.
+- **Usar $\vec{B} = \nabla \vec{A}$ o $\vec{B} = -\nabla \vec{A}$.** El campo es el rotacional de $\vec{A}$, no su gradiente.
+- **Usar $V_m$ en un camino que rodea una corriente.** Ahí da otro valor en cada vuelta. Solo sirve donde no hay corriente y no se da la vuelta a ninguna.
+- **Preocuparse por la constante de $A_z$.** Solo cuentan las diferencias, como con el potencial eléctrico.
+:::
+
+## En la práctica
+
+:::practica
+Muchos programas que calculan el campo de un motor o de un transformador visto en corte no trabajan con $\vec{B}$ sino con $A_z$: es un solo número por punto en lugar de dos componentes, y el flujo entre dos puntos sale con una resta, como en el ejemplo 2.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+En una región, $\vec{A} = 0.002\,x\,\hat{y}$ Wb/m, con $x$ en metros. Calcula el campo magnético.
+
+:::solucion
+**Paso 1.** Solo hay $A_y$, y solo depende de $x$. Del rotacional en cartesianas sobrevive la componente $z$, $\dfrac{\partial A_y}{\partial x} = 0.002$.
+
+**Paso 2.** $\vec{B} = 0.002\,\hat{z}$ T $= 2\,\hat{z}$ mT, igual en toda la región.
+
+**Comprobación.** Un $\vec{A}$ que crece en línea recta de un lado a otro da un campo uniforme, como el río que va más rápido de un lado.
+
+**Respuesta:** $\boxed{\vec{B} = 2\,\hat{z}\ \text{mT}}$
+:::
+
+### Ejercicio 2 (nivel 2)
+
+Un hilo muy largo lleva 5 A. Con $\oint \vec{A} \cdot d\vec{\ell}$, calcula el flujo por un rectángulo de 100 mm de largo, paralelo al hilo, que va de 20 mm a 60 mm del hilo.
+
+:::solucion
+**Paso 1.** La diferencia de $A_z$ entre 20 y 60 mm: $\dfrac{1.257 \times 10^{-6} \cdot 5}{2\pi} \cdot \ln 3 \approx 1.099 \times 10^{-6}$ Wb/m.
+
+**Paso 2.** Solo aportan los lados largos: $\Phi = 0.1 \cdot 1.099 \times 10^{-6}\ \text{Wb} \approx 1.10 \times 10^{-7}$ Wb.
+
+**Comprobación.** Es el ejercicio 2 de la lección "Flujo magnético", que dio 0.110 μWb integrando $\vec{B}$.
+
+**Respuesta:** $\boxed{\Phi = 0.110\ \mu\text{Wb}}$
+:::
+
+### Ejercicio 3 (nivel 3)
+
+Para un hilo muy largo con 10 A, usa $V_m = -\dfrac{I\,\phi}{2\pi}$. Calcula $V_m$ en $\phi = 90°$ y en $\phi = 450°$, que es el mismo lugar después de una vuelta. Calcula el campo a 25 mm del hilo. Explica por qué el cambio de $V_m$ en una vuelta cuadra con la ley de Ampère.
+
+:::solucion
+**Paso 1. En 90°,** $\phi = \dfrac{\pi}{2}$: $V_m = -\dfrac{10 \cdot \pi/2}{2\pi} = -2.5$ A.
+
+**Paso 2. En 450°,** $\phi = \dfrac{5\pi}{2}$: $V_m = -\dfrac{10 \cdot 5\pi/2}{2\pi} = -12.5$ A. Es el mismo punto, pero $V_m$ bajó 10 A, que es $I$.
+
+**Paso 3. El campo** sale del gradiente y no depende de la vuelta:
+
+$$ B = \frac{\mu_0\,I}{2\pi r} = \frac{1.257 \times 10^{-6} \cdot 10}{2\pi \cdot 0.025}\ \text{T} \approx 8.00 \times 10^{-5}\ \text{T} = 80.0\ \mu\text{T} $$
+
+**Paso 4. La ley de Ampère.** Como $\vec{B} = -\mu_0\,\nabla V_m$, la integral de $\vec{B}$ en un camino es $\mu_0$ por lo que baja $V_m$ de principio a fin. En una vuelta baja $I$, así que $\oint \vec{B} \cdot d\vec{\ell} = \mu_0\,I$: justo lo que dice la ley.
+
+**Comprobación.** A 25 mm, la mitad de distancia que a 50 mm, el campo es el doble de 40.0 μT.
+
+**Respuesta:** $\boxed{V_m = -2.5\ \text{A}}$ en 90° y $\boxed{V_m = -12.5\ \text{A}}$ en 450°; $\boxed{B = 80.0\ \mu\text{T}}$ a 25 mm.
+:::
+
+## Resumen
+
+- El potencial vectorial magnético $\vec{A}$, en Wb/m, da el campo: $\vec{B} = \nabla \times \vec{A}$.
+- $\vec{A}$ va en la dirección de la corriente. Para un hilo largo, $A_z = -\dfrac{\mu_0\,I}{2\pi} \ln r$ más una constante.
+- El flujo por una superficie es la integral de $\vec{A}$ en su borde: $\Phi = \oint \vec{A} \cdot d\vec{\ell}$.
+- Donde no hay corriente sirve también $\vec{B} = -\mu_0\,\nabla V_m$, con $V_m$ en amperios, pero $V_m$ cambia en cada vuelta alrededor de una corriente.

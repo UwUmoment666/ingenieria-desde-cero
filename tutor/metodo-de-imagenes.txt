@@ -1,0 +1,181 @@
+# Método de imágenes
+
+En esta lección resuelves una carga puesta frente a un plano conductor conectado a 0 V. El truco es cambiar el plano por una carga espejo, más fácil de calcular, que deja todo igual del lado donde está la carga.
+
+## La idea
+
+Pon una carga $Q$ a una altura $h$ sobre un plano conductor muy grande, a 0 V. La carga atrae electrones del conductor hacia la parte del plano que tiene debajo, y esa carga inducida cambia el campo. El problema es que no sabes cómo se reparte la carga inducida.
+
+En la lección "Ecuaciones de Poisson y de Laplace" viste que, si conoces el potencial en todos los bordes de una región, la solución es una sola. Así que cualquier arreglo de cargas que dé 0 V en el plano y tenga la misma carga $Q$ arriba da el mismo campo arriba del plano. El más sencillo es una carga $-Q$ a la misma distancia del otro lado, como en un espejo.
+
+:::analogia
+Piensa en un espejo de pared. Ves a otra persona igual que tú, a la misma distancia detrás del vidrio. No hay nadie ahí, pero la luz llega a tus ojos como si la hubiera. Con la carga imagen pasa algo parecido, con una diferencia: la imagen tiene el signo contrario.
+:::
+
+## Cómo se escribe
+
+### La carga imagen
+
+Pon el plano conductor en $z = 0$ y la carga $Q$ en el punto $(0, 0, h)$. Quita el conductor y pon una **carga imagen** $-Q$ en $(0, 0, -h)$.
+
+Comprueba que el plano queda a 0 V: cualquier punto del plano $z = 0$ está a la misma distancia $R$ de las dos cargas, así que
+
+$$ V = \frac{1}{4\pi\varepsilon_0} \cdot \frac{Q}{R} + \frac{1}{4\pi\varepsilon_0} \cdot \frac{-Q}{R} = 0 $$
+
+Arriba del plano hay la misma carga que antes, $Q$, y los bordes de esa región están al mismo potencial: el plano a 0 V, y muy lejos, donde el potencial también es 0. Por la solución única, el campo y el potencial arriba son los de las dos cargas. Abajo del plano la imagen no sirve: ahí está el conductor y el campo es cero.
+
+![Una carga sobre un plano conductor y su carga imagen](fig-metodo-de-imagenes-01.svg)
+<!-- FIGURA:
+Tipo: diagrama en dos dimensiones, en dos paneles lado a lado.
+Elementos: panel de la izquierda: una línea horizontal de línea continua en la mitad de la altura del panel, que lo cruza entero; debajo de ella, toda la mitad de abajo del panel tiene su sección rayada en diagonal: es el plano conductor. Encima, a un cuarto de la altura del panel sobre la línea, un punto negro con un signo + al lado. Debajo del punto, sobre la línea, cinco signos − pequeños juntos. Panel de la derecha: la misma línea horizontal, ahora de línea punteada y sin rayado debajo. El mismo punto negro con +, a la misma altura sobre la línea. A la misma distancia debajo de la línea, en la misma vertical, un punto negro con un signo − al lado. Entre los dos paneles, el signo "=".
+Valores: ninguno.
+Flechas: ninguna.
+Etiquetas: panel de la izquierda: junto al punto, "Q"; en la zona rayada, "0 V". Una cota vertical de línea punteada, con marcas cortas en sus extremos, del punto a la línea, con "h" a su lado. Panel de la derecha: junto al punto de arriba, "Q"; junto al de abajo, "−Q"; una cota vertical de línea punteada de cada punto a la línea, cada una con "h" a su lado. Debajo de cada panel: "conductor" a la izquierda y "imagen" a la derecha.
+-->
+
+### Lo que sale de la imagen
+
+- **La fuerza sobre la carga.** El conductor atrae a la carga hacia el plano con la misma fuerza que le haría la imagen, a una distancia $2h$:
+
+$$ F = \frac{1}{4\pi\varepsilon_0} \cdot \frac{Q^2}{(2h)^2} $$
+
+- **El campo en el plano.** Es perpendicular al plano, como en todo conductor. Justo debajo de la carga, las dos cargas empujan hacia el plano:
+
+$$ E = \frac{1}{4\pi\varepsilon_0} \cdot \frac{2Q}{h^2} $$
+
+- **La carga inducida.** Con la regla de la lección "Condiciones de frontera en un conductor", $\rho_S = \varepsilon_0\,E_{\text{n}}$, con la normal hacia arriba. Si $Q$ es positiva, el campo entra al plano y $\rho_S$ es negativa. Sumada en todo el plano, la carga inducida es $-Q$, igual que la imagen.
+
+Con una línea de carga $\rho_\ell$ paralela al plano, a altura $h$, la imagen es una línea $-\rho_\ell$ a la misma distancia del otro lado.
+
+:::idea
+Una carga $Q$ a una altura $h$ sobre un plano conductor a 0 V se comporta, arriba del plano, como si el plano no estuviera y hubiera una carga $-Q$ a una distancia $h$ debajo de él. La carga es atraída hacia el plano con $F = \dfrac{1}{4\pi\varepsilon_0} \cdot \dfrac{Q^2}{(2h)^2}$, y la carga inducida en el plano suma $-Q$.
+:::
+
+## Ejemplo guiado
+
+### Ejemplo 1. La fuerza y el campo justo debajo
+
+**Enunciado.** Una carga de 4 nC está a 100 mm de un plano conductor muy grande a 0 V. Calcula la fuerza sobre la carga, el campo en el plano justo debajo de ella y la densidad de carga inducida en ese punto.
+
+**Paso 1. La imagen:** $-4$ nC a 100 mm debajo del plano, a 200 mm de la carga.
+
+**Paso 2. La fuerza,** con $Q = 4 \times 10^{-9}\ \text{C}$ y $2h = 0.2\ \text{m}$:
+
+$$ F = 8.988 \times 10^{9} \cdot \frac{(4 \times 10^{-9})^2}{0.2^2}\ \text{N} = 8.988 \times 10^{9} \cdot \frac{1.6 \times 10^{-17}}{0.04}\ \text{N} \approx 3.60 \times 10^{-6}\ \text{N} = 3.60\ \mu\text{N} $$
+
+Es de atracción, hacia el plano.
+
+**Paso 3. El campo en el plano,** a $h = 0.1\ \text{m}$ de cada carga:
+
+$$ E = 8.988 \times 10^{9} \cdot \frac{2 \cdot 4 \times 10^{-9}}{0.1^2}\ \text{V/m} = \frac{71.90}{0.01}\ \text{V/m} \approx 7.19\ \text{kV/m} $$
+
+apuntando hacia abajo, hacia el plano.
+
+**Paso 4. La carga inducida.** La normal va hacia arriba y el campo, hacia abajo, así que $E_{\text{n}} = -7190$ V/m:
+
+$$ \rho_S = \varepsilon_0\,E_{\text{n}} = 8.854 \times 10^{-12} \cdot (-7190)\ \text{C/m}^2 \approx -6.37 \times 10^{-8}\ \text{C/m}^2 = -63.7\ \text{nC/m}^2 $$
+
+**Comprobación.** La carga inducida es negativa bajo una carga positiva, como tiene que ser: el conductor atrajo electrones hacia ahí.
+
+**Respuesta:** $\boxed{F = 3.60\ \mu\text{N}}$ hacia el plano, $\boxed{E = 7.19\ \text{kV/m}}$ hacia el plano y $\boxed{\rho_S = -63.7\ \text{nC/m}^2}$
+
+### Ejemplo 2. Lejos del pie y en medio
+
+**Enunciado.** Con la misma carga, calcula el campo en el plano a 100 mm del pie de la carga (el punto del plano justo debajo de ella), y el potencial a 50 mm sobre el plano, en la vertical de la carga.
+
+**Paso 1. Las distancias en el plano.** El punto está a $\sqrt{0.1^2 + 0.1^2} \approx 0.1414$ m de cada carga.
+
+**Paso 2. El campo de cada una,** de tamaño $8.988 \times 10^{9} \cdot \dfrac{4 \times 10^{-9}}{0.02} \approx 1798$ V/m. Las partes paralelas al plano se cancelan y las verticales se suman. La parte vertical de cada una es su tamaño por $\dfrac{0.1}{0.1414} \approx 0.7071$:
+
+$$ E = 2 \cdot 1798 \cdot 0.7071\ \text{V/m} \approx 2.54\ \text{kV/m} $$
+
+**Paso 3. El potencial.** El punto está a 50 mm de la carga y a 150 mm de la imagen:
+
+$$ V = 8.988 \times 10^{9} \cdot 4 \times 10^{-9} \cdot \left( \frac{1}{0.05} - \frac{1}{0.15} \right)\ \text{V} = 35.95 \cdot 13.33\ \text{V} \approx 479\ \text{V} $$
+
+**Comprobación.** A 100 mm del pie el campo es casi tres veces menor que justo debajo: la carga inducida se junta bajo la carga y se hace más rala al alejarse. El potencial es positivo y menor que el de la carga sola, 719 V, porque el plano a 0 V lo tira hacia abajo.
+
+**Respuesta:** $\boxed{E = 2.54\ \text{kV/m}}$ en el plano a 100 mm del pie y $\boxed{V = 479\ \text{V}}$ a 50 mm sobre el plano.
+
+## Errores comunes
+
+:::cuidado
+- **Dar a la imagen el mismo signo.** Frente a un plano a 0 V, la imagen tiene el signo contrario. Con el mismo signo, el plano no quedaría a 0 V.
+- **Usar $h$ en vez de $2h$ en la fuerza.** La carga y la imagen están a $2h$.
+- **Usar la imagen debajo del plano.** La imagen solo sirve arriba, donde está la carga. Dentro del conductor el campo es cero.
+- **Olvidar que el plano tiene que estar a 0 V.** Si está a otro potencial, la imagen sola no basta.
+:::
+
+## En la práctica
+
+:::practica
+Un cable tendido sobre el suelo, o una pista de una tarjeta de circuito sobre una capa de cobre conectada a 0 V, se aproximan con este método: el plano se cambia por la imagen del cable o de la pista, y queda un problema de dos conductores, uno frente al otro.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+Una carga de 2 nC está a 200 mm de un plano conductor muy grande a 0 V. ¿Dónde está su imagen, qué carga tiene y con qué fuerza atrae el plano a la carga?
+
+:::solucion
+**Paso 1.** La imagen es $-2$ nC, a 200 mm debajo del plano, en la vertical de la carga. Está a $2h = 0.4\ \text{m}$ de la carga.
+
+**Paso 2.** La fuerza, con $Q = 2 \times 10^{-9}\ \text{C}$:
+
+$$ F = 8.988 \times 10^{9} \cdot \frac{(2 \times 10^{-9})^2}{0.4^2}\ \text{N} = 8.988 \times 10^{9} \cdot \frac{4 \times 10^{-18}}{0.16}\ \text{N} \approx 2.25 \times 10^{-7}\ \text{N} = 225\ \text{nN} $$
+
+**Comprobación.** Comparado con el ejemplo 1, la carga es la mitad y la distancia, el doble: la fuerza es $\dfrac{1}{4} \cdot \dfrac{1}{4} = \dfrac{1}{16}$ de 3.60 μN, que da 225 nN.
+
+**Respuesta:** imagen de $\boxed{-2\ \text{nC}}$ a 200 mm debajo del plano, y $\boxed{F = 225\ \text{nN}}$ hacia el plano.
+:::
+
+### Ejercicio 2 (nivel 2)
+
+Con la carga de 4 nC del ejemplo 1, calcula la densidad de carga inducida en el plano a 100 mm del pie y compárala con la del pie.
+
+:::solucion
+**Paso 1.** El campo ahí, del ejemplo 2, es de 2542 V/m hacia el plano, así que $E_{\text{n}} = -2542$ V/m.
+
+**Paso 2.** La densidad:
+
+$$ \rho_S = 8.854 \times 10^{-12} \cdot (-2542)\ \text{C/m}^2 \approx -2.25 \times 10^{-8}\ \text{C/m}^2 = -22.5\ \text{nC/m}^2 $$
+
+**Paso 3.** Compara: $\dfrac{63.7}{22.5} \approx 2.83$.
+
+**Comprobación.** El cociente de los campos da lo mismo, $\dfrac{7190}{2542} \approx 2.83$, porque $\rho_S$ es $\varepsilon_0$ por el campo.
+
+**Respuesta:** $\boxed{\rho_S = -22.5\ \text{nC/m}^2}$, unas 2.83 veces menos que en el pie.
+:::
+
+### Ejercicio 3 (nivel 3)
+
+Una línea muy larga con 10 nC/m está a 100 mm sobre un plano conductor a 0 V, paralela a él. Calcula la fuerza por metro sobre la línea, el campo en el plano justo debajo y la densidad de carga inducida ahí.
+
+:::solucion
+**Paso 1. La imagen** es una línea de $-10$ nC/m a 100 mm debajo del plano, a $2h = 0.2\ \text{m}$ de la línea.
+
+**Paso 2. La fuerza por metro.** El campo de la imagen en la línea es $\dfrac{\rho_\ell}{2\pi\varepsilon_0 \cdot 2h}$, de la lección "Aplicaciones de la ley de Gauss". Multiplicado por la carga de un metro de línea, $\rho_\ell$:
+
+$$ \frac{F}{\ell} = \frac{\rho_\ell^2}{2\pi\varepsilon_0 \cdot 2h} = \frac{(10^{-8})^2}{2\pi \cdot 8.854 \times 10^{-12} \cdot 0.2}\ \text{N/m} = \frac{10^{-16}}{1.113 \times 10^{-11}}\ \text{N/m} \approx 8.99\ \mu\text{N/m} $$
+
+**Paso 3. El campo en el plano,** a $h = 0.1\ \text{m}$ de las dos líneas, que empujan las dos hacia abajo:
+
+$$ E = 2 \cdot \frac{10^{-8}}{2\pi \cdot 8.854 \times 10^{-12} \cdot 0.1}\ \text{V/m} = 2 \cdot \frac{10^{-8}}{5.563 \times 10^{-12}}\ \text{V/m} \approx 3.60\ \text{kV/m} $$
+
+**Paso 4. La carga inducida,** con $E_{\text{n}} = -3595$ V/m:
+
+$$ \rho_S = 8.854 \times 10^{-12} \cdot (-3595)\ \text{C/m}^2 \approx -3.18 \times 10^{-8}\ \text{C/m}^2 = -31.8\ \text{nC/m}^2 $$
+
+**Comprobación.** $\rho_S = -\dfrac{\rho_\ell}{\pi h} = -\dfrac{10^{-8}}{\pi \cdot 0.1} \approx -3.18 \times 10^{-8}$ C/m²: el $\varepsilon_0$ se cancela y sale el mismo número.
+
+**Respuesta:** $\boxed{\dfrac{F}{\ell} = 8.99\ \mu\text{N/m}}$ hacia el plano, $\boxed{E = 3.60\ \text{kV/m}}$ y $\boxed{\rho_S = -31.8\ \text{nC/m}^2}$
+:::
+
+## Resumen
+
+- Una carga $Q$ a una altura $h$ sobre un plano conductor a 0 V se resuelve cambiando el plano por una carga imagen $-Q$ a una distancia $h$ debajo.
+- Funciona porque el plano queda a 0 V y, con los bordes fijos, la solución es una sola.
+- La imagen solo vale arriba del plano. Dentro del conductor el campo es cero.
+- El plano atrae a la carga con $F = \dfrac{1}{4\pi\varepsilon_0} \cdot \dfrac{Q^2}{(2h)^2}$, y la carga inducida en el plano suma $-Q$.
+- Con una línea de carga paralela al plano, la imagen es una línea de carga opuesta.

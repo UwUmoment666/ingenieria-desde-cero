@@ -1,0 +1,178 @@
+# Límites al infinito y asíntotas horizontales
+
+En esta lección aprendes a ver qué pasa con una función cuando $x$ crece sin tope, hacia la derecha o hacia la izquierda. Muchas funciones se acercan entonces a un número fijo, y la recta horizontal a esa altura se llama asíntota horizontal. Es el comportamiento "a largo plazo" de la función.
+
+## La idea
+
+Mira $\dfrac{1}{x}$ con $x$ grande: con $x = 1000$ vale 0.001; con $x = 10^6$, 0.000001. Se acerca a 0. En una fracción como $\dfrac{3x^2 - x}{2x^2 + 5}$, cuando $x$ es enorme, el $-x$ y el $+5$ casi no pesan al lado de $3x^2$ y $2x^2$. La fracción se parece a $\dfrac{3x^2}{2x^2} = \dfrac{3}{2}$.
+
+:::analogia
+Es como una carrera de dos personas que corren a velocidades fijas. Al principio, la ventaja de salida importa. Con el tiempo, lo que decide quién va adelante es la velocidad. En un polinomio, el término de mayor grado es la velocidad, y los demás son la ventaja de salida.
+:::
+
+## Cómo se escribe
+
+$$ \lim_{x \to \infty} f(x) = L \qquad \lim_{x \to -\infty} f(x) = L $$
+
+quiere decir que $f(x)$ se acerca a $L$ cuando $x$ crece sin tope (o baja sin tope). Si eso pasa, la recta $y = L$ es una **asíntota horizontal**. Una función puede tener una asíntota distinta a cada lado, y la gráfica puede cruzar su asíntota horizontal: lo que importa es lo que pasa lejos.
+
+### El límite base
+
+$$ \lim_{x \to \pm\infty} \frac{c}{x^n} = 0 \qquad (n > 0) $$
+
+Un número fijo entre algo que crece sin tope se achica hacia 0.
+
+### Cocientes de polinomios
+
+Divide arriba y abajo entre la mayor potencia de $x$ del denominador. Los términos con $\dfrac{c}{x^n}$ se van a 0. El resultado depende de los grados:
+
+| Grados | Límite al infinito |
+|---|---|
+| arriba menor que abajo | 0 |
+| iguales | cociente de los coeficientes principales |
+| arriba mayor que abajo | no hay asíntota horizontal |
+
+El último caso se trata en "Asíntotas oblicuas".
+
+### Con raíces
+
+Si aparece $\sqrt{x^2 + \ldots}$, recuerda que $\sqrt{x^2} = \lvert x \rvert$, que es $x$ si $x \to \infty$ y $-x$ si $x \to -\infty$. Por eso los dos lados pueden dar distinto.
+
+Si aparece una resta de dos cosas que crecen, la forma $\infty - \infty$, multiplica por el conjugado como en "Límites con radicales".
+
+### Otros dos límites que conviene saber
+
+$\lim_{x \to \infty} e^{-x} = 0$ y $\lim_{x \to \infty} \arctan x = \dfrac{\pi}{2}$, que se ven en sus gráficas. Y una forma más del número $e$, que no se usa en esta unidad: $\lim_{x \to \infty}\left(1 + \dfrac{1}{x}\right)^x = e$.
+
+:::idea
+$\lim_{x \to \pm\infty} f(x) = L$ quiere decir que lejos la gráfica se pega a $y = L$, la asíntota horizontal. En cocientes de polinomios, se divide entre la mayor potencia del denominador y se usa $\dfrac{c}{x^n} \to 0$. Con raíces, $\sqrt{x^2} = \lvert x \rvert$.
+:::
+
+## Ejemplo guiado
+
+**Enunciado.** Calcula $\lim_{x \to \infty} \dfrac{3x^2 - x}{2x^2 + 5}$ y da la asíntota horizontal.
+
+**Paso 1. Mayor potencia del denominador:** $x^2$.
+
+**Paso 2. Dividir arriba y abajo entre $x^2$:**
+
+$$ \frac{3x^2 - x}{2x^2 + 5} = \frac{3 - \frac{1}{x}}{2 + \frac{5}{x^2}} $$
+
+**Paso 3.** $\dfrac{1}{x} \to 0$ y $\dfrac{5}{x^2} \to 0$. Queda $\dfrac{3 - 0}{2 + 0} = \dfrac{3}{2}$.
+
+**Paso 4.** Lo mismo cuando $x \to -\infty$: la asíntota es $y = \dfrac{3}{2}$ a los dos lados.
+
+![Gráfica de y = (3x² − x)/(2x² + 5) con la asíntota y = 3/2](fig-limites-al-infinito-01.svg)
+<!-- FIGURA:
+Tipo: gráfica, ancho 340.
+Elementos: eje x de −10 a 10 con marcas en −8, −4, 4 y 8. Eje y de −0.5 a 2 con marcas en 0.5, 1 y 1.5. La curva y = (3x² − x)/(2x² + 5) en línea continua, de x = −10 a x = 10. Recta punteada horizontal y = 1.5, de x = −10 a x = 10. Comprobación: la curva vale 0 en x = 0, tiene un mínimo pequeño de altura ≈ −0.016 en x ≈ 0.16, cruza la asíntota en x = −7.5, vale ≈ 1.512 en x = −10 y ≈ 1.415 en x = 10.
+Valores: las marcas de los ejes llevan sus números.
+Flechas: ninguna, salvo las puntas de los ejes.
+Etiquetas: "y = 3/2" junto a la recta punteada, en su extremo derecho, encima. Ejes con su letra junto a la punta.
+-->
+
+**Comprobación.** Con $x = 1000$, la calculadora da $\approx 1.4995$, cerca de 1.5.
+
+**Respuesta:** $\boxed{\lim_{x \to \infty} \dfrac{3x^2 - x}{2x^2 + 5} = \dfrac{3}{2}}$; asíntota horizontal $y = \dfrac{3}{2}$.
+
+## Errores comunes
+
+:::cuidado
+- **Sustituir $\infty$.** $\infty$ no es un número: $\dfrac{3\infty^2 - \infty}{2\infty^2 + 5}$ no quiere decir nada. Se divide entre la mayor potencia.
+- **Escribir $\sqrt{x^2} = x$ siempre.** Para $x$ negativo, $\sqrt{x^2} = -x$. Por eso hay que hacer los dos lados por separado.
+- **Decir que $\infty - \infty = 0$.** Es una forma indeterminada: el ejercicio 5 da $\dfrac{1}{2}$.
+- **Pensar que la gráfica nunca cruza una asíntota horizontal.** Puede cruzarla; la del ejemplo lo hace en $x = -7.5$.
+:::
+
+## En la práctica
+
+:::practica
+La asíntota horizontal es el "valor final" de un proceso. La carga de un capacitor, la temperatura de un objeto que se enfría o la velocidad de un paracaidista se acercan a un valor fijo con el tiempo. Cuando la fórmula del proceso tiene un $e^{-t}$, ese valor final es su límite cuando $t \to \infty$.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+Calcula $\lim_{x \to \infty} \dfrac{5x + 1}{x - 2}$.
+
+:::solucion
+**Paso 1. Dividir entre $x$.** $\dfrac{5 + \dfrac{1}{x}}{1 - \dfrac{2}{x}}$.
+
+**Paso 2.** $\dfrac{5 + 0}{1 - 0} = 5$.
+
+**Comprobación.** Grados iguales: cociente de coeficientes principales, $\dfrac{5}{1}$. Con $x = 1000$: $\dfrac{5001}{998} \approx 5.011$.
+
+**Respuesta:** $\boxed{5}$
+:::
+
+### Ejercicio 2 (nivel 1)
+
+Calcula $\lim_{x \to \infty} \dfrac{x + 1}{x^2 + 1}$.
+
+:::solucion
+**Paso 1. Dividir entre $x^2$.** $\dfrac{\dfrac{1}{x} + \dfrac{1}{x^2}}{1 + \dfrac{1}{x^2}}$.
+
+**Paso 2.** $\dfrac{0 + 0}{1 + 0} = 0$.
+
+**Comprobación.** El grado de arriba es menor: el límite es 0. Con $x = 1000$: $\approx 0.001$.
+
+**Respuesta:** $\boxed{0}$
+:::
+
+### Ejercicio 3 (nivel 2)
+
+Calcula $\lim_{x \to \infty} \dfrac{2x}{\sqrt{x^2 + 1}}$ y $\lim_{x \to -\infty} \dfrac{2x}{\sqrt{x^2 + 1}}$.
+
+:::solucion
+**Paso 1. Sacar $x^2$ de la raíz.** $\sqrt{x^2 + 1} = \sqrt{x^2}\sqrt{1 + \dfrac{1}{x^2}} = \lvert x \rvert \sqrt{1 + \dfrac{1}{x^2}}$.
+
+**Paso 2. Hacia $+\infty$.** $\lvert x \rvert = x$: $\dfrac{2x}{x\sqrt{1 + \dfrac{1}{x^2}}} = \dfrac{2}{\sqrt{1 + \dfrac{1}{x^2}}} \to \dfrac{2}{1} = 2$.
+
+**Paso 3. Hacia $-\infty$.** $\lvert x \rvert = -x$: $\dfrac{2x}{-x\sqrt{1 + \dfrac{1}{x^2}}} \to -2$.
+
+**Comprobación.** Con $x = 1000$: $\dfrac{2000}{\sqrt{10^6 + 1}} \approx 1.999999$. Con $x = -1000$, el mismo número con signo menos.
+
+**Respuesta:** $\boxed{2}$ hacia $+\infty$ y $\boxed{-2}$ hacia $-\infty$: dos asíntotas horizontales, $y = 2$ y $y = -2$.
+:::
+
+### Ejercicio 4 (nivel 2)
+
+Calcula $\lim_{x \to \infty} e^{-x}$ y $\lim_{x \to \infty} \arctan x$.
+
+:::solucion
+**Paso 1.** $e^{-x} = \dfrac{1}{e^x}$. Como $e^x$ crece sin tope, $\dfrac{1}{e^x} \to 0$.
+
+**Paso 2.** $\arctan x$ es el ángulo entre $-\dfrac{\pi}{2}$ y $\dfrac{\pi}{2}$ cuya tangente es $x$. Si $x$ es enorme, el ángulo está muy cerca de $\dfrac{\pi}{2}$, donde la tangente crece sin tope (de "Límites infinitos").
+
+**Comprobación.** $\arctan 1000 \approx 1.5698$ y $\dfrac{\pi}{2} \approx 1.5708$.
+
+**Respuesta:** $\boxed{\lim_{x \to \infty} e^{-x} = 0}$ y $\boxed{\lim_{x \to \infty} \arctan x = \dfrac{\pi}{2}}$
+:::
+
+### Ejercicio 5 (nivel 3)
+
+Calcula $\lim_{x \to \infty}\left(\sqrt{x^2 + x} - x\right)$.
+
+:::solucion
+**Paso 1. ¿Qué forma es?** Los dos términos crecen sin tope: $\infty - \infty$.
+
+**Paso 2. Conjugado.**
+
+$$ \left(\sqrt{x^2 + x} - x\right) \cdot \frac{\sqrt{x^2 + x} + x}{\sqrt{x^2 + x} + x} = \frac{x^2 + x - x^2}{\sqrt{x^2 + x} + x} = \frac{x}{\sqrt{x^2 + x} + x} $$
+
+**Paso 3. Dividir entre $x$** (positivo, así que $\sqrt{x^2} = x$): $\dfrac{1}{\sqrt{1 + \dfrac{1}{x}} + 1}$.
+
+**Paso 4.** $\dfrac{1}{1 + 1} = \dfrac{1}{2}$.
+
+**Comprobación.** Con $x = 1000$: $\sqrt{10^6 + 1000} - 1000 \approx 0.49988$.
+
+**Respuesta:** $\boxed{\dfrac{1}{2}}$
+:::
+
+## Resumen
+
+- $\lim_{x \to \pm\infty} f(x) = L$ da la asíntota horizontal $y = L$; cada lado puede tener la suya.
+- $\dfrac{c}{x^n} \to 0$. En cocientes de polinomios se divide entre la mayor potencia del denominador.
+- Grado de arriba menor: 0. Iguales: cociente de coeficientes principales. Mayor: no hay asíntota horizontal.
+- $\sqrt{x^2} = \lvert x \rvert$; en $\infty - \infty$ con raíces, conjugado.

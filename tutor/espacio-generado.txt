@@ -1,0 +1,170 @@
+# Espacio generado
+
+En esta lección aprendes qué es el espacio generado por unos vectores: todas sus combinaciones lineales juntas. También aprendes a describirlo con ecuaciones, que es la forma más cómoda de saber qué vectores están en él.
+
+## La idea
+
+En la lección "Combinación lineal" preguntabas si un vector se podía armar con $(1, 2, -1)$ y $(2, 1, 1)$. Ahora la pregunta es otra: ¿cuáles son **todos** los vectores que se pueden armar con ellos?
+
+Los dos vectores no van en la misma dirección. Sus múltiplos forman dos rectas por el origen, y sumando un poco de cada una llegas a cualquier punto del plano que contiene a las dos. Ese plano es lo que generan. Y como todo plano por el origen, se puede describir con una sola ecuación.
+
+## Cómo se escribe
+
+El **espacio generado** por $\vec{v}_1, \dots, \vec{v}_k$ es el conjunto de todas sus combinaciones lineales:
+
+$$ \operatorname{gen}\{\vec{v}_1, \dots, \vec{v}_k\} = \{c_1\vec{v}_1 + \cdots + c_k\vec{v}_k \mid c_1, \dots, c_k \text{ números}\} $$
+
+En inglés se dice *span*, y muchos libros escriben $\operatorname{span}\{\dots\}$.
+
+Siempre es un subespacio. Con la prueba de la lección "Subespacios":
+
+1. Contiene a $\vec{0}$: todos los coeficientes en cero.
+2. La suma de dos combinaciones es otra combinación: se suman los coeficientes.
+3. Un número por una combinación es otra combinación: se multiplican los coeficientes.
+
+Si $\operatorname{gen}\{\vec{v}_1, \dots, \vec{v}_k\} = V$, se dice que $\{\vec{v}_1, \dots, \vec{v}_k\}$ es un **conjunto generador** de $V$, o que **genera** $V$.
+
+**De generadores a ecuaciones.** Para describir $\operatorname{gen}\{\vec{v}_1, \dots, \vec{v}_k\}$ en $\mathbb{R}^3$:
+
+1. Escribe la aumentada $[\, \vec{v}_1 \ \cdots \ \vec{v}_k \mid (a, b, c) \,]$, con un vector genérico a la derecha.
+2. Llévala a forma escalonada. La última columna se llena de expresiones en $a$, $b$ y $c$.
+3. Cada fila de ceros a la izquierda pide que su expresión valga 0. Esas son las ecuaciones.
+
+Si no queda ninguna fila de ceros, el sistema siempre tiene solución y los vectores generan todo el espacio.
+
+:::idea
+$\operatorname{gen}\{\vec{v}_1, \dots, \vec{v}_k\}$ es el subespacio de todas las combinaciones de los $\vec{v}_i$. Sus ecuaciones son las condiciones que salen de las filas de ceros cuando se escalona con un vector genérico a la derecha.
+:::
+
+## Ejemplo guiado
+
+### Ejemplo 1. Un plano en $\mathbb{R}^3$
+
+**Enunciado.** Halla la ecuación de $\operatorname{gen}\{(1, 2, -1), (2, 1, 1)\}$.
+
+**Paso 1. La aumentada con un vector genérico.**
+
+$$ \left[\begin{array}{cc|c} 1 & 2 & a \\ 2 & 1 & b \\ -1 & 1 & c \end{array}\right] \sim \left[\begin{array}{cc|c} 1 & 2 & a \\ 0 & -3 & b - 2a \\ 0 & 3 & c + a \end{array}\right] \sim \left[\begin{array}{cc|c} 1 & 2 & a \\ 0 & -3 & b - 2a \\ 0 & 0 & -a + b + c \end{array}\right] $$
+
+con $F_2 \to F_2 - 2F_1$, $F_3 \to F_3 + F_1$ y después $F_3 \to F_3 + F_2$.
+
+**Paso 2. La condición.** La fila 3 es $[0 \ \ 0 \mid -a + b + c]$. Hay solución solo si $-a + b + c = 0$, es decir, $a - b - c = 0$.
+
+**Paso 3.** Si las componentes se llaman $x$, $y$, $z$ en vez de $a$, $b$, $c$, es el plano $x - y - z = 0$.
+
+**Comprobación.** Con el producto cruz de la lección "Producto cruz" de Física: Mecánica, $(1, 2, -1) \times (2, 1, 1) = (3, -3, -3)$, que es $3(1, -1, -1)$. Es la misma normal. Y los dos vectores cumplen la ecuación: $1 - 2 + 1 = 0$ y $2 - 1 - 1 = 0$.
+
+**Respuesta:** $\boxed{\operatorname{gen}\{(1, 2, -1), (2, 1, 1)\} = \{(x, y, z) \mid x - y - z = 0\}}$
+
+### Ejemplo 2. Dos vectores que generan el plano entero
+
+**Enunciado.** ¿Generan $(1, 1)$ y $(1, -1)$ todo $\mathbb{R}^2$?
+
+**Paso 1.**
+
+$$ \left[\begin{array}{cc|c} 1 & 1 & a \\ 1 & -1 & b \end{array}\right] \sim \left[\begin{array}{cc|c} 1 & 1 & a \\ 0 & -2 & b - a \end{array}\right] $$
+
+con $F_2 \to F_2 - F_1$.
+
+**Paso 2.** No hay fila de ceros a la izquierda: para cualquier $(a, b)$ hay solución.
+
+**Comprobación.** La matriz $\begin{bmatrix} 1 & 1 \\ 1 & -1 \end{bmatrix}$ tiene determinante $-1 - 1 = -2 \neq 0$, así que el sistema tiene solución única para cada $(a, b)$.
+
+**Respuesta:** $\boxed{\operatorname{gen}\{(1, 1), (1, -1)\} = \mathbb{R}^2}$
+
+## Errores comunes
+
+:::cuidado
+- **Confundir los generadores con el espacio generado.** $\{(1, 2, -1), (2, 1, 1)\}$ son dos vectores; $\operatorname{gen}\{(1, 2, -1), (2, 1, 1)\}$ es un plano entero, con infinitos vectores.
+- **Contar vectores en vez de mirar direcciones.** Dos vectores de $\mathbb{R}^2$ no siempre generan $\mathbb{R}^2$: si van en la misma dirección, solo generan una recta (ejercicio 3).
+- **Olvidar la fila de ceros.** La condición sale de la columna derecha de esa fila. Si la ignoras, concluyes que los vectores generan todo.
+:::
+
+## En la práctica
+
+:::practica
+Un robot que se mueve sobre dos rieles cruzados en el piso de una fábrica llega a cualquier punto del piso: sus dos direcciones generan el plano. Si los rieles fueran paralelos, solo recorrería una franja recta. En el diseño de mecanismos se revisa así qué movimientos son posibles con los ejes disponibles.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+Describe $\operatorname{gen}\{(1, 3)\}$ en $\mathbb{R}^2$.
+
+:::solucion
+**Paso 1.** Son los múltiplos $t(1, 3) = (t, 3t)$.
+
+**Paso 2.** La segunda componente es el triple de la primera: $y = 3x$.
+
+**Comprobación.** $(1, 3)$ cumple $3 = 3 \cdot 1$.
+
+**Respuesta:** $\boxed{\text{la recta } y = 3x}$
+:::
+
+### Ejercicio 2 (nivel 2)
+
+Halla la ecuación de $\operatorname{gen}\{(1, 0, 1), (0, 1, 1)\}$.
+
+:::solucion
+**Paso 1.** Las combinaciones son $a(1, 0, 1) + b(0, 1, 1) = (a, b, a + b)$.
+
+**Paso 2.** La tercera componente es la suma de las dos primeras: $z = x + y$, o sea, $x + y - z = 0$.
+
+**Comprobación.** $(1, 0, 1) \times (0, 1, 1) = (-1, -1, 1)$, que es $-(1, 1, -1)$: la misma normal.
+
+**Respuesta:** $\boxed{x + y - z = 0}$
+:::
+
+### Ejercicio 3 (nivel 2)
+
+¿Generan $(1, 2)$ y $(2, 4)$ todo $\mathbb{R}^2$?
+
+:::solucion
+**Paso 1.**
+
+$$ \left[\begin{array}{cc|c} 1 & 2 & a \\ 2 & 4 & b \end{array}\right] \sim \left[\begin{array}{cc|c} 1 & 2 & a \\ 0 & 0 & b - 2a \end{array}\right] $$
+
+con $F_2 \to F_2 - 2F_1$.
+
+**Paso 2.** La fila de ceros pide $b - 2a = 0$. Solo se llega a los $(a, b)$ con $b = 2a$.
+
+**Comprobación.** $(2, 4) = 2(1, 2)$: van en la misma dirección.
+
+**Respuesta:** $\boxed{\text{No: solo generan la recta } y = 2x}$
+:::
+
+### Ejercicio 4 (nivel 2)
+
+En $P_2$, describe $\operatorname{gen}\{1 + x,\ x + x^2\}$ con una condición sobre los coeficientes de $a + bx + cx^2$.
+
+:::solucion
+**Paso 1.** $s(1 + x) + t(x + x^2) = s + (s + t)x + tx^2$.
+
+**Paso 2.** Entonces $a = s$, $c = t$ y $b = s + t$: el coeficiente de $x$ es la suma de los otros dos.
+
+**Comprobación.** $1 + x$ cumple $1 = 1 + 0$, y $x + x^2$ cumple $1 = 0 + 1$.
+
+**Respuesta:** $\boxed{\{a + bx + cx^2 \mid b = a + c\}}$
+:::
+
+### Ejercicio 5 (nivel 3)
+
+¿Para qué valor de $k$ está $(1, k, 2)$ en $\operatorname{gen}\{(1, 2, -1), (2, 1, 1)\}$?
+
+:::solucion
+**Paso 1.** Por el ejemplo 1, ese espacio generado es el plano $x - y - z = 0$.
+
+**Paso 2.** $1 - k - 2 = 0$, así que $k = -1$.
+
+**Comprobación.** $(1, -1, 2) = (2, 1, 1) - (1, 2, -1)$.
+
+**Respuesta:** $\boxed{k = -1}$
+:::
+
+## Resumen
+
+- $\operatorname{gen}\{\vec{v}_1, \dots, \vec{v}_k\}$ son todas las combinaciones lineales de esos vectores, y siempre es un subespacio.
+- Si generan $V$, forman un conjunto generador de $V$.
+- Para hallar sus ecuaciones se escalona con un vector genérico a la derecha: cada fila de ceros da una condición.
+- En $\mathbb{R}^3$, el plano generado por dos vectores se comprueba con el producto cruz.

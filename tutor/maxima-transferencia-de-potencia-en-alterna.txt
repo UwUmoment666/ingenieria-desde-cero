@@ -1,0 +1,250 @@
+# Máxima transferencia de potencia en alterna
+
+En corriente continua (DC), la carga que más potencia recibe de un circuito es un resistor igual a $R_{\text{Th}}$. En corriente alterna (AC) la carga es una impedancia, con dos partes, y hay que elegir las dos. En esta lección aprendes cuál es la impedancia de carga que más potencia activa recibe y cuánta recibe.
+
+## La idea
+
+La carga tiene una resistencia y una reactancia. Solo la resistencia absorbe potencia activa. La reactancia no absorbe nada, pero sí influye: junto con la reactancia del circuito, estorba el paso de la corriente. Así que la elección se hace en dos pasos. Primero se elige la reactancia de la carga para que cancele la del circuito, y la corriente sea la mayor posible. Lo que queda es el problema de DC, y la resistencia se elige igual que allí.
+
+:::analogia
+Vuelve a la bicicleta de "Máxima transferencia de potencia", donde había que encontrar la marcha que más provecho le saca a tus piernas. Ahora la bicicleta tiene, además, un freno que roza la rueda. Antes de buscar la marcha conviene soltar el freno: no te da nada y te quita impulso con cualquier marcha. Cancelar la reactancia es soltar el freno. Elegir la resistencia es, como antes, elegir la marcha.
+:::
+
+## Cómo se escribe
+
+### El circuito y la carga
+
+Todo circuito lineal, visto desde dos terminales $a$ y $b$, se reemplaza por su equivalente de Thévenin: una fuente $\mathbf{V}_{\text{Th}}$ en serie con una impedancia $\mathbf{Z}_{\text{Th}}$. Entre $a$ y $b$ se conecta la impedancia de carga, $\mathbf{Z}_{\text{carga}}$.
+
+![El equivalente de Thévenin de un circuito de corriente alterna, con su impedancia de Thévenin, conectado a una impedancia de carga entre los terminales a y b](fig-maxima-transferencia-de-potencia-en-alterna-01.svg)
+<!-- FIGURA:
+Tipo: circuito de un solo lazo rectangular, en el dominio de la frecuencia. Mide 340 unidades de ancho. No lleva flechas, símbolo del nodo de referencia ni signos de polaridad fuera de la fuente.
+Elementos: tres elementos. En el lado izquierdo, una fuente de voltaje independiente vertical (círculo con el signo + dentro, en su mitad superior, y el signo − dentro, en su mitad inferior). En el lado superior, en la mitad izquierda, una impedancia cualquiera horizontal, la de Thévenin: un rectángulo pequeño y vacío, de línea continua, más ancho que alto, en línea con el cable; la mitad derecha del lado superior es cable recto. En el lado derecho, otra impedancia cualquiera, vertical, la de carga: un rectángulo igual, más alto que ancho. El lado inferior es un cable recto. Uniones: el extremo superior de la fuente se une, pasando por la esquina superior izquierda, al extremo izquierdo del rectángulo horizontal; de su extremo derecho sigue el cable superior hasta la esquina superior derecha y baja al extremo superior del rectángulo vertical; el extremo inferior del rectángulo vertical vuelve por el cable inferior al extremo inferior de la fuente. Sobre el cable superior, entre el rectángulo horizontal y la esquina superior derecha, hay un círculo pequeño sin relleno: el terminal a. Sobre el cable inferior, en la misma vertical que el terminal a, hay otro círculo pequeño sin relleno: el terminal b. Los cables pasan por los dos terminales sin interrumpirse.
+Valores: la fuente lleva a su izquierda el rótulo "V_Th". El rectángulo horizontal lleva debajo el rótulo "Z_Th". El rectángulo vertical lleva a su derecha, por fuera del circuito, el rótulo "Z_carga". En los tres, la primera letra va en negrita recta, y "Th" y "carga" son subíndices en texto recto. Ningún elemento lleva valor con número.
+Flechas: ninguna.
+Etiquetas: todas en horizontal. La letra "a" encima del terminal de arriba y la letra "b" debajo del terminal de abajo, en cursiva.
+-->
+
+Cada impedancia tiene sus dos partes:
+
+$$ \mathbf{Z}_{\text{Th}} = R_{\text{Th}} + jX_{\text{Th}} \qquad \mathbf{Z}_{\text{carga}} = R_{\text{carga}} + jX_{\text{carga}} $$
+
+$R_{\text{carga}}$ es la resistencia de carga, la misma que en la Unidad 2 se escribía $R_{\text{L}}$. Aquí lleva la palabra completa para que no se confunda con nada de un inductor.
+
+### Los dos pasos
+
+Las dos impedancias están en serie y llevan la misma corriente. La potencia activa de la carga es la de su resistencia, $P = R_{\text{carga}} \cdot I_{\text{ef}}^2$, y la corriente eficaz es
+
+$$ I_{\text{ef}} = \frac{V_{\text{Th,ef}}}{|\mathbf{Z}_{\text{Th}} + \mathbf{Z}_{\text{carga}}|} \qquad \text{con} \qquad |\mathbf{Z}_{\text{Th}} + \mathbf{Z}_{\text{carga}}| = \sqrt{(R_{\text{Th}} + R_{\text{carga}})^2 + (X_{\text{Th}} + X_{\text{carga}})^2} $$
+
+**Primer paso: la reactancia.** $X_{\text{carga}}$ solo aparece en el segundo paréntesis de la raíz. Ese paréntesis, al cuadrado, nunca resta: lo mejor que puede hacer es valer cero. Eso pasa con
+
+$$ X_{\text{carga}} = -X_{\text{Th}} $$
+
+Si el circuito es inductivo, la carga tiene que ser capacitiva, y al revés.
+
+**Segundo paso: la resistencia.** Sin reactancias, queda una fuente con $R_{\text{Th}}$ y $R_{\text{carga}}$ en serie. Es el circuito de la lección de DC, y la respuesta es la de allí: $R_{\text{carga}} = R_{\text{Th}}$.
+
+### El teorema
+
+Las dos condiciones juntas dicen que la carga es el conjugado de la impedancia de Thévenin:
+
+$$ \mathbf{Z}_{\text{carga}} = \mathbf{Z}_{\text{Th}}^* $$
+
+Con esa carga, la impedancia total es $2\,R_{\text{Th}}$, real, y la potencia activa que recibe la carga es la máxima:
+
+$$ P_{\text{máx}} = \frac{|\mathbf{V}_{\text{Th}}|^2}{8\,R_{\text{Th}}} $$
+
+- $P_{\text{máx}}$ es la potencia activa máxima que puede recibir la carga, en vatios (W).
+- $|\mathbf{V}_{\text{Th}}|$ es la amplitud del voltaje de Thévenin, en voltios (V).
+- $R_{\text{Th}}$ es la parte real de $\mathbf{Z}_{\text{Th}}$, en ohmios (Ω).
+
+El 8 sale del 4 de DC y del $\dfrac{1}{2}$ de las amplitudes. Con el valor eficaz, la fórmula es la misma de DC:
+
+$$ P_{\text{máx}} = \frac{V_{\text{Th,ef}}^2}{4\,R_{\text{Th}}} $$
+
+En el denominador va $R_{\text{Th}}$, no el módulo de $\mathbf{Z}_{\text{Th}}$.
+
+### Si la carga solo puede ser un resistor
+
+A veces no se puede elegir la reactancia: la carga es un resistor y nada más. Entonces no hay con qué cancelar $X_{\text{Th}}$, y el resistor que más potencia recibe es
+
+$$ R_{\text{carga}} = |\mathbf{Z}_{\text{Th}}| $$
+
+Recibe menos que con la carga conjugada, pero más que con cualquier otro resistor. El Ejemplo 2 lo muestra con números.
+
+### Para qué frecuencia vale
+
+Una reactancia depende de la frecuencia. La carga que cancela a $X_{\text{Th}}$ con una frecuencia deja de cancelarla con otra. El resultado vale para la frecuencia con la que se calculó el equivalente.
+
+Y, como en DC, vale para elegir la carga con el circuito ya dado. Si pudieras cambiar el circuito, lo mejor sería bajar $R_{\text{Th}}$.
+
+:::idea
+La carga que más potencia activa recibe de un circuito de AC es el conjugado de su impedancia de Thévenin: $\mathbf{Z}_{\text{carga}} = \mathbf{Z}_{\text{Th}}^*$. La reactancia de la carga cancela la del circuito y su resistencia iguala a $R_{\text{Th}}$. Entonces recibe $P_{\text{máx}} = \dfrac{|\mathbf{V}_{\text{Th}}|^2}{8\,R_{\text{Th}}}$.
+:::
+
+## Ejemplo guiado
+
+### Ejemplo 1. La carga que más recibe
+
+**Enunciado.** En el Ejemplo 1 de "Teoremas de circuitos en estado sinusoidal estable" salió un equivalente con $\mathbf{V}_{\text{Th}} = (5 - j5)\ \text{V}$, con fasor de amplitud, y $\mathbf{Z}_{\text{Th}} = (2 - j2)\ \text{k}\Omega$. Calcula la impedancia de carga que recibe la máxima potencia activa y cuánto vale esa potencia.
+
+**Paso 1. Conjuga la impedancia de Thévenin.**
+
+$$ \mathbf{Z}_{\text{carga}} = \mathbf{Z}_{\text{Th}}^* = (2 + j2)\ \text{k}\Omega $$
+
+El circuito es capacitivo, así que la carga es inductiva.
+
+**Paso 2. Calcula el cuadrado de la amplitud de $\mathbf{V}_{\text{Th}}$.** $|\mathbf{V}_{\text{Th}}|^2 = 5^2 + 5^2 = 50$, en voltios al cuadrado.
+
+**Paso 3. Calcula la potencia máxima.** Voltios al cuadrado entre kiloohmios da milivatios.
+
+$$ P_{\text{máx}} = \frac{|\mathbf{V}_{\text{Th}}|^2}{8\,R_{\text{Th}}} = \frac{50}{8 \cdot 2}\ \text{mW} = 3.125\ \text{mW} \approx 3.13\ \text{mW} $$
+
+**Comprobación.** Con la corriente. La impedancia total es $(2 - j2) + (2 + j2) = 4\ \text{k}\Omega$, así que $\mathbf{I} = \dfrac{(5 - j5)\ \text{V}}{4\ \text{k}\Omega} = (1.25 - j1.25)\ \text{mA}$, con $I_m^2 = 1.25^2 + 1.25^2 = 3.125$, en miliamperios al cuadrado. La resistencia de la carga absorbe $\dfrac{1}{2} \cdot 2 \cdot 3.125 = 3.125\ \text{mW}$. Coincide.
+
+**Respuesta:** $\boxed{\mathbf{Z}_{\text{carga}} = (2 + j2)\ \text{k}\Omega}$ y $\boxed{P_{\text{máx}} = 3.13\ \text{mW}}$
+
+### Ejemplo 2. Si la carga solo puede ser un resistor
+
+**Enunciado.** Con el mismo equivalente, la carga tiene que ser un resistor. Calcula el que recibe más potencia activa y cuánta recibe. Compáralo con un resistor de 2 kΩ y con uno de 4 kΩ.
+
+**Paso 1. Calcula el módulo de la impedancia de Thévenin.**
+
+$$ R_{\text{carga}} = |\mathbf{Z}_{\text{Th}}| = \sqrt{2^2 + 2^2}\ \text{k}\Omega \approx 2.828\ \text{k}\Omega \approx 2.83\ \text{k}\Omega $$
+
+**Paso 2. Calcula la potencia con ese resistor.** La impedancia total es $(2 + 2.828) - j2 = (4.828 - j2)\ \text{k}\Omega$. La amplitud de la corriente, al cuadrado, es el cuadrado de la amplitud de $\mathbf{V}_{\text{Th}}$ entre el cuadrado del módulo de la impedancia total:
+
+$$ I_m^2 = \frac{50}{4.828^2 + 2^2} \approx \frac{50}{27.31} \approx 1.831 \qquad P = \frac{1}{2} \cdot 2.828 \cdot 1.831 \approx 2.589\ \text{mW} \approx 2.59\ \text{mW} $$
+
+con la corriente en miliamperios.
+
+**Paso 3. Repite con los otros dos resistores.** La impedancia total es $(4 - j2)\ \text{k}\Omega$ con el de 2 kΩ y $(6 - j2)\ \text{k}\Omega$ con el de 4 kΩ.
+
+| $R_{\text{carga}}$ | $I_m^2$ | $P = \dfrac{1}{2} \cdot R_{\text{carga}} \cdot I_m^2$ |
+|---|---|---|
+| 2 kΩ | $\dfrac{50}{4^2 + 2^2} = 2.5$ | 2.5 mW |
+| 2.83 kΩ | $\dfrac{50}{4.828^2 + 2^2} \approx 1.831$ | 2.59 mW |
+| 4 kΩ | $\dfrac{50}{6^2 + 2^2} = 1.25$ | 2.5 mW |
+
+**Comprobación.** El resistor de 2.83 kΩ recibe más que uno menor y que uno mayor, como dice la regla. Y los tres reciben menos que los 3.13 mW de la carga conjugada del Ejemplo 1.
+
+**Respuesta:** $\boxed{R_{\text{carga}} = 2.83\ \text{k}\Omega}$, que recibe $\boxed{2.59\ \text{mW}}$. Con 2 kΩ y con 4 kΩ, $\boxed{2.5\ \text{mW}}$
+
+Fíjate en el resistor de 2 kΩ: es igual a $R_{\text{Th}}$, lo que pediría la regla de DC, y no es el mejor. Sin cancelar la reactancia, la regla de DC no sirve.
+
+## Errores comunes
+
+:::cuidado
+- **Igualar la carga a $\mathbf{Z}_{\text{Th}}$ sin conjugar.** Así las reactancias se suman en lugar de cancelarse.
+- **Usar el 4 con amplitudes o el 8 con valores eficaces.** El 8 va con $|\mathbf{V}_{\text{Th}}|$, la amplitud. El 4 va con $V_{\text{Th,ef}}$.
+- **Poner $|\mathbf{Z}_{\text{Th}}|$ en el denominador de $P_{\text{máx}}$.** Va solo la parte real, $R_{\text{Th}}$.
+- **Calcular el equivalente con la carga puesta.** $\mathbf{V}_{\text{Th}}$ y $\mathbf{Z}_{\text{Th}}$ se calculan con los terminales $a$ y $b$ abiertos.
+- **Usar la misma carga con otra frecuencia.** Las reactancias cambian, y la carga deja de ser el conjugado.
+- **Con carga resistiva, usar $R_{\text{carga}} = R_{\text{Th}}$.** Si no se puede cancelar la reactancia, el mejor resistor es $|\mathbf{Z}_{\text{Th}}|$.
+:::
+
+## En la práctica
+
+:::practica
+Esta igualdad se busca cuando la señal es pequeña y hay que aprovecharla toda: entre una antena y su receptor, por ejemplo.
+
+La red eléctrica no trabaja así, por lo mismo que en DC: con la carga conjugada, la resistencia de Thévenin disipa tanto como la carga. Cuando lo que importa es no desperdiciar, se quiere una carga con mucha más resistencia que el circuito que la alimenta.
+
+Con esta lección termina la unidad. Ya sabes calcular cuánta potencia absorbe y entrega cada elemento de un circuito de AC, describir una carga por su factor de potencia y corregirlo. En la unidad que sigue, dos inductores cercanos se pasan energía sin tocarse.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+El equivalente de Thévenin de un circuito tiene un voltaje de 20 V de amplitud y $\mathbf{Z}_{\text{Th}} = (50 + j30)\ \Omega$. Calcula la impedancia de carga que recibe la máxima potencia activa y cuánto vale esa potencia.
+
+:::solucion
+**Paso 1.** Conjuga: $\mathbf{Z}_{\text{carga}} = \mathbf{Z}_{\text{Th}}^* = (50 - j30)\ \Omega$.
+
+**Paso 2.** El dato es la amplitud, así que la fórmula lleva el 8. Voltios al cuadrado entre ohmios da vatios.
+
+$$ P_{\text{máx}} = \frac{|\mathbf{V}_{\text{Th}}|^2}{8\,R_{\text{Th}}} = \frac{(20\ \text{V})^2}{8 \cdot 50\ \Omega} = 1\ \text{W} $$
+
+**Comprobación.** La impedancia total es $(50 + j30) + (50 - j30) = 100\ \Omega$. La amplitud de la corriente es $\dfrac{20\ \text{V}}{100\ \Omega} = 0.2\ \text{A}$ y la resistencia de la carga absorbe $\dfrac{1}{2} \cdot 50\ \Omega \cdot (0.2\ \text{A})^2 = 1\ \text{W}$. Coincide.
+
+**Respuesta:** $\boxed{\mathbf{Z}_{\text{carga}} = (50 - j30)\ \Omega}$ y $\boxed{P_{\text{máx}} = 1\ \text{W}}$
+:::
+
+### Ejercicio 2 (nivel 2)
+
+En el Ejercicio 2 de "Teoremas de circuitos en estado sinusoidal estable" salió un equivalente con $\mathbf{V}_{\text{Th}} = 6\ \text{V}$, con fasor de amplitud, y $\mathbf{Z}_{\text{Th}} = (3 + j4)\ \text{k}\Omega$. Supón que la frecuencia angular es $\omega = 2000\ \text{rad/s}$.
+
+a) Calcula la impedancia de carga que recibe la máxima potencia activa y cuánto vale esa potencia.
+
+b) ¿Con qué dos elementos en serie se arma esa carga, y de qué valores?
+
+:::solucion
+**Paso 1.** Para el literal a), conjuga: $\mathbf{Z}_{\text{carga}} = (3 - j4)\ \text{k}\Omega$.
+
+**Paso 2.** Calcula la potencia máxima. Voltios al cuadrado entre kiloohmios da milivatios.
+
+$$ P_{\text{máx}} = \frac{(6\ \text{V})^2}{8 \cdot 3\ \text{k}\Omega} = 1.5\ \text{mW} $$
+
+**Paso 3.** Para el literal b), la parte real es un resistor de 3 kΩ. La parte imaginaria es una reactancia de $-4\ \text{k}\Omega$: negativa, así que es un capacitor. De $X_C = -\dfrac{1}{\omega C}$:
+
+$$ C = \frac{1}{\omega \cdot 4\ \text{k}\Omega} = \frac{1}{2000\ \text{rad/s} \cdot 4000\ \Omega} = 1.25 \times 10^{-7}\ \text{F} = 125\ \text{nF} $$
+
+**Comprobación.** La impedancia total es $(3 + j4) + (3 - j4) = 6\ \text{k}\Omega$. La corriente tiene una amplitud de $\dfrac{6\ \text{V}}{6\ \text{k}\Omega} = 1\ \text{mA}$ y el resistor de la carga absorbe $\dfrac{1}{2} \cdot 3\ \text{k}\Omega \cdot (1\ \text{mA})^2 = 1.5\ \text{mW}$. Coincide. Y la reactancia del capacitor: $-\dfrac{1}{2000 \cdot 125 \times 10^{-9}} = -4000\ \Omega$.
+
+**Respuesta:** a) $\boxed{\mathbf{Z}_{\text{carga}} = (3 - j4)\ \text{k}\Omega}$ y $\boxed{P_{\text{máx}} = 1.5\ \text{mW}}$ b) un resistor de $\boxed{3\ \text{k}\Omega}$ en serie con un capacitor de $\boxed{125\ \text{nF}}$
+:::
+
+### Ejercicio 3 (nivel 3)
+
+El circuito de la figura está en el dominio de la frecuencia, con fasores de amplitud.
+
+a) Calcula su equivalente de Thévenin desde los terminales $a$ y $b$.
+
+b) Calcula la impedancia de carga que recibe la máxima potencia activa y cuánto vale esa potencia.
+
+c) ¿Qué pasa si la carga solo puede ser un resistor? Calcula el mejor y la potencia que recibe.
+
+![Una fuente de voltaje con un resistor en serie, un inductor en derivación y un capacitor en serie hasta el terminal a, en el dominio de la frecuencia](fig-maxima-transferencia-de-potencia-en-alterna-e3.svg)
+<!-- FIGURA:
+Tipo: circuito rectangular de una sola ventana, en el dominio de la frecuencia, con un elemento más que sale de él hacia dos terminales sueltos a la derecha. Mide 340 unidades de ancho. No lleva flechas, arco de recorrido ni símbolo del nodo de referencia.
+Elementos: cuatro elementos. En el lado izquierdo del rectángulo, una fuente de voltaje independiente vertical (círculo con el signo + dentro, en su mitad superior, y el signo − dentro, en su mitad inferior). En el lado superior, un resistor horizontal (zigzag). En el lado derecho del rectángulo, un inductor vertical (cuatro semicírculos seguidos, uno debajo del otro y todos hacia la derecha). El lado inferior es un cable recto, sin elementos. A la derecha del rectángulo, por fuera, un capacitor horizontal (dos líneas rectas paralelas, verticales y del mismo largo, separadas por un espacio pequeño, con un cable que llega a cada una por fuera), a la altura del lado superior. Uniones: el extremo superior de la fuente se une, pasando por la esquina superior izquierda, al extremo izquierdo del resistor. El extremo derecho del resistor llega a un punto negro de unión situado en la esquina superior derecha del rectángulo. De ese punto negro salen dos tramos: uno hacia abajo, hasta el extremo superior del inductor, y otro horizontal hacia la derecha, hasta el extremo izquierdo del capacitor. Del extremo derecho del capacitor sale un cable horizontal que termina en un círculo pequeño sin relleno: el terminal a. El extremo inferior del inductor llega a otro punto negro, en la esquina inferior derecha del rectángulo. De ese punto negro salen dos tramos: el cable inferior, que va hacia la izquierda hasta el extremo inferior de la fuente, y otro horizontal hacia la derecha, que termina en otro círculo pequeño sin relleno, en la misma vertical que el terminal a: el terminal b. Hay dos puntos negros.
+Valores: la fuente lleva a su izquierda el rótulo "12∠0° V". El resistor lleva debajo "4 kΩ". El inductor lleva a su izquierda, dentro de la ventana, "j4 kΩ", a la altura de su mitad. El capacitor lleva debajo "−j5 kΩ".
+Flechas: ninguna.
+Etiquetas: todas en horizontal. La letra "a" a la derecha del terminal de arriba y la letra "b" a la derecha del terminal de abajo, en cursiva.
+-->
+
+:::solucion
+**Paso 1.** Para el literal a), con $a$ y $b$ abiertos no pasa corriente por el capacitor, así que no tiene voltaje, y $\mathbf{V}_{\text{Th}}$ es el voltaje del inductor. Con el divisor de voltaje:
+
+$$ \mathbf{V}_{\text{Th}} = 12\ \text{V} \cdot \frac{j4}{4 + j4} = 12\ \text{V} \cdot \frac{j4 \cdot (4 - j4)}{4^2 + 4^2} = 12\ \text{V} \cdot \frac{16 + j16}{32} = (6 + j6)\ \text{V} $$
+
+**Paso 2.** Apaga la fuente: queda un cable. Desde $a$ y $b$ se ve el capacitor en serie con el paralelo del resistor y el inductor.
+
+$$ \frac{4 \cdot j4}{4 + j4} = \frac{j16 \cdot (4 - j4)}{32} = \frac{64 + j64}{32} = (2 + j2)\ \text{k}\Omega \qquad \mathbf{Z}_{\text{Th}} = -j5 + (2 + j2) = (2 - j3)\ \text{k}\Omega $$
+
+**Paso 3.** Para el literal b), conjuga, $\mathbf{Z}_{\text{carga}} = (2 + j3)\ \text{k}\Omega$, y calcula la potencia máxima con $|\mathbf{V}_{\text{Th}}|^2 = 6^2 + 6^2 = 72$.
+
+$$ P_{\text{máx}} = \frac{72}{8 \cdot 2}\ \text{mW} = 4.5\ \text{mW} $$
+
+**Paso 4.** Para el literal c), el mejor resistor es el módulo de la impedancia de Thévenin.
+
+$$ R_{\text{carga}} = \sqrt{2^2 + 3^2}\ \text{k}\Omega \approx 3.606\ \text{k}\Omega \approx 3.61\ \text{k}\Omega $$
+
+**Paso 5.** Con ese resistor, la impedancia total es $(5.606 - j3)\ \text{k}\Omega$. La corriente va en miliamperios.
+
+$$ I_m^2 = \frac{72}{5.606^2 + 3^2} \approx \frac{72}{40.42} \approx 1.781 \qquad P = \frac{1}{2} \cdot 3.606 \cdot 1.781 \approx 3.211\ \text{mW} \approx 3.21\ \text{mW} $$
+
+**Comprobación.** Para el literal b), con la corriente: la impedancia total es $4\ \text{k}\Omega$, $\mathbf{I} = \dfrac{6 + j6}{4} = (1.5 + j1.5)\ \text{mA}$, $I_m^2 = 4.5$, en miliamperios al cuadrado, y la resistencia de la carga absorbe $\dfrac{1}{2} \cdot 2 \cdot 4.5 = 4.5\ \text{mW}$. Coincide. Para el literal c), el resistor recibe menos que la carga conjugada, como tiene que ser.
+
+**Respuesta:** a) $\boxed{\mathbf{V}_{\text{Th}} = (6 + j6)\ \text{V}}$ y $\boxed{\mathbf{Z}_{\text{Th}} = (2 - j3)\ \text{k}\Omega}$ b) $\boxed{\mathbf{Z}_{\text{carga}} = (2 + j3)\ \text{k}\Omega}$ y $\boxed{P_{\text{máx}} = 4.5\ \text{mW}}$ c) $\boxed{R_{\text{carga}} = 3.61\ \text{k}\Omega}$, que recibe $\boxed{3.21\ \text{mW}}$: menos que con la carga conjugada
+:::
+
+## Resumen
+
+- La impedancia de carga que más potencia activa recibe es el conjugado de la de Thévenin: $\mathbf{Z}_{\text{carga}} = \mathbf{Z}_{\text{Th}}^*$.
+- La reactancia de la carga cancela la del circuito y su resistencia iguala a $R_{\text{Th}}$.
+- La potencia máxima es $P_{\text{máx}} = \dfrac{|\mathbf{V}_{\text{Th}}|^2}{8\,R_{\text{Th}}}$ con la amplitud, o $\dfrac{V_{\text{Th,ef}}^2}{4\,R_{\text{Th}}}$ con el valor eficaz.
+- Si la carga solo puede ser un resistor, el mejor es $R_{\text{carga}} = |\mathbf{Z}_{\text{Th}}|$, y recibe menos.
+- El resultado vale para una sola frecuencia.

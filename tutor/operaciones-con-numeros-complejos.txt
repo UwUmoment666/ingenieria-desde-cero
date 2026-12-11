@@ -1,0 +1,262 @@
+# Operaciones con números complejos
+
+Ya sabes escribir un número complejo en forma rectangular y en forma polar. Ahora toca operar con ellos. La regla que te vas a llevar es corta: se suma y se resta en rectangular, y se multiplica y se divide en polar.
+
+## La idea
+
+Sumar dos números complejos es encadenar dos desplazamientos: caminas lo que dice el primero y, desde ahí, lo que dice el segundo. Lo que avanzaste hacia la derecha se suma por un lado y lo que subiste, por otro. Por eso la suma es cómoda en forma rectangular.
+
+Multiplicar es otra cosa: es estirar y girar. Al multiplicar un número por otro, su flecha se alarga según el módulo del otro y gira según su ángulo. Por eso el producto es cómodo en forma polar.
+
+:::analogia
+Piensa en dos maneras de guardar la misma dirección: con las cuadras hacia el este y hacia el norte, o con la distancia y el rumbo. Si quieres juntar dos trayectos, te sirven las cuadras: sumas este con este y norte con norte. Si quieres el mismo trayecto pero el doble de largo y girado un cuarto de vuelta, te sirve la otra: doblas la distancia y cambias el rumbo. La dirección es la misma. Cambia qué tan fácil sale la cuenta.
+:::
+
+![La suma de dos números complejos dibujada poniendo una flecha a continuación de la otra](fig-operaciones-con-numeros-complejos-01.svg)
+<!-- FIGURA:
+Tipo: gráfica cartesiana, solo el primer cuadrante, con cuadrícula tenue. Mide 340 unidades de ancho. Los dos ejes usan la misma escala.
+Elementos: eje horizontal de 0 a 5 con marcas cada 1. Eje vertical de 0 a 5 con marcas cada 1. Tres flechas de línea continua, con punta, que salen del origen: una hasta el punto (1, 3), otra hasta el punto (3, 1) y otra hasta el punto (4, 4). Una cuarta flecha, de línea discontinua y con punta, que va del punto (1, 3) al punto (4, 4): es la segunda flecha trasladada a la punta de la primera.
+Valores: las marcas de los ejes llevan sus números.
+Flechas: las cuatro descritas. Ninguna es una flecha de corriente.
+Etiquetas: todas en horizontal. Encima de la punta en (1, 3), "z_1 = 1 + j3", sin cruzar el eje vertical. Junto a la punta en (3, 1), debajo y a la derecha, "z_2 = 3 + j1". Junto a la punta en (4, 4), encima, "z_1 + z_2 = 4 + j4". Sobre la flecha discontinua, hacia su mitad y por encima, "z_2". En z_1 y z_2 el número es un subíndice. Junto al extremo derecho del eje horizontal, debajo del eje, "Re". Encima del extremo superior del eje vertical, "Im".
+-->
+
+## Cómo se escribe
+
+### Sumar y restar
+
+Se hace en forma rectangular: parte real con parte real y parte imaginaria con parte imaginaria.
+
+$$ (a + jb) + (c + jd) = (a + c) + j(b + d) $$
+
+$$ (a + jb) - (c + jd) = (a - c) + j(b - d) $$
+
+En la figura, $(1 + j3) + (3 + j1) = 4 + j4$. Si los números vienen en forma polar, primero se pasan a rectangular. No hay atajo.
+
+### Multiplicar en forma rectangular
+
+Se puede, repartiendo cada parte como en cualquier producto de dos paréntesis y recordando que $j^2 = -1$:
+
+$$ (2 + j3) \cdot (1 - j2) = 2 - j4 + j3 - j^2 6 = 2 - j1 + 6 = 8 - j1 $$
+
+El último término cambia de signo porque $-j^2 6 = -(-1) \cdot 6 = 6$. Funciona, pero son cuatro productos y es fácil perder un signo.
+
+### Multiplicar y dividir en forma polar
+
+En forma polar el producto sale en una línea: los módulos se multiplican y los ángulos se suman.
+
+$$ |z_1| \angle \theta_1 \cdot |z_2| \angle \theta_2 = |z_1| \cdot |z_2| \angle (\theta_1 + \theta_2) $$
+
+El cociente es lo contrario: los módulos se dividen y los ángulos se restan, el de arriba menos el de abajo.
+
+$$ \frac{|z_1| \angle \theta_1}{|z_2| \angle \theta_2} = \frac{|z_1|}{|z_2|} \angle (\theta_1 - \theta_2) $$
+
+Si el ángulo que resulta se sale del intervalo entre −180° y 180°, se le suman o se le restan 360°, que es una vuelta completa y deja la flecha donde estaba.
+
+### Multiplicar por j
+
+La unidad imaginaria está sobre el eje imaginario, a distancia 1 del origen: $j = 1 \angle 90^\circ$. Multiplicar un número por $j$ no cambia su módulo y le suma 90° a su ángulo. Es un cuarto de vuelta en sentido antihorario.
+
+![Un número complejo y el resultado de multiplicarlo por j, girado 90 grados](fig-operaciones-con-numeros-complejos-02.svg)
+<!-- FIGURA:
+Tipo: gráfica cartesiana con los cuadrantes de arriba (primero y segundo), con cuadrícula tenue. Mide 340 unidades de ancho. Los dos ejes usan la misma escala.
+Elementos: eje horizontal de −3 a 5 con marcas cada 1. Eje vertical de 0 a 5 con marcas cada 1. El eje vertical cruza al horizontal en el origen. Dos flechas de línea continua, con punta, que salen del origen: una hasta el punto (4, 2) y otra hasta el punto (−2, 4). Las dos miden lo mismo y forman entre sí un ángulo recto. Un arco punteado con punta, como línea auxiliar, centrado en el origen, que va de la primera flecha a la segunda en sentido antihorario, cerca del origen.
+Valores: las marcas de los ejes llevan sus números.
+Flechas: las dos flechas descritas. Ninguna es una flecha de corriente.
+Etiquetas: todas en horizontal. Encima de la punta en (4, 2), "z = 4 + j2". Junto a la punta en (−2, 4), encima, "j · z = −2 + j4". Junto al arco punteado, por fuera, "90°". Ese arco marca el ángulo entre las dos flechas, no el ángulo de un número desde el eje real: es así a propósito. Junto al extremo derecho del eje horizontal, debajo del eje, "Re". Encima del extremo superior del eje vertical, "Im".
+-->
+
+En forma rectangular se ve lo mismo: $j \cdot (4 + j2) = j4 + j^2 2 = -2 + j4$.
+
+Dividir entre $j$ hace el giro contrario, 90° en sentido horario. De ahí sale una igualdad que vas a usar muchas veces:
+
+$$ \frac{1}{j} = \frac{1 \angle 0^\circ}{1 \angle 90^\circ} = 1 \angle -90^\circ = -j $$
+
+### El conjugado
+
+El conjugado de un número complejo es el mismo número con la parte imaginaria cambiada de signo. Se escribe con un asterisco:
+
+$$ z = a + jb \qquad z^* = a - jb $$
+
+En el plano es su reflejo respecto al eje real. En forma polar tiene el mismo módulo y el ángulo con el signo cambiado.
+
+Al multiplicar un número por su conjugado, los ángulos se cancelan y queda un número real, el módulo al cuadrado:
+
+$$ z \cdot z^* = a^2 + b^2 = |z|^2 $$
+
+Eso permite dividir sin salir de la forma rectangular: se multiplica arriba y abajo por el conjugado de lo de abajo, y el denominador queda real.
+
+$$ \frac{10}{3 + j4} = \frac{10 \cdot (3 - j4)}{(3 + j4) \cdot (3 - j4)} = \frac{30 - j40}{25} = 1.2 - j1.6 $$
+
+:::idea
+Suma y resta en forma rectangular: parte con parte. Multiplica y divide en forma polar: los módulos se multiplican o se dividen, y los ángulos se suman o se restan. Cambiar de una forma a la otra es parte de la cuenta.
+:::
+
+## Ejemplo guiado
+
+### Ejemplo 1. Las cuatro operaciones
+
+**Enunciado.** Con $z_1 = 8 + j6$ y $z_2 = 3 - j4$, calcula la suma, la resta $z_1 - z_2$, el producto y el cociente $\dfrac{z_1}{z_2}$.
+
+**Paso 1. Suma y resta en forma rectangular.**
+
+$$ z_1 + z_2 = (8 + 3) + j(6 - 4) = 11 + j2 $$
+
+$$ z_1 - z_2 = (8 - 3) + j(6 - (-4)) = 5 + j10 $$
+
+**Paso 2. Pasa los dos números a forma polar.** Los dos tienen la parte real positiva, así que no hay corrección de cuadrante.
+
+$$ |z_1| = \sqrt{8^2 + 6^2} = 10 \qquad \theta_1 = \arctan\frac{6}{8} \approx 36.87^\circ $$
+
+$$ |z_2| = \sqrt{3^2 + (-4)^2} = 5 \qquad \theta_2 = \arctan\frac{-4}{3} \approx -53.13^\circ $$
+
+**Paso 3. Multiplica.** Los módulos se multiplican y los ángulos se suman.
+
+$$ z_1 \cdot z_2 = 10 \cdot 5 \angle (36.87^\circ + (-53.13^\circ)) = 50 \angle -16.26^\circ $$
+
+En forma rectangular: $50 \cdot \cos(-16.26^\circ) \approx 48.0$ y $50 \cdot \sin(-16.26^\circ) \approx -14.0$.
+
+**Paso 4. Divide.** Los módulos se dividen y los ángulos se restan.
+
+$$ \frac{z_1}{z_2} = \frac{10}{5} \angle (36.87^\circ - (-53.13^\circ)) = 2 \angle 90^\circ $$
+
+Un número de módulo 2 y ángulo 90° está sobre el eje imaginario: es $j2$.
+
+**Comprobación.** Haz el producto en forma rectangular.
+
+$$ (8 + j6) \cdot (3 - j4) = 24 - j32 + j18 - j^2 24 = 24 - j14 + 24 = 48 - j14 $$
+
+Coincide con el producto del paso 3, y aquí se ve que 48 y −14 son exactos.
+
+**Respuesta:** $\boxed{z_1 + z_2 = 11 + j2}$, $\boxed{z_1 - z_2 = 5 + j10}$, $\boxed{z_1 \cdot z_2 = 48 - j14}$ y $\boxed{\dfrac{z_1}{z_2} = j2}$
+
+### Ejemplo 2. El producto entre la suma
+
+**Enunciado.** Con $z_1 = 10$ y $z_2 = j10$, calcula $\dfrac{z_1 \cdot z_2}{z_1 + z_2}$.
+
+**Paso 1. Calcula el producto.** $z_1 = 10 \angle 0^\circ$ y $z_2 = 10 \angle 90^\circ$.
+
+$$ z_1 \cdot z_2 = 100 \angle 90^\circ $$
+
+**Paso 2. Calcula la suma, en forma rectangular, y pásala a polar.**
+
+$$ z_1 + z_2 = 10 + j10 \qquad |z_1 + z_2| = \sqrt{10^2 + 10^2} \approx 14.14 \qquad \arctan\frac{10}{10} = 45^\circ $$
+
+**Paso 3. Divide.**
+
+$$ \frac{100 \angle 90^\circ}{14.14 \angle 45^\circ} \approx 7.071 \angle 45^\circ $$
+
+**Paso 4. Entrega el resultado en forma rectangular.** $7.071 \cdot \cos 45^\circ \approx 5.00$ y $7.071 \cdot \sin 45^\circ \approx 5.00$.
+
+**Comprobación.** Por el otro camino, con el conjugado del denominador.
+
+$$ \frac{j100}{10 + j10} = \frac{j100 \cdot (10 - j10)}{10^2 + 10^2} = \frac{j1000 + 1000}{200} = 5 + j5 $$
+
+Coincide, y el resultado es exacto.
+
+**Respuesta:** $\boxed{5 + j5}$
+
+Guarda esta forma, el producto entre la suma. Es la misma de dos resistores en paralelo, y va a volver en esta unidad con números complejos.
+
+## Errores comunes
+
+:::cuidado
+- **Sumar en forma polar.** Sumar los módulos y sumar los ángulos no da la suma. Para sumar hay que pasar a forma rectangular.
+- **Multiplicar parte con parte.** El producto no es "real por real e imaginaria por imaginaria". En rectangular son cuatro productos; en polar, módulos y ángulos.
+- **Olvidar que $j^2 = -1$.** El término con $j^2$ cambia de signo y pasa a la parte real.
+- **Creer que $\dfrac{1}{j}$ es $j$.** Es $-j$.
+- **Restar los ángulos al revés.** En un cociente es el ángulo de arriba menos el de abajo.
+- **Dejar un ángulo fuera del intervalo.** Si sale 200°, se entrega −160°.
+:::
+
+## En la práctica
+
+:::practica
+En los circuitos de corriente alterna (AC) vas a usar las dos formas a cada rato. Las leyes de Kirchhoff suman voltajes y corrientes, y eso pide forma rectangular. La ley de Ohm multiplica y divide, y eso pide forma polar.
+
+Muchas calculadoras científicas operan directamente con números complejos. Úsala cuando la tengas, pero aprende primero el camino a mano: es lo que te deja ver si un resultado tiene sentido.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+Con $z_1 = 5 - j2$ y $z_2 = -3 + j7$, calcula $z_1 + z_2$ y $z_1 - z_2$.
+
+:::solucion
+**Paso 1.** Suma parte con parte.
+
+$$ z_1 + z_2 = (5 + (-3)) + j(-2 + 7) = 2 + j5 $$
+
+**Paso 2.** Resta parte con parte, con cuidado con los signos.
+
+$$ z_1 - z_2 = (5 - (-3)) + j(-2 - 7) = 8 - j9 $$
+
+**Comprobación.** Si a la resta le sumas $z_2$, tiene que volver $z_1$: $(8 - j9) + (-3 + j7) = 5 - j2$. Coincide.
+
+**Respuesta:** $\boxed{z_1 + z_2 = 2 + j5}$ y $\boxed{z_1 - z_2 = 8 - j9}$
+:::
+
+### Ejercicio 2 (nivel 2)
+
+Con $z_1 = 12 \angle 40^\circ$ y $z_2 = 2 \angle -70^\circ$, calcula el producto $z_1 \cdot z_2$ y el cociente $\dfrac{z_1}{z_2}$. Entrega los dos en forma rectangular.
+
+:::solucion
+**Paso 1.** Multiplica en forma polar.
+
+$$ z_1 \cdot z_2 = 12 \cdot 2 \angle (40^\circ + (-70^\circ)) = 24 \angle -30^\circ $$
+
+**Paso 2.** Pasa el producto a forma rectangular.
+
+$$ 24 \cdot \cos(-30^\circ) \approx 20.78 \approx 20.8 \qquad 24 \cdot \sin(-30^\circ) = -12 $$
+
+**Paso 3.** Divide en forma polar.
+
+$$ \frac{z_1}{z_2} = \frac{12}{2} \angle (40^\circ - (-70^\circ)) = 6 \angle 110^\circ $$
+
+**Paso 4.** Pasa el cociente a forma rectangular.
+
+$$ 6 \cdot \cos 110^\circ \approx -2.052 \approx -2.05 \qquad 6 \cdot \sin 110^\circ \approx 5.638 \approx 5.64 $$
+
+**Comprobación.** Si multiplicas el cociente por $z_2$, tiene que volver $z_1$: $6 \angle 110^\circ \cdot 2 \angle -70^\circ = 12 \angle 40^\circ$. Coincide.
+
+**Respuesta:** $\boxed{z_1 \cdot z_2 = 20.8 - j12}$ y $\boxed{\dfrac{z_1}{z_2} = -2.05 + j5.64}$
+:::
+
+### Ejercicio 3 (nivel 3)
+
+Calcula $z = \dfrac{20}{z_1 + z_2}$ con $z_1 = 4 + j3$ y $z_2 = -j6$. Entrega el resultado en forma rectangular.
+
+:::solucion
+**Paso 1.** Suma lo de abajo en forma rectangular.
+
+$$ z_1 + z_2 = 4 + j(3 - 6) = 4 - j3 $$
+
+**Paso 2.** Pasa la suma a forma polar. La parte real es positiva, así que no hay corrección.
+
+$$ |z_1 + z_2| = \sqrt{4^2 + (-3)^2} = 5 \qquad \arctan\frac{-3}{4} \approx -36.87^\circ $$
+
+**Paso 3.** Divide. El 20 es un número real positivo: $20 \angle 0^\circ$.
+
+$$ z = \frac{20 \angle 0^\circ}{5 \angle -36.87^\circ} = 4 \angle 36.87^\circ $$
+
+**Paso 4.** Pasa a forma rectangular.
+
+$$ 4 \cdot \cos 36.87^\circ \approx 3.20 \qquad 4 \cdot \sin 36.87^\circ \approx 2.40 $$
+
+**Comprobación.** Por el otro camino, con el conjugado del denominador.
+
+$$ \frac{20}{4 - j3} = \frac{20 \cdot (4 + j3)}{4^2 + 3^2} = \frac{80 + j60}{25} = 3.2 + j2.4 $$
+
+Coincide, y el resultado es exacto.
+
+**Respuesta:** $\boxed{z = 3.2 + j2.4}$
+:::
+
+## Resumen
+
+- Se suma y se resta en forma rectangular: parte real con parte real e imaginaria con imaginaria.
+- Se multiplica en forma polar: los módulos se multiplican y los ángulos se suman.
+- Se divide en forma polar: los módulos se dividen y los ángulos se restan, el de arriba menos el de abajo.
+- Multiplicar por $j$ gira 90° en sentido antihorario, y $\dfrac{1}{j} = -j$.
+- El conjugado $z^*$ cambia el signo de la parte imaginaria, y $z \cdot z^* = |z|^2$.

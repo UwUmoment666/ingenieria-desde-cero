@@ -1,0 +1,265 @@
+# Ejercicios tipo examen: Unidad 4
+
+En las lecciones de la Unidad 4, cada ejercicio usaba una herramienta. En un examen se encadenan: un choque y después una subida, un resorte que separa dos carros y después una rampa, una explosión que hay que leer con el centro de masa. Son ocho problemas, del más llevadero al más difícil, y están hechos para que cueste.
+
+## Cómo usar esta página
+
+- Resuelve cada ejercicio en papel antes de abrir su solución. Si te atascas más de veinte minutos en un literal, abre la solución, lee solo ese paso y sigue por tu cuenta.
+- Antes de escribir una ecuación, elige el sistema y el eje positivo, y escríbelos. Las velocidades llevan signo.
+- Parte cada problema en etapas. En un choque o una explosión, cantidad de movimiento; antes o después, si hay subidas, resortes o fricción, energía. Nunca energía a través de un choque inelástico.
+- Pregúntate si hay fuerza externa durante la etapa. Si la hay y no es breve, la cantidad de movimiento no se conserva.
+- Usa $g = 9.8$ m/s².
+- Comprueba cada resultado por otro camino: con la energía, con el centro de masa o con un caso que ya conoces.
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 3)
+
+Una pelota de 0.15 kg va a 30 m/s hacia una pared acolchada, en la dirección $-x$, y rebota. Un sensor en la pared mide la fuerza que la pared hace sobre la pelota, en la dirección $+x$: sube en línea recta de 0 a 2000 N en el primer milisegundo, se queda en 2000 N durante 2 ms y baja en línea recta a 0 en el último milisegundo.
+
+a) ¿Con qué velocidad rebota la pelota?
+
+b) ¿Cuál es la fuerza media del golpe? ¿Cuántas veces mayor que la media es la fuerza máxima?
+
+c) ¿En qué instante, contado desde que empieza el contacto, la pelota está quieta?
+
+d) ¿Cuánta energía cinética pierde la pelota?
+
+![Fuerza de la pared sobre la pelota](fig-examen-fisica-unidad-4-e1.svg)
+<!-- FIGURA:
+Tipo: gráfica, ancho 340.
+Elementos: eje horizontal "t (ms)" de 0 a 4.5; eje vertical "F (N)" de 0 a 2400. Una línea continua formada por tres tramos rectos: de (0, 0) a (1, 2000), de (1, 2000) a (3, 2000) y de (3, 2000) a (4, 0). Líneas punteadas verticales auxiliares desde (1, 2000) y desde (3, 2000) hasta el eje horizontal.
+Valores: marcas en el eje horizontal en 1, 3 y 4; en el eje vertical en 2000.
+Flechas: ninguna.
+Etiquetas: ninguna aparte de los ejes.
+-->
+
+:::solucion
+**Paso 1. Impulso.** Es el área bajo la gráfica, un trapecio: $J = 2000 \cdot \left(\dfrac{1}{2} \cdot 0.001 + 0.002 + \dfrac{1}{2} \cdot 0.001\right) = 6$ N·s, en la dirección $+x$.
+
+**Paso 2. Literal a.** $J = \Delta p$: $6 = 0.15\,(v_{\text{f}} - (-30))$, así que $v_{\text{f}} = -30 + 40 = 10$ m/s, en la dirección $+x$.
+
+**Paso 3. Literal b.** $F_{\text{med}} = \dfrac{J}{\Delta t} = \dfrac{6}{0.004} = 1500$ N. La fuerza máxima es $\dfrac{2000}{1500} = 1.33$ veces la media.
+
+**Paso 4. Literal c.** La pelota está quieta cuando el impulso acumulado ha quitado toda su cantidad de movimiento inicial, $0.15 \cdot 30 = 4.5$ N·s. En el primer milisegundo, el triángulo da $\dfrac{1}{2} \cdot 0.001 \cdot 2000 = 1$ N·s. Faltan 3.5 N·s con 2000 N: $\dfrac{3.5}{2000} = 0.00175$ s. En total, $1 + 1.75 = 2.75$ ms.
+
+**Paso 5. Literal d.** $\Delta K = \dfrac{1}{2} \cdot 0.15\,(10^2 - 30^2) = -60$ J.
+
+**Comprobación.** De 2.75 ms a 4 ms queda un impulso de $6 - 4.5 = 1.5$ N·s, y $\dfrac{1.5}{0.15} = 10$ m/s: la rapidez de rebote.
+
+**Respuesta:** a) $\boxed{10\ \text{m/s en la dirección } +x}$ b) $\boxed{1500\ \text{N};\ 1.33\ \text{veces}}$ c) $\boxed{t = 2.75\ \text{ms}}$ d) $\boxed{60\ \text{J}}$
+:::
+
+### Ejercicio 2 (nivel 3)
+
+Un carrito A de 2 kg y un carrito B de 3 kg están quietos sobre un riel horizontal, con un resorte comprimido entre ellos y atados por un hilo. El resorte guarda 15 J y no está pegado a ninguno. Se quema el hilo. A la izquierda de A hay un tramo áspero; supón que en él $\mu_{\text{k}} = 0.25$. A la derecha de B hay una rampa sin fricción. El resto del riel no tiene fricción.
+
+a) ¿Con qué velocidad sale cada carrito?
+
+b) ¿Hasta qué altura sube B por la rampa? ¿Qué distancia recorre A en el tramo áspero?
+
+c) Ahora A está apoyado contra una pared y solo B puede moverse. Con el mismo resorte, ¿con qué velocidad sale B? ¿Por qué ya no se conserva la cantidad de movimiento de los carritos?
+
+![Dos carritos con un resorte comprimido entre ellos](fig-examen-fisica-unidad-4-e2.svg)
+<!-- FIGURA:
+Tipo: ilustración, ancho 520.
+Elementos: un riel horizontal. En el centro, dos rectángulos con dos ruedas cada uno: el de la izquierda más corto que el de la derecha. Entre ellos, un resorte horizontal dibujado como una hélice de lazos corta, apretada, y por encima del resorte una línea delgada continua que une los dos rectángulos: el hilo. A la izquierda del rectángulo corto, un tramo del riel con rayado corto encima: el tramo áspero. A la derecha del rectángulo largo, el riel se curva hacia arriba en una rampa.
+Valores: ninguno aparte de las etiquetas.
+Flechas: ninguna.
+Etiquetas: "A, 2 kg" encima del rectángulo corto, "B, 3 kg" encima del largo, "15 J" debajo del resorte, "hilo" encima del hilo, "μk = 0.25" encima del tramo áspero y "sin fricción" junto a la rampa.
+-->
+
+:::solucion
+**Paso 1. Literal a, cantidad de movimiento.** Sistema: los dos carritos y el resorte. Sin fuerza externa horizontal y todo quieto al principio: $2\,v_{\text{A,f}} + 3\,v_{\text{B,f}} = 0$, así que $v_{\text{B,f}} = -\dfrac{2}{3}\,v_{\text{A,f}}$.
+
+**Paso 2. Literal a, energía.** Toda la energía del resorte pasa a los carritos: $\dfrac{1}{2} \cdot 2\,v_{\text{A,f}}^2 + \dfrac{1}{2} \cdot 3 \cdot \dfrac{4}{9}\,v_{\text{A,f}}^2 = 15$, es decir, $\dfrac{5}{3}\,v_{\text{A,f}}^2 = 15$. Así $v_{\text{A,f}}^2 = 9$: A sale a 3 m/s hacia la izquierda y B a 2 m/s hacia la derecha.
+
+**Paso 3. Literal b, rampa.** B y la Tierra: $\dfrac{1}{2}\,v^2 = g h$, así que $h = \dfrac{2^2}{2 \cdot 9.8} = 0.204$ m.
+
+**Paso 4. Literal b, tramo áspero.** A solo, con la fricción como fuerza externa: $-\mu_{\text{k}}\, m g\, d = 0 - \dfrac{1}{2} m v^2$, así que $d = \dfrac{3^2}{2 \cdot 0.25 \cdot 9.8} = 1.84$ m.
+
+**Paso 5. Literal c.** Ahora toda la energía va a B: $\dfrac{1}{2} \cdot 3\,v^2 = 15$, y $v = 3.16$ m/s. Mientras el resorte se estira, la pared empuja a A hacia la derecha: es una fuerza externa sobre los carritos que dura todo el empuje, así que les da un impulso de $3 \cdot 3.16 = 9.49$ N·s.
+
+**Comprobación.** En el literal a, $\dfrac{1}{2} \cdot 2 \cdot 9 + \dfrac{1}{2} \cdot 3 \cdot 4 = 9 + 6 = 15$ J. El carrito liviano se lleva más energía, aunque los dos tienen la misma cantidad de movimiento.
+
+**Respuesta:** a) $\boxed{\text{A a 3 m/s a la izquierda; B a 2 m/s a la derecha}}$ b) $\boxed{h = 0.204\ \text{m};\ d = 1.84\ \text{m}}$ c) $\boxed{3.16\ \text{m/s; la pared es una fuerza externa}}$
+:::
+
+### Ejercicio 3 (nivel 3)
+
+Una varilla va de $x = 0$ a $x = 2$ m y su masa por unidad de longitud es $\lambda = 2 + 3x$, en kg/m con $x$ en metros.
+
+a) Halla su masa y su centro de masa.
+
+b) ¿En qué punto hay que cortarla para tener dos pedazos de la misma masa? ¿Es el centro de masa?
+
+c) Se pega un cuerpo pequeño de 2 kg en el extremo $x = 2$ m. ¿Dónde queda el centro de masa del conjunto?
+
+:::solucion
+**Paso 1. Literal a, masa.** $M = \int_0^2 (2 + 3x)\,dx = \left(2x + \dfrac{3}{2}x^2\right)\Big|_0^2 = 4 + 6 = 10$ kg.
+
+**Paso 2. Literal a, centro de masa.** $\int_0^2 x\,(2 + 3x)\,dx = (x^2 + x^3)\,\Big|_0^2 = 4 + 8 = 12$ kg·m, así que $x_{\text{cm}} = \dfrac{12}{10} = 1.2$ m.
+
+**Paso 3. Literal b.** La masa de 0 a $c$ debe ser 5 kg: $2c + \dfrac{3}{2}c^2 = 5$, es decir, $1.5\,c^2 + 2c - 5 = 0$. La raíz positiva es $c = \dfrac{-2 + \sqrt{4 + 30}}{3} = 1.28$ m. No es el centro de masa: en el centro de masa se equilibra masa por distancia, no solo masa. El pedazo izquierdo es más largo y su masa queda más lejos del corte, así que el punto de equilibrio se corre hacia él, hasta 1.2 m.
+
+**Paso 4. Literal c.** Se suman las dos piezas con su $\sum m_i x_i$: $x_{\text{cm}} = \dfrac{12 + 2 \cdot 2}{10 + 2} = 1.33$ m.
+
+**Comprobación.** La varilla es más densa a la derecha, así que su centro de masa, 1.2 m, queda a la derecha de la mitad, 1 m. Con el cuerpo en la punta derecha, se corre todavía más a la derecha.
+
+**Respuesta:** a) $\boxed{M = 10\ \text{kg},\ x_{\text{cm}} = 1.2\ \text{m}}$ b) $\boxed{x = 1.28\ \text{m; no es el centro de masa}}$ c) $\boxed{x_{\text{cm}} = 1.33\ \text{m}}$
+:::
+
+### Ejercicio 4 (nivel 3)
+
+Una placa uniforme con $\sigma = 3$ kg/m² está hecha de un cuadrado con esquinas en (0, 0) y (2, 2) m y de un triángulo pegado a su derecha, con vértices en (2, 0), (4, 0) y (2, 2) m.
+
+a) Halla con integrales el centro de masa del triángulo.
+
+b) Halla la masa de la placa y su centro de masa.
+
+c) Se pega un cuerpo pequeño en la esquina (0, 2) m para que el centro de masa quede en $x = 1.2$ m. ¿Qué masa tiene? ¿Dónde queda $y_{\text{cm}}$?
+
+![Placa de un cuadrado y un triángulo](fig-examen-fisica-unidad-4-e4.svg)
+<!-- FIGURA:
+Tipo: gráfica, ancho 340.
+Elementos: eje horizontal "x (m)" de 0 a 4.5; eje vertical "y (m)" de 0 a 2.5. Un cuadrado de (0, 0) a (2, 2) y un triángulo con vértices en (2, 0), (4, 0) y (2, 2), los dos rellenos con rayado diagonal fino, formando una sola placa. Una línea punteada vertical en x = 2 entre y = 0 y y = 2, que separa las dos piezas.
+Valores: marcas en el eje horizontal en 2 y 4; en el eje vertical en 2.
+Flechas: ninguna.
+Etiquetas: ninguna aparte de los ejes.
+-->
+
+:::solucion
+**Paso 1. Literal a, franjas.** El lado inclinado del triángulo es $y = 4 - x$. Una franja vertical de ancho $dx$ en la posición $x$ tiene alto $4 - x$ y área $dA = (4 - x)\,dx$. Área: $\int_2^4 (4 - x)\,dx = 2$ m².
+
+**Paso 2. Literal a, en x.** $x_{\text{cm}} = \dfrac{1}{2}\int_2^4 x\,(4 - x)\,dx = \dfrac{1}{2}\left(2x^2 - \dfrac{x^3}{3}\right)\Big|_2^4 = \dfrac{1}{2} \cdot \dfrac{16}{3} = 2.67$ m.
+
+**Paso 3. Literal a, en y.** El centro de cada franja está a la mitad de su alto, en $\dfrac{4 - x}{2}$: $y_{\text{cm}} = \dfrac{1}{2}\int_2^4 \dfrac{(4 - x)^2}{2}\,dx = \dfrac{1}{2} \cdot \dfrac{4}{3} = 0.667$ m.
+
+**Paso 4. Literal b.** Área total $4 + 2 = 6$ m², así que $M = 3 \cdot 6 = 18$ kg. El cuadrado (12 kg) tiene su centro en (1, 1) y el triángulo (6 kg) en (2.67, 0.667): $x_{\text{cm}} = \dfrac{12 \cdot 1 + 6 \cdot 2.667}{18} = 1.56$ m y $y_{\text{cm}} = \dfrac{12 \cdot 1 + 6 \cdot 0.667}{18} = 0.889$ m.
+
+**Paso 5. Literal c.** El cuerpo está en $x = 0$: $1.2 = \dfrac{18 \cdot 1.556 + m \cdot 0}{18 + m}$, así que $21.6 + 1.2\,m = 28$ y $m = 5.33$ kg. En y: $y_{\text{cm}} = \dfrac{18 \cdot 0.889 + 5.33 \cdot 2}{23.33} = \dfrac{16 + 10.67}{23.33} = 1.14$ m.
+
+**Comprobación.** El centro de masa de un triángulo está a un tercio de su altura desde cada lado: (2.67, 0.667) está a $\dfrac{2}{3}$ m del lado vertical y del lado de abajo.
+
+**Respuesta:** a) $\boxed{(2.67,\ 0.667)\ \text{m}}$ b) $\boxed{18\ \text{kg};\ (1.56,\ 0.889)\ \text{m}}$ c) $\boxed{5.33\ \text{kg};\ y_{\text{cm}} = 1.14\ \text{m}}$
+:::
+
+### Ejercicio 5 (nivel 3)
+
+Un proyectil de 3 kg se lanza desde el suelo a 20 m/s, a 60° sobre la horizontal. En lo más alto explota en dos pedazos: uno de 1 kg, que vuelve por su mismo camino hasta el punto de lanzamiento, y otro de 2 kg. Supón que no hay fricción con el aire.
+
+a) ¿Dónde cae el pedazo de 2 kg?
+
+b) ¿Cuánta energía cinética entrega la explosión?
+
+c) ¿Dónde cae el centro de masa de los dos pedazos?
+
+:::solucion
+**Paso 1. Antes de explotar.** Velocidad horizontal $20 \cos 60° = 10$ m/s. Alcance sin explosión $R = \dfrac{20^2 \sin 120°}{9.8} = 35.3$ m, y lo más alto está en $x = 17.7$ m.
+
+**Paso 2. Literal a, explosión.** El pedazo de 1 kg vuelve por su camino: sale con $-10$ m/s en horizontal y sin velocidad vertical. En horizontal: $3 \cdot 10 = 1 \cdot (-10) + 2\,v$, así que $v = 20$ m/s.
+
+**Paso 3. Literal a, caída.** Ninguno tiene velocidad vertical al salir, así que los dos tardan en caer lo mismo que tardaba el proyectil en bajar desde lo alto, el tiempo en que este recorría 17.7 m a 10 m/s. Con el doble de rapidez, el de 2 kg recorre el doble: $17.7 + 2 \cdot 17.7 = 53.0$ m.
+
+**Paso 4. Literal b.** Antes: $\dfrac{1}{2} \cdot 3 \cdot 10^2 = 150$ J. Después: $\dfrac{1}{2} \cdot 1 \cdot 10^2 + \dfrac{1}{2} \cdot 2 \cdot 20^2 = 50 + 400 = 450$ J. La explosión entrega $450 - 150 = 300$ J.
+
+**Paso 5. Literal c.** $x_{\text{cm}} = \dfrac{1 \cdot 0 + 2 \cdot 53.0}{3} = 35.3$ m, el alcance que tendría el proyectil sin explotar.
+
+**Comprobación.** El literal c es el atajo de la lección "Movimiento del centro de masa": la explosión es interna, así que el centro de masa cae en 35.3 m, y con eso $2x = 3 \cdot 35.3$ da $x = 53.0$ m sin pasar por las velocidades.
+
+**Respuesta:** a) $\boxed{53.0\ \text{m del punto de lanzamiento}}$ b) $\boxed{300\ \text{J}}$ c) $\boxed{35.3\ \text{m}}$
+:::
+
+### Ejercicio 6 (nivel 3)
+
+Una bala de 0.02 kg va a 400 m/s en horizontal y atraviesa un bloque de 1 kg que cuelga quieto de una cuerda de 1.5 m. Sale por el otro lado a 150 m/s. Supón que la bala cruza tan rápido que el bloque no se mueve mientras tanto.
+
+a) ¿Con qué velocidad empieza a moverse el bloque?
+
+b) ¿Qué ángulo máximo forma la cuerda con la vertical?
+
+c) ¿Cuánta energía cinética se pierde al cruzar la bala?
+
+d) ¿Cuál es la tensión de la cuerda justo después de que sale la bala?
+
+![Bala que atraviesa un bloque colgado](fig-examen-fisica-unidad-4-e6.svg)
+<!-- FIGURA:
+Tipo: ilustración, ancho 340.
+Elementos: una barra horizontal arriba, con rayado encima, que es el techo. De ella cuelga una cuerda vertical que sostiene un rectángulo, el bloque. A la izquierda del bloque, a la altura de su centro, un rectángulo muy pequeño: la bala antes de entrar. A la derecha del bloque, a la misma altura, otro rectángulo muy pequeño igual: la bala después de salir. Una cota vertical punteada, con marca corta en cada extremo, a la derecha de la cuerda, del techo al centro del bloque.
+Valores: ninguno aparte de las etiquetas.
+Flechas: una flecha discontinua horizontal hacia la derecha junto a cada bala; la de la izquierda más larga que la de la derecha.
+Etiquetas: "0.02 kg" encima de la bala de la izquierda, "1 kg" dentro del bloque, en su mitad izquierda porque la cota baja hasta el centro, "400 m/s" junto a la flecha de la izquierda, "150 m/s" junto a la de la derecha y "1.5 m" junto a la cota.
+-->
+
+:::solucion
+**Paso 1. Literal a, cruce.** Sistema: bala y bloque. En horizontal: $0.02 \cdot 400 = 0.02 \cdot 150 + 1 \cdot V$, así que $V = 0.02 \cdot 250 = 5$ m/s.
+
+**Paso 2. Literal b, subida.** Bloque y Tierra; la tensión no hace trabajo. $h = \dfrac{5^2}{2 \cdot 9.8} = 1.28$ m. Con la cuerda de 1.5 m: $\cos\theta = 1 - \dfrac{1.276}{1.5} = 0.150$, así que $\theta = 81.4°$.
+
+**Paso 3. Literal c.** Antes: $\dfrac{1}{2} \cdot 0.02 \cdot 400^2 = 1600$ J. Después: $\dfrac{1}{2} \cdot 0.02 \cdot 150^2 + \dfrac{1}{2} \cdot 1 \cdot 5^2 = 225 + 12.5 = 237.5$ J. Se pierden $1362.5$ J, es decir, 1.36 kJ.
+
+**Paso 4. Literal d.** El bloque empieza un movimiento circular de radio 1.5 m: $T - m g = \dfrac{m V^2}{L}$, así que $T = 9.8 + \dfrac{25}{1.5} = 26.5$ N.
+
+**Comprobación.** El ángulo es menor que 90°: la altura 1.28 m no alcanza el largo de la cuerda, 1.5 m. Y de los 1600 J iniciales, el bloque se lleva solo 12.5 J, menos del 1 %: casi todo se va en abrir el agujero y calentar la bala y la madera.
+
+**Respuesta:** a) $\boxed{5\ \text{m/s}}$ b) $\boxed{81.4°}$ c) $\boxed{1.36\ \text{kJ}}$ d) $\boxed{26.5\ \text{N}}$
+:::
+
+### Ejercicio 7 (nivel 3)
+
+Tres bolas están quietas en fila sobre un riel sin fricción, separadas entre sí: A de 1 kg, B de 2 kg y C de 4 kg. A llega a 6 m/s hacia B. Todos los choques son elásticos y de frente.
+
+a) ¿Con qué velocidades quedan A y B después del primer choque?
+
+b) ¿Con qué velocidades quedan B y C después del segundo?
+
+c) ¿Hay más choques? ¿Qué fracción de la energía inicial termina en C? Compárala con la que recibiría C si A le pegara directamente, sin B.
+
+![Tres bolas en fila](fig-examen-fisica-unidad-4-e7.svg)
+<!-- FIGURA:
+Tipo: ilustración, ancho 340.
+Elementos: una línea horizontal que es el riel. Sobre ella, de izquierda a derecha, tres círculos separados entre sí: uno pequeño, uno mediano y uno grande.
+Valores: ninguno aparte de las etiquetas.
+Flechas: una flecha discontinua horizontal hacia la derecha junto al círculo pequeño.
+Etiquetas: "A, 1 kg" encima del pequeño, "B, 2 kg" encima del mediano, "C, 4 kg" encima del grande y "6 m/s" junto a la flecha.
+-->
+
+:::solucion
+**Paso 1. Literal a.** Blanco quieto: $v_{\text{A,f}} = \dfrac{1 - 2}{3} \cdot 6 = -2$ m/s y $v_{\text{B,f}} = \dfrac{2 \cdot 1}{3} \cdot 6 = 4$ m/s.
+
+**Paso 2. Literal b.** Ahora B, a 4 m/s, golpea a C quieto: $v_{\text{B}} = \dfrac{2 - 4}{6} \cdot 4 = -1.33$ m/s y $v_{\text{C}} = \dfrac{2 \cdot 2}{6} \cdot 4 = 2.67$ m/s.
+
+**Paso 3. Literal c, más choques.** A va a $-2$ m/s y B a $-1.33$ m/s, los dos hacia la izquierda, con A delante y más rápido: se separan. C va hacia la derecha. No hay más choques.
+
+**Paso 4. Literal c, fracciones.** Energía inicial $\dfrac{1}{2} \cdot 1 \cdot 6^2 = 18$ J. C se lleva $\dfrac{1}{2} \cdot 4 \cdot 2.667^2 = 14.2$ J, el 79.0 %. Sin B: $v_{\text{C}} = \dfrac{2 \cdot 1}{5} \cdot 6 = 2.4$ m/s, con $\dfrac{1}{2} \cdot 4 \cdot 2.4^2 = 11.5$ J, el 64.0 %.
+
+**Comprobación.** Al final: $\dfrac{1}{2} \cdot 1 \cdot 4 + \dfrac{1}{2} \cdot 2 \cdot 1.778 + 14.22 = 2 + 1.78 + 14.22 = 18$ J. Una masa intermedia entre A y C hace que pase más energía: cada choque es entre masas más parecidas.
+
+**Respuesta:** a) $\boxed{-2\ \text{m/s y } 4\ \text{m/s}}$ b) $\boxed{-1.33\ \text{m/s y } 2.67\ \text{m/s}}$ c) $\boxed{\text{no; } 79.0\ \%\ \text{contra } 64.0\ \%}$
+:::
+
+### Ejercicio 8 (nivel 3)
+
+Un disco A de 0.3 kg se desliza a 4 m/s en la dirección $+x$ sobre hielo y golpea de lado a un disco B de 0.2 kg que está quieto. Después del choque, A va a 3 m/s, 20° por encima del eje $x$.
+
+a) ¿Con qué velocidad sale B? Da rapidez y ángulo.
+
+b) ¿La colisión es elástica? ¿Qué fracción de la energía cinética se pierde?
+
+c) ¿Cuál es la velocidad del centro de masa antes y después del choque?
+
+:::solucion
+**Paso 1. Literal a, eje x.** $0.3 \cdot 4 = 0.3 \cdot 3\cos 20° + 0.2\, v_{\text{B,f},x}$, es decir, $1.2 = 0.846 + 0.2\, v_{\text{B,f},x}$, así que $v_{\text{B,f},x} = 1.77$ m/s.
+
+**Paso 2. Literal a, eje y.** $0 = 0.3 \cdot 3\sin 20° + 0.2\, v_{\text{B,f},y}$, es decir, $0 = 0.308 + 0.2\, v_{\text{B,f},y}$, así que $v_{\text{B,f},y} = -1.54$ m/s.
+
+**Paso 3. Literal a, rapidez y ángulo.** $v_{\text{B,f}} = \sqrt{1.771^2 + 1.539^2} = 2.35$ m/s, a $\arctan\dfrac{1.539}{1.771} = 41.0°$ por debajo del eje $x$.
+
+**Paso 4. Literal b.** Antes: $\dfrac{1}{2} \cdot 0.3 \cdot 4^2 = 2.4$ J. Después: $\dfrac{1}{2} \cdot 0.3 \cdot 3^2 + \dfrac{1}{2} \cdot 0.2 \cdot 2.347^2 = 1.35 + 0.551 = 1.90$ J. No es elástica: se pierden 0.499 J, el 20.8 %.
+
+**Paso 5. Literal c.** Antes: $\vec{v}_{\text{cm}} = \dfrac{0.3 \cdot 4\,\hat{x}}{0.5} = 2.4\,\hat{x}$ m/s. Después es la misma, porque la cantidad de movimiento total no cambió.
+
+**Comprobación.** Con las velocidades de después: en x, $\dfrac{0.3 \cdot 2.819 + 0.2 \cdot 1.771}{0.5} = 2.40$ m/s; en y, $\dfrac{0.3 \cdot 1.026 - 0.2 \cdot 1.539}{0.5} = 0$.
+
+**Respuesta:** a) $\boxed{2.35\ \text{m/s a } 41.0°\ \text{por debajo del eje } x}$ b) $\boxed{\text{no; se pierde el } 20.8\ \%}$ c) $\boxed{\vec{v}_{\text{cm}} = 2.4\,\hat{x}\ \text{m/s antes y después}}$
+:::

@@ -1,0 +1,119 @@
+# Relación entre variables lineales y angulares
+
+En esta lección aprendes a pasar de cómo gira un cuerpo a cómo se mueve cada uno de sus puntos. Con eso conectas la rotación con lo que ya sabes de velocidad y aceleración.
+
+## La idea
+
+En un carrusel, todos dan una vuelta en el mismo tiempo, pero el que va en el borde recorre un círculo más grande que el que va cerca del centro. Va más rápido. La rapidez de un punto es su velocidad angular por su distancia al eje.
+
+:::analogia
+Piensa en una fila de patinadores que giran tomados de la mano alrededor de uno que está quieto en el centro. El de la punta tiene que correr mucho para no quedarse atrás; el de al lado del centro casi camina.
+:::
+
+![Punto de un disco con su velocidad y su aceleración](fig-variables-lineales-y-angulares-01.svg)
+<!-- FIGURA:
+Tipo: ilustración, ancho 340.
+Elementos: un círculo grande, el disco, con su centro marcado con un punto. Un punto P relleno en el borde, arriba a la derecha, a 45° sobre la horizontal. Una línea punteada auxiliar desde el centro hasta P.
+Valores: ninguno aparte de las etiquetas.
+Flechas: desde P, tres flechas discontinuas: una tangente al borde en el sentido antihorario, larga; otra tangente en el mismo sentido, corta, dibujada un poco separada de la primera; y otra desde P hacia el centro.
+Etiquetas: "P" junto al punto, "r" junto a la línea punteada, "v" junto a la flecha tangente larga, "a_t" junto a la tangente corta y "a_r" junto a la flecha hacia el centro, con t y r como subíndices.
+-->
+
+## Cómo se escribe
+
+Para un punto a distancia $r$ del eje, con $\theta$ en radianes:
+
+$$ s = r\theta \qquad v = r\omega \qquad a_{\text{t}} = r\alpha \qquad a_{\text{r}} = \omega^2 r $$
+
+Metros por radianes por segundo da metros por segundo, porque el radián no tiene unidad. Son la longitud de arco, la rapidez, la aceleración tangencial y la aceleración radial de la lección "Aceleración tangencial y radial".
+
+- $v = r\omega$ es la misma $v = \dfrac{2\pi r}{T}$ de la lección "Movimiento circular uniforme", con $\omega = \dfrac{2\pi}{T}$.
+- La aceleración radial también se escribe $a_{\text{r}} = \dfrac{v^2}{r}$. Existe siempre que el punto gira, aunque $\omega$ sea constante.
+- La aceleración tangencial solo existe si $\omega$ cambia.
+- La aceleración total del punto es $a = \sqrt{a_{\text{t}}^2 + a_{\text{r}}^2}$, porque las dos son perpendiculares.
+
+:::idea
+Un punto a distancia $r$ del eje recorre $s = r\theta$, va a $v = r\omega$ y tiene $a_{\text{t}} = r\alpha$ y $a_{\text{r}} = \omega^2 r$.
+:::
+
+## Ejemplo guiado
+
+**Enunciado.** Un disco de radio 0.2 m parte del reposo con aceleración angular de 3 rad/s². A los 2 s, ¿qué rapidez y qué aceleración tiene un punto del borde?
+
+**Paso 1. Velocidad angular.** $\omega = 3 \cdot 2 = 6$ rad/s.
+
+**Paso 2. Rapidez.** $v = 0.2 \cdot 6 = 1.2$ m/s.
+
+**Paso 3. Aceleraciones.** $a_{\text{t}} = 0.2 \cdot 3 = 0.6$ m/s² y $a_{\text{r}} = 6^2 \cdot 0.2 = 7.2$ m/s².
+
+**Paso 4. Total.** $a = \sqrt{0.6^2 + 7.2^2} = 7.22$ m/s².
+
+**Comprobación.** $\dfrac{v^2}{r} = \dfrac{1.2^2}{0.2} = 7.2$ m/s², igual que con $\omega^2 r$.
+
+**Respuesta:** $\boxed{v = 1.2\ \text{m/s};\ a = 7.22\ \text{m/s}^2}$
+
+## Errores comunes
+
+:::cuidado
+- **Usar grados o vueltas.** $s = r\theta$ y $v = r\omega$ solo valen con radianes.
+- **Olvidar la aceleración radial.** Un punto que gira con $\omega$ constante sí acelera: hacia el centro.
+- **Creer que todos los puntos van igual de rápido.** Tienen la misma $\omega$, pero $v$ crece con $r$.
+:::
+
+## En la práctica
+
+:::practica
+En una bicicleta, la cadena une dos ruedas dentadas de distinto tamaño. La cadena va a la misma rapidez en las dos, así que la rueda dentada pequeña, la de atrás, gira más rápido que la del pedal. Por eso una vuelta del pedal hace dar más de una vuelta a la rueda.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+Supón que la Tierra da una vuelta sobre su eje en 24 h y que su radio es $6.37 \times 10^6$ m. ¿Cuál es su velocidad angular? ¿Qué rapidez tiene un punto del ecuador?
+
+:::solucion
+**Paso 1.** $\omega = \dfrac{2\pi}{24 \cdot 3600} = 7.27 \times 10^{-5}$ rad/s.
+
+**Paso 2.** $v = 6.37 \times 10^6 \cdot 7.27 \times 10^{-5} = 463$ m/s.
+
+**Comprobación.** Con el día real de rotación, 23 h 56 min, sale 465 m/s, el valor de la lección "Energía en órbitas circulares". La diferencia es menor que el 1 %.
+
+**Respuesta:** $\boxed{\omega = 7.27 \times 10^{-5}\ \text{rad/s};\ v = 463\ \text{m/s}}$
+:::
+
+### Ejercicio 2 (nivel 2)
+
+Una polea de 0.05 m de radio gira a 100 rad/s y mueve con una banda a otra de 0.2 m de radio. La banda no resbala. ¿A qué rapidez va la banda y con qué velocidad angular gira la polea grande?
+
+:::solucion
+**Paso 1. Banda.** Va a la rapidez del borde de la polea pequeña: $v = 0.05 \cdot 100 = 5$ m/s.
+
+**Paso 2. Polea grande.** Su borde va a la misma rapidez: $\omega = \dfrac{5}{0.2} = 25$ rad/s.
+
+**Comprobación.** El radio es 4 veces mayor y gira 4 veces más lento.
+
+**Respuesta:** $\boxed{v = 5\ \text{m/s};\ \omega = 25\ \text{rad/s}}$
+:::
+
+### Ejercicio 3 (nivel 3)
+
+Un disco parte del reposo con aceleración angular constante de 4 rad/s². ¿En qué instante la aceleración radial de un punto del disco es igual a su aceleración tangencial? ¿Depende de la distancia del punto al eje? ¿Qué ángulo giró el disco hasta entonces?
+
+:::solucion
+**Paso 1. Igualar.** $\omega^2 r = \alpha r$, así que $\omega^2 = \alpha$: $r$ se cancela, no depende de él.
+
+**Paso 2. Instante.** $\omega = 4t$, así que $16t^2 = 4$ y $t = 0.5$ s.
+
+**Paso 3. Ángulo.** $\theta = \dfrac{1}{2} \cdot 4 \cdot 0.5^2 = 0.5$ rad.
+
+**Comprobación.** En $t = 0.5$ s, $\omega = 2$ rad/s y $\omega^2 = 4 = \alpha$.
+
+**Respuesta:** $\boxed{t = 0.5\ \text{s, para cualquier punto};\ \theta = 0.5\ \text{rad}}$
+:::
+
+## Resumen
+
+- $s = r\theta$, $v = r\omega$, $a_{\text{t}} = r\alpha$, $a_{\text{r}} = \omega^2 r$, con radianes.
+- Todos los puntos tienen la misma $\omega$; la rapidez crece con la distancia al eje.
+- La aceleración total junta la tangencial y la radial, que son perpendiculares.

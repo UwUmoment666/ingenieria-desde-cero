@@ -1,0 +1,160 @@
+# El operador diferencial y los anuladores
+
+En "Coeficientes indeterminados" la forma de $y_p$ salía de una tabla y de la regla del choque. Aquí ves de dónde sale esa tabla. Para eso se escribe la derivada como una letra, $D$, y la ecuación entera como un polinomio en $D$ que actúa sobre $y$.
+
+## La idea
+
+Derivar es una operación que se puede repetir y combinar como si fuera un número: $D$ deriva una vez, $D^2$ dos veces, y $D^2 - 3D + 2$ hace $y'' - 3y' + 2y$. Si encuentras un polinomio en $D$ que convierte la fuerza en cero, puedes aplicarlo a los dos lados de la ecuación y queda una ecuación homogénea, que ya sabes resolver. La forma de $y_p$ se lee en su solución.
+
+:::analogia
+Es como borrar una mancha con el solvente justo: cada tipo de fuerza tiene su solvente, y una vez borrada, lo que queda es una ecuación limpia, sin lado derecho.
+:::
+
+## Cómo se escribe
+
+$D$ es derivar respecto de $x$: $Dy = y'$, $D^2y = y''$. Una ecuación con coeficientes constantes se escribe $L(y) = f(x)$, donde $L$ es un polinomio en $D$; por ejemplo, $y'' - 3y' + 2y = (D^2 - 3D + 2)y = (D - 1)(D - 2)y$. Con coeficientes constantes los factores se pueden multiplicar en cualquier orden.
+
+Un polinomio en $D$ **anula** a $f$ si al aplicarlo da $0$. Cada fila sale de la lección anterior: el polinomio tiene por raíces justo las que producen esa función.
+
+| Función | La anula |
+|---|---|
+| $1, x, \dots, x^n$ (y cualquier polinomio de grado $n$) | $D^{n + 1}$ |
+| $e^{ax}, x\,e^{ax}, \dots, x^ne^{ax}$ | $(D - a)^{n + 1}$ |
+| $\cos\beta x$, $\sin\beta x$ | $D^2 + \beta^2$ |
+| $e^{\alpha x}\cos\beta x$, $e^{\alpha x}\sin\beta x$ | $D^2 - 2\alpha D + (\alpha^2 + \beta^2)$ |
+
+Con $x^n$ delante del seno o del coseno, el polinomio de la tabla se eleva a la $n + 1$. Para una suma de funciones se multiplican sus anuladores.
+
+**Método.** Si el polinomio de la tabla anula a $f$ y $L(y) = f$, al aplicarlo a los dos lados queda una ecuación homogénea. Se resuelve; los términos que ya estaban en $y_c$ se quitan, y lo que sobra es la forma de $y_p$.
+
+:::idea
+Aplica a los dos lados de $L(y) = f$ un polinomio en $D$ que anule a $f$. La solución de la ecuación homogénea que queda, menos los términos de $y_c$, es la forma de $y_p$, ya con la regla del choque incluida.
+:::
+
+## Ejemplo guiado
+
+### Ejemplo 1. Anulador de una suma
+
+**Enunciado.** Halla un polinomio en $D$ que anule a $3x^2 - e^{2x}$.
+
+**Paso 1.** $3x^2$ es un polinomio de grado 2: lo anula $D^3$.
+
+**Paso 2.** $e^{2x}$ lo anula $D - 2$.
+
+**Paso 3.** Se multiplican: $D^3(D - 2)$.
+
+**Comprobación.** $D^3(3x^2) = 0$, y $(D - 2)e^{2x} = 2e^{2x} - 2e^{2x} = 0$. Como los factores conmutan, cada uno borra su parte.
+
+**Respuesta:** $\boxed{D^3(D - 2)}$
+
+### Ejemplo 2. Forma de $y_p$ sin tabla
+
+**Enunciado.** Resuelve $y'' - 3y' + 2y = 4e^x + x$.
+
+**Paso 1.** $L = (D - 1)(D - 2)$, y $y_c = c_1e^x + c_2e^{2x}$.
+
+**Paso 2.** $4e^x + x$ lo anula $D^2(D - 1)$. Aplicándolo: $D^2(D - 1)^2(D - 2)\,y = 0$.
+
+**Paso 3.** Raíces $0, 0, 1, 1, 2$: la solución de esa ecuación combina $1,\ x,\ e^x,\ x\,e^x,\ e^{2x}$. Quitando $e^x$ y $e^{2x}$, que están en $y_c$, la forma es $y_p = Ax\,e^x + Bx + C$.
+
+**Paso 4. Sustituir.** $(Ax\,e^x)' = A(1 + x)e^x$ y $(Ax\,e^x)'' = A(2 + x)e^x$, así que $L(Ax\,e^x) = A(2 + x - 3 - 3x + 2x)e^x = -A\,e^x$. Y $L(Bx + C) = -3B + 2Bx + 2C$.
+
+**Paso 5.** $-A = 4$ da $A = -4$; $2B = 1$ da $B = \tfrac12$; $2C - 3B = 0$ da $C = \tfrac34$.
+
+**Comprobación.** $L\left(\tfrac12x + \tfrac34\right) = -\tfrac32 + x + \tfrac32 = x$, y $L(-4x\,e^x) = 4e^x$.
+
+**Respuesta:** $\boxed{y = c_1e^x + c_2e^{2x} - 4x\,e^x + \tfrac12x + \tfrac34}$
+
+## Errores comunes
+
+:::cuidado
+- **Anular $x^2$ con $D^2$.** $D^2(x^2) = 2$, que no es cero. Un polinomio de grado $n$ pide $D^{n + 1}$.
+- **Anular $\sin 3x$ con $D^2 + 3$.** Va $\beta^2$: $D^2 + 9$.
+- **Dejar en $y_p$ términos de $y_c$.** Esos términos dan cero al sustituir y no se pueden despejar; se quitan antes.
+- **Escribir $Dy$ como $D$ por $y$.** $D$ no es un número: $D(xy)$ no es $x\,Dy$.
+:::
+
+## En la práctica
+
+:::practica
+La escritura con $D$ vuelve a aparecer en la Unidad 5, en "Método del operador diferencial", donde un sistema de ecuaciones se resuelve tratando los polinomios en $D$ como si fueran coeficientes, igual que en la eliminación de Gauss.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+Halla un polinomio en $D$ que anule a $5$, otro para $x\,e^{-x}$ y otro para $\sin 3x$.
+
+:::solucion
+**Paso 1.** $5$ es un polinomio de grado 0: $D$. $x\,e^{-x}$ es $x^1e^{ax}$ con $a = -1$: $(D + 1)^2$. $\sin 3x$: $D^2 + 9$.
+
+**Comprobación.** $(D^2 + 9)\sin 3x = -9\sin 3x + 9\sin 3x = 0$.
+
+**Respuesta:** $\boxed{D,\quad (D + 1)^2,\quad D^2 + 9}$
+:::
+
+### Ejercicio 2 (nivel 1)
+
+Halla un polinomio en $D$ que anule a $e^x\cos 2x$.
+
+:::solucion
+**Paso 1.** $\alpha = 1$, $\beta = 2$: $D^2 - 2D + (1 + 4)$.
+
+**Comprobación.** Las raíces de $r^2 - 2r + 5$ son $1 \pm 2i$, las que dan $e^x\cos 2x$.
+
+**Respuesta:** $\boxed{D^2 - 2D + 5}$
+:::
+
+### Ejercicio 3 (nivel 2)
+
+Escribe $y'' - 5y' + 6y$ como un producto de factores en $D$ aplicado a $y$, y comprueba que anula a $e^{2x}$.
+
+:::solucion
+**Paso 1.** $D^2 - 5D + 6 = (D - 2)(D - 3)$.
+
+**Paso 2.** $(D - 3)e^{2x} = 2e^{2x} - 3e^{2x} = -e^{2x}$, y $(D - 2)(-e^{2x}) = -2e^{2x} + 2e^{2x} = 0$.
+
+**Comprobación.** Directo: $4e^{2x} - 10e^{2x} + 6e^{2x} = 0$.
+
+**Respuesta:** $\boxed{(D - 2)(D - 3)y}$, y $e^{2x}$ es solución de la homogénea.
+:::
+
+### Ejercicio 4 (nivel 2)
+
+Escribe, sin hallar los coeficientes, la forma de $y_p$ para $y'' + y = x\cos x$.
+
+:::solucion
+**Paso 1.** $L = D^2 + 1$ y $y_c = c_1\cos x + c_2\sin x$. $x\cos x$ lo anula $(D^2 + 1)^2$.
+
+**Paso 2.** $(D^2 + 1)^3y = 0$: raíces $\pm i$ tres veces, que dan $\cos x,\ x\cos x,\ x^2\cos x$ y lo mismo con seno.
+
+**Paso 3.** Se quitan $\cos x$ y $\sin x$.
+
+**Comprobación.** La tabla de "Coeficientes indeterminados" propondría $(Ax + B)\cos x + (Cx + G)\sin x$; choca con $y_c$ y, multiplicada por $x$, da lo mismo.
+
+**Respuesta:** $\boxed{y_p = (Ax^2 + Bx)\cos x + (Cx^2 + Gx)\sin x}$
+:::
+
+### Ejercicio 5 (nivel 3)
+
+Resuelve $y''' - y' = 2e^x$.
+
+:::solucion
+**Paso 1.** $L = D^3 - D = D(D - 1)(D + 1)$, $y_c = c_1 + c_2e^x + c_3e^{-x}$.
+
+**Paso 2.** $2e^x$ lo anula $D - 1$: $D(D - 1)^2(D + 1)y = 0$. Sobra $x\,e^x$: $y_p = Ax\,e^x$.
+
+**Paso 3.** $(Ax\,e^x)' = A(1 + x)e^x$ y $(Ax\,e^x)''' = A(3 + x)e^x$. Entonces $L(Ax\,e^x) = 2A\,e^x = 2e^x$ y $A = 1$.
+
+**Comprobación.** $(3 + x)e^x - (1 + x)e^x = 2e^x$.
+
+**Respuesta:** $\boxed{y = c_1 + c_2e^x + c_3e^{-x} + x\,e^x}$
+:::
+
+## Resumen
+
+- $D$ es derivar: la ecuación se escribe $L(y) = f$ con $L$ un polinomio en $D$.
+- Polinomios de grado $n$: $D^{n + 1}$; $x^ne^{ax}$: $(D - a)^{n + 1}$; senos y cosenos: $D^2 + \beta^2$; con $e^{\alpha x}$: $D^2 - 2\alpha D + \alpha^2 + \beta^2$.
+- Aplicando el anulador a los dos lados queda una homogénea; sin los términos de $y_c$, da la forma de $y_p$.
+- El método explica la tabla y la regla del choque.

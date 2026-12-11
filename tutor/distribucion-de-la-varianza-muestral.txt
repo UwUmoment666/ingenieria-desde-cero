@@ -1,0 +1,135 @@
+# Distribución de la varianza muestral
+
+En control de calidad no basta con que la media esté bien: si la variación crece, aparecen piezas fuera de tolerancia. Para vigilarla se mide la varianza de una muestra, $s^2$. Pero $s^2$ también cambia de muestra en muestra. ¿Qué tan grande puede salir solo por azar, aunque el proceso siga igual? La respuesta la da la distribución ji-cuadrado.
+
+## La idea
+
+En "Estimadores puntuales e insesgados" viste que $S^2$ se centra en $\sigma^2$. Su forma, en cambio, no es una campana: $S^2$ nunca es negativa y tiene una cola a la derecha. Si la población es normal, al escalarla con $(n - 1)/\sigma^2$ sale exactamente una distribución que ya conoces, la de "Distribución ji-cuadrado", con $n - 1$ grados de libertad.
+
+Los grados de libertad son $n - 1$ y no $n$ por la misma razón que $S^2$ divide entre $n - 1$: las desviaciones se miden desde $\bar{X}$, y como suman 0, solo $n - 1$ de ellas son libres.
+
+![Ji-cuadrado con 9 grados de libertad y la cola desde 16.919 rayada](fig-distribucion-de-la-varianza-muestral-01.svg)
+
+<!-- FIGURA:
+Tipo: gráfica de una densidad continua con un área rayada, ancho 340.
+Elementos: eje horizontal "χ²" de 0 a 25 con marcas cada 5. Eje vertical "f" de 0 a 0.12 con marcas cada 0.04. Curva continua de la ji-cuadrado con ν = 9: empieza en 0, sube hasta 0.104 en χ² = 7 y baja despacio. Línea vertical discontinua en χ² = 16.919, desde el eje hasta la curva (altura 0.016). El área bajo la curva desde 16.919 hasta el borde derecho, con rayado diagonal.
+Valores: los de Elementos.
+Flechas: una flecha corta de línea continua con punta que sale del texto "0.05" y apunta al área rayada.
+Etiquetas: "0.05" arriba a la derecha del área rayada; "16.919" bajo la línea discontinua; "ν = 9" junto a la curva, cerca de su punto más alto.
+-->
+
+:::analogia
+Es como medir qué tan revuelto está un grupo con solo unos pocos integrantes. Con pocos, la medida sale a veces muy baja y otras muy alta; la ji-cuadrado dice cuánto se puede alejar sin que el grupo haya cambiado.
+:::
+
+## Cómo se escribe
+
+Si $S^2$ es la varianza de una muestra aleatoria de tamaño $n$ de una población **normal** con varianza $\sigma^2$, entonces
+
+$$ \chi^2 = \frac{(n - 1)S^2}{\sigma^2} $$
+
+tiene distribución ji-cuadrado con $\nu = n - 1$ grados de libertad. Para despejar un valor de $S^2$ que deja un área dada:
+
+$$ c = \frac{\sigma^2\,\chi^2_{\alpha,\,n - 1}}{n - 1} \quad \text{cumple} \quad P(S^2 > c) = \alpha $$
+
+Este resultado necesita que la población sea normal; con poblaciones muy alejadas de la normal puede fallar mucho, aun con muestras grandes.
+
+:::idea
+Con población normal, $(n - 1)S^2/\sigma^2$ es ji-cuadrado con $n - 1$ grados de libertad. Las preguntas sobre $S^2$ se pasan a esa escala y se leen en la tabla de la ji-cuadrado.
+:::
+
+## Ejemplo guiado
+
+**Enunciado.** Los resistores de un lote tienen resistencia normal con $\sigma = 2$ Ω, es decir, $\sigma^2 = 4$ Ω². Se mide una muestra de 10. ¿Qué valor $c$ supera la varianza muestral solo un 5 % de las veces?
+
+**Paso 1.** $\nu = n - 1 = 9$.
+
+**Paso 2.** $P(S^2 > c) = 0.05$ equivale a $P\!\left(\chi^2 > \dfrac{9c}{4}\right) = 0.05$, así que $\dfrac{9c}{4} = \chi^2_{0.05,\,9}$.
+
+**Paso 3.** La tabla, fila 9 y columna 0.05, da 16.919. Entonces $c = \dfrac{4 \cdot 16.919}{9} \approx 7.5196$ Ω².
+
+**Comprobación.** R da `qchisq(0.05, df = 9, lower.tail = FALSE) * 4 / 9` = 7.519546. El valor es casi el doble de $\sigma^2$: con solo 10 datos, $s^2$ puede salir bastante más grande que $\sigma^2$ por puro azar.
+
+**Respuesta:** $\boxed{c \approx 7.5196 \ \Omega^2}$
+
+## Errores comunes
+
+:::cuidado
+- **Usar $n$ grados de libertad.** Son $n - 1$.
+- **Escalar con $\sigma$ en lugar de $\sigma^2$.** El cociente usa las dos varianzas, $S^2$ y $\sigma^2$.
+- **Olvidar que la tabla da el área a la derecha.** Para una cola izquierda se busca la columna $1 - \alpha$.
+- **Aplicarlo sin población normal.** El resultado depende de esa suposición.
+:::
+
+## En la práctica
+
+:::practica
+En R, `pchisq(x, df = n - 1, lower.tail = FALSE)` da el área a la derecha del valor escalado $x = (n - 1)s^2/\sigma^2$, y `qchisq(a, df = n - 1, lower.tail = FALSE)` el valor crítico. En una línea de producción, si la varianza de una muestra supera el límite $c$ calculado así, es señal de que la máquina empezó a variar más de lo normal.
+:::
+
+```r
+qchisq(0.05, df = 9, lower.tail = FALSE) * 4 / 9
+```
+
+```salida
+[1] 7.519546
+```
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+Con los resistores del ejemplo ($\sigma^2 = 4$ Ω², $n = 10$), una muestra dio $s^2 = 6.5$ Ω². Calcula el valor de $\chi^2$.
+
+:::solucion
+**Paso 1.** $\chi^2 = (n - 1)s^2/\sigma^2 = 9 \cdot 6.5/4$.
+
+**Paso 2.** $58.5/4 = 14.625$.
+
+**Comprobación.** La media de una ji-cuadrado con 9 grados de libertad es 9; 14.625 está por encima, como corresponde a una $s^2$ mayor que $\sigma^2$.
+
+**Respuesta:** $\boxed{\chi^2 = 14.625}$
+:::
+
+### Ejercicio 2 (nivel 2)
+
+Con los resistores del ejemplo, halla el valor $c$ tal que $P(S^2 < c) = 0.05$.
+
+:::solucion
+**Paso 1.** Área 0.05 a la izquierda es 0.95 a la derecha: $\dfrac{9c}{4} = \chi^2_{0.95,\,9}$.
+
+**Paso 2.** La tabla, fila 9 y columna 0.95, da 3.325. $c = \dfrac{4 \cdot 3.325}{9} \approx 1.4778$ Ω².
+
+**Comprobación.** Está muy por debajo de $\sigma^2 = 4$, y junto con el ejemplo dice que el 90 % de las muestras de 10 dan $s^2$ entre 1.4778 y 7.5196 Ω².
+
+**Respuesta:** $\boxed{c \approx 1.4778 \ \Omega^2}$
+:::
+
+### Ejercicio 3 (nivel 3)
+
+Con la muestra del ejercicio 1 se corrió este programa. Di qué probabilidad calcula, compárala con la tabla y di si $s^2 = 6.5$ es raro para este lote.
+
+```r
+pchisq(9 * 6.5 / 4, df = 9, lower.tail = FALSE)
+```
+
+```salida
+[1] 0.1017651
+```
+
+:::solucion
+**Paso 1.** Calcula $P(\chi^2 > 14.625)$, que es $P(S^2 > 6.5)$: 0.1018.
+
+**Paso 2.** En la tabla, la fila 9 tiene 14.684 en la columna 0.10. Como 14.625 está apenas por debajo, el área a su derecha es apenas mayor que 0.10, como da R.
+
+**Comprobación.** Una de cada diez muestras de 10 resistores daría una varianza así o mayor: no es raro.
+
+**Respuesta:** $\boxed{P(S^2 > 6.5) \approx 0.1018}$ con R; con la tabla, un poco más de 0.10. No es un valor raro.
+:::
+
+## Resumen
+
+- Con población normal, $(n - 1)S^2/\sigma^2$ es ji-cuadrado con $n - 1$ grados de libertad.
+- $P(S^2 > c) = \alpha$ con $c = \sigma^2\chi^2_{\alpha,\,n - 1}/(n - 1)$.
+- Para una cola izquierda, columna $1 - \alpha$.
+- Necesita población normal.

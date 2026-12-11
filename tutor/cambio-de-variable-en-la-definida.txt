@@ -1,0 +1,138 @@
+# Cambio de variable en la integral definida
+
+En esta lección aprendes a usar el cambio de variable de "Integración por cambio de variable" en una integral con límites. Hay dos caminos: volver a $x$ y evaluar, o cambiar también los límites y evaluar directamente en $u$. El segundo ahorra un paso y errores.
+
+## La idea
+
+Los límites $a$ y $b$ son valores de $x$. Si cambias la variable a $u = g(x)$, los límites deben decir dónde empieza y termina $u$, no $x$. Cuando $x$ va de $a$ a $b$, $u$ va de $g(a)$ a $g(b)$.
+
+:::analogia
+Es como convertir un viaje de kilómetros a millas. Si cambias la unidad, cambias también el punto de partida y el de llegada. No puedes medir en millas y dejar los mojones en kilómetros.
+:::
+
+## Cómo se escribe
+
+Si $u = g(x)$ y $du = g'(x)\,dx$:
+
+$$ \int_a^b f(g(x))\,g'(x)\,dx = \int_{g(a)}^{g(b)} f(u)\,du $$
+
+### Los pasos
+
+1. Elige $u$ y calcula $du$, como siempre.
+2. Calcula los nuevos límites: $u$ abajo $= g(a)$, $u$ arriba $= g(b)$.
+3. Reescribe todo en $u$, con los nuevos límites.
+4. Integra y evalúa en $u$. No vuelvas a $x$.
+
+:::idea
+En una integral definida, al cambiar $x$ por $u = g(x)$ se cambian también los límites: $a \to g(a)$ y $b \to g(b)$. Luego se evalúa en $u$ y no se regresa a $x$.
+:::
+
+## Ejemplo guiado
+
+**Enunciado.** Calcula $\int_0^1 2x(x^2 + 1)^3\,dx$.
+
+**Paso 1. Cambio.** $u = x^2 + 1$, $du = 2x\,dx$.
+
+**Paso 2. Límites.** Con $x = 0$, $u = 1$. Con $x = 1$, $u = 2$.
+
+**Paso 3. Integrar en $u$.**
+
+$$ \int_1^2 u^3\,du = \frac{u^4}{4}\Big|_1^2 = \frac{16}{4} - \frac{1}{4} = \frac{15}{4} $$
+
+**Comprobación.** Por el otro camino: la antiderivada en $x$ es $\dfrac{(x^2 + 1)^4}{4}$, y $\dfrac{2^4}{4} - \dfrac{1^4}{4} = \dfrac{15}{4}$.
+
+**Respuesta:** $\boxed{\dfrac{15}{4}}$
+
+## Errores comunes
+
+:::cuidado
+- **Cambiar la variable y dejar los límites viejos.** $\int_0^1 u^3\,du$ da $\dfrac{1}{4}$, que es falso.
+- **Cambiar los límites y además volver a $x$.** Si vuelves a $x$, usa los límites de $x$; si te quedas en $u$, los de $u$. Mezclar da un error.
+- **Ordenar los límites "porque sí".** Si el límite de arriba en $u$ sale menor que el de abajo, se deja así: la integral se encarga del signo.
+:::
+
+## En la práctica
+
+:::practica
+En física, cambiar de variable en una integral definida es cambiar de unidad o de coordenada: pasar de tiempo a ángulo en algo que gira, o de distancia a radio en algo que se expande. Los límites del problema se traducen a la nueva variable una vez, al principio.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+Calcula $\int_0^{\pi/2}\sin^2 x\cos x\,dx$.
+
+:::solucion
+**Paso 1.** $u = \sin x$, $du = \cos x\,dx$. Límites: $\sin 0 = 0$ y $\sin\dfrac{\pi}{2} = 1$.
+
+**Paso 2.** $\int_0^1 u^2\,du = \dfrac{1}{3}$.
+
+**Comprobación.** En $x$: $\dfrac{\sin^3 x}{3}\Big|_0^{\pi/2} = \dfrac{1}{3}$.
+
+**Respuesta:** $\boxed{\dfrac{1}{3}}$
+:::
+
+### Ejercicio 2 (nivel 2)
+
+Calcula $\int_0^1 xe^{x^2}\,dx$.
+
+:::solucion
+**Paso 1.** $u = x^2$, $du = 2x\,dx$, así que $x\,dx = \dfrac{1}{2}du$. Límites: 0 y 1.
+
+**Paso 2.** $\dfrac{1}{2}\int_0^1 e^u\,du = \dfrac{1}{2}(e - 1)$.
+
+**Comprobación.** $\dfrac{e - 1}{2} \approx 0.859$. El integrando va de 0 a $e \approx 2.72$ en un intervalo de ancho 1, así que el valor es razonable.
+
+**Respuesta:** $\boxed{\dfrac{e - 1}{2}}$
+:::
+
+### Ejercicio 3 (nivel 2)
+
+Calcula $\int_1^e \dfrac{(\ln x)^2}{x}\,dx$.
+
+:::solucion
+**Paso 1.** $u = \ln x$, $du = \dfrac{dx}{x}$. Límites: $\ln 1 = 0$ y $\ln e = 1$.
+
+**Paso 2.** $\int_0^1 u^2\,du = \dfrac{1}{3}$.
+
+**Comprobación.** En $x$: $\dfrac{(\ln x)^3}{3}\Big|_1^e = \dfrac{1}{3} - 0$.
+
+**Respuesta:** $\boxed{\dfrac{1}{3}}$
+:::
+
+### Ejercicio 4 (nivel 2)
+
+Calcula $\int_0^4 \dfrac{x}{\sqrt{x^2 + 9}}\,dx$.
+
+:::solucion
+**Paso 1.** $u = x^2 + 9$, $du = 2x\,dx$. Límites: 9 y 25.
+
+**Paso 2.** $\dfrac{1}{2}\int_9^{25} u^{-1/2}\,du = \dfrac{1}{2} \cdot 2\sqrt{u}\Big|_9^{25} = 5 - 3 = 2$.
+
+**Comprobación.** En $x$: $\sqrt{x^2 + 9}\Big|_0^4 = 5 - 3 = 2$.
+
+**Respuesta:** $\boxed{2}$
+:::
+
+### Ejercicio 5 (nivel 3)
+
+Calcula $\int_0^1 x\sqrt{1 - x}\,dx$.
+
+:::solucion
+**Paso 1.** $u = 1 - x$, $du = -dx$, y $x = 1 - u$. Límites: con $x = 0$, $u = 1$; con $x = 1$, $u = 0$.
+
+**Paso 2. Reescribir.** $\int_1^0 (1 - u)u^{1/2}(-du) = \int_0^1 \left(u^{1/2} - u^{3/2}\right)du$. El menos de $du$ se usó para invertir los límites.
+
+**Paso 3. Integrar.** $\dfrac{2}{3}u^{3/2} - \dfrac{2}{5}u^{5/2}\Big|_0^1 = \dfrac{2}{3} - \dfrac{2}{5} = \dfrac{4}{15}$.
+
+**Comprobación.** $\dfrac{4}{15} \approx 0.267$. El integrando es positivo y su máximo, en $x = \dfrac{2}{3}$, vale $\dfrac{2}{3}\sqrt{\dfrac{1}{3}} \approx 0.385$; en un ancho de 1, la integral debe ser menor que 0.385, y lo es.
+
+**Respuesta:** $\boxed{\dfrac{4}{15}}$
+:::
+
+## Resumen
+
+- Con $u = g(x)$, los límites pasan a $g(a)$ y $g(b)$.
+- Se integra y se evalúa en $u$, sin volver a $x$.
+- Si los nuevos límites quedan invertidos, se dejan así o se invierten cambiando el signo.

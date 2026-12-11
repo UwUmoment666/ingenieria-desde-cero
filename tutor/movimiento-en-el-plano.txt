@@ -1,0 +1,130 @@
+# Movimiento en el plano
+
+En esta lección pasas de la línea recta al plano. Aprendes a escribir la posición, la velocidad y la aceleración como vectores y a calcularlas derivando cada componente. Con esto se resuelven los proyectiles y el movimiento circular de las próximas lecciones.
+
+## La idea
+
+Un dron que vuela sobre una cancha no se mueve en línea recta: avanza hacia un lado y hacia otro a la vez. Para decir dónde está hacen falta dos números, uno por cada eje. Su posición es un vector.
+
+La buena noticia es que no hace falta física nueva. El movimiento en el plano se parte en dos movimientos rectos, uno en $x$ y otro en $y$, y cada uno se trata como en las lecciones anteriores.
+
+:::analogia
+Es como la sombra de una pelota que vuela por un patio. Si la miras desde arriba, ves su sombra moverse en línea recta por el suelo. Si la miras de lado contra una pared, ves otra sombra que sube y baja. Cada sombra es un movimiento en una dimensión, y juntas dicen todo lo que hace la pelota.
+:::
+
+## Cómo se escribe
+
+El **vector de posición** une el origen con el objeto:
+
+$$ \vec{r} = x\,\hat{x} + y\,\hat{y} $$
+
+La **velocidad** y la **aceleración** son sus derivadas, y cada una se calcula derivando componente por componente:
+
+$$ \vec{v} = \frac{d\vec{r}}{dt} = \frac{dx}{dt}\,\hat{x} + \frac{dy}{dt}\,\hat{y} \qquad \vec{a} = \frac{d\vec{v}}{dt} = \frac{dv_x}{dt}\,\hat{x} + \frac{dv_y}{dt}\,\hat{y} $$
+
+Los unitarios $\hat{x}$ y $\hat{y}$ no cambian con el tiempo, así que no se derivan. La **rapidez** es el tamaño de la velocidad, $v = \sqrt{v_x^2 + v_y^2}$, y su dirección se saca con la tangente, como en la lección "Escalares y vectores".
+
+La velocidad siempre es tangente a la trayectoria: apunta hacia donde va el objeto en ese instante. La aceleración, en cambio, puede apuntar a cualquier lado.
+
+La **velocidad media** entre dos instantes es el desplazamiento entre el tiempo, ahora como vector: $\vec{v}_{\text{media}} = \dfrac{\Delta\vec{r}}{\Delta t}$.
+
+:::idea
+En el plano, $\vec{r}$, $\vec{v}$ y $\vec{a}$ son vectores, y cada componente se deriva por separado: el movimiento en $x$ y el movimiento en $y$ se tratan como dos movimientos rectos.
+:::
+
+![Trayectoria del ejemplo guiado con su velocidad en t = 2 s](fig-movimiento-en-el-plano-01.svg)
+<!-- FIGURA:
+Tipo: gráfica, ancho 340.
+Elementos: eje horizontal x en metros, de 0 a 10, con marcas en 0, 2, 4, 6, 8 y 10. Eje vertical y en metros, de 0 a 13, con marcas en 0, 4, 8 y 12. Las dos escalas son iguales. Curva continua de la trayectoria x = t², y = 4t, para t de 0 a 3 (pasa por (0, 0), (1, 4), (4, 8) y (9, 12)). El punto (4, 8) marcado con un círculo pequeño relleno.
+Valores: las marcas de los ejes llevan sus números.
+Flechas: una flecha discontinua de velocidad que sale del punto (4, 8) y llega a (6, 10), tangente a la curva.
+Etiquetas: "x (m)" junto a la punta del eje horizontal, debajo. "y (m)" encima de la punta del eje vertical. "t = 2 s" a la derecha del punto, debajo. "v" con flecha encima, junto a la punta de la flecha discontinua.
+-->
+
+## Ejemplo guiado
+
+**Enunciado.** Un objeto se mueve con $\vec{r} = t^2\,\hat{x} + 4t\,\hat{y}$, con $\vec{r}$ en metros y $t$ en segundos. Halla su velocidad, su rapidez y la dirección de su velocidad en $t = 2$ s, y su aceleración.
+
+**Paso 1. Velocidad.** $\vec{v} = 2t\,\hat{x} + 4\,\hat{y}$. En $t = 2$ s: $\vec{v} = (4\,\hat{x} + 4\,\hat{y})\ \text{m/s}$.
+
+**Paso 2. Rapidez.** $v = \sqrt{16 + 16} = 5.657\ \text{m/s}$.
+
+**Paso 3. Dirección.** $\theta = \arctan\dfrac{4}{4} = 45^\circ$ sobre el eje $+x$.
+
+**Paso 4. Aceleración.** $\vec{a} = 2\,\hat{x}\ \text{m/s}^2$, la misma en todo momento.
+
+**Comprobación.** En $t = 2$ s el objeto está en (4, 8) m. En la figura, la flecha de velocidad sale de ahí con igual avance en $x$ que en $y$, a 45°, tangente a la curva.
+
+**Respuesta:** $\boxed{\vec{v} = (4\,\hat{x} + 4\,\hat{y})\ \text{m/s},\ v = 5.66\ \text{m/s a } 45^\circ,\ \vec{a} = 2\,\hat{x}\ \text{m/s}^2}$
+
+## Errores comunes
+
+:::cuidado
+- **Sumar las componentes como números.** La rapidez no es $v_x + v_y$: es $\sqrt{v_x^2 + v_y^2}$.
+- **Creer que la aceleración apunta hacia donde va el objeto.** La velocidad es tangente a la trayectoria; la aceleración no tiene por qué serlo. En el ejemplo, $\vec{a}$ apunta siempre en $+x$.
+- **Mezclar las componentes.** El movimiento en $x$ solo usa $x$, $v_x$ y $a_x$; el de $y$, solo $y$, $v_y$ y $a_y$. Lo único que comparten es el tiempo.
+- **Olvidar el cuadrante.** El arcotangente solo da ángulos entre $-90^\circ$ y $90^\circ$. Mira los signos de $v_x$ y $v_y$ para saber hacia dónde apunta de verdad.
+:::
+
+## En la práctica
+
+:::practica
+Un GPS guarda la posición de tu celular cada segundo, en dos coordenadas. Con dos posiciones seguidas calcula la velocidad media como vector, y por eso la aplicación de mapas sabe hacia dónde vas y qué tan rápido. Es la misma cuenta del ejercicio 1, hecha una vez por segundo.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+Un dron pasa de la posición (2, 1) m a la posición (8, 9) m en 4 s. ¿Cuál es su velocidad media, como vector, y su tamaño?
+
+:::solucion
+**Paso 1. Desplazamiento.** $\Delta\vec{r} = (8 - 2)\,\hat{x} + (9 - 1)\,\hat{y} = (6\,\hat{x} + 8\,\hat{y})\ \text{m}$.
+
+**Paso 2. Velocidad media.** $\vec{v}_{\text{media}} = \dfrac{\Delta\vec{r}}{4\ \text{s}} = (1.5\,\hat{x} + 2\,\hat{y})\ \text{m/s}$.
+
+**Paso 3. Tamaño.** $\sqrt{1.5^2 + 2^2} = \sqrt{6.25} = 2.5\ \text{m/s}$.
+
+**Comprobación.** El desplazamiento mide $\sqrt{36 + 64} = 10$ m, y $\dfrac{10}{4} = 2.5$.
+
+**Respuesta:** $\boxed{\vec{v}_{\text{media}} = (1.5\,\hat{x} + 2\,\hat{y})\ \text{m/s},\ 2.5\ \text{m/s}}$
+:::
+
+### Ejercicio 2 (nivel 2)
+
+Un objeto se mueve con $\vec{r} = 3t\,\hat{x} + (2t^2 - 1)\,\hat{y}$, con $\vec{r}$ en metros y $t$ en segundos. Halla su rapidez y la dirección de su velocidad en $t = 1$ s, y su aceleración.
+
+:::solucion
+**Paso 1.** $\vec{v} = 3\,\hat{x} + 4t\,\hat{y}$. En $t = 1$ s: $(3\,\hat{x} + 4\,\hat{y})$ m/s.
+
+**Paso 2.** $v = \sqrt{9 + 16} = 5$ m/s. $\theta = \arctan\dfrac{4}{3} = 53.1^\circ$ sobre el eje $+x$.
+
+**Paso 3.** $\vec{a} = 4\,\hat{y}$ m/s².
+
+**Comprobación.** Las dos componentes son positivas: la velocidad está en el primer cuadrante, y 53.1° está entre 0° y 90°.
+
+**Respuesta:** $\boxed{v = 5\ \text{m/s a } 53.1^\circ,\ \vec{a} = 4\,\hat{y}\ \text{m/s}^2}$
+:::
+
+### Ejercicio 3 (nivel 3)
+
+Un objeto se mueve con $\vec{r} = (t^2 - 4t)\,\hat{x} + 3t\,\hat{y}$, con $\vec{r}$ en metros y $t$ en segundos. ¿En qué instante su velocidad es perpendicular a su aceleración? ¿Cuál es su rapidez en ese instante?
+
+:::solucion
+**Paso 1. Derivar.** $\vec{v} = (2t - 4)\,\hat{x} + 3\,\hat{y}$ y $\vec{a} = 2\,\hat{x}$.
+
+**Paso 2. Perpendiculares.** Dos vectores son perpendiculares si su producto punto es cero, como en la lección "Producto punto": $\vec{v} \cdot \vec{a} = 2(2t - 4) + 3(0) = 4t - 8 = 0$, así que $t = 2$ s.
+
+**Paso 3. Rapidez.** En $t = 2$ s, $\vec{v} = 0\,\hat{x} + 3\,\hat{y}$, y $v = 3$ m/s.
+
+**Comprobación.** $v^2 = (2t - 4)^2 + 9$ es mínima cuando $2t - 4 = 0$. En ese instante la aceleración no cambia la rapidez, solo la dirección: es la rapidez mínima.
+
+**Respuesta:** $\boxed{t = 2\ \text{s},\ v = 3\ \text{m/s}}$
+:::
+
+## Resumen
+
+- En el plano, la posición es $\vec{r} = x\,\hat{x} + y\,\hat{y}$.
+- $\vec{v} = \dfrac{d\vec{r}}{dt}$ y $\vec{a} = \dfrac{d\vec{v}}{dt}$ se calculan componente por componente.
+- La rapidez es $\sqrt{v_x^2 + v_y^2}$, y la velocidad es tangente a la trayectoria.
+- El movimiento en $x$ y el movimiento en $y$ se tratan por separado; solo comparten el tiempo.

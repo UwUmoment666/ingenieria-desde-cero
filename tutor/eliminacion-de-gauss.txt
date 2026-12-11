@@ -1,0 +1,179 @@
+# Eliminación de Gauss y forma escalonada
+
+En esta lección aprendes el método de eliminación de Gauss: con operaciones de fila llevas la matriz aumentada a una forma escalonada y después despejas las incógnitas de abajo hacia arriba. También ves cómo reconocer, en la escalonada, que un sistema no tiene solución.
+
+## La idea
+
+Un sistema es fácil cuando la última ecuación tiene una sola incógnita, la de arriba tiene dos, y así sucesivamente. Despejas la de abajo, la llevas a la de arriba, despejas otra, y subes. Es como bajar una escalera al revés.
+
+La eliminación de Gauss convierte cualquier sistema en uno con esa forma. Con operaciones de fila se hacen ceros debajo del primer número de cada fila, columna por columna, de izquierda a derecha.
+
+## Cómo se escribe
+
+El **pivote** de una fila es su primera entrada distinta de 0, contando desde la izquierda. Una matriz está en **forma escalonada** si cumple dos cosas:
+
+- Cada pivote está más a la derecha que el pivote de la fila de arriba, y debajo de cada pivote hay solo ceros.
+- Las filas que son todas de ceros van al final.
+
+$$ \left[\begin{array}{ccc|c} 1 & 2 & -1 & -1 \\ 0 & 1 & 3 & 2 \\ 0 & 0 & -6 & -6 \end{array}\right] $$
+
+Esta matriz es escalonada: los pivotes son 1, 1 y $-6$, cada uno más a la derecha que el anterior.
+
+Los pasos del método son estos:
+
+1. Escribe la matriz aumentada.
+2. Toma la primera columna que no sea toda de ceros. Si su entrada de arriba es 0, intercambia esa fila con una de abajo que no tenga 0 ahí. Ese número es el pivote.
+3. Con $F_i \to F_i - (\text{número}) F_1$, haz ceros debajo del pivote.
+4. Repite con la submatriz de abajo a la derecha, sin tocar las filas que ya tienen su pivote.
+5. Con la escalonada, despeja de la última ecuación a la primera. Esto se llama **sustitución hacia atrás**.
+
+Si en la escalonada aparece una fila $[0 \ 0 \ \cdots \ 0 \mid c]$ con $c$ distinto de 0, esa fila dice $0 = c$, que es imposible. El sistema no tiene solución.
+
+:::idea
+La eliminación de Gauss hace ceros debajo de cada pivote hasta una escalera y después despeja de abajo hacia arriba. Una fila $[0 \ \cdots \ 0 \mid c]$ con $c$ distinto de 0 significa que no hay solución.
+:::
+
+## Ejemplo guiado
+
+### Ejemplo 1. Un sistema con una solución
+
+**Enunciado.** Resuelve
+
+$$ \begin{cases} x + 2y - z = -1 \\ 2x + 5y + z = 0 \\ -x + y + 4z = 1 \end{cases} $$
+
+**Paso 1. Primera columna.** En la lección "Matriz aumentada y operaciones de fila" hiciste $F_2 \to F_2 - 2F_1$ y $F_3 \to F_3 + F_1$:
+
+$$ \left[\begin{array}{ccc|c} 1 & 2 & -1 & -1 \\ 0 & 1 & 3 & 2 \\ 0 & 3 & 3 & 0 \end{array}\right] $$
+
+**Paso 2. Segunda columna.** El pivote es el 1 de la fila 2. Con $F_3 \to F_3 - 3F_2$: $(0, 3, 3, 0) - 3(0, 1, 3, 2) = (0, 0, -6, -6)$.
+
+$$ \left[\begin{array}{ccc|c} 1 & 2 & -1 & -1 \\ 0 & 1 & 3 & 2 \\ 0 & 0 & -6 & -6 \end{array}\right] $$
+
+**Paso 3. Sustitución hacia atrás.** La fila 3 dice $-6z = -6$, así que $z = 1$. La fila 2 dice $y + 3z = 2$, así que $y = 2 - 3 = -1$. La fila 1 dice $x + 2y - z = -1$, así que $x = -1 - 2(-1) + 1 = 2$.
+
+**Comprobación.** En las ecuaciones originales: $2 - 2 - 1 = -1$; $4 - 5 + 1 = 0$; $-2 - 1 + 4 = 1$.
+
+**Respuesta:** $\boxed{(x, y, z) = (2, -1, 1)}$
+
+### Ejemplo 2. Un sistema sin solución
+
+**Enunciado.** Resuelve el sistema de matriz aumentada $\left[\begin{array}{ccc|c} 1 & -1 & 2 & 1 \\ 2 & 1 & 1 & 5 \\ 3 & 0 & 3 & 4 \end{array}\right]$.
+
+**Paso 1. Primera columna.** Con $F_2 \to F_2 - 2F_1$ y $F_3 \to F_3 - 3F_1$:
+
+$$ \left[\begin{array}{ccc|c} 1 & -1 & 2 & 1 \\ 0 & 3 & -3 & 3 \\ 0 & 3 & -3 & 1 \end{array}\right] $$
+
+**Paso 2. Segunda columna.** Con $F_3 \to F_3 - F_2$, la fila 3 queda $(0, 0, 0, -2)$.
+
+**Paso 3.** Esa fila dice $0x + 0y + 0z = -2$, es decir, $0 = -2$. Es imposible.
+
+**Comprobación.** Mira las ecuaciones originales: la suma de la primera y la segunda da $3x + 0y + 3z = 6$, pero la tercera dice que $3x + 3z = 4$. Se contradicen.
+
+**Respuesta:** $\boxed{\text{No tiene solución}}$
+
+## Errores comunes
+
+:::cuidado
+- **Usar como pivote una fila de más arriba que ya terminó.** En la segunda columna se trabaja desde la fila 2 hacia abajo. La fila 1 ya no se toca.
+- **Comprobar en la escalonada.** La solución se comprueba en las ecuaciones originales. Si te equivocaste en una operación, la escalonada también está mal.
+- **Tomar una fila de ceros completa como "sin solución".** Una fila $[0 \ 0 \ 0 \mid 0]$ dice $0 = 0$: no aporta nada pero no es contradicción. Solo es imposible si a la derecha queda un número distinto de 0.
+:::
+
+## En la práctica
+
+:::practica
+La eliminación de Gauss es la base de casi todos los programas que resuelven sistemas grandes. Para un sistema de $n$ ecuaciones hace del orden de $n^3$ cuentas, así que un millón de cuentas alcanza para unas cien incógnitas. Por eso un computador resuelve en un momento lo que a mano tomaría días.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+Resuelve por sustitución hacia atrás $\left[\begin{array}{ccc|c} 1 & -1 & 2 & 3 \\ 0 & 1 & -1 & 1 \\ 0 & 0 & 2 & 4 \end{array}\right]$.
+
+:::solucion
+**Paso 1.** Fila 3: $2z = 4$, así que $z = 2$.
+
+**Paso 2.** Fila 2: $y - z = 1$, así que $y = 3$.
+
+**Paso 3.** Fila 1: $x - y + 2z = 3$, así que $x = 3 + 3 - 4 = 2$.
+
+**Comprobación.** Fila 1: $2 - 3 + 4 = 3$.
+
+**Respuesta:** $\boxed{(2, 3, 2)}$
+:::
+
+### Ejercicio 2 (nivel 2)
+
+Resuelve $x + y = 5$, $2x + 3y = 12$ con eliminación de Gauss.
+
+:::solucion
+**Paso 1.** $\left[\begin{array}{cc|c} 1 & 1 & 5 \\ 2 & 3 & 12 \end{array}\right]$, y con $F_2 \to F_2 - 2F_1$ queda $(0, 1, 2)$.
+
+**Paso 2.** $y = 2$ y $x = 5 - 2 = 3$.
+
+**Comprobación.** $3 + 2 = 5$ y $6 + 6 = 12$.
+
+**Respuesta:** $\boxed{(3, 2)}$
+:::
+
+### Ejercicio 3 (nivel 2)
+
+Resuelve $x + y + z = 2$, $2x + y - z = -1$, $x - 2y + 3z = 9$.
+
+:::solucion
+**Paso 1.** Con $F_2 \to F_2 - 2F_1$ y $F_3 \to F_3 - F_1$:
+
+$$ \left[\begin{array}{ccc|c} 1 & 1 & 1 & 2 \\ 0 & -1 & -3 & -5 \\ 0 & -3 & 2 & 7 \end{array}\right] $$
+
+**Paso 2.** Con $F_3 \to F_3 - 3F_2$: $(0, -3, 2, 7) - 3(0, -1, -3, -5) = (0, 0, 11, 22)$.
+
+**Paso 3.** $11z = 22$, así que $z = 2$. $-y - 3z = -5$ da $y = -1$. $x + y + z = 2$ da $x = 1$.
+
+**Comprobación.** $1 - 1 + 2 = 2$; $2 - 1 - 2 = -1$; $1 + 2 + 6 = 9$.
+
+**Respuesta:** $\boxed{(1, -1, 2)}$
+:::
+
+### Ejercicio 4 (nivel 2)
+
+Resuelve $x + y - z = 1$, $2x + y + z = 3$, $3x + 2y = 5$.
+
+:::solucion
+**Paso 1.** Con $F_2 \to F_2 - 2F_1$ y $F_3 \to F_3 - 3F_1$:
+
+$$ \left[\begin{array}{ccc|c} 1 & 1 & -1 & 1 \\ 0 & -1 & 3 & 1 \\ 0 & -1 & 3 & 2 \end{array}\right] $$
+
+**Paso 2.** Con $F_3 \to F_3 - F_2$, la fila 3 queda $(0, 0, 0, 1)$: dice $0 = 1$.
+
+**Comprobación.** La suma de las dos primeras ecuaciones es $3x + 2y = 4$, y la tercera dice que $3x + 2y$ vale 5.
+
+**Respuesta:** $\boxed{\text{No tiene solución}}$
+:::
+
+### Ejercicio 5 (nivel 3)
+
+Resuelve $2y + z = 4$, $x + y - z = 0$, $2x + y + z = 5$.
+
+:::solucion
+**Paso 1.** La primera fila empieza con 0, así que no sirve de pivote. Con $F_1 \leftrightarrow F_2$:
+
+$$ \left[\begin{array}{ccc|c} 1 & 1 & -1 & 0 \\ 0 & 2 & 1 & 4 \\ 2 & 1 & 1 & 5 \end{array}\right] $$
+
+**Paso 2.** Con $F_3 \to F_3 - 2F_1$, la fila 3 queda $(0, -1, 3, 5)$.
+
+**Paso 3.** Con $F_3 \to F_3 + \frac{1}{2}F_2$: $(0, -1, 3, 5) + (0, 1, \frac{1}{2}, 2) = (0, 0, \frac{7}{2}, 7)$.
+
+**Paso 4.** $\frac{7}{2}z = 7$, así que $z = 2$. $2y + z = 4$ da $y = 1$. $x + y - z = 0$ da $x = 1$.
+
+**Comprobación.** $2 + 2 = 4$; $1 + 1 - 2 = 0$; $2 + 1 + 2 = 5$.
+
+**Respuesta:** $\boxed{(1, 1, 2)}$
+:::
+
+## Resumen
+
+- El pivote de una fila es su primera entrada distinta de 0.
+- En la forma escalonada cada pivote está más a la derecha que el de arriba, con ceros debajo, y las filas de ceros van al final.
+- Gauss hace ceros columna por columna y después despeja de abajo hacia arriba.
+- Si aparece una fila $[0 \ \cdots \ 0 \mid c]$ con $c$ distinto de 0, el sistema no tiene solución.

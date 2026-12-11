@@ -1,0 +1,204 @@
+# Operaciones elemento a elemento
+
+En "Arreglos de NumPy: qué son y por qué no son listas" viste que un arreglo por 2 multiplica cada número. Lo mismo pasa entre **dos** arreglos: si tienen la misma forma, `a * b` multiplica cada elemento de `a` por el elemento de `b` en la misma posición. Con eso, una fórmula escrita una vez se calcula para cientos de datos. En esta lección ves las operaciones y las funciones matemáticas de NumPy.
+
+## La idea
+
+Con dos arreglos de la **misma forma**, los operadores de Python trabajan **posición por posición**:
+
+- `a + b`, `a - b`, `a * b`, `a / b` y `a ** b` dan un arreglo nuevo, de la misma forma, con el resultado en cada posición.
+- Las comparaciones (`a > b`) también, como en "Indexación booleana".
+
+Para las funciones matemáticas, NumPy trae las suyas, que reciben un arreglo entero: `np.sqrt`, `np.sin`, `np.cos`, `np.exp`, `np.log`, `np.abs`, `np.radians`. Las de `math` no sirven con arreglos: `math.sqrt` solo recibe un número.
+
+:::analogia
+Es como dos columnas de una hoja de cálculo: si en la tercera columna escribes "primera por segunda" y la arrastras hacia abajo, cada fila multiplica sus propios dos números. NumPy hace el arrastre por ti.
+:::
+
+## Cómo se escribe
+
+```python
+c = a + b         # suma posición por posición
+p = v ** 2 / r    # una fórmula con dos arreglos
+y = np.sqrt(x)    # raíz de cada elemento
+s = np.sin(np.radians(grados))
+```
+
+- Los arreglos tienen que tener la misma forma. Si no, NumPy da `ValueError: operands could not be broadcast together with shapes (3,) (2,)` (con las formas que tengan). Hay una excepción, el "broadcasting", que verás más adelante en esta unidad.
+- `a * b` **no** es el producto de matrices de Álgebra lineal: multiplica casilla por casilla.
+- Dividir entre 0 no detiene el programa: el resultado es `inf` (infinito) y NumPy muestra una advertencia.
+
+:::idea
+Con arreglos de la misma forma, `+ - * / **` operan posición por posición, y `np.sqrt`, `np.sin` y las demás funciones de NumPy se aplican a cada elemento. Una fórmula escrita una vez se calcula para todos los datos.
+:::
+
+## Ejemplo guiado
+
+**Enunciado.** Tres resistores de 100 Ω, 220 Ω y 470 Ω tienen aplicados 5 V, 10 V y 12 V, en ese orden. Calcula la potencia de cada uno con $P = V^2/R$, redondeada a tres decimales.
+
+**Paso 1. Dos arreglos.** Uno con los voltajes y otro con las resistencias, en el mismo orden.
+
+**Paso 2. La fórmula.** Se escribe como para un solo resistor, y `np.round` redondea cada resultado:
+
+```python
+import numpy as np
+
+v = np.array([5.0, 10.0, 12.0])  # V
+r = np.array([100.0, 220.0, 470.0])  # Ω
+p = v ** 2 / r  # W
+print(np.round(p, 3))
+```
+
+```salida
+[0.25  0.455 0.306]
+```
+
+**Paso 3. Leer.** Cada posición usa su propio voltaje y su propia resistencia: la posición 0 es $5^2/100$, la 1 es $10^2/220$ y la 2 es $12^2/470$.
+
+**Comprobación.** $25/100 = 0.25$ W; $100/220 = 0.4545$ W; $144/470 = 0.3064$ W.
+
+**Respuesta:** 0.25 W, 0.455 W y 0.306 W.
+
+## Errores comunes
+
+:::cuidado
+- **Formas distintas.** Un arreglo de 3 y uno de 2 no se pueden sumar: `ValueError`. Revisa `shape` de los dos.
+- **Usar `math` con arreglos.** `math.sqrt(np.array([4.0, 9.0]))` da `TypeError`. Con arreglos, `np.sqrt`.
+- **Grados en `np.sin`.** Igual que `math.sin`, `np.sin` usa radianes; pasa los grados con `np.radians`.
+- **Esperar el producto de matrices.** `a * b` multiplica casilla por casilla. El producto de matrices es otra operación, `a @ b`.
+:::
+
+## En la práctica
+
+:::practica
+Esta es la razón principal para usar NumPy en ingeniería: escribir la fórmula como en el papel y calcularla para todos los datos a la vez. Además es mucho más rápido que un `for` en Python, porque el ciclo lo hace NumPy por dentro, en un lenguaje compilado.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+Calcula la raíz cuadrada de 4, 9 y 2 con un arreglo, redondeada a tres decimales.
+
+:::solucion
+**Paso 1.** `np.sqrt` recibe el arreglo entero:
+
+```python
+import numpy as np
+
+x = np.array([4.0, 9.0, 2.0])
+print(np.round(np.sqrt(x), 3))
+```
+
+```salida
+[2.    3.    1.414]
+```
+
+**Comprobación.** $\sqrt{4} = 2$, $\sqrt{9} = 3$ y $\sqrt{2} = 1.41421$.
+
+**Respuesta:** `[2.    3.    1.414]`.
+:::
+
+### Ejercicio 2 (nivel 1)
+
+Un estudiante suma `np.array([1, 2, 3])` y `np.array([10, 20])`. ¿Qué pasa y por qué?
+
+:::solucion
+**Paso 1.** El primer arreglo tiene forma `(3,)` y el segundo `(2,)`. Al tercer elemento del primero no le corresponde ningún elemento del segundo.
+
+**Paso 2.** NumPy se detiene con `ValueError: operands could not be broadcast together with shapes (3,) (2,)`. El mensaje nombra las dos formas, que es lo primero que hay que mirar.
+
+**Comprobación.** Con `np.array([10, 20, 30])`, de forma `(3,)`, la suma funcionaría y daría `[11 22 33]`.
+
+**Respuesta:** da `ValueError`, porque las formas son distintas.
+:::
+
+### Ejercicio 3 (nivel 2)
+
+Calcula el seno de 0°, 30° y 90° con un arreglo, redondeado a tres decimales.
+
+:::solucion
+**Paso 1.** Los grados se pasan a radianes con `np.radians`, y después `np.sin` actúa sobre los tres:
+
+```python
+import numpy as np
+
+grados = np.array([0, 30, 90])
+senos = np.sin(np.radians(grados))
+print(np.round(senos, 3))
+```
+
+```salida
+[0.  0.5 1. ]
+```
+
+**Comprobación.** $\sin 0° = 0$, $\sin 30° = 0.5$ y $\sin 90° = 1$.
+
+**Respuesta:** `[0.  0.5 1. ]`.
+:::
+
+### Ejercicio 4 (nivel 2)
+
+¿Qué muestra este programa? ¿Es el producto de matrices de Álgebra lineal?
+
+```python
+import numpy as np
+
+a = np.array([[1, 2], [3, 4]])
+b = np.array([[5, 6], [7, 8]])
+print(a * b)
+```
+
+:::solucion
+**Paso 1.** `*` multiplica cada casilla de `a` por la casilla de `b` en la misma posición: $1 \cdot 5$, $2 \cdot 6$, $3 \cdot 7$ y $4 \cdot 8$.
+
+```salida
+[[ 5 12]
+ [21 32]]
+```
+
+**Paso 2.** El producto de matrices combina filas de `a` con columnas de `b`, y su primera casilla sería $1 \cdot 5 + 2 \cdot 7 = 19$. No es lo que hace `*`.
+
+**Comprobación.** $1 \cdot 5 = 5$, $2 \cdot 6 = 12$, $3 \cdot 7 = 21$ y $4 \cdot 8 = 32$.
+
+**Respuesta:** `[[ 5 12] [21 32]]`; no es el producto de matrices, que en NumPy se escribe `a @ b`.
+:::
+
+### Ejercicio 5 (nivel 3)
+
+En este ejemplo, tres aparatos tienen potencias de 100 W, 1500 W y 60 W, y funcionan 5 h, 2 h y 10 h al día. Calcula la energía de cada uno en Wh, la total y la total en kWh.
+
+:::solucion
+**Paso 1.** La energía es potencia por tiempo, $E = P\,t$, posición por posición. `.sum()` suma todo el arreglo:
+
+```python
+import numpy as np
+
+potencias = np.array([100, 1500, 60])  # W
+horas = np.array([5, 2, 10])  # h
+energias = potencias * horas  # Wh
+print(energias)
+total = energias.sum()
+print(total)
+print(f"{total / 1000:.1f} kWh")
+```
+
+```salida
+[ 500 3000  600]
+4100
+4.1 kWh
+```
+
+**Paso 2.** Aquí las horas no son del SI, pero el Wh y el kWh son las unidades con que se cobra la energía eléctrica, así que el comentario las dice.
+
+**Comprobación.** $100 \cdot 5 = 500$, $1500 \cdot 2 = 3000$ y $60 \cdot 10 = 600$ Wh; en total $4100\ \text{Wh} = 4.1\ \text{kWh}$.
+
+**Respuesta:** 500 Wh, 3000 Wh y 600 Wh; en total $\boxed{4.1\ \text{kWh}}$.
+:::
+
+## Resumen
+
+- Con arreglos de la misma forma, `+ - * / **` operan posición por posición.
+- `np.sqrt`, `np.sin`, `np.exp` y las demás funciones de NumPy se aplican a cada elemento; las de `math`, no.
+- Formas distintas dan `ValueError`.
+- `a * b` no es el producto de matrices.

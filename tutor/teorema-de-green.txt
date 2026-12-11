@@ -1,0 +1,157 @@
+# Teorema de Green
+
+Recorrer el borde de una región y sumar el campo a lo largo del camino es una integral de línea. Mirar dentro de la región y sumar cuánto gira el campo en cada punto es una integral doble. El teorema de Green dice que las dos dan lo mismo. En esta lección aprendes a usarlo para cambiar una por la otra.
+
+## La idea
+
+En la lección "Integral de línea de un campo vectorial y trabajo" se calculó $\int_C \vec{F} \cdot d\vec{r}$. Con $\vec{F} = P\,\hat{x} + Q\,\hat{y}$ y $d\vec{r} = dx\,\hat{x} + dy\,\hat{y}$, el producto punto da otra forma de escribirla, que es la que se usa aquí:
+
+$$ \int_C \vec{F} \cdot d\vec{r} = \int_C P\,dx + Q\,dy $$
+
+Ahora divide una región $R$ en cuadritos y recorre el borde de cada uno en sentido antihorario. Si sumas las circulaciones de todos, cada lado interior se recorre dos veces, una en cada sentido, y se cancela. Solo sobrevive el borde de afuera. Y la circulación de un cuadrito pequeño es, según la lección "Divergencia y rotacional", su área por $Q_x - P_y$, la componente $\hat{z}$ del rotacional.
+
+:::analogia
+Piensa en una pista de patinaje llena de remolinos pequeños. Cada remolino empuja a sus vecinos en sentidos opuestos por el lado que comparten, y esos empujones se anulan. Lo único que se nota en el borde de la pista es la suma de todos los giros de dentro.
+:::
+
+![Un cuadrado dividido en cuatro cuadritos, cada uno con su circulación antihoraria](fig-teorema-de-green-01.svg)
+<!-- FIGURA:
+Tipo: gráfica, ancho 340.
+Elementos: eje x de −0.4 a 2.6 con marcas en 1 y 2; eje y de −0.4 a 2.6 con marcas en 1 y 2. El borde del cuadrado de vértices (0, 0), (2, 0), (2, 2) y (0, 2), en línea continua. Las rectas x = 1 (de y = 0 a y = 2) e y = 1 (de x = 0 a x = 2), en línea discontinua, que lo dividen en cuatro cuadritos de lado 1.
+Valores: las marcas llevan sus números.
+Flechas: dentro de cada cuadrito, cuatro flechas cortas en línea continua, de largo 0.5, paralelas a sus lados, a 0.12 hacia dentro de cada lado y centradas en él, que recorren el cuadrito en sentido antihorario: la de abajo hacia la derecha, la de la derecha hacia arriba, la de arriba hacia la izquierda y la de la izquierda hacia abajo. Así, junto a cada lado compartido hay dos flechas paralelas que apuntan en sentidos opuestos. Además, sobre el borde de afuera, una punta de flecha a media curva en el lado de abajo, en (1.5, 0), apuntando hacia la derecha.
+Etiquetas: "x" y "y" junto a la punta de cada eje. "C" junto al lado derecho del borde, por fuera. "R" no se pone, porque las flechas llenan el cuadrado.
+-->
+
+En la figura, las flechas de los lados compartidos van en sentidos opuestos y se cancelan; quedan las del borde $C$, que lo recorren en sentido antihorario.
+
+## La fórmula
+
+Sea $C$ una curva cerrada simple (que no se corta a sí misma) en el plano, recorrida con **orientación positiva**: en sentido antihorario, con la región $R$ que encierra a la izquierda. Si $P$ y $Q$ tienen derivadas parciales continuas en $R$ y en su borde,
+
+$$ \oint_C P\,dx + Q\,dy = \iint_R \left(\frac{\partial Q}{\partial x} - \frac{\partial P}{\partial y}\right) dA $$
+
+Si $C$ se recorre en sentido horario, la integral de línea cambia de signo.
+
+:::idea
+Green: la circulación por el borde de una región plana, recorrido en sentido antihorario, es la integral doble de $Q_x - P_y$ dentro de la región.
+:::
+
+## Ejemplo guiado
+
+### Ejemplo 1. Los dos lados en un cuadrado
+
+**Enunciado.** Con $P = xy$ y $Q = x^2$, calcula $\oint_C P\,dx + Q\,dy$ en el borde del cuadrado $[0, 1] \times [0, 1]$, el de $x$ entre 0 y 1, y de $y$ entre 0 y 1, recorrido en sentido antihorario. Hazlo directo y con Green.
+
+**Paso 1. Directo, lado por lado.** Con $t$ de 0 a 1:
+
+- Abajo, $(t, 0)$: $y = 0$ y $dy = 0$, así que da 0.
+- Derecha, $(1, t)$: $dx = 0$ y $Q = 1$: $\int_0^1 1\,dt = 1$.
+- Arriba, $(1 - t, 1)$: $dx = -dt$, $dy = 0$ y $P = 1 - t$: $\int_0^1 -(1 - t)\,dt = -\dfrac{1}{2}$.
+- Izquierda, $(0, 1 - t)$: $x = 0$, así que $P = Q = 0$ y da 0.
+
+Suma: $0 + 1 - \dfrac{1}{2} + 0 = \dfrac{1}{2}$.
+
+**Paso 2. Con Green.** $Q_x - P_y = 2x - x = x$, y $\int_0^1 \int_0^1 x\,dy\,dx = \dfrac{1}{2}$.
+
+**Comprobación.** Los dos caminos dan lo mismo, como dice el teorema.
+
+**Respuesta:** $\boxed{\oint_C P\,dx + Q\,dy = \dfrac{1}{2}}$
+
+### Ejemplo 2. Una circunferencia, en polares
+
+**Enunciado.** Calcula $\oint_C -x^2 y\,dx + xy^2\,dy$ en la circunferencia de radio 2, en sentido antihorario.
+
+**Paso 1. Con Green.** $Q_x - P_y = y^2 - (-x^2) = x^2 + y^2$.
+
+**Paso 2. En polares.** $\iint_R (x^2 + y^2)\,dA = \int_0^{2\pi} \int_0^2 r^2 \cdot r\,dr\,d\theta = 2\pi \cdot \dfrac{16}{4} = 8\pi$.
+
+**Comprobación.** Directo, con $x = 2\cos t$, $y = 2\sin t$: $-x^2 y\,dx = 16\cos^2 t\sin^2 t\,dt$ y $xy^2\,dy = 16\cos^2 t\sin^2 t\,dt$. La suma es $32\cos^2 t\sin^2 t$, y $\int_0^{2\pi} \cos^2 t\sin^2 t\,dt = \dfrac{\pi}{4}$: da $8\pi$.
+
+**Respuesta:** $\boxed{8\pi}$
+
+## Errores comunes
+
+:::cuidado
+- **Recorrer el borde al revés.** Green pide sentido antihorario. En sentido horario, la integral de línea cambia de signo.
+- **Restar al revés.** Es $Q_x - P_y$: se deriva $Q$, la que acompaña a $dy$, respecto de $x$. Con $P_y - Q_x$ sale el signo cambiado.
+- **Usarlo con un punto malo dentro.** Si $P$ o $Q$ no están definidas en algún punto de $R$, como el origen en el campo del hueco de la lección "Campos conservativos e independencia de la trayectoria", Green no se puede usar así. La lección "Aplicaciones del teorema de Green" muestra qué hacer.
+:::
+
+## En la práctica
+
+:::practica
+Green conecta lo que pasa en un borde con lo que pasa dentro. Así se calcula la circulación del agua alrededor de un obstáculo, o el área de un terreno caminando por su contorno, que es la idea de la lección "Aplicaciones del teorema de Green".
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+Calcula $\oint_C x\,dy$ en el borde del rectángulo $[0, 2] \times [0, 3]$, en sentido antihorario.
+
+:::solucion
+**Paso 1.** $P = 0$ y $Q = x$: $Q_x - P_y = 1$.
+
+**Paso 2.** $\iint_R 1\,dA$ es el área del rectángulo: $2 \cdot 3 = 6$.
+
+**Respuesta:** $\boxed{6}$
+:::
+
+### Ejercicio 2 (nivel 2)
+
+Calcula $\oint_C y^2\,dx + 3xy\,dy$ en el borde del triángulo de vértices $(0, 0)$, $(2, 0)$ y $(0, 2)$, en sentido antihorario.
+
+:::solucion
+**Paso 1.** $Q_x - P_y = 3y - 2y = y$.
+
+**Paso 2.** $\int_0^2 \int_0^{2 - x} y\,dy\,dx = \int_0^2 \dfrac{(2 - x)^2}{2}\,dx = \dfrac{1}{2} \cdot \dfrac{8}{3} = \dfrac{4}{3}$.
+
+**Comprobación.** Directo: en el lado de abajo $y = 0$ y da 0; en el de la izquierda $x = 0$ y $dx = 0$, y da 0; en la hipotenusa, $(2 - 2t, 2t)$, sale $\int_0^1 \left(-8t^2 + 24t - 24t^2\right) dt$, que es $\int_0^1 (24t - 32t^2)\,dt = 12 - \dfrac{32}{3} = \dfrac{4}{3}$.
+
+**Respuesta:** $\boxed{\dfrac{4}{3}}$
+:::
+
+### Ejercicio 3 (nivel 2)
+
+Calcula $\oint_C (\cos(x^2) - y)\,dx + (2x + e^{y^2})\,dy$ en la circunferencia de radio 2, en sentido antihorario.
+
+:::solucion
+**Paso 1.** Directo no sale: $\cos(x^2)$ y $e^{y^2}$ no tienen antiderivada que se pueda escribir. Con Green, $Q_x - P_y = 2 - (-1) = 3$.
+
+**Paso 2.** $\iint_R 3\,dA = 3 \cdot 4\pi = 12\pi$.
+
+**Respuesta:** $\boxed{12\pi}$
+:::
+
+### Ejercicio 4 (nivel 2)
+
+Con $P = y^2$ y $Q = x$, calcula $\oint_C P\,dx + Q\,dy$ en la circunferencia de radio 1, en sentido antihorario, de las dos formas.
+
+:::solucion
+**Paso 1. Con Green.** $Q_x - P_y = 1 - 2y$. En polares, $\int_0^{2\pi} \int_0^1 (1 - 2r\sin\theta)\,r\,dr\,d\theta = \pi - 0 = \pi$.
+
+**Paso 2. Directo.** Con $x = \cos t$, $y = \sin t$: $\int_0^{2\pi} \left(-\sin^3 t + \cos^2 t\right) dt = 0 + \pi = \pi$.
+
+**Respuesta:** $\boxed{\pi}$
+:::
+
+### Ejercicio 5 (nivel 3)
+
+Calcula $\oint_C x^2 y\,dx - xy^2\,dy$ en la circunferencia de radio 1 recorrida en sentido **horario**.
+
+:::solucion
+**Paso 1.** Con Green en sentido antihorario: $Q_x - P_y = -y^2 - x^2$, y $\iint_R -(x^2 + y^2)\,dA = -\int_0^{2\pi} \int_0^1 r^3\,dr\,d\theta = -\dfrac{\pi}{2}$.
+
+**Paso 2.** En sentido horario el signo cambia: $\dfrac{\pi}{2}$.
+
+**Comprobación.** Directo con $x = \cos t$, $y = -\sin t$, que va en sentido horario: $\int_0^{2\pi} 2\cos^2 t\sin^2 t\,dt = 2 \cdot \dfrac{\pi}{4} = \dfrac{\pi}{2}$.
+
+**Respuesta:** $\boxed{\dfrac{\pi}{2}}$
+:::
+
+## Resumen
+
+- $\int_C P\,dx + Q\,dy$ es otra forma de escribir $\int_C \vec{F} \cdot d\vec{r}$, con $\vec{F} = P\,\hat{x} + Q\,\hat{y}$.
+- Green: $\oint_C P\,dx + Q\,dy = \iint_R (Q_x - P_y)\,dA$, con $C$ cerrada simple y en sentido antihorario.
+- En sentido horario, el signo cambia.

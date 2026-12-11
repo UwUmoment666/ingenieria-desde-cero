@@ -1,0 +1,161 @@
+# Derivar e integrar series de potencias
+
+Una serie de potencias es una función. En esta lección haces el camino al revés: partes de una función y la escribes como serie. La herramienta es una sola serie que ya conoces, la geométrica, y tres operaciones: sustituir, derivar e integrar.
+
+## La idea
+
+La serie geométrica dice que, si $\lvert x \rvert < 1$,
+
+$$ \frac{1}{1 - x} = 1 + x + x^2 + x^3 + \cdots $$
+
+Leída al revés, es la serie de potencias de la función $\dfrac{1}{1 - x}$. Si cambias $x$ por otra cosa, obtienes la serie de otra función. Y como una serie de potencias se deriva y se integra igual que un polinomio, término a término, de una serie sacas muchas más.
+
+![La función 1/(1 − x) y dos de sus sumas parciales](fig-representar-funciones-con-series-de-potencias-01.svg)
+<!-- FIGURA:
+Tipo: gráfica, ancho 340. Eje x de −1.2 a 1.2 con marcas en −1, −0.5, 0.5 y 1, con números. Eje y de 0 a 10 con marcas en 2, 4, 6, 8 y 10, con números. Sin unidad.
+Elementos: tres curvas, recortadas a la ventana. (a) y = 1/(1 − x), en línea continua, de x = −1.2 a x = 0.9: pasa por (−1, 0.5), (0, 1), (0.5, 2), (0.8, 5) y (0.9, 10). (b) La suma parcial S₂ = 1 + x + x², en línea discontinua, de x = −1.2 a x = 1.2: pasa por (−1, 1), (0, 1), (0.5, 1.75) y (1, 3). (c) La suma parcial S₅ = 1 + x + x² + x³ + x⁴ + x⁵, en línea de trazo y punto, de x = −1.2 a x = 1.2: pasa por (−1, 0), (0, 1), (0.5, 1.97), (0.8, 3.69) y (1, 6). Sobre el eje x, el tramo de −1 a 1 con rayado diagonal en una franja fina, y círculos vacíos en x = −1 y x = 1.
+Valores: ninguno aparte de los puntos.
+Flechas: ninguna.
+Etiquetas: "x" junto al extremo derecho del eje horizontal; "y" encima del extremo superior del vertical. "1/(1 − x)" junto a la curva (a), a la izquierda de (0.85, 7). "S₂" junto a la curva (b), a la derecha de (1, 3), con el 2 como subíndice. "S₅" junto a la curva (c), a la derecha de (1, 6), con el 5 como subíndice.
+-->
+
+En la figura, las sumas parciales se pegan a la función cerca de 0 y se alejan al acercarse a $x = 1$. Fuera de $(-1, 1)$ la serie no converge.
+
+## Cómo se escribe
+
+**Sustituir.** Cambia $x$ por otra expresión en la fórmula de la geométrica y en su condición. Con $-x^2$: $\dfrac{1}{1 + x^2} = \displaystyle\sum_{n=0}^{\infty} (-1)^n x^{2n}$, si $x^2 < 1$. También se puede multiplicar toda la serie por $x$ o por un número.
+
+**Derivar e integrar término a término.**
+
+:::idea
+Si $f(x) = \sum c_n (x - a)^n$ con radio $R > 0$, entonces, dentro de ese radio, $f'(x) = \sum n\,c_n (x - a)^{n-1}$ y $\int f(x)\,dx = C + \sum c_n \dfrac{(x - a)^{n+1}}{n + 1}$. Las dos series nuevas tienen el mismo radio $R$; los extremos pueden cambiar.
+:::
+
+Al integrar aparece una constante $C$, que se halla poniendo $x = a$. Así salen dos series que vas a usar mucho, las dos con $R = 1$:
+
+$$ \ln(1 + x) = \sum_{n=1}^{\infty} (-1)^{n+1} \frac{x^n}{n}, \qquad \arctan x = \sum_{n=0}^{\infty} (-1)^n \frac{x^{2n+1}}{2n + 1} $$
+
+La de $\ln(1 + x)$ vale también en $x = 1$, cosa que se puede probar: da $\ln 2 = 1 - \tfrac12 + \tfrac13 - \cdots$, la suma de la armónica alternante.
+
+## Ejemplo guiado
+
+### Ejemplo 1. Del arcotangente
+
+**Enunciado.** Halla la serie de $\arctan x$ y su radio.
+
+**Paso 1. Sustituye.** $\dfrac{1}{1 + x^2} = 1 - x^2 + x^4 - x^6 + \cdots$, con $\lvert x \rvert < 1$.
+
+**Paso 2. Integra.** $\arctan x = C + x - \dfrac{x^3}{3} + \dfrac{x^5}{5} - \cdots$
+
+**Paso 3. Constante.** En $x = 0$: $\arctan 0 = 0 = C$.
+
+**Comprobación.** Deriva $x - \dfrac{x^3}{3} + \dfrac{x^5}{5}$: da $1 - x^2 + x^4$, el principio de la serie de $\dfrac{1}{1 + x^2}$.
+
+**Respuesta:** $\boxed{\arctan x = \displaystyle\sum_{n=0}^{\infty} (-1)^n \frac{x^{2n+1}}{2n + 1},\ R = 1}$
+
+### Ejemplo 2. Derivando
+
+**Enunciado.** Halla la serie de $\dfrac{1}{(1 - x)^2}$.
+
+**Paso 1.** $\dfrac{1}{(1 - x)^2}$ es la derivada de $\dfrac{1}{1 - x}$.
+
+**Paso 2. Deriva término a término.** $\dfrac{d}{dx}\left(1 + x + x^2 + x^3 + \cdots\right) = 1 + 2x + 3x^2 + \cdots$
+
+**Comprobación.** En $x = \tfrac12$: $\dfrac{1}{(1/2)^2} = 4$, y $1 + 1 + \tfrac34 + \tfrac12 + \tfrac{5}{16} + \cdots$ suma cerca de 4 (con diez términos, unos 3.98).
+
+**Respuesta:** $\boxed{\dfrac{1}{(1 - x)^2} = \displaystyle\sum_{n=1}^{\infty} n x^{n-1},\ \lvert x \rvert < 1}$
+
+## Errores comunes
+
+:::cuidado
+- **Olvidar la constante al integrar.** Siempre se halla con $x$ igual al centro.
+- **No cambiar la condición al sustituir.** Con $3x$ en vez de $x$, la condición pasa a $\lvert 3x \rvert < 1$, es decir $\lvert x \rvert < \tfrac13$.
+- **Correr mal el índice al derivar.** El término $n = 0$ es una constante y su derivada es 0: la serie derivada empieza en $n = 1$.
+:::
+
+## En la práctica
+
+:::practica
+Así calculan las computadoras $\ln$ y $\arctan$: con unos pocos términos de estas series, cerca del centro, se consigue la precisión que se quiera. En la Unidad 3, derivar una serie término a término es justo lo que hace falta para meter una serie en una ecuación diferencial.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+Escribe $\dfrac{1}{1 - 3x}$ como serie de potencias y di dónde vale.
+
+:::solucion
+**Paso 1.** Cambia $x$ por $3x$: $\displaystyle\sum_{n=0}^{\infty} (3x)^n = \sum 3^n x^n$.
+
+**Paso 2.** Vale si $\lvert 3x \rvert < 1$, es decir, $\lvert x \rvert < \tfrac13$.
+
+**Comprobación.** En $x = 0.1$: $\tfrac{1}{0.7} \approx 1.43$ y $1 + 0.3 + 0.09 + 0.027 \approx 1.42$.
+
+**Respuesta:** $\boxed{\displaystyle\sum_{n=0}^{\infty} 3^n x^n,\ \lvert x \rvert < \tfrac13}$
+:::
+
+### Ejercicio 2 (nivel 1)
+
+Escribe $\dfrac{x}{1 + x}$ como serie de potencias.
+
+:::solucion
+**Paso 1.** Con $-x$: $\dfrac{1}{1 + x} = \sum (-1)^n x^n$, $\lvert x \rvert < 1$.
+
+**Paso 2.** Multiplica por $x$: $\sum (-1)^n x^{n+1} = x - x^2 + x^3 - \cdots$
+
+**Comprobación.** En $x = 0.5$: $\tfrac{0.5}{1.5} \approx 0.333$ y $0.5 - 0.25 + 0.125 - 0.0625 \approx 0.313$, y sigue acercándose.
+
+**Respuesta:** $\boxed{\displaystyle\sum_{n=0}^{\infty} (-1)^n x^{n+1},\ R = 1}$
+:::
+
+### Ejercicio 3 (nivel 2)
+
+Escribe $\dfrac{1}{2 - x}$ como serie de potencias y halla su radio.
+
+:::solucion
+**Paso 1. Saca el 2.** $\dfrac{1}{2 - x} = \dfrac12 \cdot \dfrac{1}{1 - x/2}$.
+
+**Paso 2.** $\dfrac12 \displaystyle\sum_{n=0}^{\infty} \left(\frac{x}{2}\right)^n = \sum \frac{x^n}{2^{n+1}}$, si $\left\lvert \dfrac x2 \right\rvert < 1$.
+
+**Comprobación.** En $x = 1$: $\tfrac{1}{1} = 1$ y $\tfrac12 + \tfrac14 + \tfrac18 + \cdots = 1$.
+
+**Respuesta:** $\boxed{\displaystyle\sum_{n=0}^{\infty} \frac{x^n}{2^{n+1}},\ R = 2}$
+:::
+
+### Ejercicio 4 (nivel 2)
+
+Halla la serie de $\ln(1 - x)$ integrando.
+
+:::solucion
+**Paso 1.** $\dfrac{d}{dx}\ln(1 - x) = -\dfrac{1}{1 - x} = -(1 + x + x^2 + \cdots)$.
+
+**Paso 2. Integra.** $\ln(1 - x) = C - x - \dfrac{x^2}{2} - \dfrac{x^3}{3} - \cdots$
+
+**Paso 3.** En $x = 0$: $\ln 1 = 0 = C$.
+
+**Comprobación.** Es la serie de $\ln(1 + x)$ con $x$ cambiado por $-x$: todos los signos quedan negativos.
+
+**Respuesta:** $\boxed{\ln(1 - x) = -\displaystyle\sum_{n=1}^{\infty} \frac{x^n}{n},\ \lvert x \rvert < 1}$
+:::
+
+### Ejercicio 5 (nivel 3)
+
+Usa la serie de $\dfrac{1}{(1 - x)^2}$ para sumar $\displaystyle\sum_{n=1}^{\infty} \frac{n}{2^n}$.
+
+:::solucion
+**Paso 1.** Del ejemplo 2, $\sum n x^{n-1} = \dfrac{1}{(1 - x)^2}$. Multiplica por $x$: $\sum n x^n = \dfrac{x}{(1 - x)^2}$, con $\lvert x \rvert < 1$.
+
+**Paso 2.** Con $x = \tfrac12$: $\displaystyle\sum \frac{n}{2^n} = \frac{1/2}{(1/2)^2} = 2$.
+
+**Comprobación.** $\tfrac12 + \tfrac24 + \tfrac38 + \tfrac4{16} + \tfrac5{32} \approx 1.78$, y los términos que faltan suman poco.
+
+**Respuesta:** $\boxed{2}$
+:::
+
+## Resumen
+
+- $\dfrac{1}{1 - x} = \sum x^n$ si $\lvert x \rvert < 1$: es el punto de partida.
+- Sustituyendo $x$ y multiplicando se sacan otras series; la condición cambia con la sustitución.
+- Una serie de potencias se deriva e integra término a término, con el mismo radio.
+- Al integrar, la constante se halla en el centro. Así salen $\ln(1 + x)$ y $\arctan x$.

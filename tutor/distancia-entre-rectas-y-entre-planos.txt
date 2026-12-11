@@ -1,0 +1,179 @@
+# Distancia entre rectas y entre planos
+
+En esta lección mides la distancia entre dos objetos que no se tocan: dos planos paralelos, dos rectas paralelas y dos rectas que se cruzan. Los dos primeros casos se reducen a la lección anterior; el tercero usa el producto mixto.
+
+## La idea
+
+En un paso a desnivel, una vía pasa por encima de la otra. No son paralelas y no se tocan, pero hay un lugar donde pasan más cerca: justo donde una queda encima de la otra. Esa separación mínima es la distancia entre las dos rectas, y se mide a lo largo de un segmento perpendicular a las dos.
+
+:::analogia
+Entre dos pisos de un edificio, la distancia es la altura de un piso, la midas donde la midas. Con dos planos paralelos pasa lo mismo: basta tomar un punto de uno y medir su distancia al otro.
+:::
+
+## Cómo se escribe
+
+### Dos planos paralelos
+
+Se toma un punto de uno y se mide su distancia al otro. Si los dos están escritos con el mismo normal, $ax + by + cz = d_1$ y $ax + by + cz = d_2$, sale directo:
+
+$$ D = \frac{\lvert d_2 - d_1 \rvert}{\sqrt{a^2 + b^2 + c^2}} $$
+
+Si los coeficientes no son iguales pero sí proporcionales, primero se divide una ecuación para que lo sean.
+
+### Dos rectas paralelas
+
+Se toma un punto de una y se mide su distancia a la otra, con la fórmula de punto a recta de la lección "Distancia de un punto a un plano y a una recta".
+
+### Dos rectas que se cruzan
+
+Con $L_1$ por A con director $\vec{d}_1$ y $L_2$ por B con director $\vec{d}_2$, el vector $\vec{d}_1 \times \vec{d}_2$ es perpendicular a las dos rectas. La distancia es la sombra de $\overrightarrow{\text{AB}}$ sobre ese vector:
+
+$$ D = \frac{\lvert \overrightarrow{\text{AB}} \cdot (\vec{d}_1 \times \vec{d}_2) \rvert}{\lvert \vec{d}_1 \times \vec{d}_2 \rvert} $$
+
+El numerador es el producto mixto de $\overrightarrow{\text{AB}}$, $\vec{d}_1$ y $\vec{d}_2$: el volumen de una caja. El denominador es el área de su base. Volumen entre base da la altura, que es la distancia.
+
+![Dos rectas que se cruzan y el segmento perpendicular común](fig-distancia-entre-rectas-y-entre-planos-01.svg)
+<!-- FIGURA:
+Tipo: ilustración, ancho 340. Sin ejes.
+Elementos: una recta continua casi horizontal, abajo, ligeramente inclinada hacia abajo a la derecha. Otra recta continua arriba, inclinada hacia arriba a la derecha, que pasa por encima de la primera sin tocarla. Un segmento punteado vertical que une las dos rectas donde pasan más cerca, con una marca de ángulo recto en cada extremo. Un punto negro pequeño A sobre la recta de abajo, a la izquierda del segmento, y un punto negro pequeño B sobre la recta de arriba, a la derecha del segmento. Un vector de línea continua con punta de A a B. Junto al segmento punteado, un vector corto de línea continua con punta, paralelo a él, hacia arriba.
+Valores: ninguno.
+Flechas: el vector de A a B y el vector corto paralelo al segmento.
+Etiquetas: "L1" y "L2" con el número como subíndice junto a un extremo de cada recta. "A" y "B" junto a sus puntos. "D" junto al segmento punteado. "d1 × d2" con flechas pequeñas encima de cada d y los números como subíndice, junto al vector corto.
+-->
+
+Si el producto mixto vale cero, las rectas están en un mismo plano: o se cortan o son paralelas.
+
+:::idea
+Entre objetos paralelos, la distancia es la de un punto de uno al otro. Entre rectas que se cruzan, es $\dfrac{\lvert \overrightarrow{\text{AB}} \cdot (\vec{d}_1 \times \vec{d}_2) \rvert}{\lvert \vec{d}_1 \times \vec{d}_2 \rvert}$: la altura de la caja que forman.
+:::
+
+## Ejemplo guiado
+
+### Ejemplo 1. Dos planos paralelos
+
+**Enunciado.** Calcula la distancia entre $2x - y + 2z = 1$ y $2x - y + 2z = 10$.
+
+**Paso 1.** Tienen el mismo normal, $\lvert \vec{n} \rvert = 3$.
+
+**Paso 2.** $D = \dfrac{\lvert 10 - 1 \rvert}{3} = 3$.
+
+**Comprobación.** El punto $\left(\dfrac{1}{2}, 0, 0\right)$ está en el primero. Su distancia al segundo: $\dfrac{\lvert 1 - 10 \rvert}{3} = 3$.
+
+**Respuesta:** $\boxed{D = 3}$
+
+### Ejemplo 2. Dos rectas que se cruzan
+
+**Enunciado.** $L_1$: $x = 1 + t$, $y = t$, $z = 2 - t$ y $L_3$: $x = 2s$, $y = 1 + s$, $z = s$, que se cruzan (lección "Posición relativa de dos rectas"). Calcula su distancia.
+
+**Paso 1. Datos.** A $= (1, 0, 2)$, $\vec{d}_1 = \hat{x} + \hat{y} - \hat{z}$; B $= (0, 1, 0)$, $\vec{d}_2 = 2\,\hat{x} + \hat{y} + \hat{z}$. $\overrightarrow{\text{AB}} = -\hat{x} + \hat{y} - 2\,\hat{z}$.
+
+**Paso 2. Producto cruz.** $\begin{vmatrix} \hat{x} & \hat{y} & \hat{z} \\ 1 & 1 & -1 \\ 2 & 1 & 1 \end{vmatrix} = \hat{x}\,(1 + 1) - \hat{y}\,(1 + 2) + \hat{z}\,(1 - 2) = 2\,\hat{x} - 3\,\hat{y} - \hat{z}$, de tamaño $\sqrt{14}$.
+
+**Paso 3. Producto punto con $\overrightarrow{\text{AB}}$.** $-2 - 3 + 2 = -3$.
+
+**Paso 4. Distancia.** $D = \dfrac{3}{\sqrt{14}} = \dfrac{3\sqrt{14}}{14}$.
+
+**Comprobación.** Los puntos más cercanos son $L_1$ en $t = \dfrac{9}{7}$ y $L_3$ en $s = \dfrac{13}{14}$; el vector que va del primero al segundo es $-\dfrac{3}{14}\,(2\,\hat{x} - 3\,\hat{y} - \hat{z})$, paralelo a $\vec{d}_1 \times \vec{d}_2$ y de tamaño $\dfrac{3}{14}\sqrt{14} = \dfrac{3\sqrt{14}}{14}$.
+
+**Respuesta:** $\boxed{D = \dfrac{3\sqrt{14}}{14} \approx 0.802}$
+
+## Errores comunes
+
+:::cuidado
+- **Restar los términos independientes sin igualar antes los coeficientes.** $2x - 4y + 4z = 2$ y $x - 2y + 2z = 7$ tienen que escribirse con el mismo normal.
+- **Usar la fórmula de rectas que se cruzan con rectas paralelas.** Si son paralelas, $\vec{d}_1 \times \vec{d}_2 = \vec{0}$ y la fórmula divide entre cero.
+- **Olvidar el valor absoluto del producto mixto.**
+:::
+
+## En la práctica
+
+:::practica
+Al diseñar una planta industrial, se verifica que dos tuberías rectas que se cruzan pasen a la distancia mínima que pide la norma; esa distancia es la de esta lección. En la Unidad 3 volverás a buscar distancias mínimas, pero a superficies curvas, con derivadas.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+Calcula la distancia entre $x + 2y + 2z = 3$ y $x + 2y + 2z = 15$.
+
+:::solucion
+**Paso 1.** $D = \dfrac{\lvert 15 - 3 \rvert}{\sqrt{1 + 4 + 4}} = \dfrac{12}{3}$.
+
+**Comprobación.** $(3, 0, 0)$ está en el primero; su distancia al segundo es $\dfrac{\lvert 3 - 15 \rvert}{3} = 4$.
+
+**Respuesta:** $\boxed{D = 4}$
+:::
+
+### Ejercicio 2 (nivel 2)
+
+Calcula la distancia entre $2x - 4y + 4z = 2$ y $x - 2y + 2z = 7$.
+
+:::solucion
+**Paso 1. Iguala coeficientes.** La primera entre 2: $x - 2y + 2z = 1$.
+
+**Paso 2.** $D = \dfrac{\lvert 7 - 1 \rvert}{\sqrt{1 + 4 + 4}} = \dfrac{6}{3}$.
+
+**Comprobación.** $(1, 0, 0)$ está en el primero; su distancia al segundo, $\dfrac{\lvert 1 - 7 \rvert}{3} = 2$.
+
+**Respuesta:** $\boxed{D = 2}$
+:::
+
+### Ejercicio 3 (nivel 2)
+
+Calcula la distancia entre las rectas paralelas $x = 1 + t$, $y = 2t$, $z = 2t$ y $x = s$, $y = 3 + 2s$, $z = 1 + 2s$.
+
+:::solucion
+**Paso 1.** Punto de la segunda: B $= (0, 3, 1)$. De la primera: A $= (1, 0, 0)$ y $\vec{d} = \hat{x} + 2\,\hat{y} + 2\,\hat{z}$. $\overrightarrow{\text{AB}} = -\hat{x} + 3\,\hat{y} + \hat{z}$.
+
+**Paso 2.** $\begin{vmatrix} \hat{x} & \hat{y} & \hat{z} \\ -1 & 3 & 1 \\ 1 & 2 & 2 \end{vmatrix} = \hat{x}\,(6 - 2) - \hat{y}\,(-2 - 1) + \hat{z}\,(-2 - 3) = 4\,\hat{x} + 3\,\hat{y} - 5\,\hat{z}$, de tamaño $\sqrt{50} = 5\sqrt{2}$.
+
+**Paso 3.** $D = \dfrac{5\sqrt{2}}{3}$.
+
+**Comprobación.** Midiendo desde A hasta la segunda recta sale lo mismo, porque son paralelas.
+
+**Respuesta:** $\boxed{D = \dfrac{5\sqrt{2}}{3} \approx 2.36}$
+:::
+
+### Ejercicio 4 (nivel 2)
+
+Calcula la distancia entre el eje $x$ y la recta $x = 0$, $y = 2$, $z = s$.
+
+:::solucion
+**Paso 1.** A $= (0, 0, 0)$, $\vec{d}_1 = \hat{x}$; B $= (0, 2, 0)$, $\vec{d}_2 = \hat{z}$. $\overrightarrow{\text{AB}} = 2\,\hat{y}$.
+
+**Paso 2.** $\hat{x} \times \hat{z} = -\hat{y}$, de tamaño 1. $\overrightarrow{\text{AB}} \cdot (-\hat{y}) = -2$.
+
+**Paso 3.** $D = \dfrac{2}{1}$.
+
+**Comprobación.** La segunda recta es vertical y pasa por $(0, 2)$ del piso; el eje $x$ está en el piso a 2 de ella.
+
+**Respuesta:** $\boxed{D = 2}$
+:::
+
+### Ejercicio 5 (nivel 3)
+
+$L_1$: $x = 1 + t$, $y = 1$, $z = t$ y $L_2$: $x = 0$, $y = s$, $z = 3 + s$. a) Calcula su distancia. b) ¿Se cortan?
+
+:::solucion
+**Paso 1. Datos.** A $= (1, 1, 0)$, $\vec{d}_1 = \hat{x} + \hat{z}$; B $= (0, 0, 3)$, $\vec{d}_2 = \hat{y} + \hat{z}$. $\overrightarrow{\text{AB}} = -\hat{x} - \hat{y} + 3\,\hat{z}$.
+
+**Paso 2. a), producto cruz.** $\begin{vmatrix} \hat{x} & \hat{y} & \hat{z} \\ 1 & 0 & 1 \\ 0 & 1 & 1 \end{vmatrix} = \hat{x}\,(0 - 1) - \hat{y}\,(1 - 0) + \hat{z}\,(1 - 0) = -\hat{x} - \hat{y} + \hat{z}$, de tamaño $\sqrt{3}$.
+
+**Paso 3. a), producto mixto.** $\overrightarrow{\text{AB}} \cdot (-\hat{x} - \hat{y} + \hat{z}) = 1 + 1 + 3 = 5$.
+
+**Paso 4. a), distancia.** $D = \dfrac{5}{\sqrt{3}} = \dfrac{5\sqrt{3}}{3}$.
+
+**Paso 5. b).** La distancia no es cero: no se cortan.
+
+**Comprobación.** b) Igualando: $1 + t = 0$, $1 = s$ y $t = 3 + s$ piden $t = -1$ y $t = 4$ a la vez. No hay punto común, como dice la distancia.
+
+**Respuesta:** a) $\boxed{D = \dfrac{5\sqrt{3}}{3} \approx 2.89}$; b) $\boxed{\text{no se cortan}}$
+:::
+
+## Resumen
+
+- Planos paralelos con el mismo normal: $D = \dfrac{\lvert d_2 - d_1 \rvert}{\lvert \vec{n} \rvert}$.
+- Rectas paralelas: distancia de un punto de una a la otra.
+- Rectas que se cruzan: $D = \dfrac{\lvert \overrightarrow{\text{AB}} \cdot (\vec{d}_1 \times \vec{d}_2) \rvert}{\lvert \vec{d}_1 \times \vec{d}_2 \rvert}$.
+- Si esa cuenta da cero, las rectas se cortan o son paralelas.

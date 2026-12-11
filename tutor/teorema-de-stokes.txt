@@ -1,0 +1,168 @@
+# Teorema de Stokes
+
+El teorema de Green relaciona el borde de una región plana con lo que pasa dentro. Pero muchas superficies no son planas: una cúpula, una bolsa, una red de pesca. El teorema de Stokes dice lo mismo para ellas. En esta lección aprendes a usarlo y a orientar el borde para que los signos salgan bien.
+
+## La idea
+
+En la lección "Teorema de Green" se partió una región plana en cuadritos: los giros de los lados interiores se cancelaban y solo quedaba el borde. Haz lo mismo sobre una superficie curva. Cada trozo pequeño tiene su propio plano y su propio normal $\hat{n}$, y su circulación es su área por el giro del campo alrededor de $\hat{n}$, que según la lección "Divergencia y rotacional" es $(\nabla \times \vec{F}) \cdot \hat{n}$. Al sumar, los lados compartidos se cancelan otra vez y solo queda el borde de la superficie.
+
+:::analogia
+Piensa en una red de pesca que cuelga de un aro, metida en un río. Cada malla tiene su pequeño remolino de agua. Los remolinos vecinos se anulan en los hilos que comparten, y lo único que queda es lo que gira el agua alrededor del aro. La forma de la red no importa, solo su borde.
+:::
+
+**Orientación.** El borde $C$ y la superficie $S$ tienen que estar orientados juntos, con la **regla de la mano derecha**: pon el pulgar en la dirección de $\hat{n}$, y los dedos doblados dan el sentido en que se recorre $C$. Dicho de otra forma, si caminas por el borde con la cabeza hacia $\hat{n}$, la superficie queda a tu izquierda.
+
+## La fórmula
+
+Si $S$ es una superficie orientada, con borde $C$ (una curva cerrada simple) orientado con la mano derecha, y $\vec{F}$ tiene derivadas parciales continuas,
+
+$$ \oint_C \vec{F} \cdot d\vec{r} = \iint_S (\nabla \times \vec{F}) \cdot d\vec{S} $$
+
+Si $S$ es una región plana del plano $xy$ con $\hat{n} = \hat{z}$, entonces $(\nabla \times \vec{F}) \cdot \hat{z} = Q_x - P_y$ y el borde va en sentido antihorario: es el teorema de Green.
+
+Una consecuencia: dos superficies con el mismo borde y la misma orientación dan el mismo flujo del rotacional, porque las dos son iguales a la misma integral de línea.
+
+![Una media esfera con un vector normal hacia afuera y su borde recorrido en sentido antihorario](fig-teorema-de-stokes-01.svg)
+<!-- FIGURA:
+Tipo: ilustración, ancho 340, con los ejes y la perspectiva de la §6 del 04e.
+Elementos: ejes x, y y z con punta. La media esfera x² + y² + z² = 1 con z ≥ 0, dibujada con su contorno, que es su traza en el plano x = 0 (la media circunferencia de (0, −1, 0) a (0, 1, 0) pasando por (0, 0, 1)). Su borde, la circunferencia x² + y² = 1 en z = 0, dibujada como la elipse de perspectiva en doble línea, con la parte de detrás en línea discontinua. El punto (0.5, 0.5, 0.707), sobre la superficie en la parte de delante, sin caja.
+Valores: marcas en y = 1 y en z = 1, con sus números.
+Flechas: un vector normal en línea continua desde (0.5, 0.5, 0.707) hasta (0.8, 0.8, 1.131), en la dirección (0.5, 0.5, 0.707), hacia afuera. Sobre el borde, una punta de flecha a media curva en (1, 0, 0), el punto de la elipse más cercano al lector, apuntando hacia la dirección +y (hacia la derecha), que es el sentido antihorario visto desde arriba.
+Etiquetas: "x", "y" y "z" junto a las puntas. "n̂" junto a la punta del vector normal. "S" junto a la superficie, a la izquierda. "C" junto al borde, abajo a la derecha.
+-->
+
+En la figura, la media esfera del ejemplo 1 orientada hacia afuera: con el pulgar hacia arriba, los dedos recorren el borde en sentido antihorario visto desde arriba.
+
+:::idea
+Stokes: la circulación por el borde de una superficie es el flujo del rotacional a través de ella, $\oint_C \vec{F} \cdot d\vec{r} = \iint_S (\nabla \times \vec{F}) \cdot d\vec{S}$, con el borde orientado con la mano derecha.
+:::
+
+## Ejemplo guiado
+
+### Ejemplo 1. Los dos lados en una media esfera
+
+**Enunciado.** Con $\vec{F} = -y\,\hat{x} + x\,\hat{y} + z\,\hat{z}$ y $S$ la media esfera de arriba de radio 1, orientada hacia afuera, calcula los dos lados de Stokes.
+
+**Paso 1. Rotacional.**
+
+$$ \nabla \times \vec{F} = \begin{vmatrix} \hat{x} & \hat{y} & \hat{z} \\ \dfrac{\partial}{\partial x} & \dfrac{\partial}{\partial y} & \dfrac{\partial}{\partial z} \\ -y & x & z \end{vmatrix} = +\,\hat{x}(0 - 0) - \hat{y}(0 - 0) + \hat{z}(1 + 1) = 2\,\hat{z} $$
+
+**Paso 2. Flujo del rotacional.** Con la esfera de radio 1, $\vec{r}_\phi \times \vec{r}_\theta = \sin\phi\,(\sin\phi\cos\theta\,\hat{x} + \sin\phi\sin\theta\,\hat{y} + \cos\phi\,\hat{z})$, hacia afuera. El producto punto con $2\,\hat{z}$ es $2\sin\phi\cos\phi$:
+
+$$ \int_0^{2\pi} \int_0^{\pi/2} 2\sin\phi\cos\phi\,d\phi\,d\theta = 2\pi \cdot \sin^2\phi\Big|_0^{\pi/2} = 2\pi $$
+
+**Paso 3. Circulación por el borde.** El borde es la circunferencia $x^2 + y^2 = 1$ en $z = 0$. Con el pulgar hacia afuera (hacia arriba en la cima), va en sentido antihorario visto desde arriba: $\vec{r}(t) = \cos t\,\hat{x} + \sin t\,\hat{y}$. Entonces $\vec{F} \cdot \vec{r}\,'(t) = (-\sin t)(-\sin t) + (\cos t)(\cos t) + 0 = 1$, y $\int_0^{2\pi} 1\,dt = 2\pi$.
+
+**Comprobación.** Los dos lados dan $2\pi$.
+
+**Respuesta:** $\boxed{\oint_C \vec{F} \cdot d\vec{r} = \iint_S (\nabla \times \vec{F}) \cdot d\vec{S} = 2\pi}$
+
+### Ejemplo 2. Con el rotacional es más fácil
+
+**Enunciado.** Con $\vec{F} = y\,\hat{x} - z\,\hat{y} + x\,\hat{z}$, calcula $\oint_C \vec{F} \cdot d\vec{r}$ en la circunferencia de radio 2 del plano $z = 3$, centrada en el eje $z$ y recorrida en sentido antihorario visto desde arriba.
+
+**Paso 1. Rotacional.**
+
+$$ \nabla \times \vec{F} = \begin{vmatrix} \hat{x} & \hat{y} & \hat{z} \\ \dfrac{\partial}{\partial x} & \dfrac{\partial}{\partial y} & \dfrac{\partial}{\partial z} \\ y & -z & x \end{vmatrix} = +\,\hat{x}(0 + 1) - \hat{y}(1 - 0) + \hat{z}(0 - 1) = \hat{x} - \hat{y} - \hat{z} $$
+
+**Paso 2. Escoger la superficie.** La más fácil con ese borde es el disco de radio 2 en $z = 3$. Con el borde en sentido antihorario visto desde arriba, la mano derecha da $\hat{n} = \hat{z}$.
+
+**Paso 3. Flujo.** $(\nabla \times \vec{F}) \cdot \hat{z} = -1$, constante: $\iint_S -1\,dS = -1 \cdot 4\pi = -4\pi$.
+
+**Comprobación.** Directo, con $\vec{r}(t) = 2\cos t\,\hat{x} + 2\sin t\,\hat{y} + 3\,\hat{z}$: $\vec{F} \cdot \vec{r}\,'(t) = (2\sin t)(-2\sin t) + (-3)(2\cos t) + 0 = -4\sin^2 t - 6\cos t$. Su integral de 0 a $2\pi$ es $-4\pi - 0 = -4\pi$.
+
+**Respuesta:** $\boxed{\oint_C \vec{F} \cdot d\vec{r} = -4\pi}$
+
+## Errores comunes
+
+:::cuidado
+- **Escribir las integrales como en Teoría Electromagnética.** Allí, según su notación, las mismas leyes se escriben con un solo signo de integral, $\oint_C$ o $\int_S$. En esta materia la integral de superficie lleva dos signos, $\iint_S$. Es la misma integral escrita de otra forma.
+- **Orientar el borde al revés.** Si los dedos de la mano derecha no siguen el sentido de $C$, el resultado sale con el signo cambiado. Revisa con un punto fácil: el normal en la cima y el borde visto desde arriba.
+- **Usar una superficie con otro borde.** Se puede cambiar la superficie por otra más fácil, pero solo si tiene exactamente el mismo borde.
+:::
+
+## En la práctica
+
+:::practica
+La ley de Ampère dice que la circulación del campo magnético alrededor de un lazo depende de la corriente que atraviesa cualquier superficie con ese borde: es Stokes aplicado al campo magnético. Lo ves en las lecciones "Rotacional" y "Ley de Ampère" de Teoría Electromagnética.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+Con $\vec{F} = z\,\hat{x} + x\,\hat{y} + y\,\hat{z}$, calcula $\oint_C \vec{F} \cdot d\vec{r}$ en la circunferencia de radio 1 del plano $xy$, en sentido antihorario, de las dos formas.
+
+:::solucion
+**Paso 1. Con Stokes.** $\nabla \times \vec{F} = \hat{x}(1 - 0) - \hat{y}(0 - 1) + \hat{z}(1 - 0) = \hat{x} + \hat{y} + \hat{z}$. En el disco con $\hat{n} = \hat{z}$: $\iint 1\,dS = \pi$.
+
+**Paso 2. Directo.** Con $z = 0$: $\vec{F} \cdot \vec{r}\,'(t) = 0 \cdot (-\sin t) + \cos t \cdot \cos t + 0 = \cos^2 t$, y su integral es $\pi$.
+
+**Respuesta:** $\boxed{\pi}$
+:::
+
+### Ejercicio 2 (nivel 2)
+
+Con $\vec{F} = \nabla(xyz)$, ¿cuánto vale $\oint_C \vec{F} \cdot d\vec{r}$ en cualquier curva cerrada simple?
+
+:::solucion
+**Paso 1.** $\vec{F} = yz\,\hat{x} + xz\,\hat{y} + xy\,\hat{z}$, y $\nabla \times \vec{F} = \hat{x}(x - x) - \hat{y}(y - y) + \hat{z}(z - z) = \vec{0}$.
+
+**Paso 2.** Por Stokes, la circulación es el flujo de $\vec{0}$: vale 0.
+
+**Comprobación.** Por el teorema fundamental de las integrales de línea, en una curva cerrada $f(B) - f(A) = 0$ con $f = xyz$.
+
+**Respuesta:** $\boxed{0}$
+:::
+
+### Ejercicio 3 (nivel 2)
+
+Calcula el flujo del rotacional de $\vec{F} = -y\,\hat{x} + x\,\hat{y}$ hacia arriba por el paraboloide $z = 4 - x^2 - y^2$, $z \ge 0$.
+
+:::solucion
+**Paso 1.** El borde es la circunferencia de radio 2 en $z = 0$. Con el normal hacia arriba, se recorre en sentido antihorario: $\vec{r}(t) = 2\cos t\,\hat{x} + 2\sin t\,\hat{y}$.
+
+**Paso 2.** $\vec{F} \cdot \vec{r}\,'(t) = 4\sin^2 t + 4\cos^2 t = 4$, y $\int_0^{2\pi} 4\,dt = 8\pi$.
+
+**Comprobación.** Con el disco de radio 2, que tiene el mismo borde: $\nabla \times \vec{F} = 2\,\hat{z}$ y $2 \cdot 4\pi = 8\pi$.
+
+**Respuesta:** $\boxed{8\pi}$
+:::
+
+### Ejercicio 4 (nivel 2)
+
+Con $\vec{F} = z\,\hat{x} + x\,\hat{y}$, sea $C$ el corte del plano $z = 2 + x$ con el cilindro $x^2 + y^2 = 1$, en sentido antihorario visto desde arriba. Calcula $\oint_C \vec{F} \cdot d\vec{r}$ con Stokes y compruébalo.
+
+:::solucion
+**Paso 1.** $\nabla \times \vec{F} = \hat{x}(0 - 0) - \hat{y}(0 - 1) + \hat{z}(1 - 0) = \hat{y} + \hat{z}$.
+
+**Paso 2.** Superficie: el trozo del plano $z = 2 + x$ dentro del cilindro, hacia arriba. Con $g = 2 + x$, el vector es $-\hat{x} + \hat{z}$.
+
+**Paso 3.** $(\hat{y} + \hat{z}) \cdot (-\hat{x} + \hat{z}) = 1$. Sobre la sombra, el disco de radio 1: $\iint 1\,dA = \pi$.
+
+**Comprobación.** $\vec{r}(t) = \cos t\,\hat{x} + \sin t\,\hat{y} + (2 + \cos t)\,\hat{z}$ y $\vec{r}\,'(t) = -\sin t\,\hat{x} + \cos t\,\hat{y} - \sin t\,\hat{z}$. $\vec{F} \cdot \vec{r}\,' = -(2 + \cos t)\sin t + \cos^2 t$, y su integral es $0 + \pi = \pi$.
+
+**Respuesta:** $\boxed{\pi}$
+:::
+
+### Ejercicio 5 (nivel 3)
+
+Con $\vec{F} = xy\,\hat{x} + yz\,\hat{y} + zx\,\hat{z}$, calcula el flujo de $\nabla \times \vec{F}$ hacia afuera por la media esfera de arriba de radio 1, sin integrar sobre la esfera.
+
+:::solucion
+**Paso 1.** Por Stokes, es la circulación por el borde, la circunferencia de radio 1 en $z = 0$, en sentido antihorario.
+
+**Paso 2.** Con $z = 0$, $\vec{F} = \cos t\sin t\,\hat{x}$ y $\vec{F} \cdot \vec{r}\,'(t) = -\cos t\sin^2 t$.
+
+**Paso 3.** $\int_0^{2\pi} -\cos t\sin^2 t\,dt = -\dfrac{\sin^3 t}{3}\Big|_0^{2\pi} = 0$.
+
+**Comprobación.** $\nabla \times \vec{F} = -y\,\hat{x} - z\,\hat{y} - x\,\hat{z}$. Sobre la esfera, cada término del producto punto con el normal lleva $\sin\theta$, $\cos\theta$ o $\sin\theta\cos\theta$, que dan 0 al integrar $\theta$ de 0 a $2\pi$.
+
+**Respuesta:** $\boxed{0}$
+:::
+
+## Resumen
+
+- Stokes: $\oint_C \vec{F} \cdot d\vec{r} = \iint_S (\nabla \times \vec{F}) \cdot d\vec{S}$.
+- El borde se orienta con la mano derecha: pulgar en $\hat{n}$, dedos en el sentido de $C$.
+- Green es el caso plano, y cualquier superficie con el mismo borde da el mismo flujo del rotacional.

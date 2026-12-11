@@ -1,0 +1,119 @@
+# Fluido ideal y ecuación de continuidad
+
+Hasta aquí los fluidos estaban quietos. Desde esta lección se mueven. Empiezas con la idea más simple: el líquido que entra por un lado de un tubo tiene que salir por el otro.
+
+## La idea
+
+Tapa con el dedo una parte de la boca de una manguera: el agua sale más rápido. La manguera entrega la misma cantidad de agua cada segundo, y si la salida es más pequeña, el agua tiene que ir más rápido para que pase toda.
+
+:::analogia
+Piensa en una avenida de cuatro carriles que se angosta a dos. Si por minuto pasan los mismos carros, en el tramo angosto tienen que ir al doble de rapidez. Si no, se acumularían, y un líquido que no se comprime no puede acumularse.
+:::
+
+![Tubo que se angosta](fig-ecuacion-de-continuidad-en-fluidos-01.svg)
+<!-- FIGURA:
+Tipo: ilustración, ancho 340.
+Elementos: un tubo horizontal dibujado con sus dos paredes: a la izquierda, un tramo ancho de 60 de alto; en el medio, un tramo que se angosta suavemente; a la derecha, un tramo de 30 de alto. En cada tramo recto, una sección transversal marcada como una elipse vertical delgada punteada que va de pared a pared.
+Valores: ninguno aparte de las etiquetas.
+Flechas: una flecha discontinua horizontal hacia la derecha en el centro del tramo ancho, corta, y otra en el centro del tramo angosto, del doble de largo.
+Etiquetas: "A_1" junto a la sección izquierda y "A_2" junto a la derecha; "v_1" junto a la flecha izquierda y "v_2" junto a la derecha. Los 1 y 2 van como subíndices.
+-->
+
+## Cómo se escribe
+
+Un **fluido ideal** cumple tres cosas: es **incompresible** (su densidad no cambia), no tiene **viscosidad** (no hay fricción interna) y su flujo es **estable** (en cada punto, la velocidad no cambia con el tiempo). El agua se acerca bastante; la miel, por su viscosidad, no.
+
+El camino que sigue un pedacito de fluido es una **línea de flujo**. En un flujo estable, las líneas de flujo no se cruzan.
+
+El **caudal** $Q$ es el volumen que pasa por una sección cada segundo. En un tiempo $dt$, el fluido avanza $v\,dt$, y por una sección de área $A$ pasa el volumen $A\,v\,dt$:
+
+$$ Q = Av $$
+
+en m³/s. Como el fluido no se comprime ni se escapa, todo lo que entra por la sección 1 sale por la sección 2:
+
+$$ A_1 v_1 = A_2 v_2 $$
+
+Es la **ecuación de continuidad**. Donde el tubo se angosta, el fluido va más rápido.
+
+- La presión que ya conoces de la lección "Densidad y presión" también cambia en un tubo, pero eso es la siguiente lección. La continuidad solo habla de áreas y rapideces.
+- Con tubos circulares, $A = \pi r^2$: la rapidez va con el inverso del radio al cuadrado.
+
+:::idea
+Fluido ideal: incompresible, sin viscosidad y con flujo estable. Caudal $Q = Av$; en un tubo sin fugas, $A_1 v_1 = A_2 v_2$.
+:::
+
+## Ejemplo guiado
+
+**Enunciado.** Por una manguera de 0.01 m de radio sale agua a 2 m/s. a) ¿Cuál es el caudal? b) Se le pone una boquilla de 0.0025 m de radio: ¿a qué rapidez sale el agua? c) ¿Cuánto tarda en llenar un balde de 0.01 m³?
+
+**Paso 1. Caudal.** $Q = \pi \cdot 0.01^2 \cdot 2 = 6.28 \times 10^{-4}$ m³/s.
+
+**Paso 2. Boquilla.** $v_2 = v_1\,\dfrac{A_1}{A_2} = 2 \cdot \left(\dfrac{0.01}{0.0025}\right)^2 = 2 \cdot 16 = 32$ m/s.
+
+**Paso 3. Balde.** El caudal no cambia con la boquilla: $t = \dfrac{0.01}{6.28 \times 10^{-4}} = 15.9$ s.
+
+**Comprobación.** En la boquilla: $\pi \cdot 0.0025^2 \cdot 32 = 6.28 \times 10^{-4}$ m³/s, el mismo caudal.
+
+**Respuesta:** a) $\boxed{6.28 \times 10^{-4}\ \text{m}^3/\text{s}}$ b) $\boxed{32\ \text{m/s}}$ c) $\boxed{15.9\ \text{s}}$
+
+## Errores comunes
+
+:::cuidado
+- **Usar la razón de radios en vez de la de áreas.** Con la mitad del radio, la rapidez es cuatro veces mayor, no dos.
+- **Pensar que la boquilla aumenta el caudal.** Sale más rápido, pero el mismo volumen por segundo.
+- **Usar la continuidad con gases que se comprimen.** $A_1 v_1 = A_2 v_2$ supone densidad constante.
+:::
+
+## En la práctica
+
+:::practica
+Los ríos corren más lento donde son anchos y profundos, y más rápido en los estrechos y en los rápidos. Y los aspersores de riego usan boquillas pequeñas para que el agua salga rápido y llegue lejos.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+Un río de 20 m de ancho y 2 m de profundidad corre a 1.5 m/s. Más abajo mide 10 m de ancho y 3 m de profundidad. Toma la sección como un rectángulo y la rapidez como la misma en toda ella. ¿Cuál es el caudal y a qué rapidez corre en el tramo angosto?
+
+:::solucion
+**Paso 1. Caudal.** $Q = 20 \cdot 2 \cdot 1.5 = 60$ m³/s.
+
+**Paso 2. Tramo angosto.** $v_2 = \dfrac{Q}{A_2} = \dfrac{60}{10 \cdot 3} = 2$ m/s.
+
+**Comprobación.** El área bajó de 40 a 30 m², así que la rapidez sube en la razón $\dfrac{40}{30}$: $1.5 \cdot \dfrac{4}{3} = 2$ m/s.
+
+**Respuesta:** $\boxed{Q = 60\ \text{m}^3/\text{s};\ v_2 = 2\ \text{m/s}}$
+:::
+
+### Ejercicio 2 (nivel 2)
+
+En una arteria, una placa reduce el área de la sección a un tercio. Si tratas la sangre como un fluido ideal, como aproximación, ¿cuánto cambia su rapidez en ese tramo?
+
+:::solucion
+**Paso 1.** $v_2 = v_1\,\dfrac{A_1}{A_2} = v_1 \cdot 3$.
+
+**Comprobación.** $A_1 v_1 = \dfrac{A_1}{3} \cdot 3v_1$: el caudal es el mismo.
+
+**Respuesta:** $\boxed{\text{la rapidez se triplica}}$
+:::
+
+### Ejercicio 3 (nivel 2)
+
+Un tubo se parte en dos ramas iguales, cada una con la mitad del diámetro del tubo. ¿Cuántas veces más rápido va el fluido en cada rama?
+
+:::solucion
+**Paso 1. Área de una rama.** Con la mitad del diámetro, el área es $\left(\dfrac{1}{2}\right)^2 = \dfrac{1}{4}$ de la del tubo.
+
+**Paso 2. Continuidad con dos salidas.** $A v = 2 \cdot \dfrac{A}{4}\,v_{\text{rama}}$, así que $v_{\text{rama}} = 2v$.
+
+**Comprobación.** Las dos ramas juntas tienen la mitad del área del tubo; por eso el fluido va al doble.
+
+**Respuesta:** $\boxed{2\ \text{veces}}$
+:::
+
+## Resumen
+
+- Fluido ideal: incompresible, sin viscosidad y con flujo estable.
+- Caudal $Q = Av$, en m³/s.
+- Continuidad: $A_1 v_1 = A_2 v_2$; donde el tubo se angosta, el fluido va más rápido.

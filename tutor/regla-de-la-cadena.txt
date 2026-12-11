@@ -1,0 +1,148 @@
+# Regla de la cadena
+
+En esta lección aprendes a derivar una composición, como $(3x^2 + 1)^5$ o $\sin(x^2)$. Es la regla que más se usa del cálculo: casi toda función real es una función dentro de otra. Con ella ya no hace falta desarrollar potencias para derivarlas.
+
+## La idea
+
+Si $u$ cambia 3 veces más rápido que $x$, y $y$ cambia 2 veces más rápido que $u$, entonces $y$ cambia $2 \cdot 3 = 6$ veces más rápido que $x$. Las razones de cambio se multiplican a lo largo de la cadena.
+
+:::analogia
+Es como un juego de engranajes. Si el primero hace girar al segundo 3 veces más rápido, y el segundo hace girar al tercero 2 veces más rápido, el tercero gira 6 veces más rápido que el primero. Cada engranaje es una función de la cadena, y su factor es su derivada.
+:::
+
+## Cómo se escribe
+
+Sea $y = f(g(x))$, con $g$ la función de dentro y $f$ la de fuera, como en "Composición de funciones". Si $g$ es derivable en $x$ y $f$ es derivable en $g(x)$:
+
+$$ \frac{d}{dx}\big[f(g(x))\big] = f'(g(x)) \cdot g'(x) $$
+
+En palabras: la derivada de la de fuera, evaluada en la de dentro (sin tocar lo de dentro), por la derivada de la de dentro.
+
+**Con Leibniz.** Si $y = f(u)$ y $u = g(x)$:
+
+$$ \frac{dy}{dx} = \frac{dy}{du} \cdot \frac{du}{dx} $$
+
+Parece que las $du$ se cancelan como en una fracción. No es una fracción, pero la notación ayuda a recordar la regla.
+
+### Casos que aparecen siempre
+
+| Función | Derivada |
+|---|---|
+| $[g(x)]^n$ | $n[g(x)]^{n-1} \cdot g'(x)$ |
+| $\sin(g(x))$ | $\cos(g(x)) \cdot g'(x)$ |
+| $\cos(g(x))$ | $-\sin(g(x)) \cdot g'(x)$ |
+| $\sqrt{g(x)}$ | $\dfrac{g'(x)}{2\sqrt{g(x)}}$ |
+
+### Cadena de tres o más
+
+Si hay una función dentro de otra dentro de otra, se deriva de fuera hacia dentro y se multiplican todas: $\big(f(g(h(x)))\big)' = f'(g(h(x))) \cdot g'(h(x)) \cdot h'(x)$.
+
+:::idea
+$\big(f(g(x))\big)' = f'(g(x)) \cdot g'(x)$: se deriva la de fuera dejando intacto lo de dentro, y se multiplica por la derivada de lo de dentro. Con Leibniz, $\dfrac{dy}{dx} = \dfrac{dy}{du} \cdot \dfrac{du}{dx}$.
+:::
+
+## Ejemplo guiado
+
+**Enunciado.** Deriva $(3x^2 + 1)^5$ y $\sin(x^2)$.
+
+**Paso 1. Primera, fuera y dentro.** Fuera, $u^5$; dentro, $u = 3x^2 + 1$.
+
+**Paso 2. Primera, derivar.** Fuera: $5u^4 = 5(3x^2 + 1)^4$. Dentro: $6x$. Producto: $30x(3x^2 + 1)^4$.
+
+**Paso 3. Segunda, fuera y dentro.** Fuera, $\sin u$; dentro, $u = x^2$.
+
+**Paso 4. Segunda, derivar.** $\cos(x^2) \cdot 2x$.
+
+**Comprobación.** En $x = 0$ la primera da 0. Con la definición y $h = 0.001$: $\dfrac{(1 + 3 \cdot 10^{-6})^5 - 1}{0.001} \approx 0.015$, cerca de 0. En $x = 1$ la segunda da $2\cos 1 \approx 1.0806$, y $\dfrac{\sin(1.001^2) - \sin 1}{0.001} \approx 1.0795$.
+
+**Respuesta:** $\boxed{30x(3x^2 + 1)^4}$ y $\boxed{2x\cos(x^2)}$
+
+## Errores comunes
+
+:::cuidado
+- **Olvidar la derivada de dentro.** $(\sin(x^2))' = \cos(x^2)$ está incompleto: falta $\cdot 2x$.
+- **Derivar también lo de dentro de la de fuera.** En $f'(g(x))$, lo de dentro se copia tal cual: $\cos(x^2)$, no $\cos(2x)$.
+- **Confundir $\sin(x^2)$ con $\sin^2 x$.** El primero es seno de $x^2$; el segundo es $(\sin x)^2$, con el seno dentro.
+- **Parar antes de tiempo en una cadena de tres.** Cada capa aporta su factor.
+:::
+
+## En la práctica
+
+:::practica
+Si la temperatura de una pieza depende de su posición y la pieza se mueve, el ritmo con que cambia la temperatura que siente es el ritmo con que cambia la temperatura con la posición por la velocidad. Es la regla de la cadena. En "Razones de cambio relacionadas" se usa en cada problema, y las redes neuronales la aplican millones de veces para aprender.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+Deriva $(2x - 5)^7$.
+
+:::solucion
+**Paso 1.** Fuera, $7u^6$; dentro, $2$. Producto: $7(2x - 5)^6 \cdot 2$.
+
+**Comprobación.** Con exponente 2 sería $2(2x - 5) \cdot 2 = 8x - 20$, igual que desarrollar $4x^2 - 20x + 25$ y derivar.
+
+**Respuesta:** $\boxed{14(2x - 5)^6}$
+:::
+
+### Ejercicio 2 (nivel 1)
+
+Deriva $\sqrt{3x^2 + 1}$.
+
+:::solucion
+**Paso 1.** $\dfrac{1}{2\sqrt{3x^2 + 1}} \cdot 6x$.
+
+**Comprobación.** En $x = 0$ da 0, y la función tiene ahí su valor más bajo, 1.
+
+**Respuesta:** $\boxed{\dfrac{3x}{\sqrt{3x^2 + 1}}}$
+:::
+
+### Ejercicio 3 (nivel 2)
+
+Deriva $\cos^3 x$.
+
+:::solucion
+**Paso 1. Fuera y dentro.** $\cos^3 x = (\cos x)^3$: fuera, $u^3$; dentro, $\cos x$.
+
+**Paso 2.** $3(\cos x)^2 \cdot (-\sin x)$.
+
+**Comprobación.** En $x = 0$ da 0: el coseno tiene ahí su cima, y su cubo también.
+
+**Respuesta:** $\boxed{-3\cos^2 x\sin x}$
+:::
+
+### Ejercicio 4 (nivel 2)
+
+Deriva $\sin\sqrt{x}$.
+
+:::solucion
+**Paso 1.** Fuera, $\sin u$, que da $\cos\sqrt{x}$. Dentro, $\sqrt{x}$, que da $\dfrac{1}{2\sqrt{x}}$.
+
+**Comprobación.** En $x = \dfrac{\pi^2}{4}$, $\sqrt{x} = \dfrac{\pi}{2}$ y $\cos\dfrac{\pi}{2} = 0$: la función llega ahí a su máximo, 1.
+
+**Respuesta:** $\boxed{\dfrac{\cos\sqrt{x}}{2\sqrt{x}}}$
+:::
+
+### Ejercicio 5 (nivel 3)
+
+Deriva $(1 + \sin 2x)^3$.
+
+:::solucion
+**Paso 1. Tres capas.** Fuera, $u^3$. En medio, $1 + \sin v$. Dentro, $v = 2x$.
+
+**Paso 2.** Fuera: $3(1 + \sin 2x)^2$. En medio: $\cos 2x$. Dentro: 2.
+
+**Paso 3.** Producto: $3(1 + \sin 2x)^2 \cdot \cos 2x \cdot 2$.
+
+**Comprobación.** En $x = 0$: $3 \cdot 1 \cdot 1 \cdot 2 = 6$. Con $h = 0.001$: $\dfrac{(1 + \sin 0.002)^3 - 1}{0.001} \approx 6.012$.
+
+**Respuesta:** $\boxed{6\cos 2x\,(1 + \sin 2x)^2}$
+:::
+
+## Resumen
+
+- $\big(f(g(x))\big)' = f'(g(x)) \cdot g'(x)$.
+- Con Leibniz: $\dfrac{dy}{dx} = \dfrac{dy}{du} \cdot \dfrac{du}{dx}$.
+- Lo de dentro se copia sin cambiar en la derivada de fuera.
+- Con varias capas, un factor por capa, de fuera hacia dentro.

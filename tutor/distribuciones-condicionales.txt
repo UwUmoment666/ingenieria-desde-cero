@@ -1,0 +1,150 @@
+# Distribuciones condicionales e independencia
+
+Si sabes que una placa salió con un defecto de soldadura, ¿cambia lo que esperas de sus defectos de pintura? Si cambia, las dos variables están relacionadas; si no, son independientes. En esta lección llevas a las variables aleatorias lo que viste en "Probabilidad condicional" y "Eventos independientes".
+
+## La idea
+
+Saber que $Y = y$ deja una sola fila de la tabla conjunta. Esa fila no suma 1, sino $h(y)$. Si la divides entre $h(y)$, se vuelve una distribución: la de $X$ cuando ya sabes que $Y = y$. Es la misma cuenta de $P(A \mid B) = P(A \cap B)/P(B)$, celda por celda.
+
+Dos variables son **independientes** cuando saber el valor de una no cambia la distribución de la otra. Eso pasa exactamente cuando cada celda de la conjunta es el producto de sus dos marginales, como en $P(A \cap B) = P(A)\,P(B)$ para eventos.
+
+:::analogia
+Es como filtrar una hoja de cálculo: dejas solo las filas con $Y = y$ y recalculas los porcentajes sobre ese grupo. Si los porcentajes del grupo son los mismos que los de toda la hoja, $Y$ no te dice nada sobre $X$.
+:::
+
+## Cómo se escribe
+
+La **distribución condicional** de $X$ dado $Y = y$, para $h(y) > 0$, y la de $Y$ dado $X = x$, para $g(x) > 0$:
+
+$$ f(x \mid y) = \frac{f(x, y)}{h(y)} \qquad f(y \mid x) = \frac{f(x, y)}{g(x)} $$
+
+Las fórmulas son las mismas para variables discretas (con la tabla) y continuas (con la densidad conjunta). En el caso continuo, $f(y \mid x)$ es una densidad en $y$ y las probabilidades se calculan integrándola.
+
+$X$ y $Y$ son **independientes** si
+
+$$ f(x, y) = g(x)\,h(y) \quad \text{para todos los } (x, y) $$
+
+Basta un punto donde no se cumpla para que no lo sean. Si son independientes, $f(y \mid x) = h(y)$: la condición no cambia nada.
+
+:::idea
+$f(y \mid x) = f(x, y)/g(x)$: la conjunta con $x$ fijo, dividida entre la marginal. $X$ y $Y$ son independientes si $f(x, y) = g(x)\,h(y)$ en todos los puntos.
+:::
+
+## Ejemplo guiado
+
+**Enunciado.** Con la tabla de defectos de "Distribución conjunta de dos variables discretas" ($X$ pintura en las columnas, $Y$ soldadura en las filas), halla la distribución de $X$ dado $Y = 1$ y decide si $X$ y $Y$ son independientes.
+
+| | $x = 0$ | $x = 1$ | $x = 2$ |
+|---|---|---|---|
+| $y = 0$ | 0.30 | 0.20 | 0.10 |
+| $y = 1$ | 0.15 | 0.15 | 0.10 |
+
+**Paso 1.** La fila $y = 1$ suma $h(1) = 0.4$.
+
+**Paso 2.** Se divide cada celda de esa fila entre 0.4:
+
+$$ f(0 \mid 1) = \frac{0.15}{0.4} = 0.375 \qquad f(1 \mid 1) = \frac{0.15}{0.4} = 0.375 \qquad f(2 \mid 1) = \frac{0.10}{0.4} = 0.25 $$
+
+**Paso 3.** Independencia: las marginales eran $g(0) = 0.45$ y $h(0) = 0.6$. En la celda $(0, 0)$, $g(0)\,h(0) = 0.27$, pero $f(0, 0) = 0.30$. No coinciden.
+
+**Comprobación.** La condicional suma $0.375 + 0.375 + 0.25 = 1$. Y es distinta de la marginal $g = 0.45,\ 0.35,\ 0.20$: con un defecto de soldadura, es más probable tener defectos de pintura.
+
+**Respuesta:** $\boxed{f(x \mid y = 1) = 0.375,\ 0.375,\ 0.25}$ y $\boxed{X \text{ y } Y \text{ no son independientes}}$.
+
+## Errores comunes
+
+:::cuidado
+- **Dividir entre la marginal equivocada.** Dado $Y = y$ se divide entre $h(y)$, la suma de esa fila, no entre $g(x)$.
+- **Concluir independencia con una sola celda.** Una celda que cumple $f = g\,h$ no basta; hay que revisar todas. Para negar la independencia sí basta una.
+- **Confundir independientes con excluyentes.** Igual que con eventos: son ideas distintas.
+- **Olvidar el rango en el caso continuo.** $f(y \mid x)$ vale solo donde $f(x, y) > 0$; fuera, es 0.
+:::
+
+## En la práctica
+
+:::practica
+Suponer independencia simplifica mucho las cuentas, y muchos cálculos de confiabilidad la suponen entre componentes. Antes de usarla, pregúntate si hay una causa común: dos componentes que comparten la misma fuente o el mismo ambiente caliente pueden fallar juntos, y entonces el producto de las marginales subestima el riesgo.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+Con la tabla del ejemplo guiado, halla la distribución de $Y$ dado $X = 2$.
+
+:::solucion
+**Paso 1.** La columna $x = 2$ suma $g(2) = 0.10 + 0.10 = 0.20$.
+
+**Paso 2.** $f(0 \mid 2) = 0.10/0.20 = 0.5$ y $f(1 \mid 2) = 0.10/0.20 = 0.5$.
+
+**Comprobación.** Suman 1.
+
+**Respuesta:** $\boxed{f(y \mid x = 2) = 0.5,\ 0.5}$
+:::
+
+### Ejercicio 2 (nivel 2)
+
+¿Son independientes $X$ y $Y$ con esta distribución conjunta?
+
+| | $x = 0$ | $x = 1$ |
+|---|---|---|
+| $y = 1$ | 0.12 | 0.28 |
+| $y = 2$ | 0.18 | 0.42 |
+
+:::solucion
+**Paso 1.** Marginales: $g(0) = 0.30$, $g(1) = 0.70$; $h(1) = 0.40$, $h(2) = 0.60$.
+
+**Paso 2.** Productos: $0.3 \cdot 0.4 = 0.12$, $0.7 \cdot 0.4 = 0.28$, $0.3 \cdot 0.6 = 0.18$ y $0.7 \cdot 0.6 = 0.42$. Coinciden con las cuatro celdas.
+
+**Comprobación.** $f(x \mid y = 1) = 0.12/0.4,\ 0.28/0.4 = 0.3,\ 0.7$, igual que $g$: saber $Y$ no cambia nada.
+
+**Respuesta:** $\boxed{\text{Sí son independientes}}$.
+:::
+
+### Ejercicio 3 (nivel 2)
+
+Con $f(x, y) = x + y$ en el cuadrado unidad, de "Densidad conjunta de dos variables continuas", halla $f(y \mid x)$.
+
+:::solucion
+**Paso 1.** La marginal era $g(x) = x + 1/2$.
+
+**Paso 2.** $f(y \mid x) = \dfrac{x + y}{x + 1/2}$, para $0 < y < 1$, con $0 < x < 1$ fijo.
+
+**Comprobación.** $\displaystyle\int_0^1 \frac{x + y}{x + 1/2}\,dy = \frac{x + 1/2}{x + 1/2} = 1$.
+
+**Respuesta:** $\boxed{f(y \mid x) = \dfrac{x + y}{x + 1/2}}$, $0 < y < 1$.
+:::
+
+### Ejercicio 4 (nivel 2)
+
+¿Son independientes $X$ y $Y$ con densidad $f(x, y) = 4xy$ en el cuadrado unidad?
+
+:::solucion
+**Paso 1.** En "Densidad conjunta de dos variables continuas" salieron $g(x) = 2x$ y $h(y) = 2y$.
+
+**Paso 2.** $g(x)\,h(y) = 4xy = f(x, y)$ en todo el cuadrado, y fuera los dos lados valen 0.
+
+**Comprobación.** $f(y \mid x) = 4xy/(2x) = 2y = h(y)$: la condicional no depende de $x$.
+
+**Respuesta:** $\boxed{\text{Sí son independientes}}$.
+:::
+
+### Ejercicio 5 (nivel 3)
+
+Con $f(x, y) = x + y$ en el cuadrado unidad, calcula $P(Y > 0.5 \mid X = 0.25)$.
+
+:::solucion
+**Paso 1.** Con el ejercicio 3, $f(y \mid 0.25) = \dfrac{0.25 + y}{0.75}$.
+
+**Paso 2.** $\displaystyle\int_{0.5}^{1} \frac{0.25 + y}{0.75}\,dy = \frac{1}{0.75}\left(0.25 \cdot 0.5 + \frac{1 - 0.25}{2}\right) = \frac{0.125 + 0.375}{0.75} = \frac{2}{3}$.
+
+**Comprobación.** Pasa de 0.5 porque la densidad condicional crece con $y$: los valores grandes de $Y$ pesan más.
+
+**Respuesta:** $\boxed{P(Y > 0.5 \mid X = 0.25) = 2/3 \approx 0.6667}$
+:::
+
+## Resumen
+
+- $f(y \mid x) = f(x, y)/g(x)$ y $f(x \mid y) = f(x, y)/h(y)$, para discretas y continuas.
+- Independientes: $f(x, y) = g(x)\,h(y)$ en todos los puntos; una celda que falla basta para negarlo.
+- Si son independientes, la condicional es igual a la marginal.

@@ -1,0 +1,200 @@
+# Matriz jacobiana
+
+Hasta ahora derivaste funciones que dan un número, como $f(x, y)$, y funciones de una variable que dan un vector, como $\vec{r}(t)$. Falta el caso en que entran varias variables y sale un vector. En esta lección ordenas todas sus derivadas en una tabla, y ves que con esa tabla la regla de la cadena se escribe como una multiplicación.
+
+## La idea
+
+Un campo vectorial como $\vec{F}(x, y) = P(x, y)\,\hat{x} + Q(x, y)\,\hat{y}$ tiene dos componentes, y cada una se puede derivar respecto de $x$ y respecto de $y$. Son cuatro derivadas parciales. Ninguna sola describe cómo cambia $\vec{F}$; las cuatro juntas sí. Lo natural es ordenarlas en una tabla: una fila por componente, una columna por variable.
+
+:::analogia
+Piensa en una tienda que vende dos productos, y en sus ventas, que dependen del precio y de la publicidad. Para saber cómo responde el negocio no basta un número: necesitas cuánto cambia cada producto con cada causa. Una tabla de 2 × 2, con los productos en las filas y las causas en las columnas, lo dice todo de un vistazo.
+:::
+
+## Cómo se escribe
+
+Para $\vec{F}(x, y) = P\,\hat{x} + Q\,\hat{y}$, la **matriz jacobiana** es
+
+$$ \begin{bmatrix} P_x & P_y \\ Q_x & Q_y \end{bmatrix} $$
+
+La fila de arriba es la de $P$ y la de abajo la de $Q$; la primera columna deriva respecto de $x$ y la segunda respecto de $y$. Con tres componentes y tres variables, $\vec{F} = P\,\hat{x} + Q\,\hat{y} + R\,\hat{z}$, es una tabla de 3 × 3 con el mismo orden. Una función que da un número, $f(x, y)$, tiene una sola componente: su jacobiana es una fila, $\begin{bmatrix} f_x & f_y \end{bmatrix}$, las mismas entradas del gradiente.
+
+El **jacobiano** es el determinante de la jacobiana. Si el campo lleva $(u, v)$ a $(x, y)$, con $x = x(u, v)$ e $y = y(u, v)$, se escribe
+
+$$ \frac{\partial(x, y)}{\partial(u, v)} = \begin{vmatrix} x_u & x_v \\ y_u & y_v \end{vmatrix} $$
+
+Su valor absoluto dice cuánto se agranda un área chiquita al pasar de $(u, v)$ a $(x, y)$. Lo vas a usar en la Unidad 4, al cambiar de variables en una integral doble.
+
+**Producto de tablas.** Para multiplicar dos tablas, cada entrada del resultado es una fila de la primera por una columna de la segunda: se multiplican entrada por entrada, en orden, y se suma. Por ejemplo,
+
+$$ \begin{bmatrix} a & b \\ c & d \end{bmatrix} \begin{bmatrix} e & f \\ g & h \end{bmatrix} = \begin{bmatrix} ae + bg & af + bh \\ ce + dg & cf + dh \end{bmatrix} $$
+
+La entrada de la fila 1 y la columna 2, $af + bh$, sale de la fila $(a, b)$ y la columna $(f, h)$. Una fila de 1 × 2 por una tabla de 2 × 2 da una fila de 1 × 2.
+
+**La regla de la cadena.** Si $z = f(x, y)$ con $x = x(s, t)$ e $y = y(s, t)$, las dos fórmulas de la lección "Regla de la cadena en varias variables" son un solo producto:
+
+$$ \begin{bmatrix} \dfrac{\partial z}{\partial s} & \dfrac{\partial z}{\partial t} \end{bmatrix} = \begin{bmatrix} \dfrac{\partial z}{\partial x} & \dfrac{\partial z}{\partial y} \end{bmatrix} \begin{bmatrix} \dfrac{\partial x}{\partial s} & \dfrac{\partial x}{\partial t} \\ \dfrac{\partial y}{\partial s} & \dfrac{\partial y}{\partial t} \end{bmatrix} $$
+
+La primera entrada del resultado es $\dfrac{\partial z}{\partial x}\,\dfrac{\partial x}{\partial s} + \dfrac{\partial z}{\partial y}\,\dfrac{\partial y}{\partial s}$, la fórmula de siempre. Lo mismo vale para dos campos encadenados: la jacobiana de la composición es el producto de las jacobianas, la de fuera a la izquierda, cada una evaluada en su punto.
+
+:::idea
+La jacobiana ordena todas las parciales de un campo: una fila por componente, una columna por variable. Su determinante es el jacobiano. La regla de la cadena dice que la jacobiana de una composición es el producto de las jacobianas.
+:::
+
+## Ejemplo guiado
+
+### Ejemplo 1. Jacobiana y jacobiano en un punto
+
+**Enunciado.** Halla la jacobiana de $\vec{F}(x, y) = (x^2 - y^2)\,\hat{x} + 2xy\,\hat{y}$ en $(1, 2)$, y su determinante.
+
+**Paso 1. Las cuatro parciales.** $P = x^2 - y^2$ da $P_x = 2x$ y $P_y = -2y$. $Q = 2xy$ da $Q_x = 2y$ y $Q_y = 2x$.
+
+**Paso 2. Evaluar en $(1, 2)$.**
+
+$$ \begin{bmatrix} 2x & -2y \\ 2y & 2x \end{bmatrix} = \begin{bmatrix} 2 & -4 \\ 4 & 2 \end{bmatrix} $$
+
+**Paso 3. Determinante.** $2 \cdot 2 - (-4) \cdot 4 = 4 + 16 = 20$.
+
+**Comprobación.** En general el determinante es $4x^2 + 4y^2$; en $(1, 2)$, $4 + 16 = 20$.
+
+**Respuesta:** $\boxed{\begin{bmatrix} 2 & -4 \\ 4 & 2 \end{bmatrix}, \quad \text{determinante } 20}$
+
+### Ejemplo 2. Coordenadas polares
+
+**Enunciado.** Las polares llevan $(r, \theta)$ a $x = r\cos\theta$, $y = r\sin\theta$. Halla su jacobiano. Después, con $f(x, y) = x^2 + y^2$, halla $\dfrac{\partial f}{\partial r}$ y $\dfrac{\partial f}{\partial \theta}$ como producto de tablas.
+
+**Paso 1. Jacobiana.** Primera columna, derivadas respecto de $r$; segunda, respecto de $\theta$:
+
+$$ \begin{bmatrix} \cos\theta & -r\sin\theta \\ \sin\theta & r\cos\theta \end{bmatrix} $$
+
+**Paso 2. Jacobiano.** $\dfrac{\partial(x, y)}{\partial(r, \theta)} = r\cos^2\theta + r\sin^2\theta = r$.
+
+**Paso 3. Producto.** La jacobiana de $f$ es $\begin{bmatrix} 2x & 2y \end{bmatrix}$. Por la jacobiana de las polares:
+
+$$ \begin{bmatrix} 2x & 2y \end{bmatrix} \begin{bmatrix} \cos\theta & -r\sin\theta \\ \sin\theta & r\cos\theta \end{bmatrix} = \begin{bmatrix} 2x\cos\theta + 2y\sin\theta & -2xr\sin\theta + 2yr\cos\theta \end{bmatrix} $$
+
+**Paso 4. Volver a $r$ y $\theta$.** Con $x = r\cos\theta$ e $y = r\sin\theta$, la primera entrada es $2r\cos^2\theta + 2r\sin^2\theta = 2r$, y la segunda $-2r^2\cos\theta\sin\theta + 2r^2\sin\theta\cos\theta = 0$.
+
+**Comprobación.** En polares, $f = r^2$, que da $\dfrac{\partial f}{\partial r} = 2r$ y no depende de $\theta$.
+
+**Respuesta:** $\boxed{\dfrac{\partial(x, y)}{\partial(r, \theta)} = r, \quad \begin{bmatrix} \dfrac{\partial f}{\partial r} & \dfrac{\partial f}{\partial \theta} \end{bmatrix} = \begin{bmatrix} 2r & 0 \end{bmatrix}}$
+
+## Errores comunes
+
+:::cuidado
+- **Cambiar filas por columnas.** Cada fila es una componente y cada columna una variable. Si las cambias, el producto de la regla de la cadena sale mal.
+- **Multiplicar las tablas en el otro orden.** La jacobiana de la función de fuera va a la izquierda. Con tablas, el orden del producto importa.
+- **Evaluar las dos jacobianas en el mismo punto.** La de dentro se evalúa en el punto de partida; la de fuera, en el punto al que lo lleva la de dentro (ejercicio 5).
+- **Llamar jacobiano a la tabla.** La tabla es la jacobiana; el jacobiano es su determinante, un número o una función.
+:::
+
+## En la práctica
+
+:::practica
+Cuando un programa de simulación resuelve un sistema de ecuaciones no lineales, como el de un circuito con diodos o el de una estructura que se deforma, avanza a pasos y en cada paso usa la jacobiana del sistema para decidir hacia dónde corregir. Y el jacobiano de un cambio de coordenadas es lo que aparece cuando una integral se pasa a polares, cilíndricas o esféricas, como verás en la Unidad 4.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+Halla la jacobiana de $\vec{F}(x, y) = xy\,\hat{x} + (x + y)\,\hat{y}$ en $(2, 3)$ y su determinante.
+
+:::solucion
+**Paso 1.** $P = xy$ da $P_x = y$ y $P_y = x$. $Q = x + y$ da $Q_x = 1$ y $Q_y = 1$.
+
+**Paso 2.** En $(2, 3)$:
+
+$$ \begin{bmatrix} y & x \\ 1 & 1 \end{bmatrix} = \begin{bmatrix} 3 & 2 \\ 1 & 1 \end{bmatrix} $$
+
+**Paso 3.** Determinante: $3 \cdot 1 - 2 \cdot 1 = 1$.
+
+**Comprobación.** En general el determinante es $y - x$; en $(2, 3)$, $3 - 2 = 1$.
+
+**Respuesta:** $\boxed{\begin{bmatrix} 3 & 2 \\ 1 & 1 \end{bmatrix}, \quad \text{determinante } 1}$
+:::
+
+### Ejercicio 2 (nivel 2)
+
+Halla la jacobiana de $\vec{F}(x, y, z) = (x + y + z)\,\hat{x} + xy\,\hat{y} + yz\,\hat{z}$.
+
+:::solucion
+**Paso 1. Fila de $P = x + y + z$.** $P_x = 1$, $P_y = 1$, $P_z = 1$.
+
+**Paso 2. Fila de $Q = xy$.** $Q_x = y$, $Q_y = x$, $Q_z = 0$.
+
+**Paso 3. Fila de $R = yz$.** $R_x = 0$, $R_y = z$, $R_z = y$.
+
+**Comprobación.** En la segunda fila no aparece $z$, porque $Q$ no depende de $z$; por eso su tercera entrada es 0. Lo mismo con $x$ en la tercera fila.
+
+**Respuesta:** $\boxed{\begin{bmatrix} 1 & 1 & 1 \\ y & x & 0 \\ 0 & z & y \end{bmatrix}}$
+:::
+
+### Ejercicio 3 (nivel 2)
+
+Las coordenadas cilíndricas llevan $(r, \theta, z)$ a $x = r\cos\theta$, $y = r\sin\theta$, $z = z$. Halla su jacobiano.
+
+:::solucion
+**Paso 1.** Columnas: $r$, $\theta$ y $z$.
+
+$$ \begin{bmatrix} \cos\theta & -r\sin\theta & 0 \\ \sin\theta & r\cos\theta & 0 \\ 0 & 0 & 1 \end{bmatrix} $$
+
+**Paso 2.** Desarrollando por la primera fila:
+
+$$ \frac{\partial(x, y, z)}{\partial(r, \theta, z)} = \cos\theta\,(r\cos\theta \cdot 1 - 0 \cdot 0) - (-r\sin\theta)(\sin\theta \cdot 1 - 0 \cdot 0) + 0 = r\cos^2\theta + r\sin^2\theta = r $$
+
+**Comprobación.** El bloque de arriba a la izquierda es la jacobiana de las polares del ejemplo 2, y la altura $z$ no se estira: el jacobiano es el mismo $r$.
+
+**Respuesta:** $\boxed{\dfrac{\partial(x, y, z)}{\partial(r, \theta, z)} = r}$
+:::
+
+### Ejercicio 4 (nivel 2)
+
+Halla la jacobiana de $\vec{F}(x, y) = (2x + y)\,\hat{x} + (x - 3y)\,\hat{y}$ y su determinante.
+
+:::solucion
+**Paso 1.** $P_x = 2$, $P_y = 1$, $Q_x = 1$, $Q_y = -3$.
+
+**Paso 2.** La tabla no depende del punto:
+
+$$ \begin{bmatrix} 2 & 1 \\ 1 & -3 \end{bmatrix} $$
+
+**Paso 3.** Determinante: $2 \cdot (-3) - 1 \cdot 1 = -7$.
+
+**Comprobación.** Las componentes son de primer grado, así que todas sus parciales son constantes: la jacobiana tiene los mismos coeficientes de $x$ y de $y$, fila por fila.
+
+**Respuesta:** $\boxed{\begin{bmatrix} 2 & 1 \\ 1 & -3 \end{bmatrix}, \quad \text{determinante } -7}$
+:::
+
+### Ejercicio 5 (nivel 3)
+
+Sean $\vec{F}(u, v) = (u + v)\,\hat{x} + uv\,\hat{y}$ y $\vec{G}(x, y) = x^2\,\hat{x} + y^2\,\hat{y}$. Halla la jacobiana de la composición $\vec{F}(\vec{G}(x, y))$ en $(1, 2)$ como producto de tablas, y compruébala derivando la composición.
+
+:::solucion
+**Paso 1. Jacobiana de $\vec{G}$ en $(1, 2)$.**
+
+$$ \begin{bmatrix} 2x & 0 \\ 0 & 2y \end{bmatrix} = \begin{bmatrix} 2 & 0 \\ 0 & 4 \end{bmatrix} $$
+
+**Paso 2. El punto de $\vec{F}$.** $\vec{G}$ lleva $(1, 2)$ a $(u, v) = (1, 4)$.
+
+**Paso 3. Jacobiana de $\vec{F}$ en $(1, 4)$.**
+
+$$ \begin{bmatrix} 1 & 1 \\ v & u \end{bmatrix} = \begin{bmatrix} 1 & 1 \\ 4 & 1 \end{bmatrix} $$
+
+**Paso 4. Producto, la de fuera a la izquierda.**
+
+$$ \begin{bmatrix} 1 & 1 \\ 4 & 1 \end{bmatrix} \begin{bmatrix} 2 & 0 \\ 0 & 4 \end{bmatrix} = \begin{bmatrix} 1 \cdot 2 + 1 \cdot 0 & 1 \cdot 0 + 1 \cdot 4 \\ 4 \cdot 2 + 1 \cdot 0 & 4 \cdot 0 + 1 \cdot 4 \end{bmatrix} = \begin{bmatrix} 2 & 4 \\ 8 & 4 \end{bmatrix} $$
+
+**Comprobación.** La composición es $\vec{F}(\vec{G}(x, y)) = (x^2 + y^2)\,\hat{x} + x^2 y^2\,\hat{y}$. Su jacobiana es
+
+$$ \begin{bmatrix} 2x & 2y \\ 2xy^2 & 2x^2 y \end{bmatrix} $$
+
+y en $(1, 2)$ da $\begin{bmatrix} 2 & 4 \\ 8 & 4 \end{bmatrix}$, lo mismo.
+
+**Respuesta:** $\boxed{\begin{bmatrix} 2 & 4 \\ 8 & 4 \end{bmatrix}}$
+:::
+
+## Resumen
+
+- La jacobiana de un campo tiene una fila por componente y una columna por variable. La de una función que da un número es la fila $\begin{bmatrix} f_x & f_y \end{bmatrix}$.
+- El jacobiano $\dfrac{\partial(x, y)}{\partial(u, v)}$ es su determinante. En polares y en cilíndricas vale $r$.
+- La regla de la cadena: la jacobiana de una composición es el producto de las jacobianas, fila por columna, con la de fuera a la izquierda y cada una en su punto.

@@ -1,0 +1,492 @@
+# Ejercicios tipo examen: Unidad 5
+
+En esta unidad la pregunta casi nunca es "cómo se escribe", sino "qué colección uso". Una lista donde iba un conjunto deja pasar repetidos; un índice donde iba una clave da `KeyError`; dos filas que son la misma lista cambian juntas. Estos ocho problemas mezclan las cuatro colecciones y buscan esos errores a propósito.
+
+## Cómo usar esta página
+
+- Resuelve cada ejercicio en papel y después escríbelo en IDLE para ejecutarlo. Abre la solución solo cuando tu programa funcione o cuando lleves veinte minutos atascado en un literal.
+- Antes de escribir código, decide qué colección vas a usar y por qué.
+- Cada función lleva su docstring.
+- Todo se resuelve con lo de las Unidades 1 a 5.
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 3)
+
+Para cada situación, elige lista, tupla, conjunto o diccionario, di por qué y escribe la colección con los datos dados.
+
+a) Las coordenadas de un punto fijo del plano: x = 3, y = −2.
+
+b) Las lecturas de un sensor en el orden en que llegan: 20.5, 21.0, 20.5, 22.3. Van a llegar más.
+
+c) Los códigos de las materias aprobadas por un estudiante, para preguntar rápido si aprobó una: MATG1045, FISG1005, CCPG1043.
+
+d) El precio en dólares de cada producto de una tienda, para buscarlo por nombre: cuaderno 2.50, lápiz 0.40, regla 1.25.
+
+e) ¿Qué pasa si, con la colección de a), intentas cambiar la x a 4?
+
+:::solucion
+**Paso 1 (literales a a d).** El criterio es el de la primera lección de la unidad, "Colecciones: qué tienen en común y en qué se diferencian": orden, cambio, repetidos y forma de buscar.
+
+```python
+punto = (3, -2)
+lecturas = [20.5, 21.0, 20.5, 22.3]
+aprobadas = {"MATG1045", "FISG1005", "CCPG1043"}
+precios = {"cuaderno": 2.50, "lápiz": 0.40,
+           "regla": 1.25}
+lecturas.append(21.8)
+print(punto[0], lecturas[-1])
+print("CCPG1043" in aprobadas)
+print(precios["regla"])
+```
+
+```salida
+3 21.8
+True
+1.25
+```
+
+- a) **Tupla**: dos datos fijos, en un orden que importa (primero x, después y).
+- b) **Lista**: importa el orden, hay repetidos (20.5 dos veces) y crece con `append`.
+- c) **Conjunto**: un código no se repite y la pregunta es solo "¿está?", que `in` responde.
+- d) **Diccionario**: se busca por nombre, no por posición.
+
+**Paso 2 (literal e).** Una tupla no se puede cambiar:
+
+```python
+punto = (3, -2)
+punto[0] = 4
+```
+
+```salida
+TypeError: 'tuple' object does not support item assignment
+```
+
+Si el punto se mueve, se crea una tupla nueva: `punto = (4, punto[1])`.
+
+**Comprobación.** Cada colección guarda exactamente los datos dados, y la lista ahora tiene 5 lecturas.
+
+**Respuesta:** tupla, lista, conjunto y diccionario; cambiar la x da `TypeError`.
+:::
+
+### Ejercicio 2 (nivel 3)
+
+a) Escribe `calcular_media_y_desviacion(datos)`, que devuelva la media y la desviación estándar **poblacional** de una lista de números:
+
+$$\sigma = \sqrt{\frac{(x_1 - \bar{x})^2 + \dots + (x_n - \bar{x})^2}{n}}$$
+
+Pruébala con las lecturas de voltaje 4.8, 5.1, 5.0, 4.9 y 5.2 V, y muestra los dos resultados con cuatro decimales.
+
+b) ¿Qué pasa si alguien escribe `m, s, n = calcular_media_y_desviacion(lecturas)`?
+
+:::solucion
+**Paso 1 (literal a).** Primero la media; después un acumulador con los cuadrados de las diferencias; al final la raíz. La función devuelve las dos cosas en una tupla:
+
+```python
+import math
+
+
+def calcular_media_y_desviacion(datos):
+    """Devuelve la media y la desviación poblacional.
+
+    La desviación divide entre n, el número de datos.
+    """
+    n = len(datos)
+    media = sum(datos) / n
+    suma = 0
+    for x in datos:
+        suma += (x - media) ** 2
+    return media, math.sqrt(suma / n)
+
+
+lecturas = [4.8, 5.1, 5.0, 4.9, 5.2]  # V
+media, sigma = calcular_media_y_desviacion(lecturas)
+print(f"Media: {media:.4f} V")
+print(f"Desviación: {sigma:.4f} V")
+```
+
+```salida
+Media: 5.0000 V
+Desviación: 0.1414 V
+```
+
+**Paso 2 (literal b).** La función devuelve una tupla de **dos** valores, y se intenta repartir en tres variables:
+
+```python
+import math
+
+
+def calcular_media_y_desviacion(datos):
+    """Devuelve la media y la desviación poblacional."""
+    n = len(datos)
+    media = sum(datos) / n
+    suma = 0
+    for x in datos:
+        suma += (x - media) ** 2
+    return media, math.sqrt(suma / n)
+
+
+lecturas = [4.8, 5.1, 5.0, 4.9, 5.2]  # V
+m, s, n = calcular_media_y_desviacion(lecturas)
+```
+
+```salida
+ValueError: not enough values to unpack (expected 3, got 2)
+```
+
+**Comprobación.** Media: $25.0 / 5 = 5.0$. Diferencias: −0.2, 0.1, 0, −0.1 y 0.2; sus cuadrados suman $0.04 + 0.01 + 0 + 0.01 + 0.04 = 0.10$. Entonces $\sigma = \sqrt{0.10 / 5} = \sqrt{0.02} = 0.1414$ V.
+
+**Respuesta:** media $\boxed{5.0000\ \text{V}}$ y desviación $\boxed{0.1414\ \text{V}}$; con tres variables, `ValueError`.
+:::
+
+### Ejercicio 3 (nivel 3)
+
+En este ejemplo, una materia pide tres requisitos: Cálculo, Física y Programación. Un estudiante aprobó Cálculo, Programación, Química y Dibujo.
+
+a) Con conjuntos, muestra qué requisitos le faltan y si puede tomar la materia.
+
+b) Muestra qué materias aprobadas no son requisito.
+
+c) Si después aprueba Física, ¿qué cambia en a)?
+
+:::solucion
+**Paso 1 (literales a y b).** Lo que falta es la diferencia "requisitos menos aprobadas"; puede tomarla si esa diferencia está vacía. Las que sobran son la diferencia al revés. Son conjuntos de cadenas, así que se muestran con `sorted`:
+
+```python
+requisitos = {"Cálculo", "Física", "Programación"}
+aprobadas = {"Cálculo", "Programación",
+             "Química", "Dibujo"}
+faltan = requisitos - aprobadas
+print(sorted(faltan))
+print(len(faltan) == 0)
+print(sorted(aprobadas - requisitos))
+```
+
+```salida
+['Física']
+False
+['Dibujo', 'Química']
+```
+
+**Paso 2 (literal c).** Con `add`, Física entra en las aprobadas y la diferencia queda vacía:
+
+```python
+requisitos = {"Cálculo", "Física", "Programación"}
+aprobadas = {"Cálculo", "Programación",
+             "Química", "Dibujo"}
+aprobadas.add("Física")
+faltan = requisitos - aprobadas
+print(sorted(faltan))
+print(len(faltan) == 0)
+```
+
+```salida
+[]
+True
+```
+
+**Comprobación.** De los tres requisitos, Cálculo y Programación están aprobados: falta solo Física. Química y Dibujo están en las aprobadas y no en los requisitos.
+
+**Respuesta:** a) falta Física y no puede tomarla; b) Dibujo y Química; c) ya no falta nada y puede tomarla.
+:::
+
+### Ejercicio 4 (nivel 3)
+
+Un resistor tiene cuatro bandas: dos cifras, un multiplicador y la tolerancia. Usa el código de colores completo (negro 0, marrón 1, rojo 2, naranja 3, amarillo 4, verde 5, azul 6, violeta 7, gris 8, blanco 9) y, para la tolerancia, dorado 5 % y plateado 10 %.
+
+a) Escribe `calcular_rango(b1, b2, mult, tol)`, que devuelva el valor mínimo y el máximo del resistor, en ohmios. Pruébala con amarillo, violeta, rojo y dorado.
+
+b) Alguien escribe `"Rojo"` con mayúscula. ¿Qué pasa?
+
+c) Cambia la función para que, si algún color no está en el código, devuelva `(-1, -1)` en lugar de detenerse.
+
+:::solucion
+**Paso 1 (literal a).** Dos diccionarios, uno para las cifras y otro para la tolerancia. El valor nominal es $(10 \cdot c_1 + c_2) \cdot 10^{m}$, y la tolerancia lo abre hacia los dos lados:
+
+```python
+CODIGO = {"negro": 0, "marrón": 1, "rojo": 2,
+          "naranja": 3, "amarillo": 4, "verde": 5,
+          "azul": 6, "violeta": 7, "gris": 8,
+          "blanco": 9}
+TOLERANCIA = {"dorado": 5, "plateado": 10}  # %
+
+
+def calcular_rango(b1, b2, mult, tol):
+    """Devuelve el valor mínimo y máximo, en ohmios."""
+    cifras = 10 * CODIGO[b1] + CODIGO[b2]
+    valor = cifras * 10**CODIGO[mult]
+    margen = valor * TOLERANCIA[tol] / 100
+    return valor - margen, valor + margen
+
+
+minimo, maximo = calcular_rango("amarillo", "violeta",
+                                "rojo", "dorado")
+print(f"{minimo:.0f} a {maximo:.0f} ohmios")
+```
+
+```salida
+4465 a 4935 ohmios
+```
+
+**Paso 2 (literal b).** Las claves distinguen mayúsculas: `"Rojo"` no es `"rojo"`, y `CODIGO["Rojo"]` se detiene con:
+
+```salida
+KeyError: 'Rojo'
+```
+
+**Paso 3 (literal c).** Antes de calcular, se pregunta con `in` si cada color está en su diccionario:
+
+```python
+CODIGO = {"negro": 0, "marrón": 1, "rojo": 2,
+          "naranja": 3, "amarillo": 4, "verde": 5,
+          "azul": 6, "violeta": 7, "gris": 8,
+          "blanco": 9}
+TOLERANCIA = {"dorado": 5, "plateado": 10}  # %
+
+
+def calcular_rango(b1, b2, mult, tol):
+    """Valor mínimo y máximo en ohmios.
+
+    (-1, -1) si un color no está en el código.
+    """
+    for color in [b1, b2, mult]:
+        if color not in CODIGO:
+            return -1, -1
+    if tol not in TOLERANCIA:
+        return -1, -1
+    cifras = 10 * CODIGO[b1] + CODIGO[b2]
+    valor = cifras * 10**CODIGO[mult]
+    margen = valor * TOLERANCIA[tol] / 100
+    return valor - margen, valor + margen
+
+
+print(calcular_rango("Rojo", "violeta", "negro",
+                     "dorado"))
+print(calcular_rango("rojo", "violeta", "negro",
+                     "plateado"))
+```
+
+```salida
+(-1, -1)
+(24.3, 29.7)
+```
+
+**Comprobación.** Amarillo y violeta dan 47, y el multiplicador rojo, $10^2$: 4700 Ω, es decir 4.7 kΩ. El 5 % de 4700 es 235: de $4700 - 235 = 4465$ a $4700 + 235 = 4935$ Ω. Con rojo, violeta y negro: 27 Ω, y el 10 % es 2.7: de 24.3 a 29.7 Ω.
+
+**Respuesta:** de 4465 Ω a 4935 Ω; `"Rojo"` da `KeyError`; con la validación, devuelve `(-1, -1)`.
+:::
+
+### Ejercicio 5 (nivel 3)
+
+Un termómetro dio estas lecturas, en °C: 23.4, 24.6, 24.2, 23.8, 24.9, 25.1, 24.3 y 23.6.
+
+a) Redondea cada lectura al entero más cercano con una comprensión y cuenta cuántas veces sale cada valor con un diccionario.
+
+b) Encuentra el valor que más se repite, con la receta del máximo recorriendo `items()`.
+
+:::solucion
+**Paso 1 (literal a).** `round(x)` sin segundo argumento da un entero. Después, la receta de contar:
+
+```python
+lecturas = [23.4, 24.6, 24.2, 23.8,
+            24.9, 25.1, 24.3, 23.6]  # °C
+redondas = [round(x) for x in lecturas]
+print(redondas)
+cuenta = {}
+for t in redondas:
+    cuenta[t] = cuenta.get(t, 0) + 1
+print(cuenta)
+mas_comun = redondas[0]
+for valor, veces in cuenta.items():
+    if veces > cuenta[mas_comun]:
+        mas_comun = valor
+print(mas_comun, cuenta[mas_comun])
+```
+
+```salida
+[23, 25, 24, 24, 25, 25, 24, 24]
+{23: 1, 25: 3, 24: 4}
+24 4
+```
+
+**Paso 2 (literal b).** La receta del máximo guarda la **clave** del mejor hasta ahora y compara cuántas veces salió. Empieza con el primer valor redondeado, que seguro es una clave.
+
+**Comprobación.** Las lecturas 24.2, 23.8, 24.3 y 23.6 redondean a 24: cuatro veces. 24.6, 24.9 y 25.1 dan 25: tres veces. Solo 23.4 da 23. Total $4 + 3 + 1 = 8$.
+
+**Respuesta:** 24 °C, que sale 4 veces.
+:::
+
+### Ejercicio 6 (nivel 3)
+
+a) Escribe cada uno de estos ciclos como una lista por comprensión, y muestra las listas.
+
+```python
+potencias = []
+for n in range(5):
+    potencias.append(2 ** n)
+
+nombres = ["ana", "luis", "eva"]
+mayusculas = []
+for nombre in nombres:
+    mayusculas.append(nombre.upper())
+
+palabras = ["ley", "de", "ohm", "voltaje"]
+largas = []
+for p in palabras:
+    if len(p) > 3:
+        largas.append(p)
+```
+
+b) Este ciclo busca la **primera** lectura que pasa de 5 V y se detiene. ¿Conviene escribirlo como comprensión? ¿Por qué?
+
+```python
+lecturas = [3.2, 5.1, 4.9, 5.3]  # V
+for v in lecturas:
+    if v > 5:
+        print(v)
+        break
+```
+
+:::solucion
+**Paso 1 (literal a).** En cada caso, la expresión del `append` va primero y el `if`, si hay, al final:
+
+```python
+potencias = [2 ** n for n in range(5)]
+nombres = ["ana", "luis", "eva"]
+mayusculas = [nombre.upper() for nombre in nombres]
+palabras = ["ley", "de", "ohm", "voltaje"]
+largas = [p for p in palabras if len(p) > 3]
+print(potencias)
+print(mayusculas)
+print(largas)
+```
+
+```salida
+[1, 2, 4, 8, 16]
+['ANA', 'LUIS', 'EVA']
+['voltaje']
+```
+
+**Paso 2 (literal b).** No conviene. Una comprensión recorre **toda** la secuencia y no tiene `break`. `[v for v in lecturas if v > 5]` da `[5.1, 5.3]`, todas las que pasan, y para la primera habría que tomar `[0]`, que falla con `IndexError` si ninguna pasa. El ciclo con `break` es más claro y se detiene a tiempo.
+
+**Comprobación.** $2^0$ a $2^4$ son 1, 2, 4, 8 y 16. Solo "voltaje" tiene más de 3 letras: "ley" y "ohm" tienen exactamente 3.
+
+**Respuesta:** las tres comprensiones de arriba; el `break` se queda como ciclo.
+:::
+
+### Ejercicio 7 (nivel 3)
+
+Con la matriz `m = [[2, 1, 0], [3, 5, 1], [4, 0, 6]]`:
+
+a) Calcula la suma de cada fila, la suma de cada columna y la **traza**, que es la suma de la diagonal: `m[0][0] + m[1][1] + m[2][2]`.
+
+b) Un estudiante crea una tabla de ceros con `t = [[0] * 3] * 2` y cambia `t[0][0] = 1`. ¿Qué muestra `print(t)`? ¿Por qué, y cómo se arregla?
+
+:::solucion
+**Paso 1 (literal a).** Filas con una comprensión; columnas con una comprensión dentro de otra, que arma la columna `j` y la suma; la traza toma `m[i][i]`:
+
+```python
+m = [[2, 1, 0],
+     [3, 5, 1],
+     [4, 0, 6]]
+n = len(m)
+filas = [sum(fila) for fila in m]
+columnas = [sum([fila[j] for fila in m])
+            for j in range(n)]
+traza = sum([m[i][i] for i in range(n)])
+print(filas)
+print(columnas)
+print(traza)
+```
+
+```salida
+[3, 9, 10]
+[9, 6, 7]
+13
+```
+
+**Paso 2 (literal b).** `[0] * 3` crea una lista, y `* 2` pone **la misma lista** dos veces, como `y = x` en "Paso de parámetros: valores y referencias". Cambiar una fila cambia las dos:
+
+```python
+t = [[0] * 3] * 2
+t[0][0] = 1
+print(t)
+u = [[0] * 3 for i in range(2)]
+u[0][0] = 1
+print(u)
+```
+
+```salida
+[[1, 0, 0], [1, 0, 0]]
+[[1, 0, 0], [0, 0, 0]]
+```
+
+La comprensión ejecuta `[0] * 3` una vez por fila, así que cada fila es una lista distinta.
+
+**Comprobación.** Filas: $2 + 1 + 0 = 3$, $3 + 5 + 1 = 9$, $4 + 0 + 6 = 10$. Columnas: $2 + 3 + 4 = 9$, $1 + 5 + 0 = 6$, $0 + 1 + 6 = 7$. Las dos listas suman 22. Traza: $2 + 5 + 6 = 13$.
+
+**Respuesta:** filas `[3, 9, 10]`, columnas `[9, 6, 7]` y traza 13; en b) las dos filas cambian porque son la misma lista.
+:::
+
+### Ejercicio 8 (nivel 3)
+
+Guarda estos estudiantes como una lista de diccionarios con las claves `"nombre"`, `"carrera"` y `"notas"`:
+
+| Nombre | Carrera | Notas |
+|---|---|---|
+| Ana | Electricidad | 80, 70, 90 |
+| Luis | Mecánica | 60, 75, 66 |
+| Eva | Electricidad | 95, 85, 90 |
+| Juan | Telecomunicaciones | 70, 72, 80 |
+
+a) Añade a cada diccionario la clave `"promedio"` y muestra el promedio de cada estudiante.
+
+b) Encuentra el estudiante con el mejor promedio.
+
+c) Muestra, sin repetir y en orden alfabético, las carreras del grupo.
+
+:::solucion
+**Paso 1 (literal a).** Cada `e` del `for` es uno de los diccionarios de la lista, así que añadirle una clave cambia ese registro:
+
+```python
+curso = [
+    {"nombre": "Ana", "carrera": "Electricidad",
+     "notas": [80, 70, 90]},
+    {"nombre": "Luis", "carrera": "Mecánica",
+     "notas": [60, 75, 66]},
+    {"nombre": "Eva", "carrera": "Electricidad",
+     "notas": [95, 85, 90]},
+    {"nombre": "Juan", "carrera": "Telecomunicaciones",
+     "notas": [70, 72, 80]},
+]
+for e in curso:
+    e["promedio"] = sum(e["notas"]) / len(e["notas"])
+    print(f"{e['nombre']:<5}{e['promedio']:>6.1f}")
+
+mejor = curso[0]
+for e in curso:
+    if e["promedio"] > mejor["promedio"]:
+        mejor = e
+print(mejor["nombre"])
+
+carreras = {e["carrera"] for e in curso}
+print(sorted(carreras))
+```
+
+```salida
+Ana    80.0
+Luis   67.0
+Eva    90.0
+Juan   74.0
+Eva
+['Electricidad', 'Mecánica', 'Telecomunicaciones']
+```
+
+**Paso 2 (literal b).** La receta del máximo, pero `mejor` guarda el diccionario entero, y se compara la clave `"promedio"`.
+
+**Paso 3 (literal c).** Una comprensión con llaves arma un **conjunto**, que quita la segunda Electricidad; `sorted` lo ordena. Dentro de la f-string, las claves van con comillas simples, porque la f-string ya usa las dobles.
+
+**Comprobación.** Ana: $240/3 = 80$; Luis: $201/3 = 67$; Eva: $270/3 = 90$; Juan: $222/3 = 74$. El mayor es 90, de Eva. Las carreras distintas son tres.
+
+**Respuesta:** promedios 80.0, 67.0, 90.0 y 74.0; el mejor es Eva; carreras Electricidad, Mecánica y Telecomunicaciones.
+:::

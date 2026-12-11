@@ -1,0 +1,170 @@
+# El potencial de varias cargas y de un anillo
+
+En esta lección calculas el potencial que producen cargas puntuales y cargas repartidas. Vas a ver la gran ventaja del potencial sobre el campo: es un número, no un vector. Las sumas se hacen sin componentes, y las integrales salen más cortas.
+
+## La idea
+
+Una carga puntual $Q$ hace un potencial en su alrededor que solo depende de la distancia. Es alto y positivo cerca de una carga positiva, y bajo y negativo cerca de una negativa.
+
+Con varias cargas, el potencial en un punto es la suma de los potenciales de cada una. Como son números con signo, no hay que descomponer nada: se suman y listo. Eso hace que, para una carga repartida, la integral del potencial sea mucho más sencilla que la del campo.
+
+:::analogia
+Sumar campos es como sumar empujones: importa hacia dónde va cada uno. Sumar potenciales es como sumar las alturas que aporta cada montón de tierra a un punto del terreno: solo cuánto, con signo si es un hoyo.
+:::
+
+## Cómo se escribe
+
+El potencial de una carga puntual $Q$ a una distancia $r$, con el cero en el infinito, sale de dividir la energía de la lección "Energía potencial eléctrica" entre la carga de prueba:
+
+$$ V = \frac{1}{4\pi\varepsilon_0}\,\frac{Q}{r} $$
+
+La carga va con su signo. Con varias cargas, se suman:
+
+$$ V = \frac{1}{4\pi\varepsilon_0}\left(\frac{Q_1}{r_1} + \frac{Q_2}{r_2} + \cdots\right) $$
+
+donde cada $r_i$ es la distancia de la carga $Q_i$ al punto.
+
+### Un anillo
+
+Para una carga repartida, cada trocito $dq$ aporta $\dfrac{1}{4\pi\varepsilon_0}\dfrac{dq}{r}$. En un punto del eje de un anillo de radio $a$, todos los trocitos están a la misma distancia $\sqrt{x^2 + a^2}$, así que la integral solo suma las cargas:
+
+$$ V = \frac{1}{4\pi\varepsilon_0}\,\frac{Q}{\sqrt{x^2 + a^2}} $$
+
+Compárala con la del campo de la lección "Campo de un anillo y de un disco": aquí no hubo que ver qué componentes se anulan.
+
+:::idea
+El potencial de una carga puntual es $V = \dfrac{1}{4\pi\varepsilon_0}\dfrac{Q}{r}$, con signo. El de varias cargas, o de una carga repartida, es la suma de números de cada parte, sin componentes.
+:::
+
+## Ejemplo guiado
+
+### Ejemplo 1. Dos cargas puntuales
+
+**Enunciado.** Hay $+4$ nC en el origen y $-2$ nC en (6, 0) cm. ¿Cuál es el potencial en P = (0, 8) cm?
+
+![Dos cargas y el punto P](fig-potencial-de-cargas-y-distribuciones-01.svg)
+<!-- FIGURA:
+Tipo: diagrama en el plano, ancho 340.
+Elementos: ejes x e y con el origen abajo a la izquierda, escala 25 unidades por centímetro. Una carga puntual con + dentro en el origen, otra con − dentro en (6, 0) cm y un punto negro pequeño en (0, 8) cm. Una cota punteada del origen a P, sobre el eje y, y otra de la carga negativa a P, en diagonal, cada una con una marca corta en sus extremos.
+Valores: "6 cm" bajo el eje x entre las dos cargas. "8 cm" junto a la cota vertical y "10 cm" junto a la diagonal.
+Flechas: ninguna.
+Etiquetas: "+4 nC" junto a la carga del origen, "−2 nC" junto a la otra, "P" junto al punto.
+-->
+
+**Paso 1. Distancias.** De la primera a P: 8 cm. De la segunda a P: $\sqrt{6^2 + 8^2} = 10$ cm.
+
+**Paso 2. Suma con signo.** $V_P = (8.988 \times 10^9)\left(\dfrac{4 \times 10^{-9}}{0.08} + \dfrac{-2 \times 10^{-9}}{0.1}\right) = (8.988 \times 10^9)(3 \times 10^{-8}) = 269.6$ V.
+
+**Comprobación.** Por separado: la positiva aporta 449.4 V y la negativa $-179.8$ V; $449.4 - 179.8 = 269.6$ V.
+
+**Respuesta:** $\boxed{V_P = 270\ \text{V}}$
+
+### Ejemplo 2. Anillo
+
+**Enunciado.** Un anillo de 3 cm de radio tiene 5 nC. ¿Cuál es el potencial en su eje a 4 cm del centro?
+
+**Paso 1.** $\sqrt{0.04^2 + 0.03^2} = 0.05$ m.
+
+**Paso 2.** $V = \dfrac{(8.988 \times 10^9)(5 \times 10^{-9})}{0.05} = 898.8$ V.
+
+**Comprobación.** Todo el anillo está a 5 cm de P: es como si sus 5 nC fueran una carga puntual a 5 cm, $44.94/0.05 = 898.8$ V. Para el potencial eso es exacto; para el campo no lo era.
+
+**Respuesta:** $\boxed{V = 899\ \text{V}}$
+
+## Errores comunes
+
+:::cuidado
+- **Quitarle el signo a las cargas.** En el potencial las cargas van con su signo: una negativa resta.
+- **Descomponer el potencial en componentes.** Es un número, no un vector: se suma directo.
+- **Elevar la distancia al cuadrado.** El potencial va con $1/r$, no con $1/r^2$.
+- **Concluir que si $V = 0$ entonces $E = 0$.** El potencial puede ser cero en un punto donde el campo no lo es (ejercicio 2).
+:::
+
+## En la práctica
+
+:::practica
+Como el potencial es un número, los programas que calculan campos en aparatos eléctricos suelen calcular primero el potencial en una rejilla de puntos y sacar el campo de él después, como se hace en la lección "El campo a partir del potencial y las equipotenciales". En la lección "Potencial de distribuciones de carga" de Teoría Electromagnética se hacen estas integrales para líneas, superficies y volúmenes; es una buena lectura para profundizar.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+Tres cargas de $+1$ nC están en las esquinas de un triángulo equilátero de 10 cm de lado. ¿Cuál es el potencial en el centro del triángulo?
+
+:::solucion
+**Paso 1. Distancia.** Del centro a cada esquina: $\dfrac{0.1}{\sqrt{3}} = 0.05774$ m.
+
+**Paso 2. Suma.** $V = 3 \cdot \dfrac{(8.988 \times 10^9)(10^{-9})}{0.05774} = 3 \cdot 155.7 = 467.0$ V.
+
+**Comprobación.** Con el campo pasaría al revés: en el centro, los tres campos se anulan por simetría. El potencial no se anula porque los tres aportes son positivos.
+
+**Respuesta:** $\boxed{V = 467\ \text{V}}$
+:::
+
+### Ejercicio 2 (nivel 1)
+
+En las esquinas de un cuadrado hay $+2$ nC y $+2$ nC en las dos de arriba, y $-2$ nC y $-2$ nC en las dos de abajo. ¿Cuál es el potencial en el centro? ¿Es cero el campo ahí?
+
+:::solucion
+**Paso 1. Potencial.** Las cuatro están a la misma distancia del centro y sus cargas suman $2 + 2 - 2 - 2 = 0$: $V = 0$.
+
+**Paso 2. Campo.** Las dos positivas empujan una carga de prueba hacia abajo y las dos negativas la atraen hacia abajo. Las componentes horizontales se anulan y las verticales se suman: el campo apunta hacia abajo y no es cero.
+
+**Comprobación.** Por arriba del centro el potencial es positivo y por abajo, negativo: si cambia de un lado a otro, hay campo.
+
+**Respuesta:** $\boxed{V = 0,\ \text{pero } E \neq 0 \text{ (hacia abajo)}}$
+:::
+
+### Ejercicio 3 (nivel 2)
+
+El potencial en el eje de un disco de radio $R$ con densidad $\rho_S$ es $V = \dfrac{\rho_S}{2\varepsilon_0}\left(\sqrt{x^2 + R^2} - x\right)$. Calcúlalo para el disco de la lección "Campo de un anillo y de un disco", con $\dfrac{\rho_S}{2\varepsilon_0} = 500$ N/C y $R = 10$ cm, a 5 cm.
+
+:::solucion
+**Paso 1.** $\sqrt{0.05^2 + 0.1^2} = 0.1118$ m.
+
+**Paso 2.** $V = 500(0.1118 - 0.05) = 500 \cdot 0.06180 = 30.90$ V.
+
+**Comprobación.** Unidades: N/C por metro es N·m/C, que es J/C, que es V.
+
+**Respuesta:** $\boxed{V = 30.9\ \text{V}}$
+:::
+
+### Ejercicio 4 (nivel 2)
+
+¿Cuánto trabajo hay que hacer para traer lentamente una carga de $+1$ nC desde muy lejos hasta el punto P del ejemplo 1?
+
+:::solucion
+**Paso 1.** Muy lejos, $V = 0$. En P, $V = 269.6$ V.
+
+**Paso 2.** $W = q\,\Delta V = (10^{-9})(269.6) = 2.696 \times 10^{-7}$ J.
+
+**Comprobación.** Con la energía de cada pareja: la nueva carga con la de $+4$ nC, $\dfrac{(8.988 \times 10^9)(4 \times 10^{-18})}{0.08} = 4.494 \times 10^{-7}$ J; con la de $-2$ nC, $-1.798 \times 10^{-7}$ J. Suma: $2.696 \times 10^{-7}$ J.
+
+**Respuesta:** $\boxed{W = 0.270\ \mu\text{J}}$
+:::
+
+### Ejercicio 5 (nivel 3)
+
+Deduce el potencial en el eje de un disco de radio $R$ con densidad $\rho_S$, el del ejercicio 3, sumando anillos.
+
+:::solucion
+**Paso 1. Un anillo.** Radio $r$, ancho $dr$, carga $dq = \rho_S\,2\pi r\,dr$, a $\sqrt{x^2 + r^2}$ de P:
+
+$$ dV = \frac{1}{4\pi\varepsilon_0}\,\frac{\rho_S\,2\pi r\,dr}{\sqrt{x^2 + r^2}} = \frac{\rho_S}{2\varepsilon_0}\,\frac{r\,dr}{\sqrt{x^2 + r^2}} $$
+
+**Paso 2. La integral.** Con el cambio de variable $u = x^2 + r^2$, $du = 2r\,dr$, una antiderivada de $\dfrac{r}{\sqrt{x^2 + r^2}}$ es $\sqrt{x^2 + r^2}$:
+
+$$ V = \frac{\rho_S}{2\varepsilon_0}\sqrt{x^2 + r^2}\,\Big|_0^R = \frac{\rho_S}{2\varepsilon_0}\left(\sqrt{x^2 + R^2} - x\right) $$
+
+**Comprobación.** Derivando $\sqrt{x^2 + r^2}$ respecto a $r$ sale $\dfrac{r}{\sqrt{x^2 + r^2}}$, el integrando. Y lejos del disco: racionalizando, como en la lección "Factorizar y racionalizar" de Cálculo de una variable, $\sqrt{x^2 + R^2} - x = \dfrac{R^2}{\sqrt{x^2 + R^2} + x}$; con $x$ mucho mayor que $R$, el denominador es casi $2x$, y $V$ queda $\dfrac{\rho_S\pi R^2}{4\pi\varepsilon_0 x}$: una carga puntual con toda la carga del disco.
+
+**Respuesta:** $\boxed{V = \dfrac{\rho_S}{2\varepsilon_0}\left(\sqrt{x^2 + R^2} - x\right)}$
+:::
+
+## Resumen
+
+- Carga puntual: $V = \dfrac{1}{4\pi\varepsilon_0}\dfrac{Q}{r}$, con signo y cero en el infinito.
+- Varias cargas: se suman los potenciales como números.
+- Anillo, en el eje: $V = \dfrac{1}{4\pi\varepsilon_0}\dfrac{Q}{\sqrt{x^2 + a^2}}$.
+- $V = 0$ no quiere decir $E = 0$.

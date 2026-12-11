@@ -1,0 +1,160 @@
+# Problemas de aplicación con Laplace
+
+En la Unidad 3 resolviste resortes y circuitos con fuerzas suaves, como un seno o una constante. Pero muchas fuerzas reales se encienden de golpe, duran un rato y se apagan, o pegan un martillazo. Con coeficientes indeterminados habría que resolver cada tramo por separado y empalmar. Con la transformada de Laplace se resuelve todo de una vez.
+
+## La idea
+
+El método es el de "Transformada de una derivada y problemas de valor inicial": transformar, despejar, partir en fracciones e invertir. Lo nuevo es solo de dónde salen las ecuaciones. Un resorte da la ecuación de "Movimiento amortiguado" o la del forzado; un circuito RLC da la de "Circuito RLC en serie como ecuación de segundo orden". La fuerza se escribe con escalones o deltas, y Laplace se encarga de los empalmes.
+
+:::analogia
+Es como pagar una cuenta en una sola transferencia en vez de ir tramo por tramo a la ventanilla: la transformada junta todos los tramos en una sola cuenta y te devuelve el resultado completo.
+:::
+
+## Cómo se escribe
+
+**Resorte.** Con $v = \dfrac{dx}{dt}$ la velocidad:
+
+$$ m\frac{d^2x}{dt^2} + \beta\frac{dx}{dt} + kx = f(t), \qquad x(0),\ v(0) $$
+
+Al transformar, $\dfrac{dx}{dt}$ da $sX - x(0)$ y $\dfrac{d^2x}{dt^2}$ da $s^2X - s\,x(0) - v(0)$, por la tabla de la materia.
+
+**Circuito RLC en serie.** Se puede usar la ecuación en la carga $q$, o escribirla en la corriente $i$ dejando la integral:
+
+$$ L\frac{di}{dt} + Ri + \frac1C\int_0^t i(\sigma)\,d\sigma = \mathcal{E}(t), \qquad q(0) = 0 $$
+
+Se llama **ecuación integro-diferencial** porque tiene una derivada y una integral. La integral es la carga del capacitor, que empieza en 0. Con "Convolución y transformada de una integral", $\mathscr{L}\left\{\displaystyle\int_0^t i(\sigma)\,d\sigma\right\} = \dfrac{I(s)}{s}$, así que se transforma igual de fácil.
+
+**Fuerzas.** Una fuerza que se enciende en $t = a$ es $F_0\,\mathcal{U}(t - a)$; un pulso de $t = a$ a $t = b$ es $F_0\left[\mathcal{U}(t - a) - \mathcal{U}(t - b)\right]$; un golpe de impulso $P$ en $t_0$ es $P\,\delta(t - t_0)$.
+
+:::idea
+Escribe la fuerza con escalones y deltas, transforma la ecuación del resorte o del circuito con sus datos, despeja e invierte. Si el circuito está en la corriente, la integral se transforma dividiendo entre $s$.
+:::
+
+## Ejemplo guiado
+
+### Ejemplo 1. Un resorte que recibe una fuerza tarde
+
+**Enunciado.** Una masa de 1 kg cuelga de un resorte de $k = 4$ N/m, sin roce, en reposo en el equilibrio: $x(0) = 0$, $v(0) = 0$. En $t = \pi$ s se enciende una fuerza constante de 4 N. Halla $x(t)$.
+
+**Paso 1.** La ecuación es $\dfrac{d^2x}{dt^2} + 4x = 4\,\mathcal{U}(t - \pi)$.
+
+**Paso 2.** Transformada: $(s^2 + 4)X = \dfrac{4e^{-\pi s}}{s}$, así que $X = e^{-\pi s}\dfrac{4}{s(s^2 + 4)}$.
+
+**Paso 3.** Fracciones parciales: $\dfrac{4}{s(s^2 + 4)} = \dfrac1s - \dfrac{s}{s^2 + 4}$, cuya inversa es $1 - \cos 2t$.
+
+**Paso 4.** Con el segundo teorema de traslación: $x = \left[1 - \cos 2(t - \pi)\right]\mathcal{U}(t - \pi)$, y $\cos(2t - 2\pi) = \cos 2t$.
+
+**Comprobación.** Antes de $\pi$ la masa no se mueve. Desde $\pi$ oscila entre 0 y 2 m alrededor de 1 m, que es el nuevo equilibrio: $kx = 4$ da $x = 1$.
+
+**Respuesta:** $\boxed{x = (1 - \cos 2t)\,\mathcal{U}(t - \pi)\ \text{m}}$
+
+### Ejemplo 2. RLC con la ecuación integro-diferencial
+
+**Enunciado.** Un RLC en serie tiene $L = 1$ H, $R = 4$ Ω y $C = 0.2$ F. En $t = 0$ se conecta una fuente de 10 V, con $q(0) = 0$ e $i(0) = 0$. Halla $i(t)$.
+
+**Paso 1.** $\dfrac{di}{dt} + 4i + 5\displaystyle\int_0^t i(\sigma)\,d\sigma = 10$, porque $1/C = 5$.
+
+**Paso 2.** Transformada: $sI + 4I + \dfrac{5I}{s} = \dfrac{10}{s}$. Multiplicando por $s$: $(s^2 + 4s + 5)I = 10$.
+
+**Paso 3.** Completando el cuadrado: $I = \dfrac{10}{(s + 2)^2 + 1}$. Con el primer teorema de traslación, $i = 10e^{-2t}\sin t$.
+
+**Comprobación.** $i(0) = 0$. Además $\lambda = R/(2L) = 2$ y $\omega_0 = 1/\sqrt{LC} = \sqrt5$, así que $\lambda < \omega_0$: subamortiguado con $\omega_1 = \sqrt{5 - 4} = 1$, como sale.
+
+**Respuesta:** $\boxed{i = 10e^{-2t}\sin t\ \text{A}}$
+
+## Errores comunes
+
+:::cuidado
+- **Olvidar la condición $q(0) = 0$ en la forma integro-diferencial.** La integral desde 0 supone que el capacitor empieza descargado. Si no, hay que sumar $q(0)/C$ al voltaje del capacitor.
+- **Escribir el pulso como $F_0\,\mathcal{U}(t - a)$ solo.** Así la fuerza nunca se apaga. Falta restar el escalón del final.
+- **Confundir la fuerza constante con un golpe.** Una fuerza de 2 N que dura es $2\,\mathcal{U}(t - t_0)$; un golpe de impulso 2 N·s es $2\,\delta(t - t_0)$.
+:::
+
+## En la práctica
+
+:::practica
+En Análisis de redes eléctricas el mismo circuito se transforma elemento por elemento, sin escribir la ecuación primero. Aquí todo se hace en el tiempo para ver de dónde sale; allá se gana rapidez.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+Un circuito RC en serie tiene $R = 2$ Ω y $C = 0.5$ F. En $t = 0$ se conecta una fuente de 6 V, con $q(0) = 0$. Halla $q(t)$.
+
+:::solucion
+**Paso 1.** $2\dfrac{dq}{dt} + 2q = 6$, o sea $\dfrac{dq}{dt} + q = 3$.
+
+**Paso 2.** $sQ + Q = \dfrac3s$, $Q = \dfrac{3}{s(s + 1)} = \dfrac3s - \dfrac3{s + 1}$.
+
+**Comprobación.** $q(0) = 0$ y la carga final es $CV = 0.5 \cdot 6 = 3$ C.
+
+**Respuesta:** $\boxed{q = 3(1 - e^{-t})\ \text{C}}$
+:::
+
+### Ejercicio 2 (nivel 2)
+
+Una masa de 1 kg en un resorte de $k = 9$ N/m, sin roce, está en reposo en el equilibrio. En $t = 1$ s recibe un golpe de impulso 2 N·s. Halla $x(t)$.
+
+:::solucion
+**Paso 1.** $\dfrac{d^2x}{dt^2} + 9x = 2\,\delta(t - 1)$, con $x(0) = 0$, $v(0) = 0$.
+
+**Paso 2.** $(s^2 + 9)X = 2e^{-s}$, $X = \tfrac23\cdot\dfrac{3e^{-s}}{s^2 + 9}$.
+
+**Comprobación.** Justo después de $t = 1$, $v = 2\cos 0 = 2$ m/s: el golpe de 2 N·s a 1 kg da 2 m/s.
+
+**Respuesta:** $\boxed{x = \tfrac23\sin 3(t - 1)\,\mathcal{U}(t - 1)\ \text{m}}$
+:::
+
+### Ejercicio 3 (nivel 2)
+
+Un RL en serie tiene $L = 1$ H y $R = 2$ Ω, con $i(0) = 0$. La fuente da 10 V entre $t = 0$ y $t = 1$ s y 0 V después. Halla $i(t)$.
+
+:::solucion
+**Paso 1.** $\dfrac{di}{dt} + 2i = 10\left[1 - \mathcal{U}(t - 1)\right]$.
+
+**Paso 2.** $(s + 2)I = \dfrac{10}{s}(1 - e^{-s})$, y $\dfrac{10}{s(s + 2)} = \dfrac5s - \dfrac5{s + 2}$, cuya inversa es $5(1 - e^{-2t})$.
+
+**Comprobación.** En $t = 1$ los dos tramos dan $5(1 - e^{-2}) = 4.32$ A: la corriente no salta. Después decae hacia 0.
+
+**Respuesta:** $\boxed{i = 5(1 - e^{-2t}) - 5\left(1 - e^{-2(t - 1)}\right)\mathcal{U}(t - 1)\ \text{A}}$
+:::
+
+### Ejercicio 4 (nivel 2)
+
+Una masa de 1 kg, con $\beta = 2$ kg/s y $k = 2$ N/m, está en reposo en el equilibrio. En $t = 2$ s se enciende una fuerza de 1 N que no se apaga. Halla $x(t)$.
+
+:::solucion
+**Paso 1.** $\dfrac{d^2x}{dt^2} + 2\dfrac{dx}{dt} + 2x = \mathcal{U}(t - 2)$, con $x(0) = 0$, $v(0) = 0$.
+
+**Paso 2.** $X = e^{-2s}\dfrac{1}{s(s^2 + 2s + 2)}$, y $\dfrac1{s\left[(s + 1)^2 + 1\right]} = \dfrac{1/2}{s} - \dfrac12\cdot\dfrac{(s + 1) + 1}{(s + 1)^2 + 1}$.
+
+**Paso 3.** Su inversa es $\tfrac12 - \tfrac12e^{-t}(\cos t + \sin t)$, retrasada 2.
+
+**Comprobación.** En $t = 2$ vale $\tfrac12 - \tfrac12 = 0$. Al final tiende a $\tfrac12$ m, donde $kx = 1$ N.
+
+**Respuesta:** $\boxed{x = \left[\tfrac12 - \tfrac12e^{-(t - 2)}\left(\cos(t - 2) + \sin(t - 2)\right)\right]\mathcal{U}(t - 2)\ \text{m}}$
+:::
+
+### Ejercicio 5 (nivel 3)
+
+Un RLC en serie tiene $L = 1$ H, $R = 2$ Ω y $C = 1$ F, con $q(0) = 0$ e $i(0) = 0$. La fuente da un pulso de 1 V entre $t = 0$ y $t = 1$ s. Con la ecuación integro-diferencial, halla $i(t)$.
+
+:::solucion
+**Paso 1.** $\dfrac{di}{dt} + 2i + \displaystyle\int_0^t i(\sigma)\,d\sigma = \mathcal{U}(t) - \mathcal{U}(t - 1)$.
+
+**Paso 2.** $\left(s + 2 + \dfrac1s\right)I = \dfrac{1 - e^{-s}}{s}$, así que $I = \dfrac{1 - e^{-s}}{(s + 1)^2}$.
+
+**Paso 3.** $\dfrac1{(s + 1)^2}$ da $te^{-t}$, y el factor $e^{-s}$ la retrasa 1.
+
+**Comprobación.** $\lambda = 1$ y $\omega_0 = 1$: es amortiguamiento crítico, de ahí el factor $t$. En $t = 1$ el segundo término vale 0, así que la corriente no salta.
+
+**Respuesta:** $\boxed{i = te^{-t} - (t - 1)e^{-(t - 1)}\,\mathcal{U}(t - 1)\ \text{A}}$
+:::
+
+## Resumen
+
+- Resortes y circuitos con fuerzas que se encienden, pulsos o golpes se resuelven con Laplace en un solo paso.
+- La fuerza se escribe con $\mathcal{U}(t - a)$ y $\delta(t - t_0)$; los datos $x(0)$ y $v(0)$, o $q(0)$ e $i(0)$, entran al transformar.
+- La ecuación integro-diferencial del RLC se transforma con $\mathscr{L}\left\{\int_0^t i\,d\sigma\right\} = I(s)/s$.
+- Todo se hace en el tiempo; el circuito transformado queda para Análisis de redes.

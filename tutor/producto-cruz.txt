@@ -1,0 +1,232 @@
+# Producto cruz
+
+En esta lección aprendes la segunda forma de multiplicar vectores. El producto cruz toma dos vectores y entrega otro vector, perpendicular a los dos. Con él se escribe todo lo que gira: el torque de una fuerza y la cantidad de movimiento angular son productos cruz. Más adelante, el magnetismo también.
+
+## La idea
+
+El producto punto respondía "¿cuánto de un vector va en la dirección del otro?" y entregaba un número. El producto cruz responde otra pregunta: ¿qué dirección es perpendicular a estos dos vectores a la vez, y cuánto tienen de perpendiculares entre sí?
+
+:::analogia
+Piensa en apretar una tuerca con una llave. La llave apunta hacia un lado, tú empujas su extremo hacia otro lado, y la tuerca avanza en una tercera dirección que no es ninguna de las dos: a lo largo del tornillo. Si empujas perpendicular a la llave, la tuerca gira con toda la fuerza. Si empujas a lo largo de la llave, no gira nada.
+:::
+
+Con el producto cruz pasa lo mismo. El resultado apunta en una tercera dirección, perpendicular a los dos vectores. Es lo más grande posible cuando los dos vectores son perpendiculares entre sí, y vale cero cuando son paralelos. Es justo al revés que el producto punto.
+
+Falta un detalle. Hay dos sentidos perpendiculares a dos vectores: uno hacia cada lado. Para elegir uno se usa la **regla de la mano derecha**: pones los dedos de la mano derecha estirados en la dirección del primer vector, los doblas hacia el segundo por el camino más corto, y el pulgar señala el sentido del resultado.
+
+![Dos vectores en el plano horizontal y su producto cruz hacia arriba](fig-producto-cruz-01.svg)
+<!-- FIGURA:
+Tipo: ilustración. Tres ejes en perspectiva y tres vectores desde el origen.
+Elementos: tres ejes que salen del mismo origen, cada uno terminado en punta: el eje z hacia arriba, el eje y hacia la derecha y el eje x en diagonal hacia abajo a la izquierda, a 45 grados y más corto. Tres vectores de línea continua con punta, todos desde el origen: el vector A sobre el eje x, que llega hasta la mitad de ese eje; el vector B sobre el eje y, que llega hasta la mitad de ese eje; y el vector producto sobre el eje z, que llega hasta dos tercios de ese eje. Debajo de cada vector no se dibuja el eje: el vector ocupa ese tramo, y cada eje sigue de línea continua desde la punta del vector hasta su propia punta. Un arco punteado con punta, sobre el suelo (el plano de los ejes x e y), que va del vector A hacia el vector B por el camino corto, cerca del origen.
+Valores: ninguno.
+Flechas: ninguna flecha de corriente. Los tres vectores, ya dichos. El arco punteado gira de A hacia B.
+Etiquetas: letras "x", "y" y "z" junto a la punta de cada eje. Junto a la punta del vector A, la letra "A" con una flecha pequeña encima. Junto a la punta del vector B, la letra "B" con una flecha pequeña encima. Junto a la punta del vector producto, a su derecha, el texto "A × B", con una flecha pequeña encima de cada letra.
+-->
+
+## Cómo se escribe
+
+El producto cruz se escribe con una cruz entre los dos vectores: $\vec{A} \times \vec{B}$. El resultado es un vector.
+
+Su magnitud es:
+
+$$ |\vec{A} \times \vec{B}| = A \cdot B \cdot \sin\alpha $$
+
+- $A$ y $B$ son las magnitudes de los dos vectores.
+- $\alpha$ es el ángulo entre los dos, de 0° a 180°.
+
+Su dirección es perpendicular a $\vec{A}$ y a $\vec{B}$, con el sentido que da la regla de la mano derecha.
+
+La cruz entre dos vectores es un producto cruz. La misma cruz entre un número y una potencia de diez, como en $3 \times 10^{8}$, es la notación científica de siempre.
+
+### El orden importa
+
+Si cambias el orden de los vectores, los dedos se doblan hacia el otro lado y el pulgar apunta al revés:
+
+$$ \vec{B} \times \vec{A} = -\vec{A} \times \vec{B} $$
+
+Es la primera operación del curso en la que el orden de los factores sí altera el producto.
+
+### La tabla de los unitarios
+
+Los tres vectores unitarios son perpendiculares entre sí y miden 1, así que el producto cruz de dos de ellos mide $1 \cdot 1 \cdot \sin 90^\circ = 1$ y apunta a lo largo del tercer eje:
+
+| Producto | Resultado |
+|---|---|
+| $\hat{x} \times \hat{y}$ | $\hat{z}$ |
+| $\hat{y} \times \hat{z}$ | $\hat{x}$ |
+| $\hat{z} \times \hat{x}$ | $\hat{y}$ |
+
+Para recordarla, escribe $x$, $y$, $z$ en círculo. Si avanzas en el sentido del círculo, el resultado es el que sigue, con signo positivo. Si vas al revés, el resultado lleva signo negativo: $\hat{y} \times \hat{x} = -\hat{z}$.
+
+El producto cruz de un unitario consigo mismo es cero, porque el ángulo es 0° y $\sin 0^\circ = 0$: $\hat{x} \times \hat{x} = 0$.
+
+![El ciclo de los tres vectores unitarios](fig-producto-cruz-02.svg)
+<!-- FIGURA:
+Tipo: ilustración. Tres letras puestas en círculo, unidas por tres arcos con punta.
+Elementos: tres letras en las posiciones de un reloj: una arriba, en las 12; otra abajo a la derecha, en las 4; y otra abajo a la izquierda, en las 8. Tres arcos de línea continua con punta, que siguen un mismo círculo en sentido horario: uno de la letra de arriba a la de abajo a la derecha, otro de la de abajo a la derecha a la de abajo a la izquierda, y otro de la de abajo a la izquierda a la de arriba. Los arcos no tocan las letras.
+Valores: ninguno.
+Flechas: ninguna flecha de corriente. Los tres arcos giran en sentido horario.
+Etiquetas: la letra de arriba es "x" con gorro. La de abajo a la derecha es "y" con gorro. La de abajo a la izquierda es "z" con gorro. Dentro del círculo, centrado, el texto en dos renglones: "en este sentido: +" y, debajo, "al revés: −".
+-->
+
+### Con componentes
+
+Para multiplicar dos vectores escritos con sus componentes, multiplicas cada término del primero por cada término del segundo, como al multiplicar dos paréntesis, y usas la tabla en cada producto de unitarios. Los números se multiplican aparte. Por ejemplo:
+
+$$ (2\,\hat{x}) \times (3\,\hat{y}) = (2 \cdot 3)\,(\hat{x} \times \hat{y}) = 6\,\hat{z} $$
+
+Al final juntas los términos que tienen el mismo unitario. El ejemplo 2 lo hace completo.
+
+:::idea
+El producto cruz de dos vectores es un vector perpendicular a los dos. Mide $A \cdot B \cdot \sin\alpha$, su sentido lo da la regla de la mano derecha, y cambia de signo si cambias el orden.
+:::
+
+## Ejemplo guiado
+
+### Ejemplo 1. Dos vectores sobre los ejes
+
+**Enunciado.** Calcula $\vec{A} \times \vec{B}$ para $\vec{A} = 2\,\hat{x}$ y $\vec{B} = 3\,\hat{y}$.
+
+**Paso 1. Separa los números de los unitarios.**
+
+$$ \vec{A} \times \vec{B} = (2 \cdot 3)\,(\hat{x} \times \hat{y}) $$
+
+**Paso 2. Usa la tabla.** $\hat{x} \times \hat{y} = \hat{z}$.
+
+$$ \vec{A} \times \vec{B} = 6\,\hat{z} $$
+
+**Comprobación.** Con la fórmula de la magnitud: los vectores miden 2 y 3 y son perpendiculares, así que el producto mide $2 \cdot 3 \cdot \sin 90^\circ = 6$. Con la mano derecha: dedos hacia $\hat{x}$, se doblan hacia $\hat{y}$, y el pulgar queda hacia $\hat{z}$. Es la situación de la primera figura.
+
+**Respuesta:** $\boxed{\vec{A} \times \vec{B} = 6\,\hat{z}}$
+
+### Ejemplo 2. Con varias componentes
+
+**Enunciado.** Calcula $\vec{A} \times \vec{B}$ para $\vec{A} = 2\,\hat{x} + 3\,\hat{y}$ y $\vec{B} = \hat{x} - \hat{y} + 4\,\hat{z}$.
+
+**Paso 1. Multiplica el primer término de $\vec{A}$ por cada término de $\vec{B}$.**
+
+$$ 2\,\hat{x} \times \hat{x} = 0 \qquad 2\,\hat{x} \times (-\hat{y}) = -2\,\hat{z} \qquad 2\,\hat{x} \times 4\,\hat{z} = -8\,\hat{y} $$
+
+El último lleva signo menos porque $\hat{x} \times \hat{z}$ va al revés del círculo.
+
+**Paso 2. Multiplica el segundo término de $\vec{A}$ por cada término de $\vec{B}$.**
+
+$$ 3\,\hat{y} \times \hat{x} = -3\,\hat{z} \qquad 3\,\hat{y} \times (-\hat{y}) = 0 \qquad 3\,\hat{y} \times 4\,\hat{z} = 12\,\hat{x} $$
+
+**Paso 3. Junta los términos de cada unitario.**
+
+$$ \vec{A} \times \vec{B} = 12\,\hat{x} - 8\,\hat{y} + (-2 - 3)\,\hat{z} = 12\,\hat{x} - 8\,\hat{y} - 5\,\hat{z} $$
+
+**Comprobación.** El resultado tiene que ser perpendicular a los dos vectores, y eso se prueba con el producto punto, que debe dar cero:
+
+$$ (12\,\hat{x} - 8\,\hat{y} - 5\,\hat{z}) \cdot (2\,\hat{x} + 3\,\hat{y}) = 24 - 24 + 0 = 0 $$
+
+$$ (12\,\hat{x} - 8\,\hat{y} - 5\,\hat{z}) \cdot (\hat{x} - \hat{y} + 4\,\hat{z}) = 12 + 8 - 20 = 0 $$
+
+**Respuesta:** $\boxed{\vec{A} \times \vec{B} = 12\,\hat{x} - 8\,\hat{y} - 5\,\hat{z}}$
+
+## Errores comunes
+
+:::cuidado
+- **Cambiar el orden.** $\vec{A} \times \vec{B}$ y $\vec{B} \times \vec{A}$ son opuestos. Respeta el orden en que aparecen en la fórmula.
+- **Olvidar el signo al ir contra el círculo.** $\hat{x} \times \hat{z} = -\hat{y}$, no $\hat{y}$. Es el error más frecuente al trabajar con componentes.
+- **Usar la mano izquierda.** Pasa más de lo que parece cuando tienes el lápiz en la derecha. Con la izquierda todos los resultados salen al revés.
+- **Entregar un número.** El producto cruz es un vector. Si te piden solo su tamaño, calculas la magnitud al final.
+- **Confundirlo con el producto punto.** Con vectores paralelos, el producto punto es máximo y el producto cruz es cero. Con vectores perpendiculares, al revés.
+:::
+
+## En la práctica
+
+:::practica
+En física el producto cruz aparece en cuanto algo gira. El torque de una fuerza sale del vector que va del eje al punto donde empujas y de la fuerza: es un producto cruz, como la llave que aprieta la tuerca. La cantidad de movimiento angular de un cuerpo que gira es otro. Más adelante, en el magnetismo, la fuerza sobre una carga que se mueve también lo es.
+
+También sirve para sacar la dirección perpendicular a una superficie plana, que hará falta en las integrales de superficie de Cálculo vectorial. Si conoces dos vectores que están sobre la superficie, su producto cruz es perpendicular a ella.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+Calcula $(4\,\hat{y}) \times (2\,\hat{z})$ y $(2\,\hat{z}) \times (4\,\hat{y})$.
+
+:::solucion
+**Paso 1.** Para el primero, separa los números y usa la tabla: $\hat{y} \times \hat{z} = \hat{x}$.
+
+$$ (4\,\hat{y}) \times (2\,\hat{z}) = (4 \cdot 2)\,(\hat{y} \times \hat{z}) = 8\,\hat{x} $$
+
+**Paso 2.** Para el segundo, el orden está al revés: $\hat{z} \times \hat{y}$ va contra el círculo, así que da $-\hat{x}$.
+
+$$ (2\,\hat{z}) \times (4\,\hat{y}) = (2 \cdot 4)\,(\hat{z} \times \hat{y}) = -8\,\hat{x} $$
+
+**Comprobación.** Los dos resultados son opuestos, como tiene que pasar al cambiar el orden. La magnitud es $4 \cdot 2 \cdot \sin 90^\circ = 8$ en los dos casos.
+
+**Respuesta:** $\boxed{8\,\hat{x}}$ y $\boxed{-8\,\hat{x}}$
+:::
+
+### Ejercicio 2 (nivel 2)
+
+Calcula $\vec{A} \times \vec{B}$ y su magnitud, para $\vec{A} = \hat{x} + 2\,\hat{y} + 3\,\hat{z}$ y $\vec{B} = 2\,\hat{x} - \hat{y} + \hat{z}$.
+
+:::solucion
+**Paso 1.** Multiplica $\hat{x}$ por cada término de $\vec{B}$.
+
+$$ \hat{x} \times 2\,\hat{x} = 0 \qquad \hat{x} \times (-\hat{y}) = -\hat{z} \qquad \hat{x} \times \hat{z} = -\hat{y} $$
+
+**Paso 2.** Multiplica $2\,\hat{y}$ por cada término de $\vec{B}$.
+
+$$ 2\,\hat{y} \times 2\,\hat{x} = -4\,\hat{z} \qquad 2\,\hat{y} \times (-\hat{y}) = 0 \qquad 2\,\hat{y} \times \hat{z} = 2\,\hat{x} $$
+
+**Paso 3.** Multiplica $3\,\hat{z}$ por cada término de $\vec{B}$.
+
+$$ 3\,\hat{z} \times 2\,\hat{x} = 6\,\hat{y} \qquad 3\,\hat{z} \times (-\hat{y}) = 3\,\hat{x} \qquad 3\,\hat{z} \times \hat{z} = 0 $$
+
+**Paso 4.** Junta los términos de cada unitario.
+
+$$ \vec{A} \times \vec{B} = (2 + 3)\,\hat{x} + (-1 + 6)\,\hat{y} + (-1 - 4)\,\hat{z} = 5\,\hat{x} + 5\,\hat{y} - 5\,\hat{z} $$
+
+**Paso 5.** Calcula la magnitud.
+
+$$ |\vec{A} \times \vec{B}| = \sqrt{5^2 + 5^2 + (-5)^2} = \sqrt{75} \approx 8.660 \approx 8.66 $$
+
+**Comprobación.** El producto punto del resultado con cada vector debe dar cero. Con $\vec{A}$: $5 \cdot 1 + 5 \cdot 2 - 5 \cdot 3 = 0$. Con $\vec{B}$: $5 \cdot 2 + 5 \cdot (-1) - 5 \cdot 1 = 0$.
+
+**Respuesta:** $\boxed{\vec{A} \times \vec{B} = 5\,\hat{x} + 5\,\hat{y} - 5\,\hat{z}}$, con magnitud $\boxed{8.66}$
+:::
+
+### Ejercicio 3 (nivel 3)
+
+Una placa plana contiene a los vectores $\vec{A} = 3\,\hat{x} + \hat{y}$ y $\vec{B} = \hat{x} + 2\,\hat{y} + 2\,\hat{z}$. Calcula un vector unitario perpendicular a la placa.
+
+:::solucion
+**Paso 1.** Un vector perpendicular a los dos es su producto cruz. Multiplica $3\,\hat{x}$ por cada término de $\vec{B}$.
+
+$$ 3\,\hat{x} \times \hat{x} = 0 \qquad 3\,\hat{x} \times 2\,\hat{y} = 6\,\hat{z} \qquad 3\,\hat{x} \times 2\,\hat{z} = -6\,\hat{y} $$
+
+**Paso 2.** Multiplica $\hat{y}$ por cada término de $\vec{B}$.
+
+$$ \hat{y} \times \hat{x} = -\hat{z} \qquad \hat{y} \times 2\,\hat{y} = 0 \qquad \hat{y} \times 2\,\hat{z} = 2\,\hat{x} $$
+
+**Paso 3.** Junta los términos.
+
+$$ \vec{A} \times \vec{B} = 2\,\hat{x} - 6\,\hat{y} + (6 - 1)\,\hat{z} = 2\,\hat{x} - 6\,\hat{y} + 5\,\hat{z} $$
+
+**Paso 4.** Calcula su magnitud.
+
+$$ \sqrt{2^2 + (-6)^2 + 5^2} = \sqrt{65} \approx 8.062 $$
+
+**Paso 5.** Divide entre la magnitud para dejarlo unitario.
+
+$$ \hat{n} = \frac{2\,\hat{x} - 6\,\hat{y} + 5\,\hat{z}}{8.062} \approx 0.248\,\hat{x} - 0.744\,\hat{y} + 0.620\,\hat{z} $$
+
+**Comprobación.** Producto punto del paso 3 con $\vec{A}$: $2 \cdot 3 - 6 \cdot 1 + 0 = 0$. Con $\vec{B}$: $2 \cdot 1 - 6 \cdot 2 + 5 \cdot 2 = 0$. El unitario mide $\sqrt{0.248^2 + 0.744^2 + 0.620^2} = \sqrt{0.9994} \approx 1.00$. El vector opuesto, $-\hat{n}$, también es perpendicular a la placa: una superficie tiene dos caras, y las dos respuestas valen.
+
+**Respuesta:** $\boxed{\hat{n} = 0.248\,\hat{x} - 0.744\,\hat{y} + 0.620\,\hat{z}}$
+:::
+
+## Resumen
+
+- El producto cruz de dos vectores es un vector perpendicular a los dos.
+- Su magnitud es $A \cdot B \cdot \sin\alpha$: máxima con vectores perpendiculares y cero con vectores paralelos.
+- Su sentido lo da la regla de la mano derecha: dedos en el primer vector, se doblan hacia el segundo, y el pulgar señala.
+- Cambiar el orden cambia el signo.
+- Con componentes se usa la tabla: $\hat{x} \times \hat{y} = \hat{z}$, $\hat{y} \times \hat{z} = \hat{x}$, $\hat{z} \times \hat{x} = \hat{y}$.

@@ -1,0 +1,155 @@
+# Diagrama de caja y datos atípicos
+
+Con los cuartiles de "Cuartiles, percentiles y puntaje z" ya tienes casi todo para un dibujo muy útil: el **diagrama de caja**. En un solo trazo muestra el centro, la dispersión de la mitad central y los datos que se salen de lo normal. Y como es angosto, puedes poner dos o tres uno encima de otro y compararlos de un vistazo.
+
+## La idea
+
+El diagrama de caja se arma con **cinco números**: el dato menor, $Q_1$, la mediana, $Q_3$ y el dato mayor. La **caja** va de $Q_1$ a $Q_3$, así que encierra la mitad central de los datos, y una raya dentro marca la mediana. De la caja salen dos **bigotes** hacia los datos más bajos y más altos.
+
+Pero un dato muy alejado estiraría un bigote y escondería cómo son los demás. Por eso se fijan dos **cercas**, a 1.5 RIC de la caja por cada lado. Un dato fuera de las cercas es un **dato atípico**: se dibuja como un punto suelto, y el bigote llega solo hasta el dato más extremo que queda dentro.
+
+:::analogia
+La caja es el grupo grande de corredores en una maratón, los bigotes son los que van adelante y atrás sin despegarse demasiado, y los atípicos son los que se escaparon tanto que ya corren solos.
+:::
+
+## Cómo se escribe
+
+$$ \text{cerca inferior} = Q_1 - 1.5\,\text{RIC} \qquad \text{cerca superior} = Q_3 + 1.5\,\text{RIC} $$
+
+con RIC $= Q_3 - Q_1$. Las cercas no se dibujan: solo sirven para decidir qué datos son atípicos y hasta dónde llega cada bigote. El 1.5 es una regla práctica, no una ley.
+
+Para dibujar el diagrama, horizontal y con el eje debajo:
+
+1. Caja de $Q_1$ a $Q_3$, con una raya en la mediana.
+2. Bigote izquierdo hasta el dato menor que no esté por debajo de la cerca inferior; bigote derecho hasta el mayor que no pase la cerca superior.
+3. Cada dato atípico, como un punto vacío.
+
+Para comparar grupos, se dibujan en los mismos ejes, uno encima de otro.
+
+:::idea
+La caja va de $Q_1$ a $Q_3$ con la mediana dentro; un dato es atípico si queda más allá de 1.5 RIC de la caja, y los bigotes llegan hasta el último dato que no es atípico.
+:::
+
+## Ejemplo guiado
+
+**Enunciado.** Dos líneas de producción dieron diez voltajes cada una, en V (datos inventados). Línea A: 4.6, 4.8, 4.9, 5.0, 5.0, 5.1, 5.2, 5.3, 5.4, 6.3, con $Q_1 = 4.875$, mediana 5.05 y $Q_3 = 5.325$ (calculados en "Cuartiles, percentiles y puntaje z"). Línea B: 4.2, 4.5, 4.7, 4.8, 4.9, 5.0, 5.1, 5.3, 5.5, 5.6. Busca los atípicos de cada línea, arma los dos diagramas y compáralos.
+
+**Paso 1. Cercas de A.** RIC $= 5.325 - 4.875 = 0.45$ V y $1.5 \cdot 0.45 = 0.675$ V. Cerca inferior: $4.875 - 0.675 = 4.2$ V. Cerca superior: $5.325 + 0.675 = 6.0$ V. El 6.3 pasa de 6.0: es atípico. El bigote derecho llega al mayor dato que no es atípico, 5.4, y el izquierdo al menor dato, 4.6.
+
+**Paso 2. Cuartiles de B.** Con $n = 10$, posiciones 2.75, 5.5 y 8.25: $Q_1 = 4.5 + 0.75 \cdot 0.2 = 4.65$, mediana $= (4.9 + 5.0)/2 = 4.95$ y $Q_3 = 5.3 + 0.25 \cdot 0.2 = 5.35$ V.
+
+**Paso 3. Cercas de B.** RIC $= 0.7$ V y $1.5 \cdot 0.7 = 1.05$ V: cercas en 3.6 y 6.4 V. Todos los datos de B están dentro; los bigotes van de 4.2 a 5.6.
+
+![Diagramas de caja de las dos líneas](fig-diagrama-de-caja-01.svg)
+<!-- FIGURA:
+Tipo: diagrama de caja doble, horizontal, ancho 340.
+Elementos: un eje horizontal debajo de las dos cajas, con rótulo "voltaje (V)" centrado debajo, marcas de 4.0 a 6.5 cada 0.5. Dos cajas horizontales, una encima de otra, con la misma altura y el mismo ancho de bigote: arriba "línea A", abajo "línea B", cada nombre a la izquierda de su caja. Cada caja va de Q1 a Q3 con una línea vertical en la mediana; los bigotes son segmentos horizontales de línea continua que terminan en una rayita vertical corta.
+Valores: línea A: Q1 = 4.875, mediana 5.05, Q3 = 5.325, bigote izquierdo hasta 4.6, bigote derecho hasta 5.4, y un dato atípico en 6.3 dibujado como punto vacío, sin bigote hasta él. Línea B: Q1 = 4.65, mediana 4.95, Q3 = 5.35, bigotes de 4.2 a 5.6, sin atípicos.
+Flechas: ninguna.
+Etiquetas: solo los nombres de las cajas y el rótulo del eje. Sin números sobre las cajas.
+-->
+
+**Paso 4. Comparar.** Las medianas son casi iguales (5.05 y 4.95 V). La caja de B es más ancha (RIC 0.7 contra 0.45 V): su mitad central está más dispersa. A es más pareja, salvo por una lectura atípica que conviene revisar.
+
+**Comprobación.** En "Cuartiles, percentiles y puntaje z" el 6.3 tuvo $z = 2.45$, el único dato de A a más de dos desviaciones de la media: el puntaje z y las cercas señalan el mismo dato. Y el 4.2 de B no es atípico aunque coincide con la cerca inferior de A, porque cada grupo se juzga con sus propias cercas.
+
+**Respuesta:** A tiene un atípico, $\boxed{6.3\ \text{V}}$, y bigotes de 4.6 a 5.4 V; B no tiene atípicos. Centros parecidos, y B más dispersa en su mitad central.
+
+## Errores comunes
+
+:::cuidado
+- **Llevar el bigote hasta el atípico.** El bigote termina en el último dato dentro de las cercas; el atípico va suelto.
+- **Llevar el bigote hasta la cerca.** La cerca no es un dato: el bigote termina en un dato real.
+- **Borrar un atípico porque "molesta".** Un atípico puede ser un error de medición o la señal más importante de los datos. Se revisa antes de decidir.
+- **Comparar cajas dibujadas en ejes distintos.** Dos grupos se comparan solo si comparten el mismo eje.
+:::
+
+## En la práctica
+
+:::practica
+R dibuja el diagrama con `boxplot(x)`, pero para la caja usa otro método, las bisagras de Tukey, que con pocos datos puede dar una caja un poco distinta de la de $(n + 1)p$. Por eso aquí los cuartiles se piden con `quantile(x, type = 6)` y las cercas se calculan aparte. `unname` quita los nombres `25%` y `75%` para que la salida quede limpia. Los diagramas de caja son la forma habitual de comparar varios lotes, turnos o proveedores en un informe de calidad.
+:::
+
+```r
+linea_a <- c(4.6, 4.8, 4.9, 5, 5, 5.1, 5.2, 5.3, 5.4, 6.3)
+q <- unname(quantile(linea_a, type = 6))
+ric <- q[4] - q[2]
+inferior <- q[2] - 1.5 * ric
+superior <- q[4] + 1.5 * ric
+c(inferior, superior)
+linea_a[linea_a < inferior | linea_a > superior]
+```
+
+```salida
+[1] 4.2 6.0
+[1] 6.3
+```
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+Da los cinco números de 3, 5, 5, 6, 7, 7, 9 (sus cuartiles salieron en "Cuartiles, percentiles y puntaje z") y di si hay atípicos.
+
+:::solucion
+**Paso 1.** Menor 3, $Q_1 = 5$, mediana 6, $Q_3 = 7$, mayor 9.
+
+**Paso 2.** RIC $= 2$ y $1.5 \cdot 2 = 3$. Cercas: $5 - 3 = 2$ y $7 + 3 = 10$.
+
+**Comprobación.** El menor dato, 3, es mayor que 2, y el mayor, 9, es menor que 10: nadie queda fuera.
+
+**Respuesta:** cinco números 3, 5, 6, 7, 9, y $\boxed{\text{sin atípicos}}$; los bigotes van de 3 a 9.
+:::
+
+### Ejercicio 2 (nivel 2)
+
+Once tiempos de reacción, en s y ordenados (datos inventados): 2.1, 2.3, 2.4, 2.4, 2.5, 2.6, 2.7, 2.8, 2.9, 3.0, 4.5. Calcula los cinco números, las cercas y los atípicos, y di hasta dónde llega cada bigote.
+
+:::solucion
+**Paso 1.** $n + 1 = 12$: posiciones 3, 6 y 9, todas enteras. $Q_1 = 2.4$, mediana 2.6, $Q_3 = 2.9$. Menor 2.1, mayor 4.5.
+
+**Paso 2.** RIC $= 0.5$ y $1.5 \cdot 0.5 = 0.75$. Cercas: $2.4 - 0.75 = 1.65$ y $2.9 + 0.75 = 3.65$.
+
+**Paso 3.** El 4.5 pasa de 3.65: es atípico. El bigote derecho llega al mayor dato restante, 3.0; el izquierdo, a 2.1.
+
+**Comprobación.** El siguiente dato más alto, 3.0, queda 0.65 por debajo de la cerca: solo el 4.5 se sale.
+
+**Respuesta:** cinco números 2.1, 2.4, 2.6, 2.9, 4.5; cercas 1.65 y 3.65; atípico $\boxed{4.5\ \text{s}}$; bigotes de 2.1 a 3.0 s.
+:::
+
+### Ejercicio 3 (nivel 3)
+
+Este programa da los cuartiles de la longitud de ocho tornillos de dos proveedores, en mm (datos inventados). Con la salida: (a) ¿qué proveedor tiene la mitad central más dispersa? (b) ¿Es atípico el tornillo de 21.9 mm del proveedor X? (c) ¿En qué se parecen los dos?
+
+```r
+x <- c(20.1, 20.3, 20.4, 20.5, 20.5, 20.6, 20.8, 21.9)
+y <- c(19.6, 19.9, 20.2, 20.4, 20.6, 20.9, 21.1, 21.3)
+quantile(x, type = 6)
+quantile(y, type = 6)
+```
+
+```salida
+    0%    25%    50%    75%   100% 
+20.100 20.325 20.500 20.750 21.900 
+    0%    25%    50%    75%   100% 
+19.600 19.975 20.500 21.050 21.300 
+```
+
+:::solucion
+**Paso 1 (a).** En cada salida, `25%` es $Q_1$ y `75%` es $Q_3$. X: RIC $= 20.75 - 20.325 = 0.425$ mm. Y: RIC $= 21.05 - 19.975 = 1.075$ mm. La mitad central de Y es más dispersa.
+
+**Paso 2 (b).** Cerca superior de X: $20.75 + 1.5 \cdot 0.425 = 20.75 + 0.6375 = 21.3875$ mm. El 21.9 la pasa: es atípico.
+
+**Paso 3 (c).** Las dos medianas (`50%`) son 20.5 mm: el centro es el mismo.
+
+**Comprobación.** $Q_1$ de X a mano: posición $9 \cdot 0.25 = 2.25$, entre 20.3 y 20.4: $20.3 + 0.25 \cdot 0.1 = 20.325$, como en la salida.
+
+**Respuesta:** (a) Y (RIC 1.075 contra 0.425 mm); (b) sí, 21.9 pasa la cerca de $\boxed{21.39\ \text{mm}}$; (c) los dos tienen mediana 20.5 mm.
+:::
+
+## Resumen
+
+- Cinco números: menor, $Q_1$, mediana, $Q_3$, mayor.
+- Caja de $Q_1$ a $Q_3$ con la mediana; bigotes hasta el último dato no atípico.
+- Atípico: fuera de $Q_1 - 1.5\,\text{RIC}$ o de $Q_3 + 1.5\,\text{RIC}$; se dibuja como punto vacío.
+- Varios grupos se comparan en los mismos ejes.

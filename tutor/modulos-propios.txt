@@ -1,0 +1,238 @@
+# Tus propios módulos
+
+En la lección anterior escribiste `calcular_paralelo` y `calcular_serie`. La próxima vez que resuelvas un circuito las vas a necesitar otra vez. En lugar de copiarlas, en esta lección las guardas en un archivo propio y las importas como importas `math`.
+
+## La idea
+
+Un módulo no tiene nada de especial: es un archivo `.py` con funciones. `math` es un archivo que alguien escribió; tú puedes escribir el tuyo. Si guardas tus funciones en `electrica.py`, cualquier programa que esté en la misma carpeta puede escribir `import electrica` y usar `electrica.calcular_paralelo`.
+
+Cuando Python importa un módulo, **ejecuta el archivo entero**, de arriba abajo, una vez. Los `def` solo guardan funciones, así que no se ve nada. Pero si el módulo tuviera un `print` suelto o una llamada, se ejecutaría en el momento del `import`.
+
+![Dos archivos en la misma carpeta](fig-modulos-propios-01.svg)
+<!-- FIGURA:
+Tipo: ilustración, diagrama de carpeta, ancho 340.
+Elementos: un rectángulo grande con una pestaña arriba a la izquierda, como una carpeta, con el título laboratorio. Dentro, dos rectángulos más pequeños con una esquina doblada, como hojas, uno al lado del otro: a la izquierda programa.py y a la derecha electrica.py, en letra monoespaciada.
+Valores: ninguno.
+Flechas: una flecha de línea continua con punta desde programa.py hasta electrica.py, con la etiqueta import electrica encima, en letra monoespaciada.
+Etiquetas: ninguna además de la de la flecha.
+-->
+
+:::analogia
+Es como tu propia caja de herramientas. La armas una vez, con las herramientas que más usas, y la llevas a cada trabajo, en lugar de comprar una llave nueva cada vez.
+:::
+
+## Cómo se escribe
+
+Guarda este archivo como `electrica.py`:
+
+```python
+def calcular_paralelo(r1, r2):
+    return r1 * r2 / (r1 + r2)
+
+
+def calcular_serie(r1, r2):
+    return r1 + r2
+```
+
+Y en otro archivo de la **misma carpeta**, el programa que lo usa:
+
+```python
+import electrica
+
+print(electrica.calcular_paralelo(6, 3))
+```
+
+```salida
+2.0
+```
+
+- El nombre del módulo es el del archivo sin `.py`.
+- El módulo tiene que estar en la misma carpeta que el programa. En IDLE, guarda los dos archivos en la misma carpeta antes de ejecutar.
+- Un módulo bien hecho solo **define**: funciones y constantes. Nada de `print` sueltos, `input` ni llamadas.
+- El nombre del módulo sigue las reglas de los nombres de variables y no puede ser el de un módulo de Python: nada de `math.py` ni `random.py`.
+
+:::idea
+Un módulo propio es un archivo `.py` con funciones. Se importa con `import nombre` desde un programa de la misma carpeta, y sus funciones se usan con `nombre.funcion`. Al importarse se ejecuta entero, así que solo debe definir.
+:::
+
+## Ejemplo guiado
+
+**Enunciado.** Resuelve otra vez el circuito de la lección anterior (R1 = 100 Ω en serie con R2 = 200 Ω y R3 = 300 Ω en paralelo, fuente de 11 V), ahora con las funciones de `electrica.py`.
+
+**Paso 1. El módulo.** Guarda este archivo como `electrica.py`, ahora con la corriente también:
+
+```python
+def calcular_paralelo(r1, r2):
+    return r1 * r2 / (r1 + r2)
+
+
+def calcular_serie(r1, r2):
+    return r1 + r2
+
+
+def calcular_corriente(voltaje, resistencia):
+    return voltaje / resistencia
+```
+
+**Paso 2. El programa.** Ya no define ninguna fórmula: solo importa y llama.
+
+```python
+import electrica
+
+
+def main():
+    r_paralelo = electrica.calcular_paralelo(200, 300)  # Ω
+    r_total = electrica.calcular_serie(100, r_paralelo)  # Ω
+    i = electrica.calcular_corriente(11, r_total)  # A
+    print(f"Total: {r_total} Ω")
+    print(f"Corriente: {i * 1000:.2f} mA")
+
+
+main()
+```
+
+```salida
+Total: 220.0 Ω
+Corriente: 50.00 mA
+```
+
+**Comprobación.** Es el mismo resultado de la lección anterior, 220 Ω y 50 mA, sin haber copiado ninguna función.
+
+**Respuesta:** $R_{total} = 220$ Ω e $I = 50.00$ mA.
+
+## Errores comunes
+
+:::cuidado
+- **El módulo en otra carpeta o con el nombre mal escrito.** `import electrico` da `ModuleNotFoundError: No module named 'electrico'`: Python no encontró ningún archivo `electrico.py`. Si hay uno con un nombre parecido en la carpeta, el mensaje lo sugiere.
+- **Llamar al módulo como uno de Python.** Un archivo tuyo llamado `random.py` tapa el módulo `random` en todos los programas de esa carpeta.
+- **Dejar pruebas sueltas en el módulo.** Un `print(calcular_paralelo(6, 3))` olvidado al final de `electrica.py` se ejecuta en cada `import`.
+- **Usar la función sin el nombre del módulo.** Con `import electrica`, es `electrica.calcular_serie`, no `calcular_serie`.
+:::
+
+## En la práctica
+
+:::practica
+Así se arman los programas grandes: un archivo por tema, con las funciones que van juntas. Los módulos que vas a usar en la Unidad 6, como NumPy, son lo mismo a gran escala: miles de funciones repartidas en muchos archivos, que alguien instaló en tu computadora para que las importes.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+Guarda este archivo como `saludos.py`:
+
+```python
+print("Cargando saludos")
+
+
+def saludar(nombre):
+    return f"Hola, {nombre}"
+```
+
+¿Qué muestra este programa, que está en la misma carpeta?
+
+```python
+import saludos
+
+print("Empieza el programa")
+print(saludos.saludar("Ana"))
+```
+
+:::solucion
+**Paso 1.** El `import` ejecuta `saludos.py` entero. Su primera línea es un `print` suelto, así que `Cargando saludos` sale antes que nada.
+
+**Paso 2.** Después siguen las dos líneas del programa.
+
+**Comprobación.** Si se quita el `print` de `saludos.py`, la salida empieza en `Empieza el programa`, que es lo que se espera de un módulo.
+
+**Respuesta:**
+
+```salida
+Cargando saludos
+Empieza el programa
+Hola, Ana
+```
+:::
+
+### Ejercicio 2 (nivel 2)
+
+El archivo `electrica.py` del ejemplo está en la misma carpeta que este programa, pero el programa falla. ¿Qué dice el mensaje y cómo se arregla?
+
+```python
+import electrico
+
+print(electrico.calcular_serie(100, 220))
+```
+
+```salida
+ModuleNotFoundError: No module named 'electrico'. Did you mean: 'electrica'?
+```
+
+:::solucion
+**Paso 1.** El mensaje dice que no hay ningún módulo llamado `electrico`, y pregunta si quisiste decir `electrica`. El archivo se llama `electrica.py`: el nombre está mal escrito. Las versiones viejas de Python muestran el mensaje sin la pregunta.
+
+**Paso 2.** Se corrige en las dos líneas:
+
+```python
+import electrica
+
+print(electrica.calcular_serie(100, 220))
+```
+
+```salida
+320
+```
+
+**Comprobación.** $100 + 220 = 320$. Sale sin `.0` porque la suma de dos enteros es entera.
+
+**Respuesta:** el módulo se llama `electrica`, no `electrico`.
+:::
+
+### Ejercicio 3 (nivel 3)
+
+Escribe un módulo `conversiones.py` con dos funciones: `convertir_a_fahrenheit(celsius)`, con $F = C \cdot 9/5 + 32$, y `convertir_a_celsius(fahrenheit)`, con $C = (F - 32) \cdot 5/9$. Luego un programa que pase 100 °C a °F y el resultado de vuelta a °C. Debe mostrar:
+
+```salida
+212.0
+100.0
+```
+
+:::solucion
+**Paso 1.** Guarda este archivo como `conversiones.py`:
+
+```python
+def convertir_a_fahrenheit(celsius):
+    return celsius * 9 / 5 + 32
+
+
+def convertir_a_celsius(fahrenheit):
+    return (fahrenheit - 32) * 5 / 9
+```
+
+**Paso 2.** El programa, en la misma carpeta:
+
+```python
+import conversiones
+
+f = conversiones.convertir_a_fahrenheit(100)
+print(f)
+print(conversiones.convertir_a_celsius(f))
+```
+
+```salida
+212.0
+100.0
+```
+
+**Comprobación.** $100 \cdot 9/5 + 32 = 180 + 32 = 212$, y $(212 - 32) \cdot 5/9 = 180 \cdot 5/9 = 100$: ida y vuelta da el valor de partida.
+
+**Respuesta:** los dos archivos de arriba.
+:::
+
+## Resumen
+
+- Un módulo propio es un archivo `.py` con funciones.
+- `import nombre` lo trae desde un programa de la misma carpeta; sus funciones se usan como `nombre.funcion`.
+- Al importarse, el módulo se ejecuta entero: solo debe definir funciones y constantes.
+- `ModuleNotFoundError` dice que Python no encontró el archivo: revisa el nombre y la carpeta.
+- No le pongas a tu módulo el nombre de uno de Python.

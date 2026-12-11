@@ -1,0 +1,161 @@
+# Espacio fila, espacio columna y rango
+
+En esta lección aprendes que una matriz trae dos subespacios: el que generan sus filas y el que generan sus columnas. Los dos tienen la misma dimensión, y esa dimensión es el rango.
+
+## La idea
+
+Una matriz de $3 \times 4$ es, a la vez, una lista de 3 filas con 4 números cada una y una lista de 4 columnas con 3 números cada una. Cada lista genera un subespacio: las filas, uno de $\mathbb{R}^4$, y las columnas, uno de $\mathbb{R}^3$.
+
+Son espacios distintos, que viven en lugares distintos. Lo sorprendente es que siempre tienen la misma dimensión.
+
+## Cómo se escribe
+
+Para una matriz $A$ de $m \times n$:
+
+- El **espacio fila** $F(A)$ es el subespacio de $\mathbb{R}^n$ generado por las filas de $A$.
+- El **espacio columna** $C(A)$ es el subespacio de $\mathbb{R}^m$ generado por las columnas de $A$.
+
+La $F$ de $F(A)$ es de "fila", igual que en $F_2 \to F_2 - 3F_1$. No se confunden: $F_i$ lleva subíndice y $F(A)$ lleva la matriz entre paréntesis.
+
+**Base de $F(A)$.** Las operaciones de fila no cambian el espacio fila: cada fila nueva es combinación de las viejas, y se puede volver atrás. Por eso, las filas no nulas de la forma escalonada son una base de $F(A)$.
+
+**Base de $C(A)$.** Las operaciones de fila **sí** cambian el espacio columna. Pero no cambian qué columnas son combinación de cuáles. Por eso, como en la lección "Base de un espacio vectorial", la base son las columnas de la matriz **original** que están en las columnas pivote.
+
+**El rango.** Las dos bases tienen un vector por pivote, así que:
+
+$$ \dim F(A) = \dim C(A) = \operatorname{rango}(A) $$
+
+**Sistemas.** $A\vec{x}$ es una combinación de las columnas de $A$ con los coeficientes $x_1, \dots, x_n$. Por eso $A\vec{x} = \vec{b}$ tiene solución si y solo si $\vec{b}$ está en $C(A)$. Es otra forma de decir lo que viste en "Rango y existencia de soluciones".
+
+:::idea
+Base de $F(A)$: las filas no nulas de la escalonada. Base de $C(A)$: las columnas de la $A$ original que están en las columnas pivote. Las dos tienen $\operatorname{rango}(A)$ vectores.
+:::
+
+## Ejemplo guiado
+
+### Ejemplo 1. Las dos bases y el rango
+
+**Enunciado.** Halla una base de $F(A)$, una de $C(A)$ y el rango de
+
+$$ A = \begin{bmatrix} 1 & 2 & 0 & 1 \\ 2 & 4 & 1 & 4 \\ 1 & 2 & 1 & 3 \end{bmatrix} $$
+
+**Paso 1. Escalonar.**
+
+$$ A \sim \begin{bmatrix} 1 & 2 & 0 & 1 \\ 0 & 0 & 1 & 2 \\ 0 & 0 & 1 & 2 \end{bmatrix} \sim \begin{bmatrix} 1 & 2 & 0 & 1 \\ 0 & 0 & 1 & 2 \\ 0 & 0 & 0 & 0 \end{bmatrix} $$
+
+con $F_2 \to F_2 - 2F_1$, $F_3 \to F_3 - F_1$ y después $F_3 \to F_3 - F_2$.
+
+**Paso 2. Base de $F(A)$.** Las filas no nulas: $(1, 2, 0, 1)$ y $(0, 0, 1, 2)$.
+
+**Paso 3. Base de $C(A)$.** Los pivotes están en las columnas 1 y 3. Se toman esas columnas de $A$: $(1, 2, 1)$ y $(0, 1, 1)$.
+
+**Comprobación.** Las columnas que sobran se arman con ellas: columna 2 $= 2(1, 2, 1)$ y columna 4 $= (1, 2, 1) + 2(0, 1, 1) = (1, 4, 3)$.
+
+**Respuesta:** $\boxed{F(A): \{(1, 2, 0, 1), (0, 0, 1, 2)\};\ C(A): \{(1, 2, 1), (0, 1, 1)\};\ \operatorname{rango}(A) = 2}$
+
+### Ejemplo 2. ¿Está $\vec{b}$ en el espacio columna?
+
+**Enunciado.** Con la $A$ del ejemplo 1, ¿están $(1, 3, 2)$ y $(1, 0, 0)$ en $C(A)$?
+
+**Paso 1. Con $(1, 3, 2)$.** Las mismas operaciones llevan la columna derecha de $(1, 3, 2)$ a $(1, 1, 1)$ y después a $(1, 1, 0)$. La fila de ceros termina en 0: los rangos son 2 y 2, y hay solución.
+
+**Paso 2. Con $(1, 0, 0)$.** La columna derecha pasa a $(1, -2, -1)$ y después a $(1, -2, 1)$. La fila de ceros termina en 1: los rangos son 2 y 3, y no hay solución.
+
+**Comprobación.** $(1, 3, 2) = (1, 2, 1) + (0, 1, 1)$.
+
+**Respuesta:** $\boxed{(1, 3, 2) \text{ está en } C(A);\ (1, 0, 0) \text{ no}}$
+
+## Errores comunes
+
+:::cuidado
+- **Tomar la base de $C(A)$ de la escalonada.** En el ejemplo 1, la columna 1 de la escalonada es $(1, 0, 0)$, que no está en $C(A)$ (ejemplo 2). Las columnas pivote se buscan en la escalonada, pero se copian de la original.
+- **Pensar que $F(A)$ y $C(A)$ son el mismo espacio.** En el ejemplo 1, uno está en $\mathbb{R}^4$ y el otro en $\mathbb{R}^3$. Solo comparten la dimensión.
+- **Tomar las filas de la original como base de $F(A)$.** Generan $F(A)$, pero en el ejemplo 1 son 3 y sobra una.
+:::
+
+## En la práctica
+
+:::practica
+Si una matriz guarda las mediciones de varios sensores, una columna por sensor, el espacio columna dice qué combinaciones de lecturas pueden salir. Su dimensión, el rango, dice cuántos sensores dan información de verdad distinta; los demás repiten lo que ya dicen otros.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+La matriz $A = \begin{bmatrix} 1 & 3 & 0 & 2 \\ 0 & 0 & 1 & 5 \\ 0 & 0 & 0 & 0 \end{bmatrix}$ ya está escalonada. Da su rango y una base de su espacio fila y de su espacio columna.
+
+:::solucion
+**Paso 1.** Hay dos filas no nulas: el rango es 2, y $F(A)$ tiene base $(1, 3, 0, 2)$ y $(0, 0, 1, 5)$.
+
+**Paso 2.** Los pivotes están en las columnas 1 y 3: $(1, 0, 0)$ y $(0, 1, 0)$. Aquí la original es la escalonada.
+
+**Comprobación.** Columna 2 $= 3(1, 0, 0)$ y columna 4 $= 2(1, 0, 0) + 5(0, 1, 0)$.
+
+**Respuesta:** $\boxed{\operatorname{rango} = 2;\ F(A): \{(1, 3, 0, 2), (0, 0, 1, 5)\};\ C(A): \{(1, 0, 0), (0, 1, 0)\}}$
+:::
+
+### Ejercicio 2 (nivel 2)
+
+Halla el rango y una base de $C(A)$ para $A = \begin{bmatrix} 1 & -1 & 2 \\ 2 & -2 & 5 \\ 3 & -3 & 7 \end{bmatrix}$.
+
+:::solucion
+**Paso 1.** Con $F_2 \to F_2 - 2F_1$ y $F_3 \to F_3 - 3F_1$, las filas 2 y 3 quedan $(0, 0, 1)$. Con $F_3 \to F_3 - F_2$, la fila 3 se anula.
+
+**Paso 2.** Pivotes en las columnas 1 y 3: rango 2, y la base de $C(A)$ son $(1, 2, 3)$ y $(2, 5, 7)$.
+
+**Comprobación.** La columna 2 es $-1$ por la columna 1.
+
+**Respuesta:** $\boxed{\operatorname{rango}(A) = 2;\ C(A): \{(1, 2, 3), (2, 5, 7)\}}$
+:::
+
+### Ejercicio 3 (nivel 2)
+
+En el ejemplo 1, ¿por qué no sirve $(1, 0, 0)$, la columna 1 de la escalonada, como vector de una base de $C(A)$?
+
+:::solucion
+**Paso 1.** $C(A)$ es el plano generado por $(1, 2, 1)$ y $(0, 1, 1)$. Su normal es $(1, 2, 1) \times (0, 1, 1) = (1, -1, 1)$: el plano $x - y + z = 0$.
+
+**Paso 2.** $(1, 0, 0)$ da $1 - 0 + 0 = 1 \neq 0$: no está en $C(A)$.
+
+**Comprobación.** Coincide con el ejemplo 2, donde $A\vec{x} = (1, 0, 0)$ no tenía solución.
+
+**Respuesta:** $\boxed{\text{Porque } (1, 0, 0) \text{ no está en } C(A)}$
+:::
+
+### Ejercicio 4 (nivel 2)
+
+Con la $A$ del ejemplo 1, ¿tiene solución $A\vec{x} = (2, 5, 3)$?
+
+:::solucion
+**Paso 1.** Con el plano del ejercicio 3: $2 - 5 + 3 = 0$. Está en $C(A)$.
+
+**Paso 2.** Con la base: $(2, 5, 3) = 2(1, 2, 1) + (0, 1, 1)$.
+
+**Comprobación.** $(2, 4, 2) + (0, 1, 1) = (2, 5, 3)$.
+
+**Respuesta:** $\boxed{\text{Sí}}$
+:::
+
+### Ejercicio 5 (nivel 3)
+
+Una matriz $A$ de $3 \times 5$ tiene rango 3. ¿Qué dimensiones tienen $F(A)$ y $C(A)$? ¿Tiene solución $A\vec{x} = \vec{b}$ para todo $\vec{b}$ de $\mathbb{R}^3$?
+
+:::solucion
+**Paso 1.** $\dim F(A) = \dim C(A) = 3$. $F(A)$ está en $\mathbb{R}^5$ y $C(A)$ en $\mathbb{R}^3$.
+
+**Paso 2.** $C(A)$ es un subespacio de $\mathbb{R}^3$ con dimensión 3: es todo $\mathbb{R}^3$ (lección "Dimensión").
+
+**Paso 3.** Todo $\vec{b}$ está en $C(A)$, así que siempre hay solución.
+
+**Comprobación.** En "Rango y existencia de soluciones": el rango de la aumentada no puede pasar de 3, el número de filas, así que siempre es igual al de $A$.
+
+**Respuesta:** $\boxed{\dim F(A) = \dim C(A) = 3;\ \text{sí, siempre hay solución}}$
+:::
+
+## Resumen
+
+- $F(A)$ lo generan las filas y vive en $\mathbb{R}^n$; $C(A)$ lo generan las columnas y vive en $\mathbb{R}^m$.
+- Base de $F(A)$: filas no nulas de la escalonada.
+- Base de $C(A)$: columnas de la original en las posiciones pivote.
+- $\dim F(A) = \dim C(A) = \operatorname{rango}(A)$, y $A\vec{x} = \vec{b}$ tiene solución si y solo si $\vec{b}$ está en $C(A)$.

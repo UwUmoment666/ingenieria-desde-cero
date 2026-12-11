@@ -1,0 +1,133 @@
+# Sistemas de ecuaciones lineales y sus soluciones
+
+En esta lección aprendes qué es un sistema de ecuaciones lineales y qué significa resolverlo. También ves por qué un sistema así solo puede terminar de tres maneras: una solución, infinitas o ninguna.
+
+## La idea
+
+Buscas dos números que sumen 3 y cuya diferencia sea 1. Cada condición sola tiene muchas respuestas: los pares que suman 3 forman una recta en el plano, y los que se diferencian en 1 forman otra. Los números buscados están en las dos rectas a la vez, es decir, en el punto donde se cortan.
+
+Con dos rectas en el plano no hay muchas posibilidades. Se cortan en un punto, son la misma recta o son paralelas y no se tocan nunca. Esas son las tres maneras en que termina cualquier sistema de este tipo, tenga dos incógnitas o cincuenta.
+
+![Tres pares de rectas: que se cortan, que coinciden y paralelas](fig-sistemas-de-ecuaciones-lineales-01.svg)
+<!-- FIGURA:
+Tipo: gráfica, tres paneles uno al lado del otro, ancho total 340.
+Elementos: en cada panel, ejes x e y de −1 a 5 con marcas en los enteros. Panel 1: las rectas x + y = 3 y x − y = 1, continuas, con un punto relleno en (2, 1). Panel 2: la recta x + y = 3, continua, una sola. Panel 3: las rectas x + y = 3 y x + y = 5, continuas y paralelas.
+Valores: panel 1, corte en (2, 1). Panel 2, la recta pasa por (0, 3) y (3, 0). Panel 3, la segunda pasa por (0, 5) y (5, 0).
+Flechas: ninguna.
+Etiquetas: encima de cada panel, "una solución", "infinitas" y "ninguna". Junto a cada recta, su ecuación; en el panel 2, el rótulo "las dos ecuaciones". Junto al punto del panel 1, "(2, 1)".
+-->
+
+## Cómo se escribe
+
+Una **ecuación lineal** tiene las incógnitas sumadas, cada una multiplicada por un número, y nada más:
+
+$$ a_1 x_1 + a_2 x_2 + \cdots + a_n x_n = b $$
+
+Las incógnitas no se multiplican entre sí ni llevan potencias, raíces o funciones. $3x - 2y = 7$ es lineal; $xy = 4$, $x^2 + y = 1$ y $\sin x + y = 0$ no lo son.
+
+Un **sistema de ecuaciones lineales** son varias de esas ecuaciones con las mismas incógnitas: $m$ ecuaciones y $n$ incógnitas. Una **solución** es una lista de valores, uno por incógnita, que cumple todas las ecuaciones a la vez. Resolver el sistema es encontrar todas sus soluciones.
+
+Un sistema con al menos una solución es **consistente**, y uno sin ninguna es **inconsistente**. En otros libros se dice compatible e incompatible.
+
+Con tres incógnitas, cada ecuación es un plano, como en la lección "Ecuación del plano". Tres planos pueden cortarse en un solo punto, compartir toda una recta o no tener ningún punto en común. Otra vez aparecen las mismas tres maneras.
+
+:::idea
+Un sistema de ecuaciones lineales tiene exactamente una solución, infinitas o ninguna. Nunca tiene, por ejemplo, justo dos.
+:::
+
+## Ejemplo guiado
+
+### Ejemplo 1. Los tres casos con dos rectas
+
+**Enunciado.** Resuelve los tres sistemas de la figura: (a) $x + y = 3$, $x - y = 1$; (b) $x + y = 3$, $2x + 2y = 6$; (c) $x + y = 3$, $x + y = 5$.
+
+**Paso 1. Sistema (a).** Suma las dos ecuaciones: $2x = 4$, así que $x = 2$. En la primera, $2 + y = 3$, así que $y = 1$.
+
+**Paso 2. Sistema (b).** La segunda ecuación es la primera multiplicada por 2: dicen lo mismo. Cualquier par con $y = 3 - x$ sirve, como $(0, 3)$, $(1, 2)$ o $(5, -2)$.
+
+**Paso 3. Sistema (c).** La misma suma $x + y$ no puede valer 3 y 5 a la vez. No hay solución.
+
+**Comprobación.** En (a), $2 + 1 = 3$ y $2 - 1 = 1$. En (b), $(1, 2)$ da $1 + 2 = 3$ y $2 + 4 = 6$.
+
+**Respuesta:** $\boxed{\text{(a) } (2, 1);\ \text{(b) infinitas, } (x, 3 - x);\ \text{(c) ninguna}}$
+
+### Ejemplo 2. ¿Es solución o no?
+
+**Enunciado.** Di si $(1, 2, -1)$ y $(0, 0, 2)$ son soluciones de
+
+$$ \begin{cases} x + y + z = 2 \\ 2x - y + z = -1 \\ x + 3z = -2 \end{cases} $$
+
+**Paso 1. Prueba $(1, 2, -1)$.** Primera: $1 + 2 - 1 = 2$. Segunda: $2 - 2 - 1 = -1$. Tercera: $1 - 3 = -2$. Cumple las tres.
+
+**Paso 2. Prueba $(0, 0, 2)$.** Primera: $0 + 0 + 2 = 2$, cumple. Segunda: $0 - 0 + 2 = 2$, y debía dar $-1$. Ya no cumple, así que no hace falta seguir.
+
+**Comprobación.** Una solución tiene que cumplir todas las ecuaciones. Cumplir una sola no basta.
+
+**Respuesta:** $\boxed{(1, 2, -1) \text{ sí es solución};\ (0, 0, 2) \text{ no}}$
+
+## Errores comunes
+
+:::cuidado
+- **Probar un punto solo en una ecuación.** Una solución cumple todas a la vez. Revísalas una por una.
+- **Decir que no hay solución porque las ecuaciones se ven distintas.** $x + y = 3$ y $2x + 2y = 6$ se ven distintas pero dicen lo mismo, y hay infinitas soluciones.
+- **Llamar lineal a una ecuación con $xy$ o $x^2$.** Basta un producto de incógnitas o una potencia para que deje de serlo.
+:::
+
+## En la práctica
+
+:::practica
+Los sistemas lineales aparecen en casi toda la ingeniería: corrientes en un circuito, fuerzas en una estructura, mezclas de materiales. Algunos tienen cientos de incógnitas. En esta unidad aprendes un método que sirve para cualquier tamaño y que, además, dice cuál de los tres casos tienes.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+Comprueba que $(2, -1)$ es solución de $3x + 2y = 4$, $x - y = 3$.
+
+:::solucion
+**Paso 1.** Primera: $3(2) + 2(-1) = 6 - 2 = 4$.
+
+**Paso 2.** Segunda: $2 - (-1) = 3$.
+
+**Comprobación.** Las dos se cumplen con los mismos valores.
+
+**Respuesta:** $\boxed{(2, -1) \text{ es solución}}$
+:::
+
+### Ejercicio 2 (nivel 2)
+
+¿Cuántas soluciones tiene $x - 2y = 4$, $-2x + 4y = 1$?
+
+:::solucion
+**Paso 1.** Multiplica la primera por $-2$: $-2x + 4y = -8$.
+
+**Paso 2.** La segunda dice que $-2x + 4y$ vale 1. No puede valer $-8$ y 1 a la vez.
+
+**Comprobación.** Despejando $y$, las rectas son $y = \frac{1}{2}x - 2$ e $y = \frac{1}{2}x + \frac{1}{4}$: misma inclinación y distinto corte con el eje $y$. Son paralelas.
+
+**Respuesta:** $\boxed{\text{Ninguna}}$
+:::
+
+### Ejercicio 3 (nivel 3)
+
+En el sistema $2x + ky = 3$, $4x + 6y = 6$, ¿para qué valor de $k$ hay infinitas soluciones? ¿Qué pasa con los demás valores?
+
+:::solucion
+**Paso 1.** La segunda ecuación, dividida entre 2, es $2x + 3y = 3$.
+
+**Paso 2.** Si $k = 3$, las dos ecuaciones son la misma recta: infinitas soluciones.
+
+**Paso 3.** Si $k$ no es 3, la primera recta tiene inclinación $-\frac{2}{k}$ (o es vertical si $k = 0$) y la segunda $-\frac{2}{3}$. Son distintas, así que las rectas se cortan en un solo punto.
+
+**Comprobación.** Con $k = 3$, el punto $(0, 1)$ cumple las dos: $3 = 3$ y $6 = 6$. Con $k = 0$, $x = \frac{3}{2}$ y $6 + 6y = 6$ da $y = 0$: una sola solución.
+
+**Respuesta:** $\boxed{k = 3 \text{: infinitas; cualquier otro } k \text{: una sola}}$
+:::
+
+## Resumen
+
+- Una ecuación lineal tiene las incógnitas solo sumadas y multiplicadas por números.
+- Una solución del sistema cumple todas las ecuaciones a la vez.
+- Un sistema lineal tiene una solución, infinitas o ninguna. Si tiene alguna es consistente, y si no tiene ninguna, inconsistente.
+- Con dos incógnitas cada ecuación es una recta, y con tres, un plano.

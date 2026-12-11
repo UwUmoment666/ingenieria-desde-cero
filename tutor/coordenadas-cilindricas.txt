@@ -1,0 +1,161 @@
+# Coordenadas cilíndricas
+
+En esta lección aprendes otra manera de ubicar un punto del espacio: con las coordenadas polares en el piso y la altura. Las superficies que giran alrededor del eje $z$, como cilindros, conos y paraboloides, tienen ecuaciones mucho más cortas en estas coordenadas.
+
+## La idea
+
+En una escalera de caracol, para decir dónde está un escalón no conviene decir "tantos metros al este y tantos al norte". Es más natural decir qué tan lejos está del poste central, cuánto has girado y a qué altura estás. Esas son las coordenadas cilíndricas.
+
+:::analogia
+Piensa en la rueda de la fortuna vista desde arriba, pero con cabinas a distintas alturas: cada cabina se ubica con su distancia al eje, el ángulo de giro y la altura. Ninguno de esos tres números necesita "este" ni "norte".
+:::
+
+## Cómo se escribe
+
+Un punto en **coordenadas cilíndricas** es $(r, \theta, z)$:
+
+- $r$ y $\theta$ son las coordenadas polares de la sombra del punto en el plano $xy$, como en la lección "Coordenadas polares": $r$ es la distancia al eje $z$ y $\theta$ el ángulo desde el eje $x$, en radianes, entre $0$ y $2\pi$.
+- $z$ es la altura, la misma de cartesianas.
+
+![Coordenadas cilíndricas de un punto](fig-coordenadas-cilindricas-01.svg)
+<!-- FIGURA:
+Tipo: ilustración, ancho 340. Ejes en perspectiva y un punto con sus coordenadas cilíndricas.
+Elementos: tres ejes como en la lección "El espacio tridimensional: puntos, distancia y esferas". Un punto negro pequeño P en el primer octante, arriba. Su sombra en el plano xy, otro punto pequeño, unida a P por una línea punteada vertical. Un segmento continuo desde el origen hasta la sombra. Un arco pequeño en el plano xy, centrado en el origen, desde el eje x hasta ese segmento, con una punta en el extremo que toca el segmento.
+Valores: ninguno.
+Flechas: la punta del arco, que indica el sentido de θ.
+Etiquetas: "x", "y", "z" junto a las puntas. "P(r, θ, z)" junto a P. "r" junto al segmento del piso. "θ" junto al arco. "z" junto a la línea punteada vertical.
+-->
+
+Las fórmulas son las de polares, con $z$ igual:
+
+$$ x = r\cos\theta, \qquad y = r\sin\theta, \qquad z = z $$
+
+$$ r = \sqrt{x^2 + y^2}, \qquad \tan\theta = \frac{y}{x} $$
+
+Como en polares, $\theta$ no sale solo de $\arctan$: se mira en qué cuadrante está $(x, y)$ y se elige el ángulo de ese cuadrante.
+
+Para una ecuación, se cambian $x^2 + y^2$ por $r^2$, $x$ por $r\cos\theta$ e $y$ por $r\sin\theta$. Cualquier superficie de revolución alrededor del eje $z$ queda sin $\theta$.
+
+El ángulo se llama $\theta$, como en las polares y en los libros de matemática. En Teoría Electromagnética, el mismo ángulo se llama $\phi$: lo ves en Errores comunes.
+
+:::idea
+Las cilíndricas $(r, \theta, z)$ son las polares del piso más la altura: $x = r\cos\theta$, $y = r\sin\theta$, $z = z$. En ellas, $x^2 + y^2$ es $r^2$.
+:::
+
+## Ejemplo guiado
+
+### Ejemplo 1. De cilíndricas a cartesianas
+
+**Enunciado.** Pasa $\left(2, \dfrac{\pi}{3}, 5\right)$ a cartesianas.
+
+**Paso 1.** $x = 2\cos\dfrac{\pi}{3} = 1$ y $y = 2\sin\dfrac{\pi}{3} = \sqrt{3}$.
+
+**Paso 2.** $z = 5$.
+
+**Comprobación.** $1^2 + (\sqrt{3})^2 = 4 = r^2$.
+
+**Respuesta:** $\boxed{(1, \sqrt{3}, 5)}$
+
+### Ejemplo 2. De cartesianas a cilíndricas, y una superficie
+
+**Enunciado.** a) Pasa $(1, -1, 4)$ a cilíndricas. b) Escribe $x^2 + y^2 = 4z$ en cilíndricas.
+
+**Paso 1. a), $r$.** $\sqrt{1 + 1} = \sqrt{2}$.
+
+**Paso 2. a), $\theta$.** $\tan\theta = -1$. El punto $(1, -1)$ del piso está en el cuarto cuadrante: $\theta = 2\pi - \dfrac{\pi}{4} = \dfrac{7\pi}{4}$.
+
+**Paso 3. b).** $x^2 + y^2 = r^2$: queda $r^2 = 4z$.
+
+**Comprobación.** a) $\sqrt{2}\cos\dfrac{7\pi}{4} = 1$ y $\sqrt{2}\sin\dfrac{7\pi}{4} = -1$. b) Es un paraboloide de eje $z$, y en cilíndricas no tiene $\theta$.
+
+**Respuesta:** a) $\boxed{\left(\sqrt{2}, \dfrac{7\pi}{4}, 4\right)}$; b) $\boxed{r^2 = 4z}$
+
+## Errores comunes
+
+:::cuidado
+- **Tomar $\theta$ de la calculadora sin mirar el cuadrante.** $\arctan(-1) = -\dfrac{\pi}{4}$, que además no está entre $0$ y $2\pi$.
+- **Pensar que $r$ es la distancia al origen.** En cilíndricas es la distancia al eje $z$; la altura no entra.
+- **Cambiar $z$.** La altura es la misma en los dos sistemas.
+- **Mezclar los nombres de Teoría Electromagnética.** En la lección "Coordenadas cartesianas, cilíndricas y esféricas" de esa materia, este ángulo se llama $\phi$. Es el mismo ángulo con otro nombre; aquí siempre es $\theta$.
+:::
+
+## En la práctica
+
+:::practica
+Las piezas de un torno, los tanques cilíndricos y las bobinas se describen mejor en cilíndricas. En la Unidad 4, una integral sobre un cilindro o un cono se vuelve mucho más simple en estas coordenadas.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+Pasa $\left(4, \dfrac{\pi}{6}, -2\right)$ a cartesianas.
+
+:::solucion
+**Paso 1.** $x = 4 \cdot \dfrac{\sqrt{3}}{2} = 2\sqrt{3}$, $y = 4 \cdot \dfrac{1}{2} = 2$, $z = -2$.
+
+**Comprobación.** $(2\sqrt{3})^2 + 2^2 = 16 = 4^2$.
+
+**Respuesta:** $\boxed{(2\sqrt{3}, 2, -2)}$
+:::
+
+### Ejercicio 2 (nivel 1)
+
+Pasa $(0, 3, 1)$ a cilíndricas.
+
+:::solucion
+**Paso 1.** $r = 3$. El punto $(0, 3)$ del piso está sobre la parte positiva del eje $y$: $\theta = \dfrac{\pi}{2}$.
+
+**Comprobación.** $3\cos\dfrac{\pi}{2} = 0$ y $3\sin\dfrac{\pi}{2} = 3$.
+
+**Respuesta:** $\boxed{\left(3, \dfrac{\pi}{2}, 1\right)}$
+:::
+
+### Ejercicio 3 (nivel 2)
+
+Pasa $(-1, \sqrt{3}, 2)$ a cilíndricas.
+
+:::solucion
+**Paso 1.** $r = \sqrt{1 + 3} = 2$.
+
+**Paso 2.** $\tan\theta = -\sqrt{3}$. El punto $(-1, \sqrt{3})$ está en el segundo cuadrante: $\theta = \pi - \dfrac{\pi}{3} = \dfrac{2\pi}{3}$.
+
+**Comprobación.** $2\cos\dfrac{2\pi}{3} = -1$ y $2\sin\dfrac{2\pi}{3} = \sqrt{3}$.
+
+**Respuesta:** $\boxed{\left(2, \dfrac{2\pi}{3}, 2\right)}$
+:::
+
+### Ejercicio 4 (nivel 2)
+
+Escribe $x^2 + y^2 - z^2 = 1$ en cilíndricas.
+
+:::solucion
+**Paso 1.** $x^2 + y^2 = r^2$: $r^2 - z^2 = 1$.
+
+**Comprobación.** Es el hiperboloide de una hoja de eje $z$; en $z = 0$ da $r = 1$, su cintura.
+
+**Respuesta:** $\boxed{r^2 - z^2 = 1}$
+:::
+
+### Ejercicio 5 (nivel 3)
+
+¿Qué superficie es $r = 2\cos\theta$ en el espacio?
+
+:::solucion
+**Paso 1. Multiplica por $r$.** $r^2 = 2r\cos\theta$, es decir, $x^2 + y^2 = 2x$.
+
+**Paso 2. Completa el cuadrado.** $(x - 1)^2 + y^2 = 1$.
+
+**Paso 3.** Falta $z$: es un cilindro. Su directriz es el círculo de centro $(1, 0)$ y radio 1 del piso.
+
+**Comprobación.** Con $\theta = 0$, $r = 2$: el punto $(2, 0, z)$ cumple $(2 - 1)^2 + 0 = 1$ para cualquier $z$.
+
+**Respuesta:** $\boxed{\text{cilindro } (x - 1)^2 + y^2 = 1}$, de radio 1 y eje vertical por $(1, 0, 0)$.
+:::
+
+## Resumen
+
+- Cilíndricas $(r, \theta, z)$: polares en el piso más la altura.
+- $x = r\cos\theta$, $y = r\sin\theta$, $z = z$; $r = \sqrt{x^2 + y^2}$, con $\theta$ según el cuadrante.
+- $r$ es la distancia al eje $z$, no al origen.
+- Las superficies que giran alrededor del eje $z$ quedan sin $\theta$.

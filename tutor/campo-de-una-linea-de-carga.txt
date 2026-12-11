@@ -1,0 +1,202 @@
+# Campo eléctrico de una línea de carga
+
+En esta lección calculas, por primera vez, el campo de una carga repartida: la de un hilo recto con carga uniforme. La receta que aprendes aquí es la misma que se usa en la lección siguiente para un anillo, un disco y un plano.
+
+## La idea
+
+Ya sabes calcular el campo de una carga puntual, y sabes que un trocito muy pequeño de una carga repartida se puede tratar como una carga puntual. Entonces el plan es directo: partes el hilo en trocitos, calculas el campo de cada uno en el punto que te interesa y los sumas todos.
+
+:::analogia
+Piensa en dos personas que tiran de un carrito con cuerdas, una desde la izquierda y otra desde la derecha, las dos un poco hacia delante. Los tirones de lado son iguales y opuestos, y se anulan. Lo que mueve el carrito es la suma de lo que cada una tira hacia delante.
+:::
+
+Con el hilo pasa lo mismo. Si el punto está frente al centro del hilo, cada trocito de un lado tiene un compañero del otro lado, a la misma distancia. Las partes de sus campos que van a lo largo del hilo se cancelan de dos en dos. Solo sobrevive la parte que se aleja del hilo, y esa es la única que hay que sumar.
+
+![Un trocito del hilo, su compañero y sus campos en el punto P](fig-campo-de-una-linea-de-carga-01.svg)
+<!-- FIGURA:
+Tipo: ilustración. Un hilo vertical cargado, un punto a su derecha y los campos de dos trocitos en ese punto.
+Elementos: un segmento vertical de línea continua en el lado izquierdo de la figura, que ocupa casi toda la altura, con siete signos + repartidos a lo largo, a su izquierda. Un punto negro pequeño a la derecha del hilo, a la altura de su centro, a una distancia igual a un tercio de la altura del hilo. Una línea auxiliar punteada horizontal une el centro del hilo con el punto. Dos trocitos cortos del hilo destacados con doble línea: uno a un cuarto de la altura del hilo por encima del centro y otro a la misma distancia por debajo. De cada trocito sale una línea auxiliar punteada hasta el punto. En el punto, dos vectores de línea continua con punta, del mismo largo: el del trocito de arriba apunta hacia abajo a la derecha, en la dirección de la línea punteada que viene de ese trocito, prolongada más allá del punto; el del trocito de abajo apunta hacia arriba a la derecha, de la misma manera. Un tercer vector de línea continua con punta, horizontal hacia la derecha, nace en el punto y es la suma de los dos.
+Valores: ninguno.
+Flechas: ninguna flecha de corriente. Los tres vectores, ya dichos.
+Etiquetas: junto al trocito de arriba, a su izquierda, "dQ_1", con el 1 como subíndice. Junto al trocito de abajo, a su izquierda, "dQ_2", con el 2 como subíndice. A la derecha del punto, encima, la letra "P". Encima de la línea punteada horizontal, en su centro, la letra "r". Junto a la punta del vector horizontal, a su derecha, "dE_1 + dE_2", con flecha encima de cada E y los números como subíndice. Junto al hilo, abajo, el texto "ρ_ℓ", con la ℓ como subíndice.
+-->
+
+## Cómo se escribe
+
+### El montaje
+
+Pon el hilo sobre el eje $z$, con su centro en el origen y largo $L$, de $z = -\frac{L}{2}$ a $z = \frac{L}{2}$. Tiene una carga uniforme $\rho_\ell$. El punto P está a una distancia $r$ del hilo, frente a su centro, como en la figura. Son las coordenadas cilíndricas de la lección "Coordenadas cartesianas, cilíndricas y esféricas": $r$ es la distancia al eje y $\hat{r}$ apunta alejándose de él.
+
+**El trocito.** Un trocito del hilo en la altura $z$ mide $dz$ y tiene carga $dQ = \rho_\ell\,dz$.
+
+**Su distancia a P.** Por el teorema de Pitágoras, el trocito está a una distancia $R = \sqrt{r^2 + z^2}$ del punto.
+
+**Su campo.** El campo del trocito tiene magnitud
+
+$$ dE = \frac{1}{4\pi\varepsilon_0} \cdot \frac{\rho_\ell\,dz}{r^2 + z^2} $$
+
+**La parte que sobrevive.** De ese campo solo cuenta la parte en $\hat{r}$. Es la magnitud por el coseno del ángulo entre el campo y $\hat{r}$, y ese coseno es $\dfrac{r}{R}$, cateto junto al ángulo sobre hipotenusa:
+
+$$ dE_r = \frac{1}{4\pi\varepsilon_0} \cdot \frac{\rho_\ell\,dz}{r^2 + z^2} \cdot \frac{r}{\sqrt{r^2 + z^2}} = \frac{\rho_\ell\,r}{4\pi\varepsilon_0} \cdot \frac{dz}{(r^2 + z^2)^{3/2}} $$
+
+### La suma
+
+Ahora sumas todos los trocitos, de una punta del hilo a la otra. Lo que no cambia con $z$ sale de la integral:
+
+$$ E = \frac{\rho_\ell\,r}{4\pi\varepsilon_0} \int_{-L/2}^{L/2} \frac{dz}{(r^2 + z^2)^{3/2}} $$
+
+Esta integral es de tabla: $\int \frac{dz}{(r^2 + z^2)^{3/2}} = \frac{z}{r^2 \sqrt{r^2 + z^2}}$. Al evaluarla entre $-\frac{L}{2}$ y $\frac{L}{2}$, los dos extremos dan lo mismo con signo contrario, y queda el doble de uno:
+
+$$ \vec{E} = \frac{1}{4\pi\varepsilon_0} \cdot \frac{\rho_\ell\,L}{r\sqrt{r^2 + \frac{L^2}{4}}}\,\hat{r} $$
+
+Es el campo de un hilo de largo $L$ en un punto frente a su centro.
+
+### Una línea muy larga
+
+Si el hilo es mucho más largo que la distancia $r$, la raíz $\sqrt{r^2 + \frac{L^2}{4}}$ casi no se distingue de $\frac{L}{2}$. Cambiando una por otra, la $L$ se va:
+
+$$ \vec{E} = \frac{\rho_\ell}{2\pi\varepsilon_0\,r}\,\hat{r} $$
+
+Esta es la fórmula de una **línea muy larga**. El campo baja con $\dfrac{1}{r}$, más despacio que el de una carga puntual, que baja con $\dfrac{1}{r^2}$. Para calcular con ella, $\dfrac{1}{2\pi\varepsilon_0} = 2 \cdot 8.988 \times 10^{9}\ \text{m/F}$.
+
+¿Cuándo es "muy larga"? Si el hilo mide diez veces la distancia $r$ o más, la fórmula de la línea muy larga se equivoca en menos del 2 %.
+
+![Campo de un hilo de largo L comparado con el de una línea muy larga](fig-campo-de-una-linea-de-carga-02.svg)
+<!-- FIGURA:
+Tipo: gráfica de una curva.
+Elementos: eje horizontal de 0 a 4, con marcas en 0, 0.5, 1, 2, 3 y 4, y eje vertical de 0 a 100, con marcas en 0, 25, 50, 75 y 100. Una curva de línea continua que pasa por estos puntos y los une con un trazo suave: (0, 0), (0.2, 44.7), (0.4, 70.7), (0.6, 83.2), (1, 92.8), (2, 98.1), (4, 99.5). Una línea horizontal punteada en 100, de un extremo al otro del eje horizontal. Un punto negro pequeño sobre la curva en (1, 92.8).
+Valores: las marcas de los ejes llevan sus números.
+Flechas: ninguna.
+Etiquetas: debajo del eje horizontal, el texto "L (m)". Encima del extremo superior del eje vertical, en horizontal, el texto "% de la línea muy larga". Encima de la línea punteada, a la derecha, el texto "línea muy larga". Junto al punto negro, abajo a la derecha, el texto "92.8 %". A la derecha del área de la gráfica, a la altura del valor 50, debajo de la curva, el texto "r = 200 mm".
+-->
+
+:::idea
+El campo de una carga repartida se calcula partiéndola en trocitos, sumando el campo de cada uno y dejando que la simetría cancele lo que se cancela. Para una línea muy larga el resultado es $\vec{E} = \dfrac{\rho_\ell}{2\pi\varepsilon_0\,r}\,\hat{r}$.
+:::
+
+## Ejemplo guiado
+
+### Ejemplo 1. Una línea muy larga
+
+**Enunciado.** Una línea muy larga tiene una carga uniforme de 10 nC/m. Calcula la magnitud del campo a 200 mm de ella.
+
+**Paso 1. Pasa los datos a unidades sin prefijo.** $\rho_\ell = 10 \times 10^{-9}\ \text{C/m}$ y $r = 0.2\ \text{m}$.
+
+**Paso 2. Usa la fórmula de la línea muy larga.**
+
+$$ E = 2 \cdot 8.988 \times 10^{9} \cdot \frac{10 \times 10^{-9}}{0.2}\ \text{V/m} = 898.8\ \text{V/m} \approx 899\ \text{V/m} $$
+
+**Comprobación.** Al doble de distancia, el campo tiene que ser la mitad: $2 \cdot 8.988 \times 10^{9} \cdot \dfrac{10 \times 10^{-9}}{0.4}\ \text{V/m} = 449.4\ \text{V/m}$, que es la mitad de 898.8.
+
+**Respuesta:** $\boxed{E = 899\ \text{V/m}}$
+
+### Ejemplo 2. La misma línea, pero de 1 m
+
+**Enunciado.** El hilo del ejemplo 1 mide en realidad 1 m. Calcula el campo a 200 mm de su centro, frente a él, y compáralo con el de la línea muy larga.
+
+**Paso 1. Calcula la raíz.** Con $r = 0.2\ \text{m}$ y $L = 1\ \text{m}$:
+
+$$ \sqrt{r^2 + \frac{L^2}{4}} = \sqrt{0.04 + 0.25}\ \text{m} = \sqrt{0.29}\ \text{m} \approx 0.5385\ \text{m} $$
+
+**Paso 2. Usa la fórmula del hilo de largo $L$.**
+
+$$ E = 8.988 \times 10^{9} \cdot \frac{10 \times 10^{-9} \cdot 1}{0.2 \cdot 0.5385}\ \text{V/m} \approx 834.5\ \text{V/m} \approx 834\ \text{V/m} $$
+
+**Paso 3. Compara.** $\dfrac{834.5}{898.8} \approx 0.928$: el hilo de 1 m da el 92.8 % del campo de la línea muy larga.
+
+**Comprobación.** El hilo mide cinco veces la distancia, menos de las diez que pide la regla, así que tiene sentido que la diferencia, 7.2 %, pase del 2 %.
+
+**Respuesta:** $\boxed{E = 834\ \text{V/m}}$, el 92.8 % de los 899 V/m de la línea muy larga.
+
+## Errores comunes
+
+:::cuidado
+- **Sumar las magnitudes de todos los trocitos.** Los campos de los trocitos apuntan en direcciones distintas. Antes de sumar, quédate con la parte que no se cancela.
+- **Confundir $R$ con $r$.** $R$ es la distancia de un trocito al punto y cambia de trocito en trocito. $r$ es la distancia del hilo al punto y es la misma para todos.
+- **Olvidar el 2 en $2\pi\varepsilon_0$.** La línea muy larga lleva $2\pi\varepsilon_0$ abajo, no $4\pi\varepsilon_0$. Con la constante de la carga puntual, el resultado sale a la mitad.
+- **Usar la fórmula de la línea muy larga con un hilo corto.** Si el hilo no mide al menos diez veces la distancia, usa la fórmula del hilo de largo $L$.
+- **Elevar $r$ al cuadrado.** El campo de una línea muy larga baja con $\dfrac{1}{r}$, no con $\dfrac{1}{r^2}$.
+:::
+
+## En la práctica
+
+:::practica
+Un cable recto cargado se comporta como una línea muy larga cuando lo miras de cerca, desde una distancia pequeña comparada con su largo. Por eso la fórmula de esta lección es la que se usa para estimar el campo cerca de un conductor recto.
+
+La receta también vale para cualquier otra forma: partir en trocitos, escribir el campo de uno, quitar lo que la simetría cancela y sumar con una integral. En la lección siguiente la aplicas a un anillo, a un disco y a un plano.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+Una línea muy larga tiene una carga uniforme de 50 nC/m. Calcula la magnitud del campo a 500 mm de ella.
+
+:::solucion
+**Paso 1.** Pasa los datos a unidades sin prefijo: $\rho_\ell = 50 \times 10^{-9}\ \text{C/m}$ y $r = 0.5\ \text{m}$.
+
+**Paso 2.** Usa la fórmula de la línea muy larga.
+
+$$ E = 2 \cdot 8.988 \times 10^{9} \cdot \frac{50 \times 10^{-9}}{0.5}\ \text{V/m} = 1797.6\ \text{V/m} \approx 1.80\ \text{kV/m} $$
+
+**Comprobación.** Con cinco veces la densidad del ejemplo 1 y 2.5 veces su distancia, el campo tiene que ser $\dfrac{5}{2.5} = 2$ veces el de ese ejemplo: $2 \cdot 898.8\ \text{V/m} = 1797.6\ \text{V/m}$. Coincide.
+
+**Respuesta:** $\boxed{E = 1.80\ \text{kV/m}}$
+:::
+
+### Ejercicio 2 (nivel 2)
+
+¿Qué densidad de carga debe tener una línea muy larga para que su campo valga 1.2 kV/m a 300 mm de ella?
+
+:::solucion
+**Paso 1.** Despeja la densidad de la fórmula de la línea muy larga.
+
+$$ \rho_\ell = \frac{E \cdot r}{2 \cdot 8.988 \times 10^{9}} $$
+
+**Paso 2.** Sustituye, sin prefijos: $E = 1200\ \text{V/m}$ y $r = 0.3\ \text{m}$.
+
+$$ \rho_\ell = \frac{1200 \cdot 0.3}{1.7976 \times 10^{10}}\ \text{C/m} \approx 2.003 \times 10^{-8}\ \text{C/m} \approx 20.0\ \text{nC/m} $$
+
+**Comprobación.** Con 20.03 nC/m a 0.3 m: $2 \cdot 8.988 \times 10^{9} \cdot \dfrac{2.003 \times 10^{-8}}{0.3}\ \text{V/m} \approx 1200\ \text{V/m}$.
+
+**Respuesta:** $\boxed{\rho_\ell = 20.0\ \text{nC/m}}$
+:::
+
+### Ejercicio 3 (nivel 3)
+
+Un hilo de 400 mm tiene una carga uniforme de 20 nC/m.
+
+a) Calcula el campo a 150 mm de su centro, frente a él.
+
+b) Repite el cálculo si el hilo midiera 4 m, con la misma densidad, y compara con el de una línea muy larga.
+
+:::solucion
+**Paso 1.** Pasa los datos a unidades sin prefijo: $\rho_\ell = 20 \times 10^{-9}\ \text{C/m}$, $r = 0.15\ \text{m}$ y $L = 0.4\ \text{m}$.
+
+**Paso 2.** Para el literal a), calcula la raíz.
+
+$$ \sqrt{0.15^2 + 0.2^2}\ \text{m} = \sqrt{0.0625}\ \text{m} = 0.25\ \text{m} $$
+
+**Paso 3.** Usa la fórmula del hilo de largo $L$.
+
+$$ E = 8.988 \times 10^{9} \cdot \frac{20 \times 10^{-9} \cdot 0.4}{0.15 \cdot 0.25}\ \text{V/m} \approx 1917\ \text{V/m} \approx 1.92\ \text{kV/m} $$
+
+**Paso 4.** Para el literal b), con $L = 4\ \text{m}$ la raíz es $\sqrt{0.0225 + 4}\ \text{m} \approx 2.006\ \text{m}$.
+
+$$ E = 8.988 \times 10^{9} \cdot \frac{20 \times 10^{-9} \cdot 4}{0.15 \cdot 2.006}\ \text{V/m} \approx 2390\ \text{V/m} \approx 2.39\ \text{kV/m} $$
+
+**Paso 5.** La línea muy larga daría
+
+$$ E = 2 \cdot 8.988 \times 10^{9} \cdot \frac{20 \times 10^{-9}}{0.15}\ \text{V/m} \approx 2397\ \text{V/m} \approx 2.40\ \text{kV/m} $$
+
+**Comprobación.** El hilo de 400 mm mide menos de tres veces la distancia, y da solo el 80 % de la línea muy larga. El de 4 m mide más de veinte veces la distancia, y da el 99.7 %: cumple la regla de las diez veces con holgura.
+
+**Respuesta:** a) $\boxed{E = 1.92\ \text{kV/m}}$. b) $\boxed{E = 2.39\ \text{kV/m}}$, casi los 2.40 kV/m de la línea muy larga.
+:::
+
+## Resumen
+
+- El campo de una carga repartida se calcula partiéndola en trocitos, tratando cada uno como carga puntual y sumando con una integral.
+- Las partes de los campos que la simetría cancela se quitan antes de sumar.
+- Un hilo de largo $L$, frente a su centro: $\vec{E} = \dfrac{1}{4\pi\varepsilon_0} \cdot \dfrac{\rho_\ell\,L}{r\sqrt{r^2 + \frac{L^2}{4}}}\,\hat{r}$.
+- Una línea muy larga: $\vec{E} = \dfrac{\rho_\ell}{2\pi\varepsilon_0\,r}\,\hat{r}$. Vale con menos del 2 % de error si el hilo mide diez veces la distancia o más.

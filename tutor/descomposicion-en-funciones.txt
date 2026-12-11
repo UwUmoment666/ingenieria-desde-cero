@@ -1,0 +1,297 @@
+# Diseñar con funciones: abstracción y descomposición
+
+Ya sabes escribir una función. La pregunta ahora es otra: frente a un problema de veinte líneas, ¿qué funciones escribes? En esta lección ves dos ideas que guían esa decisión, la abstracción y la descomposición, y las usas para resolver un circuito.
+
+## La idea
+
+Usas `math.sqrt` sin saber cómo calcula una raíz por dentro. Te basta saber qué recibe y qué devuelve. Eso es **abstracción**: usar algo por lo que hace, sin pensar en cómo lo hace.
+
+Con tus propios problemas haces lo mismo al revés. Partes el problema en tareas pequeñas, escribes una función para cada una y, una vez que funciona, dejas de pensar en cómo está hecha. Eso es **descomposición**. Al final, el programa principal se lee casi como la lista de pasos del algoritmo que escribiste en papel en la Unidad 1.
+
+![Árbol de funciones del ejemplo del circuito](fig-descomposicion-en-funciones-01.svg)
+<!-- FIGURA:
+Tipo: ilustración, diagrama de árbol, ancho 340.
+Elementos: arriba, centrado, un rectángulo con el texto main en letra monoespaciada. Debajo, en una fila, tres rectángulos con calcular_paralelo, calcular_serie y calcular_corriente, en letra monoespaciada.
+Valores: ninguno.
+Flechas: tres flechas de línea continua con punta, desde el borde inferior de main hasta el borde superior de cada uno de los tres rectángulos de abajo.
+Etiquetas: a la derecha de main, en letra normal: "llama a".
+-->
+
+:::analogia
+Es como organizar una fiesta. Nadie la piensa como un solo trabajo enorme: alguien compra la comida, alguien arma la música, alguien manda las invitaciones. Quien organiza solo coordina, y no necesita saber qué canciones eligió el de la música.
+:::
+
+## Cómo se escribe
+
+Un método que funciona casi siempre:
+
+1. Escribe el algoritmo en pasos, en español, como en la Unidad 1.
+2. Cada paso que sea un cálculo con nombre propio se vuelve una función.
+3. Cada función hace **una sola tarea**, recibe sus datos por parámetros y **devuelve** el resultado, sin mostrarlo. Así se puede usar dentro de otras cuentas.
+4. Una función final, que por costumbre se llama `main` (principal, en inglés), reúne las llamadas y muestra los resultados.
+5. La última línea del programa llama a `main()`.
+
+```python
+def tarea_1(datos):
+    return resultado_1
+
+
+def tarea_2(datos):
+    return resultado_2
+
+
+def main():
+    llamadas a tarea_1 y tarea_2, y los print
+
+
+main()
+```
+
+:::idea
+Abstracción: usar una función por lo que hace, sin pensar en cómo. Descomposición: partir el problema en funciones pequeñas, cada una con una tarea, que reciben datos y devuelven resultados. `main` reúne las llamadas y muestra.
+:::
+
+## Ejemplo guiado
+
+**Enunciado.** Un resistor R1 = 100 Ω está en serie con dos resistores en paralelo, R2 = 200 Ω y R3 = 300 Ω, y el conjunto está conectado a una fuente de 11 V. Escribe un programa con funciones que calcule la resistencia equivalente y la corriente de la fuente en miliamperios.
+
+**Paso 1. El algoritmo en pasos.** Calcular el paralelo de R2 y R3; sumarle R1 en serie; dividir el voltaje entre la resistencia total; mostrar.
+
+**Paso 2. Una función por cálculo.** Paralelo de dos resistencias, $R_1 R_2/(R_1 + R_2)$; serie, $R_1 + R_2$; corriente, $V/R$. Ninguna muestra nada:
+
+```python
+def calcular_paralelo(r1, r2):
+    return r1 * r2 / (r1 + r2)
+
+
+def calcular_serie(r1, r2):
+    return r1 + r2
+
+
+def calcular_corriente(voltaje, resistencia):
+    return voltaje / resistencia
+
+
+def main():
+    r_paralelo = calcular_paralelo(200, 300)  # Ω
+    r_total = calcular_serie(100, r_paralelo)  # Ω
+    corriente = calcular_corriente(11, r_total)  # A
+    print(f"Paralelo: {r_paralelo} Ω")
+    print(f"Total: {r_total} Ω")
+    print(f"Corriente: {corriente * 1000:.2f} mA")
+
+
+main()
+```
+
+```salida
+Paralelo: 120.0 Ω
+Total: 220.0 Ω
+Corriente: 50.00 mA
+```
+
+**Paso 3. Leer `main`.** Las tres primeras líneas de `main` son los tres pasos del algoritmo, casi palabra por palabra. Quien lea el programa entiende qué hace sin entrar en las fórmulas.
+
+**Comprobación.** $200 \cdot 300/(200 + 300) = 6 \times 10^{4}/500 = 120$ Ω; $100 + 120 = 220$ Ω; $11/220 = 0.05$ A $= 50$ mA.
+
+**Respuesta:** $R_{total} = 220$ Ω e $I = 50.00$ mA.
+
+## Errores comunes
+
+:::cuidado
+- **Una función que lo hace todo.** Pide los datos, calcula y muestra: no se puede reusar ni probar por partes.
+- **Funciones que muestran en lugar de devolver.** No se pueden encadenar: quien las llama recibe `None`.
+- **Nombres sin verbo o sin significado**, como `f1` o `datos`: el `main` deja de leerse como un algoritmo.
+- **Olvidar la llamada a `main()`** al final: el programa define todo y no hace nada.
+:::
+
+## En la práctica
+
+:::practica
+Los programas grandes se escriben así, por piezas. Una ventaja más: cada función pequeña se prueba sola, antes de juntarlas, que es lo que vas a hacer con `assert` dos lecciones más adelante. Y las funciones que sirven para muchos problemas, como `calcular_paralelo`, se pueden guardar en un archivo propio para usarlas en otros programas: es el tema de la lección siguiente.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+Con las funciones `calcular_paralelo` y `calcular_serie` del ejemplo, ¿qué muestra este programa?
+
+```python
+def calcular_paralelo(r1, r2):
+    return r1 * r2 / (r1 + r2)
+
+
+def calcular_serie(r1, r2):
+    return r1 + r2
+
+
+print(calcular_serie(calcular_paralelo(6, 3), 4))
+```
+
+:::solucion
+**Paso 1.** Primero lo de adentro: el paralelo de 6 Ω y 3 Ω es $18/9 = 2.0$.
+
+**Paso 2.** Luego la serie con 4 Ω: $2.0 + 4 = 6.0$.
+
+**Comprobación.** Sale con `.0` porque el paralelo usa `/`, que da flotante.
+
+**Respuesta:**
+
+```salida
+6.0
+```
+:::
+
+### Ejercicio 2 (nivel 1)
+
+Este programa calcula la nota final de un curso "en este ejemplo" con tres notas y los pesos 30 %, 30 % y 40 %. ¿Qué funciones sacarías de él?
+
+```python
+nota1 = float(input("Nota 1: "))
+nota2 = float(input("Nota 2: "))
+nota3 = float(input("Nota 3: "))
+final = 0.3 * nota1 + 0.3 * nota2 + 0.4 * nota3
+print(f"Nota final: {final:.1f}")
+```
+
+:::solucion
+**Paso 1.** Hay tres tareas: pedir las notas, calcular el promedio ponderado y mostrar el resultado.
+
+**Paso 2.** La que vale la pena sacar primero es el cálculo, porque es la que se puede reusar y probar sola: `calcular_nota_final(nota1, nota2, nota3)`, que devuelve el número sin mostrarlo. Pedir las notas y mostrar el resultado pueden quedar en `main`.
+
+**Comprobación.** Con la función, la misma cuenta sirve para un programa que lea las notas de un archivo, sin cambiarla.
+
+**Respuesta:** al menos `calcular_nota_final`, que recibe las tres notas y devuelve la nota final; el resto va en `main`.
+:::
+
+### Ejercicio 3 (nivel 2)
+
+Este programa tiene un error a propósito. ¿Qué dice el mensaje y por qué aparece el 2.0 antes?
+
+```python
+def calcular_paralelo(r1, r2):
+    print(r1 * r2 / (r1 + r2))
+
+
+def calcular_serie(r1, r2):
+    return r1 + r2
+
+
+print(calcular_serie(calcular_paralelo(6, 3), 4))
+```
+
+```salida
+2.0
+TypeError: unsupported operand type(s) for +: 'NoneType' and 'int'
+```
+
+:::solucion
+**Paso 1.** `calcular_paralelo` muestra el 2.0 en lugar de devolverlo. Por eso se ve el número y la función devuelve `None`.
+
+**Paso 2.** `calcular_serie` recibe `None` y 4, y no puede sumarlos: el mensaje dice que `+` no sirve entre un `NoneType` y un `int`.
+
+**Paso 3.** El arreglo es cambiar el `print` por `return`. Entonces el programa muestra solo `6.0`.
+
+**Comprobación.** Es el error de mostrar en lugar de devolver: la función parece funcionar sola, pero falla al encadenarla.
+
+**Respuesta:** `calcular_paralelo` devuelve `None`; con `return r1 * r2 / (r1 + r2)` funciona.
+:::
+
+### Ejercicio 4 (nivel 2)
+
+Completa la función para que pase horas y minutos a minutos totales. Con 2 h 15 min debe mostrar `135`.
+
+```python
+def convertir_a_minutos(horas, minutos):
+    ...
+
+
+def main():
+    total = convertir_a_minutos(2, 15)
+    print(total)
+
+
+main()
+```
+
+:::solucion
+**Paso 1.** Cada hora son 60 minutos:
+
+```python
+def convertir_a_minutos(horas, minutos):
+    return horas * 60 + minutos
+
+
+def main():
+    total = convertir_a_minutos(2, 15)
+    print(total)
+
+
+main()
+```
+
+```salida
+135
+```
+
+**Comprobación.** $2 \cdot 60 + 15 = 135$.
+
+**Respuesta:** `return horas * 60 + minutos`.
+:::
+
+### Ejercicio 5 (nivel 3)
+
+Una barra de cobre es un cilindro de 0.01 m de radio y 2 m de largo. La densidad del cobre es 8960 kg/m³. Escribe tres funciones, `calcular_area_circulo(radio)`, `calcular_volumen(area, largo)` y `calcular_masa(volumen, densidad)`, y un `main` que muestre la masa con tres decimales. Debe mostrar:
+
+```salida
+Masa: 5.630 kg
+```
+
+:::solucion
+**Paso 1.** El área de la sección es $\pi r^2$, el volumen es el área por el largo y la masa es el volumen por la densidad. Una función para cada una:
+
+```python
+import math
+
+
+def calcular_area_circulo(radio):
+    return math.pi * radio**2
+
+
+def calcular_volumen(area, largo):
+    return area * largo
+
+
+def calcular_masa(volumen, densidad):
+    return volumen * densidad
+
+
+def main():
+    area = calcular_area_circulo(0.01)  # m²
+    volumen = calcular_volumen(area, 2)  # m³
+    masa = calcular_masa(volumen, 8960)  # kg
+    print(f"Masa: {masa:.3f} kg")
+
+
+main()
+```
+
+```salida
+Masa: 5.630 kg
+```
+
+**Paso 2.** `calcular_masa` sirve igual para una barra de aluminio o de acero: solo cambia la densidad.
+
+**Comprobación.** $\pi \cdot 0.01^2 = 3.1416 \times 10^{-4}$ m², por 2 m da $6.2832 \times 10^{-4}$ m³, y por 8960 kg/m³ da 5.6297 kg, que con tres decimales es 5.630.
+
+**Respuesta:** la barra tiene una masa de 5.630 kg.
+:::
+
+## Resumen
+
+- Abstracción: usar una función por lo que hace, sin pensar en cómo.
+- Descomposición: partir un problema en funciones pequeñas, cada una con una sola tarea.
+- Las funciones de cálculo reciben datos y devuelven; no muestran.
+- `main` reúne las llamadas y muestra; la última línea del programa es `main()`.
+- Un `main` bien escrito se lee como el algoritmo en pasos.

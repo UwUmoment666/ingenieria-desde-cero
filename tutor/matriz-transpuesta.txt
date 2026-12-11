@@ -1,0 +1,134 @@
+# Matriz transpuesta y matrices simétricas
+
+En esta lección aprendes a transponer una matriz, que es escribir sus filas como columnas, y qué reglas cumple esa operación. También conoces las matrices simétricas, que son las que no cambian al transponerlas y aparecen al final de la materia, en las formas cuadráticas.
+
+## La idea
+
+La tienda anotó sus ventas con una fila por día y una columna por producto. Otra persona prefiere una fila por producto y una columna por día. La información es la misma: solo se giró la tabla, de modo que lo que era la fila 1 ahora es la columna 1. Esa matriz girada es la **transpuesta**.
+
+:::analogia
+Es como doblar una hoja por la diagonal principal: la casilla de la fila 1 y la columna 3 va a parar a la fila 3 y la columna 1. Lo que está sobre el doblez, la diagonal, se queda en su sitio.
+:::
+
+## Cómo se escribe
+
+La transpuesta de $A$ se escribe $A^T$. Si $A$ es de $m \times n$, $A^T$ es de $n \times m$, y su entrada $(i, j)$ es la entrada $(j, i)$ de $A$:
+
+$$ (A^T)_{ij} = a_{ji} $$
+
+![Una matriz y su transpuesta](fig-matriz-transpuesta-01.svg)
+<!-- FIGURA:
+Tipo: ilustración, ancho 340. Sin ejes.
+Elementos: dos matrices lado a lado, cada una entre corchetes con los números en columnas fijas. Izquierda, A de 3 × 2: fila 1: 1, 4; fila 2: −2, 0; fila 3: 3, 5. Derecha, a una separación de dos números, A con T de exponente, de 2 × 3: fila 1: 1, −2, 3; fila 2: 4, 0, 5. La columna 1 de A (1, −2, 3) dentro de un rectángulo vertical de doble línea. La fila 1 de la transpuesta (1, −2, 3) dentro de un rectángulo horizontal de doble línea.
+Valores: ninguno aparte de los números.
+Flechas: una flecha punteada con punta desde el rectángulo de la columna 1 de A hasta el rectángulo de la fila 1 de la transpuesta. No es una flecha de corriente.
+Etiquetas: "A" debajo de la matriz izquierda y "Aᵀ" debajo de la derecha, con la T como exponente. Encima de la flecha punteada, "columna 1 → fila 1".
+-->
+
+Reglas, que se comprueban con números:
+
+- $(A^T)^T = A$: transponer dos veces devuelve la original.
+- $(A + B)^T = A^T + B^T$ y $(kA)^T = kA^T$.
+- $(AB)^T = B^T A^T$: la transpuesta de un producto es el producto de las transpuestas **en el orden contrario**.
+
+Una matriz cuadrada es **simétrica** si $A^T = A$: cada entrada es igual a la que está en el lugar reflejado, $a_{ij} = a_{ji}$. Es **antisimétrica** si $A^T = -A$; entonces su diagonal tiene solo ceros, porque $a_{ii} = -a_{ii}$.
+
+$$ S = \begin{bmatrix} 2 & -1 & 4 \\ -1 & 0 & 3 \\ 4 & 3 & 5 \end{bmatrix} $$
+
+$S$ es simétrica: el $-1$, el $4$ y el $3$ se repiten a los dos lados de la diagonal.
+
+:::idea
+$A^T$ tiene por filas las columnas de $A$. Al transponer un producto, el orden se invierte: $(AB)^T = B^T A^T$. Una matriz es simétrica si es igual a su transpuesta.
+:::
+
+## Ejemplo guiado
+
+### Ejemplo 1. Transponer
+
+**Enunciado.** Halla la transpuesta de $A = \begin{bmatrix} 1 & 4 \\ -2 & 0 \\ 3 & 5 \end{bmatrix}$.
+
+**Paso 1. El tamaño.** $A$ es de 3 × 2, así que $A^T$ es de 2 × 3.
+
+**Paso 2. Las filas.** La primera fila de $A^T$ es la primera columna de $A$, $(1, -2, 3)$, y la segunda es la segunda columna, $(4, 0, 5)$.
+
+**Comprobación.** La entrada (2, 3) de $A^T$ tiene que ser la (3, 2) de $A$: las dos valen 5.
+
+**Respuesta:** $\boxed{A^T = \begin{bmatrix} 1 & -2 & 3 \\ 4 & 0 & 5 \end{bmatrix}}$
+
+### Ejemplo 2. El orden en la transpuesta de un producto
+
+**Enunciado.** Con $A = \begin{bmatrix} 1 & 2 \\ 0 & 1 \end{bmatrix}$ y $B = \begin{bmatrix} 3 & 0 \\ 1 & -1 \end{bmatrix}$, comprueba que $(AB)^T = B^T A^T$.
+
+**Paso 1. El producto y su transpuesta.** $AB = \begin{bmatrix} 3 + 2 & 0 - 2 \\ 0 + 1 & 0 - 1 \end{bmatrix} = \begin{bmatrix} 5 & -2 \\ 1 & -1 \end{bmatrix}$, así que $(AB)^T = \begin{bmatrix} 5 & 1 \\ -2 & -1 \end{bmatrix}$.
+
+**Paso 2. Las transpuestas en orden contrario.** $B^T = \begin{bmatrix} 3 & 1 \\ 0 & -1 \end{bmatrix}$ y $A^T = \begin{bmatrix} 1 & 0 \\ 2 & 1 \end{bmatrix}$. $B^T A^T = \begin{bmatrix} 3 + 2 & 0 + 1 \\ 0 - 2 & 0 - 1 \end{bmatrix} = \begin{bmatrix} 5 & 1 \\ -2 & -1 \end{bmatrix}$.
+
+**Comprobación.** En el otro orden, $A^T B^T = \begin{bmatrix} 3 & 1 \\ 6 & 1 \end{bmatrix}$, que no es lo mismo.
+
+**Respuesta:** $\boxed{(AB)^T = B^T A^T = \begin{bmatrix} 5 & 1 \\ -2 & -1 \end{bmatrix}}$
+
+## Errores comunes
+
+:::cuidado
+- **Escribir $(AB)^T = A^T B^T$.** El orden se invierte; en el orden original, a veces ni siquiera se puede multiplicar.
+- **Transponer solo la diagonal o solo una parte.** Todas las filas pasan a ser columnas.
+- **Llamar simétrica a una matriz que no es cuadrada.** Al transponerla cambia de tamaño, así que no puede ser igual a sí misma.
+:::
+
+## En la práctica
+
+:::practica
+Las matrices simétricas aparecen cuando una relación va en los dos sentidos por igual: la distancia entre dos ciudades o la influencia entre dos variables. En la Unidad 5 vas a ver que justo esas matrices tienen las mejores propiedades, y en Cálculo vectorial la matriz hessiana ya era simétrica.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+Halla la transpuesta de $\begin{bmatrix} 3 & 0 & -1 \\ 2 & 5 & 4 \end{bmatrix}$.
+
+:::solucion
+**Paso 1.** Es de 2 × 3, así que la transpuesta es de 3 × 2.
+
+**Paso 2.** Sus filas son las columnas de la original: $(3, 2)$, $(0, 5)$ y $(-1, 4)$.
+
+**Comprobación.** La entrada (3, 1) de la transpuesta es la (1, 3) de la original: $-1$.
+
+**Respuesta:** $\boxed{\begin{bmatrix} 3 & 2 \\ 0 & 5 \\ -1 & 4 \end{bmatrix}}$
+:::
+
+### Ejercicio 2 (nivel 2)
+
+Halla $x$, $y$ y $z$ para que $\begin{bmatrix} 1 & x & 3 \\ 2 & 4 & y \\ z & -5 & 0 \end{bmatrix}$ sea simétrica.
+
+:::solucion
+**Paso 1.** Simétrica quiere decir $a_{ij} = a_{ji}$.
+
+**Paso 2.** $a_{12} = a_{21}$ da $x = 2$; $a_{23} = a_{32}$ da $y = -5$; $a_{31} = a_{13}$ da $z = 3$.
+
+**Comprobación.** Con esos valores, la transpuesta tiene las mismas filas: $(1, 2, 3)$, $(2, 4, -5)$, $(3, -5, 0)$.
+
+**Respuesta:** $\boxed{x = 2,\ y = -5,\ z = 3}$
+:::
+
+### Ejercicio 3 (nivel 3)
+
+Con $A = \begin{bmatrix} 1 & 2 \\ 5 & 3 \end{bmatrix}$, calcula $A + A^T$ y $A - A^T$. ¿Qué tipo de matriz es cada una? Muestra que $A$ es la mitad de la suma de las dos.
+
+:::solucion
+**Paso 1.** $A^T = \begin{bmatrix} 1 & 5 \\ 2 & 3 \end{bmatrix}$.
+
+**Paso 2.** $A + A^T = \begin{bmatrix} 2 & 7 \\ 7 & 6 \end{bmatrix}$, simétrica. $A - A^T = \begin{bmatrix} 0 & -3 \\ 3 & 0 \end{bmatrix}$, antisimétrica.
+
+**Paso 3.** La suma de las dos es $\begin{bmatrix} 2 & 4 \\ 10 & 6 \end{bmatrix}$, y la mitad es $A$.
+
+**Comprobación.** La antisimétrica tiene la diagonal de ceros, como debe.
+
+**Respuesta:** $\boxed{A + A^T \text{ simétrica},\ A - A^T \text{ antisimétrica},\ A = \dfrac{1}{2}\left[(A + A^T) + (A - A^T)\right]}$
+:::
+
+## Resumen
+
+- $A^T$ cambia filas por columnas: $(A^T)_{ij} = a_{ji}$, y una de $m \times n$ pasa a $n \times m$.
+- $(A^T)^T = A$, $(A + B)^T = A^T + B^T$, $(kA)^T = kA^T$ y $(AB)^T = B^T A^T$.
+- Simétrica: $A^T = A$. Antisimétrica: $A^T = -A$, con la diagonal de ceros.

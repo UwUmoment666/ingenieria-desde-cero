@@ -1,0 +1,364 @@
+# Análisis nodal
+
+Hasta ahora resolvías un circuito simplificándolo o buscando qué ley de Kirchhoff usar en cada paso. El análisis nodal es un método que no depende de la forma del circuito: sigues siempre los mismos pasos y al final tienes el voltaje de todos los nodos. Con esos voltajes sale cualquier otra cantidad con la ley de Ohm.
+
+## La idea
+
+En la lección de voltaje viste que el voltaje es siempre entre dos puntos. El análisis nodal aprovecha eso: eliges un nodo del circuito y mides todos los demás desde él. Ese nodo es el nodo de referencia.
+
+El voltaje de cada uno de los otros nodos, medido desde el nodo de referencia, se llama voltaje de nodo. Hay uno por nodo, y son las incógnitas del método.
+
+Lo demás ya lo sabes hacer. En cada nodo escribes la ley de corrientes de Kirchhoff (LCK), con las corrientes puestas en función de los voltajes de nodo. Sale una ecuación por nodo.
+
+:::analogia
+La altura de un pueblo se da sobre el nivel del mar. Un pueblo está a 2800 metros y otro a 2500, y con eso basta para saber que entre los dos hay 300 metros de diferencia, sin medirla aparte. El nivel del mar hace el papel del nodo de referencia, y la altura de cada pueblo hace el papel de su voltaje de nodo.
+:::
+
+![Un circuito con una fuente de voltaje y tres resistores, con los nodos a y b y el símbolo del nodo de referencia](fig-analisis-nodal-01.svg)
+<!-- FIGURA:
+Tipo: circuito rectangular con dos ventanas, con las letras de dos nodos y el símbolo del nodo de referencia debajo. Mide 340 unidades de ancho. No lleva flechas de corriente, arco de recorrido ni signos de polaridad fuera de la fuente.
+Elementos: cuatro elementos. En el lado izquierdo del rectángulo, una fuente de voltaje independiente vertical (círculo con el signo + dentro, en su mitad superior, y el signo − dentro, en su mitad inferior). En el lado superior, un solo resistor horizontal (zigzag), R_1, en la mitad izquierda; la mitad derecha del lado superior es cable recto, sin elementos. En el centro, un resistor vertical, R_2, que va del lado superior al lado inferior y divide el rectángulo en dos ventanas. En el lado derecho, un resistor vertical, R_3. El lado inferior es un cable recto, sin elementos. Uniones: el extremo superior de la fuente se une con un cable, pasando por la esquina superior izquierda, al extremo izquierdo de R_1. El extremo derecho de R_1 llega a un punto negro de unión, situado en el lado superior, en la misma vertical que R_2. De ese punto negro salen dos tramos de cable: uno hacia abajo, hasta el extremo superior de R_2, y otro hacia la derecha, que sigue por el lado superior, pasa por la esquina superior derecha y baja hasta el extremo superior de R_3. El extremo inferior de R_3, el extremo inferior de R_2 y el extremo inferior de la fuente se unen por el cable inferior, que va de la esquina inferior izquierda a la esquina inferior derecha y tiene un punto negro de unión donde llega R_2. Hay dos puntos negros en total, los dos en la misma vertical que R_2. Símbolo del nodo de referencia: del punto negro de abajo baja un tramo corto de cable vertical, por fuera del rectángulo, que termina en tres rayas horizontales, una debajo de otra y cada una más corta que la de arriba, centradas en ese tramo. Todo el cable inferior es el nodo de referencia.
+Valores: la fuente lleva a su izquierda el rótulo "V_s", donde la V es una letra de cantidad y la s es un subíndice. "R_1" debajo de su resistor. "R_2" a la derecha de su resistor, a la altura de la mitad del resistor, y "R_3" a la derecha del suyo. En los tres resistores, el número es un subíndice. Ningún resistor lleva valor en ohmios.
+Flechas: ninguna.
+Etiquetas: todas en horizontal. Las letras de dos nodos: "a" junto a la esquina superior izquierda, por fuera del rectángulo, y "b" encima del punto negro de arriba. El nodo de referencia no lleva letra, y su símbolo no lleva rótulo.
+-->
+
+## Cómo se escribe
+
+El nodo de referencia se marca con un símbolo de tres rayas, y su voltaje de nodo es 0 V. En otros textos se le llama "tierra". Puedes elegir cualquier nodo. Lo más cómodo suele ser el nodo al que llegan más elementos, que en los dibujos de este sitio casi siempre es el cable de abajo.
+
+El voltaje del nodo $a$ se escribe $V_a$: es el voltaje de $a$ respecto al nodo de referencia, con el signo + en $a$. El método se llama análisis nodal, y también lo verás como método de nodos o método de los voltajes de nodo.
+
+### El voltaje de un resistor
+
+Un resistor está entre dos nodos, y su voltaje es la diferencia de sus voltajes de nodo. Para un resistor entre $a$ y $b$, con el signo + en $a$:
+
+$$ V_{ab} = V_a - V_b $$
+
+Es la ley de voltajes de Kirchhoff (LVK): si vas de la referencia a $a$ subes $V_a$, y si después pasas a $b$ y vuelves a la referencia bajas $V_{ab}$ y $V_b$. Si el resistor está entre $a$ y el nodo de referencia, su voltaje es $V_a$ a secas.
+
+![Un resistor entre los nodos a y b, con su voltaje escrito como diferencia de voltajes de nodo y la corriente que sale de a](fig-analisis-nodal-02.svg)
+<!-- FIGURA:
+Tipo: diagrama de un solo elemento suelto. Mide 340 unidades de ancho.
+Elementos: un resistor horizontal (zigzag) con un tramo de cable a cada lado. Cada cable termina en un círculo pequeño sin relleno, que es un terminal suelto. El tramo izquierdo tiene largo suficiente para llevar una flecha.
+Valores: el resistor lleva debajo el rótulo "R", que es una letra de cantidad. No lleva valor en ohmios.
+Flechas: una sola flecha de corriente, encima del tramo de cable izquierdo, entre el círculo izquierdo y el resistor; apunta hacia la derecha (sale del nodo a y entra al resistor por la izquierda); lleva encima el rótulo "I", que es una letra de cantidad, sin subíndice.
+Etiquetas: todas en horizontal. La letra "a" a la izquierda del círculo izquierdo y la letra "b" a la derecha del círculo derecho; a y b son nombres de nodos. Encima del resistor, el signo + sobre su terminal izquierdo y el signo − sobre su terminal derecho, con el texto "V_a − V_b" entre ambos: las dos V son letras de cantidad, la a y la b son subíndices, y entre los dos términos va un signo menos. Los signos y ese texto van un renglón más arriba que el rótulo "I", para que no se lean junto a él.
+-->
+
+### La corriente que sale de un nodo
+
+En la figura, la flecha de $I$ sale del nodo $a$ y entra al resistor por su terminal +. Se cumple la convención pasiva de signos, así que la ley de Ohm va sin signo menos:
+
+$$ I = \frac{V_a - V_b}{R} $$
+
+- $I$ es la corriente que sale del nodo $a$ por el resistor, en amperios (A).
+- $V_a$ es el voltaje del nodo donde escribes la ecuación, en voltios (V).
+- $V_b$ es el voltaje del nodo que está al otro lado del resistor, en voltios (V).
+- $R$ es la resistencia, en ohmios (Ω).
+
+Esta fórmula es todo el método. En la LCK con signos, las corrientes que salen del nodo cuentan como positivas y la suma da cero. Así que en cada nodo sumas un término de estos por cada resistor que llega a él, siempre con el voltaje del propio nodo primero. No necesitas dibujar flechas ni adivinar hacia dónde va cada corriente: si alguna en realidad entra, su término sale negativo.
+
+:::idea
+Análisis nodal: eliges un nodo de referencia, tomas como incógnitas los voltajes de los demás nodos y escribes la LCK en cada uno. La corriente que sale del nodo $a$ por un resistor es $\dfrac{V_a - V_b}{R}$.
+:::
+
+### Los pasos
+
+1. Elige el nodo de referencia y ponles letra a los demás nodos.
+2. Anota los voltajes de nodo que ya conoces. Una fuente de voltaje con un terminal en el nodo de referencia fija el voltaje del nodo de su otro terminal: si el terminal + está en $a$, entonces $V_a$ es el valor de la fuente. En ese nodo no escribes ecuación.
+3. En cada nodo de voltaje desconocido, escribe la LCK con las corrientes que salen. Cada resistor pone un término. Una fuente de corriente pone su valor directamente: con signo + si su flecha sale del nodo y con signo − si entra a él.
+4. Resuelve las ecuaciones. Hay tantas como incógnitas.
+5. Con los voltajes de nodo, calcula lo que te pidan con la ley de Ohm.
+
+Una fuente de voltaje que está entre dos nodos y ninguno es el de referencia no encaja en el paso 2. Ese caso es el tema de la lección siguiente.
+
+### Dos incógnitas
+
+Con dos voltajes desconocidos salen dos ecuaciones, y cada una lleva las dos incógnitas. Para resolverlas, las ordenas con las incógnitas a la izquierda y las sumas de modo que una incógnita desaparezca. Queda una ecuación con una sola incógnita. Cuando la tienes, vuelves a cualquiera de las dos ecuaciones y sacas la otra. El ejemplo 2 lo hace línea por línea.
+
+## Ejemplo guiado
+
+### Ejemplo 1. Una incógnita
+
+**Enunciado.** Vuelve al circuito de la primera figura. La fuente es de 20 V, $R_1$ es de 2 kΩ, $R_2$ es de 4 kΩ y $R_3$ es de 12 kΩ. Calcula $V_b$.
+
+**Paso 1. Elige la referencia y nombra los nodos.** Ya están en la figura: el cable de abajo es el nodo de referencia, y quedan $a$ y $b$.
+
+**Paso 2. Anota lo que conoces.** La fuente tiene el terminal − en el nodo de referencia y el terminal + en $a$, así que $V_a = 20\ \text{V}$. La única incógnita es $V_b$.
+
+**Paso 3. Escribe la LCK en el nodo $b$.** Llegan tres resistores. $R_1$ tiene al otro lado el nodo $a$, de 20 V. $R_2$ y $R_3$ tienen al otro lado el nodo de referencia, de 0 V. Las tres corrientes que salen de $b$ suman cero:
+
+$$ \frac{V_b - 20\ \text{V}}{2\ \text{k}\Omega} + \frac{V_b}{4\ \text{k}\Omega} + \frac{V_b}{12\ \text{k}\Omega} = 0\ \text{mA} $$
+
+**Paso 4. Quita los denominadores.** Escribe la ecuación solo con los números. Con los voltajes en voltios y las resistencias en kiloohmios, cada término sale en miliamperios.
+
+$$ \frac{V_b - 20}{2} + \frac{V_b}{4} + \frac{V_b}{12} = 0 $$
+
+Multiplica todo por 12, que se puede dividir entre 2, entre 4 y entre 12:
+
+$$ 6 \cdot (V_b - 20) + 3\,V_b + V_b = 0 $$
+
+**Paso 5. Despeja.** Abre el paréntesis y junta los términos con $V_b$:
+
+$$ 6\,V_b - 120 + 3\,V_b + V_b = 0 \qquad 10\,V_b = 120 \qquad V_b = 12\ \text{V} $$
+
+**Comprobación.** Llega a $V_b$ por otro camino. $R_2$ y $R_3$ están en paralelo y equivalen a $\dfrac{4 \cdot 12}{4 + 12}\ \text{k}\Omega = 3\ \text{k}\Omega$. Ese resistor queda en serie con $R_1$, y el divisor de voltaje da lo mismo:
+
+$$ 20\ \text{V} \cdot \frac{3}{2 + 3} = 12\ \text{V} $$
+
+La LCK en $b$ también cuadra. Por $R_1$ llegan $\dfrac{20\ \text{V} - 12\ \text{V}}{2\ \text{k}\Omega} = 4\ \text{mA}$, y salen $\dfrac{12\ \text{V}}{4\ \text{k}\Omega} = 3\ \text{mA}$ por $R_2$ y $\dfrac{12\ \text{V}}{12\ \text{k}\Omega} = 1\ \text{mA}$ por $R_3$.
+
+**Respuesta:** $\boxed{V_b = 12\ \text{V}}$
+
+### Ejemplo 2. Dos incógnitas
+
+**Enunciado.** En el circuito de la figura, $R_1$ es de 4 kΩ, $R_2$ es de 2 kΩ y $R_3$ es de 6 kΩ. Calcula $V_a$ y $V_b$.
+
+![Un circuito con una fuente de corriente de 9 mA, tres resistores y una fuente de corriente de 3 mA, con los nodos a y b y el símbolo del nodo de referencia](fig-analisis-nodal-03.svg)
+<!-- FIGURA:
+Tipo: circuito rectangular con tres ventanas, con las letras de dos nodos y el símbolo del nodo de referencia debajo. Mide 340 unidades de ancho. Los cuatro elementos verticales se reparten a lo ancho con la misma separación. No lleva flechas encima de los cables, arco de recorrido ni signos de polaridad.
+Elementos: cinco elementos. En el lado izquierdo del rectángulo, una fuente de corriente independiente vertical (círculo con una flecha dentro). Dos resistores verticales (zigzag), que van del lado superior al lado inferior: R_1, entre el primer tercio y el segundo, contando desde la izquierda, y R_3, entre el segundo tercio y el tercero. En el lado superior, un solo resistor horizontal (zigzag), R_2, en el segundo tercio, entre las verticales de R_1 y de R_3; el primer tercio y el último tercio del lado superior son cable recto, sin elementos. En el lado derecho del rectángulo, otra fuente de corriente independiente vertical (círculo con una flecha dentro). El lado inferior es un cable recto, sin elementos. Uniones: el extremo superior de la fuente de la izquierda se une con un cable, pasando por la esquina superior izquierda, a un primer punto negro de unión, situado en el lado superior, en la misma vertical que R_1. De ese primer punto salen otros dos tramos: uno hacia abajo, hasta el extremo superior de R_1, y otro hacia la derecha, hasta el extremo izquierdo de R_2. El extremo derecho de R_2 llega a un segundo punto negro de unión, situado en el lado superior, en la misma vertical que R_3. De ese segundo punto salen otros dos tramos: uno hacia abajo, hasta el extremo superior de R_3, y otro hacia la derecha, que sigue por el lado superior, pasa por la esquina superior derecha y baja hasta el extremo superior de la fuente de la derecha. Los extremos inferiores de las dos fuentes, de R_1 y de R_3 se unen todos por el cable inferior, que va de la esquina inferior izquierda a la esquina inferior derecha y tiene dos puntos negros de unión: uno donde llega R_1 y otro donde llega R_3. Hay cuatro puntos negros en total: dos arriba y dos abajo. Símbolo del nodo de referencia: del punto negro de abajo que está bajo R_1 baja un tramo corto de cable vertical, por fuera del rectángulo, que termina en tres rayas horizontales, una debajo de otra y cada una más corta que la de arriba, centradas en ese tramo. Todo el cable inferior es el nodo de referencia.
+Valores: la fuente de la izquierda lleva a su izquierda el rótulo "9 mA". La fuente de la derecha lleva a su derecha el rótulo "3 mA". "R_1" a la derecha de su resistor, a la altura de la mitad del resistor, y "R_3" a la derecha del suyo, a la misma altura. "R_2" debajo de su resistor. En los tres resistores, el número es un subíndice. Ningún resistor lleva su valor en ohmios en la figura: los valores están en el enunciado.
+Flechas: solo las dos que van dentro de los círculos de las fuentes. La de la fuente de la izquierda es vertical y apunta hacia arriba: su corriente entra al nodo a. La de la fuente de la derecha es vertical y apunta hacia abajo: su corriente sale del nodo b. No hay flechas encima de los cables.
+Etiquetas: todas en horizontal. Las letras de dos nodos: "a" encima del primer punto negro de arriba y "b" encima del segundo punto negro de arriba. El nodo de referencia no lleva letra, y su símbolo no lleva rótulo.
+-->
+
+**Paso 1. Elige la referencia y anota lo que conoces.** El cable de abajo es el nodo de referencia. No hay fuentes de voltaje, así que no conoces ningún voltaje de nodo: las incógnitas son $V_a$ y $V_b$.
+
+**Paso 2. Escribe la LCK en el nodo $a$.** Llegan la fuente de 9 mA, $R_1$ y $R_2$. La flecha de la fuente entra al nodo, así que va con signo −. $R_1$ tiene al otro lado la referencia y $R_2$ tiene al otro lado el nodo $b$.
+
+$$ -9\ \text{mA} + \frac{V_a}{4\ \text{k}\Omega} + \frac{V_a - V_b}{2\ \text{k}\Omega} = 0\ \text{mA} $$
+
+**Paso 3. Ordena la ecuación del nodo $a$.** Solo con los números, multiplica todo por 4:
+
+$$ -36 + V_a + 2 \cdot (V_a - V_b) = 0 $$
+
+Abre el paréntesis, junta términos y pasa el 36 al otro lado:
+
+$$ 3\,V_a - 2\,V_b = 36 $$
+
+**Paso 4. Escribe la LCK en el nodo $b$.** Llegan $R_2$, $R_3$ y la fuente de 3 mA, cuya flecha sale del nodo: va con signo +. Ahora el nodo propio es $b$, así que el término de $R_2$ empieza por $V_b$.
+
+$$ \frac{V_b - V_a}{2\ \text{k}\Omega} + \frac{V_b}{6\ \text{k}\Omega} + 3\ \text{mA} = 0\ \text{mA} $$
+
+**Paso 5. Ordena la ecuación del nodo $b$.** Solo con los números, multiplica todo por 6:
+
+$$ 3 \cdot (V_b - V_a) + V_b + 18 = 0 $$
+
+Abre el paréntesis, junta términos y pasa el 18 al otro lado, con $V_a$ primero:
+
+$$ -3\,V_a + 4\,V_b = -18 $$
+
+**Paso 6. Suma las dos ecuaciones.** Una tiene $3\,V_a$ y la otra $-3\,V_a$. Si sumas lado izquierdo con lado izquierdo y lado derecho con lado derecho, $V_a$ desaparece:
+
+$$ -2\,V_b + 4\,V_b = 36 - 18 \qquad 2\,V_b = 18 \qquad V_b = 9\ \text{V} $$
+
+**Paso 7. Vuelve por la otra incógnita.** Pon $V_b = 9$ en la ecuación del paso 3:
+
+$$ 3\,V_a - 2 \cdot 9 = 36 \qquad 3\,V_a = 54 \qquad V_a = 18\ \text{V} $$
+
+**Comprobación.** Primero, la ecuación que no usaste en el paso 7, la del paso 5: $-3 \cdot 18 + 4 \cdot 9 = -54 + 36 = -18$. Se cumple.
+
+Después, las potencias. Por $R_1$ bajan $\dfrac{18\ \text{V}}{4\ \text{k}\Omega} = 4.5\ \text{mA}$, por $R_2$ van de $a$ a $b$ $\dfrac{18\ \text{V} - 9\ \text{V}}{2\ \text{k}\Omega} = 4.5\ \text{mA}$ y por $R_3$ bajan $\dfrac{9\ \text{V}}{6\ \text{k}\Omega} = 1.5\ \text{mA}$. Los tres resistores disipan:
+
+$$ 18\ \text{V} \cdot 4.5\ \text{mA} = 81\ \text{mW} \qquad 9\ \text{V} \cdot 4.5\ \text{mA} = 40.5\ \text{mW} \qquad 9\ \text{V} \cdot 1.5\ \text{mA} = 13.5\ \text{mW} $$
+
+La fuente de 9 mA tiene 18 V, con el + arriba, y su corriente sale por ese terminal: $P = -18\ \text{V} \cdot 9\ \text{mA} = -162\ \text{mW}$, entrega 162 mW. La fuente de 3 mA tiene 9 V, con el + arriba, y su corriente entra por ese terminal: $P = 9\ \text{V} \cdot 3\ \text{mA} = 27\ \text{mW}$, absorbe 27 mW. Lo que se entrega es lo que se absorbe:
+
+$$ 81\ \text{mW} + 40.5\ \text{mW} + 13.5\ \text{mW} + 27\ \text{mW} = 162\ \text{mW} $$
+
+**Respuesta:** $\boxed{V_a = 18\ \text{V}}$ y $\boxed{V_b = 9\ \text{V}}$
+
+## Errores comunes
+
+:::cuidado
+- **Invertir la resta.** En la ecuación del nodo $a$, el término es $\dfrac{V_a - V_b}{R}$. En la del nodo $b$, el mismo resistor pone $\dfrac{V_b - V_a}{R}$. Siempre va primero el voltaje del nodo donde estás escribiendo.
+- **Equivocar el signo de una fuente de corriente.** Si su flecha entra al nodo, va con signo −. Si sale, con signo +. Es el mismo acuerdo que usan los resistores: cuentas lo que sale.
+- **Olvidar una rama.** La LCK solo vale si cuentas todo lo que llega al nodo. Recuerda que el nodo es todo el cable, no un punto negro.
+- **Escribir una ecuación en un nodo de voltaje conocido.** Si una fuente de voltaje ya fija el voltaje del nodo, ese voltaje es un dato. Además, la corriente de esa fuente no la conoces, y no podrías escribir su término.
+- **Confundir el voltaje de un nodo con el de un resistor.** $V_b$ es el voltaje del nodo $b$ respecto a la referencia. El voltaje de un resistor es la diferencia entre los voltajes de sus dos nodos.
+- **Mezclar unidades.** Si las resistencias van en kiloohmios, las fuentes de corriente van en miliamperios.
+:::
+
+## En la práctica
+
+:::practica
+Cuando se revisa un aparato con un voltímetro, lo habitual es dejar una punta fija en un mismo punto del circuito y tocar los demás con la otra. Lo que se va leyendo son voltajes de nodo, y el punto fijo es el nodo de referencia.
+
+Los programas que simulan circuitos resuelven con una versión de este método.
+
+En la lección siguiente verás qué hacer cuando una fuente de voltaje está entre dos nodos y ninguno es el de referencia. Ese caso se resuelve con un supernodo.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+En un circuito, $V_a = 10\ \text{V}$ y $V_b = 4\ \text{V}$. Entre los nodos $a$ y $b$ hay un resistor de 2 kΩ.
+
+a) Calcula $V_{ab}$, el voltaje del resistor con el signo + en $a$.
+
+b) Calcula la corriente que sale del nodo $a$ por el resistor.
+
+c) Calcula la corriente que sale del nodo $b$ por el resistor y di qué significa su signo.
+
+:::solucion
+**Paso 1.** Para el literal a), resta los voltajes de nodo, con el del signo + primero.
+
+$$ V_{ab} = V_a - V_b = 10\ \text{V} - 4\ \text{V} = 6\ \text{V} $$
+
+**Paso 2.** Para el literal b), el nodo propio es $a$, así que su voltaje va primero. Voltios entre kiloohmios da miliamperios.
+
+$$ \frac{V_a - V_b}{R} = \frac{10\ \text{V} - 4\ \text{V}}{2\ \text{k}\Omega} = 3\ \text{mA} $$
+
+**Paso 3.** Para el literal c), el nodo propio es $b$.
+
+$$ \frac{V_b - V_a}{R} = \frac{4\ \text{V} - 10\ \text{V}}{2\ \text{k}\Omega} = -3\ \text{mA} $$
+
+Es negativa: la corriente real no sale de $b$, sino que entra a él, con 3 mA.
+
+**Comprobación.** Los dos resultados describen la misma corriente. Por el resistor pasan 3 mA de $a$ hacia $b$: salen de $a$ y entran a $b$. Va del nodo de mayor voltaje al de menor, como en cualquier resistor. Y con la ley de Ohm, $3\ \text{mA} \cdot 2\ \text{k}\Omega = 6\ \text{V}$, que es $V_{ab}$.
+
+**Respuesta:** a) $\boxed{V_{ab} = 6\ \text{V}}$ b) $\boxed{3\ \text{mA}}$ c) $\boxed{-3\ \text{mA}}$, la corriente real entra al nodo $b$ con 3 mA
+:::
+
+### Ejercicio 2 (nivel 2)
+
+En el circuito de la figura, la fuente de voltaje es de 12 V, la fuente de corriente es de 4 mA, $R_1$ es de 4 kΩ y $R_2$ es de 12 kΩ.
+
+a) Calcula $V_b$.
+
+b) Calcula $I_1$.
+
+c) Calcula la potencia que absorbe la fuente de voltaje.
+
+![Un circuito con una fuente de voltaje de 12 V, dos resistores y una fuente de corriente de 4 mA, con la corriente I_1 marcada](fig-analisis-nodal-e2.svg)
+<!-- FIGURA:
+Tipo: circuito rectangular con dos ventanas, con una flecha de corriente, las letras de dos nodos y el símbolo del nodo de referencia debajo. Mide 340 unidades de ancho. No lleva arco de recorrido ni signos de polaridad fuera de la fuente de voltaje.
+Elementos: cuatro elementos. En el lado izquierdo del rectángulo, una fuente de voltaje independiente vertical (círculo con el signo + dentro, en su mitad superior, y el signo − dentro, en su mitad inferior). En el lado superior, un solo resistor horizontal (zigzag), R_1, en la mitad izquierda, colocado hacia la derecha de esa mitad, de modo que entre la esquina superior izquierda y el extremo izquierdo de R_1 queda un tramo de cable con largo suficiente para una flecha; la mitad derecha del lado superior es cable recto, sin elementos. En el centro, un resistor vertical, R_2, que va del lado superior al lado inferior y divide el rectángulo en dos ventanas. En el lado derecho, una fuente de corriente independiente vertical (círculo con una flecha dentro). El lado inferior es un cable recto, sin elementos. Uniones: el extremo superior de la fuente de voltaje se une con un cable, pasando por la esquina superior izquierda, al extremo izquierdo de R_1. El extremo derecho de R_1 llega a un punto negro de unión, situado en el lado superior, en la misma vertical que R_2. De ese punto negro salen dos tramos de cable: uno hacia abajo, hasta el extremo superior de R_2, y otro hacia la derecha, que sigue por el lado superior, pasa por la esquina superior derecha y baja hasta el extremo superior de la fuente de corriente. Los extremos inferiores de las dos fuentes y de R_2 se unen por el cable inferior, que va de la esquina inferior izquierda a la esquina inferior derecha y tiene un punto negro de unión donde llega R_2. Hay dos puntos negros en total, los dos en la misma vertical que R_2. Símbolo del nodo de referencia: del punto negro de abajo baja un tramo corto de cable vertical, por fuera del rectángulo, que termina en tres rayas horizontales, una debajo de otra y cada una más corta que la de arriba, centradas en ese tramo. Todo el cable inferior es el nodo de referencia.
+Valores: la fuente de voltaje lleva a su izquierda el rótulo "12 V". La fuente de corriente lleva a su derecha el rótulo "4 mA". "R_1" debajo de su resistor. "R_2" a la derecha de su resistor, a la altura de la mitad del resistor. En los dos resistores, el número es un subíndice. Ningún resistor lleva su valor en ohmios en la figura: los valores están en el enunciado.
+Flechas: dos. La de la fuente de corriente es la que va dentro de su círculo: es vertical y apunta hacia arriba (su corriente entra al nodo b); esa rama no lleva otra flecha encima del cable. La otra es una flecha de corriente encima del tramo del cable superior que va de la esquina superior izquierda al extremo izquierdo de R_1; apunta hacia la derecha (sale del nodo a y entra a R_1 por la izquierda); lleva encima el rótulo "I_1", donde la I es una letra de cantidad y el 1 es un subíndice.
+Etiquetas: todas en horizontal. Las letras de dos nodos: "a" junto a la esquina superior izquierda, por fuera del rectángulo, y "b" encima del punto negro de arriba. La letra "a" va un renglón más arriba que el rótulo "I_1", para que no se lea junto a él. El nodo de referencia no lleva letra, y su símbolo no lleva rótulo.
+-->
+
+:::solucion
+**Paso 1.** Anota lo que conoces. La fuente de voltaje tiene el terminal − en el nodo de referencia y el terminal + en $a$: $V_a = 12\ \text{V}$. La única incógnita es $V_b$.
+
+**Paso 2.** Para el literal a), escribe la LCK en el nodo $b$. Llegan $R_1$, que tiene al otro lado el nodo $a$, $R_2$, que tiene al otro lado la referencia, y la fuente de corriente, cuya flecha entra al nodo: va con signo −.
+
+$$ \frac{V_b - 12\ \text{V}}{4\ \text{k}\Omega} + \frac{V_b}{12\ \text{k}\Omega} - 4\ \text{mA} = 0\ \text{mA} $$
+
+**Paso 3.** Quita los denominadores. Solo con los números, con los voltajes en voltios y las resistencias en kiloohmios, cada término sale en miliamperios. Multiplica todo por 12:
+
+$$ 3 \cdot (V_b - 12) + V_b - 48 = 0 $$
+
+**Paso 4.** Despeja.
+
+$$ 3\,V_b - 36 + V_b - 48 = 0 \qquad 4\,V_b = 84 \qquad V_b = 21\ \text{V} $$
+
+**Paso 5.** Para el literal b), la flecha de $I_1$ sale del nodo $a$ por $R_1$, así que el voltaje de $a$ va primero. Voltios entre kiloohmios da miliamperios.
+
+$$ I_1 = \frac{V_a - V_b}{R_1} = \frac{12\ \text{V} - 21\ \text{V}}{4\ \text{k}\Omega} = -2.25\ \text{mA} $$
+
+Es negativa: la corriente real va de $b$ hacia $a$, con 2.25 mA. Tiene sentido, porque el nodo $b$ está a mayor voltaje que el $a$.
+
+**Paso 6.** Para el literal c), al nodo $a$ llegan solo la fuente de voltaje y $R_1$, así que por la fuente pasa $I_1$. La flecha de $I_1$ sale de la fuente por su terminal +, es decir, entra por el terminal −. No se cumple la convención pasiva de signos, y la fórmula lleva signo menos. Voltios por miliamperios da milivatios.
+
+$$ P = -V \cdot I_1 = -12\ \text{V} \cdot (-2.25\ \text{mA}) = 27\ \text{mW} $$
+
+Es positiva: la fuente de voltaje absorbe potencia. La corriente real entra por su terminal +.
+
+**Comprobación.** Revisa la LCK en el nodo $b$ con las corrientes reales. Salen $\dfrac{21\ \text{V} - 12\ \text{V}}{4\ \text{k}\Omega} = 2.25\ \text{mA}$ por $R_1$ y $\dfrac{21\ \text{V}}{12\ \text{k}\Omega} = 1.75\ \text{mA}$ por $R_2$. Suman 4 mA, que es lo que entra por la fuente de corriente.
+
+Las potencias también cuadran. La fuente de corriente tiene 21 V, con el + arriba, y su corriente sale por ese terminal: absorbe $-21\ \text{V} \cdot 4\ \text{mA} = -84\ \text{mW}$, entrega 84 mW. Los resistores disipan:
+
+$$ (2.25\ \text{mA})^{2} \cdot 4\ \text{k}\Omega = 20.25\ \text{mW} \qquad (1.75\ \text{mA})^{2} \cdot 12\ \text{k}\Omega = 36.75\ \text{mW} $$
+
+$$ 20.25\ \text{mW} + 36.75\ \text{mW} + 27\ \text{mW} = 84\ \text{mW} $$
+
+**Respuesta:** a) $\boxed{V_b = 21\ \text{V}}$ b) $\boxed{I_1 = -2.25\ \text{mA}}$, la corriente real va de $b$ hacia $a$ c) $\boxed{P = 27\ \text{mW}}$, la fuente de voltaje absorbe 27 mW
+:::
+
+### Ejercicio 3 (nivel 3)
+
+En el circuito de la figura, la fuente de voltaje es de 12 V, la fuente de corriente es de 3 mA, $R_1$ es de 3 kΩ, $R_2$ es de 2 kΩ, $R_3$ es de 2 kΩ y $R_4$ es de 4 kΩ.
+
+a) Calcula $V_b$ y $V_c$.
+
+b) Calcula la corriente que sale del nodo $b$ por $R_3$ y di qué significa su signo.
+
+![Un circuito con una fuente de voltaje de 12 V, cuatro resistores y una fuente de corriente de 3 mA, con los nodos a, b y c y el símbolo del nodo de referencia](fig-analisis-nodal-e3.svg)
+<!-- FIGURA:
+Tipo: circuito rectangular con tres ventanas, con las letras de tres nodos y el símbolo del nodo de referencia debajo. Mide 340 unidades de ancho. Los cuatro elementos verticales se reparten a lo ancho con la misma separación. No lleva flechas encima de los cables, arco de recorrido ni signos de polaridad fuera de la fuente de voltaje.
+Elementos: seis elementos. En el lado izquierdo del rectángulo, una fuente de voltaje independiente vertical (círculo con el signo + dentro, en su mitad superior, y el signo − dentro, en su mitad inferior). En el lado superior hay dos resistores horizontales (zigzag): R_1 en el primer tercio, contando desde la izquierda, y R_3 en el segundo tercio; el último tercio del lado superior es cable recto, sin elementos. Hay dos resistores verticales, que van del lado superior al lado inferior: R_2, entre el primer tercio y el segundo, y R_4, entre el segundo tercio y el tercero. En el lado derecho del rectángulo, una fuente de corriente independiente vertical (círculo con una flecha dentro). El lado inferior es un cable recto, sin elementos. Uniones: el extremo superior de la fuente de voltaje se une con un cable, pasando por la esquina superior izquierda, al extremo izquierdo de R_1. El extremo derecho de R_1, el extremo izquierdo de R_3 y el extremo superior de R_2 se unen en un primer punto negro de unión, situado en el lado superior, en la misma vertical que R_2. El extremo derecho de R_3 llega a un segundo punto negro de unión, situado en el lado superior, en la misma vertical que R_4. De ese segundo punto salen otros dos tramos de cable: uno hacia abajo, hasta el extremo superior de R_4, y otro hacia la derecha, que sigue por el lado superior, pasa por la esquina superior derecha y baja hasta el extremo superior de la fuente de corriente. Los extremos inferiores de la fuente de voltaje, de R_2, de R_4 y de la fuente de corriente se unen todos por el cable inferior, que va de la esquina inferior izquierda a la esquina inferior derecha y tiene dos puntos negros de unión: uno donde llega R_2 y otro donde llega R_4. Hay cuatro puntos negros en total: dos arriba y dos abajo. Símbolo del nodo de referencia: del punto negro de abajo que está bajo R_2 baja un tramo corto de cable vertical, por fuera del rectángulo, que termina en tres rayas horizontales, una debajo de otra y cada una más corta que la de arriba, centradas en ese tramo. Todo el cable inferior es el nodo de referencia.
+Valores: la fuente de voltaje lleva a su izquierda el rótulo "12 V". La fuente de corriente lleva a su derecha el rótulo "3 mA". "R_1" y "R_3" debajo de sus resistores. "R_2" y "R_4" a la derecha de los suyos, a la altura de la mitad de cada resistor. En los cuatro resistores, el número es un subíndice. Ningún resistor lleva su valor en ohmios en la figura: los valores están en el enunciado.
+Flechas: solo la que va dentro del círculo de la fuente de corriente. Es vertical y apunta hacia arriba: su corriente entra al nodo c. No hay flechas encima de los cables.
+Etiquetas: todas en horizontal. Las letras de tres nodos: "a" junto a la esquina superior izquierda, por fuera del rectángulo, "b" encima del primer punto negro de arriba y "c" encima del segundo punto negro de arriba. El nodo de referencia no lleva letra, y su símbolo no lleva rótulo.
+-->
+
+:::solucion
+**Paso 1.** Anota lo que conoces. La fuente de voltaje tiene el terminal − en el nodo de referencia y el terminal + en $a$: $V_a = 12\ \text{V}$. Las incógnitas son $V_b$ y $V_c$.
+
+**Paso 2.** Escribe la LCK en el nodo $b$. Llegan $R_1$, que tiene al otro lado el nodo $a$, $R_2$, que tiene al otro lado la referencia, y $R_3$, que tiene al otro lado el nodo $c$.
+
+$$ \frac{V_b - 12\ \text{V}}{3\ \text{k}\Omega} + \frac{V_b}{2\ \text{k}\Omega} + \frac{V_b - V_c}{2\ \text{k}\Omega} = 0\ \text{mA} $$
+
+**Paso 3.** Ordena la ecuación del nodo $b$. Solo con los números, con los voltajes en voltios y las resistencias en kiloohmios, cada término sale en miliamperios. Multiplica todo por 6:
+
+$$ 2 \cdot (V_b - 12) + 3\,V_b + 3 \cdot (V_b - V_c) = 0 $$
+
+Abre los paréntesis, junta términos y pasa el 24 al otro lado:
+
+$$ 8\,V_b - 3\,V_c = 24 $$
+
+**Paso 4.** Escribe la LCK en el nodo $c$. Llegan $R_3$, que tiene al otro lado el nodo $b$, $R_4$, que tiene al otro lado la referencia, y la fuente de corriente, cuya flecha entra al nodo: va con signo −.
+
+$$ \frac{V_c - V_b}{2\ \text{k}\Omega} + \frac{V_c}{4\ \text{k}\Omega} - 3\ \text{mA} = 0\ \text{mA} $$
+
+**Paso 5.** Ordena la ecuación del nodo $c$. Solo con los números, multiplica todo por 4:
+
+$$ 2 \cdot (V_c - V_b) + V_c - 12 = 0 $$
+
+Abre el paréntesis, junta términos y pasa el 12 al otro lado, con $V_b$ primero:
+
+$$ -2\,V_b + 3\,V_c = 12 $$
+
+**Paso 6.** Suma las dos ecuaciones. Una tiene $-3\,V_c$ y la otra $3\,V_c$, así que al sumar lado con lado $V_c$ desaparece:
+
+$$ 8\,V_b - 2\,V_b = 24 + 12 \qquad 6\,V_b = 36 \qquad V_b = 6\ \text{V} $$
+
+**Paso 7.** Vuelve por la otra incógnita. Pon $V_b = 6$ en la ecuación del paso 5:
+
+$$ -2 \cdot 6 + 3\,V_c = 12 \qquad 3\,V_c = 24 \qquad V_c = 8\ \text{V} $$
+
+Esas son las respuestas del literal a).
+
+**Paso 8.** Para el literal b), el nodo propio es $b$, así que su voltaje va primero. Voltios entre kiloohmios da miliamperios.
+
+$$ \frac{V_b - V_c}{R_3} = \frac{6\ \text{V} - 8\ \text{V}}{2\ \text{k}\Omega} = -1\ \text{mA} $$
+
+Es negativa: la corriente real entra al nodo $b$ por $R_3$, con 1 mA. Viene del nodo $c$, que está a mayor voltaje.
+
+**Comprobación.** Primero, la ecuación que no usaste en el paso 7, la del paso 3: $8 \cdot 6 - 3 \cdot 8 = 48 - 24 = 24$. Se cumple.
+
+Después, las potencias. Por $R_1$ van de $a$ a $b$ $\dfrac{12\ \text{V} - 6\ \text{V}}{3\ \text{k}\Omega} = 2\ \text{mA}$, por $R_2$ bajan $\dfrac{6\ \text{V}}{2\ \text{k}\Omega} = 3\ \text{mA}$, por $R_3$ va 1 mA de $c$ a $b$ y por $R_4$ bajan $\dfrac{8\ \text{V}}{4\ \text{k}\Omega} = 2\ \text{mA}$. Los cuatro resistores disipan, de $R_1$ a $R_4$:
+
+$$ (2\ \text{mA})^{2} \cdot 3\ \text{k}\Omega = 12\ \text{mW} \qquad (3\ \text{mA})^{2} \cdot 2\ \text{k}\Omega = 18\ \text{mW} $$
+
+$$ (1\ \text{mA})^{2} \cdot 2\ \text{k}\Omega = 2\ \text{mW} \qquad (2\ \text{mA})^{2} \cdot 4\ \text{k}\Omega = 16\ \text{mW} $$
+
+Por la fuente de voltaje pasan los 2 mA de $R_1$, que salen por su terminal +: entrega $12\ \text{V} \cdot 2\ \text{mA} = 24\ \text{mW}$. La fuente de corriente tiene 8 V, con el + arriba, y su corriente sale por ese terminal: entrega $8\ \text{V} \cdot 3\ \text{mA} = 24\ \text{mW}$. Lo que entregan las dos fuentes es lo que disipan los resistores:
+
+$$ 24\ \text{mW} + 24\ \text{mW} = 12\ \text{mW} + 18\ \text{mW} + 2\ \text{mW} + 16\ \text{mW} = 48\ \text{mW} $$
+
+**Respuesta:** a) $\boxed{V_b = 6\ \text{V}}$ y $\boxed{V_c = 8\ \text{V}}$ b) $\boxed{-1\ \text{mA}}$, la corriente real entra al nodo $b$ con 1 mA
+:::
+
+## Resumen
+
+- El nodo de referencia es el nodo desde el que se miden los demás. Su voltaje de nodo es 0 V.
+- El voltaje de un resistor es la diferencia de los voltajes de sus dos nodos: $V_{ab} = V_a - V_b$.
+- La corriente que sale del nodo $a$ por un resistor es $\dfrac{V_a - V_b}{R}$, con el voltaje del propio nodo primero.
+- En cada nodo de voltaje desconocido se escribe la LCK con las corrientes que salen. Una fuente de corriente pone su valor, con signo − si entra al nodo.
+- Una fuente de voltaje unida al nodo de referencia fija el voltaje de su otro nodo, y ahí no se escribe ecuación.

@@ -1,0 +1,304 @@
+# Documentar y probar una función
+
+Una función que solo tú entiendes, y que crees que funciona, vale poco. En esta lección aprendes dos costumbres que la vuelven confiable: escribir en la propia función qué hace, y comprobar con pruebas automáticas que de verdad lo hace.
+
+## La idea
+
+Una función tiene dos lectores: quien la usa y quien la corrige. Quien la usa no quiere leer el código, como tú no lees el código de `math.sqrt`: quiere saber qué recibe y qué devuelve. Eso va en el **docstring**, un texto al principio de la función que Python guarda junto con ella.
+
+Quien la corrige quiere saber si sigue funcionando después de cada cambio. Para eso sirven las **pruebas**: líneas que llaman a la función con datos cuya respuesta ya conoces y comprueban que el resultado es ese. En Python, la forma más simple es `assert`.
+
+:::analogia
+El docstring es la etiqueta del frasco: dice qué hay dentro y cómo se usa, sin abrirlo. Las pruebas son el control de calidad de la fábrica: se revisa cada lote con muestras de resultado conocido antes de venderlo.
+:::
+
+## Cómo se escribe
+
+### El docstring
+
+```python
+def nombre_de_la_funcion(parametros):
+    """Qué hace la función, en una línea.
+
+    Qué recibe, con sus unidades, y qué devuelve.
+    """
+    instrucciones
+```
+
+- Es una cadena con tres comillas dobles al principio y al final, que puede ocupar varias líneas.
+- Va en la primera línea del cuerpo, antes de cualquier instrucción.
+- La primera línea dice qué hace, en pocas palabras. Si hace falta más, va una línea en blanco y después el detalle.
+- `help(nombre_de_la_funcion)` lo muestra, igual que `help(len)` muestra el de `len`.
+
+### Las pruebas con assert
+
+```python
+assert condicion, "mensaje si falla"
+```
+
+Si la condición es `True`, no pasa nada y el programa sigue. Si es `False`, el programa se detiene con `AssertionError` y el mensaje. Una buena prueba:
+
+- Usa un dato cuya respuesta conoces sin la función: una cuenta a mano, un valor de tabla.
+- Incluye **casos borde**: el cero, un negativo, el límite de un rango.
+- Compara flotantes con tolerancia, nunca con `==`: `assert abs(resultado - esperado) < 1e-9`.
+
+:::idea
+El docstring, entre tres comillas dobles en la primera línea del cuerpo, dice qué hace la función, qué recibe y qué devuelve; `help` lo muestra. `assert condicion, "mensaje"` detiene el programa si la condición es falsa. Se prueba con respuestas conocidas y casos borde, y los flotantes con tolerancia.
+:::
+
+## Ejemplo guiado
+
+**Enunciado.** Escribe la función `convertir_a_celsius`, que pasa grados Fahrenheit a grados Celsius con $C = (F - 32) \cdot 5/9$. Documéntala y pruébala con tres temperaturas cuya respuesta conoces: el agua se congela a 32 °F (0 °C) y hierve a 212 °F (100 °C), y la temperatura normal del cuerpo es 98.6 °F (37 °C).
+
+**Paso 1. Función con docstring.** Se dice qué recibe y qué devuelve, con unidades:
+
+```python
+def convertir_a_celsius(fahrenheit):
+    """Pasa una temperatura de grados Fahrenheit a Celsius.
+
+    Recibe la temperatura en °F y devuelve la misma en °C.
+    """
+    return (fahrenheit - 32) * 5 / 9
+
+
+help(convertir_a_celsius)
+print("Fin de la ayuda")
+```
+
+```salida
+Help on function convertir_a_celsius in module __main__:
+
+convertir_a_celsius(fahrenheit)
+    Pasa una temperatura de grados Fahrenheit a Celsius.
+
+    Recibe la temperatura en °F y devuelve la misma en °C.
+
+Fin de la ayuda
+```
+
+`help` muestra el nombre, los parámetros y el docstring. `__main__` es el nombre que Python le da al programa que se está ejecutando.
+
+**Paso 2. Las pruebas.** Una por temperatura. La función devuelve un flotante, así que las tres se comparan con tolerancia, aunque alguna dé exacta:
+
+```python
+def convertir_a_celsius(fahrenheit):
+    """Pasa una temperatura de grados Fahrenheit a Celsius.
+
+    Recibe la temperatura en °F y devuelve la misma en °C.
+    """
+    return (fahrenheit - 32) * 5 / 9
+
+
+c = convertir_a_celsius(32)
+assert abs(c - 0) < 1e-9, "congelación"
+c = convertir_a_celsius(212)
+assert abs(c - 100) < 1e-9, "ebullición"
+c = convertir_a_celsius(98.6)
+assert abs(c - 37) < 1e-9, "cuerpo humano"
+print("Todas las pruebas pasaron")
+```
+
+```salida
+Todas las pruebas pasaron
+```
+
+**Comprobación.** A mano: $(32 - 32) \cdot 5/9 = 0$, $(212 - 32) \cdot 5/9 = 180 \cdot 5/9 = 100$ y $(98.6 - 32) \cdot 5/9 = 66.6 \cdot 5/9 = 37$. Si alguien cambia la fórmula por error, por ejemplo escribe `9 / 5`, la primera prueba que falle lo avisa con su mensaje.
+
+**Respuesta:** la función documentada y las tres pruebas de arriba, que pasan.
+
+## Errores comunes
+
+:::cuidado
+- **Comparar flotantes con `==` en un `assert`.** La prueba falla aunque la función esté bien, por el error de redondeo.
+- **Probar solo el caso fácil.** Los errores suelen estar en los bordes: el cero, un negativo, una lista vacía.
+- **Calcular la respuesta esperada con la misma función.** Así la prueba nunca falla. La respuesta esperada sale de otro lado: una cuenta a mano o un valor conocido.
+- **Un docstring que repite el nombre**, como "Convierte a celsius". Tiene que decir lo que el nombre no dice: unidades, qué devuelve, qué supone.
+- **Poner el docstring después de otra instrucción.** Ya no es docstring: `help` no lo muestra.
+:::
+
+## En la práctica
+
+:::practica
+Los programadores de verdad escriben las pruebas junto con la función, y las vuelven a correr cada vez que cambian algo. Hay herramientas que ejecutan cientos de pruebas de una vez, pero todas hacen lo mismo que tu `assert`. Desde la próxima unidad, los ejercicios de "escribe" de este sitio te piden la función con su docstring, y conviene que también le escribas sus pruebas.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+¿Qué muestra este programa?
+
+```python
+def calcular_area_cuadrado(lado):
+    """Devuelve el área de un cuadrado de lado dado."""
+    return lado**2
+
+
+help(calcular_area_cuadrado)
+print(calcular_area_cuadrado(3))
+```
+
+:::solucion
+**Paso 1.** `help` muestra la línea de título, una línea vacía, la firma de la función, el docstring sangrado y otra línea vacía.
+
+**Paso 2.** Después, el `print` muestra el área de un cuadrado de lado 3.
+
+**Comprobación.** $3^2 = 9$.
+
+**Respuesta:**
+
+```salida
+Help on function calcular_area_cuadrado in module __main__:
+
+calcular_area_cuadrado(lado)
+    Devuelve el área de un cuadrado de lado dado.
+
+9
+```
+:::
+
+### Ejercicio 2 (nivel 1)
+
+¿Qué muestra este programa?
+
+```python
+print("Antes")
+assert 2 + 2 == 5, "la suma falla"
+print("Después")
+```
+
+:::solucion
+**Paso 1.** El primer `print` se ejecuta.
+
+**Paso 2.** $2 + 2 = 4$, así que la condición es `False`: el programa se detiene con el mensaje. El último `print` no llega a ejecutarse.
+
+**Comprobación.** Si el `assert` fuera `2 + 2 == 4`, saldrían `Antes` y `Después`.
+
+**Respuesta:**
+
+```salida
+Antes
+AssertionError: la suma falla
+```
+:::
+
+### Ejercicio 3 (nivel 2)
+
+La prueba de esta función falla. ¿Quién tiene el error, la función o la prueba? Arréglalo.
+
+```python
+def calcular_area_triangulo(base, altura):
+    """Devuelve el área de un triángulo."""
+    return base * altura
+
+
+area = calcular_area_triangulo(4, 3)
+assert abs(area - 6) < 1e-9
+print("Prueba superada")
+```
+
+```salida
+AssertionError
+```
+
+:::solucion
+**Paso 1.** El área de un triángulo es $b \cdot h/2$. Con base 4 y altura 3 es $12/2 = 6$: la prueba está bien. La función devuelve 12, porque le falta dividir entre 2.
+
+**Paso 2.** Este `assert` no tiene mensaje, así que el error sale solo con su tipo.
+
+```python
+def calcular_area_triangulo(base, altura):
+    """Devuelve el área de un triángulo."""
+    return base * altura / 2
+
+
+area = calcular_area_triangulo(4, 3)
+assert abs(area - 6) < 1e-9
+print("Prueba superada")
+```
+
+```salida
+Prueba superada
+```
+
+**Comprobación.** `12 / 2` da `6.0`, y la diferencia con 6 es 0, menor que la tolerancia. Con la función sin arreglar, la diferencia era $12 - 6 = 6$.
+
+**Respuesta:** el error está en la función; falta el `/ 2`.
+:::
+
+### Ejercicio 4 (nivel 2)
+
+Esta prueba falla aunque la cuenta está bien. ¿Por qué? Reescríbela para que pase.
+
+```python
+assert 0.1 * 3 == 0.3, "triple de 0.1"
+print("Prueba superada")
+```
+
+```salida
+AssertionError: triple de 0.1
+```
+
+:::solucion
+**Paso 1.** `0.1 * 3` da `0.30000000000000004`: 0.1 no se guarda exacto, y la diferencia con 0.3 es pequeñísima, pero `==` exige igualdad exacta.
+
+**Paso 2.** Se compara con tolerancia:
+
+```python
+assert abs(0.1 * 3 - 0.3) < 1e-9, "triple de 0.1"
+print("Prueba superada")
+```
+
+```salida
+Prueba superada
+```
+
+**Comprobación.** La diferencia es del orden de $10^{-17}$, mucho menor que $10^{-9}$.
+
+**Respuesta:** los flotantes se comparan con `abs(a - b) < 1e-9`.
+:::
+
+### Ejercicio 5 (nivel 3)
+
+Escribe la función `es_par(n)`, que devuelve `True` si el entero `n` es par y `False` si no. Ponle un docstring y pruébala con 4, 7, 0 y −3. Al final debe mostrar:
+
+```salida
+Todas las pruebas pasaron
+```
+
+:::solucion
+**Paso 1.** Un entero es par si el resto de dividirlo entre 2 es 0. La comparación ya da `True` o `False`, así que se devuelve directamente:
+
+```python
+def es_par(n):
+    """Dice si un entero es par.
+
+    Recibe un entero y devuelve True si es par, False si no.
+    """
+    return n % 2 == 0
+
+
+assert es_par(4) == True, "4 es par"
+assert es_par(7) == False, "7 es impar"
+assert es_par(0) == True, "0 es par"
+assert es_par(-3) == False, "-3 es impar"
+print("Todas las pruebas pasaron")
+```
+
+```salida
+Todas las pruebas pasaron
+```
+
+**Paso 2.** El 0 y el −3 son los casos borde: el cero porque es fácil olvidar que es par, y el negativo porque `%` con negativos sorprende. En Python, `-3 % 2` da 1, así que funciona.
+
+**Comprobación.** $4 = 2 \cdot 2$, $0 = 2 \cdot 0$; 7 y −3 dejan resto 1 al dividir entre 2. Cuando veas `not`, en la Unidad 4, estas pruebas se escriben más cortas: `assert es_par(4)` y `assert not es_par(7)`.
+
+**Respuesta:** el programa de arriba.
+:::
+
+## Resumen
+
+- El docstring va entre tres comillas dobles en la primera línea del cuerpo: qué hace, qué recibe y qué devuelve, con unidades.
+- `help(funcion)` muestra el docstring.
+- `assert condicion, "mensaje"` no hace nada si la condición es verdadera y detiene el programa con `AssertionError` si es falsa.
+- Las pruebas usan respuestas conocidas por otro camino, incluyen casos borde y comparan flotantes con tolerancia.

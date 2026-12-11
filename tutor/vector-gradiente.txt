@@ -1,0 +1,168 @@
+# Vector gradiente
+
+En la lección "Derivada direccional por definición" calculaste cada derivada direccional con un límite largo. En esta lección ves que, si la función es diferenciable, todas salen de un solo vector, el **gradiente**, con un producto punto.
+
+## La idea
+
+Si la superficie se parece a un plano cerca del punto, la pendiente en cualquier dirección es una mezcla de la pendiente en $x$ y la pendiente en $y$, pesadas por cuánto avanzas en cada una. Esa mezcla es un producto punto. Y como un producto punto es máximo cuando los dos vectores apuntan igual, el gradiente apunta hacia la subida más empinada.
+
+:::analogia
+Piensa en una canica puesta sobre un cerro. Rueda hacia donde el cerro baja más rápido, justo al revés del gradiente. Si quieres subir lo más rápido posible, caminas en la dirección del gradiente; si quieres no subir ni bajar, caminas perpendicular a él, por la curva de nivel.
+:::
+
+## Cómo se escribe
+
+El **gradiente** de $f(x, y)$ es el vector de sus parciales:
+
+$$ \nabla f = f_x\,\hat{x} + f_y\,\hat{y} $$
+
+Con tres variables se añade $f_z\,\hat{z}$. El símbolo $\nabla$ se lee "nabla"; es el mismo de la lección "Gradiente y superficies equipotenciales" de Teoría Electromagnética.
+
+**Si $f$ es diferenciable**, la derivada direccional en la dirección del unitario $\hat{u}$ es
+
+$$ D_{\hat{u}} f = \nabla f \cdot \hat{u} $$
+
+La razón: con el plano que aproxima, caminar $h$ en la dirección de $\hat{u}$ cambia $f$ en casi $f_x\,h u_1 + f_y\,h u_2$, y al dividir entre $h$ queda $f_x u_1 + f_y u_2$.
+
+Como $\nabla f \cdot \hat{u} = \lvert \nabla f \rvert \cos\theta$, con $\theta$ el ángulo entre los dos y $\lvert \hat{u} \rvert = 1$:
+
+- El mayor valor es $\lvert \nabla f \rvert$, con $\theta = 0$: en la dirección del gradiente la función crece lo más rápido posible.
+- El menor es $-\lvert \nabla f \rvert$, en la dirección contraria.
+- Vale 0 con $\theta = \dfrac{\pi}{2}$: perpendicular al gradiente, la función no cambia. Por eso **el gradiente es perpendicular a la curva de nivel** que pasa por el punto.
+
+![Curvas de nivel y el gradiente](fig-vector-gradiente-01.svg)
+<!-- FIGURA:
+Tipo: gráfica, ancho 340, con la misma escala en los dos ejes.
+Elementos: eje x de −5 a 5 con marcas en −4, −2, 2 y 4. Eje y de −3.5 a 3.5 con marcas en −2, −1, 1 y 2. Las curvas de nivel de T = 100 − x² − 2y², que son elipses con centro en el origen: k = 98 (x² + 2y² = 2), k = 94 (x² + 2y² = 6), k = 88 (x² + 2y² = 12) y k = 82 (x² + 2y² = 18), todas en línea continua. Un punto negro en (2, 1), sobre la elipse de k = 94. Desde él, el vector gradiente −4x̂ − 4ŷ dibujado a un cuarto de su tamaño, en línea continua con punta, hasta (1, 0).
+Valores: las marcas llevan sus números.
+Flechas: el vector gradiente.
+Etiquetas: "x" y "y" junto a la punta de cada eje. Cada elipse con su "k = …" justo debajo de su vértice de abajo, sobre el eje y. "(2, 1)" junto al punto, arriba a la derecha. "∇T" junto a la punta del vector.
+-->
+
+:::idea
+$\nabla f = f_x\,\hat{x} + f_y\,\hat{y}$. Si $f$ es diferenciable, $D_{\hat{u}} f = \nabla f \cdot \hat{u}$. El gradiente apunta hacia donde $f$ crece más rápido, esa razón máxima es $\lvert \nabla f \rvert$, y es perpendicular a la curva de nivel.
+:::
+
+## Ejemplo guiado
+
+### Ejemplo 1. El ejemplo de la derivada direccional, en una línea
+
+**Enunciado.** Halla $D_{\hat{u}} f(1, 2)$ para $f(x, y) = x^2 + y^2$ con $\hat{u} = \dfrac{3}{5}\,\hat{x} + \dfrac{4}{5}\,\hat{y}$.
+
+**Paso 1. Gradiente.** $\nabla f = 2x\,\hat{x} + 2y\,\hat{y}$; en $(1, 2)$, $2\,\hat{x} + 4\,\hat{y}$.
+
+**Paso 2. Producto punto.** $2 \cdot \dfrac{3}{5} + 4 \cdot \dfrac{4}{5} = \dfrac{6}{5} + \dfrac{16}{5} = \dfrac{22}{5}$.
+
+**Comprobación.** Es el mismo $\dfrac{22}{5}$ que salió con el límite en el ejemplo 1 de la lección "Derivada direccional por definición".
+
+**Respuesta:** $\boxed{D_{\hat{u}} f(1, 2) = \dfrac{22}{5}}$
+
+### Ejemplo 2. La dirección de mayor cambio
+
+**Enunciado.** La temperatura de una placa es $T(x, y) = 100 - x^2 - 2y^2$, en grados. En $(2, 1)$, ¿hacia dónde sube más rápido y a qué razón? ¿Hacia dónde baja más rápido?
+
+**Paso 1. Gradiente.** $\nabla T = -2x\,\hat{x} - 4y\,\hat{y}$; en $(2, 1)$, $-4\,\hat{x} - 4\,\hat{y}$.
+
+**Paso 2. Razón máxima.** $\lvert \nabla T \rvert = \sqrt{16 + 16} = 4\sqrt{2} \approx 5.66$ grados por unidad de distancia.
+
+**Paso 3. Direcciones.** Sube más rápido hacia $-\hat{x} - \hat{y}$, es decir, hacia el centro de la placa, donde está el máximo. Baja más rápido hacia $\hat{x} + \hat{y}$.
+
+**Comprobación.** En la figura, la flecha apunta hacia dentro de las elipses, hacia valores mayores de $k$, y corta la elipse de $k = 94$ en ángulo recto.
+
+**Respuesta:** sube más rápido hacia $\boxed{-\hat{x} - \hat{y}}$, a razón de $\boxed{4\sqrt{2} \approx 5.66}$; baja más rápido hacia $\hat{x} + \hat{y}$.
+
+## Errores comunes
+
+:::cuidado
+- **Usar un vector que no es unitario.** $D_{\hat{u}} f = \nabla f \cdot \hat{u}$ solo vale con $\lvert \hat{u} \rvert = 1$.
+- **Dar el gradiente como la razón máxima.** El gradiente es un vector, la dirección; la razón máxima es su tamaño, $\lvert \nabla f \rvert$.
+- **Usar la fórmula en un punto donde $f$ no es diferenciable.** Ahí se vuelve a la definición con el límite.
+:::
+
+## En la práctica
+
+:::practica
+El gradiente está detrás de muchas cosas que se mueven "cuesta abajo": el calor va de lo caliente a lo frío en la dirección de $-\nabla T$, el campo eléctrico es $-\nabla V$, y los programas que entrenan redes neuronales ajustan sus números caminando en la dirección contraria al gradiente de un error.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+Halla $\nabla f(1, 2)$ para $f(x, y) = x^2 y - y^3$.
+
+:::solucion
+**Paso 1.** $f_x = 2xy$ y $f_y = x^2 - 3y^2$.
+
+**Paso 2.** En $(1, 2)$: $f_x = 4$ y $f_y = 1 - 12 = -11$.
+
+**Comprobación.** $f(1.001, 2) - f(1, 2) = 2(1.002001 - 1) = 0.004002$, entre 0.001 da $\approx 4$.
+
+**Respuesta:** $\boxed{\nabla f(1, 2) = 4\,\hat{x} - 11\,\hat{y}}$
+:::
+
+### Ejercicio 2 (nivel 2)
+
+Con el gradiente, halla la derivada direccional de $f(x, y) = xy$ en $(1, 1)$ hacia $\hat{x} + \hat{y}$.
+
+:::solucion
+**Paso 1.** $\nabla f = y\,\hat{x} + x\,\hat{y}$; en $(1, 1)$, $\hat{x} + \hat{y}$.
+
+**Paso 2.** $\hat{u} = \dfrac{1}{\sqrt{2}}(\hat{x} + \hat{y})$, y $\nabla f \cdot \hat{u} = \dfrac{2}{\sqrt{2}} = \sqrt{2}$.
+
+**Comprobación.** Es el $\sqrt{2}$ del ejemplo 2 de la lección "Derivada direccional por definición".
+
+**Respuesta:** $\boxed{\sqrt{2}}$
+:::
+
+### Ejercicio 3 (nivel 2)
+
+Halla la derivada direccional de $f(x, y, z) = x^2 + yz$ en $(1, 2, 3)$ en la dirección de $2\,\hat{x} - \hat{y} + 2\,\hat{z}$.
+
+:::solucion
+**Paso 1.** $\nabla f = 2x\,\hat{x} + z\,\hat{y} + y\,\hat{z}$; en $(1, 2, 3)$, $2\,\hat{x} + 3\,\hat{y} + 2\,\hat{z}$.
+
+**Paso 2.** El vector mide $\sqrt{4 + 1 + 4} = 3$: $\hat{u} = \dfrac{1}{3}(2\,\hat{x} - \hat{y} + 2\,\hat{z})$.
+
+**Paso 3.** $\nabla f \cdot \hat{u} = \dfrac{4 - 3 + 4}{3} = \dfrac{5}{3}$.
+
+**Comprobación.** El resultado no pasa de $\lvert \nabla f \rvert = \sqrt{17} \approx 4.12$, como debe ser.
+
+**Respuesta:** $\boxed{\dfrac{5}{3}}$
+:::
+
+### Ejercicio 4 (nivel 2)
+
+Para $f(x, y) = x e^y$ en $(2, 0)$, halla la razón máxima de cambio y su dirección.
+
+:::solucion
+**Paso 1.** $\nabla f = e^y\,\hat{x} + x e^y\,\hat{y}$; en $(2, 0)$, $\hat{x} + 2\,\hat{y}$.
+
+**Paso 2.** Razón máxima: $\sqrt{1 + 4} = \sqrt{5}$, en la dirección de $\hat{x} + 2\,\hat{y}$.
+
+**Comprobación.** En cualquier otra dirección, por ejemplo $\hat{x}$, sale menos: $f_x = 1 < \sqrt{5}$.
+
+**Respuesta:** razón máxima $\boxed{\sqrt{5}}$, hacia $\boxed{\hat{x} + 2\,\hat{y}}$
+:::
+
+### Ejercicio 5 (nivel 3)
+
+Para $f(x, y) = x^2 + y^2$ en $(1, 2)$, halla los unitarios $\hat{u}$ con $D_{\hat{u}} f = 0$ y los que dan $D_{\hat{u}} f = 2$.
+
+:::solucion
+**Paso 1.** $\nabla f(1, 2) = 2\,\hat{x} + 4\,\hat{y}$. Con $\hat{u} = a\,\hat{x} + b\,\hat{y}$: $D_{\hat{u}} f = 2a + 4b$, con $a^2 + b^2 = 1$.
+
+**Paso 2. Cero.** $a = -2b$, y $5b^2 = 1$: $\hat{u} = \pm\dfrac{1}{\sqrt{5}}(2\,\hat{x} - \hat{y})$, perpendiculares al gradiente.
+
+**Paso 3. Igual a 2.** $a = 1 - 2b$; en $a^2 + b^2 = 1$: $1 - 4b + 5b^2 = 1$, $b(5b - 4) = 0$. Con $b = 0$, $a = 1$; con $b = \dfrac{4}{5}$, $a = -\dfrac{3}{5}$.
+
+**Comprobación.** $2\left(-\dfrac{3}{5}\right) + 4 \cdot \dfrac{4}{5} = -\dfrac{6}{5} + \dfrac{16}{5} = 2$.
+
+**Respuesta:** cero con $\boxed{\hat{u} = \pm\dfrac{1}{\sqrt{5}}\left(2\,\hat{x} - \hat{y}\right)}$; igual a 2 con $\boxed{\hat{u} = \hat{x}}$ o $\boxed{\hat{u} = -\dfrac{3}{5}\,\hat{x} + \dfrac{4}{5}\,\hat{y}}$
+:::
+
+## Resumen
+
+- $\nabla f = f_x\,\hat{x} + f_y\,\hat{y}$ (y $f_z\,\hat{z}$ con tres variables).
+- Si $f$ es diferenciable, $D_{\hat{u}} f = \nabla f \cdot \hat{u}$, con $\hat{u}$ unitario.
+- $\nabla f$ apunta hacia el mayor crecimiento, de razón $\lvert \nabla f \rvert$, y es perpendicular a la curva de nivel.

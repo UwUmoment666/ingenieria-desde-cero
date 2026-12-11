@@ -1,0 +1,176 @@
+# Espacio nulo y nulidad de una matriz
+
+En esta lección aprendes que las soluciones de un sistema homogéneo forman un subespacio, el espacio nulo. Su dimensión, la nulidad, cuenta las variables libres, y junto con el rango da el número de columnas.
+
+## La idea
+
+En la lección "Sistemas homogéneos" resolvías $A\vec{x} = \vec{0}$ y obtenías algo como $t(-2, 1, 0)$: una recta entera de soluciones. Si hay dos variables libres, sale un plano.
+
+Esas soluciones no son una lista suelta. Si sumas dos soluciones, o multiplicas una por un número, obtienes otra solución. Forman un subespacio, y se puede describir con una base.
+
+## Cómo se escribe
+
+Para una matriz $A$ de $m \times n$, el **espacio nulo** es el conjunto de soluciones del homogéneo:
+
+$$ N(A) = \{\vec{x} \text{ en } \mathbb{R}^n \mid A\vec{x} = \vec{0}\} $$
+
+Es un subespacio de $\mathbb{R}^n$: contiene a $\vec{0}$, y si $A\vec{x} = \vec{0}$ y $A\vec{y} = \vec{0}$, entonces $A(\vec{x} + \vec{y}) = \vec{0}$ y $A(k\vec{x}) = \vec{0}$.
+
+Su dimensión es la **nulidad**: $\operatorname{nulidad}(A) = \dim N(A)$.
+
+**Base de $N(A)$.** Se lleva $A$ a la forma escalonada reducida con Gauss-Jordan y se despejan las variables pivote. Cada variable libre recibe su parámetro, y su vector acompañante va a la base. Hay un vector por variable libre.
+
+**Rango más nulidad.** Cada columna tiene un pivote o es una variable libre. Por eso:
+
+$$ \operatorname{rango}(A) + \operatorname{nulidad}(A) = n, \text{ el número de columnas} $$
+
+**Solución general.** Si $\vec{x}_p$ es una solución de $A\vec{x} = \vec{b}$, todas las soluciones son $\vec{x}_p$ más un vector de $N(A)$. Es lo que viste en el ejercicio 3 de "Sistemas homogéneos", ahora dicho con el espacio nulo.
+
+:::idea
+$N(A)$ son las soluciones de $A\vec{x} = \vec{0}$, y su base tiene un vector por variable libre. $\operatorname{rango}(A) + \operatorname{nulidad}(A)$ es el número de columnas de $A$.
+:::
+
+## Ejemplo guiado
+
+### Ejemplo 1. Base del espacio nulo
+
+**Enunciado.** Halla una base de $N(A)$ y la nulidad de la matriz de la lección "Espacio fila, espacio columna y rango":
+
+$$ A = \begin{bmatrix} 1 & 2 & 0 & 1 \\ 2 & 4 & 1 & 4 \\ 1 & 2 & 1 & 3 \end{bmatrix} $$
+
+**Paso 1. La reducida.** En esa lección quedó $\begin{bmatrix} 1 & 2 & 0 & 1 \\ 0 & 0 & 1 & 2 \\ 0 & 0 & 0 & 0 \end{bmatrix}$, que ya es reducida.
+
+**Paso 2. Despejar.** Las variables pivote son $x_1$ y $x_3$, y las libres, $x_2 = s$ y $x_4 = t$. Queda $x_1 = -2s - t$ y $x_3 = -2t$.
+
+**Paso 3. Separar por parámetro.**
+
+$$ \vec{x} = s\begin{bmatrix} -2 \\ 1 \\ 0 \\ 0 \end{bmatrix} + t\begin{bmatrix} -1 \\ 0 \\ -2 \\ 1 \end{bmatrix} $$
+
+**Comprobación.** $A(-2, 1, 0, 0) = (-2 + 2,\ -4 + 4,\ -2 + 2) = \vec{0}$ y $A(-1, 0, -2, 1) = (-1 + 1,\ -2 - 2 + 4,\ -1 - 2 + 3) = \vec{0}$. Además, rango 2 más nulidad 2 da 4 columnas.
+
+**Respuesta:** $\boxed{N(A): \{(-2, 1, 0, 0), (-1, 0, -2, 1)\},\ \operatorname{nulidad}(A) = 2}$
+
+### Ejemplo 2. Otra matriz de $3 \times 4$
+
+**Enunciado.** Halla una base de $N(A)$ para $A = \begin{bmatrix} 1 & 2 & -1 & 3 \\ 2 & 5 & 0 & 4 \\ 1 & 3 & 1 & 1 \end{bmatrix}$.
+
+**Paso 1.** Con $F_2 \to F_2 - 2F_1$ y $F_3 \to F_3 - F_1$, las filas 2 y 3 quedan $(0, 1, 2, -2)$. Con $F_3 \to F_3 - F_2$, la fila 3 se anula.
+
+**Paso 2.** Con $F_1 \to F_1 - 2F_2$, la fila 1 queda $(1, 0, -5, 7)$.
+
+**Paso 3.** Libres $x_3 = s$ y $x_4 = t$: $x_1 = 5s - 7t$ y $x_2 = -2s + 2t$. La base es $(5, -2, 1, 0)$ y $(-7, 2, 0, 1)$.
+
+**Comprobación.** Se verifica en el ejercicio 4. El rango es 2 y la nulidad 2: $2 + 2 = 4$.
+
+**Respuesta:** $\boxed{N(A): \{(5, -2, 1, 0), (-7, 2, 0, 1)\}}$
+
+## Todo lo que ya sabes de una matriz invertible
+
+En la lección "Matriz inversa y la forma Ax = b" viste seis frases equivalentes. Con esta unidad se suman cuatro. Para una matriz cuadrada $A$ de $n \times n$, las diez dicen lo mismo:
+
+1. $A$ tiene inversa.
+2. $\det(A)$ es distinto de 0.
+3. La forma escalonada reducida de $A$ es $I$.
+4. $\operatorname{rango}(A) = n$.
+5. $A\vec{x} = \vec{b}$ tiene una sola solución para cualquier $\vec{b}$.
+6. $A\vec{x} = \vec{0}$ solo tiene la solución trivial.
+7. $\operatorname{nulidad}(A) = 0$, es decir, $N(A) = \{\vec{0}\}$.
+8. Las columnas de $A$ son linealmente independientes.
+9. Las columnas de $A$ generan $\mathbb{R}^n$.
+10. Las columnas de $A$ son una base de $\mathbb{R}^n$.
+
+La lista vuelve a crecer en la Unidad 3 y en la Unidad 5.
+
+## Errores comunes
+
+:::cuidado
+- **Dar la base con las variables pivote como parámetros.** Los parámetros van en las variables libres; las pivote se despejan.
+- **Confundir $N(A)$ con $C(A)$.** $N(A)$ vive en $\mathbb{R}^n$, con un número por columna; $C(A)$ vive en $\mathbb{R}^m$.
+- **Restar el rango del número de filas.** La nulidad es columnas menos rango.
+:::
+
+## En la práctica
+
+:::practica
+En un circuito, las corrientes de rama que cumplen la ley de corrientes de Kirchhoff en todos los nodos forman el espacio nulo de una matriz: la que dice qué rama entra y sale de cada nodo. Su dimensión cuenta cuántas corrientes de lazo independientes hay, y eso lo vas a usar en Circuitos eléctricos.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+Una matriz de $4 \times 6$ tiene rango 4. ¿Cuál es su nulidad?
+
+:::solucion
+**Paso 1.** $\operatorname{rango} + \operatorname{nulidad} = 6$, el número de columnas.
+
+**Paso 2.** $\operatorname{nulidad} = 6 - 4 = 2$.
+
+**Comprobación.** Hay 4 pivotes y 6 columnas: 2 variables libres.
+
+**Respuesta:** $\boxed{\operatorname{nulidad} = 2}$
+:::
+
+### Ejercicio 2 (nivel 2)
+
+Halla $N(A)$ para $A = \begin{bmatrix} 1 & 1 & 1 \\ 2 & 1 & 0 \end{bmatrix}$.
+
+:::solucion
+**Paso 1.** Es el homogéneo del ejercicio 2 de "Sistemas homogéneos": sus soluciones eran $t(1, -2, 1)$.
+
+**Paso 2.** $N(A) = \operatorname{gen}\{(1, -2, 1)\}$, una recta por el origen, con nulidad 1.
+
+**Comprobación.** $A(1, -2, 1) = (1 - 2 + 1,\ 2 - 2 + 0) = (0, 0)$. Y rango 2 más nulidad 1 da 3 columnas.
+
+**Respuesta:** $\boxed{N(A) = \operatorname{gen}\{(1, -2, 1)\}}$
+:::
+
+### Ejercicio 3 (nivel 2)
+
+Si $A$ es de $3 \times 3$ y $\det(A) = 5$, ¿qué son $N(A)$ y la nulidad?
+
+:::solucion
+**Paso 1.** Como $\det(A) \neq 0$, el homogéneo solo tiene la solución trivial.
+
+**Paso 2.** $N(A) = \{\vec{0}\}$, con dimensión 0.
+
+**Comprobación.** El rango es 3 y $3 + 0 = 3$ columnas.
+
+**Respuesta:** $\boxed{N(A) = \{\vec{0}\},\ \operatorname{nulidad}(A) = 0}$
+:::
+
+### Ejercicio 4 (nivel 2)
+
+Comprueba que los dos vectores de la base del ejemplo 2 están en $N(A)$.
+
+:::solucion
+**Paso 1.** Con $(5, -2, 1, 0)$: $5 - 4 - 1 = 0$, $10 - 10 + 0 = 0$ y $5 - 6 + 1 = 0$.
+
+**Paso 2.** Con $(-7, 2, 0, 1)$: $-7 + 4 + 3 = 0$, $-14 + 10 + 4 = 0$ y $-7 + 6 + 1 = 0$.
+
+**Comprobación.** Los dos dan $\vec{0}$, y no son múltiplo uno del otro.
+
+**Respuesta:** $\boxed{\text{Los dos cumplen } A\vec{x} = \vec{0}}$
+:::
+
+### Ejercicio 5 (nivel 3)
+
+Con la $A$ del ejemplo 1, halla la solución general de $A\vec{x} = (1, 3, 2)$.
+
+:::solucion
+**Paso 1. Una particular.** $(1, 3, 2)$ es la columna 1 más la columna 3: $(1, 2, 1) + (0, 1, 1)$. Entonces $\vec{x}_p = (1, 0, 1, 0)$.
+
+**Paso 2. La general.** Es la particular más $N(A)$, del ejemplo 1.
+
+**Comprobación.** $A(1, 0, 1, 0) = (1 + 0,\ 2 + 1,\ 1 + 1) = (1, 3, 2)$.
+
+**Respuesta:** $\boxed{\vec{x} = (1, 0, 1, 0) + s(-2, 1, 0, 0) + t(-1, 0, -2, 1)}$
+:::
+
+## Resumen
+
+- $N(A)$, las soluciones de $A\vec{x} = \vec{0}$, es un subespacio de $\mathbb{R}^n$, y su dimensión es la nulidad.
+- Su base sale de la reducida, con un vector por variable libre.
+- $\operatorname{rango}(A) + \operatorname{nulidad}(A) = n$.
+- La solución general de $A\vec{x} = \vec{b}$ es una particular más $N(A)$.
+- Para $A$ cuadrada, nulidad 0 equivale a todo lo demás de la lista de matrices invertibles.

@@ -1,0 +1,174 @@
+# Valores y vectores propios
+
+En esta lección aprendes qué es un vector propio de una matriz: un vector que, al multiplicarlo por la matriz, no cambia de dirección, solo de tamaño. El número por el que se multiplica es su valor propio.
+
+## La idea
+
+En "Rotar, reflejar y proyectar en el plano" viste que una matriz mueve los vectores del plano: casi todos cambian de dirección. Pero algunas matrices tienen direcciones especiales, en las que solo estiran, encogen o dan la vuelta a los vectores.
+
+Esas direcciones dicen mucho de la matriz. Si las conoces, sabes lo que hace con cualquier vector: lo separas en partes a lo largo de ellas, y cada parte solo se multiplica por un número.
+
+## Cómo se escribe
+
+Sea $A$ una matriz de $n \times n$. Un vector $\vec{v}$ **distinto de cero** es un **vector propio** de $A$ si
+
+$$ A\vec{v} = \lambda\vec{v} $$
+
+para algún número $\lambda$, que se llama el **valor propio** de $\vec{v}$. Algunos libros dicen autovalor y autovector, o eigenvalor y eigenvector.
+
+- $\lambda$ puede ser cualquier número: si es mayor que 1, estira; entre 0 y 1, encoge; si es negativo, da la vuelta; si es 0, $A$ manda $\vec{v}$ al cero.
+- El cero no cuenta como vector propio, porque $A\vec{0} = \lambda\vec{0}$ para cualquier $\lambda$.
+- Cualquier múltiplo distinto de cero de un vector propio también lo es, con el mismo $\lambda$: lo que importa es la dirección.
+
+**Comprobar un vector.** Calcula $A\vec{v}$ y mira si es un múltiplo de $\vec{v}$.
+
+**Comprobar un número.** $A\vec{v} = \lambda\vec{v}$ es lo mismo que $(A - \lambda I)\vec{v} = \vec{0}$. Así que $\lambda$ es valor propio si el sistema homogéneo $(A - \lambda I)\vec{v} = \vec{0}$ tiene soluciones distintas de cero, es decir, si $N(A - \lambda I) \neq \{\vec{0}\}$.
+
+![Las dos direcciones propias de una matriz de 2 × 2, con un vector propio en cada una y su imagen, y un vector que no es propio](fig-valores-y-vectores-propios-01.svg)
+
+<!-- FIGURA:
+Tipo: gráfica, ancho 340. Ejes x e y que se cruzan en el origen, de −1.5 a 3.5 en x y de −1.5 a 3.5 en y, misma escala, sin unidad; marcas en los enteros, sin números salvo el 1 en cada eje.
+Elementos: la matriz es A con filas (1, 2) y (2, 1), que no se dibuja. La recta y = x (dirección propia de λ = 3) y la recta y = −x (dirección propia de λ = −1), las dos en línea discontinua, recortadas a la gráfica.
+Valores: ninguno.
+Flechas: sobre y = x: flecha continua del origen a (1, 1), rótulo "v₁" con flecha encima, a la derecha de la punta; flecha continua del origen a (3, 3), rótulo "Av₁ = 3v₁" encima de la punta. Sobre y = −x: flecha continua del origen a (1, −1), rótulo "v₂" con flecha encima, a la derecha de la punta; flecha continua del origen a (−1, 1), rótulo "Av₂ = −v₂" encima de la punta. Un vector que no es propio: flecha continua del origen a (1, 0), rótulo "w" con flecha encima, debajo de la punta; su imagen, flecha continua del origen a (1, 2), rótulo "Aw" encima de la punta. Todas las flechas son de vectores.
+Etiquetas: junto a la recta y = x, cerca de su extremo superior derecho: "λ = 3"; junto a la recta y = −x, cerca de su extremo inferior derecho: "λ = −1". Los números 1 y 2 de los rótulos son subíndices. Letras x e y junto a los extremos de los ejes.
+-->
+
+:::idea
+$\vec{v} \neq \vec{0}$ es vector propio de $A$ con valor propio $\lambda$ si $A\vec{v} = \lambda\vec{v}$: la matriz no lo saca de su recta, solo lo multiplica por $\lambda$.
+:::
+
+## Ejemplo guiado
+
+### Ejemplo 1. Las direcciones de la figura
+
+**Enunciado.** Con $A = \begin{bmatrix} 1 & 2 \\ 2 & 1 \end{bmatrix}$, decide si $(1, 1)$, $(1, -1)$ y $(1, 0)$ son vectores propios.
+
+**Paso 1.** $A(1, 1) = (1 + 2,\ 2 + 1) = (3, 3) = 3(1, 1)$. Es propio con $\lambda = 3$.
+
+**Paso 2.** $A(1, -1) = (1 - 2,\ 2 - 1) = (-1, 1) = -1 \cdot (1, -1)$. Es propio con $\lambda = -1$: la matriz le da la vuelta.
+
+**Paso 3.** $A(1, 0) = (1, 2)$, que no es múltiplo de $(1, 0)$. No es propio.
+
+**Comprobación.** En la figura, $A\vec{w}$ se sale de la recta de $\vec{w}$, y las otras dos imágenes se quedan en su recta.
+
+**Respuesta:** $\boxed{(1, 1): \lambda = 3;\ (1, -1): \lambda = -1;\ (1, 0) \text{ no es propio}}$
+
+### Ejemplo 2. ¿Es 2 un valor propio?
+
+**Enunciado.** ¿Es 2 un valor propio de $A = \begin{bmatrix} 4 & -2 \\ 1 & 1 \end{bmatrix}$? Si lo es, halla un vector propio.
+
+**Paso 1.** $A - 2I = \begin{bmatrix} 2 & -2 \\ 1 & -1 \end{bmatrix}$.
+
+**Paso 2.** El sistema $(A - 2I)\vec{v} = \vec{0}$ con $\vec{v} = (x, y)$, se reduce a una sola ecuación, $x - y = 0$. Tiene soluciones distintas de cero: $N(A - 2I) = \operatorname{gen}\{(1, 1)\}$.
+
+**Comprobación.** $A(1, 1) = (4 - 2,\ 1 + 1) = (2, 2) = 2(1, 1)$.
+
+**Respuesta:** $\boxed{\text{Sí; un vector propio es } (1, 1)}$
+
+### Ejemplo 3. En $\mathbb{R}^3$
+
+**Enunciado.** ¿Es $(1, 0, -1)$ vector propio de $\begin{bmatrix} 2 & 1 & 0 \\ 1 & 2 & 1 \\ 0 & 1 & 2 \end{bmatrix}$?
+
+**Paso 1.** El producto es $(2 + 0 + 0,\ 1 + 0 - 1,\ 0 + 0 - 2) = (2, 0, -2)$.
+
+**Paso 2.** $(2, 0, -2) = 2(1, 0, -1)$.
+
+**Comprobación.** Las tres componentes dan el mismo cociente: $\frac{2}{1} = \frac{-2}{-1} = 2$, y la del medio es $0 = 2 \cdot 0$.
+
+**Respuesta:** $\boxed{\text{Sí, con } \lambda = 2}$
+
+## Errores comunes
+
+:::cuidado
+- **Aceptar el vector cero.** $\vec{v} = \vec{0}$ cumple $A\vec{v} = \lambda\vec{v}$ para cualquier número, así que no dice nada. Un vector propio tiene que ser distinto de cero. El valor propio, en cambio, sí puede ser 0.
+- **Comparar solo una componente.** $A\vec{v}$ tiene que ser el mismo múltiplo de $\vec{v}$ en todas las componentes.
+- **Pensar que un vector propio es único.** $(2, 2)$ y $(-5, -5)$ también son vectores propios de la $A$ del ejemplo 1 con $\lambda = 3$.
+:::
+
+## En la práctica
+
+:::practica
+Un puente o un edificio vibra de unas pocas formas propias, cada una con su frecuencia. Esas formas son vectores propios de las matrices que describen la estructura, y por eso se calculan antes de construirla: si el viento o el tránsito empujan justo a una de esas frecuencias, la vibración crece.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+¿Es $(1, 3)$ vector propio de $\begin{bmatrix} 5 & -1 \\ 3 & 1 \end{bmatrix}$? ¿Con qué valor propio?
+
+:::solucion
+**Paso 1.** $(5 - 3,\ 3 + 3) = (2, 6)$.
+
+**Paso 2.** $(2, 6) = 2(1, 3)$.
+
+**Comprobación.** $\frac{2}{1} = \frac{6}{3} = 2$.
+
+**Respuesta:** $\boxed{\text{Sí, con } \lambda = 2}$
+:::
+
+### Ejercicio 2 (nivel 1)
+
+Con la misma matriz, decide si $(1, 1)$ y $(1, 2)$ son vectores propios.
+
+:::solucion
+**Paso 1.** $A(1, 1) = (5 - 1,\ 3 + 1) = (4, 4) = 4(1, 1)$.
+
+**Paso 2.** $A(1, 2) = (5 - 2,\ 3 + 2) = (3, 5)$, y $\frac{3}{1} \neq \frac{5}{2}$.
+
+**Comprobación.** Con el ejercicio 1, la matriz ya tiene dos direcciones propias, con $\lambda = 2$ y $\lambda = 4$.
+
+**Respuesta:** $\boxed{(1, 1) \text{ sí, con } \lambda = 4;\ (1, 2) \text{ no}}$
+:::
+
+### Ejercicio 3 (nivel 2)
+
+Muestra que $(2, -1)$ es vector propio de $\begin{bmatrix} 1 & 2 \\ 2 & 4 \end{bmatrix}$. ¿Qué dice su valor propio sobre la matriz?
+
+:::solucion
+**Paso 1.** $(2 - 2,\ 4 - 4) = (0, 0) = 0 \cdot (2, -1)$: es propio con $\lambda = 0$.
+
+**Paso 2.** $A\vec{v} = \vec{0}$ con $\vec{v} \neq \vec{0}$ quiere decir que $N(A)$ no es solo el cero, así que $A$ no es invertible.
+
+**Comprobación.** $\det(A) = 4 - 4 = 0$.
+
+**Respuesta:** $\boxed{\lambda = 0;\ A \text{ no es invertible}}$
+:::
+
+### Ejercicio 4 (nivel 2)
+
+$A = \begin{bmatrix} 0 & 1 \\ 1 & 0 \end{bmatrix}$ refleja el plano respecto a la recta $y = x$. Sin hacer cuentas, encuentra dos vectores propios y sus valores. Después comprueba.
+
+:::solucion
+**Paso 1.** Un vector sobre la recta $y = x$, como $(1, 1)$, no se mueve: $\lambda = 1$.
+
+**Paso 2.** Un vector perpendicular a la recta, como $(1, -1)$, pasa al otro lado: $\lambda = -1$.
+
+**Comprobación.** $A(1, 1) = (1, 1)$ y $A(1, -1) = (-1, 1) = -(1, -1)$.
+
+**Respuesta:** $\boxed{(1, 1): \lambda = 1;\ (1, -1): \lambda = -1}$
+:::
+
+### Ejercicio 5 (nivel 3)
+
+Si $A\vec{v} = \lambda\vec{v}$, muestra que $A^2\vec{v} = \lambda^2\vec{v}$ y que, si $A$ es invertible, $A^{-1}\vec{v} = \frac{1}{\lambda}\vec{v}$. Compruébalo con $A = \begin{bmatrix} 4 & -2 \\ 1 & 1 \end{bmatrix}$ y $\vec{v} = (2, 1)$.
+
+:::solucion
+**Paso 1.** $A^2\vec{v} = A(A\vec{v}) = A(\lambda\vec{v}) = \lambda A\vec{v} = \lambda^2\vec{v}$.
+
+**Paso 2.** Multiplica $A\vec{v} = \lambda\vec{v}$ por $A^{-1}$: $\vec{v} = \lambda A^{-1}\vec{v}$. Como $A$ es invertible, $\lambda \neq 0$ (ejercicio 3), y se puede dividir: $A^{-1}\vec{v} = \frac{1}{\lambda}\vec{v}$.
+
+**Paso 3.** $A(2, 1) = (8 - 2,\ 2 + 1) = (6, 3) = 3(2, 1)$, así que $\lambda = 3$. Con $A^2 = \begin{bmatrix} 14 & -10 \\ 5 & -1 \end{bmatrix}$: $A^2(2, 1) = (28 - 10,\ 10 - 1) = (18, 9)$.
+
+**Comprobación.** $(18, 9) = 9(2, 1)$ y $9 = 3^2$.
+
+**Respuesta:** $\boxed{A^2(2, 1) = 9(2, 1)}$
+:::
+
+## Resumen
+
+- $\vec{v} \neq \vec{0}$ es vector propio de $A$ con valor propio $\lambda$ si $A\vec{v} = \lambda\vec{v}$.
+- Para comprobar un vector, mira si $A\vec{v}$ es un múltiplo de $\vec{v}$.
+- $\lambda$ es valor propio si $(A - \lambda I)\vec{v} = \vec{0}$ tiene soluciones distintas de cero.
+- Si $\lambda = 0$ es valor propio, $A$ no es invertible.

@@ -1,0 +1,165 @@
+# Límites por trayectorias: cuándo no existe
+
+En esta lección aprendes la herramienta más rápida para demostrar que un límite de dos variables **no existe**: buscar dos caminos hacia el punto que den valores distintos.
+
+## La idea
+
+Si el límite existe y vale $L$, los valores de $f$ se acercan a $L$ por cualquier camino que llegue al punto: por el eje $x$, por una recta inclinada, por una parábola. Entonces, si encuentras dos caminos que llevan a valores distintos, el límite no puede existir.
+
+:::analogia
+Piensa en una carpa de circo con un poste en el centro. Si subes al poste desde la entrada, llegas a la punta, a 8 metros. Si lo haces desde otro lado, por una costura que baja, quizá llegues a 5 metros. Si dos caminos llegan a alturas distintas, no hay una sola altura en ese punto.
+:::
+
+## Cómo se escribe
+
+Para un límite en el origen, los caminos más usados son:
+
+- Los ejes: $y = 0$ (queda una función de $x$) y $x = 0$ (queda una de $y$).
+- Las rectas $y = mx$: se sustituye $y$ por $mx$ y queda una función de $x$ con $m$ dentro. Si el resultado depende de $m$, el límite no existe.
+- Las parábolas $y = x^2$ o $x = y^2$, cuando las rectas dan todas lo mismo.
+
+Cada camino convierte el límite de dos variables en uno de una variable, que ya sabes calcular. Si el punto no es el origen, se usan rectas que pasan por él: $y - b = m(x - a)$.
+
+![Caminos hacia el origen](fig-limites-por-trayectorias-01.svg)
+<!-- FIGURA:
+Tipo: gráfica, ancho 340, con la misma escala en los dos ejes.
+Elementos: eje x de −2 a 2 y eje y de −2 a 2, sin marcas. Tres rectas por el origen en línea continua, de x = −1.8 a x = 1.8: y = 0 (sobre el eje x, se dibuja un poco por encima para que se vea), y = x e y = −0.5x. La parábola y = x² de x = −1.4 a x = 1.4 en línea discontinua. Sobre cada recta y sobre la parábola, una punta de flecha pequeña a media distancia del origen, apuntando hacia el origen.
+Valores: ninguno.
+Flechas: las puntas sobre los caminos, hacia el origen.
+Etiquetas: "x" y "y" junto a la punta de cada eje. "y = mx" junto a la recta y = x, arriba a la derecha. "y = x²" junto a la rama izquierda de la parábola, por fuera.
+-->
+
+:::idea
+Si dos caminos hacia el punto dan límites distintos, el límite no existe. Si todos los caminos que pruebas dan lo mismo, eso no prueba que exista: solo te dice qué valor tendría si existiera.
+:::
+
+## Ejemplo guiado
+
+### Ejemplo 1. Rectas que no coinciden
+
+**Enunciado.** ¿Existe $\lim_{(x, y) \to (0, 0)} \dfrac{xy}{x^2 + y^2}$?
+
+**Paso 1. Rectas $y = mx$.** $\dfrac{x \cdot mx}{x^2 + m^2 x^2} = \dfrac{m x^2}{x^2(1 + m^2)} = \dfrac{m}{1 + m^2}$, para $x \neq 0$.
+
+**Paso 2. Depende de $m$.** Con $m = 0$ (el eje $x$) da 0; con $m = 1$ da $\dfrac{1}{2}$.
+
+**Comprobación.** En $(0.001, 0)$, $f = 0$; en $(0.001, 0.001)$, $f = \dfrac{0.000001}{0.000002} = \dfrac{1}{2}$. Los dos puntos están muy cerca del origen y los valores no se parecen.
+
+**Respuesta:** $\boxed{\text{no existe}}$
+
+La función vale lo mismo en toda una recta por el origen: sus curvas de nivel son esas rectas, cada una con su valor.
+
+![Curvas de nivel de xy/(x² + y²)](fig-limites-por-trayectorias-02.svg)
+<!-- FIGURA:
+Tipo: gráfica, ancho 340, con la misma escala en los dos ejes.
+Elementos: eje x de −2 a 2 y eje y de −2 a 2, sin marcas. La recta y = x de x = −1.8 a x = 1.8 en línea continua, sin el origen (un pequeño círculo vacío en el origen). La recta y = −x de x = −1.8 a x = 1.8 en línea discontinua, con el mismo círculo vacío en el origen.
+Valores: ninguno.
+Flechas: solo las puntas de los ejes.
+Etiquetas: "x" y "y" junto a la punta de cada eje. "k = 1/2" junto al extremo de arriba a la derecha de y = x. "k = −1/2" junto al extremo de arriba a la izquierda de y = −x. "k = 0" junto al eje x, a la derecha, debajo.
+-->
+
+### Ejemplo 2. Las rectas engañan
+
+**Enunciado.** ¿Existe $\lim_{(x, y) \to (0, 0)} \dfrac{x^2 y}{x^4 + y^2}$?
+
+**Paso 1. Rectas $y = mx$.** $\dfrac{m x^3}{x^4 + m^2 x^2} = \dfrac{m x}{x^2 + m^2}$. Para $m \neq 0$, tiende a $\dfrac{0}{m^2} = 0$. Con $m = 0$ la función vale 0. Todas las rectas dan 0.
+
+**Paso 2. Parábola $y = x^2$.** $\dfrac{x^2 \cdot x^2}{x^4 + x^4} = \dfrac{x^4}{2x^4} = \dfrac{1}{2}$.
+
+**Paso 3. Concluir.** La parábola da $\dfrac{1}{2}$ y las rectas 0: no existe.
+
+**Comprobación.** En $(0.01, 0.0001)$, sobre la parábola: $\dfrac{10^{-8}}{10^{-8} + 10^{-8}} = 0.5$. En $(0.01, 0.01)$, sobre una recta: $\dfrac{10^{-6}}{10^{-8} + 10^{-4}} \approx 0.0100$.
+
+**Respuesta:** $\boxed{\text{no existe}}$
+
+## Errores comunes
+
+:::cuidado
+- **Probar varias rectas, ver que dan lo mismo y concluir que el límite existe.** El ejemplo 2 da 0 por todas las rectas y aun así no existe. Que coincidan solo dice cuánto valdría el límite.
+- **Olvidar el caso $m = 0$ o el eje $y$.** El eje $y$ no es de la forma $y = mx$: pruébalo aparte con $x = 0$.
+- **Elegir un camino que no pasa por el punto.** El camino tiene que llegar al punto donde se calcula el límite.
+:::
+
+## En la práctica
+
+:::practica
+Este método solo sirve para decir "no existe". Para decir "sí existe" hace falta acotar la función, que es lo que ves en la lección siguiente. Un buen orden en un examen: primero ejes y rectas, después una parábola elegida para que los dos términos del denominador tengan el mismo grado, y si todo coincide, intentar probar que existe.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+Muestra que $\lim_{(x, y) \to (0, 0)} \dfrac{x^2 - y^2}{x^2 + y^2}$ no existe.
+
+:::solucion
+**Paso 1.** Por el eje $x$ ($y = 0$): $\dfrac{x^2}{x^2} = 1$.
+
+**Paso 2.** Por el eje $y$ ($x = 0$): $\dfrac{-y^2}{y^2} = -1$.
+
+**Comprobación.** $f(0.01, 0) = 1$ y $f(0, 0.01) = -1$.
+
+**Respuesta:** $\boxed{\text{no existe: los ejes dan } 1 \text{ y } -1}$
+:::
+
+### Ejercicio 2 (nivel 2)
+
+Muestra que $\lim_{(x, y) \to (0, 0)} \dfrac{xy}{x^2 + 2y^2}$ no existe.
+
+:::solucion
+**Paso 1.** Con $y = mx$: $\dfrac{m x^2}{x^2 + 2m^2 x^2} = \dfrac{m}{1 + 2m^2}$.
+
+**Paso 2.** Con $m = 0$ da 0; con $m = 1$ da $\dfrac{1}{3}$.
+
+**Comprobación.** $f(0.01, 0.01) = \dfrac{0.0001}{0.0003} = \dfrac{1}{3}$.
+
+**Respuesta:** $\boxed{\text{no existe}}$
+:::
+
+### Ejercicio 3 (nivel 2)
+
+Muestra que $\lim_{(x, y) \to (0, 0)} \dfrac{x + y}{x - y}$ no existe.
+
+:::solucion
+**Paso 1.** Con $y = mx$, $m \neq 1$: $\dfrac{x(1 + m)}{x(1 - m)} = \dfrac{1 + m}{1 - m}$.
+
+**Paso 2.** Con $m = 0$ da 1; con $m = -1$ da 0.
+
+**Comprobación.** $f(0.01, -0.01) = \dfrac{0}{0.02} = 0$ y $f(0.01, 0) = 1$.
+
+**Respuesta:** $\boxed{\text{no existe}}$
+:::
+
+### Ejercicio 4 (nivel 3)
+
+Muestra que $\lim_{(x, y) \to (0, 0)} \dfrac{xy^2}{x^2 + y^4}$ no existe, aunque todas las rectas den lo mismo.
+
+:::solucion
+**Paso 1. Rectas.** Con $y = mx$: $\dfrac{m^2 x^3}{x^2 + m^4 x^4} = \dfrac{m^2 x}{1 + m^4 x^2} \to 0$. Con $x = 0$, la función vale 0. Todas dan 0.
+
+**Paso 2. Parábola.** Para igualar $x^2$ con $y^4$, se toma $x = y^2$: $\dfrac{y^2 \cdot y^2}{y^4 + y^4} = \dfrac{1}{2}$.
+
+**Comprobación.** $f(0.0001, 0.01) = \dfrac{10^{-8}}{10^{-8} + 10^{-8}} = 0.5$.
+
+**Respuesta:** $\boxed{\text{no existe: las rectas dan } 0 \text{ y } x = y^2 \text{ da } \dfrac{1}{2}}$
+:::
+
+### Ejercicio 5 (nivel 3)
+
+Muestra que $\lim_{(x, y) \to (0, 0)} \dfrac{x^3 y}{x^6 + y^2}$ no existe.
+
+:::solucion
+**Paso 1. Rectas.** Con $y = mx$: $\dfrac{m x^4}{x^6 + m^2 x^2} = \dfrac{m x^2}{x^4 + m^2} \to 0$ si $m \neq 0$, y vale 0 si $m = 0$. Con $x = 0$, también 0.
+
+**Paso 2. Curva.** Para igualar $x^6$ con $y^2$, se toma $y = x^3$: $\dfrac{x^6}{x^6 + x^6} = \dfrac{1}{2}$.
+
+**Comprobación.** $f(0.1, 0.001) = \dfrac{10^{-6}}{10^{-6} + 10^{-6}} = 0.5$.
+
+**Respuesta:** $\boxed{\text{no existe: las rectas dan } 0 \text{ e } y = x^3 \text{ da } \dfrac{1}{2}}$
+:::
+
+## Resumen
+
+- Un camino hacia el punto convierte el límite en uno de una variable.
+- Dos caminos con valores distintos prueban que el límite no existe.
+- Que todos los caminos que pruebas den lo mismo no prueba que exista: para eso hace falta acotar.

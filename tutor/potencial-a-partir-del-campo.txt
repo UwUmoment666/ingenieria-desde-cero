@@ -1,0 +1,163 @@
+# El potencial a partir del campo
+
+Con la ley de Gauss sacaste el campo de esferas, líneas y planos. En esta lección aprendes a pasar de ese campo al potencial, con una integral. Es la generalización de $V_{ab} = Ed$ a campos que cambian de un punto a otro.
+
+## La idea
+
+En un campo uniforme, el potencial baja $E$ voltios por cada metro que avanzas en la dirección del campo. Si el campo no es uniforme, baja más rápido donde el campo es fuerte y más lento donde es débil. Para saber cuánto baja en total entre dos puntos, partes el camino en tramos tan cortos que en cada uno el campo casi no cambia, aplicas $E\,dr$ en cada tramo y sumas: una integral.
+
+En esta materia, el camino siempre va a lo largo del campo, en línea recta: radial para cargas puntuales, esferas y líneas, y perpendicular a las placas para un plano. Así el campo y el camino van en la misma dirección y basta con integrar su tamaño.
+
+:::analogia
+Es como calcular cuánto bajas por una montaña conociendo la pendiente en cada punto del sendero. Donde la pendiente es fuerte bajas mucho por cada paso, donde es suave bajas poco. La bajada total es la suma de pendiente por paso.
+:::
+
+![Línea cargada y dos puntos sobre una recta radial](fig-potencial-a-partir-del-campo-01.svg)
+<!-- FIGURA:
+Tipo: ilustración, ancho 340.
+Elementos: una línea vertical continua a la izquierda, de lado a lado de la figura de arriba abajo, con signos + repartidos a su derecha: la línea cargada, vista de lado. Una recta punteada horizontal que sale de la línea hacia la derecha. Sobre ella, dos puntos negros pequeños: A a 80 unidades de la línea y B a 200 unidades. Dos cotas punteadas debajo, desde la línea hasta cada punto, con marcas cortas.
+Valores: "2 cm" junto a la cota de A y "5 cm" junto a la de B.
+Flechas: tres flechas discontinuas de punta abierta sobre la recta, hacia la derecha: una de 30 unidades cerca de A, una de 20 entre A y B y una de 14 cerca de B: el campo, que se debilita.
+Etiquetas: "A" y "B" junto a sus puntos. "E" con flecha encima junto a la flecha cerca de A. "ρℓ = 3 nC/m" junto a la línea, arriba, con ℓ como subíndice.
+-->
+
+## Cómo se escribe
+
+Para dos puntos A y B sobre una recta que va en la dirección del campo, con $r$ la posición sobre esa recta y $E_r$ la componente del campo a lo largo de ella:
+
+$$ V_a - V_b = \int_{r_a}^{r_b} E_r\,dr $$
+
+Si el campo apunta de A hacia B, $E_r$ es positivo y A está a más potencial. Con un campo uniforme, la integral es $E(r_b - r_a) = Ed$, la fórmula de la lección "Potencial y diferencia de potencial".
+
+Para el potencial de un punto, con el cero en el infinito, se toma B muy lejos:
+
+$$ V_a = \int_{r_a}^{\infty} E_r\,dr $$
+
+En materias más avanzadas, el camino puede ser cualquier curva y la integral es una integral de línea. Aquí basta con la recta a lo largo del campo.
+
+:::idea
+La diferencia de potencial es la integral del campo a lo largo de una recta en su dirección: $V_a - V_b = \int_{r_a}^{r_b} E_r\,dr$. El potencial baja en la dirección del campo.
+:::
+
+## Ejemplo guiado
+
+**Enunciado.** Una línea muy larga tiene $\rho_\ell = 3$ nC/m. ¿Cuál es la diferencia de potencial entre un punto A a 2 cm de ella y un punto B a 5 cm?
+
+**Paso 1. El campo.** De la lección "Ley de Gauss con simetría cilíndrica y plana": $E_r = \dfrac{\rho_\ell}{2\pi\varepsilon_0 r}$, alejándose de la línea.
+
+**Paso 2. La integral.**
+
+$$ V_a - V_b = \int_{0.02}^{0.05}\frac{\rho_\ell}{2\pi\varepsilon_0 r}\,dr = \frac{\rho_\ell}{2\pi\varepsilon_0}\ln r\,\Big|_{0.02}^{0.05} = \frac{\rho_\ell}{2\pi\varepsilon_0}\ln\frac{0.05}{0.02} $$
+
+**Paso 3. Números.** $\dfrac{\rho_\ell}{2\pi\varepsilon_0} = 2(8.988 \times 10^9)(3 \times 10^{-9}) = 53.93$ V, y $\ln 2.5 = 0.9163$: $V_a - V_b = 49.41$ V.
+
+**Comprobación.** El campo en A es $53.93/0.02 = 2696$ V/m y en B, $53.93/0.05 = 1079$ V/m. Por los 3 cm, la bajada tiene que estar entre $1079 \cdot 0.03 = 32.4$ V y $2696 \cdot 0.03 = 80.9$ V. 49.4 V está en medio.
+
+**Respuesta:** $\boxed{V_a - V_b = 49.4\ \text{V}}$; A, más cerca de la línea, está a más potencial.
+
+## Errores comunes
+
+:::cuidado
+- **Invertir el orden de los límites.** $V_a - V_b$ va de $r_a$ a $r_b$. Al revés, sale el signo contrario.
+- **Usar $Ed$ con un campo que cambia.** Solo vale si el campo es el mismo en todo el camino.
+- **Integrar la fórmula de fuera dentro de una esfera.** Si el camino cruza la superficie de la esfera, la integral se parte en dos tramos, cada uno con su fórmula del campo (ejercicio 4).
+- **Querer poner el cero en el infinito para una línea infinita.** No se puede: el logaritmo crece sin límite (ejercicio 5).
+:::
+
+## En la práctica
+
+:::practica
+El cable coaxial de la lección "Ley de Gauss con simetría cilíndrica y plana" tiene entre su hilo y su tubo justo la diferencia de potencial del ejemplo, con logaritmo. De ese cálculo sale la capacitancia del cable, que importa al llevar señales rápidas y que se calcula en la lección "Capacitores y capacitancia".
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+En un campo uniforme $E$, ¿cuánto vale $V_a - V_b$ si B está a una distancia $d$ de A en la dirección del campo? Hazlo con la integral.
+
+:::solucion
+**Paso 1.** $V_a - V_b = \int_{r_a}^{r_a + d} E\,dr = E\,r\,\Big|_{r_a}^{r_a + d} = Ed$.
+
+**Comprobación.** Es la fórmula de la lección "Potencial y diferencia de potencial".
+
+**Respuesta:** $\boxed{V_a - V_b = Ed}$
+:::
+
+### Ejercicio 2 (nivel 2)
+
+Usa la integral para encontrar el potencial de una carga puntual $Q$ a una distancia $r$, con el cero en el infinito.
+
+:::solucion
+**Paso 1.** $V = \int_r^{\infty}\frac{1}{4\pi\varepsilon_0}\frac{Q}{x^2}\,dx = \frac{Q}{4\pi\varepsilon_0}\left(-\frac{1}{x}\right)\Big|_r^{\infty}$.
+
+**Paso 2.** En el infinito, $-1/x$ vale 0; en $r$, $-1/r$. Queda $V = \dfrac{Q}{4\pi\varepsilon_0}\left(0 + \dfrac{1}{r}\right)$.
+
+**Comprobación.** Es el potencial de la lección "El potencial de varias cargas y de un anillo".
+
+**Respuesta:** $\boxed{V = \dfrac{1}{4\pi\varepsilon_0}\dfrac{Q}{r}}$
+:::
+
+### Ejercicio 3 (nivel 2)
+
+Una esfera de 5 cm de radio tiene 8 nC. ¿Cuál es la diferencia de potencial entre un punto a 10 cm del centro y otro a 20 cm?
+
+:::solucion
+**Paso 1.** Los dos puntos están fuera: el campo es el de una carga puntual de 8 nC.
+
+**Paso 2.** $V_a - V_b = \dfrac{Q}{4\pi\varepsilon_0}\left(\dfrac{1}{0.1} - \dfrac{1}{0.2}\right) = (71.90)(5) = 359.5$ V.
+
+**Comprobación.** Con los potenciales de cada punto: $71.90/0.1 = 719.0$ V y $71.90/0.2 = 359.5$ V; la resta es 359.5 V.
+
+**Respuesta:** $\boxed{V_a - V_b = 360\ \text{V}}$
+:::
+
+### Ejercicio 4 (nivel 3)
+
+Una esfera maciza de 5 cm de radio tiene 8 nC repartidos uniformemente en su volumen. ¿Cuál es el potencial en su centro?
+
+![Potencial de una esfera maciza contra la distancia al centro](fig-potencial-a-partir-del-campo-e4.svg)
+<!-- FIGURA:
+Tipo: gráfica, ancho 340.
+Elementos: eje horizontal r y eje vertical V, sin números. Desde el eje vertical, una curva continua con forma de parábola que baja suavemente desde su punto más alto en r = 0 hasta r = R. Desde ese punto, una curva continua que baja como 1/r hasta el borde derecho. Una línea punteada vertical en r = R, desde el eje hasta la curva. Una línea punteada horizontal desde el punto de la curva en r = R hasta el eje vertical, y otra desde el punto más alto.
+Valores: marca "R" en el eje horizontal. En el eje vertical, la marca de la punteada de arriba es "V centro" y la de abajo "V superficie".
+Flechas: ninguna.
+Etiquetas: "r" al final del eje horizontal, "V" al final del vertical.
+-->
+
+:::solucion
+**Paso 1. Partir el camino.** Del centro al infinito, el campo tiene dos fórmulas, de la lección "Ley de Gauss con simetría esférica": dentro, $\dfrac{Q}{4\pi\varepsilon_0}\dfrac{r}{R^3}$; fuera, $\dfrac{Q}{4\pi\varepsilon_0}\dfrac{1}{r^2}$.
+
+**Paso 2. Tramo de fuera.** De $R$ al infinito da el potencial de la superficie: $\dfrac{Q}{4\pi\varepsilon_0 R} = \dfrac{71.90}{0.05} = 1438$ V.
+
+**Paso 3. Tramo de dentro.** $\int_0^R \frac{Q}{4\pi\varepsilon_0}\frac{r}{R^3}\,dr = \frac{Q}{4\pi\varepsilon_0}\frac{r^2}{2R^3}\Big|_0^R = \frac{Q}{4\pi\varepsilon_0}\frac{1}{2R} = 719.0$ V.
+
+**Paso 4. Suma.** $V_{\text{centro}} = 1438 + 719.0 = 2157$ V.
+
+**Comprobación.** Es $\dfrac{3}{2}$ del potencial de la superficie: $1.5 \cdot 1438 = 2157$ V.
+
+**Respuesta:** $\boxed{V_{\text{centro}} = 2.16\ \text{kV}}$
+:::
+
+### Ejercicio 5 (nivel 3)
+
+¿Por qué, para una línea infinita, no se puede poner el cero del potencial en el infinito?
+
+:::solucion
+**Paso 1.** Con el ejemplo, el potencial de un punto a $r_a$ respecto a otro a $r_b$ es $\dfrac{\rho_\ell}{2\pi\varepsilon_0}\ln\dfrac{r_b}{r_a}$.
+
+**Paso 2.** Si $r_b$ se va al infinito, $\ln\dfrac{r_b}{r_a}$ crece sin límite: el potencial en cualquier punto saldría infinito.
+
+**Paso 3.** Por eso, con una línea infinita, el cero se pone a una distancia finita elegida, por ejemplo en el tubo de un cable coaxial.
+
+**Comprobación.** Con una carga puntual no pasa, porque su campo baja como $1/r^2$, más rápido, y la integral hasta el infinito da un número. El de la línea baja solo como $1/r$.
+
+**Respuesta:** $\boxed{\text{Porque la integral de } 1/r \text{ hasta el infinito no tiene límite}}$
+:::
+
+## Resumen
+
+- $V_a - V_b = \int_{r_a}^{r_b} E_r\,dr$, por una recta en la dirección del campo.
+- El potencial baja en la dirección del campo.
+- Si el campo tiene una fórmula dentro y otra fuera, la integral se parte en tramos.
+- Línea infinita: $V_a - V_b = \dfrac{\rho_\ell}{2\pi\varepsilon_0}\ln\dfrac{r_b}{r_a}$; su cero no puede ir en el infinito.

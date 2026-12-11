@@ -1,0 +1,245 @@
+# Indexación booleana
+
+En "Listas por comprensión" filtraste lecturas con `[v for v in lecturas if v > 5]`. Con un arreglo, el mismo filtro se escribe sin `for` y sin comprensión: `lecturas[lecturas > 5]`. Es una de las herramientas más usadas de NumPy, y en esta lección aprendes cómo funciona por dentro, cómo combinar condiciones y cómo contar los elementos que las cumplen.
+
+## La idea
+
+Son dos pasos:
+
+1. **Comparar.** Una comparación con un arreglo se hace elemento por elemento y da un **arreglo de booleanos** de la misma forma: `t > 22` dice, en cada posición, si ese elemento pasa de 22.
+2. **Filtrar.** Si pones ese arreglo de booleanos dentro de los corchetes, NumPy se queda solo con los elementos de las posiciones que tienen `True`.
+
+Como `True` vale 1 y `False` vale 0, sumar el arreglo de booleanos **cuenta** cuántos elementos cumplen la condición.
+
+:::analogia
+Es como pasar las lecturas por un colador. Primero se marca cada una con un sí o un no; después el colador deja pasar solo las marcadas con sí.
+:::
+
+## Cómo se escribe
+
+```python
+mascara = a > 22             # arreglo de booleanos
+a[mascara]                   # los que cumplen
+a[a > 22]                    # lo mismo, en una línea
+(a > 22).sum()               # cuántos cumplen
+a[(a > 20) & (a < 25)]       # "y"
+a[(a < 20) | (a > 24)]       # "o"
+a[a < 0] = 0                 # cambia los que cumplen
+```
+
+- Al arreglo de booleanos se le suele llamar **máscara**.
+- Para combinar condiciones, NumPy usa `&` (y) y `|` (o), no `and` ni `or`. Cada condición va **entre paréntesis**, porque `&` y `|` se calculan antes que `<` y `>`.
+- El resultado de filtrar es una copia y siempre tiene una dimensión.
+- Con la máscara a la izquierda del `=`, se cambian en el original solo los elementos que cumplen.
+
+:::idea
+`a > 22` da un arreglo de `True` y `False`; `a[a > 22]` deja los elementos con `True`; `(a > 22).sum()` los cuenta. Las condiciones se combinan con `&` y `|`, cada una entre paréntesis.
+:::
+
+## Ejemplo guiado
+
+**Enunciado.** Con las lecturas 20, 22, 25, 24, 21 y 19 °C, muestra la máscara de las que pasan de 22 °C, esas lecturas, cuántas son, y las que están entre 20 °C y 25 °C sin incluir los extremos.
+
+**Paso 1. La máscara.** `t > 22` compara cada lectura.
+
+**Paso 2. Filtrar, contar y combinar.**
+
+```python
+import numpy as np
+
+t = np.array([20, 22, 25, 24, 21, 19])  # °C
+print(t > 22)
+print(t[t > 22])
+print((t > 22).sum())
+print(t[(t > 20) & (t < 25)])
+```
+
+```salida
+[False False  True  True False False]
+[25 24]
+2
+[22 24 21]
+```
+
+**Paso 3. Seguir la combinación.**
+
+| `t` | `t > 20` | `t < 25` |
+|---|---|---|
+| 20 | False | True |
+| 22 | True | True |
+| 25 | True | False |
+| 24 | True | True |
+| 21 | True | True |
+| 19 | False | True |
+
+`&` da `True` solo en las filas con `True` en las dos columnas: 22, 24 y 21.
+
+**Comprobación.** Solo 25 y 24 pasan de 22: son 2. Entre 20 y 25 sin los extremos quedan 22, 24 y 21.
+
+**Respuesta:** la máscara de arriba, `[25 24]`, 2 lecturas, y `[22 24 21]`.
+
+## Errores comunes
+
+:::cuidado
+- **Usar `and` u `or`.** `t[(t > 20) and (t < 25)]` da `ValueError: The truth value of an array with more than one element is ambiguous. Use a.any() or a.all()`. Con arreglos van `&` y `|`.
+- **Olvidar los paréntesis.** `t[t > 20 & t < 25]` da el mismo `ValueError`, porque Python calcula primero `20 & t`.
+- **Contar con `len` de la máscara.** `len(t > 22)` es 6, el largo de la máscara. Para contar los `True`, `.sum()`.
+- **Esperar la forma original.** Filtrar una tabla con una máscara da un arreglo de una dimensión con los elementos que cumplen, no una tabla con huecos.
+:::
+
+## En la práctica
+
+:::practica
+Con datos reales, la indexación booleana sirve para limpiar: quitar lecturas imposibles (una temperatura de −999 que el sensor pone cuando falla), quedarse con un tramo de tiempo, o separar las mediciones que pasan de un límite. En la Unidad 8, pandas filtra tablas con la misma idea y casi la misma escritura.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+Con las lecturas de un voltímetro `[3.2, 5.1, 4.9, 5.3]` V, las de "Listas por comprensión", quédate con las que pasan de 5 V, ahora con un arreglo y sin `for`.
+
+:::solucion
+**Paso 1.** El filtro se escribe directamente dentro de los corchetes:
+
+```python
+import numpy as np
+
+lecturas = np.array([3.2, 5.1, 4.9, 5.3])  # V
+print(lecturas[lecturas > 5])
+```
+
+```salida
+[5.1 5.3]
+```
+
+**Comprobación.** Es el mismo resultado que con la comprensión `[v for v in lecturas if v > 5]`.
+
+**Respuesta:** `[5.1 5.3]`.
+:::
+
+### Ejercicio 2 (nivel 1)
+
+Las temperaturas de cinco pacientes son 36.5, 38.2, 37.0, 39.1 y 36.8 °C. Cuenta cuántos tienen más de 37.5 °C y muestra esas temperaturas.
+
+:::solucion
+**Paso 1.** La máscara sirve para las dos cosas: sumada cuenta, y dentro de los corchetes filtra:
+
+```python
+import numpy as np
+
+temperaturas = np.array([36.5, 38.2, 37.0,
+                         39.1, 36.8])  # °C
+fiebre = temperaturas > 37.5
+print(fiebre.sum())
+print(temperaturas[fiebre])
+```
+
+```salida
+2
+[38.2 39.1]
+```
+
+**Comprobación.** Solo 38.2 y 39.1 pasan de 37.5.
+
+**Respuesta:** 2 pacientes, con 38.2 °C y 39.1 °C.
+:::
+
+### Ejercicio 3 (nivel 2)
+
+Un compañero quiere las lecturas de `t` que están por debajo de 20 °C **o** por encima de 24 °C, y escribe `t[t < 20 or t > 24]`. ¿Qué pasa? Escribe la forma correcta.
+
+:::solucion
+**Paso 1.** `or` necesita un solo `True` o `False`, y `t < 20` es un arreglo de seis. Python no sabe convertirlo en uno solo:
+
+```python
+import numpy as np
+
+t = np.array([20, 22, 25, 24, 21, 19])  # °C
+print(t[t < 20 or t > 24])
+```
+
+```salida
+ValueError: The truth value of an array with more than one element is ambiguous. Use a.any() or a.all()
+```
+
+**Paso 2.** Con `|` y paréntesis:
+
+```python
+import numpy as np
+
+t = np.array([20, 22, 25, 24, 21, 19])  # °C
+print(t[(t < 20) | (t > 24)])
+```
+
+```salida
+[25 19]
+```
+
+**Comprobación.** De las seis, solo 19 está por debajo de 20 y solo 25 por encima de 24.
+
+**Respuesta:** da `ValueError`; la forma correcta es `t[(t < 20) | (t > 24)]`, que da `[25 19]`.
+:::
+
+### Ejercicio 4 (nivel 2)
+
+¿Qué muestra este programa? Explica la diferencia entre los dos números.
+
+```python
+import numpy as np
+
+t = np.array([20, 22, 25, 24, 21, 19])  # °C
+print(len(t > 21))
+print((t > 21).sum())
+```
+
+:::solucion
+**Paso 1.** `t > 21` es una máscara con un booleano por lectura: su largo es 6, aunque solo algunas cumplan.
+
+**Paso 2.** `.sum()` suma los `True` como unos: 22, 25 y 24 pasan de 21.
+
+```salida
+6
+3
+```
+
+**Comprobación.** De las seis lecturas, tres pasan de 21; las otras tres (20, 21 y 19) no.
+
+**Respuesta:** `6` y `3`: el largo de la máscara y cuántas lecturas cumplen.
+:::
+
+### Ejercicio 5 (nivel 3)
+
+Un sensor de corriente da a veces valores negativos por ruido, que deberían ser 0: `[1.5, -0.2, 2.0, -1.1, 0.7]` A. Cambia los negativos a 0 en el mismo arreglo, sin `for`, y muestra cuántos se corrigieron.
+
+:::solucion
+**Paso 1.** Primero se cuentan los negativos, porque después de corregirlos ya no habrá ninguno. Después, la máscara a la izquierda del `=` cambia solo esas posiciones:
+
+```python
+import numpy as np
+
+corriente = np.array([1.5, -0.2, 2.0, -1.1, 0.7])  # A
+negativos = corriente < 0
+print(negativos.sum())
+corriente[negativos] = 0
+print(corriente)
+```
+
+```salida
+2
+[1.5 0.  2.  0.  0.7]
+```
+
+**Paso 2.** La máscara se guardó en una variable para usarla dos veces: para contar y para cambiar.
+
+**Comprobación.** Los negativos eran −0.2 y −1.1, en las posiciones 1 y 3. Ahora esas posiciones valen 0 y las demás no cambiaron.
+
+**Respuesta:** se corrigieron 2, y el arreglo queda `[1.5 0.  2.  0.  0.7]`.
+:::
+
+## Resumen
+
+- Comparar un arreglo da un arreglo de booleanos, la máscara.
+- `a[mascara]` deja los elementos con `True`; `mascara.sum()` los cuenta.
+- Las condiciones se combinan con `&` y `|`, cada una entre paréntesis; `and` y `or` dan `ValueError`.
+- `a[mascara] = valor` cambia solo los elementos que cumplen.

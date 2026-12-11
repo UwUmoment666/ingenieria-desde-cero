@@ -1,0 +1,185 @@
+# Valor p
+
+Con la región de rechazo, la respuesta es sí o no: "se rechaza con $\alpha = 0.05$". Pero no es lo mismo pasar la frontera por un pelo que pasarla de lejos. El **valor p** dice qué tan lejos: es la medida de cuánto contradicen los datos a $H_0$, y es lo que da cualquier programa de estadística.
+
+## La idea
+
+Supón que $H_0$ es cierta y pregúntate: ¿con qué probabilidad saldría un estadístico tan extremo como el mío, o más? Si esa probabilidad es grande, tu muestra es de lo más normal bajo $H_0$. Si es diminuta, o tuviste muchísima mala suerte o $H_0$ es falsa.
+
+La regla de decisión queda muy simple: si el valor p es menor o igual que $\alpha$, se rechaza $H_0$. Y quien lea tu resultado puede usar su propio $\alpha$ sin rehacer la cuenta.
+
+:::analogia
+Lanzas una moneda que dicen que es justa y salen 10 caras seguidas. La probabilidad de algo así con una moneda justa es menos de 1 en 1000. No prueba que esté cargada, pero te hace dudar mucho. El valor p es ese "1 en 1000".
+:::
+
+## Cómo se escribe
+
+El **valor p** es la probabilidad, calculada suponiendo $H_0$ cierta, de obtener un estadístico tan extremo como el observado, o más, en la dirección de $H_1$. Para una prueba con $z_0$:
+
+| $H_1$ | Valor p |
+|---|---|
+| $\mu > \mu_0$ | $P(Z \ge z_0) = 1 - \Phi(z_0)$ |
+| $\mu < \mu_0$ | $P(Z \le z_0) = \Phi(z_0)$ |
+| $\mu \ne \mu_0$ | $2\,P(Z \ge \lvert z_0 \rvert) = 2\,[1 - \Phi(\lvert z_0 \rvert)]$ |
+
+Con dos colas se duplica, porque cuenta como "igual de extremo" el mismo desvío hacia el otro lado.
+
+**Regla.** Se rechaza $H_0$ si valor p $\le \alpha$. Es la misma decisión que con la región de rechazo: $z_0$ cae en la región justo cuando el área más allá de él es menor que la de la región.
+
+![Valor p de dos colas para z₀ = 2.40](fig-valor-p-01.svg)
+
+<!-- FIGURA:
+Tipo: curva de densidad continua, ancho 340.
+Elementos: curva normal estándar de z = −3.5 a 3.5. Eje horizontal "z" con marcas en −2.40, 0 y 2.40. Líneas verticales discontinuas en −2.40 y en 2.40, desde el eje hasta la curva. Área bajo la curva a la izquierda de −2.40 y a la derecha de 2.40 con rayado diagonal.
+Valores: cada cola rayada vale 0.0082; las dos juntas, 0.0164.
+Flechas: ninguna.
+Etiquetas: "0.0082" encima de cada cola rayada; "z₀ = 2.40" bajo la marca de 2.40; "valor p = 0.0164" arriba, al centro.
+-->
+
+:::idea
+Valor p: probabilidad, si $H_0$ es cierta, de un estadístico tan extremo como el observado o más. Una cola, el área de esa cola; dos colas, el doble. Se rechaza $H_0$ si valor p $\le \alpha$.
+:::
+
+## Ejemplo guiado
+
+**Enunciado.** En "Contraste de hipótesis: la idea", con las fuentes, salió $z_0 = 2.40$ para $H_0\!: \mu = 5$ contra $H_1\!: \mu \ne 5$. Calcula el valor p y decide con $\alpha = 0.05$ y con $\alpha = 0.01$.
+
+**Paso 1.** De la tabla, $\Phi(2.40) = 0.9918$. Área a la derecha: $1 - 0.9918 = 0.0082$.
+
+**Paso 2.** Dos colas: valor p $= 2 \cdot 0.0082 = 0.0164$.
+
+**Paso 3.** Con $\alpha = 0.05$: $0.0164 \le 0.05$, se rechaza $H_0$. Con $\alpha = 0.01$: $0.0164 > 0.01$, no se rechaza $H_0$.
+
+**Comprobación.** Con la región de rechazo: $2.40 > 1.960$ (se rechaza con 0.05) y $2.40 < 2.576$ (no con 0.01). Las dos vías coinciden.
+
+**Respuesta:** $\boxed{\text{valor p} = 0.0164}$: se rechaza $H_0$ con $\alpha = 0.05$ pero no con $\alpha = 0.01$.
+
+## Errores comunes
+
+:::cuidado
+- **Leer el valor p como la probabilidad de que $H_0$ sea cierta.** Es una probabilidad de los datos suponiendo $H_0$, no de $H_0$.
+- **Olvidar duplicar en dos colas.** Con $H_1\!: \mu \ne \mu_0$, el área de una cola es solo la mitad.
+- **Duplicar en una cola.** Con $H_1\!: \mu > \mu_0$, el valor p es una sola área.
+- **Confundir "significativo" con "importante".** Con muchísimos datos, una diferencia de 0.001 V puede dar un valor p diminuto y no importar en nada.
+:::
+
+## En la práctica
+
+:::practica
+En R, `pnorm(z, lower.tail = FALSE)` da el área a la derecha de $z$, sin pasar por $1 - \Phi$. Las salidas de R, de cualquier programa estadístico y de los artículos técnicos dan el valor p, casi nunca la región de rechazo; en las evaluaciones te darán la salida y te pedirán decidir con él. R escribe valores muy pequeños en notación científica, como `2.2e-16`.
+:::
+
+```r
+2 * pnorm(2.4, lower.tail = FALSE)
+pnorm(-1.75)
+```
+
+```salida
+[1] 0.01639507
+[1] 0.04005916
+```
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+Tres pruebas dieron valores p de 0.003, 0.03 y 0.12. Decide en cada una con $\alpha = 0.05$ y con $\alpha = 0.01$.
+
+:::solucion
+**Paso 1.** 0.003: menor que 0.05 y que 0.01; se rechaza $H_0$ con los dos.
+
+**Paso 2.** 0.03: menor que 0.05 pero mayor que 0.01; se rechaza con 0.05, no con 0.01.
+
+**Paso 3.** 0.12: mayor que los dos; no se rechaza con ninguno.
+
+**Comprobación.** Un $\alpha$ más exigente (0.01) nunca rechaza algo que 0.05 no rechace.
+
+**Respuesta:** 0.003, se rechaza con ambos; 0.03, solo con 0.05; $\boxed{0.12,\ \text{no se rechaza}}$.
+:::
+
+### Ejercicio 2 (nivel 2)
+
+Una prueba de $H_0\!: \mu = 500$ contra $H_1\!: \mu < 500$ dio $z_0 = -1.75$. Calcula el valor p y decide con $\alpha = 0.05$.
+
+:::solucion
+**Paso 1.** Una cola, izquierda: valor p $= \Phi(-1.75) = 0.0401$.
+
+**Paso 2.** $0.0401 \le 0.05$: se rechaza $H_0$; la media es menor que 500.
+
+**Comprobación.** Con la región: $-1.75 < -1.645$, también se rechaza. R da `pnorm(-1.75)` = 0.04005916.
+
+**Respuesta:** $\boxed{\text{valor p} = 0.0401}$: se rechaza $H_0$.
+:::
+
+### Ejercicio 3 (nivel 2)
+
+Con $\bar{x} = 5.05$ V, la prueba de dos colas de las fuentes dio $z_0 = 1.50$. Calcula el valor p y decide con $\alpha = 0.05$.
+
+:::solucion
+**Paso 1.** $\Phi(1.50) = 0.9332$; área a la derecha $0.0668$.
+
+**Paso 2.** Dos colas: $2 \cdot 0.0668 = 0.1336$.
+
+**Paso 3.** $0.1336 > 0.05$: no se rechaza $H_0$.
+
+**Comprobación.** Con la región: $1.50 < 1.960$, tampoco se rechaza.
+
+**Respuesta:** $\boxed{\text{valor p} = 0.1336}$: no se rechaza $H_0$.
+:::
+
+### Ejercicio 4 (nivel 2)
+
+Una compañera corrió esto para la prueba del ejemplo. Di qué calcula, qué hipótesis alternativa supone y qué decide con $\alpha = 0.05$.
+
+```r
+2 * pnorm(2.4, lower.tail = FALSE)
+```
+
+```salida
+[1] 0.01639507
+```
+
+:::solucion
+**Paso 1.** `pnorm(2.4, lower.tail = FALSE)` es el área a la derecha de 2.40; multiplicada por 2, el valor p de dos colas.
+
+**Paso 2.** Duplicar supone $H_1\!: \mu \ne 5$.
+
+**Paso 3.** $0.0164 \le 0.05$: se rechaza $H_0$.
+
+**Comprobación.** Con la tabla salió 0.0164; R da el mismo número con más cifras.
+
+**Respuesta:** valor p de dos colas $\boxed{0.0164}$, con $H_1\!: \mu \ne 5$; se rechaza $H_0$.
+:::
+
+### Ejercicio 5 (nivel 3)
+
+Una prueba dio valor p $= 0.0164$. Di si cada frase es verdadera o falsa y justifica.
+
+a) La probabilidad de que $H_0$ sea cierta es 0.0164.
+
+b) Si $H_0$ fuera cierta, un resultado tan extremo como este o más saldría en el 1.64 % de las muestras.
+
+c) Con $\alpha = 0.02$ se rechaza $H_0$.
+
+d) Un valor p de 0.0001 indicaría que la diferencia con $\mu_0$ es grande en la práctica.
+
+:::solucion
+**Paso 1.** a) Falsa: el valor p se calcula suponiendo $H_0$ cierta; no es una probabilidad de $H_0$.
+
+**Paso 2.** b) Verdadera: es la definición.
+
+**Paso 3.** c) Verdadera: $0.0164 \le 0.02$.
+
+**Paso 4.** d) Falsa: un valor p pequeño dice que la diferencia es difícil de atribuir al azar, no que sea grande; con muchos datos, diferencias diminutas dan valores p diminutos.
+
+**Comprobación.** (c) encaja con el ejemplo: con $\alpha = 0.01$ no se rechazaba, y 0.0164 queda entre 0.01 y 0.02.
+
+**Respuesta:** a) falsa; b) $\boxed{\text{verdadera}}$; c) verdadera; d) falsa.
+:::
+
+## Resumen
+
+- Valor p: probabilidad, suponiendo $H_0$ cierta, de un estadístico tan extremo como el observado o más.
+- Una cola: el área de esa cola. Dos colas: $2\,[1 - \Phi(\lvert z_0 \rvert)]$.
+- Se rechaza $H_0$ si valor p $\le \alpha$: misma decisión que con la región de rechazo.
+- No es la probabilidad de que $H_0$ sea cierta, ni mide lo importante que es la diferencia.

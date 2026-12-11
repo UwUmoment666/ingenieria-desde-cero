@@ -1,0 +1,160 @@
+# Función de densidad de una variable continua
+
+Un tiempo de respuesta puede valer 1 s, 1.2 s o 1.2374 s: hay infinitos valores posibles y no se puede hacer una lista con la probabilidad de cada uno. Para una variable continua, la probabilidad se reparte a lo largo de un intervalo, y se describe con una curva: la **función de densidad**. Las probabilidades son áreas bajo esa curva, y se calculan con integrales.
+
+## La idea
+
+Piensa en un histograma de muchísimos tiempos de respuesta, dibujado con el área de cada barra igual a su frecuencia relativa. Con más datos y barras más angostas, el borde de arriba se vuelve una curva suave. Esa curva es la densidad: donde es alta, los valores son frecuentes; donde es baja, son raros.
+
+La probabilidad de que $X$ caiga entre dos valores es el **área** bajo la curva entre ellos. Y la probabilidad de un valor exacto, como $X = 1$, es el área de una franja de ancho cero: cero.
+
+![Densidad f(x) = 3x²/8 con el área de 0 a 1 rayada](fig-funcion-de-densidad-01.svg)
+
+<!-- FIGURA:
+Tipo: gráfica de una densidad continua, ancho 340.
+Elementos: eje horizontal "x (s)" de −0.5 a 2.5 con marcas en 0, 0.5, 1, 1.5 y 2. Eje vertical "f(x)" de 0 a 1.6 con marcas cada 0.4. La curva f(x) = 3x²/8, continua, de x = 0 (altura 0) a x = 2 (altura 1.5). Una línea vertical continua de x = 2, altura 1.5, hasta el eje. Fuera de [0, 2] la densidad es 0: segmentos sobre el eje de −0.5 a 0 y de 2 a 2.5. La región bajo la curva entre x = 0 y x = 1 va con rayado diagonal de un solo color.
+Valores: f(1) = 0.375, f(2) = 1.5.
+Flechas: una flecha corta de línea continua con punta, que sale del texto "0.125" y apunta a la región rayada.
+Etiquetas: "0.125" arriba a la izquierda de la región rayada; "f(x) = 3x²/8" junto a la curva, cerca de x = 1.6.
+-->
+
+:::analogia
+Es como la densidad de población de una ciudad. En un punto exacto no vive nadie; la gente que vive en un barrio sale de multiplicar la densidad por el área, y donde la densidad es mayor vive más gente.
+:::
+
+## Cómo se escribe
+
+Una **función de densidad** $f(x)$ cumple:
+
+1. $f(x) \ge 0$ para todo $x$.
+2. $\displaystyle\int_{-\infty}^{\infty} f(x)\,dx = 1$.
+
+Y la probabilidad de un intervalo es su área:
+
+$$ P(a \le X \le b) = \int_{a}^{b} f(x)\,dx $$
+
+Como $P(X = a) = 0$, da lo mismo poner $<$ o $\le$: $P(a \le X \le b) = P(a < X < b)$. Ojo: $f(a)$ no es una probabilidad, y puede ser mayor que 1.
+
+La **distribución acumulada** es el área desde $-\infty$ hasta $x$:
+
+$$ F(x) = P(X \le x) = \int_{-\infty}^{x} f(t)\,dt $$
+
+Por el segundo teorema fundamental, $f(x) = \dfrac{dF}{dx}$ donde $F$ es derivable, y $P(a \le X \le b) = F(b) - F(a)$. Si $f$ es cero fuera de un intervalo, la integral solo se hace donde no es cero; si el intervalo no tiene fin, es una integral impropia.
+
+:::idea
+En una continua, la probabilidad es área bajo $f$: $P(a \le X \le b) = \int_a^b f(x)\,dx$. Un valor exacto tiene probabilidad 0. $F$ es la integral de $f$, y $f$ es la derivada de $F$.
+:::
+
+## Ejemplo guiado
+
+**Enunciado.** El tiempo de respuesta $X$ de un controlador, en segundos, tiene densidad $f(x) = 3x^2/8$ para $0 \le x \le 2$, y 0 fuera de ese intervalo. Comprueba que es una densidad, halla $F(x)$ y calcula $P(X \le 1)$.
+
+**Paso 1. No negativa.** $3x^2/8 \ge 0$ para todo $x$.
+
+**Paso 2. Área total.**
+
+$$ \int_0^2 \frac{3x^2}{8}\,dx = \left[\frac{x^3}{8}\right]_0^2 = \frac{8}{8} - 0 = 1 $$
+
+**Paso 3. La acumulada.** Para $0 \le x \le 2$:
+
+$$ F(x) = \int_0^x \frac{3t^2}{8}\,dt = \frac{x^3}{8} $$
+
+con $F(x) = 0$ si $x < 0$ y $F(x) = 1$ si $x > 2$.
+
+**Paso 4.** $P(X \le 1) = F(1) = 1/8 = 0.125$.
+
+**Comprobación.** $\dfrac{d}{dx}\left(\dfrac{x^3}{8}\right) = \dfrac{3x^2}{8} = f(x)$. Y $F(2) = 1$, como debe ser.
+
+**Respuesta:** es una densidad, $F(x) = x^3/8$ en $[0, 2]$ y $\boxed{P(X \le 1) = 0.125}$.
+
+## Errores comunes
+
+:::cuidado
+- **Tomar $f(a)$ como $P(X = a)$.** $P(X = a) = 0$; $f(a)$ es una altura, y puede pasar de 1, como $f(2) = 1.5$.
+- **Integrar fuera del intervalo donde $f$ vale lo que dice la fórmula.** Fuera de $[0, 2]$ la densidad es 0.
+- **Preocuparse por $<$ o $\le$.** En una continua dan lo mismo; en una discreta, no.
+- **Olvidar que el área total es 1.** Es la condición que permite hallar una constante desconocida.
+:::
+
+## En la práctica
+
+:::practica
+Las densidades se eligen para que se parezcan al histograma de datos reales: con muchos tiempos de falla medidos, se busca una curva que siga su forma y se calculan probabilidades con ella, sin esperar a tener todos los casos. En las próximas lecciones verás las densidades más usadas, y R trae funciones que calculan sus áreas sin integrar a mano.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+$X$ tiene densidad $f(x) = 0.5$ en $[0, 2]$ y 0 fuera. Calcula $P(X < 1.5)$.
+
+:::solucion
+**Paso 1.** $P(X < 1.5) = \displaystyle\int_0^{1.5} 0.5\,dx = 0.5 \cdot 1.5 = 0.75$.
+
+**Comprobación.** Es el área de un rectángulo de base 1.5 y altura 0.5; el rectángulo completo, de base 2, tiene área 1.
+
+**Respuesta:** $\boxed{0.75}$
+:::
+
+### Ejercicio 2 (nivel 1)
+
+$f(x) = kx$ para $0 \le x \le 4$, y 0 fuera. ¿Cuánto vale $k$?
+
+:::solucion
+**Paso 1.** $\displaystyle\int_0^4 kx\,dx = k\left[\frac{x^2}{2}\right]_0^4 = 8k$.
+
+**Paso 2.** $8k = 1$, así que $k = 1/8$.
+
+**Comprobación.** Es un triángulo de base 4 y altura $f(4) = 4/8 = 0.5$: área $\frac{1}{2} \cdot 4 \cdot 0.5 = 1$.
+
+**Respuesta:** $\boxed{k = 1/8}$
+:::
+
+### Ejercicio 3 (nivel 2)
+
+La vida de un componente, en años, tiene densidad $f(x) = 2e^{-2x}$ para $x \ge 0$. Halla $F(x)$ y $P(X > 1)$.
+
+:::solucion
+**Paso 1.** Para $x \ge 0$: $F(x) = \displaystyle\int_0^x 2e^{-2t}\,dt = \left[-e^{-2t}\right]_0^x = 1 - e^{-2x}$.
+
+**Paso 2.** $P(X > 1) = 1 - F(1) = e^{-2} \approx 0.1353$.
+
+**Comprobación.** Con la impropia: $\displaystyle\int_1^\infty 2e^{-2x}\,dx = \lim_{b \to \infty}\left(e^{-2} - e^{-2b}\right) = e^{-2}$. Y $F(x) \to 1$ cuando $x \to \infty$.
+
+**Respuesta:** $F(x) = 1 - e^{-2x}$ y $\boxed{P(X > 1) \approx 0.1353}$.
+:::
+
+### Ejercicio 4 (nivel 2)
+
+La acumulada de $X$ es $F(x) = x^2/9$ para $0 \le x \le 3$ (0 antes y 1 después). Halla la densidad y $P(1 < X < 2)$.
+
+:::solucion
+**Paso 1.** $f(x) = \dfrac{dF}{dx} = \dfrac{2x}{9}$ en $[0, 3]$, y 0 fuera.
+
+**Paso 2.** $P(1 < X < 2) = F(2) - F(1) = \dfrac{4}{9} - \dfrac{1}{9} = \dfrac{3}{9} \approx 0.3333$.
+
+**Comprobación.** $\displaystyle\int_1^2 \frac{2x}{9}\,dx = \left[\frac{x^2}{9}\right]_1^2 = \frac{3}{9}$.
+
+**Respuesta:** $f(x) = 2x/9$ y $\boxed{P(1 < X < 2) \approx 0.3333}$.
+:::
+
+### Ejercicio 5 (nivel 3)
+
+Con la densidad del ejemplo, $f(x) = 3x^2/8$ en $[0, 2]$, halla la mediana $m$: el valor con $P(X \le m) = 0.5$. ¿Por qué da lo mismo pedir $P(X < m) = 0.5$?
+
+:::solucion
+**Paso 1.** $F(m) = m^3/8 = 0.5$, así que $m^3 = 4$ y $m = \sqrt[3]{4} \approx 1.5874$ s.
+
+**Paso 2.** $P(X \le m) = P(X < m) + P(X = m)$, y $P(X = m) = 0$ en una continua.
+
+**Comprobación.** $1.5874^3 / 8 \approx 4.0000/8 = 0.5$. La mediana queda a la derecha del centro del intervalo, 1, porque la densidad crece: hay más área a la derecha.
+
+**Respuesta:** $\boxed{m \approx 1.5874 \text{ s}}$, y $<$ o $\le$ dan lo mismo porque un valor exacto tiene probabilidad 0.
+:::
+
+## Resumen
+
+- Densidad: $f(x) \ge 0$ y área total 1.
+- $P(a \le X \le b) = \int_a^b f(x)\,dx$; $P(X = a) = 0$; $<$ y $\le$ dan lo mismo.
+- $F(x) = \int_{-\infty}^{x} f(t)\,dt$ y $f = dF/dx$.
+- $f(a)$ es una altura, no una probabilidad.

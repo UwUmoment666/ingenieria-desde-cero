@@ -1,0 +1,242 @@
+# Dipolo eléctrico
+
+Esta es la primera lección de la Unidad 2. Aquí conoces el dipolo eléctrico: dos cargas iguales y opuestas, muy juntas. Es la pieza con la que, en las lecciones que siguen, vas a entender qué le pasa a un aislante dentro de un campo.
+
+## La idea
+
+Pon una carga $+Q$ y una carga $-Q$ separadas una distancia pequeña $d$. Si te acercas mucho, ves dos cargas. Si te alejas, sus efectos casi se cancelan: la carga total es cero. Pero no se cancelan del todo, porque una está un poquito más cerca de ti que la otra. Lo que sobra es el campo de un **dipolo**.
+
+De lejos, todo lo que importa del dipolo cabe en un solo vector: qué tanta carga tiene, qué tan separada está y hacia dónde apunta.
+
+:::analogia
+Piensa en dos personas que empujan una puerta giratoria por lados opuestos y en sentidos opuestos. La puerta no se va a ningún lado, porque los empujones se cancelan, pero gira. Un dipolo en un campo uniforme hace lo mismo: no se mueve, pero gira.
+:::
+
+## Cómo se escribe
+
+### El momento dipolar
+
+El **momento dipolar** es el vector
+
+$$ \vec{p} = Q\,\vec{d} $$
+
+donde $Q$ es el tamaño de cada carga y $\vec{d}$ es el vector que va de la carga $-Q$ a la carga $+Q$. Se mide en coulombs metro, C·m. Su tamaño es $p = Q\,d$.
+
+![Un dipolo con su momento dipolar y un punto lejano](fig-dipolo-electrico-01.svg)
+<!-- FIGURA:
+Tipo: diagrama en dos dimensiones. Un dipolo sobre el eje z y un punto lejano en coordenadas esféricas.
+Elementos: un eje vertical de línea continua, con una punta de flecha arriba: es el eje z. Sobre el eje, dos círculos pequeños rellenos, uno encima del otro y separados poco, centrados en el origen: el de arriba con un signo + dentro y el de abajo con un signo − dentro. Al lado derecho del eje, entre los dos círculos, una flecha corta de línea continua que va del círculo de abajo al de arriba: es el momento dipolar. Arriba a la derecha, lejos de las cargas, un punto negro. Del origen al punto, un segmento de línea punteada. Un arco pequeño de línea punteada entre el eje z, por encima del origen, y el segmento punteado: marca el ángulo.
+Valores: ninguno.
+Flechas: solo la del momento dipolar, de la carga − a la carga +, hacia arriba.
+Etiquetas: junto al círculo de arriba "+Q"; junto al de abajo "−Q". Junto a la flecha corta, a su derecha, "p" con flecha encima. Junto al punto, "P". En medio del segmento punteado, "r". Junto al arco, "θ". Arriba del eje, "z". A la izquierda del eje, entre los dos círculos, una cota vertical de línea punteada con marcas cortas en sus extremos, a la altura de cada círculo, con la letra "d" a su izquierda.
+-->
+
+### El potencial lejos del dipolo
+
+Pon el dipolo sobre el eje $z$, centrado en el origen, con $\vec{p}$ hacia arriba. Usa coordenadas esféricas: $r$ es la distancia del origen al punto P y $\theta$ es el ángulo medido desde el eje $z$, como en la lección "Coordenadas cartesianas, cilíndricas y esféricas".
+
+El potencial en P es la suma del de las dos cargas, por la lección "Potencial eléctrico":
+
+$$ V = \frac{1}{4\pi\varepsilon_0} \cdot \left( \frac{Q}{r_+} - \frac{Q}{r_-} \right) $$
+
+donde $r_+$ y $r_-$ son las distancias de P a cada carga. Si P está lejos, comparado con $d$, pasan dos cosas. La carga $-Q$ está más lejos que la $+Q$ en casi $d\cos\theta$, que es la parte de $\vec{d}$ que apunta hacia P. Y las dos distancias son casi $r$, así que su producto es casi $r^2$. Con eso:
+
+$$ V = \frac{1}{4\pi\varepsilon_0} \cdot \frac{Q\,(r_- - r_+)}{r_+\,r_-} \approx \frac{1}{4\pi\varepsilon_0} \cdot \frac{Q\,d\cos\theta}{r^2} $$
+
+y como $Q\,d = p$:
+
+$$ V = \frac{1}{4\pi\varepsilon_0} \cdot \frac{p\cos\theta}{r^2} $$
+
+Esta fórmula vale cuando $d$ es mucho menor que $r$. Fíjate en tres cosas:
+
+- El potencial baja con $\dfrac{1}{r^2}$, más rápido que el de una carga sola, que baja con $\dfrac{1}{r}$. De lejos, las dos cargas casi se cancelan.
+- Del lado de la carga positiva ($\theta$ menor que 90°) el potencial es positivo, y del otro lado es negativo.
+- En el plano que pasa por el medio ($\theta = 90°$), el potencial es cero: ahí las dos cargas están a la misma distancia.
+
+### El campo lejos del dipolo
+
+El campo sale del potencial con $\vec{E} = -\nabla V$, usando el gradiente en esféricas de la lección "Gradiente y superficies equipotenciales". Necesitas una derivada nueva, que tomas como dato: la derivada de $\cos\theta$ es $-\sin\theta$, con el ángulo en radianes.
+
+- En $r$, con $\theta$ quieto: $\dfrac{\partial V}{\partial r} = \dfrac{1}{4\pi\varepsilon_0} \cdot p\cos\theta \cdot \left(-\dfrac{2}{r^3}\right)$.
+- En $\theta$, con $r$ quieto: $\dfrac{1}{r}\dfrac{\partial V}{\partial \theta} = \dfrac{1}{4\pi\varepsilon_0} \cdot \dfrac{-p\sin\theta}{r^3}$.
+- En $\phi$: el potencial no depende de $\phi$, así que esa parte es 0.
+
+Cambiando el signo:
+
+$$ \vec{E} = \frac{1}{4\pi\varepsilon_0} \cdot \frac{p}{r^3} \left( 2\cos\theta\,\hat{r} + \sin\theta\,\hat{\theta} \right) $$
+
+El campo baja con $\dfrac{1}{r^3}$. Dos casos sirven para comprobar:
+
+- **Sobre el eje** ($\theta = 0$): $\vec{E} = \dfrac{1}{4\pi\varepsilon_0} \cdot \dfrac{2p}{r^3}\,\hat{r}$, en el sentido de $\vec{p}$.
+- **En el plano del medio** ($\theta = 90°$): $\vec{E} = \dfrac{1}{4\pi\varepsilon_0} \cdot \dfrac{p}{r^3}\,\hat{\theta}$. Ahí $\hat{\theta}$ apunta hacia abajo, así que el campo es opuesto a $\vec{p}$, con la mitad del tamaño que sobre el eje a la misma distancia.
+
+![Líneas de campo de un dipolo](fig-dipolo-electrico-02.svg)
+<!-- FIGURA:
+Tipo: diagrama en dos dimensiones. Líneas de campo de un dipolo.
+Elementos: dos círculos pequeños rellenos, uno encima del otro sobre una vertical imaginaria, separados por un tercio del alto de la figura: el de arriba con un signo + dentro y el de abajo con un signo − dentro. De lado y lado salen seis líneas de campo curvas de línea continua, tres a la izquierda y tres a la derecha, simétricas: cada una sale del círculo +, se abre hacia fuera y llega al círculo −; las más cercanas a la vertical son las más cerradas y las de fuera, las más abiertas. Además, una línea recta vertical sale del círculo + hacia arriba hasta el borde y otra entra al círculo − desde el borde de abajo. Ninguna línea se cruza con otra.
+Valores: ninguno.
+Flechas: cada línea curva lleva una punta de flecha en su punto más alejado de la vertical, apuntando hacia abajo. La recta de arriba lleva una punta hacia arriba y la de abajo, una punta hacia arriba, hacia el círculo −.
+Etiquetas: "+Q" a la derecha del círculo de arriba y "−Q" a la derecha del de abajo.
+-->
+
+### Un dipolo en un campo uniforme
+
+Pon el dipolo en un campo uniforme $\vec{E}$. La carga $+Q$ siente $Q\,\vec{E}$ y la $-Q$ siente $-Q\,\vec{E}$. La fuerza neta es cero: el dipolo no se va a ningún lado.
+
+Pero las dos fuerzas no están en la misma línea, y lo hacen girar. Lo que mide qué tanto hace girar una fuerza es el **torque**, $\vec{\tau} = \vec{r} \times \vec{F}$, donde $\vec{r}$ va del centro de giro al punto donde actúa la fuerza. Se mide en newtons metro, N·m. Con el centro de giro en el medio del dipolo, cada carga está a $\pm\dfrac{\vec{d}}{2}$:
+
+$$ \vec{\tau} = \frac{\vec{d}}{2} \times Q\vec{E} + \left(-\frac{\vec{d}}{2}\right) \times \left(-Q\vec{E}\right) = Q\,\vec{d} \times \vec{E} = \vec{p} \times \vec{E} $$
+
+Su tamaño es $p\,E\sin\theta$, donde $\theta$ es el ángulo entre $\vec{p}$ y $\vec{E}$. El torque empuja a $\vec{p}$ a alinearse con $\vec{E}$, y se anula cuando ya están alineados.
+
+![Un dipolo en un campo uniforme](fig-dipolo-electrico-03.svg)
+<!-- FIGURA:
+Tipo: diagrama en dos dimensiones. Un dipolo inclinado dentro de un campo uniforme.
+Elementos: cinco líneas horizontales paralelas de línea continua, a la misma distancia, que cruzan toda la figura: son las líneas del campo. En el centro, un segmento corto de línea continua inclinado 30° sobre la horizontal, que sube hacia la derecha, con un círculo pequeño relleno en cada extremo: el de arriba a la derecha con un signo + dentro y el de abajo a la izquierda con un signo − dentro. Sobre el segmento, una flecha de la carga − a la carga +. Una línea punteada horizontal corta sale del círculo − hacia la derecha, y un arco pequeño de línea punteada va de esa línea al segmento: marca el ángulo.
+Valores: ninguno.
+Flechas: cada línea de campo lleva una punta de flecha hacia la derecha. Del círculo + sale una flecha horizontal corta hacia la derecha y del círculo − una flecha horizontal corta del mismo largo hacia la izquierda: son las fuerzas.
+Etiquetas: "E" con flecha encima sobre la línea de campo de más arriba, a la derecha. "p" con flecha encima junto a la flecha del dipolo. "QE" con flecha sobre la E, junto a la fuerza de la carga +; "−QE" con flecha sobre la E, junto a la fuerza de la carga −. "θ" junto al arco.
+-->
+
+### La energía del dipolo en el campo
+
+Girar el dipolo cuesta trabajo, o lo devuelve. Para saber cuánto, usa la energía de cada carga en el potencial, de la lección "Potencial eléctrico": traer una carga desde muy lejos hasta un punto cuesta la carga por el potencial de ese punto. Para las dos cargas, $W = Q\,V_+ - Q\,V_-$, donde $V_+$ y $V_-$ son los potenciales donde están las cargas. En un campo uniforme, al avanzar $\vec{d}$ el potencial baja $\vec{E} \cdot \vec{d}$, así que $V_+ - V_- = -\vec{E} \cdot \vec{d}$ y
+
+$$ W = -\vec{p} \cdot \vec{E} = -p\,E\cos\theta $$
+
+Esta energía vale cero cuando $\vec{p}$ es perpendicular a $\vec{E}$. Así que $-\vec{p} \cdot \vec{E}$ es el trabajo que hay que hacer para girar el dipolo desde 90° hasta el ángulo $\theta$. Es mínima, $-p\,E$, cuando el dipolo está alineado con el campo: por eso el dipolo tiende a quedarse así.
+
+:::idea
+Un dipolo es $+Q$ y $-Q$ separadas $d$, con momento dipolar $\vec{p} = Q\,\vec{d}$, de la carga negativa a la positiva. De lejos:
+
+$$ V = \frac{1}{4\pi\varepsilon_0} \cdot \frac{p\cos\theta}{r^2} \qquad \vec{E} = \frac{1}{4\pi\varepsilon_0} \cdot \frac{p}{r^3} \left( 2\cos\theta\,\hat{r} + \sin\theta\,\hat{\theta} \right) $$
+
+En un campo uniforme, la fuerza neta es cero, el torque es $\vec{\tau} = \vec{p} \times \vec{E}$ y la energía es $W = -\vec{p} \cdot \vec{E}$.
+:::
+
+## Ejemplo guiado
+
+### Ejemplo 1. El potencial alrededor de un dipolo
+
+**Enunciado.** Dos cargas de $+2$ nC y $-2$ nC están separadas 4 mm. Calcula su momento dipolar y el potencial a 200 mm del centro, con $\theta = 0$, $\theta = 60°$ y $\theta = 90°$. Comprueba el primero sumando el potencial exacto de las dos cargas.
+
+**Paso 1. El momento dipolar,** con los datos sin prefijo, $Q = 2 \times 10^{-9}\ \text{C}$ y $d = 0.004\ \text{m}$:
+
+$$ p = Q\,d = 2 \times 10^{-9} \cdot 0.004\ \text{C·m} = 8 \times 10^{-12}\ \text{C·m} = 8\ \text{pC·m} $$
+
+**Paso 2. Comprueba que el punto está lejos.** 200 mm es 50 veces 4 mm, así que la fórmula de lejos sirve.
+
+**Paso 3. El potencial con $\theta = 0$,** con $r = 0.2\ \text{m}$:
+
+$$ V = 8.988 \times 10^{9} \cdot \frac{8 \times 10^{-12} \cdot 1}{0.2^2}\ \text{V} = \frac{0.0719}{0.04}\ \text{V} \approx 1.80\ \text{V} $$
+
+**Paso 4. Los otros ángulos.** Como $\cos 60° = 0.5$, el potencial es la mitad: $0.899$ V. Como $\cos 90° = 0$, el potencial es 0.
+
+**Comprobación.** Con $\theta = 0$, P está sobre el eje, a 198 mm de la carga positiva y a 202 mm de la negativa. El potencial exacto es
+
+$$ V = 8.988 \times 10^{9} \cdot 2 \times 10^{-9} \cdot \left( \frac{1}{0.198} - \frac{1}{0.202} \right)\ \text{V} = 17.976 \cdot 0.1000\ \text{V} \approx 1.798\ \text{V} $$
+
+que redondea a 1.80 V, como la fórmula de lejos.
+
+**Respuesta:** $\boxed{p = 8\ \text{pC·m}}$; $\boxed{V = 1.80\ \text{V}}$ con $\theta = 0$, $\boxed{V = 0.899\ \text{V}}$ con 60° y $\boxed{V = 0}$ con 90°.
+
+### Ejemplo 2. El campo sobre el eje
+
+**Enunciado.** Para el mismo dipolo, calcula el campo a 200 mm sobre el eje, del lado de la carga positiva.
+
+**Paso 1. Usa la fórmula con $\theta = 0$.** Ahí $\cos\theta = 1$ y $\sin\theta = 0$, así que solo queda la parte en $\hat{r}$:
+
+$$ E = 8.988 \times 10^{9} \cdot \frac{2 \cdot 8 \times 10^{-12}}{0.2^3}\ \text{V/m} = \frac{0.1438}{0.008}\ \text{V/m} \approx 18.0\ \text{V/m} $$
+
+**Paso 2. La dirección.** Sale en $\hat{r}$, que sobre el eje de arriba es hacia arriba: el mismo sentido de $\vec{p}$.
+
+**Comprobación.** Con las dos cargas, la positiva empuja hacia arriba y la negativa tira hacia abajo, más débil porque está más lejos:
+
+$$ E = 8.988 \times 10^{9} \cdot 2 \times 10^{-9} \cdot \left( \frac{1}{0.198^2} - \frac{1}{0.202^2} \right)\ \text{V/m} \approx 17.98\ \text{V/m} $$
+
+**Respuesta:** $\boxed{E = 18.0\ \text{V/m}}$, en el sentido de $\vec{p}$.
+
+## Errores comunes
+
+:::cuidado
+- **Poner $\vec{p}$ al revés.** Va de la carga negativa a la positiva. Es al revés de las líneas de campo entre las dos cargas.
+- **Usar la fórmula de lejos cerca del dipolo.** Solo vale si $r$ es mucho mayor que $d$. Cerca, suma el potencial de las dos cargas.
+- **Medir $\theta$ desde otro lado.** En las fórmulas del dipolo, $\theta$ se mide desde $\vec{p}$, que va sobre el eje $z$. En el torque y la energía, $\theta$ es el ángulo entre $\vec{p}$ y $\vec{E}$.
+- **Creer que un campo uniforme arrastra al dipolo.** La fuerza neta es cero. Solo lo hace girar.
+- **Olvidar el signo de la energía.** $W = -\vec{p} \cdot \vec{E}$ es negativa cuando el dipolo apunta más o menos con el campo y positiva cuando apunta en contra.
+:::
+
+## En la práctica
+
+:::practica
+Muchas moléculas son dipolos por sí solas, porque sus electrones pasan más tiempo cerca de un átomo que de otro. Otras no lo son, pero un campo las estira y las vuelve dipolos. En la lección que sigue verás que un aislante dentro de un campo se llena de estos pequeños dipolos alineados, y que eso cambia el campo dentro de él.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+Dos cargas de $+5$ nC y $-5$ nC están separadas 2 mm. ¿Cuánto vale su momento dipolar y hacia dónde apunta?
+
+:::solucion
+**Paso 1.** Pasa los datos a unidades sin prefijo: $Q = 5 \times 10^{-9}\ \text{C}$ y $d = 0.002\ \text{m}$.
+
+**Paso 2.** Multiplica.
+
+$$ p = Q\,d = 5 \times 10^{-9} \cdot 0.002\ \text{C·m} = 10^{-11}\ \text{C·m} = 10\ \text{pC·m} $$
+
+**Paso 3.** La dirección va de la carga negativa a la positiva.
+
+**Comprobación.** La carga es 2.5 veces la del ejemplo 1 y la separación, la mitad: $8 \cdot 2.5 \cdot 0.5 = 10$ pC·m.
+
+**Respuesta:** $\boxed{p = 10\ \text{pC·m}}$, de la carga $-5$ nC a la carga $+5$ nC.
+:::
+
+### Ejercicio 2 (nivel 2)
+
+El dipolo del ejemplo 1, de 8 pC·m, está en un campo uniforme de 100 kV/m, con $\vec{p}$ a 30° del campo. Calcula el tamaño del torque y la energía del dipolo.
+
+:::solucion
+**Paso 1.** Pasa el campo a unidades sin prefijo: $E = 10^{5}\ \text{V/m}$. Entonces $p\,E = 8 \times 10^{-12} \cdot 10^{5} = 8 \times 10^{-7}$.
+
+**Paso 2.** El torque, con $\sin 30° = 0.5$:
+
+$$ \tau = p\,E\sin\theta = 8 \times 10^{-7} \cdot 0.5\ \text{N·m} = 4 \times 10^{-7}\ \text{N·m} = 0.400\ \mu\text{N·m} $$
+
+**Paso 3.** La energía, con $\cos 30° \approx 0.8660$:
+
+$$ W = -p\,E\cos\theta = -8 \times 10^{-7} \cdot 0.8660\ \text{J} \approx -6.93 \times 10^{-7}\ \text{J} = -0.693\ \mu\text{J} $$
+
+**Comprobación.** La energía es negativa porque $\vec{p}$ apunta casi con el campo. Alineado del todo valdría $-0.8$ μJ, un poco menos.
+
+**Respuesta:** $\boxed{\tau = 0.400\ \mu\text{N·m}}$ y $\boxed{W = -0.693\ \mu\text{J}}$
+:::
+
+### Ejercicio 3 (nivel 3)
+
+Para el dipolo del ejemplo 1, calcula el potencial y el campo a 100 mm del centro, en el plano del medio ($\theta = 90°$). Di hacia dónde apunta el campo y compruébalo con las dos cargas.
+
+:::solucion
+**Paso 1. El potencial.** Con $\cos 90° = 0$, $V = 0$: el punto está a la misma distancia de las dos cargas.
+
+**Paso 2. El campo.** Con $\cos 90° = 0$ y $\sin 90° = 1$, solo queda la parte en $\hat{\theta}$, con $r = 0.1\ \text{m}$:
+
+$$ E = 8.988 \times 10^{9} \cdot \frac{8 \times 10^{-12}}{0.1^3}\ \text{V/m} = \frac{0.0719}{0.001}\ \text{V/m} \approx 71.9\ \text{V/m} $$
+
+**Paso 3. La dirección.** En el plano del medio, $\hat{\theta}$ apunta hacia abajo, hacia el lado de la carga negativa: el campo es opuesto a $\vec{p}$.
+
+**Comprobación.** Cada carga está a $\sqrt{0.1^2 + 0.002^2} \approx 0.10002$ m del punto. Las partes horizontales de los dos campos se cancelan, y las verticales se suman hacia abajo. La parte vertical de cada uno es su tamaño por $\dfrac{0.002}{0.10002}$:
+
+$$ E = 2 \cdot 8.988 \times 10^{9} \cdot \frac{2 \times 10^{-9}}{0.10002^2} \cdot \frac{0.002}{0.10002}\ \text{V/m} \approx 71.86\ \text{V/m} $$
+
+que redondea a 71.9 V/m.
+
+**Respuesta:** $\boxed{V = 0}$ y $\boxed{E = 71.9\ \text{V/m}}$, opuesto a $\vec{p}$.
+:::
+
+## Resumen
+
+- Un dipolo es $+Q$ y $-Q$ separadas una distancia $d$. Su momento dipolar es $\vec{p} = Q\,\vec{d}$, de la carga negativa a la positiva, en C·m.
+- De lejos, $V = \dfrac{1}{4\pi\varepsilon_0} \cdot \dfrac{p\cos\theta}{r^2}$: baja con $\dfrac{1}{r^2}$ y es cero en el plano del medio.
+- El campo sale del gradiente y baja con $\dfrac{1}{r^3}$: $\vec{E} = \dfrac{1}{4\pi\varepsilon_0} \cdot \dfrac{p}{r^3}(2\cos\theta\,\hat{r} + \sin\theta\,\hat{\theta})$.
+- En un campo uniforme, la fuerza neta es cero, el torque es $\vec{p} \times \vec{E}$ y la energía es $-\vec{p} \cdot \vec{E}$, mínima con el dipolo alineado.

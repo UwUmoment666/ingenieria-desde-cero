@@ -1,0 +1,150 @@
+# Fórmula de Taylor de primer y segundo orden en varias variables
+
+En la lección "Polinomio de Taylor en una variable" aproximaste una curva por una parábola que copia su valor, su pendiente y su curvatura. Con dos variables pasa lo mismo, pero la superficie se dobla de forma distinta según la dirección. En esta lección armas la aproximación de segundo orden y conoces la tabla que guarda las tres segundas derivadas: la matriz hessiana.
+
+## La idea
+
+El plano tangente, que usaste en la lección "Diferencial total y aproximaciones", es el Taylor de grado 1: copia el valor y las dos pendientes. Para copiar cómo se dobla la superficie necesitas las segundas derivadas. Hay tres distintas, $f_{xx}$, $f_{yy}$ y $f_{xy}$, porque las mixtas son iguales cuando las segundas derivadas son continuas (lección "Derivadas parciales de orden superior"), como en todas las funciones de esta unidad. $f_{xx}$ dice cómo se dobla al moverte en $x$, $f_{yy}$ al moverte en $y$, y $f_{xy}$ cómo se tuerce al moverte en diagonal.
+
+:::analogia
+Piensa en una sábana que cuelga de cuatro puntas. Una tabla plana apoyada en un punto copia su altura y su inclinación. Pero la sábana se hunde más hacia un lado que hacia otro, y quizá se tuerce. Para copiarla de verdad, la tabla tendría que doblarse en cada dirección como ella.
+:::
+
+## Cómo se escribe
+
+Alrededor de $(a, b)$, llama $h = x - a$ y $k = y - b$ a lo que te alejas en cada variable. Las derivadas se evalúan en $(a, b)$.
+
+**Primer orden** (el plano tangente):
+
+$$ f(x, y) \approx f(a, b) + f_x\,h + f_y\,k $$
+
+**Segundo orden:**
+
+$$ f(x, y) \approx f(a, b) + f_x\,h + f_y\,k + \frac{1}{2}\left(f_{xx}\,h^2 + 2 f_{xy}\,hk + f_{yy}\,k^2\right) $$
+
+Es la de una variable con dos cambios: el término lineal tiene una parte por cada variable, y el cuadrático tiene un término por cada pareja de variables. El $2$ delante de $f_{xy}$ está porque $hk$ aparece dos veces, una por $f_{xy}$ y otra por $f_{yx}$, que son iguales.
+
+Si te mueves solo en $x$ ($k = 0$), la fórmula queda $f(a, b) + f_x h + \dfrac{f_{xx}}{2} h^2$: el $P_2$ de la lección anterior, en la variable $x$.
+
+Las tres segundas derivadas se ordenan en la **matriz hessiana**:
+
+$$ H = \begin{bmatrix} f_{xx} & f_{xy} \\ f_{xy} & f_{yy} \end{bmatrix} $$
+
+Es simétrica, con $f_{xy}$ en las dos esquinas. Su determinante, $D = f_{xx} f_{yy} - f_{xy}^2$, decide en la lección "Criterio de la segunda derivada con el hessiano" si un punto es un máximo, un mínimo o ninguno de los dos.
+
+:::idea
+Taylor de segundo orden: $f(a, b) + f_x h + f_y k + \dfrac{1}{2}\left(f_{xx} h^2 + 2 f_{xy} hk + f_{yy} k^2\right)$, con $h = x - a$, $k = y - b$. Las segundas derivadas forman la hessiana $H$, y la parte cuadrática dice cómo se dobla la superficie.
+:::
+
+## Ejemplo guiado
+
+### Ejemplo 1. Alrededor del origen
+
+**Enunciado.** Halla la aproximación de segundo orden de $f(x, y) = e^x \cos y$ alrededor de $(0, 0)$ y estima $f(0.1, 0.2)$.
+
+**Paso 1. Primeras derivadas.** $f_x = e^x \cos y$ y $f_y = -e^x \sin y$. En $(0, 0)$: $f = 1$, $f_x = 1$, $f_y = 0$.
+
+**Paso 2. Segundas.** $f_{xx} = e^x \cos y = 1$, $f_{xy} = -e^x \sin y = 0$ y $f_{yy} = -e^x \cos y = -1$.
+
+**Paso 3. Armar.** Con $h = x$ y $k = y$:
+
+$$ f(x, y) \approx 1 + x + \frac{1}{2}\left(x^2 - y^2\right) $$
+
+**Paso 4. Estimar.** $1 + 0.1 + \dfrac{0.01 - 0.04}{2} = 1.1 - 0.015 = 1.085$.
+
+**Comprobación.** $e^{0.1}\cos 0.2 \approx 1.083141$. El plano daría 1.1, con un error de 0.017; el segundo orden baja el error a 0.002.
+
+**Respuesta:** $\boxed{f(x, y) \approx 1 + x + \dfrac{x^2 - y^2}{2}, \quad f(0.1, 0.2) \approx 1.085}$
+
+### Ejemplo 2. Fuera del origen
+
+**Enunciado.** Halla la aproximación de segundo orden de $f(x, y) = x e^y$ alrededor de $(1, 0)$, su hessiana, y estima $f(1.1, -0.1)$.
+
+**Paso 1. Derivadas.** $f_x = e^y$, $f_y = x e^y$, $f_{xx} = 0$, $f_{xy} = e^y$, $f_{yy} = x e^y$. En $(1, 0)$: $f = 1$, $f_x = 1$, $f_y = 1$, $f_{xx} = 0$, $f_{xy} = 1$, $f_{yy} = 1$.
+
+**Paso 2. Hessiana.**
+
+$$ H = \begin{bmatrix} 0 & 1 \\ 1 & 1 \end{bmatrix} $$
+
+**Paso 3. Armar.** Con $h = x - 1$ y $k = y$:
+
+$$ f \approx 1 + h + k + \frac{1}{2}\left(0 + 2hk + k^2\right) = 1 + h + k + hk + \frac{k^2}{2} $$
+
+**Paso 4. Estimar.** $h = 0.1$, $k = -0.1$: $1 + 0.1 - 0.1 - 0.01 + 0.005 = 0.995$.
+
+**Comprobación.** $1.1\,e^{-0.1} \approx 0.99532$. El plano daría exactamente 1; el término $hk$ es el que más corrige.
+
+**Respuesta:** $\boxed{f \approx 1 + h + k + hk + \dfrac{k^2}{2}, \quad f(1.1, -0.1) \approx 0.995}$
+
+## Errores comunes
+
+:::cuidado
+- **Olvidar el 2 del término mixto.** Dentro del paréntesis va $2 f_{xy}\,hk$; con el $\dfrac{1}{2}$ de fuera queda $f_{xy}\,hk$.
+- **Usar $x$ e $y$ en lugar de $h$ y $k$.** Fuera del origen, los términos van con $x - a$ e $y - b$.
+- **Evaluar las derivadas en el punto al que quieres llegar.** Todas se evalúan en $(a, b)$, el punto donde los valores son fáciles.
+- **Poner $f_{xy}$ en una sola esquina de la hessiana.** Va en las dos: la tabla es simétrica.
+:::
+
+## En la práctica
+
+:::practica
+Los programas que buscan el mínimo de una función de muchas variables, como el costo de un diseño o el error de un modelo, usan esta fórmula. En cada paso aproximan la función por su parte cuadrática, que es fácil de minimizar, y saltan hacia ese mínimo. Así trabaja el método de Newton para optimizar.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 2)
+
+Halla la aproximación de segundo orden de $f(x, y) = x^2 + xy + y^3$ alrededor de $(1, 1)$ y su hessiana.
+
+:::solucion
+**Paso 1.** $f(1, 1) = 3$. $f_x = 2x + y = 3$ y $f_y = x + 3y^2 = 4$.
+
+**Paso 2.** $f_{xx} = 2$, $f_{xy} = 1$ y $f_{yy} = 6y = 6$.
+
+**Paso 3.** Con $h = x - 1$, $k = y - 1$: $f \approx 3 + 3h + 4k + \dfrac{1}{2}\left(2h^2 + 2hk + 6k^2\right) = 3 + 3h + 4k + h^2 + hk + 3k^2$.
+
+**Comprobación.** Desarrollando $f$ exacta en $h$ y $k$: $(1 + h)^2 + (1 + h)(1 + k) + (1 + k)^3 = 3 + 3h + 4k + h^2 + hk + 3k^2 + k^3$. La aproximación es todo menos $k^3$.
+
+**Respuesta:** $\boxed{3 + 3h + 4k + h^2 + hk + 3k^2, \quad H = \begin{bmatrix} 2 & 1 \\ 1 & 6 \end{bmatrix}}$
+:::
+
+### Ejercicio 2 (nivel 2)
+
+Halla la aproximación de segundo orden de $f(x, y) = \sin x \cos y$ alrededor de $(0, 0)$ y estima $f(0.1, 0.1)$.
+
+:::solucion
+**Paso 1.** $f(0, 0) = 0$. $f_x = \cos x \cos y = 1$ y $f_y = -\sin x \sin y = 0$.
+
+**Paso 2.** $f_{xx} = -\sin x \cos y = 0$, $f_{xy} = -\cos x \sin y = 0$ y $f_{yy} = -\sin x \cos y = 0$. Las tres son cero en el origen.
+
+**Paso 3.** La aproximación es solo $x$: la parte cuadrática no añade nada aquí.
+
+**Comprobación.** $\sin 0.1 \cos 0.1 \approx 0.0993347$, contra 0.1. El error, menos de una milésima, viene de los términos de grado 3, que la fórmula no incluye.
+
+**Respuesta:** $\boxed{f(x, y) \approx x, \quad f(0.1, 0.1) \approx 0.1}$
+:::
+
+### Ejercicio 3 (nivel 3)
+
+Halla la aproximación de segundo orden de $f(x, y) = \ln(1 + x + 2y)$ alrededor de $(0, 0)$ y estima $f(0.1, 0.05)$.
+
+:::solucion
+**Paso 1.** Con $u = 1 + x + 2y$: $f_x = \dfrac{1}{u}$ y $f_y = \dfrac{2}{u}$. En el origen, $u = 1$: $f = 0$, $f_x = 1$, $f_y = 2$.
+
+**Paso 2.** $f_{xx} = -\dfrac{1}{u^2} = -1$, $f_{xy} = -\dfrac{2}{u^2} = -2$ y $f_{yy} = -\dfrac{4}{u^2} = -4$.
+
+**Paso 3.** $f \approx x + 2y + \dfrac{1}{2}\left(-x^2 - 4xy - 4y^2\right) = (x + 2y) - \dfrac{(x + 2y)^2}{2}$.
+
+**Paso 4.** Con $x + 2y = 0.2$: $0.2 - 0.02 = 0.18$.
+
+**Comprobación.** $f(0.1, 0.05) = \ln 1.2 \approx 0.18232$. Es la misma cuenta del ejercicio 1 de la lección "Polinomio de Taylor en una variable", con $x + 2y$ en el papel de $x - 1$.
+
+**Respuesta:** $\boxed{f \approx (x + 2y) - \dfrac{(x + 2y)^2}{2}, \quad f(0.1, 0.05) \approx 0.18}$
+:::
+
+## Resumen
+
+- Primer orden: el plano tangente, $f(a, b) + f_x h + f_y k$.
+- Segundo orden: además $\dfrac{1}{2}\left(f_{xx} h^2 + 2 f_{xy} hk + f_{yy} k^2\right)$, con $h = x - a$ y $k = y - b$.
+- La hessiana $H$ ordena $f_{xx}$, $f_{xy}$ y $f_{yy}$; su determinante es $D = f_{xx} f_{yy} - f_{xy}^2$.

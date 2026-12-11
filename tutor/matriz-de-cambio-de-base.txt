@@ -1,0 +1,169 @@
+# Matriz de cambio de base
+
+En esta lección aprendes a pasar las coordenadas de un vector de una base a otra con una sola matriz, la matriz de cambio de base. Así no tienes que resolver un sistema nuevo para cada vector.
+
+## La idea
+
+En la lección "Coordenadas de un vector en una base" hallabas $[\vec{v}]_B$ resolviendo un sistema. Si tienes cien vectores con sus coordenadas en una base $B$ y los necesitas en otra base $B'$, resolver cien sistemas es mucho trabajo.
+
+Basta con traducir una vez los vectores de $B$ a la base $B'$. Como todo vector es combinación de los de $B$, su traducción es la misma combinación de esas traducciones. Eso es multiplicar por una matriz.
+
+## Cómo se escribe
+
+Sean $B = \{\vec{b}_1, \dots, \vec{b}_n\}$ y $B'$ dos bases del mismo espacio. La **matriz de cambio de base** de $B$ a $B'$ es la que tiene por columnas las coordenadas de los vectores de $B$ en la base $B'$:
+
+$$ P_{B' \leftarrow B} = \Big[\ [\vec{b}_1]_{B'} \ \ [\vec{b}_2]_{B'} \ \ \cdots \ \ [\vec{b}_n]_{B'}\ \Big] $$
+
+Se lee "de $B$ a $B'$": la flecha apunta hacia la base a la que llegas. Algunos libros la llaman matriz de transición. Con ella, para cualquier $\vec{v}$:
+
+$$ [\vec{v}]_{B'} = P_{B' \leftarrow B}\,[\vec{v}]_B $$
+
+**Cómo se calcula en $\mathbb{R}^n$.** Solo en esta lección, $B$ y $B'$ también nombran a las matrices que tienen a los vectores de cada base en columnas. Se escribe la matriz $[B' \mid B]$ y se lleva con Gauss-Jordan hasta que a la izquierda quede $I$:
+
+$$ [\,B' \mid B\,] \sim [\,I \mid P_{B' \leftarrow B}\,] $$
+
+Es como resolver de una vez los $n$ sistemas que dan cada $[\vec{b}_i]_{B'}$, que comparten la misma matriz $B'$.
+
+**Dos casos útiles.**
+
+- Si $B'$ es la base canónica $E$, las coordenadas en $E$ son las componentes: $P_{E \leftarrow B}$ es la matriz con los vectores de $B$ en columnas.
+- El cambio al revés es la inversa: $P_{B \leftarrow B'} = (P_{B' \leftarrow B})^{-1}$.
+
+:::idea
+$P_{B' \leftarrow B}$ tiene por columnas a los vectores de $B$ escritos en la base $B'$, y cumple $[\vec{v}]_{B'} = P_{B' \leftarrow B}[\vec{v}]_B$. Se halla con $[B' \mid B] \sim [I \mid P_{B' \leftarrow B}]$, y el cambio al revés es su inversa.
+:::
+
+## Ejemplo guiado
+
+### Ejemplo 1. De una base a otra en $\mathbb{R}^2$
+
+**Enunciado.** Con $B = \{(1, 1), (1, -1)\}$ y $B' = \{(1, 0), (1, 1)\}$, halla $P_{B' \leftarrow B}$. Úsala con $\vec{v} = (5, 1)$, que tiene $[\vec{v}]_B = (3, 2)$.
+
+**Paso 1. La matriz $[B' \mid B]$.**
+
+$$ \left[\begin{array}{cc|cc} 1 & 1 & 1 & 1 \\ 0 & 1 & 1 & -1 \end{array}\right] \sim \left[\begin{array}{cc|cc} 1 & 0 & 0 & 2 \\ 0 & 1 & 1 & -1 \end{array}\right] $$
+
+con $F_1 \to F_1 - F_2$.
+
+**Paso 2. Leer la matriz.** $P_{B' \leftarrow B} = \begin{bmatrix} 0 & 2 \\ 1 & -1 \end{bmatrix}$.
+
+**Paso 3. Usarla.**
+
+$$ [\vec{v}]_{B'} = \begin{bmatrix} 0 & 2 \\ 1 & -1 \end{bmatrix} \begin{bmatrix} 3 \\ 2 \end{bmatrix} = \begin{bmatrix} 4 \\ 1 \end{bmatrix} $$
+
+**Comprobación.** $4(1, 0) + 1(1, 1) = (5, 1)$: es el mismo $\vec{v}$.
+
+**Respuesta:** $\boxed{P_{B' \leftarrow B} = \begin{bmatrix} 0 & 2 \\ 1 & -1 \end{bmatrix},\ [\vec{v}]_{B'} = \begin{bmatrix} 4 \\ 1 \end{bmatrix}}$
+
+### Ejemplo 2. El cambio al revés
+
+**Enunciado.** Con las bases del ejemplo 1, halla $P_{B \leftarrow B'}$.
+
+**Paso 1.** Es la inversa de $\begin{bmatrix} 0 & 2 \\ 1 & -1 \end{bmatrix}$. Su determinante es $0 \cdot (-1) - 2 \cdot 1 = -2$.
+
+**Paso 2.** Con la fórmula de la inversa de $2 \times 2$:
+
+$$ P_{B \leftarrow B'} = \frac{1}{-2}\begin{bmatrix} -1 & -2 \\ -1 & 0 \end{bmatrix} = \begin{bmatrix} \frac{1}{2} & 1 \\ \frac{1}{2} & 0 \end{bmatrix} $$
+
+**Comprobación.** Con $[\vec{v}]_{B'} = (4, 1)$ del ejemplo 1: $\left(\frac{1}{2} \cdot 4 + 1,\ \frac{1}{2} \cdot 4 + 0\right) = (3, 2)$, que es $[\vec{v}]_B$.
+
+**Respuesta:** $\boxed{P_{B \leftarrow B'} = \begin{bmatrix} \frac{1}{2} & 1 \\ \frac{1}{2} & 0 \end{bmatrix}}$
+
+## Errores comunes
+
+:::cuidado
+- **Poner las matrices al revés.** Es $[B' \mid B]$, con la base de llegada a la izquierda. Con $[B \mid B']$ sale $P_{B \leftarrow B'}$, la inversa.
+- **Poner las coordenadas en filas.** $[\vec{b}_i]_{B'}$ va como columna $i$ de la matriz.
+- **Multiplicar por las componentes en vez de por las coordenadas.** $P_{B' \leftarrow B}$ recibe $[\vec{v}]_B$, no $\vec{v}$.
+:::
+
+## En la práctica
+
+:::practica
+Un robot industrial mide la posición de una pieza con los ejes de su cámara, pero mueve su brazo con los ejes de la base del robot. Una matriz de cambio de base, calculada una sola vez al calibrar, traduce cada lectura de la cámara a los ejes del brazo.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+Con $B = \{(2, 1), (1, 1)\}$ y la base canónica $E = \{\vec{e}_1, \vec{e}_2\}$, halla $P_{E \leftarrow B}$.
+
+:::solucion
+**Paso 1.** Las coordenadas en $E$ son las componentes: las columnas son los vectores de $B$.
+
+**Comprobación.** La columna 1, $(2, 1)$, es $2\vec{e}_1 + \vec{e}_2$.
+
+**Respuesta:** $\boxed{P_{E \leftarrow B} = \begin{bmatrix} 2 & 1 \\ 1 & 1 \end{bmatrix}}$
+:::
+
+### Ejercicio 2 (nivel 2)
+
+En la lección "Coordenadas de un vector en una base" viste que $\vec{v} = (3, 4)$ tiene $[\vec{v}]_B = (-1, 5)$ con la base $B$ del ejercicio 1. Recupera $\vec{v}$ con $P_{E \leftarrow B}$.
+
+:::solucion
+**Paso 1.**
+
+$$ \begin{bmatrix} 2 & 1 \\ 1 & 1 \end{bmatrix} \begin{bmatrix} -1 \\ 5 \end{bmatrix} = \begin{bmatrix} -2 + 5 \\ -1 + 5 \end{bmatrix} = \begin{bmatrix} 3 \\ 4 \end{bmatrix} $$
+
+**Comprobación.** $-(2, 1) + 5(1, 1) = (3, 4)$.
+
+**Respuesta:** $\boxed{\vec{v} = (3, 4)}$
+:::
+
+### Ejercicio 3 (nivel 2)
+
+En $\mathbb{R}^3$, halla $P_{B' \leftarrow B}$ con $B = \{(1, 0, 1), (0, 1, 1), (1, 1, 0)\}$ y $B' = \{(1, 0, 0), (1, 1, 0), (1, 1, 1)\}$.
+
+:::solucion
+**Paso 1.**
+
+$$ \left[\begin{array}{ccc|ccc} 1 & 1 & 1 & 1 & 0 & 1 \\ 0 & 1 & 1 & 0 & 1 & 1 \\ 0 & 0 & 1 & 1 & 1 & 0 \end{array}\right] \sim \left[\begin{array}{ccc|ccc} 1 & 1 & 0 & 0 & -1 & 1 \\ 0 & 1 & 0 & -1 & 0 & 1 \\ 0 & 0 & 1 & 1 & 1 & 0 \end{array}\right] $$
+
+con $F_1 \to F_1 - F_3$ y $F_2 \to F_2 - F_3$.
+
+**Paso 2.** Con $F_1 \to F_1 - F_2$, la fila 1 queda $[1 \ 0 \ 0 \mid 1 \ \ {-1} \ \ 0]$.
+
+**Comprobación.** La columna 1 dice $(1, 0, 1) = 1(1, 0, 0) - 1(1, 1, 0) + 1(1, 1, 1) = (1, 0, 1)$.
+
+**Respuesta:** $\boxed{P_{B' \leftarrow B} = \begin{bmatrix} 1 & -1 & 0 \\ -1 & 0 & 1 \\ 1 & 1 & 0 \end{bmatrix}}$
+:::
+
+### Ejercicio 4 (nivel 2)
+
+Con la matriz del ejercicio 3, pasa $[\vec{v}]_B = (1, 1, 1)$ a la base $B'$. ¿Qué vector es?
+
+:::solucion
+**Paso 1.** $P_{B' \leftarrow B}(1, 1, 1) = (1 - 1 + 0,\ -1 + 0 + 1,\ 1 + 1 + 0) = (0, 0, 2)$.
+
+**Paso 2.** En la base $B$: $\vec{v} = (1, 0, 1) + (0, 1, 1) + (1, 1, 0) = (2, 2, 2)$.
+
+**Comprobación.** En la base $B'$: $2(1, 1, 1) = (2, 2, 2)$.
+
+**Respuesta:** $\boxed{[\vec{v}]_{B'} = \begin{bmatrix} 0 \\ 0 \\ 2 \end{bmatrix},\ \vec{v} = (2, 2, 2)}$
+:::
+
+### Ejercicio 5 (nivel 3)
+
+En el espacio $P_1$, con $B = \{1 + x,\ 1 - x\}$ y la base canónica $E = \{1, x\}$, halla $P_{E \leftarrow B}$ y $P_{B \leftarrow E}$. Usa la segunda con $p = 3 + 5x$.
+
+:::solucion
+**Paso 1.** En $E$, las coordenadas de un polinomio son sus coeficientes: $[1 + x]_E = (1, 1)$ y $[1 - x]_E = (1, -1)$. Entonces $P_{E \leftarrow B} = \begin{bmatrix} 1 & 1 \\ 1 & -1 \end{bmatrix}$.
+
+**Paso 2.** Su determinante es $-1 - 1 = -2$, y
+
+$$ P_{B \leftarrow E} = \frac{1}{-2}\begin{bmatrix} -1 & -1 \\ -1 & 1 \end{bmatrix} = \frac{1}{2}\begin{bmatrix} 1 & 1 \\ 1 & -1 \end{bmatrix} $$
+
+**Paso 3.** $[p]_E = (3, 5)$, así que $[p]_B = \frac{1}{2}(3 + 5,\ 3 - 5) = (4, -1)$.
+
+**Comprobación.** Es lo que salió en el ejercicio 5 de "Coordenadas de un vector en una base": $4(1 + x) - (1 - x) = 3 + 5x$.
+
+**Respuesta:** $\boxed{P_{B \leftarrow E} = \frac{1}{2}\begin{bmatrix} 1 & 1 \\ 1 & -1 \end{bmatrix},\ [p]_B = \begin{bmatrix} 4 \\ -1 \end{bmatrix}}$
+:::
+
+## Resumen
+
+- $P_{B' \leftarrow B}$ tiene por columnas a los vectores de $B$ escritos en la base $B'$.
+- $[\vec{v}]_{B'} = P_{B' \leftarrow B}[\vec{v}]_B$.
+- Se calcula con $[B' \mid B] \sim [I \mid P_{B' \leftarrow B}]$.
+- $P_{E \leftarrow B}$ tiene a los vectores de $B$ en columnas, y el cambio al revés es la inversa.

@@ -1,0 +1,133 @@
+# Trabajo de una fuerza variable y trabajo neto
+
+En esta lección aprendes a calcular el trabajo de una fuerza que cambia mientras el cuerpo se mueve, como la de un resorte. Y aprendes a juntar el trabajo de todas las fuerzas en uno solo, el trabajo neto.
+
+## La idea
+
+Si la fuerza es constante, el trabajo es fuerza por distancia: el área de un rectángulo en la gráfica de $F_x$ contra $x$. Si la fuerza cambia, se parte el camino en pedacitos tan cortos que en cada uno la fuerza casi no cambia, se calcula el trabajo de cada pedacito y se suman. Esa suma es el área bajo la gráfica, y se calcula con una integral.
+
+:::analogia
+Piensa en lo que pagas en un taxi cuyo precio por kilómetro cambia según la hora. No basta con multiplicar un precio por la distancia: sumas, tramo por tramo, lo que costó cada kilómetro. El trabajo de una fuerza variable se suma igual, metro a metro.
+:::
+
+![Trabajo para estirar un resorte](fig-trabajo-de-una-fuerza-variable-01.svg)
+<!-- FIGURA:
+Tipo: gráfica, ancho 340.
+Elementos: eje horizontal "x (m)" de 0 a 0.2; eje vertical "F (N)" de 0 a 40. La recta F = 200x desde el origen hasta x = 0.2. El triángulo entre la recta, el eje horizontal y la vertical en x = 0.15, relleno con rayado diagonal fino.
+Valores: marca en el eje horizontal en 0.15; marca en el eje vertical en 30. Línea punteada auxiliar vertical desde (0.15, 0) hasta (0.15, 30) y horizontal desde ahí hasta el eje vertical.
+Flechas: ninguna.
+Etiquetas: "F = 200x" junto a la recta, cerca de su extremo derecho. "área = 2.25 J" dentro del triángulo.
+-->
+
+## Cómo se escribe
+
+Si la fuerza solo tiene componente a lo largo de $x$ y el cuerpo va de $x_{\text{i}}$ a $x_{\text{f}}$:
+
+$$ W = \int_{x_{\text{i}}}^{x_{\text{f}}} F_x\,dx $$
+
+Newtons por metros da joules. Es el área bajo la gráfica de $F_x$ contra $x$, con signo: el área por debajo del eje cuenta negativa. Si el camino es una curva en el plano, el trabajo es una integral de línea, $\int \vec{F}\cdot d\vec{r}$, que se estudia en la lección "Integral de línea de un campo vectorial y trabajo" de Cálculo vectorial. Aquí basta con una dimensión.
+
+**Resorte.** El resorte hace $F_x = -kx$ sobre lo que tiene atado. Su trabajo, al pasar de $x_{\text{i}}$ a $x_{\text{f}}$:
+
+$$ W_{\text{resorte}} = \int_{x_{\text{i}}}^{x_{\text{f}}} (-kx)\,dx = -\frac{1}{2}k\left(x_{\text{f}}^2 - x_{\text{i}}^2\right) $$
+
+**Trabajo neto.** Es la suma de los trabajos de todas las fuerzas sobre el cuerpo: $W_{\text{neto}} = W_1 + W_2 + \dots$ Es lo mismo que el trabajo de la fuerza neta.
+
+:::idea
+El trabajo de una fuerza variable es $\int F_x\,dx$, el área bajo la gráfica $F_x$ contra $x$. El trabajo neto es la suma de los trabajos de todas las fuerzas.
+:::
+
+## Ejemplo guiado
+
+**Enunciado.** Supón un resorte de 200 N/m. Lo estiras lentamente desde su largo natural hasta 0.15 m. ¿Cuánto trabajo haces tú? ¿Cuánto hace el resorte?
+
+**Paso 1. Tu fuerza.** Para estirarlo lentamente, jalas con lo mismo que el resorte jala de vuelta: $F_x = 200x$, hacia $+x$.
+
+**Paso 2. Tu trabajo.** $W = \int_0^{0.15} 200x\,dx = 100x^2\,\Big|_0^{0.15} = 100 \cdot 0.0225 = 2.25$ J.
+
+**Paso 3. Trabajo del resorte.** $W_{\text{resorte}} = -\dfrac{1}{2} \cdot 200\,(0.15^2 - 0) = -2.25$ J.
+
+**Comprobación.** Área del triángulo de la figura: $\dfrac{1}{2} \cdot 0.15 \cdot 30 = 2.25$ J. El resorte hace lo mismo con signo contrario, porque su fuerza apunta al revés.
+
+**Respuesta:** $\boxed{\text{Tú: } 2.25\ \text{J};\ \text{el resorte: } -2.25\ \text{J}}$
+
+## Errores comunes
+
+:::cuidado
+- **Usar fuerza por distancia con una fuerza que cambia.** Con el resorte, $200 \cdot 0.15 \cdot 0.15$ da el doble del valor correcto: hay que integrar.
+- **Olvidar que el área bajo el eje resta.** Si $F_x$ es negativa en un tramo, ese tramo da trabajo negativo.
+- **Restar mal en el resorte.** Se restan los cuadrados, $x_{\text{f}}^2 - x_{\text{i}}^2$, no el cuadrado de la diferencia, $(x_{\text{f}} - x_{\text{i}})^2$.
+:::
+
+## En la práctica
+
+:::practica
+Un arco de flecha guarda trabajo como un resorte: tensarlo cuesta poco al principio y mucho al final. Los arcos de poleas de competencia están diseñados para que la fuerza baje en el último tramo, así el arquero puede sostener el arco tenso sin agotarse.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+La fuerza sobre un cuerpo, a lo largo de $x$, sube en línea recta de 0 a 10 N entre $x = 0$ y $x = 4$ m, y después se queda en 10 N hasta $x = 6$ m. ¿Cuánto trabajo hace entre 0 y 6 m?
+
+![Gráfica fuerza-posición del ejercicio 1](fig-trabajo-de-una-fuerza-variable-e1.svg)
+<!-- FIGURA:
+Tipo: gráfica, ancho 340.
+Elementos: eje horizontal "x (m)" de 0 a 7; eje vertical "F (N)" de 0 a 12. Una recta desde el origen hasta (4, 10) y después una recta horizontal desde (4, 10) hasta (6, 10).
+Valores: marcas en el eje horizontal en 4 y 6; marca en el eje vertical en 10.
+Flechas: ninguna.
+Etiquetas: ninguna aparte de los ejes.
+-->
+
+:::solucion
+**Paso 1. Triángulo de 0 a 4 m.** $\dfrac{1}{2} \cdot 4 \cdot 10 = 20$ J.
+
+**Paso 2. Rectángulo de 4 a 6 m.** $2 \cdot 10 = 20$ J.
+
+**Paso 3. Total.** $20 + 20 = 40$ J.
+
+**Comprobación.** Con fuerza constante de 10 N en los 6 m serían 60 J; sale menos porque al principio la fuerza era menor.
+
+**Respuesta:** $\boxed{W = 40\ \text{J}}$
+:::
+
+### Ejercicio 2 (nivel 2)
+
+Una fuerza $F_x = 3x^2$, en newtons con $x$ en metros, actúa sobre un cuerpo que va de $x = 0$ a $x = 2$ m. ¿Cuánto trabajo hace?
+
+:::solucion
+**Paso 1.** $W = \int_0^2 3x^2\,dx = x^3\,\Big|_0^2$.
+
+**Paso 2.** $W = 8 - 0 = 8$ J.
+
+**Comprobación.** La fuerza va de 0 a 12 N; un triángulo con esas medidas daría $\dfrac{1}{2} \cdot 2 \cdot 12 = 12$ J. La curva $3x^2$ queda por debajo de esa recta, así que tiene que salir menos.
+
+**Respuesta:** $\boxed{W = 8\ \text{J}}$
+:::
+
+### Ejercicio 3 (nivel 3)
+
+Una caja de 10 kg se jala 5 m por un piso horizontal con una cuerda a 30° sobre la horizontal, con 50 N. Supón que $\mu_{\text{k}} = 0.2$. Halla el trabajo de cada fuerza y el trabajo neto.
+
+:::solucion
+**Paso 1. Normal y fricción.** Como en la lección "Fricción estática y cinética": $n = 98 - 50\sin 30^\circ = 73$ N y $f_{\text{k}} = 0.2 \cdot 73 = 14.6$ N.
+
+**Paso 2. Cuerda.** $W_T = 50 \cdot 5\cos 30^\circ = 216.5$ J.
+
+**Paso 3. Fricción.** Va contra el movimiento: $W_{\text{f}} = -14.6 \cdot 5 = -73$ J.
+
+**Paso 4. Peso y normal.** Verticales: trabajo cero.
+
+**Paso 5. Neto.** $W_{\text{neto}} = 216.5 - 73 + 0 + 0 = 143.5$ J.
+
+**Comprobación.** Con la fuerza neta: $(43.30 - 14.6) \cdot 5 = 143.5$ J.
+
+**Respuesta:** $\boxed{W_T = 217\ \text{J},\ W_{\text{f}} = -73\ \text{J},\ W_{\text{neto}} = 144\ \text{J}}$
+:::
+
+## Resumen
+
+- Fuerza variable en una dimensión: $W = \int_{x_{\text{i}}}^{x_{\text{f}}} F_x\,dx$, el área bajo la gráfica.
+- Resorte: $W_{\text{resorte}} = -\dfrac{1}{2}k\left(x_{\text{f}}^2 - x_{\text{i}}^2\right)$.
+- Trabajo neto: la suma de los trabajos de todas las fuerzas, igual al trabajo de la fuerza neta.

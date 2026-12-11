@@ -1,0 +1,150 @@
+# Volumen por capas cilíndricas
+
+En esta lección aprendes un segundo método para el volumen de un sólido de revolución. En vez de cortar perpendicular al eje, en discos, se corta paralelo al eje, en tubos delgados. Muchas veces evita despejar $x$ en función de $y$.
+
+## La idea
+
+Gira alrededor del eje $y$ una tira vertical delgada, que está a una distancia $x$ del eje y tiene altura $h$. La tira barre un tubo de pared delgada: una **capa cilíndrica**. Si la cortas a lo largo y la desenrollas, es casi una lámina rectangular de largo $2\pi x$ (la vuelta), alto $h$ y grosor $dx$. Su volumen es $2\pi x\,h\,dx$.
+
+![La región entre y = x e y = x² y su sólido al girar alrededor del eje y, con una capa destacada](fig-volumen-por-capas-01.svg)
+<!-- FIGURA:
+Tipo: gráfica en dos paneles, ancho 520.
+Elementos: panel izquierdo: eje x de −0.2 a 1.3 con marcas en 0.5 y 1; eje y de −0.2 a 1.3 con marcas en 0.5 y 1. La recta y = x en línea continua y la parábola y = x² en línea discontinua, las dos de x = 0 a x = 1.1. Región con rayado diagonal entre ellas, de 0 a 1. Una tira vertical punteada en x = 0.6, de (0.6, 0.36) a (0.6, 0.6). Panel derecho: el sólido en perspectiva sencilla, con el eje y vertical punteado como eje de giro, en el centro. El sólido es como un cuenco: su borde de arriba es una elipse de radio horizontal 1 a la altura 1. Una capa destacada con doble línea: un tubo vertical de radio 0.6, que va de la altura 0.36 a la altura 0.6, dibujado con dos elipses (arriba y abajo) unidas por dos segmentos verticales.
+Valores: las marcas del panel izquierdo llevan sus números.
+Flechas: solo las puntas de los ejes del panel izquierdo.
+Etiquetas: panel izquierdo: "y = x" junto a la recta, arriba. "y = x²" junto a la parábola, abajo a la derecha. Panel derecho: "radio x" junto a la capa, abajo. "altura x − x²" a la derecha de la capa. "eje de giro" junto al eje punteado, arriba.
+-->
+
+:::analogia
+Es como una cebolla, o como los anillos del tronco de un árbol. El sólido se arma con muchos tubos metidos uno dentro de otro, y el volumen es la suma de los tubos.
+:::
+
+## Cómo se escribe
+
+Si la región está entre $x = a$ y $x = b$ y gira alrededor del eje $y$:
+
+$$ V = 2\pi\int_a^b (\text{radio})(\text{altura})\,dx $$
+
+- El **radio** es la distancia de la tira al eje de giro: $x$ si el eje es el eje $y$; $c - x$ si el eje es la recta $x = c$ a la derecha de la región.
+- La **altura** es lo que mide la tira: la curva de arriba menos la de abajo.
+
+**¿Discos o capas?** Corta como resulte más fácil:
+
+- Discos: cortes perpendiculares al eje. Si el eje es vertical, se integra en $y$.
+- Capas: cortes paralelos al eje. Si el eje es vertical, se integra en $x$.
+
+Si la región se describe fácil en $x$ y el eje es vertical, conviene capas.
+
+:::idea
+Capas: $V = 2\pi\int(\text{radio})(\text{altura})$, con las tiras paralelas al eje de giro. El radio es la distancia al eje y la altura, la longitud de la tira.
+:::
+
+## Ejemplo guiado
+
+**Enunciado.** Gira alrededor del eje $y$ la región entre $y = x$ y $y = x^2$.
+
+**Paso 1. Tiras.** Verticales, paralelas al eje $y$, con $x$ de 0 a 1.
+
+**Paso 2. Radio y altura.** Radio $x$; altura $x - x^2$, porque la recta va arriba.
+
+**Paso 3. Integrar.** $V = 2\pi\int_0^1 x(x - x^2)\,dx = 2\pi\left(\dfrac{1}{3} - \dfrac{1}{4}\right) = 2\pi \cdot \dfrac{1}{12} = \dfrac{\pi}{6}$.
+
+**Comprobación.** Con arandelas en $y$: radio exterior $\sqrt{y}$, interior $y$: $\pi\int_0^1 (y - y^2)\,dy = \pi\left(\dfrac{1}{2} - \dfrac{1}{3}\right) = \dfrac{\pi}{6}$.
+
+**Respuesta:** $\boxed{\dfrac{\pi}{6}}$
+
+## Errores comunes
+
+:::cuidado
+- **Olvidar el $2\pi$.** Viene del largo de la vuelta, $2\pi \cdot$ radio.
+- **Usar la altura como radio.** El radio es horizontal (distancia al eje) y la altura es vertical (largo de la tira), cuando el eje es vertical.
+- **Mezclar los métodos.** Con capas alrededor de un eje vertical se integra en $x$; si te ves despejando $x = \sqrt{y}$, probablemente estás haciendo discos.
+:::
+
+## En la práctica
+
+:::practica
+Las capas aparecen al calcular cuánto material lleva una pieza hueca de pared gruesa, como un tubo con perfil curvo, o cuánta agua hay en un tanque redondo con el fondo abombado, medido por anillos desde el centro.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+Gira alrededor del eje $y$ la región bajo $y = \sqrt{x}$ entre 0 y 4.
+
+:::solucion
+**Paso 1.** Radio $x$, altura $\sqrt{x}$.
+
+**Paso 2.** $V = 2\pi\int_0^4 x^{3/2}\,dx = 2\pi \cdot \dfrac{2}{5}x^{5/2}\Big|_0^4 = 2\pi \cdot \dfrac{2}{5} \cdot 32 = \dfrac{128\pi}{5}$.
+
+**Comprobación.** $\dfrac{128\pi}{5} \approx 80.4$. Cabe en un cilindro de radio 4 y altura 2, de volumen $32\pi \approx 100.5$.
+
+**Respuesta:** $\boxed{\dfrac{128\pi}{5}}$
+:::
+
+### Ejercicio 2 (nivel 2)
+
+Gira alrededor del eje $y$ la región bajo $y = x^2$ entre 0 y 1.
+
+:::solucion
+**Paso 1.** Radio $x$, altura $x^2$: $V = 2\pi\int_0^1 x^3\,dx = 2\pi \cdot \dfrac{1}{4} = \dfrac{\pi}{2}$.
+
+**Comprobación.** El ejercicio 2 de "Volumen por discos y arandelas" giró la otra parte del cuadrado, la de arriba de la parábola, y también dio $\dfrac{\pi}{2}$. Juntas forman el cilindro de radio 1 y altura 1, de volumen $\pi$.
+
+**Respuesta:** $\boxed{\dfrac{\pi}{2}}$
+:::
+
+### Ejercicio 3 (nivel 2)
+
+Gira alrededor del eje $y$ la región bajo $y = e^{-x^2}$ entre 0 y 1. ¿Por qué aquí los discos no convienen?
+
+:::solucion
+**Paso 1.** Radio $x$, altura $e^{-x^2}$: $V = 2\pi\int_0^1 xe^{-x^2}\,dx$.
+
+**Paso 2.** Con $u = -x^2$: $2\pi \cdot \left(-\dfrac{1}{2}e^{-x^2}\right)\Big|_0^1 = \pi\left(1 - e^{-1}\right)$.
+
+**Paso 3. Discos.** Habría que despejar $x = \sqrt{-\ln y}$ y partir en $y = e^{-1}$, porque abajo de esa altura el radio es 1. Con capas, la $x$ que multiplica hace posible el cambio de variable.
+
+**Comprobación.** $\pi(1 - e^{-1}) \approx 1.99$. Cabe en un cilindro de radio 1 y altura 1, de volumen $\pi \approx 3.14$.
+
+**Respuesta:** $\boxed{\pi\left(1 - e^{-1}\right)}$
+:::
+
+### Ejercicio 4 (nivel 3)
+
+Gira alrededor de la recta $x = 2$ la región bajo $y = x^2$ entre 0 y 1.
+
+:::solucion
+**Paso 1. Radio.** La tira en $x$ está a $2 - x$ de la recta $x = 2$. Altura: $x^2$.
+
+**Paso 2.** $V = 2\pi\int_0^1 (2 - x)x^2\,dx = 2\pi\left(\dfrac{2}{3} - \dfrac{1}{4}\right) = 2\pi \cdot \dfrac{5}{12} = \dfrac{5\pi}{6}$.
+
+**Comprobación.** Comparado con el ejercicio 2, el sólido es más grande ($\dfrac{5\pi}{6} > \dfrac{\pi}{2}$) porque la región gira más lejos del eje.
+
+**Respuesta:** $\boxed{\dfrac{5\pi}{6}}$
+:::
+
+### Ejercicio 5 (nivel 3)
+
+A una esfera de radio 2 se le hace un agujero cilíndrico de radio 1 que pasa por el centro. ¿Qué volumen queda?
+
+:::solucion
+**Paso 1. La región.** En el plano, el círculo $x^2 + y^2 = 4$ gira alrededor del eje $y$. El agujero quita lo que está a menos de 1 del eje, así que queda la parte con $x$ de 1 a 2.
+
+**Paso 2. Radio y altura.** Radio $x$. La tira va de $-\sqrt{4 - x^2}$ a $\sqrt{4 - x^2}$: altura $2\sqrt{4 - x^2}$.
+
+**Paso 3.** $V = 2\pi\int_1^2 2x\sqrt{4 - x^2}\,dx$. Con $u = 4 - x^2$, $du = -2x\,dx$; límites 3 y 0:
+
+$$ V = 2\pi\int_0^3 u^{1/2}\,du = 2\pi \cdot \frac{2}{3} \cdot 3^{3/2} = 4\sqrt{3}\,\pi $$
+
+**Comprobación.** $4\sqrt{3}\,\pi \approx 21.8$. La esfera entera mide $\dfrac{4}{3}\pi \cdot 8 \approx 33.5$; se quitó un tercio, más o menos. Con discos habría que restar un cilindro y dos casquetes.
+
+**Respuesta:** $\boxed{4\sqrt{3}\,\pi}$
+:::
+
+## Resumen
+
+- Capas: $V = 2\pi\int(\text{radio})(\text{altura})$, con tiras paralelas al eje de giro.
+- El radio es la distancia al eje; la altura, la longitud de la tira.
+- Conviene cuando con discos habría que despejar, partir o integrar algo sin antiderivada.

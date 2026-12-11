@@ -1,0 +1,165 @@
+# Ley de Gauss con simetría esférica
+
+La ley de Gauss relaciona el flujo con la carga encerrada. En esta lección la usas al revés: sabiendo la carga, sacas el campo. Funciona cuando la carga tiene simetría esférica, como una esfera cargada o un cascarón, y el resultado sale en una línea, sin integrales.
+
+## La idea
+
+Si la carga está repartida igual en todas las direcciones alrededor de un centro, el campo tiene que ser igual en todas las direcciones: apunta hacia fuera del centro (o hacia dentro) y su tamaño solo depende de la distancia $r$ al centro. No hay ninguna dirección que la carga prefiera.
+
+Entonces se elige como superficie gaussiana una esfera de radio $r$ con el mismo centro. En toda esa esfera, el campo tiene el mismo tamaño y cruza perpendicular. El flujo es simplemente $E$ por el área de la esfera, y la ley de Gauss da $E$ despejando.
+
+:::analogia
+Es como medir cuánta luz da un foco desde una esfera de vidrio que lo rodea. Si el foco alumbra igual para todos lados, cada pedazo del vidrio recibe lo mismo, y basta dividir la luz total entre el área.
+:::
+
+![Esfera maciza cargada y dos superficies gaussianas](fig-gauss-con-simetria-esferica-01.svg)
+<!-- FIGURA:
+Tipo: ilustración, ancho 340.
+Elementos: un círculo continuo de radio 60 unidades, centrado, que representa la esfera maciza cargada, con 6 signos + repartidos dentro. Dos circunferencias punteadas concéntricas: una de radio 30 (dentro de la esfera) y otra de radio 100 (fuera). Un punto negro pequeño en el centro.
+Valores: ninguno aparte de las etiquetas.
+Flechas: sobre la circunferencia punteada de fuera, cuatro flechas discontinuas radiales hacia fuera (arriba, abajo, izquierda y derecha), de 20 unidades: el campo. Sobre la de dentro, cuatro flechas discontinuas radiales hacia fuera más cortas (12 unidades). Tres radios como cotas punteadas desde el centro: uno hasta el borde de la esfera, hacia arriba a la derecha; uno hasta la circunferencia de dentro, hacia abajo a la izquierda; uno hasta la de fuera, hacia abajo a la derecha.
+Etiquetas: "R" junto a la cota del radio de la esfera. "r" junto a cada una de las otras dos cotas. "r > R" junto a la circunferencia de fuera, arriba a la izquierda, por fuera de ella. "r < R" junto a la circunferencia de dentro, arriba a la izquierda, entre ella y el borde de la esfera. Debajo de la figura, centrado: "punteadas: superficies gaussianas". "E" con flecha encima junto a una flecha de la circunferencia de fuera, solo ahí.
+-->
+
+## Cómo se escribe
+
+Con una esfera gaussiana de radio $r$, la suma de la ley de Gauss tiene un solo término: el campo, que es igual en toda la esfera, por su área $4\pi r^2$:
+
+$$ E \cdot 4\pi r^2 = \frac{Q_{\text{enc}}}{\varepsilon_0} \qquad\qquad E = \frac{1}{4\pi\varepsilon_0}\,\frac{Q_{\text{enc}}}{r^2} $$
+
+Todo el trabajo está en saber cuánta carga queda dentro de la esfera de radio $r$.
+
+### Fuera de la carga
+
+Si la esfera gaussiana encierra toda la carga $Q$, el campo es el de una carga puntual $Q$ en el centro. Una esfera cargada, vista desde fuera, no se distingue de un punto.
+
+### Dentro de una esfera maciza
+
+Una **esfera maciza** de radio $R$ con carga $Q$ repartida uniformemente en su volumen. Una esfera gaussiana de radio $r < R$ encierra solo la parte de la carga que está dentro, en proporción al volumen: $Q_{\text{enc}} = Q\,\dfrac{r^3}{R^3}$. Con eso,
+
+$$ E = \frac{1}{4\pi\varepsilon_0}\,\frac{Q\,r}{R^3} \qquad (r < R) $$
+
+El campo crece en línea recta desde cero en el centro hasta su máximo en la superficie, y desde ahí baja como $1/r^2$.
+
+### Dentro de un cascarón
+
+Un **cascarón** es una esfera hueca con la carga solo en su superficie. Una esfera gaussiana dentro del hueco no encierra carga: el campo dentro es cero.
+
+![Campo de una esfera maciza contra la distancia al centro](fig-gauss-con-simetria-esferica-02.svg)
+<!-- FIGURA:
+Tipo: gráfica, ancho 340.
+Elementos: eje horizontal r y eje vertical E, sin números. Una recta continua desde el origen hasta el punto (R, máximo). Desde ese punto, una curva continua que baja como 1/r² hasta el borde derecho, llegando a una cuarta parte del máximo en 2R. Una línea punteada vertical desde el eje horizontal hasta el máximo, en r = R.
+Valores: marcas "R" y "2R" en el eje horizontal.
+Flechas: ninguna.
+Etiquetas: "r" al final del eje horizontal, "E" al final del vertical. "crece con r" junto a la recta, "baja con 1/r²" junto a la curva, con el 2 como exponente.
+-->
+
+:::idea
+Con simetría esférica, la superficie gaussiana es una esfera concéntrica y $E \cdot 4\pi r^2 = \dfrac{Q_{\text{enc}}}{\varepsilon_0}$. Fuera, el campo es el de una carga puntual; dentro, depende de cuánta carga quede encerrada.
+:::
+
+## Ejemplo guiado
+
+**Enunciado.** Una esfera maciza de 5 cm de radio tiene $+8$ nC repartidos uniformemente. ¿Qué campo hay a 10 cm del centro, a 2 cm y en la superficie?
+
+**Paso 1. A 10 cm, fuera.** Encierra toda la carga: $E = \dfrac{(8.988 \times 10^9)(8 \times 10^{-9})}{(0.1)^2} = \dfrac{71.90}{0.01} = 7190$ N/C.
+
+**Paso 2. A 2 cm, dentro.** $E = \dfrac{(71.90)(0.02)}{(0.05)^3} = \dfrac{1.438}{1.25 \times 10^{-4}} = 1.150 \times 10^4$ N/C.
+
+**Paso 3. En la superficie.** Con cualquiera de las dos fórmulas, en $r = R$: $E = \dfrac{71.90}{0.0025} = 2.876 \times 10^4$ N/C.
+
+**Comprobación.** Dentro, el campo es proporcional a $r$: a 2 cm, que es $\dfrac{2}{5}$ del radio, tiene que ser $\dfrac{2}{5}$ del de la superficie: $\dfrac{2}{5}(2.876 \times 10^4) = 1.150 \times 10^4$ N/C. Coincide.
+
+**Respuesta:** $\boxed{7.19\ \text{kN/C},\ 11.5\ \text{kN/C} \text{ y } 28.8\ \text{kN/C}}$, todos hacia fuera.
+
+## Errores comunes
+
+:::cuidado
+- **Usar toda la carga dentro de una esfera maciza.** Dentro solo cuenta la parte encerrada, $Q\,r^3/R^3$.
+- **Confundir $r$ con $R$.** $R$ es el radio de la esfera cargada y no cambia; $r$ es el de la superficie gaussiana, donde se pide el campo.
+- **Creer que el campo dentro de un cascarón es el de la carga en el centro.** Dentro de un cascarón con carga uniforme el campo es cero.
+- **Usar la ley de Gauss sin simetría.** Si el campo no es igual en toda la esfera gaussiana, no se puede sacar $E$ de la suma.
+:::
+
+## En la práctica
+
+:::practica
+Este resultado explica por qué los planetas, que son casi esferas, atraen como si toda su masa estuviera en el centro: la gravedad tiene la misma forma que la fuerza eléctrica, y su ley de Gauss da lo mismo. También explica por qué una esfera metálica cargada, como la de un generador de demostración en un laboratorio de física, hace fuera el mismo campo que una carga puntual.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+Usa la ley de Gauss para encontrar el campo de una carga puntual $q$ a una distancia $r$.
+
+:::solucion
+**Paso 1. Simetría.** La carga es un punto: el campo sale igual en todas las direcciones. Superficie gaussiana: esfera de radio $r$ centrada en la carga.
+
+**Paso 2. Ley de Gauss.** $E \cdot 4\pi r^2 = \dfrac{q}{\varepsilon_0}$, así que $E = \dfrac{1}{4\pi\varepsilon_0}\dfrac{q}{r^2}$.
+
+**Comprobación.** Es la fórmula de la lección "Campo eléctrico de cargas puntuales", que salía de la ley de Coulomb.
+
+**Respuesta:** $\boxed{E = \dfrac{1}{4\pi\varepsilon_0}\dfrac{q}{r^2}}$
+:::
+
+### Ejercicio 2 (nivel 1)
+
+Un cascarón de 10 cm de radio tiene $+5$ nC. ¿Qué campo hay dentro y a 20 cm del centro?
+
+:::solucion
+**Paso 1. Dentro.** Una esfera gaussiana dentro no encierra carga: $E = 0$.
+
+**Paso 2. A 20 cm.** Encierra los 5 nC: $E = \dfrac{(8.988 \times 10^9)(5 \times 10^{-9})}{0.04} = 1124$ N/C.
+
+**Comprobación.** Fuera, el cascarón se comporta como una carga puntual de 5 nC: $44.94/0.2^2 = 1124$ N/C.
+
+**Respuesta:** $\boxed{E = 0 \text{ dentro};\ E = 1.12\ \text{kN/C} \text{ a } 20\ \text{cm}}$
+:::
+
+### Ejercicio 3 (nivel 2)
+
+¿Qué campo hay a 15 cm del centro de la esfera del ejemplo?
+
+:::solucion
+**Paso 1.** 15 cm está fuera: $E = \dfrac{71.90}{(0.15)^2} = 3196$ N/C.
+
+**Comprobación.** A 10 cm daba 7190 N/C; a 15 cm, $\left(\dfrac{10}{15}\right)^2 = 0.4444$ de eso: $0.4444 \cdot 7190 = 3196$.
+
+**Respuesta:** $\boxed{E = 3.20\ \text{kN/C}}$, hacia fuera.
+:::
+
+### Ejercicio 4 (nivel 2)
+
+Dos cascarones con el mismo centro: uno de 5 cm de radio con $+4$ nC y otro de 10 cm con $-6$ nC. ¿Qué campo hay a 8 cm del centro y a 20 cm?
+
+:::solucion
+**Paso 1. A 8 cm.** La esfera gaussiana encierra solo el cascarón pequeño: $Q_{\text{enc}} = +4$ nC. $E = \dfrac{(8.988 \times 10^9)(4 \times 10^{-9})}{0.0064} = 5618$ N/C, hacia fuera.
+
+**Paso 2. A 20 cm.** Encierra los dos: $Q_{\text{enc}} = 4 - 6 = -2$ nC. $E = \dfrac{(8.988 \times 10^9)(2 \times 10^{-9})}{0.04} = 449.4$ N/C, y como la carga encerrada es negativa, hacia dentro.
+
+**Comprobación.** Con la ley de Gauss directa, a 20 cm: $E \cdot 4\pi(0.2)^2 = \dfrac{-2 \times 10^{-9}}{8.854 \times 10^{-12}} = -225.9$, y $\dfrac{-225.9}{0.5027} = -449.4$ N/C. El signo menos dice que entra.
+
+**Respuesta:** $\boxed{5.62\ \text{kN/C hacia fuera a } 8\ \text{cm};\ 449\ \text{N/C hacia dentro a } 20\ \text{cm}}$
+:::
+
+### Ejercicio 5 (nivel 3)
+
+En una esfera maciza con carga uniforme, ¿a qué distancia del centro el campo vale la mitad del de la superficie? Hay dos respuestas: una dentro y otra fuera.
+
+:::solucion
+**Paso 1. Dentro.** El campo es proporcional a $r$: vale la mitad del de la superficie en $r = \dfrac{R}{2}$.
+
+**Paso 2. Fuera.** El campo es proporcional a $\dfrac{1}{r^2}$: $\dfrac{R^2}{r^2} = \dfrac{1}{2}$, así que $r = \sqrt{2}\,R$.
+
+**Comprobación.** Con la esfera del ejemplo ($R = 5$ cm, 28.76 kN/C en la superficie): en 2.5 cm, $\dfrac{(71.90)(0.025)}{1.25 \times 10^{-4}} = 1.438 \times 10^4$ N/C; en $5\sqrt{2} = 7.071$ cm, $\dfrac{71.90}{0.005} = 1.438 \times 10^4$ N/C. Las dos son la mitad de 28.76 kN/C.
+
+**Respuesta:** $\boxed{r = \dfrac{R}{2} \text{ dentro y } r = \sqrt{2}\,R \text{ fuera}}$
+:::
+
+## Resumen
+
+- Con simetría esférica: esfera gaussiana concéntrica y $E \cdot 4\pi r^2 = Q_{\text{enc}}/\varepsilon_0$.
+- Fuera de la carga, el campo es el de una carga puntual en el centro.
+- Dentro de una esfera maciza uniforme: $E = \dfrac{1}{4\pi\varepsilon_0}\dfrac{Qr}{R^3}$, que crece con $r$.
+- Dentro de un cascarón: $E = 0$.

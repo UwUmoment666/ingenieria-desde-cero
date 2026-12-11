@@ -1,0 +1,153 @@
+# Series alternantes
+
+Hasta ahora los criterios pedían términos positivos. En esta lección ves las series en las que los signos se turnan, uno más y uno menos. Tienen un criterio propio, muy sencillo, y una ventaja práctica: sabes cuánto te equivocas al cortar la suma.
+
+## La idea
+
+En una serie alternante sumas, restas, sumas, restas. Si cada término es más chico que el anterior, cada paso deshace parte del anterior pero no todo. Las sumas parciales van y vuelven alrededor de un valor, cada vez con un vaivén más chico, y si los términos se van a cero el vaivén desaparece.
+
+![Sumas parciales que oscilan alrededor de ln 2](fig-series-alternantes-01.svg)
+<!-- FIGURA:
+Tipo: gráfica, ancho 340. Eje horizontal n de 0 a 8.5, eje vertical de 0 a 1.1, sin unidad. Marcas en n = 1, 2, ..., 8 y en 0.5 y 1 del eje vertical, con números.
+Elementos: ocho puntos rellenos, sueltos (no unidos por ninguna línea), en (1, 1), (2, 0.5), (3, 0.833), (4, 0.583), (5, 0.783), (6, 0.617), (7, 0.760) y (8, 0.635). La recta horizontal y = 0.693 en línea discontinua, de n = 0 a n = 8.5. Los puntos de n impar quedan sobre la recta y los de n par, debajo.
+Valores: ninguno aparte de los puntos.
+Flechas: ninguna.
+Etiquetas: "n" junto al extremo derecho del eje horizontal; "Sₙ", con la n como subíndice, encima del extremo superior del eje vertical. "ln 2" encima de la recta discontinua, junto a su extremo derecho.
+-->
+
+En la figura están las sumas parciales de $1 - \tfrac12 + \tfrac13 - \tfrac14 + \cdots$. Saltan por encima y por debajo de un valor, cerca de 0.693, que en la lección "Derivar e integrar series de potencias" vas a ver que es $\ln 2$.
+
+## Cómo se escribe
+
+Una **serie alternante** es $\displaystyle\sum_{n=1}^{\infty} (-1)^{n+1} b_n = b_1 - b_2 + b_3 - \cdots$, con $b_n > 0$. También puede empezar con signo menos, $(-1)^n b_n$.
+
+:::idea
+**Criterio de Leibniz.** Si $b_{n+1} \le b_n$ (desde algún $n$) y $b_n \to 0$, la serie alternante converge. Además, si cortas en $S_n$, el error cumple $\lvert S - S_n \rvert \le b_{n+1}$: es menor que el primer término que dejas fuera.
+:::
+
+Para ver que $b_n$ decrece sirven las mismas maneras de la lección "Sucesiones monótonas y acotadas": la diferencia, el cociente o la derivada de $f(x)$. Si $b_n$ no va a 0, la serie diverge por el criterio de divergencia.
+
+## Ejemplo guiado
+
+### Ejemplo 1. La armónica alternante
+
+**Enunciado.** ¿Converge $\displaystyle\sum_{n=1}^{\infty} \frac{(-1)^{n+1}}{n}$?
+
+**Paso 1.** $b_n = \dfrac1n > 0$, y $\dfrac{1}{n + 1} < \dfrac1n$: decrece.
+
+**Paso 2.** $\dfrac1n \to 0$.
+
+**Paso 3.** Por Leibniz, converge. La armónica sin signos diverge; los signos la salvan.
+
+**Comprobación.** $S_7 \approx 0.760$ y $S_8 \approx 0.635$: el valor de la suma queda entre los dos, como en la figura, y su distancia es menor que $b_8 = 0.125$.
+
+**Respuesta:** $\boxed{\text{Converge}}$
+
+### Ejemplo 2. Cuántos términos sumar
+
+**Enunciado.** ¿Cuántos términos de $\displaystyle\sum_{n=1}^{\infty} \frac{(-1)^{n+1}}{n^3}$ hacen falta para que el error sea menor que 0.001?
+
+**Paso 1.** Converge por Leibniz: $\dfrac{1}{n^3}$ decrece y va a 0.
+
+**Paso 2.** El error tras $n$ términos es menor que $b_{n+1} = \dfrac{1}{(n + 1)^3}$. Pide $\dfrac{1}{(n + 1)^3} < 0.001$, es decir, $(n + 1)^3 > 1000$, o sea $n + 1 > 10$.
+
+**Paso 3.** El primer $n$ que cumple es $n = 10$.
+
+**Comprobación.** Con $n = 10$, $b_{11} = \tfrac{1}{1331} \approx 0.00075 < 0.001$. Con $n = 9$, $b_{10} = 0.001$, que no es menor.
+
+**Respuesta:** $\boxed{10\ \text{términos}}$
+
+## Errores comunes
+
+:::cuidado
+- **Olvidar comprobar que $b_n$ decrece.** Las dos condiciones son necesarias.
+- **Meter el signo en $b_n$.** $b_n$ es el tamaño, siempre positivo; el signo lo pone $(-1)^{n+1}$.
+- **Usar la cota del error con una serie que no es alternante o no cumple Leibniz.** La cota $b_{n+1}$ solo vale con las dos condiciones.
+:::
+
+## En la práctica
+
+:::practica
+Las calculadoras evalúan senos, cosenos y logaritmos con sumas de este tipo. La cota del error dice cuándo parar: en cuanto el siguiente término es más chico que la precisión que quieres, ya está.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+¿Converge $\displaystyle\sum_{n=1}^{\infty} \frac{(-1)^n}{\sqrt n}$?
+
+:::solucion
+**Paso 1.** $b_n = \dfrac{1}{\sqrt n}$ decrece, porque $\sqrt n$ crece.
+
+**Paso 2.** $\dfrac{1}{\sqrt n} \to 0$.
+
+**Comprobación.** $b_1 = 1$, $b_4 = 0.5$, $b_{100} = 0.1$: bajan hacia 0.
+
+**Respuesta:** $\boxed{\text{Converge}}$
+:::
+
+### Ejercicio 2 (nivel 1)
+
+¿Converge $\displaystyle\sum_{n=1}^{\infty} (-1)^n \frac{n}{n + 1}$?
+
+:::solucion
+**Paso 1.** $b_n = \dfrac{n}{n + 1} \to 1$, no a 0.
+
+**Paso 2.** Leibniz no se cumple, y además $(-1)^n \dfrac{n}{n + 1}$ no tiene límite: diverge por el criterio de divergencia.
+
+**Comprobación.** Como en la lección "Sucesiones y su límite", los términos se acercan a 1 y a $-1$.
+
+**Respuesta:** $\boxed{\text{Diverge}}$
+:::
+
+### Ejercicio 3 (nivel 2)
+
+¿Converge $\displaystyle\sum_{n=1}^{\infty} (-1)^{n+1} \frac{n}{n^2 + 1}$?
+
+:::solucion
+**Paso 1. Decrece.** Con $f(x) = \dfrac{x}{x^2 + 1}$: $f'(x) = \dfrac{1 - x^2}{(x^2 + 1)^2}$, que es cero en $x = 1$ y negativa para $x > 1$. Decrece desde $n = 1$.
+
+**Paso 2. Va a 0.** $\dfrac{n}{n^2 + 1} = \dfrac{1/n}{1 + 1/n^2} \to 0$.
+
+**Comprobación.** $b_1 = 0.5$, $b_2 = 0.4$, $b_3 = 0.3$.
+
+**Respuesta:** $\boxed{\text{Converge}}$
+:::
+
+### Ejercicio 4 (nivel 2)
+
+Estima $\displaystyle\sum_{n=1}^{\infty} \frac{(-1)^{n+1}}{n^4}$ con tres términos y acota el error.
+
+:::solucion
+**Paso 1.** $S_3 = 1 - \dfrac{1}{16} + \dfrac{1}{81} = \dfrac{1296 - 81 + 16}{1296} = \dfrac{1231}{1296} \approx 0.9498$.
+
+**Paso 2.** El error es menor que $b_4 = \dfrac{1}{256} \approx 0.00391$.
+
+**Comprobación.** $S_4 = S_3 - \tfrac{1}{256} \approx 0.9459$: la suma queda entre $S_4$ y $S_3$, a menos de 0.00391 de $S_3$.
+
+**Respuesta:** $\boxed{S \approx 0.9498,\ \text{error} < 0.00391}$
+:::
+
+### Ejercicio 5 (nivel 3)
+
+Se puede probar que $1 - \dfrac13 + \dfrac15 - \dfrac17 + \cdots = \dfrac{\pi}{4}$. ¿Cuántos términos hacen falta para que el error sea menor que 0.01?
+
+:::solucion
+**Paso 1.** Es $\sum (-1)^{n+1} b_n$ con $b_n = \dfrac{1}{2n - 1}$, que decrece y va a 0.
+
+**Paso 2.** Tras $n$ términos el error es menor que $b_{n+1} = \dfrac{1}{2n + 1}$. Pide $\dfrac{1}{2n + 1} < 0.01$: $2n + 1 > 100$, $n > 49.5$.
+
+**Paso 3.** El primer entero es $n = 50$.
+
+**Comprobación.** $b_{51} = \tfrac{1}{101} \approx 0.0099 < 0.01$, y con $n = 49$, $b_{50} = \tfrac1{99} \approx 0.0101$, que no alcanza.
+
+**Respuesta:** $\boxed{50\ \text{términos}}$
+:::
+
+## Resumen
+
+- Una serie alternante es $\sum (-1)^{n+1} b_n$ con $b_n > 0$.
+- Criterio de Leibniz: si $b_n$ decrece y va a 0, converge.
+- El error al cortar en $S_n$ es menor que $b_{n+1}$, el primer término que dejas fuera.
+- Si $b_n$ no va a 0, diverge.

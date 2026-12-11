@@ -1,0 +1,137 @@
+# Gráficas, curvas y superficies de nivel
+
+En esta lección aprendes a ver una función de dos variables: su gráfica es una superficie en el espacio. Como dibujar superficies es difícil, aprendes también a representarla en el plano con curvas de nivel, igual que un mapa topográfico representa una montaña.
+
+## La idea
+
+En un mapa de senderismo, una montaña se dibuja con curvas cerradas: cada una une los puntos que están a la misma altura. Donde las curvas se juntan, la montaña es empinada; donde se separan, es suave. Con ese papel plano sabes cómo es la montaña sin verla en tres dimensiones.
+
+:::analogia
+Imagina que la montaña es un pastel y lo cortas en rebanadas horizontales, todas del mismo grosor. Si pones cada borde de rebanada sobre la mesa, uno sobre otro, tienes el mapa de curvas de nivel.
+:::
+
+## Cómo se escribe
+
+### La gráfica
+
+La **gráfica** de $f(x, y)$ es la superficie $z = f(x, y)$: sobre cada punto $(x, y)$ del dominio se levanta un punto a la altura $f(x, y)$.
+
+### Curvas de nivel
+
+Una **curva de nivel** de $f(x, y)$ es el conjunto de puntos del plano donde la función vale una constante $k$:
+
+$$ f(x, y) = k $$
+
+Es lo que queda al cortar la gráfica con el plano horizontal $z = k$ y bajar el corte al plano $xy$. Dibujar varias curvas, con $k$ separados por el mismo paso, da el **mapa de curvas de nivel**.
+
+![Curvas de nivel de f(x, y) = y − x²](fig-curvas-y-superficies-de-nivel-01.svg)
+<!-- FIGURA:
+Tipo: gráfica en el plano, 340 de ancho por 444 de alto (unidad de 58, para que los rótulos no toquen las curvas). Mapa de curvas de nivel de f(x, y) = y − x².
+Elementos: eje horizontal x y eje vertical y que se cruzan en el origen, cada uno terminado en punta, con la misma escala. Ventana: x de −2.5 a 2.5 e y de −2.5 a 4.5. Marcas en x solo en −2 y 2, porque las curvas pasan por −1.414, −1, 1 y 1.414 y taparían otras marcas. En el eje y no van marcas con número: los vértices de las curvas, en (0, −2), (0, −1), (0, 0), (0, 1) y (0, 2), hacen de marcas. Cinco curvas de línea continua, cada una la parábola y = x² + k para k = −2, −1, 0, 1 y 2, recortadas en el borde de la ventana. Comprobación: la curva k = −2 corta el eje x en x = ±1.414 y tiene su vértice en (0, −2); la curva k = 2 tiene su vértice en (0, 2) y sale por arriba de la ventana en x = ±1.58.
+Valores: las marcas −2 y 2 del eje x llevan su número.
+Flechas: ninguna.
+Etiquetas: letra "x" junto a la punta del eje horizontal y letra "y" junto a la punta del eje vertical. Cada curva lleva su valor justo debajo de su vértice, sobre el eje y: "k = −2", "k = −1", "k = 0", "k = 1", "k = 2".
+-->
+
+### Superficies de nivel
+
+Una función de tres variables no se puede graficar: haría falta un espacio de cuatro dimensiones. Pero sí se pueden dibujar sus **superficies de nivel**, los puntos del espacio donde vale una constante:
+
+$$ f(x, y, z) = k $$
+
+Si $f$ es la temperatura de un cuarto, una superficie de nivel une todos los puntos a la misma temperatura.
+
+:::idea
+Una curva de nivel es $f(x, y) = k$: el corte de la gráfica a la altura $k$, dibujado en el plano. Con tres variables, $f(x, y, z) = k$ es una superficie de nivel.
+:::
+
+## Ejemplo guiado
+
+### Ejemplo 1. Curvas de nivel
+
+**Enunciado.** Describe las curvas de nivel de $f(x, y) = y - x^2$ para $k = -2, -1, 0, 1, 2$.
+
+**Paso 1. Iguala a $k$.** $y - x^2 = k$, es decir, $y = x^2 + k$.
+
+**Paso 2. Lee la forma.** Son parábolas abiertas hacia arriba, todas iguales, con el vértice en $(0, k)$: la de $k$ más grande está más arriba.
+
+**Paso 3. Dibuja.** Con un paso de 1 en $k$, las parábolas están separadas lo mismo en vertical: la superficie sube con la misma pendiente en la dirección de $y$.
+
+**Comprobación.** El punto $(1, 2)$ está en la curva de $k = 2 - 1 = 1$, y en efecto $2 = 1^2 + 1$.
+
+**Respuesta:** $\boxed{y = x^2 + k}$: parábolas con vértice en $(0, k)$.
+
+### Ejemplo 2. Superficies de nivel
+
+**Enunciado.** Describe las superficies de nivel de $f(x, y, z) = x^2 + y^2 + z^2$.
+
+**Paso 1.** $x^2 + y^2 + z^2 = k$.
+
+**Paso 2. Según $k$.** Si $k > 0$, es una esfera de centro en el origen y radio $\sqrt{k}$. Si $k = 0$, es solo el origen. Si $k < 0$, no hay ningún punto: una suma de cuadrados no es negativa.
+
+**Comprobación.** Con $k = 4$: el punto $(2, 0, 0)$ da 4, y está a 2 del origen.
+
+**Respuesta:** $\boxed{\text{esferas de radio } \sqrt{k} \text{ para } k > 0}$
+
+## Errores comunes
+
+:::cuidado
+- **Dibujar las curvas de nivel en tres dimensiones.** Van en el plano $xy$, cada una con su valor de $k$.
+- **Usar valores de $k$ fuera del rango.** Si $f$ nunca vale $k$, esa curva de nivel está vacía.
+- **Creer que curvas juntas significan valores cercanos.** Significan que la función cambia rápido en esa zona.
+:::
+
+## En la práctica
+
+:::practica
+Los mapas del clima dibujan isobaras, curvas de nivel de la presión, y los topográficos, curvas de altura. Para ver superficies conviene un graficador 3D gratuito, que deja girarlas con el dedo; el programa de la materia pide saber usar uno. En Teoría Electromagnética, las superficies equipotenciales son superficies de nivel del potencial.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+Describe las curvas de nivel de $f(x, y) = x + y$.
+
+:::solucion
+**Paso 1.** $x + y = k$, es decir, $y = -x + k$.
+
+**Comprobación.** Todas tienen pendiente $-1$: son rectas paralelas, y la de $k = 0$ pasa por el origen.
+
+**Respuesta:** $\boxed{\text{rectas paralelas } y = -x + k}$
+:::
+
+### Ejercicio 2 (nivel 2)
+
+Describe las curvas de nivel de $f(x, y) = x^2 + 4y^2$ y halla los semiejes de la de $k = 4$.
+
+:::solucion
+**Paso 1.** $x^2 + 4y^2 = k$. Para $k > 0$ son elipses con centro en el origen.
+
+**Paso 2. $k = 4$.** Con $y = 0$: $x = \pm 2$. Con $x = 0$: $4y^2 = 4$, $y = \pm 1$.
+
+**Comprobación.** Dividiendo entre 4: $\dfrac{x^2}{4} + y^2 = 1$, elipse de semiejes 2 y 1.
+
+**Respuesta:** elipses; la de $k = 4$ tiene $\boxed{\text{semiejes } 2 \text{ (en } x) \text{ y } 1 \text{ (en } y)}$
+:::
+
+### Ejercicio 3 (nivel 3)
+
+¿En qué superficie de nivel de $f(x, y, z) = x^2 + y^2 - z$ está el punto $(1, 2, 5)$? ¿Qué superficie es?
+
+:::solucion
+**Paso 1.** $f(1, 2, 5) = 1 + 4 - 5 = 0$: está en la de $k = 0$.
+
+**Paso 2.** $x^2 + y^2 - z = 0$ es $z = x^2 + y^2$: un paraboloide con vértice en el origen, abierto hacia arriba.
+
+**Comprobación.** Sobre $(1, 2)$ del piso, el paraboloide está a la altura $1 + 4 = 5$, justo el punto dado.
+
+**Respuesta:** $\boxed{k = 0}$, el paraboloide $\boxed{z = x^2 + y^2}$
+:::
+
+## Resumen
+
+- La gráfica de $f(x, y)$ es la superficie $z = f(x, y)$.
+- Una curva de nivel es $f(x, y) = k$, dibujada en el plano con su valor.
+- Curvas juntas indican que la función cambia rápido.
+- Con tres variables se dibujan superficies de nivel, $f(x, y, z) = k$.

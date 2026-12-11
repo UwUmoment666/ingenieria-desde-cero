@@ -1,0 +1,122 @@
+# Qué es una ecuación diferencial
+
+Hasta ahora resolviste ecuaciones cuya incógnita es un número. En esta unidad la incógnita es una función, y la ecuación no dice cuánto vale sino cómo cambia. Aquí aprendes a reconocer estas ecuaciones, a clasificarlas y a comprobar si una función las cumple.
+
+## La idea
+
+Muchas leyes de la física y de la ingeniería no dicen cuánto vale algo, sino a qué ritmo cambia. La velocidad de un carro es la derivada de su posición; la corriente en un inductor cambia según el voltaje que le aplicas; una población crece más rápido cuanto más grande es. En todos esos casos conoces la derivada en términos de la propia función, y lo que quieres es la función.
+
+:::analogia
+Es como conocer el velocímetro de un carro durante todo el viaje y querer saber dónde está. Con la velocidad y el punto de partida, la posición queda determinada.
+:::
+
+## Cómo se escribe
+
+Una **ecuación diferencial** es una ecuación que contiene una función desconocida y una o más de sus derivadas. Por ejemplo,
+
+$$ y' + 2y = 2x $$
+
+pide una función $y(x)$ tal que su derivada más el doble de ella dé $2x$.
+
+- Si la función depende de una sola variable, es una **ecuación diferencial ordinaria**, o **EDO**. Toda esta materia trata de EDO. Si depende de varias y aparecen derivadas parciales, como $\dfrac{\partial u}{\partial t} = \dfrac{\partial^2 u}{\partial x^2}$, es una ecuación en derivadas parciales, que no se estudia aquí.
+- El **orden** es el de la derivada más alta que aparece. $y' + 2y = 2x$ es de primer orden; $y'' + 9y = 0$, de segundo.
+- Una ecuación es **lineal** si $y$ y sus derivadas aparecen solo a la primera potencia, no se multiplican entre sí ni van dentro de otra función, y sus coeficientes dependen solo de $x$. Si no, es **no lineal**. $y'' + 3y' - y = \sin x$ es lineal; $y\,y' = 1$ no lo es, porque $y$ multiplica a $y'$.
+
+Una **solución** es una función que, al sustituirla con sus derivadas, convierte la ecuación en una igualdad que vale para todo $x$ del intervalo que interesa. Casi siempre no hay una solución sino una familia, con constantes arbitrarias. Una ecuación de primer orden trae una constante; una de segundo, dos.
+
+:::idea
+Una ecuación diferencial pide una función a partir de cómo cambia. Para saber si una función es solución, la sustituyes con sus derivadas y miras si la igualdad se cumple para todo $x$.
+:::
+
+## Ejemplo guiado
+
+**Enunciado.** Comprueba que $y = c\,e^{-2x} + x - \tfrac12$ es solución de $y' + 2y = 2x$ para cualquier constante $c$.
+
+**Paso 1. Deriva.** $y' = -2c\,e^{-2x} + 1$.
+
+**Paso 2. Sustituye en el lado izquierdo.**
+
+$$ y' + 2y = \left(-2c\,e^{-2x} + 1\right) + 2\left(c\,e^{-2x} + x - \tfrac12\right) $$
+
+**Paso 3. Simplifica.** Los términos con $c$ se cancelan: $-2c\,e^{-2x} + 2c\,e^{-2x} = 0$. Queda $1 + 2x - 1 = 2x$.
+
+**Paso 4. Compara.** El lado izquierdo da $2x$, igual que el derecho, para todo $x$ y para todo $c$.
+
+**Comprobación.** Con $c = 0$, $y = x - \tfrac12$: $y' = 1$ y $1 + 2x - 1 = 2x$.
+
+**Respuesta:** $\boxed{\text{Sí es solución, para todo } c}$
+
+Hay infinitas soluciones, una por cada valor de $c$. En la siguiente lección verás cómo un dato elige una sola.
+
+## Errores comunes
+
+:::cuidado
+- **Comprobar en un solo punto.** Que la igualdad se cumpla en $x = 0$ no basta: tiene que cumplirse para todo $x$ del intervalo.
+- **Confundir orden con potencia.** En $(y')^3 + y = 0$ la derivada más alta es la primera: es de primer orden, aunque esté al cubo. Esa potencia la vuelve no lineal.
+- **Creer que una ecuación es lineal porque $x$ aparece en potencias.** $y' + x^2 y = \sin x$ es lineal: lo que importa es cómo aparecen $y$ y sus derivadas, no $x$.
+:::
+
+## En la práctica
+
+:::practica
+La segunda ley de Newton, $m\,\dfrac{dv}{dt} = F$, es una ecuación diferencial, y también las ecuaciones del circuito RC y del circuito RL que ya conoces. Esta materia te da los métodos para resolver muchas de ellas y para entender qué dicen sus soluciones.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+Di el orden de cada ecuación y si es lineal o no lineal: (a) $y' = x^2 y$; (b) $y'' + 3y' - y = \sin x$; (c) $y\,y' = 1$; (d) $y''' + (y')^2 = 0$.
+
+:::solucion
+**Paso 1.** (a) Derivada más alta $y'$; $y$ aparece a la primera potencia con coeficiente $x^2$: orden 1, lineal.
+
+**Paso 2.** (b) Derivada más alta $y''$; todo a la primera potencia: orden 2, lineal.
+
+**Paso 3.** (c) Orden 1; $y$ multiplica a $y'$: no lineal.
+
+**Paso 4.** (d) Derivada más alta $y'''$: orden 3; $(y')^2$ la vuelve no lineal.
+
+**Comprobación.** Las cuatro son ordinarias: solo hay una variable, $x$.
+
+**Respuesta:** $\boxed{\text{(a) 1, lineal; (b) 2, lineal; (c) 1, no lineal; (d) 3, no lineal}}$
+:::
+
+### Ejercicio 2 (nivel 1)
+
+Comprueba que $y = c_1\cos 3x + c_2\sin 3x$ es solución de $y'' + 9y = 0$ para cualesquiera $c_1$ y $c_2$.
+
+:::solucion
+**Paso 1.** $y' = -3c_1\sin 3x + 3c_2\cos 3x$.
+
+**Paso 2.** $y'' = -9c_1\cos 3x - 9c_2\sin 3x = -9y$.
+
+**Paso 3.** $y'' + 9y = -9y + 9y = 0$.
+
+**Comprobación.** Con $c_1 = 1$, $c_2 = 0$: $y = \cos 3x$, $y'' = -9\cos 3x$ y $-9\cos 3x + 9\cos 3x = 0$.
+
+**Respuesta:** $\boxed{\text{Sí es solución}}$
+:::
+
+### Ejercicio 3 (nivel 2)
+
+¿Para qué valores de $r$ es $y = e^{rx}$ solución de $y'' - y' - 6y = 0$?
+
+:::solucion
+**Paso 1.** $y' = r\,e^{rx}$ y $y'' = r^2 e^{rx}$.
+
+**Paso 2.** Sustituye: $r^2 e^{rx} - r\,e^{rx} - 6e^{rx} = e^{rx}(r^2 - r - 6)$.
+
+**Paso 3.** Como $e^{rx}$ nunca es cero, hace falta $r^2 - r - 6 = 0$, es decir, $(r - 3)(r + 2) = 0$.
+
+**Comprobación.** Con $r = 3$: $9 - 3 - 6 = 0$. Con $r = -2$: $4 + 2 - 6 = 0$.
+
+**Respuesta:** $\boxed{r = 3 \ \text{y}\ r = -2}$
+:::
+
+## Resumen
+
+- Una ecuación diferencial tiene como incógnita una función y contiene sus derivadas.
+- Es ordinaria (EDO) si la función depende de una sola variable. Su orden es el de la derivada más alta.
+- Es lineal si $y$ y sus derivadas aparecen a la primera potencia, sin multiplicarse entre sí.
+- Una solución, sustituida, da una igualdad para todo $x$. Suele haber una familia de soluciones con constantes.

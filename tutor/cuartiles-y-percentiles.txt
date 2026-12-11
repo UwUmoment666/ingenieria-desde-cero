@@ -1,0 +1,182 @@
+# Cuartiles, percentiles y puntaje z
+
+"Sacaste 8.5" dice poco; "quedaste por encima del 90 % del curso" dice mucho más. Las **medidas de posición** ubican un dato dentro del conjunto. En esta lección calculas cuartiles y percentiles, el rango intercuartílico, que mide la dispersión de la mitad central, y el puntaje z, que mide la distancia a la media en desviaciones estándar.
+
+## La idea
+
+La mediana parte los datos ordenados en dos mitades. Los **cuartiles** los parten en cuatro cuartos: debajo del primer cuartil, $Q_1$, queda la cuarta parte de los datos; debajo del segundo, $Q_2$, la mitad (es la mediana); y debajo del tercero, $Q_3$, las tres cuartas partes. Los **percentiles** hacen lo mismo en cien partes: debajo del percentil 90 queda el 90 % de los datos.
+
+El **rango intercuartílico**, RIC $= Q_3 - Q_1$, es el ancho de la mitad central de los datos. A diferencia del rango, no lo mueve un dato atípico, porque deja fuera el cuarto más bajo y el más alto.
+
+El **puntaje z** de un dato dice a cuántas desviaciones estándar está de la media, y hacia qué lado. Un $z = 2$ es un dato dos desviaciones por encima de la media; $z = -0.5$, media desviación por debajo.
+
+:::analogia
+Los cuartiles son como los mojones de una carretera puestos donde has recorrido un cuarto, la mitad y tres cuartos del camino. No importa cuánto mida la carretera: el mojón de la mitad siempre está a la mitad.
+:::
+
+## Cómo se escribe
+
+**Percentil $100p$** (con $p$ entre 0 y 1; el cuartil $Q_1$ es $p = 0.25$, $Q_2$ es $p = 0.5$ y $Q_3$ es $p = 0.75$):
+
+1. Ordena los $n$ datos de menor a mayor.
+2. Calcula la posición $(n + 1)p$.
+3. Si la posición es entera, el percentil es ese dato. Si no, interpola entre los dos datos vecinos: con posición $k + d$ ($k$ entero y $d$ la parte decimal), el percentil es $x_{(k)} + d\,\bigl(x_{(k+1)} - x_{(k)}\bigr)$, donde $x_{(k)}$ es el dato que ocupa el lugar $k$ en la lista ordenada.
+4. Si la posición es menor que 1 o mayor que $n$, se toma el primero o el último dato.
+
+**Puntaje z** de un dato $x$:
+
+$$ z = \frac{x - \bar{x}}{s} $$
+
+(con los datos de una población entera, $\mu$ y $\sigma$ en vez de $\bar{x}$ y $s$). No tiene unidades.
+
+![Posición del primer cuartil de la línea A](fig-cuartiles-y-percentiles-01.svg)
+<!-- FIGURA:
+Tipo: ilustración, datos ordenados en una fila, ancho 340.
+Elementos: diez casillas cuadradas iguales en una fila horizontal, pegadas, con los valores 4.6, 4.8, 4.9, 5.0, 5.0, 5.1, 5.2, 5.3, 5.4 y 6.3 centrados. Debajo de cada casilla, su posición: 1 a 10. Entre la casilla 2 y la casilla 3, a tres cuartos del camino desde el centro de la casilla 2 hacia el centro de la casilla 3, una línea vertical discontinua que cruza la fila de casillas.
+Valores: ninguno además de los de las casillas.
+Flechas: una flecha corta con punta, de línea continua, que baja desde el rótulo hasta el extremo superior de la línea discontinua.
+Etiquetas: encima de la flecha, dos renglones: arriba "posición 2.75" y debajo "Q1 = 4.875", con el 1 de Q1 como subíndice.
+-->
+
+:::idea
+Los cuartiles parten los datos ordenados en cuatro partes; se ubican en la posición $(n + 1)p$, interpolando si hace falta. RIC $= Q_3 - Q_1$ y $z = (x - \bar{x})/s$ mide la distancia a la media en desviaciones estándar.
+:::
+
+## Ejemplo guiado
+
+**Enunciado.** Una línea de producción, la línea A, dio diez voltajes, ya ordenados, en V (datos inventados): 4.6, 4.8, 4.9, 5.0, 5.0, 5.1, 5.2, 5.3, 5.4, 6.3. Su media es 5.16 V y su desviación estándar 0.4648 V. Calcula los tres cuartiles, el RIC y el puntaje z del 6.3.
+
+**Paso 1. $Q_1$.** Posición $(10 + 1) \cdot 0.25 = 2.75$: entre el segundo dato (4.8) y el tercero (4.9), a 0.75 del camino. $Q_1 = 4.8 + 0.75 \cdot (4.9 - 4.8) = 4.875$ V.
+
+**Paso 2. $Q_2$.** Posición $11 \cdot 0.5 = 5.5$: entre el quinto (5.0) y el sexto (5.1). $Q_2 = 5.0 + 0.5 \cdot 0.1 = 5.05$ V, que es también la mediana.
+
+**Paso 3. $Q_3$.** Posición $11 \cdot 0.75 = 8.25$: entre el octavo (5.3) y el noveno (5.4). $Q_3 = 5.3 + 0.25 \cdot 0.1 = 5.325$ V.
+
+**Paso 4. RIC y z.** RIC $= 5.325 - 4.875 = 0.45$ V. $z = \dfrac{6.3 - 5.16}{0.4648} \approx 2.453$.
+
+**Comprobación.** La mediana por la regla de "Media, mediana y moda" ($n$ par, promedio de las posiciones 5 y 6) da $(5.0 + 5.1)/2 = 5.05$ V, igual que $Q_2$. Y el 6.3 está más de dos desviaciones por encima de la media, lo que encaja con que se vea lejos de los demás.
+
+**Respuesta:** $Q_1 = 4.875$ V, $Q_2 = 5.05$ V, $Q_3 = 5.325$ V, $\boxed{\text{RIC} = 0.45\ \text{V}}$ y $z = 2.45$.
+
+## Errores comunes
+
+:::cuidado
+- **No ordenar los datos.** La posición se cuenta en la lista ordenada.
+- **Confundir la posición con el valor.** 2.75 es un lugar en la lista, no un voltaje.
+- **Esperar que todos los programas den lo mismo.** Hay varios métodos para los cuartiles. Este sitio usa $(n + 1)p$; tu calculadora o Excel pueden usar otro y dar números un poco distintos con pocos datos.
+- **Olvidar el signo de z.** Un dato por debajo de la media tiene $z$ negativo.
+- **Comparar datos de grupos distintos por su valor.** Un 80 en un examen difícil puede ser mejor que un 85 en uno fácil; el puntaje z permite compararlos.
+:::
+
+## En la práctica
+
+:::practica
+En R, `quantile(x, type = 6)` usa el método $(n + 1)p$ de esta lección, y `IQR(x, type = 6)` da el RIC. Sin `type`, R usa otro método (el 7) y puede dar otros cuartiles con pocos datos. El puntaje z se calcula con `mean` y `sd`. Los percentiles se usan, por ejemplo, para fijar una especificación: "el 95 % de las piezas debe pesar menos de tanto".
+:::
+
+```r
+linea_a <- c(4.6, 4.8, 4.9, 5, 5, 5.1, 5.2, 5.3, 5.4, 6.3)
+quantile(linea_a, type = 6)
+IQR(linea_a, type = 6)
+(6.3 - mean(linea_a)) / sd(linea_a)
+```
+
+```salida
+   0%   25%   50%   75%  100% 
+4.600 4.875 5.050 5.325 6.300 
+[1] 0.45
+[1] 2.452889
+```
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+Calcula los tres cuartiles de 3, 7, 5, 9, 5, 6, 7.
+
+:::solucion
+**Paso 1.** Ordenados: 3, 5, 5, 6, 7, 7, 9, con $n = 7$ y $n + 1 = 8$.
+
+**Paso 2.** Posiciones: $8 \cdot 0.25 = 2$, $8 \cdot 0.5 = 4$ y $8 \cdot 0.75 = 6$. Son enteras: $Q_1 = 5$, $Q_2 = 6$ y $Q_3 = 7$.
+
+**Comprobación.** Debajo de $Q_1 = 5$ (posición 2) queda un dato de siete, y encima de $Q_3 = 7$ (posición 6) queda otro: los extremos son simétricos.
+
+**Respuesta:** $\boxed{Q_1 = 5,\ Q_2 = 6,\ Q_3 = 7}$.
+:::
+
+### Ejercicio 2 (nivel 1)
+
+Las notas de un examen tienen media 70 y desviación estándar 8. ¿Cuál es el puntaje z de una nota de 86? ¿Y el de una de 62?
+
+:::solucion
+**Paso 1.** $z = \dfrac{86 - 70}{8} = 2$.
+
+**Paso 2.** $z = \dfrac{62 - 70}{8} = -1$.
+
+**Comprobación.** $70 + 2 \cdot 8 = 86$ y $70 - 1 \cdot 8 = 62$.
+
+**Respuesta:** $\boxed{z = 2}$ para 86 y $z = -1$ para 62.
+:::
+
+### Ejercicio 3 (nivel 2)
+
+Doce mediciones de ruido, en dB y ordenadas (datos inventados), son 21, 23, 24, 26, 27, 27, 29, 30, 32, 33, 35, 38. Calcula el percentil 90.
+
+:::solucion
+**Paso 1.** $p = 0.90$ y la posición es $(12 + 1) \cdot 0.90 = 11.7$.
+
+**Paso 2.** Entre el dato 11 (35) y el 12 (38), a 0.7 del camino: $35 + 0.7 \cdot (38 - 35) = 37.1$ dB.
+
+**Comprobación.** Queda entre 35 y 38, y más cerca de 38, como pide una posición de 11.7.
+
+**Respuesta:** el percentil 90 es $\boxed{37.1\ \text{dB}}$.
+:::
+
+### Ejercicio 4 (nivel 2)
+
+Este programa calcula dos veces los cuartiles de los tiempos de carga de ocho baterías, en minutos. ¿Por qué no coinciden? ¿Cuáles corresponden al método de este sitio? Comprueba $Q_1$ a mano.
+
+```r
+carga <- c(52, 48, 55, 50, 47, 53, 49, 54)  # min
+quantile(carga)
+quantile(carga, type = 6)
+```
+
+```salida
+   0%   25%   50%   75%  100% 
+47.00 48.75 51.00 53.25 55.00 
+   0%   25%   50%   75%  100% 
+47.00 48.25 51.00 53.75 55.00 
+```
+
+:::solucion
+**Paso 1.** La primera llamada no dice `type`, así que R usa su método por omisión; la segunda usa `type = 6`, que es el $(n + 1)p$ de este sitio. Con pocos datos, los métodos se separan en los cuartiles, aunque coinciden en la mediana (51), el mínimo y el máximo.
+
+**Paso 2.** Ordenados: 47, 48, 49, 50, 52, 53, 54, 55. Posición de $Q_1$: $9 \cdot 0.25 = 2.25$, entre 48 y 49: $48 + 0.25 \cdot 1 = 48.25$ min.
+
+**Comprobación.** Es el 48.25 de la columna `25%` de la segunda salida. $Q_3$: posición $9 \cdot 0.75 = 6.75$, $53 + 0.75 \cdot 1 = 53.75$, también como la segunda.
+
+**Respuesta:** son dos métodos distintos; los de este sitio son los de `type = 6`, con $\boxed{Q_1 = 48.25\ \text{min}}$ y $Q_3 = 53.75$ min.
+:::
+
+### Ejercicio 5 (nivel 3)
+
+Ana sacó 82 en un examen con media 75 y desviación 5. Luis sacó 70 en otro examen con media 60 y desviación 8. (a) ¿Quién tuvo mejor resultado en relación con su grupo? (b) ¿Qué nota habría necesitado Luis para quedar igual que Ana?
+
+:::solucion
+**Paso 1 (a).** Ana: $z = \dfrac{82 - 75}{5} = 1.4$. Luis: $z = \dfrac{70 - 60}{8} = 1.25$. Ana quedó más arriba dentro de su grupo, aunque los dos están por encima de su media.
+
+**Paso 2 (b).** Luis necesitaba $z = 1.4$: $x = 60 + 1.4 \cdot 8 = 71.2$.
+
+**Comprobación.** $\dfrac{71.2 - 60}{8} = 1.4$.
+
+**Respuesta:** (a) Ana ($z = 1.4$ contra 1.25); (b) $\boxed{71.2}$.
+:::
+
+## Resumen
+
+- Percentil $100p$: posición $(n + 1)p$ en los datos ordenados, con interpolación entre vecinos.
+- $Q_1$, $Q_2$ (la mediana) y $Q_3$ son los percentiles 25, 50 y 75.
+- RIC $= Q_3 - Q_1$: el ancho de la mitad central, sin efecto de los atípicos.
+- $z = (x - \bar{x})/s$: cuántas desviaciones estándar sobre o bajo la media.
+- En R, `quantile(x, type = 6)`; sin `type` sale otro método.

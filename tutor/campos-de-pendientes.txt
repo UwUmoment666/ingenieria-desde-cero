@@ -1,0 +1,120 @@
+# Campos de pendientes
+
+Muchas ecuaciones diferenciales no se pueden resolver con una fórmula, y aun así puedes saber cómo se comportan sus soluciones. En esta lección aprendes a hacerlo con un dibujo: el campo de pendientes.
+
+## La idea
+
+La ecuación $y' = f(x, y)$ dice, en cada punto del plano, cuál es la pendiente de la solución que pasa por ahí. Si dibujas en muchos puntos una rayita con esa pendiente, las soluciones aparecen solas: son las curvas que siguen las rayitas.
+
+:::analogia
+Es como un río visto desde arriba con flechitas que marcan hacia dónde va el agua en cada punto. Si sueltas una hoja, no necesitas una fórmula para saber por dónde se irá: sigue las flechitas.
+:::
+
+## Cómo se escribe
+
+Un **campo de pendientes** de $y' = f(x, y)$ es un dibujo con una rayita corta en cada punto de una malla, con pendiente $f(x, y)$. En algunos libros se llama campo de direcciones. Una solución es una curva que en cada punto es tangente a la rayita de ese punto. Una condición inicial $y(x_0) = y_0$ dice desde dónde empieza a seguirlas.
+
+Dos herramientas ayudan a dibujarlo y a leerlo:
+
+- Las **isoclinas** son las curvas donde la pendiente vale lo mismo: $f(x, y) = m$. Sobre una isoclina todas las rayitas son paralelas.
+- Si $f$ depende solo de $y$, los valores de $y$ donde $f(y) = 0$ dan soluciones constantes, rectas horizontales que se llaman **equilibrios**.
+
+:::idea
+La ecuación $y' = f(x, y)$ da la pendiente en cada punto. Dibujando esas pendientes y siguiéndolas, ves cómo son las soluciones sin resolver la ecuación.
+:::
+
+## Ejemplo guiado
+
+**Enunciado.** Estudia $y' = x - y$ con su campo de pendientes. ¿Hay alguna solución que sea una recta?
+
+**Paso 1. Isoclinas.** La pendiente vale $m$ donde $x - y = m$, es decir, sobre la recta $y = x - m$. Las isoclinas son rectas paralelas de pendiente 1. Sobre $y = x$ las rayitas son horizontales ($m = 0$); sobre $y = x - 2$, tienen pendiente 2.
+
+**Paso 2. Una isoclina especial.** Sobre la isoclina $m = 1$, la recta $y = x - 1$, las rayitas tienen pendiente 1, la misma que la recta. La recta sigue sus propias rayitas: es una solución.
+
+**Paso 3. Las demás.** Por encima de $y = x - 1$ la pendiente es menor que 1, y por debajo es mayor. Por eso las otras soluciones se acercan a la recta hacia la derecha.
+
+**Comprobación.** Con $y = x - 1$: $y' = 1$ y $x - (x - 1) = 1$.
+
+**Respuesta:** $\boxed{y = x - 1 \text{ es solución, y las demás se le acercan}}$
+
+![Campo de pendientes de y' = x − y con tres soluciones](fig-campos-de-pendientes-01.svg)
+<!-- FIGURA:
+Tipo: gráfica, ancho 340. Ejes x e y que se cruzan en el origen, x de -2 a 3 e y de -3 a 3, misma escala, sin unidad. Marcas en los enteros, con números.
+Elementos: el campo de pendientes de y' = x − y: en cada punto de la malla x = -2, -1.5, ..., 3 e y = -3, -2.5, ..., 3 (de 0.5 en 0.5, 143 puntos), una rayita corta centrada en el punto, toda de la misma longitud (unos 0.3 de unidad), con pendiente x − y, en gris. Encima, tres curvas continuas y suaves, en negro, del mismo grosor, recortadas a la ventana: (a) la recta y = x − 1, de (-2, -3) a (3, 2); (b) y = x − 1 + e^(−x), que pasa por (-1, 0.72), (0, 0), (1, 0.37), (2, 1.14), (3, 2.05) y entra a la ventana por arriba cerca de x = -1.75; (c) y = x − 1 + 2e^(−x), que pasa por (-0.5, 1.80), (0, 1), (1, 0.74), (2, 1.27), (3, 2.10) y entra por arriba cerca de x = -0.9. Tres puntos rellenos sobre el eje y: (0, -1), (0, 0) y (0, 1).
+Valores: ninguno aparte de los puntos dados.
+Flechas: ninguna.
+Etiquetas: junto a cada punto relleno, a su izquierda, su condición inicial: "y(0) = −1", "y(0) = 0", "y(0) = 1". Letras x e y junto a los extremos de los ejes.
+-->
+
+En la figura, las soluciones que empiezan en $y(0) = 0$ y $y(0) = 1$ bajan primero y después se pegan a la recta $y = x - 1$, que es la solución de $y(0) = -1$.
+
+## Errores comunes
+
+:::cuidado
+- **Dibujar flechas en vez de rayitas.** La rayita da una pendiente, no un sentido. La solución se recorre hacia la derecha porque $x$ crece.
+- **Hacer que dos soluciones se crucen.** Si $f$ y $\partial f/\partial y$ son continuas, por cada punto pasa una sola solución: dos curvas del dibujo no pueden cortarse.
+- **Confundir la isoclina con una solución.** Una isoclina es donde la pendiente vale $m$; solo es solución si su propia pendiente también es $m$, como $y = x - 1$ en el ejemplo.
+:::
+
+## En la práctica
+
+:::practica
+Un programa de cálculo dibuja el campo en segundos y sigue las rayitas paso a paso desde el dato inicial: avanza un poco en $x$, sube o baja según la pendiente, y repite. Así trabajan los métodos numéricos, que resuelven en la computadora las ecuaciones que no tienen fórmula.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+Para $y' = y(2 - y)$, halla los equilibrios y di si la solución con $y(0) = 1$ sube o baja, y hacia qué valor va.
+
+:::solucion
+**Paso 1.** $y(2 - y) = 0$ en $y = 0$ y en $y = 2$: son los equilibrios.
+
+**Paso 2. Signo de la pendiente.** Entre 0 y 2, $y > 0$ y $2 - y > 0$: la pendiente es positiva y las soluciones suben. Encima de 2 es negativa (bajan) y debajo de 0 también (bajan).
+
+**Paso 3.** La solución con $y(0) = 1$ está entre los equilibrios: sube, y como no puede cruzar la recta $y = 2$, se acerca a ella.
+
+**Comprobación.** En $y = 1$ la pendiente es $1 \cdot 1 = 1 > 0$; en $y = 1.9$, $1.9 \cdot 0.1 = 0.19$, cada vez más plana.
+
+**Respuesta:** $\boxed{y = 0 \text{ y } y = 2;\ \text{sube hacia } 2}$
+:::
+
+### Ejercicio 2 (nivel 2)
+
+Para $y' = x^2 + y^2$, describe las isoclinas. ¿Puede bajar alguna solución?
+
+:::solucion
+**Paso 1.** La pendiente vale $m$ donde $x^2 + y^2 = m$: circunferencias centradas en el origen, de radio $\sqrt m$, para $m > 0$.
+
+**Paso 2.** Cuanto más lejos del origen, más grande la pendiente: rayitas cada vez más empinadas.
+
+**Paso 3.** $x^2 + y^2 \ge 0$ siempre: ninguna rayita tiene pendiente negativa, así que ninguna solución baja. Solo en el origen la pendiente es 0.
+
+**Comprobación.** En $(1, 0)$ la pendiente es 1; en $(1, 1)$, 2; en $(0, 2)$, 4.
+
+**Respuesta:** $\boxed{\text{Circunferencias } x^2 + y^2 = m;\ \text{ninguna solución baja}}$
+:::
+
+### Ejercicio 3 (nivel 2)
+
+En el campo de $y' = x - y$, ¿qué hace a la larga la solución con $y(0) = 3$?
+
+:::solucion
+**Paso 1.** El punto $(0, 3)$ está encima de la recta $y = x - 1$.
+
+**Paso 2.** Encima de esa recta $y > x - 1$, así que $y' = x - y < 1$: la curva sube más despacio que la recta, que tiene pendiente 1. La distancia entre las dos se achica.
+
+**Paso 3.** No puede cruzarla, porque por cada punto pasa una sola solución. Se acerca a ella desde arriba.
+
+**Comprobación.** En $(0, 3)$ la pendiente es $-3$: al principio baja, como las curvas de la figura que empiezan arriba.
+
+**Respuesta:** $\boxed{\text{Se acerca a } y = x - 1 \text{ desde arriba}}$
+:::
+
+## Resumen
+
+- El campo de pendientes dibuja en cada punto una rayita con la pendiente $f(x, y)$.
+- Las soluciones son las curvas que siguen las rayitas; el dato inicial dice dónde empieza cada una.
+- Las isoclinas $f(x, y) = m$ son las curvas con rayitas paralelas.
+- Si $f$ depende solo de $y$, los ceros de $f$ son equilibrios, soluciones constantes.

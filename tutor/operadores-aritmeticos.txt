@@ -1,0 +1,256 @@
+# Operadores aritméticos y orden de las operaciones
+
+Ya sumas, restas, multiplicas y divides en Python. En esta lección completas la lista con la potencia, la división entera y el residuo, y ves en qué orden calcula Python una expresión con varias operaciones.
+
+## La idea
+
+Un **operador** es el símbolo de una operación. Python tiene siete para hacer cuentas, y respeta el mismo orden que en matemáticas: primero potencias, después multiplicaciones y divisiones, al final sumas y restas. Los paréntesis cambian ese orden.
+
+Dos operadores son nuevos y muy útiles: la **división entera**, que se queda solo con la parte entera, y el **residuo**, lo que sobra de esa división.
+
+:::analogia
+Repartes 17 caramelos entre 5 personas. A cada una le tocan 3 caramelos enteros (la división entera) y te sobran 2 (el residuo). Nadie recibe 3.4 caramelos.
+:::
+
+## Cómo se escribe
+
+| Operador | Qué hace | Ejemplo y resultado |
+|---|---|---|
+| `+` | suma | `7 + 2` da `9` |
+| `-` | resta | `7 - 2` da `5` |
+| `*` | multiplicación | `7 * 2` da `14` |
+| `/` | división | `7 / 2` da `3.5` |
+| `//` | división entera | `7 // 2` da `3` |
+| `%` | residuo | `7 % 2` da `1` |
+| `**` | potencia | `7 ** 2` da `49` |
+
+El orden de las operaciones:
+
+1. Lo que está entre paréntesis.
+2. Las potencias, `**`.
+3. `*`, `/`, `//` y `%`, de izquierda a derecha.
+4. `+` y `-`, de izquierda a derecha.
+
+Así, `2 + 3 * 4` da 14, porque la multiplicación va primero, y `(2 + 3) * 4` da 20.
+
+:::idea
+`//` da la parte entera de una división y `%` lo que sobra. Python calcula primero potencias, después multiplicaciones y divisiones, y al final sumas y restas; los paréntesis cambian ese orden.
+:::
+
+### Para qué sirve el residuo
+
+`n % 2` da 0 si `n` es par y 1 si es impar. Y `//` junto con `%` sirve para pasar una cantidad a unidades más grandes: segundos a minutos y horas, centavos a dólares.
+
+## Ejemplo guiado
+
+**Enunciado.** Un experimento duró 3725 s. Muestra cuántas horas, minutos y segundos son.
+
+**Paso 1. Horas.** Una hora tiene 3600 s. Las horas enteras son `3725 // 3600`, que da 1.
+
+**Paso 2. Lo que queda.** Lo que sobra después de las horas es `3725 % 3600`, que da 125 s. Los minutos enteros de esos 125 s son `125 // 60`, que da 2.
+
+**Paso 3. Segundos.** Los segundos que sobran después de los minutos son `3725 % 60`, que da 5: quitar las horas enteras no cambia lo que sobra al dividir entre 60, porque 3600 es múltiplo de 60. El programa completo:
+
+```python
+duracion = 3725  # s
+horas = duracion // 3600
+minutos = duracion % 3600 // 60
+segundos = duracion % 60
+print(horas)
+print(minutos)
+print(segundos)
+```
+
+```salida
+1
+2
+5
+```
+
+En `duracion % 3600 // 60`, el `%` y el `//` tienen el mismo nivel y se hacen de izquierda a derecha: primero el residuo y después la división entera.
+
+**Comprobación.** $1 \cdot 3600 + 2 \cdot 60 + 5 = 3600 + 120 + 5 = 3725$ s.
+
+**Respuesta:** 3725 s son 1 h, 2 min y 5 s.
+
+## Errores comunes
+
+:::cuidado
+- **Olvidar los paréntesis en un promedio.** `a + b / 2` divide solo `b`. El promedio es `(a + b) / 2`.
+- **Usar `^` para la potencia.** En Python la potencia es `**`. El `^` existe, pero hace otra cosa.
+- **Esperar que `//` redondee.** `7 // 2` da 3, no 4: se queda con la parte de abajo. Con negativos también va hacia abajo: `-7 // 2` da `-4`.
+- **Confundir `%` con un porcentaje.** En Python, `%` entre dos números es el residuo.
+:::
+
+## En la práctica
+
+:::practica
+El residuo aparece en muchos programas: para saber si un número es par, para repartir tareas en turnos, para dar vuelta a un contador que vuelve a cero, como las horas de un reloj de 24 horas. Y los paréntesis son la diferencia entre una fórmula bien programada y un resultado equivocado sin ningún mensaje de error: Python no sabe qué fórmula querías escribir.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+¿Qué muestra este programa?
+
+```python
+print(17 // 5)
+print(17 % 5)
+print(2 ** 10)
+```
+
+:::solucion
+**Paso 1.** 17 entre 5 da 3 enteros y sobran 2.
+
+**Paso 2.** $2^{10} = 1024$.
+
+**Comprobación.** $3 \cdot 5 + 2 = 17$.
+
+**Respuesta:**
+
+```salida
+3
+2
+1024
+```
+:::
+
+### Ejercicio 2 (nivel 1)
+
+¿Qué muestra este programa? En una potencia de potencias, Python calcula de derecha a izquierda.
+
+```python
+print(2 + 3 * 4)
+print((2 + 3) * 4)
+print(2 ** 3 ** 2)
+```
+
+:::solucion
+**Paso 1.** En la primera línea va primero la multiplicación: $2 + 12 = 14$.
+
+**Paso 2.** En la segunda, el paréntesis: $5 \cdot 4 = 20$.
+
+**Paso 3.** En la tercera, de derecha a izquierda: primero $3^2 = 9$ y después $2^9 = 512$.
+
+**Comprobación.** Si fuera de izquierda a derecha, daría $(2^3)^2 = 64$, que no es lo que muestra Python.
+
+**Respuesta:**
+
+```salida
+14
+20
+512
+```
+:::
+
+### Ejercicio 3 (nivel 2)
+
+Este programa debía mostrar el promedio de dos notas, 70 y 90, pero muestra otra cosa. Encuentra el error y corrígelo.
+
+```python
+nota1 = 70
+nota2 = 90
+promedio = nota1 + nota2 / 2
+print(promedio)
+```
+
+```salida
+115.0
+```
+
+:::solucion
+**Paso 1.** La división va antes que la suma: Python calcula `90 / 2 = 45.0` y después `70 + 45.0 = 115.0`.
+
+**Paso 2.** La suma tiene que ir entre paréntesis:
+
+```python
+nota1 = 70
+nota2 = 90
+promedio = (nota1 + nota2) / 2
+print(promedio)
+```
+
+```salida
+80.0
+```
+
+**Comprobación.** $(70 + 90)/2 = 160/2 = 80$, que está entre las dos notas, como todo promedio.
+
+**Respuesta:** faltan los paréntesis: `(nota1 + nota2) / 2`, que da `80.0`.
+:::
+
+### Ejercicio 4 (nivel 2)
+
+¿Qué muestra este programa?
+
+```python
+print(14 % 2)
+print(9 % 2)
+print(-7 // 2)
+print(-7 % 2)
+```
+
+:::solucion
+**Paso 1.** 14 es par: el residuo entre 2 es 0. 9 es impar: el residuo es 1.
+
+**Paso 2.** $-7/2 = -3.5$, y `//` va hacia abajo: $-4$. El residuo es lo que falta para llegar a $-7$: $-7 - (-4) \cdot 2 = -7 + 8 = 1$.
+
+**Comprobación.** $(-4) \cdot 2 + 1 = -7$.
+
+**Respuesta:**
+
+```salida
+0
+1
+-4
+1
+```
+:::
+
+### Ejercicio 5 (nivel 3)
+
+Dos resistores de 2 kΩ y 3 kΩ están en paralelo. Su resistencia equivalente es $R = \dfrac{R_1 \cdot R_2}{R_1 + R_2}$.
+
+a) Escribe un programa que la calcule con los valores en ohmios y la muestre.
+
+b) ¿Qué mostraría si se olvidan los paréntesis del denominador?
+
+:::solucion
+**Paso 1 (literal a).** Los valores en Ω, sin prefijo, y el denominador entre paréntesis:
+
+```python
+r1 = 2000  # Ω
+r2 = 3000  # Ω
+r_paralelo = r1 * r2 / (r1 + r2)  # Ω
+print(r_paralelo)
+```
+
+```salida
+1200.0
+```
+
+**Paso 2 (literal b).** Sin paréntesis, `r1 * r2 / r1 + r2` se calcula de izquierda a derecha: $2000 \cdot 3000 = 6 \times 10^{6}$, entre 2000 da 3000, y más 3000 da 6000.
+
+```python
+r1 = 2000  # Ω
+r2 = 3000  # Ω
+print(r1 * r2 / r1 + r2)
+```
+
+```salida
+6000.0
+```
+
+**Comprobación.** La resistencia en paralelo tiene que ser menor que la menor de las dos: 1200 Ω es menor que 2000 Ω, y 6000 Ω no, así que es el resultado equivocado.
+
+**Respuesta:** a) $\boxed{R = 1200\ \Omega = 1.2\ \text{k}\Omega}$. b) mostraría `6000.0`, un resultado sin sentido.
+:::
+
+## Resumen
+
+- Los operadores aritméticos son `+`, `-`, `*`, `/`, `//` (división entera), `%` (residuo) y `**` (potencia).
+- Orden: paréntesis, potencias, después `*`, `/`, `//` y `%`, y al final `+` y `-`, de izquierda a derecha.
+- `n % 2` da 0 si `n` es par y 1 si es impar.
+- `//` y `%` juntos pasan una cantidad a unidades más grandes, como segundos a horas y minutos.
+- Un paréntesis que falta no da error: da un resultado equivocado.

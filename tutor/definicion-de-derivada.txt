@@ -1,0 +1,177 @@
+# Definición de la derivada
+
+En esta lección el límite de la lección anterior recibe su nombre: la derivada. Aprendes a calcularla en un punto, a verla como una función nueva que da la pendiente en cada punto, y a escribirla de las dos maneras que usa el cálculo, con prima y con la notación de Leibniz.
+
+## La idea
+
+En "Recta tangente y razón de cambio" calculaste la pendiente de $x^2$ en $x = 1$ y en $x = 3$, una por una. Si haces la cuenta con un $x$ cualquiera, sale una fórmula que da la pendiente en todos los puntos a la vez. Esa fórmula es otra función: la derivada.
+
+:::analogia
+Es como el velocímetro de un carro. El cuentakilómetros dice dónde estás; el velocímetro dice qué tan rápido cambia eso en cada momento. La función es el cuentakilómetros y la derivada es el velocímetro: una función nueva, sacada de la primera, que mide su ritmo de cambio.
+:::
+
+## Cómo se escribe
+
+### En un punto
+
+La **derivada de $f$ en $a$** es
+
+$$ f'(a) = \lim_{h \to 0} \frac{f(a + h) - f(a)}{h} $$
+
+si el límite existe. Entonces se dice que $f$ es **derivable** en $a$ (en otros libros, diferenciable). $f'(a)$ es la pendiente de la tangente en $(a, f(a))$ y la razón de cambio instantánea de $f$ en $a$.
+
+### Como función
+
+Si se deja $x$ libre en lugar de $a$, sale una función nueva:
+
+$$ f'(x) = \lim_{h \to 0} \frac{f(x + h) - f(x)}{h} $$
+
+Su dominio son los $x$ donde el límite existe. Para calcular $f'(a)$, se sustituye $a$ en $f'(x)$.
+
+### Las dos notaciones
+
+- **Prima:** $f'(x)$, $f'(2)$. Se usa cuando la función tiene nombre. Se lee "efe prima de equis".
+- **Leibniz:** si $y = f(x)$, la derivada es $\dfrac{dy}{dx}$, que se lee "de ye de equis". Recuerda de dónde sale: un cambio pequeño de $y$ entre un cambio pequeño de $x$. No es una fracción de dos números, sino el límite de una. Para derivar una expresión se escribe $\dfrac{d}{dx}\left[x^2 + 1\right]$. En un punto: $\dfrac{dy}{dx}\Big|_{x=2}$.
+
+Las dos dicen lo mismo: $f'(x) = \dfrac{dy}{dx}$.
+
+### Cómo se calcula
+
+1. Escribe $f(x + h)$ sustituyendo $x + h$ en cada $x$.
+2. Resta $f(x)$ y simplifica hasta que todo el numerador tenga el factor $h$. Si hay una raíz, usa el conjugado; si hay fracciones, común denominador.
+3. Cancela la $h$ y haz $h \to 0$.
+
+:::idea
+$f'(x) = \lim_{h \to 0} \dfrac{f(x + h) - f(x)}{h}$ es una función que da, en cada $x$, la pendiente de la tangente. Se escribe $f'(x)$ o $\dfrac{dy}{dx}$. Para calcularla con la definición, se simplifica hasta cancelar la $h$.
+:::
+
+## Ejemplo guiado
+
+**Enunciado.** a) Halla $f'(x)$ para $f(x) = x^2 - 3x$ y calcula $f'(2)$. b) Halla $\dfrac{dy}{dx}$ para $y = \dfrac{1}{x}$.
+
+**Paso 1. a), $f(x + h)$.** $(x + h)^2 - 3(x + h) = x^2 + 2xh + h^2 - 3x - 3h$.
+
+**Paso 2. a), restar.** $f(x + h) - f(x) = 2xh + h^2 - 3h = h(2x + h - 3)$.
+
+**Paso 3. a), cancelar y límite.** $\dfrac{h(2x + h - 3)}{h} = 2x + h - 3 \to 2x - 3$. Así $f'(x) = 2x - 3$ y $f'(2) = 1$.
+
+**Paso 4. b), restar con común denominador.**
+
+$$ \frac{1}{x + h} - \frac{1}{x} = \frac{x - (x + h)}{x(x + h)} = \frac{-h}{x(x + h)} $$
+
+**Paso 5. b), dividir entre $h$ y límite.** $\dfrac{-1}{x(x + h)} \to -\dfrac{1}{x^2}$.
+
+**Comprobación.** a) Con $h = 0.001$ en $x = 2$: $f(2.001) = 4.004001 - 6.003 = -1.998999$ y $f(2) = -2$; el cociente es $\frac{0.001001}{0.001} = 1.001$. b) En $x = 1$ la fórmula da $-1$. Con $h = 0.001$: $\dfrac{1/1.001 - 1}{0.001} \approx -0.999$.
+
+**Respuesta:** a) $\boxed{f'(x) = 2x - 3,\ f'(2) = 1}$. b) $\boxed{\dfrac{dy}{dx} = -\dfrac{1}{x^2}}$
+
+## Errores comunes
+
+:::cuidado
+- **Escribir $f(x + h) = f(x) + h$.** Hay que sustituir $x + h$ en cada $x$ de la fórmula.
+- **Olvidar restar $f(x)$ entero.** Con $f(x) = x^2 - 3x$, se resta todo: $-(x^2 - 3x)$.
+- **Tratar $\dfrac{dy}{dx}$ como $d$ por $y$ entre $d$ por $x$.** Es un solo símbolo; la $d$ no se cancela.
+- **Calcular $f'(2)$ como la derivada de $f(2)$.** $f(2)$ es un número, y la derivada de un número es 0. Primero se deriva y después se sustituye.
+:::
+
+## En la práctica
+
+:::practica
+Calcular derivadas con la definición es lento. En las lecciones siguientes aprendes reglas que dan el resultado en una línea. Pero todas salen de esta definición, y es la que usan los programas cuando derivan números medidos: toman un $h$ pequeño y calculan el cociente, sin hacer el límite.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+Con la definición, deriva $f(x) = 5x + 2$.
+
+:::solucion
+**Paso 1.** $f(x + h) - f(x) = 5x + 5h + 2 - 5x - 2 = 5h$.
+
+**Paso 2.** $\dfrac{5h}{h} = 5$, y el límite es 5.
+
+**Comprobación.** Es una recta de pendiente 5: su tangente es ella misma.
+
+**Respuesta:** $\boxed{f'(x) = 5}$
+:::
+
+### Ejercicio 2 (nivel 1)
+
+Con la definición, deriva $f(x) = x^3$.
+
+:::solucion
+**Paso 1.** $(x + h)^3 = x^3 + 3x^2h + 3xh^2 + h^3$.
+
+**Paso 2.** $f(x + h) - f(x) = 3x^2h + 3xh^2 + h^3 = h(3x^2 + 3xh + h^2)$.
+
+**Paso 3.** Cancelar y límite: $3x^2$.
+
+**Comprobación.** En $x = 1$ da 3, y en "Recta tangente y razón de cambio" la secante de 1 a 2 tenía pendiente 7, mayor, porque la curva se empina.
+
+**Respuesta:** $\boxed{f'(x) = 3x^2}$
+:::
+
+### Ejercicio 3 (nivel 2)
+
+Con la definición, deriva $f(x) = \sqrt{x}$ y calcula $f'(4)$.
+
+:::solucion
+**Paso 1.** $\dfrac{\sqrt{x + h} - \sqrt{x}}{h}$ da $\frac{0}{0}$. Conjugado:
+
+$$ \frac{(x + h) - x}{h\left(\sqrt{x + h} + \sqrt{x}\right)} = \frac{1}{\sqrt{x + h} + \sqrt{x}} $$
+
+**Paso 2.** Límite: $\dfrac{1}{2\sqrt{x}}$, para $x > 0$.
+
+**Paso 3.** $f'(4) = \dfrac{1}{2 \cdot 2} = \dfrac{1}{4}$.
+
+**Comprobación.** $\dfrac{\sqrt{4.001} - 2}{0.001} \approx 0.24998$.
+
+**Respuesta:** $\boxed{f'(x) = \dfrac{1}{2\sqrt{x}},\ f'(4) = \dfrac{1}{4}}$
+:::
+
+### Ejercicio 4 (nivel 2)
+
+Con la definición, deriva $f(x) = \dfrac{1}{x + 1}$.
+
+:::solucion
+**Paso 1. Común denominador.** $\dfrac{1}{x + h + 1} - \dfrac{1}{x + 1} = \dfrac{-h}{(x + h + 1)(x + 1)}$.
+
+**Paso 2. Dividir entre $h$ y límite.** $\dfrac{-1}{(x + h + 1)(x + 1)} \to -\dfrac{1}{(x + 1)^2}$.
+
+**Comprobación.** Es la derivada de $\frac{1}{x}$ corrida 1 a la izquierda, como la gráfica.
+
+**Respuesta:** $\boxed{f'(x) = -\dfrac{1}{(x + 1)^2}}$
+:::
+
+### Ejercicio 5 (nivel 3)
+
+Halla la recta tangente a $y = \sqrt{x}$ en $x = 4$.
+
+:::solucion
+**Paso 1. Punto.** $\sqrt{4} = 2$: $(4, 2)$.
+
+**Paso 2. Pendiente.** Del ejercicio 3, $\dfrac{dy}{dx}\Big|_{x=4} = \dfrac{1}{4}$.
+
+**Paso 3. Recta.** $y - 2 = \dfrac{1}{4}(x - 4)$, es decir, $y = \dfrac{x}{4} + 1$.
+
+![La curva y = √x con su tangente en (4, 2)](fig-definicion-de-derivada-01.svg)
+<!-- FIGURA:
+Tipo: gráfica, ancho 340.
+Elementos: eje x de 0 a 9 con marcas en 2, 4, 6 y 8. Eje y de 0 a 4 con marcas en 1, 2 y 3. La curva y = √x en línea continua, de x = 0 a x = 9. La tangente y = x/4 + 1 en línea discontinua, de x = 0 a x = 9. Punto marcado en (4, 2). Comprobación: la curva pasa por (1, 1) y (9, 3); la tangente corta el eje y en (0, 1) y pasa por (8, 3), por encima de la curva salvo en (4, 2).
+Valores: las marcas de los ejes llevan sus números.
+Flechas: ninguna, salvo las puntas de los ejes.
+Etiquetas: "(4, 2)" junto al punto, debajo a la derecha. "y = √x" junto a la curva, cerca de (8, 2.6). "y = x/4 + 1" junto a la tangente, cerca de (7, 3.3). Ejes con su letra junto a la punta.
+-->
+
+**Comprobación.** Cerca del punto, la recta y la curva casi coinciden: en $x = 4.4$, la recta da 2.1 y $\sqrt{4.4} \approx 2.0976$.
+
+**Respuesta:** $\boxed{y = \dfrac{x}{4} + 1}$
+:::
+
+## Resumen
+
+- $f'(a) = \lim_{h \to 0} \dfrac{f(a + h) - f(a)}{h}$: pendiente de la tangente y razón de cambio en $a$.
+- Con $x$ libre, $f'(x)$ es una función nueva, la derivada.
+- Se escribe $f'(x)$ o $\dfrac{dy}{dx}$; para una expresión, $\dfrac{d}{dx}[\ldots]$.
+- Con la definición: sustituir $x + h$, restar, cancelar $h$ y hacer el límite.

@@ -1,0 +1,169 @@
+# Problemas de mezclas
+
+En un tanque entra salmuera por un tubo y sale mezcla por otro. ¿Cuánta sal hay en cada momento? Es un problema clásico porque obliga a plantear la ecuación diferencial a partir de una idea simple, y la ecuación que sale es lineal.
+
+## La idea
+
+La sal del tanque cambia por dos razones: entra sal con el líquido que llega y sale sal con el que se va. El ritmo de cambio es la diferencia. Lo que entra lo dice el enunciado; lo que sale depende de cuánta sal hay en ese momento, porque la mezcla que se va tiene la concentración del tanque.
+
+:::analogia
+Es como tu cuenta del banco: el saldo cambia según lo que depositas menos lo que gastas. Aquí, lo que "gastas" es una fracción fija del saldo.
+:::
+
+## Cómo se escribe
+
+Sea $A(t)$ la sal en el tanque, en kg, y $V(t)$ el volumen de líquido, en L. Si la mezcla se mantiene uniforme,
+
+$$ \frac{dA}{dt} = (\text{caudal de entrada})(\text{concentración de entrada}) - (\text{caudal de salida})\,\frac{A}{V} $$
+
+con caudales en L/min y concentraciones en kg/L. Si entra y sale el mismo caudal, $V$ es constante. Si no, $V = V_0 + (\text{entrada} - \text{salida})\,t$.
+
+:::idea
+Ritmo de cambio de la sal = lo que entra menos lo que sale. Lo que sale es el caudal de salida por la concentración del tanque, $A/V$. La ecuación queda lineal en $A$ y se resuelve con el factor integrante.
+:::
+
+![Tanque con una entrada y una salida](fig-problemas-de-mezclas-01.svg)
+<!-- FIGURA:
+Tipo: esquema, ancho 340.
+Elementos: un tanque rectangular abierto arriba, visto de frente. Dentro, el líquido hasta unos tres cuartos de la altura, con su superficie como línea horizontal. Un tubo horizontal que entra por la pared izquierda, cerca de arriba, por encima del nivel del líquido. Un tubo horizontal que sale por la pared derecha, cerca del fondo.
+Valores: ninguno.
+Flechas: una flecha en el tubo de entrada, apuntando hacia el tanque (hacia la derecha). Una flecha en el tubo de salida, apuntando hacia afuera del tanque (hacia la derecha).
+Etiquetas: sobre el tubo de entrada, en dos líneas, "entra 4 L/min" y "0.1 kg/L". Debajo del tubo de salida, "sale 4 L/min". Dentro del líquido, en dos líneas, "200 L" y "mezcla uniforme".
+-->
+
+La figura es el ejemplo 1: entra salmuera arriba y sale mezcla abajo, con el mismo caudal, así que el volumen no cambia.
+
+## Ejemplo guiado
+
+### Ejemplo 1. Volumen constante
+
+**Enunciado.** Un tanque tiene 200 L de agua con 10 kg de sal. Entran 4 L/min de salmuera con 0.1 kg/L y salen 4 L/min de mezcla. ¿Cuánta sal hay a los 50 min?
+
+**Paso 1. Plantea.** Entra $4 \cdot 0.1 = 0.4$ kg/min. Sale $4 \cdot \dfrac{A}{200} = \dfrac{A}{50}$ kg/min. Entonces $\dfrac{dA}{dt} = 0.4 - \dfrac{A}{50}$.
+
+**Paso 2. Forma estándar.** $\dfrac{dA}{dt} + \dfrac{A}{50} = 0.4$; $\mu = e^{t/50}$.
+
+**Paso 3.** $\left(e^{t/50}A\right)' = 0.4\,e^{t/50}$, así que $e^{t/50}A = 20\,e^{t/50} + c$ y $A = 20 + c\,e^{-t/50}$.
+
+**Paso 4. Dato.** $A(0) = 10$: $c = -10$. A los 50 min: $A = 20 - 10\,e^{-1} = 16.3$ kg.
+
+**Comprobación.** $\dfrac{dA}{dt} = \dfrac{10}{50}e^{-t/50} = 0.2\,e^{-t/50}$, y $0.4 - \dfrac{20 - 10\,e^{-t/50}}{50} = 0.2\,e^{-t/50}$.
+
+**Respuesta:** $\boxed{A = 20 - 10\,e^{-t/50};\ 16.3 \text{ kg}}$
+
+### Ejemplo 2. Volumen que cambia
+
+**Enunciado.** Un tanque grande tiene 100 L de agua pura. Entran 3 L/min de salmuera con 0.2 kg/L y salen 2 L/min. ¿Cuánta sal hay a los 50 min?
+
+**Paso 1. Volumen.** Gana 1 L por minuto: $V = 100 + t$.
+
+**Paso 2. Plantea.** $\dfrac{dA}{dt} = 0.6 - \dfrac{2A}{100 + t}$.
+
+**Paso 3.** $\mu = e^{\int \frac{2}{100 + t}dt} = (100 + t)^2$. Entonces $\left((100 + t)^2 A\right)' = 0.6\,(100 + t)^2$, así que $(100 + t)^2 A = 0.2\,(100 + t)^3 + c$.
+
+**Paso 4. Dato.** $A(0) = 0$: $c = -0.2 \cdot 100^3 = -2 \times 10^5$. Entonces
+
+$$ A = 0.2\,(100 + t) - \frac{2 \times 10^5}{(100 + t)^2} $$
+
+**Paso 5.** A los 50 min: $A = 30 - \dfrac{2 \times 10^5}{2.25 \times 10^4} = 30 - 8.89 = 21.1$ kg.
+
+**Comprobación.** $A(0) = 20 - 20 = 0$. Y la concentración, $\dfrac{21.1}{150} = 0.141$ kg/L, es menor que la de entrada, 0.2 kg/L.
+
+**Respuesta:** $\boxed{21.1 \text{ kg}}$
+
+## Errores comunes
+
+:::cuidado
+- **Usar la concentración de entrada en la salida.** Lo que sale tiene la concentración del tanque, $A/V$, no la que entra.
+- **Dejar $V$ constante cuando los caudales son distintos.** Si entra más de lo que sale, $V$ crece con $t$ y va en el denominador.
+- **Mezclar litros y kilogramos.** Caudal por concentración da kg/min; revisa que los dos términos tengan esas unidades.
+:::
+
+## En la práctica
+
+:::practica
+El mismo planteamiento sirve para un contaminante en un lago, un medicamento en la sangre que se elimina por los riñones o el aire de un cuarto con ventilación. En ingeniería química se llama balance de masa.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+Un tanque de 300 L recibe 5 L/min de salmuera con 0.2 kg/L y pierde 5 L/min de mezcla. Plantea la ecuación de la sal, sin resolverla.
+
+:::solucion
+**Paso 1.** Entra $5 \cdot 0.2 = 1$ kg/min.
+
+**Paso 2.** Sale $5 \cdot \dfrac{A}{300} = \dfrac{A}{60}$ kg/min.
+
+**Comprobación.** Los dos términos están en kg/min.
+
+**Respuesta:** $\boxed{\dfrac{dA}{dt} = 1 - \dfrac{A}{60}}$
+:::
+
+### Ejercicio 2 (nivel 1)
+
+En el ejemplo 1, ¿cuánta sal hay en el tanque a la larga?
+
+:::solucion
+**Paso 1.** $A = 20 - 10\,e^{-t/50}$, y $e^{-t/50} \to 0$.
+
+**Paso 2.** $A \to 20$ kg.
+
+**Comprobación.** 20 kg en 200 L es 0.1 kg/L, la concentración de entrada: a la larga el tanque se parece a lo que entra.
+
+**Respuesta:** $\boxed{20 \text{ kg}}$
+:::
+
+### Ejercicio 3 (nivel 2)
+
+Un tanque de 500 L tiene 20 kg de sal. Entra agua pura a 5 L/min y sale mezcla a 5 L/min. ¿Cuándo quedan 4 kg?
+
+:::solucion
+**Paso 1.** $\dfrac{dA}{dt} = -\dfrac{5A}{500} = -\dfrac{A}{100}$, así que $A = 20\,e^{-t/100}$.
+
+**Paso 2.** $20\,e^{-t/100} = 4$: $t = 100\ln 5 = 161$ min.
+
+**Comprobación.** $20\,e^{-1.61} = 20 \cdot 0.200 = 4.0$ kg.
+
+**Respuesta:** $\boxed{161 \text{ min}}$
+:::
+
+### Ejercicio 4 (nivel 2)
+
+En el ejercicio 3, ¿qué pasa si el caudal sube a 10 L/min, entrando y saliendo?
+
+:::solucion
+**Paso 1.** $\dfrac{dA}{dt} = -\dfrac{10A}{500} = -\dfrac{A}{50}$, así que $A = 20\,e^{-t/50}$.
+
+**Paso 2.** $t = 50\ln 5 = 80.5$ min.
+
+**Comprobación.** Con el doble de caudal tarda la mitad: $161/2 = 80.5$.
+
+**Respuesta:** $\boxed{80.5 \text{ min, la mitad}}$
+:::
+
+### Ejercicio 5 (nivel 3)
+
+Un tanque tiene 120 L con 6 kg de sal. Entran 2 L/min de salmuera con 0.1 kg/L y salen 3 L/min. Halla $A(t)$, la sal a los 60 min y la concentración en ese momento.
+
+:::solucion
+**Paso 1.** $V = 120 - t$ (se vacía a los 120 min). $\dfrac{dA}{dt} = 0.2 - \dfrac{3A}{120 - t}$.
+
+**Paso 2.** $\mu = e^{\int \frac{3}{120 - t}dt} = e^{-3\ln(120 - t)} = (120 - t)^{-3}$. Entonces $\left(\dfrac{A}{(120 - t)^3}\right)' = \dfrac{0.2}{(120 - t)^3}$, y al integrar, $\dfrac{A}{(120 - t)^3} = \dfrac{0.1}{(120 - t)^2} + c$.
+
+**Paso 3.** $A = 0.1\,(120 - t) + c\,(120 - t)^3$. Dato: $6 = 12 + c \cdot 1.728 \times 10^6$, así que $c = -\dfrac{1}{2.88 \times 10^5}$.
+
+**Paso 4.** A los 60 min: $A = 6 - \dfrac{2.16 \times 10^5}{2.88 \times 10^5} = 6 - 0.75 = 5.25$ kg, en $60$ L: $0.0875$ kg/L.
+
+**Comprobación.** $A(0) = 12 - 6 = 6$ kg. La concentración subió de $0.05$ a $0.0875$ kg/L, hacia la de entrada, 0.1 kg/L.
+
+**Respuesta:** $\boxed{A = 0.1(120 - t) - \dfrac{(120 - t)^3}{2.88 \times 10^5};\ 5.25 \text{ kg};\ 0.0875 \text{ kg/L}}$
+:::
+
+## Resumen
+
+- La sal cambia según lo que entra menos lo que sale: $\dfrac{dA}{dt} = (\text{entrada}) - (\text{caudal de salida})\dfrac{A}{V}$.
+- Con caudales iguales, $V$ es constante; si no, $V$ cambia con $t$.
+- La ecuación es lineal en $A$ y se resuelve con el factor integrante.
+- A la larga, con volumen constante, la concentración del tanque se acerca a la de entrada.

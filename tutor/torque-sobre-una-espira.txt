@@ -1,0 +1,166 @@
+# Torque sobre una espira y motor de corriente continua
+
+En la lección anterior viste que una espira cerrada en un campo uniforme tiene fuerza neta cero. Pero eso no significa que se quede quieta: las fuerzas de sus lados la hacen girar. En esta lección calculas ese giro, y con él entiendes cómo funciona un motor eléctrico.
+
+## La idea
+
+Toma una espira rectangular con corriente dentro de un campo horizontal. En dos lados opuestos la corriente va en sentidos contrarios, así que sus fuerzas son opuestas. Si esas dos fuerzas no están sobre la misma recta, forman un par: no mueven la espira de lugar, pero la hacen girar, como dos manos que giran un volante.
+
+La espira gira hasta quedar con su plano perpendicular al campo. En esa posición las dos fuerzas quedan sobre la misma recta, una contra la otra, y el giro se detiene. Es lo mismo que hace la aguja de una brújula: una espira con corriente se comporta como un imán pequeño.
+
+:::analogia
+Es como una puerta giratoria que dos personas empujan en sentidos opuestos, cada una en una hoja. La puerta no se va a ningún lado, pero gira.
+:::
+
+![Espira con corriente en un campo horizontal, vista de lado](fig-torque-sobre-una-espira-01.svg)
+<!-- FIGURA:
+Tipo: ilustración, ancho 340.
+Elementos: vista de lado de una espira rectangular cuyo eje de giro sale del papel: la espira se ve como un segmento recto continuo de 100 unidades que pasa por un punto pequeño en su centro (el eje), inclinado hacia arriba a la izquierda, a 30° de la vertical. En el extremo de arriba del segmento, un círculo pequeño con un punto dentro (corriente que sale del papel); en el de abajo, un círculo pequeño con una equis dentro (corriente que entra). Tres flechas de campo horizontales, de fondo. Un arco pequeño con punta para el ángulo entre la normal de la espira y el campo.
+Valores: ninguno.
+Flechas: campo: tres flechas discontinuas con punta abierta, horizontales, hacia la derecha. Fuerza en el lado de arriba: flecha continua con punta llena hacia arriba. Fuerza en el lado de abajo: flecha continua con punta llena hacia abajo, del mismo largo. Momento magnético: flecha discontinua con punta abierta desde el centro, perpendicular al segmento, hacia arriba a la derecha, a 30° del campo.
+Etiquetas: "B" junto a las flechas de campo, "F" junto a cada fuerza, "m" junto al momento magnético, "θ" junto al arco.
+-->
+
+## Cómo se escribe
+
+### Momento magnético
+
+Una espira plana de área $A$, con $N$ vueltas y corriente $I$, tiene un **momento magnético**
+
+$$ \vec{m} = NIA\,\hat{n} $$
+
+en A·m². $\hat{n}$ es perpendicular al plano de la espira, con la mano derecha: los dedos siguen la corriente alrededor de la espira y el pulgar señala $\hat{n}$. El libro del programa lo escribe $\vec{\mu}$; aquí va $\vec{m}$, porque $\mu$ es la permeabilidad.
+
+### Torque
+
+$$ \vec{\tau} = \vec{m} \times \vec{B} \qquad \tau = mB\sin\theta $$
+
+con $\theta$ el ángulo entre $\vec{m}$ y $\vec{B}$. Es máximo con $\vec{m}$ perpendicular al campo y cero con $\vec{m}$ alineado. En una espira rectangular de lados $a$ y $b$ sale lo mismo con las fuerzas: los dos lados de largo $a$ sienten $F = NIaB$, con brazo $\dfrac{b}{2}\sin\theta$ cada uno, y $\tau = 2(NIaB)\dfrac{b}{2}\sin\theta = NI(ab)B\sin\theta$.
+
+### Energía
+
+Girar la espira contra el torque cuesta trabajo, y queda guardado como energía potencial, igual que con un dipolo eléctrico en la lección "Un dipolo en un campo eléctrico":
+
+$$ U = -\vec{m}\cdot\vec{B} = -mB\cos\theta $$
+
+Es mínima, $-mB$, con $\vec{m}$ alineado, y máxima, $+mB$, al revés.
+
+### Motor de corriente continua
+
+Si la espira solo girara hacia la posición alineada, se detendría ahí. Un motor le da vuelta a la corriente cada media vuelta con un **conmutador**: un anillo partido en dos que gira con la espira y toca dos contactos fijos. Al invertirse la corriente se invierte $\vec{m}$, y el torque vuelve a empujar en el mismo sentido de giro.
+
+:::idea
+Una espira con corriente tiene un momento magnético $\vec{m} = NIA\,\hat{n}$. En un campo uniforme gira con $\vec{\tau} = \vec{m} \times \vec{B}$ hacia la posición alineada, donde su energía $U = -\vec{m}\cdot\vec{B}$ es mínima.
+:::
+
+## Ejemplo guiado
+
+**Enunciado.** Una espira rectangular de 10 cm por 5 cm tiene 50 vueltas y lleva 2 A. Está en un campo de 0.4 T y su momento magnético forma 30° con el campo. Halla el momento magnético y el torque.
+
+**Paso 1. Área.** $A = (0.1)(0.05) = 5 \times 10^{-3}$ m².
+
+**Paso 2. Momento magnético.** $m = NIA = (50)(2)(5 \times 10^{-3}) = 0.5$ A·m².
+
+**Paso 3. Torque.** $\tau = mB\sin\theta = (0.5)(0.4)\sin 30^\circ = 0.1$ N·m.
+
+**Comprobación.** Con las fuerzas: cada lado de 10 cm siente $F = NIaB = (50)(2)(0.1)(0.4) = 4$ N, con brazo $\dfrac{0.05}{2}\sin 30^\circ = 0.0125$ m. Torque: $2(4)(0.0125) = 0.1$ N·m.
+
+**Respuesta:** $\boxed{m = 0.5\ \text{A·m}^2;\ \tau = 0.1\ \text{N·m}}$
+
+## Errores comunes
+
+:::cuidado
+- **Medir el ángulo desde el plano de la espira.** $\theta$ es entre $\vec{m}$, perpendicular a la espira, y $\vec{B}$. Si el campo está en el plano de la espira, $\theta = 90^\circ$ y el torque es máximo.
+- **Olvidar las vueltas.** Con $N$ vueltas, el momento magnético es $N$ veces el de una.
+- **Creer que una espira en un campo uniforme se traslada.** La fuerza neta es cero; solo gira.
+- **Pensar que el torque es máximo con la espira perpendicular al campo.** Ahí es cero: es la posición de equilibrio.
+:::
+
+## En la práctica
+
+:::practica
+Los motores de un ventilador, de una licuadora o de un carro de juguete usan este torque. En vez de una espira tienen muchas, enrolladas en varias direcciones, para que siempre haya alguna con buen ángulo. En la lección "Dipolo magnético" de Teoría Electromagnética se ve el momento magnético con más detalle; es una buena lectura para profundizar.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+Con la espira del ejemplo guiado, ¿cuál es el torque máximo y en qué posición se da?
+
+:::solucion
+**Paso 1.** El máximo es con $\sin\theta = 1$, es decir, $\theta = 90^\circ$.
+
+**Paso 2.** $\tau_{\text{máx}} = mB = (0.5)(0.4) = 0.2$ N·m.
+
+**Comprobación.** A 30° salió 0.1 N·m, la mitad, porque $\sin 30^\circ = 0.5$.
+
+**Respuesta:** $\boxed{\tau_{\text{máx}} = 0.2\ \text{N·m},\ \text{con } \vec{m} \text{ perpendicular al campo}}$
+:::
+
+### Ejercicio 2 (nivel 2)
+
+¿Cuánto vale la energía de la espira del ejemplo cuando $\vec{m}$ está alineado con el campo y cuando está al revés? ¿Cuánto trabajo cuesta girarla de una posición a la otra?
+
+:::solucion
+**Paso 1. Alineada.** $U = -mB\cos 0^\circ = -(0.5)(0.4) = -0.2$ J.
+
+**Paso 2. Al revés.** $U = -mB\cos 180^\circ = +0.2$ J.
+
+**Paso 3. Trabajo.** Lo que sube la energía: $0.2 - (-0.2) = 0.4$ J.
+
+**Comprobación.** $2mB = 2(0.5)(0.4) = 0.4$ J.
+
+**Respuesta:** $\boxed{-0.2\ \text{J};\ +0.2\ \text{J};\ W = 0.4\ \text{J}}$
+:::
+
+### Ejercicio 3 (nivel 2)
+
+Una espira circular de 2 cm de radio tiene 100 vueltas y lleva 0.5 A. ¿Cuánto vale su momento magnético? ¿Qué torque siente en un campo de 0.1 T que está en el plano de la espira?
+
+:::solucion
+**Paso 1. Área.** $A = \pi(0.02)^2 = 1.257 \times 10^{-3}$ m².
+
+**Paso 2. Momento.** $m = (100)(0.5)(1.257 \times 10^{-3}) = 6.283 \times 10^{-2}$ A·m².
+
+**Paso 3. Torque.** El campo está en el plano, así que es perpendicular a $\vec{m}$: $\tau = (6.283 \times 10^{-2})(0.1) = 6.283 \times 10^{-3}$ N·m.
+
+**Comprobación.** $m = 50\pi(4 \times 10^{-4}) = 0.02\pi = 6.283 \times 10^{-2}$ A·m².
+
+**Respuesta:** $\boxed{m = 6.28 \times 10^{-2}\ \text{A·m}^2;\ \tau = 6.28\ \text{mN·m}}$
+:::
+
+### Ejercicio 4 (nivel 2)
+
+En la espira del ejemplo, ¿qué fuerza siente cada lado de 5 cm? ¿Por qué esas dos fuerzas no hacen girar la espira alrededor de su eje?
+
+:::solucion
+**Paso 1.** Los lados de 5 cm son perpendiculares al eje de giro: en la figura son los segmentos. El eje sale del papel y el campo es horizontal, así que esos lados forman con el campo el ángulo $90^\circ - 30^\circ = 60^\circ$: $F = NIbB\sin 60^\circ = (50)(2)(0.05)(0.4)(0.8660) = 1.732$ N.
+
+**Paso 2.** Las dos fuerzas son opuestas y apuntan a lo largo del eje de giro, sobre la misma recta: tienden a estirar la espira, no a girarla.
+
+**Comprobación.** El torque que dio el ejemplo, 0.1 N·m, salió solo con los lados de 10 cm, y coincide con $mB\sin\theta$.
+
+**Respuesta:** $\boxed{1.73\ \text{N cada uno, sobre la misma recta: no dan torque}}$
+:::
+
+### Ejercicio 5 (nivel 3)
+
+Con la espira del ejemplo en el mismo campo, ¿qué corriente da un torque máximo de 0.05 N·m? En un motor, ¿qué pasaría si no hubiera conmutador?
+
+:::solucion
+**Paso 1. Corriente.** $\tau_{\text{máx}} = NIAB$, así que $I = \dfrac{0.05}{(50)(5 \times 10^{-3})(0.4)} = \dfrac{0.05}{0.1} = 0.5$ A.
+
+**Paso 2. Sin conmutador.** La espira giraría hasta $\theta = 0$, se pasaría un poco por la inercia y el torque la devolvería. Terminaría quieta en la posición alineada.
+
+**Comprobación.** Con 2 A el máximo era 0.2 N·m; con la cuarta parte de corriente, la cuarta parte: 0.05 N·m.
+
+**Respuesta:** $\boxed{I = 0.5\ \text{A};\ \text{sin conmutador se detiene alineada}}$
+:::
+
+## Resumen
+
+- Una espira con corriente tiene un momento magnético $\vec{m} = NIA\,\hat{n}$, en A·m².
+- En un campo uniforme, la fuerza neta es cero y el torque es $\vec{\tau} = \vec{m} \times \vec{B}$, de tamaño $mB\sin\theta$.
+- Su energía es $U = -\vec{m}\cdot\vec{B}$: mínima con $\vec{m}$ alineado.
+- Un motor de corriente continua invierte la corriente cada media vuelta con un conmutador, para que siga girando.

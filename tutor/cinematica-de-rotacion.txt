@@ -1,0 +1,121 @@
+# Cinemática de rotación
+
+En esta lección aprendes a describir un cuerpo que gira alrededor de un eje fijo, como una rueda o un ventilador. Verás que todo lo que sabes del movimiento en una recta se traslada a la rotación cambiando posición por ángulo.
+
+## La idea
+
+Cuando una rueda gira, cada punto recorre una distancia distinta: el borde mucho, el centro nada. Pero todos los puntos giran el mismo ángulo en el mismo tiempo. Por eso, para describir la rueda entera, conviene usar el ángulo y no una distancia.
+
+:::analogia
+Piensa en las manecillas de un reloj. La punta del minutero recorre más camino que un punto cerca del centro, pero los dos dan una vuelta en una hora. Decir "dio un cuarto de vuelta" describe a todo el minutero de una vez.
+:::
+
+![Disco que gira y su ángulo](fig-cinematica-de-rotacion-01.svg)
+<!-- FIGURA:
+Tipo: ilustración, ancho 340.
+Elementos: un círculo grande, el disco, con su centro marcado con un punto. Un eje horizontal punteado auxiliar que sale del centro hacia la derecha. Una línea continua desde el centro hasta el borde, a 50° por encima del eje punteado: es una marca pintada en el disco. Un arco pequeño entre el eje punteado y la marca. Fuera del disco, arriba a la derecha, un arco con punta que gira en sentido antihorario.
+Valores: ninguno aparte de las etiquetas.
+Flechas: solo la del arco de giro, discontinua, con punta abierta.
+Etiquetas: "θ" junto al arco pequeño y "ω" junto al arco de giro.
+-->
+
+## Cómo se escribe
+
+El **ángulo** $\theta$ que giró el cuerpo se mide en radianes, que se estudian en la lección "Funciones trigonométricas y radianes" de Cálculo de una variable. Una vuelta es $2\pi$ rad. Se toma positivo el sentido antihorario.
+
+La **velocidad angular** y la **aceleración angular** se definen igual que la velocidad y la aceleración en una recta:
+
+$$ \omega = \frac{d\theta}{dt} \qquad\qquad \alpha = \frac{d\omega}{dt} $$
+
+Radianes por segundo, y radianes por segundo al cuadrado. Como el radián es un cociente de dos longitudes, muchas veces se escribe solo 1/s.
+
+Si $\alpha$ es constante, las fórmulas de la lección "Movimiento con aceleración constante" valen cambiando $x$ por $\theta$, $v$ por $\omega$ y $a$ por $\alpha$:
+
+$$ \omega = \omega_0 + \alpha t \qquad \theta = \theta_0 + \omega_0 t + \frac{1}{2}\alpha t^2 \qquad \omega^2 = \omega_0^2 + 2\alpha(\theta - \theta_0) $$
+
+- En la vida diaria se habla de revoluciones por minuto (rpm). Para usarlas, conviértelas: una vuelta son $2\pi$ rad y un minuto, 60 s.
+- Si $\omega$ y $\alpha$ tienen el mismo signo, el giro se acelera; si tienen signos opuestos, se frena.
+
+:::idea
+Un cuerpo que gira se describe con $\theta$ (rad), $\omega = \dfrac{d\theta}{dt}$ y $\alpha = \dfrac{d\omega}{dt}$; con $\alpha$ constante valen las mismas fórmulas que en la recta.
+:::
+
+## Ejemplo guiado
+
+**Enunciado.** Una rueda parte del reposo y gira con aceleración angular constante de 2 rad/s² durante 5 s. ¿Qué velocidad angular alcanza? ¿Cuántas vueltas da?
+
+**Paso 1. Velocidad angular.** $\omega = 0 + 2 \cdot 5 = 10$ rad/s.
+
+**Paso 2. Ángulo.** $\theta = 0 + 0 + \dfrac{1}{2} \cdot 2 \cdot 5^2 = 25$ rad.
+
+**Paso 3. Vueltas.** $\dfrac{25}{2\pi} = 3.98$ vueltas.
+
+**Comprobación.** Con la tercera fórmula: $\omega^2 = 2 \cdot 2 \cdot 25 = 100$, así que $\omega = 10$ rad/s.
+
+**Respuesta:** $\boxed{\omega = 10\ \text{rad/s};\ 3.98\ \text{vueltas}}$
+
+## Errores comunes
+
+:::cuidado
+- **Usar grados en las fórmulas.** Las fórmulas con $\omega$ y $\alpha$ son en radianes.
+- **Confundir vueltas con radianes.** Una vuelta son $2\pi$ rad, no 1 rad.
+- **Olvidar el signo.** En un cuerpo que se frena, $\alpha$ tiene el signo contrario a $\omega$.
+:::
+
+## En la práctica
+
+:::practica
+El tacómetro de un carro marca las revoluciones por minuto del motor. A 3000 rpm, el cigüeñal gira unos 314 rad/s: da 50 vueltas cada segundo.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+Un motor gira a 3000 rpm. ¿Cuál es su velocidad angular en rad/s?
+
+:::solucion
+**Paso 1. Convertir.** $3000 \cdot \dfrac{2\pi}{60} = 100\pi = 314$ rad/s.
+
+**Comprobación.** 3000 vueltas por minuto son 50 vueltas por segundo, y $50 \cdot 2\pi = 314$.
+
+**Respuesta:** $\boxed{\omega = 314\ \text{rad/s}}$
+:::
+
+### Ejercicio 2 (nivel 2)
+
+Un ventilador gira a 20 rad/s. Lo apagas y se detiene con aceleración angular constante después de dar 40 vueltas. ¿Cuál es su aceleración angular? ¿Cuánto tarda en detenerse?
+
+:::solucion
+**Paso 1. Ángulo.** $\theta = 40 \cdot 2\pi = 251.3$ rad.
+
+**Paso 2. Aceleración.** $0 = 20^2 + 2\alpha \cdot 251.3$, así que $\alpha = -\dfrac{400}{502.7} = -0.796$ rad/s².
+
+**Paso 3. Tiempo.** $0 = 20 - 0.796\,t$, así que $t = 25.1$ s.
+
+**Comprobación.** Con la velocidad angular media: $\dfrac{20 + 0}{2} \cdot 25.1 = 251$ rad, las 40 vueltas.
+
+**Respuesta:** $\boxed{\alpha = -0.796\ \text{rad/s}^2;\ t = 25.1\ \text{s}}$
+:::
+
+### Ejercicio 3 (nivel 3)
+
+La velocidad angular de una rueda es $\omega(t) = 4t - t^2$, en rad/s con $t$ en segundos, y en $t = 0$ su ángulo es cero. ¿Cuál es su aceleración angular en $t = 0$? ¿Cuándo se detiene, y qué ángulo giró hasta entonces?
+
+:::solucion
+**Paso 1. Aceleración.** $\alpha = \dfrac{d\omega}{dt} = 4 - 2t$; en $t = 0$, $\alpha = 4$ rad/s².
+
+**Paso 2. Cuándo se detiene.** $4t - t^2 = t(4 - t) = 0$: en $t = 4$ s (en $t = 0$ arrancaba).
+
+**Paso 3. Ángulo.** $\theta = \int (4t - t^2)\,dt = 2t^2 - \dfrac{t^3}{3} + C$, con $C = 0$ porque $\theta(0) = 0$. En $t = 4$ s: $\theta = 32 - \dfrac{64}{3} = 10.7$ rad.
+
+**Comprobación.** Entre 0 y 4 s, $\omega$ es positiva: el ángulo solo crece, y 10.7 rad es menos de dos vueltas.
+
+**Respuesta:** $\boxed{\alpha(0) = 4\ \text{rad/s}^2;\ t = 4\ \text{s};\ \theta = 10.7\ \text{rad}}$
+:::
+
+## Resumen
+
+- $\theta$ en radianes, $\omega = \dfrac{d\theta}{dt}$, $\alpha = \dfrac{d\omega}{dt}$. Antihorario positivo.
+- Con $\alpha$ constante: las fórmulas de la recta con $\theta$, $\omega$ y $\alpha$.
+- Una vuelta son $2\pi$ rad; las rpm se pasan a rad/s.

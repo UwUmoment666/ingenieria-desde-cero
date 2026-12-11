@@ -1,0 +1,136 @@
+# Límite de una función de varias variables
+
+En esta lección defines el límite de una función de dos o tres variables. La definición es la de la lección "Definición formal de límite", con un cambio: alrededor del punto ya no hay un intervalo sino un disco.
+
+## La idea
+
+Decir que $f(x, y)$ tiende a $L$ cuando $(x, y)$ tiende a $(a, b)$ es decir que, si el punto está lo bastante cerca de $(a, b)$, el valor de $f$ está tan cerca de $L$ como quieras. "Lo bastante cerca" ahora es "dentro de un disco pequeño", y el punto puede llegar desde cualquier dirección.
+
+:::analogia
+Piensa en la temperatura de una plancha metálica. Si dices que en el punto central la temperatura tiende a 80 grados, quieres decir que cualquier punto suficientemente cercano al centro, venga del lado que venga, marca casi 80. No basta con acercarte por un solo camino.
+:::
+
+## Cómo se escribe
+
+Sea $(a, b)$ un punto de acumulación del dominio de $f$. Se escribe
+
+$$ \lim_{(x, y) \to (a, b)} f(x, y) = L $$
+
+si **para todo $\varepsilon > 0$ existe un $\delta > 0$ tal que, si $(x, y)$ está en el dominio y $0 < \sqrt{(x - a)^2 + (y - b)^2} < \delta$, entonces $\lvert f(x, y) - L \rvert < \varepsilon$.**
+
+Con bolas: para cada $B(L; \varepsilon)$ hay un disco $B((a, b); \delta)$ cuyos puntos, sin el centro, van a parar dentro de $B(L; \varepsilon)$. La raíz es la distancia de $(x, y)$ a $(a, b)$; el $0 <$ quita el centro, como en Cálculo. En tres variables se añade $(z - c)^2$ dentro de la raíz.
+
+![Disco de radio delta y franja de ancho épsilon](fig-limite-de-varias-variables-01.svg)
+<!-- FIGURA:
+Tipo: ilustración en dos paneles lado a lado, ancho 340.
+Elementos: panel izquierdo: ejes x e y sin marcas; un punto negro (a, b) y alrededor un círculo en línea discontinua con su interior rayado; una cota punteada desde el centro hasta el círculo. Panel derecho: una recta vertical con un punto negro L y dos marcas cortas horizontales en L − ε y L + ε, con el tramo entre ellas en doble línea. Entre los dos paneles, una flecha curva continua de izquierda a derecha.
+Valores: ninguno.
+Flechas: la flecha curva entre los paneles.
+Etiquetas: "(a, b)" junto al centro del disco, debajo. "δ" junto a la cota. "L", "L + ε" y "L − ε" a la derecha de sus marcas. "f" encima de la flecha curva.
+-->
+
+Las propiedades de los límites de Cálculo siguen valiendo: el límite de una suma es la suma de los límites, igual con productos y con cocientes si el de abajo no va a 0. Como $\lim x = a$ y $\lim y = b$, sale una regla práctica: **en polinomios, y en cocientes de polinomios cuyo denominador no se anula en el punto, el límite se calcula sustituyendo**. Lo mismo con las funciones de siempre, como $e^x$, $\sin x$ o $\sqrt{x}$, dentro de su dominio.
+
+Para probar un límite con $\varepsilon$ y $\delta$ sirven dos desigualdades. La primera: $\lvert x - a \rvert$ y $\lvert y - b \rvert$ son, cada uno, menores o iguales que la distancia $\sqrt{(x - a)^2 + (y - b)^2}$, porque un cateto no es más largo que la hipotenusa. La segunda, la desigualdad triangular: $\lvert u + v \rvert \le \lvert u \rvert + \lvert v \rvert$.
+
+:::idea
+$\lim_{(x, y) \to (a, b)} f(x, y) = L$ quiere decir que, dentro de un disco suficientemente pequeño alrededor de $(a, b)$, sin el centro, $f$ está a menos de $\varepsilon$ de $L$. En polinomios y cocientes con denominador distinto de cero, basta sustituir.
+:::
+
+## Ejemplo guiado
+
+### Ejemplo 1. Por sustitución
+
+**Enunciado.** Calcula $\lim_{(x, y) \to (1, 2)} \dfrac{x^2 y + 3y}{x + y}$.
+
+**Paso 1. El denominador.** En $(1, 2)$ vale 3, distinto de cero: se puede sustituir.
+
+**Paso 2. Sustituir.** $\dfrac{1 \cdot 2 + 6}{3} = \dfrac{8}{3}$.
+
+**Comprobación.** En $(1.01, 2.01)$: $\dfrac{1.0201 \cdot 2.01 + 6.03}{3.02} \approx 2.6756$, cerca de $\dfrac{8}{3} \approx 2.6667$.
+
+**Respuesta:** $\boxed{\dfrac{8}{3}}$
+
+### Ejemplo 2. Con épsilon y delta
+
+**Enunciado.** Prueba que $\lim_{(x, y) \to (0, 0)} (2x + 3y) = 0$ y halla $\delta$ para $\varepsilon = 0.1$.
+
+**Paso 1. Escribir lo que hay que acotar.** $\lvert f(x, y) - 0 \rvert = \lvert 2x + 3y \rvert$, y la distancia al origen es $\sqrt{x^2 + y^2}$.
+
+**Paso 2. Desigualdad triangular.** $\lvert 2x + 3y \rvert \le 2\lvert x \rvert + 3\lvert y \rvert$.
+
+**Paso 3. Catetos.** $\lvert x \rvert \le \sqrt{x^2 + y^2}$ y $\lvert y \rvert \le \sqrt{x^2 + y^2}$, así que $\lvert 2x + 3y \rvert \le 5\sqrt{x^2 + y^2}$.
+
+**Paso 4. Elegir $\delta$.** Si $\sqrt{x^2 + y^2} < \dfrac{\varepsilon}{5}$, entonces $\lvert 2x + 3y \rvert < 5 \cdot \dfrac{\varepsilon}{5} = \varepsilon$. Sirve $\delta = \dfrac{\varepsilon}{5}$; con $\varepsilon = 0.1$, $\delta = 0.02$.
+
+**Comprobación.** El punto $(0.01, 0.01)$ está a $\sqrt{0.0002} \approx 0.014$ del origen, menos que 0.02, y $\lvert 0.02 + 0.03 \rvert = 0.05 < 0.1$.
+
+**Respuesta:** $\boxed{\delta = \dfrac{\varepsilon}{5}}$; con $\varepsilon = 0.1$, $\boxed{\delta = 0.02}$
+
+## Errores comunes
+
+:::cuidado
+- **Acercarse por un solo camino y dar el límite por probado.** El disco incluye todas las direcciones; en la lección siguiente verás funciones que dan valores distintos según el camino.
+- **Sustituir cuando el denominador se anula.** Si sale $\dfrac{0}{0}$, sustituir no dice nada: hay que trabajar más.
+- **Olvidar el $0 <$.** El valor en el propio punto no cuenta para el límite.
+:::
+
+## En la práctica
+
+:::practica
+Casi todos los límites de esta materia se calculan sustituyendo. Las pruebas con $\varepsilon$ y $\delta$ son pocas, pero son las que justifican esa regla, y la idea del disco reaparece en la continuidad y en la diferenciabilidad.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+Calcula $\lim_{(x, y, z) \to (1, 0, 2)} \left(x e^y + z^2\right)$.
+
+:::solucion
+**Paso 1.** Es una suma de funciones continuas: se sustituye.
+
+**Paso 2.** $1 \cdot e^0 + 2^2 = 1 + 4 = 5$.
+
+**Comprobación.** En $(1.01, 0.01, 2.01)$: $1.01 \cdot 1.01005 + 4.0401 \approx 5.0603$, cerca de 5.
+
+**Respuesta:** $\boxed{5}$
+:::
+
+### Ejercicio 2 (nivel 2)
+
+Calcula $\lim_{(x, y) \to (2, 1)} \dfrac{x^2 - 4y^2}{x - 2y}$.
+
+:::solucion
+**Paso 1.** Sustituir da $\dfrac{0}{0}$.
+
+**Paso 2.** Diferencia de cuadrados: $x^2 - 4y^2 = (x - 2y)(x + 2y)$. En los puntos del dominio $x - 2y \neq 0$, así que se cancela: queda $x + 2y$.
+
+**Paso 3.** $x + 2y \to 2 + 2 = 4$.
+
+**Comprobación.** En $(2.01, 1)$: $\dfrac{4.0401 - 4}{0.01} = 4.01$.
+
+**Respuesta:** $\boxed{4}$
+:::
+
+### Ejercicio 3 (nivel 3)
+
+Prueba que $\lim_{(x, y) \to (0, 0)} (x + y) = 0$ y halla $\delta$ para $\varepsilon = 0.01$.
+
+:::solucion
+**Paso 1.** $\lvert x + y \rvert \le \lvert x \rvert + \lvert y \rvert \le 2\sqrt{x^2 + y^2}$.
+
+**Paso 2.** Con $\sqrt{x^2 + y^2} < \dfrac{\varepsilon}{2}$, queda $\lvert x + y \rvert < \varepsilon$: $\delta = \dfrac{\varepsilon}{2}$.
+
+**Paso 3.** Con $\varepsilon = 0.01$: $\delta = 0.005$.
+
+**Comprobación.** $(0.003, 0.003)$ está a $\approx 0.0042$ del origen, menos que 0.005, y $\lvert 0.006 \rvert < 0.01$.
+
+**Respuesta:** $\boxed{\delta = \dfrac{\varepsilon}{2}}$; con $\varepsilon = 0.01$, $\boxed{\delta = 0.005}$
+:::
+
+## Resumen
+
+- El límite en $(a, b)$ mira los puntos de un disco alrededor, sin el centro, que llegan desde todas las direcciones.
+- En polinomios y cocientes con denominador distinto de cero, el límite se calcula sustituyendo.
+- Para probar un límite con $\varepsilon$ y $\delta$: desigualdad triangular, cada cateto menor que la distancia, y $\delta$ en función de $\varepsilon$.

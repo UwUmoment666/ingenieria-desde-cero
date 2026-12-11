@@ -1,0 +1,374 @@
+# Resistencias en serie y en paralelo
+
+Dos resistores en serie, o dos resistores en paralelo, se pueden cambiar por uno solo sin que el resto del circuito lo note. En esta lección aprendes a reconocer esas dos conexiones y a calcular la resistencia de ese resistor único. Con eso, un circuito de muchos resistores se convierte en uno que resuelves con la ley de Ohm.
+
+## La idea
+
+Mira un circuito desde su fuente. A la fuente le da igual cuántos resistores hay y cómo están puestos. Lo único que cuenta para ella es cuánta corriente pasa con su voltaje. Si cambias varios resistores por uno solo que deje pasar esa misma corriente, para la fuente no cambió nada. La resistencia de ese resistor único se llama resistencia equivalente.
+
+Hay dos conexiones en las que sale con una cuenta corta:
+
+- Dos resistores en serie forman un solo camino. Toda la corriente que pasa por uno pasa por el otro. Cada uno se opone por su cuenta, y la oposición total es mayor.
+- Dos resistores en paralelo forman dos caminos entre los mismos dos puntos. La corriente se reparte entre ellos, y con más caminos pasa con más facilidad: la oposición total es menor.
+
+:::analogia
+Vuelve al tubo con un tramo estrecho de la lección "Ley de Ohm". Si pones dos tramos estrechos uno tras otro, el agua tiene que pasar por los dos y sale menos. Si pones los dos tramos lado a lado, el agua tiene dos pasos para elegir y sale más, aunque cada paso sea igual de estrecho que antes.
+:::
+
+![Dos resistores conectados en serie y los mismos dos resistores conectados en paralelo](fig-resistencias-en-serie-y-en-paralelo-01.svg)
+<!-- FIGURA:
+Tipo: dos circuitos rectangulares, uno debajo del otro, cada uno con un título encima. Mide 340 unidades de ancho. Los dos circuitos no son equivalentes entre sí, así que entre ellos no va el signo "=": solo un espacio vacío.
+Elementos: Circuito de arriba, de una sola ventana: en el lado izquierdo, una fuente de voltaje independiente vertical (círculo con el signo + dentro, en su mitad superior, y el signo − dentro, en su mitad inferior). En el lado superior, un resistor horizontal (zigzag), que es R_1. En el lado derecho, un resistor vertical (zigzag), que es R_2. El lado inferior es un cable recto, sin elementos. El extremo superior de la fuente se une con un cable, pasando por la esquina superior izquierda, al extremo izquierdo de R_1; el extremo derecho de R_1 se une con un cable, pasando por la esquina superior derecha, al extremo superior de R_2; el extremo inferior de R_2 se une por el cable inferior al extremo inferior de la fuente. No tiene puntos negros de unión. Circuito de abajo, de dos ventanas: en el lado izquierdo, la misma fuente vertical, con el + arriba. En el centro, un resistor vertical, R_1, que va del lado superior al lado inferior. En el lado derecho, un resistor vertical, R_2. El lado superior y el lado inferior son cables rectos, sin elementos. El cable superior une el extremo superior de la fuente, el de R_1 y el de R_2, y tiene un punto negro de unión donde sale R_1. El cable inferior une los tres extremos inferiores y tiene un punto negro de unión donde llega R_1. Son dos puntos negros, los dos en la misma vertical que R_1.
+Valores: en los dos circuitos, la fuente lleva a su izquierda el rótulo "V_s", donde la V es una letra de cantidad y la s es un subíndice. Circuito de arriba: "R_1" debajo del resistor horizontal y "R_2" a la derecha del resistor vertical. Circuito de abajo: "R_1" a la derecha del resistor del centro y "R_2" a la derecha del resistor del lado derecho. En R_1 y R_2, el número es un subíndice. Ningún resistor lleva valor en ohmios.
+Flechas: ninguna.
+Etiquetas: todas en horizontal. Encima del circuito de arriba, centrado, el título "en serie" en seminegrita. Encima del circuito de abajo, centrado, el título "en paralelo" en seminegrita.
+-->
+
+## Cómo se escribe
+
+La resistencia equivalente se escribe $R_{\text{eq}}$. El circuito que queda al cambiar varios resistores por su resistencia equivalente es el circuito equivalente. En el resto del circuito, los voltajes y las corrientes son los mismos que antes del cambio.
+
+### En serie
+
+Dos elementos están conectados en serie cuando están unidos en un nodo al que no llega ningún otro elemento. Por la ley de corrientes de Kirchhoff (LCK), por los dos pasa la misma corriente.
+
+![Un circuito con dos resistores en serie y su circuito equivalente](fig-resistencias-en-serie-y-en-paralelo-02.svg)
+<!-- FIGURA:
+Tipo: dos circuitos rectangulares de una sola ventana, uno debajo del otro, con el signo "=" grande entre los dos. Mide 340 unidades de ancho. El de arriba es el circuito original y el de abajo es su circuito equivalente. Ninguno lleva arco de recorrido.
+Elementos: Circuito de arriba: en el lado izquierdo, una fuente de voltaje independiente vertical (círculo con el signo + dentro, en su mitad superior, y el signo − dentro, en su mitad inferior). En el lado superior, un resistor horizontal (zigzag), que es R_1, colocado hacia la derecha del lado superior, de modo que entre la esquina superior izquierda y el extremo izquierdo de R_1 queda un tramo de cable con largo suficiente para una flecha. En el lado derecho, un resistor vertical (zigzag), que es R_2. El lado inferior es un cable recto, sin elementos. El extremo superior de la fuente se une con un cable, pasando por la esquina superior izquierda, al extremo izquierdo de R_1; el extremo derecho de R_1 se une con un cable, pasando por la esquina superior derecha, al extremo superior de R_2; el extremo inferior de R_2 se une por el cable inferior al extremo inferior de la fuente. Circuito de abajo: en el lado izquierdo, la misma fuente vertical, con el + arriba. En el lado derecho, un solo resistor vertical (zigzag). El lado superior y el lado inferior son cables rectos, sin elementos, que unen los extremos de la fuente con los del resistor. Ninguno de los dos circuitos tiene puntos negros de unión.
+Valores: en los dos circuitos, la fuente lleva a su izquierda el rótulo "V_s", donde la V es una letra de cantidad y la s es un subíndice. Circuito de arriba: "R_1" debajo de su resistor y "R_2" a la derecha del suyo, con el número como subíndice. Circuito de abajo: el resistor lleva a su derecha el rótulo "R_eq", donde "eq" es un subíndice en texto recto. Ningún resistor lleva valor en ohmios.
+Flechas: una flecha de corriente en cada circuito, las dos con el rótulo "I" encima; la I es una letra de cantidad, sin subíndice. Circuito de arriba: encima del tramo del cable superior que va de la esquina superior izquierda al extremo izquierdo de R_1; apunta hacia la derecha (sentido horario: sale de la fuente por arriba y entra a R_1 por la izquierda). Circuito de abajo: encima del cable superior, centrada; apunta hacia la derecha (sentido horario).
+Etiquetas: todas en horizontal. En el circuito de arriba: encima de R_1, el signo + sobre su terminal izquierdo y el signo − sobre su terminal derecho, con "V_1" entre ambos; a la izquierda de R_2, dentro de la ventana, el signo + junto a su extremo superior y el signo − junto a su extremo inferior, con "V_2" entre ambos. En V_1 y V_2, la V es una letra de cantidad y el número es un subíndice. Entre los dos circuitos, centrado en el ancho de la figura, el signo "=" grande. El circuito de abajo no lleva signos de polaridad fuera de la fuente.
+-->
+
+En el circuito de arriba, a cada nodo llegan solo dos elementos. Por la fuente, por $R_1$ y por $R_2$ pasa la misma corriente, $I$. Esa corriente entra a cada resistor por su terminal +, así que la ley de Ohm va sin signo menos:
+
+$$ V_1 = I \cdot R_1 \qquad V_2 = I \cdot R_2 $$
+
+Ahora la ley de voltajes de Kirchhoff (LVK), con el lazo recorrido en sentido horario. El voltaje de la fuente sube, y $V_1$ y $V_2$ bajan:
+
+$$ V_s = V_1 + V_2 = I \cdot R_1 + I \cdot R_2 = I \cdot (R_1 + R_2) $$
+
+En el circuito de abajo hay un solo resistor, conectado directamente a la fuente: $V_s = I \cdot R_{\text{eq}}$. Los dos circuitos dan la misma corriente solo si:
+
+$$ R_{\text{eq}} = R_1 + R_2 $$
+
+Por ejemplo, un resistor de 1 kΩ en serie con uno de 2 kΩ equivale a uno de 3 kΩ.
+
+### En paralelo
+
+Dos elementos están conectados en paralelo cuando están conectados directamente: están entre los mismos dos nodos. Los dos tienen el mismo voltaje.
+
+![Un circuito con dos resistores en paralelo y su circuito equivalente](fig-resistencias-en-serie-y-en-paralelo-03.svg)
+<!-- FIGURA:
+Tipo: dos circuitos rectangulares, uno debajo del otro, con el signo "=" grande entre los dos. Mide 340 unidades de ancho. El de arriba, de dos ventanas, es el circuito original. El de abajo, de una sola ventana, es su circuito equivalente.
+Elementos: Circuito de arriba: en el lado izquierdo, una fuente de voltaje independiente vertical (círculo con el signo + dentro, en su mitad superior, y el signo − dentro, en su mitad inferior). En el centro, un resistor vertical (zigzag), R_1, que va del lado superior al lado inferior y divide el rectángulo en dos ventanas. En el lado derecho, un resistor vertical (zigzag), R_2. El lado superior y el lado inferior son cables rectos, sin elementos. Uniones: el extremo superior de la fuente se une con un cable, pasando por la esquina superior izquierda, a un punto negro de unión situado en el lado superior, en la misma vertical que R_1. De ese punto negro salen otros dos tramos de cable: uno hacia abajo, hasta el extremo superior de R_1, y otro hacia la derecha, que sigue por el lado superior, pasa por la esquina superior derecha y baja hasta el extremo superior de R_2. Los tres tramos tienen largo suficiente para llevar una flecha. Los extremos inferiores de la fuente, de R_1 y de R_2 se unen por el cable inferior, que va de la esquina inferior izquierda a la esquina inferior derecha y tiene un punto negro de unión donde llega R_1. Hay dos puntos negros, los dos en la misma vertical que R_1. Circuito de abajo: en el lado izquierdo, la misma fuente vertical, con el + arriba. En el lado derecho, un solo resistor vertical (zigzag). El lado superior y el lado inferior son cables rectos, sin elementos, que unen los extremos de la fuente con los del resistor. No tiene puntos negros.
+Valores: en los dos circuitos, la fuente lleva a su izquierda el rótulo "V_s", donde la V es una letra de cantidad y la s es un subíndice. Circuito de arriba: "R_1" a la derecha del resistor del centro y "R_2" a la derecha del resistor del lado derecho, con el número como subíndice. Circuito de abajo: el resistor lleva a su derecha el rótulo "R_eq", donde "eq" es un subíndice en texto recto. Ningún resistor lleva valor en ohmios.
+Flechas: tres en el circuito de arriba y una en el de abajo. Circuito de arriba, cada flecha en el tramo de cable que pertenece solo a su rama. Primera: encima del tramo del lado superior que va de la esquina superior izquierda al punto negro de arriba; apunta hacia la derecha, hacia el punto negro (sale de la fuente por arriba y entra al nodo de arriba); lleva encima el rótulo "I", sin subíndice. Segunda: sobre el tramo vertical que va del punto negro de arriba al extremo superior de R_1; apunta hacia abajo, alejándose del punto negro (entra a R_1 por arriba); lleva a su derecha el rótulo "I_1". Tercera: encima del tramo del lado superior que va del punto negro de arriba a la esquina superior derecha; apunta hacia la derecha, alejándose del punto negro (va hacia el extremo superior de R_2, al que entra por arriba); lleva encima el rótulo "I_2". En I_1 e I_2, la I es una letra de cantidad y el número es un subíndice. Circuito de abajo: una flecha encima del cable superior, centrada, que apunta hacia la derecha (sentido horario), con el rótulo "I" encima.
+Etiquetas: entre los dos circuitos, centrado en el ancho de la figura, el signo "=" grande. No hay signos de polaridad fuera de las fuentes ni letras de nodos.
+-->
+
+En el circuito de arriba, la fuente, $R_1$ y $R_2$ están entre los mismos dos nodos: el cable de arriba y el cable de abajo. Cada resistor tiene el voltaje de la fuente, $V_s$, con el terminal + arriba. Las flechas de $I_1$ e $I_2$ entran por ese terminal, así que la ley de Ohm va sin signo menos:
+
+$$ I_1 = \frac{V_s}{R_1} \qquad I_2 = \frac{V_s}{R_2} $$
+
+Ahora la LCK en el nodo de arriba. Entra $I$, y salen $I_1$ e $I_2$:
+
+$$ I = I_1 + I_2 = \frac{V_s}{R_1} + \frac{V_s}{R_2} $$
+
+En el circuito de abajo, $I = \dfrac{V_s}{R_{\text{eq}}}$. Los dos circuitos dan la misma corriente solo si las dos expresiones de $I$ son iguales. Al dividirlas entre $V_s$ queda:
+
+$$ \frac{1}{R_{\text{eq}}} = \frac{1}{R_1} + \frac{1}{R_2} $$
+
+Con dos resistores, al sumar las dos fracciones e invertir el resultado queda una forma más cómoda, el producto entre la suma:
+
+$$ R_{\text{eq}} = \frac{R_1 \cdot R_2}{R_1 + R_2} $$
+
+Por ejemplo, dos resistores de 2 kΩ en paralelo equivalen a uno de 1 kΩ. Kiloohmios por kiloohmios entre kiloohmios da kiloohmios:
+
+$$ R_{\text{eq}} = \frac{2 \cdot 2}{2 + 2}\ \text{k}\Omega = 1\ \text{k}\Omega $$
+
+:::idea
+Resistores en serie: pasa la misma corriente por todos y las resistencias se suman. Resistores en paralelo: todos tienen el mismo voltaje y se suman los inversos de las resistencias. En los dos casos, el resto del circuito no nota el cambio.
+:::
+
+### Más de dos resistores
+
+Las dos deducciones salen igual con más resistores. En serie se suman todas las resistencias:
+
+$$ R_{\text{eq}} = R_1 + R_2 + R_3 $$
+
+En paralelo se suman todos los inversos, y se invierte al final:
+
+$$ \frac{1}{R_{\text{eq}}} = \frac{1}{R_1} + \frac{1}{R_2} + \frac{1}{R_3} $$
+
+El producto entre la suma vale solo para dos resistores.
+
+Hay dos pruebas rápidas para saber si vas bien:
+
+- En serie, $R_{\text{eq}}$ es mayor que la resistencia más grande.
+- En paralelo, $R_{\text{eq}}$ es menor que la resistencia más pequeña.
+
+### Un circuito con las dos conexiones
+
+Casi ningún circuito está todo en serie o todo en paralelo. Entonces se simplifica por pasos. Buscas un grupo de resistores que esté en serie o en paralelo, lo cambias por su resistencia equivalente, redibujas el circuito y repites, hasta que quede un solo resistor.
+
+En cada paso decides con los nodos, no con la forma del dibujo.
+
+## Ejemplo guiado
+
+### Ejemplo 1. Dos resistores en paralelo
+
+**Enunciado.** Vuelve al circuito de arriba de la figura de "En paralelo". Ahora la fuente es de 12 V, $R_1$ es de 4 kΩ y $R_2$ es de 12 kΩ. Calcula la resistencia equivalente y la corriente $I$.
+
+**Paso 1. Reconoce la conexión.** $R_1$ y $R_2$ están entre los mismos dos nodos, así que están en paralelo.
+
+**Paso 2. Calcula la resistencia equivalente.** Son dos resistores, así que usas el producto entre la suma.
+
+$$ R_{\text{eq}} = \frac{4 \cdot 12}{4 + 12}\ \text{k}\Omega = \frac{48}{16}\ \text{k}\Omega = 3\ \text{k}\Omega $$
+
+**Paso 3. Calcula la corriente en el circuito equivalente.** Queda un resistor de 3 kΩ conectado directamente a la fuente. Voltios entre kiloohmios da miliamperios.
+
+$$ I = \frac{12\ \text{V}}{3\ \text{k}\Omega} = 4\ \text{mA} $$
+
+**Comprobación.** Llega a $I$ sin usar el circuito equivalente. Cada resistor tiene los 12 V de la fuente:
+
+$$ I_1 = \frac{12\ \text{V}}{4\ \text{k}\Omega} = 3\ \text{mA} \qquad I_2 = \frac{12\ \text{V}}{12\ \text{k}\Omega} = 1\ \text{mA} $$
+
+Por la LCK, $I = 3\ \text{mA} + 1\ \text{mA} = 4\ \text{mA}$. Coincide. Además, 3 kΩ es menos que 4 kΩ, la resistencia más pequeña.
+
+**Respuesta:** $\boxed{R_{\text{eq}} = 3\ \text{k}\Omega}$ e $\boxed{I = 4\ \text{mA}}$
+
+### Ejemplo 2. Un circuito con las dos conexiones
+
+**Enunciado.** En el circuito de la figura, la fuente es de 18 V, $R_1$ es de 1 kΩ, $R_2$ es de 6 kΩ y $R_3$ es de 3 kΩ. Calcula la resistencia equivalente de los tres resistores y la corriente $I$.
+
+![Un circuito con una fuente de 18 V, un resistor arriba y dos resistores verticales, con sus corrientes y dos voltajes marcados](fig-resistencias-en-serie-y-en-paralelo-04.svg)
+<!-- FIGURA:
+Tipo: circuito rectangular con dos ventanas, con tres flechas de corriente, la polaridad de dos resistores y las letras de los tres nodos. Mide 340 unidades de ancho. No lleva arco de recorrido.
+Elementos: cuatro elementos. En el lado izquierdo del rectángulo, una fuente de voltaje independiente vertical (círculo con el signo + dentro, en su mitad superior, y el signo − dentro, en su mitad inferior). En el lado superior, un solo resistor horizontal (zigzag), R_1, en la mitad izquierda, colocado hacia la derecha de esa mitad, de modo que entre la esquina superior izquierda y el extremo izquierdo de R_1 queda un tramo de cable con largo suficiente para una flecha; la mitad derecha del lado superior es cable recto, sin elementos. En el centro, un resistor vertical, R_2, que va del lado superior al lado inferior y divide el rectángulo en dos ventanas. En el lado derecho, un resistor vertical, R_3. El lado inferior es un cable recto, sin elementos. Uniones: el extremo superior de la fuente se une con un cable, pasando por la esquina superior izquierda, al extremo izquierdo de R_1. El extremo derecho de R_1 llega a un punto negro de unión, situado en el lado superior, en la misma vertical que R_2. De ese punto negro salen dos tramos de cable: uno hacia abajo, hasta el extremo superior de R_2, y otro hacia la derecha, que sigue por el lado superior, pasa por la esquina superior derecha y baja hasta el extremo superior de R_3. Los dos tramos tienen largo suficiente para llevar una flecha. El extremo inferior de R_3, el extremo inferior de R_2 y el extremo inferior de la fuente se unen por el cable inferior, que va de la esquina inferior izquierda a la esquina inferior derecha y tiene un punto negro de unión donde llega R_2. Hay dos puntos negros en total, los dos en la misma vertical que R_2.
+Valores: la fuente lleva a su izquierda el rótulo "18 V". "R_1" debajo de su resistor. "R_2" a la derecha de su resistor y "R_3" a la derecha del suyo. En los tres resistores, el número es un subíndice. Ningún resistor lleva su valor en ohmios en la figura: los valores están en el enunciado.
+Flechas: tres flechas de corriente. Primera: encima del tramo del cable superior que va de la esquina superior izquierda al extremo izquierdo de R_1; apunta hacia la derecha (sale de la fuente por arriba y entra a R_1 por la izquierda); lleva encima el rótulo "I", sin subíndice. Segunda: sobre el tramo vertical que va del punto negro de arriba al extremo superior de R_2; apunta hacia abajo, alejándose del punto negro (entra a R_2 por arriba); lleva a su derecha el rótulo "I_2". Tercera: encima del tramo del lado superior que va del punto negro de arriba a la esquina superior derecha; apunta hacia la derecha, alejándose del punto negro (va hacia el extremo superior de R_3, al que entra por arriba); lleva encima el rótulo "I_3". En I_2 e I_3, la I es una letra de cantidad y el número es un subíndice.
+Etiquetas: todas en horizontal. Encima de R_1, el signo + sobre su terminal izquierdo y el signo − sobre su terminal derecho, con "V_1" entre ambos. A la izquierda de R_2, dentro de la ventana izquierda, el signo + junto a su extremo superior y el signo − junto a su extremo inferior, con "V_2" entre ambos. En V_1 y V_2, la V es una letra de cantidad y el número es un subíndice. R_3 no lleva signos de polaridad. Las letras de los tres nodos: "a" junto a la esquina superior izquierda, "b" encima del punto negro de arriba y "c" debajo del punto negro de abajo. La letra "b" va un renglón más arriba que los signos de V_1 y que el rótulo "I_3", para que no se lea junto a ellos.
+-->
+
+**Paso 1. Busca qué está en serie y qué está en paralelo.** $R_2$ y $R_3$ están los dos entre los nodos $b$ y $c$: están en paralelo. $R_1$ y $R_2$ no están en serie, aunque estén dibujados uno tras otro, porque a su nodo, el $b$, llega también $R_3$.
+
+**Paso 2. Cambia $R_2$ y $R_3$ por su resistencia equivalente.** Kiloohmios por kiloohmios entre kiloohmios da kiloohmios.
+
+$$ \frac{6 \cdot 3}{6 + 3}\ \text{k}\Omega = \frac{18}{9}\ \text{k}\Omega = 2\ \text{k}\Omega $$
+
+**Paso 3. Redibuja el circuito.** En lugar de $R_2$ y $R_3$ queda un resistor de 2 kΩ. Ahora $R_1$ y ese resistor están unidos en un nodo al que no llega ningún otro elemento: están en serie.
+
+![Los dos pasos de la simplificación: primero un resistor de 2 kΩ en lugar de dos, y después un solo resistor equivalente](fig-resistencias-en-serie-y-en-paralelo-05.svg)
+<!-- FIGURA:
+Tipo: dos circuitos rectangulares de una sola ventana, uno debajo del otro, con el signo "=" grande entre los dos. Mide 340 unidades de ancho. Son los dos pasos de una simplificación: el de arriba es el circuito después del primer paso y el de abajo es el circuito después del segundo paso. Ninguno lleva arco de recorrido.
+Elementos: Circuito de arriba: en el lado izquierdo, una fuente de voltaje independiente vertical (círculo con el signo + dentro, en su mitad superior, y el signo − dentro, en su mitad inferior). En el lado superior, un resistor horizontal (zigzag), que es R_1, colocado hacia la derecha del lado superior, de modo que entre la esquina superior izquierda y el extremo izquierdo de R_1 queda un tramo de cable con largo suficiente para una flecha. En el lado derecho, un resistor vertical (zigzag), que es el resistor que sustituye a otros dos. El lado inferior es un cable recto, sin elementos. El extremo superior de la fuente se une con un cable, pasando por la esquina superior izquierda, al extremo izquierdo de R_1; el extremo derecho de R_1 se une con un cable, pasando por la esquina superior derecha, al extremo superior del resistor vertical; el extremo inferior de ese resistor se une por el cable inferior al extremo inferior de la fuente. Circuito de abajo: en el lado izquierdo, la misma fuente vertical, con el + arriba. En el lado derecho, un solo resistor vertical (zigzag). El lado superior y el lado inferior son cables rectos, sin elementos, que unen los extremos de la fuente con los del resistor. Ninguno de los dos circuitos tiene puntos negros de unión.
+Valores: en los dos circuitos, la fuente lleva a su izquierda el rótulo "18 V". Circuito de arriba: "R_1" debajo del resistor horizontal, con el 1 como subíndice; el resistor vertical lleva a su derecha el rótulo "2 kΩ", que es su valor, porque sustituye a otros resistores en un paso intermedio. Circuito de abajo: el resistor lleva a su derecha el rótulo "R_eq", donde "eq" es un subíndice en texto recto.
+Flechas: una flecha de corriente en cada circuito, las dos con el rótulo "I" encima; la I es una letra de cantidad, sin subíndice. Circuito de arriba: encima del tramo del cable superior que va de la esquina superior izquierda al extremo izquierdo de R_1; apunta hacia la derecha (sentido horario). Circuito de abajo: encima del cable superior, centrada; apunta hacia la derecha (sentido horario).
+Etiquetas: entre los dos circuitos, centrado en el ancho de la figura, el signo "=" grande. No hay signos de polaridad fuera de las fuentes ni letras de nodos.
+-->
+
+**Paso 4. Suma las dos resistencias en serie.**
+
+$$ R_{\text{eq}} = 1\ \text{k}\Omega + 2\ \text{k}\Omega = 3\ \text{k}\Omega $$
+
+**Paso 5. Calcula la corriente en el circuito equivalente.**
+
+$$ I = \frac{18\ \text{V}}{3\ \text{k}\Omega} = 6\ \text{mA} $$
+
+**Comprobación.** Vuelve al circuito original y revisa las dos leyes de Kirchhoff. Por $R_1$ pasa $I$, así que $V_1 = 6\ \text{mA} \cdot 1\ \text{k}\Omega = 6\ \text{V}$. La LVK en el lazo de la fuente, $R_1$ y $R_2$ da $V_2$:
+
+$$ 18\ \text{V} = 6\ \text{V} + V_2 \qquad V_2 = 12\ \text{V} $$
+
+$R_3$ está en paralelo con $R_2$, así que tiene los mismos 12 V, con el + arriba:
+
+$$ I_2 = \frac{12\ \text{V}}{6\ \text{k}\Omega} = 2\ \text{mA} \qquad I_3 = \frac{12\ \text{V}}{3\ \text{k}\Omega} = 4\ \text{mA} $$
+
+La LCK en el nodo $b$ pide que $I = I_2 + I_3$, y se cumple: $2\ \text{mA} + 4\ \text{mA} = 6\ \text{mA}$.
+
+**Respuesta:** $\boxed{R_{\text{eq}} = 3\ \text{k}\Omega}$ e $\boxed{I = 6\ \text{mA}}$
+
+## Errores comunes
+
+:::cuidado
+- **Dar por hecho que dos resistores seguidos están en serie.** Solo lo están si a su nodo no llega ningún otro elemento. Si del nodo sale una tercera rama, la corriente se reparte y ya no es la misma.
+- **Decidir el paralelo por el dibujo.** Dos resistores dibujados lado a lado están en paralelo solo si están entre los mismos dos nodos. Y dos resistores pueden estarlo aunque el dibujo los ponga lejos.
+- **Olvidar invertir al final.** La suma de los inversos da $\dfrac{1}{R_{\text{eq}}}$, no $R_{\text{eq}}$.
+- **Usar el producto entre la suma con tres resistores.** Esa forma vale solo para dos. Con tres o más, sumas los inversos o simplificas de dos en dos.
+- **Aceptar un resultado imposible.** Un paralelo que da más que su resistencia más pequeña, o una serie que da menos que la más grande, tiene un error.
+- **Buscar en el circuito equivalente lo que ya no está.** Los resistores que cambiaste no aparecen en él. Para conocer sus voltajes y sus corrientes vuelves al circuito original.
+- **Mezclar prefijos.** En una misma suma, todas las resistencias van en ohmios o todas en kiloohmios.
+:::
+
+## En la práctica
+
+:::practica
+Los enchufes de una casa están en paralelo. Por eso todos los aparatos reciben el mismo voltaje, y apagar uno no apaga los demás: cada uno tiene su propio camino.
+
+Algunas tiras de luces antiguas llevan sus focos en serie. Si un foco se quema, deja un circuito abierto en el único camino que hay, y se apaga la tira entera.
+
+En la lección siguiente verás cómo se reparte el voltaje entre resistores en serie y la corriente entre resistores en paralelo, con el divisor de voltaje y el divisor de corriente.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+Calcula la resistencia equivalente en cada caso.
+
+a) Tres resistores de 220 Ω, 330 Ω y 470 Ω conectados en serie.
+
+b) Dos resistores de 10 kΩ y 15 kΩ conectados en paralelo.
+
+:::solucion
+**Paso 1.** Para el literal a), suma las tres resistencias. Las tres están en ohmios.
+
+$$ R_{\text{eq}} = 220\ \Omega + 330\ \Omega + 470\ \Omega = 1020\ \Omega $$
+
+**Paso 2.** Escribe el resultado con un prefijo cómodo. El número pasa de 999, así que subes un peldaño y divides entre 1000:
+
+$$ R_{\text{eq}} = 1020\ \Omega = \frac{1020}{1000}\ \text{k}\Omega = 1.02\ \text{k}\Omega $$
+
+**Paso 3.** Para el literal b), son dos resistores en paralelo, así que usas el producto entre la suma. Kiloohmios por kiloohmios entre kiloohmios da kiloohmios.
+
+$$ R_{\text{eq}} = \frac{10 \cdot 15}{10 + 15}\ \text{k}\Omega = \frac{150}{25}\ \text{k}\Omega = 6\ \text{k}\Omega $$
+
+**Comprobación.** Para el literal a), el resultado es mayor que 470 Ω, la resistencia más grande, como tiene que ser en serie. Y al restarle dos de las resistencias queda la tercera:
+
+$$ 1020\ \Omega - 470\ \Omega - 330\ \Omega = 220\ \Omega $$
+
+Para el literal b), llega al resultado por el otro camino, con la suma de los inversos y el denominador común:
+
+$$ \frac{1}{R_{\text{eq}}} = \frac{1}{10\ \text{k}\Omega} + \frac{1}{15\ \text{k}\Omega} = \frac{3}{30\ \text{k}\Omega} + \frac{2}{30\ \text{k}\Omega} = \frac{5}{30\ \text{k}\Omega} $$
+
+Al invertir, $R_{\text{eq}} = \dfrac{30\ \text{k}\Omega}{5} = 6\ \text{k}\Omega$. Coincide, y es menor que 10 kΩ, la resistencia más pequeña.
+
+**Respuesta:** a) $\boxed{R_{\text{eq}} = 1.02\ \text{k}\Omega}$ b) $\boxed{R_{\text{eq}} = 6\ \text{k}\Omega}$
+:::
+
+### Ejercicio 2 (nivel 2)
+
+En el circuito de la figura, la fuente es de 12 V, $R_1$ es de 2 kΩ, $R_2$ es de 3 kΩ y $R_3$ es de 6 kΩ.
+
+a) Calcula la resistencia equivalente de los tres resistores.
+
+b) Calcula $I$.
+
+c) Calcula $I_1$, $I_2$ e $I_3$.
+
+![Un circuito con una fuente de 12 V y tres resistores verticales, con la corriente de cada rama marcada](fig-resistencias-en-serie-y-en-paralelo-e2.svg)
+<!-- FIGURA:
+Tipo: circuito rectangular con tres ventanas, con la corriente de cada rama marcada. Mide 340 unidades de ancho. Los cuatro elementos son verticales y se reparten a lo ancho con la misma separación.
+Elementos: cuatro elementos. En el lado izquierdo del rectángulo, una fuente de voltaje independiente vertical (círculo con el signo + dentro, en su mitad superior, y el signo − dentro, en su mitad inferior). Tres resistores verticales (zigzag), que van todos del lado superior al lado inferior: R_1, entre el primer tercio y el segundo, contando desde la izquierda; R_2, entre el segundo tercio y el tercero; y R_3, en el lado derecho del rectángulo. R_1 y R_2 dividen el rectángulo en tres ventanas. El lado superior y el lado inferior son cables rectos, sin elementos. Uniones: el extremo superior de la fuente se une con un cable, pasando por la esquina superior izquierda, a un primer punto negro de unión, situado en el lado superior, en la misma vertical que R_1. De ese primer punto salen dos tramos de cable: uno hacia abajo, hasta el extremo superior de R_1, y otro hacia la derecha, por el lado superior, hasta un segundo punto negro de unión, situado en la misma vertical que R_2. De ese segundo punto salen otros dos tramos: uno hacia abajo, hasta el extremo superior de R_2, y otro hacia la derecha, que sigue por el lado superior, pasa por la esquina superior derecha y baja hasta el extremo superior de R_3. Todos los tramos que llevan flecha tienen largo suficiente para ella. Los extremos inferiores de la fuente, de R_1, de R_2 y de R_3 se unen todos por el cable inferior, que va de la esquina inferior izquierda a la esquina inferior derecha y tiene dos puntos negros de unión: uno donde llega R_1 y otro donde llega R_2. Hay cuatro puntos negros en total: dos arriba y dos abajo.
+Valores: la fuente lleva a su izquierda el rótulo "12 V". "R_1", "R_2" y "R_3" a la derecha de sus resistores. En los tres, el número es un subíndice. Ningún resistor lleva su valor en ohmios en la figura: los valores están en el enunciado.
+Flechas: cuatro flechas de corriente, cada una en el tramo de cable que pertenece solo a su rama. Primera: encima del tramo del lado superior que va de la esquina superior izquierda al primer punto negro de arriba; apunta hacia la derecha, hacia ese punto (sale de la fuente por arriba); lleva encima el rótulo "I", sin subíndice. Segunda: sobre el tramo vertical que va del primer punto negro de arriba al extremo superior de R_1; apunta hacia abajo (entra a R_1 por arriba); lleva a su derecha el rótulo "I_1". Tercera: sobre el tramo vertical que va del segundo punto negro de arriba al extremo superior de R_2; apunta hacia abajo (entra a R_2 por arriba); lleva a su derecha el rótulo "I_2". Cuarta: encima del tramo del lado superior que va del segundo punto negro de arriba a la esquina superior derecha; apunta hacia la derecha, alejándose de ese punto (va hacia el extremo superior de R_3, al que entra por arriba); lleva encima el rótulo "I_3". En I_1, I_2 e I_3, la I es una letra de cantidad y el número es un subíndice. El tramo del lado superior que va del primer punto negro al segundo no lleva flecha.
+Etiquetas: ninguna. No hay signos de polaridad fuera de la fuente ni letras de nodos.
+-->
+
+:::solucion
+**Paso 1.** Reconoce la conexión. Todo el cable de arriba es un nodo y todo el cable de abajo es otro. Los tres resistores están entre esos dos nodos, así que están en paralelo.
+
+**Paso 2.** Para el literal a), suma los inversos. Son tres resistores, así que el producto entre la suma no sirve. Pasas las tres fracciones a un denominador común, 6 kΩ:
+
+$$ \frac{1}{R_{\text{eq}}} = \frac{1}{2\ \text{k}\Omega} + \frac{1}{3\ \text{k}\Omega} + \frac{1}{6\ \text{k}\Omega} = \frac{3}{6\ \text{k}\Omega} + \frac{2}{6\ \text{k}\Omega} + \frac{1}{6\ \text{k}\Omega} = \frac{6}{6\ \text{k}\Omega} $$
+
+**Paso 3.** Invierte el resultado.
+
+$$ R_{\text{eq}} = \frac{6\ \text{k}\Omega}{6} = 1\ \text{k}\Omega $$
+
+**Paso 4.** Para el literal b), usa el circuito equivalente: un resistor de 1 kΩ conectado directamente a la fuente. Voltios entre kiloohmios da miliamperios.
+
+$$ I = \frac{12\ \text{V}}{1\ \text{k}\Omega} = 12\ \text{mA} $$
+
+**Paso 5.** Para el literal c), vuelve al circuito original. Cada resistor está en paralelo con la fuente, así que tiene 12 V, con el + arriba. Las tres flechas entran por arriba, y la ley de Ohm va sin signo menos:
+
+$$ I_1 = \frac{12\ \text{V}}{2\ \text{k}\Omega} = 6\ \text{mA} \qquad I_2 = \frac{12\ \text{V}}{3\ \text{k}\Omega} = 4\ \text{mA} \qquad I_3 = \frac{12\ \text{V}}{6\ \text{k}\Omega} = 2\ \text{mA} $$
+
+**Comprobación.** Escribe la LCK en el nodo de arriba. Entra $I$, y salen $I_1$, $I_2$ e $I_3$:
+
+$$ I_1 + I_2 + I_3 = 6\ \text{mA} + 4\ \text{mA} + 2\ \text{mA} = 12\ \text{mA} $$
+
+Coincide con la corriente del literal b), que salió por otro camino. Además, 1 kΩ es menos que 2 kΩ, la resistencia más pequeña.
+
+**Respuesta:** a) $\boxed{R_{\text{eq}} = 1\ \text{k}\Omega}$ b) $\boxed{I = 12\ \text{mA}}$ c) $\boxed{I_1 = 6\ \text{mA}}$, $\boxed{I_2 = 4\ \text{mA}}$ e $\boxed{I_3 = 2\ \text{mA}}$
+:::
+
+### Ejercicio 3 (nivel 3)
+
+En el circuito de la figura, la fuente es de 30 V, $R_1$ es de 2 kΩ, $R_2$ es de 12 kΩ, $R_3$ es de 1 kΩ y $R_4$ es de 3 kΩ.
+
+a) Calcula la resistencia equivalente de los cuatro resistores.
+
+b) Calcula $I$.
+
+c) Calcula $I_2$ e $I_3$.
+
+![Un circuito con una fuente de 30 V y cuatro resistores, con tres corrientes y dos voltajes marcados](fig-resistencias-en-serie-y-en-paralelo-e3.svg)
+<!-- FIGURA:
+Tipo: circuito rectangular con dos ventanas, con tres flechas de corriente, la polaridad de dos resistores y las letras de los cuatro nodos. Mide 340 unidades de ancho. No lleva arco de recorrido.
+Elementos: cinco elementos. En el lado izquierdo del rectángulo, una fuente de voltaje independiente vertical (círculo con el signo + dentro, en su mitad superior, y el signo − dentro, en su mitad inferior). En el lado superior, dos resistores horizontales (zigzag): R_1 en la mitad izquierda y R_3 en la mitad derecha. R_1 va colocado hacia la derecha de su mitad, de modo que entre la esquina superior izquierda y su extremo izquierdo queda un tramo de cable con largo suficiente para una flecha. En el centro, un resistor vertical, R_2, que va del lado superior al lado inferior y divide el rectángulo en dos ventanas. En el lado derecho, un resistor vertical, R_4. El lado inferior es un cable recto, sin elementos. Uniones: el extremo superior de la fuente se une con un cable, pasando por la esquina superior izquierda, al extremo izquierdo de R_1. El extremo derecho de R_1, el extremo izquierdo de R_3 y el extremo superior de R_2 se unen en un punto negro de unión, situado en el lado superior, entre R_1 y R_3. Del punto negro salen tres tramos de cable: uno hacia la izquierda, hasta el extremo derecho de R_1; uno hacia la derecha, hasta el extremo izquierdo de R_3; y uno hacia abajo, hasta el extremo superior de R_2. Los tramos hacia la derecha y hacia abajo tienen largo suficiente para llevar una flecha. El extremo derecho de R_3 se une con un cable, pasando por la esquina superior derecha, al extremo superior de R_4. El extremo inferior de R_4, el extremo inferior de R_2 y el extremo inferior de la fuente se unen por el cable inferior, que va de la esquina inferior izquierda a la esquina inferior derecha y tiene un punto negro de unión donde llega R_2. Hay dos puntos negros en total: el de arriba y el de abajo, los dos en la misma vertical que R_2.
+Valores: la fuente lleva a su izquierda el rótulo "30 V". "R_1" debajo de su resistor y "R_3" debajo del suyo. "R_2" a la derecha de su resistor y "R_4" a la derecha del suyo. En los cuatro resistores, el número es un subíndice. Ningún resistor lleva su valor en ohmios en la figura: los valores están en el enunciado.
+Flechas: tres flechas de corriente. Primera: encima del tramo del cable superior que va de la esquina superior izquierda al extremo izquierdo de R_1; apunta hacia la derecha (sale de la fuente por arriba y entra a R_1 por la izquierda); lleva encima el rótulo "I", sin subíndice. Segunda: sobre el tramo vertical que va del punto negro de arriba al extremo superior de R_2; apunta hacia abajo, alejándose del punto negro (sale del nodo b y entra a R_2 por arriba); lleva a su derecha el rótulo "I_2". Tercera: encima del tramo que va del punto negro de arriba al extremo izquierdo de R_3; apunta hacia la derecha, alejándose del punto negro (sale del nodo b y entra a R_3 por la izquierda); lleva encima el rótulo "I_3". En I_2 e I_3, la I es una letra de cantidad y el número es un subíndice. R_4 no lleva flecha.
+Etiquetas: todas en horizontal. Encima de R_1, el signo + sobre su terminal izquierdo y el signo − sobre su terminal derecho, con "V_1" entre ambos. A la izquierda de R_2, dentro de la ventana izquierda, el signo + junto a su extremo superior y el signo − junto a su extremo inferior, con "V_2" entre ambos. En V_1 y V_2, la V es una letra de cantidad y el número es un subíndice. R_3 y R_4 no llevan signos de polaridad. Las letras de los cuatro nodos: "a" junto a la esquina superior izquierda, "b" encima del punto negro de arriba, "c" junto a la esquina superior derecha y "d" debajo del punto negro de abajo. La letra "b" va un renglón más arriba que los signos de V_1 y que el rótulo "I_3", para que no se lea junto a ellos.
+-->
+
+:::solucion
+**Paso 1.** Busca por dónde empezar. $R_1$ y $R_3$ no están en serie, aunque estén dibujados uno tras otro: a su nodo, el $b$, llega también $R_2$. Los que sí lo están son $R_3$ y $R_4$, unidos en el nodo $c$, al que no llega ningún otro elemento.
+
+$$ 1\ \text{k}\Omega + 3\ \text{k}\Omega = 4\ \text{k}\Omega $$
+
+**Paso 2.** Sigue con el paralelo. El resistor de 4 kΩ queda entre los nodos $b$ y $d$, igual que $R_2$: están en paralelo. Kiloohmios por kiloohmios entre kiloohmios da kiloohmios.
+
+$$ \frac{12 \cdot 4}{12 + 4}\ \text{k}\Omega = \frac{48}{16}\ \text{k}\Omega = 3\ \text{k}\Omega $$
+
+**Paso 3.** Termina con la serie. Ahora al nodo $b$ llegan solo $R_1$ y el resistor de 3 kΩ, así que están en serie.
+
+$$ R_{\text{eq}} = 2\ \text{k}\Omega + 3\ \text{k}\Omega = 5\ \text{k}\Omega $$
+
+Esa es la respuesta del literal a).
+
+**Paso 4.** Para el literal b), usa el circuito equivalente: un resistor de 5 kΩ conectado directamente a la fuente.
+
+$$ I = \frac{30\ \text{V}}{5\ \text{k}\Omega} = 6\ \text{mA} $$
+
+**Paso 5.** Para el literal c), vuelve al circuito original. Al nodo $a$ llegan solo la fuente y $R_1$, así que por $R_1$ pasa $I$, que entra por su terminal +. Miliamperios por kiloohmios da voltios.
+
+$$ V_1 = I \cdot R_1 = 6\ \text{mA} \cdot 2\ \text{k}\Omega = 12\ \text{V} $$
+
+**Paso 6.** Escribe la LVK en el lazo a-b-d-a. Bajan $V_1$ y $V_2$, y suben los 30 V de la fuente.
+
+$$ 30\ \text{V} = 12\ \text{V} + V_2 \qquad V_2 = 18\ \text{V} $$
+
+**Paso 7.** Calcula $I_2$ con la ley de Ohm. Su flecha entra a $R_2$ por arriba, que es su terminal +.
+
+$$ I_2 = \frac{V_2}{R_2} = \frac{18\ \text{V}}{12\ \text{k}\Omega} = 1.5\ \text{mA} $$
+
+**Paso 8.** Escribe la LCK en el nodo $b$. Entra $I$, y salen $I_2$ e $I_3$.
+
+$$ 6\ \text{mA} = 1.5\ \text{mA} + I_3 \qquad I_3 = 4.5\ \text{mA} $$
+
+**Comprobación.** Llega a $I_3$ por otro camino. $R_3$ y $R_4$ en serie son 4 kΩ y están entre los nodos $b$ y $d$, igual que $R_2$, así que tienen los mismos 18 V:
+
+$$ \frac{18\ \text{V}}{4\ \text{k}\Omega} = 4.5\ \text{mA} $$
+
+Coincide. Las potencias también cuadran. La fuente entrega $30\ \text{V} \cdot 6\ \text{mA} = 180\ \text{mW}$. Por $R_4$ pasa la misma corriente que por $R_3$, y los cuatro resistores disipan:
+
+$$ (6\ \text{mA})^{2} \cdot 2\ \text{k}\Omega = 72\ \text{mW} \qquad (1.5\ \text{mA})^{2} \cdot 12\ \text{k}\Omega = 27\ \text{mW} $$
+
+$$ (4.5\ \text{mA})^{2} \cdot 1\ \text{k}\Omega = 20.25\ \text{mW} \qquad (4.5\ \text{mA})^{2} \cdot 3\ \text{k}\Omega = 60.75\ \text{mW} $$
+
+$$ 72\ \text{mW} + 27\ \text{mW} + 20.25\ \text{mW} + 60.75\ \text{mW} = 180\ \text{mW} $$
+
+Lo que entrega la fuente es lo que disipan los resistores.
+
+**Respuesta:** a) $\boxed{R_{\text{eq}} = 5\ \text{k}\Omega}$ b) $\boxed{I = 6\ \text{mA}}$ c) $\boxed{I_2 = 1.5\ \text{mA}}$ e $\boxed{I_3 = 4.5\ \text{mA}}$
+:::
+
+## Resumen
+
+- La resistencia equivalente, $R_{\text{eq}}$, es la del único resistor que puede ocupar el lugar de varios sin que cambie nada en el resto del circuito.
+- Dos resistores están en serie si están unidos en un nodo al que no llega ningún otro elemento. Pasa la misma corriente por los dos y las resistencias se suman.
+- Dos resistores están en paralelo si están entre los mismos dos nodos. Tienen el mismo voltaje y se suman los inversos. Con dos, sirve el producto entre la suma.
+- En serie, $R_{\text{eq}}$ es mayor que la resistencia más grande. En paralelo, es menor que la más pequeña.
+- Un circuito con las dos conexiones se simplifica por pasos, decidiendo con los nodos y redibujando cada vez.

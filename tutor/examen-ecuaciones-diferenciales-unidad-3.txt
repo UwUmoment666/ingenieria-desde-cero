@@ -1,0 +1,241 @@
+# Ejercicios tipo examen: Unidad 3
+
+La Unidad 3 tiene muchos métodos, y en un examen lo difícil es elegir el correcto y no perderse en las cuentas. Estos diez problemas mezclan las técnicas con las aplicaciones y piden, además, explicar qué cambia cuando cambia un dato.
+
+## Cómo usar esta página
+
+- Resuelve cada ejercicio en papel antes de abrir su solución. Si te atascas más de veinte minutos en un literal, abre la solución, lee solo ese paso y sigue por tu cuenta.
+- Los literales están encadenados: casi siempre necesitas el resultado de uno para el siguiente.
+- Antes de buscar $y_p$, escribe $y_c$ y compara: así ves si hay choque.
+- Comprueba cada solución sustituyéndola en la ecuación y en los datos.
+- En los de verdadero o falso, un contraejemplo basta para "falso". Para "verdadero" hace falta una razón que valga siempre.
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 3)
+
+a) Resuelve $xy'' - y' = 3x^2$ con $y(1) = 2$, $y'(1) = 4$, en $x > 0$.
+
+b) Resuelve $y'' = 2yy'$ con $y(0) = 0$, $y'(0) = 1$.
+
+c) ¿En qué intervalo vale la solución de (b)?
+
+:::solucion
+**Paso 1 (a).** Falta $y$: con $u = y'$, $xu' - u = 3x^2$. Dividiendo entre $x^2$: $\left(\dfrac ux\right)' = 3$, así que $u = 3x^2 + c_1x$. Con $u(1) = 4$, $c_1 = 1$.
+
+**Paso 2 (a).** $y = x^3 + \tfrac12x^2 + c_2$, y $y(1) = \tfrac32 + c_2 = 2$ da $c_2 = \tfrac12$.
+
+**Paso 3 (b).** Falta $x$: con $y' = u$ y $y'' = u\dfrac{du}{dy}$, queda $u\dfrac{du}{dy} = 2yu$, así que $\dfrac{du}{dy} = 2y$ y $u = y^2 + c_1$. En $x = 0$: $1 = 0 + c_1$.
+
+**Paso 4 (b).** $\dfrac{dy}{1 + y^2} = dx$: $\arctan y = x + c_2$, con $c_2 = 0$.
+
+**Paso 5 (c).** $\tan x$ es continua en $-\tfrac{\pi}{2} < x < \tfrac{\pi}{2}$, el intervalo que contiene a 0; en $\pm\tfrac{\pi}{2}$ se va al infinito.
+
+**Comprobación.** (a): $y'' = 6x + 1$ y $x(6x + 1) - (3x^2 + x) = 3x^2$. (b): $y' = \sec^2x$, $y'' = 2\sec^2x\tan x = 2yy'$.
+
+**Respuesta:** a) $\boxed{y = x^3 + \tfrac12x^2 + \tfrac12}$ b) $\boxed{y = \tan x}$ c) $\boxed{-\tfrac{\pi}{2} < x < \tfrac{\pi}{2}}$
+:::
+
+### Ejercicio 2 (nivel 3)
+
+$y_1 = x$ resuelve $x^2y'' - xy' + y = 0$ en $x > 0$.
+
+a) Halla una segunda solución con reducción de orden.
+
+b) Calcula $W(y_1, y_2)$.
+
+c) Verdadero o falso. Justifica. "Como $W(y_1, y_2)$ vale 0 en $x = 0$, $y_1$ y $y_2$ son dependientes en $x > 0$."
+
+:::solucion
+**Paso 1 (a).** Forma estándar: $y'' - \dfrac1xy' + \dfrac1{x^2}y = 0$, con $P = -\dfrac1x$. $e^{-\int P\,dx} = e^{\ln x} = x$.
+
+**Paso 2 (a).** $y_2 = x\displaystyle\int\frac{x}{x^2}\,dx = x\ln x$.
+
+**Paso 3 (b).** $W = x(\ln x + 1) - x\ln x\cdot 1 = x$.
+
+**Paso 4 (c).** $x = 0$ no está en el intervalo, y en $x > 0$ el wronskiano es $x \neq 0$: son independientes.
+
+**Comprobación.** $y_2' = \ln x + 1$, $y_2'' = \dfrac1x$; $x - x\ln x - x + x\ln x = 0$.
+
+**Respuesta:** a) $\boxed{y_2 = x\ln x}$ b) $\boxed{W = x}$ c) $\boxed{\text{Falso}}$
+:::
+
+### Ejercicio 3 (nivel 3)
+
+a) Resuelve $y^{(4)} + 8y'' + 16y = 0$.
+
+b) Halla la ecuación lineal homogénea con coeficientes constantes y de menor orden que tenga a $x\,e^{-x}$ y a $\sin x$ entre sus soluciones.
+
+:::solucion
+**Paso 1 (a).** $r^4 + 8r^2 + 16 = (r^2 + 4)^2$: $\pm 2i$ dos veces.
+
+**Paso 2 (b).** $x\,e^{-x}$ pide $-1$ doble y $\sin x$ pide $\pm i$. El polinomio es $(r + 1)^2(r^2 + 1) = r^4 + 2r^3 + 2r^2 + 2r + 1$, de orden 4.
+
+**Comprobación.** (a): con $y = x\cos 2x$, $y'' = -4\sin 2x - 4x\cos 2x$ y $y^{(4)} = 32\sin 2x + 16x\cos 2x$; $32\sin 2x + 16x\cos 2x - 32\sin 2x - 32x\cos 2x + 16x\cos 2x = 0$.
+
+**Respuesta:** a) $\boxed{y = (c_1 + c_2x)\cos 2x + (c_3 + c_4x)\sin 2x}$ b) $\boxed{y^{(4)} + 2y''' + 2y'' + 2y' + y = 0}$
+:::
+
+### Ejercicio 4 (nivel 3)
+
+a) Halla una solución particular de $y'' - y' = 2x + 3e^x$.
+
+b) Resuelve con $y(0) = 0$, $y'(0) = 0$.
+
+c) ¿Qué forma tendría la parte exponencial de $y_p$ si la fuerza fuera $2x + 3e^{2x}$? Halla su coeficiente.
+
+:::solucion
+**Paso 1 (a).** $r(r - 1)$: $y_c = c_1 + c_2e^x$. La propuesta $Ax + B$ choca con la constante y $C\,e^x$ con $e^x$. Con $x$: $y_p = Ax^2 + Bx + Cx\,e^x$.
+
+**Paso 2 (a).** Parte polinómica: $2A - 2Ax - B = 2x$, así que $A = -1$, $B = -2$. Parte exponencial: $C(2 + x)e^x - C(1 + x)e^x = C\,e^x = 3e^x$, $C = 3$.
+
+**Paso 3 (b).** $y = c_1 + c_2e^x - x^2 - 2x + 3x\,e^x$. $y(0) = c_1 + c_2 = 0$; $y'(0) = c_2 - 2 + 3 = 0$, así que $c_2 = -1$ y $c_1 = 1$.
+
+**Paso 4 (c).** $e^{2x}$ no está en $y_c$: $C\,e^{2x}$ da $4C - 2C = 2C = 3$, $C = \tfrac32$.
+
+**Comprobación.** (b): $y(0) = 1 - 1 = 0$ y $y'(0) = -1 - 2 + 3 = 0$.
+
+**Respuesta:** a) $\boxed{y_p = -x^2 - 2x + 3x\,e^x}$ b) $\boxed{y = 1 - e^x - x^2 - 2x + 3x\,e^x}$ c) $\boxed{\tfrac32e^{2x}}$, sin factor $x$.
+:::
+
+### Ejercicio 5 (nivel 3)
+
+Para $y'' + 4y = x^2 + \sin 2x + e^{-x}$:
+
+a) Halla un polinomio en $D$ que anule la fuerza.
+
+b) Escribe la forma de $y_p$ (usa las letras $A$, $B$, $C$, $G$, $H$, $K$).
+
+c) Halla $y_p$.
+
+:::solucion
+**Paso 1 (a).** $x^2$: $D^3$. $\sin 2x$: $D^2 + 4$. $e^{-x}$: $D + 1$.
+
+**Paso 2 (b).** $(D^2 + 4)$ ya está en la ecuación, así que $D^3(D^2 + 4)^2(D + 1)y = 0$. Sin los términos de $y_c$: $y_p = Ax^2 + Bx + C + x(G\cos 2x + H\sin 2x) + K\,e^{-x}$.
+
+**Paso 3 (c).** Polinomio: $2A + 4(Ax^2 + Bx + C) = x^2$, así que $A = \tfrac14$, $B = 0$, $C = -\tfrac18$. Seno: con $g = G\cos 2x + H\sin 2x$, $(xg)'' + 4xg = 2g' = -4G\sin 2x + 4H\cos 2x = \sin 2x$: $G = -\tfrac14$, $H = 0$. Exponencial: $K + 4K = 1$, $K = \tfrac15$.
+
+**Comprobación.** $\left(\tfrac14x^2 - \tfrac18\right)'' + 4\left(\tfrac14x^2 - \tfrac18\right) = \tfrac12 + x^2 - \tfrac12 = x^2$.
+
+**Respuesta:** a) $\boxed{D^3(D^2 + 4)(D + 1)}$ b) la forma del paso 2 c) $\boxed{y_p = \tfrac14x^2 - \tfrac18 - \tfrac14x\cos 2x + \tfrac15e^{-x}}$
+:::
+
+### Ejercicio 6 (nivel 3)
+
+a) Halla una solución particular de $y'' + y = \csc x$ en $0 < x < \pi$.
+
+b) Resuelve con $y\left(\tfrac{\pi}{2}\right) = 0$, $y'\left(\tfrac{\pi}{2}\right) = 1$.
+
+c) ¿Por qué aquí no sirven coeficientes indeterminados?
+
+:::solucion
+**Paso 1 (a).** $y_1 = \cos x$, $y_2 = \sin x$, $W = 1$. $u_1' = -\sin x\csc x = -1$, $u_1 = -x$. $u_2' = \cos x\csc x = \cot x$, $u_2 = \ln(\sin x)$, que existe porque $\sin x > 0$ en el intervalo.
+
+**Paso 2 (b).** $y = c_1\cos x + c_2\sin x - x\cos x + \sin x\ln(\sin x)$. En $\tfrac{\pi}{2}$: $\cos = 0$, $\sin = 1$, $\ln 1 = 0$, así que $y = c_2 = 0$.
+
+**Paso 3 (b).** $y' = -c_1\sin x + c_2\cos x - \cos x + x\sin x + \cos x\ln(\sin x) + \cos x$; en $\tfrac{\pi}{2}$, $y' = -c_1 + \tfrac{\pi}{2} = 1$, así que $c_1 = \tfrac{\pi}{2} - 1$.
+
+**Paso 4 (c).** Las derivadas de $\csc x$ no se cierran en una forma finita: ningún polinomio en $D$ la anula.
+
+**Comprobación.** $y_p' = x\sin x + \cos x\ln(\sin x)$ y $y_p'' = \sin x + x\cos x - \sin x\ln(\sin x) + \dfrac{\cos^2x}{\sin x}$; sumando $y_p$: $\sin x + \dfrac{\cos^2x}{\sin x} = \dfrac1{\sin x}$.
+
+**Respuesta:** a) $\boxed{y_p = -x\cos x + \sin x\ln(\sin x)}$ b) $\boxed{y = \left(\tfrac{\pi}{2} - 1\right)\cos x - x\cos x + \sin x\ln(\sin x)}$ c) $\csc x$ no tiene anulador.
+:::
+
+### Ejercicio 7 (nivel 3)
+
+a) Resuelve $x^2y'' - 3xy' + 4y = x^2\ln x$ en $x > 0$.
+
+b) Halla la solución con $y(1) = 0$, $y'(1) = 1$.
+
+:::solucion
+**Paso 1 (a).** $r(r - 1) - 3r + 4 = (r - 2)^2$: $y_1 = x^2$, $y_2 = x^2\ln x$.
+
+**Paso 2 (a).** Forma estándar: $f = \ln x$. $W = x^2(2x\ln x + x) - x^2\ln x\,(2x) = x^3$.
+
+**Paso 3 (a).** $u_1' = -\dfrac{x^2\ln x\cdot\ln x}{x^3} = -\dfrac{(\ln x)^2}{x}$, $u_1 = -\dfrac{(\ln x)^3}{3}$. $u_2' = \dfrac{x^2\ln x}{x^3} = \dfrac{\ln x}{x}$, $u_2 = \dfrac{(\ln x)^2}{2}$.
+
+**Paso 4 (a).** $y_p = x^2(\ln x)^3\left(-\tfrac13 + \tfrac12\right) = \tfrac16x^2(\ln x)^3$.
+
+**Paso 5 (b).** $y(1) = c_1 = 0$. $y' = 2c_1x + c_2(2x\ln x + x) + \dots$, y en $x = 1$ el término de $y_p$ se anula: $c_2 = 1$.
+
+**Comprobación.** Con $w = \ln x$: $y_p' = \tfrac16x(2w^3 + 3w^2)$ y $y_p'' = \tfrac16(2w^3 + 9w^2 + 6w)$; $x^2y_p'' - 3xy_p' + 4y_p = \tfrac16x^2\left(2w^3 + 9w^2 + 6w - 6w^3 - 9w^2 + 4w^3\right) = x^2w$.
+
+**Respuesta:** a) $\boxed{y = c_1x^2 + c_2x^2\ln x + \tfrac16x^2(\ln x)^3}$ b) $\boxed{y = x^2\ln x + \tfrac16x^2(\ln x)^3}$
+:::
+
+### Ejercicio 8 (nivel 3)
+
+Una masa de 1 kg cuelga de un resorte de $k = 5$ N/m, en un medio con $\beta = 2$ kg/s, y recibe una fuerza $10\cos t$ N. Empieza en el equilibrio y en reposo.
+
+a) ¿Qué tipo de amortiguamiento tiene?
+
+b) Halla el estado estable y su amplitud.
+
+c) Halla $x(t)$ y señala el transitorio.
+
+d) Si el medio no tuviera roce y la fuerza fuera $10\cos\sqrt5\,t$ N, ¿qué pasaría? Halla una solución particular.
+
+:::solucion
+**Paso 1 (a).** $\lambda = 1$, $\omega_0 = \sqrt5$: $\lambda < \omega_0$, subamortiguado, con $\omega_1 = \sqrt{5 - 1} = 2$ rad/s.
+
+**Paso 2 (b).** $x_p = A\cos t + B\sin t$: $(5 - 1)A + 2B = 10$ y $(5 - 1)B - 2A = 0$. Entonces $A = 2B$ y $10B = 10$: $B = 1$, $A = 2$. Amplitud $\sqrt{4 + 1} = \sqrt5 = 2.24$ m.
+
+**Paso 3 (c).** $x = e^{-t}(c_1\cos 2t + c_2\sin 2t) + 2\cos t + \sin t$. Con $v = \dfrac{dx}{dt}$: $x(0) = c_1 + 2 = 0$, $c_1 = -2$; $v(0) = -c_1 + 2c_2 + 1 = 0$, $c_2 = -\tfrac32$.
+
+**Paso 4 (d).** Sin roce y con $\omega = \omega_0 = \sqrt5$ hay resonancia: $x_p = t(A\cos\sqrt5t + B\sin\sqrt5t)$ da $2\sqrt5(-A\sin\sqrt5t + B\cos\sqrt5t) = 10\cos\sqrt5t$, así que $A = 0$ y $B = \sqrt5$. La amplitud crece sin fin.
+
+**Comprobación.** (c): $v(0) = 2 - 3 + 1 = 0$.
+
+**Respuesta:** a) $\boxed{\text{subamortiguado}}$ b) $\boxed{x_p = 2\cos t + \sin t\ \text{m}}$, amplitud $\boxed{2.24\ \text{m}}$ c) $\boxed{x = -e^{-t}\left(2\cos 2t + \tfrac32\sin 2t\right) + 2\cos t + \sin t\ \text{m}}$; el transitorio es el término con $e^{-t}$. d) $\boxed{x_p = \sqrt5\,t\sin\sqrt5\,t\ \text{m}}$: resonancia.
+:::
+
+### Ejercicio 9 (nivel 3)
+
+Un circuito LC tiene $L = 0.1$ H, $C = 0.1$ F, sin resistencia, y una fuente $\mathcal{E}(t) = 0.2\sin 10t$ V. Empieza con $q(0) = 0$, $i(0) = 0$.
+
+a) Halla $\omega_0$.
+
+b) Halla $q(t)$.
+
+c) Se añade un resistor de 2 Ω en serie. ¿Qué caso de amortiguamiento queda? Halla la carga en estado estable.
+
+d) Verdadero o falso. Justifica. "Con el resistor de 2 Ω, la amplitud de la corriente en estado estable es la misma que si el circuito tuviera solo el resistor y la fuente."
+
+:::solucion
+**Paso 1 (a).** $\omega_0 = \dfrac{1}{\sqrt{0.01}} = 10$ rad/s: igual a la de la fuente.
+
+**Paso 2 (b).** $0.1\dfrac{d^2q}{dt^2} + 10q = 0.2\sin 10t$, o sea $\dfrac{d^2q}{dt^2} + 100q = 2\sin 10t$. Resonancia: $q_p = t(A\cos 10t + B\sin 10t)$ da $20(-A\sin 10t + B\cos 10t) = 2\sin 10t$, $A = -0.1$, $B = 0$.
+
+**Paso 3 (b).** $q = c_1\cos 10t + c_2\sin 10t - 0.1t\cos 10t$. $c_1 = 0$; $i(0) = 10c_2 - 0.1 = 0$, $c_2 = 0.01$.
+
+**Paso 4 (c).** $\lambda = \dfrac{2}{0.2} = 10 = \omega_0$: crítico. $\dfrac{d^2q}{dt^2} + 20\dfrac{dq}{dt} + 100q = 2\sin 10t$; con $q_p = A\cos 10t + B\sin 10t$, los términos de $\dfrac{d^2q}{dt^2}$ y $100q$ se cancelan y queda $20(-10A\sin 10t + 10B\cos 10t) = 2\sin 10t$: $A = -0.01$, $B = 0$.
+
+**Paso 5 (d).** $i_p = \dfrac{dq_p}{dt} = 0.1\sin 10t$, de amplitud 0.1 A. Solo con el resistor: $\dfrac{0.2}{2} = 0.1$ A. Es verdadero, porque con $\omega = \omega_0$ los términos del inductor y del capacitor se cancelan.
+
+**Comprobación.** (b): $i(0) = 10(0.01) - 0.1 = 0$.
+
+**Respuesta:** a) $\boxed{10\ \text{rad/s}}$ b) $\boxed{q = 0.01\sin 10t - 0.1t\cos 10t\ \text{C}}$ c) crítico, $\boxed{q_p = -0.01\cos 10t\ \text{C}}$ d) $\boxed{\text{Verdadero}}$
+:::
+
+### Ejercicio 10 (nivel 3)
+
+Considera $y'' - (1 + x)y = 0$.
+
+a) Halla la relación de recurrencia de una solución en serie alrededor de 0.
+
+b) Con $y(0) = 1$, $y'(0) = 0$, halla los términos hasta $x^5$.
+
+c) ¿Para qué $x$ converge la serie? Estima $y(0.2)$.
+
+:::solucion
+**Paso 1 (a).** $y'' = \sum(k + 2)(k + 1)c_{k + 2}x^k$, $y = \sum c_kx^k$, $xy = \sum_{k \geq 1}c_{k - 1}x^k$. Para $k = 0$: $2c_2 = c_0$. Para $k \geq 1$: $c_{k + 2} = \dfrac{c_k + c_{k - 1}}{(k + 2)(k + 1)}$, con tres coeficientes.
+
+**Paso 2 (b).** $c_0 = 1$, $c_1 = 0$: $c_2 = \tfrac12$, $c_3 = \dfrac{c_1 + c_0}{6} = \tfrac16$, $c_4 = \dfrac{c_2 + c_1}{12} = \tfrac1{24}$, $c_5 = \dfrac{c_3 + c_2}{20} = \tfrac1{30}$.
+
+**Paso 3 (c).** Los coeficientes son polinomios: no hay puntos singulares y la serie converge para todo $x$. $y(0.2) \approx 1 + 0.02 + 0.001333 + 0.000067 + 0.000011 = 1.02141$.
+
+**Comprobación.** Coeficiente de $x^3$ en $y'' - (1 + x)y$: $20c_5 - c_3 - c_2 = \tfrac23 - \tfrac16 - \tfrac12 = 0$.
+
+**Respuesta:** a) $\boxed{c_{k + 2} = \dfrac{c_k + c_{k - 1}}{(k + 2)(k + 1)}}$, con $c_2 = \tfrac{c_0}{2}$ b) $\boxed{y \approx 1 + \tfrac{x^2}{2} + \tfrac{x^3}{6} + \tfrac{x^4}{24} + \tfrac{x^5}{30}}$ c) para todo $x$; $\boxed{y(0.2) \approx 1.02141}$
+:::

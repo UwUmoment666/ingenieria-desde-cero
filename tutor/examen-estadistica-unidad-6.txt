@@ -1,0 +1,257 @@
+# Ejercicios tipo examen: Unidad 6
+
+En la Unidad 6 aprendiste a describir con una recta cómo cambia una variable con otra y a decir cuánto te puedes fiar de esa recta. Aquí se junta todo: calcular la recta, medir qué tan bien ajusta, revisar los residuos, probar la pendiente y usar el modelo para estimar y predecir. Son ocho problemas, todos con datos inventados, y tres de ellos te dan la salida de un programa de R para que la leas.
+
+## Cómo usar esta página
+
+- Resuelve cada ejercicio en papel, con calculadora y la página de tablas, antes de abrir su solución. Si te atascas en un literal, abre la solución, lee solo ese paso y sigue por tu cuenta.
+- Empieza siempre por $\bar{x}$, $\bar{y}$, $S_{xx}$, $S_{yy}$ y $S_{xy}$: casi todo lo demás sale de ahí.
+- En las pruebas y los intervalos de la regresión, los grados de libertad son $n - 2$.
+- Guarda al menos cuatro cifras en los cálculos intermedios y redondea solo al final. Si un valor de $t$ cae entre dos columnas de la tabla, acota el valor p.
+
+Los ejercicios 1, 2, 3, 5 y 7 usan los mismos datos. Se mide la pérdida de calor $y$ (en W) de un tramo de tubería según el espesor $x$ (en mm) de su aislante:
+
+| Espesor $x$ (mm) | 2 | 4 | 6 | 8 | 10 | 12 |
+|---|---|---|---|---|---|---|
+| Pérdida $y$ (W) | 15 | 14 | 11 | 10 | 9 | 5 |
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 3)
+
+Con los datos del aislante:
+
+a) Describe cómo se vería el diagrama de dispersión: dirección, forma y si hay algún punto raro.
+
+b) Calcula $\bar{x}$, $\bar{y}$, $S_{xx}$, $S_{yy}$ y $S_{xy}$.
+
+c) Calcula $r$ e interprétalo.
+
+d) Si la pérdida se midiera en mW en lugar de W, ¿cambiaría $r$? ¿Y si se intercambian los papeles de $x$ y $y$?
+
+:::solucion
+**Paso 1 (a).** Los puntos bajan de izquierda a derecha casi en línea recta: relación negativa y lineal. El último punto (12, 5) cae un poco más de lo que sigue la tendencia, pero no se aparta tanto como para llamarlo atípico.
+
+**Paso 2 (b).** $\bar{x} = 42/6 = 7$ y $\bar{y} = 64/6 \approx 10.6667$. Las desviaciones de $x$ son −5, −3, −1, 1, 3 y 5: $S_{xx} = 70$. Con $\sum y^2 = 748$: $S_{yy} = 748 - 64^2/6 \approx 65.3333$. Con $\sum xy = 382$: $S_{xy} = 382 - 42 \cdot 64/6 = -66$.
+
+**Paso 3 (c).** $r = \dfrac{-66}{\sqrt{70 \cdot 65.3333}} = \dfrac{-66}{67.6264} \approx -0.9759$. Es una relación lineal negativa muy fuerte: a más aislante, menos pérdida.
+
+**Paso 4 (d).** No cambia en ninguno de los dos casos. Pasar a mW multiplica $y$ por 1000, y $r$ no tiene unidades ni depende de la escala; además $r$ es simétrico en $x$ y $y$.
+
+**Comprobación.** Con R, `cor(x, y)` da −0.9759499.
+
+**Respuesta:** b) 7, 10.6667, 70, 65.3333 y −66; c) $\boxed{r \approx -0.9759}$; d) no cambia.
+:::
+
+### Ejercicio 2 (nivel 3)
+
+Con los datos del aislante:
+
+a) Halla la recta de mínimos cuadrados.
+
+b) Interpreta la pendiente en palabras, con sus unidades.
+
+c) ¿Tiene sentido interpretar el intercepto? Explica.
+
+d) Comprueba que la recta pasa por $(\bar{x}, \bar{y})$ y que los residuos suman cero.
+
+:::solucion
+**Paso 1 (a).** $\hat{\beta}_1 = S_{xy}/S_{xx} = -66/70 \approx -0.942857$. $\hat{\beta}_0 = \bar{y} - \hat{\beta}_1\bar{x} = 10.6667 + 0.942857 \cdot 7 \approx 17.2667$. La recta es $\hat{y} = 17.2667 - 0.9429x$.
+
+**Paso 2 (b).** Cada milímetro más de aislante reduce la pérdida de calor en promedio 0.9429 W.
+
+**Paso 3 (c).** El intercepto sería la pérdida con 0 mm de aislante, pero los datos van de 2 mm a 12 mm. Decir que sin aislante se pierden 17.27 W es extrapolar; solo es un número que ubica la recta.
+
+**Paso 4 (d).** En $x = 7$: $17.2667 - 0.942857 \cdot 7 = 10.6667 = \bar{y}$. Los valores ajustados son 15.3810, 13.4952, 11.6095, 9.7238, 7.8381 y 5.9524; los residuos, −0.3810, 0.5048, −0.6095, 0.2762, 1.1619 y −0.9524, que suman 0.
+
+**Comprobación.** Con R, `coef(lm(y ~ x))` da 17.2666667 y −0.9428571.
+
+**Respuesta:** a) $\boxed{\hat{y} = 17.2667 - 0.9429x}$; b) −0.9429 W por mm; c) no: 0 mm queda fuera de los datos; d) sí.
+:::
+
+### Ejercicio 3 (nivel 3)
+
+Con los datos del aislante y la recta del ejercicio 2:
+
+a) Calcula $SCT$, $SCR$ y $SCE$, y comprueba que $SCT = SCR + SCE$.
+
+b) Calcula $R^2$ de dos formas e interprétalo.
+
+c) Calcula $s$ y explica qué mide, con sus unidades.
+
+d) Un compañero dice: "$R^2 = 0.95$, así que el 95 % de los puntos están sobre la recta". Corrígelo.
+
+:::solucion
+**Paso 1 (a).** $SCT = S_{yy} = 65.3333$. $SCR = \hat{\beta}_1 S_{xy} = (-0.942857)(-66) = 62.2286$. $SCE$ es la suma de los residuos al cuadrado del ejercicio 2: $0.1451 + 0.2548 + 0.3715 + 0.0763 + 1.3500 + 0.9070$, que da 3.1048 con los residuos sin redondear. Y $62.2286 + 3.1048 = 65.3334$, que es $SCT$ salvo el redondeo.
+
+**Paso 2 (b).** $R^2 = SCR/SCT = 62.2286/65.3333 \approx 0.9525$, y también $r^2 = (-0.9759)^2 \approx 0.9525$. El 95.25 % de la variación de la pérdida de calor se explica por su relación lineal con el espesor.
+
+**Paso 3 (c).** $s^2 = SCE/(n - 2) = 3.1048/4 = 0.7762$ y $s \approx 0.8810$ W. Es lo que se apartan típicamente los puntos de la recta, medido en vertical y en W.
+
+**Paso 4 (d).** $R^2$ no cuenta puntos: mide qué parte de la variación de $y$ explica la recta. Aquí ningún punto cae justo sobre la recta (todos los residuos son distintos de cero) y aun así $R^2 = 0.95$.
+
+**Comprobación.** Con R, `sum(resid(m)^2)` da 3.104762 y `sigma(m)` da 0.8810167.
+
+**Respuesta:** a) 65.3333, 62.2286 y 3.1048; b) $\boxed{R^2 \approx 0.9525}$; c) $s \approx 0.8810$ W; d) $R^2$ es una proporción de variación, no de puntos.
+:::
+
+### Ejercicio 4 (nivel 3)
+
+Un estudiante mide la distancia $y$ (en cm) que recorre un carrito en $x$ segundos y ajusta una recta. Lee esta salida de R.
+
+```r
+x <- 1:6
+y <- c(2.1, 4.8, 10.3, 16.7, 26.2, 36.9)
+m <- lm(y ~ x)
+cor(x, y)
+round(resid(m), 2)
+```
+
+```salida
+[1] 0.9786981
+    1     2     3     4     5     6 
+ 3.40 -0.88 -2.37 -2.96 -0.45  3.26 
+```
+
+a) Con solo $r$, ¿dirías que la recta es un buen modelo?
+
+b) Describe el patrón de los residuos contra $x$. ¿Qué supuesto falla?
+
+c) ¿Qué harías con este modelo para predecir en $x = 8$ s?
+
+:::solucion
+**Paso 1 (a).** $r = 0.9787$ es muy alto y diría que sí. Pero $r$ solo mide qué tan cerca de una recta quedan los puntos, no si una recta es la forma correcta.
+
+**Paso 2 (b).** Los residuos son positivos en los extremos y negativos en el medio: dibujan una U. La recta va por encima de los datos en el centro y por debajo en los bordes. Falla el supuesto de que la relación es lineal: la distancia crece cada vez más rápido.
+
+**Paso 3 (c).** No usarlo. Con la curvatura, en $x = 8$ la recta daría un valor demasiado bajo, y además 8 s queda fuera de los datos. Hace falta otro modelo, que esta unidad no cubre.
+
+**Comprobación.** Los residuos suman $3.40 - 0.88 - 2.37 - 2.96 - 0.45 + 3.26 = 0$, como debe ser con mínimos cuadrados. La U no se vería solo mirando $r$.
+
+**Respuesta:** a) $r$ alto no basta; b) $\boxed{\text{residuos en U: falla la linealidad}}$; c) no predecir con esta recta.
+:::
+
+### Ejercicio 5 (nivel 3)
+
+Con los datos del aislante ($\hat{\beta}_1 = -0.942857$, $s = 0.8810$ W, $S_{xx} = 70$, $n = 6$):
+
+a) Prueba $H_0\!: \beta_1 = 0$ contra $H_1\!: \beta_1 \neq 0$ con $\alpha = 0.01$. Acota el valor p con la tabla.
+
+b) Da un intervalo de 95 % para $\beta_1$.
+
+c) El fabricante dice que cada milímetro de aislante ahorra 0.5 W. ¿Lo apoyan los datos con $\alpha = 0.05$?
+
+:::solucion
+**Paso 1 (a).** Error estándar: $s/\sqrt{S_{xx}} = 0.8810/8.3666 \approx 0.10530$. $t_0 = -0.942857/0.10530 \approx -8.954$, con $\nu = 4$. $t_{0.005,\,4} = 4.604$ y $|t_0| > 4.604$: se rechaza $H_0$. En la fila 4, $t_{0.001,\,4} = 7.173$, también menor que 8.954, así que el valor p (dos colas) es menor que $2 \cdot 0.001 = 0.002$.
+
+**Paso 2 (b).** $t_{0.025,\,4} = 2.776$. Margen $2.776 \cdot 0.10530 = 0.2923$: de −1.2352 a −0.6505 W por mm.
+
+**Paso 3 (c).** Se prueba $H_0\!: \beta_1 = -0.5$. $t_0 = (-0.942857 + 0.5)/0.10530 \approx -4.206$, y $|t_0| > 2.776$: se rechaza $H_0$. También se ve en (b): −0.5 queda fuera del intervalo. Los datos dicen que el ahorro es mayor que 0.5 W por mm.
+
+**Comprobación.** Con R, el valor p de la pendiente es 0.0008607, menor que 0.002, y `confint(m)` da −1.235221 a −0.6504929.
+
+**Respuesta:** a) $t_0 \approx -8.954$, se rechaza $H_0$, $\boxed{p < 0.002}$; b) −1.2352 a −0.6505 W por mm; c) no: se rechaza $\beta_1 = -0.5$.
+:::
+
+### Ejercicio 6 (nivel 3)
+
+En un laboratorio se mide la resistencia $y$ (en MPa) de probetas de concreto con distintas dosis $x$ (en g/L) de un aditivo. Lee esta salida.
+
+```r
+x <- 0:7
+y <- c(21.3, 22.0, 23.4, 23.1, 24.8, 25.2, 25.9, 27.1)
+m <- lm(y ~ x)
+coef(summary(m))
+confint(m)
+```
+
+```salida
+            Estimate Std. Error  t value     Pr(>|t|)
+(Intercept)     21.3 0.23570226 90.36825 1.237005e-10
+x                0.8 0.05634362 14.19859 7.627562e-06
+                 2.5 %     97.5 %
+(Intercept) 20.7232573 21.8767427
+x            0.6621321  0.9378679
+```
+
+a) Escribe la recta e interpreta la pendiente y el intercepto.
+
+b) ¿Cuántos grados de libertad tiene la prueba? Comprueba el `t value` de la pendiente.
+
+c) ¿Qué hipótesis prueba el valor `7.627562e-06` y qué concluyes con $\alpha = 0.05$?
+
+d) Comprueba el intervalo de la pendiente con la tabla.
+
+:::solucion
+**Paso 1 (a).** $\hat{y} = 21.3 + 0.8x$. Cada g/L más de aditivo sube la resistencia en promedio 0.8 MPa. Aquí $x = 0$ está dentro de los datos: sin aditivo, la resistencia media estimada es 21.3 MPa.
+
+**Paso 2 (b).** $n = 8$, así que $\nu = n - 2 = 6$. $t_0 = 0.8/0.05634362 \approx 14.199$, igual al de la salida.
+
+**Paso 3 (c).** Es el valor p de $H_0\!: \beta_1 = 0$ contra $H_1\!: \beta_1 \neq 0$: $7.627562 \times 10^{-6} \approx 0.0000076$. Es mucho menor que 0.05: se rechaza $H_0$. La dosis de aditivo sirve para predecir la resistencia.
+
+**Paso 4 (d).** $t_{0.025,\,6} = 2.447$. Margen $2.447 \cdot 0.05634 = 0.1379$: de 0.6621 a 0.9379 MPa por g/L, igual que la salida.
+
+**Comprobación.** El intervalo no contiene el 0, lo que coincide con rechazar $H_0$ en (c).
+
+**Respuesta:** a) $\boxed{\hat{y} = 21.3 + 0.8x}$; b) 6 y $t_0 \approx 14.199$; c) se rechaza $H_0$; d) 0.6621 a 0.9379.
+:::
+
+### Ejercicio 7 (nivel 3)
+
+Con los datos del aislante ($\hat{y} = 17.2667 - 0.942857x$, $s = 0.8810$ W, $n = 6$, $\bar{x} = 7$, $S_{xx} = 70$):
+
+a) Para $x_0 = 10$ mm, calcula a mano el intervalo de 95 % para la pérdida media y el de predicción para un tramo nuevo.
+
+b) Compáralos con esta salida.
+
+```r
+x <- c(2, 4, 6, 8, 10, 12)
+y <- c(15, 14, 11, 10, 9, 5)
+m <- lm(y ~ x)
+nuevo <- data.frame(x = 10)
+predict(m, nuevo, interval = "confidence")
+predict(m, nuevo, interval = "prediction")
+```
+
+```salida
+       fit     lwr      upr
+1 7.838095 6.50899 9.167201
+       fit      lwr      upr
+1 7.838095 5.054231 10.62196
+```
+
+c) ¿Por qué el de predicción es más ancho? ¿En qué espesor quedarían más angostos los dos?
+
+:::solucion
+**Paso 1 (a).** $\hat{y}_0 = 17.2667 - 0.942857 \cdot 10 = 7.8381$ W. Con $t_{0.025,\,4} = 2.776$: $t \cdot s = 2.776 \cdot 0.8810 = 2.4457$. Respuesta media: $\sqrt{1/6 + 9/70} = \sqrt{0.29524} = 0.54336$; margen $1.3289$: de 6.5092 a 9.1670 W. Predicción: $\sqrt{1.29524} = 1.13809$; margen $2.7834$: de 5.0547 a 10.6215 W.
+
+**Paso 2 (b).** R da 6.5090 a 9.1672 y 5.0542 a 10.6220. Las diferencias en la cuarta cifra vienen de redondear $t$ y $s$.
+
+**Paso 3 (c).** El de la media solo tiene la duda sobre dónde está la recta; el de predicción suma además lo que un tramo concreto se aparta de la media (el 1 dentro de la raíz). Los dos son más angostos en $x_0 = \bar{x} = 7$ mm, donde $(x_0 - \bar{x})^2 = 0$.
+
+**Comprobación.** Los dos intervalos están centrados en `fit` = 7.838095, y el de predicción contiene al de la media.
+
+**Respuesta:** a) media $\boxed{6.5092 \text{ a } 9.1670 \text{ W}}$; predicción 5.0547 a 10.6215 W; c) por la variación de cada tramo; en 7 mm.
+:::
+
+### Ejercicio 8 (nivel 3)
+
+Tres afirmaciones sobre regresión. Di si cada una es correcta y por qué.
+
+a) Con la recta del aislante, un tramo con 20 mm de aislante pierde $17.2667 - 0.942857 \cdot 20 \approx -1.59$ W.
+
+b) En una ciudad, el número de ventiladores vendidos por semana y el número de golpes de calor atendidos tienen $r = 0.92$. Por tanto, vender menos ventiladores reduciría los golpes de calor.
+
+c) Con $x = -2, -1, 0, 1, 2$ y $y = x^2$ se obtiene $r = 0$, así que $x$ y $y$ no tienen ninguna relación.
+
+:::solucion
+**Paso 1 (a).** Incorrecta. 20 mm está muy fuera del rango de los datos (2 mm a 12 mm): es extrapolar. Una pérdida negativa no tiene sentido físico; la recta solo describe la relación donde hay datos.
+
+**Paso 2 (b).** Incorrecta. Una correlación alta no prueba causa. Aquí hay una tercera variable, el calor de la semana, que sube las dos cosas a la vez. Para hablar de causa hace falta un experimento controlado.
+
+**Paso 3 (c).** Incorrecta. $\bar{x} = 0$ y $S_{xy} = \sum x_i(y_i - \bar{y}) = \sum x_i^3 - \bar{y}\sum x_i = 0$, así que $r = 0$. Pero $y$ depende por completo de $x$: la relación existe y es una parábola. $r$ solo mide relación lineal.
+
+**Comprobación.** Con R, `cor(x, x^2)` con esos cinco valores da 0.
+
+**Respuesta:** a) no, es extrapolación; b) no, correlación no es causalidad; c) $\boxed{\text{no: } r = 0 \text{ solo descarta una relación lineal}}$.
+:::

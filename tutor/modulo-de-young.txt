@@ -1,0 +1,124 @@
+# Esfuerzo, deformación y módulo de Young
+
+Hasta ahora los cuerpos rígidos no cambiaban de forma. En esta lección ves que un alambre o una columna sí se estiran o se acortan un poco cuando los cargas, y aprendes a calcular cuánto.
+
+## La idea
+
+Cuelga un peso de un alambre delgado y de un cable grueso del mismo metal. Los dos se estiran, pero el delgado mucho más: la misma fuerza se reparte en menos material. Y si el alambre es el doble de largo, se estira el doble, porque cada metro se estira lo mismo. Por eso no basta con saber la fuerza y el alargamiento: hay que medirlos "por área" y "por metro".
+
+:::analogia
+Piensa en una fila de resortes iguales colgados uno debajo de otro. Cada uno se estira lo mismo, así que la fila entera se estira más cuanto más resortes tiene. Un alambre es como una fila muy larga de resortes diminutos.
+:::
+
+![Alambre colgado sin y con peso](fig-modulo-de-young-01.svg)
+<!-- FIGURA:
+Tipo: ilustración en dos paneles, uno al lado del otro, ancho 340.
+Elementos: arriba de los dos paneles, un techo horizontal con rayado corto diagonal por encima. Panel izquierdo: un alambre vertical delgado que cuelga del techo, de 150 unidades de largo, sin nada colgado. Panel derecho: el mismo alambre, ahora de 170 unidades, con un bloque rectangular colgado en su punta de abajo. Una línea horizontal fina y punteada sale de la punta de abajo del alambre izquierdo y cruza hasta el panel derecho, para que se vea dónde terminaba antes.
+Valores: a la izquierda del panel izquierdo, una cota vertical desde el techo hasta la punta del alambre; a la derecha del panel derecho, una cota vertical corta desde la línea punteada hasta la nueva punta del alambre. Las dos son líneas punteadas con una marca corta en cada extremo.
+Flechas: en el panel derecho, una flecha continua hacia abajo que sale del centro del bloque.
+Etiquetas: "L_0" junto a la cota larga, con 0 como subíndice; "ΔL" junto a la cota corta; "F" junto a la flecha.
+-->
+
+## Cómo se escribe
+
+El **esfuerzo** es la fuerza dividida entre el área de la sección que la soporta, y la **deformación unitaria** es el alargamiento dividido entre el largo inicial:
+
+$$ \sigma = \frac{F}{A} \qquad\qquad \varepsilon = \frac{\Delta L}{L_0} $$
+
+$\sigma$ está en pascales, Pa (newton por metro cuadrado), y $\varepsilon$ no tiene unidad. Si el cuerpo se estira, es **tracción**; si se acorta, es **compresión**.
+
+Para la mayoría de los materiales, mientras la carga no sea muy grande, el esfuerzo y la deformación unitaria son proporcionales:
+
+$$ \sigma = Y\varepsilon $$
+
+Es la ley de Hooke de la lección "Fuerza de un resorte", escrita por área y por metro. $Y$ es el **módulo de Young** del material, en Pa. No depende del largo ni del grosor de la pieza, solo del material. Un $Y$ grande es un material duro de estirar. Algunos libros lo escriben $E$.
+
+- Despejando, $\Delta L = \dfrac{F L_0}{YA}$: el alargamiento crece con la fuerza y el largo, y baja con el área.
+- Los valores de $Y$ son de miles de millones de pascales, así que se dan en GPa, y los esfuerzos, en MPa.
+- El área es la de la sección perpendicular a la fuerza. Para un alambre de diámetro $d$, $A = \pi\left(\dfrac{d}{2}\right)^2$.
+
+:::idea
+Esfuerzo $\sigma = \dfrac{F}{A}$, deformación unitaria $\varepsilon = \dfrac{\Delta L}{L_0}$ y, mientras son proporcionales, $\sigma = Y\varepsilon$.
+:::
+
+## Ejemplo guiado
+
+**Enunciado.** Un alambre de acero de 2 m de largo y 1 mm de diámetro sostiene un peso de 100 N. Supón que el módulo de Young de este acero es $Y = 200$ GPa. ¿Cuál es el esfuerzo en el alambre y cuánto se estira?
+
+**Paso 1. Área.** El radio es 0.5 mm $= 5 \times 10^{-4}$ m: $A = \pi\,(5 \times 10^{-4})^2 = 7.85 \times 10^{-7}$ m².
+
+**Paso 2. Esfuerzo.** $\sigma = \dfrac{100}{7.85 \times 10^{-7}} = 1.27 \times 10^{8}$ Pa $= 127$ MPa.
+
+**Paso 3. Alargamiento.** De $\sigma = Y\dfrac{\Delta L}{L_0}$: $\Delta L = \dfrac{\sigma L_0}{Y} = \dfrac{1.27 \times 10^{8} \cdot 2}{2 \times 10^{11}} = 1.27 \times 10^{-3}$ m.
+
+**Comprobación.** Con la fórmula despejada: $\Delta L = \dfrac{100 \cdot 2}{2 \times 10^{11} \cdot 7.85 \times 10^{-7}} = 1.27 \times 10^{-3}$ m. Poco más de un milímetro en dos metros: se nota con una regla, pero no a simple vista.
+
+**Respuesta:** $\boxed{\sigma = 127\ \text{MPa};\ \Delta L = 1.27\ \text{mm}}$
+
+## Errores comunes
+
+:::cuidado
+- **Usar el diámetro como radio.** Con el diámetro el área sale cuatro veces más grande y el alargamiento, cuatro veces más pequeño.
+- **Mezclar mm y m.** Pasa todo a metros antes de dividir; el resultado sale en metros y al final se cambia de prefijo.
+- **Pensar que $Y$ cambia con la pieza.** Un alambre más largo se estira más, pero su $Y$ es el mismo: es del material.
+:::
+
+## En la práctica
+
+:::practica
+En un edificio de varios pisos, las columnas se acortan un poco con cada piso que se construye encima. En edificios muy altos esto se calcula, porque las columnas de concreto y las de acero se acortan distinto y los pisos podrían quedar desnivelados si no se compensa.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+Una columna de concreto de 3 m de alto tiene una sección cuadrada de 0.3 m de lado y soporta 200 kN. Supón que el módulo de Young de este concreto es $Y = 20$ GPa. ¿Cuál es el esfuerzo y cuánto se acorta la columna?
+
+:::solucion
+**Paso 1. Área.** $A = 0.3 \cdot 0.3 = 0.09$ m².
+
+**Paso 2. Esfuerzo.** $\sigma = \dfrac{2 \times 10^{5}}{0.09} = 2.22 \times 10^{6}$ Pa $= 2.22$ MPa, de compresión.
+
+**Paso 3. Acortamiento.** $\Delta L = \dfrac{\sigma L_0}{Y} = \dfrac{2.22 \times 10^{6} \cdot 3}{2 \times 10^{10}} = 3.33 \times 10^{-4}$ m.
+
+**Comprobación.** $\varepsilon = \dfrac{3.33 \times 10^{-4}}{3} = 1.11 \times 10^{-4}$, y $Y\varepsilon = 2 \times 10^{10} \cdot 1.11 \times 10^{-4} = 2.22 \times 10^{6}$ Pa, el esfuerzo del paso 2.
+
+**Respuesta:** $\boxed{\sigma = 2.22\ \text{MPa};\ \text{se acorta } 0.333\ \text{mm}}$
+:::
+
+### Ejercicio 2 (nivel 2)
+
+Otro alambre del mismo acero del ejemplo guiado tiene el doble de largo y el doble de diámetro, y sostiene el mismo peso. ¿Se estira más o menos que el del ejemplo, y cuántas veces?
+
+:::solucion
+**Paso 1. Qué cambia.** $\Delta L = \dfrac{F L_0}{YA}$. $F$ y $Y$ son los mismos. $L_0$ es el doble. El área va con el diámetro al cuadrado: $2^2 = 4$ veces más.
+
+**Paso 2. Razón.** $\dfrac{\Delta L_{\text{nuevo}}}{\Delta L} = \dfrac{2}{4} = 0.5$.
+
+**Comprobación.** Con números: $\Delta L = \dfrac{100 \cdot 4}{2 \times 10^{11} \cdot 3.14 \times 10^{-6}} = 6.37 \times 10^{-4}$ m, la mitad de 1.27 mm.
+
+**Respuesta:** $\boxed{\text{se estira la mitad: } 0.637\ \text{mm}}$
+:::
+
+### Ejercicio 3 (nivel 2)
+
+El alambre del ejemplo guiado se comporta como un resorte: la fuerza es proporcional al alargamiento. Escribe su constante $k$ con $Y$, $A$ y $L_0$, calcúlala y comprueba el alargamiento con 100 N.
+
+:::solucion
+**Paso 1. Despejar la fuerza.** De $\dfrac{F}{A} = Y\dfrac{\Delta L}{L_0}$ sale $F = \dfrac{YA}{L_0}\,\Delta L$. Tiene la forma $F = k\,\Delta L$, con $k = \dfrac{YA}{L_0}$.
+
+**Paso 2. Número.** $k = \dfrac{2 \times 10^{11} \cdot 7.85 \times 10^{-7}}{2} = 7.85 \times 10^{4}$ N/m $= 78.5$ kN/m.
+
+**Paso 3. Alargamiento.** $\Delta L = \dfrac{F}{k} = \dfrac{100}{7.85 \times 10^{4}} = 1.27 \times 10^{-3}$ m.
+
+**Comprobación.** Es el mismo 1.27 mm del ejemplo guiado.
+
+**Respuesta:** $\boxed{k = \dfrac{YA}{L_0} = 78.5\ \text{kN/m}}$
+:::
+
+## Resumen
+
+- Esfuerzo $\sigma = \dfrac{F}{A}$, en Pa; deformación unitaria $\varepsilon = \dfrac{\Delta L}{L_0}$, sin unidad.
+- Mientras son proporcionales, $\sigma = Y\varepsilon$, y $Y$ depende solo del material.
+- Un alambre o una barra cargados a lo largo son un resorte con $k = \dfrac{YA}{L_0}$.

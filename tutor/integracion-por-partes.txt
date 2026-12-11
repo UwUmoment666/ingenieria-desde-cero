@@ -1,0 +1,150 @@
+# Integración por partes
+
+En esta lección aprendes a integrar productos de dos funciones de tipos distintos, como $x\,e^x$ o $x\cos x$, que el cambio de variable no resuelve. La técnica pasa la derivada de un factor al otro, y cambia una integral difícil por una más fácil.
+
+## La idea
+
+La regla del producto dice que $(uv)' = u'v + uv'$. Si integras los dos lados, $uv = \int u'v\,dx + \int uv'\,dx$. Despejando una de las dos integrales, sale una fórmula que cambia $\int uv'\,dx$ por $\int u'v\,dx$. Conviene cuando derivar $u$ la simplifica, como pasa con $x$, que al derivarla se vuelve 1.
+
+:::analogia
+Es como repartir el trabajo de una mudanza. Una caja muy pesada (la integral original) se puede dividir: una parte la cargas ya ($uv$) y la otra queda para después ($\int v\,du$), pero más liviana.
+:::
+
+## Cómo se escribe
+
+$$ \int u\,dv = uv - \int v\,du $$
+
+con $du = u'(x)\,dx$ y $v$ una antiderivada de $dv$ (sin $+ C$; se pone al final).
+
+### Cómo elegir
+
+- $u$: la que se simplifica al derivar. Un orden que suele funcionar, de mejor a peor $u$: **logaritmos**, **trigonométricas inversas**, **potencias de $x$**, **trigonométricas**, **exponenciales**.
+- $dv$: el resto, incluido el $dx$. Tiene que poder integrarse.
+
+### Casos especiales
+
+- **Un solo factor**, como $\ln x$ o $\arctan x$: se toma $dv = dx$ (ejercicios 2 y 4).
+- **Varias veces**: si queda $x^2$, hay que aplicar partes dos veces (ejercicio 3).
+- **Vuelve la original**: con $e^x\sin x$, después de dos veces reaparece la integral pedida. Se pasa al otro lado y se despeja, como una ecuación (ejemplo b).
+
+:::idea
+$\int u\,dv = uv - \int v\,du$. Se elige como $u$ lo que se simplifica al derivar (logaritmo, inversa, potencia) y como $dv$ lo que se sabe integrar. Si la integral original reaparece, se despeja como una incógnita.
+:::
+
+## Ejemplo guiado
+
+**Enunciado.** Calcula a) $\int xe^x\,dx$ y b) $\int e^x\sin x\,dx$.
+
+**Paso 1. a), elegir.** $u = x$, $dv = e^x\,dx$. Entonces $du = dx$ y $v = e^x$.
+
+**Paso 2. a), aplicar.** $xe^x - \int e^x\,dx = xe^x - e^x + C = (x - 1)e^x + C$.
+
+**Paso 3. b), primera vez.** Llama $I = \int e^x\sin x\,dx$. Con $u = \sin x$, $dv = e^x\,dx$: $I = e^x\sin x - \int e^x\cos x\,dx$.
+
+**Paso 4. b), segunda vez.** En la nueva, $u = \cos x$, $dv = e^x\,dx$: $\int e^x\cos x\,dx = e^x\cos x + \int e^x\sin x\,dx = e^x\cos x + I$.
+
+**Paso 5. b), despejar.** $I = e^x\sin x - e^x\cos x - I$, así que $2I = e^x(\sin x - \cos x)$ e $I = \dfrac{e^x(\sin x - \cos x)}{2} + C$.
+
+**Comprobación.** a) $\dfrac{d}{dx}\left[(x - 1)e^x\right] = e^x + (x - 1)e^x = xe^x$. b) $\dfrac{d}{dx}\left[\dfrac{e^x(\sin x - \cos x)}{2}\right] = \dfrac{e^x(\sin x - \cos x) + e^x(\cos x + \sin x)}{2} = e^x\sin x$.
+
+**Respuesta:** a) $\boxed{(x - 1)e^x + C}$; b) $\boxed{\dfrac{e^x(\sin x - \cos x)}{2} + C}$
+
+## Errores comunes
+
+:::cuidado
+- **Elegir al revés.** En $\int xe^x\,dx$, con $u = e^x$ y $dv = x\,dx$ sale $\int\dfrac{x^2}{2}e^x\,dx$, más difícil.
+- **Olvidar el signo menos.** La fórmula es $uv$ **menos** $\int v\,du$; con dos aplicaciones, cuidado con el signo de la segunda.
+- **Cambiar de elección en la segunda vuelta.** En el ejemplo b), si en la segunda vez tomas $u = e^x$, deshaces la primera y llegas a $I = I$.
+- **Despejar mal.** Al pasar $I$ al otro lado, queda $2I$; no olvides dividir.
+:::
+
+## En la práctica
+
+:::practica
+Integrar por partes aparece cada vez que una cantidad crece o decae multiplicada por el tiempo: la energía total de una señal que oscila y se apaga, como $e^{-t}\sin t$, o el centro de masa de una barra con densidad variable. En la Unidad 4 la vas a usar para calcular áreas y volúmenes de regiones con $\ln x$ o $xe^x$ en el borde.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+Calcula $\int x\cos x\,dx$.
+
+:::solucion
+**Paso 1.** $u = x$, $dv = \cos x\,dx$; $du = dx$, $v = \sin x$.
+
+**Paso 2.** $x\sin x - \int\sin x\,dx = x\sin x + \cos x + C$.
+
+**Comprobación.** $\dfrac{d}{dx}\left[x\sin x + \cos x\right] = \sin x + x\cos x - \sin x = x\cos x$.
+
+**Respuesta:** $\boxed{x\sin x + \cos x + C}$
+:::
+
+### Ejercicio 2 (nivel 2)
+
+Calcula $\int\ln x\,dx$.
+
+:::solucion
+**Paso 1.** $u = \ln x$, $dv = dx$; $du = \dfrac{1}{x}dx$, $v = x$.
+
+**Paso 2.** $x\ln x - \int x \cdot \dfrac{1}{x}\,dx = x\ln x - x + C$.
+
+**Comprobación.** $\dfrac{d}{dx}\left[x\ln x - x\right] = \ln x + 1 - 1 = \ln x$.
+
+**Respuesta:** $\boxed{x\ln x - x + C}$
+:::
+
+### Ejercicio 3 (nivel 2)
+
+Calcula $\int x^2e^x\,dx$.
+
+:::solucion
+**Paso 1. Primera vez.** $u = x^2$, $dv = e^x\,dx$: $x^2e^x - \int 2xe^x\,dx$.
+
+**Paso 2. Segunda vez.** $\int 2xe^x\,dx = 2(x - 1)e^x$, por el ejemplo a).
+
+**Paso 3. Juntar.** $x^2e^x - 2(x - 1)e^x + C = (x^2 - 2x + 2)e^x + C$.
+
+**Comprobación.** $\dfrac{d}{dx}\left[(x^2 - 2x + 2)e^x\right] = (2x - 2)e^x + (x^2 - 2x + 2)e^x = x^2e^x$.
+
+**Respuesta:** $\boxed{(x^2 - 2x + 2)e^x + C}$
+:::
+
+### Ejercicio 4 (nivel 2)
+
+Calcula $\int\arctan x\,dx$.
+
+:::solucion
+**Paso 1.** $u = \arctan x$, $dv = dx$; $du = \dfrac{dx}{1 + x^2}$, $v = x$.
+
+**Paso 2.** $x\arctan x - \int\dfrac{x}{1 + x^2}\,dx$.
+
+**Paso 3. Cambio de variable** en la que queda, $w = 1 + x^2$: $\int\dfrac{x}{1 + x^2}\,dx = \dfrac{1}{2}\ln(1 + x^2)$.
+
+**Comprobación.** $\dfrac{d}{dx}\left[x\arctan x - \dfrac{1}{2}\ln(1 + x^2)\right] = \arctan x + \dfrac{x}{1 + x^2} - \dfrac{x}{1 + x^2} = \arctan x$.
+
+**Respuesta:** $\boxed{x\arctan x - \dfrac{1}{2}\ln(1 + x^2) + C}$
+:::
+
+### Ejercicio 5 (nivel 3)
+
+Calcula $\int\sec^3 x\,dx$.
+
+:::solucion
+**Paso 1. Partes.** $I = \int\sec^3 x\,dx$. Con $u = \sec x$, $dv = \sec^2 x\,dx$: $du = \sec x\tan x\,dx$, $v = \tan x$. $I = \sec x\tan x - \int\sec x\tan^2 x\,dx$.
+
+**Paso 2. Identidad.** $\tan^2 x = \sec^2 x - 1$: $\int\sec x\tan^2 x\,dx = \int\sec^3 x\,dx - \int\sec x\,dx = I - \ln\lvert\sec x + \tan x\rvert$.
+
+**Paso 3. Despejar.** $I = \sec x\tan x - I + \ln\lvert\sec x + \tan x\rvert$, así que $2I = \sec x\tan x + \ln\lvert\sec x + \tan x\rvert$.
+
+**Comprobación.** En $x = 0$ la derivada de la respuesta debe ser $\sec^3 0 = 1$. Con $x = 0.001$, la calculadora da para $\dfrac{1}{2}(\sec x\tan x + \ln\lvert\sec x + \tan x\rvert)$ el valor 0.0010000, que dividido entre 0.001 es 1.0000.
+
+**Respuesta:** $\boxed{\dfrac{1}{2}\left(\sec x\tan x + \ln\lvert\sec x + \tan x\rvert\right) + C}$
+:::
+
+## Resumen
+
+- $\int u\,dv = uv - \int v\,du$: la regla del producto al revés.
+- $u$ es lo que se simplifica al derivar; $dv$, lo que se sabe integrar.
+- Con un solo factor, $dv = dx$; con $x^2$, dos veces.
+- Si reaparece la integral original, se despeja como una incógnita.

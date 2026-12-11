@@ -1,0 +1,147 @@
+# Integrales impropias con límites infinitos
+
+En esta lección aprendes a darle sentido a una integral cuyo intervalo no termina, como $\int_1^\infty \dfrac{dx}{x^2}$. La región bajo la curva es infinitamente larga, y aun así su área puede ser un número. Depende de lo rápido que la curva baje a 0.
+
+## La idea
+
+No se puede evaluar en $\infty$, porque $\infty$ no es un número. Lo que sí se puede es integrar hasta un número $b$ grande y ver qué pasa cuando $b$ crece sin fin. Si el área se acerca a un valor fijo, ese es el área de la región infinita.
+
+![Las curvas y = 1/x² e y = 1/x desde x = 1](fig-impropias-con-limites-infinitos-01.svg)
+<!-- FIGURA:
+Tipo: gráfica, ancho 340.
+Elementos: eje x de −0.3 a 6.5 con marcas en 1, 2, 3, 4, 5 y 6. Eje y de −0.2 a 1.3 con marcas en 0.5 y 1. La curva y = 1/x² en línea continua, de x = 1 a x = 6.3. La curva y = 1/x en línea discontinua, de x = 1 a x = 6.3. Las dos empiezan en el punto (1, 1), que va marcado con un círculo pequeño relleno.
+Valores: las marcas de los ejes llevan sus números.
+Flechas: solo las puntas de los ejes.
+Etiquetas: "1/x²: área 1" junto a la curva continua, cerca de (2.2, 0.15). "1/x: área infinita" junto a la curva discontinua, cerca de (4, 0.4). Ejes con su letra junto a la punta.
+-->
+
+:::analogia
+Es como un grifo que gotea cada vez menos. Si cada minuto cae la mitad que el minuto anterior, el balde no se llena nunca más allá de cierto nivel. Si la cantidad baja, pero muy despacio, tarde o temprano se rebalsa.
+:::
+
+## Cómo se escribe
+
+$$ \int_a^\infty f(x)\,dx = \lim_{b \to \infty}\int_a^b f(x)\,dx $$
+
+Si el límite es un número, la integral **converge** a ese número. Si es infinito o no existe, la integral **diverge**. Lo mismo hacia la izquierda: $\int_{-\infty}^{b} f(x)\,dx = \lim_{a \to -\infty}\int_a^b f(x)\,dx$.
+
+Si los dos límites son infinitos, se parte en un punto cualquiera, por ejemplo 0, y se calculan las dos mitades por separado. La integral converge solo si las dos mitades convergen.
+
+:::idea
+Una integral hasta el infinito es el límite de la integral hasta $b$, con $b \to \infty$. Se escribe siempre el límite. Converge si da un número; si no, diverge.
+:::
+
+## Ejemplo guiado
+
+**Enunciado.** Decide si convergen a) $\int_1^\infty \dfrac{dx}{x^2}$ y b) $\int_1^\infty \dfrac{dx}{x}$.
+
+**Paso 1. a), hasta $b$.** $\int_1^b x^{-2}\,dx = -\dfrac{1}{x}\Big|_1^b = 1 - \dfrac{1}{b}$.
+
+**Paso 2. a), límite.** $\lim_{b \to \infty}\left(1 - \dfrac{1}{b}\right) = 1$. Converge a 1.
+
+**Paso 3. b), hasta $b$.** $\int_1^b \dfrac{dx}{x} = \ln b - \ln 1 = \ln b$.
+
+**Paso 4. b), límite.** $\ln b \to \infty$. Diverge.
+
+**Comprobación.** Con $b = 1000$: a) da 0.999; b) da $\ln 1000 \approx 6.9$, y con $b = 10^6$ da $\approx 13.8$: sigue creciendo, aunque despacio.
+
+**Respuesta:** a) $\boxed{\text{converge a } 1}$; b) $\boxed{\text{diverge}}$
+
+## Errores comunes
+
+:::cuidado
+- **Evaluar en $\infty$.** Se escribe $\lim_{b \to \infty}$ y se evalúa en $b$.
+- **Creer que si $f \to 0$ la integral converge.** $\dfrac{1}{x} \to 0$ y su integral diverge: no basta con bajar a 0, hay que bajar rápido.
+- **Usar un solo límite con los dos extremos infinitos.** $\lim_{b \to \infty}\int_{-b}^{b}$ puede dar un número aunque la integral diverja; las mitades van por separado.
+:::
+
+## En la práctica
+
+:::practica
+La energía que entrega un capacitor al descargarse por un resistor es una integral desde 0 hasta $\infty$ de una exponencial que decrece: la descarga nunca termina del todo, pero la energía total es un número. Lo mismo pasa en probabilidad, donde el área total bajo una curva de probabilidad, desde $-\infty$ hasta $\infty$, debe valer 1.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+Calcula $\int_0^\infty e^{-x}\,dx$.
+
+:::solucion
+**Paso 1.** $\int_0^b e^{-x}\,dx = -e^{-x}\Big|_0^b = 1 - e^{-b}$.
+
+**Paso 2.** $e^{-b} \to 0$: el límite es 1.
+
+**Comprobación.** Con $b = 10$: $1 - e^{-10} \approx 0.99995$.
+
+**Respuesta:** $\boxed{1}$
+:::
+
+### Ejercicio 2 (nivel 2)
+
+Decide si converge $\int_1^\infty \dfrac{dx}{\sqrt{x}}$.
+
+:::solucion
+**Paso 1.** $\int_1^b x^{-1/2}\,dx = 2\sqrt{x}\Big|_1^b = 2\sqrt{b} - 2$.
+
+**Paso 2.** $2\sqrt{b} \to \infty$: diverge.
+
+**Comprobación.** $\dfrac{1}{\sqrt{x}}$ es mayor que $\dfrac{1}{x}$ para $x > 1$, y la integral de $\dfrac{1}{x}$ ya diverge: esta, con más área, también.
+
+**Respuesta:** $\boxed{\text{diverge}}$
+:::
+
+### Ejercicio 3 (nivel 2)
+
+Calcula $\int_{-\infty}^{\infty}\dfrac{dx}{1 + x^2}$.
+
+:::solucion
+**Paso 1. Partir en 0.** $\int_0^b \dfrac{dx}{1 + x^2} = \arctan b \to \dfrac{\pi}{2}$.
+
+**Paso 2. La otra mitad.** $\int_a^0 \dfrac{dx}{1 + x^2} = -\arctan a \to -\left(-\dfrac{\pi}{2}\right) = \dfrac{\pi}{2}$ cuando $a \to -\infty$.
+
+**Paso 3.** Las dos convergen: total $\pi$.
+
+**Comprobación.** El integrando es par, así que las dos mitades tenían que ser iguales.
+
+**Respuesta:** $\boxed{\pi}$
+:::
+
+### Ejercicio 4 (nivel 3)
+
+¿Para qué valores de $p$ converge $\int_1^\infty \dfrac{dx}{x^p}$? ¿A qué valor?
+
+:::solucion
+**Paso 1. $p = 1$.** Es el ejemplo: diverge.
+
+**Paso 2. $p \ne 1$.** $\int_1^b x^{-p}\,dx = \dfrac{x^{1 - p}}{1 - p}\Big|_1^b = \dfrac{b^{1 - p} - 1}{1 - p}$.
+
+**Paso 3. Límite.** Si $p > 1$, el exponente $1 - p$ es negativo y $b^{1 - p} \to 0$: queda $\dfrac{-1}{1 - p} = \dfrac{1}{p - 1}$. Si $p < 1$, $b^{1 - p} \to \infty$: diverge.
+
+**Comprobación.** Con $p = 2$: $\dfrac{1}{2 - 1} = 1$, como en el ejemplo. Con $p = \dfrac{1}{2}$: diverge, como en el ejercicio 2.
+
+**Respuesta:** converge a $\boxed{\dfrac{1}{p - 1}}$ si $p > 1$; diverge si $p \le 1$.
+:::
+
+### Ejercicio 5 (nivel 3)
+
+Calcula $\int_0^\infty xe^{-x}\,dx$.
+
+:::solucion
+**Paso 1. Por partes.** Derivando $x$ e integrando $e^{-x}$: $\int xe^{-x}\,dx = -xe^{-x} - e^{-x} + C$.
+
+**Paso 2. Hasta $b$.** $\left(-be^{-b} - e^{-b}\right) - (0 - 1) = 1 - be^{-b} - e^{-b}$.
+
+**Paso 3. Límite.** $be^{-b} \to 0$ ("Otras formas indeterminadas") y $e^{-b} \to 0$: queda 1.
+
+**Comprobación.** Con $b = 20$: $1 - 21e^{-20} \approx 0.99999996$.
+
+**Respuesta:** $\boxed{1}$
+:::
+
+## Resumen
+
+- $\int_a^\infty f(x)\,dx = \lim_{b \to \infty}\int_a^b f(x)\,dx$.
+- Converge si el límite es un número; diverge si no.
+- Con los dos extremos infinitos, se parte y las dos mitades deben converger.
+- $\int_1^\infty \dfrac{dx}{x^p}$ converge a $\dfrac{1}{p - 1}$ solo si $p > 1$.

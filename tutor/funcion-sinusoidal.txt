@@ -1,0 +1,251 @@
+# Función sinusoidal
+
+Hasta aquí, cada voltaje y cada corriente era un número fijo. En corriente alterna (AC) cambian a cada instante, pero no de cualquier manera: suben y bajan siguiendo siempre la misma curva. En esta lección aprendes a escribir esa curva y a leer los tres números que la describen.
+
+## La idea
+
+En corriente continua (DC), una fuente de 9 V tiene 9 V ahora y dentro de una hora. En AC, el voltaje de una fuente sube hasta un valor máximo, baja, pasa por cero, llega al mismo valor pero negativo y vuelve a subir. Después repite exactamente lo mismo, una y otra vez. La curva que dibuja se llama función sinusoidal, o sinusoide.
+
+Un voltaje negativo no tiene nada de raro: quiere decir que la polaridad real está al revés de la marcada. En AC, la polaridad real se invierte cada medio periodo, y los signos + y − del diagrama siguen siendo solo la referencia.
+
+:::analogia
+Piensa en un columpio. Va hasta un extremo, vuelve, pasa por el centro, llega al otro extremo y regresa, siempre igual. Para describirlo te bastan tres datos: hasta dónde llega, cuánto tarda en ir y volver, y en qué punto estaba cuando empezaste a mirar. Con una sinusoide pasa lo mismo.
+:::
+
+Como ahora las cantidades cambian con el tiempo, se escriben en minúscula y con la $t$ a la vista: $v(t)$ e $i(t)$. Las mayúsculas quedan para los números fijos.
+
+![La gráfica de un voltaje sinusoidal de 10 V de amplitud y 20 ms de periodo](fig-funcion-sinusoidal-01.svg)
+<!-- FIGURA:
+Tipo: gráfica cartesiana con valores positivos y negativos en el eje vertical, con cuadrícula tenue. Mide 340 unidades de ancho.
+Elementos: eje horizontal de 0 a 40 con marcas cada 10. Eje vertical de −10 a 10 con marcas en −10, −5, 0, 5 y 10. El eje vertical cruza al horizontal en el origen, y el eje horizontal está a la altura del valor 0. Una sola curva continua y suave, de línea continua: la función v(t) = 10·cos(100π·t) con t en segundos, dibujada para t de 0 ms a 40 ms (dos periodos completos). Comprobación de la curva: vale 10 en t = 0, 20 y 40 ms; vale 0 en t = 5, 15, 25 y 35 ms; vale −10 en t = 10 y 30 ms. Dos líneas auxiliares punteadas: una vertical corta que baja del máximo en t = 20 ms hasta el eje horizontal, y una horizontal a la altura del valor 10 que va de t = 0 a t = 20 ms, uniendo los dos primeros máximos.
+Valores: las marcas de los dos ejes llevan sus números.
+Flechas: ninguna.
+Etiquetas: todas en horizontal. Junto al extremo derecho del eje horizontal, debajo del eje, "t (ms)". Encima del extremo superior del eje vertical, "v (V)". Encima de la línea punteada horizontal, centrado entre los dos máximos, "T = 20 ms". El rótulo de la amplitud va junto al máximo de t = 40 ms, a su izquierda y por encima de la curva: "V_m = 10 V", con la m como subíndice.
+-->
+
+## Cómo se escribe
+
+Una sinusoide se escribe con un coseno:
+
+$$ v(t) = V_m \cos(\omega t + \phi) $$
+
+- $v(t)$ es el voltaje en el instante $t$, en voltios (V).
+- $V_m$ es la amplitud: el valor más alto que alcanza. Es siempre positiva y tiene la unidad de la cantidad.
+- $\omega$ es la frecuencia angular, en radianes por segundo (rad/s).
+- $t$ es el tiempo, en segundos (s).
+- $\phi$ es la fase, en grados.
+
+Para una corriente es lo mismo, con $i(t)$ e $I_m$. El coseno es el de la lección "Números complejos": la coordenada horizontal del punto que está a distancia 1 del origen, en la dirección que marca el ángulo. Al crecer el ángulo, el punto da vueltas y su coordenada horizontal va de 1 a −1 y de vuelta a 1.
+
+### Periodo y frecuencia
+
+El periodo, $T$, es el tiempo que tarda la curva en repetirse. Se mide en segundos. En la figura es de 20 ms.
+
+La frecuencia, $f$, es cuántas veces se repite la curva en un segundo. Su unidad es el hercio (Hz): un hercio es una repetición por segundo.
+
+$$ f = \frac{1}{T} $$
+
+Con un periodo de 20 ms, $f = \dfrac{1}{0.02\ \text{s}} = 50\ \text{Hz}$.
+
+### Frecuencia angular
+
+El coseno se repite cada vez que su ángulo completa una vuelta. Una vuelta son 360°, o $2\pi$ radianes. El radián es otra unidad de ángulo, y es la que usa la frecuencia angular:
+
+$$ \omega = 2\pi f = \frac{2\pi}{T} $$
+
+$\omega$ dice cuántos radianes avanza el ángulo cada segundo. Con 50 Hz, $\omega = 2\pi \cdot 50 = 100\pi\ \text{rad/s} \approx 314\ \text{rad/s}$. Cuando $\omega$ es un múltiplo exacto de $\pi$, se deja $\pi$ a la vista.
+
+### Grados y radianes
+
+Dentro del coseno se suman dos ángulos. El primero, $\omega t$, sale en radianes. El segundo, la fase, se da en grados, porque así es más fácil de leer. Antes de sumarlos hay que ponerlos en la misma unidad. Aquí se pasa todo a grados, con esta equivalencia:
+
+$$ \pi\ \text{rad} = 180^\circ $$
+
+Por ejemplo, $\dfrac{\pi}{2}\ \text{rad}$ son 90°, y 1 rad son $\dfrac{180^\circ}{\pi} \approx 57.30^\circ$.
+
+### La fase
+
+La fase mueve la curva a lo largo del eje del tiempo, sin cambiarle la forma. El coseno llega a su máximo cuando su ángulo vale cero. Con $\phi = 0^\circ$, eso pasa en $t = 0$. Con una fase positiva, el ángulo llega a cero antes de $t = 0$: el máximo ocurre antes, y la curva queda corrida hacia la izquierda.
+
+![Dos sinusoides de la misma amplitud, una de ellas adelantada 60 grados](fig-funcion-sinusoidal-02.svg)
+<!-- FIGURA:
+Tipo: gráfica cartesiana con valores positivos y negativos en los dos ejes, con cuadrícula tenue. Mide 340 unidades de ancho.
+Elementos: eje horizontal de −90 a 360 con marcas cada 90. Eje vertical de −10 a 10 con marcas en −10, 0 y 10. El eje vertical cruza al horizontal en el origen, y el eje horizontal está a la altura del valor 0. Dos curvas continuas y suaves, dibujadas para todo el eje horizontal, con el ángulo x del eje en grados. Curva A, de línea continua: 10·cos(x). Comprobación: vale 10 en x = 0° y 360°, vale 0 en x = −90°, 90° y 270°, vale −10 en x = 180°. Curva B, de línea discontinua: 10·cos(x + 60°). Comprobación: vale 10 en x = −60° y 300°, vale 0 en x = 30° y 210°, vale −10 en x = 120°, y vale 5 en x = 0°.
+Valores: las marcas de los dos ejes llevan sus números; las del eje horizontal llevan el signo de grado: "−90°", "0°", "90°", "180°", "270°", "360°".
+Flechas: ninguna.
+Etiquetas: todas en horizontal. Junto al extremo derecho del eje horizontal, debajo del eje, "ωt". Encima del extremo superior del eje vertical, "v (V)". Junto al máximo de la curva A en x = 360°, a su izquierda y encima, "fase 0°". Junto al máximo de la curva B en x = −60°, encima, "fase 60°".
+-->
+
+En la figura, la curva discontinua tiene fase de 60° y llega a cada máximo antes que la continua.
+
+### Del seno al coseno
+
+Una sinusoide también puede venir escrita con un seno. El seno es la misma curva del coseno, pero atrasada un cuarto de vuelta:
+
+$$ \sin(x) = \cos(x - 90^\circ) $$
+
+En esta unidad todo se escribe como coseno, así que un seno se convierte restándole 90° a su fase. Y si hay un signo menos delante, se quita sumando o restando 180° a la fase, porque media vuelta le cambia el signo al coseno:
+
+$$ -\cos(x) = \cos(x + 180^\circ) = \cos(x - 180^\circ) $$
+
+De las dos opciones se elige la que deja la fase entre −180° y 180°.
+
+### Adelanto y atraso
+
+Dos sinusoides de la misma frecuencia se comparan por sus fases. La diferencia entre las dos fases se llama desfase. La de mayor fase adelanta a la otra: llega antes a su máximo. La otra atrasa. Si las fases son iguales, están en fase. El desfase se dice siempre entre 0° y 180°: si la resta sale mayor de 180°, se le restan 360° y la que adelanta es la otra. Con fases de 170° y −170°, la resta da 340°, y en realidad la segunda adelanta 20° a la primera.
+
+Para comparar, las dos tienen que estar escritas como coseno y con amplitud positiva. Y solo se comparan sinusoides de la misma frecuencia: si las frecuencias son distintas, el desfase cambia todo el tiempo y no significa nada.
+
+:::idea
+Una sinusoide queda descrita por tres números: la amplitud, la frecuencia y la fase. En un circuito de AC, todos los voltajes y todas las corrientes tienen la misma frecuencia, la de la fuente. Lo que cambia de uno a otro es la amplitud y la fase.
+:::
+
+## Ejemplo guiado
+
+### Ejemplo 1. Leer una sinusoide
+
+**Enunciado.** Un voltaje es $v(t) = 10\cos(100\pi t + 45^\circ)\ \text{V}$. Di su amplitud, su frecuencia y su periodo, y calcula cuánto vale en $t = 0$ y en $t = 5\ \text{ms}$.
+
+**Paso 1. Lee la amplitud, la frecuencia angular y la fase.** Se comparan con $V_m \cos(\omega t + \phi)$:
+
+$$ V_m = 10\ \text{V} \qquad \omega = 100\pi\ \text{rad/s} \approx 314\ \text{rad/s} \qquad \phi = 45^\circ $$
+
+**Paso 2. Calcula la frecuencia y el periodo.**
+
+$$ f = \frac{\omega}{2\pi} = \frac{100\pi}{2\pi} = 50\ \text{Hz} \qquad T = \frac{1}{f} = \frac{1}{50\ \text{Hz}} = 0.02\ \text{s} = 20\ \text{ms} $$
+
+**Paso 3. Calcula el valor en $t = 0$.** El ángulo es solo la fase.
+
+$$ v(0) = 10\cos(45^\circ)\ \text{V} \approx 7.071\ \text{V} \approx 7.07\ \text{V} $$
+
+**Paso 4. Calcula el valor en $t = 5\ \text{ms}$.** Primero $\omega t$, en radianes, y después en grados:
+
+$$ \omega t = 100\pi\ \text{rad/s} \cdot 0.005\ \text{s} = \frac{\pi}{2}\ \text{rad} = 90^\circ $$
+
+$$ v = 10\cos(90^\circ + 45^\circ)\ \text{V} = 10\cos(135^\circ)\ \text{V} \approx -7.07\ \text{V} $$
+
+**Comprobación.** Un periodo después de $t = 0$, el voltaje tiene que repetirse. En $t = 20\ \text{ms}$, $\omega t = 100\pi \cdot 0.02 = 2\pi\ \text{rad} = 360^\circ$, y $10\cos(360^\circ + 45^\circ) = 10\cos(405^\circ) \approx 7.07\ \text{V}$. Es el valor de $t = 0$.
+
+**Respuesta:** $\boxed{V_m = 10\ \text{V}}$, $\boxed{f = 50\ \text{Hz}}$, $\boxed{T = 20\ \text{ms}}$, $\boxed{v(0) = 7.07\ \text{V}}$ y, en $t = 5\ \text{ms}$, $\boxed{v = -7.07\ \text{V}}$
+
+### Ejemplo 2. Quién adelanta
+
+**Enunciado.** En un elemento, $v(t) = 8\cos(\omega t + 20^\circ)\ \text{V}$ e $i(t) = 3\sin(\omega t + 50^\circ)\ \text{mA}$. ¿Cuál adelanta, y cuánto?
+
+**Paso 1. Escribe las dos como coseno.** El voltaje ya lo está. A la corriente se le restan 90°:
+
+$$ i(t) = 3\cos(\omega t + 50^\circ - 90^\circ)\ \text{mA} = 3\cos(\omega t - 40^\circ)\ \text{mA} $$
+
+**Paso 2. Resta las fases.**
+
+$$ 20^\circ - (-40^\circ) = 60^\circ $$
+
+La fase del voltaje es la mayor: el voltaje adelanta 60° a la corriente.
+
+**Comprobación.** Mira cuándo llega cada una a su máximo. El voltaje, cuando $\omega t = -20^\circ$. La corriente, cuando $\omega t = 40^\circ$. El máximo del voltaje llega 60° antes.
+
+**Respuesta:** el voltaje adelanta $\boxed{60^\circ}$ a la corriente
+
+## Errores comunes
+
+:::cuidado
+- **Sumar radianes con grados.** $\omega t$ sale en radianes y la fase está en grados. Pasa $\omega t$ a grados antes de sumar.
+- **Comparar un seno con un coseno.** Antes de restar fases, las dos sinusoides van como coseno y con amplitud positiva.
+- **Creer que una fase positiva corre la curva hacia la derecha.** La corre hacia la izquierda: el máximo llega antes.
+- **Confundir $f$ con $\omega$.** La frecuencia va en hercios y la frecuencia angular en radianes por segundo. Entre las dos hay un factor $2\pi$.
+- **Comparar las fases de dos sinusoides de frecuencias distintas.** El adelanto y el atraso solo existen entre sinusoides de la misma frecuencia.
+- **Escribir una amplitud negativa.** El signo menos se pasa a la fase, como 180°.
+:::
+
+## En la práctica
+
+:::practica
+El voltaje de los tomacorrientes de una casa es una sinusoide. Su frecuencia depende del país: en Ecuador la red eléctrica es de 60 Hz, y en otros países es de 50 Hz.
+
+La sinusoide importa por algo más. En los circuitos de esta materia, si la fuente es una sinusoide, todos los voltajes y todas las corrientes acaban siendo sinusoides de esa misma frecuencia. Resolver un circuito de AC se reduce a encontrar, para cada uno, dos números: la amplitud y la fase.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+Una corriente es $i(t) = 4\cos(2000t - 30^\circ)\ \text{mA}$. Di su amplitud, su frecuencia angular, su frecuencia, su periodo y su fase.
+
+:::solucion
+**Paso 1.** Compara con $I_m \cos(\omega t + \phi)$.
+
+$$ I_m = 4\ \text{mA} \qquad \omega = 2000\ \text{rad/s} \qquad \phi = -30^\circ $$
+
+**Paso 2.** Calcula la frecuencia.
+
+$$ f = \frac{\omega}{2\pi} = \frac{2000\ \text{rad/s}}{2\pi} \approx 318.3\ \text{Hz} \approx 318\ \text{Hz} $$
+
+**Paso 3.** Calcula el periodo.
+
+$$ T = \frac{2\pi}{\omega} = \frac{2\pi}{2000\ \text{rad/s}} \approx 0.003142\ \text{s} \approx 3.14\ \text{ms} $$
+
+**Comprobación.** La frecuencia por el periodo tiene que dar 1: $318.3\ \text{Hz} \cdot 0.003142\ \text{s} \approx 1.00$. Coincide.
+
+**Respuesta:** $\boxed{I_m = 4\ \text{mA}}$, $\boxed{\omega = 2000\ \text{rad/s}}$, $\boxed{f = 318\ \text{Hz}}$, $\boxed{T = 3.14\ \text{ms}}$ y $\boxed{\phi = -30^\circ}$
+:::
+
+### Ejercicio 2 (nivel 2)
+
+La figura muestra un voltaje sinusoidal. Su valor más alto es 6 V, y lo alcanza por primera vez en $t = 0.5\ \text{ms}$ y otra vez en $t = 4.5\ \text{ms}$. Escribe $v(t)$.
+
+![La gráfica de un voltaje sinusoidal de 6 V de amplitud, con máximos en 0.5 ms y 4.5 ms](fig-funcion-sinusoidal-e2.svg)
+<!-- FIGURA:
+Tipo: gráfica cartesiana con valores positivos y negativos en el eje vertical, con cuadrícula tenue. Mide 340 unidades de ancho.
+Elementos: eje horizontal de 0 a 8 con marcas cada 1. Eje vertical de −6 a 6 con marcas en −6, −3, 0, 3 y 6. El eje vertical cruza al horizontal en el origen, y el eje horizontal está a la altura del valor 0. Una sola curva continua y suave, de línea continua: la función v(t) = 6·cos(500π·t − 45°) con t en segundos, dibujada para t de 0 ms a 8 ms (dos periodos completos). Comprobación de la curva: vale 4.24 en t = 0, 4 y 8 ms; vale 6 en t = 0.5 y 4.5 ms; vale 0 en t = 1.5, 3.5, 5.5 y 7.5 ms; vale −6 en t = 2.5 y 6.5 ms. Dos puntos negros rellenos sobre la curva, en los máximos de t = 0.5 ms y t = 4.5 ms. De cada uno baja una línea auxiliar punteada vertical hasta el eje horizontal.
+Valores: las marcas de los dos ejes llevan sus números. Debajo del eje horizontal, donde llegan las dos líneas punteadas, "0.5" y "4.5", en seminegrita, un renglón por debajo de los números de las marcas.
+Flechas: ninguna.
+Etiquetas: todas en horizontal. Junto al extremo derecho del eje horizontal, debajo del eje, "t (ms)". Encima del extremo superior del eje vertical, "v (V)".
+-->
+
+:::solucion
+**Paso 1.** Lee la amplitud. El valor más alto es 6 V: $V_m = 6\ \text{V}$.
+
+**Paso 2.** Calcula el periodo y la frecuencia angular. Entre un máximo y el siguiente pasa un periodo.
+
+$$ T = 4.5\ \text{ms} - 0.5\ \text{ms} = 4\ \text{ms} \qquad \omega = \frac{2\pi}{T} = \frac{2\pi}{0.004\ \text{s}} = 500\pi\ \text{rad/s} \approx 1571\ \text{rad/s} $$
+
+**Paso 3.** Calcula la fase. El máximo llega 0.5 ms después de $t = 0$, así que la curva está atrasada y la fase es negativa. Un periodo completo, 4 ms, son 360°. Los 0.5 ms son esta parte de la vuelta:
+
+$$ 360^\circ \cdot \frac{0.5\ \text{ms}}{4\ \text{ms}} = 45^\circ \qquad \phi = -45^\circ $$
+
+**Comprobación.** En el máximo, el ángulo del coseno tiene que valer cero. En $t = 0.5\ \text{ms}$, $\omega t = 500\pi \cdot 0.0005 = \dfrac{\pi}{4}\ \text{rad} = 45^\circ$, y $45^\circ - 45^\circ = 0^\circ$. Coincide.
+
+**Respuesta:** $\boxed{v(t) = 6\cos(500\pi t - 45^\circ)\ \text{V}}$
+:::
+
+### Ejercicio 3 (nivel 3)
+
+Dos voltajes de la misma frecuencia son $v_1(t) = 5\sin(\omega t + 10^\circ)\ \text{V}$ y $v_2(t) = -4\cos(\omega t + 60^\circ)\ \text{V}$. ¿Cuál adelanta, y cuánto?
+
+:::solucion
+**Paso 1.** Escribe $v_1$ como coseno, restando 90°.
+
+$$ v_1(t) = 5\cos(\omega t + 10^\circ - 90^\circ)\ \text{V} = 5\cos(\omega t - 80^\circ)\ \text{V} $$
+
+**Paso 2.** Quita el signo menos de $v_2$. Sumar 180° daría una fase de 240°, fuera del intervalo, así que se restan.
+
+$$ v_2(t) = 4\cos(\omega t + 60^\circ - 180^\circ)\ \text{V} = 4\cos(\omega t - 120^\circ)\ \text{V} $$
+
+**Paso 3.** Resta las fases.
+
+$$ -80^\circ - (-120^\circ) = 40^\circ $$
+
+La fase de $v_1$ es la mayor: $v_1$ adelanta 40° a $v_2$.
+
+**Comprobación.** Evalúa las formas originales y las nuevas en $\omega t = 0^\circ$. Para $v_1$: $5\sin(10^\circ) \approx 0.868$ y $5\cos(-80^\circ) \approx 0.868$. Para $v_2$: $-4\cos(60^\circ) = -2$ y $4\cos(-120^\circ) = -2$. Las conversiones están bien hechas.
+
+**Respuesta:** $v_1$ adelanta $\boxed{40^\circ}$ a $v_2$
+:::
+
+## Resumen
+
+- Una sinusoide se escribe $v(t) = V_m \cos(\omega t + \phi)$, con la amplitud $V_m$, la frecuencia angular $\omega$ y la fase $\phi$.
+- El periodo $T$ es el tiempo que tarda en repetirse, la frecuencia es $f = \dfrac{1}{T}$ y la frecuencia angular es $\omega = 2\pi f$.
+- $\omega t$ sale en radianes y la fase va en grados: $\pi\ \text{rad} = 180^\circ$.
+- Un seno se pasa a coseno restando 90° a la fase, y un signo menos delante son 180°.
+- Entre dos sinusoides de la misma frecuencia, adelanta la de mayor fase, con el desfase dicho entre 0° y 180°.

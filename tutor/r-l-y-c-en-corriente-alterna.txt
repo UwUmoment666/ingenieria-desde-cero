@@ -1,0 +1,179 @@
+# Resistor, inductor y capacitor en alterna
+
+En corriente continua, un capacitor al final no deja pasar corriente y un inductor es un cable. En alterna el voltaje cambia todo el tiempo, y los dos dejan pasar corriente, pero a su manera: limitan la corriente según la frecuencia y la corren en el tiempo respecto al voltaje. En esta lección ves cada elemento solo, conectado a una fuente alterna.
+
+## La idea
+
+Un resistor sigue la ley de Ohm en cada instante: cuando el voltaje es máximo, la corriente también. Voltaje y corriente van juntos, en fase.
+
+Un inductor se opone a que su corriente cambie. Su voltaje depende de qué tan rápido cambia la corriente, no de cuánta hay, así que el voltaje es máximo cuando la corriente pasa por cero y cambia más rápido. La corriente llega a su máximo un cuarto de período después que el voltaje: va atrasada. Y mientras más alta la frecuencia, más rápido tendría que cambiar la corriente, y el inductor la deja pasar menos.
+
+Un capacitor hace lo contrario. Su corriente depende de qué tan rápido cambia su voltaje, así que la corriente es máxima cuando el voltaje pasa por cero: va adelantada un cuarto de período. Y mientras más alta la frecuencia, más corriente deja pasar.
+
+:::analogia
+Piensa en empujar a alguien en un columpio. Tu empuje es más fuerte justo cuando el columpio pasa por abajo, que es cuando va más rápido, no cuando está más lejos. Empuje y posición no van juntos: van corridos un cuarto de vuelta. Lo mismo pasa entre el voltaje y la corriente de un inductor o de un capacitor.
+:::
+
+## Cómo se escribe
+
+### Resistor
+
+Con $i = I_m\sin\omega t$, el voltaje es $v_R = RI_m\sin\omega t$: en fase, con $V_m = RI_m$.
+
+### Inductor
+
+Con $i = I_m\sin\omega t$:
+
+$$ v_L = L\frac{di}{dt} = \omega L I_m\cos\omega t $$
+
+El coseno va un cuarto de período antes que el seno: el voltaje va adelantado 90° y la corriente, atrasada 90°. Las amplitudes cumplen $V_m = X_L I_m$, con la reactancia inductiva
+
+$$ X_L = \omega L $$
+
+en ohmios. Crece con la frecuencia.
+
+### Capacitor
+
+Con $v_C = V_m\sin\omega t$, la corriente es
+
+$$ i = C\frac{dv_C}{dt} = \omega C V_m\cos\omega t $$
+
+La corriente va adelantada 90°. Las amplitudes cumplen $V_m = X_C I_m$, con la reactancia capacitiva
+
+$$ X_C = \frac{1}{\omega C} $$
+
+en ohmios. Baja con la frecuencia.
+
+Como $V_{\text{ef}}$ e $I_{\text{ef}}$ son las amplitudes divididas entre $\sqrt{2}$, la relación vale igual con valores eficaces: $V_{\text{ef}} = XI_{\text{ef}}$.
+
+:::idea
+En alterna, un resistor tiene la corriente en fase con el voltaje. Un inductor la atrasa 90° y tiene $X_L = \omega L$; un capacitor la adelanta 90° y tiene $X_C = \dfrac{1}{\omega C}$. En los tres, voltaje igual a corriente por $R$ o por $X$, con amplitudes o con valores eficaces.
+:::
+
+![Voltaje y corriente en un inductor, con la corriente atrasada un cuarto de período](fig-r-l-y-c-en-corriente-alterna-01.svg)
+<!-- FIGURA:
+Tipo: gráfica, ancho 340.
+Elementos: eje horizontal t y eje vertical sin rótulo de magnitud, con el origen a la izquierda a media altura. Dos curvas senoidales que completan dos ciclos: una continua, más alta, para el voltaje, que empieza en su máximo (forma de coseno); otra discontinua, más baja, para la corriente, que empieza en cero subiendo (forma de seno). Una cota punteada con marca corta en cada extremo, a la altura del eje horizontal, entre el primer máximo del voltaje (en el origen) y el primer máximo de la corriente.
+Valores: ninguno.
+Flechas: ninguna.
+Etiquetas: "v_L" junto a la curva continua, con L como subíndice; "i" junto a la discontinua; "T/4" junto a la cota; "t" al final del eje horizontal; "inductor: i atrasada" encima de la gráfica.
+-->
+
+![Voltaje y corriente en un capacitor, con la corriente adelantada un cuarto de período](fig-r-l-y-c-en-corriente-alterna-02.svg)
+<!-- FIGURA:
+Tipo: gráfica, ancho 340.
+Elementos: los mismos ejes de la figura 01. Dos curvas senoidales que completan dos ciclos: una continua, más alta, para el voltaje, que empieza en cero subiendo (forma de seno); otra discontinua, más baja, para la corriente, que empieza en su máximo (forma de coseno). Una cota punteada con marca corta en cada extremo, a la altura del eje horizontal, entre el primer máximo de la corriente (en el origen) y el primer máximo del voltaje.
+Valores: ninguno.
+Flechas: ninguna.
+Etiquetas: "v_C" junto a la curva continua, con C como subíndice; "i" junto a la discontinua; "T/4" junto a la cota; "t" al final del eje horizontal; "capacitor: i adelantada" encima de la gráfica.
+-->
+
+## Ejemplo guiado
+
+**Enunciado.** Una fuente de 120 V eficaces y 60 Hz se conecta primero a un inductor de 0.1 H y después a un capacitor de 50 μF. Halla la reactancia y la corriente eficaz en cada caso.
+
+**Paso 1. Frecuencia angular.** $\omega = 2\pi(60) = 377.0$ rad/s.
+
+**Paso 2. Inductor.** $X_L = \omega L = (377.0)(0.1) = 37.70\ \Omega$, e $I_{\text{ef}} = \dfrac{120}{37.70} = 3.183$ A.
+
+**Paso 3. Capacitor.** $X_C = \dfrac{1}{\omega C} = \dfrac{1}{(377.0)(5 \times 10^{-5})} = \dfrac{1}{1.885 \times 10^{-2}} = 53.05\ \Omega$, e $I_{\text{ef}} = \dfrac{120}{53.05} = 2.262$ A.
+
+**Comprobación.** Unidades: rad/s por H es $\dfrac{1}{\text{s}} \cdot \dfrac{\text{V·s}}{\text{A}} = \Omega$, y $\dfrac{1}{(1/\text{s})\,\text{F}} = \dfrac{\text{s}}{\text{C/V}} = \dfrac{\text{V}}{\text{A}} = \Omega$.
+
+**Respuesta:** $\boxed{X_L = 37.7\ \Omega,\ 3.18\ \text{A};\ X_C = 53.1\ \Omega,\ 2.26\ \text{A}}$
+
+## Errores comunes
+
+:::cuidado
+- **Signo de $X_C$ según la materia.** Aquí, como en el libro del programa, las dos reactancias son tamaños positivos: $X_C = \dfrac{1}{\omega C}$. En Circuitos Eléctricos se usa $X_C = -\dfrac{1}{\omega C}$, con signo negativo, porque allí se trabaja con números complejos. Si lees las dos, no las mezcles.
+- **Usar $f$ en lugar de $\omega$.** $X_L = \omega L = 2\pi fL$, no $fL$.
+- **Sumar el atraso al revés.** En el inductor la corriente va atrasada; en el capacitor, adelantada.
+- **Pensar que un capacitor bloquea la alterna.** Solo bloquea la continua. En alterna deja pasar más corriente mientras más alta es la frecuencia.
+:::
+
+## En la práctica
+
+:::practica
+Los parlantes de un equipo de sonido usan esto para repartir el sonido: un capacitor en serie con el parlante pequeño de agudos le deja pasar las frecuencias altas y le bloquea las bajas, y un inductor en serie con el parlante grande de graves hace lo contrario. Así cada uno recibe solo lo que sabe reproducir.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+Un resistor de 60 Ω se conecta a 120 V eficaces. ¿Qué corriente eficaz pasa y cómo va respecto al voltaje?
+
+:::solucion
+**Paso 1.** $I_{\text{ef}} = \dfrac{120}{60} = 2$ A.
+
+**Paso 2.** En un resistor, voltaje y corriente van en fase.
+
+**Comprobación.** El resistor no depende de la frecuencia: daría 2 A a cualquier frecuencia.
+
+**Respuesta:** $\boxed{I_{\text{ef}} = 2\ \text{A, en fase}}$
+:::
+
+### Ejercicio 2 (nivel 1)
+
+Si duplicas la frecuencia de la fuente, ¿qué pasa con $X_L$ y con $X_C$?
+
+:::solucion
+**Paso 1.** $X_L = \omega L$ es proporcional a $\omega$: se duplica.
+
+**Paso 2.** $X_C = \dfrac{1}{\omega C}$ es inversa a $\omega$: baja a la mitad.
+
+**Comprobación.** Con los números del ejemplo, a 120 Hz: $X_L = 75.40\ \Omega$ y $X_C = 26.53\ \Omega$.
+
+**Respuesta:** $\boxed{X_L \text{ se duplica};\ X_C \text{ baja a la mitad}}$
+:::
+
+### Ejercicio 3 (nivel 2)
+
+¿A qué frecuencia un capacitor de 10 μF tiene 100 Ω de reactancia?
+
+:::solucion
+**Paso 1.** $\omega = \dfrac{1}{X_C C} = \dfrac{1}{(100)(10^{-5})} = 1000$ rad/s.
+
+**Paso 2.** $f = \dfrac{1000}{2\pi} = 159.2$ Hz.
+
+**Comprobación.** $\dfrac{1}{(1000)(10^{-5})} = 100\ \Omega$.
+
+**Respuesta:** $\boxed{f = 159\ \text{Hz}}$
+:::
+
+### Ejercicio 4 (nivel 2)
+
+Un inductor de 20 mH se conecta a 5 V eficaces de 1 kHz. ¿Cuál es su reactancia y qué corriente eficaz pasa?
+
+:::solucion
+**Paso 1.** $X_L = 2\pi fL = 2\pi(1000)(0.02) = 125.7\ \Omega$.
+
+**Paso 2.** $I_{\text{ef}} = \dfrac{5}{125.7} = 3.978 \times 10^{-2}$ A.
+
+**Comprobación.** $(125.7)(3.978 \times 10^{-2}) = 5.000$ V.
+
+**Respuesta:** $\boxed{X_L = 126\ \Omega,\ I_{\text{ef}} = 39.8\ \text{mA}}$
+:::
+
+### Ejercicio 5 (nivel 3)
+
+Un capacitor de 2 μF tiene el voltaje $v_C = 10\sin(1000t)$ V. Halla su corriente derivando, y comprueba la amplitud con $X_C$.
+
+:::solucion
+**Paso 1.** $i = C\dfrac{dv_C}{dt} = (2 \times 10^{-6})(10)(1000)\cos(1000t) = 0.02\cos(1000t)$ A.
+
+**Paso 2.** La amplitud es 0.02 A, y el coseno va 90° adelantado al seno del voltaje.
+
+**Paso 3. Con $X_C$.** $X_C = \dfrac{1}{(1000)(2 \times 10^{-6})} = 500\ \Omega$, e $I_m = \dfrac{10}{500} = 0.02$ A.
+
+**Comprobación.** Las dos formas dan la misma amplitud.
+
+**Respuesta:** $\boxed{i = 0.02\cos(1000t)\ \text{A: amplitud } 20\ \text{mA, adelantada } 90^\circ}$
+:::
+
+## Resumen
+
+- Resistor: corriente en fase con el voltaje, $V = RI$.
+- Inductor: corriente atrasada 90°, $X_L = \omega L$, crece con la frecuencia.
+- Capacitor: corriente adelantada 90°, $X_C = \dfrac{1}{\omega C}$, baja con la frecuencia.
+- En los tres, $V_{\text{ef}} = XI_{\text{ef}}$ o $V_m = XI_m$, con $X$ igual a $R$, $X_L$ o $X_C$.

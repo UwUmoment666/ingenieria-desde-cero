@@ -1,0 +1,190 @@
+# Movimiento con aceleración variable
+
+En esta lección aprendes a encontrar la velocidad y la posición cuando la aceleración no es constante. Las cuatro ecuaciones de la lección anterior ya no sirven: hay que integrar, y la forma de hacerlo depende de qué cambia la aceleración.
+
+## La idea
+
+En la vida real la aceleración casi nunca es constante. Un carro acelera fuerte al arrancar y cada vez menos. Una lancha que apaga el motor frena mucho al principio, cuando va rápido, y casi nada al final. Un objeto colgado de un resorte acelera más cuanto más lejos está del equilibrio.
+
+En los tres casos la idea es la misma de la lección anterior: la velocidad sale de integrar la aceleración, y la posición de integrar la velocidad. Lo que cambia es la forma de la integral, según la aceleración dependa del tiempo, de la posición o de la velocidad.
+
+:::analogia
+Es como averiguar cuánto dinero ahorraste en un año. Si sabes cuánto guardaste cada mes, sumas mes a mes. Si solo sabes que guardas un porcentaje de lo que ya tienes, tienes que razonar distinto, porque lo que guardas depende de lo que llevas. Con la aceleración pasa igual: cuando depende de la velocidad, hay que separar las cuentas de otra manera.
+:::
+
+## Cómo se escribe
+
+### La aceleración depende del tiempo, $a(t)$
+
+Se integra directo, dos veces:
+
+$$ v = \int a\,dt \qquad x = \int v\,dt $$
+
+Cada integral deja una constante $C$, que se saca enseguida con la condición inicial: la velocidad $v_0$ y la posición $x_0$ en $t = 0$. Es lo mismo que hiciste con $a$ constante, ahora con una función.
+
+### La aceleración depende de la posición, $a(x)$
+
+No se puede integrar respecto de $t$, porque no se sabe cómo cambia $x$ con el tiempo. Con la regla de la cadena:
+
+$$ a = \frac{dv}{dt} = \frac{dv}{dx}\frac{dx}{dt} = v\,\frac{dv}{dx} $$
+
+Así que $v\,dv = a(x)\,dx$, y se integra cada lado en su variable: $\dfrac{v^2}{2} = \int a(x)\,dx$, con una constante que sale de la condición inicial.
+
+### La aceleración depende de la velocidad, $a(v)$
+
+Aquí se usa una técnica nueva, la **separación de variables**. En $\dfrac{dv}{dt} = a(v)$ se juntan todas las $v$ en un lado y el tiempo en el otro, y se integra cada lado:
+
+$$ \frac{dv}{a(v)} = dt \qquad \int \frac{dv}{a(v)} = \int dt = t + C $$
+
+La constante sale de la condición inicial. Así queda $t$ en función de $v$, y se despeja $v$. Es el cambio de variable de la lección "Integración por cambio de variable", leído al revés.
+
+:::idea
+Si la aceleración cambia, se integra: directo si depende de $t$; con $a = v\,\dfrac{dv}{dx}$ si depende de $x$; separando variables si depende de $v$.
+:::
+
+## Ejemplo guiado
+
+### Ejemplo 1. Aceleración que depende del tiempo
+
+**Enunciado.** Un objeto parte de $x_0 = 0$ con $v_0 = 2$ m/s y su aceleración es $a = 6t$, con $a$ en m/s² y $t$ en segundos. ¿Qué velocidad tiene y dónde está a los 2 s?
+
+**Paso 1. Velocidad.** $v = \int 6t\,dt = 3t^2 + C$. En $t = 0$, $v = 2$, así que $C = 2$ y $v = 3t^2 + 2$.
+
+**Paso 2. Posición.** $x = \int (3t^2 + 2)\,dt = t^3 + 2t + C$. En $t = 0$, $x = 0$, así que $C = 0$.
+
+**Paso 3. En $t = 2$ s.** $v = 2 + 12 = 14$ m/s y $x = 4 + 8 = 12$ m.
+
+**Comprobación.** Derivando: $\dfrac{dx}{dt} = 2 + 3t^2 = v$ y $\dfrac{dv}{dt} = 6t = a$. En $t = 0$, $v = 2$ y $x = 0$.
+
+**Respuesta:** $\boxed{v = 14\ \text{m/s},\ x = 12\ \text{m}}$
+
+### Ejemplo 2. Aceleración que depende de la velocidad
+
+**Enunciado.** Una lancha va a 10 m/s y apaga el motor. Desde ese momento el agua la frena con $a = -0.5\,v$, donde el 0.5 está en 1/s. Halla su velocidad en función del tiempo, su velocidad a los 2 s y cuánto recorre hasta quedar casi quieta.
+
+**Paso 1. Separar.** $\dfrac{dv}{dt} = -0.5\,v$ da $\dfrac{dv}{v} = -0.5\,dt$.
+
+**Paso 2. Integrar.** $\int \dfrac{dv}{v} = \int -0.5\,dt$ da $\ln v = -0.5t + C$. En $t = 0$, $v = 10$, así que $C = \ln 10$ y $\ln\dfrac{v}{10} = -0.5t$.
+
+**Paso 3. Despejar.** $v = 10\,e^{-0.5t}$. A los 2 s, $v = 10\,e^{-1} = 3.68$ m/s.
+
+**Paso 4. Posición.** Con el origen donde apaga el motor: $x = \int 10\,e^{-0.5t}\,dt = -20\,e^{-0.5t} + C$. En $t = 0$, $x = 0$, así que $C = 20$ y $x = 20\left(1 - e^{-0.5t}\right)$.
+
+**Paso 5. Hasta quedar quieta.** La velocidad nunca llega a cero, pero se acerca. La distancia total es el límite cuando $t \to \infty$: como $e^{-0.5t} \to 0$, $x \to 20$ m.
+
+**Comprobación.** $\dfrac{dv}{dt} = -5\,e^{-0.5t} = -0.5\,(10\,e^{-0.5t}) = -0.5\,v$. Y $\dfrac{dx}{dt} = 10\,e^{-0.5t} = v$.
+
+**Respuesta:** $\boxed{v = 10\,e^{-0.5t}\ \text{m/s},\ v(2) = 3.68\ \text{m/s},\ 20\ \text{m en total}}$
+
+![Velocidad de la lancha después de apagar el motor](fig-movimiento-con-aceleracion-variable-01.svg)
+<!-- FIGURA:
+Tipo: gráfica, ancho 340.
+Elementos: eje horizontal t en segundos, de 0 a 8, con marcas en 0, 2, 4, 6 y 8. Eje vertical v en m/s, de 0 a 11, con marcas en 0, 5 y 10. Curva continua de v = 10e^(−0.5t) de t = 0 a t = 8 (pasa por (0, 10), (2, 3.68), (4, 1.35) y (8, 0.18)). El punto (2, 3.68) marcado con un círculo pequeño relleno.
+Valores: las marcas de los ejes llevan sus números.
+Flechas: ninguna.
+Etiquetas: "t (s)" junto a la punta del eje horizontal, debajo. "v (m/s)" encima de la punta del eje vertical. "(2, 3.68)" a la derecha del punto marcado. "v = 10e^(−0.5t)" junto a la curva, cerca de t = 1, a la derecha.
+-->
+
+## Errores comunes
+
+:::cuidado
+- **Usar las ecuaciones de aceleración constante.** Si $a$ cambia, $v = v_0 + at$ da un resultado equivocado.
+- **Integrar $a(x)$ respecto del tiempo.** Si la aceleración depende de $x$, hay que pasar a $v\,dv = a\,dx$.
+- **Olvidar la constante.** Cada integral deja una $C$, y se saca con la condición inicial antes de seguir.
+- **Dejar el $\ln$ sin despejar.** El resultado se pide como $v$ en función de $t$: se aplica la exponencial a los dos lados.
+:::
+
+## En la práctica
+
+:::practica
+La aceleración que depende de la velocidad es el modelo de cualquier objeto que se mueve en un fluido: un paracaidista, una bala en el agua, una lancha. En la Unidad 2, en la lección "Fuerza de arrastre", vas a usar esta misma separación de variables para encontrar la velocidad máxima que alcanza algo que cae en el aire.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+Un objeto parte del reposo con $a = 4 - 2t$, con $a$ en m/s² y $t$ en segundos. ¿Cuál es su velocidad máxima y en qué instante la alcanza?
+
+:::solucion
+**Paso 1.** $v = \int (4 - 2t)\,dt = 4t - t^2 + C$, y como parte del reposo, $C = 0$.
+
+**Paso 2.** La velocidad es máxima donde $a = \dfrac{dv}{dt} = 0$: $4 - 2t = 0$ da $t = 2$ s.
+
+**Paso 3.** $v(2) = 8 - 4 = 4$ m/s.
+
+**Comprobación.** $v(1) = 3$ y $v(3) = 3$, menores que 4.
+
+**Respuesta:** $\boxed{v_{\text{máx}} = 4\ \text{m/s en } t = 2\ \text{s}}$
+:::
+
+### Ejercicio 2 (nivel 1)
+
+La velocidad de un objeto es $v = 3t^2 - 4$, con $v$ en m/s y $t$ en segundos, y en $t = 0$ está en $x = 1$ m. ¿Dónde está en $t = 3$ s?
+
+:::solucion
+**Paso 1.** $x = \int (3t^2 - 4)\,dt = t^3 - 4t + C$. En $t = 0$, $x = 1$, así que $C = 1$.
+
+**Paso 2.** $x(3) = 1 + 27 - 12 = 16$ m.
+
+**Comprobación.** $\dfrac{dx}{dt} = 3t^2 - 4 = v$ y $x(0) = 1$.
+
+**Respuesta:** $\boxed{x = 16\ \text{m}}$
+:::
+
+### Ejercicio 3 (nivel 2)
+
+Un objeto parte del reposo en el origen con $a = 12\cos(2t)$, con $a$ en m/s², $t$ en segundos y el ángulo en radianes. Halla $v(t)$, $x(t)$ y la posición más lejana del origen que alcanza.
+
+:::solucion
+**Paso 1.** $v = \int 12\cos(2t)\,dt = 6\sin(2t) + C$. En $t = 0$, $v = 0$ y $\sin 0 = 0$, así que $C = 0$.
+
+**Paso 2.** $x = \int 6\sin(2t)\,dt = -3\cos(2t) + C$. En $t = 0$, $x = 0$ y $\cos 0 = 1$, así que $C = 3$ y $x = 3 - 3\cos(2t)$.
+
+**Paso 3.** $\cos(2t)$ vale como mínimo $-1$, así que $x$ vale como máximo $3 + 3 = 6$ m, por ejemplo en $t = \dfrac{\pi}{2}$ s.
+
+**Comprobación.** $\dfrac{dx}{dt} = 6\sin(2t) = v$; en $t = \dfrac{\pi}{2}$ s, $v = 6\sin\pi = 0$: ahí se da la vuelta.
+
+**Respuesta:** $\boxed{v = 6\sin(2t),\ x = 3 - 3\cos(2t),\ x_{\text{máx}} = 6\ \text{m}}$
+:::
+
+### Ejercicio 4 (nivel 2)
+
+Un objeto unido a un resorte tiene aceleración $a = -4x$, con $a$ en m/s² y $x$ en metros. Pasa por $x = 0$ a 6 m/s hacia la derecha. ¿Hasta dónde llega?
+
+:::solucion
+**Paso 1. Regla de la cadena.** $v\,\dfrac{dv}{dx} = -4x$, así que $v\,dv = -4x\,dx$.
+
+**Paso 2. Integrar.** $\dfrac{v^2}{2} = -2x^2 + C$. En $x = 0$, $v = 6$, así que $C = 18$ y $v^2 = 36 - 4x^2$.
+
+**Paso 3. Dónde se detiene.** $v = 0$ da $x^2 = 9$, $x = 3$ m.
+
+**Comprobación.** En $x = 3$ m, $a = -12$ m/s²: apunta hacia el origen y lo hace volver.
+
+**Respuesta:** $\boxed{x = 3\ \text{m}}$
+:::
+
+### Ejercicio 5 (nivel 3)
+
+Un proyectil entra horizontalmente en un líquido a 30 m/s y se frena con $a = -k\,v^2$, con $k = 0.02$ 1/m. ¿Qué velocidad tiene a los 5 s y cuánto avanzó?
+
+:::solucion
+**Paso 1. Separar.** $\dfrac{dv}{dt} = -0.02\,v^2$ da $\dfrac{dv}{v^2} = -0.02\,dt$.
+
+**Paso 2. Integrar.** $\int \dfrac{dv}{v^2} = \int -0.02\,dt$ da $-\dfrac{1}{v} = -0.02\,t + C$. En $t = 0$, $v = 30$, así que $C = -\dfrac{1}{30}$ y $\dfrac{1}{v} = \dfrac{1}{30} + 0.02\,t$.
+
+**Paso 3. A los 5 s.** $\dfrac{1}{v} = 0.03333 + 0.1 = 0.1333$, así que $v = 7.5$ m/s.
+
+**Paso 4. Posición.** Como $\dfrac{1}{v} = \dfrac{1 + 0.6t}{30}$, la velocidad es $v = \dfrac{30}{1 + 0.6t}$. Con el cambio de variable $u = 1 + 0.6t$: $x = \int \dfrac{30}{1 + 0.6t}\,dt = 50\ln(1 + 0.6t) + C$, y como $x = 0$ en $t = 0$, $C = 0$. En $t = 5$ s: $x = 50\ln 4 = 69.31$ m.
+
+**Comprobación.** $\dfrac{dx}{dt} = \dfrac{50(0.6)}{1 + 0.6t} = \dfrac{30}{1 + 0.6t} = v$. En $t = 5$ s, $1 + 0.6(5) = 4$ y $v = \dfrac{30}{4} = 7.5$.
+
+**Respuesta:** $\boxed{v = 7.50\ \text{m/s},\ x = 69.3\ \text{m}}$
+:::
+
+## Resumen
+
+- Con aceleración variable no valen las ecuaciones de aceleración constante: se integra.
+- Si $a$ depende de $t$, se integra directo dos veces.
+- Si $a$ depende de $x$, se usa $a = v\,\dfrac{dv}{dx}$ y se integra $v\,dv = a\,dx$.
+- Si $a$ depende de $v$, se separan variables: $\dfrac{dv}{a(v)} = dt$.

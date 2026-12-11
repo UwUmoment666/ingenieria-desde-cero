@@ -1,0 +1,179 @@
+# Flujo magnético
+
+En la lección "Ley de Gauss" contaste cuánto campo eléctrico atraviesa una superficie. Aquí haces lo mismo con el campo magnético. Ese número, el flujo magnético, es el que vas a necesitar en la Unidad 6 para entender cómo se induce un voltaje.
+
+## La idea
+
+Imagina las líneas de campo magnético atravesando una espira. Si la espira está de frente al campo, la cruzan muchas. Si la giras de canto, ninguna. El flujo magnético cuenta cuántas la atraviesan.
+
+Hay una diferencia grande con el campo eléctrico. Las líneas de campo eléctrico nacen en las cargas positivas y mueren en las negativas. Las líneas de campo magnético no nacen ni mueren en ningún lado: dan vueltas y se cierran sobre sí mismas, como los círculos alrededor de un hilo. Por eso, toda línea que entra en una caja cerrada vuelve a salir.
+
+:::analogia
+Piensa en carros que dan vueltas a una manzana por una calle sin entradas ni salidas. Si marcas un cuadro en el piso de la calle, cada carro que entra al cuadro por un lado sale por el otro: ninguno aparece ni se queda adentro. Con las líneas de campo magnético y una caja cerrada pasa lo mismo.
+:::
+
+## Cómo se escribe
+
+### El flujo por una superficie
+
+El flujo magnético $\Phi$ es la integral de superficie de $\vec{B}$, como en la lección "Superficies orientadas y flujo de un campo vectorial" de Cálculo vectorial:
+
+$$ \Phi = \int_S \vec{B} \cdot d\vec{S} $$
+
+Se mide en webers, Wb. Como el campo se mide en teslas, un tesla es un weber por metro cuadrado:
+
+$$ 1\ \text{T} = 1\ \text{Wb/m}^2 $$
+
+Por eso a $\vec{B}$ se le llama también densidad de flujo magnético.
+
+Si el campo es uniforme y la superficie es plana, de área $S$, con su normal $\hat{n}$ a un ángulo $\theta$ del campo:
+
+$$ \Phi = B\,S\,\cos\theta $$
+
+Con la superficie de frente, $\theta = 0$, el flujo es el máximo, $B\,S$. De canto, $\theta = 90°$, es cero.
+
+![Espira inclinada en un campo uniforme](fig-flujo-magnetico-01.svg)
+<!-- FIGURA:
+Tipo: ilustración en dos dimensiones, vista de lado.
+Elementos: cinco líneas de campo horizontales, paralelas y equidistantes, de línea continua, cada una con una punta de flecha a media línea hacia la derecha. En el centro, un segmento de doble línea inclinado, que sube hacia la derecha formando 60 grados con la horizontal: la espira vista de canto. Desde el centro del segmento, un vector corto perpendicular al segmento, que apunta hacia arriba a la derecha (30 grados sobre la horizontal). Una línea auxiliar punteada horizontal desde el centro del segmento hacia la derecha, del mismo largo que el vector; la línea de campo del centro se interrumpe donde coincide con ella.
+Valores: ninguno.
+Flechas: las líneas de campo, hacia la derecha. El vector normal, hacia arriba a la derecha.
+Etiquetas: sobre la línea de campo de arriba, "B" con flecha encima. Junto a la punta del vector normal, "n" con gorro encima. Un arco pequeño entre el vector normal y la línea punteada, con "θ". Junto al extremo de arriba del segmento, "S".
+-->
+
+### El flujo por una superficie cerrada
+
+Por cualquier superficie cerrada, el flujo magnético es cero:
+
+$$ \oint_S \vec{B} \cdot d\vec{S} = 0 $$
+
+Compárala con la ley de Gauss: el flujo de $\vec{E}$ por una superficie cerrada es la carga encerrada entre $\varepsilon_0$. Para el campo magnético da siempre cero, porque no hay "cargas magnéticas" sueltas donde nazcan o mueran las líneas. Un imán partido por la mitad no da un polo norte suelto y un polo sur suelto: da dos imanes, cada uno con sus dos polos.
+
+Una consecuencia útil: dos superficies con el mismo borde tienen el mismo flujo, porque juntas forman una superficie cerrada.
+
+:::idea
+El flujo magnético por una superficie es
+
+$$ \Phi = \int_S \vec{B} \cdot d\vec{S} $$
+
+en webers, con $1\ \text{T} = 1\ \text{Wb/m}^2$. Con campo uniforme y superficie plana, $\Phi = B\,S\,\cos\theta$. Por una superficie cerrada, $\oint_S \vec{B} \cdot d\vec{S} = 0$.
+:::
+
+## Ejemplo guiado
+
+### Ejemplo 1. Una espira inclinada
+
+**Enunciado.** Una espira rectangular de 100 mm por 50 mm está en un campo uniforme de 0.2 T. Su normal forma 30° con el campo. Calcula el flujo.
+
+**Paso 1. El área,** sin prefijos: $S = 0.1 \cdot 0.05 = 0.005$ m².
+
+**Paso 2. El flujo:**
+
+$$ \Phi = 0.2 \cdot 0.005 \cdot \cos 30°\ \text{Wb} \approx 8.66 \times 10^{-4}\ \text{Wb} = 0.866\ \text{mWb} $$
+
+**Comprobación.** De frente sería $0.2 \cdot 0.005 = 1$ mWb; inclinada a 30°, pasa el 86.6 % de las líneas.
+
+**Respuesta:** $\boxed{\Phi = 0.866\ \text{mWb}}$
+
+### Ejemplo 2. Un rectángulo junto a un hilo
+
+**Enunciado.** Un hilo muy largo lleva 10 A. En el mismo plano hay un rectángulo de 200 mm de largo, paralelo al hilo, que va de 20 mm a 60 mm del hilo. Calcula el flujo que lo atraviesa.
+
+**Paso 1. El campo** no es uniforme: a la distancia $r$ vale $\dfrac{\mu_0\,I}{2\pi r}$ y atraviesa el rectángulo de frente.
+
+**Paso 2. Una franja.** Parte el rectángulo en franjas paralelas al hilo, de ancho $dr$ y largo $\ell = 0.2$ m. En cada franja el campo es parejo, y su flujo es
+
+$$ d\Phi = \frac{\mu_0\,I}{2\pi r} \cdot \ell\,dr $$
+
+**Paso 3. La suma,** con la integral de $\dfrac{1}{r}$ de la lección "Propiedades e integrales inmediatas" de Cálculo de una variable:
+
+$$ \Phi = \frac{\mu_0\,I\,\ell}{2\pi} \int_{0.02}^{0.06} \frac{dr}{r} = \frac{\mu_0\,I\,\ell}{2\pi} \ln\frac{0.06}{0.02} = \frac{\mu_0\,I\,\ell}{2\pi} \ln 3 $$
+
+**Paso 4. Los números:**
+
+$$ \Phi = \frac{1.257 \times 10^{-6} \cdot 10 \cdot 0.2}{2\pi} \cdot 1.0986\ \text{Wb} \approx 4.40 \times 10^{-7}\ \text{Wb} = 0.440\ \mu\text{Wb} $$
+
+**Comprobación.** El campo va de 100 μT en el borde cercano a 33.3 μT en el lejano. Con 100 μT en todo el rectángulo, de área $0.2 \cdot 0.04 = 0.008$ m², serían 0.8 μWb; con 33.3 μT, 0.267 μWb. El resultado queda entre los dos.
+
+**Respuesta:** $\boxed{\Phi = 0.440\ \mu\text{Wb}}$
+
+![Hilo largo y rectángulo con una franja](fig-flujo-magnetico-02.svg)
+<!-- FIGURA:
+Tipo: ilustración en dos dimensiones, vista de frente (el hilo y el rectángulo en el plano del dibujo).
+Elementos: a la izquierda, una línea vertical de línea continua que ocupa toda la altura: el hilo. Sobre ella, la flecha de corriente del 04, hacia arriba. A la derecha, un rectángulo de línea continua, con sus lados largos verticales, paralelos al hilo. Dentro del rectángulo, una franja vertical delgada destacada con contorno de doble línea, más cerca del lado izquierdo que del derecho. Dentro del rectángulo, en una cuadrícula de tres por tres repartida sin tocar la franja, círculos pequeños con una equis dentro: el campo entra en el dibujo.
+Valores: ninguno.
+Flechas: la flecha de corriente, hacia arriba.
+Etiquetas: junto a la flecha de corriente, "10 A". Una cota punteada debajo del rectángulo, desde el hilo hasta el lado izquierdo del rectángulo, con "20 mm". Otra cota punteada más abajo, desde el hilo hasta el lado derecho, con "60 mm". Una cota punteada a la derecha del rectángulo, de arriba abajo, con "200 mm". Sobre la franja, "dr". Una cota punteada por encima del rectángulo, desde el hilo hasta la franja, con "r".
+-->
+
+## Errores comunes
+
+:::cuidado
+- **Usar el ángulo entre el campo y la superficie.** El ángulo de $\cos\theta$ es entre el campo y la normal $\hat{n}$. Con la superficie de frente, $\theta = 0$.
+- **Multiplicar $B$ por el área cuando el campo cambia de un punto a otro.** Entonces hay que partir la superficie en franjas donde el campo sea parejo y sumar.
+- **Pensar que el flujo por una superficie cerrada puede no ser cero si hay un imán adentro.** Las líneas que salen del polo norte vuelven a entrar por el polo sur: el total sigue siendo cero.
+- **Confundir el flujo con el campo.** El campo se mide en teslas, en un punto. El flujo se mide en webers, en una superficie.
+:::
+
+## En la práctica
+
+:::practica
+En un transformador o un motor, lo que importa es el flujo que atraviesa cada bobina. Por eso el núcleo de hierro se diseña para guiar las líneas de campo a través de las bobinas, y en la Unidad 6 vas a ver que el voltaje inducido depende de cómo cambia ese flujo.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+Una espira de 30 mm por 40 mm está en un campo uniforme de 0.5 T, con su normal a 60° del campo. Calcula el flujo.
+
+:::solucion
+**Paso 1.** $S = 0.03 \cdot 0.04 = 1.2 \times 10^{-3}$ m².
+
+**Paso 2.** $\Phi = 0.5 \cdot 1.2 \times 10^{-3} \cdot \cos 60°\ \text{Wb} = 3 \times 10^{-4}$ Wb $= 0.300$ mWb.
+
+**Comprobación.** De frente serían 0.6 mWb; a 60° pasa la mitad.
+
+**Respuesta:** $\boxed{\Phi = 0.300\ \text{mWb}}$
+:::
+
+### Ejercicio 2 (nivel 2)
+
+Un hilo muy largo lleva 5 A. En el mismo plano hay un rectángulo de 100 mm de largo, paralelo al hilo, que va de 20 mm a 60 mm del hilo. Calcula el flujo.
+
+:::solucion
+**Paso 1.** Es el ejemplo 2 con $I = 5$ A y $\ell = 0.1$ m:
+
+$$ \Phi = \frac{1.257 \times 10^{-6} \cdot 5 \cdot 0.1}{2\pi} \cdot \ln 3\ \text{Wb} \approx 1.10 \times 10^{-7}\ \text{Wb} $$
+
+**Comprobación.** La mitad de corriente y la mitad de largo que en el ejemplo 2: la cuarta parte de 0.440 μWb, que es 0.110 μWb.
+
+**Respuesta:** $\boxed{\Phi = 0.110\ \mu\text{Wb}}$
+:::
+
+### Ejercicio 3 (nivel 3)
+
+Un campo uniforme $\vec{B} = 0.4\,\hat{z}$ T atraviesa una semiesfera de radio 50 mm apoyada sobre el plano $xy$, con la parte curva hacia arriba. Calcula el flujo que sale por la parte curva, sin integrar sobre ella.
+
+:::solucion
+**Paso 1. La superficie cerrada.** La parte curva y el disco de la base forman una superficie cerrada, así que el flujo que sale en total es cero.
+
+**Paso 2. El disco de la base.** Con la normal hacia afuera de la semiesfera, la normal del disco apunta hacia $-\hat{z}$, contra el campo. Su flujo es
+
+$$ \Phi_{\text{disco}} = -B\,\pi a^2 = -0.4 \cdot \pi \cdot 0.05^2\ \text{Wb} \approx -3.14 \times 10^{-3}\ \text{Wb} $$
+
+Es negativo porque las líneas entran por ahí.
+
+**Paso 3. La parte curva.** Para que el total sea cero, por ella sale $+3.14$ mWb.
+
+**Comprobación.** Todas las líneas que entran por la base, que es la sombra de la semiesfera sobre el plano, tienen que salir por la parte curva.
+
+**Respuesta:** $\boxed{\Phi = 3.14\ \text{mWb}}$, saliendo por la parte curva.
+:::
+
+## Resumen
+
+- El flujo magnético es $\Phi = \int_S \vec{B} \cdot d\vec{S}$, en webers. Un tesla es un weber por metro cuadrado.
+- Con campo uniforme y superficie plana, $\Phi = B\,S\,\cos\theta$, con $\theta$ entre el campo y la normal.
+- Si el campo cambia de un punto a otro, se parte la superficie en franjas donde sea parejo y se integra.
+- Por una superficie cerrada, $\oint_S \vec{B} \cdot d\vec{S} = 0$: las líneas de campo magnético se cierran sobre sí mismas.

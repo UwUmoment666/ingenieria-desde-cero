@@ -1,0 +1,151 @@
+# Conjuntos ortogonales y ortonormales
+
+En esta lección aprendes qué es un conjunto de vectores perpendiculares entre sí y por qué es la mejor base posible: las coordenadas salen con un producto interno cada una, sin resolver ningún sistema. También conoces las matrices ortogonales.
+
+## La idea
+
+En la lección "Coordenadas de un vector en una base" sacaste coordenadas resolviendo un sistema. Con los ejes $x$, $y$, $z$ de siempre no hace falta: la componente $x$ de un vector se lee directo. Eso pasa porque los ejes son perpendiculares entre sí y no se estorban.
+
+Cualquier base de vectores perpendiculares entre sí tiene esa ventaja. Cada coordenada se saca mirando un solo vector de la base, sin importar los demás.
+
+## Cómo se escribe
+
+Dos vectores son **ortogonales** si $\langle \vec{u}, \vec{v} \rangle = 0$. En $\mathbb{R}^n$ con el producto punto, es lo mismo que perpendiculares.
+
+Un conjunto $\{\vec{u}_1, \dots, \vec{u}_k\}$ es:
+
+- **Ortogonal** si sus vectores son ortogonales de dos en dos.
+- **Ortonormal** si además cada uno tiene norma 1.
+
+**Ortogonal implica independiente** (si ninguno es el cero). Si $c_1\vec{u}_1 + \dots + c_k\vec{u}_k = \vec{0}$, haz el producto interno de los dos lados con $\vec{u}_i$. Todos los términos se anulan menos uno: $c_i\langle \vec{u}_i, \vec{u}_i \rangle = 0$. Como $\vec{u}_i \neq \vec{0}$, $c_i = 0$.
+
+**Coordenadas en una base ortogonal.** Si $B = \{\vec{u}_1, \dots, \vec{u}_n\}$ es una base ortogonal, la coordenada $i$ de $\vec{v}$ es
+
+$$ c_i = \frac{\langle \vec{v}, \vec{u}_i \rangle}{\langle \vec{u}_i, \vec{u}_i \rangle} $$
+
+Sale con el mismo truco: producto interno de $\vec{v} = c_1\vec{u}_1 + \dots + c_n\vec{u}_n$ con $\vec{u}_i$. Si la base es ortonormal, el denominador es 1 y $c_i = \langle \vec{v}, \vec{u}_i \rangle$.
+
+**Matriz ortogonal.** Una matriz cuadrada $Q$ cuyas columnas forman un conjunto ortonormal de $\mathbb{R}^n$. Cumple $Q^T Q = I$, así que $Q^{-1} = Q^T$: invertirla es transponerla.
+
+:::idea
+En una base ortogonal, cada coordenada es $\dfrac{\langle \vec{v}, \vec{u}_i \rangle}{\langle \vec{u}_i, \vec{u}_i \rangle}$. No hay sistema que resolver.
+:::
+
+## Ejemplo guiado
+
+### Ejemplo 1. Coordenadas sin sistema
+
+**Enunciado.** Muestra que $B = \{(1, 1, 0), (1, -1, 1), (-1, 1, 2)\}$ es ortogonal y halla las coordenadas de $\vec{v} = (3, 1, 2)$ en $B$.
+
+**Paso 1. Ortogonal.** Los tres pares: $1 - 1 + 0 = 0$, $-1 + 1 + 0 = 0$ y $-1 - 1 + 2 = 0$. Por ser ortogonales y sin el cero, son independientes, y tres vectores independientes en $\mathbb{R}^3$ son base.
+
+**Paso 2. Productos con $\vec{v}$.** $\langle \vec{v}, \vec{u}_1 \rangle = 4$, $\langle \vec{v}, \vec{u}_2 \rangle = 3 - 1 + 2 = 4$ y $\langle \vec{v}, \vec{u}_3 \rangle = -3 + 1 + 4 = 2$.
+
+**Paso 3. Normas al cuadrado.** $\langle \vec{u}_1, \vec{u}_1 \rangle = 2$, $\langle \vec{u}_2, \vec{u}_2 \rangle = 3$ y $\langle \vec{u}_3, \vec{u}_3 \rangle = 6$.
+
+**Paso 4.** $c_1 = \frac{4}{2} = 2$, $c_2 = \frac{4}{3}$, $c_3 = \frac{2}{6} = \frac{1}{3}$.
+
+**Comprobación.** $2(1, 1, 0) + \frac{4}{3}(1, -1, 1) + \frac{1}{3}(-1, 1, 2) = \left(2 + \frac{4}{3} - \frac{1}{3},\ 2 - \frac{4}{3} + \frac{1}{3},\ \frac{4}{3} + \frac{2}{3}\right) = (3, 1, 2)$.
+
+**Respuesta:** $\boxed{[\vec{v}]_B = \begin{bmatrix} 2 \\ 4/3 \\ 1/3 \end{bmatrix}}$
+
+### Ejemplo 2. Una matriz ortogonal
+
+**Enunciado.** Muestra que $Q = \dfrac{1}{\sqrt{2}}\begin{bmatrix} 1 & -1 \\ 1 & 1 \end{bmatrix}$ es ortogonal.
+
+**Paso 1.** Las columnas son $\frac{1}{\sqrt{2}}(1, 1)$ y $\frac{1}{\sqrt{2}}(-1, 1)$. Su producto es $\frac{1}{2}(-1 + 1) = 0$.
+
+**Paso 2.** Cada una tiene norma $\sqrt{\frac{1}{2} + \frac{1}{2}} = 1$.
+
+**Comprobación.** $Q^T Q = \frac{1}{2}\begin{bmatrix} 1 & 1 \\ -1 & 1 \end{bmatrix}\begin{bmatrix} 1 & -1 \\ 1 & 1 \end{bmatrix} = \frac{1}{2}\begin{bmatrix} 2 & 0 \\ 0 & 2 \end{bmatrix} = I$. Es la matriz de la rotación de 45° de "Rotar, reflejar y proyectar en el plano": rotar no cambia largos ni ángulos.
+
+**Respuesta:** $\boxed{Q^T Q = I}$
+
+## Errores comunes
+
+:::cuidado
+- **Revisar solo algunos pares.** Con tres vectores hay tres pares, y con cuatro hay seis. Si uno falla, el conjunto no es ortogonal.
+- **Usar la fórmula de coordenadas con una base que no es ortogonal.** Da números equivocados. Si la base no es ortogonal, se vuelve al sistema.
+- **Confundir ortogonal con ortonormal.** Ortonormal pide además norma 1. Una matriz ortogonal necesita columnas ortonormales, no solo ortogonales.
+:::
+
+## En la práctica
+
+:::practica
+Los ejes $x$, $y$, $z$ que usas en Física son una base ortonormal. Por eso la componente de una fuerza en una dirección se saca con un solo producto punto con el vector unitario de esa dirección.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+¿Son ortogonales $(1, 2)$ y $(-2, 1)$?
+
+:::solucion
+**Paso 1.** $1 \cdot (-2) + 2 \cdot 1 = 0$.
+
+**Comprobación.** $(-2, 1)$ es $(1, 2)$ girado 90°.
+
+**Respuesta:** $\boxed{\text{Sí}}$
+:::
+
+### Ejercicio 2 (nivel 2)
+
+Convierte la base del ejemplo 1 en una base ortonormal.
+
+:::solucion
+**Paso 1.** Las normas son $\sqrt{2}$, $\sqrt{3}$ y $\sqrt{6}$ (ejemplo 1, paso 3).
+
+**Paso 2.** Se divide cada vector para su norma.
+
+**Comprobación.** Dividir no cambia que los productos de dos en dos sean 0, y cada vector queda con norma 1.
+
+**Respuesta:** $\boxed{\left\{\tfrac{1}{\sqrt{2}}(1, 1, 0),\ \tfrac{1}{\sqrt{3}}(1, -1, 1),\ \tfrac{1}{\sqrt{6}}(-1, 1, 2)\right\}}$
+:::
+
+### Ejercicio 3 (nivel 2)
+
+En $P_2$ con $\langle f, g \rangle = \int_{-1}^{1} f(x)\,g(x)\,dx$, ¿es ortogonal $\{1, x, x^2\}$?
+
+:::solucion
+**Paso 1.** $\langle 1, x \rangle = \int_{-1}^{1} x\,dx = 0$ y $\langle x, x^2 \rangle = \int_{-1}^{1} x^3\,dx = 0$.
+
+**Paso 2.** $\langle 1, x^2 \rangle = \int_{-1}^{1} x^2\,dx = \frac{x^3}{3}\Big|_{-1}^{1} = \frac{2}{3}$.
+
+**Comprobación.** Las potencias impares se anulan en un intervalo simétrico; $x^2$ es positiva y su integral no.
+
+**Respuesta:** $\boxed{\text{No: } \langle 1, x^2 \rangle = \tfrac{2}{3} \neq 0}$
+:::
+
+### Ejercicio 4 (nivel 2)
+
+$B = \left\{\left(\frac{3}{5}, \frac{4}{5}\right), \left(-\frac{4}{5}, \frac{3}{5}\right)\right\}$ es ortonormal. Halla las coordenadas de $\vec{v} = (1, 0)$ en $B$.
+
+:::solucion
+**Paso 1.** Por ser ortonormal, $c_1 = \langle \vec{v}, \vec{u}_1 \rangle = \frac{3}{5}$ y $c_2 = \langle \vec{v}, \vec{u}_2 \rangle = -\frac{4}{5}$.
+
+**Comprobación.** $\frac{3}{5}\left(\frac{3}{5}, \frac{4}{5}\right) - \frac{4}{5}\left(-\frac{4}{5}, \frac{3}{5}\right) = \left(\frac{9 + 16}{25}, \frac{12 - 12}{25}\right) = (1, 0)$.
+
+**Respuesta:** $\boxed{[\vec{v}]_B = \begin{bmatrix} 3/5 \\ -4/5 \end{bmatrix}}$
+:::
+
+### Ejercicio 5 (nivel 3)
+
+Halla un vector que complete $\{(1, 1, 1), (1, -1, 0)\}$ a una base ortogonal de $\mathbb{R}^3$.
+
+:::solucion
+**Paso 1.** Se busca un vector perpendicular a los dos. Con la lección "Producto cruz": $(1, 1, 1) \times (1, -1, 0) = (1 \cdot 0 - 1 \cdot (-1),\ 1 \cdot 1 - 1 \cdot 0,\ 1 \cdot (-1) - 1 \cdot 1) = (1, 1, -2)$.
+
+**Paso 2.** Los dos dados ya son ortogonales: $1 - 1 + 0 = 0$.
+
+**Comprobación.** $(1, 1, -2) \cdot (1, 1, 1) = 0$ y $(1, 1, -2) \cdot (1, -1, 0) = 0$.
+
+**Respuesta:** $\boxed{(1, 1, -2)}$ (o cualquier múltiplo distinto de cero)
+:::
+
+## Resumen
+
+- Un conjunto es ortogonal si sus vectores son ortogonales de dos en dos, y ortonormal si además tienen norma 1.
+- Un conjunto ortogonal sin el cero es independiente.
+- En una base ortogonal, $c_i = \dfrac{\langle \vec{v}, \vec{u}_i \rangle}{\langle \vec{u}_i, \vec{u}_i \rangle}$; en una ortonormal, $c_i = \langle \vec{v}, \vec{u}_i \rangle$.
+- Una matriz ortogonal $Q$ tiene columnas ortonormales y $Q^{-1} = Q^T$.

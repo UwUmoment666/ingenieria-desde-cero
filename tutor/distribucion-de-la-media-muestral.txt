@@ -1,0 +1,164 @@
+# Distribución de la media muestral
+
+Un resistor de 100 Ω pasa de 101 Ω con bastante frecuencia. Pero el promedio de cuatro resistores pasa de 101 Ω mucho menos, porque los errores de unos compensan los de otros. Esta lección dice exactamente cuánto se concentra el promedio, y con eso puedes calcular probabilidades sobre la media de una muestra.
+
+## La idea
+
+En "Estadísticos y distribuciones muestrales" viste que $\bar{X}$ tiene la misma media que la población y varianza $\sigma^2/n$. Su desviación estándar es entonces $\sigma/\sqrt{n}$: crece $n$ y el promedio se concentra alrededor de $\mu$, aunque despacio, porque va con la raíz.
+
+Falta saber la forma de su distribución. Si la población es normal, la suma de normales independientes es normal (se acepta sin demostrar), así que $\bar{X}$ también lo es, con cualquier $n$. Entonces se estandariza y se usa la tabla, como en "Estandarizar: cualquier normal con la tabla de Z".
+
+![Densidad de un resistor y de la media de cuatro](fig-distribucion-de-la-media-muestral-01.svg)
+
+<!-- FIGURA:
+Tipo: gráfica de dos densidades normales superpuestas, ancho 340.
+Elementos: eje horizontal "R (Ω)" de 94 a 106 con marcas cada 2. Eje vertical "f" de 0 a 0.4 con marcas cada 0.1. Curva de X, normal con media 100 y σ = 2, con línea discontinua: altura máxima 0.199 en 100. Curva de X̄ con n = 4, normal con media 100 y σ = 1, con línea continua: altura máxima 0.399 en 100. Línea vertical punteada en R = 101 desde el eje hasta la curva más alta.
+Valores: los de Elementos.
+Flechas: ninguna.
+Etiquetas: "un resistor" junto a la curva discontinua, cerca de 103; "media de 4" junto a la curva continua, cerca de 101.5; "101" bajo la línea punteada.
+-->
+
+:::analogia
+Es como preguntar la estatura a una persona o a cuatro y sacar el promedio. Una persona puede salir muy alta o muy baja; que el promedio de cuatro salga extremo exige que casi todas lo sean a la vez.
+:::
+
+## Cómo se escribe
+
+Para una muestra aleatoria de tamaño $n$ de una población con media $\mu$ y desviación estándar $\sigma$:
+
+$$ E(\bar{X}) = \mu \qquad \sigma_{\bar{X}} = \frac{\sigma}{\sqrt{n}} $$
+
+$\sigma_{\bar{X}}$ se llama **error estándar** de la media. Si la población es normal, $\bar{X}$ es normal, $N(\mu, \sigma^2/n)$, y
+
+$$ Z = \frac{\bar{X} - \mu}{\sigma/\sqrt{n}} $$
+
+es la normal estándar. Si la población no es normal, la próxima lección dice qué pasa.
+
+:::idea
+$\bar{X}$ tiene media $\mu$ y error estándar $\sigma/\sqrt{n}$. Con población normal, $\bar{X}$ es normal y se estandariza con $z = (\bar{x} - \mu)/(\sigma/\sqrt{n})$.
+:::
+
+## Ejemplo guiado
+
+**Enunciado.** Los resistores de un lote tienen resistencia normal con media 100 Ω y desviación estándar 2 Ω. Se miden 4 al azar. Calcula la probabilidad de que su media pase de 101 Ω y compárala con la de que un solo resistor pase de 101 Ω.
+
+**Paso 1.** $\sigma_{\bar{X}} = 2/\sqrt{4} = 1$ Ω.
+
+**Paso 2.** $z = (101 - 100)/1 = 1.00$. $P(\bar{X} > 101) = 1 - \Phi(1.00) = 1 - 0.8413 = 0.1587$.
+
+**Paso 3.** Un resistor: $z = (101 - 100)/2 = 0.50$. $P(X > 101) = 1 - \Phi(0.50) = 1 - 0.6915 = 0.3085$.
+
+**Comprobación.** R da `pnorm(101, mean = 100, sd = 2 / sqrt(4), lower.tail = FALSE)` = 0.1586553. El promedio pasa de 101 Ω la mitad de veces que un resistor solo, como se ve en la figura: la curva de la media es más angosta.
+
+**Respuesta:** $\boxed{P(\bar{X} > 101) = 0.1587}$, frente a $P(X > 101) = 0.3085$ para un solo resistor.
+
+## Errores comunes
+
+:::cuidado
+- **Estandarizar con $\sigma$ en lugar de $\sigma/\sqrt{n}$.** Para una pregunta sobre el promedio se usa el error estándar.
+- **Dividir entre $n$ en lugar de $\sqrt{n}$.** El error estándar va con la raíz: para reducirlo a la mitad hay que cuadruplicar la muestra.
+- **Suponer que $\bar{X}$ es normal sin decir por qué.** Aquí lo es porque la población es normal.
+- **Confundir $P(\bar{X} > a)$ con $P(X > a)$.** Una habla del promedio y la otra de un dato.
+:::
+
+## En la práctica
+
+:::practica
+En R, `pnorm(a, mean = mu, sd = sigma / sqrt(n))` da $P(\bar{X} \le a)$; con `lower.tail = FALSE`, la cola derecha. Medir varias veces y promediar es la forma más común de reducir el error de un instrumento: cuatro lecturas dan la mitad de error estándar que una.
+:::
+
+```r
+pnorm(101, mean = 100, sd = 2 / sqrt(4), lower.tail = FALSE)
+```
+
+```salida
+[1] 0.1586553
+```
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+Una población tiene $\sigma = 6$. Calcula el error estándar de la media con $n = 9$.
+
+:::solucion
+**Paso 1.** $\sigma_{\bar{X}} = \sigma/\sqrt{n} = 6/\sqrt{9}$.
+
+**Paso 2.** $6/3 = 2$.
+
+**Comprobación.** Es menor que $\sigma$, como debe ser con $n > 1$.
+
+**Respuesta:** $\boxed{\sigma_{\bar{X}} = 2}$
+:::
+
+### Ejercicio 2 (nivel 2)
+
+Con los resistores del ejemplo ($\sigma = 2$ Ω), ¿cuántos hay que promediar para que el error estándar no pase de 0.5 Ω?
+
+:::solucion
+**Paso 1.** $2/\sqrt{n} \le 0.5$ da $\sqrt{n} \ge 4$.
+
+**Paso 2.** $n \ge 16$.
+
+**Comprobación.** Con $n = 16$, $2/4 = 0.5$ Ω justo; con 15, $2/\sqrt{15} \approx 0.5164$ Ω, que se pasa.
+
+**Respuesta:** $\boxed{n = 16}$
+:::
+
+### Ejercicio 3 (nivel 2)
+
+Con $n = 16$ resistores del ejemplo, calcula $P(99.5 < \bar{X} < 100.5)$.
+
+:::solucion
+**Paso 1.** $\sigma_{\bar{X}} = 0.5$ Ω. Los límites dan $z = \pm 0.5/0.5 = \pm 1.00$.
+
+**Paso 2.** $\Phi(1.00) - \Phi(-1.00) = 0.8413 - 0.1587 = 0.6826$.
+
+**Comprobación.** Es la probabilidad de caer a menos de una desviación de la media en una normal, cerca del 68 %.
+
+**Respuesta:** $\boxed{0.6826}$
+:::
+
+### Ejercicio 4 (nivel 2)
+
+Con $n = 16$ resistores del ejemplo se corrió este programa. Di qué probabilidad calcula y compárala con la del ejemplo.
+
+```r
+pnorm(101, mean = 100, sd = 2 / sqrt(16),
+      lower.tail = FALSE)
+```
+
+```salida
+[1] 0.02275013
+```
+
+:::solucion
+**Paso 1.** Calcula $P(\bar{X} > 101)$ con $n = 16$: el error estándar es $2/4 = 0.5$ Ω.
+
+**Paso 2.** Con la tabla: $z = 1/0.5 = 2.00$ y $1 - \Phi(2.00) = 1 - 0.9772 = 0.0228$.
+
+**Comprobación.** Con $n = 4$ salía 0.1587. Al cuadruplicar la muestra, el error estándar se reduce a la mitad y la probabilidad de un promedio tan alto se vuelve unas siete veces menor.
+
+**Respuesta:** $\boxed{P(\bar{X} > 101) = 0.0228}$ con $n = 16$.
+:::
+
+### Ejercicio 5 (nivel 3)
+
+Un fabricante quiere reducir a la tercera parte el error estándar de su promedio de control, que hoy usa $n = 5$ mediciones. ¿Cuántas mediciones necesita? Si $\sigma = 3$, ¿cuánto vale el error estándar antes y después?
+
+:::solucion
+**Paso 1.** El error estándar es $\sigma/\sqrt{n}$. Para dividirlo entre 3, $\sqrt{n}$ tiene que multiplicarse por 3, y $n$ por 9: $n = 45$.
+
+**Paso 2.** Antes: $3/\sqrt{5} \approx 1.3416$. Después: $3/\sqrt{45} \approx 0.4472$.
+
+**Comprobación.** $1.3416/3 \approx 0.4472$.
+
+**Respuesta:** $\boxed{n = 45}$; el error estándar pasa de 1.3416 a 0.4472.
+:::
+
+## Resumen
+
+- $E(\bar{X}) = \mu$ y error estándar $\sigma_{\bar{X}} = \sigma/\sqrt{n}$.
+- Con población normal, $\bar{X}$ es normal para cualquier $n$.
+- Para probabilidades de $\bar{X}$: $z = (\bar{x} - \mu)/(\sigma/\sqrt{n})$.
+- Reducir el error a la mitad exige cuatro veces más datos.

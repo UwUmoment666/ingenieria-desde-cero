@@ -1,0 +1,172 @@
+# Inferencia sobre la pendiente
+
+La pendiente $\hat{\beta}_1 = -0.1603$ salió de 10 pruebas. Con otras 10 saldría otro número, igual que $\bar{x}$ cambia de muestra en muestra. La pregunta es la de toda la Unidad 5: ¿la pendiente verdadera $\beta_1$ es distinta de 0, o lo que se ve puede ser azar? Y si es distinta, ¿entre qué valores está?
+
+## La idea
+
+Si $\beta_1 = 0$, la recta verdadera es horizontal: $x$ no sirve para predecir $y$. Esa es la hipótesis nula natural. Para probarla hace falta saber cuánto varía $\hat{\beta}_1$ de muestra en muestra, su error estándar.
+
+Ese error depende de dos cosas: de cuánto se dispersan los puntos alrededor de la recta ($s$) y de qué tan extendidos están los valores de $x$ ($S_{xx}$). Con los $x$ muy juntos, la recta "se balancea" mucho; con los $x$ bien repartidos, queda firme. Con eso, todo es como en "Media de una población normal con t", pero con $n - 2$ grados de libertad.
+
+:::analogia
+Es como apoyar una regla sobre dos dedos. Si los dedos están juntos, la regla cabecea con cualquier toque; si están separados, queda estable. Los $x$ repartidos son los dedos separados.
+:::
+
+## Cómo se escribe
+
+Con los supuestos de "Residuos y verificación de supuestos", $\hat{\beta}_1$ es normal con media $\beta_1$ y error estándar $\sigma/\sqrt{S_{xx}}$. Con $s$ en lugar de $\sigma$:
+
+$$ \text{error estándar de } \hat{\beta}_1 = \frac{s}{\sqrt{S_{xx}}} \qquad \nu = n - 2 $$
+
+**Prueba** de $H_0\!: \beta_1 = 0$ contra $H_1\!: \beta_1 \ne 0$:
+
+$$ t_0 = \frac{\hat{\beta}_1}{s/\sqrt{S_{xx}}} $$
+
+y se rechaza si $\lvert t_0 \rvert > t_{\alpha/2,\,n-2}$.
+
+**Intervalo** de nivel $1 - \alpha$:
+
+$$ \hat{\beta}_1 - t_{\alpha/2,\,n-2}\,\frac{s}{\sqrt{S_{xx}}} < \beta_1 < \hat{\beta}_1 + t_{\alpha/2,\,n-2}\,\frac{s}{\sqrt{S_{xx}}} $$
+
+Para el intercepto $\beta_0$ hay una prueba igual, con otro error estándar, $s\sqrt{1/n + \bar{x}^2/S_{xx}}$; R lo da en la misma tabla.
+
+:::idea
+Error estándar de la pendiente $s/\sqrt{S_{xx}}$, con $n - 2$ grados de libertad. $t_0 = \hat{\beta}_1/(s/\sqrt{S_{xx}})$ prueba si $x$ sirve para predecir $y$.
+:::
+
+## Ejemplo guiado
+
+**Enunciado.** Para la herramienta ($\hat{\beta}_1 = -0.160303$, $s = 1.7641$, $S_{xx} = 33000$, $n = 10$), prueba $H_0\!: \beta_1 = 0$ con $\alpha = 0.05$ y da un intervalo de 95 % para $\beta_1$.
+
+**Paso 1.** Error estándar: $1.7641/\sqrt{33000} = 1.7641/181.66 = 0.009711$.
+
+**Paso 2.** $t_0 = -0.160303/0.009711 = -16.51$. Con $\nu = 8$, $t_{0.025,\,8} = 2.306$. Como $\lvert -16.51 \rvert > 2.306$, se rechaza $H_0$: la velocidad sí influye en la vida de la herramienta.
+
+**Paso 3.** Margen: $2.306 \cdot 0.009711 = 0.02239$. Intervalo: $-0.160303 \pm 0.02239$, de $-0.1827$ a $-0.1379$.
+
+**Comprobación.** El 0 queda fuera del intervalo, coherente con el rechazo. En la fila 8, 16.51 pasa de $t_{0.001} = 4.501$: valor p menor que 0.002. R da $t$ −16.50709 y valor p 1.830636e-07.
+
+**Respuesta:** $\boxed{-0.1827 < \beta_1 < -0.1379}$; $t_0 = -16.51$, se rechaza $H_0$. Cada m/min más quita entre 0.14 y 0.18 min de vida.
+
+## Errores comunes
+
+:::cuidado
+- **Usar $n - 1$ grados de libertad.** En regresión simple son $n - 2$.
+- **Dividir $s$ entre $\sqrt{n}$.** El error estándar de la pendiente es $s/\sqrt{S_{xx}}$.
+- **Leer "se rechaza $\beta_1 = 0$" como "la relación es fuerte".** Con muchos datos, una pendiente pequeña puede ser distinta de 0 y casi no importar.
+- **Confundir las filas de la tabla de R.** La de `(Intercept)` es $\beta_0$; la que lleva el nombre de $x$ es la pendiente.
+:::
+
+## En la práctica
+
+:::practica
+En R, `coef(summary(m))` da la tabla de coeficientes: estimación, error estándar, $t_0$ y valor p de dos colas de cada uno. Es la parte de `summary(m)` que más se usa, y en los exámenes suele aparecer dentro de la salida completa. `confint(m)` da los intervalos de 95 %. La notación `1.830636e-07` es $1.830636 \times 10^{-7}$.
+:::
+
+```r
+x <- c(100, 120, 140, 160, 180, 200, 220, 240, 260, 280)
+y <- c(58, 55, 49, 50, 43, 40, 41, 34, 33, 28)
+m <- lm(y ~ x)
+coef(summary(m))
+confint(m)
+```
+
+```salida
+             Estimate  Std. Error   t value     Pr(>|t|)
+(Intercept) 73.557576 1.927610986  38.15997 2.442236e-10
+x           -0.160303 0.009711164 -16.50709 1.830636e-07
+                2.5 %    97.5 %
+(Intercept) 69.112497 78.002655
+x           -0.182697 -0.137909
+```
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+En el ensayo de tracción, $s = 0.7958$ y $S_{xx} = 40$. Calcula el error estándar de $\hat{\beta}_1$.
+
+:::solucion
+**Paso 1.** $\sqrt{40} = 6.3246$.
+
+**Paso 2.** $0.7958/6.3246 = 0.1258$.
+
+**Comprobación.** R da 0.1258306 en la columna `Std. Error` de `x`.
+
+**Respuesta:** $\boxed{0.1258}$
+:::
+
+### Ejercicio 2 (nivel 2)
+
+Con el ensayo de tracción ($\hat{\beta}_1 = 1.45$, $n = 5$), prueba $H_0\!: \beta_1 = 0$ con $\alpha = 0.05$.
+
+:::solucion
+**Paso 1.** $t_0 = 1.45/0.1258 = 11.52$.
+
+**Paso 2.** $\nu = 3$ y $t_{0.025,\,3} = 3.182$. Como $11.52 > 3.182$, se rechaza $H_0$.
+
+**Comprobación.** Con solo 5 puntos se rechaza igual: la nube es casi una recta.
+
+**Respuesta:** $\boxed{t_0 = 11.52 > 3.182}$: se rechaza $H_0$; la carga influye en el alargamiento.
+:::
+
+### Ejercicio 3 (nivel 2)
+
+Con el ensayo de tracción, calcula un intervalo de 95 % para $\beta_1$.
+
+:::solucion
+**Paso 1.** Margen $3.182 \cdot 0.1258 = 0.4004$.
+
+**Paso 2.** $1.45 \pm 0.4004$: de 1.0496 a 1.8504.
+
+**Comprobación.** El 0 queda fuera, coherente con el ejercicio 2. R da `confint` de 1.049551 a 1.850449.
+
+**Respuesta:** $\boxed{1.0496 < \beta_1 < 1.8504}$
+:::
+
+### Ejercicio 4 (nivel 2)
+
+Para el ensayo de tracción se corrió esto. Explica las dos filas y decide sobre $\beta_0$ y $\beta_1$ con $\alpha = 0.05$.
+
+```r
+x <- c(2, 4, 6, 8, 10)
+y <- c(5, 9, 10, 14, 17)
+coef(summary(lm(y ~ x)))
+```
+
+```salida
+            Estimate Std. Error   t value    Pr(>|t|)
+(Intercept)     2.30  0.8346656  2.755595 0.070411452
+x               1.45  0.1258306 11.523432 0.001403056
+```
+
+:::solucion
+**Paso 1.** Fila `x`: $\hat{\beta}_1 = 1.45$, error estándar 0.1258, $t_0 = 11.52$, valor p 0.0014. Como $0.0014 \le 0.05$, se rechaza $\beta_1 = 0$.
+
+**Paso 2.** Fila `(Intercept)`: $\hat{\beta}_0 = 2.3$, $t_0 = 2.76$, valor p 0.0704. Como $0.0704 > 0.05$, no se rechaza $\beta_0 = 0$: con estos datos, la recta podría pasar por el origen.
+
+**Comprobación.** $2.30/0.8347 = 2.756$ y $1.45/0.1258 = 11.52$: cada $t$ es la estimación entre su error estándar.
+
+**Respuesta:** $\boxed{\beta_1 \ne 0}$ (valor p 0.0014); no se rechaza $\beta_0 = 0$ (0.0704).
+:::
+
+### Ejercicio 5 (nivel 3)
+
+Una regresión con 6 datos dio valor p 0.30 para la pendiente. Alguien concluye: "$x$ no tiene ninguna relación con $y$". Da dos razones por las que esa conclusión no se sigue.
+
+:::solucion
+**Paso 1.** No rechazar $H_0$ no prueba $H_0$: con 6 datos la prueba tiene poca potencia, y una pendiente real moderada puede pasar sin detectarse (como el error tipo II de "Errores tipo I y tipo II").
+
+**Paso 2.** La prueba es sobre la pendiente de una **recta**. Si la relación es curva (por ejemplo, en U), la pendiente puede ser cercana a 0 y la relación ser fuerte. Hay que mirar el diagrama y los residuos.
+
+**Comprobación.** En "Diagrama de dispersión y correlación muestral", $y = x^2$ con $x$ de −2 a 2 daba $r = 0$, y por lo tanto pendiente 0, con relación perfecta.
+
+**Respuesta:** $\boxed{\text{poca potencia y posible relación curva}}$.
+:::
+
+## Resumen
+
+- Error estándar de $\hat{\beta}_1$: $s/\sqrt{S_{xx}}$, con $\nu = n - 2$.
+- Prueba de $H_0\!: \beta_1 = 0$: $t_0 = \hat{\beta}_1/(s/\sqrt{S_{xx}})$; intervalo $\hat{\beta}_1 \pm t_{\alpha/2,\,n-2}\, s/\sqrt{S_{xx}}$.
+- El intercepto tiene su propia fila en la tabla de R.
+- En R, `coef(summary(m))` y `confint(m)`.

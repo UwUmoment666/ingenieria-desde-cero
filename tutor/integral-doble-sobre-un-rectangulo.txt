@@ -1,0 +1,174 @@
+# Integral doble sobre un rectángulo
+
+En la lección "Suma de Riemann e integral definida" de Cálculo de una variable calculaste el área bajo una curva sumando rectángulos cada vez más delgados. Ahora la función tiene dos variables y su gráfica es una superficie. En esta lección aprendes a calcular el volumen bajo una superficie.
+
+## La idea
+
+Una superficie $z = f(x, y)$, con $f$ positiva, está encima de un rectángulo $R$ del plano $xy$. Quieres el volumen del sólido que queda entre el rectángulo y la superficie.
+
+Parte el rectángulo en cuadros pequeños, cada uno de área $\Delta A$. Sobre cada cuadro, levanta un prisma hasta la altura de $f$ en un punto del cuadro. La suma de los volúmenes de los prismas se acerca al volumen buscado:
+
+$$ \sum f(x_i, y_j)\,\Delta A $$
+
+Es una **suma de Riemann doble**. Con cuadros cada vez más pequeños, la suma tiende a un número: la **integral doble** de $f$ sobre $R$,
+
+$$ \iint_R f(x, y)\,dA $$
+
+Si $f$ toma valores negativos, la integral cuenta con signo menos lo que queda bajo el plano $xy$, como en una variable.
+
+:::analogia
+Piensa en estimar cuánta tierra hay en un terreno con lomas. Lo cuadriculas, mides la altura en el centro de cada cuadro y multiplicas por el área del cuadro. Cuanto más fina la cuadrícula, mejor la estimación.
+:::
+
+## Cómo se calcula: integrales iteradas
+
+El rectángulo de $x$ entre $a$ y $b$, y de $y$ entre $c$ y $d$, se escribe $R = [a, b] \times [c, d]$.
+
+Para calcular la integral doble no se suman prismas: se integra dos veces. Primero, con $x$ fija, se integra respecto de $y$: eso da el área de un corte del sólido. Después se suman los cortes integrando respecto de $x$. Es una **integral iterada**:
+
+$$ \int_a^b \int_c^d f(x, y)\,dy\,dx $$
+
+Se lee de dentro hacia fuera: el $dy$ va con el signo de dentro, el de límites $c$ y $d$.
+
+El **teorema de Fubini** dice que, si $f$ es continua en el rectángulo, la integral doble es igual a la iterada, y que el orden no importa:
+
+$$ \iint_R f\,dA = \int_a^b \int_c^d f\,dy\,dx = \int_c^d \int_a^b f\,dx\,dy $$
+
+Aquí no se demuestra. Lo útil es que, si un orden da una integral difícil, puedes probar con el otro.
+
+![Un rectángulo partido en cuatro cuadros, con el valor de la función en el centro de cada uno](fig-integral-doble-sobre-un-rectangulo-01.svg)
+<!-- FIGURA:
+Tipo: gráfica, ancho 340, con la misma escala en los dos ejes.
+Elementos: eje x de −0.3 a 2.6 con marcas en 1 y 2. Eje y de −0.3 a 2.6 con marcas en 1 y 2. El cuadrado de vértices (0, 0), (2, 0), (2, 2) y (0, 2) en línea continua, partido en cuatro cuadros de lado 1 por los segmentos x = 1 (de y = 0 a y = 2) e y = 1 (de x = 0 a x = 2), también continuos. Un punto negro en el centro de cada cuadro: (0.5, 0.5), (1.5, 0.5), (0.5, 1.5) y (1.5, 1.5).
+Valores: las marcas llevan sus números. Junto a cada punto, debajo, su valor de f = xy²: "0.125" en (0.5, 0.5), "0.375" en (1.5, 0.5), "1.125" en (0.5, 1.5) y "3.375" en (1.5, 1.5).
+Flechas: ninguna.
+Etiquetas: "x" y "y" junto a la punta de cada eje. "R" fuera del cuadrado, arriba a la derecha, cerca de (2.3, 2.3).
+-->
+
+En la figura, el rectángulo del ejemplo 1 está partido en cuatro cuadros, con el valor de $f$ en el centro de cada uno.
+
+:::idea
+$\iint_R f\,dA$ es el volumen (con signo) bajo $z = f(x, y)$ sobre $R$. En un rectángulo se calcula con una integral iterada, en cualquiera de los dos órdenes: $\int_a^b \int_c^d f\,dy\,dx = \int_c^d \int_a^b f\,dx\,dy$.
+:::
+
+## Ejemplo guiado
+
+### Ejemplo 1. Estimar y calcular
+
+**Enunciado.** Sea $f(x, y) = xy^2$ en $R = [0, 2] \times [0, 2]$. (a) Estima $\iint_R f\,dA$ con cuatro cuadros de lado 1 y el centro de cada uno. (b) Calcúlala exacta.
+
+**Paso 1. Estimar.** Cada cuadro tiene $\Delta A = 1$. Los valores en los centros (figura) son 0.125, 0.375, 1.125 y 3.375. La suma: $(0.125 + 0.375 + 1.125 + 3.375) \cdot 1 = 5$.
+
+**Paso 2. Integral de dentro.** Con $x$ fija: $\int_0^2 xy^2\,dy = x\,\dfrac{y^3}{3}\Big|_0^2 = \dfrac{8x}{3}$.
+
+**Paso 3. Integral de fuera.** $\int_0^2 \dfrac{8x}{3}\,dx = \dfrac{8}{3} \cdot 2 = \dfrac{16}{3} \approx 5.33$.
+
+**Comprobación.** La estimación, 5, queda cerca de $\dfrac{16}{3}$. Y como $f = x \cdot y^2$ es un producto, la integral es $\left(\int_0^2 x\,dx\right)\left(\int_0^2 y^2\,dy\right) = 2 \cdot \dfrac{8}{3} = \dfrac{16}{3}$.
+
+**Respuesta:** $\boxed{\text{(a) } 5, \quad \text{(b) } \dfrac{16}{3}}$
+
+### Ejemplo 2. Los dos órdenes
+
+**Enunciado.** Calcula $\iint_R (2x + 3y^2)\,dA$ con $R = [0, 2] \times [-1, 1]$ en los dos órdenes.
+
+**Paso 1. Primero $y$.** $\int_{-1}^1 (2x + 3y^2)\,dy = \left(2xy + y^3\right)\Big|_{-1}^1 = (2x + 1) - (-2x - 1) = 4x + 2$.
+
+**Paso 2. Después $x$.** $\int_0^2 (4x + 2)\,dx = 8 + 4 = 12$.
+
+**Paso 3. Primero $x$.** $\int_0^2 (2x + 3y^2)\,dx = \left(x^2 + 3xy^2\right)\Big|_0^2 = 4 + 6y^2$.
+
+**Paso 4. Después $y$.** $\int_{-1}^1 (4 + 6y^2)\,dy = 8 + 4 = 12$.
+
+**Respuesta:** $\boxed{12 \text{ en los dos órdenes}}$
+
+## Errores comunes
+
+:::cuidado
+- **Límites cambiados.** En $\int_a^b \int_c^d f\,dy\,dx$, los límites de dentro, $c$ y $d$, son de $y$. Si cambias el orden de los diferenciales, cambian también los límites.
+- **Tratar la otra variable como si cambiara.** En la integral de dentro respecto de $y$, la $x$ es una constante, como en las derivadas parciales.
+- **Olvidar la segunda integral.** Después de la integral de dentro queda una función de una variable, no un número: falta integrarla.
+:::
+
+## En la práctica
+
+:::practica
+La integral doble suma cualquier cantidad repartida sobre una superficie: el agua que cae sobre un terreno cuando en cada punto llueve distinto, la carga sobre una placa, la masa de una lámina. En Teoría Electromagnética, el $dA$ de las integrales es uno de los elementos de la lección "Elementos diferenciales de longitud, área y volumen"; si quieres verlo, léela.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+Calcula $\int_0^3 \int_0^2 (x + y)\,dy\,dx$.
+
+:::solucion
+**Paso 1.** $\int_0^2 (x + y)\,dy = 2x + 2$.
+
+**Paso 2.** $\int_0^3 (2x + 2)\,dx = 9 + 6 = 15$.
+
+**Comprobación.** En el otro orden: $\int_0^3 (x + y)\,dx = \dfrac{9}{2} + 3y$ y $\int_0^2 \left(\dfrac{9}{2} + 3y\right) dy = 9 + 6 = 15$.
+
+**Respuesta:** $\boxed{15}$
+:::
+
+### Ejercicio 2 (nivel 2)
+
+Halla el volumen bajo el plano $z = 4 - x - y$ sobre el rectángulo $[0, 1] \times [0, 2]$, con las distancias en m.
+
+:::solucion
+**Paso 1.** El plano está por encima del rectángulo: en la esquina más alta, $(1, 2)$, vale $4 - 1 - 2 = 1$, positivo.
+
+**Paso 2.** $\int_0^2 (4 - x - y)\,dy = 8 - 2x - 2 = 6 - 2x$.
+
+**Paso 3.** $\int_0^1 (6 - 2x)\,dx = 6 - 1 = 5$.
+
+**Comprobación.** Un plano sobre un rectángulo da la altura en el centro por el área: en $\left(\dfrac{1}{2}, 1\right)$, $z = 2.5$, y $2.5 \cdot 2 = 5$.
+
+**Respuesta:** $\boxed{V = 5 \text{ m}^3}$
+:::
+
+### Ejercicio 3 (nivel 2)
+
+Calcula $\iint_R y\,e^{xy}\,dA$ con $R = [0, 1] \times [0, \ln 2]$. Elige el orden que convenga.
+
+:::solucion
+**Paso 1.** Respecto de $x$, $y\,e^{xy}$ tiene antiderivada $e^{xy}$. Conviene integrar primero en $x$.
+
+**Paso 2.** $\int_0^1 y\,e^{xy}\,dx = e^{xy}\Big|_{x = 0}^{x = 1} = e^y - 1$.
+
+**Paso 3.** $\int_0^{\ln 2} (e^y - 1)\,dy = (e^{\ln 2} - 1) - \ln 2 = 1 - \ln 2$.
+
+**Respuesta:** $\boxed{1 - \ln 2}$
+:::
+
+### Ejercicio 4 (nivel 2)
+
+Estima $\iint_R (x^2 + y)\,dA$ con $R = [0, 2] \times [0, 2]$ usando cuatro cuadros de lado 1 y sus centros, y compárala con el valor exacto.
+
+:::solucion
+**Paso 1.** En los centros: $f(0.5, 0.5) = 0.75$, $f(1.5, 0.5) = 2.75$, $f(0.5, 1.5) = 1.75$ y $f(1.5, 1.5) = 3.75$. Suma por $\Delta A = 1$: 9.
+
+**Paso 2.** Exacta: $\int_0^2 (x^2 + y)\,dy = 2x^2 + 2$ y $\int_0^2 (2x^2 + 2)\,dx = \dfrac{16}{3} + 4 = \dfrac{28}{3} \approx 9.33$.
+
+**Respuesta:** $\boxed{\text{estimación } 9, \ \text{exacta } \dfrac{28}{3}}$
+:::
+
+### Ejercicio 5 (nivel 3)
+
+Calcula $\iint_R \dfrac{1}{(x + y)^2}\,dA$ con $R = [1, 2] \times [0, 1]$.
+
+:::solucion
+**Paso 1.** $\int_0^1 (x + y)^{-2}\,dy = -\dfrac{1}{x + y}\Big|_0^1 = \dfrac{1}{x} - \dfrac{1}{x + 1}$.
+
+**Paso 2.** $\int_1^2 \left(\dfrac{1}{x} - \dfrac{1}{x + 1}\right) dx = \ln 2 - (\ln 3 - \ln 2) = 2\ln 2 - \ln 3 = \ln\dfrac{4}{3}$.
+
+**Comprobación.** $f$ va de $\dfrac{1}{9}$ a 1 en un rectángulo de área 1, y $\ln\dfrac{4}{3} \approx 0.288$ queda en medio.
+
+**Respuesta:** $\boxed{\ln\dfrac{4}{3}}$
+:::
+
+## Resumen
+
+- $\iint_R f\,dA$ es el límite de las sumas de prismas: el volumen bajo la superficie.
+- En un rectángulo $[a, b] \times [c, d]$ se calcula con una integral iterada, de dentro hacia fuera.
+- Por el teorema de Fubini, los dos órdenes dan lo mismo.

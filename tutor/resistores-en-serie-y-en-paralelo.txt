@@ -1,0 +1,183 @@
+# Resistores en serie y en paralelo
+
+Un circuito real casi nunca tiene un solo resistor. En esta lección aprendes a cambiar un grupo de resistores por uno solo que hace lo mismo, su resistencia equivalente, y a volver hacia atrás para saber qué corriente y qué voltaje tiene cada uno.
+
+## La idea
+
+Dos resistores están **en serie** cuando van uno detrás de otro en el mismo cable, sin que nada se desvíe por el punto de unión entre ellos. Toda la carga que pasa por el primero tiene que pasar por el segundo: llevan la misma corriente. El voltaje total se reparte entre los dos, porque las diferencias de potencial se suman al ir de un punto a otro.
+
+Dos resistores están **en paralelo** cuando sus dos extremos están unidos a los mismos dos puntos. Entonces tienen el mismo voltaje, y la corriente que llega se reparte entre ellos: la carga no se crea ni se pierde en el punto de unión.
+
+:::analogia
+Piénsalo como el tráfico. Dos tramos de calle angosta uno tras otro (serie) frenan más que uno solo: la resistencia sube. Abrir una segunda calle al lado (paralelo) deja pasar más carros con el mismo empuje: la resistencia baja, aunque la nueva calle también sea angosta.
+:::
+
+![Un resistor en serie con dos resistores en paralelo, conectados a una fuente](fig-resistores-en-serie-y-en-paralelo-01.svg)
+<!-- FIGURA:
+Tipo: circuito, ancho 340.
+Elementos: tres ramas verticales en paralelo entre un cable de arriba y uno de abajo. Rama izquierda: una fuente de voltaje con el + arriba. Rama central: un resistor vertical. Rama derecha: un resistor vertical. En el cable de arriba, entre la rama izquierda y la central, un resistor horizontal. Un punto de unión donde la rama central toca el cable de arriba y otro donde toca el cable de abajo.
+Valores: "12 V" a la izquierda de la fuente. "6 Ω" sobre el resistor horizontal. "3 Ω" a la derecha del resistor central y "6 Ω" a la derecha del de la derecha.
+Flechas: flecha de corriente sobre el cable de arriba, antes del resistor horizontal, hacia la derecha.
+Etiquetas: "I" junto a la flecha. "R₁" bajo el resistor horizontal, "R₂" a la izquierda del central y "R₃" a la izquierda del de la derecha.
+-->
+
+## Cómo se escribe
+
+### En serie
+
+Por todos pasa la misma corriente $I$, y el voltaje total es la suma de los voltajes de cada uno: $V = IR_1 + IR_2 + \dots$ Si divides entre $I$:
+
+$$ R_{\text{eq}} = R_1 + R_2 + \dots $$
+
+En serie, la resistencia equivalente es mayor que la más grande de todas.
+
+### En paralelo
+
+Todos tienen el mismo voltaje $V$, y la corriente total es la suma: $I = \dfrac{V}{R_1} + \dfrac{V}{R_2} + \dots$ Si divides entre $V$:
+
+$$ \frac{1}{R_{\text{eq}}} = \frac{1}{R_1} + \frac{1}{R_2} + \dots $$
+
+En paralelo, la resistencia equivalente es menor que la más pequeña. Para dos resistores sale una forma corta:
+
+$$ R_{\text{eq}} = \frac{R_1R_2}{R_1 + R_2} $$
+
+Son las fórmulas de la lección "Capacitores en serie y en paralelo" pero al revés: allá los capacitores en paralelo se suman directo.
+
+:::idea
+En serie: misma corriente, los voltajes se suman y $R_{\text{eq}} = R_1 + R_2 + \dots$ En paralelo: mismo voltaje, las corrientes se suman y $\dfrac{1}{R_{\text{eq}}} = \dfrac{1}{R_1} + \dfrac{1}{R_2} + \dots$
+:::
+
+## Ejemplo guiado
+
+**Enunciado.** En el circuito de la figura, la fuente da 12 V, $R_1 = 6$ Ω, $R_2 = 3$ Ω y $R_3 = 6$ Ω. Halla la resistencia equivalente, la corriente que sale de la fuente, el voltaje de cada resistor y la corriente en $R_2$ y en $R_3$.
+
+**Paso 1. Lo que está en paralelo.** $R_2$ y $R_3$ unen los mismos dos puntos: $R_{23} = \dfrac{(3)(6)}{3 + 6} = \dfrac{18}{9} = 2$ Ω.
+
+**Paso 2. Lo que está en serie.** $R_1$ lleva toda la corriente y le sigue el grupo $R_{23}$: $R_{\text{eq}} = 6 + 2 = 8$ Ω.
+
+**Paso 3. Corriente de la fuente.** $I = \dfrac{12}{8} = 1.5$ A.
+
+**Paso 4. Voltajes.** En $R_1$: $(1.5)(6) = 9$ V. En el grupo en paralelo: $(1.5)(2) = 3$ V, el mismo para $R_2$ y para $R_3$.
+
+**Paso 5. Corrientes de las ramas.** $I_2 = \dfrac{3}{3} = 1$ A e $I_3 = \dfrac{3}{6} = 0.5$ A.
+
+**Comprobación.** Los voltajes suman $9 + 3 = 12$ V, lo de la fuente. Las ramas suman $1 + 0.5 = 1.5$ A, lo que llega al punto de unión.
+
+**Respuesta:** $\boxed{R_{\text{eq}} = 8\ \Omega;\ I = 1.5\ \text{A};\ V_1 = 9\ \text{V},\ V_2 = V_3 = 3\ \text{V};\ I_2 = 1\ \text{A},\ I_3 = 0.5\ \text{A}}$
+
+## Errores comunes
+
+:::cuidado
+- **Decir que dos resistores están en serie solo porque se ven seguidos en el dibujo.** Están en serie si por el punto de unión entre ellos no sale ningún otro cable. En la figura, $R_1$ y $R_2$ no están en serie: en el punto de unión la corriente se reparte.
+- **Olvidar invertir al final.** $\dfrac{1}{3} + \dfrac{1}{6} = \dfrac{1}{2}$ es $\dfrac{1}{R_{\text{eq}}}$; el equivalente es 2 Ω, no 0.5 Ω.
+- **Repartir la corriente en serie o el voltaje en paralelo.** En serie se reparte el voltaje; en paralelo, la corriente.
+- **Usar la forma corta con tres resistores.** $\dfrac{R_1R_2}{R_1 + R_2}$ vale solo para dos. Con tres, suma los tres inversos, o junta dos y luego el tercero.
+:::
+
+## En la práctica
+
+:::practica
+Los tomacorrientes de una casa están en paralelo: cada aparato recibe el mismo voltaje y al enchufar uno más la corriente total sube. Por eso el interruptor termomagnético del tablero (el breaker), que se abre solo cuando la corriente pasa de un límite, se dispara si hay demasiados aparatos conectados a la vez. En la lección "Resistencias en serie y en paralelo" de Circuitos Eléctricos se reducen redes más grandes; es una buena lectura para profundizar.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+Tres resistores de 10 Ω, 20 Ω y 30 Ω están en serie con una fuente de 12 V. ¿Qué corriente pasa?
+
+:::solucion
+**Paso 1.** $R_{\text{eq}} = 10 + 20 + 30 = 60$ Ω.
+
+**Paso 2.** $I = \dfrac{12}{60} = 0.2$ A.
+
+**Comprobación.** Los voltajes son 2, 4 y 6 V, y suman 12 V.
+
+**Respuesta:** $\boxed{I = 0.2\ \text{A}}$
+:::
+
+### Ejercicio 2 (nivel 1)
+
+Tres resistores de 30 Ω están en paralelo. ¿Cuánto vale la resistencia equivalente?
+
+:::solucion
+**Paso 1.** $\dfrac{1}{R_{\text{eq}}} = \dfrac{1}{30} + \dfrac{1}{30} + \dfrac{1}{30} = \dfrac{3}{30} = \dfrac{1}{10}$.
+
+**Paso 2.** $R_{\text{eq}} = 10$ Ω.
+
+**Comprobación.** Con $n$ resistores iguales en paralelo, el equivalente es $R/n = 30/3 = 10$ Ω, y es menor que cada uno.
+
+**Respuesta:** $\boxed{R_{\text{eq}} = 10\ \Omega}$
+:::
+
+### Ejercicio 3 (nivel 2)
+
+Necesitas 4 Ω y solo tienes un resistor de 12 Ω. ¿Qué resistor pones en paralelo con él?
+
+:::solucion
+**Paso 1.** $\dfrac{1}{4} = \dfrac{1}{12} + \dfrac{1}{R}$, así que $\dfrac{1}{R} = \dfrac{3}{12} - \dfrac{1}{12} = \dfrac{2}{12} = \dfrac{1}{6}$.
+
+**Paso 2.** $R = 6$ Ω.
+
+**Comprobación.** $\dfrac{(12)(6)}{12 + 6} = \dfrac{72}{18} = 4$ Ω.
+
+**Respuesta:** $\boxed{R = 6\ \Omega}$
+:::
+
+### Ejercicio 4 (nivel 2)
+
+En el ejemplo guiado, ¿qué potencia se vuelve calor en cada resistor? Compara la suma con la potencia que entrega la fuente.
+
+:::solucion
+**Paso 1. Cada resistor**, con $P = I^2R$:
+
+| Resistor | Corriente | Potencia |
+|---|---|---|
+| $R_1 = 6$ Ω | 1.5 A | $(1.5)^2(6) = 13.5$ W |
+| $R_2 = 3$ Ω | 1 A | $(1)^2(3) = 3$ W |
+| $R_3 = 6$ Ω | 0.5 A | $(0.5)^2(6) = 1.5$ W |
+
+**Paso 2. Suma.** $13.5 + 3 + 1.5 = 18$ W.
+
+**Paso 3. Fuente.** $P = VI = (12)(1.5) = 18$ W.
+
+**Comprobación.** Con el equivalente: $I^2R_{\text{eq}} = (1.5)^2(8) = 18$ W.
+
+**Respuesta:** $\boxed{13.5\ \text{W},\ 3\ \text{W},\ 1.5\ \text{W};\ \text{suman}\ 18\ \text{W},\ \text{lo que entrega la fuente}}$
+:::
+
+### Ejercicio 5 (nivel 3)
+
+Una fuente de 24 V alimenta este circuito: un resistor de 4 Ω y, después de él, dos ramas en paralelo. Una rama tiene un resistor de 12 Ω; la otra, uno de 2 Ω y uno de 4 Ω en serie. Halla la resistencia equivalente, la corriente de la fuente y la corriente en cada rama.
+
+![Resistor de 4 Ω en serie con dos ramas en paralelo](fig-resistores-en-serie-y-en-paralelo-e5.svg)
+<!-- FIGURA:
+Tipo: circuito, ancho 340.
+Elementos: tres ramas verticales en paralelo entre un cable de arriba y uno de abajo. Rama izquierda: una fuente de voltaje con el + arriba. Rama central: un resistor vertical. Rama derecha: dos resistores verticales uno encima del otro. En el cable de arriba, entre la rama izquierda y la central, un resistor horizontal. Un punto de unión donde la rama central toca el cable de arriba y otro donde toca el cable de abajo.
+Valores: "24 V" a la izquierda de la fuente. "4 Ω" sobre el resistor horizontal. "12 Ω" a la derecha del resistor central. En la rama derecha, "2 Ω" a la derecha del de arriba y "4 Ω" a la derecha del de abajo.
+Flechas: ninguna.
+Etiquetas: ninguna aparte de los valores.
+-->
+
+:::solucion
+**Paso 1. La rama de la derecha.** 2 Ω y 4 Ω en serie: 6 Ω.
+
+**Paso 2. Las dos ramas en paralelo.** $\dfrac{(12)(6)}{12 + 6} = \dfrac{72}{18} = 4$ Ω.
+
+**Paso 3. Equivalente.** El de 4 Ω lleva toda la corriente: $R_{\text{eq}} = 4 + 4 = 8$ Ω.
+
+**Paso 4. Corriente de la fuente.** $I = \dfrac{24}{8} = 3$ A.
+
+**Paso 5. Ramas.** El grupo en paralelo tiene $(3)(4) = 12$ V. Rama de 12 Ω: $\dfrac{12}{12} = 1$ A. Rama de 6 Ω: $\dfrac{12}{6} = 2$ A.
+
+**Comprobación.** $1 + 2 = 3$ A. Voltajes en el camino de la rama derecha: $(3)(4) + (2)(2) + (2)(4) = 12 + 4 + 8 = 24$ V.
+
+**Respuesta:** $\boxed{R_{\text{eq}} = 8\ \Omega;\ I = 3\ \text{A};\ 1\ \text{A en la rama de 12}\ \Omega,\ 2\ \text{A en la otra}}$
+:::
+
+## Resumen
+
+- En serie: misma corriente, los voltajes se suman, $R_{\text{eq}} = R_1 + R_2 + \dots$
+- En paralelo: mismo voltaje, las corrientes se suman, $\dfrac{1}{R_{\text{eq}}} = \dfrac{1}{R_1} + \dfrac{1}{R_2} + \dots$
+- Para dos en paralelo: $\dfrac{R_1R_2}{R_1 + R_2}$.
+- Se reduce por partes y luego se vuelve hacia atrás para hallar cada corriente y cada voltaje.

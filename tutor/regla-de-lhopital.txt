@@ -1,0 +1,153 @@
+# Regla de L'Hôpital
+
+En esta lección aprendes una herramienta que resuelve, casi en automático, muchos límites que en la Unidad 1 pedían un truco: factorizar, racionalizar o recordar un límite especial. Funciona con las formas indeterminadas $\dfrac{0}{0}$ e $\dfrac{\infty}{\infty}$.
+
+## La idea
+
+Si dos funciones valen 0 en el mismo punto, su cociente no dice nada a simple vista. Pero cerca de ese punto, cada una se parece a su tangente. Y el cociente de dos tangentes que pasan por el mismo punto del eje es el cociente de sus pendientes: de sus derivadas.
+
+:::analogia
+Es como dos corredores que salen juntos de la línea de partida. En el primer instante los dos han recorrido 0 metros, y no sabes cuál va a sacar ventaja. Lo que decide cuánto se separan al principio es su velocidad, no su posición.
+:::
+
+## Cómo se escribe
+
+**Regla de L'Hôpital.** Sean $f$ y $g$ derivables cerca de $a$ (salvo quizá en $a$), con $g'(x) \ne 0$ cerca de $a$. Si $\lim_{x \to a} \dfrac{f(x)}{g(x)}$ tiene la forma $\dfrac{0}{0}$ o la forma $\dfrac{\infty}{\infty}$, entonces
+
+$$ \lim_{x \to a} \frac{f(x)}{g(x)} = \lim_{x \to a} \frac{f'(x)}{g'(x)} $$
+
+siempre que el límite de la derecha exista o sea $\pm\infty$.
+
+- Vale también con $a^+$, $a^-$, $\infty$ y $-\infty$.
+- Se deriva el numerador y el denominador **por separado**. No es la regla del cociente.
+- Si el nuevo límite vuelve a dar $\dfrac{0}{0}$ o $\dfrac{\infty}{\infty}$, se aplica otra vez.
+
+**Por qué funciona.** Se prueba con una forma del teorema del valor medio para dos funciones, la **forma de Cauchy**: si $f$ y $g$ son continuas en $[a, b]$ y derivables en $(a, b)$, hay un $c$ en $(a, b)$ con $\dfrac{f(b) - f(a)}{g(b) - g(a)} = \dfrac{f'(c)}{g'(c)}$ (cuando $g'$ no se anula). Con $f(a) = g(a) = 0$, el cociente $\dfrac{f(b)}{g(b)}$ es igual a $\dfrac{f'(c)}{g'(c)}$, y al acercar $b$ a $a$, $c$ también se acerca. Aquí se enuncia sin prueba.
+
+:::idea
+Si $\dfrac{f}{g}$ da $\dfrac{0}{0}$ o $\dfrac{\infty}{\infty}$, su límite es el de $\dfrac{f'}{g'}$, derivando arriba y abajo por separado. Antes de aplicarla, se comprueba la forma; si vuelve a salir indeterminada, se aplica de nuevo.
+:::
+
+## Ejemplo guiado
+
+**Enunciado.** Calcula a) $\lim_{x \to 0} \dfrac{e^x - 1 - x}{x^2}$ y b) $\lim_{x \to \infty} \dfrac{\ln x}{x}$.
+
+**Paso 1. a), forma.** Con $x = 0$: $e^0 - 1 - 0 = 0$ arriba y 0 abajo. Forma $\dfrac{0}{0}$.
+
+**Paso 2. a), primera vez.** $\lim_{x \to 0} \dfrac{e^x - 1}{2x}$. Con $x = 0$ vuelve a dar $\dfrac{0}{0}$.
+
+**Paso 3. a), segunda vez.** $\lim_{x \to 0} \dfrac{e^x}{2} = \dfrac{1}{2}$.
+
+**Paso 4. b), forma.** $\ln x \to \infty$ y $x \to \infty$. Forma $\dfrac{\infty}{\infty}$.
+
+**Paso 5. b), aplicar.** $\lim_{x \to \infty} \dfrac{1/x}{1} = \lim_{x \to \infty} \dfrac{1}{x} = 0$.
+
+**Comprobación.** a) Con $x = 0.01$: $\dfrac{e^{0.01} - 1.01}{0.0001} \approx 0.5017$. b) Con $x = 10^6$: $\dfrac{\ln 10^6}{10^6} \approx 1.4 \times 10^{-5}$.
+
+**Respuesta:** a) $\boxed{\dfrac{1}{2}}$; b) $\boxed{0}$
+
+## Errores comunes
+
+:::cuidado
+- **Aplicarla sin comprobar la forma.** $\lim_{x \to 0} \dfrac{x + 1}{x + 2} = \dfrac{1}{2}$, pero con L'Hôpital saldría $\dfrac{1}{1} = 1$, que está mal.
+- **Usar la regla del cociente.** Se deriva arriba y abajo por separado: nada de $\dfrac{f'g - fg'}{g^2}$.
+- **Usarla en un límite que la prueba.** Para $\dfrac{\sin x}{x}$ sería circular (ejercicio 1).
+- **Rendirse si no funciona.** Si el nuevo límite no existe, la regla no dice nada; hay que volver a las técnicas de la Unidad 1.
+:::
+
+## En la práctica
+
+:::practica
+La regla sirve para comparar qué tan rápido crecen dos cantidades. El ejemplo b) dice que $\ln x$ crece mucho más despacio que $x$, y el ejercicio 4 que $e^x$ crece mucho más rápido que $x^2$. Por eso, cuando se compara el tiempo que tardan dos métodos de cálculo en una computadora, uno que tarda como $\ln n$ es muchísimo mejor que uno que tarda como $n$.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+Calcula $\lim_{x \to 0} \dfrac{\sin 3x}{x}$ con L'Hôpital, y compáralo con lo que harías en la Unidad 1.
+
+:::solucion
+**Paso 1. Forma.** $\sin 0 = 0$ arriba y 0 abajo: $\dfrac{0}{0}$.
+
+**Paso 2. Aplicar.** $\lim_{x \to 0} \dfrac{3\cos 3x}{1} = 3\cos 0 = 3$.
+
+**Paso 3. Unidad 1.** Como en "Límites trigonométricos": $\dfrac{\sin 3x}{x} = 3 \cdot \dfrac{\sin 3x}{3x} \to 3 \cdot 1 = 3$.
+
+**Comprobación.** Con $x = 0.01$: $\dfrac{\sin 0.03}{0.01} \approx 2.9996$.
+
+**Cuidado.** No se puede usar L'Hôpital para probar que $\dfrac{\sin x}{x} \to 1$: la derivada del seno, que la regla necesita, se obtuvo en "Derivadas trigonométricas" justo a partir de ese límite. Sería un argumento circular.
+
+**Respuesta:** $\boxed{3}$
+:::
+
+### Ejercicio 2 (nivel 1)
+
+Calcula $\lim_{x \to 2} \dfrac{x^3 - 8}{x - 2}$.
+
+:::solucion
+**Paso 1. Forma.** $8 - 8 = 0$ arriba y 0 abajo.
+
+**Paso 2. Aplicar.** $\lim_{x \to 2} \dfrac{3x^2}{1} = 12$.
+
+**Comprobación.** Factorizando: $\dfrac{(x - 2)(x^2 + 2x + 4)}{x - 2} = x^2 + 2x + 4 \to 4 + 4 + 4 = 12$.
+
+**Respuesta:** $\boxed{12}$
+:::
+
+### Ejercicio 3 (nivel 2)
+
+Calcula $\lim_{x \to 0} \dfrac{1 - \cos x}{x^2}$.
+
+:::solucion
+**Paso 1. Forma.** $1 - 1 = 0$ arriba y 0 abajo.
+
+**Paso 2. Primera vez.** $\lim_{x \to 0} \dfrac{\sin x}{2x}$: vuelve a dar $\dfrac{0}{0}$.
+
+**Paso 3. Segunda vez.** $\lim_{x \to 0} \dfrac{\cos x}{2} = \dfrac{1}{2}$.
+
+**Comprobación.** Con $x = 0.01$: $\dfrac{1 - \cos 0.01}{0.0001} \approx 0.499996$.
+
+**Respuesta:** $\boxed{\dfrac{1}{2}}$
+:::
+
+### Ejercicio 4 (nivel 2)
+
+Calcula $\lim_{x \to \infty} \dfrac{x^2}{e^x}$.
+
+:::solucion
+**Paso 1. Forma.** $\dfrac{\infty}{\infty}$.
+
+**Paso 2. Primera vez.** $\lim_{x \to \infty} \dfrac{2x}{e^x}$: otra vez $\dfrac{\infty}{\infty}$.
+
+**Paso 3. Segunda vez.** $\lim_{x \to \infty} \dfrac{2}{e^x} = 0$, porque el denominador crece sin tope.
+
+**Comprobación.** Con $x = 20$: $\dfrac{400}{e^{20}} \approx 8.2 \times 10^{-7}$.
+
+**Respuesta:** $\boxed{0}$
+:::
+
+### Ejercicio 5 (nivel 3)
+
+Calcula $\lim_{x \to 0} \dfrac{\tan x - x}{x^3}$.
+
+:::solucion
+**Paso 1. Forma.** $\tan 0 - 0 = 0$ arriba y 0 abajo.
+
+**Paso 2. Aplicar.** $\lim_{x \to 0} \dfrac{\sec^2 x - 1}{3x^2}$: otra vez $\dfrac{0}{0}$, porque $\sec 0 = 1$.
+
+**Paso 3. Simplificar en vez de derivar.** $\sec^2 x - 1 = \tan^2 x$, así que el límite es $\dfrac{1}{3}\lim_{x \to 0} \left(\dfrac{\tan x}{x}\right)^2$.
+
+**Paso 4.** $\dfrac{\tan x}{x} \to 1$, por L'Hôpital: $\dfrac{\sec^2 x}{1} \to 1$. El límite es $\dfrac{1}{3} \cdot 1^2 = \dfrac{1}{3}$.
+
+**Comprobación.** Con $x = 0.01$: $\tan 0.01 \approx 0.0100003333$, y $\dfrac{0.0000003333}{0.000001} \approx 0.3333$.
+
+**Respuesta:** $\boxed{\dfrac{1}{3}}$
+:::
+
+## Resumen
+
+- Con la forma $\dfrac{0}{0}$ o $\dfrac{\infty}{\infty}$, $\lim \dfrac{f}{g} = \lim \dfrac{f'}{g'}$, si el segundo existe.
+- Se deriva arriba y abajo por separado, y se puede aplicar varias veces.
+- Antes de cada aplicación se comprueba que la forma sigue siendo indeterminada.
+- Simplificar entre una aplicación y otra suele ahorrar trabajo.

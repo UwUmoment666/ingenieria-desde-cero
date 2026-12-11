@@ -1,0 +1,242 @@
+# Potencia instantánea y potencia promedio
+
+En la lección anterior calculaste la potencia de un resistor en corriente alterna (AC). Ahora toca cualquier elemento: un inductor, un capacitor, una fuente o una impedancia entera. La fórmula de partida es la de siempre, voltaje por corriente, pero el resultado depende de algo que en un resistor no se veía: el desfase entre los dos.
+
+## La idea
+
+En corriente continua (DC), la potencia de un elemento era un número. En AC, el voltaje y la corriente cambian a cada instante, y su producto también. Esa potencia que cambia se llama potencia instantánea.
+
+Lo nuevo es que puede cambiar de signo. Si el voltaje y la corriente no están en fase, hay ratos en que uno es positivo y el otro negativo, y el producto sale negativo. En esos ratos, el elemento no absorbe energía: la devuelve.
+
+Lo que casi siempre interesa no es cada instante, sino el saldo: cuánta potencia absorbe el elemento en promedio. Esa es la potencia promedio.
+
+:::analogia
+Piensa en una cuenta de banco donde todos los días hay depósitos y retiros. El movimiento de cada día puede ser grande, hacia un lado o hacia el otro. Pero lo que dice si la cuenta crece es lo que queda al final del mes. Una cuenta puede moverse muchísimo y no crecer nada. Con la potencia pasa igual: la potencia instantánea es el movimiento de cada día y la potencia promedio es lo que queda.
+:::
+
+## Cómo se escribe
+
+### La potencia instantánea
+
+$$ p(t) = v(t) \cdot i(t) $$
+
+- $p(t)$ es la potencia instantánea, en vatios (W).
+- $v(t)$ e $i(t)$ son el voltaje y la corriente del elemento, marcados con la convención pasiva de signos: la flecha de la corriente entra por el terminal +.
+
+Con esa convención, el signo se lee como en DC. Si $p(t)$ es positiva, en ese instante el elemento absorbe potencia. Si es negativa, la entrega.
+
+### Sus dos partes
+
+Toma $v(t) = V_m\cos(\omega t + \phi_v)$ e $i(t) = I_m\cos(\omega t + \phi_i)$. Para multiplicar los dos cosenos se usa esta identidad, que aquí no se deduce:
+
+$$ \cos A \cdot \cos B = \frac{1}{2}\cos(A - B) + \frac{1}{2}\cos(A + B) $$
+
+Al restar los dos ángulos, $\omega t$ se cancela y queda $\phi_v - \phi_i$. Al sumarlos queda $2\omega t + \phi_v + \phi_i$. Entonces:
+
+$$ p(t) = \frac{1}{2} V_m I_m \cos(\phi_v - \phi_i) + \frac{1}{2} V_m I_m \cos(2\omega t + \phi_v + \phi_i) $$
+
+La primera parte es un número fijo. La segunda es un coseno del doble de frecuencia: sube y baja dos veces en cada periodo del voltaje.
+
+![La potencia instantánea de un elemento: un coseno del doble de frecuencia, montado sobre su promedio, que baja de cero a ratos](fig-potencia-instantanea-y-potencia-promedio-01.svg)
+<!-- FIGURA:
+Tipo: gráfica cartesiana con valores positivos y negativos en el eje vertical, con cuadrícula tenue. Mide 340 unidades de ancho.
+Elementos: eje horizontal de 0 a 360 con marcas cada 90, con el ángulo x del eje en grados. Eje vertical de −20 a 60 con marcas en −20, 0, 20, 40 y 60. El eje vertical cruza al horizontal en el origen, y el eje horizontal está a la altura del valor 0. Una sola curva continua y suave, de línea continua: 20 + 40·cos(2x). Comprobación: vale 60 en x = 0°, 180° y 360°; vale −20 en x = 90° y 270°; vale 20 en x = 45°, 135°, 225° y 315°; vale 0 en x = 60°, 120°, 240° y 300°. Una línea auxiliar punteada, horizontal, a la altura del valor 20, de x = 0° a x = 360°.
+Valores: las marcas de los dos ejes llevan sus números; las del eje horizontal llevan el signo de grado: "0°", "90°", "180°", "270°", "360°".
+Flechas: ninguna.
+Etiquetas: todas en horizontal. Junto al extremo derecho del eje horizontal, debajo del eje, "ωt". Encima del extremo superior del eje vertical, "p (mW)", con la p minúscula. Encima de la línea punteada, centrado sobre x = 90°, donde la curva pasa por debajo, "P = 20 mW", con la P mayúscula.
+-->
+
+La figura es la potencia del Ejemplo 1. La curva pasa casi todo el tiempo por encima de cero, pero baja de cero dos veces por periodo: en esos ratos el elemento devuelve energía.
+
+### La potencia promedio
+
+El coseno del doble de frecuencia pasa tanto tiempo por encima de cero como por debajo. En un periodo completo, su promedio es cero. Lo que queda es la parte fija, y esa es la potencia promedio:
+
+$$ P = \frac{1}{2} V_m I_m \cos\theta \qquad \theta = \phi_v - \phi_i $$
+
+- $P$ es la potencia promedio, en vatios (W). Va en mayúscula porque es un número fijo.
+- $V_m$ e $I_m$ son las amplitudes del voltaje y de la corriente.
+- $\theta$ es el desfase: la fase del voltaje menos la de la corriente.
+
+Con valores eficaces, el $\dfrac{1}{2}$ desaparece, porque cada amplitud aporta un $\sqrt{2}$:
+
+$$ P = V_{\text{ef}} \cdot I_{\text{ef}} \cdot \cos\theta $$
+
+Como $v$ e $i$ están marcados con la convención pasiva de signos, $P$ es la potencia promedio que el elemento absorbe. Si sale negativa, el elemento entrega potencia.
+
+### Resistor, inductor y capacitor
+
+- **Resistor.** El voltaje y la corriente están en fase: $\theta = 0^\circ$ y $\cos\theta = 1$. Queda $P = V_{\text{ef}} \cdot I_{\text{ef}}$, lo mismo que viste en "Valor eficaz".
+- **Inductor.** El voltaje adelanta 90° a la corriente: $\theta = 90^\circ$ y $\cos\theta = 0$. La potencia promedio es cero.
+- **Capacitor.** La corriente adelanta 90° al voltaje: $\theta = -90^\circ$ y $\cos\theta = 0$. La potencia promedio es cero.
+
+Que el promedio sea cero no quiere decir que no pase nada. En un inductor o en un capacitor, la potencia instantánea es un coseno sin parte fija: durante un cuarto de periodo el elemento recibe energía y la guarda, y durante el cuarto siguiente la devuelve entera. No se queda con nada.
+
+### En una impedancia
+
+Para una impedancia $\mathbf{Z} = R + jX$, el desfase $\theta$ es el ángulo de $\mathbf{Z}$. Entonces $V_{\text{ef}} = |\mathbf{Z}| \cdot I_{\text{ef}}$ y $\cos\theta = \dfrac{R}{|\mathbf{Z}|}$, y al sustituir:
+
+$$ P = R \cdot I_{\text{ef}}^2 $$
+
+Solo la parte real de la impedancia absorbe potencia promedio. La reactancia no aparece.
+
+:::idea
+La potencia promedio de un elemento es $P = V_{\text{ef}} \cdot I_{\text{ef}} \cdot \cos\theta$, donde $\theta$ es el desfase entre su voltaje y su corriente. Un resistor absorbe $V_{\text{ef}} \cdot I_{\text{ef}}$. Un inductor y un capacitor, en promedio, no absorben nada.
+:::
+
+### Lo que entregan unos lo absorben otros
+
+En cada instante, las potencias de todos los elementos de un circuito suman cero, como en DC. Entonces sus promedios también suman cero: la potencia promedio que entregan las fuentes es la que absorben los resistores.
+
+### Con fuentes de frecuencias distintas
+
+En "Teorema de superposición" viste que las potencias no se suman. Para la potencia promedio hay una excepción. Si un voltaje y una corriente tienen frecuencias distintas, su producto es una suma de cosenos sin parte fija, y su promedio es cero. Solo dejan promedio los productos de la misma frecuencia. Por eso, cuando las fuentes de un circuito tienen frecuencias distintas, la potencia promedio de un elemento es la suma de las potencias promedio que tendría con cada frecuencia por separado. Una parte de DC cuenta como una frecuencia más, y su potencia es la de DC.
+
+Con fuentes de la misma frecuencia eso no vale: primero se suman los fasores y después se calcula la potencia.
+
+## Ejemplo guiado
+
+### Ejemplo 1. Las dos partes de la potencia
+
+**Enunciado.** En un elemento, con la convención pasiva de signos, $v(t) = 20\cos(1000t + 30^\circ)\ \text{V}$ e $i(t) = 4\cos(1000t - 30^\circ)\ \text{mA}$. Calcula su potencia promedio y escribe su potencia instantánea.
+
+**Paso 1. Calcula el desfase.**
+
+$$ \theta = \phi_v - \phi_i = 30^\circ - (-30^\circ) = 60^\circ $$
+
+**Paso 2. Calcula la potencia promedio.** Voltios por miliamperios da milivatios.
+
+$$ P = \frac{1}{2} \cdot 20\ \text{V} \cdot 4\ \text{mA} \cdot \cos(60^\circ) = 40\ \text{mW} \cdot 0.5 = 20\ \text{mW} $$
+
+Es positiva: el elemento absorbe 20 mW en promedio.
+
+**Paso 3. Escribe la parte que sube y baja.** Su amplitud es $\dfrac{1}{2} V_m I_m = 40\ \text{mW}$, su frecuencia angular es el doble, 2000 rad/s, y su fase es $\phi_v + \phi_i = 30^\circ - 30^\circ = 0^\circ$.
+
+**Paso 4. Junta las dos partes.** La potencia va de $20 - 40 = -20\ \text{mW}$ a $20 + 40 = 60\ \text{mW}$. Es la curva de la figura.
+
+**Comprobación.** En $t = 0$, la fórmula da $20 + 40\cos(0^\circ) = 60\ \text{mW}$. Directamente: $v(0) = 20\cos(30^\circ) \approx 17.32\ \text{V}$ e $i(0) = 4\cos(-30^\circ) \approx 3.464\ \text{mA}$, y su producto es $17.32 \cdot 3.464 \approx 60.0\ \text{mW}$. Coincide.
+
+**Respuesta:** $\boxed{P = 20\ \text{mW}}$, el elemento absorbe 20 mW en promedio, y $\boxed{p(t) = 20\ \text{mW} + 40\cos(2000t)\ \text{mW}}$
+
+### Ejemplo 2. Quién absorbe y quién entrega
+
+**Enunciado.** El circuito de la figura es el del Ejemplo 1 de "Ley de Ohm fasorial", en el dominio de la frecuencia, con fasores de amplitud. Allí salió $\mathbf{I} = 2 \angle -53.13^\circ\ \text{mA}$, $\mathbf{V}_R = 6 \angle -53.13^\circ\ \text{V}$ y $\mathbf{V}_L = 8 \angle 36.87^\circ\ \text{V}$. Calcula la potencia promedio de la fuente, del resistor y del inductor.
+
+![Una fuente de voltaje en serie con un resistor y un inductor, en el dominio de la frecuencia, con la corriente y los dos voltajes marcados](fig-potencia-instantanea-y-potencia-promedio-02.svg)
+<!-- FIGURA:
+Tipo: circuito rectangular de una sola ventana, en el dominio de la frecuencia, con una flecha de corriente. Mide 340 unidades de ancho. No lleva arco de recorrido, letras de nodos ni símbolo del nodo de referencia.
+Elementos: tres elementos, todos en serie. En el lado izquierdo del rectángulo, una fuente de voltaje independiente vertical (círculo con el signo + dentro, en su mitad superior, y el signo − dentro, en su mitad inferior). En el lado superior, un resistor horizontal (zigzag), en la mitad derecha; la mitad izquierda del lado superior es cable recto, con largo suficiente para una flecha. En el lado derecho del rectángulo, un inductor vertical (cuatro semicírculos seguidos, uno debajo del otro y todos hacia la derecha). El lado inferior es un cable recto, sin elementos. Uniones: el extremo superior de la fuente se une con un cable, pasando por la esquina superior izquierda, al extremo izquierdo del resistor. El extremo derecho del resistor se une, pasando por la esquina superior derecha, al extremo superior del inductor. El extremo inferior del inductor se une por el cable inferior, pasando por las dos esquinas de abajo, al extremo inferior de la fuente. No hay ningún punto negro de unión.
+Valores: la fuente lleva a su izquierda el rótulo "10∠0° V". El resistor lleva debajo "3 kΩ". El inductor lleva a su derecha "j4 kΩ", a la altura de su mitad.
+Flechas: una sola flecha de corriente, encima del tramo del cable superior que va de la esquina superior izquierda al extremo izquierdo del resistor; apunta hacia la derecha (sentido horario: sale de la fuente por su terminal + y entra al resistor por la izquierda); lleva encima el rótulo "I", en negrita recta.
+Etiquetas: todas en horizontal. Encima del resistor, el signo + sobre su extremo izquierdo y el signo − sobre su extremo derecho, con "V_R" entre los dos. A la izquierda del inductor, dentro de la ventana, el signo + junto a su extremo superior y el signo − junto a su extremo inferior, con "V_L" entre los dos. En V_R y V_L, la V va en negrita recta y la segunda letra es un subíndice en cursiva.
+-->
+
+**Paso 1. Calcula la potencia del resistor.** La flecha entra por su terminal +: se cumple la convención pasiva de signos. El desfase es $-53.13^\circ - (-53.13^\circ) = 0^\circ$.
+
+$$ P_R = \frac{1}{2} \cdot 6\ \text{V} \cdot 2\ \text{mA} \cdot \cos(0^\circ) = 6\ \text{mW} $$
+
+**Paso 2. Calcula la potencia del inductor.** También se cumple la convención. El desfase es $36.87^\circ - (-53.13^\circ) = 90^\circ$.
+
+$$ P_L = \frac{1}{2} \cdot 8\ \text{V} \cdot 2\ \text{mA} \cdot \cos(90^\circ) = 0\ \text{mW} $$
+
+**Paso 3. Calcula la potencia de la fuente.** En la fuente, la flecha entra por el terminal −: no se cumple la convención pasiva de signos, así que la fórmula lleva un signo menos delante, como en DC. El desfase es $0^\circ - (-53.13^\circ) = 53.13^\circ$, y $\cos(53.13^\circ) = 0.6$.
+
+$$ P = -\frac{1}{2} \cdot 10\ \text{V} \cdot 2\ \text{mA} \cdot 0.6 = -6\ \text{mW} $$
+
+**Comprobación.** Las tres potencias suman cero: $6 + 0 + (-6) = 0\ \text{mW}$. Y la del resistor, por la otra fórmula: $\dfrac{1}{2} \cdot 3\ \text{k}\Omega \cdot (2\ \text{mA})^2 = 6\ \text{mW}$. Coincide.
+
+**Respuesta:** resistor, $\boxed{P_R = 6\ \text{mW}}$, absorbe 6 mW; inductor, $\boxed{P_L = 0\ \text{mW}}$; fuente, $\boxed{P = -6\ \text{mW}}$, la fuente entrega 6 mW
+
+## Errores comunes
+
+:::cuidado
+- **Olvidar el $\dfrac{1}{2}$ con amplitudes, o ponerlo con valores eficaces.** $\dfrac{1}{2} V_m I_m$ y $V_{\text{ef}} \cdot I_{\text{ef}}$ son lo mismo. $V_m I_m$ es el doble.
+- **Usar el coseno de una sola fase.** El ángulo de la fórmula es la diferencia $\phi_v - \phi_i$, no la fase del voltaje ni la de la corriente.
+- **Multiplicar los dos fasores para sacar la potencia.** El producto de dos fasores suma sus ángulos, y aquí hace falta la resta. Cómo se hace con fasores es el tema de "Potencia compleja".
+- **Creer que un inductor o un capacitor absorben potencia promedio.** Tienen voltaje y corriente, pero a 90°: lo que reciben lo devuelven.
+- **Sumar las potencias de dos fuentes de la misma frecuencia.** Solo se suman cuando las frecuencias son distintas.
+- **Olvidar el signo en una fuente.** Si la flecha de la corriente sale por el terminal +, la fórmula lleva un signo menos.
+:::
+
+## En la práctica
+
+:::practica
+La potencia que viene escrita en un foco o en un calentador es la potencia promedio. La instantánea sube y baja muchas veces por segundo, demasiado rápido para notarlo: lo que calienta o ilumina es el promedio.
+
+La parte de la potencia que va y vuelve no se queda en ningún elemento, pero tampoco es gratis: para llevarla y traerla hace falta corriente en los cables. La lección que sigue le pone nombre y unidad.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+En un elemento, con la convención pasiva de signos, $v(t) = 12\cos(500t)\ \text{V}$ e $i(t) = 3\cos(500t - 60^\circ)\ \text{mA}$. Calcula su potencia promedio.
+
+:::solucion
+**Paso 1.** Calcula el desfase: $\theta = 0^\circ - (-60^\circ) = 60^\circ$.
+
+**Paso 2.** Usa la fórmula con amplitudes. Voltios por miliamperios da milivatios.
+
+$$ P = \frac{1}{2} \cdot 12\ \text{V} \cdot 3\ \text{mA} \cdot \cos(60^\circ) = 18\ \text{mW} \cdot 0.5 = 9\ \text{mW} $$
+
+**Comprobación.** Con valores eficaces: $V_{\text{ef}} \approx 8.485\ \text{V}$ e $I_{\text{ef}} \approx 2.121\ \text{mA}$, y $8.485 \cdot 2.121 \cdot 0.5 \approx 9.00\ \text{mW}$. Coincide.
+
+**Respuesta:** $\boxed{P = 9\ \text{mW}}$, el elemento absorbe 9 mW en promedio
+:::
+
+### Ejercicio 2 (nivel 2)
+
+En el capacitor de 5 μF del Ejercicio 2 de "Capacitancia e inductancia", $v(t) = 12\cos(400t - 30^\circ)\ \text{V}$ e $i(t) = 24\cos(400t + 60^\circ)\ \text{mA}$, con la convención pasiva de signos.
+
+a) Calcula su potencia promedio.
+
+b) Escribe su potencia instantánea y di entre qué valores se mueve.
+
+:::solucion
+**Paso 1.** Para el literal a), calcula el desfase: $\theta = -30^\circ - 60^\circ = -90^\circ$. Como $\cos(-90^\circ) = 0$:
+
+$$ P = \frac{1}{2} \cdot 12\ \text{V} \cdot 24\ \text{mA} \cdot 0 = 0\ \text{mW} $$
+
+**Paso 2.** Para el literal b), la parte fija es cero y solo queda la que sube y baja. Su amplitud es $\dfrac{1}{2} \cdot 12 \cdot 24 = 144\ \text{mW}$, su frecuencia angular es $2 \cdot 400 = 800\ \text{rad/s}$ y su fase es $-30^\circ + 60^\circ = 30^\circ$: $p(t) = 144\cos(800t + 30^\circ)\ \text{mW}$.
+
+**Paso 3.** Un coseno de amplitud 144 mW va de −144 mW a 144 mW. La mitad del tiempo el capacitor absorbe y la otra mitad entrega.
+
+**Comprobación.** En $t = 0$: $v(0) = 12\cos(-30^\circ) \approx 10.39\ \text{V}$ e $i(0) = 24\cos(60^\circ) = 12\ \text{mA}$, y su producto es $\approx 124.7\ \text{mW}$. La fórmula da $144\cos(30^\circ) \approx 124.7\ \text{mW}$. Coincide.
+
+**Respuesta:** a) $\boxed{P = 0\ \text{mW}}$ b) $\boxed{p(t) = 144\cos(800t + 30^\circ)\ \text{mW}}$, entre −144 mW y 144 mW
+:::
+
+### Ejercicio 3 (nivel 3)
+
+Por un resistor de 2 kΩ pasa una corriente con dos frecuencias: $i(t) = 3\cos(1000t)\ \text{mA} + 4\cos(3000t + 60^\circ)\ \text{mA}$.
+
+a) Calcula la potencia promedio que disipa el resistor.
+
+b) Calcula el valor eficaz de esa corriente.
+
+:::solucion
+**Paso 1.** Para el literal a), las frecuencias son distintas, así que la potencia promedio es la suma de la que deja cada parte. Kiloohmios por miliamperios al cuadrado da milivatios.
+
+$$ \frac{1}{2} \cdot 2\ \text{k}\Omega \cdot (3\ \text{mA})^2 = 9\ \text{mW} \qquad \frac{1}{2} \cdot 2\ \text{k}\Omega \cdot (4\ \text{mA})^2 = 16\ \text{mW} $$
+
+$$ P = 9\ \text{mW} + 16\ \text{mW} = 25\ \text{mW} $$
+
+**Paso 2.** Para el literal b), esta corriente no es una sinusoide, así que no sirve dividir una amplitud entre $\sqrt{2}$. Se vuelve a la definición: el valor eficaz es la corriente de DC que disipa lo mismo en el mismo resistor.
+
+$$ R \cdot I_{\text{ef}}^2 = P \qquad I_{\text{ef}} = \sqrt{\frac{25}{2}}\ \text{mA} = \sqrt{12.5}\ \text{mA} \approx 3.536\ \text{mA} \approx 3.54\ \text{mA} $$
+
+Milivatios entre kiloohmios da miliamperios al cuadrado, y su raíz, miliamperios.
+
+**Comprobación.** Por el otro camino: el valor eficaz de cada parte es $\dfrac{3}{\sqrt{2}} \approx 2.121\ \text{mA}$ y $\dfrac{4}{\sqrt{2}} \approx 2.828\ \text{mA}$. Sus cuadrados suman $4.5 + 8 = 12.5$, lo mismo que $I_{\text{ef}}^2$. Coincide. Fíjate en que los valores eficaces no se suman: se suman sus cuadrados.
+
+**Respuesta:** a) $\boxed{P = 25\ \text{mW}}$ b) $\boxed{I_{\text{ef}} = 3.54\ \text{mA}}$
+:::
+
+## Resumen
+
+- La potencia instantánea es $p(t) = v(t) \cdot i(t)$. Tiene una parte fija y otra que sube y baja al doble de frecuencia.
+- La potencia promedio es la parte fija: $P = \dfrac{1}{2} V_m I_m \cos\theta = V_{\text{ef}} \cdot I_{\text{ef}} \cdot \cos\theta$, con $\theta = \phi_v - \phi_i$.
+- Un resistor absorbe $V_{\text{ef}} \cdot I_{\text{ef}}$. Un inductor y un capacitor tienen potencia promedio cero.
+- En una impedancia, $P = R \cdot I_{\text{ef}}^2$: solo cuenta la parte real.
+- Las potencias promedio de un circuito suman cero.
+- Con fuentes de frecuencias distintas, las potencias promedio de cada frecuencia se suman.

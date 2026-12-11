@@ -1,0 +1,264 @@
+# Cuando el archivo falla: try y except
+
+Con archivos, hay errores que no dependen de tu programa: alguien borró el archivo, le cambió el nombre o dejó una palabra donde iba un número. Un programa que se detiene con un mensaje en inglés no ayuda a nadie. En esta lección vas a atrapar esos errores con `try` y `except` para que el programa avise con claridad y siga.
+
+## La idea
+
+Cuando algo falla, Python lanza una **excepción**, el nombre técnico del error, y si nadie la atiende, el programa se detiene y muestra el mensaje que conoces de "Cómo leer un mensaje de error". Por ejemplo, abrir un archivo que no existe:
+
+```python
+print("Inicio")
+with open("no.txt", encoding="utf-8") as archivo:
+    print(archivo.read())
+print("Fin")
+```
+
+```salida
+Inicio
+Traceback (most recent call last):
+  File "programa.py", line 2, in <module>
+    with open("no.txt", encoding="utf-8") as archivo:
+         ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'no.txt'
+```
+
+Se lee de abajo hacia arriba: `FileNotFoundError` es "no se encontró el archivo", y el resto del mensaje dice "no existe el archivo o la carpeta `no.txt`". Pasó en la línea 2, la del `open`, y por eso `Fin` nunca se mostró. En esta lección el programa se llama siempre `programa.py`; en tu pantalla verás la ruta completa del archivo.
+
+`try` permite decir de antemano: "intenta esto, y si falla con este error, haz esto otro en vez de detenerte".
+
+:::analogia
+Es como llamar a alguien por teléfono: lo intentas, y si no contesta, ya sabes qué hacer (dejarle un mensaje). No cuelgas el teléfono para siempre.
+:::
+
+## Cómo se escribe
+
+```python
+try:
+    instrucciones_que_pueden_fallar
+except NombreDelError:
+    instrucciones_si_falla
+```
+
+- El bloque de `try` se ejecuta normalmente. Si ninguna instrucción falla, el bloque de `except` se salta.
+- Si una instrucción del `try` lanza un error del tipo `NombreDelError`, el resto del bloque de `try` se abandona, se ejecuta el bloque de `except` y el programa **sigue** con lo que venga después.
+- Si el error es de otro tipo, el `except` no lo atrapa, y el programa se detiene como siempre.
+- `NombreDelError` es la palabra de la última línea del mensaje: `FileNotFoundError`, `ValueError`, `ZeroDivisionError`.
+
+Los dos errores que más vas a atrapar con archivos son `FileNotFoundError`, cuando el archivo no existe, y `ValueError`, cuando una línea no se puede convertir en número.
+
+Escribe siempre el nombre del error. Un `except:` solo, sin nombre, atrapa **todos** los errores, incluso los de tu propio programa, como un nombre mal escrito, y los esconde detrás de un aviso que no tiene nada que ver.
+
+Pon en el `try` solo las instrucciones que pueden fallar de esa forma, no medio programa. Mientras más corto el `try`, más seguro estás de qué error atrapaste.
+
+:::idea
+`try` intenta un bloque y `except NombreDelError` dice qué hacer si falla con ese error; después, el programa sigue. Atrapa solo errores que puedes prever, y siempre con su nombre.
+:::
+
+## Ejemplo guiado
+
+**Enunciado.** Cambia el programa de "La idea" para que, si `no.txt` no existe, avise con un mensaje en español y llegue hasta `Fin`.
+
+**Paso 1. Qué puede fallar.** El `with open(...)`, con `FileNotFoundError`. Ese bloque va dentro del `try`.
+
+**Paso 2. Qué hacer si falla.** Mostrar un aviso. El `print("Fin")` queda fuera, para que se ejecute siempre.
+
+**Paso 3. El programa completo.**
+
+```python
+print("Inicio")
+try:
+    with open("no.txt", encoding="utf-8") as archivo:
+        print(archivo.read())
+except FileNotFoundError:
+    print("No encontré no.txt")
+print("Fin")
+```
+
+```salida
+Inicio
+No encontré no.txt
+Fin
+```
+
+**Comprobación.** Si creas `no.txt` con la línea `hola`, el `try` no falla, el `except` se salta y el programa muestra `Inicio`, `hola` y `Fin`.
+
+**Respuesta:** con el `open` dentro de `try` y `except FileNotFoundError`, el programa avisa y termina normalmente.
+
+## Errores comunes
+
+:::cuidado
+- **`except:` sin nombre.** Atrapa cualquier error, también los tuyos, y muestra un aviso que engaña. Escribe el tipo de error.
+- **Un `try` demasiado largo.** Si medio programa está dentro del `try`, no sabes cuál instrucción falló. Mete solo lo que puede fallar.
+- **Usar `try` para no corregir el programa.** Un `NameError` o un `TypeError` de tu código se arreglan en el código, no se atrapan.
+- **El nombre del error mal escrito.** Con `except FileNotFound:`, cuando el `try` falla, Python da `NameError`, porque ese nombre no existe. Cópialo de la última línea del mensaje.
+- **Atrapar el error y seguir como si nada.** Si el archivo no existe y el programa continúa con datos vacíos, el resultado puede ser una división entre cero más adelante. Después de avisar, decide si tiene sentido seguir.
+:::
+
+## En la práctica
+
+:::practica
+Los programas que procesan datos reales casi siempre se encuentran con algún archivo que falta o alguna línea dañada: un sensor que mandó `error` en vez de un número, una celda vacía en una hoja de cálculo. Lo normal es saltar esa línea, contarla y avisar al final cuántas se saltaron, para que alguien la revise. `try` admite dos partes más, `else` y `finally`, que no hacen falta en esta materia.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 2)
+
+El archivo `mediciones.txt` tiene una línea dañada:
+
+```texto
+4.8
+5.1
+error
+5.0
+```
+
+Este programa se detiene con el mensaje de abajo. Cámbialo para que salte las líneas que no son números, sume las demás y diga cuántas saltó.
+
+```python
+total = 0
+with open("mediciones.txt", encoding="utf-8") as archivo:
+    for linea in archivo:
+        total += float(linea)
+print(f"Suma: {total:.1f} V")
+```
+
+```salida
+Traceback (most recent call last):
+  File "programa.py", line 4, in <module>
+    total += float(linea)
+             ~~~~~^^^^^^^
+ValueError: could not convert string to float: 'error\n'
+```
+
+:::solucion
+**Paso 1.** El mensaje dice que falló `float` en la línea 4, con la cadena `'error\n'`. Lo que puede fallar es la conversión, así que el `try` va dentro del ciclo, solo alrededor de esa instrucción.
+
+**Paso 2.** En el `except ValueError`, un contador sube; el ciclo sigue con la siguiente línea:
+
+```python
+total = 0
+saltadas = 0
+with open("mediciones.txt", encoding="utf-8") as archivo:
+    for linea in archivo:
+        try:
+            total += float(linea)
+        except ValueError:
+            saltadas += 1
+print(f"Suma: {total:.1f} V")
+print(f"Líneas saltadas: {saltadas}")
+```
+
+```salida
+Suma: 14.9 V
+Líneas saltadas: 1
+```
+
+**Comprobación.** $4.8 + 5.1 + 5.0 = 14.9$ V, con las tres líneas buenas.
+
+**Respuesta:** suma de $\boxed{14.9\ \text{V}}$ y una línea saltada.
+:::
+
+### Ejercicio 2 (nivel 2)
+
+El archivo `datos.txt` existe y tiene los números 2 y 3, uno por línea:
+
+```texto
+2
+3
+```
+
+Este programa tiene un error de escritura a propósito y un `except` sin nombre. ¿Qué muestra? Después cambia `except:` por `except FileNotFoundError:` y explica qué muestra ahora.
+
+```python
+try:
+    total = 0
+    with open("datos.txt", encoding="utf-8") as archivo:
+        for linea in archivo:
+            total += int(linea)
+    print(totl)
+except:
+    print("No encontré datos.txt")
+```
+
+:::solucion
+**Paso 1.** El archivo existe y se lee bien. El error está en `print(totl)`: `totl` no existe y Python lanza `NameError`. El `except:` sin nombre lo atrapa y muestra un aviso falso:
+
+```salida
+No encontré datos.txt
+```
+
+**Paso 2.** Con `except FileNotFoundError:`, el `NameError` ya no se atrapa, y el mensaje dice la verdad:
+
+```python
+try:
+    total = 0
+    with open("datos.txt", encoding="utf-8") as archivo:
+        for linea in archivo:
+            total += int(linea)
+    print(totl)
+except FileNotFoundError:
+    print("No encontré datos.txt")
+```
+
+```salida
+Traceback (most recent call last):
+  File "programa.py", line 6, in <module>
+    print(totl)
+          ^^^^
+NameError: name 'totl' is not defined. Did you mean: 'total'?
+```
+
+**Comprobación.** Cambiando `totl` por `total`, el programa muestra `5`, que es $2 + 3$.
+
+**Respuesta:** con `except:` muestra el aviso falso `No encontré datos.txt`; con `except FileNotFoundError:` muestra el verdadero error, un `NameError` en la línea 6.
+:::
+
+### Ejercicio 3 (nivel 3)
+
+Escribe un programa que pida el nombre de un archivo hasta que exista, y entonces diga cuántas líneas tiene. Usa `while` y `try`. Pruébalo con `datos.txt`, el archivo del ejercicio 2, escribiendo primero `dato.txt` (que no existe) y luego `datos.txt`. Debe mostrar:
+
+```salida
+Nombre del archivo: dato.txt
+No existe dato.txt; prueba otra vez.
+Nombre del archivo: datos.txt
+datos.txt tiene 2 líneas.
+```
+
+:::solucion
+**Paso 1.** Un `while True` repite la pregunta. Si el `open` funciona, se cuentan las líneas y `break` termina el ciclo, como en "Salir antes o saltar una vuelta: break y continue". Si falla, el `except` avisa y el ciclo vuelve a preguntar.
+
+**Paso 2.** El programa:
+
+```python
+while True:
+    nombre = input("Nombre del archivo: ")
+    try:
+        with open(nombre, encoding="utf-8") as archivo:
+            lineas = 0
+            for linea in archivo:
+                lineas += 1
+        print(f"{nombre} tiene {lineas} líneas.")
+        break
+    except FileNotFoundError:
+        print(f"No existe {nombre}; prueba otra vez.")
+```
+
+```salida
+Nombre del archivo: dato.txt
+No existe dato.txt; prueba otra vez.
+Nombre del archivo: datos.txt
+datos.txt tiene 2 líneas.
+```
+
+**Comprobación.** Con `dato.txt`, el `open` falla y el `print` con el número de líneas y el `break` no llegan a ejecutarse. Con `datos.txt`, el `try` termina sin errores y el `except` se salta.
+
+**Respuesta:** el programa de arriba; con los dos nombres de prueba, muestra la salida pedida.
+:::
+
+## Resumen
+
+- Un error previsible, como un archivo que no existe (`FileNotFoundError`) o una línea que no es número (`ValueError`), se atrapa con `try` y `except`.
+- Si el `try` falla con el error nombrado, se ejecuta el `except` y el programa sigue.
+- Siempre con el nombre del error: `except:` solo esconde también los errores de tu programa.
+- Mete en el `try` solo lo que puede fallar; dentro de un ciclo, para saltar una línea y seguir con la siguiente.

@@ -1,0 +1,215 @@
+# Coeficiente de acoplamiento
+
+La inductancia mutua dice cuánto voltaje induce un inductor en otro, pero no dice si la pareja está muy acoplada o poco. Para eso hay que compararla con lo máximo que podría valer. En esta lección aprendes el número que hace esa comparación, el coeficiente de acoplamiento.
+
+## La idea
+
+Una inductancia mutua de 10 mH, ¿es mucho o es poco? Depende de la pareja. Entre dos inductores de 10 mH es muchísimo: casi todo el campo de uno pasa por el otro. Entre dos inductores de 1 H es casi nada.
+
+A $M$ sola le falta una referencia. La referencia es la inductancia mutua más grande que esa pareja podría tener, la que tendría si los dos inductores compartieran todo su campo magnético. El coeficiente de acoplamiento es el cociente entre la $M$ que tienen y esa $M$ máxima.
+
+:::analogia
+Si te dicen que alguien sacó 18 en un examen, no sabes si le fue bien hasta que preguntas sobre cuánto era. Sobre 20 es una nota muy buena. Sobre 100 es muy mala. La nota sola no dice nada: lo que dice algo es la nota entre el máximo. Con la inductancia mutua pasa igual.
+:::
+
+## Cómo se escribe
+
+### Lo máximo que puede valer la inductancia mutua
+
+Para dos inductores de autoinductancias $L_1$ y $L_2$, la inductancia mutua nunca pasa de
+
+$$ \sqrt{L_1 \cdot L_2} $$
+
+Este límite se enuncia sin demostrar. La razón, con palabras: el campo que un inductor comparte con el otro no puede ser más que todo el campo que crea. Cuando lo comparte todo, $M$ llega a ese valor.
+
+### El coeficiente
+
+$$ k = \frac{M}{\sqrt{L_1 \cdot L_2}} $$
+
+- $k$ es el coeficiente de acoplamiento. No tiene unidad.
+- $M$ es la inductancia mutua, en henrios (H).
+- $L_1$ y $L_2$ son las autoinductancias, en henrios (H).
+
+Dentro de la raíz, henrios por henrios da henrios al cuadrado, y la raíz los devuelve a henrios. Henrios entre henrios no deja unidad. Las tres inductancias van con el mismo prefijo.
+
+Como $M$ no pasa de $\sqrt{L_1 \cdot L_2}$, el coeficiente está siempre entre 0 y 1:
+
+$$ 0 \le k \le 1 $$
+
+Si conoces $k$, la inductancia mutua sale despejando:
+
+$$ M = k \cdot \sqrt{L_1 \cdot L_2} $$
+
+En lecciones anteriores, la letra $k$ sirvió alguna vez para la ganancia de una fuente dependiente. En esta unidad, $k$ es siempre el coeficiente de acoplamiento.
+
+### Los dos extremos
+
+- **$k = 0$.** No hay acoplamiento. Ningún campo de un inductor pasa por el otro, $M$ vale cero y cada uno se comporta como un inductor suelto.
+- **$k = 1$.** Acoplamiento perfecto. Todo el campo de cada inductor pasa por el otro. Es un límite: una pareja real se le puede acercar mucho, pero no lo alcanza.
+
+Entre los dos extremos, se suele decir que el acoplamiento es débil cuando $k$ es menor que 0.5 y fuerte cuando es mayor.
+
+### De qué depende
+
+$k$ depende de cómo está construida y colocada la pareja, no del circuito ni de la frecuencia.
+
+| Sube $k$ | Baja $k$ |
+|---|---|
+| Acercar los inductores | Alejarlos |
+| Ponerlos uno a continuación del otro, sobre el mismo eje | Girar uno respecto al otro |
+| Enrollarlos sobre la misma pieza de hierro | Dejarlos al aire |
+
+![Dos parejas de inductores acoplados: una con los inductores juntos y un coeficiente de acoplamiento alto, y otra con los inductores separados y un coeficiente bajo](fig-coeficiente-de-acoplamiento-01.svg)
+<!-- FIGURA:
+Tipo: dos diagramas apilados, uno debajo del otro, cada uno con una pareja de inductores acoplados sueltos y un rótulo corto debajo. Mide 340 unidades de ancho. No son equivalentes: no lleva el signo "=" grande. No lleva fuentes, flechas de corriente, signos de polaridad ni puntos de la convención de puntos.
+Elementos: en cada diagrama, dos inductores verticales del mismo alto, a la misma altura, sin ningún cable que los una: a la izquierda, el inductor 1 (cuatro semicírculos seguidos, uno debajo del otro y todos hacia la derecha); a la derecha, el inductor 2 (cuatro semicírculos seguidos, uno debajo del otro y todos hacia la izquierda). De cada extremo de cada inductor sale un cable corto vertical que dobla en ángulo recto hacia fuera del hueco y termina en un círculo pequeño sin relleno, que es un terminal suelto. En el diagrama de arriba, el hueco entre los dos inductores es estrecho: los semicírculos de uno quedan cerca de los del otro, sin tocarse. En el diagrama de abajo, el hueco es unas cuatro veces más ancho. Encima del hueco de cada diagrama, un arco con una punta de flecha en cada uno de sus dos extremos, que va de encima del inductor 1 a encima del inductor 2, con el rótulo "M" encima, en cursiva. No hay puntos negros de ninguna clase.
+Valores: ninguno. Los inductores no llevan letra ni número.
+Flechas: ninguna flecha de corriente.
+Etiquetas: todas en horizontal. Debajo del diagrama de arriba, centrado, el rótulo "juntos: k cerca de 1". Debajo del diagrama de abajo, centrado, el rótulo "separados: k cerca de 0". En los dos, la k va en cursiva.
+-->
+
+### Con reactancias da lo mismo
+
+En el dominio de la frecuencia, las tres inductancias aparecen multiplicadas por $\omega$. El coeficiente se puede calcular directamente con esos números, porque $\omega$ se cancela:
+
+$$ k = \frac{\omega M}{\sqrt{\omega L_1 \cdot \omega L_2}} $$
+
+### Lo que $k$ no dice
+
+$k$ no lleva signo y no dice nada de los puntos. Si los voltajes inducidos se suman o se restan lo decide la convención de puntos, sea cual sea el valor de $k$.
+
+:::idea
+El coeficiente de acoplamiento compara la inductancia mutua de una pareja con la mayor que podría tener: $k = \dfrac{M}{\sqrt{L_1 \cdot L_2}}$. No tiene unidad y está siempre entre 0, sin acoplamiento, y 1, acoplamiento perfecto.
+:::
+
+## Ejemplo guiado
+
+### Ejemplo 1. De la inductancia mutua al coeficiente
+
+**Enunciado.** Dos inductores acoplados tienen $L_1 = 20\ \text{mH}$, $L_2 = 45\ \text{mH}$ y $M = 24\ \text{mH}$. Calcula su coeficiente de acoplamiento.
+
+**Paso 1. Calcula la inductancia mutua máxima.** Las dos autoinductancias van en milihenrios.
+
+$$ \sqrt{L_1 \cdot L_2} = \sqrt{20 \cdot 45}\ \text{mH} = \sqrt{900}\ \text{mH} = 30\ \text{mH} $$
+
+**Paso 2. Divide.** Milihenrios entre milihenrios no deja unidad.
+
+$$ k = \frac{M}{\sqrt{L_1 \cdot L_2}} = \frac{24\ \text{mH}}{30\ \text{mH}} = 0.8 $$
+
+**Comprobación.** Al revés: $k \cdot \sqrt{L_1 \cdot L_2} = 0.8 \cdot 30\ \text{mH} = 24\ \text{mH}$, la $M$ del enunciado. Y el resultado está entre 0 y 1. Coincide.
+
+**Respuesta:** $\boxed{k = 0.8}$
+
+Es un acoplamiento fuerte.
+
+### Ejemplo 2. Del coeficiente a la inductancia mutua
+
+**Enunciado.** Dos inductores con $L_1 = 2\ \text{mH}$ y $L_2 = 8\ \text{mH}$ tienen un coeficiente de acoplamiento de 0.6. Calcula su inductancia mutua. ¿Cuánto valdría, como mucho, si se pudieran acoplar mejor?
+
+**Paso 1. Calcula la inductancia mutua máxima.**
+
+$$ \sqrt{L_1 \cdot L_2} = \sqrt{2 \cdot 8}\ \text{mH} = \sqrt{16}\ \text{mH} = 4\ \text{mH} $$
+
+Ese es el valor que tendría con acoplamiento perfecto.
+
+**Paso 2. Multiplica por el coeficiente.**
+
+$$ M = k \cdot \sqrt{L_1 \cdot L_2} = 0.6 \cdot 4\ \text{mH} = 2.4\ \text{mH} $$
+
+**Comprobación.** $\dfrac{2.4\ \text{mH}}{4\ \text{mH}} = 0.6$, el coeficiente del enunciado. Coincide.
+
+**Respuesta:** $\boxed{M = 2.4\ \text{mH}}$, y como mucho $\boxed{4\ \text{mH}}$
+
+## Errores comunes
+
+:::cuidado
+- **Olvidar la raíz.** Dividir $M$ entre $L_1 \cdot L_2$ da un número con unidad, y $k$ no tiene.
+- **Dividir entre la suma $L_1 + L_2$.** En el denominador va la raíz del producto.
+- **Mezclar prefijos dentro de la raíz.** Si una inductancia está en milihenrios y la otra en henrios, pasa las dos al mismo prefijo antes de multiplicar.
+- **Aceptar un $k$ mayor que 1.** No puede ser. Si te sale, hay un dato mal o una cuenta mal.
+- **Darle signo a $k$.** El signo del voltaje inducido lo ponen los puntos, no el coeficiente.
+:::
+
+## En la práctica
+
+:::practica
+En un transformador de los que alimentan una casa se busca un coeficiente lo más cerca posible de 1, para que casi nada del campo se pierda por el camino. Se consigue enrollando los dos inductores sobre la misma pieza de hierro.
+
+En un cargador inalámbrico de teléfono pasa lo contrario: los dos inductores están separados por la carcasa y por el aire, y el coeficiente es bajo. Por eso importa dejar el teléfono bien centrado sobre la base: si lo corres, $k$ baja todavía más y carga peor.
+
+Por qué el hierro acopla tan bien se estudia en los cursos de electromagnetismo.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+Dos inductores acoplados tienen $L_1 = 50\ \text{mH}$, $L_2 = 200\ \text{mH}$ y $M = 60\ \text{mH}$. Calcula su coeficiente de acoplamiento.
+
+:::solucion
+**Paso 1.** Calcula la inductancia mutua máxima.
+
+$$ \sqrt{L_1 \cdot L_2} = \sqrt{50 \cdot 200}\ \text{mH} = \sqrt{10000}\ \text{mH} = 100\ \text{mH} $$
+
+**Paso 2.** Divide.
+
+$$ k = \frac{60\ \text{mH}}{100\ \text{mH}} = 0.6 $$
+
+**Comprobación.** $0.6 \cdot 100\ \text{mH} = 60\ \text{mH}$, la $M$ del enunciado. Coincide.
+
+**Respuesta:** $\boxed{k = 0.6}$
+:::
+
+### Ejercicio 2 (nivel 2)
+
+Alguien dice que midió una inductancia mutua de 50 mH entre un inductor de 20 mH y otro de 80 mH. ¿Puede ser?
+
+:::solucion
+**Paso 1.** Calcula la inductancia mutua máxima de esa pareja.
+
+$$ \sqrt{L_1 \cdot L_2} = \sqrt{20 \cdot 80}\ \text{mH} = \sqrt{1600}\ \text{mH} = 40\ \text{mH} $$
+
+**Paso 2.** Compara. La medida, 50 mH, es mayor que el máximo, 40 mH. El coeficiente saldría mayor que 1:
+
+$$ k = \frac{50\ \text{mH}}{40\ \text{mH}} = 1.25 $$
+
+**Comprobación.** Con acoplamiento perfecto, $k = 1$, la inductancia mutua sería $1 \cdot 40\ \text{mH} = 40\ \text{mH}$. Nada puede dar más que eso.
+
+**Respuesta:** $\boxed{\text{no puede ser}}$: la inductancia mutua de esa pareja no pasa de 40 mH
+:::
+
+### Ejercicio 3 (nivel 3)
+
+Dos inductores, de $L_1 = 40\ \text{mH}$ y $L_2 = 90\ \text{mH}$, están acoplados. Conectados en serie aditiva miden 190 mH.
+
+a) Calcula la inductancia mutua.
+
+b) Calcula el coeficiente de acoplamiento.
+
+c) ¿Cuánto medirían conectados en serie sustractiva?
+
+:::solucion
+**Paso 1.** Para el literal a), usa la fórmula de la serie aditiva de "Convención de puntos", $L_{\text{eq}} = L_1 + L_2 + 2M$, y despeja $M$.
+
+$$ 2M = 190\ \text{mH} - 40\ \text{mH} - 90\ \text{mH} = 60\ \text{mH} \qquad M = 30\ \text{mH} $$
+
+**Paso 2.** Para el literal b), calcula la inductancia mutua máxima y divide.
+
+$$ \sqrt{L_1 \cdot L_2} = \sqrt{40 \cdot 90}\ \text{mH} = \sqrt{3600}\ \text{mH} = 60\ \text{mH} \qquad k = \frac{30\ \text{mH}}{60\ \text{mH}} = 0.5 $$
+
+**Paso 3.** Para el literal c), usa la fórmula de la serie sustractiva.
+
+$$ L_{\text{eq}} = L_1 + L_2 - 2M = 40\ \text{mH} + 90\ \text{mH} - 2 \cdot 30\ \text{mH} = 70\ \text{mH} $$
+
+**Comprobación.** La diferencia entre las dos conexiones tiene que ser $4M$: $190\ \text{mH} - 70\ \text{mH} = 120\ \text{mH}$, y $4 \cdot 30\ \text{mH} = 120\ \text{mH}$. Coincide.
+
+**Respuesta:** a) $\boxed{M = 30\ \text{mH}}$ b) $\boxed{k = 0.5}$ c) $\boxed{70\ \text{mH}}$
+:::
+
+## Resumen
+
+- La inductancia mutua de una pareja no pasa de $\sqrt{L_1 \cdot L_2}$.
+- El coeficiente de acoplamiento es $k = \dfrac{M}{\sqrt{L_1 \cdot L_2}}$. No tiene unidad y está entre 0 y 1.
+- $k = 0$: sin acoplamiento. $k = 1$: acoplamiento perfecto, que es un límite.
+- Si conoces $k$, $M = k \cdot \sqrt{L_1 \cdot L_2}$.
+- $k$ depende de cómo están hechos y colocados los inductores. No lleva signo: el signo es cosa de los puntos.

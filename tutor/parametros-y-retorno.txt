@@ -1,0 +1,290 @@
+# Parámetros y valor de retorno
+
+Una función que siempre hace exactamente lo mismo sirve de poco. `len` es útil porque le pasas la lista que quieras y te devuelve un número que puedes usar en una cuenta. En esta lección tus funciones hacen lo mismo: reciben datos y entregan un resultado.
+
+## La idea
+
+Piensa en la ley de Ohm como una máquina: entran un voltaje y una resistencia, y sale una corriente. Los datos que entran son los **parámetros** de la función. El resultado que sale es su **valor de retorno**, y lo entrega la instrucción `return`.
+
+Lo que sale con `return` no aparece en pantalla. Vuelve al lugar de la llamada, y ahí lo guardas en una variable, lo usas en una cuenta o lo muestras, como haces con el número que devuelve `len`.
+
+:::analogia
+Es como pedirle a un compañero que haga una cuenta en su calculadora. Tú le dictas los números (los parámetros) y él te pasa el papel con el resultado (el retorno). Si en vez de pasártelo lo dice en voz alta, lo oyes, pero no te queda nada escrito para seguir trabajando.
+:::
+
+## Cómo se escribe
+
+```python
+def nombre_de_la_funcion(parametro_1, parametro_2):
+    instrucciones
+    return resultado
+```
+
+- Los **parámetros** van entre los paréntesis del `def`, separados por comas. Dentro de la función son variables con el valor que llegó.
+- Los **argumentos** son los valores que pones en la llamada: `calcular_corriente(12, 470)`. El primer argumento va al primer parámetro, el segundo al segundo.
+- `return resultado` termina la función en ese momento y entrega el resultado. Lo que esté debajo del `return`, dentro de la función, ya no se ejecuta.
+- Una función sin `return` devuelve igual algo: `None`, un valor especial que quiere decir "nada", el mismo que devuelven `append` y `sort`.
+
+:::idea
+Los parámetros reciben los datos de la llamada, en orden. `return` termina la función y entrega un valor al lugar de la llamada. Mostrar con `print` no es devolver: una función sin `return` devuelve `None`.
+:::
+
+### Parámetros con valor por omisión
+
+Un parámetro puede traer un valor por omisión, que se usa cuando la llamada no lo da. Ya lo viste: `round(x)` redondea a entero y `round(x, 2)`, a dos decimales.
+
+```python
+def saludar(nombre, saludo="Hola"):
+    return f"{saludo}, {nombre}"
+
+
+print(saludar("Ana"))
+print(saludar("Luis", "Buenos días"))
+print(saludar("Eva", saludo="Bienvenida"))
+```
+
+```salida
+Hola, Ana
+Buenos días, Luis
+Bienvenida, Eva
+```
+
+La última llamada da el argumento **con nombre**, `saludo="Bienvenida"`, como haces con `sep=` en `print`. Los parámetros con valor por omisión van siempre después de los que no lo tienen.
+
+## Ejemplo guiado
+
+**Enunciado.** Escribe una función que reciba un voltaje en voltios y una resistencia en ohmios y devuelva la corriente en amperios. Úsala para un resistor de 470 Ω conectado a 12 V y muestra la corriente en miliamperios con dos decimales.
+
+**Paso 1. Parámetros y retorno.** Entran dos datos y sale uno. La ley de Ohm, $V = I \cdot R$, despejada da $I = V/R$:
+
+```python
+def calcular_corriente(voltaje, resistencia):
+    return voltaje / resistencia
+```
+
+**Paso 2. Llamar y guardar.** El valor que devuelve la función se guarda en una variable, como cualquier resultado:
+
+```python
+def calcular_corriente(voltaje, resistencia):
+    return voltaje / resistencia
+
+
+i = calcular_corriente(12, 470)  # A
+print(f"Corriente: {i * 1000:.2f} mA")
+```
+
+```salida
+Corriente: 25.53 mA
+```
+
+En la llamada, `voltaje` recibe 12 y `resistencia` recibe 470, por el orden.
+
+**Comprobación.** A mano, $I = 12/470 = 0.025532$ A $= 25.53$ mA. Y la misma función sirve para otro circuito sin tocarla: con 9 V y 330 Ω, `calcular_corriente(9, 330)` da 0.027273 A, que se muestra como `27.27 mA`.
+
+**Respuesta:** $I = 25.53$ mA.
+
+## Errores comunes
+
+:::cuidado
+- **`print` en lugar de `return`.** La función muestra el número, pero quien la llamó recibe `None` y no puede hacer cuentas con él.
+- **Pasar menos argumentos que parámetros.** `area_rectangulo(5)` con dos parámetros da `TypeError: area_rectangulo() missing 1 required positional argument: 'alto'`: falta el argumento para `alto`.
+- **Pasar argumentos de más.** Con dos parámetros, `f(1, 2, 3)` da `TypeError: f() takes 2 positional arguments but 3 were given`.
+- **Escribir instrucciones después del `return`.** Nunca se ejecutan, porque `return` ya terminó la función.
+- **Cambiar el orden de los argumentos.** `calcular_corriente(470, 12)` no da error, pero divide 470 entre 12 y la respuesta sale mal.
+:::
+
+## En la práctica
+
+:::practica
+Casi todas las funciones que vas a escribir en la materia siguen este molde: reciben datos, calculan y devuelven. Las que muestran algo en pantalla suelen ser pocas, y al final, para presentar los resultados. Así una función que calcula se puede usar dentro de otra cuenta, que es lo que vas a hacer al diseñar programas con funciones en esta misma unidad.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+¿Qué muestra este programa?
+
+```python
+def doble(n):
+    return 2 * n
+
+
+print(doble(4))
+print(doble(doble(3)))
+```
+
+:::solucion
+**Paso 1.** `doble(4)` devuelve 8.
+
+**Paso 2.** En `doble(doble(3))` se resuelve primero lo de adentro: `doble(3)` devuelve 6, y luego `doble(6)` devuelve 12.
+
+**Comprobación.** Duplicar dos veces es multiplicar por 4: $3 \cdot 4 = 12$.
+
+**Respuesta:**
+
+```salida
+8
+12
+```
+:::
+
+### Ejercicio 2 (nivel 1)
+
+¿Qué muestra este programa?
+
+```python
+def f(x):
+    print(x * 2)
+
+
+r = f(5)
+print(r)
+```
+
+:::solucion
+**Paso 1.** La llamada `f(5)` ejecuta el `print` de adentro y muestra 10.
+
+**Paso 2.** `f` no tiene `return`, así que devuelve `None`, y eso es lo que se guarda en `r`.
+
+**Comprobación.** El 10 se vio en pantalla, pero no llegó a `r`.
+
+**Respuesta:**
+
+```salida
+10
+None
+```
+:::
+
+### Ejercicio 3 (nivel 2)
+
+Este programa tiene un error a propósito. ¿Qué dice el mensaje y cómo se arregla para un rectángulo de 5 por 3?
+
+```python
+def area_rectangulo(ancho, alto):
+    return ancho * alto
+
+
+print(area_rectangulo(5))
+```
+
+```salida
+TypeError: area_rectangulo() missing 1 required positional argument: 'alto'
+```
+
+:::solucion
+**Paso 1.** El mensaje dice que a la llamada le falta un argumento obligatorio, el del parámetro `alto`.
+
+**Paso 2.** La función tiene dos parámetros, así que la llamada lleva dos argumentos:
+
+```python
+def area_rectangulo(ancho, alto):
+    return ancho * alto
+
+
+print(area_rectangulo(5, 3))
+```
+
+```salida
+15
+```
+
+**Comprobación.** $5 \cdot 3 = 15$.
+
+**Respuesta:** faltaba el argumento de `alto`; con `area_rectangulo(5, 3)` el programa muestra 15.
+:::
+
+### Ejercicio 4 (nivel 2)
+
+Completa la función para que pase una temperatura de grados Celsius a grados Fahrenheit con $F = C \cdot 9/5 + 32$. Con 25 °C debe mostrar `77.0` y con −40 °C, `-40.0`.
+
+```python
+def convertir_a_fahrenheit(celsius):
+    ...
+
+
+print(convertir_a_fahrenheit(25))
+print(convertir_a_fahrenheit(-40))
+```
+
+:::solucion
+**Paso 1.** La función recibe `celsius` y devuelve la fórmula escrita con operadores de Python:
+
+```python
+def convertir_a_fahrenheit(celsius):
+    return celsius * 9 / 5 + 32
+
+
+print(convertir_a_fahrenheit(25))
+print(convertir_a_fahrenheit(-40))
+```
+
+```salida
+77.0
+-40.0
+```
+
+**Paso 2.** Sale con `.0` porque `/` siempre da un flotante.
+
+**Comprobación.** $25 \cdot 9/5 + 32 = 45 + 32 = 77$, y $-40 \cdot 9/5 + 32 = -72 + 32 = -40$: a −40 las dos escalas coinciden.
+
+**Respuesta:** `return celsius * 9 / 5 + 32`.
+:::
+
+### Ejercicio 5 (nivel 3)
+
+Escribe una función `calcular_potencia` que reciba un voltaje en voltios y una resistencia en ohmios y devuelva la potencia en vatios, $P = V^2/R$. El programa pide los dos datos y muestra la potencia con tres decimales. Pruébalo con estos tres casos:
+
+```salida
+Voltaje en V: 12
+Resistencia en ohmios: 100
+Potencia: 1.440 W
+```
+
+```salida
+Voltaje en V: 5
+Resistencia en ohmios: 220
+Potencia: 0.114 W
+```
+
+```salida
+Voltaje en V: 3.3
+Resistencia en ohmios: 1000
+Potencia: 0.011 W
+```
+
+:::solucion
+**Paso 1.** La función hace solo la cuenta y la devuelve. Pedir y mostrar quedan fuera:
+
+```python
+def calcular_potencia(voltaje, resistencia):
+    return voltaje**2 / resistencia
+
+
+voltaje = float(input("Voltaje en V: "))
+resistencia = float(input("Resistencia en ohmios: "))
+potencia = calcular_potencia(voltaje, resistencia)  # W
+print(f"Potencia: {potencia:.3f} W")
+```
+
+```salida
+Voltaje en V: 5
+Resistencia en ohmios: 220
+Potencia: 0.114 W
+```
+
+**Paso 2.** Los nombres `voltaje` y `resistencia` de fuera y los parámetros de la función se llaman igual, pero son variables distintas: en la llamada, cada parámetro recibe el valor del argumento que le toca. Podrían llamarse diferente y el programa funcionaría igual.
+
+**Comprobación.** $12^2/100 = 1.44$ W; $25/220 = 0.11364$ W, que con tres decimales es 0.114; $3.3^2/1000 = 10.89/1000 = 0.01089$ W, que da 0.011.
+
+**Respuesta:** el programa de arriba.
+:::
+
+## Resumen
+
+- Los parámetros van entre los paréntesis del `def` y reciben, en orden, los argumentos de la llamada.
+- `return` termina la función y entrega un valor al lugar de la llamada.
+- Una función sin `return` devuelve `None`; mostrar con `print` no es devolver.
+- Un parámetro puede tener un valor por omisión, y un argumento se puede dar con su nombre.
+- Lo habitual: la función calcula y devuelve; el programa pide los datos y muestra.

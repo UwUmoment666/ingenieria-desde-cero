@@ -1,0 +1,305 @@
+# Transformación delta-estrella
+
+Hay circuitos en los que ningún resistor está en serie ni en paralelo con otro, y entonces no hay por dónde empezar a simplificar. En esta lección aprendes un cambio que destraba esos circuitos: sustituir tres resistores conectados de una forma, la delta, por otros tres conectados de otra, la estrella, sin que el resto del circuito lo note. Después de ese cambio vuelven a aparecer series y paralelos.
+
+## La idea
+
+Toma tres nodos, $a$, $b$ y $c$. Hay dos maneras de unirlos con tres resistores:
+
+- En la conexión delta, cada resistor va directamente de un nodo a otro: uno entre $a$ y $b$, otro entre $b$ y $c$ y otro entre $c$ y $a$.
+- En la conexión estrella, cada resistor va de un nodo a un nodo nuevo, el nodo central, donde se juntan los tres.
+
+Lo importante es que, si eliges bien las resistencias, las dos conexiones se comportan igual vistas desde $a$, $b$ y $c$. El resto del circuito solo toca esos tres nodos, así que no puede saber cuál de las dos hay dentro. Puedes cambiar una por la otra cuando te convenga.
+
+:::analogia
+Tres pueblos se pueden comunicar con tres carreteras directas, una entre cada par. También se pueden comunicar con tres carreteras que salen de cada pueblo y se juntan en un cruce en medio. Los pueblos son los mismos y se llega de cualquiera a cualquiera. Lo que cambia es el trazado, y el cruce, que antes no existía.
+:::
+
+![Una conexión delta y la conexión estrella equivalente, entre los mismos tres terminales](fig-transformacion-delta-estrella-01.svg)
+<!-- FIGURA:
+Tipo: dos diagramas de tres resistores con tres terminales sueltos, uno debajo del otro, con el signo "=" grande entre los dos. Mide 340 unidades de ancho. El de arriba es una conexión delta y el de abajo es la conexión estrella equivalente. No hay fuentes ni diagonales: todos los cables y todos los resistores son horizontales o verticales.
+Elementos: Diagrama de arriba (delta): tres terminales sueltos (círculos pequeños sin relleno): a en el extremo izquierdo, b en el extremo derecho, los dos a la misma altura, y c abajo, centrado. Un cable superior horizontal va del terminal a al terminal b y contiene, de izquierda a derecha: un primer punto negro de unión, un resistor horizontal (zigzag), que es R_ab, y un segundo punto negro de unión. Del primer punto negro baja un resistor vertical (zigzag), que es R_ca. Del segundo punto negro baja otro resistor vertical (zigzag), que es R_bc. Los extremos inferiores de R_ca y de R_bc se unen por un cable inferior horizontal, que tiene en su centro un tercer punto negro de unión; de ese punto baja un tramo corto de cable hasta el terminal c. Hay tres puntos negros. Diagrama de abajo (estrella): los mismos tres terminales sueltos, en las mismas posiciones: a a la izquierda, b a la derecha y c abajo, centrado. Del terminal a sale hacia la derecha un resistor horizontal (zigzag), que es R_a, hasta un punto negro de unión situado en el centro, que es el nodo central. Del punto negro sale hacia la derecha otro resistor horizontal (zigzag), que es R_b, hasta el terminal b. Del punto negro baja un resistor vertical (zigzag), que es R_c, hasta el terminal c. Hay un solo punto negro.
+Valores: ningún resistor lleva valor en ohmios. Delta: "R_ab" debajo de su resistor; "R_ca" a la izquierda del suyo; "R_bc" a la derecha del suyo. Estrella: "R_a" debajo de su resistor, "R_b" debajo del suyo y "R_c" a la derecha del suyo. En todos, la R es una letra de cantidad y las letras minúsculas son subíndices.
+Flechas: ninguna.
+Etiquetas: todas en horizontal. En los dos diagramas, la letra "a" a la izquierda de su terminal, la letra "b" a la derecha del suyo y la letra "c" debajo del suyo. En la estrella, la letra "n" encima del punto negro central. Entre los dos diagramas, centrado en el ancho de la figura, el signo "=" grande. Encima del diagrama de arriba, centrado, el título "delta" en seminegrita. Debajo del diagrama de abajo, por debajo de la letra "c" y centrado, el título "estrella" en seminegrita.
+-->
+
+## Cómo se escribe
+
+Los resistores de la delta se nombran con los dos nodos que unen: $R_{ab}$, $R_{bc}$ y $R_{ca}$. Los de la estrella, con el nodo al que llegan: $R_a$, $R_b$ y $R_c$. El nodo central de la estrella se llama $n$. En otros textos verás esta transformación como triángulo-estrella o Δ-Y.
+
+### De delta a estrella
+
+Cada resistor de la estrella sale de los dos resistores de la delta que llegan a su nodo. Arriba va el producto de esos dos, y abajo, la suma de las tres resistencias de la delta:
+
+$$ R_a = \frac{R_{ab} \cdot R_{ca}}{R_{ab} + R_{bc} + R_{ca}} $$
+
+$$ R_b = \frac{R_{ab} \cdot R_{bc}}{R_{ab} + R_{bc} + R_{ca}} $$
+
+$$ R_c = \frac{R_{bc} \cdot R_{ca}}{R_{ab} + R_{bc} + R_{ca}} $$
+
+Para $R_a$ buscas los dos resistores de la delta que tienen la $a$ en su nombre, $R_{ab}$ y $R_{ca}$. Lo mismo con $R_b$ y $R_c$. Todas las resistencias van en ohmios (Ω), o todas en kiloohmios (kΩ).
+
+### De estrella a delta
+
+El camino de vuelta usa la suma de los tres productos de dos en dos. Esa suma va arriba, y abajo va el resistor de la estrella que no toca ninguno de los dos nodos:
+
+$$ R_{ab} = \frac{R_a \cdot R_b + R_b \cdot R_c + R_c \cdot R_a}{R_c} $$
+
+$$ R_{bc} = \frac{R_a \cdot R_b + R_b \cdot R_c + R_c \cdot R_a}{R_a} $$
+
+$$ R_{ca} = \frac{R_a \cdot R_b + R_b \cdot R_c + R_c \cdot R_a}{R_b} $$
+
+Para $R_{ab}$ divides entre $R_c$, que es el único que no tiene ni la $a$ ni la $b$.
+
+:::idea
+Una conexión delta y una conexión estrella se pueden cambiar una por la otra sin que el resto del circuito lo note. Los nodos $a$, $b$ y $c$ se quedan donde estaban. Solo cambian los tres resistores que hay entre ellos.
+:::
+
+### Si las tres resistencias son iguales
+
+Si los tres resistores de la delta son iguales, los de la estrella también lo son, y cada uno vale la tercera parte. Una delta de tres resistores de 6 kΩ equivale a una estrella de tres resistores de 2 kΩ.
+
+### De dónde salen
+
+Las dos conexiones son equivalentes si, entre cada par de terminales, con el tercero sin conectar, tienen la misma resistencia. Mira el par $a$ y $b$. En la estrella, por $R_c$ no pasa corriente, y quedan $R_a$ y $R_b$ en serie. En la delta queda $R_{ab}$ en paralelo con la serie de $R_{bc}$ y $R_{ca}$:
+
+$$ R_a + R_b = \frac{R_{ab} \cdot (R_{bc} + R_{ca})}{R_{ab} + R_{bc} + R_{ca}} $$
+
+Con los otros dos pares salen otras dos igualdades. Las fórmulas de esta lección son lo que resulta de despejar las tres. No hace falta que hagas ese despeje, pero la igualdad sirve para comprobar una transformación.
+
+## Ejemplo guiado
+
+### Ejemplo 1. De delta a estrella, dentro de un circuito
+
+**Enunciado.** En el circuito de la figura, la fuente es de 24 V, $R_1$ es de 3 kΩ, $R_2$ es de 9 kΩ, $R_3$ es de 6 kΩ, $R_4$ es de 4 kΩ y $R_5$ es de 2 kΩ. Calcula la resistencia equivalente de los cinco resistores y la corriente $I$.
+
+![Un circuito con una fuente de 24 V y cinco resistores: dos columnas de dos resistores unidas en su punto medio por un quinto resistor](fig-transformacion-delta-estrella-02.svg)
+<!-- FIGURA:
+Tipo: circuito rectangular con tres ventanas, con una flecha de corriente y las letras de los cuatro nodos. Mide 340 unidades de ancho. No lleva arco de recorrido ni signos de polaridad fuera de la fuente.
+Elementos: seis elementos. En el lado izquierdo del rectángulo, una fuente de voltaje independiente vertical (círculo con el signo + dentro, en su mitad superior, y el signo − dentro, en su mitad inferior). El lado superior y el lado inferior son cables rectos, sin elementos. Hay dos columnas verticales que van del lado superior al lado inferior: una en el centro del rectángulo y otra en su lado derecho. Columna del centro: arriba, un resistor vertical (zigzag), R_1; abajo, otro resistor vertical, R_4; entre los dos, un punto negro de unión, que es el nodo b. Columna del lado derecho: arriba, un resistor vertical, R_2; abajo, otro resistor vertical, R_5; entre los dos, un punto negro de unión, que es el nodo c, a la misma altura que el nodo b. Entre los puntos negros b y c, un resistor horizontal (zigzag), R_3, con un tramo de cable a cada lado. Uniones: el extremo superior de la fuente se une con un cable, pasando por la esquina superior izquierda, a un punto negro de unión situado en el lado superior, en la misma vertical que la columna del centro; de ese punto baja un tramo de cable hasta el extremo superior de R_1, y el cable superior sigue hacia la derecha, pasa por la esquina superior derecha y baja hasta el extremo superior de R_2. El extremo inferior de la fuente, el de R_4 y el de R_5 se unen por el cable inferior, que va de la esquina inferior izquierda a la esquina inferior derecha y tiene un punto negro de unión donde llega R_4. Hay cuatro puntos negros en total: el de arriba, b, c y el de abajo. Las tres ventanas son: la izquierda, entre la fuente y la columna del centro; la superior derecha, entre R_1, R_2 y R_3; y la inferior derecha, entre R_3, R_4 y R_5.
+Valores: la fuente lleva a su izquierda el rótulo "24 V". "R_1" y "R_4" a la derecha de sus resistores. "R_2" y "R_5" a la derecha de los suyos. "R_3" debajo de su resistor. En los cinco resistores, el número es un subíndice. Ningún resistor lleva su valor en ohmios en la figura: los valores están en el enunciado.
+Flechas: una sola flecha de corriente, encima del tramo del cable superior que va de la esquina superior izquierda al punto negro de arriba; apunta hacia la derecha (sale de la fuente por arriba); lleva encima el rótulo "I". La I es una letra de cantidad, sin subíndice.
+Etiquetas: todas en horizontal. Las letras de los cuatro nodos: "a" encima del punto negro de arriba, "b" a la izquierda del punto negro b, "c" a la derecha del punto negro c y "d" debajo del punto negro de abajo. La letra "a" va un renglón más arriba que el rótulo "I", para que no se lea junto a él.
+-->
+
+**Paso 1. Busca la delta.** Ningún par de resistores está en serie ni en paralelo: a los nodos $a$, $b$, $c$ y $d$ llegan tres elementos a cada uno, y no hay dos resistores entre los mismos dos nodos. Pero $R_1$, $R_2$ y $R_3$ forman una delta entre $a$, $b$ y $c$. Está girada respecto a la primera figura, y no importa: se reconoce por los nodos, no por la forma. $R_1$ está entre $a$ y $b$, así que es $R_{ab}$. $R_3$ está entre $b$ y $c$: es $R_{bc}$. $R_2$ está entre $c$ y $a$: es $R_{ca}$.
+
+**Paso 2. Calcula la estrella.** La suma de las tres resistencias es $3 + 6 + 9 = 18$, en kiloohmios. Kiloohmios por kiloohmios entre kiloohmios da kiloohmios.
+
+$$ R_a = \frac{3 \cdot 9}{3 + 6 + 9}\ \text{k}\Omega = \frac{27}{18}\ \text{k}\Omega = 1.5\ \text{k}\Omega $$
+
+$$ R_b = \frac{3 \cdot 6}{3 + 6 + 9}\ \text{k}\Omega = \frac{18}{18}\ \text{k}\Omega = 1\ \text{k}\Omega $$
+
+$$ R_c = \frac{6 \cdot 9}{3 + 6 + 9}\ \text{k}\Omega = \frac{54}{18}\ \text{k}\Omega = 3\ \text{k}\Omega $$
+
+**Paso 3. Redibuja el circuito con la estrella.** Quitas $R_1$, $R_2$ y $R_3$. Añades el nodo $n$ y los tres resistores nuevos: 1.5 kΩ de $a$ a $n$, 1 kΩ de $n$ a $b$ y 3 kΩ de $n$ a $c$. La fuente, $R_4$ y $R_5$ no se tocan.
+
+![El mismo circuito después de cambiar la delta por la estrella: un resistor arriba y dos columnas de dos resistores en serie](fig-transformacion-delta-estrella-03.svg)
+<!-- FIGURA:
+Tipo: circuito rectangular con dos ventanas, con una flecha de corriente y las letras de cinco nodos. Mide 340 unidades de ancho. No lleva arco de recorrido ni signos de polaridad fuera de la fuente.
+Elementos: seis elementos. En el lado izquierdo del rectángulo, una fuente de voltaje independiente vertical (círculo con el signo + dentro, en su mitad superior, y el signo − dentro, en su mitad inferior). En el lado superior, un solo resistor horizontal (zigzag), en la mitad izquierda, colocado hacia la derecha de esa mitad, de modo que entre la esquina superior izquierda y su extremo izquierdo queda un tramo de cable con largo suficiente para una flecha; la mitad derecha del lado superior es cable recto, sin elementos. Hay dos columnas verticales que van del lado superior al lado inferior: una en el centro del rectángulo y otra en su lado derecho. Columna del centro: arriba, un resistor vertical (zigzag) que pertenece a la estrella; abajo, otro resistor vertical, R_4; los dos unidos por un tramo corto de cable, sin punto negro. Columna del lado derecho: arriba, un resistor vertical que pertenece a la estrella; abajo, otro resistor vertical, R_5; los dos unidos por un tramo corto de cable, sin punto negro. No hay ningún resistor horizontal entre las dos columnas. El lado inferior es un cable recto, sin elementos. Uniones: el extremo superior de la fuente se une con un cable, pasando por la esquina superior izquierda, al extremo izquierdo del resistor horizontal. El extremo derecho de ese resistor llega a un punto negro de unión, situado en el lado superior, en la misma vertical que la columna del centro: es el nodo central n. De ese punto baja un tramo de cable hasta el extremo superior del resistor de arriba de la columna del centro, y el cable superior sigue hacia la derecha, pasa por la esquina superior derecha y baja hasta el extremo superior del resistor de arriba de la columna del lado derecho. El extremo inferior de la fuente, el de R_4 y el de R_5 se unen por el cable inferior, que va de la esquina inferior izquierda a la esquina inferior derecha y tiene un punto negro de unión donde llega R_4. Hay dos puntos negros en total: n y el de abajo.
+Valores: la fuente lleva a su izquierda el rótulo "24 V". Los tres resistores de la estrella llevan como rótulo su valor, porque sustituyen a otros: "1.5 kΩ" debajo del resistor horizontal; "1 kΩ" a la derecha del resistor de arriba de la columna del centro; "3 kΩ" a la derecha del resistor de arriba de la columna del lado derecho. "R_4" a la derecha del resistor de abajo de la columna del centro y "R_5" a la derecha del resistor de abajo de la columna del lado derecho, con el número como subíndice.
+Flechas: una sola flecha de corriente, encima del tramo del cable superior que va de la esquina superior izquierda al extremo izquierdo del resistor horizontal; apunta hacia la derecha (sale de la fuente por arriba y entra a ese resistor por la izquierda); lleva encima el rótulo "I", sin subíndice.
+Etiquetas: todas en horizontal. Las letras de cinco nodos: "a" junto a la esquina superior izquierda, por fuera del rectángulo; "n" encima del punto negro de arriba; "b" a la izquierda del tramo de cable que une los dos resistores de la columna del centro; "c" a la derecha del tramo de cable que une los dos resistores de la columna del lado derecho; y "d" debajo del punto negro de abajo. La letra "a" va un renglón más arriba que el rótulo "I", para que no se lea junto a él.
+-->
+
+**Paso 4. Simplifica con series y paralelos.** Ahora al nodo $b$ llegan solo el resistor de 1 kΩ y $R_4$: están en serie. En el nodo $c$ pasa lo mismo con el de 3 kΩ y $R_5$.
+
+$$ 1\ \text{k}\Omega + 4\ \text{k}\Omega = 5\ \text{k}\Omega \qquad 3\ \text{k}\Omega + 2\ \text{k}\Omega = 5\ \text{k}\Omega $$
+
+Esos dos resistores de 5 kΩ quedan entre $n$ y $d$: están en paralelo.
+
+$$ \frac{5 \cdot 5}{5 + 5}\ \text{k}\Omega = 2.5\ \text{k}\Omega $$
+
+Y ese resistor queda en serie con el de 1.5 kΩ:
+
+$$ R_{\text{eq}} = 1.5\ \text{k}\Omega + 2.5\ \text{k}\Omega = 4\ \text{k}\Omega $$
+
+**Paso 5. Calcula la corriente.** Voltios entre kiloohmios da miliamperios.
+
+$$ I = \frac{24\ \text{V}}{4\ \text{k}\Omega} = 6\ \text{mA} $$
+
+**Comprobación.** Revisa el resultado en el circuito original, con sus propios resistores. En el circuito con la estrella, los 6 mA llegan a $n$ y se reparten entre dos ramas iguales, de 5 kΩ: van 3 mA por cada una. Esas corrientes bajan por $R_4$ y por $R_5$, que son los mismos en los dos circuitos. Sus voltajes, con el + arriba, son:
+
+$$ 3\ \text{mA} \cdot 4\ \text{k}\Omega = 12\ \text{V} \qquad 3\ \text{mA} \cdot 2\ \text{k}\Omega = 6\ \text{V} $$
+
+Ahora el circuito original. La ley de voltajes de Kirchhoff (LVK) en el lazo a-b-d-a dice que $R_1$ tiene $24\ \text{V} - 12\ \text{V} = 12\ \text{V}$, y en el lazo a-c-d-a, que $R_2$ tiene $24\ \text{V} - 6\ \text{V} = 18\ \text{V}$, los dos con el + arriba. Por $R_1$ bajan $\dfrac{12\ \text{V}}{3\ \text{k}\Omega} = 4\ \text{mA}$ y por $R_2$ bajan $\dfrac{18\ \text{V}}{9\ \text{k}\Omega} = 2\ \text{mA}$. La ley de corrientes de Kirchhoff (LCK) en el nodo $a$ pide que la fuente ponga $4\ \text{mA} + 2\ \text{mA} = 6\ \text{mA}$. Coincide con $I$.
+
+**Respuesta:** $\boxed{R_{\text{eq}} = 4\ \text{k}\Omega}$ e $\boxed{I = 6\ \text{mA}}$
+
+### Ejemplo 2. De estrella a delta
+
+**Enunciado.** Una estrella tiene $R_a$ de 1.5 kΩ, $R_b$ de 1 kΩ y $R_c$ de 3 kΩ. Calcula la delta equivalente.
+
+**Paso 1. Calcula la suma de los tres productos.** Solo con los números:
+
+$$ 1.5 \cdot 1 + 1 \cdot 3 + 3 \cdot 1.5 = 1.5 + 3 + 4.5 = 9 $$
+
+**Paso 2. Divide entre el resistor que no toca los dos nodos.** Kiloohmios por kiloohmios entre kiloohmios da kiloohmios.
+
+$$ R_{ab} = \frac{9}{3}\ \text{k}\Omega = 3\ \text{k}\Omega \qquad R_{bc} = \frac{9}{1.5}\ \text{k}\Omega = 6\ \text{k}\Omega \qquad R_{ca} = \frac{9}{1}\ \text{k}\Omega = 9\ \text{k}\Omega $$
+
+**Comprobación.** Esta estrella es la que salió en el ejemplo 1, y la delta que acabas de calcular es la de partida: 3 kΩ entre $a$ y $b$, 6 kΩ entre $b$ y $c$ y 9 kΩ entre $c$ y $a$. Ir y volver deja todo como estaba.
+
+**Respuesta:** $\boxed{R_{ab} = 3\ \text{k}\Omega}$, $\boxed{R_{bc} = 6\ \text{k}\Omega}$ y $\boxed{R_{ca} = 9\ \text{k}\Omega}$
+
+## Errores comunes
+
+:::cuidado
+- **Cruzar los resistores del producto.** Para $R_a$ van los dos de la delta que llegan al nodo $a$. Si pones $R_{bc}$, que no lo toca, calculaste otro resistor.
+- **Dejar un resistor de la delta en el circuito.** La estrella sustituye a los tres. Al redibujar, ninguno de los tres queda.
+- **Olvidar el nodo central.** La estrella trae un nodo nuevo, $n$, que antes no existía. Los nodos $a$, $b$ y $c$ siguen donde estaban, con todo lo demás que tenían conectado.
+- **Buscar en la estrella las corrientes de la delta.** Los resistores de la estrella no son los de la delta con otro nombre. Para conocer la corriente de un resistor de la delta vuelves al circuito original.
+- **Transformar sin necesidad.** Si ya hay algo en serie o en paralelo, empieza por ahí. La transformación es para cuando no queda otra salida.
+- **Mezclar prefijos.** En una misma fórmula, todas las resistencias van en ohmios o todas en kiloohmios.
+:::
+
+## En la práctica
+
+:::practica
+La red eléctrica que alimenta fábricas y edificios grandes suele llevar la energía por tres cables. Los equipos que se conectan a esos tres cables, como muchos motores, lo hacen en delta o en estrella, y para pasar de una forma a la otra en los cálculos se usan estas mismas fórmulas.
+
+Con esta lección termina la Unidad 1. Ya puedes simplificar circuitos de resistores que antes no tenían por dónde empezar. En la Unidad 2 verás métodos que resuelven un circuito sin simplificarlo, escribiendo las leyes de Kirchhoff de forma ordenada. El primero es el análisis nodal.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+Usa la delta y la estrella de la primera figura. Calcula $R_a$, $R_b$ y $R_c$ en cada caso.
+
+a) Los tres resistores de la delta son de 6 kΩ.
+
+b) $R_{ab}$ es de 100 Ω, $R_{bc}$ es de 300 Ω y $R_{ca}$ es de 600 Ω.
+
+:::solucion
+**Paso 1.** Para el literal a), las tres resistencias son iguales, así que cada resistor de la estrella vale la tercera parte.
+
+$$ R_a = R_b = R_c = \frac{6\ \text{k}\Omega}{3} = 2\ \text{k}\Omega $$
+
+**Paso 2.** Para el literal b), la suma de las tres resistencias es $100 + 300 + 600 = 1000$, en ohmios. Arriba va el producto de los dos resistores que llegan a cada nodo. Dividir entre 1000 es mover el punto decimal tres lugares. Ohmios por ohmios entre ohmios da ohmios.
+
+$$ R_a = \frac{100 \cdot 600}{100 + 300 + 600}\ \Omega = 60\ \Omega $$
+
+$$ R_b = \frac{100 \cdot 300}{100 + 300 + 600}\ \Omega = 30\ \Omega $$
+
+$$ R_c = \frac{300 \cdot 600}{100 + 300 + 600}\ \Omega = 180\ \Omega $$
+
+**Comprobación.** Para el literal a), la fórmula completa da lo mismo: $\dfrac{6 \cdot 6}{6 + 6 + 6}\ \text{k}\Omega = \dfrac{36}{18}\ \text{k}\Omega = 2\ \text{k}\Omega$.
+
+Para el literal b), compara la resistencia entre $a$ y $b$ en las dos conexiones, con $c$ sin conectar. En la delta, $R_{ab}$ queda en paralelo con la serie de $R_{bc}$ y $R_{ca}$, que son $300\ \Omega + 600\ \Omega = 900\ \Omega$:
+
+$$ \frac{100 \cdot 900}{100 + 900}\ \Omega = 90\ \Omega $$
+
+En la estrella quedan $R_a$ y $R_b$ en serie: $60\ \Omega + 30\ \Omega = 90\ \Omega$. Coinciden.
+
+**Respuesta:** a) $\boxed{R_a = R_b = R_c = 2\ \text{k}\Omega}$ b) $\boxed{R_a = 60\ \Omega}$, $\boxed{R_b = 30\ \Omega}$ y $\boxed{R_c = 180\ \Omega}$
+:::
+
+### Ejercicio 2 (nivel 2)
+
+Una estrella como la de la primera figura tiene $R_a$ de 2 kΩ, $R_b$ de 3 kΩ y $R_c$ de 6 kΩ. Calcula la delta equivalente.
+
+:::solucion
+**Paso 1.** Calcula la suma de los tres productos, solo con los números.
+
+$$ 2 \cdot 3 + 3 \cdot 6 + 6 \cdot 2 = 6 + 18 + 12 = 36 $$
+
+**Paso 2.** Divide entre el resistor de la estrella que no toca los dos nodos: $R_c$ para $R_{ab}$, $R_a$ para $R_{bc}$ y $R_b$ para $R_{ca}$. Kiloohmios por kiloohmios entre kiloohmios da kiloohmios.
+
+$$ R_{ab} = \frac{36}{6}\ \text{k}\Omega = 6\ \text{k}\Omega \qquad R_{bc} = \frac{36}{2}\ \text{k}\Omega = 18\ \text{k}\Omega \qquad R_{ca} = \frac{36}{3}\ \text{k}\Omega = 12\ \text{k}\Omega $$
+
+**Comprobación.** Vuelve de la delta a la estrella. La suma de las tres resistencias es $6 + 18 + 12 = 36$, en kiloohmios.
+
+$$ R_a = \frac{6 \cdot 12}{36}\ \text{k}\Omega = 2\ \text{k}\Omega \qquad R_b = \frac{6 \cdot 18}{36}\ \text{k}\Omega = 3\ \text{k}\Omega \qquad R_c = \frac{18 \cdot 12}{36}\ \text{k}\Omega = 6\ \text{k}\Omega $$
+
+Sale la estrella del enunciado.
+
+**Respuesta:** $\boxed{R_{ab} = 6\ \text{k}\Omega}$, $\boxed{R_{bc} = 18\ \text{k}\Omega}$ y $\boxed{R_{ca} = 12\ \text{k}\Omega}$
+:::
+
+### Ejercicio 3 (nivel 3)
+
+En el circuito de la figura, la fuente es de 30 V, $R_1$ es de 4 kΩ, $R_2$ es de 6 kΩ, $R_3$ es de 6 kΩ, $R_4$ es de 9 kΩ y $R_5$ es de 3 kΩ. Transforma la delta que forman $R_3$, $R_4$ y $R_5$.
+
+a) Calcula la resistencia equivalente de los cinco resistores.
+
+b) Calcula $I$.
+
+c) Calcula $I_3$.
+
+![Un circuito con una fuente de 30 V y cinco resistores, con cuatro corrientes y el voltaje del resistor del medio marcados](fig-transformacion-delta-estrella-e3.svg)
+<!-- FIGURA:
+Tipo: circuito rectangular con tres ventanas, con cuatro flechas de corriente, la polaridad de un resistor y las letras de los cuatro nodos. Mide 340 unidades de ancho. No lleva arco de recorrido.
+Elementos: seis elementos. En el lado izquierdo del rectángulo, una fuente de voltaje independiente vertical (círculo con el signo + dentro, en su mitad superior, y el signo − dentro, en su mitad inferior). El lado superior y el lado inferior son cables rectos, sin elementos. Hay dos columnas verticales que van del lado superior al lado inferior: una en el centro del rectángulo y otra en su lado derecho. Columna del centro: arriba, un resistor vertical (zigzag), R_1; abajo, otro resistor vertical, R_4; entre los dos, un punto negro de unión, que es el nodo b. Columna del lado derecho: arriba, un resistor vertical, R_2; abajo, otro resistor vertical, R_5; entre los dos, un punto negro de unión, que es el nodo c, a la misma altura que el nodo b. Entre los puntos negros b y c, un resistor horizontal (zigzag), R_3, colocado hacia la derecha, de modo que entre el punto negro b y su extremo izquierdo queda un tramo de cable con largo suficiente para una flecha. Uniones: el extremo superior de la fuente se une con un cable, pasando por la esquina superior izquierda, a un punto negro de unión situado en el lado superior, en la misma vertical que la columna del centro; de ese punto baja un tramo de cable hasta el extremo superior de R_1, con largo suficiente para una flecha, y el cable superior sigue hacia la derecha, pasa por la esquina superior derecha y baja hasta el extremo superior de R_2 por un tramo vertical con largo suficiente para una flecha. El extremo inferior de la fuente, el de R_4 y el de R_5 se unen por el cable inferior, que va de la esquina inferior izquierda a la esquina inferior derecha y tiene un punto negro de unión donde llega R_4. Hay cuatro puntos negros en total: el de arriba, b, c y el de abajo.
+Valores: la fuente lleva a su izquierda el rótulo "30 V". "R_1" y "R_4" a la derecha de sus resistores, a la altura de la mitad de cada uno. "R_2" y "R_5" a la derecha de los suyos. "R_3" debajo de su resistor. En los cinco resistores, el número es un subíndice. Ningún resistor lleva su valor en ohmios en la figura: los valores están en el enunciado.
+Flechas: cuatro flechas de corriente, cada una en el tramo de cable que pertenece solo a su rama. Primera: encima del tramo del cable superior que va de la esquina superior izquierda al punto negro de arriba; apunta hacia la derecha, hacia ese punto (sale de la fuente por arriba); lleva encima el rótulo "I", sin subíndice. Segunda: sobre el tramo vertical que va del punto negro de arriba al extremo superior de R_1; apunta hacia abajo (entra a R_1 por arriba); lleva a su derecha el rótulo "I_1". Tercera: sobre el tramo vertical que va de la esquina superior derecha al extremo superior de R_2; apunta hacia abajo (entra a R_2 por arriba); lleva a su izquierda el rótulo "I_2", porque a la derecha queda el borde de la figura. Cuarta: encima del tramo que va del punto negro b al extremo izquierdo de R_3; apunta hacia la derecha, alejándose del punto negro b (sale del nodo b y entra a R_3 por la izquierda); lleva encima el rótulo "I_3". En I_1, I_2 e I_3, la I es una letra de cantidad y el número es un subíndice. R_4 y R_5 no llevan flecha.
+Etiquetas: todas en horizontal. Encima de R_3, el signo + sobre su terminal izquierdo y el signo − sobre su terminal derecho, con "V_3" entre ambos; la V es una letra de cantidad y el 3 es un subíndice. Los demás resistores no llevan signos de polaridad. Las letras de los cuatro nodos: "a" encima del punto negro de arriba, "b" a la izquierda del punto negro b, "c" a la derecha del punto negro c y "d" debajo del punto negro de abajo. La letra "a" va un renglón más arriba que el rótulo "I", para que no se lea junto a él.
+-->
+
+:::solucion
+**Paso 1.** Ponle nombre a la delta. Está entre los nodos $b$, $c$ y $d$, y se reconoce por los nodos, no por la forma. $R_3$ está entre $b$ y $c$: es $R_{bc}$, de 6 kΩ. $R_5$ está entre $c$ y $d$: es $R_{cd}$, de 3 kΩ. $R_4$ está entre $d$ y $b$: es $R_{db}$, de 9 kΩ. La estrella tendrá $R_b$, $R_c$ y $R_d$, unidos en un nodo nuevo, $n$.
+
+**Paso 2.** Calcula la estrella. La suma de las tres resistencias es $6 + 3 + 9 = 18$, en kiloohmios. Para cada nodo, arriba va el producto de los dos resistores de la delta que llegan a él. Kiloohmios por kiloohmios entre kiloohmios da kiloohmios.
+
+$$ R_b = \frac{6 \cdot 9}{6 + 3 + 9}\ \text{k}\Omega = \frac{54}{18}\ \text{k}\Omega = 3\ \text{k}\Omega $$
+
+$$ R_c = \frac{6 \cdot 3}{6 + 3 + 9}\ \text{k}\Omega = \frac{18}{18}\ \text{k}\Omega = 1\ \text{k}\Omega $$
+
+$$ R_d = \frac{3 \cdot 9}{6 + 3 + 9}\ \text{k}\Omega = \frac{27}{18}\ \text{k}\Omega = 1.5\ \text{k}\Omega $$
+
+**Paso 3.** Redibuja y simplifica. Sin la delta, al nodo $b$ llegan solo $R_1$ y el resistor de 3 kΩ: están en serie. Al nodo $c$ llegan solo $R_2$ y el de 1 kΩ: también.
+
+$$ 4\ \text{k}\Omega + 3\ \text{k}\Omega = 7\ \text{k}\Omega \qquad 6\ \text{k}\Omega + 1\ \text{k}\Omega = 7\ \text{k}\Omega $$
+
+Esos dos resistores de 7 kΩ quedan entre $a$ y $n$: están en paralelo.
+
+$$ \frac{7 \cdot 7}{7 + 7}\ \text{k}\Omega = 3.5\ \text{k}\Omega $$
+
+**Paso 4.** Para el literal a), suma el resistor de 1.5 kΩ, que va de $n$ a $d$ y queda en serie.
+
+$$ R_{\text{eq}} = 3.5\ \text{k}\Omega + 1.5\ \text{k}\Omega = 5\ \text{k}\Omega $$
+
+**Paso 5.** Para el literal b), usa el circuito equivalente. Voltios entre kiloohmios da miliamperios.
+
+$$ I = \frac{30\ \text{V}}{5\ \text{k}\Omega} = 6\ \text{mA} $$
+
+**Paso 6.** Para el literal c), calcula primero $I_1$ e $I_2$. En el circuito con la estrella, $I$ se reparte en el nodo $a$ entre dos ramas iguales, de 7 kΩ, así que van 3 mA por cada una. $R_1$ y $R_2$ son los mismos en los dos circuitos:
+
+$$ I_1 = 3\ \text{mA} \qquad I_2 = 3\ \text{mA} $$
+
+**Paso 7.** Vuelve al circuito original y calcula los voltajes de $R_1$ y de $R_2$, con el + arriba, que es por donde entran sus flechas. Miliamperios por kiloohmios da voltios.
+
+$$ V_1 = 3\ \text{mA} \cdot 4\ \text{k}\Omega = 12\ \text{V} \qquad V_2 = 3\ \text{mA} \cdot 6\ \text{k}\Omega = 18\ \text{V} $$
+
+**Paso 8.** Escribe la LVK en el lazo a-b-c-a. Sales de $a$. A $R_1$ entras por arriba, su terminal +: $V_1$ baja. A $R_3$ entras por la izquierda, su terminal +: $V_3$ baja. A $R_2$ entras por abajo, su terminal −: $V_2$ sube.
+
+$$ V_2 = V_1 + V_3 \qquad 18\ \text{V} = 12\ \text{V} + V_3 \qquad V_3 = 6\ \text{V} $$
+
+**Paso 9.** Calcula $I_3$ con la ley de Ohm. Su flecha entra a $R_3$ por la izquierda, que es su terminal +.
+
+$$ I_3 = \frac{6\ \text{V}}{6\ \text{k}\Omega} = 1\ \text{mA} $$
+
+**Comprobación.** Completa el circuito original. La LCK en el nodo $b$ dice que por $R_4$ bajan $3\ \text{mA} - 1\ \text{mA} = 2\ \text{mA}$, y en el nodo $c$, que por $R_5$ bajan $3\ \text{mA} + 1\ \text{mA} = 4\ \text{mA}$. Sus voltajes, con el + arriba, son $2\ \text{mA} \cdot 9\ \text{k}\Omega = 18\ \text{V}$ y $4\ \text{mA} \cdot 3\ \text{k}\Omega = 12\ \text{V}$. La LVK se cumple en los dos lazos que pasan por la fuente:
+
+$$ 30\ \text{V} = 12\ \text{V} + 18\ \text{V} \qquad 30\ \text{V} = 18\ \text{V} + 12\ \text{V} $$
+
+Las potencias también cuadran. La fuente entrega $30\ \text{V} \cdot 6\ \text{mA} = 180\ \text{mW}$, y los cinco resistores disipan, de $R_1$ a $R_5$:
+
+$$ (3\ \text{mA})^{2} \cdot 4\ \text{k}\Omega = 36\ \text{mW} \qquad (3\ \text{mA})^{2} \cdot 6\ \text{k}\Omega = 54\ \text{mW} \qquad (1\ \text{mA})^{2} \cdot 6\ \text{k}\Omega = 6\ \text{mW} $$
+
+$$ (2\ \text{mA})^{2} \cdot 9\ \text{k}\Omega = 36\ \text{mW} \qquad (4\ \text{mA})^{2} \cdot 3\ \text{k}\Omega = 48\ \text{mW} $$
+
+$$ 36\ \text{mW} + 54\ \text{mW} + 6\ \text{mW} + 36\ \text{mW} + 48\ \text{mW} = 180\ \text{mW} $$
+
+**Respuesta:** a) $\boxed{R_{\text{eq}} = 5\ \text{k}\Omega}$ b) $\boxed{I = 6\ \text{mA}}$ c) $\boxed{I_3 = 1\ \text{mA}}$
+:::
+
+## Resumen
+
+- Una conexión delta tiene tres resistores entre tres nodos. Una conexión estrella tiene tres resistores que van de esos nodos a un nodo central, $n$.
+- Se pueden cambiar una por la otra sin que el resto del circuito lo note. Los nodos $a$, $b$ y $c$ no se mueven.
+- De delta a estrella: el producto de los dos resistores que llegan al nodo, entre la suma de los tres.
+- De estrella a delta: la suma de los tres productos, entre el resistor que no toca los dos nodos.
+- Sirve para simplificar circuitos donde no hay nada en serie ni en paralelo. Después del cambio se sigue con series y paralelos.

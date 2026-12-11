@@ -1,0 +1,171 @@
+# Series y sumas parciales
+
+Sumar infinitos números parece imposible: nunca terminarías. En esta lección aprendes qué significa de verdad esa suma, cuándo da un número y cómo calcularla en un caso especial, el de las series telescópicas.
+
+## La idea
+
+No puedes sumar infinitos números uno por uno, pero sí puedes sumar los primeros, después uno más, y otro más. Cada una de esas sumas es un número, y juntas forman una sucesión. Si esa sucesión de sumas se acerca a un valor, ese valor es lo que llamamos la suma infinita.
+
+:::analogia
+Piensa en llenar un vaso con gotas que cada vez son más pequeñas. Después de cada gota miras el nivel. Si el nivel se acerca a una marca sin pasarla, esa marca es el total de agua de todas las gotas, aunque nunca dejen de caer.
+:::
+
+![Sumas parciales que se acercan a 1](fig-series-y-sumas-parciales-01.svg)
+<!-- FIGURA:
+Tipo: gráfica, ancho 340. Eje horizontal n de 0 a 8.5, eje vertical de 0 a 1.2, sin unidad. Marcas en n = 1, 2, ..., 8 y en 0.5 y 1 del eje vertical, con números.
+Elementos: ocho puntos rellenos, sueltos (no unidos por ninguna línea), en (1, 0.5), (2, 0.667), (3, 0.75), (4, 0.8), (5, 0.833), (6, 0.857), (7, 0.875) y (8, 0.889). La recta horizontal y = 1 en línea discontinua, de n = 0 a n = 8.5.
+Valores: ninguno aparte de los puntos.
+Flechas: ninguna.
+Etiquetas: "n" junto al extremo derecho del eje horizontal; "Sₙ", con la n como subíndice, encima del extremo superior del eje vertical. "y = 1" encima de la recta discontinua, junto a su extremo derecho.
+-->
+
+## Cómo se escribe
+
+Una **serie** es la suma de los términos de una sucesión:
+
+$$ \sum_{n=1}^{\infty} a_n = a_1 + a_2 + a_3 + \cdots $$
+
+Su **suma parcial** número $n$ es la suma de los primeros $n$ términos:
+
+$$ S_n = \sum_{k=1}^{n} a_k = a_1 + a_2 + \cdots + a_n $$
+
+Dentro de la suma parcial el índice se llama $k$, para no repetir la $n$ que dice dónde se corta.
+
+:::idea
+La serie **converge** si la sucesión de sumas parciales $S_n$ tiene límite $S$, y entonces $S$ es la **suma de la serie**. Si $S_n$ no tiene límite, la serie **diverge**.
+:::
+
+No confundas las dos sucesiones que aparecen: la de los términos, $a_n$, y la de las sumas parciales, $S_n$. Si conoces $S_n$, recuperas cada término restando: $a_n = S_n - S_{n-1}$.
+
+**Linealidad.** Si $\sum a_n$ y $\sum b_n$ convergen, entonces $\sum (a_n + b_n) = \sum a_n + \sum b_n$ y $\sum c\,a_n = c \sum a_n$ para cualquier número $c$.
+
+**Serie telescópica.** Es una serie cuyos términos se escriben como una resta, $a_n = b_n - b_{n+1}$. Al sumar, casi todo se cancela, como un catalejo que se pliega: $S_n = b_1 - b_{n+1}$. Las fracciones parciales suelen dejar el término así.
+
+## Ejemplo guiado
+
+### Ejemplo 1. Una telescópica
+
+**Enunciado.** Halla la suma de $\displaystyle\sum_{n=1}^{\infty} \frac{1}{n(n + 1)}$.
+
+**Paso 1. Fracciones parciales.** $\dfrac{1}{n(n + 1)} = \dfrac{1}{n} - \dfrac{1}{n + 1}$.
+
+**Paso 2. Suma parcial.** $S_n = \left(1 - \tfrac12\right) + \left(\tfrac12 - \tfrac13\right) + \cdots + \left(\tfrac1n - \tfrac{1}{n + 1}\right) = 1 - \dfrac{1}{n + 1}$. Son los puntos de la figura.
+
+**Paso 3. Límite.** $S_n \to 1$.
+
+**Comprobación.** $S_3 = \tfrac12 + \tfrac16 + \tfrac1{12} = \tfrac{9}{12} = \tfrac34$, y la fórmula da $1 - \tfrac14 = \tfrac34$.
+
+**Respuesta:** $\boxed{\displaystyle\sum_{n=1}^{\infty} \frac{1}{n(n + 1)} = 1}$
+
+### Ejemplo 2. Dos que divergen
+
+**Enunciado.** Decide si convergen $\sum_{n=1}^{\infty} 1$ y $\sum_{n=1}^{\infty} (-1)^n$.
+
+**Paso 1.** En la primera, $S_n = n$, que crece sin tope: diverge.
+
+**Paso 2.** En la segunda, $S_1 = -1$, $S_2 = 0$, $S_3 = -1$, $S_4 = 0$, … Las sumas parciales saltan y no tienen límite: diverge.
+
+**Comprobación.** $S_{100} = 100$ en la primera; en la segunda $S_{100} = 0$ y $S_{101} = -1$.
+
+**Respuesta:** $\boxed{\text{Las dos divergen}}$
+
+## Errores comunes
+
+:::cuidado
+- **Confundir $a_n$ con $S_n$.** En el ejemplo 1, $a_n \to 0$ pero la suma es 1. La serie trata del límite de $S_n$.
+- **Cancelar mal en una telescópica.** Escribe tres o cuatro términos para ver qué sobrevive, sobre todo si la resta salta de dos en dos.
+- **Reordenar o agrupar una serie que diverge.** Agrupando $(-1 + 1) + (-1 + 1) + \cdots$ parece dar 0, pero la serie diverge. Solo se agrupa cuando ya sabes que converge.
+:::
+
+## En la práctica
+
+:::practica
+Un programa de cálculo simbólico calcula sumas parciales y, a veces, la suma exacta de una serie. Sirve para comprobar tu resultado, pero no reemplaza saber si la serie converge: con muchos términos, una serie que diverge muy despacio puede parecer quieta.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+Calcula $S_1$, $S_2$, $S_3$ y $S_4$ de $\displaystyle\sum_{n=1}^{\infty} \frac{1}{n^2}$.
+
+:::solucion
+**Paso 1.** $S_1 = 1$ y $S_2 = 1 + \dfrac14 = \dfrac54$.
+
+**Paso 2.** $S_3 = \dfrac54 + \dfrac19 = \dfrac{45 + 4}{36} = \dfrac{49}{36}$ y $S_4 = \dfrac{49}{36} + \dfrac{1}{16} = \dfrac{196 + 9}{144} = \dfrac{205}{144}$.
+
+**Comprobación.** $\dfrac{205}{144} \approx 1.424$, y $1 + 0.25 + 0.111 + 0.0625 \approx 1.424$.
+
+**Respuesta:** $\boxed{1,\ \tfrac54,\ \tfrac{49}{36},\ \tfrac{205}{144}}$
+:::
+
+### Ejercicio 2 (nivel 1)
+
+Las sumas parciales de una serie son $S_n = \dfrac{3n}{n + 2}$. Halla la suma de la serie, $a_1$ y $a_3$.
+
+:::solucion
+**Paso 1.** $S_n \to 3$: la serie converge y su suma es 3.
+
+**Paso 2.** $a_1 = S_1 = 1$.
+
+**Paso 3.** $a_3 = S_3 - S_2 = \dfrac95 - \dfrac64 = \dfrac{18 - 15}{10} = \dfrac{3}{10}$.
+
+**Comprobación.** $S_3 = a_1 + a_2 + a_3$ con $a_2 = S_2 - S_1 = \tfrac12$: $1 + \tfrac12 + \tfrac3{10} = \tfrac95$.
+
+**Respuesta:** $\boxed{S = 3,\ a_1 = 1,\ a_3 = \tfrac{3}{10}}$
+:::
+
+### Ejercicio 3 (nivel 2)
+
+Halla la suma de $\displaystyle\sum_{n=1}^{\infty} \frac{1}{(2n - 1)(2n + 1)}$.
+
+:::solucion
+**Paso 1.** $\dfrac{1}{(2n - 1)(2n + 1)} = \dfrac12\left(\dfrac{1}{2n - 1} - \dfrac{1}{2n + 1}\right)$.
+
+**Paso 2.** $S_n = \dfrac12\left(1 - \tfrac13 + \tfrac13 - \tfrac15 + \cdots - \dfrac{1}{2n + 1}\right) = \dfrac12\left(1 - \dfrac{1}{2n + 1}\right)$.
+
+**Paso 3.** $S_n \to \dfrac12$.
+
+**Comprobación.** $S_2 = \tfrac13 + \tfrac1{15} = \tfrac{6}{15} = \tfrac25$, y la fórmula da $\tfrac12 \cdot \tfrac45 = \tfrac25$.
+
+**Respuesta:** $\boxed{\dfrac12}$
+:::
+
+### Ejercicio 4 (nivel 2)
+
+¿Converge $\displaystyle\sum_{n=1}^{\infty} \ln\frac{n}{n + 1}$?
+
+:::solucion
+**Paso 1.** $\ln\dfrac{n}{n + 1} = \ln n - \ln(n + 1)$: es telescópica.
+
+**Paso 2.** $S_n = \ln 1 - \ln(n + 1) = -\ln(n + 1)$.
+
+**Paso 3.** $-\ln(n + 1) \to -\infty$: no tiene límite.
+
+**Comprobación.** $S_2 = \ln\tfrac12 + \ln\tfrac23 = \ln\tfrac13 = -\ln 3$, y la fórmula da $-\ln 3$.
+
+**Respuesta:** $\boxed{\text{Diverge}}$
+:::
+
+### Ejercicio 5 (nivel 3)
+
+Halla la suma de $\displaystyle\sum_{n=1}^{\infty} \frac{2}{(n + 1)(n + 3)}$.
+
+:::solucion
+**Paso 1.** $\dfrac{2}{(n + 1)(n + 3)} = \dfrac{1}{n + 1} - \dfrac{1}{n + 3}$. La resta salta de dos en dos.
+
+**Paso 2.** Escribe los primeros términos: $\left(\tfrac12 - \tfrac14\right) + \left(\tfrac13 - \tfrac15\right) + \left(\tfrac14 - \tfrac16\right) + \left(\tfrac15 - \tfrac17\right) + \cdots$. Sobreviven $\tfrac12$ y $\tfrac13$ al principio, y al final $-\dfrac{1}{n + 2} - \dfrac{1}{n + 3}$.
+
+**Paso 3.** $S_n = \dfrac12 + \dfrac13 - \dfrac{1}{n + 2} - \dfrac{1}{n + 3} \to \dfrac56$.
+
+**Comprobación.** $S_2 = \tfrac{2}{8} + \tfrac{2}{15} = \tfrac{23}{60}$, y la fórmula da $\tfrac56 - \tfrac14 - \tfrac15 = \tfrac{50 - 15 - 12}{60} = \tfrac{23}{60}$.
+
+**Respuesta:** $\boxed{\dfrac56}$
+:::
+
+## Resumen
+
+- Una serie $\sum a_n$ es la suma de infinitos términos; $S_n$ es la suma de los primeros $n$.
+- La serie converge si $S_n$ tiene límite $S$, que es su suma; si no, diverge.
+- $a_n = S_n - S_{n-1}$, y la linealidad deja sumar series término a término y sacar constantes.
+- En una telescópica, $a_n = b_n - b_{n+1}$, casi todo se cancela y $S_n$ sale en una fórmula.

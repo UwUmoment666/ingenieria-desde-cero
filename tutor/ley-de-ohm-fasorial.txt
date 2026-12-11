@@ -1,0 +1,265 @@
+# Ley de Ohm fasorial
+
+Ya tienes las dos piezas: el fasor, que resume una sinusoide, y la impedancia, que une el fasor del voltaje con el de la corriente en cada elemento. En esta lección se juntan. Con ellas, un circuito de corriente alterna (AC) se resuelve con las mismas leyes que uno de corriente continua (DC).
+
+## La idea
+
+En las Unidades 1 y 2 resolviste circuitos de resistores con la ley de Ohm, las dos leyes de Kirchhoff, las combinaciones en serie y en paralelo y los divisores. Todo eso salía de dos hechos: cada resistor cumple $V = R \cdot I$, y las corrientes de un nodo y los voltajes de un lazo cumplen las leyes de Kirchhoff.
+
+En estado sinusoidal estable, los dos hechos se repiten con otros números. Cada elemento cumple $\mathbf{V} = \mathbf{Z} \cdot \mathbf{I}$, y los fasores cumplen las leyes de Kirchhoff. Así que todo lo que salía de ahí vale otra vez. Cambia la clase de número, que ahora es complejo. Las leyes no cambian.
+
+:::analogia
+Es como un juego de mesa al que le cambian las fichas. Las reglas son las de siempre: cómo se mueve, cuándo se gana. Si ya sabías jugar, sigues sabiendo. Solo tienes que acostumbrarte a las fichas nuevas, que aquí son los números complejos.
+:::
+
+## Cómo se escribe
+
+### La ley de Ohm con fasores
+
+Es la definición de la impedancia, despejada:
+
+$$ \mathbf{V} = \mathbf{Z} \cdot \mathbf{I} $$
+
+- $\mathbf{V}$ es el fasor del voltaje del elemento, en voltios (V).
+- $\mathbf{Z}$ es su impedancia, en ohmios (Ω).
+- $\mathbf{I}$ es el fasor de su corriente, en amperios (A).
+
+Vale con la convención pasiva de signos: la flecha de la corriente entra por el terminal +. Los otros dos despejes son $\mathbf{I} = \dfrac{\mathbf{V}}{\mathbf{Z}}$ y $\mathbf{Z} = \dfrac{\mathbf{V}}{\mathbf{I}}$.
+
+### Las leyes de Kirchhoff con fasores
+
+La ley de corrientes de Kirchhoff (LCK) y la ley de voltajes de Kirchhoff (LVK) valen en cada instante, también cuando las corrientes y los voltajes son sinusoides. Y en "Fasores" viste que sumar sinusoides de la misma frecuencia es sumar sus fasores. Por eso las dos leyes se escriben igual, con fasores:
+
+- LCK: en un nodo, la suma de los fasores de las corrientes que entran es igual a la suma de los fasores de las que salen.
+- LVK: al recorrer un lazo, los fasores de los voltajes suman cero, con los mismos signos de siempre.
+
+### El circuito en el dominio de la frecuencia
+
+Para usar todo esto, el circuito se vuelve a dibujar. Cada fuente sinusoidal se cambia por su fasor y cada elemento, por su impedancia, calculada con la frecuencia de la fuente. Las flechas y los signos + y − no se mueven.
+
+![Un circuito en serie con un resistor y un inductor, en el dominio del tiempo y en el dominio de la frecuencia](fig-ley-de-ohm-fasorial-01.svg)
+<!-- FIGURA:
+Tipo: dos circuitos rectangulares de una sola ventana, apilados, uno debajo del otro, cada uno con un rótulo encima. Es el mismo circuito en los dos dominios. No llevan signo "=" entre los dos. Mide 340 unidades de ancho. Ninguno lleva arco de recorrido.
+Elementos: los dos circuitos tienen el mismo tamaño y los mismos tres elementos en los mismos lugares, alineados en vertical. En el lado izquierdo del rectángulo, una fuente de voltaje independiente vertical (círculo con el signo + dentro, en su mitad superior, y el signo − dentro, en su mitad inferior). En el lado superior, un resistor horizontal (zigzag), colocado hacia la derecha del lado superior, de modo que entre la esquina superior izquierda y el extremo izquierdo del resistor queda un tramo de cable con largo suficiente para una flecha. En el lado derecho, un inductor vertical (cuatro semicírculos seguidos, uno debajo del otro y todos hacia la derecha). El lado inferior es un cable recto, sin elementos. Uniones: el extremo superior de la fuente se une con un cable, pasando por la esquina superior izquierda, al extremo izquierdo del resistor. El extremo derecho del resistor se une con un cable, pasando por la esquina superior derecha, al extremo superior del inductor. El extremo inferior del inductor se une por el cable inferior, pasando por las dos esquinas de abajo, al extremo inferior de la fuente. No hay ningún punto negro de unión.
+Valores: Circuito de arriba: la fuente lleva a su izquierda el rótulo "10 cos(10000t) V"; el resistor lleva debajo "3 kΩ"; el inductor lleva a su derecha "400 mH". Circuito de abajo: la fuente lleva a su izquierda el rótulo "10∠0° V"; el resistor lleva debajo "3 kΩ"; el inductor lleva a su derecha "j4 kΩ".
+Flechas: una en cada circuito, en el mismo lugar: encima del tramo del cable superior que va de la esquina superior izquierda al extremo izquierdo del resistor; apunta hacia la derecha (sale de la fuente por arriba y entra al resistor por la izquierda). En el circuito de arriba lleva encima el rótulo "i(t)", en minúscula. En el de abajo lleva encima el rótulo "I", en negrita recta.
+Etiquetas: todas en horizontal. Encima del circuito de arriba, centrado, "dominio del tiempo". Encima del circuito de abajo, centrado, "dominio de la frecuencia". En los dos circuitos, encima del resistor, el signo + sobre su terminal izquierdo y el signo − sobre su terminal derecho; entre los dos signos, "v_R(t)" en el de arriba y "V_R" en el de abajo. En los dos circuitos, a la izquierda del inductor, dentro de la ventana, el signo + junto a su extremo superior y el signo − junto a su extremo inferior; entre los dos signos, "v_L(t)" en el de arriba y "V_L" en el de abajo. En el circuito de arriba, la v es minúscula y cursiva. En el de abajo, la V va en negrita recta. En los cuatro rótulos, la R y la L son subíndices en cursiva. No hay letras de nodos.
+-->
+
+En el circuito de abajo ya no hay funciones del tiempo ni henrios: solo fasores y ohmios. Ese es el circuito que se resuelve.
+
+### Serie, paralelo y divisores
+
+Las fórmulas de los resistores se repiten, con $\mathbf{Z}$ en lugar de $R$. Dos impedancias en serie:
+
+$$ \mathbf{Z}_{\text{eq}} = \mathbf{Z}_1 + \mathbf{Z}_2 $$
+
+Con más de dos, se suman todas. En paralelo se suman los inversos, y para dos impedancias sale el producto entre la suma:
+
+$$ \frac{1}{\mathbf{Z}_{\text{eq}}} = \frac{1}{\mathbf{Z}_1} + \frac{1}{\mathbf{Z}_2} \qquad \mathbf{Z}_{\text{eq}} = \frac{\mathbf{Z}_1 \cdot \mathbf{Z}_2}{\mathbf{Z}_1 + \mathbf{Z}_2} $$
+
+$\mathbf{Z}_{\text{eq}}$ es la impedancia equivalente. La cuenta del paralelo es la del Ejemplo 2 de "Operaciones con números complejos".
+
+Los divisores tampoco cambian. En serie, el voltaje de la fuente se reparte en proporción a las impedancias. En el divisor de corriente, la corriente de una rama lleva en el numerador la impedancia de la otra rama, igual que en DC:
+
+$$ \mathbf{V}_1 = \mathbf{V}_s \cdot \frac{\mathbf{Z}_1}{\mathbf{Z}_1 + \mathbf{Z}_2} \qquad \mathbf{I}_1 = \mathbf{I}_s \cdot \frac{\mathbf{Z}_2}{\mathbf{Z}_1 + \mathbf{Z}_2} $$
+
+### Lo que sí cambia
+
+Se suman los fasores, no las amplitudes. En un lazo con una fuente de 10 V de amplitud puede haber un elemento con 6 V de amplitud y otro con 8 V. No contradice la LVK: los dos voltajes no llegan a su máximo en el mismo instante. Los fasores, sumados como números complejos, sí dan el de la fuente.
+
+:::idea
+En el dominio de la frecuencia, cada elemento cumple $\mathbf{V} = \mathbf{Z} \cdot \mathbf{I}$ y los fasores cumplen la LCK y la LVK. Por eso las impedancias se combinan en serie y en paralelo, y los divisores se usan, con las mismas fórmulas que en DC. Las cuentas son con números complejos.
+:::
+
+## Ejemplo guiado
+
+### Ejemplo 1. Un circuito en serie
+
+**Enunciado.** En el circuito de la figura anterior, $v_s(t) = 10\cos(10000t)\ \text{V}$, el resistor es de 3 kΩ y el inductor, de 400 mH. Calcula el fasor de la corriente, el del voltaje de cada elemento, y escribe $i(t)$.
+
+**Paso 1. Pasa al dominio de la frecuencia.** El fasor de la fuente es $\mathbf{V}_s = 10 \angle 0^\circ\ \text{V}$. Para el inductor, con $\omega = 10000\ \text{rad/s}$ y la inductancia en henrios:
+
+$$ \mathbf{Z}_L = j\omega L = j \cdot 10000\ \text{rad/s} \cdot 0.4\ \text{H} = j4000\ \Omega = j4\ \text{k}\Omega $$
+
+**Paso 2. Suma las impedancias en serie y pasa el resultado a polar.**
+
+$$ \mathbf{Z}_{\text{eq}} = (3 + j4)\ \text{k}\Omega \qquad |\mathbf{Z}_{\text{eq}}| = \sqrt{3^2 + 4^2} = 5\ \text{k}\Omega \qquad \arctan\frac{4}{3} \approx 53.13^\circ $$
+
+**Paso 3. Calcula la corriente.** Voltios entre kiloohmios da miliamperios.
+
+$$ \mathbf{I} = \frac{\mathbf{V}_s}{\mathbf{Z}_{\text{eq}}} = \frac{10 \angle 0^\circ\ \text{V}}{5 \angle 53.13^\circ\ \text{k}\Omega} = 2 \angle -53.13^\circ\ \text{mA} $$
+
+En forma rectangular, $2\cos(-53.13^\circ) = 1.2$ y $2\sin(-53.13^\circ) = -1.6$: $\mathbf{I} = (1.2 - j1.6)\ \text{mA}$.
+
+**Paso 4. Calcula el voltaje de cada elemento con la ley de Ohm.** Kiloohmios por miliamperios da voltios.
+
+$$ \mathbf{V}_R = 3 \cdot (1.2 - j1.6) = (3.6 - j4.8)\ \text{V} $$
+
+$$ \mathbf{V}_L = j4 \cdot (1.2 - j1.6) = j4.8 - j^2 \cdot 6.4 = (6.4 + j4.8)\ \text{V} $$
+
+**Paso 5. Vuelve al tiempo.** La amplitud de la corriente es 2 mA y su fase, −53.1°.
+
+**Comprobación.** Por la LVK, los dos voltajes tienen que sumar el de la fuente: $(3.6 - j4.8) + (6.4 + j4.8) = 10\ \text{V}$. Coincide. Mira también las amplitudes: $|\mathbf{V}_R| = \sqrt{3.6^2 + 4.8^2} = 6\ \text{V}$ y $|\mathbf{V}_L| = \sqrt{6.4^2 + 4.8^2} = 8\ \text{V}$. Seis más ocho no es diez, y no tiene que serlo.
+
+**Respuesta:** $\boxed{\mathbf{I} = (1.2 - j1.6)\ \text{mA}}$, $\boxed{\mathbf{V}_R = (3.6 - j4.8)\ \text{V}}$, $\boxed{\mathbf{V}_L = (6.4 + j4.8)\ \text{V}}$ e $\boxed{i(t) = 2\cos(10000t - 53.1^\circ)\ \text{mA}}$
+
+### Ejemplo 2. Un circuito en paralelo
+
+**Enunciado.** El circuito de la figura ya está en el dominio de la frecuencia. Calcula la impedancia equivalente que ve la fuente, el fasor $\mathbf{V}$ y los fasores $\mathbf{I}_R$ e $\mathbf{I}_C$.
+
+![Una fuente de corriente en paralelo con un resistor y con un capacitor, en el dominio de la frecuencia](fig-ley-de-ohm-fasorial-02.svg)
+<!-- FIGURA:
+Tipo: circuito rectangular con dos ventanas, en el dominio de la frecuencia, con la flecha de corriente de dos elementos y la polaridad de un voltaje. Mide 340 unidades de ancho. No lleva arco de recorrido.
+Elementos: tres elementos. En el lado izquierdo del rectángulo, una fuente de corriente independiente vertical (círculo con una flecha dentro). En el centro, un resistor vertical (zigzag), que va del lado superior al lado inferior y divide el rectángulo en dos ventanas. En el lado derecho, un capacitor vertical (dos líneas rectas paralelas, horizontales y del mismo largo, separadas por un espacio pequeño, con un cable que llega a cada una por fuera). El lado superior y el lado inferior son cables rectos, sin elementos. Uniones: el extremo superior de la fuente de corriente se une con un cable, pasando por la esquina superior izquierda, a un punto negro de unión situado en el lado superior, en la misma vertical que el resistor. De ese punto negro salen otros dos tramos de cable: uno hacia abajo, hasta el extremo superior del resistor, y otro hacia la derecha, que sigue por el lado superior, pasa por la esquina superior derecha y baja hasta el extremo superior del capacitor. Los dos tramos tienen largo suficiente para llevar una flecha. Los extremos inferiores de la fuente, del resistor y del capacitor se unen por el cable inferior, que va de la esquina inferior izquierda a la esquina inferior derecha y tiene un punto negro de unión donde llega el resistor. Hay dos puntos negros, los dos en la misma vertical que el resistor.
+Valores: la fuente de corriente lleva a su izquierda el rótulo "3∠0° mA", que es el rótulo del elemento. El resistor lleva a su derecha el rótulo "4 kΩ", a la altura de la mitad del resistor. El capacitor lleva a su derecha el rótulo "−j4 kΩ", a la altura de su mitad.
+Flechas: tres en total. La de la fuente de corriente es la que va dentro de su círculo: es vertical y apunta hacia arriba; esa rama no lleva otra flecha encima del cable. Las otras dos van cada una en el tramo de cable que pertenece solo a su rama. Primera: sobre el tramo vertical que va del punto negro de arriba al extremo superior del resistor; apunta hacia abajo, alejándose del punto negro (entra al resistor por arriba); lleva a su derecha el rótulo "I_R". Segunda: encima del tramo del lado superior que va del punto negro de arriba a la esquina superior derecha; apunta hacia la derecha, alejándose del punto negro (va hacia el extremo superior del capacitor, al que entra por arriba); lleva encima el rótulo "I_C". En los dos rótulos, la I va en negrita recta y la segunda letra es un subíndice en cursiva.
+Etiquetas: todas en horizontal. A la izquierda del resistor, dentro de la ventana izquierda, el signo + junto a su extremo superior y el signo − junto a su extremo inferior, con "V" en negrita recta entre ambos. El capacitor no lleva signos de polaridad. No hay letras de nodos.
+-->
+
+**Paso 1. Combina las dos impedancias en paralelo.** Con el producto entre la suma y el conjugado del denominador. Kiloohmios por kiloohmios entre kiloohmios da kiloohmios.
+
+$$ \mathbf{Z}_{\text{eq}} = \frac{4 \cdot (-j4)}{4 - j4}\ \text{k}\Omega = \frac{-j16 \cdot (4 + j4)}{4^2 + 4^2}\ \text{k}\Omega = \frac{64 - j64}{32}\ \text{k}\Omega = (2 - j2)\ \text{k}\Omega $$
+
+**Paso 2. Calcula el voltaje con la ley de Ohm.** Toda la corriente de la fuente pasa por la impedancia equivalente. Kiloohmios por miliamperios da voltios.
+
+$$ \mathbf{V} = \mathbf{Z}_{\text{eq}} \cdot \mathbf{I}_s = (2 - j2) \cdot 3 = (6 - j6)\ \text{V} $$
+
+**Paso 3. Calcula la corriente de cada elemento.** Los dos tienen el voltaje $\mathbf{V}$. En la segunda cuenta, dividir entre $-j$ es multiplicar por $j$.
+
+$$ \mathbf{I}_R = \frac{6 - j6}{4} = (1.5 - j1.5)\ \text{mA} \qquad \mathbf{I}_C = \frac{6 - j6}{-j4} = \frac{j \cdot (6 - j6)}{4} = (1.5 + j1.5)\ \text{mA} $$
+
+**Comprobación.** Por la LCK, las dos corrientes tienen que sumar la de la fuente: $(1.5 - j1.5) + (1.5 + j1.5) = 3\ \text{mA}$. Coincide.
+
+**Respuesta:** $\boxed{\mathbf{Z}_{\text{eq}} = (2 - j2)\ \text{k}\Omega}$, $\boxed{\mathbf{V} = (6 - j6)\ \text{V}}$, $\boxed{\mathbf{I}_R = (1.5 - j1.5)\ \text{mA}}$ e $\boxed{\mathbf{I}_C = (1.5 + j1.5)\ \text{mA}}$
+
+## Errores comunes
+
+:::cuidado
+- **Sumar amplitudes en la LVK o en la LCK.** Se suman los fasores, como números complejos. Las amplitudes solo se suman si los fasores están en fase.
+- **Combinar elementos sin pasarlos a impedancias.** Un resistor de 3 kΩ y un inductor de 400 mH no se pueden sumar. Primero la impedancia del inductor, con la frecuencia de la fuente.
+- **Sumar en forma polar.** Para sumar impedancias en serie o fasores, pasa a rectangular. La forma polar es para multiplicar y dividir.
+- **Mezclar los dos dominios en una ecuación.** Una ecuación lleva funciones del tiempo o lleva fasores, nunca las dos cosas. $v(t) = \mathbf{Z} \cdot \mathbf{I}$ no tiene sentido.
+- **Quedarse en el fasor.** Si te piden $i(t)$, falta el último paso: volver al tiempo.
+:::
+
+## En la práctica
+
+:::practica
+Con esta lección, todo lo que hiciste con resistores en la Unidad 1 queda disponible para circuitos con inductores y capacitores. El precio es hacer las cuentas con números complejos, y una calculadora que los maneje ayuda mucho.
+
+Falta lo de la Unidad 2: el análisis nodal, el análisis de mallas y los teoremas. También funcionan con fasores e impedancias, y son el tema de las dos lecciones que siguen.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+Por un capacitor de impedancia $-j5\ \text{k}\Omega$ pasa una corriente $\mathbf{I} = 2 \angle 30^\circ\ \text{mA}$, con la convención pasiva de signos. Calcula el fasor de su voltaje.
+
+:::solucion
+**Paso 1.** Escribe la impedancia en forma polar: $-j5\ \text{k}\Omega = 5 \angle -90^\circ\ \text{k}\Omega$.
+
+**Paso 2.** Multiplica. Kiloohmios por miliamperios da voltios.
+
+$$ \mathbf{V} = \mathbf{Z} \cdot \mathbf{I} = 5 \angle -90^\circ\ \text{k}\Omega \cdot 2 \angle 30^\circ\ \text{mA} = 10 \angle -60^\circ\ \text{V} $$
+
+**Paso 3.** Pasa a forma rectangular: $10\cos(-60^\circ) = 5$ y $10\sin(-60^\circ) \approx -8.66$.
+
+**Comprobación.** En un capacitor, el voltaje queda 90° por detrás de la corriente: $-60^\circ - 30^\circ = -90^\circ$. Coincide.
+
+**Respuesta:** $\boxed{\mathbf{V} = (5 - j8.66)\ \text{V}}$
+:::
+
+### Ejercicio 2 (nivel 2)
+
+En el circuito de la figura, $v_s(t) = 20\cos(2000t)\ \text{V}$. Calcula el fasor $\mathbf{V}_C$ con el divisor de voltaje y escribe $v_C(t)$.
+
+![Una fuente de voltaje sinusoidal en serie con un resistor y un capacitor, en el dominio del tiempo](fig-ley-de-ohm-fasorial-e2.svg)
+<!-- FIGURA:
+Tipo: circuito rectangular de una sola ventana, en el dominio del tiempo, con la polaridad del voltaje de un elemento. Mide 340 unidades de ancho. No lleva flechas, arco de recorrido ni letras de nodos.
+Elementos: tres elementos. En el lado izquierdo del rectángulo, una fuente de voltaje independiente vertical (círculo con el signo + dentro, en su mitad superior, y el signo − dentro, en su mitad inferior). En el lado superior, un resistor horizontal (zigzag). En el lado derecho, un capacitor vertical (dos líneas rectas paralelas, horizontales y del mismo largo, separadas por un espacio pequeño, con un cable que llega a cada una por fuera). El lado inferior es un cable recto, sin elementos. Uniones: el extremo superior de la fuente se une con un cable, pasando por la esquina superior izquierda, al extremo izquierdo del resistor. El extremo derecho del resistor se une con un cable, pasando por la esquina superior derecha, al extremo superior del capacitor. El extremo inferior del capacitor se une por el cable inferior, pasando por las dos esquinas de abajo, al extremo inferior de la fuente. No hay ningún punto negro de unión.
+Valores: la fuente lleva a su izquierda el rótulo "v_s(t)", con la v minúscula y la s como subíndice. El resistor lleva debajo "6 kΩ". El capacitor lleva a su derecha "62.5 nF", a la altura de su mitad.
+Flechas: ninguna.
+Etiquetas: todas en horizontal. A la izquierda del capacitor, dentro de la ventana, el signo + junto a su extremo superior y el signo − junto a su extremo inferior, con "v_C(t)" entre ambos; la v es minúscula y la C es un subíndice en cursiva. El resistor no lleva signos de polaridad.
+-->
+
+:::solucion
+**Paso 1.** Pasa al dominio de la frecuencia. $\mathbf{V}_s = 20 \angle 0^\circ\ \text{V}$. Para el capacitor, con $\omega = 2000\ \text{rad/s}$ y la capacitancia en faradios:
+
+$$ \omega C = 2000\ \text{rad/s} \cdot (62.5 \times 10^{-9}\ \text{F}) = 1.25 \times 10^{-4}\ \text{S} \qquad \mathbf{Z}_C = -j \cdot \frac{1}{1.25 \times 10^{-4}\ \text{S}} = -j8000\ \Omega = -j8\ \text{k}\Omega $$
+
+**Paso 2.** Escribe el divisor de voltaje. Kiloohmios entre kiloohmios no deja unidad.
+
+$$ \mathbf{V}_C = \mathbf{V}_s \cdot \frac{\mathbf{Z}_C}{R + \mathbf{Z}_C} = 20\ \text{V} \cdot \frac{-j8}{6 - j8} $$
+
+**Paso 3.** Divide en forma polar. El numerador es $8 \angle -90^\circ$. El denominador tiene módulo $\sqrt{6^2 + 8^2} = 10$ y ángulo $\arctan\dfrac{-8}{6} \approx -53.13^\circ$.
+
+$$ \mathbf{V}_C = 20\ \text{V} \cdot \frac{8 \angle -90^\circ}{10 \angle -53.13^\circ} = 16 \angle -36.87^\circ\ \text{V} $$
+
+**Paso 4.** Pasa a forma rectangular: $16\cos(-36.87^\circ) = 12.8$ y $16\sin(-36.87^\circ) = -9.6$. Después vuelve al tiempo, con 2000 rad/s.
+
+**Comprobación.** Por el otro camino. La corriente es $\mathbf{I} = \dfrac{20\ \text{V}}{(6 - j8)\ \text{k}\Omega} = \dfrac{20 \cdot (6 + j8)}{100}\ \text{mA} = (1.2 + j1.6)\ \text{mA}$, y $\mathbf{V}_C = -j8 \cdot (1.2 + j1.6) = (12.8 - j9.6)\ \text{V}$. Coincide.
+
+**Respuesta:** $\boxed{\mathbf{V}_C = (12.8 - j9.6)\ \text{V}}$ y $\boxed{v_C(t) = 16\cos(2000t - 36.9^\circ)\ \text{V}}$
+:::
+
+### Ejercicio 3 (nivel 3)
+
+El circuito de la figura está en el dominio de la frecuencia.
+
+a) Calcula la impedancia equivalente que ve la fuente.
+
+b) Calcula el fasor $\mathbf{I}$.
+
+c) Calcula los fasores $\mathbf{I}_L$ e $\mathbf{I}_C$.
+
+d) La amplitud de $\mathbf{I}_C$ sale mayor que la de $\mathbf{I}$. Explica por qué eso no contradice la LCK.
+
+![Una fuente de voltaje con un resistor en serie, seguido de un inductor en paralelo con un capacitor, en el dominio de la frecuencia](fig-ley-de-ohm-fasorial-e3.svg)
+<!-- FIGURA:
+Tipo: circuito rectangular con dos ventanas, en el dominio de la frecuencia, con tres flechas de corriente. Mide 340 unidades de ancho. No lleva arco de recorrido, signos de polaridad en los elementos pasivos ni letras de nodos.
+Elementos: cuatro elementos. En el lado izquierdo del rectángulo, una fuente de voltaje independiente vertical (círculo con el signo + dentro, en su mitad superior, y el signo − dentro, en su mitad inferior). En el lado superior, un solo resistor horizontal (zigzag), en la mitad izquierda, colocado hacia la derecha de esa mitad, de modo que entre la esquina superior izquierda y el extremo izquierdo del resistor queda un tramo de cable con largo suficiente para una flecha; la mitad derecha del lado superior es cable recto, sin elementos. En el centro, un inductor vertical (cuatro semicírculos seguidos, uno debajo del otro y todos hacia la derecha), que va del lado superior al lado inferior y divide el rectángulo en dos ventanas. En el lado derecho, un capacitor vertical (dos líneas rectas paralelas, horizontales y del mismo largo, separadas por un espacio pequeño, con un cable que llega a cada una por fuera). El lado inferior es un cable recto, sin elementos. Uniones: el extremo superior de la fuente se une con un cable, pasando por la esquina superior izquierda, al extremo izquierdo del resistor. El extremo derecho del resistor llega a un punto negro de unión, situado en el lado superior, en la misma vertical que el inductor. De ese punto negro salen dos tramos de cable: uno hacia abajo, hasta el extremo superior del inductor, y otro hacia la derecha, que sigue por el lado superior, pasa por la esquina superior derecha y baja hasta el extremo superior del capacitor. Los dos tramos tienen largo suficiente para llevar una flecha. El extremo inferior del capacitor, el extremo inferior del inductor y el extremo inferior de la fuente se unen por el cable inferior, que va de la esquina inferior izquierda a la esquina inferior derecha y tiene un punto negro de unión donde llega el inductor. Hay dos puntos negros en total, los dos en la misma vertical que el inductor.
+Valores: la fuente lleva a su izquierda el rótulo "12∠0° V". El resistor lleva debajo "2 kΩ". El inductor lleva a su derecha "j4 kΩ", a la altura de su mitad. El capacitor lleva a su derecha "−j2 kΩ", a la altura de su mitad.
+Flechas: tres flechas de corriente. Primera: encima del tramo del cable superior que va de la esquina superior izquierda al extremo izquierdo del resistor; apunta hacia la derecha (sale de la fuente por arriba y entra al resistor por la izquierda); lleva encima el rótulo "I", sin subíndice. Segunda: sobre el tramo vertical que va del punto negro de arriba al extremo superior del inductor; apunta hacia abajo, alejándose del punto negro (entra al inductor por arriba); lleva a su izquierda el rótulo "I_L". Tercera: encima del tramo del lado superior que va del punto negro de arriba a la esquina superior derecha; apunta hacia la derecha, alejándose del punto negro (va hacia el extremo superior del capacitor, al que entra por arriba); lleva encima el rótulo "I_C". En los tres rótulos, la I va en negrita recta; en I_L e I_C, la segunda letra es un subíndice en cursiva.
+Etiquetas: ninguna más. Todos los rótulos van en horizontal.
+-->
+
+:::solucion
+**Paso 1.** Para el literal a), combina primero el inductor y el capacitor, que están en paralelo. Recuerda que $j \cdot (-j) = 1$ y que dividir entre $j$ es multiplicar por $-j$.
+
+$$ \frac{j4 \cdot (-j2)}{j4 - j2}\ \text{k}\Omega = \frac{8}{j2}\ \text{k}\Omega = -j4\ \text{k}\Omega $$
+
+**Paso 2.** Ese paralelo queda en serie con el resistor.
+
+$$ \mathbf{Z}_{\text{eq}} = (2 - j4)\ \text{k}\Omega $$
+
+**Paso 3.** Para el literal b), usa la ley de Ohm, con el conjugado del denominador. Voltios entre kiloohmios da miliamperios.
+
+$$ \mathbf{I} = \frac{12}{2 - j4} = \frac{12 \cdot (2 + j4)}{2^2 + 4^2} = \frac{24 + j48}{20} = (1.2 + j2.4)\ \text{mA} $$
+
+**Paso 4.** Para el literal c), calcula primero el voltaje del paralelo, con el terminal + arriba. Toda la corriente $\mathbf{I}$ pasa por él.
+
+$$ -j4 \cdot (1.2 + j2.4) = -j4.8 - j^2 \cdot 9.6 = (9.6 - j4.8)\ \text{V} $$
+
+**Paso 5.** Divide ese voltaje entre cada impedancia.
+
+$$ \mathbf{I}_L = \frac{9.6 - j4.8}{j4} = \frac{-j \cdot (9.6 - j4.8)}{4} = (-1.2 - j2.4)\ \text{mA} $$
+
+$$ \mathbf{I}_C = \frac{9.6 - j4.8}{-j2} = \frac{j \cdot (9.6 - j4.8)}{2} = (2.4 + j4.8)\ \text{mA} $$
+
+**Paso 6.** Para el literal d), calcula las amplitudes: $|\mathbf{I}_C| = \sqrt{2.4^2 + 4.8^2} \approx 5.37\ \text{mA}$ e $|\mathbf{I}| = \sqrt{1.2^2 + 2.4^2} \approx 2.68\ \text{mA}$. La LCK habla de los fasores, no de las amplitudes. $\mathbf{I}_L$ es $\mathbf{I}_C$ multiplicada por $-0.5$: las dos corrientes están a 180° una de la otra, y en cada instante una va hacia abajo cuando la otra va hacia arriba. Al sumarlas se restan, y queda una corriente menor que la del capacitor.
+
+**Comprobación.** Por la LCK en el punto negro de arriba: $\mathbf{I}_L + \mathbf{I}_C = (-1.2 - j2.4) + (2.4 + j4.8) = (1.2 + j2.4)\ \text{mA}$. Coincide con $\mathbf{I}$. Por la LVK: el voltaje del resistor es $2 \cdot (1.2 + j2.4) = (2.4 + j4.8)\ \text{V}$, y sumado al del paralelo da $12\ \text{V}$. Coincide con la fuente.
+
+**Respuesta:** a) $\boxed{\mathbf{Z}_{\text{eq}} = (2 - j4)\ \text{k}\Omega}$ b) $\boxed{\mathbf{I} = (1.2 + j2.4)\ \text{mA}}$ c) $\boxed{\mathbf{I}_L = (-1.2 - j2.4)\ \text{mA}}$ e $\boxed{\mathbf{I}_C = (2.4 + j4.8)\ \text{mA}}$ d) Las dos corrientes del paralelo están a 180° y al sumarse se restan.
+:::
+
+## Resumen
+
+- En el dominio de la frecuencia, cada elemento cumple $\mathbf{V} = \mathbf{Z} \cdot \mathbf{I}$, con la convención pasiva de signos.
+- La LCK y la LVK se escriben igual, con fasores.
+- Para pasar un circuito al dominio de la frecuencia, cada fuente se cambia por su fasor y cada elemento, por su impedancia.
+- En serie, las impedancias se suman. En paralelo se suman sus inversos, y para dos vale el producto entre la suma.
+- Los divisores de voltaje y de corriente usan las mismas fórmulas, con impedancias.
+- Se suman los fasores, nunca las amplitudes.

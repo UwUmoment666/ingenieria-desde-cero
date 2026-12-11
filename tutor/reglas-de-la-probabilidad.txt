@@ -1,0 +1,168 @@
+# Reglas de la probabilidad
+
+Los tres axiomas de "Probabilidad: definición clásica y axiomas" parecen poca cosa, pero de ellos salen las reglas con las que se calcula casi todo en esta unidad. En esta lección ves la regla del complemento, la de la unión y una tabla que ordena las probabilidades de dos eventos para que no se te escape ninguna.
+
+## La idea
+
+Si la probabilidad de que un motor falle en su primer año es 0.1, la de que no falle es 0.9: entre los dos casos cubren todo y no se cortan. Esa es la **regla del complemento**.
+
+Con dos eventos que sí se pueden dar a la vez, sumar sus probabilidades cuenta dos veces la parte común. Es lo mismo que pasaba al contar elementos en "Operaciones con eventos": $n(A \cup B) = n(A) + n(B) - n(A \cap B)$. Con probabilidades se resta igual.
+
+:::analogia
+Si en un curso 30 % juega fútbol y 50 % juega básquet, no puedes decir que 80 % juega algo: los que juegan los dos deportes están en los dos porcentajes. Hay que restarlos una vez.
+:::
+
+## Cómo se escribe
+
+**Complemento.** $A$ y $A^c$ son mutuamente excluyentes y juntos forman $S$; por los axiomas 2 y 3, $P(A) + P(A^c) = 1$:
+
+$$ P(A^c) = 1 - P(A) $$
+
+En particular, el evento vacío tiene $P(\varnothing) = 1 - P(S) = 0$.
+
+**Unión de dos eventos:**
+
+$$ P(A \cup B) = P(A) + P(B) - P(A \cap B) $$
+
+Si $A$ y $B$ son mutuamente excluyentes, $P(A \cap B) = 0$ y queda el axioma 3.
+
+**Solo uno de ellos.** "Ocurre $A$ y no $B$" es $A \cap B^c$, con $P(A \cap B^c) = P(A) - P(A \cap B)$.
+
+**Unión de tres eventos.** Se suman los tres, se restan las tres intersecciones de a dos y se vuelve a sumar la de los tres, que se había quitado de más:
+
+$$ P(A \cup B \cup C) = P(A) + P(B) + P(C) - P(A \cap B) - P(A \cap C) - P(B \cap C) + P(A \cap B \cap C) $$
+
+**Tabla de doble entrada.** Las cuatro intersecciones de $A$ o $A^c$ con $B$ o $B^c$ van en las celdas, y los totales de cada fila y de cada columna, en los bordes. Cada fila y cada columna suma su total, y la esquina es 1.
+
+:::idea
+$P(A^c) = 1 - P(A)$ y $P(A \cup B) = P(A) + P(B) - P(A \cap B)$. Con dos eventos, una tabla de doble entrada da todas las combinaciones de "ocurre o no ocurre".
+:::
+
+## Ejemplo guiado
+
+**Enunciado.** Una pieza tiene probabilidad 0.3 de tener un defecto de pintura ($A$), 0.5 de tener un defecto de medidas ($B$) y 0.1 de tener los dos. Calcula la probabilidad de que tenga al menos un defecto, de que no tenga ninguno y de que tenga solo el de pintura.
+
+**Paso 1. Al menos un defecto.**
+
+$$ P(A \cup B) = 0.3 + 0.5 - 0.1 = 0.7 $$
+
+**Paso 2. Ninguno.** "Ninguno" es el complemento de "al menos uno": $P\bigl((A \cup B)^c\bigr) = 1 - 0.7 = 0.3$.
+
+**Paso 3. Solo pintura.** $P(A \cap B^c) = 0.3 - 0.1 = 0.2$.
+
+**Paso 4. La tabla.** Se ponen el dato de las dos ($0.1$) y los totales $0.3$ y $0.5$, y lo demás sale por resta:
+
+| | $B$ | $B^c$ | Total |
+|---|---|---|---|
+| $A$ | 0.1 | 0.2 | 0.3 |
+| $A^c$ | 0.4 | 0.3 | 0.7 |
+| Total | 0.5 | 0.5 | 1 |
+
+**Comprobación.** Las tres celdas que forman "al menos un defecto" suman $0.1 + 0.2 + 0.4 = 0.7$, igual que en el paso 1, y la que falta es $0.3$, la de ninguno.
+
+**Respuesta:** al menos uno $\boxed{0.7}$, ninguno $\boxed{0.3}$ y solo pintura $\boxed{0.2}$.
+
+## Errores comunes
+
+:::cuidado
+- **Sumar sin restar la intersección.** $0.3 + 0.5 = 0.8$ cuenta dos veces las piezas con los dos defectos.
+- **Confundir "ninguno" con "no los dos".** "Ninguno" es $(A \cup B)^c$; "no los dos" es $(A \cap B)^c$, que incluye tener uno solo.
+- **Llamar "solo $A$" a $P(A)$.** $P(A)$ incluye a las que también tienen $B$.
+- **En tres eventos, olvidar sumar de nuevo $P(A \cap B \cap C)$.** Al restar las tres intersecciones de a dos, esa parte se quitó tres veces.
+:::
+
+## En la práctica
+
+:::practica
+En control de calidad es común rechazar una pieza si tiene cualquiera de varios defectos. La fracción de rechazo es la probabilidad de la unión, no la suma de las fracciones de cada defecto: si se suman, las piezas con dos defectos se cuentan dos veces y la planta cree que rechaza más de lo que rechaza. Por eso los informes de inspección suelen traer una tabla de doble entrada, con las piezas que tienen los dos defectos aparte.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+La probabilidad de que un variador de frecuencia pase su primer año sin fallar es 0.85. ¿Cuál es la probabilidad de que falle en su primer año?
+
+:::solucion
+**Paso 1.** "Falla" es el complemento de "no falla": $P = 1 - 0.85 = 0.15$.
+
+**Comprobación.** $0.85 + 0.15 = 1$.
+
+**Respuesta:** $\boxed{0.15}$
+:::
+
+### Ejercicio 2 (nivel 1)
+
+Un inspector clasifica cada pieza en una sola categoría. La probabilidad de "falla leve" es 0.4 y la de "falla grave" es 0.25. ¿Cuál es la probabilidad de que una pieza tenga alguna falla?
+
+:::solucion
+**Paso 1.** Cada pieza va a una sola categoría, así que los eventos son mutuamente excluyentes y la intersección vale 0.
+
+**Paso 2.** $P = 0.4 + 0.25 = 0.65$.
+
+**Comprobación.** La probabilidad de no tener falla es $1 - 0.65 = 0.35$, que está entre 0 y 1.
+
+**Respuesta:** $\boxed{0.65}$
+:::
+
+### Ejercicio 3 (nivel 2)
+
+En un proceso, $P(A) = 0.6$, $P(B) = 0.3$ y $P(A \cap B) = 0.2$. Completa la tabla de doble entrada y calcula $P(A \cup B)$.
+
+:::solucion
+**Paso 1.** Celda $A \cap B^c$: $0.6 - 0.2 = 0.4$. Celda $A^c \cap B$: $0.3 - 0.2 = 0.1$.
+
+**Paso 2.** Totales $P(A^c) = 0.4$ y $P(B^c) = 0.7$. Celda $A^c \cap B^c$: $0.4 - 0.1 = 0.3$.
+
+| | $B$ | $B^c$ | Total |
+|---|---|---|---|
+| $A$ | 0.2 | 0.4 | 0.6 |
+| $A^c$ | 0.1 | 0.3 | 0.4 |
+| Total | 0.3 | 0.7 | 1 |
+
+**Paso 3.** $P(A \cup B) = 0.6 + 0.3 - 0.2 = 0.7$.
+
+**Comprobación.** Las cuatro celdas suman $0.2 + 0.4 + 0.1 + 0.3 = 1$, y $1 - 0.3 = 0.7$ es la unión.
+
+**Respuesta:** la tabla de arriba y $\boxed{P(A \cup B) = 0.7}$.
+:::
+
+### Ejercicio 4 (nivel 2)
+
+Un tablero puede fallar por tres causas: $A$, $B$ y $C$. Se sabe que $P(A) = 0.5$, $P(B) = 0.4$, $P(C) = 0.3$, $P(A \cap B) = 0.2$, $P(A \cap C) = 0.15$, $P(B \cap C) = 0.1$ y $P(A \cap B \cap C) = 0.05$. ¿Cuál es la probabilidad de que falle por al menos una causa?
+
+:::solucion
+**Paso 1.** Suma de los tres: $0.5 + 0.4 + 0.3 = 1.2$.
+
+**Paso 2.** Menos las intersecciones de a dos: $1.2 - 0.2 - 0.15 - 0.1 = 0.75$.
+
+**Paso 3.** Más la de los tres: $0.75 + 0.05 = 0.8$.
+
+**Comprobación.** El resultado está entre 0 y 1 y es mayor o igual que la mayor de las tres, $0.5$, como debe ser para una unión.
+
+**Respuesta:** $\boxed{P(A \cup B \cup C) = 0.8}$
+:::
+
+### Ejercicio 5 (nivel 3)
+
+Se sabe que $P(A) = 0.5$, $P(B) = 0.6$ y $P(A \cup B) = 0.8$. (a) Calcula $P(A \cap B)$. (b) Calcula la probabilidad de que ocurra exactamente uno de los dos. (c) Explica por qué sería imposible que $P(A \cup B) = 0.4$ con estos datos.
+
+:::solucion
+**Paso 1 (a).** Se despeja de la regla de la unión: $P(A \cap B) = 0.5 + 0.6 - 0.8 = 0.3$.
+
+**Paso 2 (b).** "Exactamente uno" es "al menos uno" menos "los dos": $0.8 - 0.3 = 0.5$.
+
+**Paso 3 (c).** $B$ está dentro de $A \cup B$, así que $P(A \cup B) \ge P(B) = 0.6$. Una unión de 0.4 sería menor que una de sus partes.
+
+**Comprobación.** Solo $A$: $0.5 - 0.3 = 0.2$; solo $B$: $0.6 - 0.3 = 0.3$; y $0.2 + 0.3 = 0.5$, como en (b).
+
+**Respuesta:** (a) $\boxed{0.3}$; (b) $\boxed{0.5}$; (c) la unión no puede ser menor que $P(B) = 0.6$.
+:::
+
+## Resumen
+
+- Complemento: $P(A^c) = 1 - P(A)$, y $P(\varnothing) = 0$.
+- Unión: $P(A \cup B) = P(A) + P(B) - P(A \cap B)$; con excluyentes, sin la resta.
+- Solo $A$: $P(A) - P(A \cap B)$. Ninguno: $1 - P(A \cup B)$.
+- Tres eventos: suma de los tres, menos las tres de a dos, más la de los tres.
+- La tabla de doble entrada ordena las cuatro intersecciones; filas y columnas suman sus totales.

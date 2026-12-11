@@ -1,0 +1,170 @@
+# Suma, múltiplo y composición de transformaciones
+
+En esta lección aprendes a sumar transformaciones lineales, a multiplicarlas por un número y a aplicar una después de otra. Con matrices, las dos primeras son la suma y el múltiplo de siempre, y la tercera es el producto de matrices.
+
+## La idea
+
+Si rotas una figura y después la reflejas, el resultado final es otra transformación: una sola máquina que hace las dos cosas seguidas. Como cada paso es multiplicar por una matriz, hacer los dos seguidos es multiplicar por dos matrices, una después de otra.
+
+Eso explica por qué el producto de matrices se define fila por columna: es justo lo que hace falta para que la matriz de "una después de otra" sea el producto.
+
+## Cómo se escribe
+
+Sean $T$ y $S$ transformaciones lineales y $k$ un número.
+
+- **Suma.** $(T + S)(\vec{v}) = T(\vec{v}) + S(\vec{v})$, si $T$ y $S$ van entre los mismos espacios. Su matriz es $[T + S] = [T] + [S]$.
+- **Múltiplo.** $(kT)(\vec{v}) = kT(\vec{v})$. Su matriz es $[kT] = k[T]$.
+- **Composición.** $(S \circ T)(\vec{v}) = S(T(\vec{v}))$: **primero $T$, después $S$**. Existe si $T$ llega al espacio de donde sale $S$. Su matriz es
+
+$$ [S \circ T] = [S]\,[T] $$
+
+La matriz de la que se aplica primero va a la derecha, la más cercana a $\vec{v}$: $[S][T]\vec{v} = [S]\big([T]\vec{v}\big)$.
+
+Las tres son transformaciones lineales. Y como el producto de matrices no conmuta, $S \circ T$ y $T \circ S$ casi nunca son la misma transformación.
+
+:::idea
+$[T + S] = [T] + [S]$, $[kT] = k[T]$ y $[S \circ T] = [S][T]$. En $S \circ T$ se aplica primero $T$, y su matriz va a la derecha.
+:::
+
+## Ejemplo guiado
+
+### Ejemplo 1. Suma y múltiplo
+
+**Enunciado.** Sean $T(x, y) = (x + y,\ y)$ y $S(x, y) = (2x,\ x - y)$. Halla $[T + S]$ y $[3T]$.
+
+**Paso 1. Las matrices.** $[T] = \begin{bmatrix} 1 & 1 \\ 0 & 1 \end{bmatrix}$ y $[S] = \begin{bmatrix} 2 & 0 \\ 1 & -1 \end{bmatrix}$.
+
+**Paso 2.** $[T + S] = \begin{bmatrix} 3 & 1 \\ 1 & 0 \end{bmatrix}$ y $[3T] = \begin{bmatrix} 3 & 3 \\ 0 & 3 \end{bmatrix}$.
+
+**Comprobación.** $(T + S)(x, y) = (x + y + 2x,\ y + x - y) = (3x + y,\ x)$, que es lo que da la matriz.
+
+**Respuesta:** $\boxed{[T + S] = \begin{bmatrix} 3 & 1 \\ 1 & 0 \end{bmatrix},\ [3T] = \begin{bmatrix} 3 & 3 \\ 0 & 3 \end{bmatrix}}$
+
+### Ejemplo 2. El orden importa
+
+**Enunciado.** Con las mismas $T$ y $S$, halla $[S \circ T]$ y $[T \circ S]$.
+
+**Paso 1. $S \circ T$, primero $T$ y después $S$.**
+
+$$ [S][T] = \begin{bmatrix} 2 & 0 \\ 1 & -1 \end{bmatrix}\begin{bmatrix} 1 & 1 \\ 0 & 1 \end{bmatrix} = \begin{bmatrix} 2 & 2 \\ 1 & 0 \end{bmatrix} $$
+
+**Paso 2. $T \circ S$, primero $S$ y después $T$.**
+
+$$ [T][S] = \begin{bmatrix} 1 & 1 \\ 0 & 1 \end{bmatrix}\begin{bmatrix} 2 & 0 \\ 1 & -1 \end{bmatrix} = \begin{bmatrix} 3 & -1 \\ 1 & -1 \end{bmatrix} $$
+
+Son distintas.
+
+**Comprobación.** Con $(1, 2)$, paso a paso: $T(1, 2) = (3, 2)$ y $S(3, 2) = (6, 1)$. Con la matriz: $\begin{bmatrix} 2 & 2 \\ 1 & 0 \end{bmatrix}\begin{bmatrix} 1 \\ 2 \end{bmatrix} = \begin{bmatrix} 6 \\ 1 \end{bmatrix}$.
+
+**Respuesta:** $\boxed{[S \circ T] = \begin{bmatrix} 2 & 2 \\ 1 & 0 \end{bmatrix},\ [T \circ S] = \begin{bmatrix} 3 & -1 \\ 1 & -1 \end{bmatrix}}$
+
+### Ejemplo 3. Rotar dos veces
+
+**Enunciado.** ¿Qué hace rotar 90° y después otra vez 90°?
+
+**Paso 1.** La matriz de la rotación de 90° es $\begin{bmatrix} 0 & -1 \\ 1 & 0 \end{bmatrix}$.
+
+**Paso 2.** $\begin{bmatrix} 0 & -1 \\ 1 & 0 \end{bmatrix}^2 = \begin{bmatrix} -1 & 0 \\ 0 & -1 \end{bmatrix} = -I$.
+
+**Comprobación.** $-I$ manda $(x, y)$ a $(-x, -y)$: es la rotación de 180°, con $\cos 180° = -1$ y $\sin 180° = 0$.
+
+**Respuesta:** $\boxed{\text{rotar } 180°}$
+
+## Errores comunes
+
+:::cuidado
+- **Multiplicar en el orden en que se lee.** $S \circ T$ se lee "S compuesta con T", pero se aplica primero $T$: su matriz es $[S][T]$, no $[T][S]$.
+- **Componer cuando los tamaños no encajan.** $S \circ T$ existe solo si $T$ llega a donde sale $S$. Lo dice el producto: las columnas de $[S]$ tienen que ser tantas como las filas de $[T]$.
+- **Sumar transformaciones entre espacios distintos.** $T + S$ solo tiene sentido si las dos salen del mismo espacio y llegan al mismo espacio.
+:::
+
+## En la práctica
+
+:::practica
+Un brazo robótico de dos tramos calcula dónde queda su punta componiendo transformaciones: el giro del segundo tramo y después el del primero. Cada articulación aporta una matriz, y la posición final sale de multiplicarlas en el orden correcto.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+Sean $T(x, y) = (x - y,\ 2y)$ y $S(x, y) = (3x,\ x + y)$. Halla $[T + S]$.
+
+:::solucion
+**Paso 1.** $[T] = \begin{bmatrix} 1 & -1 \\ 0 & 2 \end{bmatrix}$ y $[S] = \begin{bmatrix} 3 & 0 \\ 1 & 1 \end{bmatrix}$.
+
+**Paso 2.** Se suman entrada por entrada.
+
+**Comprobación.** $(T + S)(x, y) = (x - y + 3x,\ 2y + x + y) = (4x - y,\ x + 3y)$.
+
+**Respuesta:** $\boxed{[T + S] = \begin{bmatrix} 4 & -1 \\ 1 & 3 \end{bmatrix}}$
+:::
+
+### Ejercicio 2 (nivel 2)
+
+Sean $T: \mathbb{R}^3 \to \mathbb{R}^2$ con $[T] = \begin{bmatrix} 1 & 0 & 1 \\ 0 & 1 & 1 \end{bmatrix}$ y $S: \mathbb{R}^2 \to \mathbb{R}^2$ con $[S] = \begin{bmatrix} 1 & 1 \\ 1 & -1 \end{bmatrix}$. Halla $[S \circ T]$. ¿Existe $T \circ S$?
+
+:::solucion
+**Paso 1.** $T$ llega a $\mathbb{R}^2$, de donde sale $S$: $S \circ T$ existe y va de $\mathbb{R}^3$ en $\mathbb{R}^2$.
+
+**Paso 2.** $[S][T] = \begin{bmatrix} 1 + 0 & 0 + 1 & 1 + 1 \\ 1 - 0 & 0 - 1 & 1 - 1 \end{bmatrix} = \begin{bmatrix} 1 & 1 & 2 \\ 1 & -1 & 0 \end{bmatrix}$.
+
+**Paso 3.** $T \circ S$ pediría aplicar $T$ a lo que entrega $S$, que está en $\mathbb{R}^2$, pero $T$ sale de $\mathbb{R}^3$. No existe.
+
+**Comprobación.** $[T][S]$ sería de $(2 \times 3)(2 \times 2)$: 3 columnas contra 2 filas, no se puede.
+
+**Respuesta:** $\boxed{[S \circ T] = \begin{bmatrix} 1 & 1 & 2 \\ 1 & -1 & 0 \end{bmatrix};\ T \circ S \text{ no existe}}$
+:::
+
+### Ejercicio 3 (nivel 2)
+
+¿Qué hace reflejar en el eje $x$ y después reflejar en el eje $y$?
+
+:::solucion
+**Paso 1.** Reflexión en el eje $x$: $\begin{bmatrix} 1 & 0 \\ 0 & -1 \end{bmatrix}$. En el eje $y$: $\begin{bmatrix} -1 & 0 \\ 0 & 1 \end{bmatrix}$.
+
+**Paso 2.** Primero la del eje $x$, así que va a la derecha: $\begin{bmatrix} -1 & 0 \\ 0 & 1 \end{bmatrix}\begin{bmatrix} 1 & 0 \\ 0 & -1 \end{bmatrix} = \begin{bmatrix} -1 & 0 \\ 0 & -1 \end{bmatrix}$.
+
+**Comprobación.** $(2, 1) \to (2, -1) \to (-2, -1)$.
+
+**Respuesta:** $\boxed{-I:\ \text{rotar } 180°}$
+:::
+
+### Ejercicio 4 (nivel 2)
+
+Con la matriz de $D: P_2 \to P_1$ de la lección "La matriz de una transformación en otras bases" y la de $D: P_1 \to P_0$, donde $P_0$ son los polinomios constantes, que es $\begin{bmatrix} 0 & 1 \end{bmatrix}$, halla la matriz de derivar dos veces. ¿Cuánto vale $D(D(a + bx + cx^2))$?
+
+:::solucion
+**Paso 1.** Primero se deriva de $P_2$ a $P_1$, así que esa matriz va a la derecha:
+
+$$ \begin{bmatrix} 0 & 1 \end{bmatrix}\begin{bmatrix} 0 & 1 & 0 \\ 0 & 0 & 2 \end{bmatrix} = \begin{bmatrix} 0 & 0 & 2 \end{bmatrix} $$
+
+**Paso 2.** Con $(a, b, c)$: $0 \cdot a + 0 \cdot b + 2c = 2c$.
+
+**Comprobación.** $(a + bx + cx^2)' = b + 2cx$, y $(b + 2cx)' = 2c$.
+
+**Respuesta:** $\boxed{\begin{bmatrix} 0 & 0 & 2 \end{bmatrix};\ D(D(a + bx + cx^2)) = 2c}$
+:::
+
+### Ejercicio 5 (nivel 3)
+
+Muestra que rotar en un ángulo $\theta$ y después en un ángulo $\varphi$ es rotar en $\theta + \varphi$.
+
+:::solucion
+**Paso 1.** Primero la de $\theta$, a la derecha:
+
+$$ \begin{bmatrix} \cos\varphi & -\sin\varphi \\ \sin\varphi & \cos\varphi \end{bmatrix}\begin{bmatrix} \cos\theta & -\sin\theta \\ \sin\theta & \cos\theta \end{bmatrix} = \begin{bmatrix} \cos\varphi\cos\theta - \sin\varphi\sin\theta & -(\cos\varphi\sin\theta + \sin\varphi\cos\theta) \\ \sin\varphi\cos\theta + \cos\varphi\sin\theta & \cos\varphi\cos\theta - \sin\varphi\sin\theta \end{bmatrix} $$
+
+**Paso 2.** Por las fórmulas de una suma de la lección "Identidades trigonométricas" de Cálculo de una variable: $\cos\varphi\cos\theta - \sin\varphi\sin\theta = \cos(\theta + \varphi)$ y $\sin\varphi\cos\theta + \cos\varphi\sin\theta = \sin(\theta + \varphi)$.
+
+**Comprobación.** Con $\theta = \varphi = 90°$ sale la matriz de 180°, $-I$, como en el ejemplo 3.
+
+**Respuesta:** $\boxed{\begin{bmatrix} \cos(\theta + \varphi) & -\sin(\theta + \varphi) \\ \sin(\theta + \varphi) & \cos(\theta + \varphi) \end{bmatrix}}$
+:::
+
+## Resumen
+
+- $[T + S] = [T] + [S]$ y $[kT] = k[T]$.
+- $S \circ T$ aplica primero $T$ y después $S$, y $[S \circ T] = [S][T]$.
+- El orden importa: en general $S \circ T$ y $T \circ S$ son distintas, y a veces una no existe.
+- Componer rotaciones suma los ángulos.

@@ -1,0 +1,210 @@
+# Producto punto
+
+En esta lección aprendes la primera de las dos formas de multiplicar vectores. El producto punto toma dos vectores y entrega un número, y ese número dice cuánto de un vector va en la dirección del otro. Lo vas a usar para sacar el ángulo entre dos vectores y, más adelante, en todas las integrales de la materia.
+
+## La idea
+
+Muchas veces no interesa un vector completo, sino solo la parte que va en cierta dirección. La pregunta es siempre la misma: de todo este vector, ¿cuánto apunta hacia allá?
+
+:::analogia
+Piensa en empujar un carrito de supermercado. Si empujas justo hacia adelante, todo tu esfuerzo sirve para moverlo. Si empujas en diagonal, hacia adelante y hacia abajo, solo sirve la parte que va hacia adelante: la otra parte aprieta el carrito contra el piso. Y si empujas derecho hacia abajo, el carrito no avanza nada.
+:::
+
+El producto punto mide esa parte útil. Con dos vectores que apuntan hacia el mismo lado, sale lo más grande posible. Con dos vectores perpendiculares, sale cero. Con dos vectores que apuntan en sentidos opuestos, sale negativo.
+
+![Dos vectores con el ángulo entre ellos y la parte de uno que va en la dirección del otro](fig-producto-punto-01.svg)
+<!-- FIGURA:
+Tipo: ilustración. Dos vectores que salen del mismo punto, sin ejes.
+Elementos: un punto negro pequeño abajo a la izquierda, del que salen dos vectores de línea continua con punta. El vector B va horizontal hacia la derecha y es el más largo: ocupa unos dos tercios del ancho de la figura. El vector A sale del mismo punto hacia arriba a la derecha, a 40 grados sobre el vector B, y mide unos dos tercios del largo de B. Una línea auxiliar punteada vertical baja desde la punta del vector A hasta el vector B y lo toca en ángulo recto; en ese pie se dibuja un cuadrado pequeño punteado que marca el ángulo recto. Un arco punteado entre los dos vectores, cerca del punto de salida, marca el ángulo.
+Valores: ninguno.
+Flechas: ninguna flecha de corriente. Los dos vectores, con las direcciones ya dichas.
+Etiquetas: junto a la punta del vector A, la letra "A" con una flecha pequeña encima. Junto a la punta del vector B, a su derecha, la letra "B" con una flecha pequeña encima. Junto al arco, la letra griega "α". Debajo del vector B, centrado bajo el tramo que va del punto de salida al pie de la línea punteada, el texto en dos renglones: "parte de A" y, debajo, "en la dirección de B".
+-->
+
+## Cómo se escribe
+
+El producto punto se escribe con un punto entre los dos vectores. Hay dos fórmulas, y las dos dan el mismo número.
+
+**Con las magnitudes y el ángulo:**
+
+$$ \vec{A} \cdot \vec{B} = A \cdot B \cdot \cos\alpha $$
+
+- $A$ y $B$ son las magnitudes de los dos vectores.
+- $\alpha$ es el ángulo entre los dos, medido con los dos vectores saliendo del mismo punto. Va de 0° a 180°.
+
+**Con las componentes:**
+
+$$ \vec{A} \cdot \vec{B} = A_x \cdot B_x + A_y \cdot B_y + A_z \cdot B_z $$
+
+Se multiplican las $x$ entre sí, las $y$ entre sí y las $z$ entre sí, y se suman los tres resultados.
+
+El resultado es un número, no un vector. Tiene signo, y su unidad es el producto de las unidades de los dos vectores.
+
+El punto entre dos vectores es un producto punto. El mismo punto entre dos números es la multiplicación de siempre. Se distinguen por lo que hay a cada lado.
+
+### De dónde sale la fórmula con componentes
+
+Los vectores unitarios $\hat{x}$, $\hat{y}$ y $\hat{z}$ miden 1 y son perpendiculares entre sí. Con la primera fórmula, el producto de un unitario consigo mismo es $1 \cdot 1 \cdot \cos 0^\circ = 1$, y el de dos unitarios distintos es $1 \cdot 1 \cdot \cos 90^\circ = 0$:
+
+| Producto | Resultado |
+|---|---|
+| $\hat{x} \cdot \hat{x}$, $\hat{y} \cdot \hat{y}$, $\hat{z} \cdot \hat{z}$ | 1 |
+| $\hat{x} \cdot \hat{y}$, $\hat{y} \cdot \hat{z}$, $\hat{z} \cdot \hat{x}$ | 0 |
+
+Al multiplicar dos vectores término a término, solo sobreviven los productos de una componente con la del mismo eje. Por eso la fórmula solo tiene tres sumandos.
+
+### El ángulo entre dos vectores
+
+Si igualas las dos fórmulas y despejas el coseno, obtienes el ángulo:
+
+$$ \cos\alpha = \frac{\vec{A} \cdot \vec{B}}{A \cdot B} $$
+
+Para pasar del coseno al ángulo se usa el arcocoseno, que en la calculadora suele aparecer como $\cos^{-1}$.
+
+Si no recuerdas qué es el coseno de un ángulo, repásalo en la lección "Componentes de un vector con su magnitud y su ángulo", y el arcocoseno en "Funciones trigonométricas inversas" de Cálculo de una variable.
+
+De aquí sale una prueba muy usada: si el producto punto de dos vectores es cero y ninguno de los dos es cero, son perpendiculares.
+
+### La componente en una dirección
+
+Si $\hat{n}$ es un vector unitario, el producto $\vec{A} \cdot \hat{n}$ es la parte de $\vec{A}$ que va en la dirección de $\hat{n}$. Sale de la primera fórmula con $B = 1$: queda $A \cdot \cos\alpha$, que es justo el cateto marcado en la figura.
+
+:::idea
+El producto punto de dos vectores es un número: $\vec{A} \cdot \vec{B} = A \cdot B \cdot \cos\alpha = A_x \cdot B_x + A_y \cdot B_y + A_z \cdot B_z$. Dice cuánto de un vector va en la dirección del otro, y vale cero cuando son perpendiculares.
+:::
+
+## Ejemplo guiado
+
+### Ejemplo 1. El ángulo entre dos vectores
+
+**Enunciado.** Calcula el producto punto de $\vec{A} = 2\,\hat{x} - 3\,\hat{y} + 6\,\hat{z}$ y $\vec{B} = \hat{x} + 2\,\hat{y} - 2\,\hat{z}$, y el ángulo entre los dos.
+
+**Paso 1. Multiplica componente con componente y suma.**
+
+$$ \vec{A} \cdot \vec{B} = 2 \cdot 1 + (-3) \cdot 2 + 6 \cdot (-2) = 2 - 6 - 12 = -16 $$
+
+**Paso 2. Calcula las dos magnitudes.**
+
+$$ A = \sqrt{2^2 + (-3)^2 + 6^2} = \sqrt{49} = 7 \qquad B = \sqrt{1^2 + 2^2 + (-2)^2} = \sqrt{9} = 3 $$
+
+**Paso 3. Despeja el coseno.**
+
+$$ \cos\alpha = \frac{-16}{7 \cdot 3} = \frac{-16}{21} \approx -0.7619 $$
+
+**Paso 4. Saca el ángulo con el arcocoseno.**
+
+$$ \alpha \approx 139.6^\circ \approx 140^\circ $$
+
+**Comprobación.** El producto salió negativo, así que el ángulo tiene que ser mayor que 90°, y lo es. Con la otra fórmula: $7 \cdot 3 \cdot \cos 139.6^\circ \approx -15.99 \approx -16.0$. La pequeña diferencia viene de haber redondeado el ángulo.
+
+**Respuesta:** $\boxed{\vec{A} \cdot \vec{B} = -16}$ y $\boxed{\alpha = 140^\circ}$
+
+### Ejemplo 2. La parte de un vector en una dirección
+
+**Enunciado.** ¿Cuánto del vector $\vec{A} = 5\,\hat{x} + 10\,\hat{y}$ va en la dirección del vector unitario $\hat{n} = 0.6\,\hat{x} + 0.8\,\hat{y}$?
+
+**Paso 1. Confirma que $\hat{n}$ es unitario.** $\sqrt{0.6^2 + 0.8^2} = 1$. Si no lo fuera, habría que dividirlo primero entre su magnitud.
+
+**Paso 2. Calcula el producto punto.**
+
+$$ \vec{A} \cdot \hat{n} = 5 \cdot 0.6 + 10 \cdot 0.8 = 3 + 8 = 11 $$
+
+**Comprobación.** La parte de un vector en una dirección no puede ser mayor que el vector entero. La magnitud de $\vec{A}$ es $\sqrt{5^2 + 10^2} = \sqrt{125} \approx 11.2$, y 11 es menor.
+
+**Respuesta:** $\boxed{\vec{A} \cdot \hat{n} = 11}$
+
+## Errores comunes
+
+:::cuidado
+- **Entregar un vector.** El producto punto es un número. Si tu resultado tiene $\hat{x}$, $\hat{y}$ o $\hat{z}$, olvidaste que los unitarios se multiplican entre sí y dan 1 o 0.
+- **Multiplicar componentes de ejes distintos.** Solo se multiplican $x$ con $x$, $y$ con $y$ y $z$ con $z$. Los productos cruzados valen cero.
+- **Perder un signo.** Una componente negativa por una positiva da un sumando negativo. En el ejemplo 1, dos de los tres sumandos son negativos.
+- **Sacar una componente con un vector que no es unitario.** $\vec{A} \cdot \vec{B}$ solo es "la parte de $\vec{A}$ en la dirección de $\vec{B}$" si $\vec{B}$ mide 1. Si no, hay que dividir entre $B$.
+- **Creer que un producto cero significa que un vector es cero.** Dos vectores grandes pueden dar cero si son perpendiculares.
+:::
+
+## En la práctica
+
+:::practica
+En física el producto punto aparece en cuanto llega la energía. Para saber cuánto trabajo hace una fuerza sobre un cuerpo que se mueve, solo cuenta la parte de la fuerza que va en la dirección del movimiento, y esa parte se saca con un producto punto. Más adelante, en electricidad, pasa lo mismo con el campo que atraviesa una superficie.
+
+La prueba de perpendicularidad también se usa mucho: sirve para revisar el resultado de la operación de la lección siguiente, el producto cruz.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+Calcula el producto punto de $\vec{A} = 4\,\hat{x} + \hat{y} - 2\,\hat{z}$ y $\vec{B} = 3\,\hat{x} - 2\,\hat{y} + 5\,\hat{z}$. ¿Qué dice el resultado sobre los dos vectores?
+
+:::solucion
+**Paso 1.** Multiplica componente con componente y suma.
+
+$$ \vec{A} \cdot \vec{B} = 4 \cdot 3 + 1 \cdot (-2) + (-2) \cdot 5 = 12 - 2 - 10 = 0 $$
+
+**Paso 2.** Interpreta. El producto es cero y ninguno de los dos vectores es cero, así que son perpendiculares.
+
+**Comprobación.** Con la fórmula del ángulo, $\cos\alpha = 0$, y el ángulo cuyo coseno es cero es 90°.
+
+**Respuesta:** $\boxed{\vec{A} \cdot \vec{B} = 0}$, los vectores son perpendiculares.
+:::
+
+### Ejercicio 2 (nivel 2)
+
+Calcula el ángulo entre $\vec{A} = \hat{x} + 2\,\hat{y} + 2\,\hat{z}$ y $\vec{B} = 4\,\hat{x} + 3\,\hat{z}$.
+
+:::solucion
+**Paso 1.** Calcula el producto punto. $\vec{B}$ no tiene componente en $y$, así que $B_y = 0$.
+
+$$ \vec{A} \cdot \vec{B} = 1 \cdot 4 + 2 \cdot 0 + 2 \cdot 3 = 4 + 0 + 6 = 10 $$
+
+**Paso 2.** Calcula las magnitudes.
+
+$$ A = \sqrt{1^2 + 2^2 + 2^2} = \sqrt{9} = 3 \qquad B = \sqrt{4^2 + 0^2 + 3^2} = \sqrt{25} = 5 $$
+
+**Paso 3.** Despeja el coseno y saca el ángulo.
+
+$$ \cos\alpha = \frac{10}{3 \cdot 5} \approx 0.6667 \qquad \alpha \approx 48.19^\circ \approx 48.2^\circ $$
+
+**Comprobación.** $3 \cdot 5 \cdot \cos 48.2^\circ \approx 9.998 \approx 10.0$. Coincide con el producto del paso 1.
+
+**Respuesta:** $\boxed{\alpha = 48.2^\circ}$
+:::
+
+### Ejercicio 3 (nivel 3)
+
+Una fuerza vale $\vec{F} = (10\,\hat{x} - 5\,\hat{y} + 4\,\hat{z})\ \text{N}$. Una varilla recta va del origen al punto $(2, -1, 2)\ \text{m}$. La unidad N es el newton, la unidad de fuerza.
+
+a) ¿Cuánto de la fuerza va a lo largo de la varilla?
+
+b) ¿Cuánto mide la parte de la fuerza que es perpendicular a la varilla?
+
+:::solucion
+**Paso 1.** Para el literal a), saca el vector unitario de la varilla. El vector que va del origen al punto es $(2\,\hat{x} - \hat{y} + 2\,\hat{z})\ \text{m}$, y su magnitud es $\sqrt{2^2 + (-1)^2 + 2^2}\ \text{m} = 3\ \text{m}$.
+
+$$ \hat{n} = \frac{2}{3}\,\hat{x} - \frac{1}{3}\,\hat{y} + \frac{2}{3}\,\hat{z} $$
+
+**Paso 2.** Calcula el producto punto de la fuerza con ese unitario.
+
+$$ \vec{F} \cdot \hat{n} = \frac{10 \cdot 2 + (-5) \cdot (-1) + 4 \cdot 2}{3}\ \text{N} = \frac{33}{3}\ \text{N} = 11\ \text{N} $$
+
+**Paso 3.** Para el literal b), usa Pitágoras. La fuerza entera es la hipotenusa, y sus dos catetos son la parte a lo largo de la varilla y la parte perpendicular. Trabaja solo con los números, todos en newtons. La magnitud de la fuerza, al cuadrado, es:
+
+$$ 10^2 + (-5)^2 + 4^2 = 141 $$
+
+**Paso 4.** Despeja el cateto que falta.
+
+$$ \sqrt{141 - 11^2}\ \text{N} = \sqrt{20}\ \text{N} \approx 4.472\ \text{N} \approx 4.47\ \text{N} $$
+
+**Comprobación.** Los dos catetos tienen que reconstruir la fuerza: $\sqrt{11^2 + 4.472^2}\ \text{N} = \sqrt{141.0}\ \text{N} \approx 11.87\ \text{N}$, y la magnitud de la fuerza es $\sqrt{141}\ \text{N} \approx 11.87\ \text{N}$. Coinciden.
+
+**Respuesta:** a) $\boxed{11\ \text{N}}$. b) $\boxed{4.47\ \text{N}}$
+:::
+
+## Resumen
+
+- El producto punto de dos vectores es un número, con signo.
+- Se calcula con las componentes, $A_x \cdot B_x + A_y \cdot B_y + A_z \cdot B_z$, o con las magnitudes y el ángulo, $A \cdot B \cdot \cos\alpha$.
+- Igualando las dos formas sale el ángulo entre los vectores.
+- Si el producto es cero, los vectores son perpendiculares.
+- El producto de un vector con un vector unitario es la parte del vector que va en esa dirección.

@@ -1,0 +1,205 @@
+# Ejercicios tipo examen: Unidad 3
+
+En las lecciones de la Unidad 3, cada ejercicio pedía una sola cosa: una matriz, un núcleo o una inversa. Un examen las junta. Aquí una transformación conocida solo por tres imágenes te pide su matriz, su núcleo y su imagen, y una matriz con un parámetro cambia de comportamiento según el valor que tome. Son ocho problemas y están hechos para que cueste.
+
+## Cómo usar esta página
+
+- Resuelve cada ejercicio en papel antes de abrir su solución. Si te atascas más de veinte minutos en un literal, abre la solución, lee solo ese paso y sigue por tu cuenta.
+- Los literales están encadenados: casi siempre necesitas el resultado de uno para el siguiente.
+- Para decir que una transformación no es lineal basta un ejemplo con números. Para decir que sí lo es, revisa las dos condiciones en general.
+- Antes de calcular un núcleo o una imagen, mira qué dice el teorema de la dimensión: te dice cuántos vectores buscar.
+- Comprueba toda matriz $[T]$ con al menos un vector cuya imagen conozcas.
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 3)
+
+Decide si cada transformación es lineal. Si lo es, calcula lo que se pide.
+
+a) $T: M_{2 \times 2} \to \mathbb{R}$, que suma las entradas de la diagonal: $T\left(\begin{bmatrix} a & b \\ c & d \end{bmatrix}\right) = a + d$.
+
+b) $T: M_{2 \times 2} \to \mathbb{R}$, $T(A) = \det(A)$.
+
+c) $T: P_2 \to P_2$, $T(p) = x\,p'(x)$. Calcula $T(1 + x + x^2)$.
+
+d) $T: P_1 \to P_1$, $T(p) = p(x) + 1$.
+
+:::solucion
+**Paso 1. a) es lineal.** Sumar dos matrices suma sus diagonales, y multiplicar por $k$ las multiplica: $(a + a') + (d + d') = (a + d) + (a' + d')$ y $ka + kd = k(a + d)$.
+
+**Paso 2. b) no es lineal.** $\det(2I) = 4$, pero $2\det(I) = 2$.
+
+**Paso 3. c) es lineal.** Derivar es lineal y multiplicar por $x$ también: $x(p + q)' = xp' + xq'$ y $x(kp)' = k\,xp'$. Además, de grado 2 o menos sale grado 2 o menos. $T(1 + x + x^2) = x(1 + 2x) = x + 2x^2$.
+
+**Paso 4. d) no es lineal.** $T(0) = 1$, que no es el polinomio cero.
+
+**Comprobación.** En c), $T(x^2) = x \cdot 2x = 2x^2$ y $T(x) = x$, y su suma da lo mismo que $T(x + x^2)$.
+
+**Respuesta:** $\boxed{\text{a) sí};\ \text{b) no};\ \text{c) sí},\ x + 2x^2;\ \text{d) no}}$
+:::
+
+### Ejercicio 2 (nivel 3)
+
+$T: \mathbb{R}^3 \to \mathbb{R}^2$ es lineal, con $T(1, 0, 0) = (1, 1)$, $T(1, 1, 0) = (2, 0)$ y $T(1, 1, 1) = (0, 3)$.
+
+a) Halla $[T]$.
+
+b) Calcula $T(2, -1, 1)$.
+
+c) Halla $\operatorname{Nu}(T)$ e $\operatorname{Im}(T)$. ¿Es $T$ inyectiva? ¿Sobreyectiva?
+
+:::solucion
+**Paso 1. Los canónicos.** $\vec{e}_1 = (1, 0, 0)$, $\vec{e}_2 = (1, 1, 0) - (1, 0, 0)$ y $\vec{e}_3 = (1, 1, 1) - (1, 1, 0)$. Entonces $T(\vec{e}_1) = (1, 1)$, $T(\vec{e}_2) = (2, 0) - (1, 1) = (1, -1)$ y $T(\vec{e}_3) = (0, 3) - (2, 0) = (-2, 3)$.
+
+**Paso 2. La matriz.** $[T] = \begin{bmatrix} 1 & 1 & -2 \\ 1 & -1 & 3 \end{bmatrix}$.
+
+**Paso 3. La imagen de $(2, -1, 1)$.** $(2 - 1 - 2,\ 2 + 1 + 3) = (-1, 6)$.
+
+**Paso 4. Núcleo.** Con $F_2 \to F_2 - F_1$ la fila 2 queda $(0, -2, 5)$. Con $F_2 \to -\frac{1}{2}F_2$ y $F_1 \to F_1 - F_2$, la reducida es $\begin{bmatrix} 1 & 0 & \frac{1}{2} \\ 0 & 1 & -\frac{5}{2} \end{bmatrix}$. La tercera componente es libre; con ella igual a $2t$, las otras son $-t$ y $5t$. $\operatorname{Nu}(T) = \operatorname{gen}\{(-1, 5, 2)\}$.
+
+**Paso 5. Imagen.** Rango 2 en $\mathbb{R}^2$: $\operatorname{Im}(T) = \mathbb{R}^2$. Por el teorema de la dimensión, $1 + 2 = 3$.
+
+**Paso 6.** Sobreyectiva sí; inyectiva no, porque el núcleo no es solo el cero.
+
+**Comprobación.** $[T](1, 1, 1) = (1 + 1 - 2,\ 1 - 1 + 3) = (0, 3)$, como dice el enunciado. Y $[T](-1, 5, 2) = (-1 + 5 - 4,\ -1 - 5 + 6) = (0, 0)$.
+
+**Respuesta:** $\boxed{\text{a) } \begin{bmatrix} 1 & 1 & -2 \\ 1 & -1 & 3 \end{bmatrix};\ \text{b) } (-1, 6);\ \text{c) } \operatorname{gen}\{(-1, 5, 2)\},\ \mathbb{R}^2,\ \text{sobreyectiva, no inyectiva}}$
+:::
+
+### Ejercicio 3 (nivel 3)
+
+Sea $D: P_2 \to P_1$, $D(p) = p'(x)$, con las bases $B = \{1,\ 1 + x,\ (1 + x)^2\}$ de $P_2$ y $B' = \{1,\ 1 + x\}$ de $P_1$.
+
+a) Halla $[D]_{B' B}$.
+
+b) En el examen de la Unidad 2 viste que $p = 3 - x + 2x^2$ tiene $[p]_B = (6, -5, 2)$. Usa a) para hallar $[D(p)]_{B'}$, y escribe $D(p)$.
+
+c) Compara $[D]_{B' B}$ con la matriz de $D$ en las bases canónicas. ¿Por qué salen iguales?
+
+:::solucion
+**Paso 1. Las imágenes.** $D(1) = 0$, $D(1 + x) = 1$ y $D((1 + x)^2) = 2(1 + x)$.
+
+**Paso 2. En $B'$.** $(0, 0)$, $(1, 0)$ y $(0, 2)$: $[D]_{B' B} = \begin{bmatrix} 0 & 1 & 0 \\ 0 & 0 & 2 \end{bmatrix}$.
+
+**Paso 3. Usarla.** $\begin{bmatrix} 0 & 1 & 0 \\ 0 & 0 & 2 \end{bmatrix}\begin{bmatrix} 6 \\ -5 \\ 2 \end{bmatrix} = \begin{bmatrix} -5 \\ 4 \end{bmatrix}$, así que $D(p) = -5 + 4(1 + x) = -1 + 4x$.
+
+**Paso 4. Comparar.** Es la misma matriz que con $\{1, x, x^2\}$ y $\{1, x\}$. Las bases nuevas son las canónicas con $x$ cambiado por $1 + x$, y derivar $(1 + x)^n$ funciona igual que derivar $x^n$.
+
+**Comprobación.** Derivando directo: $(3 - x + 2x^2)' = -1 + 4x$.
+
+**Respuesta:** $\boxed{\text{a) } \begin{bmatrix} 0 & 1 & 0 \\ 0 & 0 & 2 \end{bmatrix};\ \text{b) } [D(p)]_{B'} = \begin{bmatrix} -5 \\ 4 \end{bmatrix},\ D(p) = -1 + 4x}$
+:::
+
+### Ejercicio 4 (nivel 3)
+
+Sean $T: \mathbb{R}^2 \to \mathbb{R}^3$ con $[T] = \begin{bmatrix} 1 & 0 \\ 1 & 1 \\ 0 & 2 \end{bmatrix}$ y $S: \mathbb{R}^3 \to \mathbb{R}^2$ con $[S] = \begin{bmatrix} 1 & -1 & 0 \\ 0 & 1 & 1 \end{bmatrix}$.
+
+a) Halla $[S \circ T]$ y $[T \circ S]$. ¿De dónde a dónde va cada una?
+
+b) ¿Es $S \circ T$ un isomorfismo? Si lo es, halla su inversa.
+
+c) ¿Es $T \circ S$ un isomorfismo? Justifica sin calcular su determinante.
+
+:::solucion
+**Paso 1. $S \circ T$**, de $\mathbb{R}^2$ en $\mathbb{R}^2$: $[S][T] = \begin{bmatrix} 1 - 1 + 0 & 0 - 1 + 0 \\ 0 + 1 + 0 & 0 + 1 + 2 \end{bmatrix} = \begin{bmatrix} 0 & -1 \\ 1 & 3 \end{bmatrix}$.
+
+**Paso 2. $T \circ S$**, de $\mathbb{R}^3$ en $\mathbb{R}^3$: $[T][S] = \begin{bmatrix} 1 & -1 & 0 \\ 1 & 0 & 1 \\ 0 & 2 & 2 \end{bmatrix}$.
+
+**Paso 3. $S \circ T$.** $\det = 0 \cdot 3 - (-1) \cdot 1 = 1 \neq 0$: es isomorfismo, con inversa $\begin{bmatrix} 3 & 1 \\ -1 & 0 \end{bmatrix}$.
+
+**Paso 4. $T \circ S$.** Primero actúa $S$, que llega a $\mathbb{R}^2$: su imagen tiene dimensión 2 como mucho. Después $T$ no puede agrandarla. La imagen de $T \circ S$ tiene dimensión 2 como mucho, no es todo $\mathbb{R}^3$, y no es isomorfismo.
+
+**Comprobación.** $\begin{bmatrix} 0 & -1 \\ 1 & 3 \end{bmatrix}\begin{bmatrix} 3 & 1 \\ -1 & 0 \end{bmatrix} = \begin{bmatrix} 1 & 0 \\ 0 & 1 \end{bmatrix}$.
+
+**Respuesta:** $\boxed{\text{b) sí, } \begin{bmatrix} 3 & 1 \\ -1 & 0 \end{bmatrix};\ \text{c) no}}$
+:::
+
+### Ejercicio 5 (nivel 3)
+
+Sea $T: \mathbb{R}^4 \to \mathbb{R}^3$ con $[T] = \begin{bmatrix} 1 & 2 & 0 & 1 \\ 2 & 4 & 1 & 3 \\ 1 & 2 & 1 & 2 \end{bmatrix}$.
+
+a) Halla una base de $\operatorname{Nu}(T)$ y comprueba el teorema de la dimensión.
+
+b) Halla la ecuación de $\operatorname{Im}(T)$.
+
+c) ¿Para cuál de los vectores $(1, 3, 2)$ y $(1, 0, 0)$ tiene solución $T(\vec{x}) = \vec{b}$? Para ese, da la solución general.
+
+:::solucion
+**Paso 1. Escalonar.** Con $F_2 \to F_2 - 2F_1$ y $F_3 \to F_3 - F_1$, las filas 2 y 3 quedan $(0, 0, 1, 1)$. Con $F_3 \to F_3 - F_2$, la fila 3 se anula. Pivotes en las columnas 1 y 3: rango 2.
+
+**Paso 2. Núcleo.** $x_1 = -2x_2 - x_4$ y $x_3 = -x_4$, con $x_2 = s$ y $x_4 = t$ libres: base $(-2, 1, 0, 0)$ y $(-1, 0, -1, 1)$. Dimensión 2, y $2 + 2 = 4$.
+
+**Paso 3. Imagen.** Columnas 1 y 3 de $[T]$: $(1, 2, 1)$ y $(0, 1, 1)$. Su producto cruz es $(1, -1, 1)$, así que $\operatorname{Im}(T)$ es el plano de los $(a, b, c)$ con $a - b + c = 0$.
+
+**Paso 4. Los dos vectores.** $(1, 3, 2)$: $1 - 3 + 2 = 0$, está. $(1, 0, 0)$: $1 \neq 0$, no está. Como $(1, 3, 2)$ es la columna 1 más la columna 3, una particular es $(1, 0, 1, 0)$.
+
+**Comprobación.** $[T](1, 0, 1, 0) = (1, 2 + 1, 1 + 1) = (1, 3, 2)$, y $[T](-1, 0, -1, 1) = (-1 + 1,\ -2 - 1 + 3,\ -1 - 1 + 2) = (0, 0, 0)$.
+
+**Respuesta:** $\boxed{\text{a) } \{(-2, 1, 0, 0), (-1, 0, -1, 1)\};\ \text{b) } a - b + c = 0;\ \text{c) } (1, 0, 1, 0) + s(-2, 1, 0, 0) + t(-1, 0, -1, 1)}$
+:::
+
+### Ejercicio 6 (nivel 3)
+
+Sea $T: \mathbb{R}^3 \to \mathbb{R}^3$ con $[T] = \begin{bmatrix} 1 & 1 & k \\ 1 & k & 1 \\ k & 1 & 1 \end{bmatrix}$.
+
+a) ¿Para qué valores de $k$ es $T$ un isomorfismo?
+
+b) Con $k = 1$, halla $\operatorname{Nu}(T)$ e $\operatorname{Im}(T)$.
+
+c) Con $k = -2$, halla $\operatorname{Nu}(T)$ e $\operatorname{Im}(T)$.
+
+:::solucion
+**Paso 1. El determinante.** Por la primera fila: $1(k - 1) - 1(1 - k) + k(1 - k^2) = -k^3 + 3k - 2 = -(k - 1)^2(k + 2)$. Es isomorfismo si $k \neq 1$ y $k \neq -2$.
+
+**Paso 2. $k = 1$.** Las tres filas son $(1, 1, 1)$: rango 1. El núcleo es el plano de los $(a, b, c)$ con $a + b + c = 0$, de dimensión 2, y la imagen es $\operatorname{gen}\{(1, 1, 1)\}$.
+
+**Paso 3. $k = -2$.** La reducida es $\begin{bmatrix} 1 & 0 & -1 \\ 0 & 1 & -1 \\ 0 & 0 & 0 \end{bmatrix}$: rango 2, y el núcleo es $\operatorname{gen}\{(1, 1, 1)\}$. La imagen la generan las columnas 1 y 2, $(1, 1, -2)$ y $(1, -2, 1)$; su producto cruz es $(-3, -3, -3)$, así que es el plano $a + b + c = 0$.
+
+**Comprobación.** Con $k = -2$: $[T](1, 1, 1) = (1 + 1 - 2,\ 1 - 2 + 1,\ -2 + 1 + 1) = (0, 0, 0)$. Y en los dos casos, $\dim \operatorname{Nu} + \dim \operatorname{Im} = 3$.
+
+**Respuesta:** $\boxed{\text{a) } k \neq 1,\ k \neq -2;\ \text{b) } \operatorname{Nu}: a + b + c = 0,\ \operatorname{Im} = \operatorname{gen}\{(1, 1, 1)\};\ \text{c) } \operatorname{Nu} = \operatorname{gen}\{(1, 1, 1)\},\ \operatorname{Im}: a + b + c = 0}$
+:::
+
+### Ejercicio 7 (nivel 2)
+
+Verdadero o falso. Justifica cada uno.
+
+a) Si $T: \mathbb{R}^4 \to \mathbb{R}^4$ es lineal y $\operatorname{Nu}(T) = \operatorname{gen}\{(1, 0, 0, 0)\}$, entonces $T$ no es sobreyectiva.
+
+b) Existe una transformación lineal $T: \mathbb{R}^2 \to \mathbb{R}^2$ con $T(1, 1) = (1, 0)$ y $T(2, 2) = (3, 0)$.
+
+:::solucion
+**Paso 1. a).** Por el teorema de la dimensión, $\dim \operatorname{Im}(T) = 4 - 1 = 3 < 4$: la imagen no es todo $\mathbb{R}^4$.
+
+**Paso 2. b).** Si fuera lineal, $T(2, 2) = T(2(1, 1)) = 2T(1, 1) = (2, 0)$, no $(3, 0)$.
+
+**Comprobación.** Para a), la proyección $T(x_1, x_2, x_3, x_4) = (0, x_2, x_3, x_4)$ tiene ese núcleo y su imagen no contiene a $(1, 0, 0, 0)$.
+
+**Respuesta:** $\boxed{\text{a) Verdadero};\ \text{b) Falso}}$
+:::
+
+### Ejercicio 8 (nivel 3)
+
+Sea $T: P_2 \to P_2$, $T(p) = p(x) + p'(x)$.
+
+a) Halla su matriz en la base canónica $\{1, x, x^2\}$.
+
+b) Muestra que es un isomorfismo y halla la matriz de $T^{-1}$.
+
+c) Halla el polinomio $p$ que cumple $p(x) + p'(x) = 3 + x + x^2$.
+
+:::solucion
+**Paso 1. Las imágenes.** $T(1) = 1$, $T(x) = x + 1$ y $T(x^2) = x^2 + 2x$. En la base canónica: $(1, 0, 0)$, $(1, 1, 0)$ y $(0, 2, 1)$.
+
+$$ [T] = \begin{bmatrix} 1 & 1 & 0 \\ 0 & 1 & 2 \\ 0 & 0 & 1 \end{bmatrix} $$
+
+**Paso 2. Isomorfismo.** Es triangular con diagonal 1, 1, 1: determinante 1. Gauss-Jordan sobre $[\,[T] \mid I\,]$ con $F_2 \to F_2 - 2F_3$ y después $F_1 \to F_1 - F_2$ da
+
+$$ [T^{-1}] = \begin{bmatrix} 1 & -1 & 2 \\ 0 & 1 & -2 \\ 0 & 0 & 1 \end{bmatrix} $$
+
+**Paso 3. El polinomio.** $p = T^{-1}(3 + x + x^2)$, con coordenadas $(3, 1, 1)$: $(3 - 1 + 2,\ 1 - 2,\ 1) = (4, -1, 1)$. Entonces $p = 4 - x + x^2$.
+
+**Comprobación.** $p' = -1 + 2x$, y $p + p' = 4 - x + x^2 - 1 + 2x = 3 + x + x^2$.
+
+**Respuesta:** $\boxed{\text{b) } [T^{-1}] = \begin{bmatrix} 1 & -1 & 2 \\ 0 & 1 & -2 \\ 0 & 0 & 1 \end{bmatrix};\ \text{c) } p = 4 - x + x^2}$
+:::

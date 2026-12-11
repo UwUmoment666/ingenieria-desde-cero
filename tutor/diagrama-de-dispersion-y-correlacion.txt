@@ -1,0 +1,183 @@
+# Diagrama de dispersión y correlación muestral
+
+En un taller probaron una herramienta de corte a 10 velocidades distintas y anotaron cuántos minutos duró antes de gastarse. A más velocidad, menos vida, pero ¿qué tan fuerte es esa relación? Hasta ahora estudiabas una variable a la vez. En esta unidad estudias **dos variables medidas en cada unidad**, y el primer paso es siempre dibujarlas.
+
+## La idea
+
+Cada prueba da un par $(x, y)$: la velocidad y la vida. Si pones cada par como un punto en un plano, sale un **diagrama de dispersión**. De un vistazo dice cuatro cosas: la **dirección** (si $y$ sube o baja cuando $x$ crece), la **forma** (si los puntos siguen una recta o una curva), la **fuerza** (qué tan apretados están alrededor de esa forma) y si hay **atípicos**.
+
+Para la fuerza de una relación en línea recta hay un número: el **coeficiente de correlación muestral** $r$. Es la versión, calculada con datos, del $\rho$ que viste en "Coeficiente de correlación".
+
+![Velocidad de corte y vida de la herramienta](fig-diagrama-de-dispersion-y-correlacion-01.svg)
+
+<!-- FIGURA:
+Tipo: diagrama de dispersión, ancho 340.
+Elementos: eje horizontal "velocidad de corte (m/min)" de 80 a 300 con marcas cada 50 (100, 150, 200, 250, 300). Eje vertical "vida (min)" de 20 a 60 con marcas cada 10. Diez puntos llenos en (100, 58), (120, 55), (140, 49), (160, 50), (180, 43), (200, 40), (220, 41), (240, 34), (260, 33) y (280, 28). Sin recta.
+Valores: los de los puntos.
+Flechas: ninguna.
+Etiquetas: "r = −0.9856" arriba a la derecha.
+-->
+
+:::analogia
+Es como mirar desde arriba una fila de hormigas. Si caminan casi en línea recta, la correlación es fuerte; si van desparramadas, es débil. El signo dice si la fila sube o baja.
+:::
+
+## Cómo se escribe
+
+Con $n$ pares $(x_i, y_i)$ y sus medias $\bar{x}$ y $\bar{y}$, se definen tres sumas:
+
+$$ S_{xx} = \sum_{i=1}^{n} (x_i - \bar{x})^2 \qquad S_{yy} = \sum_{i=1}^{n} (y_i - \bar{y})^2 \qquad S_{xy} = \sum_{i=1}^{n} (x_i - \bar{x})(y_i - \bar{y}) $$
+
+$S_{xx}$ y $S_{yy}$ son las sumas de cuadrados de "Varianza, desviación estándar y coeficiente de variación" (sin dividir entre $n - 1$). $S_{xy}$ es positiva si los puntos que están a la derecha de $\bar{x}$ suelen estar arriba de $\bar{y}$, y negativa si suelen estar abajo.
+
+El **coeficiente de correlación muestral** es
+
+$$ r = \frac{S_{xy}}{\sqrt{S_{xx}\,S_{yy}}} $$
+
+Siempre $-1 \le r \le 1$. Cerca de 1 o de −1, los puntos están casi en una recta; cerca de 0, no hay relación **lineal**. No tiene unidades: no cambia si mides $x$ en otras unidades.
+
+:::idea
+Primero se dibuja. Después, $r = S_{xy}/\sqrt{S_{xx} S_{yy}}$ mide la fuerza de la relación **en línea recta**: su signo da la dirección y su tamaño, qué tan cerca de una recta están los puntos.
+:::
+
+## Ejemplo guiado
+
+**Enunciado.** Velocidades $x$ (m/min): 100, 120, 140, 160, 180, 200, 220, 240, 260 y 280. Vidas $y$ (min): 58, 55, 49, 50, 43, 40, 41, 34, 33 y 28. Describe la nube y calcula $r$.
+
+**Paso 1.** La nube baja de izquierda a derecha, en forma de recta y bastante apretada, sin atípicos: relación negativa y fuerte.
+
+**Paso 2.** Medias: $\bar{x} = 1900/10 = 190$ y $\bar{y} = 431/10 = 43.1$.
+
+**Paso 3.** Sumas: $S_{xx} = 33000$, $S_{yy} = 872.9$ y $S_{xy} = -5290$. Por ejemplo, el primer punto aporta $(100 - 190)(58 - 43.1) = -90 \cdot 14.9 = -1341$ a $S_{xy}$.
+
+**Paso 4.** $r = \dfrac{-5290}{\sqrt{33000 \cdot 872.9}} = \dfrac{-5290}{5367.09} = -0.9856$.
+
+**Comprobación.** El signo negativo coincide con la nube que baja, y el tamaño cercano a 1 con lo apretada que está. R da `cor(x, y)` = −0.9856358.
+
+**Respuesta:** $\boxed{r = -0.9856}$: relación lineal negativa y muy fuerte.
+
+## Errores comunes
+
+:::cuidado
+- **Calcular $r$ sin dibujar.** Una nube curva o con un atípico puede dar un $r$ engañoso.
+- **Leer $r = 0$ como "no hay relación".** Solo dice que no hay relación **lineal**; puede haber una curva.
+- **Confundir fuerza con pendiente.** $r = -0.99$ no dice cuánto baja $y$ por cada unidad de $x$; eso lo da la recta de la siguiente lección.
+- **Creer que correlación es causa.** Dos variables pueden moverse juntas por una tercera.
+:::
+
+## En la práctica
+
+:::practica
+En R, `cor(x, y)` da $r$, y `plot(x, y)` dibuja el diagrama de dispersión. En ingeniería se mira la nube antes de ajustar cualquier modelo: un punto fuera de lugar suele ser un error de medición que conviene revisar.
+:::
+
+```r
+x <- c(100, 120, 140, 160, 180, 200, 220, 240, 260, 280)
+y <- c(58, 55, 49, 50, 43, 40, 41, 34, 33, 28)
+cor(x, y)
+```
+
+```salida
+[1] -0.9856358
+```
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+Di la dirección y la fuerza de cada nube.
+
+a) Los puntos suben de izquierda a derecha y están casi sobre una recta.
+
+b) Los puntos forman una mancha redonda sin inclinación.
+
+c) Los puntos bajan de izquierda a derecha, pero muy desparramados.
+
+:::solucion
+**Paso 1.** a) Positiva y fuerte: $r$ cerca de 1.
+
+**Paso 2.** b) Sin relación lineal: $r$ cerca de 0.
+
+**Paso 3.** c) Negativa y débil: $r$ negativo, lejos de −1.
+
+**Comprobación.** El signo sale de la inclinación; el tamaño, de qué tan apretados están.
+
+**Respuesta:** a) positiva fuerte; b) ninguna; $\boxed{\text{c) negativa débil}}$.
+:::
+
+### Ejercicio 2 (nivel 2)
+
+En un ensayo de tracción, la carga $x$ (kN) y el alargamiento $y$ (en 0.01 mm) dieron: (2, 5), (4, 9), (6, 10), (8, 14) y (10, 17). Calcula $S_{xx}$, $S_{yy}$, $S_{xy}$ y $r$.
+
+:::solucion
+**Paso 1.** $\bar{x} = 30/5 = 6$ y $\bar{y} = 55/5 = 11$. Desviaciones de $x$: −4, −2, 0, 2, 4; de $y$: −6, −2, −1, 3, 6.
+
+**Paso 2.** $S_{xx} = 16 + 4 + 0 + 4 + 16 = 40$; $S_{yy} = 36 + 4 + 1 + 9 + 36 = 86$; $S_{xy} = 24 + 4 + 0 + 6 + 24 = 58$.
+
+**Paso 3.** $r = 58/\sqrt{40 \cdot 86} = 58/58.65 = 0.9889$.
+
+**Comprobación.** Positivo y cercano a 1: a más carga, más alargamiento, casi en recta.
+
+**Respuesta:** $S_{xx} = 40$, $S_{yy} = 86$, $S_{xy} = 58$, $\boxed{r = 0.9889}$.
+:::
+
+### Ejercicio 3 (nivel 2)
+
+En el ejemplo, alguien pasa las velocidades de m/min a m/s (divide entre 60). ¿Qué pasa con $S_{xx}$, $S_{xy}$ y $r$?
+
+:::solucion
+**Paso 1.** Cada $x_i - \bar{x}$ se divide entre 60. $S_{xx}$ se divide entre $60^2 = 3600$: $33000/3600 = 9.1667$. $S_{xy}$ se divide entre 60: $-5290/60 = -88.1667$.
+
+**Paso 2.** $r = -88.1667/\sqrt{9.1667 \cdot 872.9} = -88.1667/89.452 = -0.9856$.
+
+**Comprobación.** El 60 aparece arriba una vez y abajo como $\sqrt{3600} = 60$: se cancela.
+
+**Respuesta:** $S_{xx}$ y $S_{xy}$ cambian; $\boxed{r \text{ no cambia}}$.
+:::
+
+### Ejercicio 4 (nivel 2)
+
+Para el ensayo del ejercicio 2 se corrió esto. ¿Coincide con tu cálculo? ¿Qué dice el resultado?
+
+```r
+x <- c(2, 4, 6, 8, 10)
+y <- c(5, 9, 10, 14, 17)
+cor(x, y)
+```
+
+```salida
+[1] 0.9888918
+```
+
+:::solucion
+**Paso 1.** `cor(x, y)` es $r$: 0.9888918, que redondeado da 0.9889, igual que a mano.
+
+**Paso 2.** Relación lineal positiva y muy fuerte entre carga y alargamiento.
+
+**Comprobación.** Con $S_{xy} = 58$ y $\sqrt{40 \cdot 86} = 58.6515$: $58/58.6515 = 0.98889$.
+
+**Respuesta:** $\boxed{r = 0.9889}$: coincide.
+:::
+
+### Ejercicio 5 (nivel 3)
+
+Para $x$ = −2, −1, 0, 1, 2 se mide $y = x^2$: 4, 1, 0, 1, 4. Calcula $r$. ¿Significa que $x$ e $y$ no están relacionadas?
+
+:::solucion
+**Paso 1.** $\bar{x} = 0$ y $\bar{y} = 10/5 = 2$. $S_{xy} = (-2)(2) + (-1)(-1) + 0 + (1)(-1) + (2)(2) = -4 + 1 - 1 + 4 = 0$.
+
+**Paso 2.** $r = 0$.
+
+**Paso 3.** No: $y$ depende por completo de $x$, pero en forma de U. Lo que baja a la izquierda se compensa con lo que sube a la derecha, y la relación **lineal** es nula.
+
+**Comprobación.** El diagrama de dispersión mostraría la U de inmediato: por eso se dibuja antes.
+
+**Respuesta:** $\boxed{r = 0}$, pero hay una relación perfecta en forma de curva.
+:::
+
+## Resumen
+
+- Diagrama de dispersión: dirección, forma, fuerza y atípicos.
+- $S_{xx} = \sum (x_i - \bar{x})^2$, $S_{yy} = \sum (y_i - \bar{y})^2$, $S_{xy} = \sum (x_i - \bar{x})(y_i - \bar{y})$.
+- $r = S_{xy}/\sqrt{S_{xx} S_{yy}}$, entre −1 y 1, sin unidades; mide solo relación lineal.
+- Correlación no es causa.

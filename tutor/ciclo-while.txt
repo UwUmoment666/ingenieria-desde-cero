@@ -1,0 +1,292 @@
+# El ciclo while
+
+Una pelota rebota y cada vez sube menos. ¿Cuántos rebotes da antes de quedar casi quieta? No sabes de antemano cuántas cuentas hay que hacer: hay que repetir hasta que se cumpla algo. En esta lección aprendes a repetir con `while`.
+
+## La idea
+
+Un **ciclo** repite un bloque de instrucciones. `while` ("mientras") repite su bloque **mientras** una condición sea verdadera. Antes de cada vuelta revisa la condición: si es `True`, ejecuta el bloque entero y vuelve a revisar; si es `False`, sale del ciclo y sigue con lo que viene después.
+
+Para que el ciclo termine, algo dentro del bloque tiene que ir cambiando la condición hasta volverla falsa. Si nada la cambia, el ciclo no termina nunca: es un **ciclo infinito**.
+
+![Diagrama de flujo de un ciclo while](fig-ciclo-while-01.svg)
+<!-- FIGURA:
+Tipo: diagrama de flujo, de arriba hacia abajo, ancho 340.
+Elementos: en una columna centrada, de arriba hacia abajo: óvalo "inicio"; rectángulo "altura = 2.0, rebotes = 0"; rombo "altura >= 0.1"; rectángulo "altura = altura * 0.6"; rectángulo "rebotes = rebotes + 1". A la derecha del rombo, un paralelogramo "mostrar rebotes" y debajo de él un óvalo "fin". Los textos de código, en letra monoespaciada.
+Valores: ninguno.
+Flechas: flechas de línea continua con punta hacia abajo en la columna. Del vértice inferior del rombo sale la flecha hacia abajo con el rótulo "sí". Del vértice derecho sale una flecha horizontal hasta "mostrar rebotes", con el rótulo "no", y de ahí una flecha baja a "fin". Del último rectángulo de la columna sale el regreso: baja un poco, va a la izquierda, sube por la izquierda del diagrama y entra por un lado a la flecha que llega al rombo desde arriba.
+Etiquetas: solo los rótulos "sí" y "no".
+-->
+
+:::analogia
+Es como llenar un balde con una jarra: "mientras el balde no esté lleno, echa otra jarra". No sabes cuántas jarras van a ser; revisas antes de cada una. Si la jarra tuviera un hueco y nunca echara agua, estarías ahí para siempre.
+:::
+
+## Cómo se escribe
+
+```python
+while condicion:
+    instrucciones
+instruccion_despues_del_ciclo
+```
+
+- `while`, la condición y los dos puntos; el bloque sangrado es el **cuerpo** del ciclo.
+- La condición se revisa **antes** de cada vuelta. Si es falsa desde el principio, el cuerpo no se ejecuta ni una vez.
+- Dentro del cuerpo, alguna variable de la condición tiene que cambiar.
+
+Para seguir un ciclo a mano se usa una **tabla de seguimiento**: una fila por vuelta, con el valor de las variables que importan al terminar esa vuelta.
+
+Si un programa se queda en un ciclo infinito, en IDLE se detiene con Ctrl+C. Python muestra `KeyboardInterrupt`, que no es un error del programa: es el aviso de que lo paraste tú.
+
+:::idea
+`while condicion:` repite su cuerpo mientras la condición sea verdadera, y la revisa antes de cada vuelta. Algo en el cuerpo tiene que volverla falsa; si no, el ciclo es infinito. Una tabla de seguimiento muestra las variables en cada vuelta.
+:::
+
+## Ejemplo guiado
+
+**Enunciado.** Una pelota cae desde 2 m y en cada rebote sube al 60 % de la altura anterior. ¿Cuántos rebotes da hasta que la altura del rebote baja de 0.1 m? Muestra la altura de cada rebote con cuatro decimales.
+
+**Paso 1. Qué cambia y hasta cuándo.** Cambian la altura, que se multiplica por 0.6, y el número de rebotes, que sube de 1 en 1. Se repite mientras la altura sea de 0.1 m o más.
+
+**Paso 2. El programa.**
+
+```python
+altura = 2.0  # m
+rebotes = 0
+while altura >= 0.1:
+    altura = altura * 0.6
+    rebotes = rebotes + 1
+    print(f"{rebotes} {altura:.4f}")
+print(f"Rebotes: {rebotes}")
+```
+
+```salida
+1 1.2000
+2 0.7200
+3 0.4320
+4 0.2592
+5 0.1555
+6 0.0933
+Rebotes: 6
+```
+
+**Paso 3. La tabla de seguimiento.** Cada fila es una vuelta, con las variables al final de la vuelta:
+
+| Vuelta | `altura` (m) | ¿`altura >= 0.1`? |
+|---|---|---|
+| 1 | 1.2 | sí, sigue |
+| 2 | 0.72 | sí, sigue |
+| 3 | 0.432 | sí, sigue |
+| 4 | 0.2592 | sí, sigue |
+| 5 | 0.1555 | sí, sigue |
+| 6 | 0.0933 | no, sale |
+
+Después de la sexta vuelta la condición es falsa y el ciclo termina.
+
+**Comprobación.** La altura después de $n$ rebotes es $2 \cdot 0.6^n$: $2 \cdot 0.6^5 = 0.1555$ todavía no baja de 0.1, y $2 \cdot 0.6^6 = 0.0933$ sí.
+
+**Respuesta:** 6 rebotes.
+
+## Errores comunes
+
+:::cuidado
+- **Olvidar cambiar la variable de la condición.** Sin `altura = altura * 0.6`, la altura es siempre 2.0 y el ciclo no termina.
+- **Escribir la condición al revés.** `while altura < 0.1:` es falsa desde el principio y el cuerpo no se ejecuta nunca.
+- **`<` donde va `<=`, o al revés.** El ciclo da una vuelta de más o de menos. Revisa el último valor con la tabla de seguimiento.
+- **Sangrar mal una línea.** Si el `print` final queda dentro del cuerpo, se repite en cada vuelta.
+:::
+
+## En la práctica
+
+:::practica
+`while` es el ciclo de "no sé cuántas veces": repetir hasta que un cálculo converja, hasta que el usuario escriba un dato válido, hasta que se acabe el saldo. Cuando sí sabes cuántas vueltas son, o tienes una lista que recorrer, hay un ciclo más cómodo, `for`, que es el de la lección siguiente.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+¿Qué muestra este programa?
+
+```python
+n = 3
+while n > 0:
+    print(n)
+    n = n - 1
+print("¡Ya!")
+```
+
+:::solucion
+**Paso 1.** `n` empieza en 3. En cada vuelta se muestra y baja 1: 3, 2, 1.
+
+**Paso 2.** Cuando `n` llega a 0, `0 > 0` es falso y el ciclo termina. Se muestra el mensaje final.
+
+**Comprobación.** El 0 no se muestra, porque la condición se revisa antes de la vuelta.
+
+**Respuesta:**
+
+```salida
+3
+2
+1
+¡Ya!
+```
+:::
+
+### Ejercicio 2 (nivel 2)
+
+Haz la tabla de seguimiento de este programa y di qué muestra.
+
+```python
+n = 3
+while n <= 100:
+    print(n)
+    n = n * 2
+print(f"Final: {n}")
+```
+
+:::solucion
+**Paso 1.** La tabla, con `n` al empezar y al terminar cada vuelta:
+
+| Vuelta | `n` que se muestra | `n` al terminar |
+|---|---|---|
+| 1 | 3 | 6 |
+| 2 | 6 | 12 |
+| 3 | 12 | 24 |
+| 4 | 24 | 48 |
+| 5 | 48 | 96 |
+| 6 | 96 | 192 |
+
+**Paso 2.** Con 192, `192 <= 100` es falso: el ciclo termina y se muestra el final.
+
+**Comprobación.** $3 \cdot 2^6 = 192$, el primer valor de la serie que pasa de 100.
+
+**Respuesta:**
+
+```salida
+3
+6
+12
+24
+48
+96
+Final: 192
+```
+:::
+
+### Ejercicio 3 (nivel 2)
+
+Este programa no termina nunca. ¿Por qué? Arréglalo para que muestre los números del 1 al 5.
+
+```python
+i = 1
+while i <= 5:
+    print(i)
+```
+
+:::solucion
+**Paso 1.** `i` vale 1 siempre: nada en el cuerpo lo cambia, así que `1 <= 5` es verdadero en cada vuelta. El programa muestra 1 sin parar hasta que lo detienes con Ctrl+C.
+
+**Paso 2.** Falta avanzar `i` dentro del cuerpo:
+
+```python
+i = 1
+while i <= 5:
+    print(i)
+    i = i + 1
+```
+
+```salida
+1
+2
+3
+4
+5
+```
+
+**Comprobación.** Después de mostrar 5, `i` pasa a 6 y `6 <= 5` es falso.
+
+**Respuesta:** falta `i = i + 1` en el cuerpo del ciclo.
+:::
+
+### Ejercicio 4 (nivel 2)
+
+Escribe un programa que pida una nota hasta que esté entre 0 y 100, y luego la muestre. Si escribes 120, luego −5 y luego 85, debe verse así:
+
+```salida
+Nota: 120
+Fuera de rango
+Nota: -5
+Fuera de rango
+Nota: 85
+Nota guardada: 85.0
+```
+
+:::solucion
+**Paso 1.** Se pide una vez antes del ciclo, y se vuelve a pedir mientras la nota esté fuera del rango: `nota < 0 or nota > 100`.
+
+```python
+nota = float(input("Nota: "))
+while nota < 0 or nota > 100:
+    print("Fuera de rango")
+    nota = float(input("Nota: "))
+print(f"Nota guardada: {nota}")
+```
+
+```salida
+Nota: 120
+Fuera de rango
+Nota: -5
+Fuera de rango
+Nota: 85
+Nota guardada: 85.0
+```
+
+**Paso 2.** Lo que cambia la condición es el `input` dentro del cuerpo: cada vuelta trae una nota nueva.
+
+**Comprobación.** Con 85 desde el principio, la condición es falsa y el cuerpo no se ejecuta ni una vez: no sale ningún "Fuera de rango".
+
+**Respuesta:** el programa de arriba.
+:::
+
+### Ejercicio 5 (nivel 3)
+
+En este ejemplo, un depósito de 1000 dólares gana 5 % al año: cada año el saldo se multiplica por 1.05. Escribe una función `calcular_tiempo_para_superar(saldo, meta)` que devuelva cuántos años hacen falta para que el saldo pase de la meta, y muestra el resultado para una meta de 1500 dólares. Debe mostrar:
+
+```salida
+Años: 9
+```
+
+:::solucion
+**Paso 1.** Dentro de la función, el saldo crece y un contador cuenta los años, mientras el saldo no pase de la meta:
+
+```python
+def calcular_tiempo_para_superar(saldo, meta):
+    """Años hasta que el saldo (5 % anual) pase la meta."""
+    tiempo = 0
+    while saldo <= meta:
+        saldo = saldo * 1.05
+        tiempo = tiempo + 1
+    return tiempo
+
+
+print(f"Años: {calcular_tiempo_para_superar(1000, 1500)}")
+```
+
+```salida
+Años: 9
+```
+
+**Paso 2.** El `return` va después del ciclo, fuera del cuerpo: si estuviera dentro, la función devolvería 1 en la primera vuelta.
+
+**Comprobación.** $1000 \cdot 1.05^8 = 1477.46$ todavía no pasa de 1500, y $1000 \cdot 1.05^9 = 1551.33$ sí.
+
+**Respuesta:** 9 años.
+:::
+
+## Resumen
+
+- `while condicion:` repite el cuerpo mientras la condición sea verdadera.
+- La condición se revisa antes de cada vuelta; si es falsa desde el principio, el cuerpo no se ejecuta.
+- Algo en el cuerpo tiene que acercar la condición a falsa; si no, el ciclo es infinito y se detiene con Ctrl+C.
+- La tabla de seguimiento muestra el valor de las variables en cada vuelta.
+- `while` sirve cuando no sabes cuántas vueltas hacen falta.

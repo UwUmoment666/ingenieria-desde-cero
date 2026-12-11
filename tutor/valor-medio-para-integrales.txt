@@ -1,0 +1,116 @@
+# Teorema del valor medio para integrales
+
+En esta lección aprendes a calcular el promedio de una función que toma infinitos valores, como la temperatura a lo largo de un día. Y aprendes que, si la función no da saltos, hay un momento en que vale exactamente ese promedio.
+
+## La idea
+
+El promedio de unos números es su suma entre cuántos son. Para una función, la "suma" de sus valores en $[a, b]$ es la integral, y "cuántos son" se vuelve el ancho $b - a$. El promedio es la altura de un rectángulo con la misma base y la misma área que la región bajo la curva.
+
+:::analogia
+Es como nivelar arena en una caja. Si echas arena formando montañas, al alisarla queda a una altura pareja. Esa altura es el valor promedio: la misma cantidad de arena, repartida plana.
+:::
+
+## Cómo se escribe
+
+El **valor promedio** de $f$ en $[a, b]$ es
+
+$$ f_{\text{prom}} = \frac{1}{b - a}\int_a^b f(x)\,dx $$
+
+**Teorema del valor medio para integrales.** Si $f$ es continua en $[a, b]$, hay al menos un número $c$ entre $a$ y $b$ con
+
+$$ f(c) = f_{\text{prom}}, \qquad \text{es decir,} \qquad \int_a^b f(x)\,dx = f(c)(b - a) $$
+
+La razón: $f$ tiene un mínimo $m$ y un máximo $M$ en $[a, b]$, y por la comparación de "Propiedades de la integral definida" el promedio está entre $m$ y $M$. Una función continua que pasa de $m$ a $M$ toma todos los valores intermedios ("Teorema del valor intermedio"), así que toma el promedio.
+
+:::idea
+$f_{\text{prom}} = \dfrac{1}{b - a}\int_a^b f(x)\,dx$. Si $f$ es continua, existe $c$ en $[a, b]$ con $f(c) = f_{\text{prom}}$: el rectángulo de altura $f(c)$ tiene la misma área que la región.
+:::
+
+## Ejemplo guiado
+
+**Enunciado.** Halla el valor promedio de $f(x) = x^2$ en $[0, 3]$ y el punto $c$ donde $f$ lo alcanza.
+
+**Paso 1. Integral.** $\int_0^3 x^2\,dx = \dfrac{x^3}{3}\Big|_0^3 = 9$.
+
+**Paso 2. Promedio.** $\dfrac{9}{3 - 0} = 3$.
+
+**Paso 3. El punto.** $c^2 = 3$, así que $c = \sqrt{3} \approx 1.732$. La otra raíz, $-\sqrt{3}$, no está en $[0, 3]$.
+
+![y = x² en [0, 3] y el rectángulo de altura 3 con la misma área](fig-valor-medio-para-integrales-01.svg)
+<!-- FIGURA:
+Tipo: gráfica, ancho 340.
+Elementos: eje x de −0.3 a 3.5 con marcas en 1, 2 y 3. Eje y de −0.5 a 9.5 con marcas en 3, 6 y 9. La curva y = x² en línea continua, de x = 0 a x = 3. Un rectángulo de contorno punteado, sin relleno, de x = 0 a x = 3 y de y = 0 a y = 3. Punto marcado (círculo pequeño relleno) en (1.732, 3), donde la curva cruza el lado de arriba del rectángulo. Una recta vertical punteada desde ese punto hasta el eje x.
+Valores: las marcas de los ejes llevan sus números.
+Flechas: solo las puntas de los ejes.
+Etiquetas: "y = x²" junto a la curva, arriba a la derecha. "promedio = 3" encima del lado de arriba del rectángulo, a la izquierda. "√3" debajo del eje, en x = 1.732. Ejes con su letra junto a la punta.
+-->
+
+**Comprobación.** El rectángulo de altura 3 y base 3 tiene área 9, la misma que la región. $c \approx 1.732$ está en $[0, 3]$.
+
+**Respuesta:** promedio $\boxed{3}$, en $\boxed{c = \sqrt{3}}$.
+
+## Errores comunes
+
+:::cuidado
+- **Promediar los extremos.** El promedio de $x^2$ en $[0, 3]$ no es $\dfrac{0 + 9}{2} = 4.5$; es 3.
+- **Olvidar dividir entre el ancho.** La integral sola es un área, no un promedio.
+- **Quedarse con una $c$ fuera del intervalo.** De las soluciones de $f(c) = f_{\text{prom}}$, solo valen las que están en $[a, b]$.
+:::
+
+## En la práctica
+
+:::practica
+El valor promedio está en todas partes: la velocidad media de un viaje, la temperatura media de un día, la potencia media de un circuito. En "Valor eficaz", de Circuitos Eléctricos, el valor eficaz de una corriente que oscila es la raíz del promedio de su cuadrado; el ejercicio 2 de esta lección calcula justo ese promedio para un seno.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 2)
+
+Halla el valor promedio de $\sin x$ en $[0, \pi]$.
+
+:::solucion
+**Paso 1.** $\int_0^\pi \sin x\,dx = 2$ (de "Segundo teorema fundamental del cálculo").
+
+**Paso 2.** $\dfrac{2}{\pi} \approx 0.6366$.
+
+**Comprobación.** Está entre 0 y 1, los valores mínimo y máximo de $\sin x$ en el intervalo.
+
+**Respuesta:** $\boxed{\dfrac{2}{\pi}}$
+:::
+
+### Ejercicio 2 (nivel 2)
+
+Halla el valor promedio de $\sin^2 x$ en $[0, 2\pi]$. Usa $\sin^2 x = \dfrac{1}{2} - \dfrac{\cos 2x}{2}$.
+
+:::solucion
+**Paso 1. Integral.** $\int_0^{2\pi}\left(\dfrac{1}{2} - \dfrac{\cos 2x}{2}\right)dx = \dfrac{x}{2} - \dfrac{\sin 2x}{4}\Big|_0^{2\pi} = \pi - 0 = \pi$.
+
+**Paso 2. Promedio.** $\dfrac{\pi}{2\pi} = \dfrac{1}{2}$.
+
+**Comprobación.** $\sin^2 x$ oscila entre 0 y 1, simétrica respecto de $\dfrac{1}{2}$: el promedio debe ser $\dfrac{1}{2}$. Su raíz, $\dfrac{1}{\sqrt{2}} \approx 0.707$, es el factor del valor eficaz.
+
+**Respuesta:** $\boxed{\dfrac{1}{2}}$
+:::
+
+### Ejercicio 3 (nivel 2)
+
+Halla el valor promedio de $x^3$ en $[0, 2]$ y el punto $c$ donde se alcanza.
+
+:::solucion
+**Paso 1.** $\int_0^2 x^3\,dx = \dfrac{x^4}{4}\Big|_0^2 = 4$.
+
+**Paso 2.** Promedio: $\dfrac{4}{2} = 2$.
+
+**Paso 3.** $c^3 = 2$: $c = \sqrt[3]{2} \approx 1.26$.
+
+**Comprobación.** $1.26^3 \approx 2.0$, y 1.26 está en $[0, 2]$.
+
+**Respuesta:** promedio $\boxed{2}$, en $\boxed{c = \sqrt[3]{2}}$.
+:::
+
+## Resumen
+
+- $f_{\text{prom}} = \dfrac{1}{b - a}\int_a^b f(x)\,dx$.
+- Es la altura del rectángulo con la misma base y la misma área.
+- Si $f$ es continua, la toma en algún $c$ de $[a, b]$.

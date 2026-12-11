@@ -1,0 +1,177 @@
+# Derivada e integral de una función vectorial
+
+En esta lección derivas e integras las funciones vectoriales de la lección "Funciones vectoriales y curvas en el espacio". No hay reglas nuevas para las componentes: cada una se deriva o se integra como en Cálculo. Lo nuevo es qué significa el resultado.
+
+## La idea
+
+Si $\vec{r}(t)$ es la posición de una partícula, lo que cambia la posición por unidad de tiempo es su velocidad. Ese vector apunta hacia donde va la partícula en ese instante, tangente a la curva. Derivar $\vec{r}$ es encontrar ese vector.
+
+:::analogia
+Piensa en una piedra que gira atada a una cuerda. Si sueltas la cuerda, la piedra sale disparada en línea recta, en la dirección que llevaba justo en ese instante. Esa dirección es la del vector derivada: tangente a la curva en ese punto.
+:::
+
+## Cómo se escribe
+
+La **derivada** de $\vec{r}(t) = x(t)\,\hat{x} + y(t)\,\hat{y} + z(t)\,\hat{z}$ es
+
+$$ \vec{r}\,'(t) = x'(t)\,\hat{x} + y'(t)\,\hat{y} + z'(t)\,\hat{z} $$
+
+También se escribe $\dfrac{d\vec{r}}{dt}$. Se define con el mismo cociente de Cálculo, $\lim_{h \to 0} \dfrac{\vec{r}(t + h) - \vec{r}(t)}{h}$, que componente a componente da lo de arriba.
+
+- $\vec{r}\,'(t)$ es un **vector tangente** a la curva en el punto $\vec{r}(t)$, si no es $\vec{0}$.
+- La **recta tangente** en $t_0$ pasa por $\vec{r}(t_0)$ con director $\vec{r}\,'(t_0)$: $\vec{r}(t_0) + s\,\vec{r}\,'(t_0)$, con otro parámetro, $s$.
+
+Las reglas del producto siguen valiendo, con el producto punto y el producto cruz, siempre en el mismo orden:
+
+$$ \frac{d}{dt}\left(\vec{u} \cdot \vec{v}\right) = \vec{u}\,' \cdot \vec{v} + \vec{u} \cdot \vec{v}\,' \qquad \frac{d}{dt}\left(\vec{u} \times \vec{v}\right) = \vec{u}\,' \times \vec{v} + \vec{u} \times \vec{v}\,' $$
+
+En el producto cruz el orden importa, porque $\vec{A} \times \vec{B} = -\vec{B} \times \vec{A}$.
+
+La **integral** también va componente a componente:
+
+$$ \int_a^b \vec{r}(t)\,dt = \left(\int_a^b x(t)\,dt\right)\hat{x} + \left(\int_a^b y(t)\,dt\right)\hat{y} + \left(\int_a^b z(t)\,dt\right)\hat{z} $$
+
+Una integral indefinida lleva un vector constante $\vec{C}$, que se halla con una condición inicial.
+
+![La hélice y un vector tangente](fig-derivada-e-integral-de-funciones-vectoriales-01.svg)
+<!-- FIGURA:
+Tipo: ilustración, ancho 340, con los ejes y la perspectiva de la §6 del 04e.
+Elementos: tres ejes en perspectiva; el eje z llega hasta 5. La hélice cos t x̂ + sin t ŷ + t ẑ de t = 0 a t = 4.5, en línea continua, con los tramos de x < 0 en discontinua. Un punto negro en (0, 1, π/2), sobre la curva. Desde él, el vector −x̂ + ẑ en línea continua con punta, hasta (−1, 1, π/2 + 1).
+Valores: ninguno.
+Flechas: el vector tangente.
+Etiquetas: "x", "y" y "z" junto a las puntas. "(0, 1, π/2)" junto al punto, a la derecha. "r′(π/2)" con flecha encima de la r, junto a la punta del vector.
+-->
+
+:::idea
+$\vec{r}\,'(t)$ se calcula derivando cada componente y es tangente a la curva. La recta tangente en $t_0$ es $\vec{r}(t_0) + s\,\vec{r}\,'(t_0)$. Las integrales también se hacen componente a componente.
+:::
+
+## Ejemplo guiado
+
+### Ejemplo 1. Vector y recta tangente
+
+**Enunciado.** Para la hélice $\vec{r}(t) = \cos t\,\hat{x} + \sin t\,\hat{y} + t\,\hat{z}$, halla $\vec{r}\,'(t)$ y la recta tangente en $t = \dfrac{\pi}{2}$.
+
+**Paso 1. Derivar.** $\vec{r}\,'(t) = -\sin t\,\hat{x} + \cos t\,\hat{y} + \hat{z}$.
+
+**Paso 2. En $t = \dfrac{\pi}{2}$.** El punto es $\left(0, 1, \dfrac{\pi}{2}\right)$ y el vector, $-\hat{x} + 0\,\hat{y} + \hat{z}$.
+
+**Paso 3. Recta.** $x = -s$, $y = 1$, $z = \dfrac{\pi}{2} + s$.
+
+**Comprobación.** El tangente $-\hat{x} + \hat{z}$ es perpendicular a $\hat{y}$, la dirección del centro de la hélice al punto: como en un círculo, el tangente es perpendicular al radio.
+
+**Respuesta:** $\boxed{\vec{r}\,'(t) = -\sin t\,\hat{x} + \cos t\,\hat{y} + \hat{z}}$; recta $\boxed{x = -s,\ y = 1,\ z = \dfrac{\pi}{2} + s}$
+
+### Ejemplo 2. Una integral
+
+**Enunciado.** Calcula $\int_0^1 \left(2t\,\hat{x} + 3t^2\,\hat{y} + e^t\,\hat{z}\right)dt$.
+
+**Paso 1.** $\int_0^1 2t\,dt = t^2 \Big|_0^1 = 1$.
+
+**Paso 2.** $\int_0^1 3t^2\,dt = t^3 \Big|_0^1 = 1$.
+
+**Paso 3.** $\int_0^1 e^t\,dt = e^t \Big|_0^1 = e - 1$.
+
+**Comprobación.** Derivando $t^2\,\hat{x} + t^3\,\hat{y} + e^t\,\hat{z}$ vuelve el integrando.
+
+**Respuesta:** $\boxed{\hat{x} + \hat{y} + (e - 1)\,\hat{z}}$
+
+## Errores comunes
+
+:::cuidado
+- **Cambiar el orden en el producto cruz.** $\vec{u}\,' \times \vec{v} + \vec{u} \times \vec{v}\,'$; al revés, el signo cambia.
+- **Usar el mismo parámetro para la curva y para la recta tangente.** La recta lleva su propio parámetro, $s$.
+- **Olvidar el vector constante en una integral indefinida.** Es un vector, $\vec{C}$, uno por componente.
+:::
+
+## En la práctica
+
+:::practica
+Si $\vec{r}(t)$ es la posición, $\vec{r}\,'(t)$ es la velocidad y $\vec{r}\,''(t)$ la aceleración, como en la lección "Aceleración" de Física: Mecánica. Y al revés: integrando la velocidad, o la aceleración dos veces, con las condiciones iniciales se recupera la trayectoria; el ejercicio 3 integra la velocidad.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+Halla la recta tangente a $\vec{r}(t) = t^2\,\hat{x} + t^3\,\hat{y} + t\,\hat{z}$ en $t = 1$.
+
+:::solucion
+**Paso 1.** $\vec{r}\,'(t) = 2t\,\hat{x} + 3t^2\,\hat{y} + \hat{z}$; en $t = 1$, $2\,\hat{x} + 3\,\hat{y} + \hat{z}$.
+
+**Paso 2.** El punto es $(1, 1, 1)$. Recta: $x = 1 + 2s$, $y = 1 + 3s$, $z = 1 + s$.
+
+**Comprobación.** $\vec{r}(1.01) = (1.0201, 1.030301, 1.01)$, y la recta con $s = 0.01$ da $(1.02, 1.03, 1.01)$: casi igual.
+
+**Respuesta:** $\boxed{x = 1 + 2s,\ y = 1 + 3s,\ z = 1 + s}$
+:::
+
+### Ejercicio 2 (nivel 2)
+
+Calcula $\int_0^\pi \left(\sin t\,\hat{x} + \cos t\,\hat{y} + t\,\hat{z}\right)dt$.
+
+:::solucion
+**Paso 1.** $\int_0^\pi \sin t\,dt = -\cos t \Big|_0^\pi = 2$.
+
+**Paso 2.** $\int_0^\pi \cos t\,dt = \sin t \Big|_0^\pi = 0$.
+
+**Paso 3.** $\int_0^\pi t\,dt = \dfrac{\pi^2}{2}$.
+
+**Comprobación.** La componente $\hat{y}$ da 0 porque $\cos t$ tiene áreas iguales arriba y abajo entre 0 y $\pi$.
+
+**Respuesta:** $\boxed{2\,\hat{x} + \dfrac{\pi^2}{2}\,\hat{z}}$
+:::
+
+### Ejercicio 3 (nivel 2)
+
+Halla $\vec{r}(t)$ si $\vec{r}\,'(t) = 2t\,\hat{x} + \cos t\,\hat{y}$ y $\vec{r}(0) = \hat{x} + \hat{z}$.
+
+:::solucion
+**Paso 1.** Integrando: $\vec{r}(t) = t^2\,\hat{x} + \sin t\,\hat{y} + \vec{C}$.
+
+**Paso 2.** En $t = 0$: $\vec{C} = \hat{x} + \hat{z}$.
+
+**Paso 3.** $\vec{r}(t) = (t^2 + 1)\,\hat{x} + \sin t\,\hat{y} + \hat{z}$.
+
+**Comprobación.** $\vec{r}(0) = \hat{x} + \hat{z}$ y su derivada es la dada.
+
+**Respuesta:** $\boxed{\vec{r}(t) = (t^2 + 1)\,\hat{x} + \sin t\,\hat{y} + \hat{z}}$
+:::
+
+### Ejercicio 4 (nivel 2)
+
+Muestra que si $\lvert \vec{r}(t) \rvert$ es constante, entonces $\vec{r}(t) \cdot \vec{r}\,'(t) = 0$. Compruébalo con $\vec{r}(t) = \cos t\,\hat{x} + \sin t\,\hat{y}$.
+
+:::solucion
+**Paso 1.** $\vec{r} \cdot \vec{r} = \lvert \vec{r} \rvert^2$ es constante, así que su derivada es 0.
+
+**Paso 2.** Por la regla del producto punto: $\vec{r}\,' \cdot \vec{r} + \vec{r} \cdot \vec{r}\,' = 2\,\vec{r} \cdot \vec{r}\,' = 0$.
+
+**Paso 3.** Con el círculo: $\vec{r}\,' = -\sin t\,\hat{x} + \cos t\,\hat{y}$, y $\vec{r} \cdot \vec{r}\,' = -\cos t\sin t + \sin t\cos t = 0$.
+
+**Comprobación.** En el círculo, el tangente es perpendicular al radio, como dice el resultado.
+
+**Respuesta:** $\boxed{\vec{r} \cdot \vec{r}\,' = 0}$
+:::
+
+### Ejercicio 5 (nivel 3)
+
+Sean $\vec{u}(t) = t\,\hat{x} + \hat{y}$ y $\vec{v}(t) = \hat{x} + t^2\,\hat{z}$. Halla $\dfrac{d}{dt}\left(\vec{u} \times \vec{v}\right)$ de dos maneras.
+
+:::solucion
+**Paso 1. Primero el cruz.** $\begin{vmatrix} \hat{x} & \hat{y} & \hat{z} \\ t & 1 & 0 \\ 1 & 0 & t^2 \end{vmatrix} = t^2\,\hat{x} - t^3\,\hat{y} - \hat{z}$. Derivando: $2t\,\hat{x} - 3t^2\,\hat{y}$.
+
+**Paso 2. Con la regla.** $\vec{u}\,' = \hat{x}$ y $\vec{v}\,' = 2t\,\hat{z}$. $\vec{u}\,' \times \vec{v} = \hat{x} \times (\hat{x} + t^2\,\hat{z}) = -t^2\,\hat{y}$. $\vec{u} \times \vec{v}\,' = (t\,\hat{x} + \hat{y}) \times 2t\,\hat{z} = -2t^2\,\hat{y} + 2t\,\hat{x}$.
+
+**Paso 3.** Sumando: $2t\,\hat{x} - 3t^2\,\hat{y}$.
+
+**Comprobación.** Las dos maneras coinciden. Se usó $\hat{x} \times \hat{z} = -\hat{y}$ y $\hat{y} \times \hat{z} = \hat{x}$, de la lección "Producto cruz".
+
+**Respuesta:** $\boxed{2t\,\hat{x} - 3t^2\,\hat{y}}$
+:::
+
+## Resumen
+
+- $\vec{r}\,'(t)$ se obtiene derivando cada componente y es tangente a la curva.
+- La recta tangente en $t_0$ es $\vec{r}(t_0) + s\,\vec{r}\,'(t_0)$.
+- Las reglas del producto valen para el punto y el cruz; las integrales van componente a componente.

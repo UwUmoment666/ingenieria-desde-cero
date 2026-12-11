@@ -1,0 +1,236 @@
+# Inductancia mutua
+
+Hasta ahora, para que un elemento influyera en otro tenía que haber un cable entre los dos. Dos inductores cercanos rompen esa regla: la corriente de uno puede poner un voltaje en el otro sin tocarlo. En esta lección aprendes cuánto vale ese voltaje y la cantidad que lo mide, la inductancia mutua.
+
+## La idea
+
+Toda corriente crea a su alrededor un campo magnético. Es lo mismo que rodea a un imán y mueve la aguja de una brújula. En un inductor, que es un cable enrollado, ese campo se concentra.
+
+Pon ahora un segundo inductor cerca del primero. Parte del campo del primero lo atraviesa. Mientras la corriente del primero no cambia, el campo tampoco cambia y en el segundo no pasa nada. Pero cuando la corriente del primero cambia, el campo cambia con ella, y entre los terminales del segundo aparece un voltaje.
+
+Fíjate en lo que no hay: ningún cable une a los dos inductores. Lo que los une es el campo. Se dice que son inductores acoplados, o que entre ellos hay acoplamiento magnético.
+
+:::analogia
+Piensa en dos columpios colgados de la misma barra, y que la barra está un poco floja. Si mueves un columpio, la barra se sacude y el otro empieza a moverse solo, aunque nadie lo toque. Si el primero está quieto, el segundo también. La barra hace el papel del campo magnético: es lo que comparten.
+:::
+
+## Cómo se escribe
+
+### La inductancia de siempre, con nombre nuevo
+
+En "Capacitancia e inductancia" viste la ley del inductor: $v = L \cdot \dfrac{di}{dt}$. El voltaje de un inductor depende del ritmo de cambio de su propia corriente. Cuando hay otro inductor cerca, a esa $L$ se le llama autoinductancia, para distinguirla de la que viene ahora. Es la misma cantidad de antes.
+
+### La inductancia mutua
+
+Los dos inductores se numeran, 1 y 2. Sus autoinductancias son $L_1$ y $L_2$. Por el inductor 1 pasa la corriente $i_1$, y el inductor 2 está abierto: no tiene nada conectado y por él no pasa corriente.
+
+![Dos inductores acoplados: por el inductor 1 pasa la corriente i1 y en el inductor 2, que está abierto, aparece el voltaje v2](fig-inductancia-mutua-01.svg)
+<!-- FIGURA:
+Tipo: dos inductores acoplados sueltos, uno frente al otro, sin el resto del circuito. Mide 340 unidades de ancho. No lleva fuentes, puntos de la convención de puntos ni símbolo del nodo de referencia.
+Elementos: dos inductores verticales del mismo alto, a la misma altura, con un hueco entre los dos y sin ningún cable que los una. A la izquierda, el inductor 1 (cuatro semicírculos seguidos, uno debajo del otro y todos hacia la derecha). A la derecha, el inductor 2 (cuatro semicírculos seguidos, uno debajo del otro y todos hacia la izquierda). De cada extremo de cada inductor sale un cable corto vertical que dobla en ángulo recto hacia fuera del hueco (hacia la izquierda en el inductor 1 y hacia la derecha en el inductor 2) y termina en un círculo pequeño sin relleno, que es un terminal suelto. Hay cuatro terminales sueltos y ningún punto negro. Encima del hueco, un arco con una punta de flecha en cada uno de sus dos extremos, que va de encima del inductor 1 a encima del inductor 2: es la marca del acoplamiento, no una flecha de corriente.
+Valores: a la izquierda del inductor 1, a la altura de su mitad, el rótulo "L_1". A la derecha del inductor 2, a la altura de su mitad, el rótulo "L_2". Encima del arco, centrado, el rótulo "M". Son letras de cantidad, en cursiva, y los números son subíndices. Ningún elemento lleva número con unidad.
+Flechas: una flecha de corriente encima del cable horizontal superior del inductor 1, entre su terminal suelto y la esquina, que apunta hacia la derecha, hacia el inductor. Lleva encima el rótulo "i_1", en minúscula y con el 1 como subíndice. El inductor 2 no lleva flecha.
+Etiquetas: todas en horizontal. A la derecha del inductor 2, por fuera, entre sus dos terminales sueltos, el signo + junto al terminal de arriba y el signo − junto al terminal de abajo, con el rótulo "v_2" entre los dos, en minúscula y con el 2 como subíndice. No hay más texto.
+-->
+
+El voltaje que aparece en el inductor 2 es
+
+$$ v_2 = M \cdot \frac{di_1}{dt} $$
+
+- $v_2$ es el voltaje del inductor 2, en voltios (V). Se llama voltaje inducido.
+- $\dfrac{di_1}{dt}$ es el ritmo de cambio de la corriente del inductor 1, en amperios por segundo (A/s).
+- $M$ es la inductancia mutua de la pareja, en henrios (H).
+
+La fórmula se parece a la ley del inductor, con una diferencia: el voltaje está en un inductor y la corriente que lo causa, en el otro. Las unidades salen igual que allí: henrios por amperios por segundo da voltios.
+
+En la figura, el acoplamiento se marca con un arco de dos puntas y la letra $M$.
+
+### Vale en los dos sentidos
+
+Si cambias los papeles, y la corriente pasa por el inductor 2 con el 1 abierto, el voltaje inducido en el inductor 1 es
+
+$$ v_1 = M \cdot \frac{di_2}{dt} $$
+
+con la misma $M$. La pareja tiene una sola inductancia mutua, no una para cada sentido.
+
+### Lo que dice la fórmula
+
+- **Con corriente continua (DC) no hay voltaje inducido.** Una corriente que no cambia tiene un ritmo de cambio de cero.
+- **Cuanto más rápido cambia la corriente, más voltaje.** Importa el ritmo de cambio, no cuánto vale la corriente.
+- **$M$ depende de la pareja.** Es mayor cuanto más cerca están los dos inductores y cuanto más campo comparten. Si los alejas lo suficiente, $M$ vale cero y cada uno vuelve a ser un inductor suelto.
+
+### Con una sinusoide
+
+En corriente alterna (AC), la corriente cambia todo el tiempo, así que siempre hay voltaje inducido. Con fasores, el ritmo de cambio se vuelve una multiplicación por $j\omega$, igual que en la impedancia del inductor:
+
+$$ \mathbf{V}_2 = j\omega M \cdot \mathbf{I}_1 $$
+
+$\omega M$ se mide en ohmios, como $\omega L$: radianes por segundo por henrios da ohmios. De ahí salen dos cosas.
+
+- La amplitud del voltaje inducido es $\omega M$ por la amplitud de la corriente.
+- La $j$ dice que el voltaje inducido adelanta 90° a la corriente que lo causa.
+
+Y hay una diferencia con una impedancia: $j\omega M$ no es la impedancia de ningún elemento. Relaciona el voltaje de un inductor con la corriente de otro.
+
+### Lo que todavía falta
+
+Las fórmulas de esta lección dan el voltaje inducido con la polaridad que marca la figura. En un circuito de verdad, el signo depende de hacia qué lado está enrollado cada inductor. Cómo saberlo es el tema de la lección siguiente, "Convención de puntos". En esta lección, la polaridad de $v_2$ viene siempre marcada de modo que la fórmula vale sin signo menos.
+
+También falta el caso en que pasa corriente por los dos inductores a la vez. Mientras el inductor 2 esté abierto, el inductor 1 no se entera de que tiene un vecino y se calcula como siempre.
+
+:::idea
+Cuando la corriente de un inductor cambia, pone un voltaje en un inductor cercano, aunque ningún cable los una: $v_2 = M \cdot \dfrac{di_1}{dt}$. $M$ es la inductancia mutua de la pareja, en henrios. Con fasores, $\mathbf{V}_2 = j\omega M \cdot \mathbf{I}_1$.
+:::
+
+## Ejemplo guiado
+
+### Ejemplo 1. Con el ritmo de cambio
+
+**Enunciado.** Dos inductores acoplados tienen una inductancia mutua de 20 mH. La corriente del inductor 1 sube 50 mA en 2 ms, siempre al mismo ritmo. El inductor 2 está abierto. Calcula el voltaje inducido en el inductor 2 mientras la corriente sube.
+
+**Paso 1. Calcula el ritmo de cambio de la corriente.** Pasa los datos a unidades sin prefijo: $50\ \text{mA} = 0.05\ \text{A}$ y $2\ \text{ms} = 0.002\ \text{s}$.
+
+$$ \frac{di_1}{dt} = \frac{0.05\ \text{A}}{0.002\ \text{s}} = 25\ \text{A/s} $$
+
+**Paso 2. Multiplica por la inductancia mutua.** $20\ \text{mH} = 0.02\ \text{H}$. Henrios por amperios por segundo da voltios.
+
+$$ v_2 = M \cdot \frac{di_1}{dt} = 0.02\ \text{H} \cdot 25\ \text{A/s} = 0.5\ \text{V} = 500\ \text{mV} $$
+
+**Comprobación.** Al revés: con 0.5 V y 0.02 H, el ritmo de cambio es $\dfrac{0.5\ \text{V}}{0.02\ \text{H}} = 25\ \text{A/s}$. En 0.002 s, la corriente cambia $25\ \text{A/s} \cdot 0.002\ \text{s} = 0.05\ \text{A}$, que son los 50 mA del enunciado. Coincide.
+
+**Respuesta:** $\boxed{v_2 = 500\ \text{mV}}$
+
+En cuanto la corriente deja de subir, el voltaje inducido vuelve a cero, valga lo que valga la corriente.
+
+### Ejemplo 2. Con una sinusoide
+
+**Enunciado.** Dos inductores acoplados tienen una inductancia mutua de 0.5 H. Por el inductor 1 pasa la corriente $i_1(t) = 4\cos(1000t)\ \text{mA}$ y el inductor 2 está abierto. Calcula $v_2(t)$.
+
+**Paso 1. Escribe el fasor de la corriente.** $\mathbf{I}_1 = 4\angle 0^\circ\ \text{mA} = 4\ \text{mA}$.
+
+**Paso 2. Calcula $\omega M$.** Radianes por segundo por henrios da ohmios.
+
+$$ \omega M = 1000\ \text{rad/s} \cdot 0.5\ \text{H} = 500\ \Omega = 0.5\ \text{k}\Omega $$
+
+**Paso 3. Calcula el fasor del voltaje inducido.** Kiloohmios por miliamperios da voltios.
+
+$$ \mathbf{V}_2 = j\omega M \cdot \mathbf{I}_1 = j0.5\ \text{k}\Omega \cdot 4\ \text{mA} = j2\ \text{V} $$
+
+**Paso 4. Vuelve al tiempo.** En forma polar, $j2 = 2\angle 90^\circ$. La amplitud es 2 V y la fase, 90°.
+
+$$ v_2(t) = 2\cos(1000t + 90^\circ)\ \text{V} $$
+
+**Comprobación.** En $t = 0$ la corriente está en su máximo, donde por un instante no cambia, así que el voltaje inducido tiene que ser cero: $2\cos(90^\circ) = 0$. Coincide.
+
+**Respuesta:** $\boxed{v_2(t) = 2\cos(1000t + 90^\circ)\ \text{V}}$
+
+## Errores comunes
+
+:::cuidado
+- **Esperar voltaje inducido con una corriente que no cambia.** Con DC, el ritmo de cambio es cero y el voltaje inducido también.
+- **Multiplicar $M$ por el valor de la corriente.** Va el ritmo de cambio, $\dfrac{di_1}{dt}$. Con fasores, eso es $j\omega$ por la corriente.
+- **Olvidar la $j$.** Sin ella, el voltaje inducido saldría en fase con la corriente, y adelanta 90°.
+- **Tratar $j\omega M$ como la impedancia de un elemento.** No hay ningún elemento con esa impedancia: el voltaje es de un inductor y la corriente, del otro.
+- **Creer que $M$ es la suma de $L_1$ y $L_2$.** Es una cantidad aparte, que depende de qué tan cerca están los inductores.
+:::
+
+## En la práctica
+
+:::practica
+Un cargador inalámbrico de teléfono es una pareja de inductores acoplados: uno está en la base y el otro, dentro del teléfono. La corriente alterna de la base induce un voltaje en el teléfono sin ningún contacto.
+
+El acoplamiento también aparece donde nadie lo pidió. Dos cables que corren juntos un buen tramo se comportan un poco como inductores acoplados, y la corriente de uno mete un voltaje pequeño en el otro. Es una de las causas de la interferencia entre cables vecinos.
+
+El uso más importante viene al final de la unidad: el transformador, que es una pareja de inductores acoplados hecha para pasar energía de un circuito a otro.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+Dos inductores acoplados tienen una inductancia mutua de 40 mH. La corriente del inductor 1 baja 30 mA en 6 ms, siempre al mismo ritmo, y el inductor 2 está abierto. Calcula el voltaje inducido en el inductor 2 mientras la corriente baja.
+
+:::solucion
+**Paso 1.** La corriente baja, así que su ritmo de cambio es negativo. Con $30\ \text{mA} = 0.03\ \text{A}$ y $6\ \text{ms} = 0.006\ \text{s}$:
+
+$$ \frac{di_1}{dt} = \frac{-0.03\ \text{A}}{0.006\ \text{s}} = -5\ \text{A/s} $$
+
+**Paso 2.** Multiplica por la inductancia mutua, $40\ \text{mH} = 0.04\ \text{H}$.
+
+$$ v_2 = 0.04\ \text{H} \cdot (-5\ \text{A/s}) = -0.2\ \text{V} = -200\ \text{mV} $$
+
+**Comprobación.** Con $-0.2\ \text{V}$ y 0.04 H, el ritmo de cambio es $\dfrac{-0.2\ \text{V}}{0.04\ \text{H}} = -5\ \text{A/s}$, y en 0.006 s la corriente cambia $-0.03\ \text{A}$: baja 30 mA. Coincide.
+
+**Respuesta:** $\boxed{v_2 = -200\ \text{mV}}$. El signo menos dice que la polaridad real es la contraria a la marcada.
+:::
+
+### Ejercicio 2 (nivel 2)
+
+Por el inductor 1 de una pareja pasa la corriente $i_1(t) = 2\cos(5000t)\ \text{mA}$. En el inductor 2, que está abierto, se mide un voltaje sinusoidal de 3 V de amplitud. Calcula la inductancia mutua.
+
+:::solucion
+**Paso 1.** La amplitud del voltaje inducido es $\omega M$ por la amplitud de la corriente. Despeja $\omega M$. Voltios entre miliamperios da kiloohmios.
+
+$$ \omega M = \frac{3\ \text{V}}{2\ \text{mA}} = 1.5\ \text{k}\Omega = 1500\ \Omega $$
+
+**Paso 2.** Divide entre la frecuencia angular. Ohmios entre radianes por segundo da henrios.
+
+$$ M = \frac{1500\ \Omega}{5000\ \text{rad/s}} = 0.3\ \text{H} = 300\ \text{mH} $$
+
+**Comprobación.** $\omega M = 5000\ \text{rad/s} \cdot 0.3\ \text{H} = 1500\ \Omega$, y $1.5\ \text{k}\Omega \cdot 2\ \text{mA} = 3\ \text{V}$. Coincide.
+
+**Respuesta:** $\boxed{M = 300\ \text{mH}}$
+:::
+
+### Ejercicio 3 (nivel 3)
+
+En el circuito de la figura, el inductor 2 está abierto y la inductancia mutua es de 1 H. La polaridad de $v_2$ está marcada de modo que $v_2 = M \cdot \dfrac{di_1}{dt}$.
+
+a) Calcula el fasor $\mathbf{I}_1$.
+
+b) Calcula $v_2(t)$.
+
+c) ¿Qué pasa con la amplitud de $v_2$ si la frecuencia de la fuente se duplica?
+
+![Una fuente sinusoidal en serie con un resistor y un inductor, acoplado a un segundo inductor que está abierto](fig-inductancia-mutua-e3.svg)
+<!-- FIGURA:
+Tipo: circuito rectangular de una sola ventana, en el dominio del tiempo, con un segundo inductor suelto a su derecha, acoplado al del circuito. Mide 400 unidades de ancho, porque a 340 no caben a la vez el rótulo de la fuente, a la izquierda, y los signos de v_2, a la derecha. No lleva puntos de la convención de puntos, arco de recorrido ni símbolo del nodo de referencia.
+Elementos: cuatro elementos. En el lado izquierdo del rectángulo, una fuente de voltaje independiente vertical (círculo con el signo + dentro, en su mitad superior, y el signo − dentro, en su mitad inferior). En el lado superior, un resistor horizontal (zigzag). En el lado derecho del rectángulo, el inductor 1, vertical (cuatro semicírculos seguidos, uno debajo del otro y todos hacia la derecha). El lado inferior es un cable recto, sin elementos. Uniones: el extremo superior de la fuente se une, pasando por la esquina superior izquierda, al extremo izquierdo del resistor; el extremo derecho del resistor se une, pasando por la esquina superior derecha, al extremo superior del inductor 1; el extremo inferior del inductor 1 vuelve por el cable inferior al extremo inferior de la fuente. No hay puntos negros. A la derecha del rectángulo, separado por un hueco y sin ningún cable que lo una al rectángulo, el inductor 2, vertical, a la misma altura y del mismo alto que el inductor 1 (cuatro semicírculos seguidos, uno debajo del otro y todos hacia la izquierda). De cada extremo del inductor 2 sale un cable corto vertical que dobla en ángulo recto hacia la derecha y termina en un círculo pequeño sin relleno, que es un terminal suelto. Encima del hueco, un arco con una punta de flecha en cada uno de sus dos extremos, que va de encima del inductor 1 a encima del inductor 2: es la marca del acoplamiento, no una flecha de corriente.
+Valores: la fuente lleva a su izquierda el rótulo "10 cos(2000t) V". El resistor lleva debajo "3 kΩ". El inductor 1 lleva a su izquierda, dentro de la ventana, "2 H", a la altura de su mitad. El inductor 2 no lleva rótulo de valor. Encima del arco, centrado, el rótulo "M = 1 H", con la M en cursiva.
+Flechas: una flecha de corriente encima del cable superior, entre el resistor y la esquina superior derecha, que apunta hacia la derecha. Lleva encima el rótulo "i_1", en minúscula y con el 1 como subíndice.
+Etiquetas: todas en horizontal. A la derecha del inductor 2, por fuera, entre sus dos terminales sueltos, el signo + junto al terminal de arriba y el signo − junto al terminal de abajo, con el rótulo "v_2" entre los dos, en minúscula y con el 2 como subíndice.
+-->
+
+:::solucion
+**Paso 1.** Para el literal a), pasa el circuito de la fuente al dominio de la frecuencia. El fasor de la fuente es $10\angle 0^\circ\ \text{V}$. La impedancia del inductor 1 sale de $\omega L_1 = 2000\ \text{rad/s} \cdot 2\ \text{H} = 4000\ \Omega$: es $j4\ \text{k}\Omega$. Como el inductor 2 está abierto, el inductor 1 se calcula como un inductor suelto.
+
+**Paso 2.** El resistor y el inductor 1 están en serie. Voltios entre kiloohmios da miliamperios.
+
+$$ \mathbf{I}_1 = \frac{10\ \text{V}}{(3 + j4)\ \text{k}\Omega} = \frac{10 \cdot (3 - j4)}{3^2 + 4^2}\ \text{mA} = (1.2 - j1.6)\ \text{mA} $$
+
+**Paso 3.** Para el literal b), calcula $\omega M = 2000\ \text{rad/s} \cdot 1\ \text{H} = 2000\ \Omega = 2\ \text{k}\Omega$ y el fasor del voltaje inducido.
+
+$$ \mathbf{V}_2 = j\omega M \cdot \mathbf{I}_1 = j2 \cdot (1.2 - j1.6) = j2.4 - j^2 \cdot 3.2 = (3.2 + j2.4)\ \text{V} $$
+
+**Paso 4.** Pasa a forma polar y vuelve al tiempo. El módulo es $\sqrt{3.2^2 + 2.4^2} = 4$ y el ángulo, $\arctan\left(\dfrac{2.4}{3.2}\right) \approx 36.87^\circ \approx 36.9^\circ$.
+
+$$ v_2(t) = 4\cos(2000t + 36.9^\circ)\ \text{V} $$
+
+**Paso 5.** Para el literal c), con el doble de frecuencia, $\omega = 4000\ \text{rad/s}$. Cambian dos cosas: la impedancia del inductor 1 pasa a $j8\ \text{k}\Omega$ y $\omega M$, a $4\ \text{k}\Omega$. La amplitud de la corriente es
+
+$$ I_m = \frac{10\ \text{V}}{|3 + j8|\ \text{k}\Omega} = \frac{10}{\sqrt{3^2 + 8^2}}\ \text{mA} \approx \frac{10}{8.544}\ \text{mA} \approx 1.170\ \text{mA} $$
+
+y la del voltaje inducido, $4\ \text{k}\Omega \cdot 1.170\ \text{mA} \approx 4.682\ \text{V} \approx 4.68\ \text{V}$.
+
+**Comprobación.** Para el literal a), la amplitud de $\mathbf{I}_1$ es $\sqrt{1.2^2 + 1.6^2} = 2\ \text{mA}$, y $\omega M$ por esa amplitud da $2\ \text{k}\Omega \cdot 2\ \text{mA} = 4\ \text{V}$, la amplitud del literal b). La fase de $\mathbf{I}_1$ es $-53.13^\circ$, y $-53.13^\circ + 90^\circ = 36.87^\circ$. Coincide.
+
+**Respuesta:** a) $\boxed{\mathbf{I}_1 = (1.2 - j1.6)\ \text{mA}}$ b) $\boxed{v_2(t) = 4\cos(2000t + 36.9^\circ)\ \text{V}}$ c) sube de 4 V a $\boxed{4.68\ \text{V}}$: $\omega M$ se duplica, pero la corriente baja porque el inductor 1 le estorba más, y la amplitud no llega al doble
+:::
+
+## Resumen
+
+- Dos inductores cercanos están acoplados: comparten parte de su campo magnético, sin ningún cable entre ellos.
+- Cuando la corriente de uno cambia, en el otro aparece un voltaje inducido: $v_2 = M \cdot \dfrac{di_1}{dt}$.
+- $M$ es la inductancia mutua, en henrios. Es una sola para la pareja y vale en los dos sentidos.
+- Con DC no hay voltaje inducido. Con fasores, $\mathbf{V}_2 = j\omega M \cdot \mathbf{I}_1$: la amplitud es $\omega M \cdot I_m$ y el voltaje adelanta 90° a la corriente.
+- El signo del voltaje inducido lo decide la convención de puntos, que es la lección siguiente.

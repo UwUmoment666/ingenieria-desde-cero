@@ -1,0 +1,160 @@
+# Dependencia e independencia lineal
+
+En esta lección aprendes cuándo unos vectores son linealmente independientes y cuándo uno de ellos sobra. La prueba es un sistema homogéneo, y si la matriz es cuadrada, un determinante.
+
+## La idea
+
+Tienes tres vectores y su espacio generado. Si uno de ellos se puede armar con los otros dos, no aporta nada nuevo: todo lo que llegas a armar con él ya lo armabas sin él. Ese vector sobra.
+
+Unos vectores son **dependientes** cuando alguno sobra, y **independientes** cuando ninguno sobra: cada uno aporta una dirección que los demás no tienen.
+
+## Cómo se escribe
+
+Los vectores $\vec{v}_1, \dots, \vec{v}_k$ son **linealmente independientes** si la única combinación que da el vector cero es la que tiene todos los coeficientes en cero:
+
+$$ c_1\vec{v}_1 + c_2\vec{v}_2 + \cdots + c_k\vec{v}_k = \vec{0} \quad \text{solo si} \quad c_1 = c_2 = \cdots = c_k = 0 $$
+
+Son **linealmente dependientes** si hay otra combinación, con algún coeficiente distinto de cero, que también da $\vec{0}$. Si $c_3 \neq 0$, por ejemplo, se despeja $\vec{v}_3$ y queda como combinación de los demás: ese es el vector que sobra.
+
+**Prueba con el sistema homogéneo.** La ecuación de arriba es un sistema homogéneo, con los $\vec{v}_i$ como columnas. Por la lección "Sistemas homogéneos":
+
+- Si solo tiene la solución trivial, son independientes.
+- Si tiene infinitas soluciones, son dependientes.
+
+**Prueba con el determinante.** Si hay $n$ vectores en $\mathbb{R}^n$, la matriz con ellos en columnas es cuadrada. Son independientes si y solo si su determinante es distinto de 0.
+
+**Dos atajos.** Los dos dicen "dependientes" sin hacer cuentas:
+
+1. Un conjunto que contiene a $\vec{0}$ es dependiente: $1 \cdot \vec{0} = \vec{0}$ es una combinación con un coeficiente distinto de cero.
+2. Más de $n$ vectores en $\mathbb{R}^n$ son dependientes: el sistema homogéneo tiene más incógnitas que ecuaciones.
+
+:::idea
+Unos vectores son independientes si $c_1\vec{v}_1 + \cdots + c_k\vec{v}_k = \vec{0}$ solo se cumple con todos los $c_i$ en cero. Se comprueba con el sistema homogéneo que tiene a los vectores en columnas, o con su determinante si la matriz es cuadrada.
+:::
+
+## Ejemplo guiado
+
+### Ejemplo 1. Tres vectores dependientes
+
+**Enunciado.** ¿Son independientes $(1, 2, -1)$, $(2, 1, 1)$ y $(1, -1, 2)$?
+
+**Paso 1. El determinante.** Con los vectores en columnas y desarrollando por la primera fila:
+
+$$ \begin{vmatrix} 1 & 2 & 1 \\ 2 & 1 & -1 \\ -1 & 1 & 2 \end{vmatrix} = 1(2 + 1) - 2(4 - 1) + 1(2 + 1) = 3 - 6 + 3 = 0 $$
+
+Son dependientes.
+
+**Paso 2. Cuál sobra.** Escalonado hasta la forma reducida, el sistema homogéneo queda $c_1 - c_3 = 0$ y $c_2 + c_3 = 0$. Con $c_3 = t$, las soluciones son $(c_1, c_2, c_3) = t(1, -1, 1)$. Con $t = 1$: $\vec{v}_1 - \vec{v}_2 + \vec{v}_3 = \vec{0}$, así que $\vec{v}_3 = \vec{v}_2 - \vec{v}_1$.
+
+**Comprobación.** $(2, 1, 1) - (1, 2, -1) = (1, -1, 2)$. El tercero está en el plano $x - y - z = 0$ que generan los dos primeros (lección "Espacio generado"): $1 + 1 - 2 = 0$.
+
+**Respuesta:** $\boxed{\text{Dependientes: } (1, -1, 2) = (2, 1, 1) - (1, 2, -1)}$
+
+### Ejemplo 2. Tres vectores independientes
+
+**Enunciado.** ¿Son independientes $(1, 0, 1)$, $(0, 1, 1)$ y $(1, 1, 0)$?
+
+**Paso 1.**
+
+$$ \begin{vmatrix} 1 & 0 & 1 \\ 0 & 1 & 1 \\ 1 & 1 & 0 \end{vmatrix} = 1(0 - 1) - 0 + 1(0 - 1) = -2 $$
+
+**Paso 2.** El determinante no es 0: el sistema homogéneo solo tiene la solución trivial.
+
+**Comprobación.** Con el sistema: $c_1 + c_3 = 0$, $c_2 + c_3 = 0$ y $c_1 + c_2 = 0$. Sumando las tres, $2(c_1 + c_2 + c_3) = 0$; con la tercera, $c_3 = 0$, y entonces $c_1 = c_2 = 0$.
+
+**Respuesta:** $\boxed{\text{Independientes}}$
+
+## Errores comunes
+
+:::cuidado
+- **Mirar solo de dos en dos.** En el ejemplo 1 ningún vector es múltiplo de otro, y aun así son dependientes. La dependencia puede necesitar a los tres.
+- **Usar el determinante con una matriz que no es cuadrada.** Con 2 vectores en $\mathbb{R}^3$ no hay determinante: se resuelve el homogéneo.
+- **Creer que "dependiente" significa que todos sobran.** Basta con que sobre uno.
+:::
+
+## En la práctica
+
+:::practica
+Si mides tres cosas en un circuito y una siempre es la suma de las otras dos, esa medida no da información nueva: es dependiente. Al diseñar sensores o encuestas se busca que las medidas sean independientes, para no pagar por datos repetidos.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+¿Son independientes $(1, 2)$ y $(3, 6)$?
+
+:::solucion
+**Paso 1.** $(3, 6) = 3(1, 2)$.
+
+**Paso 2.** Entonces $3(1, 2) - (3, 6) = \vec{0}$, con coeficientes distintos de cero.
+
+**Comprobación.** $\begin{vmatrix} 1 & 3 \\ 2 & 6 \end{vmatrix} = 6 - 6 = 0$.
+
+**Respuesta:** $\boxed{\text{Dependientes}}$
+:::
+
+### Ejercicio 2 (nivel 1)
+
+¿Son independientes $(1, 0, 0)$, $(0, 1, 0)$ y $(1, 1, 1)$?
+
+:::solucion
+**Paso 1.** Con los vectores en columnas, la matriz $\begin{bmatrix} 1 & 0 & 1 \\ 0 & 1 & 1 \\ 0 & 0 & 1 \end{bmatrix}$ es triangular superior.
+
+**Paso 2.** Su determinante es el producto de la diagonal: $1 \cdot 1 \cdot 1 = 1$.
+
+**Comprobación.** Es distinto de 0.
+
+**Respuesta:** $\boxed{\text{Independientes}}$
+:::
+
+### Ejercicio 3 (nivel 2)
+
+En $P_2$, ¿son independientes $1 + x$, $1 - x$ y $x^2$?
+
+:::solucion
+**Paso 1.** $a(1 + x) + b(1 - x) + cx^2 = (a + b) + (a - b)x + cx^2$, y tiene que ser el polinomio cero.
+
+**Paso 2.** $a + b = 0$, $a - b = 0$ y $c = 0$. Sumando las dos primeras, $2a = 0$: $a = 0$, $b = 0$ y $c = 0$.
+
+**Comprobación.** Solo sale la solución trivial.
+
+**Respuesta:** $\boxed{\text{Independientes}}$
+:::
+
+### Ejercicio 4 (nivel 2)
+
+Verdadero o falso. Justifica: cuatro vectores de $\mathbb{R}^3$ pueden ser linealmente independientes.
+
+:::solucion
+**Paso 1.** El sistema homogéneo $c_1\vec{v}_1 + \cdots + c_4\vec{v}_4 = \vec{0}$ tiene 3 ecuaciones, una por componente, y 4 incógnitas.
+
+**Paso 2.** Por la lección "Sistemas homogéneos", con más incógnitas que ecuaciones hay infinitas soluciones. Siempre hay una no trivial: son dependientes.
+
+**Comprobación.** Con $\vec{e}_1$, $\vec{e}_2$, $\vec{e}_3$ y $(1, 1, 1)$: $\vec{e}_1 + \vec{e}_2 + \vec{e}_3 - (1, 1, 1) = \vec{0}$.
+
+**Respuesta:** $\boxed{\text{Falso}}$
+:::
+
+### Ejercicio 5 (nivel 3)
+
+¿Para qué valores reales de $k$ son dependientes $(1, k, 0)$, $(0, 1, k)$ y $(k, 0, 1)$?
+
+:::solucion
+**Paso 1.** Con los vectores en columnas:
+
+$$ \begin{vmatrix} 1 & 0 & k \\ k & 1 & 0 \\ 0 & k & 1 \end{vmatrix} = 1(1 - 0) - 0 + k(k^2 - 0) = 1 + k^3 $$
+
+**Paso 2.** Son dependientes cuando $1 + k^3 = 0$, es decir, $k^3 = -1$. El único real es $k = -1$.
+
+**Comprobación.** Con $k = -1$: $(1, -1, 0) + (0, 1, -1) + (-1, 0, 1) = (0, 0, 0)$.
+
+**Respuesta:** $\boxed{k = -1}$
+:::
+
+## Resumen
+
+- Independientes: $c_1\vec{v}_1 + \cdots + c_k\vec{v}_k = \vec{0}$ solo con todos los coeficientes en cero.
+- Dependientes: hay otra combinación que da $\vec{0}$, y algún vector es combinación de los demás.
+- Se prueba con el sistema homogéneo, o con el determinante si hay $n$ vectores en $\mathbb{R}^n$.
+- Un conjunto con $\vec{0}$, o con más de $n$ vectores en $\mathbb{R}^n$, es dependiente.

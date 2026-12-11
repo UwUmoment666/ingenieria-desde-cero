@@ -1,0 +1,113 @@
+# Efecto Hall
+
+La corriente en un alambre no dice si la llevan cargas positivas que van hacia un lado o negativas que van hacia el otro: las dos dan la misma corriente. Un campo magnético sí lo distingue. En esta lección ves cómo, y cómo se aprovecha para medir campos magnéticos.
+
+## La idea
+
+Una lámina delgada lleva corriente hacia la derecha y está dentro de un campo que entra en la lámina. Los portadores que se mueven sienten una fuerza magnética de lado y se van juntando en uno de los bordes. El borde contrario queda con carga del signo opuesto.
+
+Esas cargas separadas crean un campo eléctrico de un borde al otro, que empuja a los portadores en sentido contrario a la fuerza magnética. El amontonamiento sigue hasta que las dos fuerzas se igualan. Entonces queda un voltaje fijo entre los bordes: el **voltaje Hall**.
+
+Si los portadores son electrones, el borde donde se juntan queda negativo; si fueran positivos, quedaría positivo. Midiendo el signo del voltaje sabes el signo de los portadores, y midiendo su tamaño, cuántos hay por metro cúbico.
+
+:::analogia
+Es como un pasillo lleno de gente que camina hacia adelante mientras un viento lateral los empuja a una pared. Se van amontonando contra ella hasta que los que ya están ahí empujan de vuelta a los que llegan. Mirando hacia qué pared se juntan, sabes de qué lado sopla el viento para ellos.
+:::
+
+![Lámina con corriente en un campo que entra, con los electrones desviados hacia el borde de arriba](fig-efecto-hall-01.svg)
+<!-- FIGURA:
+Tipo: ilustración, ancho 340.
+Elementos: una lámina vista de frente como un rectángulo de 200 por 80 unidades, sin relleno. Encima, una cuadrícula de 2 filas por 5 columnas de círculos pequeños con una equis dentro, dentro del rectángulo, para el campo que entra. Una fila de signos − justo debajo del borde de arriba, por dentro, y una fila de signos + justo encima del borde de abajo, por dentro. Un electrón (círculo pequeño con −) en el centro. Un voltímetro (círculo con V, del 04f) a la derecha, fuera de la lámina, con un cable al borde de arriba y otro al de abajo. Abajo, fuera de la lámina, un rectángulo pequeño visto de canto que muestra el espesor, con una cota punteada con marca corta en cada extremo.
+Valores: ninguno.
+Flechas: flecha de corriente sobre un cable que entra por el lado izquierdo de la lámina, hacia la derecha. En el electrón: velocidad de deriva, flecha discontinua con punta abierta hacia la izquierda; fuerza magnética, flecha continua con punta llena hacia arriba.
+Etiquetas: "I" junto a la flecha de corriente, "B entrando" sobre la lámina, "v_d" junto a la velocidad con d como subíndice, "F" junto a la fuerza, "V_H" junto al voltímetro con H como subíndice, "d" junto a la cota del espesor.
+-->
+
+## Cómo se escribe
+
+Los portadores dejan de desviarse cuando la fuerza eléctrica iguala a la magnética: $qE_{\text{H}} = qv_{\text{d}}B$, es decir, $E_{\text{H}} = v_{\text{d}}B$. El voltaje entre los bordes es ese campo por el ancho de la lámina: $V_{\text{H}} = v_{\text{d}}B \cdot (\text{ancho})$.
+
+Por la lección "Corriente y velocidad de deriva", $v_{\text{d}} = \dfrac{I}{nqA}$, y el área de la sección es $A = (\text{ancho}) \cdot d$, con $d$ el espesor de la lámina. El ancho se cancela:
+
+$$ V_{\text{H}} = \frac{IB}{nqd} $$
+
+$n$ es la densidad de portadores, en 1/m³, y $q$ el tamaño de su carga. Una lámina más delgada, o con menos portadores, da un voltaje mayor.
+
+:::idea
+Con corriente y campo magnético cruzados, los portadores se juntan en un borde de la lámina y aparece $V_{\text{H}} = \dfrac{IB}{nqd}$. Su signo dice el signo de los portadores y su tamaño dice cuántos hay.
+:::
+
+## Ejemplo guiado
+
+**Enunciado.** Supón que el cobre tiene $8.5 \times 10^{28}$ portadores por metro cúbico, cada uno con carga $e$. Una lámina de cobre de 0.1 mm de espesor lleva 5 A en un campo de 1 T perpendicular a ella. ¿Qué voltaje Hall aparece?
+
+**Paso 1. Unidades.** $d = 0.1\ \text{mm} = 10^{-4}$ m.
+
+**Paso 2. Voltaje.** $V_{\text{H}} = \dfrac{(5)(1)}{(8.5 \times 10^{28})(1.602 \times 10^{-19})(10^{-4})} = \dfrac{5}{1.362 \times 10^6} = 3.672 \times 10^{-6}$ V.
+
+**Comprobación.** Al revés: $n = \dfrac{IB}{eV_{\text{H}}d} = \dfrac{5}{(1.602 \times 10^{-19})(3.672 \times 10^{-6})(10^{-4})} = 8.500 \times 10^{28}$ por m³.
+
+**Respuesta:** $\boxed{V_{\text{H}} = 3.67\ \mu\text{V}}$
+
+## Errores comunes
+
+:::cuidado
+- **Usar el ancho en lugar del espesor.** En la fórmula final va el espesor $d$, la medida paralela al campo; el ancho se cancela.
+- **Creer que el voltaje Hall es grande en un metal.** Con tantos portadores es de microvoltios. Por eso los sensores usan semiconductores, que tienen muchos menos.
+- **Olvidar que el signo importa.** Portadores positivos y negativos se juntan en el mismo borde, pero lo cargan con signos opuestos.
+:::
+
+## En la práctica
+
+:::practica
+Los sensores de efecto Hall miden campos magnéticos: con $I$, $n$ y $d$ conocidos, el voltaje da $B$. Están en los celulares para la brújula, en los carros para medir la velocidad de las ruedas con un imán que pasa frente al sensor, y en las pinzas que miden corriente sin cortar el cable.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+Supón un semiconductor con $10^{22}$ portadores por metro cúbico, cada uno con carga $e$. Una lámina de 0.5 mm de espesor lleva 10 mA en un campo de 0.5 T. ¿Qué voltaje Hall aparece?
+
+:::solucion
+**Paso 1.** $V_{\text{H}} = \dfrac{(0.01)(0.5)}{(10^{22})(1.602 \times 10^{-19})(5 \times 10^{-4})} = \dfrac{5 \times 10^{-3}}{0.801} = 6.242 \times 10^{-3}$ V.
+
+**Comprobación.** Con mucha menos corriente que el cobre del ejemplo, el voltaje es más de mil veces mayor: el semiconductor tiene casi diez millones de veces menos portadores.
+
+**Respuesta:** $\boxed{V_{\text{H}} = 6.24\ \text{mV}}$
+:::
+
+### Ejercicio 2 (nivel 2)
+
+En la figura, la corriente va hacia la derecha y el campo entra en la lámina. ¿Qué borde queda negativo si los portadores son electrones? ¿Y si fueran positivos?
+
+:::solucion
+**Paso 1. Electrones.** Se mueven hacia la izquierda: $\vec{v} = -v\,\hat{x}$. Con $\vec{B} = -B\,\hat{z}$: $\vec{v} \times \vec{B} = vB(\hat{x} \times \hat{z}) = -vB\,\hat{y}$. Con carga $-e$, la fuerza es hacia $+\hat{y}$: se juntan arriba, y el borde de arriba queda negativo.
+
+**Paso 2. Positivos.** Se moverían hacia la derecha: $\vec{v} \times \vec{B} = vB(\hat{x} \times (-\hat{z})) = +vB\,\hat{y}$, y con carga positiva también van hacia arriba. El borde de arriba quedaría positivo y el de abajo negativo.
+
+**Comprobación.** Los dos van al mismo borde, porque cambian a la vez el signo de la carga y el sentido de la velocidad. Lo que cambia es el signo del borde, y por eso el voltaje cambia de signo.
+
+**Respuesta:** $\boxed{\text{con electrones, el de arriba; con portadores positivos, el de abajo}}$
+:::
+
+### Ejercicio 3 (nivel 3)
+
+Una lámina de 0.2 mm de espesor lleva 4 A en un campo de 0.5 T, y se mide un voltaje Hall de 2 μV. Si los portadores tienen carga $e$, ¿cuántos hay por metro cúbico?
+
+:::solucion
+**Paso 1.** $n = \dfrac{IB}{eV_{\text{H}}d} = \dfrac{(4)(0.5)}{(1.602 \times 10^{-19})(2 \times 10^{-6})(2 \times 10^{-4})}$.
+
+**Paso 2.** El denominador es $6.408 \times 10^{-29}$: $n = \dfrac{2}{6.408 \times 10^{-29}} = 3.121 \times 10^{28}$ por m³.
+
+**Comprobación.** $V_{\text{H}} = \dfrac{(4)(0.5)}{(3.121 \times 10^{28})(1.602 \times 10^{-19})(2 \times 10^{-4})} = 2.000 \times 10^{-6}$ V.
+
+**Respuesta:** $\boxed{n = 3.12 \times 10^{28}\ \text{por m}^3}$
+:::
+
+## Resumen
+
+- Con corriente y campo cruzados, los portadores se desvían hacia un borde de la lámina.
+- Se juntan hasta que la fuerza eléctrica iguala a la magnética: $E_{\text{H}} = v_{\text{d}}B$.
+- El voltaje Hall es $V_{\text{H}} = \dfrac{IB}{nqd}$, con $d$ el espesor.
+- Su signo dice el signo de los portadores; su tamaño, su densidad.

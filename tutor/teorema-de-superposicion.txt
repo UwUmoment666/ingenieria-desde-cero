@@ -1,0 +1,311 @@
+# Teorema de superposición
+
+Un circuito con dos fuentes se puede resolver como dos circuitos de una sola fuente. Resuelves cada uno con lo que ya sabes y al final sumas. En esta lección aprendes a hacerlo y, sobre todo, qué se pone en el lugar de la fuente que no estás mirando.
+
+## La idea
+
+En la lección "Linealidad" viste que un circuito lineal tiene dos propiedades. La primera era la proporcionalidad, y servía cuando había una sola fuente. La segunda es la de esta lección, y dice qué pasa cuando hay varias: cada fuente hace su parte sin estorbar a las demás, y el resultado es la suma de las partes.
+
+:::analogia
+Imagina un balde que se llena con dos llaves. En un minuto, con solo la primera abierta el nivel sube 4 cm, y con solo la segunda sube 6 cm. Con las dos abiertas sube 10 cm. Para saber qué aporta una llave, cierras la otra. Las llaves hacen el papel de las fuentes, y la subida del nivel hace el papel del voltaje o de la corriente que buscas.
+:::
+
+## Cómo se escribe
+
+### El teorema
+
+:::idea
+En un circuito lineal con varias fuentes independientes, cualquier voltaje y cualquier corriente es la suma de los aportes de cada fuente. El aporte de una fuente es lo que vale esa cantidad cuando esa fuente es la única encendida y las demás están apagadas.
+:::
+
+Con dos fuentes:
+
+$$ \text{valor total} = \text{aporte de la primera fuente} + \text{aporte de la segunda fuente} $$
+
+Aquí el teorema se enuncia y se usa. No se demuestra. En cada ejemplo lo vas a comprobar resolviendo el circuito completo por otro camino.
+
+### Apagar una fuente
+
+Apagar una fuente es dejarla en cero. No es quitarla sin más: hay que ver qué queda en su lugar.
+
+- Una fuente de voltaje apagada mantiene 0 V entre sus terminales, pase la corriente que pase. Eso es un cortocircuito. Se cambia por un cable.
+- Una fuente de corriente apagada deja pasar 0 A, tenga el voltaje que tenga. Eso es un circuito abierto. Se quita y sus dos terminales quedan sueltos.
+
+| Fuente | Apagada vale | Se cambia por |
+|---|---|---|
+| de voltaje | 0 V | un cable |
+| de corriente | 0 A | un circuito abierto |
+
+El circuito que queda con una sola fuente encendida es un circuito parcial. La figura muestra un circuito con dos fuentes y, debajo, sus dos circuitos parciales.
+
+![Arriba, un circuito con una fuente de voltaje de 12 V, dos resistores y una fuente de corriente de 3 mA; debajo, el mismo circuito con solo la fuente de 12 V y, más abajo, con solo la fuente de 3 mA](fig-teorema-de-superposicion-01.svg)
+<!-- FIGURA:
+Tipo: tres circuitos apilados, uno debajo del otro, sin signo "=" ni ningún otro signo entre ellos, porque no son equivalentes entre sí. Cada circuito lleva un rótulo corto encima. Mide 340 unidades de ancho. Los tres tienen el mismo tamaño y los elementos que se repiten están en la misma posición en los tres. No lleva flechas encima de los cables, arcos de corriente de malla, letras de nodos ni símbolo del nodo de referencia.
+Elementos: circuito de arriba, el original: un rectángulo con dos ventanas y cuatro elementos. En el lado izquierdo, una fuente de voltaje independiente vertical (círculo con el signo + dentro, en su mitad superior, y el signo − dentro, en su mitad inferior). En el lado superior, un solo resistor horizontal (zigzag), R_1, en la mitad izquierda; la mitad derecha del lado superior es cable recto. En el centro, un resistor vertical, R_2, que va del lado superior al lado inferior y divide el rectángulo en dos ventanas. En el lado derecho, una fuente de corriente independiente vertical (círculo con una flecha dentro). El lado inferior es un cable recto. Uniones: el extremo superior de la fuente de voltaje se une, pasando por la esquina superior izquierda, al extremo izquierdo de R_1. El extremo derecho de R_1 llega a un punto negro de unión en el lado superior, en la misma vertical que R_2. De ese punto sale un tramo hacia abajo, hasta el extremo superior de R_2, y otro hacia la derecha, que pasa por la esquina superior derecha y baja hasta el extremo superior de la fuente de corriente. Los extremos inferiores de las dos fuentes y de R_2 se unen por el cable inferior, que tiene un punto negro de unión donde llega R_2. Circuito del medio: igual que el original, salvo que la fuente de corriente no está. En su lugar hay un circuito abierto: el cable que baja desde la esquina superior derecha termina en un círculo pequeño sin relleno, y el cable que sube desde la esquina inferior derecha termina en otro círculo pequeño sin relleno, con un hueco entre los dos del tamaño que ocupaba la fuente. Circuito de abajo: igual que el original, salvo que la fuente de voltaje no está. En su lugar hay un cable recto vertical que une la esquina superior izquierda con la esquina inferior izquierda, sin ningún símbolo.
+Valores: en el circuito de arriba, la fuente de voltaje lleva a su izquierda el rótulo "12 V" y la fuente de corriente lleva a su derecha el rótulo "3 mA". En el circuito del medio, la fuente de voltaje lleva a su izquierda "12 V". En el circuito de abajo, la fuente de corriente lleva a su derecha "3 mA". En los tres, "R_1" va debajo de su resistor y "R_2" a la derecha del suyo, a la altura de la mitad del resistor. En los dos resistores, el número es un subíndice. Ningún resistor lleva su valor en ohmios: los valores están en el enunciado del Ejemplo 1.
+Flechas: solo la que va dentro del círculo de la fuente de corriente, en el circuito de arriba y en el de abajo. Es vertical y apunta hacia arriba.
+Etiquetas: todas en horizontal. Encima del circuito de arriba, el rótulo "circuito original". Encima del circuito del medio, el rótulo "solo la fuente de 12 V". Encima del circuito de abajo, el rótulo "solo la fuente de 3 mA". Signos de polaridad del voltaje de R_2, iguales en los tres circuitos: a la izquierda de R_2, el signo + junto a su terminal superior, el signo − junto a su terminal inferior y, entre los dos signos, la letra "V_2", con el 2 como subíndice. La polaridad se dibuja igual en los tres circuitos, con el + arriba.
+-->
+
+### El procedimiento
+
+1. Marca la polaridad del voltaje o la flecha de la corriente que te piden. No la cambies en ningún circuito parcial.
+2. Deja encendida una fuente y apaga las demás.
+3. Resuelve ese circuito parcial. Tiene una sola fuente, así que suelen bastar las combinaciones en serie y en paralelo y los divisores.
+4. Repite los pasos 2 y 3 con cada fuente.
+5. Suma los aportes, cada uno con su signo.
+
+Un aporte sale negativo cuando esa fuente, ella sola, empuja al revés de la polaridad o de la flecha que marcaste.
+
+### Lo que no se suma
+
+La potencia no se superpone. Depende del cuadrado del voltaje o de la corriente, y el cuadrado de una suma no es la suma de los cuadrados. Primero sumas los aportes para tener el voltaje o la corriente total, y con ese total calculas la potencia.
+
+### Las fuentes dependientes
+
+Solo se apagan las fuentes independientes. Una fuente dependiente no se apaga nunca: se queda en todos los circuitos parciales, porque su valor lo fija el propio circuito.
+
+## Ejemplo guiado
+
+### Ejemplo 1. Una fuente de voltaje y una de corriente
+
+**Enunciado.** En el circuito original de la figura anterior, $R_1$ es de 6 kΩ y $R_2$ es de 3 kΩ. Calcula $V_2$, el voltaje de $R_2$, con el + arriba.
+
+**Paso 1. Deja solo la fuente de 12 V.** La fuente de corriente se apaga: queda un circuito abierto, como en el circuito del medio de la figura. Por el lado derecho no pasa corriente, así que $R_1$ y $R_2$ están en serie con la fuente y forman un divisor de voltaje. Kiloohmios entre kiloohmios no deja unidad.
+
+$$ 12\ \text{V} \cdot \frac{3}{6 + 3} = 4\ \text{V} $$
+
+Con solo la fuente de 12 V, el voltaje de $R_2$ es 4 V.
+
+**Paso 2. Deja solo la fuente de 3 mA.** La fuente de voltaje se apaga: queda un cable, como en el circuito de abajo de la figura. Ese cable une el extremo izquierdo de $R_1$ con el nodo de abajo, así que $R_1$ y $R_2$ quedan en paralelo.
+
+$$ \frac{6 \cdot 3}{6 + 3}\ \text{k}\Omega = 2\ \text{k}\Omega $$
+
+Los 3 mA de la fuente pasan por ese paralelo. Entran por el nodo de arriba, así que el + queda arriba, como lo marcaste. Kiloohmios por miliamperios da voltios.
+
+$$ 2\ \text{k}\Omega \cdot 3\ \text{mA} = 6\ \text{V} $$
+
+Con solo la fuente de 3 mA, el voltaje de $R_2$ es 6 V.
+
+**Paso 3. Suma los aportes.**
+
+$$ V_2 = 4\ \text{V} + 6\ \text{V} = 10\ \text{V} $$
+
+**Comprobación.** Con el análisis nodal en el circuito original, con las dos fuentes. El nodo de arriba de $R_2$ es la única incógnita, y su voltaje es $V_2$. Llegan $R_1$, que tiene al otro lado los 12 V de la fuente, $R_2$ y la fuente de 3 mA, cuya flecha entra.
+
+$$ \frac{V_2 - 12\ \text{V}}{6\ \text{k}\Omega} + \frac{V_2}{3\ \text{k}\Omega} - 3\ \text{mA} = 0\ \text{mA} $$
+
+Solo con los números, multiplica todo por 6:
+
+$$ (V_2 - 12) + 2\,V_2 - 18 = 0 \qquad 3\,V_2 = 30 \qquad V_2 = 10\ \text{V} $$
+
+Coincide.
+
+**Respuesta:** $\boxed{V_2 = 10\ \text{V}}$
+
+### Ejemplo 2. Dos fuentes de voltaje y la potencia
+
+**Enunciado.** En el circuito de la figura, $R_1$ es de 6 kΩ, $R_2$ es de 3 kΩ y $R_3$ es de 6 kΩ. Calcula $V_2$, el voltaje de $R_2$, con el + arriba, y la potencia de $R_2$.
+
+![Un circuito con una fuente de voltaje de 24 V a la izquierda, una de 12 V a la derecha y tres resistores](fig-teorema-de-superposicion-02.svg)
+<!-- FIGURA:
+Tipo: circuito rectangular con dos ventanas. Mide 340 unidades de ancho. No lleva flechas, arcos de corriente de malla, letras de nodos ni símbolo del nodo de referencia.
+Elementos: cinco elementos. En el lado izquierdo del rectángulo, una fuente de voltaje independiente vertical (círculo con el signo + dentro, en su mitad superior, y el signo − dentro, en su mitad inferior). En el lado superior hay dos resistores horizontales (zigzag): R_1 en la mitad izquierda y R_3 en la mitad derecha. En el centro, un resistor vertical, R_2, que va del lado superior al lado inferior y divide el rectángulo en dos ventanas. En el lado derecho del rectángulo, otra fuente de voltaje independiente vertical, dibujada igual que la primera, con el signo + en su mitad superior. El lado inferior es un cable recto, sin elementos. Uniones: el extremo superior de la fuente de la izquierda se une, pasando por la esquina superior izquierda, al extremo izquierdo de R_1. El extremo derecho de R_1 llega a un punto negro de unión en el lado superior, en la misma vertical que R_2. De ese punto sale un tramo hacia abajo, hasta el extremo superior de R_2, y otro hacia la derecha, hasta el extremo izquierdo de R_3. El extremo derecho de R_3 se une, pasando por la esquina superior derecha, al extremo superior de la fuente de la derecha. Los extremos inferiores de las dos fuentes y de R_2 se unen por el cable inferior, que tiene un punto negro de unión donde llega R_2. Hay dos puntos negros en total, los dos en la misma vertical que R_2.
+Valores: la fuente de la izquierda lleva a su izquierda el rótulo "24 V". La fuente de la derecha lleva a su derecha el rótulo "12 V". "R_1" debajo de su resistor. "R_3" debajo de su resistor. "R_2" a la derecha de su resistor, a la altura de la mitad del resistor. En los tres resistores, el número es un subíndice. Ningún resistor lleva su valor en ohmios en la figura: los valores están en el enunciado.
+Flechas: ninguna.
+Etiquetas: signos de polaridad del voltaje de R_2: a la izquierda de R_2, el signo + junto a su terminal superior, el signo − junto a su terminal inferior y, entre los dos signos, la letra "V_2", con el 2 como subíndice.
+-->
+
+**Paso 1. Deja solo la fuente de 24 V.** La fuente de 12 V se cambia por un cable, como en el circuito de arriba de la figura siguiente. Ese cable une el extremo derecho de $R_3$ con el nodo de abajo, así que $R_2$ y $R_3$ quedan en paralelo.
+
+$$ \frac{3 \cdot 6}{3 + 6}\ \text{k}\Omega = 2\ \text{k}\Omega $$
+
+Ese paralelo forma un divisor de voltaje con $R_1$.
+
+$$ 24\ \text{V} \cdot \frac{2}{6 + 2} = 6\ \text{V} $$
+
+Con solo la fuente de 24 V, el voltaje de $R_2$ es 6 V.
+
+![Arriba, el circuito con solo la fuente de 24 V; abajo, el circuito con solo la fuente de 12 V](fig-teorema-de-superposicion-03.svg)
+<!-- FIGURA:
+Tipo: dos circuitos apilados, uno debajo del otro, sin signo "=" ni ningún otro signo entre ellos, porque no son equivalentes entre sí. Cada circuito lleva un rótulo corto encima. Mide 340 unidades de ancho. Son los dos circuitos parciales del circuito de fig-teorema-de-superposicion-02.svg: tienen su mismo tamaño y sus elementos están en la misma posición. No lleva flechas, arcos de corriente de malla, letras de nodos ni símbolo del nodo de referencia.
+Elementos: circuito de arriba: igual que el de fig-teorema-de-superposicion-02.svg, con la fuente de voltaje de la izquierda, R_1, R_2 y R_3 en su sitio y con los mismos dos puntos negros, salvo que la fuente de voltaje de la derecha no está. En su lugar hay un cable recto vertical que une la esquina superior derecha con la esquina inferior derecha, sin ningún símbolo. Circuito de abajo: igual que el de fig-teorema-de-superposicion-02.svg, con la fuente de voltaje de la derecha, R_1, R_2 y R_3 en su sitio y con los mismos dos puntos negros, salvo que la fuente de voltaje de la izquierda no está. En su lugar hay un cable recto vertical que une la esquina superior izquierda con la esquina inferior izquierda, sin ningún símbolo. Las fuentes que sí están se dibujan como círculo con el signo + dentro, en su mitad superior, y el signo − dentro, en su mitad inferior.
+Valores: en el circuito de arriba, la fuente lleva a su izquierda el rótulo "24 V". En el circuito de abajo, la fuente lleva a su derecha el rótulo "12 V". En los dos, "R_1" debajo de su resistor, "R_3" debajo de su resistor y "R_2" a la derecha del suyo, a la altura de la mitad del resistor, con el número como subíndice. Ningún resistor lleva su valor en ohmios.
+Flechas: ninguna.
+Etiquetas: todas en horizontal. Encima del circuito de arriba, el rótulo "solo la fuente de 24 V". Encima del circuito de abajo, el rótulo "solo la fuente de 12 V". Signos de polaridad del voltaje de R_2, iguales en los dos circuitos e iguales a los de fig-teorema-de-superposicion-02.svg: a la izquierda de R_2, el signo + junto a su terminal superior, el signo − junto a su terminal inferior y, entre los dos signos, la letra "V_2", con el 2 como subíndice.
+-->
+
+**Paso 2. Deja solo la fuente de 12 V.** Ahora el cable va en el lugar de la fuente de 24 V, como en el circuito de abajo. $R_1$ y $R_2$ quedan en paralelo.
+
+$$ \frac{6 \cdot 3}{6 + 3}\ \text{k}\Omega = 2\ \text{k}\Omega $$
+
+Ese paralelo forma un divisor de voltaje con $R_3$.
+
+$$ 12\ \text{V} \cdot \frac{2}{6 + 2} = 3\ \text{V} $$
+
+Con solo la fuente de 12 V, el voltaje de $R_2$ es 3 V.
+
+**Paso 3. Suma los aportes.** Las dos fuentes tienen el + arriba y las dos dejan el + de $R_2$ arriba.
+
+$$ V_2 = 6\ \text{V} + 3\ \text{V} = 9\ \text{V} $$
+
+**Paso 4. Calcula la potencia con el total.** Voltios al cuadrado entre kiloohmios da milivatios.
+
+$$ P = \frac{(9\ \text{V})^2}{3\ \text{k}\Omega} = 27\ \text{mW} $$
+
+Si hubieras calculado una potencia con cada aporte, tendrías $\dfrac{(6\ \text{V})^2}{3\ \text{k}\Omega} = 12\ \text{mW}$ y $\dfrac{(3\ \text{V})^2}{3\ \text{k}\Omega} = 3\ \text{mW}$. Suman 15 mW, que no es la potencia de $R_2$.
+
+**Comprobación.** Con el análisis nodal en el circuito original. El nodo de arriba de $R_2$ es la única incógnita, y su voltaje es $V_2$. $R_1$ tiene al otro lado los 24 V, y $R_3$ tiene al otro lado los 12 V.
+
+$$ \frac{V_2 - 24\ \text{V}}{6\ \text{k}\Omega} + \frac{V_2}{3\ \text{k}\Omega} + \frac{V_2 - 12\ \text{V}}{6\ \text{k}\Omega} = 0\ \text{mA} $$
+
+Solo con los números, multiplica todo por 6:
+
+$$ (V_2 - 24) + 2\,V_2 + (V_2 - 12) = 0 \qquad 4\,V_2 = 36 \qquad V_2 = 9\ \text{V} $$
+
+Coincide.
+
+**Respuesta:** $\boxed{V_2 = 9\ \text{V}}$ y $\boxed{P = 27\ \text{mW}}$
+
+## Errores comunes
+
+:::cuidado
+- **Apagar al revés.** La fuente de voltaje apagada es un cable. La fuente de corriente apagada es un circuito abierto. Si los cruzas, resuelves otro circuito.
+- **Sumar potencias.** La potencia se calcula una sola vez, al final, con el voltaje o la corriente total.
+- **Cambiar la polaridad o la flecha entre un circuito parcial y otro.** Se marca una vez y se usa igual en todos. Si no, pierdes un signo al sumar.
+- **Olvidar el signo de un aporte.** Un aporte negativo se suma como negativo.
+- **Apagar una fuente dependiente.** Solo se apagan las independientes.
+- **Dejar dos fuentes encendidas en un circuito parcial.** Cada circuito parcial tiene una sola fuente independiente encendida.
+:::
+
+## En la práctica
+
+:::practica
+La superposición te deja ver cuánto aporta cada fuente a un resultado. También te ahorra trabajo cuando solo una fuente cambia: su aporte cambia en la misma proporción, como viste en "Linealidad", y los demás aportes se quedan como estaban.
+
+No siempre es el camino más corto. Con dos fuentes resuelves dos circuitos, con tres resuelves tres. Si lo único que quieres es un número, muchas veces el análisis nodal o el de mallas llega antes.
+
+En la lección siguiente verás el teorema de Thévenin, que cambia un circuito entero por una sola fuente con un resistor.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+En un circuito lineal con dos fuentes, el voltaje de un resistor es 8 V con solo la primera fuente encendida y −3 V con solo la segunda, con la misma polaridad en los dos casos.
+
+a) ¿Cuál es el voltaje del resistor con las dos fuentes encendidas?
+
+b) ¿Cuál es si el valor de la primera fuente se duplica y la segunda no cambia?
+
+:::solucion
+**Paso 1.** Para el literal a), suma los aportes con su signo.
+
+$$ 8\ \text{V} + (-3\ \text{V}) = 5\ \text{V} $$
+
+**Paso 2.** Para el literal b), mira cada aporte por separado. Con solo la primera fuente encendida, el circuito tiene una sola fuente, y por la proporcionalidad su aporte se duplica: $2 \cdot 8\ \text{V} = 16\ \text{V}$. El aporte de la segunda no cambia.
+
+$$ 16\ \text{V} + (-3\ \text{V}) = 13\ \text{V} $$
+
+**Comprobación.** El voltaje pasó de 5 V a 13 V: subió 8 V, que es justo lo que subió el aporte de la primera fuente. No se duplicó, porque solo se duplicó una de las dos fuentes.
+
+**Respuesta:** a) $\boxed{5\ \text{V}}$ b) $\boxed{13\ \text{V}}$
+:::
+
+### Ejercicio 2 (nivel 2)
+
+En el circuito de la figura, la fuente de voltaje es de 18 V, la fuente de corriente es de 3 mA, $R_1$ es de 3 kΩ y $R_2$ es de 6 kΩ. Calcula $V_2$, el voltaje de $R_2$, con el + arriba.
+
+![Un circuito con una fuente de voltaje de 18 V, dos resistores y una fuente de corriente de 3 mA con la flecha hacia abajo](fig-teorema-de-superposicion-e2.svg)
+<!-- FIGURA:
+Tipo: circuito rectangular con dos ventanas. Mide 340 unidades de ancho. No lleva flechas encima de los cables, arcos de corriente de malla, letras de nodos ni símbolo del nodo de referencia.
+Elementos: cuatro elementos. En el lado izquierdo del rectángulo, una fuente de voltaje independiente vertical (círculo con el signo + dentro, en su mitad superior, y el signo − dentro, en su mitad inferior). En el lado superior, un solo resistor horizontal (zigzag), R_1, en la mitad izquierda; la mitad derecha del lado superior es cable recto, sin elementos. En el centro, un resistor vertical, R_2, que va del lado superior al lado inferior y divide el rectángulo en dos ventanas. En el lado derecho del rectángulo, una fuente de corriente independiente vertical (círculo con una flecha dentro). El lado inferior es un cable recto, sin elementos. Uniones: el extremo superior de la fuente de voltaje se une, pasando por la esquina superior izquierda, al extremo izquierdo de R_1. El extremo derecho de R_1 llega a un punto negro de unión en el lado superior, en la misma vertical que R_2. De ese punto sale un tramo hacia abajo, hasta el extremo superior de R_2, y otro hacia la derecha, que pasa por la esquina superior derecha y baja hasta el extremo superior de la fuente de corriente. Los extremos inferiores de las dos fuentes y de R_2 se unen por el cable inferior, que tiene un punto negro de unión donde llega R_2. Hay dos puntos negros en total, los dos en la misma vertical que R_2.
+Valores: la fuente de voltaje lleva a su izquierda el rótulo "18 V". La fuente de corriente lleva a su derecha el rótulo "3 mA". "R_1" debajo de su resistor. "R_2" a la derecha de su resistor, a la altura de la mitad del resistor. En los dos resistores, el número es un subíndice. Ningún resistor lleva su valor en ohmios en la figura: los valores están en el enunciado.
+Flechas: solo la que va dentro del círculo de la fuente de corriente. Es vertical y apunta hacia abajo, hacia el cable inferior.
+Etiquetas: signos de polaridad del voltaje de R_2: a la izquierda de R_2, el signo + junto a su terminal superior, el signo − junto a su terminal inferior y, entre los dos signos, la letra "V_2", con el 2 como subíndice.
+-->
+
+:::solucion
+**Paso 1.** Deja solo la fuente de 18 V. La fuente de corriente queda como circuito abierto, y $R_1$ y $R_2$ forman un divisor de voltaje.
+
+$$ 18\ \text{V} \cdot \frac{6}{3 + 6} = 12\ \text{V} $$
+
+**Paso 2.** Deja solo la fuente de 3 mA. La fuente de voltaje queda como un cable, y $R_1$ y $R_2$ quedan en paralelo.
+
+$$ \frac{3 \cdot 6}{3 + 6}\ \text{k}\Omega = 2\ \text{k}\Omega $$
+
+Por ese paralelo pasan los 3 mA: $2\ \text{k}\Omega \cdot 3\ \text{mA} = 6\ \text{V}$. Falta el signo. La flecha de la fuente apunta hacia abajo: saca corriente del nodo de arriba y la lleva al de abajo. Esa corriente vuelve por los resistores de abajo hacia arriba, así que entra por su terminal de abajo y ahí queda el +. Tú marcaste el + arriba: el aporte es −6 V.
+
+**Paso 3.** Suma los aportes.
+
+$$ V_2 = 12\ \text{V} + (-6\ \text{V}) = 6\ \text{V} $$
+
+**Comprobación.** Con el análisis nodal en el circuito original. El nodo de arriba de $R_2$ es la única incógnita. La flecha de la fuente de corriente sale de ese nodo.
+
+$$ \frac{V_2 - 18\ \text{V}}{3\ \text{k}\Omega} + \frac{V_2}{6\ \text{k}\Omega} + 3\ \text{mA} = 0\ \text{mA} $$
+
+Solo con los números, multiplica todo por 6:
+
+$$ 2 \cdot (V_2 - 18) + V_2 + 18 = 0 \qquad 3\,V_2 = 18 \qquad V_2 = 6\ \text{V} $$
+
+Coincide.
+
+**Respuesta:** $\boxed{V_2 = 6\ \text{V}}$
+:::
+
+### Ejercicio 3 (nivel 3)
+
+En el circuito de la figura, la fuente de voltaje es de 12 V, la fuente de corriente es de 4 mA, $R_1$ es de 2 kΩ, $R_2$ es de 6 kΩ y $R_3$ es de 3 kΩ. Calcula $I_1$, la corriente de $R_1$, con la flecha de la figura, y la potencia de $R_1$.
+
+![Un circuito con una fuente de voltaje de 12 V, tres resistores y una fuente de corriente de 4 mA con la flecha hacia arriba](fig-teorema-de-superposicion-e3.svg)
+<!-- FIGURA:
+Tipo: circuito rectangular con dos ventanas. Mide 340 unidades de ancho. No lleva arcos de corriente de malla, letras de nodos, símbolo del nodo de referencia ni signos de polaridad fuera de la fuente de voltaje.
+Elementos: cinco elementos. En el lado izquierdo del rectángulo, una fuente de voltaje independiente vertical (círculo con el signo + dentro, en su mitad superior, y el signo − dentro, en su mitad inferior). En el lado superior hay dos resistores horizontales (zigzag): R_1 en la mitad izquierda y R_3 en la mitad derecha. En el centro, un resistor vertical, R_2, que va del lado superior al lado inferior y divide el rectángulo en dos ventanas. En el lado derecho del rectángulo, una fuente de corriente independiente vertical (círculo con una flecha dentro). El lado inferior es un cable recto, sin elementos. Uniones: el extremo superior de la fuente de voltaje se une, pasando por la esquina superior izquierda, al extremo izquierdo de R_1. El extremo derecho de R_1 llega a un punto negro de unión en el lado superior, en la misma vertical que R_2. De ese punto sale un tramo hacia abajo, hasta el extremo superior de R_2, y otro hacia la derecha, hasta el extremo izquierdo de R_3. El extremo derecho de R_3 se une, pasando por la esquina superior derecha, al extremo superior de la fuente de corriente. Los extremos inferiores de las dos fuentes y de R_2 se unen por el cable inferior, que tiene un punto negro de unión donde llega R_2. Hay dos puntos negros en total, los dos en la misma vertical que R_2.
+Valores: la fuente de voltaje lleva a su izquierda el rótulo "12 V". La fuente de corriente lleva a su derecha el rótulo "4 mA". "R_1" debajo de su resistor. "R_3" debajo de su resistor. "R_2" a la derecha de su resistor, a la altura de la mitad del resistor. En los tres resistores, el número es un subíndice. Ningún resistor lleva su valor en ohmios en la figura: los valores están en el enunciado.
+Flechas: dos. Una va dentro del círculo de la fuente de corriente: es vertical y apunta hacia arriba. La otra es la flecha de la corriente I_1: va encima del cable del lado superior, en el tramo que hay entre la esquina superior izquierda y el extremo izquierdo de R_1, y apunta hacia la derecha, hacia R_1. Lleva encima el rótulo "I_1", con el 1 como subíndice.
+Etiquetas: ninguna más.
+-->
+
+:::solucion
+**Paso 1.** Deja solo la fuente de 12 V. La fuente de corriente queda como circuito abierto. $R_3$ queda con un extremo suelto: no lleva corriente y no cuenta. $R_1$ y $R_2$ están en serie con la fuente. Voltios entre kiloohmios da miliamperios.
+
+$$ \frac{12\ \text{V}}{2\ \text{k}\Omega + 6\ \text{k}\Omega} = 1.5\ \text{mA} $$
+
+Esa corriente sale del + de la fuente y pasa por $R_1$ hacia la derecha, como la flecha. El aporte es 1.5 mA.
+
+**Paso 2.** Deja solo la fuente de 4 mA. La fuente de voltaje queda como un cable, y $R_1$ y $R_2$ quedan en paralelo. $R_3$ está en serie con la fuente de corriente: por él pasan los 4 mA valga lo que valga, así que tampoco cuenta. Los 4 mA llegan al nodo de arriba de $R_2$ y se reparten entre $R_1$ y $R_2$, que forman un divisor de corriente. A $R_1$ le toca la resistencia del otro en el numerador.
+
+$$ 4\ \text{mA} \cdot \frac{6}{2 + 6} = 3\ \text{mA} $$
+
+Esos 3 mA pasan por $R_1$ hacia la izquierda, desde el nodo central hacia el cable que quedó en el lugar de la fuente. Van contra la flecha: el aporte es −3 mA.
+
+**Paso 3.** Suma los aportes.
+
+$$ I_1 = 1.5\ \text{mA} + (-3\ \text{mA}) = -1.5\ \text{mA} $$
+
+El signo negativo dice que la corriente de $R_1$ va hacia la izquierda.
+
+**Paso 4.** Calcula la potencia con el total. Kiloohmios por miliamperios al cuadrado da milivatios.
+
+$$ P = 2\ \text{k}\Omega \cdot (-1.5\ \text{mA})^2 = 4.5\ \text{mW} $$
+
+**Comprobación.** Con el análisis nodal en el circuito original. Llama $V$ al voltaje del nodo de arriba de $R_2$. Por la rama de $R_3$ entran los 4 mA de la fuente.
+
+$$ \frac{V - 12\ \text{V}}{2\ \text{k}\Omega} + \frac{V}{6\ \text{k}\Omega} - 4\ \text{mA} = 0\ \text{mA} $$
+
+Solo con los números, multiplica todo por 6:
+
+$$ 3 \cdot (V - 12) + V - 24 = 0 \qquad 4\,V = 60 \qquad V = 15\ \text{V} $$
+
+La corriente de $R_1$ hacia la derecha es $\dfrac{12\ \text{V} - 15\ \text{V}}{2\ \text{k}\Omega} = -1.5\ \text{mA}$. Coincide.
+
+**Respuesta:** $\boxed{I_1 = -1.5\ \text{mA}}$ y $\boxed{P = 4.5\ \text{mW}}$
+:::
+
+## Resumen
+
+- En un circuito lineal, cada voltaje y cada corriente es la suma de los aportes de cada fuente independiente.
+- Para ver el aporte de una fuente, apagas las demás: la fuente de voltaje se cambia por un cable y la de corriente por un circuito abierto.
+- La polaridad o la flecha de lo que buscas se marca una vez y no cambia. Los aportes se suman con su signo.
+- La potencia no se suma: se calcula al final, con el total.
+- Las fuentes dependientes no se apagan.

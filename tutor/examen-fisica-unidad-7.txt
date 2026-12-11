@@ -1,0 +1,288 @@
+# Ejercicios tipo examen: Unidad 7
+
+En las lecciones de la Unidad 7, cada ejercicio usaba una sola herramienta: la presión con la profundidad, Arquímedes, la continuidad o Bernoulli. En un examen se juntan: un manómetro con dos líquidos, una compuerta que hay que sostener, un tanque que se vacía mientras su chorro se acorta. Son ocho problemas, del más llevadero al más difícil, y están hechos para que cueste.
+
+## Cómo usar esta página
+
+- Resuelve cada ejercicio en papel antes de abrir su solución. Si te atascas más de veinte minutos en un literal, abre la solución, lee solo ese paso y sigue por tu cuenta.
+- Di desde el principio si trabajas con presiones absolutas o manométricas, y no las mezcles.
+- En un fluido en reposo, recorre el líquido de un punto a otro sumando $\rho g h$ al bajar y restándolo al subir, capa por capa si hay varios líquidos.
+- En un problema de flotación, escribe el equilibrio de fuerzas con la flotación de cada cuerpo sumergido.
+- En un fluido en movimiento, escribe la continuidad para amarrar las rapideces y Bernoulli entre dos puntos donde sepas casi todo.
+- Puedes necesitar herramientas de unidades anteriores, como la cantidad de movimiento o el movimiento de proyectiles.
+- Usa $g = 9.8$ m/s², agua a 1000 kg/m³ y $p_0 = 1.013 \times 10^{5}$ Pa.
+- Comprueba cada resultado por otro camino: con fuerzas y con presiones, o con un caso que ya conoces.
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 3)
+
+En un recipiente hay agua y, encima, una capa de aceite de 0.2 m que no se mezcla con ella. Supón que la densidad del aceite es 800 kg/m³. Un cubo de 0.1 m de lado, de densidad 900 kg/m³, queda flotando en la frontera entre los dos líquidos, totalmente cubierto por ellos.
+
+a) ¿Qué parte de su alto queda en el agua y qué parte en el aceite?
+
+b) ¿Cuánto más que $p_0$ es la presión en la cara de abajo del cubo y en la de arriba? Comprueba que la diferencia, por el área, da su peso.
+
+c) Si se saca todo el aceite, ¿cuánto se hunde el cubo en el agua?
+
+:::solucion
+**Paso 1. Literal a.** Sea $x$ la fracción de su volumen en el agua. Flotación del agua más flotación del aceite igual al peso: $1000\,x V g + 800\,(1 - x) V g = 900\,V g$. Así $200\,x = 100$ y $x = 0.5$: 0.05 m en el agua y 0.05 m en el aceite.
+
+**Paso 2. Literal b, cara de abajo.** Está bajo los 0.2 m de aceite y 0.05 m de agua: $800 \cdot 9.8 \cdot 0.2 + 1000 \cdot 9.8 \cdot 0.05 = 1568 + 490 = 2058$ Pa más que $p_0$.
+
+**Paso 3. Literal b, cara de arriba.** Está 0.1 m más arriba, dentro del aceite, a $0.2 - 0.05 = 0.15$ m de la superficie: $800 \cdot 9.8 \cdot 0.15 = 1176$ Pa más que $p_0$.
+
+**Paso 4. Literal b, fuerza.** $(2058 - 1176) \cdot 0.01 = 8.82$ N. El peso es $900 \cdot 0.001 \cdot 9.8 = 8.82$ N.
+
+**Paso 5. Literal c.** En agua sola, la fracción sumergida es $\dfrac{900}{1000} = 0.9$: se hunde $0.9 \cdot 0.1 = 0.09$ m.
+
+**Comprobación.** 900 está justo a la mitad entre 800 y 1000, así que tiene sentido que quede mitad en cada líquido.
+
+**Respuesta:** a) $\boxed{0.05\ \text{m en el agua y } 0.05\ \text{m en el aceite}}$ b) $\boxed{2.06\ \text{kPa y } 1.18\ \text{kPa};\ 8.82\ \text{N}}$ c) $\boxed{0.09\ \text{m}}$
+:::
+
+### Ejercicio 2 (nivel 3)
+
+Un elevador hidráulico de taller tiene un pistón grande de 0.2 m de radio, donde está un carro de 1200 kg, y uno pequeño de 0.025 m de radio. El líquido es un aceite; supón que su densidad es 800 kg/m³. El pistón pequeño está 1.0 m más arriba que el grande. Los pistones no tienen masa.
+
+a) ¿Con qué fuerza hay que empujar el pistón pequeño para sostener el carro?
+
+b) ¿Cuánto haría falta si los dos pistones estuvieran a la misma altura?
+
+c) ¿Cuánto tiene que bajar en total el pistón pequeño para subir el carro 0.1 m?
+
+![Elevador hidráulico con pistones a distinta altura](fig-examen-fisica-unidad-7-e2.svg)
+<!-- FIGURA:
+Tipo: ilustración, ancho 340.
+Elementos: un depósito ancho a la derecha y un tubo angosto vertical a la izquierda, unidos abajo por un tubo horizontal, todo dibujado con sus paredes y lleno de líquido (líneas horizontales cortas). En el depósito ancho, un pistón grande, un rectángulo sin relleno que lo tapa, con un carro dibujado de forma simple, de lado, encima. En el tubo angosto, un pistón pequeño que lo tapa, más arriba que el grande. Una línea punteada horizontal a la altura del pistón grande que cruza hasta el tubo angosto.
+Valores: una cota vertical junto al tubo angosto, desde la línea punteada hasta el pistón pequeño: línea punteada con una marca corta en cada extremo.
+Flechas: una flecha continua hacia abajo sobre el pistón pequeño.
+Etiquetas: "1.0 m" junto a la cota, "F_1" a la izquierda de la pared del tubo angosto, junto a la flecha, con 1 como subíndice, "1200 kg" junto al carro, "R = 0.2 m" junto al pistón grande y "r = 0.025 m" junto al pequeño.
+-->
+
+:::solucion
+**Paso 1. Presión bajo el pistón grande.** $A_2 = \pi \cdot 0.2^2 = 0.1257$ m². $p_2 = \dfrac{1200 \cdot 9.8}{0.1257} = 9.36 \times 10^{4}$ Pa, manométrica.
+
+**Paso 2. Literal a.** Al subir 1.0 m por el aceite, la presión baja $800 \cdot 9.8 \cdot 1.0 = 7840$ Pa: bajo el pistón pequeño hay $9.358 \times 10^{4} - 7840 = 8.574 \times 10^{4}$ Pa. Con $A_1 = \pi \cdot 0.025^2 = 1.963 \times 10^{-3}$ m², $F_1 = 8.574 \times 10^{4} \cdot 1.963 \times 10^{-3} = 168$ N.
+
+**Paso 3. Literal b.** A la misma altura, $F_1 = 9.358 \times 10^{4} \cdot 1.963 \times 10^{-3} = 184$ N.
+
+**Paso 4. Literal c.** El mismo volumen: $d_1 = 0.1 \cdot \dfrac{A_2}{A_1} = 0.1 \cdot \left(\dfrac{0.2}{0.025}\right)^2 = 6.4$ m. Por eso el pistón pequeño se bombea muchas veces.
+
+**Comprobación.** Con la misma altura, $\dfrac{A_1}{A_2} = \dfrac{1}{64}$ y $\dfrac{1.176 \times 10^{4}}{64} = 184$ N, igual que el literal b. La columna de aceite del lado pequeño ayuda: por eso el literal a pide menos.
+
+**Respuesta:** a) $\boxed{168\ \text{N}}$ b) $\boxed{184\ \text{N}}$ c) $\boxed{6.4\ \text{m}}$
+:::
+
+### Ejercicio 3 (nivel 3)
+
+Un tubo lleno de agua está conectado a un manómetro de tubo en U con mercurio; supón que la densidad del mercurio es $1.36 \times 10^{4}$ kg/m³. Del lado del tubo, el agua baja 0.3 m desde el punto A del tubo hasta tocar el mercurio. Del lado abierto, el mercurio queda 0.2 m más alto que del lado del tubo, con aire encima.
+
+a) ¿Cuál es la presión manométrica en el punto A?
+
+b) ¿Y la absoluta?
+
+c) Si el manómetro fuera de agua, sin mercurio, ¿qué diferencia de niveles marcaría para la misma presión en A?
+
+![Manómetro de mercurio conectado a un tubo de agua](fig-examen-fisica-unidad-7-e3.svg)
+<!-- FIGURA:
+Tipo: ilustración, ancho 340.
+Elementos: arriba a la izquierda, un tubo horizontal dibujado con sus paredes, lleno de agua (líneas horizontales cortas), con un punto A marcado en su centro. De su cara de abajo baja un tubo que forma una U, dibujada con sus paredes; la rama derecha de la U sube y queda abierta arriba. En la rama izquierda, agua desde el tubo hasta un nivel; por debajo de ese nivel y en el fondo de la U, mercurio, dibujado con un punteado fino; en la rama derecha, el mercurio sube más alto que en la izquierda, con un triángulo pequeño invertido en su superficie libre. Una línea punteada horizontal al nivel del mercurio de la rama izquierda que cruza hasta la rama derecha.
+Valores: una cota vertical en la rama izquierda, desde la altura de A hasta el nivel del mercurio; y otra en la rama derecha, desde la línea punteada hasta la superficie del mercurio. Las dos son líneas punteadas con una marca corta en cada extremo.
+Flechas: ninguna.
+Etiquetas: "A" junto al punto, "agua" junto a la rama izquierda, "mercurio" junto al fondo de la U, "0.3 m" junto a la cota izquierda y "0.2 m" junto a la derecha.
+-->
+
+:::solucion
+**Paso 1. Misma altura, misma presión.** En la línea punteada, los dos lados están en el mercurio a la misma altura: tienen la misma presión.
+
+**Paso 2. Lado del tubo.** Desde A se baja 0.3 m de agua: $p_{\text{A}} + 1000 \cdot 9.8 \cdot 0.3$.
+
+**Paso 3. Lado abierto.** Desde el aire se baja 0.2 m de mercurio: $p_0 + 1.36 \times 10^{4} \cdot 9.8 \cdot 0.2$.
+
+**Paso 4. Literal a.** $p_{\text{A}} - p_0 = 1.36 \times 10^{4} \cdot 9.8 \cdot 0.2 - 2940 = 2.6656 \times 10^{4} - 2940 = 2.3716 \times 10^{4}$ Pa.
+
+**Paso 5. Literal b.** $p_{\text{A}} = 1.013 \times 10^{5} + 2.372 \times 10^{4} = 1.250 \times 10^{5}$ Pa.
+
+**Paso 6. Literal c.** Con agua, $h = \dfrac{2.3716 \times 10^{4}}{1000 \cdot 9.8} = 2.42$ m.
+
+**Comprobación.** El agua del lado del tubo resta: sin ella, la manométrica sería $2.67 \times 10^{4}$ Pa; con ella, algo menos. Y la columna de agua del literal c es unas 12 veces la de mercurio, porque además hay que descontar los 0.3 m de agua.
+
+**Respuesta:** a) $\boxed{23.7\ \text{kPa}}$ b) $\boxed{125\ \text{kPa}}$ c) $\boxed{2.42\ \text{m}}$
+:::
+
+### Ejercicio 4 (nivel 3)
+
+En la pared vertical de una represa hay una compuerta rectangular de 2 m de ancho y 1.5 m de alto. Su borde de arriba está 3 m bajo la superficie del agua, y gira sobre una bisagra en ese borde. Del otro lado hay aire.
+
+a) ¿Con qué fuerza empuja el agua sobre la compuerta?
+
+b) ¿Qué torque hace esa fuerza respecto de la bisagra, y a qué distancia bajo la bisagra actúa?
+
+c) Un tope en el borde de abajo de la compuerta la mantiene cerrada. ¿Con qué fuerza tiene que empujar?
+
+![Compuerta con bisagra en la pared de una represa](fig-examen-fisica-unidad-7-e4.svg)
+<!-- FIGURA:
+Tipo: ilustración, ancho 340.
+Elementos: vista de lado. Una pared vertical gruesa a la derecha, con agua a su izquierda (líneas horizontales cortas) y un triángulo pequeño invertido en la superficie libre. En la pared, más abajo, un hueco tapado por la compuerta: un rectángulo delgado vertical. En su borde de arriba, la bisagra: un círculo pequeño sin relleno con un punto dentro. En su borde de abajo, del lado derecho, el tope: un rectángulo pequeño que sobresale de la pared.
+Valores: dos cotas verticales a la izquierda, dentro del agua: una desde la superficie hasta la bisagra y otra desde la bisagra hasta el borde de abajo de la compuerta. Las dos son líneas punteadas con una marca corta en cada extremo.
+Flechas: ninguna.
+Etiquetas: "3 m" junto a la primera cota, "1.5 m" junto a la segunda, "bisagra" junto a la bisagra, "tope" junto al tope y "ancho 2 m" a la izquierda de la pared, al pie de la compuerta.
+-->
+
+:::solucion
+**Paso 1. Literal a.** Con la profundidad $h$ de 3 m a 4.5 m y franjas de área $2\,dh$:
+
+$$ F = \int_3^{4.5} 1000 \cdot 9.8 \cdot 2\,h\,dh = 1.96 \times 10^{4}\,\frac{h^2}{2}\Big|_3^{4.5} $$
+
+Así $F = 1.96 \times 10^{4} \cdot \dfrac{20.25 - 9}{2} = 1.96 \times 10^{4} \cdot 5.625 = 1.1025 \times 10^{5}$ N.
+
+**Paso 2. Literal b, torque.** Una franja a la profundidad $h$ está a $h - 3$ bajo la bisagra:
+
+$$ \tau = \int_3^{4.5} 1.96 \times 10^{4}\,h\,(h - 3)\,dh = 1.96 \times 10^{4} \left(\frac{h^3}{3} - \frac{3h^2}{2}\right)\Big|_3^{4.5} $$
+
+En 4.5: $30.375 - 30.375 = 0$; en 3: $9 - 13.5 = -4.5$. Así $\tau = 1.96 \times 10^{4} \cdot 4.5 = 8.82 \times 10^{4}$ N·m.
+
+**Paso 3. Literal b, punto de aplicación.** $\dfrac{8.82 \times 10^{4}}{1.1025 \times 10^{5}} = 0.8$ m bajo la bisagra.
+
+**Paso 4. Literal c.** Torques respecto de la bisagra: el tope, a 1.5 m, equilibra el torque del agua: $F_{\text{tope}} = \dfrac{8.82 \times 10^{4}}{1.5} = 5.88 \times 10^{4}$ N.
+
+**Comprobación.** Con la profundidad media, 3.75 m: $9800 \cdot 3.75 \cdot 3 = 1.1025 \times 10^{5}$ N. Y 0.8 m está algo más abajo que la mitad de la compuerta, 0.75 m, porque abajo empuja más.
+
+**Respuesta:** a) $\boxed{110\ \text{kN}}$ b) $\boxed{88.2\ \text{kN·m};\ 0.8\ \text{m}}$ c) $\boxed{58.8\ \text{kN}}$
+:::
+
+### Ejercicio 5 (nivel 3)
+
+Una boya esférica de 0.05 m³ y 10 kg está atada al fondo de un lago de agua dulce con un cable, totalmente sumergida.
+
+a) ¿Cuál es la tensión del cable?
+
+b) Si se corta el cable, ¿qué porcentaje de su volumen queda fuera del agua cuando flota quieta?
+
+c) En lugar del cable, se cuelga de la boya un bloque de plomo para que quede justo sumergida, sin subir ni bajar. Supón que la densidad del plomo es $1.13 \times 10^{4}$ kg/m³. ¿Qué masa de plomo hace falta?
+
+![Boya atada al fondo de un lago](fig-examen-fisica-unidad-7-e5.svg)
+<!-- FIGURA:
+Tipo: ilustración, ancho 340.
+Elementos: agua (líneas horizontales cortas) con un triángulo pequeño invertido en la superficie libre, y un fondo horizontal con rayado corto diagonal por debajo. Una esfera, un círculo con su centro marcado, totalmente bajo la superficie. Un cable recto vertical que va de la parte de abajo de la esfera hasta el fondo.
+Valores: ninguno aparte de las etiquetas.
+Flechas: ninguna.
+Etiquetas: "0.05 m³, 10 kg" junto a la esfera y "cable" junto al cable.
+-->
+
+:::solucion
+**Paso 1. Literal a.** Flotación $1000 \cdot 0.05 \cdot 9.8 = 490$ N; peso $10 \cdot 9.8 = 98$ N. El cable tira hacia abajo lo que falta: $T = 490 - 98 = 392$ N.
+
+**Paso 2. Literal b.** Flotando, la fracción sumergida es $\dfrac{\rho_{\text{cuerpo}}}{\rho_{\text{fluido}}} = \dfrac{10/0.05}{1000} = 0.2$. Afuera queda el 80 %.
+
+**Paso 3. Literal c, la trampa.** El plomo también está sumergido y también recibe flotación: su peso no cuenta entero. Con masa $m$, su volumen es $\dfrac{m}{1.13 \times 10^{4}}$.
+
+**Paso 4. Literal c, equilibrio.** $490 + 1000 \cdot \dfrac{m}{1.13 \times 10^{4}} \cdot 9.8 = (10 + m) \cdot 9.8$. Dividiendo entre 9.8: $50 + 0.0885\,m = 10 + m$, así que $m = \dfrac{40}{0.9115} = 43.9$ kg.
+
+**Comprobación.** Sin la flotación del plomo saldrían 40 kg, que es lo que pide el cable: $\dfrac{392}{9.8} = 40$ kg. El plomo pierde casi el 9 % de su peso en el agua, y hacen falta 3.9 kg más.
+
+**Respuesta:** a) $\boxed{392\ \text{N}}$ b) $\boxed{80\ \%}$ c) $\boxed{43.9\ \text{kg}}$
+:::
+
+### Ejercicio 6 (nivel 3)
+
+La superficie del agua de un tanque elevado está 25 m sobre una calle. Un tubo principal de 0.05 m de radio baja hasta la calle y termina en una boquilla de 0.0125 m de radio, a la altura de la calle, por donde sale el agua al aire. Toma el agua como fluido ideal y el tanque como muy ancho.
+
+a) ¿Con qué rapidez sale el agua por la boquilla?
+
+b) ¿Cuál es el caudal?
+
+c) ¿Con qué rapidez va el agua en el tubo principal, a la altura de la calle, y cuál es ahí su presión manométrica?
+
+d) Si se apunta la boquilla hacia arriba, ¿qué altura alcanza el chorro?
+
+:::solucion
+**Paso 1. Literal a.** Bernoulli entre la superficie del tanque y la boquilla, las dos a $p_0$: $v = \sqrt{2 \cdot 9.8 \cdot 25} = 22.1$ m/s.
+
+**Paso 2. Literal b.** $Q = \pi \cdot 0.0125^2 \cdot 22.14 = 1.09 \times 10^{-2}$ m³/s.
+
+**Paso 3. Literal c, rapidez.** Por continuidad, $v_{\text{tubo}} = 22.14 \cdot \left(\dfrac{0.0125}{0.05}\right)^2 = \dfrac{22.14}{16} = 1.38$ m/s.
+
+**Paso 4. Literal c, presión.** Bernoulli entre la superficie y el tubo principal, a la altura de la calle: $p_{\text{man}} = \rho g \cdot 25 - \dfrac{1}{2}\rho v_{\text{tubo}}^2 = 2.45 \times 10^{5} - 500 \cdot 1.915 = 2.44 \times 10^{5}$ Pa.
+
+**Paso 5. Literal d.** Subiendo, el chorro pasa toda su energía cinética a potencial: $h = \dfrac{v^2}{2g} = 25$ m, la altura del tanque.
+
+**Comprobación.** Bernoulli entre el tubo principal y la boquilla: $2.44 \times 10^{5} + 500 \cdot 1.915 = 500 \cdot 22.14^2 = 2.45 \times 10^{5}$ Pa. Cuadra.
+
+**Respuesta:** a) $\boxed{22.1\ \text{m/s}}$ b) $\boxed{1.09 \times 10^{-2}\ \text{m}^3/\text{s}}$ c) $\boxed{1.38\ \text{m/s};\ 244\ \text{kPa}}$ d) $\boxed{25\ \text{m}}$
+:::
+
+### Ejercicio 7 (nivel 3)
+
+Un medidor de Venturi en una tubería de agua pasa de un radio de 0.1 m a uno de 0.05 m. Su tubo en U tiene mercurio (supón $1.36 \times 10^{4}$ kg/m³), con agua encima en las dos ramas, y marca una diferencia de niveles de 0.1 m.
+
+a) ¿Cuál es la diferencia de presión entre las dos secciones, la rapidez en la sección ancha y el caudal?
+
+b) Si en la sección ancha la presión manométrica es 50 kPa, ¿cuál es la presión manométrica en la angosta?
+
+c) Con esa misma presión en la sección ancha, ¿qué caudal haría que la presión absoluta en la angosta llegara a cero? Ese es un límite que el flujo real ni siquiera alcanza.
+
+![Medidor de Venturi con manómetro de mercurio](fig-examen-fisica-unidad-7-e7.svg)
+<!-- FIGURA:
+Tipo: ilustración, ancho 340.
+Elementos: un tubo horizontal dibujado con sus dos paredes: ancho a la izquierda, angosto en el medio y ancho otra vez a la derecha, con transiciones suaves, lleno de agua (líneas horizontales cortas). Debajo, un tubo en U dibujado con sus paredes: su rama izquierda sale del centro del tramo ancho de la izquierda y la derecha, del centro del tramo angosto. En la U, mercurio en el fondo, dibujado con un punteado fino, más alto en la rama derecha que en la izquierda; encima del mercurio, agua en las dos ramas.
+Valores: una cota vertical en la U, entre los dos niveles del mercurio: línea punteada con una marca corta en cada extremo.
+Flechas: una flecha discontinua horizontal hacia la derecha en el tramo ancho de la izquierda.
+Etiquetas: "0.1 m" junto a la cota, "r = 0.1 m" junto al tramo ancho, "r = 0.05 m" junto al angosto, "agua" junto al tubo y "mercurio" junto al fondo de la U.
+-->
+
+:::solucion
+**Paso 1. Literal a, diferencia de presión.** En las dos ramas hay agua sobre el mercurio. Bajar 0.1 m por mercurio de un lado y por agua del otro deja una diferencia de $(\rho_{\text{Hg}} - \rho_{\text{agua}})\,g h$: $(1.36 \times 10^{4} - 1000) \cdot 9.8 \cdot 0.1 = 1.2348 \times 10^{4}$ Pa.
+
+**Paso 2. Literal a, rapidez.** $\dfrac{A_1}{A_2} = 4$. $1.2348 \times 10^{4} = \dfrac{1}{2} \cdot 1000 \cdot v_1^2\,(16 - 1)$, así que $v_1 = \sqrt{1.6464} = 1.28$ m/s.
+
+**Paso 3. Literal a, caudal.** $Q = \pi \cdot 0.1^2 \cdot 1.283 = 4.03 \times 10^{-2}$ m³/s.
+
+**Paso 4. Literal b.** $p_2 = 5 \times 10^{4} - 1.2348 \times 10^{4} = 3.77 \times 10^{4}$ Pa, manométrica.
+
+**Paso 5. Literal c.** La absoluta en la sección ancha es $5 \times 10^{4} + 1.013 \times 10^{5} = 1.513 \times 10^{5}$ Pa. Llega a cero en la angosta si $1.513 \times 10^{5} = 7500\,v_1^2$, así que $v_1 = 4.49$ m/s y $Q = \pi \cdot 0.01 \cdot 4.491 = 0.141$ m³/s.
+
+**Comprobación.** En el literal a, $v_2 = 4 \cdot 1.283 = 5.13$ m/s, y $500\,(5.13^2 - 1.283^2) = 1.23 \times 10^{4}$ Pa, la diferencia medida.
+
+**Respuesta:** a) $\boxed{12.3\ \text{kPa};\ 1.28\ \text{m/s};\ 4.03 \times 10^{-2}\ \text{m}^3/\text{s}}$ b) $\boxed{37.7\ \text{kPa}}$ c) $\boxed{0.141\ \text{m}^3/\text{s}}$
+:::
+
+### Ejercicio 8 (nivel 3)
+
+Un tanque abierto de 0.5 m² de sección está sobre una base. Tiene agua hasta 2 m sobre un agujero de $1 \times 10^{-4}$ m² en el costado, junto al fondo, y ese agujero está a 1.0 m del piso. Como el tanque es 5000 veces más ancho que el agujero, desprecia la rapidez de la superficie.
+
+a) Al abrir el agujero, ¿con qué rapidez sale el chorro y a qué distancia de la pared del tanque llega al piso?
+
+b) ¿Cuánto tarda el nivel en bajar de 2 m a 0.5 m sobre el agujero?
+
+c) Con 0.5 m de agua, ¿a qué distancia llega el chorro?
+
+d) Al abrir el agujero, ¿qué fuerza horizontal hace el chorro sobre el tanque?
+
+![Tanque sobre una base con un chorro lateral](fig-examen-fisica-unidad-7-e8.svg)
+<!-- FIGURA:
+Tipo: ilustración, ancho 340.
+Elementos: un piso horizontal con rayado corto diagonal por debajo. Una base como un rectángulo sin relleno sobre el piso, apenas más ancha que el tanque, y encima un tanque rectangular abierto arriba, dibujado con sus paredes, lleno de agua (líneas horizontales cortas) con un triángulo pequeño invertido en la superficie libre. En la pared derecha, 12 por encima del fondo del tanque, un agujero del que sale un chorro: una curva de caída libre que baja hacia la derecha hasta el piso, dibujada con dos líneas cercanas.
+Valores: una cota vertical dentro del tanque, desde la superficie del agua hasta la altura del agujero; y otra a la derecha de la base, desde el piso hasta la altura del agujero. Las dos son líneas punteadas con una marca corta en cada extremo.
+Flechas: ninguna.
+Etiquetas: "2 m" junto a la cota del tanque, "1.0 m" junto a la de la base y "0.5 m²" junto al tanque.
+-->
+
+:::solucion
+**Paso 1. Literal a, rapidez.** $v = \sqrt{2 \cdot 9.8 \cdot 2} = 6.26$ m/s.
+
+**Paso 2. Literal a, distancia.** Cae 1.0 m: $t = \sqrt{\dfrac{2}{9.8}}$, y $x = v\,t = \sqrt{2gh}\sqrt{\dfrac{2H}{g}} = 2\sqrt{hH} = 2\sqrt{2 \cdot 1.0} = 2.83$ m.
+
+**Paso 3. Literal b.** Como en la lección "Aplicaciones de Bernoulli": $A\dfrac{dh}{dt} = -a\sqrt{2gh}$, y separando variables, $2\sqrt{h} = 2\sqrt{h_0} - \dfrac{a}{A}\sqrt{2g}\,t$. Despejando:
+
+$$ t = \frac{2\left(\sqrt{2} - \sqrt{0.5}\right)}{\sqrt{2 \cdot 9.8}} \cdot 5000 = \frac{1.414}{4.427} \cdot 5000 = 1.60 \times 10^{3}\ \text{s} $$
+
+**Paso 4. Literal c.** $x = 2\sqrt{0.5 \cdot 1.0} = 1.41$ m.
+
+**Paso 5. Literal d.** Cada segundo sale una masa $\rho a v$ con rapidez $v$: su cantidad de movimiento crece $\rho a v^2$ por segundo, y por la tercera ley el agua empuja al tanque hacia atrás con esa fuerza. $F = 1000 \cdot 10^{-4} \cdot 6.261^2 = 3.92$ N.
+
+**Comprobación.** En el literal c, el nivel bajó a la cuarta parte y la distancia, a la mitad: $x$ va con $\sqrt{h}$. En el literal d, $\rho a v^2 = 2\rho g h a = 2 \cdot 9800 \cdot 2 \cdot 10^{-4} = 3.92$ N: el doble de lo que daría la presión del agua sobre el área del agujero.
+
+**Respuesta:** a) $\boxed{6.26\ \text{m/s};\ 2.83\ \text{m}}$ b) $\boxed{1.60 \times 10^{3}\ \text{s}}$ c) $\boxed{1.41\ \text{m}}$ d) $\boxed{3.92\ \text{N}}$
+:::

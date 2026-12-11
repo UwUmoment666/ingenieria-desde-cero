@@ -1,0 +1,247 @@
+# Tablas de valores de una función
+
+En Cálculo, para estudiar una función haces una tabla de valores: unos cuantos $x$ y su $f(x)$. Con NumPy la tabla puede tener cientos o miles de puntos, y de ella salen solos el máximo, el mínimo, dónde ocurren y dónde la función cambia de signo. Esta lección junta lo de toda la unidad en ese uso, que es de los más comunes en ingeniería.
+
+## La idea
+
+Son tres pasos:
+
+1. **La malla.** `np.linspace(inicio, fin, cantidad)` da los puntos donde se va a evaluar.
+2. **Evaluar.** La fórmula se escribe una vez, con el arreglo de puntos, y da el arreglo de valores (operaciones elemento a elemento).
+3. **Leer la tabla.** `max`, `min`, `argmax` y `argmin` dicen el valor extremo y su posición; con esa posición, el arreglo de puntos dice **dónde** ocurre. Un cambio de signo entre dos valores seguidos dice que la función cruza por cero entre esos dos puntos.
+
+Todo lo que sale de la tabla es tan preciso como la malla: si el máximo verdadero cae entre dos puntos, la tabla da el punto más cercano, no el exacto. Con más puntos, el error baja.
+
+:::analogia
+Es como medir la altura de una montaña con postes cada cierto trecho: el poste más alto te dice dónde está más o menos la cima. Con postes más juntos, lo sabes mejor.
+:::
+
+## Cómo se escribe
+
+```python
+x = np.linspace(a, b, n)          # la malla
+y = x ** 3 - 3 * x                # los valores
+y.max(), x[y.argmax()]            # máximo y dónde
+signo = y[:-1] * y[1:] < 0        # cambios de signo
+cruces = np.where(signo)[0]       # entre x[k] y x[k + 1]
+```
+
+- `x[y.argmax()]` usa la posición del máximo en `y` para leer su `x`: los dos arreglos van en paralelo.
+- `y[:-1] * y[1:]` multiplica cada valor por el siguiente, como las diferencias de "Indexación básica y rebanadas". Si el producto es negativo, los dos tienen signos distintos y hay un cero entre ellos.
+- Si un punto de la malla cae justo en un cero, el producto da 0, no negativo, y ese cruce no aparece. Por eso conviene una malla que no pise los ceros, o buscar también los valores iguales a 0.
+- `argmax` da el **primer** máximo. Si la función alcanza el mismo máximo en dos puntos, el segundo no aparece.
+
+:::idea
+Una tabla de valores con NumPy es una malla con `linspace`, la fórmula evaluada en toda la malla, y `max`, `argmax` y los cambios de signo para leerla. La precisión depende de cuántos puntos tenga la malla.
+:::
+
+## Ejemplo guiado
+
+**Enunciado.** El voltaje de un tomacorriente de este ejemplo es $v(t) = 10 \sin(2\pi \cdot 50\,t)$ V, de 50 Hz, cuyo periodo es $1/50 = 0.02$ s. Haz una tabla con 8 puntos repartidos en un periodo, cada 2.5 ms, y di cuál es el voltaje máximo, en qué instante ocurre y cuál es el mínimo.
+
+**Paso 1. La malla.** 8 puntos cada 0.0025 s, de 0 a 0.0175 s; el siguiente, 0.02 s, ya es el comienzo del periodo que sigue.
+
+**Paso 2. Evaluar y mostrar.** La tabla se muestra con una f-string, el tiempo en ms:
+
+```python
+import numpy as np
+
+t = np.linspace(0, 0.0175, 8)  # s
+v = 10 * np.sin(2 * np.pi * 50 * t)  # V
+for k in range(len(t)):
+    print(f"{t[k] * 1000:5.2f} ms {v[k]:7.2f} V")
+print(v.max(), t[v.argmax()])
+print(v.min(), t[v.argmin()])
+```
+
+```salida
+ 0.00 ms    0.00 V
+ 2.50 ms    7.07 V
+ 5.00 ms   10.00 V
+ 7.50 ms    7.07 V
+10.00 ms    0.00 V
+12.50 ms   -7.07 V
+15.00 ms  -10.00 V
+17.50 ms   -7.07 V
+10.0 0.005
+-10.0 0.015
+```
+
+**Paso 3. Leer.** El máximo, 10 V, ocurre a los 5 ms, un cuarto de periodo; el mínimo, −10 V, a los 15 ms, tres cuartos de periodo.
+
+**Comprobación.** A los 5 ms, $2\pi \cdot 50 \cdot 0.005 = \pi/2$ y $\sin(\pi/2) = 1$: $v = 10$ V. A los 2.5 ms, $10 \sin(\pi/4) = 7.07$ V.
+
+**Respuesta:** máximo 10 V a los 5 ms y mínimo −10 V a los 15 ms.
+
+## Errores comunes
+
+:::cuidado
+- **Una malla gruesa.** Con pocos puntos, el máximo de la tabla puede estar lejos del verdadero. Prueba con más puntos y mira si cambia.
+- **Leer la posición como si fuera el `x`.** `argmax` da una posición (2), no el instante (0.005 s). El instante es `t[2]`.
+- **Usar `range` en lugar de `linspace` para la malla.** `range` solo da enteros; la malla casi siempre necesita decimales.
+- **Perder un cruce que cae en la malla.** Si `y[k]` es exactamente 0, el producto con su vecino es 0 y no cuenta como cambio de signo.
+:::
+
+## En la práctica
+
+:::practica
+Así se estudia una señal o una respuesta antes de resolverla con fórmulas: se evalúa en una malla fina y se mira dónde está el máximo, cuándo cruza por cero o cuándo pasa de un límite. En la Unidad 8 dibujarás estas tablas con matplotlib, y en Métodos numéricos aprenderás a afinar el cero que la tabla solo encierra entre dos puntos.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+Evalúa $f(x) = x^3 - 3x$ en 401 puntos entre −2 y 2. Muestra el máximo y el mínimo de la tabla y dónde ocurren.
+
+:::solucion
+**Paso 1.** La malla tiene paso $4/400 = 0.01$, así que pasa por −2, −1, 1 y 2:
+
+```python
+import numpy as np
+
+x = np.linspace(-2, 2, 401)
+f = x ** 3 - 3 * x
+print(f.max(), x[f.argmax()])
+print(f.min(), x[f.argmin()])
+```
+
+```salida
+2.0 -1.0
+-2.0 -2.0
+```
+
+**Paso 2.** La función vale 2 en $x = -1$ y también en $x = 2$, y vale −2 en $x = -2$ y en $x = 1$. `argmax` y `argmin` dan solo el primero de cada par.
+
+**Comprobación.** $f(-1) = -1 + 3 = 2$ y $f(2) = 8 - 6 = 2$; $f(-2) = -8 + 6 = -2$ y $f(1) = 1 - 3 = -2$.
+
+**Respuesta:** máximo 2 en $x = -1$ (y en $x = 2$); mínimo −2 en $x = -2$ (y en $x = 1$).
+:::
+
+### Ejercicio 2 (nivel 2)
+
+Con 9 puntos entre 0 y 2, encuentra entre qué dos puntos de la malla $f(x) = x^2 - 2$ cruza por cero.
+
+:::solucion
+**Paso 1.** Se evalúa y se buscan los productos negativos entre vecinos:
+
+```python
+import numpy as np
+
+x = np.linspace(0, 2, 9)
+f = x ** 2 - 2
+print(f)
+cruces = np.where(f[:-1] * f[1:] < 0)[0]
+k = cruces[0]
+print(x[k], x[k + 1])
+```
+
+```salida
+[-2.     -1.9375 -1.75   -1.4375 -1.     -0.4375  0.25    1.0625  2.    ]
+1.25 1.5
+```
+
+**Paso 2.** El signo cambia entre la posición 5 ($-0.4375$) y la 6 ($0.25$): el cero está entre $x = 1.25$ y $x = 1.5$.
+
+**Comprobación.** El cero exacto es $\sqrt{2} = 1.414$, que está entre 1.25 y 1.5.
+
+**Respuesta:** entre $x = 1.25$ y $x = 1.5$.
+:::
+
+### Ejercicio 3 (nivel 2)
+
+Una piedra se suelta desde 20 m de altura. Su altura es $h(t) = 20 - \frac{1}{2} \cdot 9.81\, t^2$ m, como en "Caída libre y medición de g". Con una tabla de 0 a 2.5 s cada 0.5 s, ¿en qué intervalo de la tabla llega al suelo?
+
+:::solucion
+**Paso 1.** La malla tiene 6 puntos. La piedra llega al suelo cuando $h$ pasa de positiva a negativa:
+
+```python
+import numpy as np
+
+t = np.linspace(0, 2.5, 6)  # s
+h = 20 - 0.5 * 9.81 * t ** 2  # m
+print(np.round(h, 2))
+k = np.where(h < 0)[0][0]
+print(t[k - 1], t[k])
+```
+
+```salida
+[ 20.    18.77  15.1    8.96   0.38 -10.66]
+2.0 2.5
+```
+
+**Paso 2.** La primera altura negativa está en la posición 5 (2.5 s), y la anterior (2 s) todavía es positiva.
+
+**Comprobación.** Resolviendo $h = 0$: $t = \sqrt{2 \cdot 20/9.81} = 2.02$ s, entre 2 y 2.5 s.
+
+**Respuesta:** entre 2.0 s y 2.5 s.
+:::
+
+### Ejercicio 4 (nivel 2)
+
+Busca el máximo de $f(x) = x(3 - x)$ en $[0, 3]$ con una malla de 4 puntos y con una de 301. ¿Cuál acierta y por qué?
+
+:::solucion
+**Paso 1.** La misma cuenta con las dos mallas:
+
+```python
+import numpy as np
+
+x = np.linspace(0, 3, 4)
+f = x * (3 - x)
+print(f.max(), x[f.argmax()])
+x = np.linspace(0, 3, 301)
+f = x * (3 - x)
+print(f.max(), x[f.argmax()])
+```
+
+```salida
+2.0 1.0
+2.25 1.5
+```
+
+**Paso 2.** La malla de 4 puntos solo pasa por 0, 1, 2 y 3, y el máximo verdadero está en 1.5, que no es ninguno de ellos. La de 301 tiene paso 0.01 y pasa por 1.5.
+
+**Comprobación.** $f(1.5) = 1.5 \cdot 1.5 = 2.25$, el vértice de la parábola.
+
+**Respuesta:** la de 301 puntos, porque incluye $x = 1.5$; la gruesa da 2.0 en lugar de 2.25.
+:::
+
+### Ejercicio 5 (nivel 3)
+
+El voltaje del ejemplo, $v(t) = 10 \sin(2\pi \cdot 50\,t)$ V, se aplica a un resistor de 100 Ω. Con 1000 puntos repartidos en un periodo, calcula la potencia instantánea $p = v^2/R$, su máximo y su promedio, y el valor eficaz $\sqrt{\text{promedio de } v^2}$.
+
+:::solucion
+**Paso 1.** Para repartir 1000 puntos en un periodo sin repetir el último, los instantes son $k \cdot 0.02/1000$ con $k$ de 0 a 999:
+
+```python
+import numpy as np
+
+t = np.arange(1000) * 0.02 / 1000  # s
+v = 10 * np.sin(2 * np.pi * 50 * t)  # V
+p = v ** 2 / 100  # W
+print(f"Máxima: {p.max():.4f} W")
+print(f"Promedio: {p.mean():.4f} W")
+eficaz = np.sqrt((v ** 2).mean())  # V
+print(f"Eficaz: {eficaz:.4f} V")
+```
+
+```salida
+Máxima: 1.0000 W
+Promedio: 0.5000 W
+Eficaz: 7.0711 V
+```
+
+**Paso 2.** La potencia máxima es $10^2/100 = 1$ W, y el promedio en un periodo es la mitad. El valor eficaz es $10/\sqrt{2}$, como en "Amplitud y valor eficaz".
+
+**Comprobación.** $10/\sqrt{2} = 7.0711$ V, y $7.0711^2/100 = 0.5$ W: el promedio es la potencia que daría un voltaje constante igual al eficaz.
+
+**Respuesta:** máxima 1 W, promedio $\boxed{0.5\ \text{W}}$ y valor eficaz $\boxed{7.0711\ \text{V}}$.
+:::
+
+## Resumen
+
+- Una tabla de valores es una malla con `linspace` y la fórmula evaluada en toda la malla.
+- `y.max()` y `x[y.argmax()]` dan el máximo y dónde ocurre; `argmax` da el primero.
+- `y[:-1] * y[1:] < 0` marca entre qué puntos la función cruza por cero.
+- La precisión depende de la malla: con más puntos, mejor.

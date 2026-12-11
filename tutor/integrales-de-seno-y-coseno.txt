@@ -1,0 +1,142 @@
+# Integrales de potencias de seno y coseno
+
+En esta lección aprendes a integrar expresiones como $\sin^3 x$, $\cos^2 x$ o $\sin^2 x\cos^3 x$. No están en la tabla, pero con una identidad trigonométrica se convierten en algo que el cambio de variable o la tabla resuelven.
+
+## La idea
+
+$\int\sin x\cos x\,dx$ es fácil con $u = \sin x$, porque $\cos x\,dx$ es justo $du$. La idea es fabricar esa situación: separar un $\cos x$ (o un $\sin x$) para que haga de $du$, y escribir todo lo demás con la otra función. Cuando no se puede, porque las dos potencias son pares, se bajan las potencias con el ángulo doble.
+
+:::analogia
+Es como pagar con billetes grandes en una tienda sin cambio. Si te sobra un billete pequeño, lo usas para cuadrar la cuenta. Si todos tus billetes son grandes, primero vas a cambiarlos por otros más pequeños.
+:::
+
+## Cómo se escribe
+
+Para $\int\sin^m x\cos^n x\,dx$:
+
+### Caso 1: alguna potencia es impar
+
+- **Coseno impar.** Se guarda un $\cos x$, el resto de cosenos se escribe con $\cos^2 x = 1 - \sin^2 x$, y $u = \sin x$, $du = \cos x\,dx$.
+- **Seno impar.** Se guarda un $\sin x$, el resto con $\sin^2 x = 1 - \cos^2 x$, y $u = \cos x$, $du = -\sin x\,dx$.
+
+### Caso 2: las dos potencias son pares (o una es 0)
+
+Se usan las identidades de reducción de "Identidades trigonométricas":
+
+$$ \sin^2 x = \frac{1 - \cos 2x}{2}, \qquad \cos^2 x = \frac{1 + \cos 2x}{2} $$
+
+Si queda otro cuadrado, se reduce otra vez. También sirve $\sin x\cos x = \dfrac{\sin 2x}{2}$.
+
+:::idea
+En $\int\sin^m x\cos^n x\,dx$: si una potencia es impar, guarda un factor de esa función como parte de $du$ y pasa el resto con $\sin^2 x + \cos^2 x = 1$. Si las dos son pares, reduce con $\sin^2 x = \dfrac{1 - \cos 2x}{2}$ y $\cos^2 x = \dfrac{1 + \cos 2x}{2}$.
+:::
+
+## Ejemplo guiado
+
+**Enunciado.** Calcula a) $\int\sin^3 x\,dx$ y b) $\int\cos^2 x\,dx$.
+
+**Paso 1. a), seno impar.** $\sin^3 x = \sin^2 x \cdot \sin x = (1 - \cos^2 x)\sin x$.
+
+**Paso 2. a), cambio.** $u = \cos x$, $du = -\sin x\,dx$: $\int(1 - u^2)(-du) = -u + \dfrac{u^3}{3} + C$.
+
+**Paso 3. a), volver.** $-\cos x + \dfrac{\cos^3 x}{3} + C$.
+
+**Paso 4. b), par.** $\int\dfrac{1 + \cos 2x}{2}\,dx = \dfrac{x}{2} + \dfrac{1}{2} \cdot \dfrac{\sin 2x}{2} + C = \dfrac{x}{2} + \dfrac{\sin 2x}{4} + C$.
+
+**Comprobación.** a) $\dfrac{d}{dx}\left[-\cos x + \dfrac{\cos^3 x}{3}\right] = \sin x - \cos^2 x\sin x = \sin x(1 - \cos^2 x) = \sin^3 x$. b) $\dfrac{d}{dx}\left[\dfrac{x}{2} + \dfrac{\sin 2x}{4}\right] = \dfrac{1}{2} + \dfrac{\cos 2x}{2} = \cos^2 x$.
+
+**Respuesta:** a) $\boxed{-\cos x + \dfrac{\cos^3 x}{3} + C}$; b) $\boxed{\dfrac{x}{2} + \dfrac{\sin 2x}{4} + C}$
+
+## Errores comunes
+
+:::cuidado
+- **Guardar el factor de la función equivocada.** Con seno impar se guarda un seno y $u = \cos x$, no al revés.
+- **Olvidar el signo de $du$.** Con $u = \cos x$, $du = -\sin x\,dx$.
+- **Integrar $\cos 2x$ como $\sin 2x$.** Falta dividir entre 2: $\int\cos 2x\,dx = \dfrac{\sin 2x}{2} + C$.
+- **Pensar que dos respuestas distintas están mal.** Con identidades, dos antiderivadas correctas pueden verse distintas y diferir en una constante (ejercicio 1).
+:::
+
+## En la práctica
+
+:::practica
+En Circuitos Eléctricos, la lección "Valor eficaz" obtiene la potencia promedio de un resistor en alterna con la identidad $\cos^2 x = \dfrac{1 + \cos 2x}{2}$, la misma reducción de esta lección. Con la integral de la Unidad 4, ese promedio se calcula directamente. Las potencias de seno y coseno aparecen siempre que se calcula una potencia o una energía en una señal que oscila.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+Calcula $\int\sin x\cos x\,dx$.
+
+:::solucion
+**Paso 1.** $u = \sin x$, $du = \cos x\,dx$: $\int u\,du = \dfrac{u^2}{2} + C$.
+
+**Paso 2. Otra forma.** Con $u = \cos x$ sale $-\dfrac{\cos^2 x}{2} + C$. Las dos valen: $\dfrac{\sin^2 x}{2} - \left(-\dfrac{\cos^2 x}{2}\right) = \dfrac{1}{2}$, una constante.
+
+**Comprobación.** $\dfrac{d}{dx}\left[\dfrac{\sin^2 x}{2}\right] = \sin x\cos x$.
+
+**Respuesta:** $\boxed{\dfrac{\sin^2 x}{2} + C}$
+:::
+
+### Ejercicio 2 (nivel 2)
+
+Calcula $\int\cos^3 x\,dx$.
+
+:::solucion
+**Paso 1.** $\cos^3 x = (1 - \sin^2 x)\cos x$.
+
+**Paso 2.** $u = \sin x$: $\int(1 - u^2)\,du = u - \dfrac{u^3}{3} + C$.
+
+**Comprobación.** $\dfrac{d}{dx}\left[\sin x - \dfrac{\sin^3 x}{3}\right] = \cos x - \sin^2 x\cos x = \cos^3 x$.
+
+**Respuesta:** $\boxed{\sin x - \dfrac{\sin^3 x}{3} + C}$
+:::
+
+### Ejercicio 3 (nivel 2)
+
+Calcula $\int\sin^2 x\,dx$.
+
+:::solucion
+**Paso 1.** $\int\dfrac{1 - \cos 2x}{2}\,dx = \dfrac{x}{2} - \dfrac{\sin 2x}{4} + C$.
+
+**Comprobación.** $\dfrac{d}{dx}\left[\dfrac{x}{2} - \dfrac{\sin 2x}{4}\right] = \dfrac{1 - \cos 2x}{2} = \sin^2 x$.
+
+**Respuesta:** $\boxed{\dfrac{x}{2} - \dfrac{\sin 2x}{4} + C}$
+:::
+
+### Ejercicio 4 (nivel 2)
+
+Calcula $\int\sin^2 x\cos^3 x\,dx$.
+
+:::solucion
+**Paso 1. Coseno impar.** $\sin^2 x\cos^2 x\cos x = \sin^2 x(1 - \sin^2 x)\cos x$.
+
+**Paso 2.** $u = \sin x$: $\int(u^2 - u^4)\,du = \dfrac{u^3}{3} - \dfrac{u^5}{5} + C$.
+
+**Comprobación.** $\dfrac{d}{dx}\left[\dfrac{\sin^3 x}{3} - \dfrac{\sin^5 x}{5}\right] = \sin^2 x\cos x - \sin^4 x\cos x = \sin^2 x\cos x(1 - \sin^2 x) = \sin^2 x\cos^3 x$.
+
+**Respuesta:** $\boxed{\dfrac{\sin^3 x}{3} - \dfrac{\sin^5 x}{5} + C}$
+:::
+
+### Ejercicio 5 (nivel 3)
+
+Calcula $\int\sin^4 x\,dx$.
+
+:::solucion
+**Paso 1. Primera reducción.** $\sin^4 x = \left(\dfrac{1 - \cos 2x}{2}\right)^2 = \dfrac{1 - 2\cos 2x + \cos^2 2x}{4}$.
+
+**Paso 2. Segunda reducción.** $\cos^2 2x = \dfrac{1 + \cos 4x}{2}$. Así $\sin^4 x = \dfrac{1}{4} - \dfrac{\cos 2x}{2} + \dfrac{1 + \cos 4x}{8} = \dfrac{3}{8} - \dfrac{\cos 2x}{2} + \dfrac{\cos 4x}{8}$.
+
+**Paso 3. Integrar.** $\dfrac{3x}{8} - \dfrac{\sin 2x}{4} + \dfrac{\sin 4x}{32} + C$.
+
+**Comprobación.** En $x = \dfrac{\pi}{2}$ la derivada de la respuesta es $\dfrac{3}{8} - \dfrac{\cos\pi}{2} + \dfrac{\cos 2\pi}{8} = \dfrac{3}{8} + \dfrac{1}{2} + \dfrac{1}{8} = 1$, y $\sin^4\dfrac{\pi}{2} = 1$.
+
+**Respuesta:** $\boxed{\dfrac{3x}{8} - \dfrac{\sin 2x}{4} + \dfrac{\sin 4x}{32} + C}$
+:::
+
+## Resumen
+
+- Potencia impar: se guarda un factor de esa función para $du$ y el resto se pasa con $\sin^2 x + \cos^2 x = 1$.
+- Dos potencias pares: se reducen con el ángulo doble, una o varias veces.
+- $\int\cos kx\,dx = \dfrac{\sin kx}{k} + C$ y $\int\sin kx\,dx = -\dfrac{\cos kx}{k} + C$.
+- Dos respuestas correctas pueden diferir en una constante.

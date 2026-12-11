@@ -1,0 +1,240 @@
+# Aplicaciones de la ley de Gauss
+
+En esta lección usas la ley de Gauss para calcular campos sin partir nada en trocitos. Funciona cuando la carga tiene simetría, y en esos casos es el camino más corto: la línea muy larga, que en la lección "Campo eléctrico de una línea de carga" pedía una integral de tabla, sale aquí en tres líneas.
+
+## La idea
+
+La ley de Gauss dice cuánto flujo sale de una superficie cerrada, pero no dice cuánto vale el campo en cada punto. El truco es elegir una superficie en la que el campo valga lo mismo en todas partes y la cruce de frente. Entonces el flujo es solo el campo por el área, y el campo se despeja.
+
+Para saber dónde vale lo mismo el campo se usa la **simetría**: si la carga se ve igual cuando la giras, o cuando te mueves a lo largo de ella, el campo también.
+
+:::analogia
+Piensa en un foco encendido en el centro de un cuarto esférico. Por cómo es el foco, ningún punto de la pared está más iluminado que otro. Si sabes cuánta luz sale en total y cuánto mide la pared, sabes cuánta luz llega a cada metro cuadrado: es una división.
+:::
+
+## Cómo se escribe
+
+### La receta
+
+1. **Mira la simetría.** Decide hacia dónde apunta el campo y de qué depende.
+2. **Elige la superficie gaussiana.** Es una superficie cerrada imaginaria que pasa por el punto donde quieres el campo, en la que el campo vale lo mismo y la cruza de frente, o la roza de lado sin cruzarla.
+3. **Calcula el flujo.** En las partes que el campo cruza de frente, es el campo por el área. En las partes que roza de lado, es cero.
+4. **Calcula la carga encerrada** y despeja el campo de la ley de Gauss.
+
+### Una esfera con carga uniforme
+
+Una esfera de radio $a$ tiene una carga $Q$ repartida de manera uniforme en su volumen. Se ve igual la gires como la gires, así que el campo apunta en $\hat{r}$ y solo depende de la distancia $r$ al centro. La superficie gaussiana es una esfera de radio $r$, con el mismo centro.
+
+![Una esfera cargada y dos superficies gaussianas](fig-aplicaciones-de-la-ley-de-gauss-01.svg)
+<!-- FIGURA:
+Tipo: ilustración. Una esfera cargada vista en corte y dos superficies gaussianas.
+Elementos: un círculo de línea continua en el centro de la figura, de radio 70 unidades en una figura de 340 de ancho, con diez signos + repartidos dentro: es la esfera cargada. Un círculo de línea punteada con el mismo centro y la mitad de su radio, dentro de la esfera. Otro círculo de línea punteada con el mismo centro y el doble de su radio, fuera de la esfera. Un punto negro pequeño en el centro. Desde el centro, tres cotas de línea auxiliar punteada con una marca corta en cada extremo: una hacia la derecha hasta el borde de la esfera, una hacia arriba a la izquierda hasta el círculo punteado de dentro y una hacia abajo a la izquierda hasta el círculo punteado de fuera.
+Valores: ninguno.
+Flechas: ninguna.
+Etiquetas: encima de la cota de la derecha, "a". Junto a la cota de arriba a la izquierda, "r". Junto a la cota de abajo a la izquierda, "r". Junto al círculo punteado de fuera, arriba a la derecha, el texto "superficie gaussiana".
+-->
+
+**Fuera de la esfera** ($r \geq a$), la superficie gaussiana encierra toda la carga. El flujo es $E \cdot 4\pi r^2$, así que
+
+$$ E \cdot 4\pi r^2 = \frac{Q}{\varepsilon_0} $$
+
+y despejando:
+
+$$ E = \frac{1}{4\pi\varepsilon_0} \cdot \frac{Q}{r^2} $$
+
+Desde fuera, la esfera se comporta como si toda su carga estuviera en el centro.
+
+**Dentro de la esfera** ($r < a$), la superficie encierra solo una parte de la carga: la del volumen de radio $r$. Como la carga es uniforme, esa parte es $Q \cdot \dfrac{r^3}{a^3}$. Entonces
+
+$$ E \cdot 4\pi r^2 = \frac{Q}{\varepsilon_0} \cdot \frac{r^3}{a^3} $$
+
+y despejando:
+
+$$ E = \frac{1}{4\pi\varepsilon_0} \cdot \frac{Q\,r}{a^3} $$
+
+Dentro, el campo crece en línea recta desde cero en el centro hasta su máximo en la superficie.
+
+![El campo de la esfera cargada en función de la distancia al centro](fig-aplicaciones-de-la-ley-de-gauss-02.svg)
+<!-- FIGURA:
+Tipo: gráfica de una curva.
+Elementos: eje horizontal de 0 a 0.4, con marcas en 0, 0.1, 0.2, 0.3 y 0.4, y eje vertical de 0 a 20, con marcas en 0, 5, 10, 15 y 20. Una curva de línea continua en dos partes: primero un tramo recto de (0, 0) a (0.1, 18.0); después una curva que baja de forma suave y pasa por (0.15, 8.0), (0.2, 4.5), (0.3, 2.0) y (0.4, 1.1). Una línea auxiliar punteada vertical en 0.1, de abajo arriba del área de la gráfica.
+Valores: las marcas de los ejes llevan sus números.
+Flechas: ninguna.
+Etiquetas: debajo del eje horizontal, el texto "r (m)". Encima del extremo superior del eje vertical, en horizontal, el texto "E (kV/m)". Junto a la línea punteada, arriba, a la derecha, el texto "superficie de la esfera". A la izquierda de la línea punteada, debajo de la curva, el texto "dentro". A la derecha, el texto "fuera".
+-->
+
+### Una línea muy larga
+
+Una línea muy larga con carga uniforme $\rho_\ell$ se ve igual si la giras alrededor de ella y si te mueves a lo largo de ella. El campo apunta en $\hat{r}$, alejándose de la línea, y depende solo de la distancia $r$. La superficie gaussiana es un cilindro de radio $r$ y largo $\ell$, con la línea en su eje.
+
+![Una línea de carga dentro de un cilindro gaussiano](fig-aplicaciones-de-la-ley-de-gauss-03.svg)
+<!-- FIGURA:
+Tipo: ilustración en perspectiva. Una línea de carga y un cilindro gaussiano a su alrededor.
+Elementos: una línea vertical de línea continua que atraviesa toda la figura, con seis signos + repartidos a su izquierda. Un cilindro de línea punteada con la línea en su eje, de altura igual a la mitad de la de la figura: dos elipses achatadas, arriba y abajo, unidas por dos rectas verticales punteadas. Cuatro vectores horizontales de línea continua con punta que nacen en la cara lateral del cilindro y apuntan hacia fuera, alejándose de la línea: dos a la derecha y dos a la izquierda. A la derecha del cilindro, una cota vertical, de línea auxiliar punteada con una marca corta en cada extremo, de la altura de la elipse de abajo a la de la elipse de arriba. Una cota horizontal, de línea auxiliar punteada con una marca corta en cada extremo, del eje a la recta de la derecha, en la elipse de arriba.
+Valores: ninguno.
+Flechas: ninguna flecha de corriente. Los vectores, ya dichos.
+Etiquetas: junto a la línea, abajo, "ρ_ℓ", con la ℓ como subíndice. A la derecha de la cota vertical, la letra "ℓ". Encima de la cota horizontal, la letra "r". Junto a la punta de un vector de la derecha, la letra "E" con flecha encima.
+-->
+
+Por las dos tapas el campo pasa de lado y no hay flujo. Por la cara lateral, de área $2\pi r \ell$, el campo cruza de frente. La carga encerrada es $\rho_\ell\,\ell$:
+
+$$ E \cdot 2\pi r \ell = \frac{\rho_\ell\,\ell}{\varepsilon_0} $$
+
+y despejando:
+
+$$ E = \frac{\rho_\ell}{2\pi\varepsilon_0\,r} $$
+
+Es el resultado de la lección "Campo eléctrico de una línea de carga", sin integral.
+
+### Un plano
+
+Un plano muy grande con carga uniforme $\rho_S$ se ve igual si te mueves sobre él. El campo es perpendicular al plano, alejándose a los dos lados. La superficie gaussiana es una caja que atraviesa el plano, con dos caras de área $S$ paralelas a él, una a cada lado.
+
+![Un plano de carga y una caja gaussiana que lo atraviesa](fig-aplicaciones-de-la-ley-de-gauss-04.svg)
+<!-- FIGURA:
+Tipo: ilustración. Un plano cargado visto de canto y una caja gaussiana vista en corte.
+Elementos: una línea vertical de línea continua en el centro de la figura, que ocupa casi toda la altura, con seis signos + repartidos a su izquierda: es el plano visto de canto. Un rectángulo de línea punteada, centrado sobre el plano, más ancho que alto, que el plano corta por la mitad: es la caja vista en corte. Un vector horizontal de línea continua con punta hacia la derecha que nace en el lado derecho del rectángulo, y otro igual con punta hacia la izquierda que nace en el lado izquierdo.
+Valores: ninguno.
+Flechas: ninguna flecha de corriente. Los dos vectores, ya dichos.
+Etiquetas: debajo del plano, "ρ_S", con la S como subíndice. Junto al lado derecho del rectángulo, abajo, a su derecha, la letra "S". Junto al lado izquierdo, abajo, a su izquierda, la letra "S". Junto a la punta de cada vector, la letra "E" con flecha encima.
+-->
+
+Por los lados de la caja el campo pasa rozando y no hay flujo. Por cada una de las dos caras sale $E \cdot S$. La carga encerrada es la del pedazo de plano dentro de la caja, $\rho_S\,S$:
+
+$$ 2\,E\,S = \frac{\rho_S\,S}{\varepsilon_0} $$
+
+y despejando:
+
+$$ E = \frac{\rho_S}{2\varepsilon_0} $$
+
+Es el resultado de la lección "Campo eléctrico de un anillo, un disco y un plano".
+
+:::idea
+Con simetría, la ley de Gauss da el campo en pocas líneas: se elige una superficie gaussiana donde el campo vale lo mismo y la cruza de frente, y el flujo es el campo por el área. Esfera, fuera: $\dfrac{1}{4\pi\varepsilon_0} \cdot \dfrac{Q}{r^2}$. Línea: $\dfrac{\rho_\ell}{2\pi\varepsilon_0\,r}$. Plano: $\dfrac{\rho_S}{2\varepsilon_0}$.
+:::
+
+## Ejemplo guiado
+
+### Ejemplo 1. Una esfera cargada
+
+**Enunciado.** Una esfera de radio 100 mm tiene 20 nC repartidos de manera uniforme en su volumen. Calcula el campo a 200 mm del centro, a 50 mm del centro y en su superficie.
+
+**Paso 1. Pasa los datos a unidades sin prefijo.** $Q = 20 \times 10^{-9}\ \text{C}$ y $a = 0.1\ \text{m}$.
+
+**Paso 2. A 200 mm el punto está fuera.** Usa la fórmula de fuera, con $r = 0.2\ \text{m}$.
+
+$$ E = 8.988 \times 10^{9} \cdot \frac{20 \times 10^{-9}}{0.04}\ \text{V/m} = 4494\ \text{V/m} \approx 4.49\ \text{kV/m} $$
+
+**Paso 3. A 50 mm el punto está dentro.** Usa la fórmula de dentro, con $r = 0.05\ \text{m}$.
+
+$$ E = 8.988 \times 10^{9} \cdot \frac{20 \times 10^{-9} \cdot 0.05}{0.1^3}\ \text{V/m} = 8988\ \text{V/m} \approx 8.99\ \text{kV/m} $$
+
+**Paso 4. En la superficie,** $r = a = 0.1\ \text{m}$, y las dos fórmulas dan lo mismo:
+
+$$ E = 8.988 \times 10^{9} \cdot \frac{20 \times 10^{-9}}{0.01}\ \text{V/m} = 17\,976\ \text{V/m} \approx 18.0\ \text{kV/m} $$
+
+**Comprobación.** A 50 mm, la mitad del radio, el campo de dentro tiene que ser la mitad del de la superficie: $\dfrac{17\,976}{2} = 8988$. A 200 mm, el doble del radio, el de fuera tiene que ser la cuarta parte: $\dfrac{17\,976}{4} = 4494$. Las dos coinciden.
+
+**Respuesta:** $\boxed{4.49\ \text{kV/m}}$ a 200 mm, $\boxed{8.99\ \text{kV/m}}$ a 50 mm y $\boxed{18.0\ \text{kV/m}}$ en la superficie.
+
+### Ejemplo 2. La línea muy larga, otra vez
+
+**Enunciado.** Una línea muy larga tiene 10 nC/m. Calcula el campo a 200 mm con la ley de Gauss.
+
+**Paso 1. Pasa los datos a unidades sin prefijo.** $\rho_\ell = 10 \times 10^{-9}\ \text{C/m}$ y $r = 0.2\ \text{m}$.
+
+**Paso 2. Usa el resultado del cilindro gaussiano.** Para calcular, $\dfrac{1}{2\pi\varepsilon_0} = 2 \cdot 8.988 \times 10^{9}\ \text{m/F}$.
+
+$$ E = 2 \cdot 8.988 \times 10^{9} \cdot \frac{10 \times 10^{-9}}{0.2}\ \text{V/m} = 898.8\ \text{V/m} \approx 899\ \text{V/m} $$
+
+**Comprobación.** Es el mismo resultado del ejemplo 1 de la lección "Campo eléctrico de una línea de carga", que allá necesitó una integral de tabla.
+
+**Respuesta:** $\boxed{E = 899\ \text{V/m}}$
+
+## Errores comunes
+
+:::cuidado
+- **Usar la ley de Gauss sin simetría.** La ley vale siempre, pero solo da el campo si el campo vale lo mismo en la superficie. Para un anillo o un cuadrado cargado no sirve para despejarlo.
+- **Encerrar toda la carga cuando el punto está dentro.** Dentro de una esfera cargada, la superficie gaussiana encierra solo la carga que queda dentro de ella.
+- **Contar el flujo de las tapas del cilindro.** El campo de una línea pasa de lado por las tapas: su flujo es cero.
+- **Olvidar una de las dos caras de la caja del plano.** El campo sale por las dos, así que el flujo es $2\,E\,S$.
+- **Pensar que la superficie gaussiana es algo real.** Es imaginaria. La eliges tú, y no cambia el campo.
+:::
+
+## En la práctica
+
+:::practica
+Muchas piezas reales tienen una simetría casi perfecta: un cable coaxial es cilíndrico, una esfera metálica es esférica y las placas de un capacitor son casi planos. Por eso las tres fórmulas de esta lección se usan todo el tiempo, y por eso los capacitores de las lecciones que vienen se calculan con la ley de Gauss.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+Un plano muy grande tiene una carga uniforme de 80 nC/m². Calcula su campo con la ley de Gauss.
+
+:::solucion
+**Paso 1.** Pasa la densidad a unidades sin prefijo: $\rho_S = 80 \times 10^{-9}\ \text{C/m}^2$.
+
+**Paso 2.** Usa el resultado de la caja gaussiana.
+
+$$ E = \frac{80 \times 10^{-9}}{2 \cdot 8.854 \times 10^{-12}}\ \text{V/m} \approx 4518\ \text{V/m} \approx 4.52\ \text{kV/m} $$
+
+**Comprobación.** Es el mismo valor del ejercicio 1 de la lección "Campo eléctrico de un anillo, un disco y un plano", que allá salió de un disco muy grande.
+
+**Respuesta:** $\boxed{E = 4.52\ \text{kV/m}}$
+:::
+
+### Ejercicio 2 (nivel 2)
+
+Un cilindro muy largo de radio 20 mm tiene una carga uniforme en su volumen de 5 μC/m³. Calcula el campo a 10 mm y a 50 mm de su eje.
+
+:::solucion
+**Paso 1.** Pasa los datos a unidades sin prefijo: $\rho_v = 5 \times 10^{-6}\ \text{C/m}^3$ y $a = 0.02\ \text{m}$. La simetría es la de la línea, así que la superficie gaussiana es un cilindro de radio $r$ y largo $\ell$, con flujo $E \cdot 2\pi r \ell$.
+
+**Paso 2.** A 10 mm el punto está dentro. La carga encerrada es la del cilindro de radio $r$: $\rho_v \cdot \pi r^2 \ell$.
+
+$$ E \cdot 2\pi r \ell = \frac{\rho_v\,\pi r^2 \ell}{\varepsilon_0} $$
+
+y despejando:
+
+$$ E = \frac{\rho_v\,r}{2\varepsilon_0} $$
+
+$$ E = \frac{5 \times 10^{-6} \cdot 0.01}{2 \cdot 8.854 \times 10^{-12}}\ \text{V/m} \approx 2824\ \text{V/m} \approx 2.82\ \text{kV/m} $$
+
+**Paso 3.** A 50 mm el punto está fuera. La carga encerrada es la de todo el cilindro de radio $a$: $\rho_v \cdot \pi a^2 \ell$.
+
+$$ E = \frac{\rho_v\,a^2}{2\varepsilon_0\,r} = \frac{5 \times 10^{-6} \cdot 0.0004}{2 \cdot 8.854 \times 10^{-12} \cdot 0.05}\ \text{V/m} \approx 2259\ \text{V/m} \approx 2.26\ \text{kV/m} $$
+
+**Comprobación.** En la superficie, $r = a$, las dos fórmulas dan lo mismo: $\dfrac{5 \times 10^{-6} \cdot 0.02}{2 \cdot 8.854 \times 10^{-12}}\ \text{V/m} \approx 5647\ \text{V/m}$. A 10 mm, la mitad del radio, el de dentro es la mitad, 2824 V/m. A 50 mm, 2.5 veces el radio, el de fuera es $\dfrac{5647}{2.5} \approx 2259\ \text{V/m}$. Coincide.
+
+**Respuesta:** $\boxed{2.82\ \text{kV/m}}$ a 10 mm y $\boxed{2.26\ \text{kV/m}}$ a 50 mm.
+:::
+
+### Ejercicio 3 (nivel 3)
+
+Una carga puntual de 4 nC está en el centro de una cáscara esférica delgada de radio 300 mm, que tiene 6 nC repartidos en su superficie. Calcula el campo a 150 mm y a 400 mm del centro.
+
+:::solucion
+**Paso 1.** La simetría es esférica. La superficie gaussiana es una esfera de radio $r$, y el campo sale de la fórmula de fuera con la carga encerrada: $E = \dfrac{1}{4\pi\varepsilon_0} \cdot \dfrac{Q_{\text{enc}}}{r^2}$.
+
+**Paso 2.** A 150 mm la superficie gaussiana está dentro de la cáscara y encierra solo la carga puntual, 4 nC.
+
+$$ E = 8.988 \times 10^{9} \cdot \frac{4 \times 10^{-9}}{0.15^2}\ \text{V/m} \approx 1598\ \text{V/m} \approx 1.60\ \text{kV/m} $$
+
+**Paso 3.** A 400 mm encierra las dos: $Q_{\text{enc}} = 4\ \text{nC} + 6\ \text{nC} = 10\ \text{nC}$.
+
+$$ E = 8.988 \times 10^{9} \cdot \frac{10 \times 10^{-9}}{0.4^2}\ \text{V/m} \approx 561.8\ \text{V/m} \approx 562\ \text{V/m} $$
+
+**Comprobación.** Dentro de la cáscara, su carga no cambia el campo: por la ley de Gauss, una esfera gaussiana dentro de ella no la encierra, y por simetría su campo ahí tiene que ser cero. Por eso a 150 mm el campo es el de la carga puntual sola.
+
+**Respuesta:** $\boxed{1.60\ \text{kV/m}}$ a 150 mm y $\boxed{562\ \text{V/m}}$ a 400 mm.
+:::
+
+## Resumen
+
+- Con simetría, se elige una superficie gaussiana donde el campo vale lo mismo y la cruza de frente. El flujo es el campo por el área, y el campo se despeja.
+- Esfera con carga uniforme: fuera, $E = \dfrac{1}{4\pi\varepsilon_0} \cdot \dfrac{Q}{r^2}$; dentro, $E = \dfrac{1}{4\pi\varepsilon_0} \cdot \dfrac{Q\,r}{a^3}$.
+- Línea muy larga, con un cilindro gaussiano: $E = \dfrac{\rho_\ell}{2\pi\varepsilon_0\,r}$.
+- Plano, con una caja gaussiana: $E = \dfrac{\rho_S}{2\varepsilon_0}$.
+- Dentro de una cáscara cargada, su carga no aporta campo.

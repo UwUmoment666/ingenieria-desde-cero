@@ -1,0 +1,512 @@
+# Ejercicios tipo examen: Unidad 8
+
+Con pandas, un análisis entero cabe en veinte líneas, y un error en una de ellas cambia la conclusión sin dar ningún mensaje: un separador mal elegido, un dato imposible que nadie quitó, una gráfica sin leyenda. Estos ocho problemas van de elegir la estructura correcta a un análisis completo con su informe, y cierran la materia.
+
+## Cómo usar esta página
+
+- Resuelve cada ejercicio en papel y después escríbelo en IDLE o en Colab para ejecutarlo. Abre la solución solo cuando tu programa funcione o cuando lleves veinte minutos atascado en un literal.
+- Guarda cada archivo de datos junto al programa, con el nombre exacto del enunciado. Todos los datos son inventados.
+- Después de leer un archivo, revisa siempre `shape` y `dtypes` antes de seguir.
+- Todo se resuelve con lo de las Unidades 1 a 8.
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 3)
+
+a) Para cada conjunto de datos, di si conviene una lista, un arreglo de NumPy o una tabla de datos de pandas, y por qué: 1) diez mil voltajes medidos por un osciloscopio; 2) el nombre, el paralelo y tres notas de 40 estudiantes; 3) las tareas pendientes de la semana, como texto.
+
+b) Tres motores tienen estas potencias y voltajes: M1, 746 W y 220 V; M2, 1492 W y 220 V; M3, 373 W y 110 V. Arma la tabla de datos, añade la corriente $I = P/V$ con tres decimales y muestra el motor de mayor corriente.
+
+c) ¿Qué cambiaría si M3 se conectara a 220 V?
+
+:::solucion
+**Paso 1 (literal a).** 1) Un arreglo: muchos números del mismo tipo, para operar con todos a la vez. 2) Una tabla de datos: columnas de tipos distintos (texto y números) con nombre. 3) Una lista: pocas cadenas, sin cuentas.
+
+**Paso 2 (literal b).** La corriente es una columna calculada con otras dos; `idxmax` da la fila de la corriente mayor, y con `loc` se lee su nombre:
+
+```python
+import pandas as pd
+
+motores = pd.DataFrame({
+    "motor": ["M1", "M2", "M3"],
+    "potencia": [746, 1492, 373],  # W
+    "voltaje": [220, 220, 110],  # V
+})
+potencia = motores["potencia"]
+motores["corriente"] = potencia / motores["voltaje"]
+print(motores.round(3))
+fila = motores["corriente"].idxmax()
+print(f"Mayor corriente: {motores.loc[fila, 'motor']}")
+```
+
+```salida
+  motor  potencia  voltaje  corriente
+0    M1       746      220      3.391
+1    M2      1492      220      6.782
+2    M3       373      110      3.391
+Mayor corriente: M2
+```
+
+**Paso 3 (literal c).** A 220 V, M3 tomaría $373/220 = 1.695$ A, la mitad: con la misma potencia, el doble de voltaje necesita la mitad de corriente.
+
+**Comprobación.** $746/220 = 3.391$ A y $373/110 = 3.391$ A: M1 y M3 tienen la misma corriente, aunque M1 tiene el doble de potencia.
+
+**Respuesta:** a) arreglo, tabla de datos y lista; b) M2, con $\boxed{6.782\ \text{A}}$; c) M3 bajaría a 1.695 A.
+:::
+
+### Ejercicio 2 (nivel 3)
+
+Una hoja de cálculo en español guardó en `mediciones.csv` la hora, el voltaje (V) y la corriente (A) de una carga, sin encabezado:
+
+```texto
+08:00;220,5;3,2
+09:00;219,8;4,1
+10:00;221,2;3,8
+11:00;218,9;5,0
+```
+
+a) Léelo con nombres de columna `hora`, `voltaje` y `corriente`, y muestra `dtypes` para comprobar que las dos últimas son números.
+
+b) Calcula la potencia $P = VI$ en cada hora, su promedio y su máximo, con dos decimales.
+
+c) Si olvidas `decimal=","`, ¿qué tipo tienen las columnas y qué pasa al multiplicarlas?
+
+:::solucion
+**Paso 1 (literal a).** Cuatro opciones a la vez: `sep=";"`, `decimal=","`, `header=None` y `names`:
+
+```python
+import pandas as pd
+
+datos = pd.read_csv("mediciones.csv", sep=";", decimal=",",
+                    header=None,
+                    names=["hora", "voltaje", "corriente"])
+print(datos.dtypes)
+datos["potencia"] = datos["voltaje"] * datos["corriente"]
+print(f"Promedio: {datos['potencia'].mean():.2f} W")
+print(f"Máximo: {datos['potencia'].max():.2f} W")
+```
+
+```salida
+hora             str
+voltaje      float64
+corriente    float64
+dtype: object
+Promedio: 885.46 W
+Máximo: 1094.50 W
+```
+
+**Paso 2 (literal b).** Las potencias son 705.6, 901.18, 840.56 y 1094.5 W; el máximo es a las 11:00.
+
+**Paso 3 (literal c).** Sin `decimal=","`, `220,5` no es un número para pandas y las dos columnas quedan como `str`. Multiplicar dos columnas de cadenas da `TypeError` (comprobado: el mensaje dice que no se puede multiplicar una secuencia por algo que no es un entero).
+
+**Comprobación.** $218.9 \cdot 5.0 = 1094.5$ W y $(705.6 + 901.18 + 840.56 + 1094.5)/4 = 3541.84/4 = 885.46$ W.
+
+**Respuesta:** a) voltaje y corriente `float64`; b) promedio $\boxed{885.46\ \text{W}}$ y máximo $\boxed{1094.50\ \text{W}}$; c) columnas `str` y `TypeError` al multiplicar.
+:::
+
+### Ejercicio 3 (nivel 3)
+
+El archivo `motores.csv` tiene la temperatura (°C) y la vibración (mm/s) de ocho motores de una planta:
+
+```texto
+equipo,area,temperatura,vibracion
+M1,norte,65.2,3.1
+M2,norte,78.4,5.2
+M3,sur,71.0,4.0
+M4,sur,82.5,6.1
+M5,este,59.8,2.4
+M6,este,74.3,4.8
+M7,norte,69.9,5.5
+M8,sur,76.1,3.9
+```
+
+a) Un motor está en alerta si pasa de 70 °C **y** de 4.5 mm/s. ¿Cuáles están en alerta?
+
+b) Otro criterio manda a revisión si pasa de 80 °C **o** de 5 mm/s. ¿Cuáles van a revisión? ¿Hay alguno que vaya a revisión sin estar en alerta?
+
+c) Muestra los 3 motores con más vibración.
+
+:::solucion
+**Paso 1 (literal a).** Dos condiciones con `&`, cada una entre paréntesis:
+
+```python
+import pandas as pd
+
+motores = pd.read_csv("motores.csv")
+t = motores["temperatura"]
+v = motores["vibracion"]
+alerta = motores[(t > 70) & (v > 4.5)]
+print(list(alerta["equipo"]))
+revision = motores[(t > 80) | (v > 5)]
+print(list(revision["equipo"]))
+orden = motores.sort_values("vibracion", ascending=False)
+print(orden[["equipo", "vibracion"]].head(3))
+```
+
+```salida
+['M2', 'M4', 'M6']
+['M2', 'M4', 'M7']
+  equipo  vibracion
+3     M4        6.1
+6     M7        5.5
+1     M2        5.2
+```
+
+**Paso 2 (literal b).** Con `|` basta una de las dos. M7 va a revisión por su vibración, 5.5 mm/s, pero no está en alerta porque su temperatura, 69.9 °C, no pasa de 70. M6 está en alerta pero no va a revisión: 74.3 °C y 4.8 mm/s no pasan de 80 ni de 5.
+
+**Paso 3 (literal c).** Ordenar de mayor a menor y tomar 3: M4, M7 y M2.
+
+**Comprobación.** M2: 78.4 > 70 y 5.2 > 4.5, en alerta; 5.2 > 5, a revisión. M4 cumple todo.
+
+**Respuesta:** a) M2, M4 y M6; b) M2, M4 y M7, y M7 va a revisión sin estar en alerta; c) M4, M7 y M2.
+:::
+
+### Ejercicio 4 (nivel 3)
+
+Se midieron diez resistores de 1 kΩ y se guardaron en `resistencias.csv`, en ohmios. Dos mediciones quedaron vacías, un resistor estaba en corto (0 Ω) y otro abierto (el medidor marcó 99999):
+
+```texto
+resistor,valor
+R01,1012
+R02,987
+R03,
+R04,1003
+R05,0
+R06,995
+R07,99999
+R08,1021
+R09,978
+R10,
+```
+
+a) ¿Cuántos datos faltan? ¿Cuál es el promedio si no se limpia nada más?
+
+b) Quita los vacíos y los valores fuera de 900 a 1100 Ω. ¿Cuántos resistores quedan, y cuál es su promedio, su mínimo y su máximo?
+
+c) ¿Cuántos de los válidos están dentro de la tolerancia del 2 % (980 a 1020 Ω)?
+
+:::solucion
+**Paso 1 (literal a).** `isna().sum()` cuenta los vacíos, y `mean` los salta, pero no salta el 0 ni el 99999:
+
+```python
+import pandas as pd
+
+medidas = pd.read_csv("resistencias.csv")
+print(medidas["valor"].isna().sum())
+print(f"Sin limpiar: {medidas['valor'].mean():.1f} Ω")
+
+limpia = medidas.dropna()
+r = limpia["valor"]
+limpia = limpia[(r > 900) & (r < 1100)]
+r = limpia["valor"]
+print(f"Quedan: {len(limpia)}")
+print(f"Promedio: {r.mean():.1f} Ω")
+print(f"Mínimo y máximo: {r.min()} y {r.max()} Ω")
+dentro = limpia[(r >= 980) & (r <= 1020)]
+print(f"Dentro del 2 %: {len(dentro)}")
+```
+
+```salida
+2
+Sin limpiar: 13249.4 Ω
+Quedan: 6
+Promedio: 999.3 Ω
+Mínimo y máximo: 978.0 y 1021.0 Ω
+Dentro del 2 %: 4
+```
+
+**Paso 2 (literal b).** Se quitan los dos vacíos y los dos imposibles, 0 y 99999: quedan 6. El promedio sin limpiar, 13249.4 Ω, lo arrastra el 99999 solo; el limpio es razonable para resistores de 1 kΩ.
+
+**Paso 3 (literal c).** Hay que volver a tomar `r` de la tabla limpia antes de la última condición, para que la columna y la tabla tengan las mismas filas. Dentro de 980 a 1020 Ω están 1012, 987, 1003 y 995; quedan fuera 1021 y 978.
+
+**Comprobación.** $(1012 + 987 + 1003 + 995 + 1021 + 978)/6 = 5996/6 = 999.3$ Ω. Sin limpiar: $(5996 + 0 + 99999)/8 = 105995/8 = 13249.4$ Ω.
+
+**Respuesta:** a) faltan 2 datos y el promedio sin limpiar es 13249.4 Ω; b) quedan 6, con promedio $\boxed{999.3\ \Omega}$, mínimo 978 Ω y máximo 1021 Ω; c) $\boxed{4}$ dentro del 2 %.
+:::
+
+### Ejercicio 5 (nivel 3)
+
+El consumo de energía de tres áreas de una fábrica, en kWh, está en `consumo_areas.csv`:
+
+```texto
+area,mes,energia
+A,enero,420
+B,enero,315
+C,enero,510
+A,febrero,398
+B,febrero,342
+C,febrero,488
+A,marzo,445
+B,marzo,330
+C,marzo,532
+```
+
+a) Para cada área, calcula el consumo total y el promedio mensual de los tres meses.
+
+b) ¿Qué área consumió más en total? Usa `idxmax`.
+
+c) Calcula el total de la fábrica en cada mes. ¿Cuál fue el mes de mayor consumo y cuánto más que el de menor?
+
+:::solucion
+**Paso 1 (literal a).** `agg` con `sum` y `mean`, agrupando por área:
+
+```python
+import pandas as pd
+
+consumo = pd.read_csv("consumo_areas.csv")
+grupos = consumo.groupby("area")["energia"]
+por_area = grupos.agg(["sum", "mean"])
+print(por_area)
+print(f"Mayor total: {por_area['sum'].idxmax()}")
+
+por_mes = consumo.groupby("mes")["energia"].sum()
+print(por_mes)
+diferencia = por_mes.max() - por_mes.min()
+print(f"{por_mes.idxmax()}: {diferencia} kWh más")
+```
+
+```salida
+       sum   mean
+area             
+A     1263  421.0
+B      987  329.0
+C     1530  510.0
+Mayor total: C
+mes
+enero      1245
+febrero    1228
+marzo      1307
+Name: energia, dtype: int64
+marzo: 79 kWh más
+```
+
+**Paso 2 (literal b).** `idxmax` de la columna `sum` da el nombre del área: C.
+
+**Paso 3 (literal c).** Marzo tiene el mayor total, 1307 kWh, y febrero el menor, 1228 kWh: la diferencia es 79 kWh. Los meses salen en orden alfabético, que aquí coincide con el del calendario.
+
+**Comprobación.** A: $420 + 398 + 445 = 1263$ kWh y $1263/3 = 421$ kWh. Marzo: $445 + 330 + 532 = 1307$ kWh. Los dos agrupamientos suman lo mismo: $1263 + 987 + 1530 = 3780$ y $1245 + 1228 + 1307 = 3780$ kWh.
+
+**Respuesta:** a) A 1263 y 421.0, B 987 y 329.0, C 1530 y 510.0 kWh; b) C; c) marzo, con $\boxed{79\ \text{kWh}}$ más que febrero.
+:::
+
+### Ejercicio 6 (nivel 3)
+
+a) Guarda en `areas.csv` el resumen por área del ejercicio 5, con el área como columna y sin índice.
+
+b) Léelo de vuelta y comprueba con `assert` que tiene 3 filas y 3 columnas y que el total del área C es 1530.
+
+c) ¿Qué fallaría en la comprobación si olvidaras `reset_index()`? ¿Y si olvidaras `index=False`?
+
+:::solucion
+**Paso 1 (literal a).** `reset_index()` pasa el área a columna, y `index=False` evita guardar el índice nuevo:
+
+```python
+import pandas as pd
+
+consumo = pd.read_csv("consumo_areas.csv")
+grupos = consumo.groupby("area")["energia"]
+por_area = grupos.agg(["sum", "mean"])
+por_area.reset_index().to_csv("areas.csv", index=False)
+
+leido = pd.read_csv("areas.csv")
+assert leido.shape == (3, 3)
+fila_c = leido[leido["area"] == "C"]
+assert fila_c["sum"].sum() == 1530
+print(leido)
+```
+
+```salida
+  area   sum   mean
+0    A  1263  421.0
+1    B   987  329.0
+2    C  1530  510.0
+```
+
+**Paso 2 (literal b).** Los dos `assert` pasan sin mostrar nada. `fila_c["sum"]` es una columna de una sola fila; su `sum()` da ese único número para compararlo.
+
+**Paso 3 (literal c).** Sin `reset_index()`, el área estaba en el índice y, con `index=False`, se pierde: el archivo queda con 2 columnas y el primer `assert` falla y detiene el programa (si siguiera, `leido["area"]` daría `KeyError`). Sin `index=False`, se guarda además el índice 0, 1, 2: el archivo tiene 4 columnas, una llamada `Unnamed: 0`, y el primer `assert` falla.
+
+**Comprobación.** La tabla leída es la misma del ejercicio 5, con el área como primera columna.
+
+**Respuesta:** a) y b) el programa de arriba; c) sin `reset_index()` se pierde el área (2 columnas); sin `index=False` sobra una columna (4).
+:::
+
+### Ejercicio 7 (nivel 3)
+
+En la descarga de un capacitor con $\tau = 1$ s desde 10 V, se midió el voltaje cada 0.5 s y se guardó en `descarga.csv`:
+
+```texto
+tiempo,voltaje
+0.0,10.0
+0.5,6.1
+1.0,3.7
+1.5,2.2
+2.0,1.4
+2.5,0.8
+3.0,0.5
+```
+
+a) Calcula, con la fórmula $v = 10\,e^{-t}$ V, el voltaje teórico en cada instante, y la mayor diferencia, en valor absoluto, entre lo medido y lo teórico, y dónde ocurre.
+
+b) Dibuja en la misma gráfica la curva teórica, con 101 puntos de 0 a 3 s, y los datos medidos como puntos, con rótulos y leyenda.
+
+c) Un compañero entrega la gráfica sin `legend` ni `ylabel`. ¿Qué no se puede saber al verla?
+
+:::solucion
+**Paso 1 (literal a).** La columna teórica se calcula con `np.exp` sobre la columna del tiempo; la diferencia, con `np.abs`, de "Operaciones elemento a elemento":
+
+```python
+import numpy as np
+import pandas as pd
+
+datos = pd.read_csv("descarga.csv")
+teorico = 10 * np.exp(-datos["tiempo"])  # V
+diferencia = np.abs(datos["voltaje"] - teorico)  # V
+k = diferencia.idxmax()
+print(f"Mayor diferencia: {diferencia.max():.3f} V")
+print(f"En t = {datos.loc[k, 'tiempo']} s")
+```
+
+```salida
+Mayor diferencia: 0.047 V
+En t = 2.0 s
+```
+
+**Paso 2 (literal b).** La curva con `plot` y los datos con `scatter`, cada uno con su `label`:
+
+```python
+import matplotlib.pyplot as plt
+import numpy as np
+import pandas as pd
+
+datos = pd.read_csv("descarga.csv")
+t = np.linspace(0, 3, 101)  # s
+plt.plot(t, 10 * np.exp(-t), label="teórico")
+plt.scatter(datos["tiempo"], datos["voltaje"],
+            label="medido")
+plt.xlabel("tiempo (s)")
+plt.ylabel("voltaje (V)")
+plt.legend()
+plt.grid(True)
+plt.show()
+```
+
+![Curva teórica de descarga y siete puntos medidos sobre ella](fig-examen-fundamentos-de-programacion-unidad-8-e7.svg)
+<!-- FIGURA:
+Tipo: gráfica de una función y de datos sueltos en los mismos ejes, ancho 340. Es la gráfica que produce el programa del paso 2 del ejercicio 7, dibujada con el estilo del sitio.
+Elementos: eje horizontal "tiempo (s)" de 0 a 3, con marcas en 0, 0.5, 1, 1.5, 2, 2.5 y 3. Eje vertical "voltaje (V)" de 0 a 10, con marcas en 0, 2, 4, 6, 8 y 10. Cuadrícula fina punteada. Curva continua y suave de v = 10e^(−t), de (0, 10) a (3, 0.50), cóncava hacia arriba, que pasa por (1, 3.68) y (2, 1.35). Siete círculos rellenos, sin línea entre ellos, en (0, 10), (0.5, 6.1), (1, 3.7), (1.5, 2.2), (2, 1.4), (2.5, 0.8) y (3, 0.5), todos sobre la curva o casi pegados a ella.
+Valores: los números de las marcas de los ejes.
+Flechas: ninguna.
+Etiquetas: "tiempo (s)" debajo del eje horizontal, centrado. "voltaje (V)" encima del eje vertical, en horizontal. Recuadro de leyenda arriba a la derecha, dentro de los ejes, con dos renglones: un tramo corto de línea continua y "teórico"; un círculo relleno y "medido".
+-->
+
+**Paso 3 (literal c).** Sin leyenda, no se sabe cuál es la curva teórica y cuáles los datos medidos; sin `ylabel`, no se sabe qué magnitud se grafica ni en qué unidad.
+
+**Comprobación.** A los 2 s: $10\,e^{-2} = 1.353$ V y $1.4 - 1.353 = 0.047$ V. A los 1.5 s: $10\,e^{-1.5} = 2.231$ V y $|2.2 - 2.231| = 0.031$ V, menor.
+
+**Respuesta:** a) mayor diferencia de $\boxed{0.047\ \text{V}}$, a los 2.0 s; b) la gráfica de la figura; c) qué es cada cosa y en qué unidad.
+:::
+
+### Ejercicio 8 (nivel 3)
+
+Un sistema registró en `tiempos.txt` su tiempo de respuesta, en milisegundos, una vez por minuto. Cuando falla, escribe −1:
+
+```texto
+82
+95
+104
+77
+-1
+91
+88
+120
+99
+85
+101
+-1
+93
+79
+110
+87
+96
+140
+90
+84
+```
+
+a) Lee el archivo, quita los −1 y di cuántas respuestas válidas hay, su promedio con un decimal y la más lenta.
+
+b) Cuenta cuántas caen en cada intervalo de 20 ms, de 60 a 160 ms, y dibuja el histograma.
+
+c) Escribe en `informe.txt` un resumen con el número de fallas, de respuestas válidas, el promedio y el porcentaje de respuestas de menos de 100 ms, con un decimal. Muestra el informe.
+
+:::solucion
+**Paso 1 (literales a, b y c).** Un archivo con un dato por línea se lee como CSV de una columna. Las fallas son los valores negativos. El mismo programa cuenta los intervalos con `np.histogram` (literal b) y escribe el informe (literal c):
+
+```python
+import numpy as np
+import pandas as pd
+
+datos = pd.read_csv("tiempos.txt", header=None,
+                    names=["tiempo"])
+validos = datos[datos["tiempo"] >= 0]["tiempo"]  # ms
+fallas = len(datos) - len(validos)
+lenta = validos.max()  # ms
+print(f"Válidas: {len(validos)}, más lenta: {lenta} ms")
+
+bordes = [60, 80, 100, 120, 140, 160]
+conteos, bordes = np.histogram(validos, bins=bordes)
+print(conteos)
+
+rapidas = (validos < 100).sum()
+porcentaje = rapidas / len(validos) * 100
+with open("informe.txt", "w", encoding="utf-8") as archivo:
+    archivo.write(f"Fallas: {fallas}\n")
+    archivo.write(f"Respuestas válidas: {len(validos)}\n")
+    archivo.write(f"Promedio: {validos.mean():.1f} ms\n")
+    archivo.write(f"Menos de 100 ms: {porcentaje:.1f} %\n")
+
+with open("informe.txt", encoding="utf-8") as archivo:
+    print(archivo.read(), end="")
+```
+
+```salida
+Válidas: 18, más lenta: 140 ms
+[ 2 11  3  1  1]
+Fallas: 2
+Respuestas válidas: 18
+Promedio: 95.6 ms
+Menos de 100 ms: 72.2 %
+```
+
+**Paso 2 (literal b).** El histograma, con los mismos bordes:
+
+```python
+import matplotlib.pyplot as plt
+import pandas as pd
+
+datos = pd.read_csv("tiempos.txt", header=None,
+                    names=["tiempo"])
+validos = datos[datos["tiempo"] >= 0]["tiempo"]  # ms
+plt.hist(validos, bins=[60, 80, 100, 120, 140, 160],
+         edgecolor="black")
+plt.xlabel("tiempo de respuesta (ms)")
+plt.ylabel("respuestas")
+plt.show()
+```
+
+![Histograma de 18 tiempos de respuesta en intervalos de 20 ms](fig-examen-fundamentos-de-programacion-unidad-8-e8.svg)
+<!-- FIGURA:
+Tipo: histograma, ancho 340. Es la gráfica que produce el programa del paso 2 del ejercicio 8, dibujada con el estilo del sitio.
+Elementos: eje horizontal "tiempo de respuesta (ms)" de 60 a 160, con marcas en 60, 80, 100, 120, 140 y 160. Eje vertical "respuestas" de 0 a 12, con marcas en 0, 2, 4, 6, 8, 10 y 12. Cinco barras pegadas, de 20 de ancho, con borde de línea continua y relleno uniforme claro: de 60 a 80, altura 2; de 80 a 100, altura 11; de 100 a 120, altura 3; de 120 a 140, altura 1; de 140 a 160, altura 1.
+Valores: los números de las marcas de los ejes. Encima de cada barra, centrado, su altura: "2", "11", "3", "1" y "1".
+Flechas: ninguna.
+Etiquetas: "tiempo de respuesta (ms)" debajo del eje horizontal, centrado. "respuestas" encima del eje vertical, en horizontal.
+-->
+
+**Paso 3 (literal b).** Casi todas las respuestas están entre 80 y 100 ms; las de 120 y 140 ms son pocas y aisladas. El 120 cuenta en el intervalo de 120 a 140, porque cada intervalo incluye su borde izquierdo.
+
+**Comprobación.** La suma de los 18 válidos es 1721 ms, y $1721/18 = 95.6$ ms. De menos de 100 ms hay 13: $13/18 = 0.722$, el 72.2 %. $2 + 11 + 3 + 1 + 1 = 18$.
+
+**Respuesta:** a) 18 válidas, promedio $\boxed{95.6\ \text{ms}}$ y la más lenta de 140 ms; b) conteos 2, 11, 3, 1 y 1; c) el informe de arriba, con $\boxed{72.2\,\%}$ de respuestas de menos de 100 ms.
+:::

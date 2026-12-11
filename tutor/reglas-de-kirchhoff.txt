@@ -1,0 +1,212 @@
+# Reglas de Kirchhoff
+
+Con serie y paralelo se resuelven muchos circuitos, pero no todos. Si hay dos fuentes en ramas distintas, no hay forma de juntar los resistores. En esta lección ves las dos reglas que sirven siempre: una dice que la carga no se pierde y la otra que la energía tampoco.
+
+## La idea
+
+Un **nodo** es un punto donde se unen tres o más cables. La carga no se acumula en un cable: toda la que llega a un nodo por segundo tiene que salir por segundo. Esa es la **regla de los nodos**.
+
+Un **lazo** es cualquier camino cerrado del circuito. Si sales de un punto y vuelves a él, regresas al mismo potencial: las subidas y bajadas que encontraste en el camino tienen que sumar cero. Esa es la **regla de los lazos**. Es la misma idea de la lección "Potencial y diferencia de potencial": el potencial de un punto no depende del camino por el que llegaste.
+
+:::analogia
+Es como caminar por un cerro. Puedes subir y bajar por senderos distintos, pero si vuelves a tu casa, lo que subiste es igual a lo que bajaste. Y en los cruces de senderos, la gente que llega es la misma que sale.
+:::
+
+![Dos fuentes con resistencia en ramas distintas y una rama central](fig-reglas-de-kirchhoff-01.svg)
+<!-- FIGURA:
+Tipo: circuito, ancho 340.
+Elementos: tres ramas verticales en paralelo entre un cable de arriba y uno de abajo, con un punto de unión en cada extremo de la rama central (arriba y abajo). Rama izquierda, de arriba hacia abajo: un resistor de 2 Ω y una fuente de voltaje con el + arriba. Rama central: un resistor de 6 Ω. Rama derecha, de arriba hacia abajo: un resistor de 4 Ω y una fuente de voltaje con el + arriba. Los resistores verticales con su valor a la derecha; las fuentes con su valor a la derecha.
+Valores: rama izquierda "2 Ω" y "12 V"; rama central "6 Ω"; rama derecha "4 Ω" y "6 V".
+Flechas: flechas de corriente sobre el cable, como en el 04: I_1 en la rama izquierda, hacia arriba; I_2 en la rama derecha, hacia arriba; I_3 en la rama central, hacia abajo.
+Etiquetas: "I_1", "I_2" e "I_3" junto a su flecha, con 1, 2 y 3 como subíndices. Los puntos de unión de arriba y de abajo con "a" y "b" a su izquierda.
+-->
+
+## Cómo se escribe
+
+### Regla de los nodos
+
+$$ \sum I_{\text{entran}} = \sum I_{\text{salen}} $$
+
+### Regla de los lazos
+
+$$ \sum \Delta V = 0 \quad \text{alrededor de cualquier lazo} $$
+
+Para sumar los cambios de potencial, recorre el lazo en un sentido y usa estos signos:
+
+| Al cruzar... | Cambio de potencial |
+|---|---|
+| un resistor en el sentido de su corriente | $-IR$ |
+| un resistor contra su corriente | $+IR$ |
+| una fuente del − al + | $+\mathcal{E}$ |
+| una fuente del + al − | $-\mathcal{E}$ |
+
+### Cómo se usa
+
+1. Ponle nombre y un sentido supuesto a la corriente de cada rama. El sentido puede estar mal: si sale negativa, la corriente va al revés.
+2. Escribe la regla de los nodos en un nodo.
+3. Escribe la regla de los lazos en tantos lazos como haga falta para tener tantas ecuaciones como corrientes.
+4. Despeja y sustituye hasta tener una sola incógnita.
+
+:::idea
+En cada nodo, la corriente que entra es igual a la que sale. En cada lazo, los cambios de potencial suman cero. Con un sentido supuesto para cada corriente, una corriente negativa solo significa que va al revés.
+:::
+
+## Ejemplo guiado
+
+**Enunciado.** En el circuito de la figura, halla las tres corrientes.
+
+**Paso 1. Nodo a.** Entran $I_1$ e $I_2$ y sale $I_3$: $I_1 + I_2 = I_3$.
+
+**Paso 2. Lazo izquierdo.** Desde b, sube por la rama izquierda y baja por la central: la fuente del − al + da $+12$, el de 2 Ω en el sentido de $I_1$ da $-2I_1$ y el de 6 Ω en el sentido de $I_3$ da $-6I_3$:
+
+$$ 12 - 2I_1 - 6I_3 = 0 $$
+
+**Paso 3. Lazo derecho.** Desde b, sube por la rama derecha y baja por la central:
+
+$$ 6 - 4I_2 - 6I_3 = 0 $$
+
+**Paso 4. Despejar.** Del paso 2, $I_1 = 6 - 3I_3$. Del paso 3, $I_2 = 1.5 - 1.5I_3$.
+
+**Paso 5. Sustituir en el nodo.** $(6 - 3I_3) + (1.5 - 1.5I_3) = I_3$, así que $7.5 = 5.5I_3$ e $I_3 = \dfrac{15}{11} = 1.364$ A.
+
+**Paso 6. Las otras dos.** $I_1 = 6 - 3\left(\dfrac{15}{11}\right) = \dfrac{21}{11} = 1.909$ A. $I_2 = 1.5 - 1.5\left(\dfrac{15}{11}\right) = -\dfrac{6}{11} = -0.5455$ A. El signo menos dice que $I_2$ baja por la rama derecha: la fuente de 12 V empuja corriente a través de la de 6 V, que entra por su +.
+
+**Comprobación.** Con potencias. La fuente de 12 V entrega $(12)(1.909) = 22.91$ W. A la de 6 V le entra corriente por el +, así que recibe $(6)(0.5455) = 3.273$ W. Los resistores: $(1.909)^2(2) + (0.5455)^2(4) + (1.364)^2(6) = 7.289 + 1.190 + 11.16 = 19.64$ W. Y $3.273 + 19.64 = 22.91$ W.
+
+**Respuesta:** $\boxed{I_1 = 1.91\ \text{A};\ I_2 = -0.545\ \text{A}\ (\text{va hacia abajo});\ I_3 = 1.36\ \text{A}}$
+
+## Errores comunes
+
+:::cuidado
+- **Cambiar el sentido de una corriente a mitad del problema.** El sentido supuesto se elige una vez y se respeta en todas las ecuaciones. El signo del resultado dice el sentido real.
+- **Poner el signo de la fuente según la corriente.** El signo de $\mathcal{E}$ depende de si la cruzas del − al + o al revés, no del sentido de la corriente.
+- **Escribir más lazos de los que hacen falta.** En la figura hay un tercer lazo, el de afuera, pero su ecuación es la resta de las otras dos y no da información nueva.
+- **Usar el nodo b además del a.** Da la misma ecuación con los signos cambiados.
+:::
+
+## En la práctica
+
+:::practica
+Cuando un carro con la batería descargada se conecta a otro con cables para arrancarlo, las dos baterías quedan en ramas distintas, como en la figura: una entrega energía y la otra la recibe. En las lecciones "Ley de corrientes de Kirchhoff" y "Ley de voltajes de Kirchhoff" de Circuitos Eléctricos se ven las mismas reglas con un método ordenado para circuitos grandes; son una buena lectura para profundizar.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+A un nodo llegan 3 A por un cable y 2 A por otro. Sale un solo cable. ¿Qué corriente lleva?
+
+:::solucion
+**Paso 1.** $3 + 2 = I$.
+
+**Paso 2.** $I = 5$ A.
+
+**Comprobación.** Por segundo llegan 5 C y salen 5 C: no se acumula carga.
+
+**Respuesta:** $\boxed{I = 5\ \text{A}}$
+:::
+
+### Ejercicio 2 (nivel 1)
+
+Un lazo tiene una fuente de 9 V, un resistor de 2 Ω y uno de 1 Ω. Usa la regla de los lazos para hallar la corriente.
+
+:::solucion
+**Paso 1.** Recorre el lazo en el sentido de la corriente, cruzando la fuente del − al +: $9 - 2I - 1I = 0$.
+
+**Paso 2.** $I = \dfrac{9}{3} = 3$ A.
+
+**Comprobación.** Con serie: $R_{\text{eq}} = 3$ Ω e $I = 9/3 = 3$ A.
+
+**Respuesta:** $\boxed{I = 3\ \text{A}}$
+:::
+
+### Ejercicio 3 (nivel 2)
+
+Dos fuentes de 12 V, cada una con 1 Ω en serie, están en paralelo y alimentan juntas un resistor de 5 Ω. ¿Qué corriente pasa por el resistor de 5 Ω?
+
+![Dos fuentes con resistencia en paralelo alimentando un resistor](fig-reglas-de-kirchhoff-e3.svg)
+<!-- FIGURA:
+Tipo: circuito, ancho 340.
+Elementos: tres ramas verticales en paralelo entre un cable de arriba y uno de abajo, con un punto de unión en cada extremo de la rama central (arriba y abajo). Rama izquierda, de arriba hacia abajo: un resistor y una fuente de voltaje con el + arriba. Rama central, igual: un resistor y una fuente de voltaje con el + arriba. Rama derecha: un resistor.
+Valores: rama izquierda "1 Ω" y "12 V"; rama central "1 Ω" y "12 V"; rama derecha "5 Ω". Cada valor a la derecha de su elemento.
+Flechas: flechas de corriente sobre el cable: I_1 en la rama izquierda, hacia arriba; I_2 en la rama central, hacia arriba; I en la rama derecha, hacia abajo.
+Etiquetas: "I_1", "I_2" e "I" junto a su flecha, con 1 y 2 como subíndices.
+-->
+
+:::solucion
+**Paso 1. Nodo de arriba.** $I_1 + I_2 = I$.
+
+**Paso 2. Lazos.** Rama izquierda con la derecha: $12 - I_1 - 5I = 0$. Rama central con la derecha: $12 - I_2 - 5I = 0$.
+
+**Paso 3.** Las dos ecuaciones dicen que $I_1 = I_2$, así que $I = 2I_1$ y $12 - I_1 - 10I_1 = 0$: $I_1 = \dfrac{12}{11} = 1.091$ A.
+
+**Paso 4.** $I = 2\left(\dfrac{12}{11}\right) = \dfrac{24}{11} = 2.182$ A.
+
+**Comprobación.** Las dos fuentes iguales en paralelo actúan como una de 12 V con $\dfrac{1}{2}$ Ω: $\dfrac{12}{5.5} = 2.182$ A.
+
+**Respuesta:** $\boxed{I = 2.18\ \text{A}}$
+:::
+
+### Ejercicio 4 (nivel 2)
+
+Una fuente de 9 V alimenta dos columnas en paralelo. La izquierda tiene 100 Ω arriba y 200 Ω abajo; la derecha, 300 Ω arriba y 600 Ω abajo. Entre los puntos medios de las dos columnas hay un resistor de 50 Ω, el puente. Muestra que por el puente no pasa corriente.
+
+![Puente de cuatro resistores con un resistor entre los puntos medios](fig-reglas-de-kirchhoff-e4.svg)
+<!-- FIGURA:
+Tipo: circuito, ancho 340.
+Elementos: tres ramas verticales entre un cable de arriba y uno de abajo. Rama izquierda: una fuente de voltaje con el + arriba. Rama central: dos resistores verticales uno encima del otro, con un punto de unión entre ellos. Rama derecha: dos resistores verticales uno encima del otro, con un punto de unión entre ellos. Un resistor horizontal une el punto de unión de la rama central con el de la rama derecha.
+Valores: "9 V" a la izquierda de la fuente. Rama central: "100 Ω" a la izquierda del de arriba y "200 Ω" a la izquierda del de abajo. Rama derecha: "300 Ω" a la derecha del de arriba y "600 Ω" a la derecha del de abajo. "50 Ω" sobre el resistor horizontal.
+Flechas: ninguna.
+Etiquetas: "c" junto al punto de unión de la rama central y "d" junto al de la rama derecha. "b" junto al cable de abajo.
+-->
+
+:::solucion
+**Paso 1. Supón que por el puente no pasa corriente.** Entonces cada columna es un par en serie con los 9 V. Izquierda: $\dfrac{9}{300} = 0.03$ A. Derecha: $\dfrac{9}{900} = 0.01$ A.
+
+**Paso 2. Potencial de c y de d sobre b.** Punto c: $(0.03)(200) = 6$ V. Punto d: $(0.01)(600) = 6$ V.
+
+**Paso 3.** c y d están al mismo potencial, así que el puente tiene 0 V y su corriente es $\dfrac{0}{50} = 0$. Lo que se supuso se cumple en todos los lazos y nodos.
+
+**Comprobación.** La razón de arriba a abajo es igual en las dos columnas: $\dfrac{100}{200} = \dfrac{300}{600} = \dfrac{1}{2}$. Esa es la condición para que el puente quede sin corriente, sea cual sea su resistencia.
+
+**Respuesta:** $\boxed{V_c = V_d = 6\ \text{V},\ \text{así que}\ I_{\text{puente}} = 0}$
+:::
+
+### Ejercicio 5 (nivel 3)
+
+En el circuito de la figura, halla las tres corrientes.
+
+![Dos fuentes con resistencia en ramas distintas y una rama central, con otros valores](fig-reglas-de-kirchhoff-e5.svg)
+<!-- FIGURA:
+Tipo: circuito, ancho 340.
+Elementos: igual que fig-reglas-de-kirchhoff-01: tres ramas verticales en paralelo entre un cable de arriba y uno de abajo, con un punto de unión en cada extremo de la rama central. Rama izquierda, de arriba hacia abajo: un resistor y una fuente de voltaje con el + arriba. Rama central: un resistor. Rama derecha, de arriba hacia abajo: un resistor y una fuente de voltaje con el + arriba.
+Valores: rama izquierda "1 Ω" y "9 V"; rama central "2 Ω"; rama derecha "3 Ω" y "3 V". Cada valor a la derecha de su elemento.
+Flechas: I_1 en la rama izquierda, hacia arriba; I_2 en la rama derecha, hacia arriba; I_3 en la rama central, hacia abajo.
+Etiquetas: "I_1", "I_2" e "I_3" junto a su flecha, con 1, 2 y 3 como subíndices. Los puntos de unión de arriba y de abajo con "a" y "b" a su izquierda.
+-->
+
+:::solucion
+**Paso 1. Las tres ecuaciones.**
+
+$$ I_1 + I_2 = I_3 \qquad 9 - I_1 - 2I_3 = 0 \qquad 3 - 3I_2 - 2I_3 = 0 $$
+
+La primera es el nodo a; la segunda, el lazo izquierdo desde b; la tercera, el lazo derecho desde b.
+
+**Paso 2. Despejar.** $I_1 = 9 - 2I_3$ e $I_2 = 1 - \dfrac{2}{3}I_3$.
+
+**Paso 3. Sustituir en el nodo.** $9 - 2I_3 + 1 - \dfrac{2}{3}I_3 = I_3$, así que $10 = \dfrac{11}{3}I_3$ e $I_3 = \dfrac{30}{11} = 2.727$ A.
+
+**Paso 4.** $I_1 = 9 - \dfrac{60}{11} = \dfrac{39}{11} = 3.545$ A. $I_2 = 1 - \dfrac{20}{11} = -\dfrac{9}{11} = -0.8182$ A: baja por la rama derecha.
+
+**Comprobación.** Nodo: $3.545 - 0.8182 = 2.727$ A. Lazo de afuera, desde b subiendo por la izquierda y bajando por la derecha: $9 - (1)(3.545) + (3)(-0.8182) - 3 = 9 - 3.545 - 2.455 - 3 = 0$.
+
+**Respuesta:** $\boxed{I_1 = 3.55\ \text{A};\ I_2 = -0.818\ \text{A}\ (\text{va hacia abajo});\ I_3 = 2.73\ \text{A}}$
+:::
+
+## Resumen
+
+- Nodo: punto donde se unen tres o más cables. Regla de los nodos: lo que entra sale.
+- Lazo: camino cerrado. Regla de los lazos: los cambios de potencial suman cero.
+- Signos: $-IR$ al cruzar un resistor con su corriente, $+\mathcal{E}$ al cruzar una fuente del − al +.
+- Se supone un sentido para cada corriente; si sale negativa, va al revés.
+- Hacen falta tantas ecuaciones como corrientes: un nodo y los lazos que falten.

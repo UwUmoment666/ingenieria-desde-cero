@@ -1,0 +1,147 @@
+# Polinomio de Taylor en una variable
+
+En la lección "Diferenciales y aproximaciones" cambiaste una curva por su recta tangente para estimar valores. Funciona bien muy cerca del punto, pero la recta no sabe que la curva se dobla. En esta lección le añades a la recta un término que copia la curvatura, y obtienes una parábola que se pega mucho más a la curva. Es la herramienta que la Unidad 3 usa para clasificar máximos y mínimos.
+
+## La idea
+
+La recta tangente en $x = a$ tiene el mismo valor y la misma pendiente que la curva en ese punto. Pero la curva puede doblarse hacia arriba o hacia abajo, y la recta no. La segunda derivada mide ese doblez, como viste en la lección "Concavidad, inflexión y criterio de la segunda derivada". Si buscas una parábola con el mismo valor, la misma pendiente **y** la misma segunda derivada que la curva en $a$, esa parábola se dobla igual que la curva y la acompaña un buen trecho.
+
+:::analogia
+Piensa en copiar a mano una carretera que ves desde un avión. Si solo copias dónde está y hacia dónde apunta en un punto, trazas una recta, y a los pocos metros ya te saliste. Si además copias cuánto está girando ahí, trazas un arco, y sigues encima de la carretera bastante más tiempo.
+:::
+
+## Cómo se escribe
+
+El **polinomio de Taylor de grado 1** de $f$ alrededor de $x = a$ es la recta tangente:
+
+$$ P_1(x) = f(a) + f'(a)(x - a) $$
+
+El **de grado 2** le suma un término con la segunda derivada:
+
+$$ P_2(x) = f(a) + f'(a)(x - a) + \frac{f''(a)}{2}(x - a)^2 $$
+
+¿Por qué el $\dfrac{1}{2}$? Deriva $P_2$ dos veces: $P_2'(x) = f'(a) + f''(a)(x - a)$ y $P_2''(x) = f''(a)$. Así $P_2(a) = f(a)$, $P_2'(a) = f'(a)$ y $P_2''(a) = f''(a)$: copia las tres cosas. Sin el $\dfrac{1}{2}$, la segunda derivada de $P_2$ saldría el doble.
+
+Para $x$ cerca de $a$:
+
+$$ f(x) \approx P_2(x) $$
+
+y el error es, en general, mucho más chico que el de $P_1$. No hace falta una fórmula para el error: se ve comparando con el valor exacto, como en los ejemplos.
+
+![El coseno y su polinomio de grado 2 en el 0](fig-polinomio-de-taylor-01.svg)
+<!-- FIGURA:
+Tipo: gráfica, ancho 340.
+Elementos: eje x de −3 a 3 con marcas en −2, −1, 1 y 2. Eje y de −2.2 a 1.5 con marcas en −2, −1 y 1. La curva y = cos x de x = −2.5 a x = 2.5, en línea continua. La parábola y = 1 − x²/2 de x = −2.5 a x = 2.5, en línea discontinua. Un punto negro en (0, 1).
+Valores: las marcas llevan sus números.
+Flechas: ninguna.
+Etiquetas: "x" y "y" junto a la punta de cada eje. "cos x" junto a la curva continua, cerca de (2.3, −0.67), abajo a la derecha. "P₂" junto a la parábola, cerca de (2, −1), a la izquierda.
+-->
+
+En la figura, $P_2(x) = 1 - \dfrac{x^2}{2}$ casi no se distingue del coseno entre $-1$ y $1$; más lejos, se separan. Taylor aproxima bien solo cerca del punto.
+
+:::idea
+$P_2(x) = f(a) + f'(a)(x - a) + \dfrac{f''(a)}{2}(x - a)^2$ tiene en $a$ el mismo valor, la misma pendiente y la misma segunda derivada que $f$. Cerca de $a$, aproxima a $f$ mucho mejor que la recta tangente.
+:::
+
+## Ejemplo guiado
+
+### Ejemplo 1. La exponencial en 0
+
+**Enunciado.** Halla $P_2$ de $f(x) = e^x$ alrededor de $a = 0$ y úsalo para estimar $e^{0.1}$.
+
+**Paso 1. Derivadas en 0.** $f(0) = 1$, $f'(0) = 1$ y $f''(0) = 1$, porque todas las derivadas de $e^x$ son $e^x$.
+
+**Paso 2. Armar.** $P_2(x) = 1 + x + \dfrac{x^2}{2}$.
+
+**Paso 3. Evaluar.** $P_2(0.1) = 1 + 0.1 + 0.005 = 1.105$.
+
+**Comprobación.** La calculadora da $e^{0.1} \approx 1.10517$. El error de $P_2$ es de unas 2 diezmilésimas; el de la recta, $P_1(0.1) = 1.1$, es de unas 5 milésimas, 30 veces más.
+
+**Respuesta:** $\boxed{P_2(x) = 1 + x + \dfrac{x^2}{2}, \quad e^{0.1} \approx 1.105}$
+
+### Ejemplo 2. Una raíz cuadrada
+
+**Enunciado.** Estima $\sqrt{4.1}$ con $P_1$ y con $P_2$ de $f(x) = \sqrt{x}$ alrededor de $a = 4$.
+
+**Paso 1. Derivadas.** $f'(x) = \dfrac{1}{2\sqrt{x}}$ y $f''(x) = -\dfrac{1}{4x\sqrt{x}}$. En 4: $f(4) = 2$, $f'(4) = \dfrac{1}{4}$ y $f''(4) = -\dfrac{1}{32}$.
+
+**Paso 2. Armar.** $P_1(x) = 2 + \dfrac{x - 4}{4}$ y $P_2(x) = 2 + \dfrac{x - 4}{4} - \dfrac{(x - 4)^2}{64}$.
+
+**Paso 3. Evaluar con $x - 4 = 0.1$.** $P_1 = 2 + 0.025 = 2.025$ y $P_2 = 2.025 - \dfrac{0.01}{64} = 2.02484375$.
+
+**Comprobación.** $\sqrt{4.1} \approx 2.0248457$. $P_1$ acierta tres decimales y $P_2$, seis. El término nuevo es negativo porque $\sqrt{x}$ se dobla hacia abajo: la recta tangente queda por encima de la curva.
+
+**Respuesta:** $\boxed{P_1(4.1) = 2.025, \quad P_2(4.1) = 2.02484375}$
+
+## Errores comunes
+
+:::cuidado
+- **Olvidar el $\dfrac{1}{2}$.** El término de grado 2 es $\dfrac{f''(a)}{2}(x - a)^2$, no $f''(a)(x - a)^2$.
+- **Evaluar las derivadas en $x$ y no en $a$.** Los coeficientes son números: $f(a)$, $f'(a)$ y $f''(a)$. Lo único que varía es $(x - a)$.
+- **Usar Taylor lejos del punto.** La aproximación es buena cerca de $a$. Para $\cos 2.5$, $P_2$ da $-2.125$, y el coseno no baja de $-1$.
+- **Escribir $x^2$ en lugar de $(x - a)^2$.** Solo con $a = 0$ son lo mismo.
+:::
+
+## En la práctica
+
+:::practica
+Las calculadoras y los computadores calculan senos, exponenciales y raíces con polinomios: sumar y multiplicar es lo único que hacen rápido. Y en física, cuando un ángulo es chico, se cambia $\sin\theta$ por $\theta$ y $\cos\theta$ por $1 - \dfrac{\theta^2}{2}$, que son sus polinomios de Taylor alrededor de 0.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+Halla $P_2$ de $f(x) = \ln x$ alrededor de $a = 1$ y estima $\ln 1.2$.
+
+:::solucion
+**Paso 1.** $f(1) = 0$, $f'(x) = \dfrac{1}{x}$ da $f'(1) = 1$, y $f''(x) = -\dfrac{1}{x^2}$ da $f''(1) = -1$.
+
+**Paso 2.** $P_2(x) = (x - 1) - \dfrac{(x - 1)^2}{2}$.
+
+**Paso 3.** Con $x - 1 = 0.2$: $P_2 = 0.2 - 0.02 = 0.18$.
+
+**Comprobación.** $\ln 1.2 \approx 0.18232$. La recta daría 0.2, con un error 8 veces mayor.
+
+**Respuesta:** $\boxed{P_2(x) = (x - 1) - \dfrac{(x - 1)^2}{2}, \quad \ln 1.2 \approx 0.18}$
+:::
+
+### Ejercicio 2 (nivel 2)
+
+Halla $P_2$ de $f(x) = \cos x$ alrededor de $a = 0$ y estima $\cos 0.2$.
+
+:::solucion
+**Paso 1.** $f(0) = 1$, $f'(0) = -\sin 0 = 0$ y $f''(0) = -\cos 0 = -1$.
+
+**Paso 2.** $P_2(x) = 1 - \dfrac{x^2}{2}$. La recta tangente es horizontal, $P_1(x) = 1$.
+
+**Paso 3.** $P_2(0.2) = 1 - 0.02 = 0.98$.
+
+**Comprobación.** $\cos 0.2 \approx 0.980067$: el error es menos de una diezmilésima. Con $P_1$ el error sería 0.02.
+
+**Respuesta:** $\boxed{\cos 0.2 \approx 0.98}$
+:::
+
+### Ejercicio 3 (nivel 3)
+
+Estima $\sin 31°$ con $P_2$ de $f(x) = \sin x$ alrededor de $a = \dfrac{\pi}{6}$.
+
+:::solucion
+**Paso 1. Pasar a radianes.** $31° = 30° + 1°$, así que $x - a = \dfrac{\pi}{180} \approx 0.0174533$.
+
+**Paso 2. Derivadas en $\dfrac{\pi}{6}$.** $f = \sin\dfrac{\pi}{6} = \dfrac{1}{2}$, $f' = \cos\dfrac{\pi}{6} = \dfrac{\sqrt{3}}{2}$ y $f'' = -\sin\dfrac{\pi}{6} = -\dfrac{1}{2}$.
+
+**Paso 3. Armar.** $P_2(x) = \dfrac{1}{2} + \dfrac{\sqrt{3}}{2}\left(x - \dfrac{\pi}{6}\right) - \dfrac{1}{4}\left(x - \dfrac{\pi}{6}\right)^2$.
+
+**Paso 4. Evaluar.** $0.5 + 0.8660254 \cdot 0.0174533 - 0.25 \cdot 0.0003046 \approx 0.5 + 0.0151150 - 0.0000762 = 0.5150388$.
+
+**Comprobación.** La calculadora en grados da $\sin 31° \approx 0.5150381$: coinciden seis decimales.
+
+**Respuesta:** $\boxed{\sin 31° \approx 0.5150388}$
+:::
+
+## Resumen
+
+- $P_1(x) = f(a) + f'(a)(x - a)$ es la recta tangente.
+- $P_2(x) = P_1(x) + \dfrac{f''(a)}{2}(x - a)^2$ copia además la segunda derivada, y aproxima mucho mejor cerca de $a$.
+- Lejos de $a$, ninguno de los dos sirve.

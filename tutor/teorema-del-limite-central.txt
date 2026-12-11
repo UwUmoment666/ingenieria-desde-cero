@@ -1,0 +1,169 @@
+# Teorema del límite central
+
+La vida de una bombilla es exponencial: muchas fallan pronto y unas pocas duran muchísimo, nada parecido a una campana. Sin embargo, si promedias la vida de 30 bombillas y repites eso muchas veces, los promedios forman una campana casi perfecta. Ese hecho, que vale para casi cualquier población, es el **teorema del límite central**, y es la razón por la que la normal aparece en tantas partes.
+
+## La idea
+
+En "Distribución de la media muestral" la media era normal porque la población lo era. Si la población tiene otra forma, $\bar{X}$ no es exactamente normal. Pero al promediar muchos datos, los valores extremos de unos se compensan con los de otros, y la forma de la población se va borrando: queda una campana centrada en $\mu$ con error estándar $\sigma/\sqrt{n}$.
+
+La figura lo muestra con una simulación. Con $n = 1$ se ve la exponencial tal cual; con $n = 5$ ya hay una joroba, todavía cargada a la izquierda; con $n = 30$ el histograma es casi simétrico.
+
+![Histogramas de medias de muestras exponenciales con n = 1, 5 y 30](fig-teorema-del-limite-central-01.svg)
+
+<!-- FIGURA:
+Tipo: tres histogramas lado a lado, ancho 340.
+Elementos: tres paneles con el mismo eje horizontal "x̄ (h)" de 0 a 3500, marcas cada 1000, y el mismo eje vertical "frecuencia relativa" de 0 a 0.5, marcas cada 0.1. Clases de 250 h, barras contiguas sin relleno de color, con borde continuo. Panel 1, título "n = 1": barras que bajan desde 0.226 en la clase 0 a 250 h: 0.226, 0.169, 0.138, 0.103, 0.082, 0.061, 0.051, 0.036, 0.028, 0.025, 0.018, 0.014, 0.010, 0.009, y siguen bajando hasta casi 0 en 3500. Panel 2, título "n = 5": 0.010, 0.099, 0.214, 0.230, 0.190, 0.122, 0.070, 0.037, 0.014, 0.009, 0.004, 0.002 y casi 0 después. Panel 3, título "n = 30": 0, 0, 0.070, 0.456, 0.387, 0.080, 0.007 y 0 después.
+Valores: frecuencias relativas de 10000 medias por panel, simuladas en R con set.seed(1) (programa en trabajo/verificacion/est-u4/fig-40-01.R). En el panel n = 1, la cola que pasa de 3500 h (cerca del 3 %) no se dibuja. Una línea vertical punteada en x̄ = 1000 en los tres paneles.
+Flechas: ninguna.
+Etiquetas: el título de cada panel arriba; "1000" bajo la línea punteada del primer panel.
+-->
+
+:::analogia
+Es como el ruido de una multitud. Cada persona habla a su manera, unas fuerte y otras bajito, pero el murmullo de cientos de personas juntas suena siempre parecido. Al sumar muchas cosas al azar, lo particular de cada una se pierde.
+:::
+
+## Cómo se escribe
+
+**Teorema del límite central.** Si $X_1, \ldots, X_n$ es una muestra aleatoria de una población con media $\mu$ y desviación estándar $\sigma$, entonces, cuando $n$ es grande,
+
+$$ \bar{X} \text{ es aproximadamente } N\!\left(\mu, \frac{\sigma^2}{n}\right) \qquad Z = \frac{\bar{X} - \mu}{\sigma/\sqrt{n}} \approx \text{normal estándar} $$
+
+sea cual sea la forma de la población. Como la suma es $n\bar{X}$, también la suma es aproximadamente normal, con media $n\mu$ y desviación estándar $\sqrt{n}\,\sigma$.
+
+¿Qué es "$n$ grande"? Una **regla práctica** es $n \ge 30$. Con poblaciones casi simétricas basta menos; con poblaciones muy torcidas puede hacer falta más. Si la población es normal, no hace falta el teorema: $\bar{X}$ es normal con cualquier $n$.
+
+:::idea
+Con $n$ grande (regla práctica $n \ge 30$), $\bar{X}$ es aproximadamente normal con media $\mu$ y error estándar $\sigma/\sqrt{n}$, cualquiera que sea la población. La suma también: media $n\mu$ y desviación $\sqrt{n}\,\sigma$.
+:::
+
+## Ejemplo guiado
+
+**Enunciado.** La vida de unas bombillas es exponencial con media 1000 h. Se prueban 36. Calcula la probabilidad de que su vida media no llegue a 900 h, y compárala con la de que una sola bombilla no llegue a 900 h.
+
+**Paso 1.** En la exponencial, $\sigma = \mu = 1000$ h. Con $n = 36 \ge 30$, $\bar{X}$ es aproximadamente normal con error estándar $1000/6 \approx 166.67$ h.
+
+**Paso 2.** $z = (900 - 1000)/166.67 = -0.60$. $P(\bar{X} < 900) \approx \Phi(-0.60) = 0.2743$.
+
+**Paso 3.** Una sola bombilla no es un promedio: se usa la exponencial, $P(X < 900) = 1 - e^{-0.9} \approx 0.5934$.
+
+**Comprobación.** El promedio de 36 se concentra cerca de 1000 h, así que quedar bajo 900 h es mucho menos probable que para una bombilla sola, que tiene la mayoría de su probabilidad bajo la media.
+
+**Respuesta:** $\boxed{P(\bar{X} < 900) \approx 0.2743}$, frente a $P(X < 900) \approx 0.5934$ para una sola.
+
+## Errores comunes
+
+:::cuidado
+- **Aplicar el teorema a un solo dato.** Habla de la media (o la suma) de muchos datos, no de cada uno.
+- **Decir que la población se vuelve normal.** La población sigue igual; lo que se vuelve normal es la distribución de $\bar{X}$.
+- **Olvidar el $\sqrt{n}$ en la suma.** La suma tiene desviación $\sqrt{n}\,\sigma$, no $n\sigma$.
+- **Tomar $n \ge 30$ como ley.** Es una regla práctica; con poblaciones muy torcidas la aproximación tarda más.
+:::
+
+## En la práctica
+
+:::practica
+Este programa repite 10000 veces el experimento de promediar 30 bombillas. `rexp(30, rate = 1 / 1000)` simula 30 vidas exponenciales, `replicate` repite la cuenta y guarda las 10000 medias. Su promedio y su desviación estándar se comparan con $\mu = 1000$ h y $\sigma/\sqrt{30} \approx 182.57$ h. El teorema es la razón por la que los errores de medición, que suman muchas pequeñas causas, suelen ser normales.
+:::
+
+```r
+set.seed(1)
+medias <- replicate(10000, mean(rexp(30, rate = 1 / 1000)))
+mean(medias)
+sd(medias)
+```
+
+```salida
+[1] 1000.813
+[1] 181.2795
+```
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+Una población tiene $\mu = 50$ y $\sigma = 10$, con forma desconocida. Describe la distribución aproximada de $\bar{X}$ con $n = 100$.
+
+:::solucion
+**Paso 1.** $n = 100 \ge 30$: vale el teorema.
+
+**Paso 2.** Media 50 y error estándar $10/\sqrt{100} = 1$.
+
+**Comprobación.** La forma de la población no importa para esta respuesta.
+
+**Respuesta:** $\boxed{\bar{X} \text{ es aproximadamente } N(50, 1)}$
+:::
+
+### Ejercicio 2 (nivel 2)
+
+Un ascensor soporta 2800 kg. El peso de los usuarios tiene media 75 kg y desviación estándar 12 kg. Si suben 36 personas al azar, calcula la probabilidad de que pasen del límite.
+
+:::solucion
+**Paso 1.** La suma tiene media $36 \cdot 75 = 2700$ kg y desviación $\sqrt{36} \cdot 12 = 72$ kg; por el teorema, es aproximadamente normal.
+
+**Paso 2.** $z = (2800 - 2700)/72 \approx 1.39$. $P = 1 - \Phi(1.39) = 1 - 0.9177 = 0.0823$.
+
+**Comprobación.** Es lo mismo que pedir que el peso medio pase de $2800/36 \approx 77.78$ kg: $z = 2.78/(12/6) = 1.39$.
+
+**Respuesta:** $\boxed{0.0823}$
+:::
+
+### Ejercicio 3 (nivel 2)
+
+Se lanza un dado 30 veces. Un dado tiene $\mu = 3.5$ y $\sigma^2 = 35/12$. Calcula la probabilidad de que la media de los 30 resultados pase de 4.
+
+:::solucion
+**Paso 1.** Error estándar: $\sqrt{(35/12)/30} \approx 0.3118$.
+
+**Paso 2.** $z = (4 - 3.5)/0.3118 \approx 1.60$. $P(\bar{X} > 4) \approx 1 - \Phi(1.60) = 1 - 0.9452 = 0.0548$.
+
+**Comprobación.** Con $z$ sin redondear, 1.6036, R da 0.0544; la diferencia en la última cifra viene de redondear $z$ a dos decimales para la tabla.
+
+**Respuesta:** $\boxed{0.0548}$
+:::
+
+### Ejercicio 4 (nivel 2)
+
+Con la simulación de "En la práctica" se añadió una línea que cuenta qué fracción de las 10000 medias quedó bajo 900 h. Compárala con lo que da el teorema para $n = 30$.
+
+```r
+set.seed(1)
+medias <- replicate(10000, mean(rexp(30, rate = 1 / 1000)))
+mean(medias < 900)
+```
+
+```salida
+[1] 0.3043
+```
+
+:::solucion
+**Paso 1.** Con el teorema: error estándar $1000/\sqrt{30} \approx 182.57$ h, $z = -100/182.57 \approx -0.55$, $\Phi(-0.55) = 0.2912$.
+
+**Paso 2.** La simulación da 0.3043: un 30.43 % de las medias quedó bajo 900 h.
+
+**Comprobación.** Las dos están cerca, pero la simulada es algo mayor: con $n = 30$ el histograma de la figura todavía conserva un poco de la cola de la exponencial. La aproximación es buena, no exacta. El valor exacto existe, porque la media de 30 exponenciales es gamma: `pgamma(900, shape = 30, scale = 1000 / 30)` da 0.3065345, muy cerca de la simulación.
+
+**Respuesta:** teorema $\boxed{0.2912}$; simulación 0.3043.
+:::
+
+### Ejercicio 5 (nivel 3)
+
+Con las bombillas del ejemplo, alguien calcula la probabilidad de que una sola bombilla no llegue a 900 h usando la normal con media 1000 h y desviación 1000 h. ¿Qué número obtiene? ¿Por qué está mal? ¿En qué caso no haría falta el teorema para hablar de un promedio?
+
+:::solucion
+**Paso 1.** Con la normal: $z = -100/1000 = -0.10$ y $\Phi(-0.10) = 0.4602$.
+
+**Paso 2.** Está mal porque el teorema habla de promedios de muchos datos, no de un dato: una bombilla sigue la exponencial, y la probabilidad correcta es $1 - e^{-0.9} \approx 0.5934$. La normal además daría probabilidad a vidas negativas.
+
+**Paso 3.** Si la población fuera normal, el promedio sería normal con cualquier $n$, sin necesidad del teorema.
+
+**Comprobación.** La diferencia entre 0.4602 y 0.5934 es grande: la exponencial tiene la mayoría de su probabilidad bajo la media.
+
+**Respuesta:** obtiene 0.4602; la correcta es $\boxed{0.5934}$; el teorema no hace falta si la población es normal.
+:::
+
+## Resumen
+
+- Con $n$ grande, $\bar{X} \approx N(\mu, \sigma^2/n)$ para cualquier población.
+- La suma es aproximadamente normal con media $n\mu$ y desviación $\sqrt{n}\,\sigma$.
+- Regla práctica: $n \ge 30$; con población normal no hace falta.
+- El teorema habla de promedios y sumas, nunca de un dato solo.

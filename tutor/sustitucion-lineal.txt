@@ -1,0 +1,114 @@
+# Sustitución lineal: y' = f(ax + by + c)
+
+La ecuación $y' = (x + y + 1)^2$ no es separable, ni lineal, ni homogénea. Pero la derecha depende de $x$ y $y$ solo a través de $x + y + 1$. Si le das nombre a esa combinación, la ecuación cambia de cara.
+
+## La idea
+
+Cuando la misma combinación de $x$ y $y$ aparece siempre junta, tratarla como una sola variable simplifica todo. La derivada de esa combinación se escribe con $y'$, y la ecuación nueva solo tiene $u$ y $x$, separados.
+
+:::analogia
+Si en una cuenta aparece siempre "precio más impuesto", conviene llamarlo "total" y trabajar con un solo número en vez de dos.
+:::
+
+## Cómo se escribe
+
+Si la ecuación es $y' = f(ax + by + c)$, con $a$, $b$ y $c$ números dados y $b \neq 0$, haz
+
+$$ u = ax + by + c, \qquad u' = a + b\,y' $$
+
+Como $y' = f(u)$, queda $u' = a + b\,f(u)$, que es separable:
+
+$$ \frac{du}{a + b\,f(u)} = dx $$
+
+:::idea
+Si $y'$ depende solo de $u = ax + by + c$, la sustitución $u' = a + b\,y'$ da $u' = a + b\,f(u)$, separable. Al final cambias $u$ por $ax + by + c$ y despejas $y$.
+:::
+
+Los valores de $u$ donde $a + b\,f(u) = 0$ dan soluciones que se pierden al dividir, igual que en las separables.
+
+## Ejemplo guiado
+
+**Enunciado.** Resuelve $y' = (x + y + 1)^2$.
+
+**Paso 1. Sustitución.** $u = x + y + 1$, $u' = 1 + y' = 1 + u^2$.
+
+**Paso 2. Separa.** $\dfrac{du}{1 + u^2} = dx$, así que $\arctan u = x + c$.
+
+**Paso 3. Despeja.** $u = \tan(x + c)$, y como $y = u - x - 1$:
+
+$$ y = \tan(x + c) - x - 1 $$
+
+**Comprobación.** $y' = \sec^2(x + c) - 1 = \tan^2(x + c)$, y $x + y + 1 = \tan(x + c)$, así que $(x + y + 1)^2 = \tan^2(x + c)$.
+
+**Respuesta:** $\boxed{y = \tan(x + c) - x - 1}$
+
+## Errores comunes
+
+:::cuidado
+- **Confundir las dos $c$.** La $c$ de $ax + by + c$ es un número del enunciado; la de la solución es la constante arbitraria. En los ejercicios la primera siempre es un número, para no mezclarlas.
+- **Escribir $u' = y'$.** Al derivar $u = ax + by + c$ aparece el término $a$: $u' = a + b\,y'$.
+- **Olvidar despejar $y$.** La respuesta va en $x$ y $y$.
+:::
+
+## En la práctica
+
+:::practica
+Este truco es un caso de una idea general: si una combinación de variables aparece siempre junta, conviene renombrarla. La vas a usar en otras materias, por ejemplo cuando una ecuación depende de $x - vt$ en una onda que viaja.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+Resuelve $y' = 1 + e^{y - x}$.
+
+:::solucion
+**Paso 1.** $u = y - x$, $u' = y' - 1 = e^u$.
+
+**Paso 2.** $e^{-u}\,du = dx$, así que $-e^{-u} = x + C$, o $e^{-u} = c - x$ con $c = -C$.
+
+**Paso 3.** $u = -\ln(c - x)$ y $y = x - \ln(c - x)$.
+
+**Comprobación.** $y' = 1 + \dfrac{1}{c - x}$, y $e^{y - x} = e^{-\ln(c - x)} = \dfrac{1}{c - x}$.
+
+**Respuesta:** $\boxed{y = x - \ln(c - x)}$
+:::
+
+### Ejercicio 2 (nivel 2)
+
+Resuelve $y' = (2x + y)^2 - 2$.
+
+:::solucion
+**Paso 1.** $u = 2x + y$, $u' = 2 + y' = u^2$.
+
+**Paso 2.** $\dfrac{du}{u^2} = dx$, así que $-\dfrac1u = x + c$ y $u = -\dfrac{1}{x + c}$.
+
+**Paso 3.** $y = u - 2x = -2x - \dfrac{1}{x + c}$. Al dividir entre $u^2$ se perdió $u = 0$, es decir, $y = -2x$, que también es solución.
+
+**Comprobación.** $y' = -2 + \dfrac{1}{(x + c)^2}$, y $(2x + y)^2 - 2 = \dfrac{1}{(x + c)^2} - 2$.
+
+**Respuesta:** $\boxed{y = -2x - \dfrac{1}{x + c}}$
+:::
+
+### Ejercicio 3 (nivel 3)
+
+Resuelve $y' = \dfrac{1}{x + y}$ con $y(0) = 0$. Deja la solución en forma implícita y compruébala derivando.
+
+:::solucion
+**Paso 1.** $u = x + y$, $u' = 1 + \dfrac1u = \dfrac{u + 1}{u}$.
+
+**Paso 2.** $\dfrac{u}{u + 1}\,du = dx$, y $\dfrac{u}{u + 1} = 1 - \dfrac{1}{u + 1}$. Integra: $u - \ln\lvert u + 1\rvert = x + C$.
+
+**Paso 3.** Con $u = x + y$: $x + y - \ln\lvert x + y + 1\rvert = x + C$, así que $y - \ln\lvert x + y + 1\rvert = C$. Dato: $0 - \ln 1 = C$, así que $C = 0$.
+
+**Comprobación.** Deriva $y = \ln\lvert x + y + 1\rvert$: $y' = \dfrac{1 + y'}{x + y + 1}$, así que $y'(x + y + 1) - y' = 1$ y $y'(x + y) = 1$, que es la ecuación.
+
+**Respuesta:** $\boxed{y = \ln\lvert x + y + 1\rvert}$
+:::
+
+## Resumen
+
+- Si $y' = f(ax + by + c)$, la combinación $u = ax + by + c$ se trata como una sola variable.
+- $u' = a + b\,y'$ convierte la ecuación en $u' = a + b\,f(u)$, separable.
+- Al final se cambia $u$ por la combinación y se despeja $y$, si se puede.
+- Los ceros de $a + b\,f(u)$ dan soluciones que se pierden al dividir.

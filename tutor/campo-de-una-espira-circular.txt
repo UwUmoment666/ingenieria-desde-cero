@@ -1,0 +1,171 @@
+# Campo de una espira circular
+
+Una espira es una vuelta de alambre cerrada. Las espiras circulares están en motores, parlantes y electroimanes, y su campo es la base de casi todo lo que sigue en esta unidad. En esta lección lo calculas sobre el eje de la espira, con el mismo truco de simetría que usaste con el anillo cargado.
+
+## La idea
+
+Mira la espira de frente, con la corriente girando. Cada trozo de alambre crea un campo en el centro, y todos apuntan hacia el mismo lado: si la corriente gira en sentido antihorario, todos salen del papel. Ahí se suman sin cancelarse.
+
+En un punto sobre el eje, fuera del centro, cada trozo da un campo inclinado. La parte de lado se cancela con la del trozo de enfrente, y queda solo la parte a lo largo del eje. Es lo mismo que pasó con el anillo cargado, pero con campo magnético.
+
+El sentido lo da la mano derecha: los dedos doblados siguen la corriente y el pulgar apunta como el campo en el eje.
+
+:::analogia
+Una espira con corriente se porta como un imán pequeño y plano: un lado de la espira es el norte, por donde sale el campo, y el otro es el sur. Si cuelgas una espira con corriente, se orienta con el campo de la Tierra como una brújula.
+:::
+
+![Espira circular con un trozo dl, el punto P sobre el eje y las partes del campo de ese trozo](fig-campo-de-una-espira-circular-01.svg)
+<!-- FIGURA:
+Tipo: diagrama en perspectiva, ancho 340.
+Elementos: la espira, dibujada como una elipse continua vertical (60 unidades de ancho y 140 de alto) a la izquierda. El eje x como una línea horizontal que pasa por el centro de la elipse y sigue hacia la derecha. Un punto negro P sobre el eje, 170 unidades a la derecha del centro. Un trozo marcado con un punto negro pequeño en lo más alto de la elipse. Una línea punteada del trozo a P. Una cota punteada del centro de la espira al trozo de arriba. Desde P, una línea discontinua corta que sigue la recta del trozo a P, solo para la flecha del campo.
+Valores: ninguno.
+Flechas: la corriente del trozo de arriba sale del papel hacia el lector: se dibuja como un círculo pequeño con un punto dentro sobre el trozo, sin otras puntas de flecha sobre la elipse. En P, una flecha discontinua con punta abierta, perpendicular a la línea punteada del trozo a P, inclinada hacia arriba y a la derecha: el campo de ese trozo. Desde el mismo origen en P, dos flechas discontinuas con punta abierta más cortas: una horizontal hacia la derecha, a lo largo del eje, y otra vertical hacia arriba, perpendicular al eje.
+Etiquetas: "I" junto al círculo del trozo, "dl" junto al trozo, "R" junto a la cota, "r" junto a la línea punteada, "x" sobre el eje entre el centro y P, "P" junto al punto, "dB" junto a la flecha inclinada, "a lo largo del eje" junto a la horizontal, "de lado: se cancela" junto a la vertical.
+-->
+
+## Cómo se escribe
+
+### Un trozo
+
+Pon la espira de radio $R$ en el plano perpendicular al eje $x$, con su centro en el origen, y el punto P sobre el eje a una distancia $x$. Todos los trozos están a la misma distancia de P:
+
+$$ r = \sqrt{R^2 + x^2} $$
+
+Cada trozo $dl$ es perpendicular a la recta que lo une con P, así que el seno vale 1, y por la lección "El campo de un trozo de corriente":
+
+$$ dB = \frac{\mu_0}{4\pi}\,\frac{I\,dl}{r^2} $$
+
+### Solo queda la parte del eje
+
+La parte de $dB$ a lo largo del eje es $dB$ por $\dfrac{R}{r}$. La parte de lado se cancela con la del trozo de enfrente. Sumando a lo largo de toda la espira, la suma de los $dl$ es el perímetro, $2\pi R$:
+
+$$ B = \frac{\mu_0 I}{4\pi r^2}\,\frac{R}{r}\,(2\pi R) = \frac{\mu_0 I R^2}{2(R^2 + x^2)^{3/2}} $$
+
+### En el centro y con varias vueltas
+
+En el centro, $x = 0$ y queda:
+
+$$ B = \frac{\mu_0 I}{2R} $$
+
+Si en vez de una vuelta hay $N$ vueltas juntas, cada una aporta lo mismo y el campo se multiplica por $N$.
+
+:::idea
+Sobre el eje de una espira circular de radio $R$, a una distancia $x$ del centro, $B = \dfrac{\mu_0 I R^2}{2(R^2 + x^2)^{3/2}}$, a lo largo del eje y con el sentido de la mano derecha. En el centro, $B = \dfrac{\mu_0 I}{2R}$. Con $N$ vueltas, se multiplica por $N$.
+:::
+
+![Líneas de campo de una espira circular vista de canto](fig-campo-de-una-espira-circular-02.svg)
+<!-- FIGURA:
+Tipo: ilustración, ancho 340.
+Elementos: la espira vista de canto, cortada por el papel: un círculo pequeño con un punto dentro arriba (corriente que sale del papel) y un círculo pequeño con una X dentro abajo (corriente que entra), separados 120 unidades en vertical. El eje como una línea punteada horizontal por el punto medio entre los dos. Líneas de campo continuas: alrededor de cada círculo pequeño, dos lazos cerrados ovalados que lo rodean; entre los dos círculos, una línea recta a lo largo del eje que sigue de un borde al otro del dibujo; y dos líneas más que pasan entre los círculos, cerca del eje, se abren hacia arriba y hacia abajo y vuelven por fuera.
+Valores: ninguno.
+Flechas: cada línea lleva una punta de flecha. Entre los dos círculos, todas apuntan hacia la derecha; por fuera, vuelven hacia la izquierda. Alrededor del círculo de arriba, los lazos giran en sentido antihorario; alrededor del de abajo, en sentido horario.
+Etiquetas: "I saliendo" junto al círculo de arriba, "I entrando" junto al de abajo, "B" junto a la línea del eje, a la derecha.
+-->
+
+## Ejemplo guiado
+
+**Enunciado.** Una espira circular de 5 cm de radio lleva 3 A. ¿Qué campo crea en su centro? ¿Y sobre el eje, a 5 cm del centro?
+
+**Paso 1. En el centro.** $B = \dfrac{\mu_0 I}{2R} = \dfrac{(1.257 \times 10^{-6})(3)}{2(0.05)} = \dfrac{3.771 \times 10^{-6}}{0.1} = 3.771 \times 10^{-5}$ T.
+
+**Paso 2. Sobre el eje.** $R^2 + x^2 = 0.0025 + 0.0025 = 0.005$ m², y $(0.005)^{3/2} = 3.536 \times 10^{-4}$ m³.
+
+**Paso 3.** $B = \dfrac{(1.257 \times 10^{-6})(3)(0.0025)}{2(3.536 \times 10^{-4})} = \dfrac{9.428 \times 10^{-9}}{7.071 \times 10^{-4}} = 1.333 \times 10^{-5}$ T.
+
+**Comprobación.** Con $x = R$, la fórmula da el campo del centro multiplicado por $\dfrac{R^3}{(2R^2)^{3/2}} = \dfrac{1}{2^{3/2}} = 0.3536$: $(3.771 \times 10^{-5})(0.3536) = 1.333 \times 10^{-5}$ T. Coincide, y es menor que en el centro, como debe.
+
+**Respuesta:** $\boxed{\text{centro: } 37.7\ \mu\text{T};\ \text{a 5 cm sobre el eje: } 13.3\ \mu\text{T}}$
+
+## Errores comunes
+
+:::cuidado
+- **Usar la fórmula del alambre recto.** En el centro de una espira es $\dfrac{\mu_0 I}{2R}$, sin $\pi$; la del alambre es $\dfrac{\mu_0 I}{2\pi r}$.
+- **Usar la fórmula del eje en cualquier punto.** Solo vale sobre el eje. Fuera de él el campo no tiene una fórmula sencilla.
+- **Elevar mal.** El denominador es $(R^2 + x^2)^{3/2}$: primero se suma y después se eleva.
+- **Olvidar las vueltas.** Con $N$ vueltas, el campo es $N$ veces el de una.
+:::
+
+## En la práctica
+
+:::practica
+Dos espiras iguales y coaxiales, separadas una distancia igual a su radio y con la misma corriente, forman un par de Helmholtz: entre las dos, el campo es casi igual en todos los puntos cerca del eje. Se usan en laboratorios para tener un campo uniforme, por ejemplo para medir el campo de la Tierra o para probar sensores.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+Un enrollado plano de 20 vueltas y 10 cm de radio lleva 0.5 A. ¿Qué campo hay en su centro?
+
+:::solucion
+**Paso 1.** $B = N\dfrac{\mu_0 I}{2R} = 20\cdot\dfrac{(1.257 \times 10^{-6})(0.5)}{2(0.1)} = 20(3.143 \times 10^{-6}) = 6.285 \times 10^{-5}$ T.
+
+**Comprobación.** Una sola vuelta daría 3.14 μT, y veinte vueltas, veinte veces eso.
+
+**Respuesta:** $\boxed{B = 62.9\ \mu\text{T}}$
+:::
+
+### Ejercicio 2 (nivel 2)
+
+Un alambre forma media circunferencia de 4 cm de radio y lleva 2 A. La corriente llega y se va por dos alambres rectos que apuntan hacia el centro de la circunferencia. ¿Qué campo hay en el centro?
+
+:::solucion
+**Paso 1. Los alambres rectos.** El centro está sobre su recta: cada trozo de ellos apunta hacia el centro, el seno es cero y no aportan nada.
+
+**Paso 2. El arco.** Cada trozo del arco aporta lo mismo que en una espira completa, y todos hacia el mismo lado. Por simetría, media espira da la mitad del campo: $B = \dfrac{1}{2}\cdot\dfrac{\mu_0 I}{2R} = \dfrac{(1.257 \times 10^{-6})(2)}{4(0.04)} = 1.571 \times 10^{-5}$ T.
+
+**Comprobación.** La espira completa daría $\dfrac{(1.257 \times 10^{-6})(2)}{0.08} = 3.143 \times 10^{-5}$ T, el doble.
+
+**Respuesta:** $\boxed{B = 15.7\ \mu\text{T}}$
+:::
+
+### Ejercicio 3 (nivel 2)
+
+Sobre el eje, a una distancia del centro igual al radio, ¿qué fracción del campo del centro queda?
+
+:::solucion
+**Paso 1.** La razón entre el campo en $x$ y el del centro es $\dfrac{R^3}{(R^2 + x^2)^{3/2}}$.
+
+**Paso 2.** Con $x = R$: $\dfrac{R^3}{(2R^2)^{3/2}} = \dfrac{1}{2^{3/2}} = 0.3536$.
+
+**Comprobación.** En el ejemplo, $\dfrac{13.33}{37.71} = 0.3535$.
+
+**Respuesta:** $\boxed{0.354}$
+:::
+
+### Ejercicio 4 (nivel 2)
+
+¿A qué distancia del centro, sobre el eje, el campo baja a la mitad del campo del centro?
+
+:::solucion
+**Paso 1.** Hay que resolver $\dfrac{R^3}{(R^2 + x^2)^{3/2}} = \dfrac{1}{2}$, o sea, $\left(1 + \dfrac{x^2}{R^2}\right)^{3/2} = 2$.
+
+**Paso 2.** Elevando a $\dfrac{2}{3}$: $1 + \dfrac{x^2}{R^2} = 2^{2/3} = 1.587$, así que $\dfrac{x^2}{R^2} = 0.5874$ y $\dfrac{x}{R} = 0.7664$.
+
+**Comprobación.** $(1 + 0.5874)^{3/2} = 1.587^{1.5} = 2.000$.
+
+**Respuesta:** $\boxed{x = 0.766R}$
+:::
+
+### Ejercicio 5 (nivel 3)
+
+Dos espiras de 10 cm de radio están sobre el mismo eje, separadas 10 cm, y llevan 1 A cada una en el mismo sentido de giro. ¿Qué campo hay en el punto medio entre ellas?
+
+:::solucion
+**Paso 1.** El punto medio está a $x = 0.05$ m de cada espira. $R^2 + x^2 = 0.01 + 0.0025 = 0.0125$ m², y $(0.0125)^{3/2} = 1.398 \times 10^{-3}$ m³.
+
+**Paso 2. Una espira.** $B_1 = \dfrac{(1.257 \times 10^{-6})(1)(0.01)}{2(1.398 \times 10^{-3})} = \dfrac{1.257 \times 10^{-8}}{2.795 \times 10^{-3}} = 4.497 \times 10^{-6}$ T.
+
+**Paso 3. Las dos.** Con el mismo sentido de giro, las dos dan campo hacia el mismo lado del eje: $B = 2(4.497 \times 10^{-6}) = 8.994 \times 10^{-6}$ T.
+
+**Comprobación.** Cada espira da menos que en su centro, $\dfrac{(1.257 \times 10^{-6})(1)}{0.2} = 6.285 \times 10^{-6}$ T, porque el punto está fuera de él. Es el par de Helmholtz de En la práctica.
+
+**Respuesta:** $\boxed{B = 8.99\ \mu\text{T}}$
+:::
+
+## Resumen
+
+- En el eje de una espira, las partes de lado del campo se cancelan y queda la del eje.
+- Sobre el eje: $B = \dfrac{\mu_0 I R^2}{2(R^2 + x^2)^{3/2}}$; en el centro, $B = \dfrac{\mu_0 I}{2R}$.
+- El sentido lo da la mano derecha: dedos con la corriente, pulgar con el campo.
+- Con $N$ vueltas, el campo se multiplica por $N$.

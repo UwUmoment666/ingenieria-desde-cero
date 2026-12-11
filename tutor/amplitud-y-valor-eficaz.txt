@@ -1,0 +1,128 @@
+# Amplitud y valor eficaz
+
+El generador de la lección "Generador de corriente alterna" da un voltaje que es un seno: sube, baja, cambia de signo y vuelve. Para trabajar con él hacen falta unos pocos números: qué tan alto llega, qué tan rápido se repite y cuánto vale "en promedio" para calentar o mover cosas. Ese último es el valor eficaz, y es el que leen los multímetros y el que se anota en los aparatos.
+
+## La idea
+
+Un voltaje alterno se escribe $v(t) = V_m\sin\omega t$. El número más alto que alcanza es la amplitud, $V_m$. Cada período $T$ se repite, y en un segundo se repite $f$ veces.
+
+El promedio simple del seno en un período es cero: lo que sube, lo baja. Pero un resistor se calienta igual con corriente en un sentido que en el otro, así que el promedio simple no sirve para la energía. Lo que importa es el promedio del cuadrado, porque la potencia en un resistor es $\dfrac{v^2}{R}$.
+
+El valor eficaz es el voltaje continuo que daría en un resistor la misma potencia media que el voltaje alterno. Para un seno vale $\dfrac{V_m}{\sqrt{2}}$, un 70.7 % de la amplitud.
+
+:::analogia
+Piensa en un columpio. Su posición promedio es el punto de en medio, pero eso no dice nada de cuánto se mueve. Para medir "cuánto columpio hay", sirve más un número que crezca con lo lejos que llega en cualquier sentido. El valor eficaz es ese número para un voltaje que va y vuelve.
+:::
+
+![Voltaje senoidal con su amplitud, su período y la línea del valor eficaz](fig-amplitud-y-valor-eficaz-01.svg)
+<!-- FIGURA:
+Tipo: gráfica, ancho 340.
+Elementos: eje horizontal t y eje vertical v, con el origen a la izquierda a media altura. Una curva continua senoidal que empieza en el origen subiendo y completa dos ciclos. Una línea punteada horizontal a la altura del primer máximo, desde el eje vertical hasta ese máximo. Una línea discontinua horizontal, de lado a lado de la gráfica, a 0.707 de la altura del máximo. Una cota punteada con marca corta en cada extremo, sobre la curva, entre el primer y el segundo máximo.
+Valores: marca "Vm" en el eje vertical, a la altura de la línea punteada; marca "−Vm" a la misma distancia por debajo del eje horizontal; marca "Vef" en el eje vertical, a la altura de la línea discontinua.
+Flechas: ninguna.
+Etiquetas: "t" al final del eje horizontal, "v" al final del eje vertical, "T" junto a la cota. En Vm, m como subíndice; en Vef, ef como subíndice.
+-->
+
+## Cómo se escribe
+
+### Amplitud, frecuencia y período
+
+$$ v(t) = V_m\sin\omega t $$
+
+$V_m$ es la amplitud, siempre positiva. La frecuencia angular $\omega$ en rad/s, la frecuencia $f$ en Hz y el período $T$ en s se relacionan así:
+
+$$ \omega = 2\pi f \qquad T = \frac{1}{f} $$
+
+### Valor eficaz
+
+La potencia en un resistor es $p = \dfrac{v^2}{R} = \dfrac{V_m^2}{R}\sin^2\omega t$. Como $\sin^2 x = \dfrac{1 - \cos 2x}{2}$, la identidad de la lección "Integrales de potencias de seno y coseno" de Cálculo de una variable, y el coseno promedia cero en un período, el promedio de $\sin^2\omega t$ es $\dfrac{1}{2}$. La potencia media es
+
+$$ P = \frac{V_m^2}{2R} $$
+
+Un voltaje continuo $V_{\text{ef}}$ daría $\dfrac{V_{\text{ef}}^2}{R}$. Igualando:
+
+$$ V_{\text{ef}} = \frac{V_m}{\sqrt{2}} \qquad I_{\text{ef}} = \frac{I_m}{\sqrt{2}} $$
+
+Con valores eficaces, la potencia media en un resistor se calcula igual que en continua: $P = \dfrac{V_{\text{ef}}^2}{R} = I_{\text{ef}}^2 R$.
+
+:::idea
+Un voltaje alterno $v = V_m\sin\omega t$ tiene amplitud $V_m$, frecuencia $f = \dfrac{\omega}{2\pi}$ y período $T = \dfrac{1}{f}$. Su valor eficaz, $V_{\text{ef}} = \dfrac{V_m}{\sqrt{2}}$, es el voltaje continuo que da la misma potencia media en un resistor.
+:::
+
+## Ejemplo guiado
+
+**Enunciado.** Supón que un tomacorriente da 120 V eficaces a 60 Hz. ¿Cuál es la amplitud, la frecuencia angular y el período?
+
+**Paso 1. Amplitud.** $V_m = \sqrt{2}\,V_{\text{ef}} = (1.414)(120) = 169.7$ V.
+
+**Paso 2. Frecuencia angular.** $\omega = 2\pi(60) = 377.0$ rad/s.
+
+**Paso 3. Período.** $T = \dfrac{1}{60} = 0.01667$ s.
+
+**Comprobación.** $\dfrac{169.7}{\sqrt{2}} = 120.0$ V, y en un período el ángulo avanza $\omega T = 2\pi(60)\cdot\dfrac{1}{60} = 2\pi$ rad, una vuelta.
+
+**Respuesta:** $\boxed{V_m = 170\ \text{V},\ \omega = 377\ \text{rad/s},\ T = 16.7\ \text{ms}}$
+
+## Errores comunes
+
+:::cuidado
+- **Pensar que los 120 V del tomacorriente son el máximo.** Son el valor eficaz; el voltaje llega a unos 170 V.
+- **Usar $V_{\text{ef}} = \dfrac{V_m}{\sqrt{2}}$ para cualquier forma de onda.** Vale para un seno. Una onda cuadrada o triangular tiene otro valor.
+- **Promediar el voltaje para la potencia.** El promedio de un seno es cero; la potencia usa el promedio del cuadrado.
+- **Confundir $\omega$ con $f$.** $\omega$ va en rad/s y es $2\pi$ veces $f$.
+:::
+
+## En la práctica
+
+:::practica
+Cuando un multímetro en la escala de alterna marca 120 V, marca el valor eficaz. Los aparatos se diseñan con ese número, porque es el que dice cuánto se calientan. Pero el aislamiento de los cables tiene que aguantar la amplitud, unos 170 V, que es el voltaje más alto que de verdad aparece.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+Un voltaje alterno tiene 10 V de amplitud. ¿Cuál es su valor eficaz?
+
+:::solucion
+**Paso 1.** $V_{\text{ef}} = \dfrac{10}{\sqrt{2}} = \dfrac{10}{1.414} = 7.071$ V.
+
+**Comprobación.** $(7.071)(1.414) = 10.00$ V.
+
+**Respuesta:** $\boxed{V_{\text{ef}} = 7.07\ \text{V}}$
+:::
+
+### Ejercicio 2 (nivel 2)
+
+Un resistor de 100 Ω está conectado a 120 V eficaces. ¿Qué potencia media consume?
+
+:::solucion
+**Paso 1.** $P = \dfrac{V_{\text{ef}}^2}{R} = \dfrac{(120)^2}{100} = \dfrac{1.44 \times 10^{4}}{100}$.
+
+**Paso 2.** $P = 144$ W.
+
+**Comprobación.** Con la amplitud: $\dfrac{V_m^2}{2R} = \dfrac{(169.7)^2}{200} = 144.0$ W.
+
+**Respuesta:** $\boxed{P = 144\ \text{W}}$
+:::
+
+### Ejercicio 3 (nivel 2)
+
+Con el voltaje del ejemplo, $v = 169.7\sin(377t)$ V, ¿cuánto vale el voltaje en $t = 2$ ms?
+
+:::solucion
+**Paso 1.** El ángulo es $\omega t = (377)(0.002) = 0.754$ rad. Ojo: en radianes, no en grados.
+
+**Paso 2.** $\sin(0.754) = 0.6846$, y $v = (169.7)(0.6846) = 116.2$ V.
+
+**Comprobación.** 2 ms es menos de un cuarto de período (4.17 ms), así que el voltaje todavía sube y no llega a la amplitud: 116 V está entre 0 y 170 V.
+
+**Respuesta:** $\boxed{v = 116\ \text{V}}$
+:::
+
+## Resumen
+
+- Un voltaje alterno es $v = V_m\sin\omega t$, con amplitud $V_m$.
+- $\omega = 2\pi f$ y $T = \dfrac{1}{f}$.
+- Valor eficaz de un seno: $V_{\text{ef}} = \dfrac{V_m}{\sqrt{2}}$, $I_{\text{ef}} = \dfrac{I_m}{\sqrt{2}}$.
+- Con valores eficaces, la potencia media en un resistor es $\dfrac{V_{\text{ef}}^2}{R} = I_{\text{ef}}^2 R$.

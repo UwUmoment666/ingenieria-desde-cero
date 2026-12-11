@@ -1,0 +1,356 @@
+# Nodos y mallas con fuentes dependientes
+
+Hasta ahora, todas las fuentes de los circuitos que resolviste con nodos o con mallas eran independientes: su valor era un número. En esta lección aparecen las fuentes dependientes, cuyo valor lo marca otra cantidad del mismo circuito. Los dos métodos siguen sirviendo tal cual. Solo se añade un paso.
+
+## La idea
+
+Una fuente dependiente vale su ganancia por su cantidad de control, como $2\,I_x$ o $2\,V_x$. Al escribir la ecuación de un nodo o de una malla, la tratas como a cualquier fuente: pones su valor donde toca. La diferencia es que ese valor no es un número, sino una expresión con una letra, $I_x$ o $V_x$.
+
+Esa letra es una incógnita de más, y no es ni un voltaje de nodo ni una corriente de malla. Para quitarla, escribes la cantidad de control con las incógnitas del método. Esa es la ecuación de control. La cambias en las demás ecuaciones y sigues como siempre.
+
+:::analogia
+Una receta dice "pon el doble de sal que de azúcar". Con esa línea sola no puedes pesar la sal: primero tienes que ir a la línea que dice cuánta azúcar lleva. La línea de la sal hace el papel de la fuente dependiente, y la línea del azúcar hace el papel de la ecuación de control.
+:::
+
+![Un circuito con una fuente de voltaje de 12 V, dos resistores y una fuente de corriente dependiente que vale dos veces la corriente I_x de R_1](fig-nodos-y-mallas-con-fuentes-dependientes-01.svg)
+<!-- FIGURA:
+Tipo: circuito rectangular con dos ventanas, con una flecha de corriente, las letras de dos nodos y el símbolo del nodo de referencia debajo. Mide 340 unidades de ancho. No lleva arcos de corriente de malla, arco de recorrido ni signos de polaridad fuera de la fuente de voltaje.
+Elementos: cuatro elementos. En el lado izquierdo del rectángulo, una fuente de voltaje independiente vertical (círculo con el signo + dentro, en su mitad superior, y el signo − dentro, en su mitad inferior). En el lado superior, un solo resistor horizontal (zigzag), R_1, en la mitad izquierda, colocado hacia la derecha de esa mitad, de modo que entre la esquina superior izquierda y el extremo izquierdo de R_1 queda un tramo de cable con largo suficiente para una flecha; la mitad derecha del lado superior es cable recto, sin elementos. En el centro, un resistor vertical, R_2, que va del lado superior al lado inferior y divide el rectángulo en dos ventanas. En el lado derecho del rectángulo, una fuente de corriente dependiente vertical (rombo con una flecha dentro). El lado inferior es un cable recto, sin elementos. Uniones: el extremo superior de la fuente de voltaje se une con un cable, pasando por la esquina superior izquierda, al extremo izquierdo de R_1. El extremo derecho de R_1 llega a un punto negro de unión, situado en el lado superior, en la misma vertical que R_2. De ese punto negro salen dos tramos de cable: uno hacia abajo, hasta el extremo superior de R_2, y otro hacia la derecha, que sigue por el lado superior, pasa por la esquina superior derecha y baja hasta el extremo superior de la fuente de corriente dependiente. Los extremos inferiores de las dos fuentes y de R_2 se unen por el cable inferior, que va de la esquina inferior izquierda a la esquina inferior derecha y tiene un punto negro de unión donde llega R_2. Hay dos puntos negros en total, los dos en la misma vertical que R_2. Símbolo del nodo de referencia: del punto negro de abajo baja un tramo corto de cable vertical, por fuera del rectángulo, que termina en tres rayas horizontales, una debajo de otra y cada una más corta que la de arriba, centradas en ese tramo. Todo el cable inferior es el nodo de referencia.
+Valores: la fuente de voltaje lleva a su izquierda el rótulo "12 V". La fuente de corriente dependiente lleva a su derecha el rótulo "2 I_x": el 2 es la ganancia, la I es una letra de cantidad y la x es un subíndice. "R_1" debajo de su resistor. "R_2" a la derecha de su resistor, a la altura de la mitad del resistor. En los dos resistores, el número es un subíndice. Ningún resistor lleva su valor en ohmios en la figura: los valores están en el enunciado.
+Flechas: dos. La de la fuente de corriente dependiente es la que va dentro de su rombo: es vertical y apunta hacia arriba (su corriente entra al nodo b); esa rama no lleva otra flecha encima del cable. La otra es la flecha de la corriente de control, encima del tramo del cable superior que va de la esquina superior izquierda al extremo izquierdo de R_1; apunta hacia la derecha (sale del nodo a y entra a R_1 por la izquierda); lleva encima el rótulo "I_x", donde la I es una letra de cantidad y la x es un subíndice.
+Etiquetas: todas en horizontal. Las letras de dos nodos: "a" junto a la esquina superior izquierda, por fuera del rectángulo, y "b" encima del punto negro de arriba. La letra "a" va un renglón más arriba que el rótulo "I_x", para que no se lea junto a él. El nodo de referencia no lleva letra, y su símbolo no lleva rótulo.
+-->
+
+## Cómo se escribe
+
+### La ecuación de control
+
+La cantidad de control está marcada en la figura, con su flecha si es una corriente o con su polaridad si es un voltaje. De esa marca sale el signo de la ecuación de control.
+
+En el análisis nodal, las incógnitas son voltajes de nodo:
+
+- Un voltaje de control es una diferencia de voltajes de nodo, con el nodo del signo + primero.
+- Una corriente de control es la corriente de un resistor. Va primero el voltaje del nodo de donde sale la flecha.
+
+$$ V_x = V_a - V_b \qquad I_x = \frac{V_a - V_b}{R} $$
+
+En el análisis de mallas, las incógnitas son corrientes de malla:
+
+- Una corriente de control es una corriente de malla, o la diferencia de dos si la rama es compartida. Va primero la malla que pasa por la rama en el sentido de la flecha.
+- Un voltaje de control es el de un resistor: su resistencia por la corriente que entra por el terminal marcado con +.
+
+$$ I_x = I_1 - I_2 \qquad V_x = R \cdot (I_1 - I_2) $$
+
+En las cuatro fórmulas, $V_x$ e $I_x$ son las cantidades de control, $V_a$ y $V_b$ son voltajes de nodo, en voltios (V), $I_1$ e $I_2$ son corrientes de malla, en amperios (A), y $R$ es la resistencia del elemento donde se mide el control, en ohmios (Ω). Si un extremo es el nodo de referencia, o si la rama es de una sola malla, el segundo término no está.
+
+:::idea
+Una fuente dependiente se escribe en las ecuaciones de nodo o de malla como una fuente cualquiera, con su expresión en lugar de un número. Después se añade la ecuación de control: la cantidad de control escrita con voltajes de nodo o con corrientes de malla.
+:::
+
+### Los pasos
+
+1. Escribe las ecuaciones del método como siempre. Donde iría el valor de la fuente, pon su expresión: $2\,I_x$, $2\,V_x$.
+2. Escribe la ecuación de control, mirando la flecha o la polaridad marcada.
+3. Cambia la cantidad de control por lo que dice esa ecuación.
+4. Resuelve. Al final, calcula la cantidad de control y el valor de la fuente.
+
+### Qué sigue valiendo
+
+Todo lo de las cuatro lecciones anteriores. Una fuente de voltaje dependiente entre dos nodos que no son el de referencia forma un supernodo, y su ecuación de la fuente lleva la expresión. Una fuente de corriente dependiente en el borde fija la corriente de su malla, también con la expresión.
+
+## Ejemplo guiado
+
+### Ejemplo 1. Nodos, con una fuente de corriente dependiente
+
+**Enunciado.** En el circuito de la primera figura, $R_1$ es de 3 kΩ y $R_2$ es de 1 kΩ. La fuente dependiente es una fuente de corriente controlada por una corriente, y vale $2\,I_x$. Calcula $V_b$ y el valor de la fuente dependiente.
+
+**Paso 1. Anota lo que conoces.** La fuente de 12 V tiene el terminal − en el nodo de referencia y el terminal + en $a$: $V_a = 12\ \text{V}$. La incógnita es $V_b$.
+
+**Paso 2. Escribe la ley de corrientes de Kirchhoff (LCK) en el nodo $b$.** Llegan $R_1$, $R_2$ y la fuente dependiente. Su flecha entra al nodo, así que va con signo −, igual que una fuente de corriente independiente.
+
+$$ \frac{V_b - 12\ \text{V}}{3\ \text{k}\Omega} + \frac{V_b}{1\ \text{k}\Omega} - 2\,I_x = 0\ \text{mA} $$
+
+**Paso 3. Escribe la ecuación de control.** $I_x$ es la corriente de $R_1$, y su flecha sale del nodo $a$. Va primero el voltaje de $a$:
+
+$$ I_x = \frac{V_a - V_b}{R_1} = \frac{12\ \text{V} - V_b}{3\ \text{k}\Omega} $$
+
+**Paso 4. Cambia $I_x$ en la ecuación del nodo.** Solo con los números. Con los voltajes en voltios y las resistencias en kiloohmios, cada término sale en miliamperios.
+
+$$ \frac{V_b - 12}{3} + V_b - 2 \cdot \frac{12 - V_b}{3} = 0 $$
+
+**Paso 5. Despeja.** Multiplica todo por 3 y abre los paréntesis. Cuidado con el signo del último: menos por menos da más.
+
+$$ (V_b - 12) + 3\,V_b - 2 \cdot (12 - V_b) = 0 $$
+
+$$ V_b - 12 + 3\,V_b - 24 + 2\,V_b = 0 \qquad 6\,V_b = 36 \qquad V_b = 6\ \text{V} $$
+
+**Paso 6. Calcula la cantidad de control y la fuente.** Voltios entre kiloohmios da miliamperios.
+
+$$ I_x = \frac{12\ \text{V} - 6\ \text{V}}{3\ \text{k}\Omega} = 2\ \text{mA} \qquad 2\,I_x = 2 \cdot 2\ \text{mA} = 4\ \text{mA} $$
+
+**Comprobación.** Primero, la LCK en $b$. Entran 2 mA por $R_1$ y 4 mA por la fuente dependiente. Por $R_2$ salen $\dfrac{6\ \text{V}}{1\ \text{k}\Omega} = 6\ \text{mA}$. Entra lo mismo que sale.
+
+Después, las potencias. La fuente dependiente tiene 6 V, con el + arriba, y su flecha sale por ese terminal: $P = -6\ \text{V} \cdot 4\ \text{mA} = -24\ \text{mW}$, entrega 24 mW. Por la fuente de 12 V pasa $I_x$, que sale por su terminal +: $P = -12\ \text{V} \cdot 2\ \text{mA} = -24\ \text{mW}$, entrega 24 mW. Los resistores disipan $6\ \text{V} \cdot 2\ \text{mA} = 12\ \text{mW}$ y $6\ \text{V} \cdot 6\ \text{mA} = 36\ \text{mW}$. Se entregan 48 mW y se absorben 48 mW.
+
+**Respuesta:** $\boxed{V_b = 6\ \text{V}}$ y $\boxed{2\,I_x = 4\ \text{mA}}$
+
+### Ejemplo 2. Mallas, con una fuente de voltaje dependiente
+
+**Enunciado.** En el circuito de la figura, $R_1$ es de 1 kΩ, $R_2$ es de 4 kΩ y $R_3$ es de 4 kΩ. La fuente dependiente es una fuente de voltaje controlada por un voltaje, y vale $2\,V_x$. Calcula $I_1$, $I_2$ y el valor de la fuente dependiente.
+
+![Un circuito con una fuente de voltaje de 16 V, tres resistores y una fuente de voltaje dependiente que vale dos veces el voltaje V_x de R_1, con las corrientes de malla I_1 e I_2](fig-nodos-y-mallas-con-fuentes-dependientes-02.svg)
+<!-- FIGURA:
+Tipo: circuito rectangular con dos ventanas, con un arco de corriente de malla dentro de cada ventana y la polaridad de un voltaje marcada sobre un resistor. Mide 340 unidades de ancho. No lleva flechas de corriente encima de los cables, letras de nodos, símbolo del nodo de referencia ni contorno alguno.
+Elementos: cinco elementos. En el lado izquierdo del rectángulo, una fuente de voltaje independiente vertical (círculo con el signo + dentro, en su mitad superior, y el signo − dentro, en su mitad inferior). En el lado superior hay dos resistores horizontales (zigzag): R_1 en la mitad izquierda y R_3 en la mitad derecha. En el centro, un resistor vertical, R_2, que va del lado superior al lado inferior y divide el rectángulo en dos ventanas. En el lado derecho del rectángulo, una fuente de voltaje dependiente vertical (rombo con el signo + dentro, en su mitad superior, y el signo − dentro, en su mitad inferior). El lado inferior es un cable recto, sin elementos. Uniones: el extremo superior de la fuente independiente se une con un cable, pasando por la esquina superior izquierda, al extremo izquierdo de R_1. El extremo derecho de R_1, el extremo izquierdo de R_3 y el extremo superior de R_2 se unen en un punto negro de unión, situado en el lado superior, en la misma vertical que R_2. El extremo derecho de R_3 se une con un cable, pasando por la esquina superior derecha, al extremo superior de la fuente dependiente. Los extremos inferiores de las dos fuentes y de R_2 se unen por el cable inferior, que va de la esquina inferior izquierda a la esquina inferior derecha y tiene un punto negro de unión donde llega R_2. Hay dos puntos negros en total, los dos en la misma vertical que R_2.
+Valores: la fuente independiente lleva a su izquierda el rótulo "16 V". La fuente dependiente lleva a su derecha el rótulo "2 V_x": el 2 es la ganancia, la V es una letra de cantidad y la x es un subíndice. "R_1" y "R_3" debajo de sus resistores, pegados a ellos, sin tocar los arcos. "R_2" a la derecha de su resistor, a la altura del tercio superior del resistor, para que no toque el arco de la ventana derecha. En los tres resistores, el número es un subíndice. Ningún resistor lleva su valor en ohmios en la figura: los valores están en el enunciado.
+Flechas: dos arcos de corriente de malla, uno centrado dentro de cada ventana. Cada uno es un arco de línea continua, casi un círculo completo, con una punta de flecha en su extremo, que gira en sentido horario. No tocan ningún elemento, cable ni rótulo. El arco de la ventana izquierda lleva en su centro el rótulo "I_1" y el de la ventana derecha lleva en su centro el rótulo "I_2": la I es una letra de cantidad y el número es un subíndice. No hay flechas encima de los cables.
+Etiquetas: todas en horizontal. Los signos de polaridad del voltaje de control van encima de R_1: el signo + sobre su terminal izquierdo y el signo − sobre su terminal derecho, con el texto "V_x" entre ambos, donde la V es una letra de cantidad y la x es un subíndice. Las ventanas no llevan los textos "malla 1" ni "malla 2".
+-->
+
+**Paso 1. Escribe la ley de voltajes de Kirchhoff (LVK) en la malla 1.** Entras a la fuente de 16 V por su terminal −. $R_1$ es solo de esta malla y $R_2$ tiene al otro lado la malla 2.
+
+$$ -16\ \text{V} + 1\ \text{k}\Omega \cdot I_1 + 4\ \text{k}\Omega \cdot (I_1 - I_2) = 0\ \text{V} $$
+
+Solo con los números, con las resistencias en kiloohmios y las corrientes en miliamperios, cada término sale en voltios. Abre el paréntesis, junta términos y pasa el 16 al otro lado:
+
+$$ 5\,I_1 - 4\,I_2 = 16 $$
+
+**Paso 2. Escribe la LVK en la malla 2.** Pasas por $R_2$, por $R_3$ y bajas por la fuente dependiente, a la que entras por su terminal +: va con signo +, igual que una fuente de voltaje independiente.
+
+$$ 4\ \text{k}\Omega \cdot (I_2 - I_1) + 4\ \text{k}\Omega \cdot I_2 + 2\,V_x = 0\ \text{V} $$
+
+**Paso 3. Escribe la ecuación de control.** $V_x$ es el voltaje de $R_1$, con el signo + en su terminal izquierdo. $I_1$ entra a $R_1$ por ese terminal, así que no hay signo menos:
+
+$$ V_x = R_1 \cdot I_1 = 1\ \text{k}\Omega \cdot I_1 $$
+
+Solo con los números, $V_x = I_1$.
+
+**Paso 4. Cambia $V_x$ en la ecuación de la malla 2.** Solo con los números:
+
+$$ 4 \cdot (I_2 - I_1) + 4\,I_2 + 2\,I_1 = 0 $$
+
+Abre el paréntesis y junta términos:
+
+$$ -2\,I_1 + 8\,I_2 = 0 \qquad I_1 = 4\,I_2 $$
+
+**Paso 5. Resuelve.** Cambia $I_1$ por $4\,I_2$ en la ecuación del paso 1:
+
+$$ 5 \cdot (4\,I_2) - 4\,I_2 = 16 \qquad 16\,I_2 = 16 \qquad I_2 = 1\ \text{mA} $$
+
+Y entonces $I_1 = 4 \cdot 1\ \text{mA} = 4\ \text{mA}$.
+
+**Paso 6. Calcula la cantidad de control y la fuente.** Kiloohmios por miliamperios da voltios.
+
+$$ V_x = 1\ \text{k}\Omega \cdot 4\ \text{mA} = 4\ \text{V} \qquad 2\,V_x = 2 \cdot 4\ \text{V} = 8\ \text{V} $$
+
+**Comprobación.** Primero, la LVK en la malla 2 con los resultados: $4\ \text{k}\Omega \cdot (1\ \text{mA} - 4\ \text{mA}) + 4\ \text{k}\Omega \cdot 1\ \text{mA} + 8\ \text{V} = -12\ \text{V} + 4\ \text{V} + 8\ \text{V} = 0\ \text{V}$.
+
+Después, las potencias. Por la fuente dependiente pasa $I_2$, que entra por su terminal +: $P = 8\ \text{V} \cdot 1\ \text{mA} = 8\ \text{mW}$, absorbe 8 mW. Por la fuente de 16 V pasa $I_1$, que sale por su terminal +: $P = -16\ \text{V} \cdot 4\ \text{mA} = -64\ \text{mW}$, entrega 64 mW. Por $R_2$ bajan 3 mA. Los resistores disipan, de $R_1$ a $R_3$:
+
+$$ (4\ \text{mA})^{2} \cdot 1\ \text{k}\Omega = 16\ \text{mW} \qquad (3\ \text{mA})^{2} \cdot 4\ \text{k}\Omega = 36\ \text{mW} \qquad (1\ \text{mA})^{2} \cdot 4\ \text{k}\Omega = 4\ \text{mW} $$
+
+$$ 16\ \text{mW} + 36\ \text{mW} + 4\ \text{mW} + 8\ \text{mW} = 64\ \text{mW} $$
+
+**Respuesta:** $\boxed{I_1 = 4\ \text{mA}}$, $\boxed{I_2 = 1\ \text{mA}}$ y $\boxed{2\,V_x = 8\ \text{V}}$
+
+## Errores comunes
+
+:::cuidado
+- **Tratar la fuente dependiente como un número conocido.** Su valor es una expresión. No se ignora ni se le pone un número hasta haber resuelto el circuito.
+- **Olvidar la ecuación de control.** Sin ella sobra una letra y el circuito no se puede resolver.
+- **Leer mal el signo de la cantidad de control.** Si $I_x$ sale del nodo $a$, es $\dfrac{V_a - V_b}{R}$ y no al revés. Si $V_x$ tiene el + a la izquierda, la corriente que cuenta es la que entra por la izquierda.
+- **Perder un signo al sustituir.** Cuando la expresión lleva un signo − delante, afecta a todo lo que pones en su lugar. Usa paréntesis.
+- **Confundir la cantidad de control con una incógnita del método.** $I_x$ no es una corriente de malla hasta que la ecuación de control lo diga, y $V_x$ no es un voltaje de nodo.
+- **Dar la respuesta sin el valor de la fuente.** Si te lo piden, falta un paso: calcular la cantidad de control y multiplicar por la ganancia.
+:::
+
+## En la práctica
+
+:::practica
+Las fuentes dependientes sirven para representar componentes en los que una cantidad manda sobre otra, como los transistores y los amplificadores. Los circuitos que los representan se resuelven con los pasos de esta lección.
+
+En la lección siguiente verás cómo decidir, delante de un circuito, si te conviene más el análisis nodal o el de mallas.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+En el circuito de la figura, la fuente independiente es de 6 mA y $R_1$ es de 1 kΩ. La fuente dependiente es una fuente de corriente controlada por un voltaje, y vale $2\ \text{mS} \cdot V_x$.
+
+a) Escribe la ecuación de control.
+
+b) Calcula $V_a$.
+
+c) Calcula el valor de la fuente dependiente.
+
+![Un circuito con una fuente de corriente de 6 mA, un resistor con el voltaje V_x marcado y una fuente de corriente dependiente que vale 2 mS por V_x](fig-nodos-y-mallas-con-fuentes-dependientes-e1.svg)
+<!-- FIGURA:
+Tipo: circuito rectangular con dos ventanas, con la letra de un nodo, la polaridad de un voltaje marcada junto a un resistor y el símbolo del nodo de referencia debajo. Mide 340 unidades de ancho. No lleva flechas encima de los cables, arcos de corriente de malla ni arco de recorrido.
+Elementos: tres elementos, los tres verticales. En el lado izquierdo del rectángulo, una fuente de corriente independiente (círculo con una flecha dentro). En el centro, un resistor (zigzag), R_1, que va del lado superior al lado inferior y divide el rectángulo en dos ventanas. En el lado derecho del rectángulo, una fuente de corriente dependiente (rombo con una flecha dentro). El lado superior y el lado inferior son cables rectos, sin elementos. Uniones: el cable superior va de la esquina superior izquierda a la esquina superior derecha y une los extremos superiores de los tres elementos; tiene un punto negro de unión donde llega R_1. El cable inferior va de la esquina inferior izquierda a la esquina inferior derecha y une los extremos inferiores de los tres elementos; tiene un punto negro de unión donde llega R_1. Hay dos puntos negros en total, los dos en la misma vertical que R_1. Símbolo del nodo de referencia: del punto negro de abajo baja un tramo corto de cable vertical, por fuera del rectángulo, que termina en tres rayas horizontales, una debajo de otra y cada una más corta que la de arriba, centradas en ese tramo. Todo el cable inferior es el nodo de referencia.
+Valores: la fuente independiente lleva a su izquierda el rótulo "6 mA". La fuente dependiente lleva a su derecha el rótulo "2 mS · V_x": el 2 con su unidad mS es la ganancia, después va un punto de multiplicar a media altura, la V es una letra de cantidad y la x es un subíndice. "R_1" a la derecha de su resistor, a la altura de la mitad del resistor; el 1 es un subíndice. El resistor no lleva su valor en ohmios en la figura: está en el enunciado.
+Flechas: solo las dos que van dentro de los símbolos de las fuentes. La de la fuente independiente es vertical y apunta hacia arriba: su corriente entra al nodo a. La de la fuente dependiente es vertical y apunta hacia abajo: su corriente sale del nodo a. No hay flechas encima de los cables.
+Etiquetas: todas en horizontal. La letra del nodo, "a", encima del punto negro de arriba. Los signos de polaridad del voltaje de control van a la izquierda de R_1: el signo + junto a su terminal superior y el signo − junto a su terminal inferior, con el texto "V_x" entre los dos, donde la V es una letra de cantidad y la x es un subíndice. El nodo de referencia no lleva letra, y su símbolo no lleva rótulo.
+-->
+
+:::solucion
+**Paso 1.** Para el literal a), mira la polaridad de $V_x$. Es el voltaje de $R_1$, con el signo + en el terminal de arriba, que está en el nodo $a$, y el signo − en el de abajo, que está en el nodo de referencia.
+
+$$ V_x = V_a $$
+
+**Paso 2.** Para el literal b), escribe la LCK en el nodo $a$. Llegan tres ramas. La flecha de la fuente de 6 mA entra al nodo: va con signo −. $R_1$ va a la referencia. La flecha de la fuente dependiente sale del nodo: va con signo +.
+
+$$ -6\ \text{mA} + \frac{V_a}{1\ \text{k}\Omega} + 2\ \text{mS} \cdot V_x = 0\ \text{mA} $$
+
+**Paso 3.** Cambia $V_x$ por $V_a$ y despeja. Solo con los números, con los voltajes en voltios y las resistencias en kiloohmios, cada término sale en miliamperios. El de la fuente dependiente también: milisiemens por voltios da miliamperios.
+
+$$ -6 + V_a + 2\,V_a = 0 \qquad 3\,V_a = 6 \qquad V_a = 2\ \text{V} $$
+
+**Paso 4.** Para el literal c), calcula la cantidad de control y multiplica por la ganancia.
+
+$$ V_x = 2\ \text{V} \qquad 2\ \text{mS} \cdot 2\ \text{V} = 4\ \text{mA} $$
+
+**Comprobación.** Por $R_1$ bajan $\dfrac{2\ \text{V}}{1\ \text{k}\Omega} = 2\ \text{mA}$ y por la fuente dependiente bajan 4 mA. Suman 6 mA, que es lo que entra por la fuente independiente.
+
+Las potencias también cuadran. La fuente dependiente tiene 2 V, con el + arriba, y su flecha entra por ese terminal: $P = 2\ \text{V} \cdot 4\ \text{mA} = 8\ \text{mW}$, absorbe 8 mW. El resistor disipa $2\ \text{V} \cdot 2\ \text{mA} = 4\ \text{mW}$. La fuente de 6 mA entrega $2\ \text{V} \cdot 6\ \text{mA} = 12\ \text{mW}$, que es la suma de las otras dos.
+
+**Respuesta:** a) $\boxed{V_x = V_a}$ b) $\boxed{V_a = 2\ \text{V}}$ c) $\boxed{4\ \text{mA}}$
+:::
+
+### Ejercicio 2 (nivel 2)
+
+En el circuito de la figura, la fuente independiente es de 24 V, $R_1$ es de 2 kΩ y $R_2$ es de 4 kΩ. La fuente dependiente es una fuente de voltaje controlada por una corriente, y vale $2\ \text{k}\Omega \cdot I_x$.
+
+a) Calcula $I_1$ e $I_2$.
+
+b) Calcula el valor de la fuente dependiente y la potencia que absorbe.
+
+![Un circuito con una fuente de voltaje de 24 V, dos resistores y una fuente de voltaje dependiente que vale 2 kΩ por la corriente I_x de R_1, con las corrientes de malla I_1 e I_2](fig-nodos-y-mallas-con-fuentes-dependientes-e2.svg)
+<!-- FIGURA:
+Tipo: circuito rectangular con dos ventanas, con un arco de corriente de malla dentro de cada ventana y una flecha de corriente de control encima de un cable. Mide 340 unidades de ancho. No lleva letras de nodos, símbolo del nodo de referencia ni signos de polaridad fuera de las fuentes.
+Elementos: cuatro elementos. En el lado izquierdo del rectángulo, una fuente de voltaje independiente vertical (círculo con el signo + dentro, en su mitad superior, y el signo − dentro, en su mitad inferior). En el lado superior, un solo resistor horizontal (zigzag), R_1, en la mitad izquierda, colocado hacia la derecha de esa mitad, de modo que entre la esquina superior izquierda y el extremo izquierdo de R_1 queda un tramo de cable con largo suficiente para una flecha; la mitad derecha del lado superior es cable recto, sin elementos. En el centro, un resistor vertical, R_2, que va del lado superior al lado inferior y divide el rectángulo en dos ventanas. En el lado derecho del rectángulo, una fuente de voltaje dependiente vertical (rombo con el signo + dentro, en su mitad superior, y el signo − dentro, en su mitad inferior). El lado inferior es un cable recto, sin elementos. Uniones: el extremo superior de la fuente independiente se une con un cable, pasando por la esquina superior izquierda, al extremo izquierdo de R_1. El extremo derecho de R_1 llega a un punto negro de unión, situado en el lado superior, en la misma vertical que R_2. De ese punto negro salen dos tramos de cable: uno hacia abajo, hasta el extremo superior de R_2, y otro hacia la derecha, que sigue por el lado superior, pasa por la esquina superior derecha y baja hasta el extremo superior de la fuente dependiente. Los extremos inferiores de las dos fuentes y de R_2 se unen por el cable inferior, que va de la esquina inferior izquierda a la esquina inferior derecha y tiene un punto negro de unión donde llega R_2. Hay dos puntos negros en total, los dos en la misma vertical que R_2.
+Valores: la fuente independiente lleva a su izquierda el rótulo "24 V". La fuente dependiente lleva a su derecha el rótulo "2 kΩ · I_x": el 2 con su unidad kΩ es la ganancia, después va un punto de multiplicar a media altura, la I es una letra de cantidad y la x es un subíndice. "R_1" debajo de su resistor, pegado a él, sin tocar el arco. "R_2" a la derecha de su resistor, a la altura del tercio superior del resistor, para que no toque el arco de la ventana derecha. En los dos resistores, el número es un subíndice. Ningún resistor lleva su valor en ohmios en la figura: los valores están en el enunciado.
+Flechas: tres. Una es la flecha de la corriente de control, encima del tramo del cable superior que va de la esquina superior izquierda al extremo izquierdo de R_1; apunta hacia la derecha (entra a R_1 por la izquierda, en el mismo sentido en que el arco de la ventana izquierda pasa por ese cable); lleva encima el rótulo "I_x", donde la I es una letra de cantidad y la x es un subíndice. Las otras dos son los arcos de corriente de malla, uno centrado dentro de cada ventana: cada uno es un arco de línea continua, casi un círculo completo, con una punta de flecha en su extremo, que gira en sentido horario. No tocan ningún elemento, cable ni rótulo. El arco de la ventana izquierda lleva en su centro el rótulo "I_1" y el de la ventana derecha lleva en su centro el rótulo "I_2": la I es una letra de cantidad y el número es un subíndice.
+Etiquetas: ninguna más. Las ventanas no llevan los textos "malla 1" ni "malla 2".
+-->
+
+:::solucion
+**Paso 1.** Escribe la LVK en la malla 1. Entras a la fuente de 24 V por su terminal −. $R_1$ es solo de esta malla y $R_2$ tiene al otro lado la malla 2.
+
+$$ -24\ \text{V} + 2\ \text{k}\Omega \cdot I_1 + 4\ \text{k}\Omega \cdot (I_1 - I_2) = 0\ \text{V} $$
+
+Solo con los números, con las resistencias en kiloohmios y las corrientes en miliamperios, cada término sale en voltios. Abre el paréntesis, junta términos, pasa el 24 al otro lado y divide todo entre 2:
+
+$$ 6\,I_1 - 4\,I_2 = 24 \qquad 3\,I_1 - 2\,I_2 = 12 $$
+
+**Paso 2.** Escribe la LVK en la malla 2. Subes por $R_2$ y bajas por la fuente dependiente, a la que entras por su terminal +: va con signo +.
+
+$$ 4\ \text{k}\Omega \cdot (I_2 - I_1) + 2\ \text{k}\Omega \cdot I_x = 0\ \text{V} $$
+
+**Paso 3.** Escribe la ecuación de control. La flecha de $I_x$ está en un cable del borde, que es solo de la malla 1, y apunta en el sentido de esa malla.
+
+$$ I_x = I_1 $$
+
+**Paso 4.** Cambia $I_x$ por $I_1$ en la ecuación de la malla 2. Solo con los números:
+
+$$ 4 \cdot (I_2 - I_1) + 2\,I_1 = 0 \qquad -2\,I_1 + 4\,I_2 = 0 \qquad I_1 = 2\,I_2 $$
+
+**Paso 5.** Cambia $I_1$ por $2\,I_2$ en la ecuación del paso 1 y despeja.
+
+$$ 3 \cdot (2\,I_2) - 2\,I_2 = 12 \qquad 4\,I_2 = 12 \qquad I_2 = 3\ \text{mA} $$
+
+Y entonces $I_1 = 2 \cdot 3\ \text{mA} = 6\ \text{mA}$. Esas son las respuestas del literal a).
+
+**Paso 6.** Para el literal b), calcula la cantidad de control y el valor de la fuente. Kiloohmios por miliamperios da voltios.
+
+$$ I_x = 6\ \text{mA} \qquad 2\ \text{k}\Omega \cdot 6\ \text{mA} = 12\ \text{V} $$
+
+Por la fuente dependiente pasa $I_2$, que entra por su terminal +. Se cumple la convención pasiva de signos. Voltios por miliamperios da milivatios.
+
+$$ P = 12\ \text{V} \cdot 3\ \text{mA} = 36\ \text{mW} $$
+
+Es positiva: la fuente dependiente absorbe potencia.
+
+**Comprobación.** Primero, la LVK en la malla 2 con los resultados: $4\ \text{k}\Omega \cdot (3\ \text{mA} - 6\ \text{mA}) + 12\ \text{V} = -12\ \text{V} + 12\ \text{V} = 0\ \text{V}$.
+
+Después, las potencias. Por la fuente de 24 V pasa $I_1$, que sale por su terminal +: entrega $24\ \text{V} \cdot 6\ \text{mA} = 144\ \text{mW}$. Por $R_2$ bajan 3 mA. Los resistores disipan:
+
+$$ (6\ \text{mA})^{2} \cdot 2\ \text{k}\Omega = 72\ \text{mW} \qquad (3\ \text{mA})^{2} \cdot 4\ \text{k}\Omega = 36\ \text{mW} $$
+
+$$ 72\ \text{mW} + 36\ \text{mW} + 36\ \text{mW} = 144\ \text{mW} $$
+
+**Respuesta:** a) $\boxed{I_1 = 6\ \text{mA}}$ e $\boxed{I_2 = 3\ \text{mA}}$ b) $\boxed{12\ \text{V}}$ y $\boxed{P = 36\ \text{mW}}$, la fuente dependiente absorbe 36 mW
+:::
+
+### Ejercicio 3 (nivel 3)
+
+En el circuito de la figura, la fuente independiente es de 6 mA, $R_1$ es de 3 kΩ y $R_2$ es de 1 kΩ. La fuente dependiente es una fuente de voltaje controlada por un voltaje, y vale $2\,V_x$.
+
+a) Calcula $V_a$ y $V_b$.
+
+b) Calcula el valor de la fuente dependiente y la potencia que absorbe.
+
+![Un circuito con una fuente de corriente de 6 mA, dos resistores y una fuente de voltaje dependiente entre los nodos a y b que vale dos veces el voltaje V_x de R_2](fig-nodos-y-mallas-con-fuentes-dependientes-e3.svg)
+<!-- FIGURA:
+Tipo: circuito rectangular con dos ventanas, con las letras de dos nodos, la polaridad de un voltaje marcada junto a un resistor y el símbolo del nodo de referencia debajo. Mide 340 unidades de ancho. No lleva contorno de supernodo, flechas encima de los cables, arcos de corriente de malla ni arco de recorrido.
+Elementos: cuatro elementos. En el lado izquierdo del rectángulo, una fuente de corriente independiente vertical (círculo con una flecha dentro). En el centro, un resistor vertical (zigzag), R_1, que va del lado superior al lado inferior y divide el rectángulo en dos ventanas. En el lado superior, un solo elemento: una fuente de voltaje dependiente horizontal (rombo con el signo + dentro, en su mitad izquierda, y el signo − dentro, en su mitad derecha, que es la polaridad de por defecto), en la mitad derecha; la mitad izquierda del lado superior es cable recto, sin elementos. En el lado derecho del rectángulo, un resistor vertical, R_2. El lado inferior es un cable recto, sin elementos. Uniones: el extremo superior de la fuente de corriente se une con un cable, pasando por la esquina superior izquierda, a un punto negro de unión, situado en el lado superior, en la misma vertical que R_1. De ese punto negro salen otros dos tramos de cable: uno hacia abajo, hasta el extremo superior de R_1, y otro hacia la derecha, hasta el terminal izquierdo de la fuente dependiente (el del signo +). El terminal derecho de la fuente dependiente (el del signo −) se une con un cable, pasando por la esquina superior derecha, al extremo superior de R_2. Los extremos inferiores de la fuente de corriente, de R_1 y de R_2 se unen por el cable inferior, que va de la esquina inferior izquierda a la esquina inferior derecha y tiene un punto negro de unión donde llega R_1. Hay dos puntos negros en total, los dos en la misma vertical que R_1. Símbolo del nodo de referencia: del punto negro de abajo baja un tramo corto de cable vertical, por fuera del rectángulo, que termina en tres rayas horizontales, una debajo de otra y cada una más corta que la de arriba, centradas en ese tramo. Todo el cable inferior es el nodo de referencia.
+Valores: la fuente de corriente lleva a su izquierda el rótulo "6 mA". La fuente dependiente lleva debajo el rótulo "2 V_x": el 2 es la ganancia, la V es una letra de cantidad y la x es un subíndice. "R_1" a la derecha de su resistor, a la altura de la mitad del resistor, y "R_2" a la derecha del suyo, a la misma altura. En los dos resistores, el número es un subíndice. Ningún resistor lleva su valor en ohmios en la figura: los valores están en el enunciado.
+Flechas: solo la que va dentro del círculo de la fuente de corriente. Es vertical y apunta hacia arriba: su corriente entra al nodo a. No hay flechas encima de los cables.
+Etiquetas: todas en horizontal. Las letras de dos nodos: "a" encima del punto negro de arriba y "b" junto a la esquina superior derecha, por fuera del rectángulo. Los signos de polaridad del voltaje de control van a la izquierda de R_2: el signo + junto a su terminal superior y el signo − junto a su terminal inferior, con el texto "V_x" entre los dos, donde la V es una letra de cantidad y la x es un subíndice. El nodo de referencia no lleva letra, y su símbolo no lleva rótulo.
+-->
+
+:::solucion
+**Paso 1.** Encuentra el supernodo. La fuente dependiente es una fuente de voltaje y está entre $a$ y $b$. Ninguno es el nodo de referencia: $a$ y $b$ forman un supernodo.
+
+**Paso 2.** Escribe la ecuación del supernodo. Salen tres ramas: la fuente de 6 mA, cuya flecha entra al nodo $a$ y va con signo −, $R_1$, que va de $a$ a la referencia, y $R_2$, que va de $b$ a la referencia.
+
+$$ -6\ \text{mA} + \frac{V_a}{3\ \text{k}\Omega} + \frac{V_b}{1\ \text{k}\Omega} = 0\ \text{mA} $$
+
+Solo con los números, con los voltajes en voltios y las resistencias en kiloohmios, cada término sale en miliamperios. Multiplica todo por 3 y pasa el 18 al otro lado:
+
+$$ V_a + 3\,V_b = 18 $$
+
+**Paso 3.** Escribe la ecuación de la fuente. El terminal + está en $a$, así que $V_a$ va primero. En lugar de un número va la expresión de la fuente.
+
+$$ V_a - V_b = 2\,V_x $$
+
+**Paso 4.** Escribe la ecuación de control. $V_x$ es el voltaje de $R_2$, con el signo + arriba, en el nodo $b$, y el signo − abajo, en la referencia.
+
+$$ V_x = V_b $$
+
+**Paso 5.** Cambia $V_x$ por $V_b$ en la ecuación de la fuente.
+
+$$ V_a - V_b = 2\,V_b \qquad V_a = 3\,V_b $$
+
+**Paso 6.** Cambia $V_a$ por $3\,V_b$ en la ecuación del paso 2 y despeja.
+
+$$ 3\,V_b + 3\,V_b = 18 \qquad 6\,V_b = 18 \qquad V_b = 3\ \text{V} $$
+
+Y entonces $V_a = 3 \cdot 3\ \text{V} = 9\ \text{V}$. Esas son las respuestas del literal a).
+
+**Paso 7.** Para el literal b), calcula la cantidad de control y el valor de la fuente.
+
+$$ V_x = 3\ \text{V} \qquad 2\,V_x = 2 \cdot 3\ \text{V} = 6\ \text{V} $$
+
+Es la diferencia entre $V_a$ y $V_b$, como debe ser. Para la potencia hace falta su corriente. Al nodo $b$ solo llegan la fuente dependiente y $R_2$. Por $R_2$ bajan $\dfrac{3\ \text{V}}{1\ \text{k}\Omega} = 3\ \text{mA}$, así que por la fuente pasan 3 mA de $a$ hacia $b$. Entran por su terminal +. Se cumple la convención pasiva de signos. Voltios por miliamperios da milivatios.
+
+$$ P = 6\ \text{V} \cdot 3\ \text{mA} = 18\ \text{mW} $$
+
+Es positiva: la fuente dependiente absorbe potencia.
+
+**Comprobación.** Primero, la LCK del supernodo. Por $R_1$ bajan $\dfrac{9\ \text{V}}{3\ \text{k}\Omega} = 3\ \text{mA}$ y por $R_2$ bajan 3 mA. Suman 6 mA, que es lo que entra por la fuente independiente.
+
+Después, las potencias. La fuente de 6 mA tiene 9 V, con el + arriba, y su flecha sale por ese terminal: entrega $9\ \text{V} \cdot 6\ \text{mA} = 54\ \text{mW}$. Los resistores disipan $9\ \text{V} \cdot 3\ \text{mA} = 27\ \text{mW}$ y $3\ \text{V} \cdot 3\ \text{mA} = 9\ \text{mW}$.
+
+$$ 27\ \text{mW} + 9\ \text{mW} + 18\ \text{mW} = 54\ \text{mW} $$
+
+**Respuesta:** a) $\boxed{V_a = 9\ \text{V}}$ y $\boxed{V_b = 3\ \text{V}}$ b) $\boxed{6\ \text{V}}$ y $\boxed{P = 18\ \text{mW}}$, la fuente dependiente absorbe 18 mW
+:::
+
+## Resumen
+
+- Una fuente dependiente se escribe en la ecuación de un nodo o de una malla como cualquier fuente, con su expresión en lugar de un número.
+- La ecuación de control escribe la cantidad de control con voltajes de nodo o con corrientes de malla. Su signo sale de la flecha o de la polaridad marcada.
+- Se cambia la cantidad de control en las demás ecuaciones y se resuelve como siempre.
+- Al final se calcula la cantidad de control y, con ella, el valor de la fuente.
+- El supernodo, la supermalla y las fuentes que fijan un voltaje de nodo o una corriente de malla siguen valiendo con fuentes dependientes.

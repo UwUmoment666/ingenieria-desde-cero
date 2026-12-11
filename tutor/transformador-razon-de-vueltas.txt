@@ -1,0 +1,130 @@
+# El transformador: razón de vueltas
+
+El cargador de tu celular recibe 120 V del tomacorriente y le da al teléfono unos pocos voltios. Las líneas de transmisión llevan cientos de miles de voltios, y a tu casa llegan 120 V. En los dos casos, el cambio lo hace un transformador, un aparato sin partes móviles que solo funciona con corriente alterna. Con él termina esta materia.
+
+## La idea
+
+Un transformador tiene dos enrollados en un mismo núcleo de hierro: el primario, conectado a la fuente, y el secundario, conectado a lo que se quiere alimentar. La corriente alterna del primario crea en el núcleo un flujo que cambia todo el tiempo. El hierro guía casi todo ese flujo, así que pasa también por el secundario.
+
+Por la ley de Faraday, cada vuelta de los dos enrollados tiene la misma fem, porque la atraviesa el mismo flujo. Entonces el voltaje de cada enrollado es proporcional a su número de vueltas. Si el secundario tiene menos vueltas, da menos voltaje; si tiene más, da más.
+
+La energía no se crea: lo que entra por el primario sale por el secundario. Si el voltaje baja, la corriente sube en la misma proporción.
+
+Con corriente continua no funciona: el flujo no cambia y en el secundario no aparece nada.
+
+:::analogia
+Piensa en dos engranajes unidos, uno grande y uno pequeño. El pequeño gira más rápido, pero con menos fuerza; el grande, más despacio y con más fuerza. Lo que se conserva es el trabajo. En un transformador, voltaje y corriente se reparten igual: más de uno, menos del otro, con la misma potencia.
+:::
+
+![Núcleo rectangular con el primario a la izquierda y el secundario a la derecha](fig-transformador-razon-de-vueltas-01.svg)
+<!-- FIGURA:
+Tipo: ilustración, ancho 340.
+Elementos: un núcleo de hierro como un marco rectangular de 200 × 150 unidades, con el borde exterior y el interior continuos (el hueco del centro de 120 × 70), sin relleno ni rayado. En el lado izquierdo del marco, el primario: seis vueltas dibujadas como seis elipses angostas continuas que rodean ese lado, juntas, con sus dos terminales saliendo hacia la izquierda hasta una fuente de voltaje del 04, vertical, con el + arriba. En el lado derecho, el secundario: tres vueltas igual dibujadas, con sus terminales saliendo hacia la derecha hasta un resistor vertical.
+Valores: ninguno.
+Flechas: dentro del marco, una flecha discontinua con punta abierta que lo recorre en sentido horario, dibujada en el lado de arriba, hacia la derecha, para el flujo en el núcleo.
+Etiquetas: "N₁" junto al primario, "N₂" junto al secundario, "V₁" junto a la fuente, "V₂" junto al resistor, "primario" y "secundario" debajo de cada enrollado, "Φ_B" junto a la flecha del flujo, con B como subíndice.
+-->
+
+## Cómo se escribe
+
+### Voltajes
+
+Si $\Phi_B$ es el flujo por cada vuelta, la ley de Faraday da $N_1\dfrac{d\Phi_B}{dt}$ en el primario y $N_2\dfrac{d\Phi_B}{dt}$ en el secundario. Dividiendo, en valores eficaces:
+
+$$ \frac{V_2}{V_1} = \frac{N_2}{N_1} $$
+
+Si $N_2 < N_1$, el transformador baja el voltaje; si $N_2 > N_1$, lo sube.
+
+### Corrientes
+
+En un transformador ideal, sin pérdidas, la potencia que entra es la que sale: $V_1 I_1 = V_2 I_2$. Entonces:
+
+$$ \frac{I_2}{I_1} = \frac{N_1}{N_2} $$
+
+Los transformadores reales pierden un poco de energía en el núcleo y en los alambres, pero los grandes llegan a más del 95 % de eficiencia.
+
+:::idea
+En un transformador ideal, $\dfrac{V_2}{V_1} = \dfrac{N_2}{N_1}$ e $\dfrac{I_2}{I_1} = \dfrac{N_1}{N_2}$, con valores eficaces. La potencia es la misma en los dos lados. Solo funciona con corriente alterna.
+:::
+
+## Ejemplo guiado
+
+**Enunciado.** Un transformador baja 120 V a 12 V. En el secundario se conecta un resistor de 6 Ω. ¿Cuál es la razón de vueltas? ¿Qué corriente pasa por el secundario y por el primario? ¿Qué potencia pasa?
+
+**Paso 1. Razón.** $\dfrac{N_1}{N_2} = \dfrac{V_1}{V_2} = \dfrac{120}{12} = 10$: el primario tiene diez veces más vueltas.
+
+**Paso 2. Secundario.** $I_2 = \dfrac{12}{6} = 2$ A.
+
+**Paso 3. Primario.** $I_1 = I_2\dfrac{N_2}{N_1} = \dfrac{2}{10} = 0.2$ A.
+
+**Paso 4. Potencia.** $P = V_2 I_2 = (12)(2) = 24$ W.
+
+**Comprobación.** En el primario: $V_1 I_1 = (120)(0.2) = 24$ W. La misma.
+
+**Respuesta:** $\boxed{\dfrac{N_1}{N_2} = 10;\ I_2 = 2\ \text{A},\ I_1 = 0.2\ \text{A};\ P = 24\ \text{W}}$
+
+## Errores comunes
+
+:::cuidado
+- **Invertir la razón de corrientes.** Donde hay más vueltas hay más voltaje y menos corriente.
+- **Pensar que un transformador que sube el voltaje da más energía.** La potencia es la misma; sube el voltaje y baja la corriente.
+- **Conectarlo a continua.** Con corriente constante no hay cambio de flujo ni voltaje en el secundario, y el primario solo calienta.
+- **Usar amplitud en un lado y valor eficaz en el otro.** La razón vale con los dos en eficaz o los dos en amplitud.
+:::
+
+## En la práctica
+
+:::practica
+La electricidad se lleva desde las centrales a voltajes muy altos porque así la corriente es pequeña y los cables se calientan poco, como en el ejercicio 2. Cerca de las ciudades, transformadores bajan el voltaje por etapas, y el último, en un poste o en una caseta cerca de tu casa, lo deja en el voltaje de los tomacorrientes. La lección "Transformador ideal" de Circuitos Eléctricos lo trata como un elemento de un circuito; es una buena lectura para profundizar.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+Un transformador tiene 500 vueltas en el primario y 2000 en el secundario. Si el primario recibe 120 V, ¿qué voltaje da el secundario?
+
+:::solucion
+**Paso 1.** $V_2 = V_1\dfrac{N_2}{N_1} = 120\cdot\dfrac{2000}{500} = (120)(4) = 480$ V.
+
+**Comprobación.** El secundario tiene más vueltas: sube el voltaje.
+
+**Respuesta:** $\boxed{V_2 = 480\ \text{V}}$
+:::
+
+### Ejercicio 2 (nivel 2)
+
+Se quieren llevar 10 kW por una línea de 5 Ω de resistencia total. ¿Cuánta potencia se pierde en la línea si se envían a 1 kV? ¿Y a 10 kV?
+
+:::solucion
+**Paso 1. A 1 kV.** $I = \dfrac{10^4}{10^3} = 10$ A, y la línea pierde $I^2R = (10)^2(5) = 500$ W.
+
+**Paso 2. A 10 kV.** $I = \dfrac{10^4}{10^4} = 1$ A, y la línea pierde $(1)^2(5) = 5$ W.
+
+**Comprobación.** Con diez veces más voltaje, la corriente es diez veces menor y la pérdida, cien veces menor: $\dfrac{500}{5} = 100$.
+
+**Respuesta:** $\boxed{\text{a 1 kV: } 500\ \text{W};\ \text{a 10 kV: } 5\ \text{W}}$
+:::
+
+### Ejercicio 3 (nivel 3)
+
+En el ejemplo, ¿qué resistencia "ve" la fuente de 120 V desde el primario?
+
+:::solucion
+**Paso 1.** La fuente da 120 V y entrega 0.2 A: ve $\dfrac{120}{0.2} = 600\ \Omega$.
+
+**Paso 2. En general.** $\dfrac{V_1}{I_1} = \dfrac{V_2(N_1/N_2)}{I_2(N_2/N_1)} = \left(\dfrac{N_1}{N_2}\right)^2\dfrac{V_2}{I_2} = \left(\dfrac{N_1}{N_2}\right)^2 R$.
+
+**Comprobación.** $(10)^2(6) = 600\ \Omega$. Un resistor de 6 Ω, visto a través del transformador, parece de 600 Ω.
+
+**Respuesta:** $\boxed{600\ \Omega}$
+:::
+
+## Resumen
+
+- Un transformador tiene dos enrollados en un núcleo común; el flujo que cambia pasa por los dos.
+- Voltajes: $\dfrac{V_2}{V_1} = \dfrac{N_2}{N_1}$. Corrientes: $\dfrac{I_2}{I_1} = \dfrac{N_1}{N_2}$.
+- En uno ideal, la potencia es la misma en los dos lados.
+- Solo funciona con corriente alterna.
+
+Con esta lección termina Física: Electricidad y magnetismo. Empezaste con cargas quietas y la ley de Coulomb, pasaste por campos, potencial, capacitores y circuitos, y llegaste a los campos magnéticos, la inducción y la corriente alterna que llega a tu casa. Si quieres ir más lejos, Teoría Electromagnética retoma todo esto con vectores y cálculo de varias variables, y Circuitos Eléctricos lo usa para analizar redes grandes.

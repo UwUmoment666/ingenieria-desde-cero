@@ -1,0 +1,206 @@
+# Ecuaciones de Poisson y de Laplace
+
+En esta lección juntas dos cosas que ya sabes, el gradiente y la divergencia, y obtienes una ecuación que habla solo del potencial. Con ella resuelves un problema muy común: conoces el potencial de unos conductores y quieres saber cuánto vale entre ellos.
+
+## La idea
+
+Muchas veces no sabes dónde está la carga, pero sí sabes a qué potencial está cada conductor: una placa a 100 V, otra conectada a tierra, a 0 V. Los conductores son los **bordes** de la región. La pregunta es cuánto vale el potencial en medio.
+
+:::analogia
+Piensa en una sábana estirada entre dos palos a distinta altura. No hace falta saber nada más: la forma de la sábana entre los palos queda decidida por la altura de cada palo. Si pones un peso en medio de la sábana, se hunde, y la forma cambia. Los palos son los conductores, la altura es el potencial y el peso es la carga que hay entre ellos.
+:::
+
+## Cómo se escribe
+
+### La ecuación
+
+El campo es $\vec{E} = -\nabla V$, y su divergencia es $\nabla \cdot \vec{E} = \dfrac{\rho_v}{\varepsilon_0}$. Si metes la primera en la segunda:
+
+$$ \nabla \cdot (\nabla V) = -\frac{\rho_v}{\varepsilon_0} $$
+
+La divergencia del gradiente se llama **laplaciano** y se escribe $\nabla^2 V$. En cartesianas es la suma de las tres segundas derivadas:
+
+$$ \nabla^2 V = \frac{\partial^2 V}{\partial x^2} + \frac{\partial^2 V}{\partial y^2} + \frac{\partial^2 V}{\partial z^2} $$
+
+Con eso quedan dos ecuaciones con nombre propio:
+
+$$ \nabla^2 V = -\frac{\rho_v}{\varepsilon_0} \qquad \text{(ecuación de Poisson)} $$
+
+$$ \nabla^2 V = 0 \qquad \text{(ecuación de Laplace, donde no hay carga)} $$
+
+Cuando se conoce el potencial en todos los bordes, la ecuación tiene una sola solución. Por eso basta con encontrar una que cumpla la ecuación y los bordes: esa es la buena.
+
+### Cuando $V$ depende de una sola variable
+
+En esta materia se resuelven solo casos en los que $V$ depende de una sola coordenada. Entonces el laplaciano tiene un solo término. En cilíndricas y en esféricas se da como dato:
+
+| Caso | $V$ depende de | Laplaciano |
+|---|---|---|
+| Placas paralelas | $x$ | $\dfrac{d^2V}{dx^2}$ |
+| Cilindros coaxiales | $r$ (cilíndricas) | $\dfrac{1}{r}\dfrac{d}{dr}\left(r\dfrac{dV}{dr}\right)$ |
+| Esferas concéntricas | $r$ (esféricas) | $\dfrac{1}{r^2}\dfrac{d}{dr}\left(r^2\dfrac{dV}{dr}\right)$ |
+
+La receta es siempre la misma: integras dos veces, aparecen dos constantes, y las sacas con el potencial de los dos bordes.
+
+![Dos placas paralelas a distinto potencial y el potencial entre ellas](fig-ecuaciones-de-poisson-y-de-laplace-01.svg)
+<!-- FIGURA:
+Tipo: ilustración en dos paneles, uno encima del otro, con el mismo ancho y el mismo eje horizontal.
+Elementos: panel de arriba: dos rectángulos verticales delgados con su sección rayada en diagonal, uno en el borde izquierdo y otro en el borde derecho del panel: son las placas. Entre ellas, cinco líneas de campo horizontales de línea continua, paralelas, cada una con una punta de flecha a media línea hacia la izquierda. Panel de abajo: eje horizontal que empieza justo debajo de la placa izquierda y termina, con punta, un poco más allá de la placa derecha, con marcas en 0, 1, 2, 3, 4 y 5; la marca 0 está debajo de la cara interior de la placa izquierda y la marca 5, debajo de la cara interior de la placa derecha. Eje vertical que nace en la marca 0, con marcas en 0, 20, 40, 60, 80 y 100. Una recta de línea continua de (0, 0) a (5, 100). Un punto negro pequeño sobre la recta en (2, 40), con dos líneas auxiliares punteadas que lo unen con los dos ejes.
+Valores: las marcas de los ejes llevan sus números.
+Flechas: ninguna flecha de corriente. Las puntas de las líneas de campo, ya dichas.
+Etiquetas: encima de la placa izquierda, "0 V". Encima de la placa derecha, "100 V". Encima de la línea de campo de arriba, en el centro, la letra "E" con flecha encima. Debajo del eje horizontal del panel de abajo, el texto "x (mm)". Encima del extremo superior del eje vertical, en horizontal, el texto "V (V)".
+-->
+
+:::idea
+Juntando $\vec{E} = -\nabla V$ y $\nabla \cdot \vec{E} = \dfrac{\rho_v}{\varepsilon_0}$ sale la ecuación de Poisson, $\nabla^2 V = -\dfrac{\rho_v}{\varepsilon_0}$. Donde no hay carga queda la de Laplace, $\nabla^2 V = 0$. Con el potencial de los bordes, la solución es una sola.
+:::
+
+## Ejemplo guiado
+
+### Ejemplo 1. Placas paralelas
+
+**Enunciado.** Dos placas conductoras paralelas están separadas 5 mm. La de $x = 0$ está a 0 V y la de $x = 5\ \text{mm}$, a 100 V. Entre ellas hay aire sin carga. Calcula el potencial a 2 mm de la primera y el campo entre ellas.
+
+**Paso 1. Escribe la ecuación.** No hay carga y $V$ solo depende de $x$: $\dfrac{d^2V}{dx^2} = 0$.
+
+**Paso 2. Integra dos veces.** La primera integral da una constante, $\dfrac{dV}{dx} = A$. La segunda da $V = A\,x + B$.
+
+**Paso 3. Usa los bordes, con las distancias en metros.** En $x = 0$, $V = 0$, así que $B = 0$. En $x = 0.005\ \text{m}$, $V = 100\ \text{V}$, así que $A = \dfrac{100}{0.005}\ \text{V/m} = 20\,000\ \text{V/m}$.
+
+$$ V = 20\,000\,x\ \text{V}, \text{ con } x \text{ en metros} $$
+
+**Paso 4. Evalúa en 2 mm.** $V = 20\,000 \cdot 0.002\ \text{V} = 40\ \text{V}$.
+
+**Paso 5. Saca el campo.** $\vec{E} = -\dfrac{dV}{dx}\,\hat{x} = -20\,000\,\hat{x}\ \text{V/m}$: 20 kV/m, de la placa de 100 V hacia la de 0 V.
+
+**Comprobación.** Es un campo uniforme, y en la lección "Potencial eléctrico" un campo uniforme daba $V_{ab} = E \cdot d$: $20\,000 \cdot 0.005\ \text{V} = 100\ \text{V}$. Coincide.
+
+**Respuesta:** $\boxed{V = 40\ \text{V}}$ a 2 mm y $\boxed{E = 20\ \text{kV/m}}$, hacia la placa de 0 V.
+
+### Ejemplo 2. Cilindros coaxiales
+
+**Enunciado.** Un cable coaxial tiene un conductor interior de radio 1 mm, a 50 V, y un conductor exterior de radio 4 mm, a 0 V. Entre ellos no hay carga. Calcula el potencial y el campo a 2 mm del eje.
+
+![Un cable coaxial visto en corte](fig-ecuaciones-de-poisson-y-de-laplace-02.svg)
+<!-- FIGURA:
+Tipo: ilustración. Un cable coaxial visto en corte transversal.
+Elementos: un círculo pequeño con su sección rayada en diagonal en el centro de la figura, de radio 30 unidades en una figura de 340 de ancho: es el conductor interior. Un anillo con su sección rayada en diagonal, con el mismo centro, de radio interior igual a cuatro veces el radio del círculo pequeño y radio exterior un poco mayor: es el conductor exterior. Entre los dos, nada. Una circunferencia de línea discontinua con el mismo centro, de radio igual a dos veces el del círculo pequeño. Ocho líneas de campo rectas de línea continua, cada 45 grados, del borde del círculo pequeño al borde interior del anillo, cada una con una punta de flecha a media línea que se aleja del centro. Dos cotas de línea auxiliar punteada con una marca corta en cada extremo, desde el centro: una hacia la derecha hasta el borde del círculo pequeño y otra a 157.5 grados (hacia la izquierda y un poco hacia arriba) hasta el borde interior del anillo.
+Valores: ninguno.
+Flechas: ninguna flecha de corriente. Las puntas de las líneas de campo, ya dichas.
+Etiquetas: debajo de la cota de la derecha, "1 mm". Junto a la cota de la izquierda, "4 mm". Junto a la circunferencia discontinua, abajo a la derecha, "25 V". Debajo del anillo, fuera de él, "0 V". Encima del círculo pequeño, fuera de él, entre las líneas de campo, "50 V".
+-->
+
+**Paso 1. Escribe la ecuación.** $V$ solo depende de $r$, en cilíndricas, y no hay carga:
+
+$$ \frac{1}{r}\frac{d}{dr}\left(r\frac{dV}{dr}\right) = 0 $$
+
+**Paso 2. Integra la primera vez.** Lo de dentro del paréntesis tiene derivada cero, así que es una constante: $r\,\dfrac{dV}{dr} = A$, es decir, $\dfrac{dV}{dr} = \dfrac{A}{r}$.
+
+**Paso 3. Integra la segunda vez.** La integral de $\dfrac{1}{r}$ es $\ln r$, de la tabla: $V = A \ln r + B$.
+
+**Paso 4. Usa los bordes**, con $a = 1\ \text{mm}$ y $b = 4\ \text{mm}$. Restando $V(b) = 0$ de $V(a) = 50$ queda $50 = A\,(\ln a - \ln b)$, así que $A = -\dfrac{50}{\ln 4}$, en voltios. De $V(b) = 0$ sale $B = -A \ln b$. Entonces $V = A\,(\ln r - \ln b) = 50 \cdot \dfrac{\ln(b/r)}{\ln(b/a)}$, que vale 50 V en $r = a$ y 0 V en $r = b$.
+
+**Paso 5. Evalúa en 2 mm.** $\dfrac{\ln(4/2)}{\ln(4/1)} = \dfrac{\ln 2}{\ln 4} = 0.5$, así que $V = 25\ \text{V}$.
+
+**Paso 6. Saca el campo.** $E_r = -\dfrac{dV}{dr} = \dfrac{50}{r \ln 4}$. En $r = 0.002\ \text{m}$:
+
+$$ E = \frac{50}{0.002 \cdot 1.386}\ \text{V/m} \approx 1.803 \times 10^{4}\ \text{V/m} \approx 18.0\ \text{kV/m} $$
+
+**Comprobación.** El campo baja con $\dfrac{1}{r}$, como el de una línea muy larga: el conductor interior se comporta como una línea cargada. Y 25 V está justo a la mitad entre 50 V y 0 V, aunque 2 mm no está a la mitad entre 1 mm y 4 mm: el potencial no cambia en línea recta.
+
+**Respuesta:** $\boxed{V = 25\ \text{V}}$ y $\boxed{E = 18.0\ \text{kV/m}}$, alejándose del eje.
+
+## Errores comunes
+
+:::cuidado
+- **Suponer que el potencial siempre cambia en línea recta.** Solo pasa entre placas paralelas sin carga. Entre cilindros va con $\ln r$, y entre esferas con $\dfrac{1}{r}$.
+- **Dejar las distancias en milímetros.** Las constantes llevan las unidades de las distancias: V/m, V o V·m, según el caso. Pasa todo a metros antes de usar los bordes.
+- **Olvidar una de las dos constantes.** Cada integral añade una. Por eso hacen falta dos bordes.
+- **Usar Laplace donde hay carga.** Si entre los conductores hay $\rho_v$, la ecuación es la de Poisson.
+:::
+
+## En la práctica
+
+:::practica
+Estas ecuaciones son las que resuelven los programas que calculan campos en dispositivos reales, como un transistor o un aislador de alto voltaje. Para formas complicadas no hay fórmula, y la computadora resuelve la ecuación de Laplace punto por punto. Los casos de una variable de esta lección son los que se resuelven a mano, y son justamente los de los capacitores de la lección siguiente.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+Dos placas paralelas separadas 3 mm tienen una diferencia de potencial de 12 V. Entre ellas no hay carga. Calcula el campo.
+
+:::solucion
+**Paso 1.** Sin carga y con placas paralelas, el potencial cambia en línea recta: $V = A\,x + B$, y el campo es $A$, uniforme.
+
+**Paso 2.** La pendiente es la diferencia de potencial entre la separación, en metros.
+
+$$ E = \frac{12}{0.003}\ \text{V/m} = 4000\ \text{V/m} = 4\ \text{kV/m} $$
+
+**Comprobación.** $E \cdot d = 4000 \cdot 0.003\ \text{V} = 12\ \text{V}$.
+
+**Respuesta:** $\boxed{E = 4\ \text{kV/m}}$, de la placa de mayor potencial a la de menor.
+:::
+
+### Ejercicio 2 (nivel 2)
+
+Dos esferas conductoras concéntricas tienen radios 20 mm y 50 mm. La interior está a 200 V y la exterior, a 0 V. Entre ellas no hay carga. Calcula el potencial a 30 mm del centro.
+
+:::solucion
+**Paso 1.** En esféricas, con $V$ solo de $r$: $\dfrac{1}{r^2}\dfrac{d}{dr}\left(r^2\dfrac{dV}{dr}\right) = 0$. Lo del paréntesis es constante: $r^2\,\dfrac{dV}{dr} = A$, es decir, $\dfrac{dV}{dr} = \dfrac{A}{r^2}$.
+
+**Paso 2.** Integra. La integral de $\dfrac{1}{r^2}$ es $-\dfrac{1}{r}$: $V = -\dfrac{A}{r} + B$.
+
+**Paso 3.** Con los bordes, $a = 0.02\ \text{m}$ y $b = 0.05\ \text{m}$: restando $V(b) = 0$ de $V(a) = 200$ queda $200 = A\left(\dfrac{1}{b} - \dfrac{1}{a}\right)$, y de $V(b) = 0$ sale $B = \dfrac{A}{b}$. Juntando las dos:
+
+$$ V = 200 \cdot \frac{\frac{1}{r} - \frac{1}{b}}{\frac{1}{a} - \frac{1}{b}} $$
+
+**Paso 4.** Evalúa en $r = 0.03\ \text{m}$. $\dfrac{1}{r} = 33.33$, $\dfrac{1}{a} = 50$ y $\dfrac{1}{b} = 20$, en 1/m.
+
+$$ V = 200 \cdot \frac{33.33 - 20}{50 - 20}\ \text{V} = 200 \cdot \frac{13.33}{30}\ \text{V} \approx 88.9\ \text{V} $$
+
+**Comprobación.** En $r = a$ la fracción vale 1 y $V = 200\ \text{V}$; en $r = b$ vale 0 y $V = 0$. A 30 mm, cerca de la esfera interior, el potencial ya bajó a menos de la mitad: con $\dfrac{1}{r}$ el potencial cae rápido cerca del centro.
+
+**Respuesta:** $\boxed{V = 88.9\ \text{V}}$
+:::
+
+### Ejercicio 3 (nivel 3)
+
+Dos placas paralelas, las dos a 0 V, están separadas 10 mm. El espacio entre ellas tiene una carga uniforme de 1 μC/m³.
+
+a) Calcula el potencial máximo entre las placas.
+
+b) Calcula el campo junto a cada placa.
+
+:::solucion
+**Paso 1.** Hay carga, así que es Poisson: $\dfrac{d^2V}{dx^2} = -\dfrac{\rho_v}{\varepsilon_0}$, con $x$ medida desde una placa.
+
+**Paso 2.** Integra dos veces: $\dfrac{dV}{dx} = -\dfrac{\rho_v}{\varepsilon_0}\,x + A$ y $V = -\dfrac{\rho_v}{2\varepsilon_0}\,x^2 + A\,x + B$.
+
+**Paso 3.** Usa los bordes, con $d = 0.01\ \text{m}$. En $x = 0$, $V = 0$: $B = 0$. En $x = d$, $V = 0$: $A = \dfrac{\rho_v\,d}{2\varepsilon_0}$. Queda
+
+$$ V = \frac{\rho_v}{2\varepsilon_0}\,x\,(d - x) $$
+
+**Paso 4.** Para el literal a), por simetría el máximo está en el centro, $x = \dfrac{d}{2}$:
+
+$$ V = \frac{\rho_v}{2\varepsilon_0} \cdot \frac{d^2}{4} = \frac{1 \times 10^{-6}}{2 \cdot 8.854 \times 10^{-12}} \cdot \frac{0.0001}{4}\ \text{V} \approx 1.41\ \text{V} $$
+
+**Paso 5.** Para el literal b), el campo es $E = -\dfrac{dV}{dx} = -\dfrac{\rho_v}{2\varepsilon_0}\,(d - 2x)$. Junto a cada placa, en $x = 0$ o $x = d$, su magnitud es
+
+$$ E = \frac{\rho_v\,d}{2\varepsilon_0} = \frac{1 \times 10^{-6} \cdot 0.01}{2 \cdot 8.854 \times 10^{-12}}\ \text{V/m} \approx 564.7\ \text{V/m} \approx 565\ \text{V/m} $$
+
+y apunta hacia la placa, alejándose de la carga positiva.
+
+**Comprobación.** Con la ley de Gauss: la carga entre las placas, por metro cuadrado, es $\rho_v\,d = 10^{-8}\ \text{C/m}^2$, y su campo sale mitad hacia cada placa: $\dfrac{10^{-8}}{2 \cdot 8.854 \times 10^{-12}}\ \text{V/m} \approx 565\ \text{V/m}$. Coincide.
+
+**Respuesta:** a) $\boxed{V = 1.41\ \text{V}}$ en el centro. b) $\boxed{E = 565\ \text{V/m}}$ junto a cada placa, hacia ella.
+:::
+
+## Resumen
+
+- El laplaciano es la divergencia del gradiente: $\nabla^2 V$. En cartesianas, la suma de las tres segundas derivadas.
+- Ecuación de Poisson: $\nabla^2 V = -\dfrac{\rho_v}{\varepsilon_0}$. Ecuación de Laplace, sin carga: $\nabla^2 V = 0$.
+- Con el potencial de los bordes, la solución es una sola.
+- En los casos de una variable se integra dos veces y las dos constantes salen de los bordes.
+- Sin carga, el potencial va en línea recta entre placas, con $\ln r$ entre cilindros y con $\dfrac{1}{r}$ entre esferas.

@@ -1,0 +1,161 @@
+# Suma de Riemann e integral definida
+
+En esta lección aprendes qué es una integral definida. En la lección anterior, más rectángulos daban una mejor aproximación del área. Aquí das el paso final: tomas el límite cuando el número de rectángulos se va al infinito, y obtienes el área exacta. Ese límite es la integral definida.
+
+## La idea
+
+Con 4 rectángulos por la derecha, el área bajo $y = x^2$ en $[0, 2]$ salió 3.75. Con 8 sale 3.1875; con 100, cerca de 2.71. Los números se acercan a un valor fijo. Ese valor no depende de si tomas la altura a la izquierda o a la derecha: cuando los rectángulos son infinitamente delgados, da lo mismo.
+
+![Ocho rectángulos por la derecha sobre y = x² entre 0 y 2](fig-suma-de-riemann-01.svg)
+<!-- FIGURA:
+Tipo: gráfica, ancho 340.
+Elementos: eje x de −0.3 a 2.4 con marcas en 0.5, 1, 1.5 y 2. Eje y de −0.3 a 4.5 con marcas en 1, 2, 3 y 4. La curva y = x² en línea continua, de x = 0 a x = 2.1. Ocho rectángulos de contorno continuo, sin relleno, apoyados en el eje x, de ancho 0.25, con la altura de la curva en su extremo derecho: alturas 0.0625, 0.25, 0.5625, 1, 1.5625, 2.25, 3.0625 y 4. La esquina de arriba a la derecha de cada rectángulo toca la curva.
+Valores: las marcas de los ejes llevan sus números.
+Flechas: solo las puntas de los ejes.
+Etiquetas: "y = x²" junto a la curva, arriba a la izquierda de su extremo. "8 rectángulos" arriba a la izquierda de la figura. Ejes con su letra junto a la punta.
+-->
+
+:::analogia
+Es como una foto digital. Con pocos píxeles, un círculo se ve escalonado. Con millones, ya no ves escalones: ves el círculo. La integral es la imagen "con infinitos píxeles".
+:::
+
+## Cómo se escribe
+
+### La definición
+
+Con $\Delta x = \dfrac{b - a}{n}$ y $x_i = a + i\,\Delta x$, la **suma de Riemann** por la derecha es $\sum_{i=1}^{n} f(x_i)\,\Delta x$. La **integral definida** de $f$ entre $a$ y $b$ es su límite:
+
+$$ \int_a^b f(x)\,dx = \lim_{n \to \infty}\sum_{i=1}^{n} f(x_i)\,\Delta x $$
+
+El símbolo $\int$ es una S alargada, de "suma". $a$ y $b$ son los **límites de integración**, y $dx$ recuerda el ancho $\Delta x$ que se volvió infinitamente pequeño. Si $f$ es continua en $[a, b]$, el límite existe, y da lo mismo usar la izquierda, la derecha o el punto medio. (La definición general admite tramos de anchos distintos; aquí bastan los iguales.)
+
+### Área con signo
+
+Si $f$ es negativa en un tramo, $f(x_i)\,\Delta x$ es negativo: los rectángulos bajo el eje restan. Por eso la integral es un **área con signo**: lo que está sobre el eje cuenta positivo y lo que está debajo, negativo. Por ejemplo, $\int_0^3 (x - 1)\,dx$ es el triángulo de arriba, de área 2, menos el de abajo, de área $\dfrac{1}{2}$: da $\dfrac{3}{2}$.
+
+![La recta y = x − 1 entre 0 y 3: un triángulo bajo el eje y otro encima](fig-suma-de-riemann-02.svg)
+<!-- FIGURA:
+Tipo: gráfica, ancho 340.
+Elementos: eje x de −0.5 a 3.5 con marcas en 1, 2 y 3. Eje y de −1.5 a 2.5 con marcas en −1, 1 y 2. La recta y = x − 1 en línea continua, de x = 0 a x = 3: pasa por (0, −1), (1, 0) y (3, 2). Región con rayado diagonal entre la recta y el eje x, de x = 0 a x = 1 (triángulo bajo el eje). Región con rayado diagonal entre la recta y el eje x, de x = 1 a x = 3 (triángulo sobre el eje).
+Valores: las marcas de los ejes llevan sus números.
+Flechas: solo las puntas de los ejes.
+Etiquetas: "+2" dentro del triángulo de arriba. "−1/2" dentro del triángulo de abajo, o justo debajo si no cabe. "y = x − 1" junto a la recta, arriba a la derecha. Ejes con su letra junto a la punta.
+-->
+
+:::idea
+$\int_a^b f(x)\,dx = \lim_{n \to \infty}\sum_{i=1}^{n} f(x_i)\,\Delta x$, con $\Delta x = \dfrac{b - a}{n}$ y $x_i = a + i\,\Delta x$. Es el área con signo entre la curva y el eje $x$: positiva arriba, negativa abajo.
+:::
+
+## Ejemplo guiado
+
+**Enunciado.** Calcula $\int_0^2 x^2\,dx$ con la definición.
+
+**Paso 1. Los tramos.** $\Delta x = \dfrac{2}{n}$ y $x_i = \dfrac{2i}{n}$.
+
+**Paso 2. La suma.** $f(x_i)\,\Delta x = \dfrac{4i^2}{n^2} \cdot \dfrac{2}{n} = \dfrac{8i^2}{n^3}$. Sacando la constante:
+
+$$ \sum_{i=1}^{n}\frac{8i^2}{n^3} = \frac{8}{n^3} \cdot \frac{n(n + 1)(2n + 1)}{6} $$
+
+**Paso 3. El límite.** Arriba hay $2n^3$ más términos menores, así que
+
+$$ \lim_{n \to \infty}\frac{8(2n^3 + 3n^2 + n)}{6n^3} = \frac{8 \cdot 2}{6} = \frac{8}{3} $$
+
+**Comprobación.** $\dfrac{8}{3} \approx 2.667$: está entre 1.75 y 3.75, las sumas por la izquierda y por la derecha de "Área bajo una curva con rectángulos", y cerca del punto medio, 2.625.
+
+**Respuesta:** $\boxed{\dfrac{8}{3}}$
+
+## Errores comunes
+
+:::cuidado
+- **Confundir $i$ con $x_i$.** La altura es $f(x_i)$, con $x_i = a + i\,\Delta x$, no $f(i)$.
+- **Olvidar la $a$.** Si el intervalo no empieza en 0, $x_i$ lleva la $a$ delante.
+- **Tomar la integral como área siempre positiva.** Si la curva baja del eje, esa parte resta.
+- **Sacar la $n$ de la sumatoria sin cuidado.** $n$ es constante dentro de $\sum_{i=1}^{n}$; $i$ no lo es.
+:::
+
+## En la práctica
+
+:::practica
+La suma de Riemann es la idea que hay detrás de cada fórmula física con integral: dividir en pedazos pequeños, calcular cada pedazo como si fuera constante y sumar. Así se definen el trabajo de una fuerza que cambia, la carga total que pasa por un cable o, en "Densidades de carga" de Teoría Electromagnética, la carga total de un cuerpo con carga repartida.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+Calcula $\int_0^3 2x\,dx$ con la definición y comprueba con el área del triángulo.
+
+:::solucion
+**Paso 1.** $\Delta x = \dfrac{3}{n}$, $x_i = \dfrac{3i}{n}$, $f(x_i)\,\Delta x = \dfrac{6i}{n} \cdot \dfrac{3}{n} = \dfrac{18i}{n^2}$.
+
+**Paso 2.** $\dfrac{18}{n^2} \cdot \dfrac{n(n + 1)}{2} = \dfrac{9(n + 1)}{n} \to 9$.
+
+**Comprobación.** El triángulo tiene base 3 y altura 6: $\dfrac{3 \cdot 6}{2} = 9$.
+
+**Respuesta:** $\boxed{9}$
+:::
+
+### Ejercicio 2 (nivel 2)
+
+Calcula $\int_1^3 (x + 1)\,dx$ con la definición.
+
+:::solucion
+**Paso 1.** $\Delta x = \dfrac{2}{n}$ y $x_i = 1 + \dfrac{2i}{n}$, así que $f(x_i) = 2 + \dfrac{2i}{n}$.
+
+**Paso 2.** $\sum_{i=1}^{n}\left(2 + \dfrac{2i}{n}\right)\dfrac{2}{n} = \dfrac{4}{n} \cdot n + \dfrac{4}{n^2} \cdot \dfrac{n(n + 1)}{2} = 4 + \dfrac{2(n + 1)}{n}$.
+
+**Paso 3.** El límite es $4 + 2 = 6$.
+
+**Comprobación.** La región es un trapecio de alturas $f(1) = 2$ y $f(3) = 4$ y ancho 2: $\dfrac{2 + 4}{2} \cdot 2 = 6$.
+
+**Respuesta:** $\boxed{6}$
+:::
+
+### Ejercicio 3 (nivel 2)
+
+Calcula $\int_0^1 x^3\,dx$ con la definición.
+
+:::solucion
+**Paso 1.** $\Delta x = \dfrac{1}{n}$, $x_i = \dfrac{i}{n}$, $f(x_i)\,\Delta x = \dfrac{i^3}{n^4}$.
+
+**Paso 2.** $\dfrac{1}{n^4}\left[\dfrac{n(n + 1)}{2}\right]^2 = \dfrac{n^2(n + 1)^2}{4n^4}$. Arriba manda $n^4$: el límite es $\dfrac{1}{4}$.
+
+**Comprobación.** Con $n = 100$: $\dfrac{(101)^2}{4 \cdot 100^2} \approx 0.255$, cerca de 0.25.
+
+**Respuesta:** $\boxed{\dfrac{1}{4}}$
+:::
+
+### Ejercicio 4 (nivel 2)
+
+Calcula $\int_0^1 (x^2 + 1)\,dx$ con la definición.
+
+:::solucion
+**Paso 1.** $\Delta x = \dfrac{1}{n}$, $x_i = \dfrac{i}{n}$, $f(x_i)\,\Delta x = \dfrac{i^2}{n^3} + \dfrac{1}{n}$.
+
+**Paso 2.** $\dfrac{1}{n^3} \cdot \dfrac{n(n + 1)(2n + 1)}{6} + n \cdot \dfrac{1}{n}$. El primer término tiende a $\dfrac{2}{6} = \dfrac{1}{3}$ y el segundo es 1.
+
+**Comprobación.** El área es la de $x^2$, $\dfrac{1}{3}$, más el cuadrado de lado 1 que sube la curva: $\dfrac{4}{3} \approx 1.333$.
+
+**Respuesta:** $\boxed{\dfrac{4}{3}}$
+:::
+
+### Ejercicio 5 (nivel 3)
+
+Calcula $\int_0^2 x^3\,dx$ con la definición.
+
+:::solucion
+**Paso 1.** $\Delta x = \dfrac{2}{n}$, $x_i = \dfrac{2i}{n}$, $f(x_i)\,\Delta x = \dfrac{8i^3}{n^3} \cdot \dfrac{2}{n} = \dfrac{16i^3}{n^4}$.
+
+**Paso 2.** $\dfrac{16}{n^4}\left[\dfrac{n(n + 1)}{2}\right]^2 = \dfrac{4n^2(n + 1)^2}{n^4} \to 4$.
+
+**Comprobación.** Con el ejercicio 3: estirar el intervalo al doble multiplica el ancho por 2 y la altura por $2^3 = 8$. $\dfrac{1}{4} \cdot 16 = 4$.
+
+**Respuesta:** $\boxed{4}$
+:::
+
+## Resumen
+
+- La suma de Riemann suma $f(x_i)\,\Delta x$ sobre $n$ tramos de $[a, b]$.
+- La integral definida es su límite cuando $n \to \infty$: $\int_a^b f(x)\,dx$.
+- Si $f$ es continua, el límite existe y no importa qué punto de cada tramo se use.
+- Es un área con signo: negativa donde la curva está bajo el eje.

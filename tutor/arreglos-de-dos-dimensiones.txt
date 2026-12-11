@@ -1,0 +1,258 @@
+# Arreglos de dos dimensiones: filas, columnas y bloques
+
+En "Colecciones anidadas" una tabla era una lista de listas: se leía con dos pares de corchetes, `m[1][2]`, y para sacar una columna había que armarla con una comprensión. Un arreglo de dos dimensiones hace todo eso con un solo par de corchetes. En esta lección aprendes a sacar de una tabla lo que necesites: un número, una fila, una columna o un bloque.
+
+## La idea
+
+En un arreglo de dos dimensiones, los dos índices van **dentro de los mismos corchetes, separados por una coma**: primero la fila, después la columna.
+
+- `m[1, 2]` es el elemento de la fila 1 y la columna 2.
+- En cada lado de la coma puede ir una rebanada. Los dos puntos solos, `:`, significan "todas".
+- `m[1, :]` (o simplemente `m[1]`) es la fila 1 completa.
+- `m[:, 2]` es la columna 2 completa: todas las filas, columna 2.
+- `m[0:2, 1:3]` es un bloque: las filas 0 y 1, y en ellas las columnas 1 y 2.
+
+![Un arreglo de 3 × 4 con una fila, una columna y un bloque destacados](fig-arreglos-de-dos-dimensiones-01.svg)
+<!-- FIGURA:
+Tipo: diagrama de tres tablas iguales en fila, de izquierda a derecha, ancho 340.
+Elementos: cada tabla es una cuadrícula de 3 filas por 4 columnas con los números del 1 al 12, por filas (1 2 3 4 / 5 6 7 8 / 9 10 11 12). En la primera tabla, la fila del medio (5, 6, 7, 8) rodeada por un recuadro de doble borde. En la segunda, la columna de posición 1 (2, 6, 10) rodeada por un recuadro de doble borde. En la tercera, el bloque de las dos primeras filas y las columnas de posición 1 y 2 (2, 3, 6, 7) rodeado por un recuadro de doble borde. Ninguna celda lleva color. Encima de las columnas de cada tabla, sus índices 0, 1, 2 y 3; a la izquierda de las filas, 0, 1 y 2, en letra pequeña.
+Valores: los doce números en cada tabla.
+Flechas: ninguna.
+Etiquetas: debajo de cada tabla, en letra monoespaciada: "m[1]", "m[:, 1]" y "m[0:2, 1:3]".
+-->
+
+:::analogia
+Es una hoja de cálculo. Puedes pedir una celda, una fila entera, una columna entera o un rectángulo de celdas. En los cuatro casos dices qué filas y qué columnas quieres.
+:::
+
+## Cómo se escribe
+
+```python
+m[i, j]          # un elemento
+m[i]             # fila i
+m[:, j]          # columna j
+m[a:b, c:d]      # bloque
+```
+
+- Fila antes que columna, siempre.
+- Una fila o una columna salen como arreglos de una dimensión; un bloque sale como arreglo de dos dimensiones.
+- `m[1][2]` también funciona, pero hace dos pasos: primero saca la fila y después busca en ella. `m[1, 2]` es la forma de NumPy, y la única que sirve para columnas: `m[:][2]` **no** es la columna 2.
+- Igual que en una dimensión, filas, columnas y bloques son vistas: cambiarlos cambia el original.
+
+:::idea
+En un arreglo de dos dimensiones, `m[filas, columnas]` elige con un índice o una rebanada a cada lado de la coma. `:` solo significa "todas".
+:::
+
+## Ejemplo guiado
+
+**Enunciado.** Con el arreglo de 3 filas y 4 columnas que tiene los números del 1 al 12, saca el elemento de la fila 1 y la columna 2, la fila 0, la columna 1 y el bloque de las filas 0 y 1 con las columnas 1 y 2.
+
+**Paso 1. El arreglo.** Se crea con `np.array` a partir de la lista de listas, una fila por línea.
+
+**Paso 2. Las cuatro selecciones.**
+
+```python
+import numpy as np
+
+m = np.array([[1, 2, 3, 4],
+              [5, 6, 7, 8],
+              [9, 10, 11, 12]])
+print(m[1, 2])
+print(m[0])
+print(m[:, 1])
+print(m[0:2, 1:3])
+```
+
+```salida
+7
+[1 2 3 4]
+[ 2  6 10]
+[[2 3]
+ [6 7]]
+```
+
+**Paso 3. Leer la salida.** La columna sale como una fila de números, `[ 2  6 10]`, porque es un arreglo de una dimensión. El bloque sale como tabla de 2 × 2.
+
+**Comprobación.** La fila 1 es 5, 6, 7, 8 y su columna 2 es el 7. La columna 1 tiene el segundo número de cada fila: 2, 6 y 10. El bloque tiene las filas 0 y 1 (hasta antes de 2) y las columnas 1 y 2 (hasta antes de 3).
+
+**Respuesta:** `7`, `[1 2 3 4]`, `[ 2  6 10]` y el bloque `[[2 3] [6 7]]`.
+
+## Errores comunes
+
+:::cuidado
+- **Cambiar el orden.** `m[i, j]` es fila y después columna. En un arreglo de 3 filas, `m[3, 0]` da `IndexError`.
+- **Buscar la columna con dos corchetes.** `m[:][1]` es la fila 1, no la columna 1: `m[:]` es el arreglo entero, y `[1]` le saca la fila. La columna es `m[:, 1]`.
+- **Olvidar que el fin de una rebanada no entra.** `m[0:2, 1:3]` es de 2 × 2, no de 3 × 3.
+- **Cambiar una columna sin querer.** `col = m[:, 0]` es una vista: `col[0] = 99` cambia también `m`. Con `.copy()` no.
+:::
+
+## En la práctica
+
+:::practica
+Los datos de un experimento casi siempre llegan como tabla: una fila por medición y una columna por cantidad (tiempo, voltaje, corriente). Sacar la columna del voltaje con `datos[:, 1]` es de lo primero que harás con ellos. En la Unidad 8, pandas dará nombre a las columnas, pero la idea es la misma.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+Con el arreglo `m` del ejemplo, ¿qué muestran `m[2, -1]` y `m[-1]`?
+
+:::solucion
+**Paso 1.** `m[2, -1]` es la fila 2, última columna: 12. `m[-1]` es la última fila.
+
+```python
+import numpy as np
+
+m = np.array([[1, 2, 3, 4],
+              [5, 6, 7, 8],
+              [9, 10, 11, 12]])
+print(m[2, -1])
+print(m[-1])
+```
+
+```salida
+12
+[ 9 10 11 12]
+```
+
+**Comprobación.** La fila 2 es la tercera: 9, 10, 11 y 12, y su último elemento es el 12.
+
+**Respuesta:** `12` y `[ 9 10 11 12]`.
+:::
+
+### Ejercicio 2 (nivel 1)
+
+Una tabla guarda las notas de cuatro estudiantes en tres parciales, una fila por estudiante:
+
+```python
+notas = np.array([[80, 70, 90],
+                  [60, 75, 66],
+                  [95, 85, 90],
+                  [70, 72, 80]])
+```
+
+Muestra las notas del tercer estudiante, las del segundo parcial y la nota del segundo estudiante en el tercer parcial.
+
+:::solucion
+**Paso 1.** El tercer estudiante es la fila 2; el segundo parcial, la columna 1; el segundo estudiante en el tercer parcial, la fila 1 y la columna 2:
+
+```python
+import numpy as np
+
+notas = np.array([[80, 70, 90],
+                  [60, 75, 66],
+                  [95, 85, 90],
+                  [70, 72, 80]])
+print(notas[2])
+print(notas[:, 1])
+print(notas[1, 2])
+```
+
+```salida
+[95 85 90]
+[70 75 85 72]
+66
+```
+
+**Comprobación.** Las posiciones empiezan en 0: "tercero" es 2 y "segundo" es 1.
+
+**Respuesta:** `[95 85 90]`, `[70 75 85 72]` y `66`.
+:::
+
+### Ejercicio 3 (nivel 2)
+
+Con el arreglo `m` del ejemplo, saca la última columna y el bloque central de 2 × 2 (filas 1 y 2, columnas 1 y 2).
+
+:::solucion
+**Paso 1.** La última columna es `m[:, -1]`. El bloque va de la fila 1 hasta antes de la 3, y de la columna 1 hasta antes de la 3:
+
+```python
+import numpy as np
+
+m = np.array([[1, 2, 3, 4],
+              [5, 6, 7, 8],
+              [9, 10, 11, 12]])
+print(m[:, -1])
+print(m[1:3, 1:3])
+```
+
+```salida
+[ 4  8 12]
+[[ 6  7]
+ [10 11]]
+```
+
+**Comprobación.** El último número de cada fila es 4, 8 y 12. En las filas 1 y 2, las columnas 1 y 2 tienen 6, 7 y 10, 11.
+
+**Respuesta:** `[ 4  8 12]` y el bloque `[[ 6  7] [10 11]]`.
+:::
+
+### Ejercicio 4 (nivel 2)
+
+Un estudiante quiere la columna 1 de `m` y escribe `print(m[:][1])`. ¿Qué muestra y por qué?
+
+:::solucion
+**Paso 1.** `m[:]` es el arreglo entero, con todas sus filas. Después, `[1]` saca la fila 1 de ese arreglo:
+
+```python
+import numpy as np
+
+m = np.array([[1, 2, 3, 4],
+              [5, 6, 7, 8],
+              [9, 10, 11, 12]])
+print(m[:][1])
+print(m[:, 1])
+```
+
+```salida
+[5 6 7 8]
+[ 2  6 10]
+```
+
+**Paso 2.** La columna se pide en un solo par de corchetes, con la coma: `m[:, 1]`.
+
+**Comprobación.** `[5 6 7 8]` es la fila del medio; la columna 1 es 2, 6 y 10.
+
+**Respuesta:** muestra la fila 1, `[5 6 7 8]`; la columna es `m[:, 1]`.
+:::
+
+### Ejercicio 5 (nivel 3)
+
+Haz una copia de `m` en la que la primera columna sea toda de ceros, sin cambiar `m`, y muestra las dos. ¿Qué habría pasado sin la copia?
+
+:::solucion
+**Paso 1.** Se copia el arreglo entero y, en la copia, se asigna 0 a la columna 0:
+
+```python
+import numpy as np
+
+m = np.array([[1, 2, 3, 4],
+              [5, 6, 7, 8],
+              [9, 10, 11, 12]])
+c = m.copy()
+c[:, 0] = 0
+print(c)
+print(m[:, 0])
+```
+
+```salida
+[[ 0  2  3  4]
+ [ 0  6  7  8]
+ [ 0 10 11 12]]
+[1 5 9]
+```
+
+**Paso 2.** Sin la copia, con `c = m`, `c` sería el mismo arreglo con otro nombre, y la primera columna de `m` también quedaría en ceros.
+
+**Comprobación.** En `c`, solo cambió la columna 0; en `m`, sigue siendo 1, 5 y 9.
+
+**Respuesta:** el programa de arriba; sin `.copy()`, `m` también cambiaría.
+:::
+
+## Resumen
+
+- `m[i, j]` es el elemento de la fila `i` y la columna `j`: un solo par de corchetes, con coma.
+- `m[i]` es la fila `i` y `m[:, j]` la columna `j`.
+- `m[a:b, c:d]` es un bloque, con los finales sin incluir.
+- Filas, columnas y bloques son vistas; `.copy()` da un arreglo independiente.

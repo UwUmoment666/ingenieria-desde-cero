@@ -1,0 +1,159 @@
+# Núcleo e imagen
+
+En esta lección aprendes dos subespacios que tiene toda transformación lineal: el núcleo, que es lo que manda al cero, y la imagen, que es todo lo que alcanza. Con la matriz de la transformación, son el espacio nulo y el espacio columna de la Unidad 2.
+
+## La idea
+
+Una proyección sobre el eje $x$ aplasta todo el eje $y$ en el origen: esos vectores se pierden. Y lo que entrega siempre cae sobre el eje $x$: nunca llega a $(0, 1)$, por ejemplo.
+
+Esas son las dos preguntas de esta lección. ¿Qué vectores manda la transformación al cero? ¿A qué vectores llega? Las respuestas no son listas sueltas: son subespacios.
+
+## Cómo se escribe
+
+Sea $T: V \to W$ lineal.
+
+- El **núcleo** de $T$ son los vectores de $V$ que $T$ manda al cero:
+
+$$ \operatorname{Nu}(T) = \{\vec{v} \text{ en } V \mid T(\vec{v}) = \vec{0}\} $$
+
+- La **imagen** de $T$ son los vectores de $W$ a los que $T$ llega:
+
+$$ \operatorname{Im}(T) = \{T(\vec{v}) \mid \vec{v} \text{ en } V\} $$
+
+Los dos son subespacios: el núcleo, de $V$, y la imagen, de $W$. Para el núcleo, si $T(\vec{u}) = \vec{0}$ y $T(\vec{v}) = \vec{0}$, entonces $T(\vec{u} + \vec{v}) = \vec{0}$ y $T(k\vec{u}) = \vec{0}$. Para la imagen, $T(\vec{u}) + T(\vec{v}) = T(\vec{u} + \vec{v})$ y $kT(\vec{u}) = T(k\vec{u})$ también son imágenes.
+
+**Con la matriz.** Si $T(\vec{x}) = [T]\vec{x}$:
+
+- $\operatorname{Nu}(T) = N([T])$: resolver $[T]\vec{x} = \vec{0}$, como en "Espacio nulo y nulidad de una matriz".
+- $\operatorname{Im}(T) = C([T])$: $[T]\vec{x}$ es una combinación de las columnas de $[T]$, como en "Espacio fila, espacio columna y rango". Una base son las columnas pivote de $[T]$.
+
+:::idea
+$\operatorname{Nu}(T)$ es lo que $T$ manda al cero e $\operatorname{Im}(T)$ es lo que alcanza. Con la matriz, el núcleo es $N([T])$ y la imagen es $C([T])$.
+:::
+
+## Ejemplo guiado
+
+### Ejemplo 1. Núcleo e imagen en $\mathbb{R}^3$
+
+**Enunciado.** Halla $\operatorname{Nu}(T)$ e $\operatorname{Im}(T)$ si $[T] = \begin{bmatrix} 1 & 1 & 0 \\ 0 & 1 & 1 \\ 1 & 2 & 1 \end{bmatrix}$.
+
+**Paso 1. Escalonar.** Con $F_3 \to F_3 - F_1$, la fila 3 queda $(0, 1, 1)$; con $F_3 \to F_3 - F_2$, se anula. Con $F_1 \to F_1 - F_2$, la fila 1 queda $(1, 0, -1)$.
+
+**Paso 2. Núcleo.** $x - z = 0$ e $y + z = 0$. Con $z = t$: $(t, -t, t)$. $\operatorname{Nu}(T) = \operatorname{gen}\{(1, -1, 1)\}$.
+
+**Paso 3. Imagen.** Pivotes en las columnas 1 y 2: $\operatorname{Im}(T) = \operatorname{gen}\{(1, 0, 1), (1, 1, 2)\}$.
+
+**Paso 4. La ecuación de la imagen.** $(1, 0, 1) \times (1, 1, 2) = (-1, -1, 1)$: el plano $-x - y + z = 0$, o sea, $x + y - z = 0$.
+
+**Comprobación.** $[T](1, -1, 1) = (1 - 1,\ -1 + 1,\ 1 - 2 + 1) = (0, 0, 0)$. Las tres columnas cumplen $x + y - z = 0$: $1 + 0 - 1$, $1 + 1 - 2$ y $0 + 1 - 1$.
+
+**Respuesta:** $\boxed{\operatorname{Nu}(T) = \operatorname{gen}\{(1, -1, 1)\};\ \operatorname{Im}(T) = \{(x, y, z) \mid x + y - z = 0\}}$
+
+### Ejemplo 2. La derivada
+
+**Enunciado.** Halla el núcleo y la imagen de $D: P_2 \to P_1$, $D(p) = p'(x)$.
+
+**Paso 1. Núcleo.** $D(a + bx + cx^2) = b + 2cx$ es el polinomio cero si $b = 0$ y $c = 0$. Quedan las constantes $a$.
+
+**Paso 2. Imagen.** Cualquier $r + sx$ de $P_1$ es la derivada de $rx + \frac{s}{2}x^2$. La imagen es todo $P_1$.
+
+**Comprobación.** $D\left(rx + \frac{s}{2}x^2\right) = r + sx$.
+
+**Respuesta:** $\boxed{\operatorname{Nu}(D) = \{\text{constantes}\};\ \operatorname{Im}(D) = P_1}$
+
+## Errores comunes
+
+:::cuidado
+- **Buscar el núcleo en el espacio de llegada.** $\operatorname{Nu}(T)$ está en el espacio de salida: en el ejemplo 1 son vectores que entran a $T$.
+- **Tomar la imagen de las columnas de la escalonada.** Como con $C(A)$, se toman las columnas pivote de la matriz original.
+- **Leer $\operatorname{Im}$ como "parte imaginaria".** Si ya viste números complejos, ojo: aquí $\operatorname{Im}(T)$ es la imagen de una transformación, y no tiene nada que ver con ellos.
+:::
+
+## En la práctica
+
+:::practica
+En un sistema de control, el núcleo dice qué entradas no producen ningún efecto en la salida, y la imagen, qué salidas se pueden conseguir. Si la salida que necesitas no está en la imagen, ningún ajuste de las entradas la va a dar.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+Halla el núcleo y la imagen de la proyección sobre el eje $x$, $T(x, y) = (x, 0)$.
+
+:::solucion
+**Paso 1.** $T(x, y) = (0, 0)$ pide $x = 0$: el núcleo es el eje $y$.
+
+**Paso 2.** Lo que entrega es $(x, 0)$, con cualquier $x$: la imagen es el eje $x$.
+
+**Comprobación.** $T(0, 3) = (0, 0)$ y $T(5, 7) = (5, 0)$.
+
+**Respuesta:** $\boxed{\operatorname{Nu}(T) = \text{eje } y;\ \operatorname{Im}(T) = \text{eje } x}$
+:::
+
+### Ejercicio 2 (nivel 2)
+
+Halla $\operatorname{Nu}(T)$ e $\operatorname{Im}(T)$ para $T(x, y) = (x - 2y,\ 2x - 4y)$.
+
+:::solucion
+**Paso 1.** $[T] = \begin{bmatrix} 1 & -2 \\ 2 & -4 \end{bmatrix}$. Con $F_2 \to F_2 - 2F_1$ la fila 2 se anula, y queda $x - 2y = 0$: $\operatorname{Nu}(T) = \operatorname{gen}\{(2, 1)\}$.
+
+**Paso 2.** El pivote está en la columna 1: $\operatorname{Im}(T) = \operatorname{gen}\{(1, 2)\}$.
+
+**Comprobación.** $T(2, 1) = (0, 0)$, y la columna 2, $(-2, -4)$, es $-2(1, 2)$.
+
+**Respuesta:** $\boxed{\operatorname{Nu}(T) = \operatorname{gen}\{(2, 1)\};\ \operatorname{Im}(T) = \operatorname{gen}\{(1, 2)\}}$
+:::
+
+### Ejercicio 3 (nivel 2)
+
+Con la $T$ del ejemplo 1, ¿está $(1, 2, 3)$ en la imagen? Si está, halla un $\vec{x}$ con $T(\vec{x}) = (1, 2, 3)$.
+
+:::solucion
+**Paso 1.** $1 + 2 - 3 = 0$: cumple la ecuación de la imagen.
+
+**Paso 2.** $a(1, 0, 1) + b(1, 1, 2) = (a + b,\ b,\ a + 2b) = (1, 2, 3)$ da $b = 2$ y $a = -1$. Esas son las columnas 1 y 2, así que $\vec{x} = (-1, 2, 0)$.
+
+**Comprobación.** $[T](-1, 2, 0) = (-1 + 2,\ 2,\ -1 + 4) = (1, 2, 3)$.
+
+**Respuesta:** $\boxed{\text{Sí};\ T(-1, 2, 0) = (1, 2, 3)}$
+:::
+
+### Ejercicio 4 (nivel 2)
+
+Sea $T: M_{2 \times 2} \to M_{2 \times 2}$, $T(A) = A - A^T$. Halla su núcleo y su imagen, con sus dimensiones.
+
+:::solucion
+**Paso 1.** Con $A = \begin{bmatrix} a & b \\ c & d \end{bmatrix}$: $T(A) = \begin{bmatrix} 0 & b - c \\ c - b & 0 \end{bmatrix}$.
+
+**Paso 2. Núcleo.** $T(A) = O$ pide $b = c$: son las simétricas, de dimensión 3.
+
+**Paso 3. Imagen.** Todo resultado es $(b - c)\begin{bmatrix} 0 & 1 \\ -1 & 0 \end{bmatrix}$: son las antisimétricas, de dimensión 1.
+
+**Comprobación.** $T(I) = O$, e $I$ es simétrica. $T\left(\begin{bmatrix} 0 & 1 \\ 0 & 0 \end{bmatrix}\right) = \begin{bmatrix} 0 & 1 \\ -1 & 0 \end{bmatrix}$.
+
+**Respuesta:** $\boxed{\operatorname{Nu}(T) = \text{simétricas},\ \dim 3;\ \operatorname{Im}(T) = \text{antisimétricas},\ \dim 1}$
+:::
+
+### Ejercicio 5 (nivel 3)
+
+Sea $T: P_2 \to \mathbb{R}$, $T(p) = p(1)$. Halla una base de $\operatorname{Nu}(T)$ y di qué es $\operatorname{Im}(T)$.
+
+:::solucion
+**Paso 1.** $T(a + bx + cx^2) = a + b + c$. Es 0 si $a = -b - c$: $p = b(x - 1) + c(x^2 - 1)$.
+
+**Paso 2.** $x - 1$ y $x^2 - 1$ generan el núcleo y no son múltiplo uno del otro.
+
+**Paso 3.** Para cualquier número $r$, el polinomio constante $r$ cumple $T(r) = r$. La imagen es todo $\mathbb{R}$.
+
+**Comprobación.** $T(x - 1) = 0$ y $T(x^2 - 1) = 0$.
+
+**Respuesta:** $\boxed{\operatorname{Nu}(T): \{x - 1,\ x^2 - 1\};\ \operatorname{Im}(T) = \mathbb{R}}$
+:::
+
+## Resumen
+
+- $\operatorname{Nu}(T)$ son los vectores que $T$ manda al cero, y es un subespacio del espacio de salida.
+- $\operatorname{Im}(T)$ son los vectores a los que $T$ llega, y es un subespacio del espacio de llegada.
+- Con la matriz: $\operatorname{Nu}(T) = N([T])$ e $\operatorname{Im}(T) = C([T])$.
+- Una base de la imagen son las columnas pivote de $[T]$.

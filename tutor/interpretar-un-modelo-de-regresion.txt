@@ -1,0 +1,152 @@
+# Interpretar un modelo de regresión
+
+Ya tienes la recta de la herramienta, sabes que la pendiente es distinta de 0 y que los residuos se ven bien. Falta lo que el taller de verdad quiere saber: ¿cuánto durará la herramienta si trabajo a 200 m/min? ¿Y una herramienta en particular, la que voy a montar mañana? Son dos preguntas distintas, con dos respuestas de distinto ancho.
+
+## La idea
+
+La recta da $\hat{y}$, pero ese número tiene incertidumbre por dos lados. Primero, la recta misma salió de una muestra: la media verdadera de $y$ en ese $x$ puede estar un poco arriba o abajo. Segundo, aunque conocieras la recta exacta, cada herramienta individual se aparta de ella por el error $\varepsilon$.
+
+Si preguntas por el **promedio** de todas las herramientas a 200 m/min, solo cuenta la primera incertidumbre: **intervalo para la respuesta media**. Si preguntas por **una** herramienta, cuentan las dos: **intervalo de predicción**, siempre más ancho.
+
+:::analogia
+Es como el pronóstico del tiempo. "La temperatura media de los martes de diciembre" se puede estimar con poco margen; "la temperatura del próximo martes" tiene más margen, porque a la incertidumbre del promedio se suma la del día concreto.
+:::
+
+## Cómo se escribe
+
+**Lectura de los coeficientes.** $\hat{\beta}_1$ es el cambio **medio** de $y$ por cada unidad que aumenta $x$. $\hat{\beta}_0$ es el valor medio de $y$ cuando $x = 0$, que a veces no tiene sentido físico (si $x = 0$ está lejos de los datos).
+
+**Intervalos en un valor $x_0$.** Con $\hat{y}_0 = \hat{\beta}_0 + \hat{\beta}_1 x_0$ y $\nu = n - 2$:
+
+$$ \text{respuesta media: } \hat{y}_0 \pm t_{\alpha/2,\,n-2}\; s\sqrt{\frac{1}{n} + \frac{(x_0 - \bar{x})^2}{S_{xx}}} $$
+
+$$ \text{predicción: } \hat{y}_0 \pm t_{\alpha/2,\,n-2}\; s\sqrt{1 + \frac{1}{n} + \frac{(x_0 - \bar{x})^2}{S_{xx}}} $$
+
+El 1 de más en la raíz es la variación de una observación individual. Los dos se angostan cerca de $\bar{x}$ y se ensanchan al alejarse.
+
+**Extrapolar.** La recta solo está respaldada en el rango de $x$ de los datos. Fuera de él, nada garantiza que la relación siga siendo una recta.
+
+**Correlación no es causa.** Una relación fuerte entre $x$ e $y$ no prueba que $x$ cause $y$: puede haber una tercera variable que mueva a las dos. En un experimento controlado, donde tú fijas $x$, la causa se defiende mejor que con datos observados.
+
+:::idea
+$\hat{\beta}_1$: cambio medio de $y$ por unidad de $x$. Para el promedio en $x_0$, intervalo de respuesta media; para una observación nueva, intervalo de predicción, más ancho. No extrapolar; correlación no es causa.
+:::
+
+## Ejemplo guiado
+
+**Enunciado.** Con la recta de la herramienta ($\hat{y} = 73.5576 - 0.160303x$, $s = 1.7641$, $n = 10$, $\bar{x} = 190$, $S_{xx} = 33000$), calcula para $x_0 = 200$ m/min el intervalo de 95 % para la vida media y el de predicción para una herramienta.
+
+**Paso 1.** $\hat{y}_0 = 73.5576 - 0.160303 \cdot 200 = 41.4970$ min. $t_{0.025,\,8} = 2.306$ y $t \cdot s = 2.306 \cdot 1.7641 = 4.0680$.
+
+**Paso 2.** Respuesta media: $\sqrt{1/10 + 100/33000} = \sqrt{0.10303} = 0.32098$. Margen $4.0680 \cdot 0.32098 = 1.3058$: de 40.1912 a 42.8028 min.
+
+**Paso 3.** Predicción: $\sqrt{1 + 0.10303} = 1.05025$. Margen $4.0680 \cdot 1.05025 = 4.2724$: de 37.2246 a 45.7694 min.
+
+**Comprobación.** El de predicción es unas tres veces más ancho. R da con `predict` de 40.19119 a 42.80275 y de 37.22447 a 45.76947; la cuarta cifra del segundo difiere por redondear $t$ y $s$.
+
+**Respuesta:** media $\boxed{40.1912 < \mu_{Y|200} < 42.8028 \text{ min}}$; una herramienta, entre 37.2246 y 45.7694 min.
+
+## Errores comunes
+
+:::cuidado
+- **Usar el intervalo de la media para una sola pieza.** Es demasiado angosto: deja fuera muchas piezas individuales.
+- **Leer la pendiente como lo que le pasa a cada unidad.** Es el cambio **medio**; cada herramienta se aparta.
+- **Extrapolar.** La recta de 100 a 280 m/min no dice nada de 500 m/min.
+- **Concluir causa a partir de datos observados.** Sin un experimento, una tercera variable puede explicar la relación.
+:::
+
+## En la práctica
+
+:::practica
+En R, `predict(m, nuevo, interval = "confidence")` da el intervalo para la respuesta media y `interval = "prediction"` el de predicción, donde `nuevo` es un `data.frame` con el valor de $x$. Las columnas son `fit` ($\hat{y}_0$), `lwr` y `upr` (extremos). En calibración de instrumentos se usa el de predicción, porque lo que interesa es una lectura concreta.
+:::
+
+```r
+x <- c(100, 120, 140, 160, 180, 200, 220, 240, 260, 280)
+y <- c(58, 55, 49, 50, 43, 40, 41, 34, 33, 28)
+m <- lm(y ~ x)
+nuevo <- data.frame(x = 200)
+predict(m, nuevo, interval = "confidence")
+predict(m, nuevo, interval = "prediction")
+```
+
+```salida
+       fit      lwr      upr
+1 41.49697 40.19119 42.80275
+       fit      lwr      upr
+1 41.49697 37.22447 45.76947
+```
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+Interpreta $\hat{\beta}_1 = -0.1603$ y $\hat{\beta}_0 = 73.56$ en la recta de la herramienta. ¿Tiene sentido $\hat{\beta}_0$?
+
+:::solucion
+**Paso 1.** Por cada m/min más de velocidad, la vida media baja 0.1603 min; por cada 10 m/min, unos 1.6 min.
+
+**Paso 2.** $\hat{\beta}_0 = 73.56$ min sería la vida media a velocidad 0. Una herramienta que no corta no se gasta, y $x = 0$ está muy lejos de los datos (100 a 280): no tiene sentido físico; es solo la altura de la recta.
+
+**Comprobación.** $0.1603 \cdot 10 = 1.603$ min por cada 10 m/min.
+
+**Respuesta:** $\boxed{-0.1603 \text{ min por m/min}}$; $\hat{\beta}_0$ no tiene sentido físico.
+:::
+
+### Ejercicio 2 (nivel 2)
+
+Para el ensayo de tracción ($\hat{y} = 2.3 + 1.45x$, $s = 0.7958$, $n = 5$, $\bar{x} = 6$, $S_{xx} = 40$), calcula para $x_0 = 7$ kN los dos intervalos de 95 % y compáralos con esta salida.
+
+```r
+x <- c(2, 4, 6, 8, 10)
+y <- c(5, 9, 10, 14, 17)
+m <- lm(y ~ x)
+nuevo <- data.frame(x = 7)
+predict(m, nuevo, interval = "confidence")
+predict(m, nuevo, interval = "prediction")
+```
+
+```salida
+    fit      lwr      upr
+1 12.45 11.24865 13.65135
+    fit      lwr      upr
+1 12.45 9.646857 15.25314
+```
+
+:::solucion
+**Paso 1.** $\hat{y}_0 = 2.3 + 1.45 \cdot 7 = 12.45$. $t_{0.025,\,3} = 3.182$ y $t \cdot s = 3.182 \cdot 0.7958 = 2.5322$.
+
+**Paso 2.** Media: $\sqrt{1/5 + 1/40} = \sqrt{0.225} = 0.4743$; margen $1.2011$: de 11.2489 a 13.6511.
+
+**Paso 3.** Predicción: $\sqrt{1.225} = 1.1068$; margen $2.8027$: de 9.6473 a 15.2527.
+
+**Comprobación.** R da 11.2487 a 13.6513 y 9.6469 a 15.2531; las diferencias en la cuarta cifra vienen de redondear $t$ y $s$.
+
+**Respuesta:** media $\boxed{11.2489 \text{ a } 13.6511}$; predicción 9.6473 a 15.2527 (en 0.01 mm).
+:::
+
+### Ejercicio 3 (nivel 3)
+
+a) Con la recta de la herramienta, alguien predice la vida a 500 m/min. ¿Qué sale y qué está mal?
+
+b) Un informe dice: "En nuestras plantas, las que tienen más técnicos tienen más fallas; despedir técnicos reducirá las fallas". ¿Qué está mal?
+
+:::solucion
+**Paso 1 (a).** $\hat{y} = 73.5576 - 0.160303 \cdot 500 = -6.59$ min: una vida negativa, imposible. Los datos van de 100 a 280 m/min; fuera de ese rango nada garantiza que la relación siga siendo una recta.
+
+**Paso 2 (b).** Es una correlación en datos observados, no un experimento. Una tercera variable explica las dos: las plantas más grandes tienen más máquinas, y por eso más fallas y más técnicos. Despedir técnicos no reduciría las máquinas.
+
+**Comprobación.** R da `predict(m, data.frame(x = 500))` = −6.593939.
+
+**Respuesta:** a) $\boxed{\hat{y} = -6.59 \text{ min}}$, extrapolación sin sentido; b) correlación no es causa: el tamaño de la planta mueve a las dos.
+:::
+
+## Resumen
+
+- $\hat{\beta}_1$ es el cambio medio de $y$ por unidad de $x$; $\hat{\beta}_0$ puede no tener sentido físico.
+- Intervalo de respuesta media: $\hat{y}_0 \pm t\,s\sqrt{1/n + (x_0 - \bar{x})^2/S_{xx}}$; de predicción, con $1 +$ dentro de la raíz, más ancho.
+- No se extrapola fuera del rango de los datos.
+- Correlación no es causa.
+- En R, `predict(m, nuevo, interval = ...)`.
+
+Con esta lección termina Estadística. Recorriste el camino completo: describir datos, medir la incertidumbre con probabilidad, modelarla con distribuciones, y usar muestras para decidir y para predecir. Son las herramientas con las que la ingeniería trabaja cuando los datos no son exactos, que es casi siempre.

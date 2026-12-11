@@ -1,0 +1,175 @@
+# Movimiento con aceleración constante
+
+En esta lección deduces las cuatro ecuaciones del movimiento con aceleración constante y aprendes a elegir cuál usar. Es el caso más común en los problemas de física: un carro que frena, un tren que arranca, un objeto que cae.
+
+## La idea
+
+Si la aceleración es constante, la velocidad cambia lo mismo en cada segundo. Un carro que acelera a 2 m/s² pasa de 0 a 2, a 4, a 6 m/s, segundo tras segundo. Su gráfica v-t es una recta.
+
+:::analogia
+Es como llenar un balde con un grifo abierto siempre igual: cada segundo entra la misma cantidad de agua. El nivel sube parejo. Con aceleración constante, lo que sube parejo es la velocidad.
+:::
+
+Conocer la aceleración y cómo empezó el movimiento basta para saberlo todo: dónde estará el objeto y qué tan rápido irá en cualquier instante. Las cuatro ecuaciones de esta lección hacen esa cuenta.
+
+![Velocidad de un carro que frena con aceleración constante](fig-movimiento-con-aceleracion-constante-01.svg)
+<!-- FIGURA:
+Tipo: gráfica, ancho 340.
+Elementos: eje horizontal t en segundos, de 0 a 5, con marcas en 0, 1, 2, 3, 4 y 5. Eje vertical v en m/s, de 0 a 25, con marcas en 0, 5, 10, 15 y 20. Recta continua de (0, 20) a (4, 0). El triángulo entre la recta, el eje horizontal y el eje vertical, con rayado diagonal.
+Valores: las marcas de los ejes llevan sus números.
+Flechas: ninguna.
+Etiquetas: "t (s)" junto a la punta del eje horizontal, debajo. "v (m/s)" encima de la punta del eje vertical. Dentro del triángulo rayado, en un recuadro blanco pequeño, "40 m".
+-->
+
+## Cómo se escribe
+
+Llama $a$ a la aceleración constante, $v_0$ a la velocidad y $x_0$ a la posición en $t = 0$.
+
+**Velocidad.** Como $\dfrac{dv}{dt} = a$, la velocidad es una antiderivada de la constante $a$: $v = at + C$. En $t = 0$, $v = v_0$, así que $C = v_0$.
+
+**Posición.** Como $\dfrac{dx}{dt} = v_0 + at$, integrando otra vez: $x = v_0 t + \dfrac{1}{2}at^2 + C$, y en $t = 0$, $C = x_0$.
+
+Con esas dos, despejando $t$ de una y llevándolo a la otra, salen dos más. Las cuatro son:
+
+$$ v = v_0 + at $$
+
+$$ x = x_0 + v_0 t + \frac{1}{2}at^2 $$
+
+$$ v^2 = v_0^2 + 2a\,(x - x_0) $$
+
+$$ x - x_0 = \frac{1}{2}(v_0 + v)\,t $$
+
+Cada una deja fuera una cantidad: la primera no tiene $x$, la segunda no tiene $v$, la tercera no tiene $t$ y la cuarta no tiene $a$. Para elegir, mira qué cantidad ni te dan ni te piden, y usa la ecuación que no la tiene.
+
+La cuarta tiene una lectura gráfica: $x - x_0$ es el área bajo la recta de la gráfica v-t, un trapecio de lados $v_0$ y $v$ y ancho $t$. En la figura, el área del triángulo es $\dfrac{1}{2}(4)(20) = 40$ m: lo que recorre el carro mientras frena.
+
+:::idea
+Con aceleración constante, la velocidad es una recta en el tiempo y la posición una parábola. Elige la ecuación que no tiene la cantidad que ni te dan ni te piden.
+:::
+
+## Ejemplo guiado
+
+**Enunciado.** Un carro va a 20 m/s y frena con aceleración constante de $-5\ \text{m/s}^2$. ¿Cuánto tarda en detenerse y cuántos metros recorre mientras frena?
+
+**Paso 1. Datos.** $v_0 = 20$ m/s, $v = 0$, $a = -5$ m/s². Se piden $t$ y $x - x_0$.
+
+**Paso 2. Tiempo.** Con $v = v_0 + at$: $0 = 20 - 5t$, así que $t = 4$ s.
+
+**Paso 3. Distancia.** Con $v^2 = v_0^2 + 2a(x - x_0)$, que no usa $t$: $0 = 400 - 10(x - x_0)$, así que $x - x_0 = 40$ m.
+
+**Comprobación.** Con la cuarta ecuación: $\dfrac{1}{2}(20 + 0)(4) = 40$ m. También es el área del triángulo de la figura.
+
+**Respuesta:** $\boxed{t = 4\ \text{s},\ x - x_0 = 40\ \text{m}}$
+
+## Errores comunes
+
+:::cuidado
+- **Usar estas ecuaciones cuando la aceleración cambia.** Solo valen con $a$ constante. Si $a$ depende del tiempo, hay que integrar, como en la lección "Movimiento con aceleración variable".
+- **Olvidar el signo de la aceleración.** Si el carro frena y va en sentido positivo, $a$ es negativa.
+- **Mezclar unidades.** km/h y minutos se pasan a m/s y segundos antes de usar las ecuaciones.
+- **Tomar $x$ como distancia recorrida.** $x - x_0$ es el desplazamiento. Si el objeto se da la vuelta en el camino, la distancia recorrida es otra cosa.
+:::
+
+## En la práctica
+
+:::practica
+La distancia que necesita un carro para detenerse crece con el cuadrado de la velocidad, por la ecuación $v^2 = v_0^2 + 2a(x - x_0)$: a doble velocidad, cuatro veces la distancia de frenado. Por eso los límites de velocidad cerca de escuelas son tan bajos. A eso se suma la distancia que recorres mientras reaccionas, que crece en proporción a la velocidad, como en el ejercicio 3.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+Una moto parte del reposo con aceleración constante de 3 m/s². ¿Qué velocidad tiene a los 6 s y cuánto avanzó?
+
+:::solucion
+**Paso 1.** $v = 0 + 3(6) = 18\ \text{m/s}$.
+
+**Paso 2.** $x - x_0 = 0 + \dfrac{1}{2}(3)(36) = 54\ \text{m}$.
+
+**Comprobación.** Con la cuarta ecuación: $\dfrac{1}{2}(0 + 18)(6) = 54$ m.
+
+**Respuesta:** $\boxed{v = 18\ \text{m/s},\ x - x_0 = 54\ \text{m}}$
+:::
+
+### Ejercicio 2 (nivel 1)
+
+Un carro pasa de 25 m/s a 5 m/s en 100 m con aceleración constante. ¿Cuál es su aceleración?
+
+:::solucion
+**Paso 1.** No dan ni piden el tiempo: $v^2 = v_0^2 + 2a(x - x_0)$.
+
+**Paso 2.** $25 = 625 + 2a(100)$, así que $a = \dfrac{25 - 625}{200} = -3\ \text{m/s}^2$.
+
+**Comprobación.** Tarda $\dfrac{5 - 25}{-3} = 6.667$ s, y $\dfrac{1}{2}(25 + 5)(6.667) = 100$ m.
+
+**Respuesta:** $\boxed{a = -3\ \text{m/s}^2}$
+:::
+
+### Ejercicio 3 (nivel 2)
+
+Un conductor va a 72 km/h y ve un obstáculo. Tarda 0.8 s en reaccionar y pisar el freno; mientras tanto, sigue a velocidad constante. Después frena con $-6.25\ \text{m/s}^2$. ¿Cuántos metros recorre desde que ve el obstáculo hasta que se detiene?
+
+:::solucion
+**Paso 1. Al SI.** $72\ \text{km/h} = \dfrac{72}{3.6} = 20\ \text{m/s}$.
+
+**Paso 2. Reacción.** A velocidad constante: $20 \cdot 0.8 = 16\ \text{m}$.
+
+**Paso 3. Frenado.** $0 = 400 + 2(-6.25)(x - x_0)$, así que $x - x_0 = \dfrac{400}{12.5} = 32\ \text{m}$.
+
+**Paso 4. Total.** $16 + 32 = 48\ \text{m}$.
+
+**Comprobación.** El frenado dura $\dfrac{20}{6.25} = 3.2$ s, y $\dfrac{1}{2}(20)(3.2) = 32$ m.
+
+**Respuesta:** $\boxed{48\ \text{m}}$
+:::
+
+### Ejercicio 4 (nivel 2)
+
+El carro A está parado en un semáforo. Cuando se pone en verde, arranca con 2 m/s² justo en el instante en que el carro B pasa a su lado a 10 m/s constantes. ¿Cuándo y dónde lo alcanza A, y a qué velocidad va A entonces?
+
+:::solucion
+**Paso 1. Posiciones.** Con el origen en el semáforo: $x_{\text{A}} = \dfrac{1}{2}(2)t^2 = t^2$ y $x_{\text{B}} = 10t$.
+
+**Paso 2. Igualar.** $t^2 = 10t$ da $t = 0$ (la salida) o $t = 10$ s.
+
+**Paso 3. Dónde y a qué velocidad.** $x = 10(10) = 100$ m. $v_{\text{A}} = 2(10) = 20\ \text{m/s}$.
+
+**Comprobación.** $x_{\text{A}}(10) = 100$ m. A va al doble de rápido que B al alcanzarlo: en promedio, A fue a 10 m/s, igual que B, como tenía que ser para cubrir la misma distancia en el mismo tiempo.
+
+**Respuesta:** $\boxed{t = 10\ \text{s},\ x = 100\ \text{m},\ v_{\text{A}} = 20\ \text{m/s}}$
+:::
+
+### Ejercicio 5 (nivel 3)
+
+Un tren sale del reposo y acelera a 1.5 m/s² hasta llegar a 30 m/s. Sigue a esa velocidad un tiempo y después frena a $-2.0\ \text{m/s}^2$ hasta detenerse en la siguiente estación, que está a 2000 m de la primera. ¿Cuánto dura el viaje?
+
+![Gráfica v-t del viaje del tren](fig-movimiento-con-aceleracion-constante-e5.svg)
+<!-- FIGURA:
+Tipo: gráfica, ancho 340.
+Elementos: eje horizontal t en segundos, de 0 a 90, con marcas en 0, 20, 69.2 y 84.2. Eje vertical v en m/s, de 0 a 35, con marcas en 0 y 30. Línea continua en tres tramos rectos: de (0, 0) a (20, 30), de (20, 30) a (69.2, 30) y de (69.2, 30) a (84.2, 0). Líneas punteadas auxiliares verticales desde (20, 30) y desde (69.2, 30) hasta el eje horizontal.
+Valores: las marcas de los ejes llevan sus números.
+Flechas: ninguna.
+Etiquetas: "t (s)" junto a la punta del eje horizontal, debajo. "v (m/s)" encima de la punta del eje vertical. Encima del primer tramo, "acelera"; encima del segundo, "velocidad constante"; encima del tercero, "frena".
+-->
+
+:::solucion
+**Paso 1. Arranque.** $t_1 = \dfrac{30}{1.5} = 20$ s y $\dfrac{30^2}{2(1.5)} = 300$ m.
+
+**Paso 2. Frenado.** $t_3 = \dfrac{30}{2.0} = 15$ s y $\dfrac{30^2}{2(2.0)} = 225$ m.
+
+**Paso 3. Tramo a velocidad constante.** Faltan $2000 - 300 - 225 = 1475$ m a 30 m/s: $t_2 = \dfrac{1475}{30} = 49.17$ s.
+
+**Paso 4. Total.** $20 + 49.17 + 15 = 84.17$ s.
+
+**Comprobación.** El área bajo la gráfica es un trapecio de bases 84.17 y 49.17 s y altura 30 m/s: $\dfrac{1}{2}(84.17 + 49.17)(30) = 2000$ m.
+
+**Respuesta:** $\boxed{84.2\ \text{s}}$
+:::
+
+## Resumen
+
+- Con aceleración constante: $v = v_0 + at$ y $x = x_0 + v_0 t + \frac{1}{2}at^2$, que salen de integrar dos veces.
+- Las otras dos: $v^2 = v_0^2 + 2a(x - x_0)$, sin tiempo, y $x - x_0 = \frac{1}{2}(v_0 + v)t$, sin aceleración.
+- Usa la ecuación que no tiene la cantidad que ni te dan ni te piden.
+- El desplazamiento es el área bajo la gráfica v-t.

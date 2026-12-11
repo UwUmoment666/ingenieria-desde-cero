@@ -1,0 +1,189 @@
+# Divergencia
+
+En esta lección aprendes la divergencia, la segunda herramienta del tipo de $\nabla$ después del gradiente. Con ella, la ley de Gauss deja de hablar de superficies y pasa a hablar de puntos: dice cuánta carga hay en cada punto mirando cómo cambia el campo ahí.
+
+## La idea
+
+La ley de Gauss mira una superficie cerrada y dice cuánta carga hay dentro. Imagina ahora que achicas la superficie cada vez más, alrededor de un punto, hasta que es una cajita diminuta. Lo que sale de la cajita, dividido entre su volumen, dice cuánto campo **nace** en ese punto. Eso es la **divergencia**.
+
+:::analogia
+Piensa en el agua de un río. Si en una cajita imaginaria del río entra tanta agua como sale, ahí no nace agua: el agua solo pasa. Si sale más de la que entra, dentro de la cajita hay un manantial. Si entra más de la que sale, hay un desagüe. La divergencia es lo que sale menos lo que entra, por cada metro cúbico de cajita.
+:::
+
+Con el campo eléctrico, los manantiales son las cargas positivas y los desagües, las negativas. Donde no hay carga, el campo solo pasa, y la divergencia es cero.
+
+![Tres campos y una cajita: uno que nace, uno que solo pasa y uno que muere](fig-divergencia-01.svg)
+<!-- FIGURA:
+Tipo: ilustración en tres paneles del mismo tamaño, lado a lado.
+Elementos: en cada panel, un cuadrado de línea punteada en el centro, de lado igual a un tercio del ancho del panel: es la cajita vista en corte. Panel izquierdo: un punto negro pequeño en el centro del cuadrado y ocho vectores de línea continua con punta que nacen cerca del punto y salen del cuadrado hacia fuera, repartidos cada 45 grados, todos del mismo largo. Panel central: cuatro vectores horizontales de línea continua con punta hacia la derecha, paralelos, del mismo largo, uno debajo del otro, que entran al cuadrado por su lado izquierdo y salen por el derecho. Panel derecho: un punto negro pequeño en el centro del cuadrado y ocho vectores de línea continua con punta que vienen de fuera del cuadrado y terminan cerca del punto, repartidos cada 45 grados, todos del mismo largo, apuntando hacia el punto.
+Valores: ninguno.
+Flechas: ninguna flecha de corriente. Los vectores, ya dichos.
+Etiquetas: debajo de cada panel, un texto en tres renglones. Panel izquierdo: "nace", "divergencia" y "positiva". Panel central: "solo pasa", "divergencia" y "cero". Panel derecho: "muere", "divergencia" y "negativa".
+-->
+
+## Cómo se escribe
+
+### La divergencia en cartesianas
+
+Toma una cajita de lados $dx$, $dy$ y $dz$. Por las dos caras perpendiculares a $x$, el flujo que sale menos el que entra depende de cuánto cambia $E_x$ de una cara a la otra: $\dfrac{\partial E_x}{\partial x}\,dx$, por el área de la cara, $dy\,dz$. Lo mismo pasa con $y$ y con $z$. Sumando las tres parejas de caras y dividiendo entre el volumen, $dx\,dy\,dz$, queda la divergencia:
+
+$$ \nabla \cdot \vec{E} = \frac{\partial E_x}{\partial x} + \frac{\partial E_y}{\partial y} + \frac{\partial E_z}{\partial z} $$
+
+Se escribe como un producto punto de $\nabla$ con el campo, y el resultado es un escalar. Si el campo está en V/m y las distancias en metros, la divergencia está en V/m² (voltios por metro cuadrado).
+
+### En cilíndricas y en esféricas
+
+Se dan como dato:
+
+$$ \nabla \cdot \vec{E} = \frac{1}{r}\frac{\partial (r\,E_r)}{\partial r} + \frac{1}{r}\frac{\partial E_\phi}{\partial \phi} + \frac{\partial E_z}{\partial z} \qquad \text{(cilíndricas)} $$
+
+$$ \nabla \cdot \vec{E} = \frac{1}{r^2}\frac{\partial (r^2 E_r)}{\partial r} + \frac{1}{r \sin\theta}\frac{\partial (\sin\theta\,E_\theta)}{\partial \theta} + \frac{1}{r \sin\theta}\frac{\partial E_\phi}{\partial \phi} \qquad \text{(esféricas)} $$
+
+En los casos de esta materia el campo suele tener solo la parte en $\hat{r}$, y se usa solo el primer término. Para derivar $r\,E_r$ o $r^2 E_r$, primero multiplica y después deriva.
+
+### La ley de Gauss en un punto
+
+El flujo que sale de la cajita es $\dfrac{Q_{\text{enc}}}{\varepsilon_0}$, y la carga de la cajita es $\rho_v$ por su volumen. Dividiendo entre el volumen:
+
+$$ \nabla \cdot \vec{E} = \frac{\rho_v}{\varepsilon_0} $$
+
+Es la ley de Gauss escrita para un punto. Si conoces el campo, te dice la densidad de carga en cada punto; donde no hay carga, la divergencia es cero.
+
+### El teorema de la divergencia
+
+Sumar la divergencia en todo un volumen es lo mismo que calcular el flujo por la superficie que lo encierra:
+
+$$ \oint_S \vec{E} \cdot d\vec{S} = \int_v \nabla \cdot \vec{E}\,dv $$
+
+Se llama **teorema de la divergencia**. Vale para cualquier campo y aquí solo se enuncia: es la razón por la que la ley de Gauss para superficies y la ley de Gauss para puntos dicen lo mismo.
+
+:::idea
+La divergencia, $\nabla \cdot \vec{E}$, mide cuánto campo nace en un punto por cada metro cúbico, en V/m². La ley de Gauss en un punto dice que vale $\dfrac{\rho_v}{\varepsilon_0}$: positiva donde hay carga positiva, negativa donde hay negativa y cero donde no hay carga.
+:::
+
+## Ejemplo guiado
+
+### Ejemplo 1. Un campo en cartesianas
+
+**Enunciado.** En una región el campo es $\vec{E} = (2x\,\hat{x} + 3y\,\hat{y})\ \text{kV/m}$, con $x$ e $y$ en metros. Calcula la divergencia y la densidad de carga.
+
+**Paso 1. Deriva cada componente en su propia coordenada.**
+
+$$ \frac{\partial E_x}{\partial x} = 2 \qquad \frac{\partial E_y}{\partial y} = 3 \qquad \frac{\partial E_z}{\partial z} = 0 $$
+
+Las derivadas están en kV/m².
+
+**Paso 2. Suma.**
+
+$$ \nabla \cdot \vec{E} = 5\ \text{kV/m}^2 = 5000\ \text{V/m}^2 $$
+
+**Paso 3. Usa la ley de Gauss en un punto.**
+
+$$ \rho_v = \varepsilon_0 \cdot \nabla \cdot \vec{E} = 8.854 \times 10^{-12} \cdot 5000\ \text{C/m}^3 \approx 4.427 \times 10^{-8}\ \text{C/m}^3 \approx 44.3\ \text{nC/m}^3 $$
+
+**Comprobación.** La divergencia no depende de $x$ ni de $y$: la carga está repartida de manera uniforme en toda la región. Y es positiva, como tiene que ser si el campo crece al alejarse en $x$ y en $y$: sale más de lo que entra.
+
+**Respuesta:** $\boxed{\nabla \cdot \vec{E} = 5\ \text{kV/m}^2}$ y $\boxed{\rho_v = 44.3\ \text{nC/m}^3}$
+
+### Ejemplo 2. Dentro de la esfera cargada
+
+**Enunciado.** En la lección "Aplicaciones de la ley de Gauss", una esfera de radio 100 mm tenía 20 nC uniformes, y dentro su campo era $E_r = \dfrac{1}{4\pi\varepsilon_0} \cdot \dfrac{Q\,r}{a^3}$. Calcula su densidad de carga y comprueba que la divergencia de ese campo vale $\dfrac{\rho_v}{\varepsilon_0}$.
+
+**Paso 1. Calcula la densidad.** El volumen de la esfera es $\dfrac{4}{3}\pi a^3$, con $a = 0.1\ \text{m}$.
+
+$$ \rho_v = \frac{20 \times 10^{-9}}{\frac{4}{3}\pi \cdot 0.001}\ \text{C/m}^3 \approx 4.775 \times 10^{-6}\ \text{C/m}^3 \approx 4.77\ \mu\text{C/m}^3 $$
+
+**Paso 2. Escribe el campo con la densidad.** Como $Q = \rho_v \cdot \dfrac{4}{3}\pi a^3$, el campo de dentro queda $E_r = \dfrac{\rho_v\,r}{3\varepsilon_0}$.
+
+**Paso 3. Calcula la divergencia en esféricas.** Primero multiplica: $r^2 E_r = \dfrac{\rho_v\,r^3}{3\varepsilon_0}$. Su derivada en $r$ es $\dfrac{\rho_v\,r^2}{\varepsilon_0}$. Divide entre $r^2$:
+
+$$ \nabla \cdot \vec{E} = \frac{\rho_v}{\varepsilon_0} = \frac{4.775 \times 10^{-6}}{8.854 \times 10^{-12}}\ \text{V/m}^2 \approx 5.393 \times 10^{5}\ \text{V/m}^2 \approx 539\ \text{kV/m}^2 $$
+
+**Comprobación.** La divergencia salió igual a $\dfrac{\rho_v}{\varepsilon_0}$ sin forzarlo: la ley de Gauss para superficies, usada en la otra lección, y la ley de Gauss en un punto dicen lo mismo.
+
+**Respuesta:** $\boxed{\rho_v = 4.77\ \mu\text{C/m}^3}$ y $\boxed{\nabla \cdot \vec{E} = 539\ \text{kV/m}^2}$
+
+## Errores comunes
+
+:::cuidado
+- **Derivar cada componente en la coordenada equivocada.** En la divergencia, $E_x$ se deriva en $x$, $E_y$ en $y$ y $E_z$ en $z$. Nada más.
+- **Dar la divergencia como vector.** Es un escalar. No lleva $\hat{x}$, $\hat{y}$ ni $\hat{z}$.
+- **Olvidar el $r$ o el $r^2$ de dentro en cilíndricas o en esféricas.** En esféricas se deriva $r^2 E_r$, no $E_r$, y después se divide entre $r^2$.
+- **Pensar que un campo que baja con la distancia tiene divergencia negativa.** El campo de una carga puntual baja con $\dfrac{1}{r^2}$, y fuera de la carga su divergencia es cero.
+- **Confundir divergencia con gradiente.** El gradiente se aplica a un escalar y da un vector. La divergencia se aplica a un vector y da un escalar.
+:::
+
+## En la práctica
+
+:::practica
+La ley de Gauss en un punto, $\nabla \cdot \vec{E} = \dfrac{\rho_v}{\varepsilon_0}$, es una de las ecuaciones con las que los programas de simulación calculan campos en piezas de cualquier forma. Parten la pieza en cajitas pequeñas y usan esta ecuación, junto con otras, para calcular el campo cajita por cajita. En la lección "Ecuaciones de Poisson y de Laplace" la juntas con el gradiente y obtienes una ecuación solo para el potencial.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+En una región el campo es $\vec{E} = 1000x^2\,\hat{x}\ \text{V/m}$, con $x$ en metros. Calcula la divergencia y la densidad de carga en $x = 0.5\ \text{m}$.
+
+:::solucion
+**Paso 1.** Solo hay $E_x$. Deriva en $x$.
+
+$$ \nabla \cdot \vec{E} = \frac{\partial (1000x^2)}{\partial x} = 2000x\ \text{V/m}^2 $$
+
+**Paso 2.** Evalúa en $x = 0.5$: $2000 \cdot 0.5 = 1000\ \text{V/m}^2$.
+
+**Paso 3.** Calcula la densidad.
+
+$$ \rho_v = 8.854 \times 10^{-12} \cdot 1000\ \text{C/m}^3 = 8.854 \times 10^{-9}\ \text{C/m}^3 \approx 8.85\ \text{nC/m}^3 $$
+
+**Comprobación.** El campo crece hacia $+x$, así que de una cajita sale más de lo que entra: la divergencia tiene que ser positiva, y lo es.
+
+**Respuesta:** $\boxed{\nabla \cdot \vec{E} = 1000\ \text{V/m}^2}$ y $\boxed{\rho_v = 8.85\ \text{nC/m}^3}$
+:::
+
+### Ejercicio 2 (nivel 2)
+
+El campo de una carga puntual $Q$ es $E_r = \dfrac{1}{4\pi\varepsilon_0} \cdot \dfrac{Q}{r^2}$, en esféricas. Calcula su divergencia fuera de la carga y explica el resultado.
+
+:::solucion
+**Paso 1.** Multiplica por $r^2$: $r^2 E_r = \dfrac{Q}{4\pi\varepsilon_0}$, que es una constante.
+
+**Paso 2.** Deriva en $r$. La derivada de una constante es 0.
+
+**Paso 3.** Divide entre $r^2$: sigue siendo 0.
+
+$$ \nabla \cdot \vec{E} = 0 $$
+
+**Comprobación.** Fuera de la carga no hay carga, así que la ley de Gauss en un punto pide $\rho_v = 0$ y divergencia cero. El campo baja con la distancia, pero el área de las esferas sube en la misma proporción: de cada cajita sale lo mismo que entra.
+
+**Respuesta:** $\boxed{\nabla \cdot \vec{E} = 0}$ en todos los puntos fuera de la carga.
+:::
+
+### Ejercicio 3 (nivel 3)
+
+En una región el campo es $\vec{E} = 300r\,\hat{r}\ \text{V/m}$, en cilíndricas, con $r$ en metros. Calcula la divergencia y la densidad de carga.
+
+:::solucion
+**Paso 1.** Solo hay $E_r$. Multiplica por $r$: $r\,E_r = 300r^2$.
+
+**Paso 2.** Deriva en $r$: $600r$.
+
+**Paso 3.** Divide entre $r$.
+
+$$ \nabla \cdot \vec{E} = \frac{600r}{r}\ \text{V/m}^2 = 600\ \text{V/m}^2 $$
+
+**Paso 4.** Calcula la densidad.
+
+$$ \rho_v = 8.854 \times 10^{-12} \cdot 600\ \text{C/m}^3 \approx 5.312 \times 10^{-9}\ \text{C/m}^3 \approx 5.31\ \text{nC/m}^3 $$
+
+**Comprobación.** Es el campo de dentro de un cilindro con carga uniforme, $E = \dfrac{\rho_v\,r}{2\varepsilon_0}$, de la lección "Aplicaciones de la ley de Gauss". Con $\dfrac{\rho_v}{2\varepsilon_0} = 300$, $\rho_v = 600 \cdot 8.854 \times 10^{-12}\ \text{C/m}^3$. Coincide.
+
+**Respuesta:** $\boxed{\nabla \cdot \vec{E} = 600\ \text{V/m}^2}$ y $\boxed{\rho_v = 5.31\ \text{nC/m}^3}$
+:::
+
+## Resumen
+
+- La divergencia mide cuánto campo nace en un punto, por metro cúbico: $\nabla \cdot \vec{E} = \dfrac{\partial E_x}{\partial x} + \dfrac{\partial E_y}{\partial y} + \dfrac{\partial E_z}{\partial z}$, en V/m². Es un escalar.
+- En cilíndricas y en esféricas se usa la fórmula dada como dato.
+- La ley de Gauss en un punto: $\nabla \cdot \vec{E} = \dfrac{\rho_v}{\varepsilon_0}$. Donde no hay carga, la divergencia es cero.
+- El teorema de la divergencia: $\oint_S \vec{E} \cdot d\vec{S} = \int_v \nabla \cdot \vec{E}\,dv$.

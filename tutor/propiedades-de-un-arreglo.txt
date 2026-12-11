@@ -1,0 +1,184 @@
+# Propiedades de un arreglo: forma, dimensiones y tipo
+
+Antes de operar con un arreglo conviene saber cómo es: cuántas filas y columnas tiene y qué tipo de número guarda. Muchos errores de NumPy vienen de arreglos que no tienen la forma que creías. En esta lección conoces las cuatro propiedades que lo describen.
+
+## La idea
+
+Un arreglo puede tener una dimensión (una fila de números), dos (una tabla, como la lista de listas de "Colecciones anidadas") o más. Cuatro propiedades lo describen:
+
+- `shape`, la **forma**: una tupla con el largo de cada dimensión. Una tabla de 2 filas y 3 columnas tiene forma `(2, 3)`.
+- `ndim`, el número de **dimensiones**: cuántos números tiene la forma.
+- `size`, el **tamaño**: cuántos elementos hay en total, el producto de los números de la forma.
+- `dtype`, el **tipo**: qué clase de número guarda. Los dos más comunes son `int64` (enteros) y `float64` (flotantes).
+
+Las propiedades se escriben **sin paréntesis**, porque no son funciones: `a.shape`, no `a.shape()`.
+
+:::analogia
+Es la etiqueta de una caja de huevos: "2 filas de 3, 6 huevos, tamaño grande". Antes de abrirla ya sabes cómo están acomodados y qué hay dentro.
+:::
+
+## Cómo se escribe
+
+```python
+a.shape   # forma, una tupla
+a.ndim    # dimensiones, un entero
+a.size    # elementos en total, un entero
+a.dtype   # tipo de los elementos
+```
+
+- Un arreglo de una dimensión tiene una forma con un solo número, como `(3,)`. La coma está porque es una tupla de un elemento, como viste en "Tuplas".
+- Todos los elementos tienen el mismo tipo. Si al crear el arreglo mezclas enteros y flotantes, NumPy pasa todos a flotante.
+- El número 64 dice cuántos bits ocupa cada elemento. Con NumPy 2 los enteros son `int64` en todos los sistemas; con NumPy 1, en Windows salía `int32`.
+
+:::idea
+`shape` da la forma (filas, columnas…), `ndim` cuántas dimensiones, `size` cuántos elementos en total y `dtype` el tipo. Se escriben sin paréntesis.
+:::
+
+## Ejemplo guiado
+
+**Enunciado.** Crea el arreglo de la tabla de 2 filas y 3 columnas con los números del 1 al 6 y muestra sus cuatro propiedades.
+
+**Paso 1. Crear.** `np.array` recibe la lista de listas, igual que en "Colecciones anidadas".
+
+**Paso 2. Las propiedades.**
+
+```python
+import numpy as np
+
+a = np.array([[1, 2, 3],
+              [4, 5, 6]])
+print(a.shape)
+print(a.ndim)
+print(a.size)
+print(a.dtype)
+```
+
+```salida
+(2, 3)
+2
+6
+int64
+```
+
+**Paso 3. Leerlas.** 2 filas y 3 columnas; dos números en la forma, así que 2 dimensiones; $2 \cdot 3 = 6$ elementos; y todos son enteros.
+
+**Comprobación.** `size` es el producto de la forma: $2 \cdot 3 = 6$, y `ndim` es el largo de la tupla `(2, 3)`, que es 2.
+
+**Respuesta:** forma `(2, 3)`, 2 dimensiones, 6 elementos, tipo `int64`.
+
+## Errores comunes
+
+:::cuidado
+- **Escribir paréntesis.** `a.shape()` da `TypeError: 'tuple' object is not callable`: `shape` ya es una tupla, no una función.
+- **Confundir `size` con `len`.** `len(a)` es el largo de la primera dimensión (las filas); `a.size` cuenta todos los elementos. En la tabla de arriba, `len(a)` es 2 y `a.size` es 6.
+- **Filas de largos distintos.** `np.array([[1, 2], [3]])` da `ValueError`: un arreglo necesita que todas las filas tengan el mismo largo.
+- **Esperar enteros después de mezclar.** Con un solo flotante en la lista, todo el arreglo es `float64`.
+:::
+
+## En la práctica
+
+:::practica
+Cuando un programa con NumPy da un error de forma, lo primero es imprimir `shape` de los arreglos que intervienen. La mayoría de las veces una de las formas no es la que esperabas, y con eso ya sabes dónde buscar.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+¿Qué muestra este programa?
+
+```python
+import numpy as np
+
+v = np.array([4, 7, 1])
+print(v.shape, v.ndim, v.size)
+```
+
+:::solucion
+**Paso 1.** `v` tiene una sola dimensión con 3 elementos: su forma es la tupla de un elemento `(3,)`.
+
+**Paso 2.** `ndim` es 1 y `size` es 3.
+
+**Comprobación.** Al ejecutarlo:
+
+```salida
+(3,) 1 3
+```
+
+**Respuesta:** `(3,) 1 3`.
+:::
+
+### Ejercicio 2 (nivel 2)
+
+¿De qué tipo es cada arreglo? Explica por qué el segundo cambia.
+
+```python
+import numpy as np
+
+print(np.array([1, 2, 3]).dtype)
+print(np.array([1, 2, 3.0]).dtype)
+print(np.array([1, 2, 3.0]))
+```
+
+:::solucion
+**Paso 1.** El primero tiene solo enteros: `int64`.
+
+**Paso 2.** El segundo tiene un flotante, `3.0`. Como todos los elementos deben ser del mismo tipo, NumPy pasa los tres a flotante, y al imprimir se ven como `1.`, `2.` y `3.`:
+
+```salida
+int64
+float64
+[1. 2. 3.]
+```
+
+**Comprobación.** Un entero de tamaño común cabe como flotante sin perder nada, pero un flotante como `3.5` no cabría como entero; por eso NumPy elige el flotante.
+
+**Respuesta:** `int64` y `float64`; un solo flotante vuelve flotantes a todos.
+:::
+
+### Ejercicio 3 (nivel 2)
+
+Tres casas anotaron su consumo eléctrico de cuatro semanas, en kWh (los datos de "Colecciones anidadas"). Guárdalos en un arreglo con una fila por casa y muestra su forma, el número de elementos, el tipo y `len`.
+
+```python
+consumo = [[12, 15, 11, 14],
+           [20, 18, 22, 19],
+           [8, 9, 7, 10]]
+```
+
+:::solucion
+**Paso 1.** `np.array` convierte la lista de listas en un arreglo de 3 filas y 4 columnas:
+
+```python
+import numpy as np
+
+consumo = np.array([[12, 15, 11, 14],
+                    [20, 18, 22, 19],
+                    [8, 9, 7, 10]])  # kWh
+print(consumo.shape)
+print(consumo.size)
+print(consumo.dtype)
+print(len(consumo))
+```
+
+```salida
+(3, 4)
+12
+int64
+3
+```
+
+**Paso 2.** `len` da solo el número de filas, 3; `size` cuenta los 12 consumos.
+
+**Comprobación.** $3 \cdot 4 = 12$ elementos.
+
+**Respuesta:** forma `(3, 4)`, 12 elementos, tipo `int64` y `len` 3.
+:::
+
+## Resumen
+
+- `shape` es la forma, una tupla: `(3,)` para una dimensión, `(2, 3)` para una tabla.
+- `ndim` es el número de dimensiones y `size` el número total de elementos.
+- `dtype` es el tipo: `int64` o `float64`, el mismo para todos los elementos.
+- Son propiedades: se escriben sin paréntesis.
+- `len(a)` es solo el largo de la primera dimensión.

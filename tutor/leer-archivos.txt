@@ -1,0 +1,333 @@
+# Leer un archivo de texto
+
+Un archivo con cien mediciones no se copia a mano en una lista: se lee desde el programa. En esta lección vas a abrir un archivo de texto, recorrerlo línea por línea y convertir cada línea en un número para hacer cuentas con él.
+
+## La idea
+
+Leer un archivo tiene tres momentos: **abrirlo**, **leer** lo que tiene y **cerrarlo** para que el sistema lo libere. Python junta los tres en una sola instrucción, `with`: abre el archivo al empezar el bloque y lo cierra solo al terminarlo, aunque haya un error en medio.
+
+Lo que se lee de un archivo de texto siempre son **cadenas**. Si la línea dice `12.1`, Python te da la cadena `"12.1\n"`, con el salto de línea del final incluido. Para hacer cuentas hay que convertirla con `float` o `int`, igual que lo que llega de `input`.
+
+:::analogia
+Es como sacar un libro de la biblioteca: lo pides, lo lees página por página y lo devuelves. `with` es un bibliotecario que lo devuelve por ti cuando terminas, aunque se te olvide.
+:::
+
+## Cómo se escribe
+
+```python
+with open(nombre, encoding="utf-8") as archivo:
+    for linea in archivo:
+        instrucciones
+```
+
+- `open(nombre, ...)` abre el archivo cuya ruta es la cadena `nombre`. Sin otra indicación, lo abre para leer.
+- `encoding="utf-8"` dice cómo están escritas las letras en el archivo. UTF-8 es la forma de casi todos los archivos de hoy, y la que entiende tildes y ñ. Las versiones más recientes de Python ya la usan sin que se la pidas, pero las anteriores, en Windows, usaban otra, y las tildes salían mal. Escríbela siempre.
+- `as archivo` le pone nombre al archivo abierto. Desde ahí, `archivo` es la variable con la que lo usas.
+- `for linea in archivo:` recorre el archivo de a una línea por vuelta, como si fuera una lista de cadenas. Cada `linea` termina en `"\n"`, salvo a veces la última.
+- Al salir del bloque del `with`, el archivo se cierra.
+
+Para quitar el salto de línea y los espacios de los extremos, `strip()`, de "Métodos de las cadenas". `float` e `int` ya los toleran (`float("12.1\n")` da `12.1`), pero para comparar o mostrar una línea hace falta limpiarla. Fíjate en el largo de la primera línea de `lecturas.txt`, el archivo de "Archivos y rutas":
+
+```texto
+12.1
+12.4
+12.3
+12.6
+```
+
+```python
+with open("lecturas.txt", encoding="utf-8") as archivo:
+    for linea in archivo:
+        print(len(linea), len(linea.strip()))
+        break
+```
+
+```salida
+5 4
+```
+
+Los cuatro caracteres de `12.1` y el salto de línea. Otra forma de leer es `archivo.read()`, que devuelve **todo** el archivo en una sola cadena, con los saltos de línea dentro. Sirve para mostrarlo o buscar algo en él; para procesar dato por dato, el `for` es más cómodo.
+
+Vas a ver programas que abren sin `with`, con `archivo = open(...)`, y lo cierran al final con `archivo.close()`. Es la forma antigua: si hay un error antes del `close`, el archivo queda abierto. Aquí se usa siempre `with`.
+
+:::idea
+`with open(nombre, encoding="utf-8") as archivo:` abre el archivo y lo cierra solo. Cada línea que lees es una cadena con su `"\n"` al final: límpiala con `strip()` y conviértela con `float` o `int` antes de operar.
+:::
+
+## Ejemplo guiado
+
+**Enunciado.** El archivo `lecturas.txt` tiene cuatro lecturas de voltaje de una batería, en voltios, una por línea. Calcula cuántas son, su suma y su promedio.
+
+**Paso 1. El archivo.** Guárdalo como `lecturas.txt`, junto al programa:
+
+```texto
+12.1
+12.4
+12.3
+12.6
+```
+
+**Paso 2. Recorrer y acumular.** Un acumulador para la suma y un contador para la cantidad, como en "Acumuladores y contadores". Cada línea se convierte con `float` antes de sumarla.
+
+**Paso 3. El programa completo.** El promedio se calcula fuera del `with`, cuando ya se leyó todo:
+
+```python
+total = 0
+cantidad = 0
+with open("lecturas.txt", encoding="utf-8") as archivo:
+    for linea in archivo:
+        total += float(linea)
+        cantidad += 1
+promedio = total / cantidad
+print(f"Lecturas: {cantidad}")
+print(f"Suma: {total:.1f} V")
+print(f"Promedio: {promedio:.3f} V")
+```
+
+```salida
+Lecturas: 4
+Suma: 49.4 V
+Promedio: 12.350 V
+```
+
+**Comprobación.** A mano: $12.1 + 12.4 + 12.3 + 12.6 = 49.4$ V, y $49.4 / 4 = 12.35$ V.
+
+**Respuesta:** 4 lecturas, suma de 49.4 V y promedio de $\boxed{12.35\ \text{V}}$.
+
+## Errores comunes
+
+:::cuidado
+- **Operar con la línea sin convertirla.** `total += linea` intenta sumar una cadena a un número y da `TypeError`. Pasa cada línea por `float` o `int`.
+- **Una línea vacía al final.** Muchos editores dejan un salto de línea de más, y esa última línea es `"\n"`. `float("\n")` da `ValueError: could not convert string to float: '\n'`. Límpiala con `strip()` y sáltala si queda vacía.
+- **Comparar sin limpiar.** `linea == "alarma"` es `False` si la línea es `"alarma\n"`. Compara `linea.strip()`.
+- **Olvidar `encoding="utf-8"`.** En una computadora con una versión anterior de Python, `ñ` puede salir como `Ã±`.
+- **Recorrer el archivo dos veces.** Después de un `for` o un `read()`, el archivo ya se leyó hasta el final, y un segundo `for` no da ninguna línea. Guarda lo que necesites en una lista la primera vez.
+:::
+
+## En la práctica
+
+:::practica
+Así se cargan las mediciones de un registrador de datos o la salida de otro programa. En la lección "Archivos CSV" leerás tablas con varias columnas, y en "Leer y guardar arreglos" lo harás con NumPy en una línea; pero cuando el formato es raro, recorrer línea por línea sigue siendo la herramienta que siempre funciona.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+El archivo `saludo.txt` tiene dos líneas, cada una terminada en salto de línea:
+
+```texto
+Hola
+mundo
+```
+
+¿Qué muestra este programa?
+
+```python
+with open("saludo.txt", encoding="utf-8") as archivo:
+    texto = archivo.read()
+print(len(texto))
+print(texto.upper(), end="")
+```
+
+:::solucion
+**Paso 1.** `read()` devuelve todo en una cadena: `"Hola\nmundo\n"`. Son 4 letras, un salto, 5 letras y otro salto.
+
+**Paso 2.** `upper()` pasa las letras a mayúsculas y deja los saltos. Con `end=""`, `print` no añade un salto más, así que no queda una línea en blanco al final:
+
+```salida
+11
+HOLA
+MUNDO
+```
+
+**Comprobación.** $4 + 1 + 5 + 1 = 11$ caracteres.
+
+**Respuesta:** `11`, y después `HOLA` y `MUNDO` en dos líneas.
+:::
+
+### Ejercicio 2 (nivel 2)
+
+El archivo `corrientes.txt` tiene tres corrientes en amperios y, al final, una línea vacía:
+
+```texto
+0.25
+0.50
+0.75
+
+```
+
+Este programa tiene un error a propósito. Encuéntralo y corrígelo para que muestre la suma.
+
+```python
+total = 0
+with open("corrientes.txt", encoding="utf-8") as archivo:
+    for linea in archivo:
+        total += float(linea)
+print(f"Suma: {total:.2f} A")
+```
+
+```salida
+ValueError: could not convert string to float: '\n'
+```
+
+:::solucion
+**Paso 1.** El mensaje dice que `float` recibió `'\n'`: la cuarta línea es solo un salto de línea.
+
+**Paso 2.** Se limpia cada línea y se salta la que queda vacía con `continue`, de "Salir antes o saltar una vuelta: break y continue":
+
+```python
+total = 0
+with open("corrientes.txt", encoding="utf-8") as archivo:
+    for linea in archivo:
+        linea = linea.strip()
+        if linea == "":
+            continue
+        total += float(linea)
+print(f"Suma: {total:.2f} A")
+```
+
+```salida
+Suma: 1.50 A
+```
+
+**Comprobación.** $0.25 + 0.50 + 0.75 = 1.50$ A.
+
+**Respuesta:** limpiar con `strip()` y saltar las líneas vacías; la suma es $\boxed{1.50\ \text{A}}$.
+:::
+
+### Ejercicio 3 (nivel 2)
+
+Escribe un programa que muestre cuántas líneas y cuántas palabras tiene el archivo `aviso.txt`:
+
+```texto
+El laboratorio abre a las ocho
+Trae tu cuaderno
+y tu calculadora
+```
+
+Debe mostrar:
+
+```salida
+Líneas: 3
+Palabras: 12
+```
+
+:::solucion
+**Paso 1.** Un contador de líneas sube de uno en uno. `split()` sin argumento corta una línea por los espacios y da la lista de sus palabras; su `len` se acumula.
+
+**Paso 2.** El programa:
+
+```python
+lineas = 0
+palabras = 0
+with open("aviso.txt", encoding="utf-8") as archivo:
+    for linea in archivo:
+        lineas += 1
+        palabras += len(linea.split())
+print(f"Líneas: {lineas}")
+print(f"Palabras: {palabras}")
+```
+
+```salida
+Líneas: 3
+Palabras: 12
+```
+
+**Comprobación.** Contando a mano: $6 + 3 + 3 = 12$ palabras.
+
+**Respuesta:** 3 líneas y $\boxed{12}$ palabras.
+:::
+
+### Ejercicio 4 (nivel 2)
+
+Un sistema de vigilancia guarda en `registro.txt` la hora y el estado de un tablero eléctrico:
+
+```texto
+08:00 normal
+08:15 alarma
+08:30 normal
+08:45 alarma
+09:00 alarma
+```
+
+Escribe un programa que muestre las líneas con alarma, sin líneas en blanco entre ellas, y cuántas son.
+
+:::solucion
+**Paso 1.** `"alarma" in linea` dice si la palabra está en la línea. Se muestra la línea limpia, para que el `"\n"` no deje una línea en blanco.
+
+**Paso 2.** El programa:
+
+```python
+alarmas = 0
+with open("registro.txt", encoding="utf-8") as archivo:
+    for linea in archivo:
+        if "alarma" in linea:
+            print(linea.strip())
+            alarmas += 1
+print(f"Alarmas: {alarmas}")
+```
+
+```salida
+08:15 alarma
+08:45 alarma
+09:00 alarma
+Alarmas: 3
+```
+
+**Comprobación.** Sin el `strip()`, cada `print` mostraría la línea con su salto y además el suyo, con una línea en blanco entre las alarmas.
+
+**Respuesta:** las tres líneas de 08:15, 08:45 y 09:00, y `Alarmas: 3`.
+:::
+
+### Ejercicio 5 (nivel 3)
+
+El archivo `notas.txt` tiene un nombre y una nota por línea, separados por un espacio:
+
+```texto
+Ana 8.5
+Luis 6.0
+Marta 9.2
+Pedro 7.3
+```
+
+Escribe un programa que guarde las notas en un diccionario y muestre el promedio del curso y quién tiene la nota más alta.
+
+:::solucion
+**Paso 1.** `split()` corta cada línea en dos partes: el nombre y la nota, que se convierte con `float`. Las dos se desempaquetan como en "Tuplas".
+
+**Paso 2.** Con el diccionario lleno, el promedio sale de sus valores y la nota más alta, del recorrido de "Recorrer y actualizar un diccionario":
+
+```python
+notas = {}
+with open("notas.txt", encoding="utf-8") as archivo:
+    for linea in archivo:
+        nombre, nota = linea.split()
+        notas[nombre] = float(nota)
+
+promedio = sum(notas.values()) / len(notas)
+mejor = ""
+for nombre in notas:
+    if mejor == "" or notas[nombre] > notas[mejor]:
+        mejor = nombre
+print(f"Promedio: {promedio:.2f}")
+print(f"Mejor nota: {mejor} con {notas[mejor]}")
+```
+
+```salida
+Promedio: 7.75
+Mejor nota: Marta con 9.2
+```
+
+**Comprobación.** $8.5 + 6.0 + 9.2 + 7.3 = 31.0$ y $31.0 / 4 = 7.75$. La nota más alta es 9.2, de Marta.
+
+**Respuesta:** promedio $\boxed{7.75}$; la mejor nota es de Marta, con 9.2.
+:::
+
+## Resumen
+
+- `with open(nombre, encoding="utf-8") as archivo:` abre el archivo y lo cierra al terminar el bloque.
+- `for linea in archivo:` da una línea por vuelta, como cadena con `"\n"` al final.
+- `strip()` limpia la línea y `float` o `int` la convierten en número.
+- `archivo.read()` da todo el archivo en una sola cadena.
+- Un archivo se lee una vez: lo que necesites después, guárdalo en una lista o un diccionario.

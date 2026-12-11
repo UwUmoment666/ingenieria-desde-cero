@@ -1,0 +1,176 @@
+# Qué intervalo o prueba usar
+
+En esta unidad viste más de diez métodos. Cada uno, por separado, es una fórmula y una tabla. En un examen o en un problema real, lo difícil casi nunca es la cuenta: es saber **cuál** toca. Esta lección no trae fórmulas nuevas; trae las preguntas que, en orden, te llevan al método correcto.
+
+## La idea
+
+Todos los métodos de la unidad responden a la misma forma: un parámetro, unas muestras, unas condiciones. Si identificas esas tres cosas en el enunciado, el método sale solo.
+
+La primera pregunta es siempre **sobre qué** se pregunta: una media, una varianza, una proporción, o cómo se reparten unos conteos. Después, **cuántas poblaciones** se comparan. Y al final, las condiciones: si los datos van en pares, si se conoce $\sigma$, si la muestra es grande.
+
+:::analogia
+Es como un menú de un restaurante grande. No lees todos los platos: primero eliges si quieres carne, pescado o vegetariano, luego el tamaño, y quedan dos o tres opciones. El árbol hace lo mismo con los métodos.
+:::
+
+## Cómo se escribe
+
+Las preguntas, en orden:
+
+1. **¿Qué se estudia?** Media ($\mu$), varianza ($\sigma^2$), proporción ($p$), o conteos en categorías.
+2. **¿Cuántas poblaciones?** Una, dos, o tres o más.
+3. **Si son dos medias, ¿los datos van en pares?** Misma unidad medida dos veces, o compañeros definidos.
+4. **¿Se conoce $\sigma$? ¿La muestra es grande ($n \ge 30$)?**
+5. **¿Intervalo o prueba?** Si piden un rango para el parámetro, intervalo; si piden decidir sobre una afirmación, prueba. Si piden cuántos datos tomar, tamaño de muestra.
+
+![Árbol para elegir el método](fig-que-intervalo-o-prueba-usar-01.svg)
+
+<!-- FIGURA:
+Tipo: árbol de decisión de arriba hacia abajo con cajas rectangulares de texto unidas por flechas, ancho 340.
+Elementos: caja superior "¿Qué se estudia?". De ella salen cuatro flechas hacia abajo a cuatro cajas en una fila: "Media", "Varianza", "Proporción", "Conteos". Bajo cada una, sus opciones apiladas en columna; son alternativas, no pasos seguidos: de la caja de la fila baja una línea vertical, y de ella sale una rama corta horizontal con punta de flecha hacia cada opción. Media: "Una", "Dos en pares", "Dos independientes", "Tres o más: ANOVA". Varianza: "Una: χ²", "Dos: F". Proporción: "Una: z", "Dos: z". Conteos: "Contra modelo", "Dos variables". Cada caja tiene a lo sumo dos renglones cortos, con el tamaño de letra de los rótulos de las demás figuras del sitio (el mismo en todas las cajas); el detalle de cada método está en la tabla que sigue a la figura, no en el árbol.
+Valores: ninguno.
+Flechas: de la caja superior a las cuatro cajas de la fila, hacia abajo; y en cada columna, las ramas cortas que salen de la línea vertical hacia cada opción.
+Etiquetas: el texto de cada caja tal como está arriba.
+-->
+
+| Situación | Método | Lección |
+|---|---|---|
+| Una media, $\sigma$ conocida o $n \ge 30$ | $z$ | Intervalo de confianza para la media; Contraste de hipótesis: la idea |
+| Una media, $\sigma$ desconocida, $n$ pequeño | $t$, $\nu = n - 1$ | Media de una población normal con t |
+| Una varianza | $\chi^2$, $\nu = n - 1$ | Varianza de una población normal |
+| Una proporción | $z$ | Una proporción |
+| Dos medias, muestras grandes | $z$ | Diferencia de dos medias con muestras grandes |
+| Dos medias, muestras pequeñas | $t$ con $s_p$ o Welch | Diferencia de dos medias con t |
+| Dos medias, datos en pares | $t$ de las diferencias | Muestras pareadas |
+| Dos varianzas | $F$ | Cociente de dos varianzas |
+| Dos proporciones | $z$ | Diferencia de dos proporciones |
+| Tres o más medias | $F$ de ANOVA | Análisis de varianza de un factor |
+| Conteos contra un modelo | $\chi^2$, $\nu = k - 1$ | Prueba ji-cuadrado de bondad de ajuste |
+| Relación entre dos variables cualitativas | $\chi^2$ | Prueba ji-cuadrado de independencia |
+
+:::idea
+Primero el parámetro, después cuántas poblaciones, después las condiciones (pares, $\sigma$, tamaño). Con eso el método queda elegido antes de hacer una sola cuenta.
+:::
+
+## Ejemplo guiado
+
+**Enunciado.** Elige el método para cada situación, sin calcular.
+
+a) Se miden 12 condensadores para estimar la capacitancia media; no se conoce $\sigma$.
+
+b) Se quiere saber si el porcentaje de clientes satisfechos cambió entre dos encuestas de 400 personas distintas cada una.
+
+c) Se comparan las varianzas del diámetro de dos máquinas antes de decidir cómo comparar sus medias.
+
+**Paso 1.** a) Parámetro: media. Una población. $\sigma$ desconocida y $n = 12$: intervalo con la t, $\nu = 11$, si los datos son aproximadamente normales.
+
+**Paso 2.** b) Parámetro: proporción. Dos poblaciones independientes (personas distintas), muestras grandes: prueba de dos proporciones con $z$ y la proporción combinada.
+
+**Paso 3.** c) Parámetro: varianza. Dos poblaciones: prueba F del cociente de varianzas; su resultado decide entre $s_p$ y Welch.
+
+**Comprobación.** En los tres casos el parámetro salió de una palabra del enunciado: "media", "porcentaje", "varianzas".
+
+**Respuesta:** a) $\boxed{t \text{ de una muestra}}$; b) $z$ de dos proporciones; c) $F$.
+
+## Errores comunes
+
+:::cuidado
+- **Elegir por los números en vez de por la pregunta.** Que haya dos columnas de datos no dice si van en pares; lo dice cómo se tomaron.
+- **Usar $z$ por costumbre con muestras pequeñas.** Con $\sigma$ desconocida y $n$ pequeño, es t.
+- **Comparar porcentajes con pruebas de medias.** Si el dato es "sí o no" por unidad, el parámetro es una proporción.
+- **Hacer varias pruebas t con tres o más grupos.** Es ANOVA.
+:::
+
+## En la práctica
+
+:::practica
+En los informes técnicos y en las evaluaciones, la salida de R ya viene hecha y la pregunta es si el método era el correcto. Revisar el método primero (parámetro, poblaciones, pares, tamaño) evita el error más caro: una cuenta impecable con la prueba equivocada.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+Elige el método.
+
+a) Se quiere saber si un lote de 500 fusibles tiene más del 2 % de defectuosos.
+
+b) Se pesan 25 bolsas para ver si la variabilidad del llenado pasa de lo permitido.
+
+:::solucion
+**Paso 1.** a) Proporción, una población, muestra grande: prueba de una proporción con $z$.
+
+**Paso 2.** b) Varianza, una población: prueba ji-cuadrado de la varianza con $\nu = 24$.
+
+**Comprobación.** "Más del 2 %" es una proporción; "variabilidad" es una varianza.
+
+**Respuesta:** a) $z$ de una proporción; b) $\boxed{\chi^2 \text{ de una varianza}}$.
+:::
+
+### Ejercicio 2 (nivel 2)
+
+Elige el método. Se mide la vibración de 8 motores antes y después de balancearlos.
+
+:::solucion
+**Paso 1.** Parámetro: media de la vibración. Dos mediciones por motor: datos en pares.
+
+**Paso 2.** Se restan antes menos después y se aplica la t de una muestra a las 8 diferencias, $\nu = 7$.
+
+**Comprobación.** No son dos muestras independientes: son los mismos 8 motores.
+
+**Respuesta:** $\boxed{t \text{ de muestras pareadas}}$
+:::
+
+### Ejercicio 3 (nivel 2)
+
+Elige el método.
+
+a) Se registra el tipo de falla (eléctrica, mecánica, software) de equipos de tres marcas, y se quiere saber si el tipo de falla depende de la marca.
+
+b) Se comparan los tiempos medios de respuesta de cuatro servidores, con 10 mediciones de cada uno.
+
+:::solucion
+**Paso 1.** a) Dos variables cualitativas (tipo de falla y marca) en una tabla de 3 por 3: ji-cuadrado de independencia con $\nu = 2 \cdot 2 = 4$.
+
+**Paso 2.** b) Media, cuatro poblaciones: ANOVA de un factor, con 3 y 36 grados de libertad.
+
+**Comprobación.** En (a) no hay medias, solo conteos; en (b) hay más de dos medias.
+
+**Respuesta:** a) $\boxed{\chi^2 \text{ de independencia}}$; b) ANOVA.
+:::
+
+### Ejercicio 4 (nivel 2)
+
+Elige el método. Se comparan las resistencias medias de dos aleaciones con 6 probetas de cada una; una prueba F previa rechazó que las varianzas sean iguales.
+
+:::solucion
+**Paso 1.** Media, dos poblaciones independientes, muestras pequeñas: t de dos muestras.
+
+**Paso 2.** Como la F rechazó varianzas iguales, no se usa $s_p$: se usa Welch, con sus grados de libertad redondeados hacia abajo.
+
+**Comprobación.** Es el orden de "Cociente de dos varianzas": primero las varianzas, después la t que corresponde.
+
+**Respuesta:** $\boxed{t \text{ de Welch}}$
+:::
+
+### Ejercicio 5 (nivel 3)
+
+Un ingeniero quiere saber si el número de llamadas por hora a un centro de soporte sigue una Poisson. Tiene 200 horas registradas y calcula la media de llamadas con esos mismos datos. Elige el método y di cuántos grados de libertad usa si agrupa los conteos en 6 categorías.
+
+:::solucion
+**Paso 1.** No se pregunta por un parámetro sino por la forma de la distribución: prueba ji-cuadrado de bondad de ajuste contra la Poisson.
+
+**Paso 2.** Grados de libertad: $k - 1 = 5$, menos 1 porque $\lambda$ se estimó con los mismos datos: $\nu = 4$.
+
+**Paso 3.** Antes de calcular, revisar que todas las esperadas sean al menos 5; si no, unir categorías y recalcular $k$.
+
+**Comprobación.** Es el caso del ejercicio 5 de "Prueba ji-cuadrado de bondad de ajuste".
+
+**Respuesta:** $\boxed{\chi^2 \text{ de bondad de ajuste},\ \nu = 4}$
+:::
+
+## Resumen
+
+- Primero el parámetro: media, varianza, proporción o conteos.
+- Después cuántas poblaciones: una, dos, tres o más.
+- Con dos medias: ¿pares? Si no, ¿muestras grandes? Si no, $s_p$ o Welch según la F.
+- Conteos: contra un modelo, bondad de ajuste; dos variables, independencia.

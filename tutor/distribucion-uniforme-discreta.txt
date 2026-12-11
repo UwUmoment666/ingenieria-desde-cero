@@ -1,0 +1,119 @@
+# Distribución uniforme discreta
+
+Hasta ahora cada variable traía su propia lista de probabilidades. Desde esta lección vas a conocer **modelos**: distribuciones con nombre que aparecen una y otra vez, con su media y su varianza ya calculadas. El primero es el más simple: todos los valores son igual de probables.
+
+## La idea
+
+Un dado bien hecho, un número elegido al azar de una lista, el canal que asigna un sistema que reparte la carga por igual: en todos, cada valor posible tiene la misma probabilidad. Si hay $k$ valores, cada uno tiene $1/k$.
+
+Las barras de la función de probabilidad son todas de la misma altura, y por eso la media queda justo en el centro de los valores.
+
+![Seis barras iguales de altura 1/6](fig-distribucion-uniforme-discreta-01.svg)
+
+<!-- FIGURA:
+Tipo: gráfica de función de probabilidad, ancho 340.
+Elementos: eje horizontal "x" con marcas en 1, 2, 3, 4, 5 y 6. Eje vertical "f(x)" de 0 a 0.25 con marcas cada 0.05. En cada x de 1 a 6, un segmento vertical de línea continua desde el eje hasta la altura 1/6, con un punto lleno arriba. Una línea vertical discontinua en x = 3.5, del eje hasta la altura 0.2.
+Valores: las seis alturas valen 1/6 ≈ 0.1667.
+Flechas: ninguna.
+Etiquetas: "1/6" a la izquierda del primer punto; "μ = 3.5" encima de la línea discontinua.
+-->
+
+:::analogia
+Es como sacar un papelito de una bolsa con los nombres de todos los compañeros, uno por papelito. Nadie tiene más chance que otro.
+:::
+
+## Cómo se escribe
+
+$X$ tiene **distribución uniforme discreta** en los valores $1, 2, \dots, k$ si
+
+$$ f(x) = \frac{1}{k}, \quad x = 1, 2, \dots, k $$
+
+Su media y su varianza son
+
+$$ \mu = \frac{k + 1}{2} \qquad \sigma^2 = \frac{k^2 - 1}{12} $$
+
+Salen de $\sum x = k(k + 1)/2$ y $\sum x^2 = k(k + 1)(2k + 1)/6$ con las fórmulas de "Valor esperado" y "Varianza de una variable aleatoria".
+
+**Si los valores no empiezan en 1.** Si $X$ toma los enteros de $a$ a $b$, hay $k = b - a + 1$ valores. $X$ es la uniforme de $1, \dots, k$ corrida $a - 1$ lugares, así que $\mu = (a + b)/2$ y la varianza es la misma, $(k^2 - 1)/12$, porque correr no cambia la dispersión.
+
+:::idea
+Con $k$ valores igual de probables, $f(x) = 1/k$, $\mu = (k + 1)/2$ y $\sigma^2 = (k^2 - 1)/12$. Si van de $a$ a $b$, $\mu = (a + b)/2$ con $k = b - a + 1$.
+:::
+
+## Ejemplo guiado
+
+**Enunciado.** Se lanza un dado. Usa el modelo uniforme para dar la media y la varianza del número que sale, y compáralas con las de "Varianza de una variable aleatoria".
+
+**Paso 1.** Son $k = 6$ valores igual de probables: $f(x) = 1/6$.
+
+**Paso 2.** $\mu = \dfrac{6 + 1}{2} = 3.5$.
+
+**Paso 3.** $\sigma^2 = \dfrac{36 - 1}{12} = \dfrac{35}{12} \approx 2.9167$.
+
+**Comprobación.** Son los mismos valores que salieron sumando cara por cara: 3.5 y $35/12$.
+
+**Respuesta:** $\boxed{\mu = 3.5}$ y $\boxed{\sigma^2 \approx 2.9167}$.
+
+## Errores comunes
+
+:::cuidado
+- **Usar el modelo cuando los valores no son igual de probables.** La suma de dos dados no es uniforme.
+- **Contar mal los valores.** De 5 a 12 hay $12 - 5 + 1 = 8$ valores, no 7.
+- **Correr también la varianza.** Si los valores se corren, la media se corre y la varianza no cambia.
+:::
+
+## En la práctica
+
+:::practica
+La uniforme discreta es la base de los sorteos y del muestreo al azar: elegir una pieza al azar de un lote numerado es elegir un número de una uniforme. También sirve como modelo cuando no hay ninguna razón para preferir un valor sobre otro, como el último dígito de una medida que se redondea.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+Se elige al azar una tarjeta numerada del 1 al 10. Calcula la media y la varianza del número elegido.
+
+:::solucion
+**Paso 1.** $k = 10$: $\mu = \dfrac{11}{2} = 5.5$.
+
+**Paso 2.** $\sigma^2 = \dfrac{100 - 1}{12} = 8.25$.
+
+**Comprobación.** La media queda entre 5 y 6, justo en el centro de 1 y 10.
+
+**Respuesta:** $\mu = 5.5$ y $\boxed{\sigma^2 = 8.25}$.
+:::
+
+### Ejercicio 2 (nivel 2)
+
+Un sistema asigna cada tarea a uno de 8 servidores, numerados del 1 al 8, todos con la misma probabilidad. ¿Cuál es la probabilidad de que una tarea vaya a uno de los tres primeros?
+
+:::solucion
+**Paso 1.** $P(X \le 3) = f(1) + f(2) + f(3) = 3 \cdot \dfrac{1}{8} = 0.375$.
+
+**Comprobación.** La probabilidad de ir a uno de los otros cinco es $5/8 = 0.625$, y $0.375 + 0.625 = 1$.
+
+**Respuesta:** $\boxed{0.375}$
+:::
+
+### Ejercicio 3 (nivel 3)
+
+$X$ toma con la misma probabilidad los enteros de 5 a 12. Calcula su media y su varianza.
+
+:::solucion
+**Paso 1.** Hay $k = 12 - 5 + 1 = 8$ valores.
+
+**Paso 2.** $\mu = \dfrac{5 + 12}{2} = 8.5$.
+
+**Paso 3.** $\sigma^2 = \dfrac{8^2 - 1}{12} = \dfrac{63}{12} = 5.25$.
+
+**Comprobación.** $X$ es la uniforme de 1 a 8 corrida 4 lugares: su media es $4.5 + 4 = 8.5$ y su varianza la misma, $63/12$.
+
+**Respuesta:** $\mu = 8.5$ y $\boxed{\sigma^2 = 5.25}$.
+:::
+
+## Resumen
+
+- Uniforme discreta: $k$ valores con $f(x) = 1/k$.
+- En $1, \dots, k$: $\mu = (k + 1)/2$ y $\sigma^2 = (k^2 - 1)/12$.
+- De $a$ a $b$: $k = b - a + 1$, $\mu = (a + b)/2$, la misma varianza.

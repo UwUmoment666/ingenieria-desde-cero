@@ -1,0 +1,289 @@
+# Del archivo a la gráfica: un análisis completo
+
+Ya sabes leer una tabla, filtrarla, agruparla, guardarla y graficarla. En esta lección no hay nada nuevo: vas a juntar todo en un solo análisis, con datos que tienen los problemas de los datos reales, y a seguir el mismo orden de cinco pasos que sirve para casi cualquier archivo que te toque analizar.
+
+## La idea
+
+Un análisis de datos sigue casi siempre los mismos cinco pasos:
+
+1. **Leer** el archivo y revisar que llegó bien: `shape`, `head`, `dtypes`.
+2. **Limpiar**: contar y quitar los datos que faltan y los que son imposibles.
+3. **Resumir**: agrupar y calcular lo que se pregunta.
+4. **Guardar** el resumen en un archivo nuevo, redondeado y sin índice.
+5. **Graficar** el resultado, con sus rótulos.
+
+El paso que más se olvida es el segundo, y es el que más cambia el resultado: un solo dato imposible puede mover un promedio tanto como todos los demás juntos. Por eso, antes de quitar nada, se cuenta qué se va a quitar y se dice en el informe.
+
+:::analogia
+Es como cocinar con lo que trajiste del mercado: primero revisas lo que hay en la bolsa, después botas lo que vino dañado, luego cocinas, sirves en un plato limpio y, al final, le tomas una foto.
+:::
+
+## Cómo se escribe
+
+```python
+# 1. Leer
+tabla = pd.read_csv(nombre)
+# 2. Limpiar
+limpia = tabla.dropna()
+limpia = limpia[limpia["dato"] >= 0]
+# 3. Resumir
+resumen = limpia.groupby("grupo")["dato"].mean()
+# 4. Guardar
+resumen.reset_index().round(2).to_csv(salida, index=False)
+# 5. Graficar
+plt.bar(resumen.index, resumen.values)
+```
+
+- Cada línea es una de las lecciones anteriores: "Leer datos de distintas fuentes", "Seleccionar y filtrar datos", "Agrupar y resumir datos", "Exportar datos" e "Histogramas y gráficas de barras".
+- La condición de limpieza depende de los datos: una energía o una resistencia no pueden ser negativas; una temperatura ambiente de 99.9 °C es un código de error del sensor, no una medición.
+- `limpia` es una tabla nueva: `tabla` queda con los datos originales, para contar lo que se quitó.
+
+:::idea
+Leer, limpiar, resumir, guardar y graficar, en ese orden. Antes de quitar datos, cuéntalos; después, di cuántos quitaste.
+:::
+
+## Ejemplo guiado
+
+**Enunciado.** El archivo `consumo.csv` tiene el consumo diario de energía, en kWh, de tres laboratorios durante cinco días. Son datos inventados. Un día el medidor de L2 no registró nada, y otro el de L3 marcó un valor negativo, que es imposible. Calcula el consumo diario promedio de cada laboratorio, guárdalo en `consumo_promedio.csv` y dibújalo en barras.
+
+**Paso 1. Leer.** Guarda el archivo como `consumo.csv`:
+
+```texto
+dia,laboratorio,energia
+1,L1,12.5
+1,L2,8.0
+1,L3,15.2
+2,L1,14.0
+2,L2,
+2,L3,16.1
+3,L1,11.0
+3,L2,7.5
+3,L3,-14.8
+4,L1,13.5
+4,L2,9.0
+4,L3,15.7
+5,L1,12.0
+5,L2,8.5
+5,L3,16.4
+```
+
+**Paso 2. Limpiar.** Se cuentan los datos que faltan (`isna`) y los negativos, y se quitan los dos.
+
+**Paso 3. Resumir y guardar.** Promedio por laboratorio, redondeado y guardado sin índice.
+
+**Paso 4. Graficar.** Barras con el resultado del `groupby`. El programa completo:
+
+```python
+import matplotlib.pyplot as plt
+import pandas as pd
+
+# 1. Leer
+consumo = pd.read_csv("consumo.csv")
+print(f"Filas leídas: {len(consumo)}")
+
+# 2. Limpiar
+faltan = consumo["energia"].isna().sum()
+negativos = (consumo["energia"] < 0).sum()
+limpia = consumo.dropna()
+limpia = limpia[limpia["energia"] >= 0]
+print(f"Quitadas: {faltan} vacías y {negativos} negativas")
+
+# 3. Resumir
+grupos = limpia.groupby("laboratorio")["energia"]
+promedio = grupos.mean()
+print(promedio)
+
+# 4. Guardar
+promedio.reset_index().round(2).to_csv(
+    "consumo_promedio.csv", index=False)
+
+# 5. Graficar
+plt.bar(promedio.index, promedio.values)
+plt.xlabel("laboratorio")
+plt.ylabel("consumo diario promedio (kWh)")
+plt.title("Consumo por laboratorio")
+plt.savefig("consumo.png")
+plt.show()
+```
+
+```salida
+Filas leídas: 15
+Quitadas: 1 vacías y 1 negativas
+laboratorio
+L1    12.60
+L2     8.25
+L3    15.85
+Name: energia, dtype: float64
+```
+
+![Barras del consumo diario promedio de los laboratorios L1, L2 y L3](fig-del-archivo-a-la-grafica-01.svg)
+<!-- FIGURA:
+Tipo: gráfica de barras, ancho 340. Es la gráfica que produce el programa del ejemplo guiado, dibujada con el estilo del sitio.
+Elementos: eje horizontal "laboratorio" con tres categorías, L1, L2 y L3, igualmente espaciadas. Eje vertical "consumo diario promedio (kWh)" de 0 a 18, con marcas en 0, 2, 4, 6, 8, 10, 12, 14 y 16. Tres barras verticales separadas por un espacio igual a un cuarto de su ancho, con relleno uniforme claro y borde de línea continua: L1, altura 12.6; L2, altura 8.25; L3, altura 15.85.
+Valores: los números de las marcas del eje vertical. Encima de cada barra, centrado: "12.6", "8.25" y "15.85" (los añade el sitio).
+Flechas: ninguna.
+Etiquetas: "L1", "L2" y "L3" debajo de cada barra. "laboratorio" debajo del eje horizontal, centrado. "consumo diario promedio (kWh)" encima del eje vertical, en horizontal. Título "Consumo por laboratorio" arriba, centrado.
+-->
+
+**Comprobación.** L1: $(12.5 + 14.0 + 11.0 + 13.5 + 12.0)/5 = 63/5 = 12.6$ kWh. L3, sin el negativo: $(15.2 + 16.1 + 15.7 + 16.4)/4 = 63.4/4 = 15.85$ kWh. L2, sin el día vacío: $33/4 = 8.25$ kWh. Quedan $15 - 2 = 13$ filas.
+
+**Respuesta:** L1 12.6 kWh, L2 8.25 kWh y L3 15.85 kWh por día; se quitaron una fila vacía y una negativa. El resumen queda en `consumo_promedio.csv` y la gráfica, en `consumo.png`.
+
+## Errores comunes
+
+:::cuidado
+- **Saltarse la limpieza.** `mean` salta el dato vacío solo, pero no el negativo: con él, el promedio de L3 baja a 9.72 kWh, casi la mitad del real.
+- **Quitar datos sin contarlos.** Si quitaste la mitad de las filas, el resultado ya no habla de todos los datos. Di siempre cuántas filas quitaste y por qué.
+- **Limpiar sobre la tabla original.** Si `consumo = consumo.dropna()`, ya no puedes contar lo que había antes. Guarda la tabla limpia con otro nombre.
+- **Guardar o graficar antes de resumir.** El orden importa: el `groupby` va sobre la tabla limpia, y la gráfica, sobre el resumen.
+- **Una gráfica sin título ni unidades.** Es lo primero que se mira del análisis: rotúlala.
+:::
+
+## En la práctica
+
+:::practica
+Este es el trabajo diario de quien analiza datos, en un laboratorio o en una empresa: un archivo que llega con huecos y errores, una pregunta concreta y un resumen con su gráfica para quien decide. Lo que cambia de un caso a otro son los datos y la condición de limpieza; los cinco pasos son siempre los mismos. En Estadística y en Métodos numéricos vas a usar estas mismas herramientas con datos y preguntas más grandes.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 2)
+
+Este programa analiza `consumo.csv`, el archivo del ejemplo guiado, pero le falta un paso. ¿Cuál? ¿Qué muestra y cuál de sus números está mal?
+
+```python
+import pandas as pd
+
+consumo = pd.read_csv("consumo.csv")
+grupos = consumo.groupby("laboratorio")["energia"]
+print(grupos.mean())
+```
+
+:::solucion
+**Paso 1.** Lee y resume, pero no limpia. `mean` salta solo el dato vacío de L2, así que L1 y L2 salen bien, pero el $-14.8$ de L3 entra en su promedio:
+
+```salida
+laboratorio
+L1    12.60
+L2     8.25
+L3     9.72
+Name: energia, dtype: float64
+```
+
+**Paso 2.** Falta el paso 2, limpiar: quitar las filas con energía negativa (`consumo[consumo["energia"] >= 0]`) antes del `groupby`.
+
+**Comprobación.** $(15.2 + 16.1 - 14.8 + 15.7 + 16.4)/5 = 48.6/5 = 9.72$ kWh, en lugar de 15.85 kWh.
+
+**Respuesta:** falta la limpieza; el promedio de L3, $\boxed{9.72\ \text{kWh}}$, está mal por el dato negativo.
+:::
+
+### Ejercicio 2 (nivel 2)
+
+Con `consumo.csv`, ya limpio como en el ejemplo, calcula el consumo total de los tres laboratorios en cada día. ¿Qué día se consumió menos y por qué ese número no es confiable?
+
+:::solucion
+**Paso 1.** La misma limpieza del ejemplo, y un `groupby` por `dia` con `sum`.
+
+**Paso 2.** El programa:
+
+```python
+import pandas as pd
+
+consumo = pd.read_csv("consumo.csv")
+limpia = consumo.dropna()
+limpia = limpia[limpia["energia"] >= 0]
+por_dia = limpia.groupby("dia")["energia"].sum()
+print(por_dia)
+print(f"Menor consumo: día {por_dia.idxmin()}")
+```
+
+```salida
+dia
+1    35.7
+2    30.1
+3    18.5
+4    38.2
+5    36.9
+Name: energia, dtype: float64
+Menor consumo: día 3
+```
+
+**Paso 3.** El día 3 sale con el menor total porque se quitó el dato de L3 de ese día: la suma tiene dos laboratorios en vez de tres. Lo mismo pasa con el día 2, al que le falta L2. Comparar totales de días con datos distintos engaña.
+
+**Comprobación.** Día 3: $11.0 + 7.5 = 18.5$ kWh, sin L3. Día 4, completo: $13.5 + 9.0 + 15.7 = 38.2$ kWh.
+
+**Respuesta:** el día 3, con 18.5 kWh, pero solo porque le falta el dato de L3; no se puede concluir que ese día se consumió menos.
+:::
+
+### Ejercicio 3 (nivel 3)
+
+En `lecturas3.csv`, el sensor C marca 99.9, su código de error, en dos de sus cuatro lecturas:
+
+```texto
+sensor,hora,temperatura
+A,08:00,22.4
+B,08:00,24.1
+C,08:00,23.0
+A,10:00,25.3
+B,10:00,26.8
+C,10:00,99.9
+A,12:00,27.9
+B,12:00,29.5
+C,12:00,26.2
+A,14:00,26.5
+B,14:00,28.7
+C,14:00,99.9
+```
+
+Haz el análisis completo: quita las lecturas de error, calcula la temperatura promedio y la cantidad de lecturas válidas de cada sensor, guarda el resumen en `sensores.csv`, muestra el archivo y dibuja el promedio en barras.
+
+:::solucion
+**Paso 1.** La condición de limpieza: una temperatura ambiente no llega a 99.9 °C, así que se quedan las menores que 60. Se cuenta cuántas se quitan.
+
+**Paso 2.** `agg` con `mean` y `count`, para que el resumen diga también con cuántas lecturas se calculó cada promedio.
+
+**Paso 3.** El programa:
+
+```python
+import matplotlib.pyplot as plt
+import pandas as pd
+
+lecturas = pd.read_csv("lecturas3.csv")
+limpia = lecturas[lecturas["temperatura"] < 60]
+print(f"Quitadas: {len(lecturas) - len(limpia)}")
+
+grupos = limpia.groupby("sensor")["temperatura"]
+resumen = grupos.agg(["mean", "count"]).reset_index()
+resumen.round(2).to_csv("sensores.csv", index=False)
+with open("sensores.csv", encoding="utf-8") as archivo:
+    print(archivo.read(), end="")
+
+plt.bar(resumen["sensor"], resumen["mean"])
+plt.xlabel("sensor")
+plt.ylabel("temperatura promedio (°C)")
+plt.show()
+```
+
+```salida
+Quitadas: 2
+sensor,mean,count
+A,25.52,4
+B,27.28,4
+C,24.6,2
+```
+
+**Paso 4.** La gráfica es como la del ejercicio 3 de "Histogramas y gráficas de barras", pero con C en 24.6 °C. La columna `count` avisa que el promedio de C sale de solo dos lecturas.
+
+**Comprobación.** C, sin los errores: $(23.0 + 26.2)/2 = 49.2/2 = 24.6$ °C. Con los dos 99.9, habría dado $(23.0 + 99.9 + 26.2 + 99.9)/4 = 62.25$ °C, un promedio absurdo.
+
+**Respuesta:** se quitan 2 lecturas; promedios A 25.52 °C, B 27.28 °C y C $\boxed{24.6\ \text{°C}}$, este último con solo 2 lecturas.
+:::
+
+## Resumen
+
+- Un análisis de datos tiene cinco pasos: leer, limpiar, resumir, guardar y graficar.
+- Limpiar es quitar los datos vacíos (`dropna`) y los imposibles (un filtro), después de contarlos.
+- El resumen se hace sobre la tabla limpia, se guarda redondeado y sin índice, y se grafica con sus rótulos.
+- Di siempre cuántos datos quitaste y con cuántos se calculó cada resultado.
+
+Con esta lección termina Fundamentos de programación. Empezaste escribiendo una instrucción que muestra un saludo y terminas leyendo un archivo de datos, limpiándolo y convirtiéndolo en una gráfica. Lo que sigue es practicar: cada vez que tengas una tabla de números en otra materia, ábrela con Python.

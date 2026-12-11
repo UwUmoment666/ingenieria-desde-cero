@@ -1,0 +1,145 @@
+# Área bajo una curva con rectángulos
+
+En esta lección aprendes a estimar el área de una región con un borde curvo. Para un rectángulo o un triángulo hay fórmula; para la región bajo $y = x^2$ no la hay todavía. La salida es llenar la región con rectángulos, cuya área sí sabes calcular, y sumar.
+
+## La idea
+
+Debajo de la curva $y = f(x)$, entre $x = a$ y $x = b$, hay una región. Si la cortas en tiras verticales delgadas, cada tira se parece a un rectángulo: su ancho es el de la tira y su altura es más o menos la altura de la curva ahí. La suma de las áreas de los rectángulos se parece al área de la región, y se parece más mientras más delgadas sean las tiras.
+
+:::analogia
+Es como medir un terreno de borde curvo con baldosas cuadradas. Con baldosas grandes, unas sobran y otras faltan. Con baldosas pequeñas, el error se nota cada vez menos.
+:::
+
+## Cómo se escribe
+
+Parte $[a, b]$ en $n$ tramos iguales. Cada uno mide
+
+$$ \Delta x = \frac{b - a}{n} $$
+
+y los puntos de corte son $x_i = a + i\,\Delta x$, con $i$ de 0 a $n$. Sobre cada tramo va un rectángulo de ancho $\Delta x$. Su altura es el valor de $f$ en un punto del tramo, y hay tres elecciones comunes:
+
+- **Por la izquierda:** la altura en el extremo izquierdo, $f(x_{i-1})$.
+- **Por la derecha:** la altura en el extremo derecho, $f(x_i)$.
+- **En el punto medio:** la altura en el centro del tramo, $f\left(\dfrac{x_{i-1} + x_i}{2}\right)$.
+
+La aproximación por la derecha, por ejemplo, es
+
+$$ A \approx \sum_{i=1}^{n} f(x_i)\,\Delta x $$
+
+Si $f$ crece en todo el tramo, los rectángulos por la izquierda quedan por debajo de la curva y los de la derecha por encima: el área real está entre las dos sumas. Si $f$ decrece, es al revés. El punto medio suele acercarse más que las dos.
+
+:::idea
+Para aproximar el área bajo $f$ en $[a, b]$: corta en $n$ tramos de ancho $\Delta x = \dfrac{b - a}{n}$, pon sobre cada uno un rectángulo con la altura de $f$ en un punto del tramo, y suma. Más rectángulos, mejor aproximación.
+:::
+
+## Ejemplo guiado
+
+**Enunciado.** Aproxima el área bajo $y = x^2$ entre $x = 0$ y $x = 2$ con 4 rectángulos: por la izquierda, por la derecha y en el punto medio.
+
+**Paso 1. Los tramos.** $\Delta x = \dfrac{2 - 0}{4} = 0.5$. Los cortes son 0, 0.5, 1, 1.5 y 2.
+
+**Paso 2. Por la izquierda.** Alturas en 0, 0.5, 1 y 1.5: $0 + 0.25 + 1 + 2.25 = 3.5$. Área $\approx 3.5 \cdot 0.5 = 1.75$.
+
+![Cuatro rectángulos por la izquierda bajo y = x² entre 0 y 2](fig-area-con-rectangulos-01.svg)
+<!-- FIGURA:
+Tipo: gráfica, ancho 340.
+Elementos: eje x de −0.3 a 2.4 con marcas en 0.5, 1, 1.5 y 2. Eje y de −0.3 a 4.5 con marcas en 1, 2, 3 y 4. La curva y = x² en línea continua, de x = 0 a x = 2.1. Cuatro rectángulos de contorno continuo, sin relleno, apoyados en el eje x, de ancho 0.5: el primero de x = 0 a 0.5 con altura 0 (no se ve; se dibuja solo su base sobre el eje), el segundo de 0.5 a 1 con altura 0.25, el tercero de 1 a 1.5 con altura 1, el cuarto de 1.5 a 2 con altura 2.25. La esquina de arriba a la izquierda de cada rectángulo toca la curva.
+Valores: las marcas de los ejes llevan sus números.
+Flechas: solo las puntas de los ejes.
+Etiquetas: "y = x²" junto a la curva, arriba a la derecha. "por la izquierda" arriba a la izquierda de la figura. Ejes con su letra junto a la punta.
+-->
+
+**Paso 3. Por la derecha.** Alturas en 0.5, 1, 1.5 y 2: $0.25 + 1 + 2.25 + 4 = 7.5$. Área $\approx 7.5 \cdot 0.5 = 3.75$.
+
+![Cuatro rectángulos por la derecha sobre y = x² entre 0 y 2](fig-area-con-rectangulos-02.svg)
+<!-- FIGURA:
+Tipo: gráfica, ancho 340.
+Elementos: la misma ventana y la misma curva que la figura 01. Cuatro rectángulos de contorno continuo, sin relleno, apoyados en el eje x, de ancho 0.5: de 0 a 0.5 con altura 0.25, de 0.5 a 1 con altura 1, de 1 a 1.5 con altura 2.25 y de 1.5 a 2 con altura 4. La esquina de arriba a la derecha de cada rectángulo toca la curva.
+Valores: las marcas de los ejes llevan sus números.
+Flechas: solo las puntas de los ejes.
+Etiquetas: "y = x²" junto a la curva, arriba a la izquierda de su extremo. "por la derecha" arriba a la izquierda de la figura. Ejes con su letra junto a la punta.
+-->
+
+**Paso 4. En el punto medio.** Centros en 0.25, 0.75, 1.25 y 1.75: $0.0625 + 0.5625 + 1.5625 + 3.0625 = 5.25$. Área $\approx 5.25 \cdot 0.5 = 2.625$.
+
+![Cuatro rectángulos en el punto medio bajo y = x² entre 0 y 2](fig-area-con-rectangulos-03.svg)
+<!-- FIGURA:
+Tipo: gráfica, ancho 340.
+Elementos: la misma ventana y la misma curva que la figura 01. Cuatro rectángulos de contorno continuo, sin relleno, apoyados en el eje x, de ancho 0.5: de 0 a 0.5 con altura 0.0625, de 0.5 a 1 con altura 0.5625, de 1 a 1.5 con altura 1.5625 y de 1.5 a 2 con altura 3.0625. El lado de arriba de cada rectángulo cruza la curva en su punto medio. Puntos marcados (círculos pequeños rellenos) sobre la curva en x = 0.25, 0.75, 1.25 y 1.75.
+Valores: las marcas de los ejes llevan sus números.
+Flechas: solo las puntas de los ejes.
+Etiquetas: "y = x²" junto a la curva, arriba a la izquierda de su extremo. "en el punto medio" arriba a la izquierda de la figura. Ejes con su letra junto a la punta.
+-->
+
+**Comprobación.** $x^2$ crece en $[0, 2]$, así que el área real está entre 1.75 y 3.75. El punto medio, 2.625, cae entre las dos. En la próxima lección verás que el área exacta es $\dfrac{8}{3} \approx 2.667$.
+
+**Respuesta:** por la izquierda $\boxed{1.75}$, por la derecha $\boxed{3.75}$, en el punto medio $\boxed{2.625}$.
+
+## Errores comunes
+
+:::cuidado
+- **Usar $n + 1$ alturas.** Con 4 rectángulos hay 5 puntos de corte, pero solo 4 alturas: por la izquierda se deja fuera el último corte y por la derecha el primero.
+- **Olvidar multiplicar por $\Delta x$.** La suma de las alturas no es un área; falta el ancho.
+- **Creer que la derecha siempre se pasa.** Solo se pasa si la función crece. Si decrece, la izquierda es la que se pasa.
+:::
+
+## En la práctica
+
+:::practica
+Así se calculan áreas cuando la curva viene de datos y no de una fórmula: el área de un terreno medido cada cierto número de metros, o la distancia recorrida por un auto que anota su velocidad cada segundo (velocidad por tiempo, sumado). Los programas de cálculo usan el punto medio o variantes parecidas.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+Aproxima el área bajo $y = x$ entre $x = 0$ y $x = 4$ con 4 rectángulos por la derecha. Compara con el área exacta del triángulo.
+
+:::solucion
+**Paso 1.** $\Delta x = 1$ y las alturas por la derecha son 1, 2, 3 y 4.
+
+**Paso 2.** $(1 + 2 + 3 + 4) \cdot 1 = 10$.
+
+**Comprobación.** El triángulo tiene base 4 y altura 4: $\dfrac{4 \cdot 4}{2} = 8$. La suma por la derecha se pasa en 2 porque $y = x$ crece: cada rectángulo deja un triangulito de área $\dfrac{1}{2}$ por encima de la recta, y son cuatro.
+
+**Respuesta:** $\boxed{10}$, frente a un área exacta de 8.
+:::
+
+### Ejercicio 2 (nivel 2)
+
+Aproxima el área bajo $y = \dfrac{1}{x}$ entre $x = 1$ y $x = 3$ con 4 rectángulos en el punto medio. El área exacta es $\ln 3 \approx 1.0986$; en "Segundo teorema fundamental del cálculo" verás por qué.
+
+:::solucion
+**Paso 1.** $\Delta x = 0.5$. Los centros son 1.25, 1.75, 2.25 y 2.75.
+
+**Paso 2. Alturas.** $\dfrac{1}{1.25} = 0.8$, $\dfrac{1}{1.75} \approx 0.5714$, $\dfrac{1}{2.25} \approx 0.4444$, $\dfrac{1}{2.75} \approx 0.3636$. Suman $\approx 2.1795$.
+
+**Paso 3.** $2.1795 \cdot 0.5 \approx 1.0898$.
+
+**Comprobación.** Difiere de $\ln 3$ en menos de 0.01: un error menor al 1 % con solo cuatro rectángulos.
+
+**Respuesta:** $\boxed{\approx 1.0898}$
+:::
+
+### Ejercicio 3 (nivel 2)
+
+Aproxima el área bajo $y = \sqrt{x}$ entre $x = 0$ y $x = 4$ con 4 rectángulos, por la izquierda y por la derecha. ¿Entre qué valores está el área?
+
+:::solucion
+**Paso 1.** $\Delta x = 1$. Los cortes son 0, 1, 2, 3 y 4.
+
+**Paso 2. Por la izquierda.** $\sqrt{0} + \sqrt{1} + \sqrt{2} + \sqrt{3} \approx 0 + 1 + 1.414 + 1.732 = 4.146$.
+
+**Paso 3. Por la derecha.** $\sqrt{1} + \sqrt{2} + \sqrt{3} + \sqrt{4} \approx 6.146$.
+
+**Comprobación.** $\sqrt{x}$ crece, así que la izquierda se queda corta y la derecha se pasa. Las dos sumas difieren en $(\sqrt{4} - \sqrt{0}) \cdot 1 = 2$: el primer rectángulo de una y el último de la otra.
+
+**Respuesta:** el área está entre $\boxed{4.146}$ y $\boxed{6.146}$.
+:::
+
+## Resumen
+
+- El área bajo una curva se aproxima con $n$ rectángulos de ancho $\Delta x = \dfrac{b - a}{n}$.
+- La altura se toma a la izquierda, a la derecha o en el punto medio de cada tramo.
+- Si $f$ crece, la izquierda se queda corta y la derecha se pasa; si decrece, al revés.
+- Más rectángulos dan una aproximación mejor. En el límite, el área exacta.

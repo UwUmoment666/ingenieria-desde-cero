@@ -1,0 +1,191 @@
+# Cargas de polarización
+
+En la lección anterior viste que un dieléctrico en un campo se llena de dipolos alineados. Aquí ves qué carga dejan esos dipolos y dónde queda. Esa carga es la que debilita el campo dentro del material.
+
+## La idea
+
+Mira una fila de dipolos alineados dentro de un dieléctrico. La carga $+$ de cada uno queda pegada a la carga $-$ del siguiente, y las dos se cancelan. Dentro del material, todo se ve neutro.
+
+Pero en las puntas de la fila no pasa lo mismo. En un extremo queda una carga $+$ sin pareja y en el otro, una carga $-$ sin pareja. Así, en las caras del material aparece una capa fina de carga. A esa carga se le llama **carga de polarización**, y nadie la puso: la dejaron los dipolos.
+
+:::analogia
+Piensa en una fila de personas tomadas de la mano: cada una con la mano derecha toma la izquierda de la siguiente. En medio de la fila, todas las manos están ocupadas. Solo en las puntas queda una mano libre: una izquierda en un extremo y una derecha en el otro.
+:::
+
+## Cómo se escribe
+
+### En la superficie
+
+Toma una losa de dieléctrico con $\vec{P}$ perpendicular a sus caras. Si cada dipolo es una carga $Q$ separada una distancia $d$, la polarización es el número de dipolos por metro cúbico multiplicado por $Q\,d$. En la cara hacia donde apunta $\vec{P}$ queda una capa de cargas $+Q$ sin pareja, de grosor $d$. Un metro cuadrado de esa capa tiene $d$ metros cúbicos, así que guarda el número de dipolos por metro cúbico, multiplicado por $d$, cargas $Q$. Esa carga por metro cuadrado es el número de dipolos por metro cúbico por $Q\,d$: justo $P$.
+
+Si $\vec{P}$ no es perpendicular a la cara, solo cuenta la parte que la atraviesa. Por eso la **densidad superficial de carga de polarización** es
+
+$$ \rho_{S\,\text{pol}} = \vec{P} \cdot \hat{n} $$
+
+donde $\hat{n}$ es el unitario perpendicular a la superficie, **hacia fuera** del material. Donde $\vec{P}$ sale del material la carga es positiva, donde entra es negativa, y donde va paralelo a la cara es cero.
+
+![Una losa polarizada con carga en sus caras](fig-cargas-de-polarizacion-01.svg)
+<!-- FIGURA:
+Tipo: ilustración en dos dimensiones. Una losa de dieléctrico polarizada, vista de canto.
+Elementos: un rectángulo vertical de línea continua, más alto que ancho, sin rayado: es la losa. Dentro, una rejilla de 6 filas por 3 columnas de dipolos iguales; cada dipolo es un óvalo pequeño horizontal con un signo − en su mitad izquierda y un signo + en su mitad derecha, y los de una misma fila casi se tocan. Sobre la línea del lado derecho de la losa, encima de ella, una columna de seis signos +, uno a la altura de cada fila. Sobre la línea del lado izquierdo, encima de ella, una columna de seis signos −, uno a la altura de cada fila. Debajo de la losa, una flecha horizontal de línea continua hacia la derecha. A la derecha de la columna de signos +, una flecha horizontal corta de línea continua que sale de la losa hacia la derecha; a la izquierda de la columna de signos −, otra flecha horizontal corta que sale de la losa hacia la izquierda.
+Valores: ninguno.
+Flechas: las tres ya dichas: la de debajo de la losa hacia la derecha, y las dos cortas, cada una hacia fuera de su cara.
+Etiquetas: junto a la flecha de debajo, "P" con flecha encima. Junto a cada flecha corta, "n" con gorro. Arriba de la columna de signos +, "ρ_S pol > 0", y arriba de la columna de signos −, "ρ_S pol < 0", con "S pol" como subíndice.
+-->
+
+### Dentro del material
+
+Si $\vec{P}$ es igual en todas partes, dentro no queda carga. Pero si cambia de un punto a otro, las cargas ya no se cancelan del todo: por ejemplo, si los dipolos se hacen más fuertes hacia la derecha, en cada trocito entran más cabezas $+$ por un lado de las que salen por el otro.
+
+Para contarlo, toma una superficie cerrada $S$ dentro del material. La polarización empuja carga positiva hacia fuera a través de $S$, y la carga que cruza hacia fuera es $\oint_S \vec{P} \cdot d\vec{S}$. Como el material empezó neutro, dentro queda esa misma carga con el signo cambiado. Con el teorema de la divergencia de la lección "Divergencia":
+
+$$ Q_{\text{pol}} = -\oint_S \vec{P} \cdot d\vec{S} = -\int_v \nabla \cdot \vec{P}\,dv $$
+
+Así que la **densidad volumétrica de carga de polarización** es
+
+$$ \rho_{v\,\text{pol}} = -\nabla \cdot \vec{P} $$
+
+Donde los vectores $\vec{P}$ se abren, queda carga negativa; donde se juntan, queda positiva.
+
+### La carga total es cero
+
+Un dieléctrico neutro sigue siendo neutro cuando se polariza: ninguna carga entró ni salió. Así que la carga de polarización de la superficie y la de dentro siempre suman cero. Sirve como comprobación.
+
+:::idea
+Un dieléctrico polarizado tiene carga de polarización en su superficie y, si $\vec{P}$ cambia, también dentro:
+
+$$ \rho_{S\,\text{pol}} = \vec{P} \cdot \hat{n} \qquad \rho_{v\,\text{pol}} = -\nabla \cdot \vec{P} $$
+
+con $\hat{n}$ hacia fuera del material. Si el material es neutro, las dos suman cero.
+:::
+
+## Ejemplo guiado
+
+### Ejemplo 1. Una losa
+
+**Enunciado.** Una losa de dieléctrico tiene una polarización uniforme de 885 nC/m², perpendicular a sus caras. ¿Qué carga de polarización aparece en cada cara y dentro?
+
+**Paso 1. La cara hacia donde apunta $\vec{P}$.** Ahí $\hat{n}$ va en el mismo sentido que $\vec{P}$, así que $\vec{P} \cdot \hat{n} = P = 885$ nC/m².
+
+**Paso 2. La cara opuesta.** Ahí $\hat{n}$ va al revés de $\vec{P}$: $\vec{P} \cdot \hat{n} = -885$ nC/m².
+
+**Paso 3. Dentro.** $\vec{P}$ es igual en todas partes, así que sus derivadas son cero y $\rho_{v\,\text{pol}} = 0$.
+
+**Comprobación.** Las dos caras tienen la misma área y cargas opuestas: la suma es cero.
+
+**Respuesta:** $\boxed{\rho_{S\,\text{pol}} = +885\ \text{nC/m}^2}$ en la cara hacia donde apunta $\vec{P}$, $\boxed{-885\ \text{nC/m}^2}$ en la otra y nada dentro.
+
+### Ejemplo 2. Una esfera con polarización que crece hacia fuera
+
+**Enunciado.** Una esfera de dieléctrico de radio 100 mm tiene una polarización radial, en esféricas, que vale $\vec{P} = 3r\,\hat{r}$ μC/m², con $r$ en metros. Calcula las dos cargas de polarización y comprueba que suman cero.
+
+**Paso 1. La divergencia en esféricas,** con la fórmula de la lección "Divergencia". Solo hay parte en $\hat{r}$: $r^2 P_r = 3r^3$, su derivada en $r$ es $9r^2$, y al dividir entre $r^2$ queda 9.
+
+$$ \rho_{v\,\text{pol}} = -\nabla \cdot \vec{P} = -9\ \mu\text{C/m}^3 $$
+
+**Paso 2. La superficie,** en $r = 0.1\ \text{m}$, donde $\hat{n} = \hat{r}$:
+
+$$ \rho_{S\,\text{pol}} = 3 \cdot 0.1\ \mu\text{C/m}^2 = 0.3\ \mu\text{C/m}^2 = 300\ \text{nC/m}^2 $$
+
+**Paso 3. La carga de dentro.** La densidad es igual en toda la esfera, así que basta multiplicar por el volumen, $\dfrac{4}{3}\pi \cdot 0.1^3\ \text{m}^3 = 4.189 \times 10^{-3}\ \text{m}^3$:
+
+$$ Q_v = -9 \times 10^{-6} \cdot 4.189 \times 10^{-3}\ \text{C} \approx -3.77 \times 10^{-8}\ \text{C} = -37.7\ \text{nC} $$
+
+**Paso 4. La carga de la superficie,** con el área $4\pi \cdot 0.1^2\ \text{m}^2 = 0.1257\ \text{m}^2$:
+
+$$ Q_S = 3 \times 10^{-7} \cdot 0.1257\ \text{C} \approx 3.77 \times 10^{-8}\ \text{C} = 37.7\ \text{nC} $$
+
+**Comprobación.** $-37.7 + 37.7 = 0$. Los vectores $\vec{P}$ se abren desde el centro, así que dentro queda carga negativa y en la superficie, positiva.
+
+**Respuesta:** $\boxed{\rho_{v\,\text{pol}} = -9\ \mu\text{C/m}^3}$ y $\boxed{\rho_{S\,\text{pol}} = 300\ \text{nC/m}^2}$, con $\pm 37.7$ nC que suman cero.
+
+![Una esfera con polarización radial](fig-cargas-de-polarizacion-02.svg)
+<!-- FIGURA:
+Tipo: ilustración en dos dimensiones. Corte de una esfera de dieléctrico con polarización radial.
+Elementos: un círculo grande de línea continua, sin rayado: es el borde de la esfera. Desde el centro salen ocho flechas radiales de línea continua, igual espaciadas, que llegan hasta cerca del borde. Sobre la línea del círculo, encima de ella, doce signos + repartidos igual alrededor. Dentro del círculo, entre las flechas, ocho signos − repartidos, uno entre cada par de flechas, a media distancia entre el centro y el borde.
+Valores: ninguno.
+Flechas: las ocho radiales, cada una con su punta hacia fuera.
+Etiquetas: junto a la flecha de arriba a la derecha, "P" con flecha encima. Fuera del círculo, abajo a la derecha, "ρ_S pol > 0" con "S pol" como subíndice. En el centro, debajo del punto de salida de las flechas, "ρ_v pol < 0" con "v pol" como subíndice.
+-->
+
+## Errores comunes
+
+:::cuidado
+- **Tomar $\hat{n}$ hacia dentro.** Siempre va hacia fuera del material. Con $\hat{n}$ al revés, todos los signos salen cambiados.
+- **Olvidar el signo menos en $\rho_{v\,\text{pol}}$.** Donde $\vec{P}$ se abre, la carga de dentro es negativa.
+- **Pensar que una polarización uniforme deja carga dentro.** Si $\vec{P}$ es igual en todas partes, su divergencia es cero y solo hay carga en la superficie.
+- **Llamar a esta carga "libre".** Nadie la puso ni se puede sacar: está atada a los átomos del material. En la lección "Ley de Gauss generalizada" la separarás de la carga libre.
+:::
+
+## En la práctica
+
+:::practica
+Las cargas de polarización de las caras de un dieléctrico tienen el signo contrario al de las placas que tienen al lado. Por eso debilitan el campo dentro del material. En las dos lecciones que siguen verás cómo sacar el campo sin tener que calcularlas cada vez.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+Una polarización uniforme de 2 μC/m² sale de una cara de un dieléctrico formando 60° con su normal hacia fuera. ¿Cuánto vale la densidad de carga de polarización en esa cara?
+
+:::solucion
+**Paso 1.** Solo cuenta la parte de $\vec{P}$ que atraviesa la cara: $\vec{P} \cdot \hat{n} = P\cos 60°$.
+
+**Paso 2.** Calcula, con $\cos 60° = 0.5$.
+
+$$ \rho_{S\,\text{pol}} = 2 \cdot 0.5\ \mu\text{C/m}^2 = 1\ \mu\text{C/m}^2 $$
+
+**Comprobación.** Con 0° daría 2 μC/m², todo $\vec{P}$; con 90° daría 0, porque $\vec{P}$ iría paralelo a la cara. 60° queda en medio.
+
+**Respuesta:** $\boxed{\rho_{S\,\text{pol}} = 1\ \mu\text{C/m}^2}$
+:::
+
+### Ejercicio 2 (nivel 2)
+
+En un dieléctrico la polarización es $\vec{P} = 500x\,\hat{x}$ nC/m², con $x$ en metros. ¿Cuánto vale la densidad volumétrica de carga de polarización?
+
+:::solucion
+**Paso 1.** La divergencia en cartesianas: solo hay parte en $\hat{x}$, y la derivada de $500x$ en $x$ es 500.
+
+$$ \nabla \cdot \vec{P} = 500\ \text{nC/m}^3 $$
+
+**Paso 2.** Cambia el signo.
+
+$$ \rho_{v\,\text{pol}} = -500\ \text{nC/m}^3 $$
+
+**Comprobación.** $\vec{P}$ crece hacia la derecha: en cada trocito sale más polarización por la derecha de la que entra por la izquierda. Es como si se abriera, así que la carga de dentro es negativa.
+
+**Respuesta:** $\boxed{\rho_{v\,\text{pol}} = -500\ \text{nC/m}^3}$
+:::
+
+### Ejercicio 3 (nivel 3)
+
+Un cilindro de dieléctrico de radio 50 mm y 1 m de largo tiene una polarización radial, en cilíndricas, que vale $\vec{P} = 2r\,\hat{r}$ μC/m², con $r$ en metros. Calcula las cargas de polarización de dentro, del lado curvo y de las dos tapas, y comprueba que suman cero.
+
+:::solucion
+**Paso 1. Dentro,** con la divergencia en cilíndricas: $r\,P_r = 2r^2$, su derivada en $r$ es $4r$, y al dividir entre $r$ queda 4.
+
+$$ \rho_{v\,\text{pol}} = -4\ \mu\text{C/m}^3 $$
+
+El volumen es $\pi \cdot 0.05^2 \cdot 1\ \text{m}^3 = 7.854 \times 10^{-3}\ \text{m}^3$, así que
+
+$$ Q_v = -4 \times 10^{-6} \cdot 7.854 \times 10^{-3}\ \text{C} \approx -31.4\ \text{nC} $$
+
+**Paso 2. El lado curvo,** en $r = 0.05\ \text{m}$, con $\hat{n} = \hat{r}$: $\rho_{S\,\text{pol}} = 2 \cdot 0.05 = 0.1\ \mu\text{C/m}^2$. El área es $2\pi \cdot 0.05 \cdot 1\ \text{m}^2 = 0.3142\ \text{m}^2$:
+
+$$ Q_S = 10^{-7} \cdot 0.3142\ \text{C} \approx 31.4\ \text{nC} $$
+
+**Paso 3. Las tapas.** Ahí $\hat{n}$ va en $\pm\hat{z}$ y $\vec{P}$ va en $\hat{r}$: son perpendiculares, así que $\vec{P} \cdot \hat{n} = 0$ y las tapas no tienen carga.
+
+**Comprobación.** $-31.4 + 31.4 + 0 = 0$, como tiene que ser en un material neutro.
+
+**Respuesta:** $\boxed{Q_v = -31.4\ \text{nC}}$, $\boxed{Q_S = 31.4\ \text{nC}}$ en el lado curvo y nada en las tapas: suman cero.
+:::
+
+## Resumen
+
+- Dentro de un dieléctrico con $\vec{P}$ uniforme, las cargas de los dipolos se cancelan. En la superficie quedan sin pareja.
+- Densidad superficial: $\rho_{S\,\text{pol}} = \vec{P} \cdot \hat{n}$, con $\hat{n}$ hacia fuera del material.
+- Densidad volumétrica: $\rho_{v\,\text{pol}} = -\nabla \cdot \vec{P}$. Solo aparece si $\vec{P}$ cambia de un punto a otro.
+- En un material neutro, la carga de polarización total es cero.

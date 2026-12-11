@@ -1,0 +1,195 @@
+# Distribución conjunta de dos variables discretas
+
+Una placa sale de la línea con defectos de pintura y defectos de soldadura. Puedes estudiar cada tipo por separado, pero si quieres saber, por ejemplo, la probabilidad de que tenga a lo sumo un defecto en total, necesitas las dos variables a la vez. Eso es una **distribución conjunta**.
+
+## La idea
+
+Con una variable discreta, la distribución es una lista de valores con su probabilidad. Con dos, $X$ y $Y$, es una **tabla**: cada celda es la probabilidad de que $X$ tome el valor de su columna y $Y$ el de su fila al mismo tiempo.
+
+Cada celda es un evento "$X = x$ y $Y = y$", y esos eventos no se pisan y cubren todos los casos, así que las celdas suman 1. Si sumas una columna entera, juntas todos los valores de $Y$ con un $x$ fijo y obtienes $P(X = x)$. Si sumas una fila, obtienes $P(Y = y)$. Esas sumas se escriben en los márgenes de la tabla, y por eso se llaman **distribuciones marginales**.
+
+:::analogia
+Es como una tabla de asistencia por curso y por día. El total de cada columna dice cuántos fueron cada día sin importar el curso, y el de cada fila, cuántos de cada curso sin importar el día.
+:::
+
+## Cómo se escribe
+
+La **distribución conjunta** de $X$ y $Y$ es
+
+$$ f(x, y) = P(X = x,\ Y = y) $$
+
+y cumple $f(x, y) \ge 0$ y $\sum_x \sum_y f(x, y) = 1$. Para un conjunto $A$ de parejas, $P\big((X, Y) \in A\big)$ es la suma de las celdas de $A$.
+
+Las **marginales** son
+
+$$ g(x) = \sum_y f(x, y) \qquad h(y) = \sum_x f(x, y) $$
+
+$g$ es la distribución de $X$ sola (suma de cada columna) y $h$ la de $Y$ sola (suma de cada fila).
+
+:::idea
+La conjunta es una tabla de probabilidades que suma 1. Sumando columnas sale $g(x)$, la distribución de $X$; sumando filas sale $h(y)$, la de $Y$.
+:::
+
+## Ejemplo guiado
+
+**Enunciado.** En una placa, $X$ es el número de defectos de pintura (0, 1 o 2) y $Y$ el de soldadura (0 o 1). Su distribución conjunta es la de la tabla. Halla las marginales y $P(X + Y \le 1)$.
+
+| | $x = 0$ | $x = 1$ | $x = 2$ |
+|---|---|---|---|
+| $y = 0$ | 0.30 | 0.20 | 0.10 |
+| $y = 1$ | 0.15 | 0.15 | 0.10 |
+
+**Paso 1.** Comprobar la tabla: todas las celdas son positivas y $0.30 + 0.20 + 0.10 + 0.15 + 0.15 + 0.10 = 1$.
+
+**Paso 2.** Marginal de $X$, sumando columnas: $g(0) = 0.30 + 0.15 = 0.45$, $g(1) = 0.20 + 0.15 = 0.35$, $g(2) = 0.10 + 0.10 = 0.20$.
+
+**Paso 3.** Marginal de $Y$, sumando filas: $h(0) = 0.30 + 0.20 + 0.10 = 0.6$, $h(1) = 0.15 + 0.15 + 0.10 = 0.4$.
+
+**Paso 4.** $X + Y \le 1$ ocurre en las celdas $(0, 0)$, $(1, 0)$ y $(0, 1)$:
+
+$$ P(X + Y \le 1) = 0.30 + 0.20 + 0.15 = 0.65 $$
+
+**Comprobación.** $g$ suma $0.45 + 0.35 + 0.20 = 1$ y $h$ suma $0.6 + 0.4 = 1$. El complemento, $X + Y \ge 2$, son las celdas $(2, 0)$, $(1, 1)$ y $(2, 1)$: $0.10 + 0.15 + 0.10 = 0.35$, y $0.65 + 0.35 = 1$.
+
+**Respuesta:** $g = 0.45,\ 0.35,\ 0.20$; $h = 0.6,\ 0.4$; $\boxed{P(X + Y \le 1) = 0.65}$.
+
+## Errores comunes
+
+:::cuidado
+- **Confundir filas y columnas.** Fija antes de sumar cuál variable va en las columnas. En esta lección, $X$ va en las columnas y $Y$ en las filas.
+- **Multiplicar las marginales para obtener una celda.** $g(x)\,h(y)$ es igual a $f(x, y)$ solo en un caso especial que verás en una próxima lección; en general no.
+- **Olvidar celdas al sumar un evento.** Para $P(X + Y \le 1)$ hay que recorrer toda la tabla y marcar cada pareja que cumple.
+- **Aceptar una tabla que no suma 1.** Antes de usarla, súmala.
+:::
+
+## En la práctica
+
+:::practica
+En R una tabla conjunta se guarda como una matriz. `matrix()` la llena por columnas, y `dimnames()` pone el nombre de cada fila y cada columna. Así quedan $Y$ en las filas y $X$ en las columnas, como en el ejemplo; `colSums()` da $g$, `rowSums()` da $h$ y `sum()` comprueba que todo suma 1.
+:::
+
+```r
+f <- matrix(c(0.30, 0.15, 0.20, 0.15, 0.10, 0.10), nrow = 2)
+dimnames(f) <- list(y = c("0", "1"), x = c("0", "1", "2"))
+f
+colSums(f)
+rowSums(f)
+sum(f)
+```
+
+```salida
+   x
+y      0    1   2
+  0 0.30 0.20 0.1
+  1 0.15 0.15 0.1
+   0    1    2 
+0.45 0.35 0.20 
+  0   1 
+0.6 0.4 
+[1] 1
+```
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+¿Es válida esta tabla como distribución conjunta? Si no, di por qué.
+
+| | $x = 1$ | $x = 2$ |
+|---|---|---|
+| $y = 0$ | 0.25 | 0.35 |
+| $y = 1$ | 0.30 | 0.20 |
+
+:::solucion
+**Paso 1.** Todas las celdas son positivas.
+
+**Paso 2.** Suma: $0.25 + 0.35 + 0.30 + 0.20 = 1.10$.
+
+**Comprobación.** Para ser válida tendría que sumar exactamente 1.
+
+**Respuesta:** $\boxed{\text{No es válida: suma } 1.10}$.
+:::
+
+### Ejercicio 2 (nivel 1)
+
+Halla las marginales de esta distribución conjunta.
+
+| | $x = 0$ | $x = 1$ |
+|---|---|---|
+| $y = 1$ | 0.10 | 0.30 |
+| $y = 2$ | 0.20 | 0.40 |
+
+:::solucion
+**Paso 1.** Columnas: $g(0) = 0.10 + 0.20 = 0.3$ y $g(1) = 0.30 + 0.40 = 0.7$.
+
+**Paso 2.** Filas: $h(1) = 0.10 + 0.30 = 0.4$ y $h(2) = 0.20 + 0.40 = 0.6$.
+
+**Comprobación.** $0.3 + 0.7 = 1$ y $0.4 + 0.6 = 1$.
+
+**Respuesta:** $\boxed{g(0) = 0.3,\ g(1) = 0.7}$ y $\boxed{h(1) = 0.4,\ h(2) = 0.6}$.
+:::
+
+### Ejercicio 3 (nivel 2)
+
+Con la tabla del ejemplo guiado, calcula la probabilidad de que una placa tenga más defectos de pintura que de soldadura, $P(X > Y)$.
+
+:::solucion
+**Paso 1.** $X > Y$ en las celdas $(1, 0)$, $(2, 0)$ y $(2, 1)$.
+
+**Paso 2.** $P(X > Y) = 0.20 + 0.10 + 0.10 = 0.4$.
+
+**Comprobación.** $X = Y$ ocurre en $(0, 0)$ y $(1, 1)$: $0.30 + 0.15 = 0.45$; $X < Y$ solo en $(0, 1)$: $0.15$. Y $0.4 + 0.45 + 0.15 = 1$.
+
+**Respuesta:** $\boxed{P(X > Y) = 0.4}$
+:::
+
+### Ejercicio 4 (nivel 2)
+
+Una tabla conjunta, con $X$ en las columnas y $Y$ en las filas, se guardó en la matriz `p`. Este programa muestra dos resultados. Di qué distribución es cada uno y calcula $P(X = 2)$ y $P(Y = 1)$.
+
+```r
+p <- matrix(c(0.1, 0.2, 0.3, 0.1, 0.2, 0.1), nrow = 2)
+dimnames(p) <- list(y = c("0", "1"), x = c("1", "2", "3"))
+rowSums(p)
+colSums(p)
+```
+
+```salida
+  0   1 
+0.6 0.4 
+  1   2   3 
+0.3 0.4 0.3 
+```
+
+:::solucion
+**Paso 1.** `rowSums(p)` suma cada fila: es la marginal de $Y$, $h(0) = 0.6$ y $h(1) = 0.4$.
+
+**Paso 2.** `colSums(p)` suma cada columna: es la marginal de $X$, $g(1) = 0.3$, $g(2) = 0.4$ y $g(3) = 0.3$.
+
+**Comprobación.** Las dos suman 1. La matriz se llena por columnas: la columna $x = 2$ tiene 0.3 y 0.1, que suman 0.4.
+
+**Respuesta:** $\boxed{P(X = 2) = 0.4}$ y $\boxed{P(Y = 1) = 0.4}$.
+:::
+
+### Ejercicio 5 (nivel 3)
+
+La distribución conjunta de $X$ y $Y$ es $f(x, y) = c\,(x + y)$ para $x = 0, 1, 2$ y $y = 1, 2$. Halla $c$ y $P(X = 2)$.
+
+:::solucion
+**Paso 1.** Las seis celdas valen $c$ por: $0 + 1 = 1$, $1 + 1 = 2$, $2 + 1 = 3$, $0 + 2 = 2$, $1 + 2 = 3$ y $2 + 2 = 4$. Suman $15c$.
+
+**Paso 2.** $15c = 1$, así que $c = 1/15$.
+
+**Paso 3.** $P(X = 2) = g(2) = \dfrac{3}{15} + \dfrac{4}{15} = \dfrac{7}{15} \approx 0.4667$.
+
+**Comprobación.** $g(0) = 3/15$ y $g(1) = 5/15$; con $g(2) = 7/15$ suman $15/15 = 1$.
+
+**Respuesta:** $\boxed{c = 1/15}$ y $\boxed{P(X = 2) = 7/15 \approx 0.4667}$.
+:::
+
+## Resumen
+
+- La conjunta $f(x, y) = P(X = x,\ Y = y)$ es una tabla de celdas no negativas que suma 1.
+- $P\big((X, Y) \in A\big)$ es la suma de las celdas de $A$.
+- Marginales: $g(x)$ suma cada columna, $h(y)$ suma cada fila.
+- En R, `colSums()` y `rowSums()` de la matriz.

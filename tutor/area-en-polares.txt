@@ -1,0 +1,153 @@
+# Área en coordenadas polares
+
+En esta lección aprendes a calcular el área que encierra una curva dada en polares, como la cardioide $r = 1 + \cos\theta$ que conociste en "Coordenadas polares". En vez de tiras verticales, la región se corta en rebanadas como de pizza, que salen todas del polo.
+
+## La idea
+
+Un sector circular de radio $r$ y ángulo $\theta$ tiene área $\dfrac{1}{2}r^2\theta$ ("Ángulos y radianes"). Si el ángulo es muy pequeño, $d\theta$, el radio casi no cambia dentro del sector, y su área es $\dfrac{1}{2}r^2\,d\theta$. Sumando todos los sectores desde un ángulo hasta otro, se obtiene el área.
+
+![Un sector delgado de ángulo dθ dentro de una curva polar](fig-area-en-polares-01.svg)
+<!-- FIGURA:
+Tipo: ilustración, ancho 340.
+Elementos: un punto en el centro izquierdo de la figura, el polo. Una curva cerrada suave, en línea continua, que rodea al polo, más alargada hacia la derecha (como una cardioide sin la punta). Dos segmentos rectos punteados que salen del polo hasta la curva, separados por un ángulo pequeño, de unos 10°, apuntando arriba a la derecha. Un arco circular punteado, con centro en el polo, que une los dos segmentos a la altura de la curva. La región entre los dos segmentos y el arco, con rayado diagonal. Un arco pequeño junto al polo, entre los dos segmentos.
+Valores: ninguno aparte de las etiquetas.
+Flechas: ninguna.
+Etiquetas: "dθ" junto al arco pequeño del polo. "r" junto al segmento de abajo, en su mitad. "polo" debajo del punto.
+-->
+
+:::analogia
+Es como medir una pizza de forma rara cortándola en porciones muy delgadas desde el centro. Cada porción es casi un triángulo con la punta en el centro, y su área depende del cuadrado de lo largo que es.
+:::
+
+## Cómo se escribe
+
+Si la curva $r = f(\theta)$, con $r \ge 0$, encierra una región cuando $\theta$ va de $\alpha$ a $\beta$:
+
+$$ A = \frac{1}{2}\int_\alpha^\beta r^2\,d\theta $$
+
+Para el área entre dos curvas polares, con $r_{\text{fuera}} \ge r_{\text{dentro}}$:
+
+$$ A = \frac{1}{2}\int_\alpha^\beta \left(r_{\text{fuera}}^2 - r_{\text{dentro}}^2\right)d\theta $$
+
+Lo delicado son los límites: hay que recorrer la curva **una sola vez**. Dibuja la curva y mira qué tramo de $\theta$ la cierra.
+
+:::idea
+$A = \dfrac{1}{2}\int_\alpha^\beta r^2\,d\theta$, con $\theta$ recorriendo la curva una sola vez. Entre dos curvas, se resta el cuadrado del radio de adentro.
+:::
+
+## Ejemplo guiado
+
+**Enunciado.** Halla el área que encierra la cardioide $r = 1 + \cos\theta$.
+
+**Paso 1. Límites.** La curva se cierra una vez con $\theta$ de 0 a $2\pi$.
+
+**Paso 2. El cuadrado.** $(1 + \cos\theta)^2 = 1 + 2\cos\theta + \cos^2\theta$, y $\cos^2\theta = \dfrac{1}{2} + \dfrac{\cos 2\theta}{2}$.
+
+**Paso 3. Integrar.** En $[0, 2\pi]$, $\cos\theta$ y $\cos 2\theta$ integran 0. Quedan $\int_0^{2\pi} 1\,d\theta = 2\pi$ y $\int_0^{2\pi}\dfrac{1}{2}\,d\theta = \pi$. Entonces
+
+$$ A = \frac{1}{2}(2\pi + \pi) = \frac{3\pi}{2} $$
+
+![La región encerrada por la cardioide r = 1 + cos θ](fig-area-en-polares-02.svg)
+<!-- FIGURA:
+Tipo: gráfica, ancho 340, con la misma escala en los dos ejes.
+Elementos: eje x de −0.8 a 2.5 con marcas en 1 y 2. Eje y de −1.6 a 1.6 con marcas en −1 y 1. La cardioide x = (1 + cos θ)cos θ, y = (1 + cos θ)sin θ, con θ de 0 a 2π, en línea continua: pasa por (2, 0), (0, 1), (0, 0) y (0, −1), con su punta en el origen. Región con rayado diagonal dentro de la cardioide.
+Valores: las marcas de los ejes llevan sus números.
+Flechas: solo las puntas de los ejes.
+Etiquetas: "r = 1 + cos θ" arriba a la derecha de la curva, cerca de (1.6, 1.2). "área = 3π/2" dentro de la región, cerca de (1, 0.3). Ejes con su letra junto a la punta.
+-->
+
+**Comprobación.** $\dfrac{3\pi}{2} \approx 4.71$. La cardioide cabe en un rectángulo de 2.25 por 2.6, de área $\approx 5.9$, y lo llena casi todo.
+
+**Respuesta:** $\boxed{\dfrac{3\pi}{2}}$
+
+## Errores comunes
+
+:::cuidado
+- **Olvidar el $\dfrac{1}{2}$.** Viene del área del sector.
+- **Dar dos vueltas.** $r = 4\cos\theta$ dibuja su círculo completo con $\theta$ de $-\dfrac{\pi}{2}$ a $\dfrac{\pi}{2}$; de 0 a $2\pi$ lo recorre dos veces y da el doble.
+- **Restar los radios antes de elevar.** Entre dos curvas es $r_{\text{fuera}}^2 - r_{\text{dentro}}^2$, no $(r_{\text{fuera}} - r_{\text{dentro}})^2$.
+:::
+
+## En la práctica
+
+:::practica
+Las antenas se describen con un diagrama polar: en cada dirección, $r$ dice cuánto transmite. El área encerrada por ese diagrama da una idea de cuánto cubre la antena, y comparar áreas sirve para elegir entre dos diseños.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+Halla con la fórmula el área del círculo $r = 2$.
+
+:::solucion
+**Paso 1.** $\dfrac{1}{2}\int_0^{2\pi} 4\,d\theta = \dfrac{1}{2} \cdot 4 \cdot 2\pi = 4\pi$.
+
+**Comprobación.** $\pi r^2 = \pi \cdot 4$.
+
+**Respuesta:** $\boxed{4\pi}$
+:::
+
+### Ejercicio 2 (nivel 2)
+
+Halla el área encerrada por $r = 4\cos\theta$.
+
+:::solucion
+**Paso 1. Límites.** Con $\theta$ de $-\dfrac{\pi}{2}$ a $\dfrac{\pi}{2}$, $r \ge 0$ y el círculo se dibuja una vez.
+
+**Paso 2.** $\dfrac{1}{2}\int_{-\pi/2}^{\pi/2} 16\cos^2\theta\,d\theta = 8\int_{-\pi/2}^{\pi/2}\left(\dfrac{1}{2} + \dfrac{\cos 2\theta}{2}\right)d\theta = 8 \cdot \dfrac{\pi}{2} = 4\pi$.
+
+**Comprobación.** En cartesianas, $r = 4\cos\theta$ es el círculo de centro $(2, 0)$ y radio 2: $\pi \cdot 2^2 = 4\pi$.
+
+**Respuesta:** $\boxed{4\pi}$
+:::
+
+### Ejercicio 3 (nivel 2)
+
+Halla el área de un pétalo de $r = \cos 2\theta$.
+
+:::solucion
+**Paso 1. Límites.** $\cos 2\theta \ge 0$ entre $-\dfrac{\pi}{4}$ y $\dfrac{\pi}{4}$: ese es un pétalo, el que apunta a la derecha.
+
+**Paso 2.** $\dfrac{1}{2}\int_{-\pi/4}^{\pi/4}\cos^2 2\theta\,d\theta = \dfrac{1}{2}\int_{-\pi/4}^{\pi/4}\left(\dfrac{1}{2} + \dfrac{\cos 4\theta}{2}\right)d\theta = \dfrac{1}{2} \cdot \dfrac{\pi}{4} = \dfrac{\pi}{8}$.
+
+**Comprobación.** $\cos 4\theta$ integra 0 en ese tramo, porque $\sin 4\theta$ vale 0 en $\pm\dfrac{\pi}{4}$. $\dfrac{\pi}{8} \approx 0.39$, y el pétalo cabe en un rectángulo de 1 por 0.75.
+
+**Respuesta:** $\boxed{\dfrac{\pi}{8}}$
+:::
+
+### Ejercicio 4 (nivel 2)
+
+Halla el área barrida por la espiral $r = \theta$ con $0 \le \theta \le 2\pi$.
+
+:::solucion
+**Paso 1.** $\dfrac{1}{2}\int_0^{2\pi}\theta^2\,d\theta = \dfrac{1}{2} \cdot \dfrac{\theta^3}{3}\Big|_0^{2\pi} = \dfrac{8\pi^3}{6}$.
+
+**Comprobación.** $\dfrac{4\pi^3}{3} \approx 41.3$. La espiral termina en $r = 2\pi \approx 6.28$; el círculo de ese radio tiene área $\approx 124$, y la región barrida es un tercio.
+
+**Respuesta:** $\boxed{\dfrac{4\pi^3}{3}}$
+:::
+
+### Ejercicio 5 (nivel 3)
+
+Halla el área dentro del círculo $r = 3\cos\theta$ y fuera de la cardioide $r = 1 + \cos\theta$.
+
+:::solucion
+**Paso 1. Cortes.** $3\cos\theta = 1 + \cos\theta$ da $\cos\theta = \dfrac{1}{2}$: $\theta = \pm\dfrac{\pi}{3}$. Entre esos ángulos, el círculo está afuera (con $\theta = 0$: 3 frente a 2).
+
+**Paso 2. La diferencia de cuadrados.** $9\cos^2\theta - (1 + 2\cos\theta + \cos^2\theta) = 8\cos^2\theta - 2\cos\theta - 1 = 3 + 4\cos 2\theta - 2\cos\theta$.
+
+**Paso 3. Integrar.**
+
+$$ \frac{1}{2}\left(3\theta + 2\sin 2\theta - 2\sin\theta\right)\Big|_{-\pi/3}^{\pi/3} = \frac{1}{2} \cdot 2\left(\pi + \sqrt{3} - \sqrt{3}\right) = \pi $$
+
+**Comprobación.** El círculo entero mide $\dfrac{9\pi}{4} \approx 7.07$; quitarle la parte de la cardioide que queda adentro deja $\pi \approx 3.14$, menos de la mitad.
+
+**Respuesta:** $\boxed{\pi}$
+:::
+
+## Resumen
+
+- $A = \dfrac{1}{2}\int_\alpha^\beta r^2\,d\theta$, de sumar sectores delgados.
+- Los límites recorren la curva una sola vez.
+- Entre dos curvas: $\dfrac{1}{2}\int\left(r_{\text{fuera}}^2 - r_{\text{dentro}}^2\right)d\theta$, entre sus cortes.

@@ -1,0 +1,124 @@
+# Ley de Ohm y potencia eléctrica
+
+En la lección anterior viste que un alambre tiene una resistencia. En esta ves cuándo esa resistencia es una constante, lo que se llama ley de Ohm, y a qué ritmo se convierte en calor la energía de las cargas que pasan. Con estas dos ideas se calcula casi todo en un circuito sencillo.
+
+## La idea
+
+En muchos materiales, sobre todo en los metales a temperatura fija, si duplicas el voltaje se duplica la corriente. La razón $V/I$, la resistencia, no cambia: es una propiedad del objeto. Un material así se llama **óhmico**, y la proporción es la **ley de Ohm**. No es una ley de la naturaleza como la de Coulomb: es un comportamiento que cumplen algunos materiales y otros no, como un foco que se calienta o un diodo.
+
+Cada carga que atraviesa un resistor baja de potencial y pierde energía potencial. Esa energía no se va a energía cinética, porque la velocidad de deriva no aumenta: se reparte en los choques con los átomos y calienta el resistor.
+
+:::analogia
+Es como un niño que baja por un tobogán con alfombra. Baja de altura, pero no llega más rápido, porque la fricción con la alfombra se lleva la energía y la calienta. El resistor es la alfombra.
+:::
+
+![Voltaje contra corriente de un material óhmico y de uno que no lo es](fig-ley-de-ohm-y-potencia-electrica-01.svg)
+<!-- FIGURA:
+Tipo: gráfica, ancho 340.
+Elementos: eje horizontal I y eje vertical V, sin números. Una recta continua desde el origen hacia arriba a la derecha. Una curva continua desde el origen que empieza junto a la recta y se va doblando hacia arriba, cada vez más empinada.
+Valores: ninguno.
+Flechas: ninguna.
+Etiquetas: "I" al final del eje horizontal, "V" al final del vertical. "óhmico: pendiente R" junto a la recta. "no óhmico" junto a la curva.
+-->
+
+## Cómo se escribe
+
+### Ley de Ohm
+
+Para un resistor óhmico, con $R$ constante:
+
+$$ V = IR $$
+
+$V$ es el voltaje entre los terminales del resistor, en voltios; $I$ la corriente, en amperios; $R$ su resistencia, en ohmios. La corriente entra por el terminal de mayor potencial.
+
+### Potencia
+
+Una carga $dQ$ que baja un voltaje $V$ pierde una energía $V\,dQ$. Por segundo, esa energía es $V\dfrac{dQ}{dt}$:
+
+$$ P = VI $$
+
+en vatios: 1 W = 1 J/s = 1 V·A. En un resistor, con la ley de Ohm, se puede escribir de otras dos formas:
+
+$$ P = I^2R = \frac{V^2}{R} $$
+
+La energía en un tiempo $t$, si la potencia es constante, es $W = Pt$.
+
+:::idea
+En un resistor óhmico, $V = IR$ con $R$ constante. La energía que pierden las cargas se vuelve calor a razón de $P = VI = I^2R = V^2/R$.
+:::
+
+## Ejemplo guiado
+
+**Enunciado.** Un resistor de 100 Ω se conecta a 12 V. ¿Qué corriente pasa y qué potencia se vuelve calor?
+
+**Paso 1. Corriente.** $I = \dfrac{V}{R} = \dfrac{12}{100} = 0.12$ A.
+
+**Paso 2. Potencia.** $P = VI = (12)(0.12) = 1.44$ W.
+
+**Comprobación.** Con las otras dos formas: $I^2R = (0.12)^2(100) = 1.44$ W y $\dfrac{V^2}{R} = \dfrac{144}{100} = 1.44$ W.
+
+**Respuesta:** $\boxed{I = 120\ \text{mA};\ P = 1.44\ \text{W}}$
+
+## Errores comunes
+
+:::cuidado
+- **Creer que la ley de Ohm vale para todo.** Solo para materiales óhmicos. Un foco encendido cambia de resistencia al calentarse.
+- **Pensar que la corriente se gasta en el resistor.** La corriente que sale es la misma que entra. Lo que se pierde es energía, no carga.
+- **Usar $V^2/R$ con el voltaje de otro elemento.** $V$ es el voltaje entre los terminales de ese mismo resistor.
+- **Confundir vatios con joules.** El vatio es energía por segundo; los joules salen al multiplicar por el tiempo.
+:::
+
+## En la práctica
+
+:::practica
+Las cocinas, duchas y planchas eléctricas son resistores que se calientan a propósito. Los resistores de una tarjeta electrónica traen su potencia máxima, por ejemplo 0.25 W: si se pasa, se queman. En la lección "Ley de Ohm" de Circuitos Eléctricos se usa esta ley con la convención de signos de los circuitos; es una buena lectura para profundizar.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+Un foco dice 60 W y 120 V. Si se comporta como un resistor, ¿qué corriente pasa y cuánto vale su resistencia cuando está encendido?
+
+:::solucion
+**Paso 1. Corriente.** $I = \dfrac{P}{V} = \dfrac{60}{120} = 0.5$ A.
+
+**Paso 2. Resistencia.** $R = \dfrac{V}{I} = \dfrac{120}{0.5} = 240$ Ω.
+
+**Comprobación.** $\dfrac{V^2}{R} = \dfrac{1.44 \times 10^4}{240} = 60$ W.
+
+**Respuesta:** $\boxed{I = 0.5\ \text{A};\ R = 240\ \Omega}$
+:::
+
+### Ejercicio 2 (nivel 2)
+
+Un resistor de 1 kΩ aguanta como máximo 0.25 W. ¿Qué voltaje máximo se le puede aplicar?
+
+:::solucion
+**Paso 1.** $P = \dfrac{V^2}{R}$, así que $V = \sqrt{PR} = \sqrt{(0.25)(1000)} = \sqrt{250} = 15.81$ V.
+
+**Comprobación.** $\dfrac{15.81^2}{1000} = \dfrac{250.0}{1000} = 0.25$ W.
+
+**Respuesta:** $\boxed{V_{\text{máx}} = 15.8\ \text{V}}$
+:::
+
+### Ejercicio 3 (nivel 3)
+
+Un calentador de 1.5 kW funciona 2 horas. ¿Cuánta energía usa, en joules y en kWh?
+
+:::solucion
+**Paso 1. Joules.** $W = Pt = (1500)(2 \cdot 3600) = 1.08 \times 10^7$ J.
+
+**Paso 2. kWh.** $W = (1.5\ \text{kW})(2\ \text{h}) = 3$ kWh.
+
+**Comprobación.** 1 kWh son $(1000)(3600) = 3.6 \times 10^6$ J, y $3 \cdot 3.6 \times 10^6 = 1.08 \times 10^7$ J.
+
+**Respuesta:** $\boxed{W = 10.8\ \text{MJ} = 3\ \text{kWh}}$
+:::
+
+## Resumen
+
+- Ley de Ohm: en un material óhmico, $V = IR$ con $R$ constante.
+- No todos los materiales son óhmicos.
+- Potencia: $P = VI$; en un resistor, también $I^2R$ y $V^2/R$.
+- Energía: $W = Pt$, en joules o en kWh.

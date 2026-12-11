@@ -1,0 +1,347 @@
+# Ejercicios tipo examen: Unidad 1
+
+En las lecciones de la Unidad 1, cada ejercicio pedía una sola cosa: una recta, un plano, una distancia, una cuádrica. Un examen las encadena. Aquí la distancia entre dos rectas te lleva a sus puntos más cercanos, un plano por tres puntos termina en un volumen, y una cuádrica cambia de forma según el valor de una constante. Son ocho problemas, del más llevadero al más difícil, y están hechos para que cueste.
+
+## Cómo usar esta página
+
+- Resuelve cada ejercicio en papel antes de abrir su solución. Si te atascas más de veinte minutos en un literal, abre la solución, lee solo ese paso y sigue por tu cuenta.
+- Los literales están encadenados: casi siempre necesitas el resultado de uno para el siguiente.
+- Antes de calcular, haz un dibujo a mano, aunque sea torpe. Te dice si una recta corta a un plano o si una superficie es abierta o cerrada.
+- Comprueba todo punto que halles metiéndolo en las ecuaciones de donde salió. Comprueba todo vector normal haciendo su producto punto con los vectores que debía ser perpendicular: tiene que dar cero.
+- En esféricas, $\phi$ se mide desde el eje $z$. Es al revés que en Teoría Electromagnética.
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 3)
+
+Sean las rectas
+
+$$ L_1: \begin{cases} x = 1 + t \\ y = -1 + 2t \\ z = 2 - t \end{cases} \qquad L_2: \begin{cases} x = 2 + 2s \\ y = 3 + s \\ z = s \end{cases} $$
+
+a) Demuestra que $L_1$ y $L_2$ se cruzan: no son paralelas y no se cortan.
+
+b) Calcula la distancia $D$ entre ellas.
+
+c) Halla el punto de $L_1$ y el punto de $L_2$ que están más cerca uno del otro, y comprueba que la distancia entre ellos es la de b).
+
+d) Ahora $L_2$ pasa por $(2, 3, c)$ en lugar de $(2, 3, 0)$, con el mismo director. ¿Para qué valor de $c$ se cortan las dos rectas? Halla el punto de corte y el plano que contiene a las dos.
+
+:::solucion
+**Paso 1. Directores.** $\vec{d}_1 = \hat{x} + 2\,\hat{y} - \hat{z}$ y $\vec{d}_2 = 2\,\hat{x} + \hat{y} + \hat{z}$. No son múltiplos: las razones de sus componentes, $\dfrac{2}{1}$, $\dfrac{1}{2}$ y $\dfrac{1}{-1}$, no son iguales. No son paralelas.
+
+**Paso 2. ¿Se cortan?** Igualando coordenadas: $1 + t = 2 + 2s$, $-1 + 2t = 3 + s$ y $2 - t = s$. De la tercera, $s = 2 - t$; en la primera, $1 + t = 6 - 2t$, así que $t = \dfrac{5}{3}$ y $s = \dfrac{1}{3}$. En la segunda: a la izquierda $-1 + \dfrac{10}{3} = \dfrac{7}{3}$; a la derecha $3 + \dfrac{1}{3} = \dfrac{10}{3}$. No coinciden: no hay punto común. Se cruzan.
+
+**Paso 3. Producto cruz.**
+
+$$ \vec{d}_1 \times \vec{d}_2 = \begin{vmatrix} \hat{x} & \hat{y} & \hat{z} \\ 1 & 2 & -1 \\ 2 & 1 & 1 \end{vmatrix} = \hat{x}\,(2 + 1) - \hat{y}\,(1 + 2) + \hat{z}\,(1 - 4) = 3\,\hat{x} - 3\,\hat{y} - 3\,\hat{z} $$
+
+De tamaño $\sqrt{27} = 3\sqrt{3}$.
+
+**Paso 4. Distancia.** A $= (1, -1, 2)$ en $L_1$ y B $= (2, 3, 0)$ en $L_2$: $\overrightarrow{\text{AB}} = \hat{x} + 4\,\hat{y} - 2\,\hat{z}$. El producto mixto es $3 - 12 + 6 = -3$, y
+
+$$ D = \frac{\lvert -3 \rvert}{3\sqrt{3}} = \frac{1}{\sqrt{3}} = \frac{\sqrt{3}}{3} $$
+
+**Paso 5. Puntos más cercanos.** El segmento más corto es perpendicular a las dos rectas. El vector que va del punto $s$ de $L_2$ al punto $t$ de $L_1$ es $\vec{w} = (-1 + t - 2s)\,\hat{x} + (-4 + 2t - s)\,\hat{y} + (2 - t - s)\,\hat{z}$. Pidiendo $\vec{w} \cdot \vec{d}_1 = 0$ y $\vec{w} \cdot \vec{d}_2 = 0$:
+
+$$ \begin{cases} 6t - 3s = 11 \\ 3t - 6s = 4 \end{cases} $$
+
+Restando a la primera el doble de la segunda: $9s = 3$, $s = \dfrac{1}{3}$, y $t = \dfrac{11 + 1}{6} = 2$.
+
+**Paso 6. Los dos puntos.** En $L_1$ con $t = 2$: $(3, 3, 0)$. En $L_2$ con $s = \dfrac{1}{3}$: $\left(\dfrac{8}{3}, \dfrac{10}{3}, \dfrac{1}{3}\right)$. Del primero al segundo: $-\dfrac{1}{3}\,\hat{x} + \dfrac{1}{3}\,\hat{y} + \dfrac{1}{3}\,\hat{z}$, que es $-\dfrac{1}{9}$ por el producto cruz del paso 3, y mide $\sqrt{\dfrac{3}{9}} = \dfrac{\sqrt{3}}{3}$, igual que en b).
+
+**Paso 7. d), el valor de $c$.** Dos rectas no paralelas se cortan cuando el producto mixto vale cero. Ahora $\overrightarrow{\text{AB}} = \hat{x} + 4\,\hat{y} + (c - 2)\,\hat{z}$, y el producto mixto es $3 - 12 - 3(c - 2) = -3 - 3c$. Vale cero con $c = -1$.
+
+**Paso 8. d), el punto.** Con $z = -1 + s$ en $L_2$: $2 - t = -1 + s$ da $s = 3 - t$; en la primera, $1 + t = 8 - 2t$, $t = \dfrac{7}{3}$ y $s = \dfrac{2}{3}$. La segunda se cumple: $-1 + \dfrac{14}{3} = \dfrac{11}{3}$ y $3 + \dfrac{2}{3} = \dfrac{11}{3}$. El punto es $\left(\dfrac{10}{3}, \dfrac{11}{3}, -\dfrac{1}{3}\right)$.
+
+**Paso 9. d), el plano.** Su normal es el producto cruz, o $\hat{x} - \hat{y} - \hat{z}$ dividiéndolo entre 3. Por A: $(x - 1) - (y + 1) - (z - 2) = 0$, es decir, $x - y - z = 0$.
+
+**Comprobación.** El plano contiene a $(2, 3, -1)$: $2 - 3 + 1 = 0$. Contiene al punto de corte: $\dfrac{10}{3} - \dfrac{11}{3} + \dfrac{1}{3} = 0$. Y su normal es perpendicular a los dos directores: $1 - 2 + 1 = 0$ y $2 - 1 - 1 = 0$.
+
+**Respuesta:** b) $\boxed{D = \dfrac{\sqrt{3}}{3} \approx 0.577}$. c) $\boxed{(3, 3, 0)}$ en $L_1$ y $\boxed{\left(\dfrac{8}{3}, \dfrac{10}{3}, \dfrac{1}{3}\right)}$ en $L_2$. d) $\boxed{c = -1}$, corte en $\boxed{\left(\dfrac{10}{3}, \dfrac{11}{3}, -\dfrac{1}{3}\right)}$ y plano $\boxed{x - y - z = 0}$.
+:::
+
+### Ejercicio 2 (nivel 3)
+
+Sean los puntos A $= (1, 1, 0)$, B $= (3, 0, 1)$, C $= (0, 2, 2)$ y Q $= (2, 3, 4)$.
+
+a) Halla la ecuación del plano que pasa por A, B y C.
+
+b) Calcula la distancia $D$ de Q a ese plano.
+
+c) Calcula el volumen del tetraedro de vértices A, B, C y Q. Dato: el volumen de un tetraedro es la sexta parte del volumen del paralelepípedo que forman tres de sus aristas que salen de un mismo vértice, y también es un tercio del área de la base por la altura. Calcúlalo de las dos maneras.
+
+d) Cambia Q por $(2, 3, k)$. ¿Para qué valor de $k$ los cuatro puntos están en un mismo plano? Hállalo de dos maneras distintas.
+
+:::solucion
+**Paso 1. Dos aristas.** $\overrightarrow{\text{AB}} = 2\,\hat{x} - \hat{y} + \hat{z}$ y $\overrightarrow{\text{AC}} = -\hat{x} + \hat{y} + 2\,\hat{z}$.
+
+**Paso 2. Normal.**
+
+$$ \vec{n} = \begin{vmatrix} \hat{x} & \hat{y} & \hat{z} \\ 2 & -1 & 1 \\ -1 & 1 & 2 \end{vmatrix} = \hat{x}\,(-2 - 1) - \hat{y}\,(4 + 1) + \hat{z}\,(2 - 1) = -3\,\hat{x} - 5\,\hat{y} + \hat{z} $$
+
+Comprobación: $\vec{n} \cdot \overrightarrow{\text{AB}} = -6 + 5 + 1 = 0$ y $\vec{n} \cdot \overrightarrow{\text{AC}} = 3 - 5 + 2 = 0$.
+
+**Paso 3. Plano.** Por A: $-3(x - 1) - 5(y - 1) + z = 0$, que, cambiando de signo, es $3x + 5y - z = 8$.
+
+**Paso 4. Distancia.** $\lvert \vec{n} \rvert = \sqrt{9 + 25 + 1} = \sqrt{35}$, y
+
+$$ D = \frac{\lvert 3 \cdot 2 + 5 \cdot 3 - 4 - 8 \rvert}{\sqrt{35}} = \frac{9}{\sqrt{35}} = \frac{9\sqrt{35}}{35} $$
+
+**Paso 5. Volumen con el producto mixto.** $\overrightarrow{\text{AQ}} = \hat{x} + 2\,\hat{y} + 4\,\hat{z}$, y $\overrightarrow{\text{AQ}} \cdot \left(\overrightarrow{\text{AB}} \times \overrightarrow{\text{AC}}\right) = \overrightarrow{\text{AQ}} \cdot \vec{n} = -3 - 10 + 4 = -9$. El paralelepípedo mide 9 y el tetraedro, $\dfrac{9}{6} = \dfrac{3}{2}$.
+
+**Paso 6. Volumen con base y altura.** La base ABC es la mitad del paralelogramo de $\overrightarrow{\text{AB}}$ y $\overrightarrow{\text{AC}}$: área $\dfrac{\sqrt{35}}{2}$. La altura es la distancia de Q al plano, la de b). Así, $\dfrac{1}{3} \cdot \dfrac{\sqrt{35}}{2} \cdot \dfrac{9}{\sqrt{35}} = \dfrac{9}{6} = \dfrac{3}{2}$. Las dos maneras coinciden.
+
+**Paso 7. d), con el plano.** Q está en el plano si $3 \cdot 2 + 5 \cdot 3 - k = 8$: $k = 13$.
+
+**Paso 8. d), con el producto mixto.** Los cuatro puntos están en un plano cuando el tetraedro no tiene volumen. Con $\overrightarrow{\text{AQ}} = \hat{x} + 2\,\hat{y} + k\,\hat{z}$: $-3 - 10 + k = 0$, otra vez $k = 13$.
+
+**Comprobación.** A, B y C cumplen $3x + 5y - z = 8$: $3 + 5 - 0 = 8$, $9 + 0 - 1 = 8$ y $0 + 10 - 2 = 8$.
+
+**Respuesta:** a) $\boxed{3x + 5y - z = 8}$. b) $\boxed{D = \dfrac{9\sqrt{35}}{35} \approx 1.52}$. c) $\boxed{V = \dfrac{3}{2}}$. d) $\boxed{k = 13}$.
+:::
+
+### Ejercicio 3 (nivel 3)
+
+Sean el plano $\Pi$: $2x - y + 2z = 3$ y el punto P $= (4, -1, 6)$.
+
+a) Calcula la distancia $D$ de P a $\Pi$.
+
+b) Halla el pie de la perpendicular: el punto de $\Pi$ más cercano a P.
+
+c) Halla el punto P$'$ simétrico de P respecto de $\Pi$, es decir, el punto al otro lado del plano a la misma distancia, sobre la misma perpendicular.
+
+d) La recta $L$ pasa por P con director $\hat{x} + 2\,\hat{y}$. ¿Corta a $\Pi$? ¿A qué distancia de $\Pi$ están sus puntos?
+
+e) ¿Y si el director fuera $\hat{x} + 2\,\hat{y} + \hat{z}$?
+
+:::solucion
+**Paso 1. Distancia.** $\vec{n} = 2\,\hat{x} - \hat{y} + 2\,\hat{z}$, de tamaño $\sqrt{4 + 1 + 4} = 3$. Con P: $2 \cdot 4 + 1 + 2 \cdot 6 = 21$. Así, $D = \dfrac{\lvert 21 - 3 \rvert}{3} = 6$.
+
+**Paso 2. La perpendicular.** Es la recta que sale de P en la dirección de $\vec{n}$: $x = 4 + 2t$, $y = -1 - t$, $z = 6 + 2t$.
+
+**Paso 3. El pie.** Se sustituye en el plano: $2(4 + 2t) - (-1 - t) + 2(6 + 2t) = 21 + 9t = 3$, así que $t = -2$. El pie es $(0, 1, 2)$.
+
+**Paso 4. El simétrico.** Del pie a P' hay el mismo camino que de P al pie: el doble de $t$, $t = -4$. P$' = (4 - 8, -1 + 4, 6 - 8) = (-4, 3, -2)$.
+
+**Paso 5. d).** $\vec{n} \cdot (\hat{x} + 2\,\hat{y}) = 2 - 2 + 0 = 0$: la recta es paralela al plano. P no está en $\Pi$ (da 21, no 3), así que $L$ nunca lo toca. Sus puntos son $(4 + t, -1 + 2t, 6)$, y en todos ellos $2(4 + t) - (-1 + 2t) + 12 = 21$: el mismo valor que en P. Todos están a 6 del plano.
+
+**Paso 6. e).** $\vec{n} \cdot (\hat{x} + 2\,\hat{y} + \hat{z}) = 2 - 2 + 2 = 2$, distinto de cero: corta. Sustituyendo $(4 + t, -1 + 2t, 6 + t)$: $2(4 + t) - (-1 + 2t) + 2(6 + t) = 21 + 2t = 3$, así que $t = -9$ y el punto es $(-5, -19, -3)$.
+
+**Comprobación.** El pie está en el plano: $0 - 1 + 4 = 3$. El punto medio de P y P' es $\left(\dfrac{4 - 4}{2}, \dfrac{-1 + 3}{2}, \dfrac{6 - 2}{2}\right) = (0, 1, 2)$, el pie. P' está a la misma distancia: $\dfrac{\lvert -8 - 3 - 4 - 3 \rvert}{3} = 6$. El punto de e) está en el plano: $-10 + 19 - 6 = 3$.
+
+**Respuesta:** a) $\boxed{D = 6}$. b) $\boxed{(0, 1, 2)}$. c) $\boxed{\text{P}' = (-4, 3, -2)}$. d) $\boxed{\text{no corta; todos sus puntos están a } 6}$. e) $\boxed{\text{corta en } (-5, -19, -3)}$.
+:::
+
+### Ejercicio 4 (nivel 3)
+
+Sean los planos $\Pi_1$: $x + 2y - z = 4$ y $\Pi_2$: $2x - y + z = 3$.
+
+a) Halla la recta donde se cortan, en paramétricas.
+
+b) Halla el ángulo entre los dos planos, exacto y en grados.
+
+c) Halla el plano que contiene a esa recta y pasa por Q $= (1, 1, 1)$.
+
+d) Si $\Pi_2$ fuera $2x + 4y - 2z = 3$, ¿qué cambiaría? Calcula lo que se pueda calcular.
+
+:::solucion
+**Paso 1. Director de la recta.**
+
+$$ \vec{n}_1 \times \vec{n}_2 = \begin{vmatrix} \hat{x} & \hat{y} & \hat{z} \\ 1 & 2 & -1 \\ 2 & -1 & 1 \end{vmatrix} = \hat{x}\,(2 - 1) - \hat{y}\,(1 + 2) + \hat{z}\,(-1 - 4) = \hat{x} - 3\,\hat{y} - 5\,\hat{z} $$
+
+**Paso 2. Un punto.** Con $z = 0$: $x + 2y = 4$ y $2x - y = 3$. De la segunda, $y = 2x - 3$; en la primera, $5x - 6 = 4$, $x = 2$ e $y = 1$. El punto es $(2, 1, 0)$.
+
+**Paso 3. La recta.** $x = 2 + t$, $y = 1 - 3t$, $z = -5t$. En $\Pi_1$: $2 + t + 2 - 6t + 5t = 4$. En $\Pi_2$: $4 + 2t - 1 + 3t - 5t = 3$. Las dos se cumplen para todo $t$.
+
+**Paso 4. Ángulo.** $\vec{n}_1 \cdot \vec{n}_2 = 2 - 2 - 1 = -1$ y los dos normales miden $\sqrt{6}$:
+
+$$ \cos\theta = \frac{\lvert -1 \rvert}{\sqrt{6} \cdot \sqrt{6}} = \frac{1}{6} $$
+
+**Paso 5. c), dos direcciones del plano.** El plano buscado contiene a la recta, así que contiene a su director, y contiene al vector que va de $(2, 1, 0)$ a Q: $-\hat{x} + \hat{z}$. Antes conviene ver que Q no está en la recta: en $\Pi_1$ da $1 + 2 - 1 = 2$, no 4.
+
+**Paso 6. c), normal.**
+
+$$ \begin{vmatrix} \hat{x} & \hat{y} & \hat{z} \\ 1 & -3 & -5 \\ -1 & 0 & 1 \end{vmatrix} = \hat{x}\,(-3 - 0) - \hat{y}\,(1 - 5) + \hat{z}\,(0 - 3) = -3\,\hat{x} + 4\,\hat{y} - 3\,\hat{z} $$
+
+**Paso 7. c), plano.** Por Q: $-3(x - 1) + 4(y - 1) - 3(z - 1) = 0$, que, cambiando de signo, es $3x - 4y + 3z = 2$.
+
+**Paso 8. d).** El nuevo normal es $2\,\hat{x} + 4\,\hat{y} - 2\,\hat{z}$, el doble de $\vec{n}_1$: los planos son paralelos. Dividiendo entre 2, $\Pi_2$ es $x + 2y - z = \dfrac{3}{2}$, y el término independiente no es 4: son distintos y no se cortan. Ya no hay recta de corte, ni plano de c), y el ángulo es 0. Lo que sí se calcula es la distancia entre ellos:
+
+$$ D = \frac{\left\lvert 4 - \dfrac{3}{2} \right\rvert}{\sqrt{6}} = \frac{5}{2\sqrt{6}} = \frac{5\sqrt{6}}{12} $$
+
+**Comprobación.** El plano de c) contiene a Q ($3 - 4 + 3 = 2$), a $(2, 1, 0)$ ($6 - 4 = 2$) y a otro punto de la recta, $(3, -2, -5)$ ($9 + 8 - 15 = 2$).
+
+**Respuesta:** a) $\boxed{x = 2 + t,\ y = 1 - 3t,\ z = -5t}$. b) $\boxed{\theta = \arccos\dfrac{1}{6} \approx 80.4^\circ}$. c) $\boxed{3x - 4y + 3z = 2}$. d) planos paralelos, sin corte, a distancia $\boxed{D = \dfrac{5\sqrt{6}}{12} \approx 1.02}$.
+:::
+
+### Ejercicio 5 (nivel 3)
+
+Sea $f(x, y) = \ln\left(4 - x^2 - 4y^2\right)$.
+
+a) Halla el dominio de $f$, descríbelo y di si incluye su borde.
+
+b) Calcula $f\left(1, \dfrac{1}{2}\right)$ y halla el rango de $f$.
+
+c) Halla las curvas de nivel $f(x, y) = k$. ¿Para qué valores de $k$ hay curva, y qué forma tiene? ¿Cuál pasa por $\left(1, \dfrac{1}{2}\right)$?
+
+d) Repite a), b) y c) para $g(x, y) = \ln\left(x^2 + 4y^2 - 4\right)$.
+
+:::solucion
+**Paso 1. Dominio.** El logaritmo pide un argumento positivo: $4 - x^2 - 4y^2 > 0$, o sea, $\dfrac{x^2}{4} + y^2 < 1$. Es el interior de la elipse de semiejes 2 en $x$ y 1 en $y$, sin el borde, porque en el borde el argumento vale 0.
+
+**Paso 2. Un valor.** $f\left(1, \dfrac{1}{2}\right) = \ln(4 - 1 - 1) = \ln 2$.
+
+**Paso 3. Rango.** Dentro del dominio, $x^2 + 4y^2$ va de 0 (en el origen) hasta casi 4 (cerca del borde). El argumento $4 - x^2 - 4y^2$ toma entonces todos los valores entre 0 y 4, el 4 incluido y el 0 no. El logaritmo de esos valores va desde $-\infty$ hasta $\ln 4$: el rango es $(-\infty, \ln 4]$.
+
+**Paso 4. Curvas de nivel.** $\ln(4 - x^2 - 4y^2) = k$ es $4 - x^2 - 4y^2 = e^k$, o sea,
+
+$$ x^2 + 4y^2 = 4 - e^k $$
+
+Si $k < \ln 4$, el lado derecho es positivo y la curva es una elipse con centro en el origen. Si $k = \ln 4$, queda $x^2 + 4y^2 = 0$: solo el origen. Si $k > \ln 4$, no hay curva. Cuanto más grande es $k$, más pequeña es la elipse.
+
+**Paso 5. La que pasa por el punto.** Por el paso 2, $k = \ln 2$: $x^2 + 4y^2 = 2$, la elipse de semiejes $\sqrt{2}$ en $x$ y $\dfrac{\sqrt{2}}{2}$ en $y$.
+
+![Dominio de f y su curva de nivel por (1, 1/2)](fig-examen-calculo-vectorial-unidad-1-e5-s1.svg)
+<!-- FIGURA:
+Tipo: gráfica, ancho 340, con la misma escala en los dos ejes.
+Elementos: eje x de −2.6 a 2.6 con marcas en −2, −1, 1 y 2. Eje y de −1.6 a 1.6 con marcas en −1 y 1. La elipse x²/4 + y² = 1 (corta los ejes en (±2, 0) y (0, ±1)) en línea discontinua. El interior de esa elipse con rayado diagonal. La elipse x² + 4y² = 2 (corta los ejes en (±1.414, 0) y (0, ±0.707)) en línea continua. Un punto negro en (1, 0.5), sobre la elipse continua.
+Valores: las marcas llevan sus números.
+Flechas: solo las puntas de los ejes.
+Etiquetas: "x" y "y" junto a la punta de cada eje. "(1, 1/2)" junto al punto, arriba a la derecha, dentro de la elipse discontinua. "k = ln 2" junto a la elipse continua, abajo a la izquierda, dentro de la región rayada. "borde no incluido" fuera de la elipse discontinua, arriba a la derecha.
+-->
+
+**Paso 6. d), dominio de $g$.** Ahora $x^2 + 4y^2 - 4 > 0$: los puntos de fuera de la misma elipse, sin el borde.
+
+**Paso 7. d), rango de $g$.** Fuera de la elipse, el argumento $x^2 + 4y^2 - 4$ toma todos los valores positivos: cerca del borde, casi 0; lejos, tan grande como quieras. Su logaritmo toma todos los números reales.
+
+**Paso 8. d), curvas de nivel de $g$.** $x^2 + 4y^2 = 4 + e^k$. El lado derecho es mayor que 4 para todo $k$: hay una elipse para cada valor de $k$, siempre por fuera de la del borde, y crece cuando $k$ crece. Por ejemplo, $g(3, 0) = \ln 5$: el punto $(3, 0)$ está en la curva $x^2 + 4y^2 = 9$, la de $k = \ln 5$.
+
+**Paso 9. d), el punto $\left(1, \dfrac{1}{2}\right)$.** Aquí está la trampa: $1 + 4 \cdot \dfrac{1}{4} - 4 = -2$, negativo. El punto no está en el dominio de $g$, así que $g$ no tiene valor ahí y ninguna curva de nivel de $g$ pasa por él.
+
+**Comprobación.** El origen está en el dominio de $f$ y da $f(0, 0) = \ln 4$, el máximo del rango. El punto $(1.9, 0)$, cerca del borde, da $\ln(4 - 3.61) = \ln 0.39 \approx -0.94$, y sigue bajando al acercarse al borde.
+
+**Respuesta:** a) $\boxed{\left\{ (x, y) \mid \dfrac{x^2}{4} + y^2 < 1 \right\}}$, sin el borde. b) $\boxed{f\left(1, \dfrac{1}{2}\right) = \ln 2}$ y rango $\boxed{(-\infty, \ln 4]}$. c) $\boxed{x^2 + 4y^2 = 4 - e^k}$, elipses si $k < \ln 4$, el origen si $k = \ln 4$; por el punto pasa la de $k = \ln 2$. d) fuera de la elipse, rango todos los reales y $\boxed{x^2 + 4y^2 = 4 + e^k}$ para todo $k$; $\left(1, \dfrac{1}{2}\right)$ $\boxed{\text{no está en el dominio de } g}$, así que no hay valor ni curva por él.
+:::
+
+### Ejercicio 6 (nivel 3)
+
+Sea la superficie $x^2 + 4y^2 - z^2 - 4x + 8y + 4z + c = 0$.
+
+a) Con $c = 0$, completa el cuadrado, di qué cuádrica es, dónde está su centro y qué eje sigue.
+
+b) Con $c = 0$, halla las trazas con los planos $z = 2$, $z = 4$ y $x = 2$.
+
+c) Con $c = 4$, ¿qué superficie es? ¿Qué queda de la traza con $z = 2$?
+
+d) Con $c = 8$, ¿qué superficie es? ¿Entre qué alturas no hay ningún punto? En general, ¿para qué valores de $c$ sale cada tipo?
+
+:::solucion
+**Paso 1. Completar el cuadrado.** $x^2 - 4x = (x - 2)^2 - 4$. $4y^2 + 8y = 4(y^2 + 2y) = 4(y + 1)^2 - 4$. $-z^2 + 4z = -(z^2 - 4z) = -(z - 2)^2 + 4$. Sumando y pasando las constantes al otro lado:
+
+$$ (x - 2)^2 + 4(y + 1)^2 - (z - 2)^2 = 4 - c $$
+
+**Paso 2. a).** Con $c = 0$, dividiendo entre 4:
+
+$$ \frac{(x - 2)^2}{4} + (y + 1)^2 - \frac{(z - 2)^2}{4} = 1 $$
+
+Dos cuadrados con más, uno con menos e igualado a 1: hiperboloide de una hoja. Centro $(2, -1, 2)$. El eje es el de la variable con signo menos: la recta vertical $x = 2$, $y = -1$.
+
+**Paso 3. b), $z = 2$.** $\dfrac{(x - 2)^2}{4} + (y + 1)^2 = 1$: elipse de semiejes 2 y 1. Es la más angosta: la cintura del hiperboloide.
+
+**Paso 4. b), $z = 4$.** $(z - 2)^2 = 4$, y queda $(x - 2)^2 + 4(y + 1)^2 = 8$, o $\dfrac{(x - 2)^2}{8} + \dfrac{(y + 1)^2}{2} = 1$: elipse de semiejes $2\sqrt{2}$ y $\sqrt{2}$, más ancha.
+
+**Paso 5. b), $x = 2$.** $(y + 1)^2 - \dfrac{(z - 2)^2}{4} = 1$: una hipérbola en el plano $x = 2$, con sus ramas abriéndose hacia los lados, en la dirección de $y$.
+
+**Paso 6. c).** Con $c = 4$: $(x - 2)^2 + 4(y + 1)^2 = (z - 2)^2$. Es un cono elíptico con vértice en $(2, -1, 2)$. La traza con $z = 2$ es $(x - 2)^2 + 4(y + 1)^2 = 0$: solo el vértice.
+
+**Paso 7. d).** Con $c = 8$: $(x - 2)^2 + 4(y + 1)^2 - (z - 2)^2 = -4$. Cambiando de signo y dividiendo entre 4:
+
+$$ \frac{(z - 2)^2}{4} - \frac{(x - 2)^2}{4} - (y + 1)^2 = 1 $$
+
+Un cuadrado con más y dos con menos: hiperboloide de dos hojas. Como $(x - 2)^2 + 4(y + 1)^2 = (z - 2)^2 - 4$ no puede ser negativo, hace falta $(z - 2)^2 \ge 4$: no hay puntos con $0 < z < 4$. Las dos hojas empiezan en los vértices $(2, -1, 0)$ y $(2, -1, 4)$.
+
+**Paso 8. La regla.** Todo depende del signo de $4 - c$. Si $c < 4$, hiperboloide de una hoja. Si $c = 4$, cono. Si $c > 4$, hiperboloide de dos hojas.
+
+**Comprobación.** Desarrollando $(x - 2)^2 + 4(y + 1)^2 - (z - 2)^2 - 4 + c$ sale $x^2 - 4x + 4 + 4y^2 + 8y + 4 - z^2 + 4z - 4 - 4 + c$, que es la ecuación del enunciado. El punto $(4, -1, 2)$ cumple la de a): $1 + 0 - 0 = 1$.
+
+**Respuesta:** a) $\boxed{\text{hiperboloide de una hoja, centro } (2, -1, 2), \text{ eje vertical}}$. b) elipses de semiejes $\boxed{2 \text{ y } 1}$ en $z = 2$ y $\boxed{2\sqrt{2} \text{ y } \sqrt{2}}$ en $z = 4$; hipérbola en $x = 2$. c) $\boxed{\text{cono con vértice } (2, -1, 2)}$. d) $\boxed{\text{hiperboloide de dos hojas, sin puntos con } 0 < z < 4}$; una hoja si $c < 4$, cono si $c = 4$, dos hojas si $c > 4$.
+:::
+
+### Ejercicio 7 (nivel 3)
+
+a) La curva $z = 4 - y^2$, con $0 \le y \le 2$, está en el plano $yz$. Gírala alrededor del eje $z$. Escribe la superficie que barre y di qué cuádrica es.
+
+b) Explica por qué $x^2 + y^2 = 2y$ es una superficie cilíndrica. Di cuál es su directriz y hacia dónde van sus generatrices.
+
+c) Escribe las dos superficies en cilíndricas y halla la curva donde se cortan, con $z$ en función de $\theta$.
+
+d) Halla el punto más alto y el más bajo de esa curva, y el punto con $\theta = \dfrac{\pi}{6}$ en cartesianas.
+
+e) ¿Qué superficie sale si la curva de a) gira alrededor del eje $y$? ¿Es una cuádrica?
+
+:::solucion
+**Paso 1. a).** Al girar alrededor del eje $z$, la $z$ se queda y la $y$ de la curva, que es la distancia al eje, se cambia por $\sqrt{x^2 + y^2}$. Queda $z = 4 - x^2 - y^2$: un paraboloide elíptico (circular) que abre hacia abajo, con vértice $(0, 0, 4)$.
+
+**Paso 2. b).** Falta la $z$: si un punto $(x, y, 0)$ cumple la ecuación, también la cumple $(x, y, z)$ para cualquier $z$. Completando el cuadrado, $x^2 + (y - 1)^2 = 1$. La directriz es el círculo de centro $(0, 1)$ y radio 1 en el plano $xy$, y las generatrices son verticales, paralelas al eje $z$.
+
+**Paso 3. c), en cilíndricas.** $x^2 + y^2 = r^2$. El paraboloide es $z = 4 - r^2$. El cilindro es $r^2 = 2r\sin\theta$; dividiendo entre $r$, $r = 2\sin\theta$, con $\theta$ de 0 a $\pi$ (es el mismo círculo polar de la lección "Coordenadas polares", subido en $z$).
+
+**Paso 4. c), la curva.** En la curva valen las dos: $z = 4 - (2\sin\theta)^2 = 4 - 4\sin^2\theta = 4\cos^2\theta$.
+
+**Paso 5. d).** $4\cos^2\theta$ es máximo, 4, con $\theta = 0$: ahí $r = 0$ y el punto es $(0, 0, 4)$, el vértice del paraboloide. Es mínimo, 0, con $\theta = \dfrac{\pi}{2}$: ahí $r = 2$ y el punto es $(0, 2, 0)$.
+
+**Paso 6. d), $\theta = \dfrac{\pi}{6}$.** $r = 2 \cdot \dfrac{1}{2} = 1$ y $z = 4 \cdot \dfrac{3}{4} = 3$. En cartesianas, $x = 1 \cdot \cos\dfrac{\pi}{6} = \dfrac{\sqrt{3}}{2}$ e $y = 1 \cdot \sin\dfrac{\pi}{6} = \dfrac{1}{2}$.
+
+**Paso 7. e).** Ahora la $y$ se queda, y la distancia al eje $y$, que en la curva es $z$, se cambia por $\sqrt{x^2 + z^2}$: $\sqrt{x^2 + z^2} = 4 - y^2$, o sea, $x^2 + z^2 = \left(4 - y^2\right)^2$, con $0 \le y \le 2$. Cada corte con $y$ fijo es un círculo de radio $4 - y^2$, que se cierra en un punto cuando $y = 2$: como una cúpula acostada. No es una cuádrica: al desarrollar aparece $y^4$, y una cuádrica es de segundo grado.
+
+**Comprobación.** El punto de d) está en el paraboloide, $4 - \dfrac{3}{4} - \dfrac{1}{4} = 3$, y en el cilindro, $\dfrac{3}{4} + \dfrac{1}{4} = 1 = 2 \cdot \dfrac{1}{2}$. El punto $(0, 2, 0)$ también: $4 - 0 - 4 = 0$ y $0 + 4 = 4$.
+
+**Respuesta:** a) $\boxed{z = 4 - x^2 - y^2}$, paraboloide. b) directriz $\boxed{x^2 + (y - 1)^2 = 1}$ en el plano $xy$, generatrices paralelas al eje $z$. c) $\boxed{z = 4 - r^2}$, $\boxed{r = 2\sin\theta}$ y la curva $\boxed{z = 4\cos^2\theta}$. d) más alto $\boxed{(0, 0, 4)}$, más bajo $\boxed{(0, 2, 0)}$, y $\boxed{\left(\dfrac{\sqrt{3}}{2}, \dfrac{1}{2}, 3\right)}$. e) $\boxed{x^2 + z^2 = \left(4 - y^2\right)^2}$, que no es una cuádrica.
+:::
+
+### Ejercicio 8 (nivel 3)
+
+Sean la esfera $x^2 + y^2 + z^2 = 4z$ y el cono $z = \sqrt{x^2 + y^2}$.
+
+a) Di el centro y el radio de la esfera, y escríbela en esféricas.
+
+b) Escribe el cono en esféricas.
+
+c) Halla la curva donde se cortan, en esféricas y en cartesianas.
+
+d) Halla en cartesianas el punto de la esfera con $\theta = \dfrac{\pi}{3}$ y $\phi = \dfrac{\pi}{6}$. ¿Está entre el cono y el eje $z$, o fuera del cono?
+
+e) Si el cono fuera $z = \sqrt{3\left(x^2 + y^2\right)}$, ¿qué cambiaría en b) y c)?
+
+:::solucion
+**Paso 1. a), centro y radio.** $x^2 + y^2 + z^2 - 4z = 0$, y completando el cuadrado, $x^2 + y^2 + (z - 2)^2 = 4$: centro $(0, 0, 2)$ y radio 2. Toca el origen.
+
+**Paso 2. a), en esféricas.** $x^2 + y^2 + z^2 = \rho^2$ y $z = \rho\cos\phi$: $\rho^2 = 4\rho\cos\phi$. Dividiendo entre $\rho$: $\rho = 4\cos\phi$, con $\phi$ de 0 a $\dfrac{\pi}{2}$.
+
+**Paso 3. b).** $\sqrt{x^2 + y^2}$ es la distancia al eje $z$, que en esféricas es $\rho\sin\phi$. El cono queda $\rho\cos\phi = \rho\sin\phi$, o sea, $\tan\phi = 1$: $\phi = \dfrac{\pi}{4}$.
+
+**Paso 4. c).** En la curva valen las dos: $\phi = \dfrac{\pi}{4}$ y $\rho = 4\cos\dfrac{\pi}{4} = 2\sqrt{2}$, para todo $\theta$. Su altura es $z = 2\sqrt{2}\cos\dfrac{\pi}{4} = 2$ y su distancia al eje es $2\sqrt{2}\sin\dfrac{\pi}{4} = 2$: es el círculo $x^2 + y^2 = 4$ en el plano $z = 2$, el ecuador de la esfera.
+
+![Corte de la esfera y el cono con el plano x = 0](fig-examen-calculo-vectorial-unidad-1-e8-s1.svg)
+<!-- FIGURA:
+Tipo: gráfica, ancho 340, con la misma escala en los dos ejes. Es la vista del plano x = 0: eje horizontal y, eje vertical z.
+Elementos: eje y de −3 a 3 con marcas en −2 y 2. Eje z de −1 a 5 con marcas en 2 y 4. El círculo y² + (z − 2)² = 4 (centro (0, 2), radio 2, toca el origen y llega hasta (0, 4)) en línea continua. Las dos semirrectas z = |y|, desde el origen hasta y = ±2.8, en línea discontinua. Dos puntos negros en (−2, 2) y (2, 2), donde se cortan. Un arco punteado pequeño, con centro en el origen y radio 0.8, que va desde el eje z hasta la semirrecta de la derecha.
+Valores: las marcas llevan sus números.
+Flechas: solo las puntas de los ejes.
+Etiquetas: "y" y "z" junto a la punta de cada eje. "φ = π/4" junto al arco, por fuera, arriba a la derecha. "(2, 2)" junto al punto de la derecha, a su derecha. "ρ = 4 cos φ" junto al círculo, arriba a la izquierda, por fuera. "z = |y|" junto a la semirrecta de la izquierda, cerca de su extremo, por fuera.
+-->
+
+**Paso 5. d).** $\rho = 4\cos\dfrac{\pi}{6} = 2\sqrt{3}$. Entonces
+
+$$ x = 2\sqrt{3}\,\sin\frac{\pi}{6}\cos\frac{\pi}{3} = 2\sqrt{3} \cdot \frac{1}{2} \cdot \frac{1}{2} = \frac{\sqrt{3}}{2} $$
+
+$$ y = 2\sqrt{3}\,\sin\frac{\pi}{6}\sin\frac{\pi}{3} = 2\sqrt{3} \cdot \frac{1}{2} \cdot \frac{\sqrt{3}}{2} = \frac{3}{2}, \qquad z = 2\sqrt{3}\,\cos\frac{\pi}{6} = 2\sqrt{3} \cdot \frac{\sqrt{3}}{2} = 3 $$
+
+Como $\phi = \dfrac{\pi}{6}$ es menor que $\dfrac{\pi}{4}$, el punto está más cerca del eje $z$ que el cono: entre el cono y el eje. En cartesianas: su distancia al eje es $\sqrt{\dfrac{3}{4} + \dfrac{9}{4}} = \sqrt{3} \approx 1.73$, menor que su altura, 3.
+
+**Paso 6. e).** $\rho\cos\phi = \sqrt{3}\,\rho\sin\phi$ da $\tan\phi = \dfrac{1}{\sqrt{3}}$: el cono es $\phi = \dfrac{\pi}{6}$, más cerrado. El corte: $\rho = 4\cos\dfrac{\pi}{6} = 2\sqrt{3}$, a la altura $z = 3$ y a distancia $\sqrt{3}$ del eje. Es el círculo $x^2 + y^2 = 3$ en el plano $z = 3$, y el punto de d) está en él.
+
+**Comprobación.** El punto de d) está en la esfera: $\dfrac{3}{4} + \dfrac{9}{4} + 9 = 12 = 4 \cdot 3$. El círculo de c) también: $4 + 4 = 8 = 4 \cdot 2$. Y en el cono: $2 = \sqrt{4}$.
+
+**Respuesta:** a) centro $(0, 0, 2)$, radio 2, $\boxed{\rho = 4\cos\phi}$. b) $\boxed{\phi = \dfrac{\pi}{4}}$. c) $\boxed{\rho = 2\sqrt{2},\ \phi = \dfrac{\pi}{4}}$, que es $\boxed{x^2 + y^2 = 4,\ z = 2}$. d) $\boxed{\left(\dfrac{\sqrt{3}}{2}, \dfrac{3}{2}, 3\right)}$, entre el cono y el eje. e) $\boxed{\phi = \dfrac{\pi}{6}}$ y el corte $\boxed{x^2 + y^2 = 3,\ z = 3}$.
+:::

@@ -1,0 +1,161 @@
+# Valor esperado
+
+Si revisas muchos lotes de tres fusibles, ¿cuántos defectuosos salen en promedio por lote? Ese promedio a la larga es el **valor esperado** de la variable. Es la versión, para una variable aleatoria, de la media de unos datos que viste en "Media, mediana y moda", y se calcula con su distribución, sin necesidad de datos.
+
+## La idea
+
+En la media de unos datos, cada valor pesa según cuántas veces aparece. En el valor esperado, cada valor pesa según su probabilidad. Con los fusibles de "Distribución de una variable discreta", 0 defectuosos tiene probabilidad 0.729, así que pesa mucho; 3 defectuosos tiene 0.001 y casi no pesa.
+
+Es el punto de equilibrio de la distribución: si las barras de $f(x)$ fueran pesas sobre una regla, la regla se equilibraría apoyada en el valor esperado. No tiene que ser uno de los valores posibles: un lote no puede tener 0.3 defectuosos, pero el promedio de muchos lotes sí.
+
+:::analogia
+Es como la nota final de un curso con pesos: el examen vale 40 %, los deberes 30 % y el proyecto 30 %. La nota final es cada nota por su peso, sumado. En el valor esperado, los pesos son las probabilidades.
+:::
+
+## Cómo se escribe
+
+El **valor esperado** o **media** de $X$ se escribe $E(X)$ o $\mu$ (también se llama esperanza matemática):
+
+$$ \text{discreta: } E(X) = \sum_{x} x\,f(x) \qquad \text{continua: } E(X) = \int_{-\infty}^{\infty} x\,f(x)\,dx $$
+
+**Valor esperado de una función.** Si $g(X)$ es una función de la variable, como $X^2$ o un costo que depende de $X$, se pesa $g(x)$ en lugar de $x$:
+
+$$ E[g(X)] = \sum_{x} g(x)\,f(x) \qquad \text{o} \qquad E[g(X)] = \int_{-\infty}^{\infty} g(x)\,f(x)\,dx $$
+
+**Cambio lineal.** Para constantes $a$ y $b$:
+
+$$ E(aX + b) = a\,E(X) + b $$
+
+Si un costo es $5X + 2$, su media es $5\mu + 2$, sin volver a sumar todo. Ojo: con una función que no es lineal, $E[g(X)]$ no es $g(E(X))$; por ejemplo, $E(X^2) \ne [E(X)]^2$.
+
+:::idea
+$E(X)$ es cada valor por su probabilidad, sumado (o integrado). $E[g(X)]$ pesa $g(x)$ igual. $E(aX + b) = aE(X) + b$.
+:::
+
+## Ejemplo guiado
+
+**Enunciado.** (a) Con los tres fusibles ($f(0) = 0.729$, $f(1) = 0.243$, $f(2) = 0.027$, $f(3) = 0.001$), calcula el número esperado de defectuosos. (b) El tiempo de respuesta de "Función de densidad de una variable continua" tiene $f(x) = 3x^2/8$ en $[0, 2]$ s. Calcula su media.
+
+**Paso 1 (a).**
+
+$$ E(X) = 0 \cdot 0.729 + 1 \cdot 0.243 + 2 \cdot 0.027 + 3 \cdot 0.001 = 0.243 + 0.054 + 0.003 = 0.3 $$
+
+**Paso 2 (b).**
+
+$$ E(X) = \int_0^2 x \cdot \frac{3x^2}{8}\,dx = \frac{3}{8}\left[\frac{x^4}{4}\right]_0^2 = \frac{3}{8} \cdot 4 = 1.5 $$
+
+**Comprobación.** (a) Cada fusible aporta en promedio 0.1 defectuosos, y con tres, $3 \cdot 0.1 = 0.3$. (b) La densidad crece hacia la derecha, así que la media queda a la derecha del centro del intervalo, 1.
+
+**Respuesta:** (a) $\boxed{E(X) = 0.3}$ defectuosos por lote; (b) $\boxed{E(X) = 1.5 \text{ s}}$.
+
+## Errores comunes
+
+:::cuidado
+- **Promediar los valores sin pesarlos.** $(0 + 1 + 2 + 3)/4 = 1.5$ no es la media de los fusibles: 0 es mucho más probable que 3.
+- **Esperar que $E(X)$ sea un valor posible.** Puede no serlo, como 0.3 defectuosos.
+- **Creer que $E(X^2) = [E(X)]^2$.** Solo los cambios lineales salen directo.
+- **En una continua, integrar $f(x)$ en vez de $x\,f(x)$.** La integral de $f$ sola da 1.
+:::
+
+## En la práctica
+
+:::practica
+El valor esperado es la base de las decisiones con riesgo: el costo esperado de una garantía, el número esperado de fallas en un año o la ganancia esperada de un contrato. En R, con los valores en `x` y las probabilidades en `f`, la media es `sum(x * f)`, y la de una función, `sum(g(x) * f)`. Los libros avanzados usan además la función generadora de momentos, que da todas las medias de potencias de una vez; en este curso no hace falta.
+:::
+
+```r
+x <- 0:3
+f <- c(0.729, 0.243, 0.027, 0.001)
+sum(x * f)
+```
+
+```salida
+[1] 0.3
+```
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+Se lanza un dado. ¿Cuál es el valor esperado del número que sale?
+
+:::solucion
+**Paso 1.** Cada cara tiene probabilidad $1/6$: $E(X) = \dfrac{1 + 2 + 3 + 4 + 5 + 6}{6} = \dfrac{21}{6} = 3.5$.
+
+**Comprobación.** La distribución es simétrica alrededor de 3.5, que queda justo entre 3 y 4.
+
+**Respuesta:** $\boxed{3.5}$
+:::
+
+### Ejercicio 2 (nivel 1)
+
+El costo de reparar un equipo en garantía es 0 dólares con probabilidad 0.7, 50 con probabilidad 0.2 y 200 con probabilidad 0.1. ¿Cuál es el costo esperado?
+
+:::solucion
+**Paso 1.** $E(C) = 0 \cdot 0.7 + 50 \cdot 0.2 + 200 \cdot 0.1 = 0 + 10 + 20 = 30$ dólares.
+
+**Comprobación.** Las probabilidades suman $0.7 + 0.2 + 0.1 = 1$, y 30 está entre el menor y el mayor costo.
+
+**Respuesta:** $\boxed{30 \text{ dólares}}$
+:::
+
+### Ejercicio 3 (nivel 2)
+
+El número de llamadas perdidas en un turno tiene $f(0) = 0.2$, $f(1) = 0.4$, $f(2) = 0.3$, $f(3) = 0.1$. Calcula $E(X)$ y $E(X^2)$.
+
+:::solucion
+**Paso 1.** $E(X) = 0 + 0.4 + 0.6 + 0.3 = 1.3$.
+
+**Paso 2.** $E(X^2) = 0 \cdot 0.2 + 1 \cdot 0.4 + 4 \cdot 0.3 + 9 \cdot 0.1 = 0.4 + 1.2 + 0.9 = 2.5$.
+
+**Comprobación.** $[E(X)]^2 = 1.69$, distinto de 2.5: $E(X^2)$ no es el cuadrado de la media.
+
+**Respuesta:** $\boxed{E(X) = 1.3}$ y $\boxed{E(X^2) = 2.5}$.
+:::
+
+### Ejercicio 4 (nivel 2)
+
+$X$ es el número de errores por página de un informe. Con la salida, di cuál es el número esperado de errores y cuál es el valor esperado de $2X + 1$. Comprueba el segundo con la regla del cambio lineal.
+
+```r
+x <- 0:4
+f <- c(0.5, 0.2, 0.15, 0.1, 0.05)
+sum(x * f)
+sum((2 * x + 1) * f)
+```
+
+```salida
+[1] 1
+[1] 3
+```
+
+:::solucion
+**Paso 1.** La primera línea es $E(X) = 1$ error por página.
+
+**Paso 2.** La segunda es $E(2X + 1) = 3$.
+
+**Comprobación.** Con la regla, $2E(X) + 1 = 2 \cdot 1 + 1 = 3$. A mano: $E(X) = 0.2 + 0.3 + 0.3 + 0.2 = 1$.
+
+**Respuesta:** $E(X) = 1$ y $\boxed{E(2X + 1) = 3}$.
+:::
+
+### Ejercicio 5 (nivel 3)
+
+$X$ tiene densidad $f(x) = 2x$ en $[0, 1]$. Calcula $E(X)$ y $E(5X + 2)$.
+
+:::solucion
+**Paso 1.** $E(X) = \displaystyle\int_0^1 x \cdot 2x\,dx = \left[\frac{2x^3}{3}\right]_0^1 = \frac{2}{3} \approx 0.6667$.
+
+**Paso 2.** $E(5X + 2) = 5 \cdot \dfrac{2}{3} + 2 = \dfrac{16}{3} \approx 5.3333$.
+
+**Comprobación.** Integrando directo: $\displaystyle\int_0^1 (5x + 2)\,2x\,dx = \left[\frac{10x^3}{3} + 2x^2\right]_0^1 = \frac{10}{3} + 2 = \frac{16}{3}$.
+
+**Respuesta:** $E(X) \approx 0.6667$ y $\boxed{E(5X + 2) \approx 5.3333}$.
+:::
+
+## Resumen
+
+- $E(X) = \sum x\,f(x)$ o $\int x\,f(x)\,dx$: cada valor por su probabilidad.
+- $E[g(X)] = \sum g(x)\,f(x)$ o $\int g(x)\,f(x)\,dx$.
+- $E(aX + b) = aE(X) + b$; en general $E(X^2) \ne [E(X)]^2$.
+- En R, `sum(x * f)`.

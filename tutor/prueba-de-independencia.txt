@@ -1,0 +1,181 @@
+# Prueba ji-cuadrado de independencia
+
+Una fábrica trabaja en tres turnos. De 200 piezas de cada turno, salieron defectuosas 12 en la mañana, 18 en la tarde y 30 en la noche. ¿Que una pieza salga defectuosa depende del turno, o la diferencia es azar? Hay dos variables cualitativas (turno y estado de la pieza), y la pregunta es si están **relacionadas**.
+
+## La idea
+
+Se ordena todo en una **tabla de contingencia**: una fila por cada valor de una variable y una columna por cada valor de la otra. Si las variables fueran independientes, cada turno tendría la misma proporción de defectuosas que el total, y con eso se calcula cuánto se esperaría en cada casilla.
+
+Después es la misma cuenta de "Prueba ji-cuadrado de bondad de ajuste": observadas contra esperadas, al cuadrado, entre esperadas, y se suma todo. Valores grandes van contra la independencia.
+
+:::analogia
+Si el turno no influye, la noche debería tener el mismo porcentaje de defectos que toda la fábrica. Es como comparar el porcentaje de lluvia en cada mes con el del año: si un mes llueve el doble, el mes y la lluvia están relacionados.
+:::
+
+## Cómo se escribe
+
+En "Eventos independientes" viste que $A$ y $B$ son independientes si $P(A \cap B) = P(A)\,P(B)$. Con la tabla, la probabilidad de la fila $i$ se estima con su total entre el total general $N$, y la de la columna $j$ igual. La esperada de la casilla de la fila $i$ y la columna $j$ es
+
+$$ e_{ij} = \frac{(\text{total de la fila } i)(\text{total de la columna } j)}{N} $$
+
+Se prueba $H_0$: las dos variables son independientes, contra $H_1$: están relacionadas, con
+
+$$ \chi^2_0 = \sum_{\text{casillas}} \frac{(o_{ij} - e_{ij})^2}{e_{ij}} $$
+
+y se rechaza $H_0$ si $\chi^2_0 > \chi^2_{\alpha,\,\nu}$, con $\nu$ = (número de filas − 1)(número de columnas − 1). Como antes, todas las esperadas deben ser al menos 5.
+
+:::idea
+Esperada = total de fila por total de columna entre el total. $\chi^2_0 = \sum (o - e)^2/e$ con (filas − 1)(columnas − 1) grados de libertad, cola derecha.
+:::
+
+## Ejemplo guiado
+
+**Enunciado.** Con los datos de los tres turnos y $\alpha = 0.05$, ¿el estado de la pieza depende del turno?
+
+| | Mañana | Tarde | Noche | Total |
+|---|---|---|---|---|
+| Defectuosa | 12 | 18 | 30 | 60 |
+| Buena | 188 | 182 | 170 | 540 |
+| Total | 200 | 200 | 200 | 600 |
+
+**Paso 1.** Esperadas: defectuosas, $60 \cdot 200/600 = 20$ en cada turno; buenas, $540 \cdot 200/600 = 180$. Todas al menos 5.
+
+**Paso 2.** Aportes de las defectuosas: $64/20 = 3.2$, $4/20 = 0.2$ y $100/20 = 5$. De las buenas: $64/180 = 0.3556$, $4/180 = 0.0222$ y $100/180 = 0.5556$.
+
+**Paso 3.** $\chi^2_0 = 3.2 + 0.2 + 5 + 0.3556 + 0.0222 + 0.5556 = 9.3333$.
+
+**Paso 4.** Dos filas y tres columnas: $\nu = 1 \cdot 2 = 2$, y $\chi^2_{0.05,\,2} = 5.991$. Como $9.3333 > 5.991$, se rechaza $H_0$: el estado de la pieza depende del turno.
+
+**Comprobación.** Las esperadas de cada columna suman 200 y las de cada fila, 60 y 540, igual que las observadas. R da $\chi^2_0 = 9.333333$ y valor p 0.009403563.
+
+**Respuesta:** $\boxed{\chi^2_0 = 9.3333 > 5.991}$: se rechaza la independencia; el turno influye en los defectos.
+
+## Errores comunes
+
+:::cuidado
+- **Calcular las esperadas con una proporción igual para todas las casillas.** Cada casilla usa su total de fila y su total de columna.
+- **Usar $\nu$ = número de casillas − 1.** Son (filas − 1)(columnas − 1); en una tabla de 2 por 3, 2.
+- **Concluir que una variable causa la otra.** La prueba dice que están relacionadas, no por qué.
+- **Meter porcentajes en la tabla.** Van conteos.
+:::
+
+## En la práctica
+
+:::practica
+En R, la tabla se arma con `matrix(..., nrow = 2)`, que llena **por columnas**: primero la columna de la mañana (12 y 188), luego la de la tarde y luego la de la noche. `chisq.test(tabla)` hace la prueba. En una tabla de 2 por 2, R aplica una corrección por continuidad si no se le pone `correct = FALSE`; como en "Una proporción", aquí no se usa.
+:::
+
+```r
+tabla <- matrix(c(12, 188, 18, 182, 30, 170), nrow = 2)
+r <- chisq.test(tabla)
+r$statistic
+r$p.value
+r$expected
+```
+
+```salida
+X-squared 
+ 9.333333 
+[1] 0.009403563
+     [,1] [,2] [,3]
+[1,]   20   20   20
+[2,]  180  180  180
+```
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+Una tabla de fallas tiene dos proveedores (filas) y tres tipos de falla (columnas). El proveedor B tiene 100 fallas en total, la columna "mecánica" suma 50 y el total general es 150. Calcula la esperada de la casilla B y mecánica, y los grados de libertad.
+
+:::solucion
+**Paso 1.** $e = 100 \cdot 50/150 = 33.33$.
+
+**Paso 2.** $\nu = (2 - 1)(3 - 1) = 2$.
+
+**Comprobación.** B tiene 2/3 de las fallas; si el tipo no depende del proveedor, le tocan 2/3 de las 50 mecánicas.
+
+**Respuesta:** $\boxed{e = 33.33}$ y $\nu = 2$.
+:::
+
+### Ejercicio 2 (nivel 2)
+
+Con los procesos de "Diferencia de dos proporciones" (viejo: 48 defectuosas de 200; nuevo: 30 de 200), arma la tabla de 2 por 2 y prueba la independencia con $\alpha = 0.05$. Compara $\chi^2_0$ con el $z_0 = 2.27$ de aquella lección.
+
+:::solucion
+**Paso 1.** Tabla: defectuosas 48 y 30 (total 78); buenas 152 y 170 (total 322); 200 por columna, $N = 400$.
+
+**Paso 2.** Esperadas: $78 \cdot 200/400 = 39$ y $322 \cdot 200/400 = 161$.
+
+**Paso 3.** $\chi^2_0 = 81/39 + 81/39 + 81/161 + 81/161 = 2.0769 + 2.0769 + 0.5031 + 0.5031 = 5.1600$.
+
+**Paso 4.** $\nu = 1$ y $\chi^2_{0.05,\,1} = 3.841$. $5.16 > 3.841$: se rechaza la independencia.
+
+**Comprobación.** $2.2716^2 = 5.160$: en una tabla de 2 por 2, $\chi^2_0$ es el $z_0^2$ de la prueba de dos proporciones, y deciden lo mismo.
+
+**Respuesta:** $\boxed{\chi^2_0 = 5.16 = z_0^2}$: se rechaza $H_0$.
+:::
+
+### Ejercicio 3 (nivel 2)
+
+Para el ejercicio 2 se corrió esto. Di qué hace `correct = FALSE` y qué decide con $\alpha = 0.01$.
+
+```r
+t2 <- matrix(c(48, 152, 30, 170), nrow = 2)
+r2 <- chisq.test(t2, correct = FALSE)
+r2$statistic
+r2$p.value
+```
+
+```salida
+X-squared 
+ 5.160057 
+[1] 0.02311213
+```
+
+:::solucion
+**Paso 1.** `correct = FALSE` quita la corrección por continuidad que R pone en las tablas de 2 por 2; así el resultado es el de la lección.
+
+**Paso 2.** Valor p 0.0231 > 0.01: con $\alpha = 0.01$ no se rechaza la independencia.
+
+**Comprobación.** Es el mismo valor p de `prop.test` en "Diferencia de dos proporciones": son la misma prueba.
+
+**Respuesta:** $\boxed{\text{valor p} = 0.0231}$: con $\alpha = 0.01$ no se rechaza $H_0$.
+:::
+
+### Ejercicio 4 (nivel 2)
+
+En el ejemplo de los turnos, ¿qué casilla aporta más a $\chi^2_0$? ¿Qué dice eso del problema?
+
+:::solucion
+**Paso 1.** Aportes: 3.2, 0.2, 5, 0.3556, 0.0222 y 0.5556. El mayor es 5: defectuosas en la noche.
+
+**Paso 2.** Se esperaban 20 y hubo 30. Le sigue la mañana con 3.2, donde hubo menos de lo esperado (12).
+
+**Comprobación.** Las dos casillas suman $8.2$ de los $9.33$: casi toda la relación viene de la noche (más defectos) y la mañana (menos).
+
+**Respuesta:** $\boxed{\text{defectuosas de la noche}}$: ahí conviene buscar la causa.
+:::
+
+### Ejercicio 5 (nivel 3)
+
+En el ejemplo se tomaron 200 piezas de cada turno a propósito, en lugar de tomar 600 piezas al azar y anotar turno y estado. ¿Cambia la prueba? ¿Cambia la pregunta?
+
+:::solucion
+**Paso 1.** Si se fija de antemano cuántas piezas de cada turno se toman, la pregunta natural es si la proporción de defectuosas es la **misma en los tres turnos**. Se llama prueba de **homogeneidad**.
+
+**Paso 2.** Si se toman 600 piezas al azar y se anotan las dos variables, la pregunta es si turno y estado son **independientes**.
+
+**Paso 3.** Las cuentas son idénticas: mismas esperadas, mismo $\chi^2_0$, mismos grados de libertad. Cambia solo cómo se redacta la conclusión.
+
+**Comprobación.** En el ejemplo, "el turno influye en los defectos" y "la proporción de defectuosas no es igual en los tres turnos" dicen lo mismo.
+
+**Respuesta:** $\boxed{\text{la cuenta no cambia}}$; con columnas fijadas se habla de homogeneidad.
+:::
+
+## Resumen
+
+- Tabla de contingencia con conteos; esperada = total de fila por total de columna entre $N$.
+- $\chi^2_0 = \sum (o - e)^2/e$ con (filas − 1)(columnas − 1) grados de libertad, cola derecha.
+- Esperadas de al menos 5; en 2 por 2, R con `correct = FALSE`.
+- En 2 por 2 es la prueba de dos proporciones: $\chi^2_0 = z_0^2$.

@@ -1,0 +1,210 @@
+# Potencial eléctrico
+
+En esta lección aprendes qué es el potencial eléctrico, cómo se calcula a partir del campo y por qué es el mismo voltaje que usaste en Circuitos Eléctricos. El potencial es más fácil de manejar que el campo, porque es un escalar.
+
+## La idea
+
+Para mover una carga positiva en contra de un campo eléctrico tienes que empujarla, igual que tienes que empujar una caja para subirla por una rampa. Ese trabajo no se pierde: queda guardado, y la carga lo devuelve si la sueltas.
+
+:::analogia
+Piensa en subir una caja de la calle a un segundo piso. Puedes subirla por la escalera, por una rampa larga o con una cuerda desde la ventana. El trabajo que haces contra el peso es el mismo por los tres caminos, porque solo depende de cuánto subiste. Con el campo eléctrico pasa igual: el campo es como la pendiente, y el potencial es como la altura.
+:::
+
+El **potencial** de un punto es esa "altura eléctrica". La **diferencia de potencial** entre dos puntos es el trabajo que haces, por cada coulomb, para llevar una carga de uno al otro. Como el voltaje de Circuitos Eléctricos, se mide en voltios, y 1 V es 1 J por cada coulomb.
+
+## Cómo se escribe
+
+### La diferencia de potencial
+
+Los puntos se nombran con mayúscula, A y B, y sus potenciales con la letra en minúscula: el potencial del punto A es $V_a$. La diferencia de potencial entre A y B es $V_{ab} = V_a - V_b$, la misma regla de subíndices del voltaje de Circuitos Eléctricos.
+
+Para llevar una carga $q$ de B a A, tienes que hacer en cada trocito del camino una fuerza contraria a la del campo, $-q\,\vec{E}$. Sumando a lo largo del camino con la integral de línea, que se estudia en la lección "Integral de línea de un campo vectorial y trabajo" de Cálculo vectorial, y dividiendo entre $q$:
+
+$$ V_{ab} = -\int_{\text{B}}^{\text{A}} \vec{E} \cdot d\vec{\ell} $$
+
+- La integral empieza en B y termina en A.
+- El signo menos está porque tú empujas en contra del campo.
+- Si caminas a favor del campo, el potencial baja. Si caminas en contra, sube.
+
+La diferencia de potencial entre dos puntos es lo que en Circuitos Eléctricos llamabas **voltaje**. En esta materia se dice "diferencia de potencial" al hablar de campos, y "voltaje" al hablar de lo que hay entre los terminales de un dispositivo.
+
+### El trabajo
+
+El trabajo que haces para llevar una carga $q$ de B a A, despacio y sin darle rapidez, es:
+
+$$ W = q \cdot V_{ab} $$
+
+### No depende del camino
+
+Igual que con la caja, la integral da lo mismo por cualquier camino entre B y A. Por eso tiene sentido hablar de "el potencial" de un punto. Una consecuencia: si el camino es cerrado y vuelve al punto de partida, la integral de $\vec{E}$ vale cero:
+
+$$ \oint_C \vec{E} \cdot d\vec{\ell} = 0 $$
+
+![Dos caminos distintos entre los mismos puntos, en el campo de una carga](fig-potencial-electrico-01.svg)
+<!-- FIGURA:
+Tipo: ilustración. Una carga puntual, dos puntos y dos caminos entre ellos.
+Elementos: una carga con el signo + dentro de un círculo pequeño, abajo a la izquierda. Seis líneas de campo rectas de línea continua, cada una de largo la mitad de la figura, que salen de la carga hacia fuera, repartidas en abanico entre la horizontal hacia la derecha y la vertical hacia arriba, cada una con una punta de flecha a media línea que se aleja de la carga. Un punto negro pequeño cerca de la carga, arriba a la derecha de ella. Otro punto negro pequeño lejos de la carga, en la esquina superior derecha. Dos caminos de línea punteada que unen los dos puntos: uno recto, y otro que primero va horizontal hacia la derecha y después sube vertical. Cada camino lleva una punta de flecha pequeña a media línea que apunta del punto lejano al punto cercano.
+Valores: ninguno.
+Flechas: ninguna flecha de corriente. Las puntas de las líneas de campo y de los caminos, ya dichas.
+Etiquetas: junto al punto cercano, a su izquierda, la letra "A". Junto al punto lejano, a su derecha, la letra "B". Junto al camino recto, en su centro, arriba, el texto "camino 1". Junto al otro camino, en su tramo vertical, a la derecha, el texto "camino 2".
+-->
+
+### El potencial de un punto
+
+Para dar el potencial de un solo punto hace falta un punto de referencia con potencial cero, como el nodo de referencia de Circuitos Eléctricos. Con cargas en el espacio, la referencia se pone en un punto **muy lejano**, donde el campo ya no se nota. Así, $V_a$ es el trabajo por coulomb para traer una carga desde muy lejos hasta A.
+
+### El potencial de una carga puntual
+
+El campo de una carga puntual $Q$ apunta en $\hat{r}$, en esféricas. Por eso, en $\vec{E} \cdot d\vec{\ell}$ solo cuenta la parte del camino que se aleja o se acerca a la carga: $\vec{E} \cdot d\vec{\ell} = E_r\,dr$. Con la integral de $\dfrac{1}{r^2}$ de la tabla, que es $-\dfrac{1}{r}$:
+
+$$ V_{ab} = -\int_{r_b}^{r_a} \frac{1}{4\pi\varepsilon_0} \cdot \frac{Q}{r^2}\,dr = \frac{Q}{4\pi\varepsilon_0}\left(\frac{1}{r_a} - \frac{1}{r_b}\right) $$
+
+Aquí $r_a$ y $r_b$ son las distancias de A y de B a la carga. Si B está muy lejos, $\dfrac{1}{r_b}$ es casi cero, y queda el potencial de un punto a distancia $r$ de la carga:
+
+$$ V = \frac{1}{4\pi\varepsilon_0} \cdot \frac{Q}{r} $$
+
+Baja con $\dfrac{1}{r}$, no con $\dfrac{1}{r^2}$ como el campo. Con varias cargas, los potenciales se suman como números, sin componentes.
+
+### Un campo uniforme
+
+Si el campo vale lo mismo en todas partes y A está a una distancia $d$ antes que B, medida a lo largo del campo, la integral es una multiplicación:
+
+$$ V_{ab} = E \cdot d $$
+
+![Dos puntos en un campo uniforme](fig-potencial-electrico-02.svg)
+<!-- FIGURA:
+Tipo: ilustración. Un campo uniforme y dos puntos en la dirección del campo.
+Elementos: cinco líneas de campo horizontales de línea continua, paralelas y a la misma distancia una de otra, de lado a lado de la figura, cada una con una punta de flecha a media línea hacia la derecha. Dos puntos negros pequeños sobre la línea de en medio: uno a un cuarto del ancho desde la izquierda y otro a tres cuartos. Debajo de la línea de en medio, una cota, de línea auxiliar punteada con una marca corta en cada extremo, que va del primer punto al segundo.
+Valores: ninguno.
+Flechas: ninguna flecha de corriente. Las puntas de las líneas de campo, ya dichas.
+Etiquetas: encima del punto de la izquierda, la letra "A". Encima del punto de la derecha, la letra "B". Debajo de la cota, en su centro, la letra "d". Junto al extremo derecho de la línea de campo de arriba, encima, la letra "E" con flecha encima.
+-->
+
+A está "más arriba": el potencial baja a medida que avanzas en la dirección del campo.
+
+:::idea
+La diferencia de potencial es el trabajo por coulomb para llevar una carga de B a A: $V_{ab} = -\int_{\text{B}}^{\text{A}} \vec{E} \cdot d\vec{\ell}$, y no depende del camino. Es el voltaje de Circuitos Eléctricos. Una carga puntual tiene potencial $V = \dfrac{1}{4\pi\varepsilon_0} \cdot \dfrac{Q}{r}$.
+:::
+
+## Ejemplo guiado
+
+### Ejemplo 1. El potencial de una carga
+
+**Enunciado.** Calcula el potencial a 300 mm de una carga de 6 nC.
+
+**Paso 1. Pasa los datos a unidades sin prefijo.** $Q = 6 \times 10^{-9}\ \text{C}$ y $r = 0.3\ \text{m}$.
+
+**Paso 2. Usa la fórmula de la carga puntual.**
+
+$$ V = 8.988 \times 10^{9} \cdot \frac{6 \times 10^{-9}}{0.3}\ \text{V} \approx 179.8\ \text{V} \approx 180\ \text{V} $$
+
+**Comprobación.** El campo a esa distancia es $8.988 \times 10^{9} \cdot \dfrac{6 \times 10^{-9}}{0.09}\ \text{V/m} \approx 599\ \text{V/m}$. Para una carga puntual, el potencial es el campo por la distancia: $599 \cdot 0.3 \approx 180$. Coincide.
+
+**Respuesta:** $\boxed{V = 180\ \text{V}}$
+
+### Ejemplo 2. Diferencia de potencial y trabajo
+
+**Enunciado.** Una carga de 4 nC está fija. El punto A está a 200 mm de ella y el punto B, a 500 mm. Calcula $V_{ab}$ y el trabajo para llevar una carga de 2 nC de B a A.
+
+**Paso 1. Pasa los datos a unidades sin prefijo.** $Q = 4 \times 10^{-9}\ \text{C}$, $r_a = 0.2\ \text{m}$, $r_b = 0.5\ \text{m}$ y $q = 2 \times 10^{-9}\ \text{C}$.
+
+**Paso 2. Calcula la diferencia de potencial.**
+
+$$ V_{ab} = 8.988 \times 10^{9} \cdot 4 \times 10^{-9} \cdot \left(\frac{1}{0.2} - \frac{1}{0.5}\right)\ \text{V} = 35.95 \cdot (5 - 2)\ \text{V} \approx 107.9\ \text{V} \approx 108\ \text{V} $$
+
+**Paso 3. Calcula el trabajo.**
+
+$$ W = q \cdot V_{ab} = (2 \times 10^{-9}\ \text{C}) \cdot (107.9\ \text{V}) \approx 2.157 \times 10^{-7}\ \text{J} \approx 216\ \text{nJ} $$
+
+**Comprobación.** Por separado, $V_a \approx 179.8\ \text{V}$ y $V_b \approx 71.9\ \text{V}$, y su resta es 107.9 V. El trabajo es positivo: acercar una carga positiva a otra positiva exige empujar.
+
+**Respuesta:** $\boxed{V_{ab} = 108\ \text{V}}$ y $\boxed{W = 216\ \text{nJ}}$
+
+## Errores comunes
+
+:::cuidado
+- **Olvidar el signo menos.** $V_{ab} = -\int_{\text{B}}^{\text{A}} \vec{E} \cdot d\vec{\ell}$. Sin el menos, el potencial subiría a favor del campo, y es al revés.
+- **Invertir los límites.** La integral va de B a A para dar $V_{ab}$. Si la haces de A a B, obtienes $V_{ba}$, con el signo contrario.
+- **Usar $\dfrac{1}{r^2}$ en el potencial.** El campo de una carga puntual baja con $\dfrac{1}{r^2}$, pero su potencial baja con $\dfrac{1}{r}$.
+- **Sumar potenciales como vectores.** El potencial es un escalar. Con varias cargas, se suman los números con su signo.
+- **Hablar del potencial de un punto sin referencia.** Un potencial solo tiene sentido respecto a un punto de referencia. Si no se dice otra cosa, es un punto muy lejano.
+:::
+
+## En la práctica
+
+:::practica
+Cuando en un circuito mides el voltaje entre dos nodos, estás midiendo la diferencia de potencial de esta lección: el trabajo por coulomb para llevar una carga de un nodo al otro. La ley de voltajes de Kirchhoff se apoya en que la integral de $\vec{E}$ en un camino cerrado vale cero.
+
+El electronvoltio, que verás en física y en electrónica, es el trabajo para mover la carga de un electrón a través de 1 V.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+En una región el campo es uniforme y vale 500 V/m. El punto A está 40 mm antes que el punto B, medido a lo largo del campo. Calcula $V_{ab}$.
+
+:::solucion
+**Paso 1.** Pasa la distancia a metros: $d = 0.04\ \text{m}$.
+
+**Paso 2.** Usa la fórmula del campo uniforme.
+
+$$ V_{ab} = E \cdot d = 500\ \text{V/m} \cdot 0.04\ \text{m} = 20\ \text{V} $$
+
+**Comprobación.** A está antes, así que está "más arriba" y su potencial es mayor: $V_{ab}$ tiene que ser positivo, y lo es.
+
+**Respuesta:** $\boxed{V_{ab} = 20\ \text{V}}$
+:::
+
+### Ejercicio 2 (nivel 2)
+
+Una carga de 10 nC está fija. El punto A está a 0.5 m de ella y el punto B, a 2 m. Calcula el potencial de cada punto y $V_{ab}$.
+
+:::solucion
+**Paso 1.** Datos sin prefijo: $Q = 10 \times 10^{-9}\ \text{C}$.
+
+**Paso 2.** Calcula los dos potenciales.
+
+$$ V_a = 8.988 \times 10^{9} \cdot \frac{10 \times 10^{-9}}{0.5}\ \text{V} \approx 179.8\ \text{V} $$
+
+$$ V_b = 8.988 \times 10^{9} \cdot \frac{10 \times 10^{-9}}{2}\ \text{V} \approx 44.94\ \text{V} $$
+
+**Paso 3.** Resta.
+
+$$ V_{ab} = V_a - V_b \approx (179.8 - 44.94)\ \text{V} \approx 134.8\ \text{V} \approx 135\ \text{V} $$
+
+**Comprobación.** A cuatro veces la distancia el potencial es la cuarta parte: $\dfrac{179.8}{4} \approx 44.9$. Coincide.
+
+**Respuesta:** $\boxed{V_a = 180\ \text{V}}$, $\boxed{V_b = 44.9\ \text{V}}$ y $\boxed{V_{ab} = 135\ \text{V}}$
+:::
+
+### Ejercicio 3 (nivel 3)
+
+Una carga de 5 nC está en el origen y otra de −3 nC está en $(0.4, 0)\ \text{m}$. Calcula el potencial en el punto P, en $(0, 0.3)\ \text{m}$.
+
+:::solucion
+**Paso 1.** Calcula la distancia de cada carga a P. La de 5 nC está a 0.3 m. La de −3 nC está a $\sqrt{0.4^2 + 0.3^2}\ \text{m} = 0.5\ \text{m}$.
+
+**Paso 2.** Calcula el potencial de cada una, con su signo.
+
+$$ V_1 = 8.988 \times 10^{9} \cdot \frac{5 \times 10^{-9}}{0.3}\ \text{V} \approx 149.8\ \text{V} $$
+
+$$ V_2 = 8.988 \times 10^{9} \cdot \frac{-3 \times 10^{-9}}{0.5}\ \text{V} \approx -53.93\ \text{V} $$
+
+**Paso 3.** Suma los dos números. No hay componentes que mirar.
+
+$$ V \approx (149.8 - 53.93)\ \text{V} \approx 95.9\ \text{V} $$
+
+**Comprobación.** La carga positiva está más cerca y es mayor, así que el potencial tiene que ser positivo. Lo es.
+
+**Respuesta:** $\boxed{V = 95.9\ \text{V}}$
+:::
+
+## Resumen
+
+- La diferencia de potencial es el trabajo por coulomb para llevar una carga de B a A: $V_{ab} = -\int_{\text{B}}^{\text{A}} \vec{E} \cdot d\vec{\ell}$. Es el voltaje de Circuitos Eléctricos.
+- No depende del camino, y en un camino cerrado la integral de $\vec{E}$ vale cero.
+- El trabajo para llevar una carga $q$ de B a A es $W = q \cdot V_{ab}$.
+- El potencial de un punto se mide respecto a un punto muy lejano. Para una carga puntual, $V = \dfrac{1}{4\pi\varepsilon_0} \cdot \dfrac{Q}{r}$.
+- En un campo uniforme, $V_{ab} = E \cdot d$.
+- Los potenciales de varias cargas se suman como números.

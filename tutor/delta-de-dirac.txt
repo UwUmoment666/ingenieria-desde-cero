@@ -1,0 +1,163 @@
+# La delta de Dirac
+
+Un martillazo a un resorte o una descarga brevísima en un circuito duran tan poco que lo único que importa es cuánto empujan en total. Esta lección presenta la herramienta para eso: la delta de Dirac, un pulso tan corto que se piensa como instantáneo.
+
+## La idea
+
+Toma un pulso rectangular de área 1: ancho $\varepsilon$ y alto $\dfrac1\varepsilon$. Si lo haces cada vez más corto, se vuelve cada vez más alto, pero su área sigue siendo 1. El límite no es una función común, pero su efecto sí está bien definido: entrega de golpe una cantidad 1 en el instante $t_0$. Eso es $\delta(t - t_0)$.
+
+:::analogia
+Es como patear una pelota: no importa cuánto dura el contacto, sino el empujón total que le da. La delta guarda solo ese empujón.
+:::
+
+## Cómo se escribe
+
+![Pulsos de área 1 que se estrechan y la delta de Dirac](fig-delta-de-dirac-01.svg)
+<!-- FIGURA:
+Tipo: gráfica, ancho 340. Eje horizontal t de 0 a 4, eje vertical de 0 a 4.5, sin unidad. Marcas en t = 1, 2, 3 y en 1, 2, 4 del vertical, con números.
+Elementos: tres pulsos rectangulares que empiezan todos en t = 2: el primero de ancho 1 y alto 1 (de t = 2 a t = 3), el segundo de ancho 0.5 y alto 2 (de t = 2 a t = 2.5) y el tercero de ancho 0.25 y alto 4 (de t = 2 a t = 2.25). Los tres en línea continua negra del mismo grosor, cada uno como un rectángulo sin relleno apoyado en el eje; se distinguen por su tamaño, uno dentro del otro en la base. Aparte, en t = 3.5, una flecha vertical continua que sale del eje y llega a la altura 4.3, con punta arriba.
+Valores: ninguno.
+Flechas: la flecha vertical en t = 3.5, como se dijo.
+Etiquetas: "t" junto al extremo derecho del eje horizontal. "área 1" encima de cada pulso, junto a su borde superior. "1" junto a la punta de la flecha y "δ(t − 3.5)" debajo del eje, bajo la flecha. "t₀ = 2" debajo del eje, en t = 2.
+-->
+
+La figura muestra pulsos de área 1 que se estrechan alrededor de $t_0 = 2$ y, aparte, la delta dibujada como una flecha con su área.
+
+El pulso de ancho $\varepsilon$ que empieza en $t_0$ es $\dfrac1\varepsilon\left[\mathcal{U}(t - t_0) - \mathcal{U}(t - t_0 - \varepsilon)\right]$. La delta es su límite cuando $\varepsilon \to 0$:
+
+- $\delta(t - t_0) = 0$ para $t \neq t_0$;
+- $\displaystyle\int_0^\infty\delta(t - t_0)\,dt = 1$;
+- $\displaystyle\int_0^\infty f(t)\,\delta(t - t_0)\,dt = f(t_0)$: la delta "muestrea" la función en $t_0$.
+
+Con $f = e^{-st}$ en la última propiedad:
+
+$$ \mathscr{L}\{\delta(t - t_0)\} = e^{-st_0}, \qquad \mathscr{L}\{\delta(t)\} = 1 $$
+
+Fila nueva para la tabla de la materia:
+
+| $f(t)$ | $F(s)$ |
+|---|---|
+| $\delta(t - t_0)$ | $e^{-st_0}$ |
+
+**Respuesta al impulso.** La solución de una ecuación, con datos cero, cuando la fuerza es $\delta(t)$, se llama **respuesta al impulso**. Para $ay'' + by' + cy = \delta(t)$, su transformada es $H(s) = \dfrac{1}{as^2 + bs + c}$, y la respuesta a cualquier otra fuerza $f$ es $h * f$, por "Convolución y transformada de una integral".
+
+:::idea
+$\delta(t - t_0)$ es un golpe instantáneo de área 1 en $t_0$, y $\mathscr{L}\{\delta(t - t_0)\} = e^{-st_0}$. Una ecuación con delta se resuelve igual que con escalones.
+:::
+
+## Ejemplo guiado
+
+### Ejemplo 1. Del pulso a la delta
+
+**Enunciado.** Transforma el pulso de ancho $\varepsilon$ y alto $\dfrac1\varepsilon$ que empieza en $t_0$, y halla el límite cuando $\varepsilon \to 0$.
+
+**Paso 1.** $\dfrac1\varepsilon\left(\dfrac{e^{-st_0}}{s} - \dfrac{e^{-s(t_0 + \varepsilon)}}{s}\right) = e^{-st_0}\,\dfrac{1 - e^{-\varepsilon s}}{\varepsilon s}$.
+
+**Paso 2.** Cuando $\varepsilon \to 0$, la fracción es $\dfrac00$. Con la regla de L'Hôpital en $\varepsilon$: $\dfrac{s\,e^{-\varepsilon s}}{s} \to 1$.
+
+**Comprobación.** Con $\varepsilon = 0.01$ y $s = 1$: $\dfrac{1 - e^{-0.01}}{0.01} = 0.995$, cerca de 1.
+
+**Respuesta:** $\boxed{e^{-st_0}}$
+
+### Ejemplo 2. Un golpe que detiene
+
+**Enunciado.** Resuelve $y'' + y = \delta(t - \pi)$ con $y(0) = 0$, $y'(0) = 1$.
+
+**Paso 1.** $s^2Y - 1 + Y = e^{-\pi s}$, así que $Y = \dfrac{1}{s^2 + 1} + \dfrac{e^{-\pi s}}{s^2 + 1}$.
+
+**Paso 2.** $y = \sin t + \sin(t - \pi)\,\mathcal{U}(t - \pi)$.
+
+**Paso 3.** $\sin(t - \pi) = -\sin t$: para $t \ge \pi$, $y = \sin t - \sin t = 0$.
+
+**Comprobación.** En $t = \pi$ la velocidad es $\cos\pi = -1$; el golpe suma 1 a la velocidad y la deja en 0 justo cuando $y = 0$: queda en reposo.
+
+**Respuesta:** $\boxed{y = \sin t \text{ para } t < \pi,\ y = 0 \text{ para } t \ge \pi}$
+
+## Errores comunes
+
+:::cuidado
+- **Tratar la delta como una función común.** No tiene un valor en $t_0$; lo que tiene es área 1.
+- **Escribir $\mathscr{L}\{\delta(t - t_0)\} = \dfrac{e^{-st_0}}{s}$.** Esa es la del escalón. La delta no lleva $\dfrac1s$.
+- **Esperar que $y$ salte.** En una ecuación de segundo orden, la delta hace saltar a $y'$; la posición $y$ sigue continua.
+:::
+
+## En la práctica
+
+:::practica
+$H(s)$, la transformada de la respuesta al impulso, se llama función de transferencia, y es la idea central de Análisis de redes eléctricas y de los cursos de control: describe todo lo que un sistema hace con cualquier entrada.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+Halla $\mathscr{L}\{3\delta(t - 2)\}$.
+
+:::solucion
+**Paso 1.** Con linealidad: $3e^{-2s}$.
+
+**Comprobación.** Es un golpe de área 3 en $t = 2$.
+
+**Respuesta:** $\boxed{3e^{-2s}}$
+:::
+
+### Ejercicio 2 (nivel 1)
+
+Resuelve $y' + 2y = \delta(t)$ con $y(0) = 0$.
+
+:::solucion
+**Paso 1.** $sY + 2Y = 1$, $Y = \dfrac1{s + 2}$.
+
+**Comprobación.** $y = e^{-2t}$: el golpe en $t = 0$ la lleva de 0 a 1 de inmediato, y después se apaga.
+
+**Respuesta:** $\boxed{y = e^{-2t}}$
+:::
+
+### Ejercicio 3 (nivel 2)
+
+Resuelve $y'' + 4y = \delta\left(t - \tfrac{\pi}{2}\right)$ con $y(0) = 0$, $y'(0) = 0$.
+
+:::solucion
+**Paso 1.** $(s^2 + 4)Y = e^{-\pi s/2}$, $Y = \tfrac12\cdot\dfrac{2e^{-\pi s/2}}{s^2 + 4}$.
+
+**Paso 2.** $y = \tfrac12\sin 2\left(t - \tfrac{\pi}{2}\right)\mathcal{U}\left(t - \tfrac{\pi}{2}\right)$, y $\sin(2t - \pi) = -\sin 2t$.
+
+**Comprobación.** Justo después de $\tfrac{\pi}{2}$, $y' = -\cos 2t = 1$: el golpe dio velocidad 1.
+
+**Respuesta:** $\boxed{y = -\tfrac12\sin 2t\,\mathcal{U}\left(t - \tfrac{\pi}{2}\right)}$
+:::
+
+### Ejercicio 4 (nivel 2)
+
+Resuelve $y'' + 2y' + y = \delta(t - 1)$ con $y(0) = 0$, $y'(0) = 0$.
+
+:::solucion
+**Paso 1.** $(s + 1)^2Y = e^{-s}$, $Y = \dfrac{e^{-s}}{(s + 1)^2}$.
+
+**Paso 2.** $\dfrac1{(s + 1)^2} \to te^{-t}$; retrasada 1.
+
+**Comprobación.** Para $t < 1$ todo está en reposo; desde $t = 1$ sale con $y = 0$ y velocidad 1.
+
+**Respuesta:** $\boxed{y = (t - 1)e^{-(t - 1)}\,\mathcal{U}(t - 1)}$
+:::
+
+### Ejercicio 5 (nivel 3)
+
+Halla la respuesta al impulso $h$ de $y'' + 3y' + 2y$, y con ella la respuesta a la fuerza $\mathcal{U}(t)$ con datos cero.
+
+:::solucion
+**Paso 1.** $H = \dfrac1{s^2 + 3s + 2} = \dfrac1{s + 1} - \dfrac1{s + 2}$: $h = e^{-t} - e^{-2t}$.
+
+**Paso 2.** La respuesta a $\mathcal{U}(t)$ es $h * 1 = \displaystyle\int_0^t\left(e^{-\sigma} - e^{-2\sigma}\right)d\sigma = (1 - e^{-t}) - \tfrac12(1 - e^{-2t})$.
+
+**Comprobación.** Directo: $\dfrac{1}{s(s + 1)(s + 2)} = \dfrac{1/2}{s} - \dfrac1{s + 1} + \dfrac{1/2}{s + 2}$.
+
+**Respuesta:** $\boxed{h = e^{-t} - e^{-2t}}$, y la respuesta al escalón es $\boxed{\tfrac12 - e^{-t} + \tfrac12e^{-2t}}$
+:::
+
+## Resumen
+
+- $\delta(t - t_0)$ es el límite de pulsos de área 1 cada vez más cortos.
+- $\int_0^\infty f(t)\delta(t - t_0)\,dt = f(t_0)$ y $\mathscr{L}\{\delta(t - t_0)\} = e^{-st_0}$.
+- En segundo orden, la delta hace saltar la velocidad, no la posición.
+- La respuesta al impulso $h$ da la respuesta a cualquier fuerza $f$ como $h * f$.

@@ -1,0 +1,241 @@
+# Cómo leer un mensaje de error
+
+Todo programador, desde el primer día hasta el último, ve mensajes de error. La diferencia está en saber leerlos. En esta lección aprendes a leer el mensaje completo que muestra Python y a encontrar en segundos la línea que falla.
+
+## La idea
+
+Un mensaje de error no es un regaño: es Python diciéndote qué pasó y dónde mirar. Parece largo y en inglés, pero tiene siempre las mismas partes, y la más útil está al final. Por eso se lee **de abajo hacia arriba**.
+
+:::analogia
+Es como el informe de un mecánico. La última línea es el diagnóstico ("se quemó el fusible"); las de arriba dicen dónde estaba la pieza. Primero lees el diagnóstico y después vas a buscar la pieza.
+:::
+
+## Cómo se escribe
+
+Cuando una instrucción falla al ejecutarse, Python muestra un mensaje como este, que en inglés se llama *traceback* (rastreo):
+
+![Las partes de un mensaje de error de Python](fig-mensajes-de-error-01.svg)
+<!-- FIGURA:
+Tipo: ilustración, un mensaje de error con sus partes señaladas, ancho 340.
+Elementos: un rectángulo con seis líneas de texto en letra monoespaciada, alineadas a la izquierda:
+línea 1: Traceback (most recent call last):
+línea 2: (dos espacios) File "programa.py", line 3, in <module>
+línea 3: (cuatro espacios) pirnt("Fin")
+línea 4: (cuatro espacios) ^^^^^
+línea 5: NameError: name 'pirnt' is not defined.
+línea 6: Did you mean: 'print'?
+La línea 6 es la continuación de la 5, partida para que quepa: en la pantalla es un solo renglón. Las marcas ^ de la línea 4 quedan justo debajo de la palabra pirnt.
+Valores: ninguno.
+Flechas: a la derecha del rectángulo, tres llaves o flechas cortas de línea continua con punta que apuntan hacia la izquierda: una a la línea 2, otra a las líneas 3 y 4 juntas, y otra a las líneas 5 y 6 juntas.
+Etiquetas: junto a cada flecha, a su derecha: para la línea 2, "3. en qué línea"; para las líneas 3 y 4, "2. qué instrucción"; para las líneas 5 y 6 juntas, "1. qué pasó". Debajo del rectángulo: "se lee de abajo hacia arriba".
+-->
+
+- **La última línea dice qué pasó:** el tipo de error, como `NameError`, y un mensaje que lo explica.
+- **Las líneas de arriba dicen dónde:** el archivo (`File "programa.py"`), el número de línea (`line 3`) y la instrucción que falló, con marcas `^` debajo de la parte exacta.
+- **La primera línea**, `Traceback (most recent call last):`, solo avisa que empieza el mensaje.
+
+En esta lección el programa se llama siempre `programa.py`. En tu pantalla verás la ruta completa del archivo, con todas sus carpetas: es la misma información.
+
+Tres errores que vas a ver mucho al empezar:
+
+| Tipo | Qué significa | Causa típica |
+|---|---|---|
+| `SyntaxError` | El programa está mal escrito | Falta un paréntesis o una comilla |
+| `NameError` | Usas un nombre que no existe | Una palabra mal escrita o sin comillas |
+| `ZeroDivisionError` | Divides entre cero | Un divisor que vale 0 |
+
+### El error de escritura no tiene "Traceback"
+
+Un `SyntaxError` se encuentra antes de ejecutar nada, al revisar el archivo, así que su mensaje no tiene la primera línea. Tiene el archivo y la línea, la instrucción con una marca `^` donde Python se dio cuenta del problema, y el tipo con su mensaje. Ojo: la marca señala dónde lo notó Python, que a veces está un poco después del error real.
+
+:::idea
+Un mensaje de error se lee de abajo hacia arriba: la última línea dice qué pasó, y las de arriba dicen en qué línea y en qué instrucción.
+:::
+
+## Ejemplo guiado
+
+**Enunciado.** Este programa tiene un error a propósito. Lee el mensaje y corrígelo.
+
+```python
+print("Inicio")
+print(10 / 2)
+pirnt("Fin")
+```
+
+```salida
+Inicio
+5.0
+Traceback (most recent call last):
+  File "programa.py", line 3, in <module>
+    pirnt("Fin")
+    ^^^^^
+NameError: name 'pirnt' is not defined. Did you mean: 'print'?
+```
+
+**Paso 1. La última línea.** `NameError`: un nombre que no existe. El nombre es `pirnt`, y Python sugiere: "¿Quisiste decir `print`?".
+
+**Paso 2. Dónde.** `line 3`, en la instrucción `pirnt("Fin")`, con las marcas debajo de `pirnt`.
+
+**Paso 3. Antes del error.** Las dos primeras líneas se ejecutaron: por eso salieron `Inicio` y `5.0` antes del mensaje.
+
+**Paso 4. Corrige.** Se cambia `pirnt` por `print` en la línea 3.
+
+**Comprobación.** El programa corregido muestra sus tres líneas sin error:
+
+```python
+print("Inicio")
+print(10 / 2)
+print("Fin")
+```
+
+```salida
+Inicio
+5.0
+Fin
+```
+
+**Respuesta:** el error es `pirnt` mal escrito en la línea 3; se corrige escribiendo `print`.
+
+## Errores comunes
+
+:::cuidado
+- **Leer de arriba hacia abajo.** La primera línea no dice nada útil. Empieza por la última.
+- **Buscar el error solo en la línea que marca.** En un `SyntaxError`, el problema puede estar en la línea anterior, como un paréntesis que no se cerró.
+- **Asustarse por el inglés.** Los mensajes usan siempre las mismas palabras: "is not defined" es "no está definido", "never closed" es "nunca se cerró".
+- **Cambiar cosas al azar.** Lee el mensaje, cambia solo lo que señala y vuelve a ejecutar.
+:::
+
+## En la práctica
+
+:::practica
+Cuando un mensaje no te queda claro, copia su última línea y búscala en internet: casi seguro alguien ya tuvo el mismo error. En la Unidad 4 aprendes a depurar paso a paso, para los errores que no producen mensaje, como un resultado equivocado.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+Al ejecutar este programa sale el mensaje de abajo. ¿En qué línea está el error y qué falta?
+
+```python
+print("Hola)
+```
+
+```salida
+  File "programa.py", line 1
+    print("Hola)
+          ^
+SyntaxError: unterminated string literal (detected at line 1)
+```
+
+:::solucion
+**Paso 1.** La última línea dice `SyntaxError`: el programa está mal escrito. "Unterminated string literal" quiere decir "texto sin terminar".
+
+**Paso 2.** Está en la línea 1, y la marca `^` señala la comilla que abre el texto. A ese texto le falta la comilla de cierre.
+
+**Comprobación.** Con `print("Hola")` el programa muestra `Hola`.
+
+**Respuesta:** en la línea 1 falta la comilla que cierra el texto: `print("Hola")`.
+:::
+
+### Ejercicio 2 (nivel 2)
+
+¿Qué muestra este programa, completo, y en qué línea se detiene?
+
+```python
+print("Antes")
+print(8 / 0)
+print("Después")
+```
+
+:::solucion
+**Paso 1.** El archivo está bien escrito, así que se ejecuta. La línea 1 muestra `Antes`.
+
+**Paso 2.** La línea 2 divide entre cero: Python se detiene y muestra el mensaje. La línea 3 no se ejecuta.
+
+**Comprobación.** La última línea del mensaje es `ZeroDivisionError` y la línea que señala es la 2, con las marcas bajo la división.
+
+**Respuesta:** se detiene en la línea 2:
+
+```salida
+Antes
+Traceback (most recent call last):
+  File "programa.py", line 2, in <module>
+    print(8 / 0)
+          ~~^~~
+ZeroDivisionError: division by zero
+```
+:::
+
+### Ejercicio 3 (nivel 3)
+
+Este programa tiene dos errores.
+
+```python
+print("a"
+print("b")
+pirnt("c")
+```
+
+a) ¿Cuál de los dos errores aparece al ejecutarlo, y por qué no aparece el otro?
+
+b) Corrige solo ese error. ¿Qué muestra ahora?
+
+c) Corrige el segundo. ¿Qué muestra?
+
+:::solucion
+**Paso 1 (literal a).** Python revisa todo el archivo antes de ejecutar. En la línea 1 falta el paréntesis de cierre: es un error de escritura y sale primero, sin ejecutar nada.
+
+```salida
+  File "programa.py", line 1
+    print("a"
+         ^
+SyntaxError: '(' was never closed
+```
+
+El `pirnt` de la línea 3 es un error que solo se nota al ejecutar esa línea, y Python no llegó a ejecutar nada.
+
+**Paso 2 (literal b).** Con el paréntesis cerrado, el archivo está bien escrito. Se ejecutan las líneas 1 y 2, y la 3 falla:
+
+```python
+print("a")
+print("b")
+pirnt("c")
+```
+
+```salida
+a
+b
+Traceback (most recent call last):
+  File "programa.py", line 3, in <module>
+    pirnt("c")
+    ^^^^^
+NameError: name 'pirnt' is not defined. Did you mean: 'print'?
+```
+
+**Paso 3 (literal c).** Con `print` en la línea 3:
+
+```python
+print("a")
+print("b")
+print("c")
+```
+
+```salida
+a
+b
+c
+```
+
+**Comprobación.** Cada mensaje señala un error distinto, y cada corrección cambió solo la línea que señalaba.
+
+**Respuesta:** a) sale primero el `SyntaxError` de la línea 1, porque los errores de escritura se encuentran antes de ejecutar. b) muestra `a`, `b` y el `NameError` de la línea 3. c) muestra `a`, `b` y `c`.
+:::
+
+## Resumen
+
+- Un mensaje de error se lee de abajo hacia arriba.
+- La última línea dice el tipo de error y qué pasó; las de arriba, el archivo, la línea y la instrucción.
+- `SyntaxError` es un error de escritura, se encuentra antes de ejecutar y su mensaje no lleva "Traceback".
+- `NameError` es un nombre que no existe y `ZeroDivisionError`, una división entre cero.
+- Lo que se ejecutó antes del error ya se mostró.

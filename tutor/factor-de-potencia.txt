@@ -1,0 +1,254 @@
+# Factor de potencia
+
+Dos cargas pueden absorber la misma potencia activa con el mismo voltaje y, aun así, pedir corrientes muy distintas. La diferencia está en cuánta potencia reactiva acompaña a la activa. En esta lección aprendes a medir eso con un solo número, el factor de potencia, y a usarlo para calcular todo lo demás de una carga.
+
+## La idea
+
+La fuente y los cables llevan la corriente completa de la carga, y esa corriente depende de la potencia aparente, $|\mathbf{S}|$. Pero lo que la carga aprovecha es solo la potencia activa, $P$. El factor de potencia compara las dos: dice qué parte de la potencia aparente es potencia activa.
+
+:::analogia
+Un camión de reparto sale lleno cada mañana. Una parte de la caja lleva paquetes que se entregan. La otra parte lleva bultos que nadie recibe: van, vuelven y mañana salen otra vez. El camión gasta espacio y viaje en las dos cosas, pero solo los paquetes entregados cuentan como reparto. El factor de potencia es la parte de la caja que ocupan los paquetes que sí se entregan.
+:::
+
+Con un factor de potencia de 1, todo lo que viaja se entrega. Con uno de 0.6, la carga ocupa los cables como si fuera mucho más grande de lo que es.
+
+## Cómo se escribe
+
+### La definición
+
+$$ \text{fp} = \frac{P}{|\mathbf{S}|} $$
+
+- $\text{fp}$ es el factor de potencia. No tiene unidad.
+- $P$ es la potencia activa de la carga, en vatios (W).
+- $|\mathbf{S}|$ es su potencia aparente, en voltamperios (VA).
+
+Como $P = V_{\text{ef}} \cdot I_{\text{ef}} \cdot \cos\theta$ y $|\mathbf{S}| = V_{\text{ef}} \cdot I_{\text{ef}}$, al dividir queda solo el coseno:
+
+$$ \text{fp} = \cos\theta $$
+
+donde $\theta = \phi_v - \phi_i$ es el ángulo entre el voltaje y la corriente de la carga, el mismo del triángulo de potencias. En una carga que absorbe potencia activa, $\theta$ está entre $-90^\circ$ y $90^\circ$, así que el factor de potencia es un número entre 0 y 1. Se escribe como decimal, no como porcentaje.
+
+Si la carga es una impedancia $\mathbf{Z} = R + jX$, $\theta$ es el ángulo de $\mathbf{Z}$, y entonces
+
+$$ \text{fp} = \frac{R}{|\mathbf{Z}|} $$
+
+### El apellido
+
+El coseno no distingue un ángulo de su opuesto: $\cos(36.87^\circ) = \cos(-36.87^\circ) = 0.8$. Una carga inductiva y una capacitiva pueden tener el mismo factor de potencia, y son cargas distintas. Por eso el factor de potencia lleva siempre un apellido:
+
+- **En atraso**, si la corriente atrasa al voltaje. La carga es inductiva, $\theta$ es positivo y $Q$ es positiva.
+- **En adelanto**, si la corriente adelanta al voltaje. La carga es capacitiva, $\theta$ es negativo y $Q$ es negativa.
+
+El apellido habla de la corriente. Solo se omite cuando el factor de potencia vale 1: la carga se comporta como un resistor, no hay desfase y $Q = 0$.
+
+### Misma potencia activa, distinto factor de potencia
+
+La figura muestra el triángulo de potencias de tres cargas que absorben 1.2 kW, con factores de potencia de 1, 0.8 y 0.6, los dos últimos en atraso.
+
+![Tres triángulos de potencias con la misma potencia activa, 1.2 kW, y factores de potencia 1, 0.8 y 0.6 en atraso: la potencia aparente crece de 1.2 a 1.5 y a 2 kVA](fig-factor-de-potencia-01.svg)
+<!-- FIGURA:
+Tipo: triángulos de potencias, tres en el mismo plano, con dos ejes que se cruzan en el origen y la misma escala en los dos. Mide 340 unidades de ancho. Solo se dibuja el primer cuadrante, con un pequeño margen a la izquierda y debajo del origen. La figura es más alta que ancha: el plano ocupa más o menos la mitad izquierda del ancho y los rótulos de las puntas, la mitad derecha.
+Elementos: eje horizontal de 0 a 1.2 con marcas en 0.4, 0.8 y 1.2. Eje vertical de 0 a 1.6 con marcas en 0.4, 0.8, 1.2 y 1.6. Tres flechas de línea continua con punta, que salen del origen: la primera, al punto (1.2, 0), dibujada encima del eje horizontal y más gruesa que él; la segunda, al punto (1.2, 0.9); la tercera, al punto (1.2, 1.6). Las tres van en línea continua porque son tres cargas distintas, no un antes y un después. Una línea auxiliar punteada, vertical, del punto (1.2, 0) al punto (1.2, 1.6), que pasa por las puntas de las tres flechas: es el cateto de la potencia reactiva de la segunda y de la tercera. No se dibujan arcos de ángulo.
+Valores: las marcas de los ejes llevan sus números: "0", "0.4", "0.8" y "1.2" en el horizontal; "0.4", "0.8", "1.2" y "1.6" en el vertical.
+Flechas: solo las tres descritas en Elementos. No son flechas de corriente.
+Etiquetas: todas en horizontal. Junto al extremo derecho del eje horizontal, debajo y a la derecha del número "1.2", "P (kW)". Encima del extremo superior del eje vertical, "Q (kvar)". A la derecha de la punta de cada flecha, a la derecha de la línea punteada, un rótulo de dos renglones. Junto al punto (1.2, 0), un poco por encima del eje: "fp 1" y, debajo, "1.2 kVA". Junto al punto (1.2, 0.9): "fp 0.8" y, debajo, "1.5 kVA". Junto al punto (1.2, 1.6): "fp 0.6" y, debajo, "2 kVA". No hay texto girado ni rótulo "S".
+-->
+
+El cateto horizontal es el mismo en los tres. Lo que cambia es el vertical, y con él la hipotenusa: 1.2 kVA, 1.5 kVA y 2 kVA. Cuanto más bajo es el factor de potencia, más potencia aparente hace falta para la misma potencia activa.
+
+### De los datos de una carga a todo lo demás
+
+Una carga se suele describir con tres datos: su voltaje eficaz, su potencia activa y su factor de potencia con apellido. De ahí sale el resto:
+
+$$ |\mathbf{S}| = \frac{P}{\text{fp}} \qquad I_{\text{ef}} = \frac{|\mathbf{S}|}{V_{\text{ef}}} = \frac{P}{V_{\text{ef}} \cdot \text{fp}} $$
+
+Para la potencia reactiva hace falta el ángulo. Se saca con el arcocoseno, que hace el camino de vuelta del coseno: le das el factor de potencia y te devuelve el ángulo. En la calculadora es la tecla $\cos^{-1}$.
+
+$$ \theta = \arccos(\text{fp}) \qquad Q = P \cdot \tan\theta $$
+
+La calculadora da siempre el ángulo positivo. El signo lo pones tú con el apellido: positivo en atraso, negativo en adelanto. Y $Q$ sale con ese mismo signo, porque en el triángulo de potencias $Q$ es el cateto opuesto a $\theta$ y $P$ es el contiguo.
+
+### Por qué importa
+
+Mira la fórmula de la corriente: con la misma $P$ y el mismo voltaje, la corriente crece cuando el factor de potencia baja. La carga no nota la diferencia, porque absorbe los mismos vatios. Quien la nota es todo lo que está antes de ella. Los cables tienen resistencia y disipan $R \cdot I_{\text{ef}}^2$: más corriente es más calor perdido en el camino. Y la fuente tiene que dar más voltamperios para entregar los mismos vatios.
+
+### Varias cargas
+
+Cuando varias cargas están en paralelo, el factor de potencia del conjunto no es la suma ni el promedio de los de cada una. Se suman las potencias activas por un lado y las reactivas por otro, como en la lección anterior, y el factor de potencia se calcula al final, con los totales.
+
+:::idea
+El factor de potencia es $\text{fp} = \dfrac{P}{|\mathbf{S}|} = \cos\theta$: la parte de la potencia aparente que es potencia activa. Va entre 0 y 1 y lleva apellido: en atraso si la carga es inductiva, en adelanto si es capacitiva. Con la misma potencia activa, un factor de potencia más bajo pide más corriente.
+:::
+
+## Ejemplo guiado
+
+### Ejemplo 1. Una carga
+
+**Enunciado.** Supón un motor que, conectado a 120 V eficaces, absorbe 1.2 kW con un factor de potencia de 0.8 en atraso. Calcula su potencia aparente, su potencia reactiva y el valor eficaz de su corriente.
+
+**Paso 1. Calcula la potencia aparente.** Vatios entre un número sin unidad da voltamperios, porque el resultado es una potencia aparente.
+
+$$ |\mathbf{S}| = \frac{P}{\text{fp}} = \frac{1200\ \text{W}}{0.8} = 1500\ \text{VA} = 1.5\ \text{kVA} $$
+
+**Paso 2. Saca el ángulo.** $\arccos(0.8) \approx 36.87^\circ$. El factor de potencia es en atraso, así que $\theta \approx 36.87^\circ$, positivo.
+
+**Paso 3. Calcula la potencia reactiva.** $\tan(36.87^\circ) \approx 0.75$.
+
+$$ Q = P \cdot \tan\theta \approx 1200 \cdot 0.75 = 900\ \text{var} $$
+
+Es positiva, como corresponde a una carga inductiva.
+
+**Paso 4. Calcula la corriente.** Voltamperios entre voltios da amperios.
+
+$$ I_{\text{ef}} = \frac{|\mathbf{S}|}{V_{\text{ef}}} = \frac{1500\ \text{VA}}{120\ \text{V}} = 12.5\ \text{A} $$
+
+**Comprobación.** Los tres lados del triángulo tienen que cumplir el teorema de Pitágoras: $\sqrt{1200^2 + 900^2} = 1500$. Coincide. Es la carga del Ejercicio 2 de "Potencia compleja", vista desde otros datos.
+
+**Respuesta:** $\boxed{|\mathbf{S}| = 1.5\ \text{kVA}}$, $\boxed{Q = 900\ \text{var}}$ e $\boxed{I_{\text{ef}} = 12.5\ \text{A}}$
+
+Si el mismo motor tuviera un factor de potencia de 1, le bastarían $\dfrac{1200\ \text{W}}{120\ \text{V}} = 10\ \text{A}$. Los 2.5 A de más no entregan vatios: son el precio de la potencia reactiva.
+
+### Ejemplo 2. Dos cargas
+
+**Enunciado.** Al motor del Ejemplo 1 se le conecta en paralelo un calentador de 800 W, que es resistivo: su factor de potencia es 1. Calcula el factor de potencia del conjunto y el valor eficaz de la corriente de la fuente.
+
+![Una fuente de 120 V eficaces con dos cargas en paralelo: una de 1.2 kW con factor de potencia 0.8 en atraso y otra de 800 W con factor de potencia 1](fig-factor-de-potencia-02.svg)
+<!-- FIGURA:
+Tipo: circuito con tres ramas verticales en paralelo, en el dominio de la frecuencia. Mide 340 unidades de ancho. El circuito tiene una línea de arriba, una línea de abajo y tres verticales: columna 1 (el lado izquierdo), columna 2 y columna 3 (el lado derecho). La separación entre la columna 2 y la columna 3 es mayor que entre la 1 y la 2, para que quepa el rótulo de la columna 2. No lleva flechas, letras de nodos ni símbolo del nodo de referencia.
+Elementos: tres elementos. Columna 1: una fuente de voltaje independiente vertical (círculo con el signo + dentro, en su mitad superior, y el signo − dentro, en su mitad inferior). Columna 2: una carga, dibujada como el rectángulo de la impedancia cualquiera: pequeño, vacío, de línea continua, más alto que ancho, en línea con el cable vertical. Columna 3: otra carga, con un rectángulo igual. La línea de arriba y la línea de abajo son cables rectos, sin elementos. Uniones: el extremo superior de cada elemento llega a la línea de arriba y el inferior, a la línea de abajo. Llevan punto negro de unión los cruces de la columna 2 con la línea de arriba y con la línea de abajo. Las cuatro esquinas son codos de cable, sin punto negro. Hay dos puntos negros.
+Valores: la fuente lleva a su izquierda el rótulo "120∠0° V ef", en dos renglones si hace falta: "120∠0°" arriba y "V ef" debajo. El rectángulo de la columna 2 lleva a su derecha, dentro de la ventana, un rótulo de dos renglones: "1.2 kW" y, debajo, "fp 0.8 en atraso". El rectángulo de la columna 3 lleva a su derecha, por fuera del circuito, un rótulo de dos renglones: "800 W" y, debajo, "fp 1".
+Flechas: ninguna.
+Etiquetas: ninguna más. Todos los rótulos van en horizontal.
+-->
+
+**Paso 1. Escribe la potencia compleja de cada carga.** Del Ejemplo 1, el motor absorbe $(1200 + j900)\ \text{VA}$. El calentador no tiene potencia reactiva: absorbe $(800 + j0)\ \text{VA}$.
+
+**Paso 2. Suma.** Parte real con parte real e imaginaria con imaginaria.
+
+$$ \mathbf{S} = (1200 + j900) + (800 + j0) = (2000 + j900)\ \text{VA} $$
+
+**Paso 3. Calcula la potencia aparente del conjunto.**
+
+$$ |\mathbf{S}| = \sqrt{2000^2 + 900^2}\ \text{VA} \approx 2193\ \text{VA} $$
+
+**Paso 4. Calcula el factor de potencia.** $Q$ es positiva, así que es en atraso.
+
+$$ \text{fp} = \frac{P}{|\mathbf{S}|} = \frac{2000\ \text{W}}{2193\ \text{VA}} \approx 0.912 $$
+
+**Paso 5. Calcula la corriente de la fuente.**
+
+$$ I_{\text{ef}} = \frac{2193\ \text{VA}}{120\ \text{V}} \approx 18.28\ \text{A} \approx 18.3\ \text{A} $$
+
+**Comprobación.** Con los fasores eficaces de las corrientes y el voltaje como referencia. La del motor es $12.5 \angle -36.87^\circ\ \text{A} = (10 - j7.5)\ \text{A}$ y la del calentador, $\dfrac{800\ \text{W}}{120\ \text{V}} \approx 6.67\ \text{A}$, en fase con el voltaje. La suma es $(16.67 - j7.5)\ \text{A}$, con módulo $\sqrt{16.67^2 + 7.5^2} \approx 18.28\ \text{A}$. Coincide.
+
+**Respuesta:** $\boxed{\text{fp} = 0.912\ \text{en atraso}}$ e $\boxed{I_{\text{ef}} = 18.3\ \text{A}}$
+
+El resultado no es el promedio de 0.8 y 1, que daría 0.9. Tampoco se suman los valores eficaces de las dos corrientes: $12.5 + 6.67 = 19.17\ \text{A}$, y la fuente entrega 18.3 A.
+
+## Errores comunes
+
+:::cuidado
+- **Dar el factor de potencia sin apellido.** "0.8" a secas no dice si $Q$ es positiva o negativa. Solo el 1 va sin apellido.
+- **Cruzar los apellidos.** En atraso es inductivo y en adelanto es capacitivo. El apellido dice qué hace la corriente respecto al voltaje.
+- **Sumar o promediar factores de potencia.** Se suman las $P$ y las $Q$, y el factor de potencia del conjunto se calcula al final.
+- **Creer que una carga con factor de potencia bajo gasta más energía.** Absorbe los mismos vatios. Lo que crece es la corriente, y con ella lo que se pierde en los cables.
+- **Escribirlo como porcentaje o mayor que 1.** Es un número entre 0 y 1. Si te sale mayor que 1, dividiste al revés.
+- **Olvidar el signo del ángulo.** La calculadora da $\arccos$ siempre positivo. En adelanto, $\theta$ y $Q$ son negativos.
+:::
+
+## En la práctica
+
+:::practica
+Por todo esto, las empresas eléctricas vigilan el factor de potencia de sus clientes grandes. Una fábrica con muchos motores y un factor de potencia bajo obliga a la red a llevar más corriente para entregarle los mismos vatios, y es habitual que por eso se le cobre un recargo.
+
+La buena noticia es que el factor de potencia de una instalación se puede subir sin tocar las cargas. Eso se llama corregirlo, y es la lección que sigue.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+Calcula el factor de potencia, con su apellido, de cada una de estas cargas:
+
+a) $\mathbf{Z} = (30 + j40)\ \Omega$
+
+b) $\mathbf{Z} = (5 - j5)\ \text{k}\Omega$
+
+:::solucion
+**Paso 1.** Para el literal a), calcula el módulo: $|\mathbf{Z}| = \sqrt{30^2 + 40^2} = 50\ \Omega$. Entonces $\text{fp} = \dfrac{R}{|\mathbf{Z}|} = \dfrac{30}{50} = 0.6$. La reactancia es positiva: la carga es inductiva y el factor de potencia es en atraso.
+
+**Paso 2.** Para el literal b), $|\mathbf{Z}| = \sqrt{5^2 + 5^2} \approx 7.071\ \text{k}\Omega$ y $\text{fp} = \dfrac{5}{7.071} \approx 0.707$. La reactancia es negativa: la carga es capacitiva y el factor de potencia es en adelanto.
+
+**Comprobación.** Con los ángulos. El de la primera impedancia es $\arctan\dfrac{40}{30} \approx 53.13^\circ$ y $\cos(53.13^\circ) \approx 0.6$. El de la segunda es $\arctan\dfrac{-5}{5} = -45^\circ$ y $\cos(-45^\circ) \approx 0.707$. Coinciden.
+
+**Respuesta:** a) $\boxed{\text{fp} = 0.6\ \text{en atraso}}$ b) $\boxed{\text{fp} = 0.707\ \text{en adelanto}}$
+:::
+
+### Ejercicio 2 (nivel 2)
+
+Una carga inductiva conectada a 220 V eficaces toma una corriente eficaz de 5 A y absorbe 880 W. Calcula su potencia aparente, su factor de potencia y su potencia reactiva.
+
+:::solucion
+**Paso 1.** La potencia aparente es el producto de los dos valores eficaces. Voltios por amperios da voltamperios.
+
+$$ |\mathbf{S}| = 220\ \text{V} \cdot 5\ \text{A} = 1100\ \text{VA} = 1.1\ \text{kVA} $$
+
+**Paso 2.** El factor de potencia es $\text{fp} = \dfrac{P}{|\mathbf{S}|} = \dfrac{880\ \text{W}}{1100\ \text{VA}} = 0.8$. La carga es inductiva, así que es en atraso.
+
+**Paso 3.** La potencia reactiva es el otro cateto del triángulo de potencias.
+
+$$ Q = \sqrt{|\mathbf{S}|^2 - P^2} = \sqrt{1100^2 - 880^2}\ \text{var} = 660\ \text{var} $$
+
+Es positiva porque la carga es inductiva.
+
+**Comprobación.** Por el otro camino: $\theta = \arccos(0.8) \approx 36.87^\circ$ y $Q = P \cdot \tan\theta \approx 880 \cdot 0.75 = 660\ \text{var}$. Coincide.
+
+**Respuesta:** $\boxed{|\mathbf{S}| = 1.1\ \text{kVA}}$, $\boxed{\text{fp} = 0.8\ \text{en atraso}}$ y $\boxed{Q = 660\ \text{var}}$
+:::
+
+### Ejercicio 3 (nivel 3)
+
+En el circuito de la figura, una carga recibe 240 V eficaces y absorbe 2.4 kW. Le llegan por un cable que se comporta como un resistor de 0.5 Ω.
+
+a) Si el factor de potencia de la carga es 0.6 en atraso, calcula el valor eficaz de la corriente y la potencia que disipa el cable.
+
+b) Repite el cálculo con un factor de potencia de 1.
+
+c) ¿Cuántas veces más disipa el cable en el primer caso que en el segundo?
+
+![Una fuente conectada, a través de un resistor de 0.5 ohmios que representa el cable, a una carga de 2.4 kW que recibe 240 V eficaces](fig-factor-de-potencia-e3.svg)
+<!-- FIGURA:
+Tipo: circuito de un solo lazo rectangular, en el dominio de la frecuencia. Mide 340 unidades de ancho. No lleva flechas, letras de nodos, símbolo del nodo de referencia ni signos de polaridad fuera de la fuente.
+Elementos: tres elementos. En el lado izquierdo, una fuente de voltaje independiente vertical (círculo con el signo + dentro, en su mitad superior, y el signo − dentro, en su mitad inferior). En el lado superior, centrado, un resistor horizontal (zigzag): es el cable. En el lado derecho, una carga, dibujada como el rectángulo de la impedancia cualquiera: pequeño, vacío, de línea continua, más alto que ancho, en línea con el cable vertical. El lado inferior es un cable recto, sin elementos. Uniones: el extremo superior de la fuente se une, pasando por la esquina superior izquierda, al extremo izquierdo del resistor; el extremo derecho del resistor se une, pasando por la esquina superior derecha, al extremo superior de la carga; el extremo inferior de la carga vuelve por el cable inferior al extremo inferior de la fuente. Las cuatro esquinas son codos de cable. No hay puntos negros.
+Valores: el resistor lleva debajo el rótulo "0.5 Ω". La carga lleva a su derecha, por fuera del circuito, un rótulo de dos renglones: "2.4 kW" y, debajo, "240 V ef". La fuente no lleva rótulo: su voltaje no es un dato del ejercicio.
+Flechas: ninguna.
+Etiquetas: ninguna más. Todos los rótulos van en horizontal.
+-->
+
+:::solucion
+**Paso 1.** Para el literal a), la corriente de la carga, que es la del cable porque están en serie:
+
+$$ I_{\text{ef}} = \frac{P}{V_{\text{ef}} \cdot \text{fp}} = \frac{2400\ \text{W}}{240\ \text{V} \cdot 0.6} \approx 16.67\ \text{A} \approx 16.7\ \text{A} $$
+
+**Paso 2.** El cable disipa $R \cdot I_{\text{ef}}^2$. Ohmios por amperios al cuadrado da vatios.
+
+$$ P_{\text{cable}} = 0.5\ \Omega \cdot (16.67\ \text{A})^2 \approx 138.9\ \text{W} \approx 139\ \text{W} $$
+
+**Paso 3.** Para el literal b), lo mismo con $\text{fp} = 1$.
+
+$$ I_{\text{ef}} = \frac{2400\ \text{W}}{240\ \text{V} \cdot 1} = 10\ \text{A} \qquad P_{\text{cable}} = 0.5\ \Omega \cdot (10\ \text{A})^2 = 50\ \text{W} $$
+
+**Paso 4.** Para el literal c), divide: $\dfrac{138.9\ \text{W}}{50\ \text{W}} \approx 2.78$.
+
+**Comprobación.** La corriente es $\dfrac{1}{\text{fp}}$ veces mayor y el cable disipa según su cuadrado, así que el cociente tiene que ser $\dfrac{1}{0.6^2} \approx 2.78$. Coincide.
+
+**Respuesta:** a) $\boxed{I_{\text{ef}} = 16.7\ \text{A}}$ y el cable disipa $\boxed{139\ \text{W}}$ b) $\boxed{I_{\text{ef}} = 10\ \text{A}}$ y el cable disipa $\boxed{50\ \text{W}}$ c) $\boxed{2.78}$ veces más, con la misma potencia activa en la carga
+:::
+
+## Resumen
+
+- El factor de potencia es $\text{fp} = \dfrac{P}{|\mathbf{S}|} = \cos\theta$, un número entre 0 y 1 sin unidad. En una impedancia, $\text{fp} = \dfrac{R}{|\mathbf{Z}|}$.
+- Lleva apellido: en atraso si la carga es inductiva ($Q > 0$), en adelanto si es capacitiva ($Q < 0$).
+- Con $P$, $V_{\text{ef}}$ y el factor de potencia sale todo: $|\mathbf{S}| = \dfrac{P}{\text{fp}}$, $Q = P \cdot \tan\theta$ e $I_{\text{ef}} = \dfrac{P}{V_{\text{ef}} \cdot \text{fp}}$.
+- Con la misma potencia activa, un factor de potencia más bajo pide más corriente, y los cables disipan más.
+- Con varias cargas se suman las $P$ y las $Q$, nunca los factores de potencia.

@@ -1,0 +1,173 @@
+# Problemas de aplicación: tanques, resortes y redes
+
+Ya tienes todos los métodos para sistemas. Falta lo más útil: saber de dónde salen las ecuaciones. Esta lección arma tres sistemas típicos, uno de mezclas, uno de resortes y uno eléctrico, y los resuelve con valores propios.
+
+## La idea
+
+En cada caso se escribe una ecuación por cada cantidad que cambia, con la misma ley de siempre: "entra menos sale" para la sal de "Problemas de mezclas", la segunda ley de Newton para cada masa de "Resorte y masa: movimiento libre", y la ley de voltajes de Kirchhoff para cada malla. Como cada cantidad afecta a las otras, las ecuaciones salen acopladas, y la matriz $A$ guarda cómo se conectan.
+
+:::analogia
+Es como un grupo de amigos que se pasan noticias: lo que sabe cada uno depende de lo que le cuentan los demás. La matriz $A$ es el mapa de quién le habla a quién y con cuánta frecuencia.
+:::
+
+## Cómo se escribe
+
+**Tanques.** $x_1$ y $x_2$ son los kilogramos de sal en cada tanque. Para cada uno, $\dfrac{dx_k}{dt}$ es lo que entra por minuto menos lo que sale, y lo que sale de un tanque con volumen $V$ a un caudal $Q$ es $\dfrac{Q}{V}x_k$.
+
+**Dos masas.** $x_1$ y $x_2$ son los desplazamientos desde el equilibrio, hacia la derecha. Si un resorte de constante $k$ une las dos masas, se estira $x_2 - x_1$ y empuja a la primera con $k(x_2 - x_1)$. Las ecuaciones quedan $\dfrac{d^2\vec{x}}{dt^2} = B\vec{x}$. Probando $\vec{x} = \vec{v}\cos\omega t$ sale $B\vec{v} = -\omega^2\vec{v}$: cada valor propio $-\omega^2$ de $B$ da una frecuencia, y su vector propio, un **modo normal**, la forma en que las dos masas se mueven juntas.
+
+**Redes.** $i_1$ e $i_2$ son las corrientes de malla, en sentido horario. En cada malla, la suma de los voltajes es cero; por un resistor compartido pasa $i_1 - i_2$.
+
+**Fuente constante.** Si $\vec{f}$ es constante, una solución particular es el vector constante $\vec{x}_p$ con $A\vec{x}_p + \vec{f} = \vec{0}$: es el estado final. La solución es $\vec{x}_p$ más la del sistema homogéneo.
+
+:::idea
+Cada cantidad que cambia da una ecuación con su ley de siempre, y el acople queda en $A$. Los valores propios dicen los ritmos, o las frecuencias, y los vectores propios cómo se reparten entre las partes.
+:::
+
+## Ejemplo guiado
+
+### Ejemplo 1. Tanques en cascada
+
+**Enunciado.** Dos tanques de 100 L. Al tanque 1 entra agua pura a 4 L/min; del tanque 1 pasa al 2 a 4 L/min, y del 2 sale a 4 L/min. Al inicio, el tanque 1 tiene 20 kg de sal y el 2, agua pura. Halla la sal de cada tanque y el máximo de sal en el tanque 2.
+
+**Paso 1.** $\dfrac{dx_1}{dt} = -0.04x_1$ y $\dfrac{dx_2}{dt} = 0.04x_1 - 0.04x_2$, porque $\dfrac{4}{100} = 0.04$.
+
+**Paso 2.** $A = \begin{bmatrix} -0.04 & 0 \\ 0.04 & -0.04\end{bmatrix}$: $\lambda = -0.04$ doble, con un solo vector propio $\vec{v} = \begin{bmatrix} 0 \\ 1\end{bmatrix}$. $(A + 0.04I)\vec{p} = \vec{v}$ pide $0.04p_1 = 1$: $\vec{p} = \begin{bmatrix} 25 \\ 0\end{bmatrix}$.
+
+**Paso 3.** $\vec{x}(0) = c_1\vec{v} + c_2\vec{p} = \begin{bmatrix} 25c_2 \\ c_1\end{bmatrix} = \begin{bmatrix} 20 \\ 0\end{bmatrix}$: $c_2 = 0.8$, $c_1 = 0$.
+
+**Paso 4.** $x_2 = 0.8te^{-0.04t}$. Su derivada, $0.8e^{-0.04t}(1 - 0.04t)$, se anula en $t = 25$ min, donde $x_2 = 20e^{-1} = 7.36$ kg.
+
+**Comprobación.** $x_1 = 20e^{-0.04t}$ cumple $\dfrac{dx_1}{dt} = -0.04x_1$, y $x_2(0) = 0$.
+
+**Respuesta:** $\boxed{x_1 = 20e^{-0.04t}\ \text{kg},\quad x_2 = 0.8t\,e^{-0.04t}\ \text{kg}}$, con máximo $\boxed{7.36\ \text{kg en } t = 25\ \text{min}}$
+
+### Ejemplo 2. Dos masas y tres resortes
+
+**Enunciado.** Dos masas de 1 kg están en línea, entre dos paredes, unidas por tres resortes de 1 N/m: pared, resorte, masa 1, resorte, masa 2, resorte, pared. Halla las ecuaciones y los modos normales.
+
+**Paso 1.** Sobre la masa 1 empujan el resorte de la pared, $-x_1$, y el del medio, $x_2 - x_1$: $\dfrac{d^2x_1}{dt^2} = -2x_1 + x_2$. Igual para la masa 2: $\dfrac{d^2x_2}{dt^2} = x_1 - 2x_2$.
+
+**Paso 2.** $B = \begin{bmatrix} -2 & 1 \\ 1 & -2\end{bmatrix}$ tiene valores propios $-1$, con $\begin{bmatrix} 1 \\ 1\end{bmatrix}$, y $-3$, con $\begin{bmatrix} 1 \\ -1\end{bmatrix}$.
+
+**Paso 3.** $-\omega^2 = -1$ da $\omega = 1$ rad/s: las masas van juntas, y el resorte del medio no se estira. $-\omega^2 = -3$ da $\omega = \sqrt3$ rad/s: van en sentidos opuestos.
+
+**Comprobación.** La solución de "Sistemas con la transformada de Laplace", ejemplo 2, es $\tfrac12\begin{bmatrix} 1 \\ 1\end{bmatrix}\cos t + \tfrac12\begin{bmatrix} 1 \\ -1\end{bmatrix}\cos\sqrt3\,t$: mezcla de los dos modos.
+
+**Respuesta:** modos $\boxed{\begin{bmatrix} 1 \\ 1\end{bmatrix} \text{ con } \omega = 1\ \text{rad/s},\quad \begin{bmatrix} 1 \\ -1\end{bmatrix} \text{ con } \omega = \sqrt3\ \text{rad/s}}$
+
+### Ejemplo 3. Una red de dos mallas
+
+![Red de dos mallas con fuente de 10 V, dos inductores y dos resistores](fig-aplicaciones-de-sistemas-de-ecuaciones-diferenciales-01.svg)
+<!-- FIGURA:
+Tipo: circuito rectangular con dos ventanas, con un arco de corriente de malla dentro de cada ventana. Mide 340 unidades de ancho. No lleva flechas de corriente encima de los cables, letras de nodos, símbolo del nodo de referencia ni signos de polaridad fuera de la fuente. Formato de las figuras de analisis-de-mallas.
+Elementos: cinco elementos. En el lado izquierdo del rectángulo, una fuente de voltaje independiente vertical (círculo con el signo + dentro, en su mitad superior, y el signo − dentro, en su mitad inferior). En el lado superior hay dos inductores horizontales del 04 (cuatro semicírculos seguidos): L_1 en la mitad izquierda y L_2 en la mitad derecha. En el centro, un resistor vertical (zigzag), R_2, que va del lado superior al lado inferior y divide el rectángulo en dos ventanas. En el lado derecho, un resistor vertical, R_3. El lado inferior es un cable recto, sin elementos. Uniones: el extremo superior de la fuente se une con un cable, pasando por la esquina superior izquierda, al extremo izquierdo de L_1. El extremo derecho de L_1, el extremo izquierdo de L_2 y el extremo superior de R_2 se unen en un punto negro de unión, situado en el lado superior, en la misma vertical que R_2. El extremo derecho de L_2 se une con un cable, pasando por la esquina superior derecha, al extremo superior de R_3. Los extremos inferiores de la fuente, de R_2 y de R_3 se unen por el cable inferior, que va de la esquina inferior izquierda a la esquina inferior derecha y tiene un punto negro de unión donde llega R_2. Hay dos puntos negros en total, los dos en la misma vertical que R_2.
+Valores: la fuente lleva a su izquierda el rótulo "10 V". "L_1" y "L_2" encima de sus inductores. "R_2" a la derecha de su resistor, a la altura del tercio superior, para que no toque el arco de la ventana derecha, y "R_3" a la derecha del suyo, a la altura de la mitad. En los cuatro rótulos, el número es un subíndice. Ningún elemento lleva su valor en la figura salvo la fuente: los demás están en el enunciado.
+Flechas: dos arcos de corriente de malla, uno centrado dentro de cada ventana. Cada uno es un arco de línea continua, casi un círculo completo, con una punta de flecha en su extremo, que gira en sentido horario. No tocan ningún elemento, cable ni rótulo. El arco de la ventana izquierda lleva en su centro el rótulo "i_1" y el de la ventana derecha "i_2", en minúscula, con el número como subíndice. No hay flechas encima de los cables.
+Etiquetas: ninguna más.
+-->
+
+**Enunciado.** En la red de la figura, $L_1 = L_2 = 1$ H, $R_2 = 2$ Ω y $R_3 = 3$ Ω. En $t = 0$ las dos corrientes son cero. Halla $i_1$ e $i_2$.
+
+**Paso 1.** Malla 1: $10 = \dfrac{di_1}{dt} + 2(i_1 - i_2)$. Malla 2: $0 = \dfrac{di_2}{dt} + 3i_2 + 2(i_2 - i_1)$. Despejando: $\dfrac{di_1}{dt} = -2i_1 + 2i_2 + 10$ y $\dfrac{di_2}{dt} = 2i_1 - 5i_2$.
+
+**Paso 2.** $A = \begin{bmatrix} -2 & 2 \\ 2 & -5\end{bmatrix}$: $\lambda^2 + 7\lambda + 6 = (\lambda + 1)(\lambda + 6)$. Con $-1$: $\begin{bmatrix} 2 \\ 1\end{bmatrix}$; con $-6$: $\begin{bmatrix} 1 \\ -2\end{bmatrix}$.
+
+**Paso 3.** Estado final: $-2i_1 + 2i_2 + 10 = 0$ y $2i_1 - 5i_2 = 0$ dan $i_2 = \tfrac{10}{3}$, $i_1 = \tfrac{25}{3}$.
+
+**Paso 4.** En $t = 0$: $c_1\begin{bmatrix} 2 \\ 1\end{bmatrix} + c_2\begin{bmatrix} 1 \\ -2\end{bmatrix} = -\begin{bmatrix} 25/3 \\ 10/3\end{bmatrix}$, así que $c_1 = -4$ y $c_2 = -\tfrac13$.
+
+**Comprobación.** En continua los inductores son cables: la fuente ve $2\ \Omega$ en paralelo con $3\ \Omega$, o sea $1.2\ \Omega$, e $i_1 = \dfrac{10}{1.2} = 8.33$ A; por la rama de $3\ \Omega$ pasan $\dfrac{10}{3}$ A. Coincide.
+
+**Respuesta:** $\boxed{i_1 = \tfrac{25}{3} - 8e^{-t} - \tfrac13e^{-6t}\ \text{A},\quad i_2 = \tfrac{10}{3} - 4e^{-t} + \tfrac23e^{-6t}\ \text{A}}$
+
+## Errores comunes
+
+:::cuidado
+- **Usar el volumen equivocado en la concentración.** Lo que sale del tanque 2 se divide entre el volumen del tanque 2, aunque lo que entra venga del 1.
+- **Olvidar un resorte.** La masa 1 siente el resorte de la pared y el del medio; por eso sale $-2x_1$ y no $-x_1$.
+- **Poner $i_1$ sola en el resistor compartido.** Por $R_2$ pasan las dos corrientes de malla en sentidos opuestos: su voltaje es $R_2(i_1 - i_2)$.
+:::
+
+## En la práctica
+
+:::practica
+Los modos normales explican por qué un puente o un edificio puede vibrar de varias formas, cada una con su frecuencia. Los ingenieros calculan esos valores propios para que ninguna frecuencia coincida con la del viento, el tráfico o un sismo.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+Dos tanques de 50 L intercambian agua: del 1 al 2 pasan 5 L/min y del 2 al 1 otros 5 L/min, sin entradas ni salidas al exterior. Escribe el sistema para la sal $x_1$ y $x_2$.
+
+:::solucion
+**Paso 1.** De cada tanque sale $\dfrac{5}{50} = 0.1$ de su sal por minuto, y entra 0.1 de la del otro.
+
+**Comprobación.** El volumen de cada tanque no cambia, porque entra y sale lo mismo.
+
+**Respuesta:** $\boxed{\dfrac{dx_1}{dt} = -0.1x_1 + 0.1x_2,\quad \dfrac{dx_2}{dt} = 0.1x_1 - 0.1x_2}$
+:::
+
+### Ejercicio 2 (nivel 2)
+
+Resuelve el sistema del ejercicio 1 con $x_1(0) = 10$ kg y $x_2(0) = 0$.
+
+:::solucion
+**Paso 1.** $A = 0.1\begin{bmatrix} -1 & 1 \\ 1 & -1\end{bmatrix}$: $\lambda = 0$ con $\begin{bmatrix} 1 \\ 1\end{bmatrix}$ y $\lambda = -0.2$ con $\begin{bmatrix} 1 \\ -1\end{bmatrix}$.
+
+**Paso 2.** $c_1 + c_2 = 10$ y $c_1 - c_2 = 0$: $c_1 = c_2 = 5$.
+
+**Comprobación.** A largo plazo, 5 kg en cada tanque: la sal se reparte por igual.
+
+**Respuesta:** $\boxed{x_1 = 5 + 5e^{-0.2t}\ \text{kg},\quad x_2 = 5 - 5e^{-0.2t}\ \text{kg}}$
+:::
+
+### Ejercicio 3 (nivel 2)
+
+Repite el ejemplo 2 con tres resortes de 4 N/m. Halla las dos frecuencias.
+
+:::solucion
+**Paso 1.** $B = \begin{bmatrix} -8 & 4 \\ 4 & -8\end{bmatrix}$, con valores propios $-4$, con $\begin{bmatrix} 1 \\ 1\end{bmatrix}$, y $-12$, con $\begin{bmatrix} 1 \\ -1\end{bmatrix}$.
+
+**Paso 2.** $\omega^2 = 4$ y $\omega^2 = 12$.
+
+**Comprobación.** Cuadruplicar los resortes con las mismas masas duplica cada frecuencia: $2 \cdot 1$ y $2\sqrt3$.
+
+**Respuesta:** $\boxed{\omega = 2\ \text{rad/s} \text{ y } \omega = 2\sqrt3 = 3.464\ \text{rad/s}}$
+:::
+
+### Ejercicio 4 (nivel 2)
+
+En el ejemplo 3, calcula las corrientes en $t = 1$ s.
+
+:::solucion
+**Paso 1.** $i_1(1) = 8.3333 - 8(0.36788) - \tfrac13(0.00248) = 8.3333 - 2.9430 - 0.0008$.
+
+**Paso 2.** $i_2(1) = 3.3333 - 4(0.36788) + \tfrac23(0.00248) = 3.3333 - 1.4715 + 0.0017$.
+
+**Comprobación.** Las dos van de 0 hacia sus valores finales, 8.33 A y 3.33 A, y ya pasaron la mitad.
+
+**Respuesta:** $\boxed{i_1 = 5.389\ \text{A},\quad i_2 = 1.863\ \text{A}}$
+:::
+
+### Ejercicio 5 (nivel 3)
+
+Verdadero o falso. Justifica: en el ejercicio 2, la sal total no cambia con el tiempo.
+
+:::solucion
+**Paso 1.** Sumando las dos ecuaciones del ejercicio 1: $\dfrac{d}{dt}(x_1 + x_2) = 0$.
+
+**Paso 2.** Eso es el valor propio 0, con el vector $\begin{bmatrix} 1 \\ 1\end{bmatrix}$: la parte que no cambia.
+
+**Comprobación.** $x_1 + x_2 = 5 + 5e^{-0.2t} + 5 - 5e^{-0.2t} = 10$ kg siempre.
+
+**Respuesta:** $\boxed{\text{Verdadero}}$
+:::
+
+## Resumen
+
+- Cada cantidad que cambia da una ecuación; el acople queda en la matriz.
+- Tanques: entra menos sale, con $\dfrac{Q}{V}x_k$ para lo que sale.
+- Masas: los valores propios $-\omega^2$ de $B$ dan las frecuencias y los vectores propios, los modos normales.
+- Redes: una ecuación por malla; una fuente constante da un estado final constante, que se comprueba con el circuito en continua.

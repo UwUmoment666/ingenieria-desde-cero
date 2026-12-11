@@ -1,0 +1,161 @@
+# Series de Taylor y de Maclaurin
+
+En la lección "Polinomio de Taylor en una variable" armaste una parábola que copia el valor, la pendiente y la curvatura de una función en un punto. En esta lección copias todas las derivadas, no solo las dos primeras, y el polinomio se convierte en una serie. Así salen las series de $e^x$, $\sin x$ y $\cos x$.
+
+## La idea
+
+Cada término que añades al polinomio de Taylor copia una derivada más de la función en el punto, y el polinomio se pega a la curva en un tramo más largo. Si no paras nunca, obtienes una serie de potencias. Para las funciones de siempre, esa serie no solo se parece a la función: es la función.
+
+![El seno y dos de sus polinomios de Taylor](fig-series-de-taylor-y-maclaurin-01.svg)
+<!-- FIGURA:
+Tipo: gráfica, ancho 340. Eje x de −4 a 4 con marcas en −3, −2, −1, 1, 2 y 3, con números. Eje y de −2 a 2 con marcas en −1 y 1, con números. Sin unidad.
+Elementos: tres curvas recortadas a la ventana. (a) y = sin x en línea continua, de x = −4 a x = 4: pasa por (−3.14, 0), (−1.57, −1), (0, 0), (1.57, 1) y (3.14, 0). (b) y = x en línea discontinua: la recta de (−2, −2) a (2, 2). (c) y = x − x³/6 en línea de trazo y punto, de x = −3.13 a x = 3.13 (donde vale 2 y −2, el borde de la ventana): pasa por (−3, 1.5), (−2, −0.67), (−1, −0.83), (0, 0), (1, 0.83), (2, 0.67) y (3, −1.5).
+Valores: ninguno aparte de los puntos.
+Flechas: ninguna.
+Etiquetas: "x" junto al extremo derecho del eje horizontal; "y" encima del extremo superior del vertical. "sin x" junto a la curva (a), encima de (1.57, 1). "T₁" junto a la recta (b), a la izquierda de (1.8, 1.8), con el 1 como subíndice. "T₃" junto a la curva (c), a la izquierda de (3, −1.5), con el 3 como subíndice.
+-->
+
+En la figura, $T_1 = x$ copia el seno solo muy cerca de 0, y $T_3 = x - \dfrac{x^3}{6}$ lo sigue hasta cerca de $x = \pm 1$. Con $T_5$ se pegaría todavía más lejos.
+
+## Cómo se escribe
+
+Si $f(x) = \sum c_n (x - a)^n$, derivando $n$ veces y poniendo $x = a$ queda $f^{(n)}(a) = n!\,c_n$. Por eso:
+
+:::idea
+Si una función tiene serie de potencias centrada en $a$, esa serie es su **serie de Taylor**: $f(x) = \displaystyle\sum_{n=0}^{\infty} \frac{f^{(n)}(a)}{n!}(x - a)^n$. Centrada en $a = 0$ se llama **serie de Maclaurin**.
+:::
+
+Aquí $f^{(0)} = f$ y, por convención, $0! = 1$, para que el primer término sea $f(a)$. Las sumas parciales son los polinomios de Taylor $T_n$; los de grado 1 y 2 son los que ya conocías.
+
+Las tres series más usadas, todas con $R = \infty$:
+
+$$ e^x = \sum_{n=0}^{\infty} \frac{x^n}{n!}, \qquad \sin x = \sum_{n=0}^{\infty} (-1)^n \frac{x^{2n+1}}{(2n + 1)!}, \qquad \cos x = \sum_{n=0}^{\infty} (-1)^n \frac{x^{2n}}{(2n)!} $$
+
+Que estas series valgan exactamente la función, para todo $x$, se puede probar acotando el error de $T_n$; aquí se acepta sin la fórmula del error.
+
+## Ejemplo guiado
+
+### Ejemplo 1. La exponencial
+
+**Enunciado.** Halla la serie de Maclaurin de $e^x$.
+
+**Paso 1. Derivadas.** Todas las derivadas de $e^x$ son $e^x$, y en $x = 0$ valen 1.
+
+**Paso 2. Coeficientes.** $c_n = \dfrac{1}{n!}$.
+
+**Paso 3.** $e^x = 1 + x + \dfrac{x^2}{2!} + \dfrac{x^3}{3!} + \cdots$, con $R = \infty$, como en el ejemplo 2 de la lección "Series de potencias: radio e intervalo de convergencia".
+
+**Comprobación.** En $x = 1$: $1 + 1 + \tfrac12 + \tfrac16 + \tfrac1{24} \approx 2.708$, cerca de $e \approx 2.718$.
+
+**Respuesta:** $\boxed{e^x = \displaystyle\sum_{n=0}^{\infty} \frac{x^n}{n!}}$
+
+### Ejemplo 2. El seno
+
+**Enunciado.** Halla la serie de Maclaurin de $\sin x$.
+
+**Paso 1. Derivadas en 0.** $\sin 0 = 0$, $\cos 0 = 1$, $-\sin 0 = 0$, $-\cos 0 = -1$, y se repiten cada cuatro: $0, 1, 0, -1, \dots$
+
+**Paso 2.** Solo quedan las potencias impares, con signos alternados: $\sin x = x - \dfrac{x^3}{3!} + \dfrac{x^5}{5!} - \cdots$
+
+**Comprobación.** En $x = 0.5$: $0.5 - \tfrac{0.125}{6} + \tfrac{0.03125}{120} \approx 0.47943$, y $\sin 0.5 \approx 0.47943$.
+
+**Respuesta:** $\boxed{\sin x = \displaystyle\sum_{n=0}^{\infty} (-1)^n \frac{x^{2n+1}}{(2n + 1)!}}$
+
+## Errores comunes
+
+:::cuidado
+- **Olvidar el factorial.** El coeficiente es $\dfrac{f^{(n)}(a)}{n!}$, no $f^{(n)}(a)$.
+- **Escribir $(x)^n$ en vez de $(x - a)^n$.** Fuera de $a = 0$, las potencias son de $x - a$.
+- **Derivar cuando se puede sustituir.** Para $e^{2x}$ o $x^2 e^{-x}$ es más rápido partir de la serie de $e^x$.
+:::
+
+## En la práctica
+
+:::practica
+Un programa de cálculo simbólico da la serie de Taylor de casi cualquier función, y sirve para comprobar tus coeficientes. En física y en circuitos se usa a diario la aproximación $\sin x \approx x$ para ángulos pequeños, que es cortar la serie en su primer término.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+Halla la serie de Maclaurin de $e^{2x}$.
+
+:::solucion
+**Paso 1.** Cambia $x$ por $2x$ en la serie de $e^x$: $\displaystyle\sum \frac{(2x)^n}{n!} = \sum \frac{2^n x^n}{n!}$.
+
+**Paso 2.** Vale para todo $x$.
+
+**Comprobación.** Por derivadas: la $n$-ésima derivada de $e^{2x}$ en 0 es $2^n$, y $c_n = \dfrac{2^n}{n!}$.
+
+**Respuesta:** $\boxed{e^{2x} = \displaystyle\sum_{n=0}^{\infty} \frac{2^n x^n}{n!}}$
+:::
+
+### Ejercicio 2 (nivel 1)
+
+Obtén la serie de $\cos x$ derivando la de $\sin x$.
+
+:::solucion
+**Paso 1.** $\dfrac{d}{dx}\left(x - \dfrac{x^3}{3!} + \dfrac{x^5}{5!} - \cdots\right) = 1 - \dfrac{3x^2}{3!} + \dfrac{5x^4}{5!} - \cdots$
+
+**Paso 2.** $\dfrac{3}{3!} = \dfrac1{2!}$ y $\dfrac{5}{5!} = \dfrac1{4!}$: queda $1 - \dfrac{x^2}{2!} + \dfrac{x^4}{4!} - \cdots$
+
+**Comprobación.** Los dos primeros términos, $1 - \dfrac{x^2}{2}$, son el polinomio de grado 2 de la lección "Polinomio de Taylor en una variable".
+
+**Respuesta:** $\boxed{\cos x = \displaystyle\sum_{n=0}^{\infty} (-1)^n \frac{x^{2n}}{(2n)!}}$
+:::
+
+### Ejercicio 3 (nivel 2)
+
+Halla la serie de Taylor de $\ln x$ centrada en $a = 1$ y su radio.
+
+:::solucion
+**Paso 1. Derivadas.** $f'(x) = \dfrac1x$, $f''(x) = -\dfrac{1}{x^2}$, $f'''(x) = \dfrac{2}{x^3}$; en general $f^{(n)}(1) = (-1)^{n+1}(n - 1)!$ para $n \ge 1$, y $f(1) = 0$.
+
+**Paso 2. Coeficientes.** $c_n = \dfrac{(-1)^{n+1}(n - 1)!}{n!} = \dfrac{(-1)^{n+1}}{n}$.
+
+**Paso 3.** $\ln x = \displaystyle\sum_{n=1}^{\infty} (-1)^{n+1}\frac{(x - 1)^n}{n}$. Por la razón, $R = 1$.
+
+**Comprobación.** Es la serie de $\ln(1 + u)$ de la lección anterior con $u = x - 1$.
+
+**Respuesta:** $\boxed{\ln x = \displaystyle\sum_{n=1}^{\infty} (-1)^{n+1}\frac{(x - 1)^n}{n},\ R = 1}$
+:::
+
+### Ejercicio 4 (nivel 2)
+
+Halla la serie de Maclaurin de $x^2 e^{-x}$.
+
+:::solucion
+**Paso 1.** $e^{-x} = \displaystyle\sum \frac{(-x)^n}{n!} = \sum (-1)^n \frac{x^n}{n!}$.
+
+**Paso 2.** Multiplica por $x^2$: $\displaystyle\sum (-1)^n \frac{x^{n+2}}{n!} = x^2 - x^3 + \frac{x^4}{2} - \frac{x^5}{6} + \cdots$
+
+**Comprobación.** En $x = 0.1$: $0.01 \cdot e^{-0.1} \approx 0.0090484$, y $0.01 - 0.001 + 0.00005 \approx 0.00905$.
+
+**Respuesta:** $\boxed{x^2 e^{-x} = \displaystyle\sum_{n=0}^{\infty} (-1)^n \frac{x^{n+2}}{n!}}$
+:::
+
+### Ejercicio 5 (nivel 3)
+
+$e^{-x^2}$ no tiene antiderivada con funciones conocidas. Estima $\displaystyle\int_0^1 e^{-x^2}\,dx$ con cuatro términos de su serie y acota el error.
+
+:::solucion
+**Paso 1. Serie.** Con $-x^2$ en la de $e^x$: $e^{-x^2} = 1 - x^2 + \dfrac{x^4}{2} - \dfrac{x^6}{6} + \dfrac{x^8}{24} - \cdots$
+
+**Paso 2. Integra término a término.** $\displaystyle\int_0^1 = 1 - \frac13 + \frac{1}{10} - \frac{1}{42} + \frac{1}{216} - \cdots$
+
+**Paso 3. Cuatro términos.** $1 - \dfrac13 + \dfrac1{10} - \dfrac1{42} = \dfrac{210 - 70 + 21 - 5}{210} = \dfrac{156}{210} = \dfrac{26}{35} \approx 0.743$.
+
+**Paso 4. Error.** La serie es alternante y sus términos decrecen: por la lección "Series alternantes", el error es menor que el primero que dejas, $\dfrac{1}{216} \approx 0.00463$.
+
+**Comprobación.** Un programa da $\int_0^1 e^{-x^2}\,dx \approx 0.7468$; la diferencia con 0.7429 es unos 0.0040, menor que la cota.
+
+**Respuesta:** $\boxed{\displaystyle\int_0^1 e^{-x^2}\,dx \approx \frac{26}{35} \approx 0.743,\ \text{error} < 0.00463}$
+:::
+
+## Resumen
+
+- Serie de Taylor en $a$: coeficientes $\dfrac{f^{(n)}(a)}{n!}$, con $0! = 1$. En $a = 0$ es la de Maclaurin.
+- Sus sumas parciales son los polinomios de Taylor.
+- $e^x = \sum \dfrac{x^n}{n!}$; $\sin x$ y $\cos x$ tienen solo potencias impares o pares, con signos alternados. Las tres valen para todo $x$.
+- Muchas series salen más rápido sustituyendo o multiplicando que derivando.

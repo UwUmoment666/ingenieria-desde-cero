@@ -1,0 +1,177 @@
+# Problemas de optimización en varias variables
+
+En la lección "Optimización" de Cálculo de una variable resolviste problemas con una sola variable libre: la caja con un corte, la cerca de un lado. En los problemas reales suele haber más medidas que elegir a la vez. En esta lección juntas todo lo de la unidad para resolverlos.
+
+## La idea
+
+El método es el mismo de Cálculo, con más variables:
+
+1. Dibuja la situación y ponle nombre a cada medida.
+2. Escribe la cantidad que quieres hacer máxima o mínima.
+3. Usa los datos del problema (un volumen fijo, un presupuesto) para quitar variables, o déjalos como restricción.
+4. Busca los puntos críticos, o usa Lagrange si dejaste una restricción.
+5. Comprueba que el punto da de verdad lo que pides y contesta con unidades.
+
+:::analogia
+Piensa en ajustar una ducha con dos llaves, la caliente y la fría. Mover solo una no basta: quieres la temperatura justa con el chorro justo. Cada llave cambia las dos cosas a la vez, y la mejor posición es una pareja de giros, no uno solo. Optimizar en varias variables es buscar esa pareja.
+:::
+
+## Cómo se escribe
+
+No hay fórmula nueva. Hay dos caminos, y los dos llevan al mismo punto:
+
+- **Quitar variables.** Si un dato liga las medidas, como $xyz = 16$, se despeja una ($z = \dfrac{16}{xy}$) y se sustituye. Queda una función de dos variables sin restricción: se igualan a cero sus dos parciales y se usa el criterio de la lección "Criterio de la segunda derivada con el hessiano", o un argumento sobre el problema, para ver que es el extremo buscado.
+- **Lagrange.** Si despejar es incómodo, se deja el dato como restricción $g = k$ y se resuelve $\nabla f = \lambda \nabla g$.
+
+Cuando las variables tienen que ser positivas (longitudes, cantidades), los puntos con alguna variable en cero o los que se van al infinito suelen dar valores malos: eso ayuda a ver que el único crítico es el óptimo.
+
+:::idea
+Un problema de optimización se traduce en una función y sus restricciones. Se quitan variables con los datos o se usa Lagrange, se buscan los críticos y se comprueba que el punto es el óptimo. La respuesta va con unidades.
+:::
+
+## Ejemplo guiado
+
+### Ejemplo 1. La caja más barata
+
+**Enunciado.** Se quiere una caja rectangular cerrada de 16 m³. El material de la base cuesta 5 dólares/m², el de la tapa 3 dólares/m² y el de los lados 2 dólares/m². ¿Qué medidas hacen la caja más barata?
+
+**Paso 1. Nombres.** Base de $x$ por $y$ metros y altura $z$ metros, todas positivas.
+
+**Paso 2. Costo.** Base y tapa: $5xy + 3xy = 8xy$. Los cuatro lados: dos de área $xz$ y dos de área $yz$, a 2 dólares: $4xz + 4yz$. Así $C = 8xy + 4xz + 4yz$.
+
+**Paso 3. Quitar $z$.** De $xyz = 16$, $z = \dfrac{16}{xy}$:
+
+$$ C(x, y) = 8xy + \frac{64}{y} + \frac{64}{x} $$
+
+**Paso 4. Críticos.** $C_x = 8y - \dfrac{64}{x^2} = 0$ y $C_y = 8x - \dfrac{64}{y^2} = 0$. De ahí $x^2 y = 8$ y $x y^2 = 8$. Dividiendo una entre otra, $\dfrac{x}{y} = 1$: $x = y$, y $x^3 = 8$, $x = 2$.
+
+**Paso 5. Medidas y costo.** $x = y = 2$ m, $z = \dfrac{16}{4} = 4$ m, y $C = 32 + 32 + 32 = 96$ dólares.
+
+**Comprobación.** $C_{xx} = \dfrac{128}{x^3} = 16$, $C_{yy} = 16$ y $C_{xy} = 8$: $D = 256 - 64 = 192 > 0$ con $C_{xx} > 0$, mínimo. Y una caja de 2 m por 2 m por 4 m mide 16 m³.
+
+**Respuesta:** $\boxed{\text{base de } 2 \text{ m por } 2 \text{ m y altura } 4 \text{ m, con costo de } 96 \text{ dólares}}$
+
+La caja sale más alta que ancha porque la base y la tapa son caras: conviene que ocupen poco.
+
+### Ejemplo 2. El punto más cercano de una superficie
+
+**Enunciado.** Halla los puntos del paraboloide $z = x^2 + y^2$ más cercanos al punto $(0, 0, 2)$.
+
+**Paso 1. Qué minimizar.** El cuadrado de la distancia de $(x, y, z)$ a $(0, 0, 2)$, con $z = x^2 + y^2$:
+
+$$ f(x, y) = x^2 + y^2 + (x^2 + y^2 - 2)^2 $$
+
+**Paso 2. Críticos.** $f_x = 2x + 4x(x^2 + y^2 - 2) = 2x\,(2x^2 + 2y^2 - 3)$, y $f_y = 2y\,(2x^2 + 2y^2 - 3)$. Se anulan en el origen o donde $x^2 + y^2 = \dfrac{3}{2}$.
+
+**Paso 3. Comparar.** En el origen, $f = 4$: distancia 2, el vértice. En la circunferencia $x^2 + y^2 = \dfrac{3}{2}$: $f = \dfrac{3}{2} + \dfrac{1}{4} = \dfrac{7}{4}$, distancia $\dfrac{\sqrt{7}}{2} \approx 1.32$.
+
+**Paso 4. ¿Es mínimo?** Lejos del eje, $f$ crece sin fin, y en el plano no hay más candidatos: el menor valor, $\dfrac{7}{4}$, es el mínimo. El vértice no es el punto más cercano: es un máximo local de la distancia.
+
+**Comprobación.** Con $r^2 = x^2 + y^2$: $f = r^2 + (r^2 - 2)^2$, una parábola en $r^2$ con mínimo en $r^2 = \dfrac{3}{2}$.
+
+**Respuesta:** $\boxed{\text{la circunferencia } x^2 + y^2 = \dfrac{3}{2}, \ z = \dfrac{3}{2}, \text{ a distancia } \dfrac{\sqrt{7}}{2}}$
+
+## Errores comunes
+
+:::cuidado
+- **Optimizar la cantidad equivocada.** Lee qué se pide: el costo, no el área; la distancia, no la coordenada. Si es una distancia, minimiza su cuadrado: el punto es el mismo y las cuentas, más simples.
+- **Olvidar el dato que liga las variables.** Sin él, el costo de la caja se hace cero con una caja de tamaño cero.
+- **Dar el primer crítico por bueno.** Compara con otros candidatos o usa el hessiano, como en el ejemplo 2, donde el vértice era el candidato equivocado.
+- **Contestar sin unidades.** "2" no responde; "2 m" sí.
+:::
+
+## En la práctica
+
+:::practica
+Los ingenieros diseñan así recipientes, vigas y circuitos: escriben el costo o el peso como función de las medidas, con las condiciones como restricciones, y buscan el óptimo. Cuando hay cientos de variables lo hace un programa, pero la idea es la de esta lección: gradiente cero o gradientes paralelos.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+Halla tres números positivos que sumen 30 y cuyo producto sea máximo.
+
+:::solucion
+**Paso 1.** Con $z = 30 - x - y$: $P = xy(30 - x - y) = 30xy - x^2 y - xy^2$.
+
+**Paso 2.** $P_x = y(30 - 2x - y) = 0$ y $P_y = x(30 - x - 2y) = 0$. Con $x$ e $y$ positivos: $2x + y = 30$ y $x + 2y = 30$, que dan $x = y = 10$, y $z = 10$.
+
+**Paso 3.** $P = 1000$.
+
+**Comprobación.** Con 9, 10 y 11, el producto es 990, menor.
+
+**Respuesta:** $\boxed{10, 10 \text{ y } 10, \text{ con producto } 1000}$
+:::
+
+### Ejercicio 2 (nivel 2)
+
+Una caja rectangular cerrada tiene 24 m² de superficie. ¿Qué medidas le dan el mayor volumen?
+
+:::solucion
+**Paso 1.** $V = xyz$ con $2xy + 2xz + 2yz = 24$. Con Lagrange: $yz = 2\lambda(y + z)$, $xz = 2\lambda(x + z)$, $xy = 2\lambda(x + y)$.
+
+**Paso 2.** Multiplica la primera por $x$ y la segunda por $y$: las izquierdas valen $xyz$, así que $x(y + z) = y(x + z)$, o sea $xz = yz$ y $x = y$. Igual con la segunda y la tercera: $y = z$.
+
+**Paso 3.** Un cubo: $6x^2 = 24$, $x = 2$ m, y $V = 8$ m³.
+
+**Comprobación.** Una caja de 1 m por 2 m por $\dfrac{10}{3}$ m tiene superficie $2(2 + \dfrac{10}{3} + \dfrac{20}{3}) = 24$ y volumen $\dfrac{20}{3} \approx 6.67$ m³, menos.
+
+**Respuesta:** $\boxed{\text{un cubo de } 2 \text{ m de lado, con } 8 \text{ m}^3}$
+:::
+
+### Ejercicio 3 (nivel 2)
+
+Halla la recta $y = mx + b$ que mejor se ajusta a los puntos $(0, 1)$, $(1, 3)$ y $(2, 4)$, en el sentido de que la suma de los cuadrados de las diferencias verticales sea mínima.
+
+:::solucion
+**Paso 1.** $E(m, b) = (b - 1)^2 + (m + b - 3)^2 + (2m + b - 4)^2$.
+
+**Paso 2.** $E_m = 2(m + b - 3) + 4(2m + b - 4) = 10m + 6b - 22 = 0$ y $E_b = 2(b - 1) + 2(m + b - 3) + 2(2m + b - 4) = 6m + 6b - 16 = 0$.
+
+**Paso 3.** Restando: $4m = 6$, $m = \dfrac{3}{2}$. Entonces $6b = 16 - 9 = 7$, $b = \dfrac{7}{6}$.
+
+**Comprobación.** $E_{mm} = 10$, $E_{bb} = 6$ y $E_{mb} = 6$: $D = 60 - 36 = 24 > 0$, mínimo. La recta pasa por el punto promedio de los datos, $\left(1, \dfrac{8}{3}\right)$: $\dfrac{3}{2} + \dfrac{7}{6} = \dfrac{8}{3}$.
+
+**Respuesta:** $\boxed{y = \dfrac{3}{2}x + \dfrac{7}{6}}$
+:::
+
+### Ejercicio 4 (nivel 2)
+
+Halla la distancia mínima del origen a la superficie $z^2 = xy + 4$.
+
+:::solucion
+**Paso 1.** $d^2 = x^2 + y^2 + z^2 = x^2 + y^2 + xy + 4$.
+
+**Paso 2.** $2x + y = 0$ y $2y + x = 0$ dan $(0, 0)$, con $d^2 = 4$.
+
+**Paso 3.** $D = 2 \cdot 2 - 1 = 3 > 0$ y la segunda derivada en $x$ es 2: mínimo. Los puntos son $(0, 0, \pm 2)$.
+
+**Comprobación.** $x^2 + y^2 + xy = \left(x + \dfrac{y}{2}\right)^2 + \dfrac{3y^2}{4}$, que nunca es negativo: $d^2 \ge 4$.
+
+**Respuesta:** $\boxed{\text{distancia } 2, \text{ en } (0, 0, 2) \text{ y } (0, 0, -2)}$
+:::
+
+### Ejercicio 5 (nivel 3)
+
+Una empresa fabrica dos productos. Si vende $x$ cientos de unidades del primero e $y$ cientos del segundo, su ganancia es $P = 40x + 50y - x^2 - xy - y^2$ miles de dólares. ¿Cuánto debe vender de cada uno para ganar lo más posible, y cuánto gana?
+
+:::solucion
+**Paso 1.** $P_x = 40 - 2x - y = 0$ y $P_y = 50 - x - 2y = 0$.
+
+**Paso 2.** De la primera, $y = 40 - 2x$. En la segunda: $50 - x - 80 + 4x = 0$, $x = 10$, $y = 20$.
+
+**Paso 3.** $P = 400 + 1000 - 100 - 200 - 400 = 700$.
+
+**Paso 4.** $P_{xx} = -2$, $P_{yy} = -2$, $P_{xy} = -1$: $D = 4 - 1 = 3 > 0$ con $P_{xx} < 0$, máximo.
+
+**Comprobación.** Con $x = 11$, $y = 20$: $P = 440 + 1000 - 121 - 220 - 400 = 699$, un poco menos.
+
+**Respuesta:** $\boxed{\text{mil unidades del primero y 2 mil del segundo, con ganancia de 700 mil dólares}}$
+:::
+
+## Resumen
+
+- Se nombran las medidas, se escribe la función y se usan los datos para quitar variables o como restricción.
+- Se buscan los críticos (o se usa Lagrange) y se comprueba que el punto es el óptimo.
+- La respuesta lleva unidades y dice qué medidas y qué valor.

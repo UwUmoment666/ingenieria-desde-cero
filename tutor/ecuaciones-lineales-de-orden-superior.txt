@@ -1,0 +1,116 @@
+# Ecuaciones lineales de orden superior y su solución general
+
+Antes de aprender a resolver ecuaciones como $y'' + 4y = 2$, conviene saber cómo es su solución, qué se puede combinar y cuándo un problema tiene una sola respuesta. Esta lección es el mapa de toda la unidad.
+
+## La idea
+
+En una ecuación lineal, si tienes dos soluciones de la versión igualada a cero, cualquier combinación de ellas también lo es. Y si encuentras una sola solución de la ecuación completa, todas las demás salen sumándole esas combinaciones. Resolver se reduce a dos tareas: hallar las soluciones "libres" y hallar una "particular".
+
+:::analogia
+Piensa en un columpio. Lo que hace solo, sin que nadie lo empuje, se puede mezclar de muchas formas según cómo lo sueltes. Lo que hace porque alguien lo empuja es una respuesta más. El movimiento real es la suma de las dos.
+:::
+
+## Cómo se escribe
+
+Una **ecuación lineal de orden $n$** es
+
+$$ a_n(x)\,y^{(n)} + a_{n-1}(x)\,y^{(n-1)} + \cdots + a_1(x)\,y' + a_0(x)\,y = f(x) $$
+
+Si $f(x) = 0$ se llama **homogénea**; si no, **no homogénea**. Esta palabra no tiene nada que ver con las ecuaciones homogéneas de la Unidad 2: aquí solo significa "igualada a cero".
+
+**Superposición.** Si $y_1, \dots, y_k$ resuelven la homogénea, también la resuelve $c_1y_1 + \cdots + c_ky_k$, porque derivar y multiplicar por constantes respeta las sumas.
+
+**Existencia y unicidad.** Si $a_n(x), \dots, a_0(x)$ y $f(x)$ son continuas en un intervalo $I$, $a_n(x) \neq 0$ en $I$ y $x_0$ está en $I$, el problema con $y(x_0), y'(x_0), \dots, y^{(n-1)}(x_0)$ dados tiene una sola solución en todo $I$.
+
+**Solución general.** La de la homogénea, con $n$ soluciones independientes, se llama **solución complementaria**: $y_c = c_1y_1 + \cdots + c_ny_n$. Una solución cualquiera de la no homogénea, sin constantes, es una **solución particular** $y_p$. Entonces
+
+$$ y = y_c + y_p $$
+
+:::idea
+En una ecuación lineal, las soluciones de la homogénea se combinan libremente, y la solución general de la no homogénea es $y = y_c + y_p$: todas las combinaciones de la homogénea más una solución particular.
+:::
+
+Qué significa "independientes" y cómo se comprueba es el tema de la lección siguiente.
+
+## Ejemplo guiado
+
+**Enunciado.** Comprueba que $e^x$ y $e^{-x}$ resuelven $y'' - y = 0$, que $y_p = 2x$ resuelve $y'' - y = -2x$, y escribe la solución general de esta última.
+
+**Paso 1. Homogénea.** $(e^x)'' - e^x = e^x - e^x = 0$ y $(e^{-x})'' - e^{-x} = e^{-x} - e^{-x} = 0$.
+
+**Paso 2. Particular.** $y_p = 2x$: $y_p'' = 0$, así que $y_p'' - y_p = -2x$.
+
+**Paso 3. General.** $y_c = c_1e^x + c_2e^{-x}$ y $y = c_1e^x + c_2e^{-x} + 2x$.
+
+**Comprobación.** $y'' = c_1e^x + c_2e^{-x}$, y $y'' - y = -2x$.
+
+**Respuesta:** $\boxed{y = c_1e^x + c_2e^{-x} + 2x}$
+
+## Errores comunes
+
+:::cuidado
+- **Sumar dos soluciones de la no homogénea.** Si dos funciones resuelven la ecuación con $f(x)$ a la derecha, su suma la resuelve con $2f(x)$, no con $f(x)$. La superposición vale para la homogénea.
+- **Poner constantes en $y_p$.** Las constantes van en $y_c$; $y_p$ es una sola función.
+- **Aplicar la unicidad donde $a_n(x) = 0$.** El intervalo de la garantía se corta en los ceros del primer coeficiente.
+:::
+
+## En la práctica
+
+:::practica
+Que las soluciones de la homogénea se puedan sumar y multiplicar por números significa que forman un espacio vectorial, como en "Espacio vectorial: la definición". Para una ecuación de orden $n$ ese espacio tiene dimensión $n$: por eso bastan $n$ soluciones independientes para escribirlas todas.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+Comprueba que $y_1 = x$ y $y_2 = x^2$ resuelven $x^2y'' - 2xy' + 2y = 0$, y que también la resuelve $3x - x^2$.
+
+:::solucion
+**Paso 1.** $y_1 = x$: $0 - 2x + 2x = 0$.
+
+**Paso 2.** $y_2 = x^2$: $2x^2 - 4x^2 + 2x^2 = 0$.
+
+**Paso 3.** $3x - x^2 = 3y_1 - y_2$ es una combinación: por superposición, también es solución.
+
+**Comprobación.** $y = 3x - x^2$, $y' = 3 - 2x$, $y'' = -2$: $-2x^2 - 6x + 4x^2 + 6x - 2x^2 = 0$.
+
+**Respuesta:** $\boxed{\text{Las tres son soluciones}}$
+:::
+
+### Ejercicio 2 (nivel 2)
+
+Sabiendo que $y_c = c_1\cos 2x + c_2\sin 2x$ resuelve $y'' + 4y = 0$, halla una $y_p$ constante de $y'' + 4y = 2$ y resuelve el problema con $y(0) = 0$, $y'(0) = 2$.
+
+:::solucion
+**Paso 1.** Con $y_p = A$: $4A = 2$, $A = \tfrac12$.
+
+**Paso 2.** $y = c_1\cos 2x + c_2\sin 2x + \tfrac12$. $y(0) = c_1 + \tfrac12 = 0$: $c_1 = -\tfrac12$.
+
+**Paso 3.** $y' = -2c_1\sin 2x + 2c_2\cos 2x$; $y'(0) = 2c_2 = 2$: $c_2 = 1$.
+
+**Comprobación.** $y = \tfrac12 - \tfrac12\cos 2x + \sin 2x$: $y'' = 2\cos 2x - 4\sin 2x$ y $y'' + 4y = 2$. Además $y(0) = 0$, $y'(0) = 2$.
+
+**Respuesta:** $\boxed{y = \tfrac12 - \tfrac12\cos 2x + \sin 2x}$
+:::
+
+### Ejercicio 3 (nivel 2)
+
+¿En qué intervalo garantiza el teorema una única solución de $(x - 2)\,y'' + 3y = x$ con $y(0) = 1$, $y'(0) = 0$?
+
+:::solucion
+**Paso 1.** $a_2(x) = x - 2$, $a_0(x) = 3$ y $f(x) = x$ son continuas en todo $\mathbb{R}$.
+
+**Paso 2.** $a_2(x) = 0$ en $x = 2$. El intervalo más grande que contiene a $x_0 = 0$ sin tocar $x = 2$ es $(-\infty, 2)$.
+
+**Comprobación.** En $x = 2$ la ecuación queda $3y = 2$: deja de ser de segundo orden.
+
+**Respuesta:** $\boxed{(-\infty, 2)}$
+:::
+
+## Resumen
+
+- Una ecuación lineal de orden $n$ es homogénea si $f(x) = 0$; aquí "homogénea" significa solo eso.
+- Las soluciones de la homogénea se combinan: superposición.
+- Con coeficientes continuos y $a_n(x) \neq 0$, el problema de valor inicial tiene una sola solución.
+- La solución general es $y = y_c + y_p$.

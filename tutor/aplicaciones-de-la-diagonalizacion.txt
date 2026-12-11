@@ -1,0 +1,133 @@
+# Para qué sirve diagonalizar: potencias de una matriz
+
+En esta lección aprendes a calcular $A^k$ para un $k$ grande sin multiplicar $A$ por sí misma $k$ veces, y a usarlo para predecir hacia dónde va un proceso que se repite mes a mes.
+
+## La idea
+
+Elevar una matriz diagonal a una potencia es fácil: se eleva cada número de la diagonal. Elevar cualquier otra matriz es largo. Diagonalizar convierte lo segundo en lo primero.
+
+Además, escribir el punto de partida en la base de vectores propios dice qué pasa a largo plazo: cada parte se multiplica por su $\lambda$ en cada paso. Las partes con $|\lambda| < 1$ se van apagando y solo queda la que tiene $\lambda = 1$.
+
+## Cómo se escribe
+
+Si $P^{-1}AP = D$, entonces $A = PDP^{-1}$ y
+
+$$ A^k = PD^kP^{-1} $$
+
+porque en $A^k = (PDP^{-1})(PDP^{-1})\cdots(PDP^{-1})$ cada $P^{-1}P$ del medio es $I$. $D^k$ tiene en la diagonal $\lambda_1^k, \lambda_2^k, \dots$
+
+**Un proceso que se repite.** Si el estado del paso siguiente es $\vec{x}_{k+1} = A\vec{x}_k$, entonces $\vec{x}_k = A^k\vec{x}_0$. Si $\vec{x}_0 = c_1\vec{v}_1 + c_2\vec{v}_2$ con vectores propios, cada uno se multiplica por su valor en cada paso:
+
+$$ \vec{x}_k = c_1\lambda_1^k\vec{v}_1 + c_2\lambda_2^k\vec{v}_2 $$
+
+:::idea
+$A^k = PD^kP^{-1}$. Escribiendo el estado inicial en vectores propios, cada parte crece o se apaga según su $\lambda^k$.
+:::
+
+## Ejemplo guiado
+
+### Ejemplo 1. Una potencia alta
+
+**Enunciado.** Calcula $A^5$ para $A = \begin{bmatrix} 4 & -2 \\ 1 & 1 \end{bmatrix}$.
+
+**Paso 1.** Por "Matrices semejantes y diagonalización", ejemplo 1: $P = \begin{bmatrix} 1 & 2 \\ 1 & 1 \end{bmatrix}$, $D = \operatorname{diag}(2, 3)$. Con la fórmula de 2 × 2 de "Matriz inversa y la forma Ax = b": $P^{-1} = \begin{bmatrix} -1 & 2 \\ 1 & -1 \end{bmatrix}$.
+
+**Paso 2.** $D^5 = \operatorname{diag}(32, 243)$ y $PD^5 = \begin{bmatrix} 32 & 486 \\ 32 & 243 \end{bmatrix}$.
+
+**Paso 3.** $PD^5P^{-1} = \begin{bmatrix} -32 + 486 & 64 - 486 \\ -32 + 243 & 64 - 243 \end{bmatrix}$.
+
+**Comprobación.** La traza de $A^5$ debe ser $2^5 + 3^5 = 275$: $454 - 179 = 275$.
+
+**Respuesta:** $\boxed{A^5 = \begin{bmatrix} 454 & -422 \\ 211 & -179 \end{bmatrix}}$
+
+### Ejemplo 2. Clientes que se cambian de compañía
+
+**Enunciado.** Supón que en una ciudad hay dos compañías de internet. Cada mes, el 80 % de los clientes de la 1 se queda y el 20 % se pasa a la 2; de la 2 se queda el 70 % y el 30 % se pasa a la 1. Si hoy todos están en la 1, ¿cómo se reparten a los tres meses y a largo plazo?
+
+**Paso 1.** Con $\vec{x}_k$ = (fracción en la 1, fracción en la 2):
+
+$$ A = \begin{bmatrix} 0.8 & 0.3 \\ 0.2 & 0.7 \end{bmatrix} $$
+
+La columna $j$ dice a dónde van los clientes que salen de la compañía $j$, y la fila $i$, de dónde llegan los de la compañía $i$. Cada columna suma 1.
+
+**Paso 2.** Traza 1.5 y determinante $0.56 - 0.06 = 0.5$: $\lambda^2 - 1.5\lambda + 0.5 = (\lambda - 1)(\lambda - 0.5)$. Vectores propios: $(3, 2)$ para 1 y $(1, -1)$ para 0.5.
+
+**Paso 3.** $\vec{x}_0 = (1, 0) = \frac{1}{5}(3, 2) + \frac{2}{5}(1, -1)$, así que
+
+$$ \vec{x}_k = \tfrac{1}{5}(3, 2) + \tfrac{2}{5}(0.5)^k(1, -1) $$
+
+**Paso 4.** Con $k = 3$: $(0.6, 0.4) + 0.4 \cdot 0.125\,(1, -1) = (0.65, 0.35)$. Cuando $k$ crece, $(0.5)^k$ se va a 0 y queda $(0.6, 0.4)$.
+
+**Comprobación.** $A(0.6, 0.4) = (0.48 + 0.12,\ 0.12 + 0.28) = (0.6, 0.4)$: el reparto final ya no cambia.
+
+**Respuesta:** $\boxed{\text{3 meses: } 65\,\% \text{ y } 35\,\%;\ \text{largo plazo: } 60\,\% \text{ y } 40\,\%}$
+
+## Errores comunes
+
+:::cuidado
+- **Elevar $P$ y $P^{-1}$.** Solo se eleva $D$: $A^k = PD^kP^{-1}$, no $P^kD^kP^{-k}$.
+- **Confundir filas y columnas en la matriz del proceso.** Cada columna reparte lo que sale de un estado y suma 1. Si la armas por filas, los resultados salen mal.
+- **Olvidar que el estado final no depende de dónde empiezas.** En el ejemplo 2, cualquier reparto inicial termina en $(0.6, 0.4)$; solo cambia qué tan rápido.
+:::
+
+## En la práctica
+
+:::practica
+Procesos como el del ejemplo 2 se llaman cadenas de Markov, y se usan para estudiar desde el tránsito entre calles hasta cómo un buscador ordena páginas web. En todos, el estado a largo plazo es un vector propio de valor 1.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 2)
+
+Calcula $A^3$ para $A = \begin{bmatrix} 3 & 1 \\ 2 & 2 \end{bmatrix}$ con su diagonalización ("Matrices semejantes y diagonalización", ejercicio 1).
+
+:::solucion
+**Paso 1.** $P = \begin{bmatrix} 1 & 1 \\ -2 & 1 \end{bmatrix}$, $D = \operatorname{diag}(1, 4)$ y $\det(P) = 3$, así que $P^{-1} = \frac{1}{3}\begin{bmatrix} 1 & -1 \\ 2 & 1 \end{bmatrix}$.
+
+**Paso 2.** $PD^3 = \begin{bmatrix} 1 & 64 \\ -2 & 64 \end{bmatrix}$ y $PD^3P^{-1} = \frac{1}{3}\begin{bmatrix} 1 + 128 & -1 + 64 \\ -2 + 128 & 2 + 64 \end{bmatrix} = \frac{1}{3}\begin{bmatrix} 129 & 63 \\ 126 & 66 \end{bmatrix}$.
+
+**Comprobación.** Traza: $43 + 22 = 65 = 1^3 + 4^3$.
+
+**Respuesta:** $\boxed{A^3 = \begin{bmatrix} 43 & 21 \\ 42 & 22 \end{bmatrix}}$
+:::
+
+### Ejercicio 2 (nivel 2)
+
+Cada día, el 90 % de las bicicletas de la estación 1 se queda y el 10 % pasa a la 2; de la 2, el 80 % se queda y el 20 % pasa a la 1. ¿Cómo se reparten a largo plazo?
+
+:::solucion
+**Paso 1.** $A = \begin{bmatrix} 0.9 & 0.2 \\ 0.1 & 0.8 \end{bmatrix}$, con traza 1.7 y determinante $0.72 - 0.02 = 0.7$: valores 1 y 0.7.
+
+**Paso 2.** Para $\lambda = 1$: $A - I = \begin{bmatrix} -0.1 & 0.2 \\ 0.1 & -0.2 \end{bmatrix}$, así que $x = 2y$ y el vector es $(2, 1)$.
+
+**Paso 3.** Como fracciones que suman 1: $\left(\frac{2}{3}, \frac{1}{3}\right)$. La parte de $\lambda = 0.7$ se apaga.
+
+**Comprobación.** $A\left(\frac{2}{3}, \frac{1}{3}\right) = \left(\frac{1.8 + 0.2}{3}, \frac{0.2 + 0.8}{3}\right) = \left(\frac{2}{3}, \frac{1}{3}\right)$.
+
+**Respuesta:** $\boxed{\tfrac{2}{3} \text{ en la estación 1 y } \tfrac{1}{3} \text{ en la 2}}$
+:::
+
+### Ejercicio 3 (nivel 3)
+
+La sucesión $a_0 = 1$, $a_1 = 1$, $a_{k+1} = a_k + 2a_{k-1}$ empieza 1, 1, 3, 5, 11, 21, 43. Halla una fórmula para $a_n$ y calcula $a_{10}$.
+
+:::solucion
+**Paso 1.** Con $\vec{x}_k = (a_{k+1}, a_k)$: $\vec{x}_{k+1} = \begin{bmatrix} 1 & 2 \\ 1 & 0 \end{bmatrix}\vec{x}_k$ y $\vec{x}_0 = (1, 1)$.
+
+**Paso 2.** Traza 1 y determinante $-2$: $\lambda^2 - \lambda - 2 = (\lambda - 2)(\lambda + 1)$. Vectores: $(2, 1)$ para 2 y $(-1, 1)$ para $-1$.
+
+**Paso 3.** $(1, 1) = \frac{2}{3}(2, 1) + \frac{1}{3}(-1, 1)$, así que $\vec{x}_k = \frac{2}{3}\,2^k(2, 1) + \frac{1}{3}(-1)^k(-1, 1)$.
+
+**Paso 4.** $a_k$ es la segunda componente: $a_k = \frac{2^{k+1} + (-1)^k}{3}$.
+
+**Comprobación.** $a_0 = \frac{2 + 1}{3} = 1$, $a_3 = \frac{16 - 1}{3} = 5$ y $a_6 = \frac{128 + 1}{3} = 43$.
+
+**Respuesta:** $\boxed{a_n = \tfrac{2^{n+1} + (-1)^n}{3};\ a_{10} = 683}$
+:::
+
+## Resumen
+
+- Si $A = PDP^{-1}$, entonces $A^k = PD^kP^{-1}$, y $D^k$ eleva cada valor propio.
+- En un proceso $\vec{x}_{k+1} = A\vec{x}_k$, escribe $\vec{x}_0$ en vectores propios: cada parte se multiplica por $\lambda^k$.
+- Las partes con $|\lambda| < 1$ se apagan; a largo plazo manda el vector propio de valor 1.

@@ -1,0 +1,246 @@
+# Elementos diferenciales de longitud, área y volumen
+
+En esta lección aprendes a escribir el trozo muy pequeño que se suma en una integral cuando lo que recorres no es una recta, sino un círculo, la pared de un cilindro o el interior de una esfera. Es la pieza que falta para poder sumar carga repartida sobre cualquier forma.
+
+## La idea
+
+En la lección anterior, el trozo pequeño era siempre $dx$: un pedacito de recta. Pero en esta materia vas a sumar a lo largo de un círculo, sobre una superficie o dentro de un volumen. Para cada caso hace falta saber cuánto mide el trozo.
+
+Con distancias es fácil. Si avanzas un poquito en $x$, el trozo mide $dx$. Con ángulos hay una sorpresa: girar un poquito no siempre recorre lo mismo.
+
+:::analogia
+Piensa en un carrusel. El caballo de la orilla y el que está junto al centro giran el mismo ángulo en cada vuelta, pero el de la orilla recorre mucho más camino. Cuánto avanzas al girar depende de qué tan lejos estás del centro.
+:::
+
+Por eso, un ángulo pequeño $d\phi$ no es una longitud. Para convertirlo en longitud hay que multiplicarlo por la distancia al eje: el trozo de arco mide $r \cdot d\phi$. Esa $r$ que acompaña al ángulo es lo único nuevo de la lección, y aparece en todas las fórmulas de cilíndricas y esféricas.
+
+![Dos arcos con el mismo ángulo y distinto radio](fig-elementos-diferenciales-01.svg)
+<!-- FIGURA:
+Tipo: ilustración. Vista desde arriba: dos radios que salen de un mismo centro y dos arcos entre ellos.
+Elementos: un punto negro pequeño abajo a la izquierda: es el centro. Dos líneas rectas continuas que salen del centro hacia la derecha: una horizontal y otra inclinada 25 grados hacia arriba, las dos del mismo largo, unos tres cuartos del ancho de la figura. Dos arcos de línea continua con centro en el punto, cada uno entre las dos rectas: el arco interior, a un tercio del largo de las rectas, y el arco exterior, en el extremo de las rectas. Los dos arcos se destacan con doble línea. Un arco punteado muy cerca del centro, entre las dos rectas, que marca el ángulo.
+Valores: ninguno.
+Flechas: ninguna.
+Etiquetas: junto al arco punteado del ángulo, a su derecha, el texto "dφ". A la derecha del arco interior, el texto "arco corto". A la derecha del arco exterior, el texto "arco largo". Debajo de la recta horizontal, centrado, el texto "mismo ángulo, distinto recorrido".
+-->
+
+## Cómo se escribe
+
+Un trozo muy pequeño se llama **elemento diferencial**. Hay tres clases:
+
+- $d\ell$, elemento de longitud: un pedacito de línea.
+- $dS$, elemento de área: un pedacito de superficie. Es un rectángulo diminuto, y su área es el producto de sus dos lados.
+- $dv$, elemento de volumen: un pedacito de volumen. Es una cajita diminuta, y su volumen es el producto de sus tres lados.
+
+Todo sale de saber cuánto mide el pedacito de línea al cambiar cada coordenada.
+
+### Cuánto avanzas al cambiar cada coordenada
+
+| Sistema | Coordenada que cambia | Longitud del trozo |
+|---|---|---|
+| Cartesianas | $x$, $y$ o $z$ | $dx$, $dy$ o $dz$ |
+| Cilíndricas | $r$ | $dr$ |
+| Cilíndricas | $\phi$ | $r\,d\phi$ |
+| Cilíndricas | $z$ | $dz$ |
+| Esféricas | $r$ | $dr$ |
+| Esféricas | $\theta$ | $r\,d\theta$ |
+| Esféricas | $\phi$ | $r \sin\theta\,d\phi$ |
+
+En la última fila, el giro alrededor del eje $z$ se multiplica por la distancia al eje, que en esféricas es $r \sin\theta$.
+
+En estas fórmulas los ángulos van en radianes. Una vuelta completa es $2\pi$ y media vuelta es $\pi$.
+
+### Áreas y volúmenes que vas a usar
+
+Multiplicando dos de esos trozos sale un área, y multiplicando los tres, un volumen. Estos son los que aparecen en la materia:
+
+| Qué se recorre | Elemento |
+|---|---|
+| Tapa de un cilindro, o un disco | $dS = r\,dr\,d\phi$ |
+| Pared de un cilindro de radio $a$ | $dS = a\,d\phi\,dz$ |
+| Superficie de una esfera de radio $a$ | $dS = a^2 \sin\theta\,d\theta\,d\phi$ |
+| Interior de un cilindro | $dv = r\,dr\,d\phi\,dz$ |
+| Interior de una esfera | $dv = r^2 \sin\theta\,dr\,d\theta\,d\phi$ |
+
+En cartesianas no hay sorpresas: $dS = dx\,dy$ y $dv = dx\,dy\,dz$.
+
+![El elemento de área de un disco](fig-elementos-diferenciales-02.svg)
+<!-- FIGURA:
+Tipo: ilustración. Vista desde arriba de un disco con un pedacito de área destacado.
+Elementos: un círculo de línea continua, centrado, que ocupa dos tercios del ancho de la figura: es el borde del disco. Un punto negro pequeño en su centro. Dos líneas punteadas rectas que salen del centro hasta el borde: una a 20 grados sobre la horizontal derecha y otra a 40 grados. Dos arcos punteados con centro en el centro del disco, entre las dos líneas punteadas: uno a la mitad del radio y otro a tres cuartos del radio. La región encerrada entre las dos líneas y los dos arcos es el pedacito de área, y se destaca con su contorno en doble línea.
+Valores: ninguno.
+Flechas: ninguna.
+Etiquetas: fuera del disco, a la derecha del pedacito, el texto "dS", unido al pedacito por una línea punteada corta. Junto al lado recto del pedacito, el que va a lo largo del radio, el texto "dr". Junto a la esquina exterior del pedacito sobre la línea punteada de 40 grados, por fuera del pedacito y encima de esa línea, el texto "r dφ". Debajo del disco, centrado, el texto "dS = r dr dφ".
+-->
+
+![El elemento de área de la superficie de una esfera](fig-elementos-diferenciales-03.svg)
+<!-- FIGURA:
+Tipo: ilustración. Una esfera en perspectiva con un pedacito de su superficie destacado.
+Elementos: un círculo de línea continua, centrado: es el contorno de la esfera. Una elipse punteada horizontal, del mismo ancho que el círculo y aplastada, centrada en él: es el ecuador. Una línea punteada vertical que atraviesa el círculo de arriba abajo por su centro y sobresale un poco por arriba, terminada en punta: es el eje z. En la mitad superior derecha de la esfera, un pedacito de superficie con forma de rectángulo curvo pequeño, limitado por dos arcos que bajan desde el polo superior (dos meridianos cercanos) y dos arcos horizontales (dos paralelos cercanos). El pedacito se destaca con su contorno en doble línea.
+Valores: ninguno.
+Flechas: ninguna.
+Etiquetas: letra "z" junto a la punta del eje. Fuera de la esfera, a la derecha del pedacito, el texto "dS", unido al pedacito por una línea punteada corta. Junto al lado del pedacito que baja a lo largo del meridiano, el texto "a dθ". Junto al lado horizontal inferior del pedacito, el texto "a sin θ dφ". Debajo de la esfera, centrado, el texto "dS = a² sin θ dθ dφ", con el 2 como exponente.
+-->
+
+### Integrar con más de una variable
+
+Un área tiene dos elementos diferenciales y un volumen, tres. Aparecen entonces dos o tres signos de integral juntos. No es una operación nueva: se integra **una variable cada vez**, de dentro hacia fuera, y mientras integras una, todo lo que no depende de ella se trata como una constante.
+
+Por ejemplo, con dos variables:
+
+$$ \int_0^{2\pi} \int_0^{3} r\,dr\,d\phi $$
+
+Primero la de dentro, en $r$: $\dfrac{r^2}{2} \Big|_0^3 = 4.5$. Lo que queda es $\int_0^{2\pi} 4.5\,d\phi$, que es una constante por el largo del intervalo: $4.5 \cdot 2\pi = 9\pi$.
+
+Cuando lo que se integra es un producto en el que cada factor depende de una sola variable, puedes calcular cada integral por separado y multiplicar los resultados. Es lo que pasa casi siempre.
+
+### Dejar $\pi$ para el final
+
+$\pi$ se deja como letra durante todo el cálculo y se convierte en número solo en el último paso. Así no arrastras redondeos.
+
+:::idea
+El trozo pequeño de una integral depende del sistema de coordenadas. Un ángulo no es una longitud: hay que multiplicarlo por la distancia al eje. De ahí salen $r\,d\phi$ en cilíndricas, y $r\,d\theta$ y $r \sin\theta\,d\phi$ en esféricas.
+:::
+
+## Ejemplo guiado
+
+### Ejemplo 1. La longitud de un círculo
+
+**Enunciado.** Calcula con una integral la longitud de un círculo de radio 2 m.
+
+**Paso 1. Elige el elemento.** Recorres el círculo girando alrededor de su centro, así que cambia $\phi$ y el radio se queda fijo en 2 m. El trozo de arco es $d\ell = r\,d\phi$, con $r = 2\ \text{m}$.
+
+**Paso 2. Pon los límites.** Una vuelta completa va de $\phi = 0$ a $\phi = 2\pi$.
+
+$$ \int_0^{2\pi} 2\,d\phi $$
+
+**Paso 3. Calcula.** Es la integral de una constante. Se trabaja en metros.
+
+$$ \int_0^{2\pi} 2\,d\phi = 2 \cdot (2\pi - 0) = 4\pi \approx 12.57 \approx 12.6 $$
+
+**Comprobación.** La longitud de un círculo es $2\pi$ por el radio: $2\pi \cdot 2\ \text{m} = 4\pi\ \text{m}$. La integral reproduce la fórmula que ya conocías.
+
+**Respuesta:** $\boxed{12.6\ \text{m}}$
+
+### Ejemplo 2. El área de un disco
+
+**Enunciado.** Calcula con una integral el área de un disco de radio 3 m.
+
+**Paso 1. Elige el elemento.** Para cubrir el disco cambian $r$ y $\phi$. De la tabla, $dS = r\,dr\,d\phi$.
+
+**Paso 2. Pon los límites.** $r$ va del centro al borde, de 0 a 3. $\phi$ da la vuelta completa, de 0 a $2\pi$.
+
+$$ \int_0^{2\pi} \int_0^{3} r\,dr\,d\phi $$
+
+**Paso 3. Integra primero en $r$.**
+
+$$ \int_0^{3} r\,dr = \frac{r^2}{2} \Big|_0^3 = \frac{9}{2} - 0 = 4.5 $$
+
+**Paso 4. Integra después en $\phi$.** Lo que queda es una constante.
+
+$$ \int_0^{2\pi} 4.5\,d\phi = 4.5 \cdot 2\pi = 9\pi \approx 28.27 \approx 28.3 $$
+
+**Comprobación.** El área de un disco es $\pi$ por el radio al cuadrado: $\pi \cdot (3\ \text{m})^{2} = 9\pi\ \text{m}^2$. Coincide. Sin la $r$ que acompaña a $d\phi$ habría salido $3 \cdot 2\pi = 6\pi$, que no es el área de nada.
+
+**Respuesta:** $\boxed{28.3\ \text{m}^2}$
+
+## Errores comunes
+
+:::cuidado
+- **Olvidar la $r$ junto al ángulo.** $d\phi$ solo no es una longitud. Sin la $r$, el resultado ni siquiera tiene las unidades correctas.
+- **Integrar un ángulo en grados.** Los límites de un ángulo van en radianes: una vuelta es $2\pi$, no 360.
+- **Dar la vuelta dos veces en esféricas.** Para cubrir una esfera entera, $\theta$ va de 0 a $\pi$ y $\phi$ de 0 a $2\pi$. Si pones los dos hasta $2\pi$, cuentas la esfera dos veces.
+- **Sacar de la integral algo que depende de la variable.** En $\int r\,dr$, la $r$ no es constante: es justo lo que cambia.
+- **Convertir $\pi$ a número antes de tiempo.** Déjalo como letra hasta el último paso.
+:::
+
+## En la práctica
+
+:::practica
+Cuando una carga está repartida sobre un anillo, el pedacito de carga está en un pedacito de arco, $r\,d\phi$. Si está sobre un disco, en un pedacito $r\,dr\,d\phi$. Si llena una esfera, en un pedacito $r^2 \sin\theta\,dr\,d\theta\,d\phi$. Elegir bien el elemento es el primer paso de todos los cálculos de campo de la materia.
+
+Las dos tablas de esta lección son de consulta. No hace falta memorizarlas: lo que sí conviene recordar es por qué aparece la $r$.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+Calcula con una integral la longitud de un arco de radio 4 m que va de $\phi = 0^\circ$ a $\phi = 90^\circ$.
+
+:::solucion
+**Paso 1.** Elige el elemento. Solo cambia $\phi$, con el radio fijo en 4 m: $d\ell = r\,d\phi$.
+
+**Paso 2.** Pasa el límite a radianes. Si 180° son $\pi$, 90° son $\dfrac{\pi}{2}$.
+
+**Paso 3.** Calcula, en metros.
+
+$$ \int_0^{\pi/2} 4\,d\phi = 4 \cdot \frac{\pi}{2} = 2\pi \approx 6.283 \approx 6.28 $$
+
+**Comprobación.** Un arco de 90° es la cuarta parte de un círculo. El círculo entero mide $2\pi \cdot 4\ \text{m} = 8\pi\ \text{m}$, y su cuarta parte, $2\pi\ \text{m}$.
+
+**Respuesta:** $\boxed{6.28\ \text{m}}$
+:::
+
+### Ejercicio 2 (nivel 2)
+
+Calcula con una integral el área de la pared de un cilindro de radio 0.5 m y altura 2 m, sin contar las tapas.
+
+:::solucion
+**Paso 1.** Elige el elemento. Sobre la pared cambian $\phi$ y $z$, con el radio fijo. De la tabla, $dS = a\,d\phi\,dz$, con $a = 0.5\ \text{m}$.
+
+**Paso 2.** Pon los límites. $\phi$ da la vuelta completa, de 0 a $2\pi$, y $z$ recorre la altura, de 0 a 2.
+
+$$ \int_0^{2} \int_0^{2\pi} 0.5\,d\phi\,dz $$
+
+**Paso 3.** Integra primero en $\phi$.
+
+$$ \int_0^{2\pi} 0.5\,d\phi = 0.5 \cdot 2\pi = \pi $$
+
+**Paso 4.** Integra después en $z$.
+
+$$ \int_0^{2} \pi\,dz = \pi \cdot 2 = 2\pi \approx 6.283 \approx 6.28 $$
+
+**Comprobación.** Si cortas la pared a lo largo y la estiras, queda un rectángulo. Su base es la longitud del círculo, $2\pi \cdot 0.5\ \text{m} = \pi\ \text{m}$, y su altura, 2 m. El área es $2\pi\ \text{m}^2$.
+
+**Respuesta:** $\boxed{6.28\ \text{m}^2}$
+:::
+
+### Ejercicio 3 (nivel 3)
+
+Calcula con una integral el volumen de una esfera de radio 3 m.
+
+:::solucion
+**Paso 1.** Elige el elemento. Para llenar la esfera cambian las tres coordenadas. De la tabla, $dv = r^2 \sin\theta\,dr\,d\theta\,d\phi$.
+
+**Paso 2.** Pon los límites. $r$ va de 0 a 3, $\theta$ de 0 a $\pi$ y $\phi$ de 0 a $2\pi$.
+
+$$ \int_0^{2\pi} \int_0^{\pi} \int_0^{3} r^2 \sin\theta\,dr\,d\theta\,d\phi $$
+
+**Paso 3.** Cada factor depende de una sola variable, así que calculas las tres integrales por separado. La de $r$, con la regla de la potencia:
+
+$$ \int_0^{3} r^2\,dr = \frac{r^3}{3} \Big|_0^3 = 9 $$
+
+**Paso 4.** La de $\theta$ es de tabla: la integral de $\sin\theta$ es $-\cos\theta$. Recuerda que $\cos\pi = -1$ y $\cos 0 = 1$.
+
+$$ \int_0^{\pi} \sin\theta\,d\theta = -\cos\theta \Big|_0^{\pi} = (-\cos\pi) - (-\cos 0) = 1 + 1 = 2 $$
+
+**Paso 5.** La de $\phi$ es la de una constante.
+
+$$ \int_0^{2\pi} d\phi = 2\pi $$
+
+**Paso 6.** Multiplica los tres resultados.
+
+$$ 9 \cdot 2 \cdot 2\pi = 36\pi \approx 113.1 \approx 113 $$
+
+**Comprobación.** El volumen de una esfera es $\dfrac{4}{3}\pi$ por el radio al cubo: $\dfrac{4}{3}\pi \cdot 27\ \text{m}^3 = 36\pi\ \text{m}^3$. Coincide.
+
+**Respuesta:** $\boxed{113\ \text{m}^3}$
+:::
+
+## Resumen
+
+- Un elemento diferencial es el trozo muy pequeño que se suma en una integral: $d\ell$ de línea, $dS$ de superficie y $dv$ de volumen.
+- Un ángulo pequeño se convierte en longitud multiplicándolo por la distancia al eje: $r\,d\phi$.
+- Disco: $dS = r\,dr\,d\phi$. Esfera de radio $a$: $dS = a^2 \sin\theta\,d\theta\,d\phi$.
+- Cilindro: $dv = r\,dr\,d\phi\,dz$. Esfera: $dv = r^2 \sin\theta\,dr\,d\theta\,d\phi$.
+- Con varias variables se integra una cada vez, de dentro hacia fuera.

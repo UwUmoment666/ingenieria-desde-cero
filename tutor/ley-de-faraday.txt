@@ -1,0 +1,178 @@
+# Ley de Faraday
+
+Hasta ahora nada cambiaba en el tiempo: las cargas estaban quietas o las corrientes eran estacionarias. Desde esta lección, el campo magnético puede cambiar. Y cuando cambia, aparece algo nuevo: un voltaje que nadie conectó. Esa es la idea que hace funcionar los generadores y los transformadores.
+
+## La idea
+
+Conecta una espira a un amperímetro y acércale un imán. Mientras el imán se mueve, la aguja se desvía. Si el imán se detiene, aunque esté muy cerca, la aguja vuelve a cero. Si lo alejas, se desvía al otro lado.
+
+Lo que cuenta no es cuánto campo hay, sino cuánto cambia el flujo que atraviesa la espira. Un flujo quieto no hace nada. Un flujo que cambia empuja las cargas de la espira como lo haría una fuente.
+
+:::analogia
+Piensa en una puerta giratoria con un contador. El contador no marca nada por la gente que está parada dentro del edificio: solo marca cuando alguien entra o sale. La espira es ese contador, y lo que "entra o sale" es el flujo.
+:::
+
+![Un imán que se acerca a una espira](fig-ley-de-faraday-01.svg)
+<!-- FIGURA:
+Tipo: ilustración en dos dimensiones, vista de lado.
+Elementos: a la izquierda, un rectángulo horizontal de línea continua dividido en dos mitades por una línea vertical: el imán; en la mitad derecha, la letra "N"; en la izquierda, "S". A la derecha del imán, una espira vista de canto: un segmento vertical de doble línea. De la espira salen por abajo dos cables que bajan hasta un círculo con la letra "A" dentro: el amperímetro. Encima del imán, una flecha horizontal corta, separada del imán, que apunta hacia la derecha, hacia la espira.
+Valores: ninguno.
+Flechas: la flecha de encima del imán apunta hacia la derecha.
+Etiquetas: junto a la flecha de encima del imán, "se acerca". Junto a la espira, "espira".
+-->
+
+## Cómo se escribe
+
+### La ley de Faraday
+
+Una espira de $N$ vueltas, cada una atravesada por el mismo flujo $\Phi(t)$, tiene una fuerza electromotriz (fem)
+
+$$ \mathcal{E} = -N\,\frac{d\Phi}{dt} $$
+
+- $\mathcal{E}$ es la fem, en voltios (V).
+- $N$ es el número de vueltas.
+- $\dfrac{d\Phi}{dt}$ es el ritmo de cambio del flujo, en webers por segundo (Wb/s). Un Wb/s es lo mismo que un voltio.
+
+El ritmo de cambio se lee como en la lección "Corriente eléctrica" de Circuitos: cuánto cambia el flujo por cada segundo. Si sube al mismo ritmo, es el cambio total entre el tiempo que tarda.
+
+La fem se mide en un sentido de recorrido de la espira. Ese sentido y la normal $\hat{n}$ de la superficie van con la mano derecha, como en la lección "Ley de Ampère": los dedos en el sentido del recorrido y el pulgar en $\hat{n}$. El flujo se cuenta con esa misma $\hat{n}$.
+
+### La ley de Lenz
+
+El signo menos dice hacia dónde empuja la fem. Si el flujo crece, la fem sale negativa: empuja una corriente contra el sentido del recorrido. Esa corriente crea su propio campo, y ese campo va en contra del flujo que estaba creciendo.
+
+Dicho en palabras, es la ley de Lenz: la corriente inducida circula en el sentido que se opone al cambio del flujo. Si el flujo crece, la corriente lo frena. Si el flujo baja, la corriente lo sostiene.
+
+![El sentido de Lenz en una espira](fig-ley-de-faraday-02.svg)
+<!-- FIGURA:
+Tipo: ilustración en tres dimensiones, con los ejes de la sección 6 del 04b.
+Elementos: ejes x, y, z que nacen en el origen. Una circunferencia de línea continua en el plano xy, centrada en el origen: la espira. Tres flechas verticales paralelas que atraviesan la espira de abajo arriba: el campo. En el punto donde la circunferencia corta el eje +x, una flecha de corriente del 04 tangente a la circunferencia que apunta hacia −y: es el sentido horario visto desde +z.
+Valores: ninguno.
+Flechas: las tres flechas del campo apuntan en +z. La flecha de corriente, hacia −y.
+Etiquetas: junto a las flechas del campo, "B crece", con la B en cursiva y flecha encima. Junto a la flecha de corriente, "i inducida", con la i en cursiva. Los ejes con su letra.
+-->
+
+### Por qué tiene que haber un menos
+
+Si la corriente inducida reforzara el cambio, el flujo crecería más, la corriente también, y así sin fin: la espira sacaría energía de la nada. El menos es lo que impide eso. La energía que lleva la corriente inducida sale del trabajo de quien mueve el imán o hace cambiar la corriente que crea el campo.
+
+:::idea
+Un flujo que cambia induce una fem:
+
+$$ \mathcal{E} = -N\,\frac{d\Phi}{dt} $$
+
+con el sentido del recorrido y $\hat{n}$ ligados por la mano derecha. La corriente inducida se opone al cambio del flujo (ley de Lenz).
+:::
+
+## Ejemplo guiado
+
+### Ejemplo 1. Un campo que crece
+
+**Enunciado.** Una espira plana de 0.01 m² está en el plano $xy$. Un campo uniforme $\vec{B}$ en $+\hat{z}$ sube de 0 a 0.5 T en 20 ms, siempre al mismo ritmo. Calcula la fem y el sentido de la corriente. Repite con una espira de 40 vueltas.
+
+**Paso 1. El flujo,** con $\hat{n} = \hat{z}$: pasa de 0 a $0.5 \cdot 0.01 = 0.005$ Wb.
+
+**Paso 2. El ritmo de cambio:**
+
+$$ \frac{d\Phi}{dt} = \frac{0.005\ \text{Wb}}{0.02\ \text{s}} = 0.25\ \text{Wb/s} $$
+
+**Paso 3. La fem:** $\mathcal{E} = -0.25$ V. Su tamaño es 0.25 V.
+
+**Paso 4. El sentido.** Con $\hat{n} = \hat{z}$, el recorrido positivo es antihorario visto desde $+z$. La fem es negativa, así que la corriente va en sentido horario. Comprobación con Lenz: el flujo hacia $+z$ crece; la corriente horaria crea dentro un campo hacia $-z$, que se opone.
+
+**Paso 5. Con 40 vueltas:** $40 \cdot 0.25 = 10$ V.
+
+**Respuesta:** $\boxed{0.25\ \text{V}}$ con una vuelta y $\boxed{10\ \text{V}}$ con 40, con la corriente en sentido horario visto desde $+z$.
+
+### Ejemplo 2. Un flujo que baja
+
+**Enunciado.** Por un inductor de 50 vueltas, el flujo baja de 3 mWb a 1 mWb en 10 ms, al mismo ritmo. El inductor forma un circuito con 20 Ω en total. Calcula la fem y la corriente.
+
+**Paso 1. El ritmo de cambio:** $\dfrac{d\Phi}{dt} = \dfrac{0.001 - 0.003}{0.01} = -0.2$ Wb/s. Es negativo porque el flujo baja.
+
+**Paso 2. La fem:** $\mathcal{E} = -50 \cdot (-0.2) = 10$ V, positiva.
+
+**Paso 3. La corriente:** $I = \dfrac{10}{20} = 0.5$ A.
+
+**Comprobación.** La fem es positiva: la corriente va en el sentido del recorrido, y con la mano derecha crea un campo en el sentido de $\hat{n}$, el del flujo que se estaba perdiendo. Lo sostiene, como pide Lenz.
+
+**Respuesta:** $\boxed{\mathcal{E} = 10\ \text{V}}$ e $\boxed{I = 0.5\ \text{A}}$, en el sentido que refuerza el flujo.
+
+## Errores comunes
+
+:::cuidado
+- **Usar el flujo en vez de su cambio.** Un imán quieto dentro de un inductor no induce nada, por fuerte que sea.
+- **Olvidar las vueltas.** Cada vuelta suma su fem: con $N$ vueltas es $N$ veces más.
+- **Perder el signo.** Si el flujo baja, $\dfrac{d\Phi}{dt}$ es negativo. Fija primero $\hat{n}$ y el sentido del recorrido, y después calcula.
+- **Pensar que la corriente inducida va "en contra del campo".** Va en contra del cambio. Si el flujo baja, la corriente va a favor del campo.
+- **No pasar los milisegundos a segundos.** 20 ms son 0.02 s.
+:::
+
+## En la práctica
+
+:::practica
+Los cargadores inalámbricos de celular usan esta ley. Un inductor en la base lleva una corriente que cambia todo el tiempo; su flujo atraviesa otro inductor dentro del teléfono, y ahí aparece la fem que carga la batería. Si separas un poco el teléfono, llega menos flujo y la carga se vuelve más lenta.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+Una espira de 0.02 m² está de frente a un campo uniforme que sube de 0.2 T a 0.8 T en 0.1 s, al mismo ritmo. Calcula el tamaño de la fem.
+
+:::solucion
+**Paso 1.** El flujo cambia $(0.8 - 0.2) \cdot 0.02 = 0.012$ Wb.
+
+**Paso 2.** $\dfrac{d\Phi}{dt} = \dfrac{0.012}{0.1} = 0.12$ Wb/s.
+
+**Comprobación.** Con $N = 1$, el tamaño de la fem es el del ritmo de cambio.
+
+**Respuesta:** $\boxed{0.12\ \text{V}}$
+:::
+
+### Ejercicio 2 (nivel 2)
+
+Un inductor de 100 vueltas forma un circuito con 5 Ω en total. Su flujo sube de 0 a 4 mWb en 20 ms, al mismo ritmo. Calcula el tamaño de la fem y de la corriente, y di si la corriente refuerza o frena el flujo.
+
+:::solucion
+**Paso 1.** $\dfrac{d\Phi}{dt} = \dfrac{0.004}{0.02} = 0.2$ Wb/s.
+
+**Paso 2.** Tamaño de la fem: $100 \cdot 0.2 = 20$ V.
+
+**Paso 3.** $I = \dfrac{20}{5} = 4$ A.
+
+**Paso 4.** El flujo crece, así que la corriente lo frena.
+
+**Respuesta:** $\boxed{20\ \text{V}}$ y $\boxed{4\ \text{A}}$; la corriente frena el flujo.
+:::
+
+### Ejercicio 3 (nivel 3)
+
+En el inductor del ejercicio 2, el flujo sube de 0 a 4 mWb, pero ahora no se sabe cómo ni en cuánto tiempo.
+
+a) Muestra que la carga que pasa por el circuito no depende del tiempo.
+
+b) Calcula esa carga.
+
+:::solucion
+**Paso 1. En un pedazo corto de tiempo.** En un tiempo corto $dt$, la corriente es $i = \dfrac{\mathcal{E}}{R}$ y la carga que pasa es $dQ = i\,dt$. Su tamaño es
+
+$$ dQ = \frac{N}{R}\,\frac{d\Phi}{dt}\,dt = \frac{N}{R}\,d\Phi $$
+
+**Paso 2. Sumando,** como en la lección "Segundo teorema fundamental del cálculo" de Cálculo de una variable: los pedazos $d\Phi$ suman el cambio total del flujo, del valor inicial $\Phi_1$ al final $\Phi_2$. Entonces $Q = \dfrac{N\,(\Phi_2 - \Phi_1)}{R}$, y el tiempo no aparece.
+
+**Paso 3. El número:**
+
+$$ Q = \frac{100 \cdot 0.004}{5}\ \text{C} = 0.08\ \text{C} $$
+
+**Comprobación.** Con los 20 ms del ejercicio 2: $4\ \text{A} \cdot 0.02\ \text{s} = 0.08$ C.
+
+**Respuesta:** a) $Q = \dfrac{N\,(\Phi_2 - \Phi_1)}{R}$, sin el tiempo; b) $\boxed{Q = 0.08\ \text{C}}$.
+:::
+
+## Resumen
+
+- Un flujo magnético que cambia induce una fem: $\mathcal{E} = -N\,\dfrac{d\Phi}{dt}$, en voltios, con 1 Wb/s = 1 V.
+- El sentido del recorrido y la normal $\hat{n}$ van con la mano derecha.
+- La corriente inducida se opone al cambio del flujo: es la ley de Lenz, y es lo que hace que no salga energía de la nada.
+- La carga que pasa depende solo del cambio total del flujo, $Q = \dfrac{N\,(\Phi_2 - \Phi_1)}{R}$.

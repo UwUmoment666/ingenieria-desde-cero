@@ -1,0 +1,308 @@
+# Depurar paso a paso
+
+Con funciones y ciclos aparecen dos clases de errores más difíciles que los de la Unidad 1: el que ocurre dentro de una función que llamaste desde otro lado, y el que no da ningún mensaje porque el programa calcula mal en silencio. En esta lección aprendes a encontrar los dos. A eso se le llama **depurar**.
+
+## La idea
+
+Depurar es ir de lo que ves a la causa. Hay tres herramientas, de la más rápida a la más detallada:
+
+1. **El traceback.** Cuando el error ocurre dentro de una función, el mensaje tiene varios niveles: uno por cada llamada que estaba en curso. Se lee de abajo arriba: abajo está el error y la línea donde ocurrió; arriba, el camino de llamadas que llevó hasta ahí.
+2. **El `print` de control.** Cuando no hay mensaje, se añaden `print` provisionales que muestran las variables en el punto sospechoso, como una tabla de seguimiento que escribe el propio programa.
+3. **El depurador.** Una herramienta de IDLE que ejecuta el programa línea por línea y muestra las variables en cada paso.
+
+:::analogia
+Es como buscar por qué no hay luz en un cuarto. Primero lees lo que dice el tablero (el traceback). Si no dice nada, mides con el multímetro en algunos puntos (los `print`). Si todavía no está claro, sigues el cable tramo por tramo (el depurador).
+:::
+
+## Cómo se escribe
+
+### Un traceback con varios niveles
+
+En esta lección el programa se llama `programa.py`. En tu pantalla verás la ruta completa del archivo, con sus carpetas: es la misma información.
+
+```python
+def calcular_promedio(lista):
+    suma = 0
+    for valor in lista:
+        suma += valor
+    return suma / len(lista)
+
+
+print(calcular_promedio([]))
+```
+
+```salida
+Traceback (most recent call last):
+  File "programa.py", line 8, in <module>
+    print(calcular_promedio([]))
+          ~~~~~~~~~~~~~~~~~^^^^
+  File "programa.py", line 5, in calcular_promedio
+    return suma / len(lista)
+           ~~~~~^~~~~~~~~~~~
+ZeroDivisionError: division by zero
+```
+
+- **Abajo**, el error: división entre cero.
+- **El nivel de abajo**, `line 5, in calcular_promedio`: la línea donde ocurrió, dentro de la función.
+- **El nivel de arriba**, `line 8, in <module>`: la llamada que llevó ahí. `<module>` quiere decir el cuerpo principal del programa, fuera de toda función.
+
+La causa está en la línea 5, pero el arreglo puede ir en cualquiera de los dos niveles: que la función revise que la lista no esté vacía, o que nadie la llame con una lista vacía.
+
+### El depurador de IDLE
+
+En la ventana del intérprete de IDLE, el menú **Debug** tiene la opción **Debugger**. Al activarla se abre la ventana **Debug Control**, y desde ese momento el programa que ejecutes con Run Module se detiene antes de su primera línea. Sus botones:
+
+| Botón | Qué hace |
+|---|---|
+| Go | ejecuta hasta el final o hasta un punto de parada |
+| Step | ejecuta una línea; si es una llamada, entra a la función |
+| Over | ejecuta una línea; si es una llamada, la hace entera sin entrar |
+| Out | termina la función actual y vuelve a quien la llamó |
+| Quit | detiene el programa |
+
+Con la casilla **Locals** marcada, la ventana muestra las variables y sus valores en cada paso.
+
+![Ventana Debug Control de IDLE](fig-depuracion-paso-a-paso-01.svg)
+<!-- FIGURA:
+Tipo: ilustración, ventana de programa, ancho 340.
+Elementos: un rectángulo con el título "Debug Control" arriba. Debajo del título, una fila de cinco botones rectangulares pequeños con los textos Go, Step, Over, Out y Quit. Debajo, una fila de cuatro casillas con los textos Stack, Source, Locals y Globals; la casilla Locals marcada. Debajo, una franja con el texto en letra monoespaciada: programa.py:4: suma += valor. Abajo, un recuadro con el título Locals y dentro, en letra monoespaciada, en tres líneas: lista [80, 70, 90]; suma 80; valor 70.
+Valores: los del recuadro Locals.
+Flechas: ninguna.
+Etiquetas: ninguna además de los textos de la ventana.
+-->
+
+:::idea
+Un traceback de varios niveles se lee de abajo arriba: el error, la línea donde ocurrió y, más arriba, las llamadas que llevaron ahí. Si no hay mensaje, `print` de control con las variables sospechosas. El depurador de IDLE (Debug > Debugger) ejecuta línea por línea con Step y Over y muestra las variables.
+:::
+
+## Ejemplo guiado
+
+**Enunciado.** Esta función debería dar el promedio de una lista, pero con `[80, 70, 90]` da 53.33 en lugar de 80. No hay ningún mensaje de error. Encuentra la causa y arréglala.
+
+```python
+def calcular_promedio(lista):
+    suma = 0
+    for i in range(1, len(lista)):
+        suma += lista[i]
+    return suma / len(lista)
+
+
+print(calcular_promedio([80, 70, 90]))
+```
+
+```salida
+53.333333333333336
+```
+
+**Paso 1. Qué está mal.** $53.33 \cdot 3 = 160$: la suma salió 160, no 240. Falta un 80.
+
+**Paso 2. `print` de control.** Se muestra cada valor que se suma:
+
+```python
+def calcular_promedio(lista):
+    suma = 0
+    for i in range(1, len(lista)):
+        print(f"control: i={i} valor={lista[i]}")
+        suma += lista[i]
+    return suma / len(lista)
+
+
+print(calcular_promedio([80, 70, 90]))
+```
+
+```salida
+control: i=1 valor=70
+control: i=2 valor=90
+53.333333333333336
+```
+
+El ciclo empieza en el índice 1: el primer elemento, de índice 0, nunca se suma. Con el depurador se ve lo mismo: con Step, `i` vale 1 en la primera vuelta.
+
+**Paso 3. El arreglo.** El `range` empieza en 0, o mejor, se recorre la lista directamente. Y el `print` de control se borra:
+
+```python
+def calcular_promedio(lista):
+    suma = 0
+    for valor in lista:
+        suma += valor
+    return suma / len(lista)
+
+
+print(calcular_promedio([80, 70, 90]))
+```
+
+```salida
+80.0
+```
+
+**Comprobación.** $(80 + 70 + 90)/3 = 240/3 = 80$.
+
+**Respuesta:** el `range(1, ...)` se saltaba el primer elemento.
+
+## Errores comunes
+
+:::cuidado
+- **Leer solo la primera línea del traceback.** La información útil está abajo: el tipo de error y la línea donde ocurrió.
+- **Corregir el síntoma y no la causa.** Multiplicar el resultado por 1.5 para que dé 80 "arregla" un caso y rompe todos los demás.
+- **Dejar los `print` de control en el programa terminado.** Bórralos al encontrar el error.
+- **Cambiar varias cosas a la vez.** Si funciona, no sabes cuál era el error; si no, no sabes cuál lo empeoró. Un cambio, una prueba.
+:::
+
+## En la práctica
+
+:::practica
+Los programadores pasan más tiempo depurando que escribiendo. La costumbre que más ayuda es la de la Unidad 3: funciones pequeñas con pruebas de `assert`. Un error en una función de cinco líneas se encuentra rápido; uno en un programa de cien líneas sin funciones, no.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+Este programa se detiene con el mensaje de abajo. Léelo y responde: ¿qué tipo de error es?, ¿en qué función y en qué línea ocurrió?, ¿desde qué línea se llamó a esa función?
+
+```python
+def calcular_total(precios):
+    suma = 0
+    for precio in precios:
+        suma += precio
+    return suma
+
+
+precios = [2.5, "3.0", 1.25]
+total = calcular_total(precios)
+print(total)
+```
+
+```salida
+Traceback (most recent call last):
+  File "programa.py", line 9, in <module>
+    total = calcular_total(precios)
+  File "programa.py", line 4, in calcular_total
+    suma += precio
+TypeError: unsupported operand type(s) for +=: 'float' and 'str'
+```
+
+:::solucion
+**Paso 1.** La última línea: `TypeError`, al intentar `+=` entre un flotante y una cadena.
+
+**Paso 2.** El nivel de abajo: ocurrió en la línea 4, dentro de `calcular_total`, en `suma += precio`.
+
+**Paso 3.** El nivel de arriba: la función se llamó desde la línea 9, en el cuerpo principal. Aquí Python no puso marcas `^` debajo de las líneas; según el caso las pone o no, y no cambian cómo se lee el mensaje.
+
+**Comprobación.** El mensaje dice que `precio` era una cadena: en la lista, `"3.0"` va entre comillas. En la primera vuelta `suma` pasó a 2.5, y en la segunda falló.
+
+**Respuesta:** `TypeError` en la línea 4 de `calcular_total`, llamada desde la línea 9; el arreglo es escribir `3.0` sin comillas.
+:::
+
+### Ejercicio 2 (nivel 2)
+
+Esta función debería contar cuántos números de 1 a `n` son múltiplos de 3. Con `n = 9` debería dar 3 (el 3, el 6 y el 9), pero da 2. Haz la tabla de seguimiento y encuentra el error.
+
+```python
+def contar_multiplos_de_3(n):
+    cantidad = 0
+    for k in range(1, n):
+        if k % 3 == 0:
+            cantidad += 1
+    return cantidad
+
+
+print(contar_multiplos_de_3(9))
+```
+
+```salida
+2
+```
+
+:::solucion
+**Paso 1.** La tabla, solo con los `k` que suman:
+
+| `k` | `k % 3` | `cantidad` |
+|---|---|---|
+| 3 | 0 | 1 |
+| 6 | 0 | 2 |
+
+El último `k` es 8: el 9 nunca se revisa.
+
+**Paso 2.** `range(1, n)` no incluye `n`. Tiene que ser `range(1, n + 1)`:
+
+```python
+def contar_multiplos_de_3(n):
+    cantidad = 0
+    for k in range(1, n + 1):
+        if k % 3 == 0:
+            cantidad += 1
+    return cantidad
+
+
+print(contar_multiplos_de_3(9))
+```
+
+```salida
+3
+```
+
+**Comprobación.** De 1 a 9 hay $9 // 3 = 3$ múltiplos de 3.
+
+**Respuesta:** el `range` se quedaba corto en uno; es `range(1, n + 1)`.
+:::
+
+### Ejercicio 3 (nivel 3)
+
+Este programa tiene dos errores: uno lo detiene y otro hace que, una vez arreglado el primero, el resultado salga mal. Debe mostrar el voltaje promedio de las lecturas, 4.95 V. Encuéntralos y arréglalos.
+
+```python
+def calcular_promedio(lecturas):
+    suma = 0
+    for lectura in lecturas:
+        suma = lectura
+    return suma / len(lecturas)
+
+
+datos = [5.1, 4.8, 5.0, 4.9]
+print(f"{calcular_promedio(dato):.2f} V")
+```
+
+```salida
+Traceback (most recent call last):
+  File "programa.py", line 9, in <module>
+    print(f"{calcular_promedio(dato):.2f} V")
+                               ^^^^
+NameError: name 'dato' is not defined. Did you mean: 'datos'?
+```
+
+:::solucion
+**Paso 1. El que lo detiene.** El traceback tiene un solo nivel: el error está en el cuerpo principal, línea 9. `dato` no existe; la lista se llama `datos`, y Python lo sugiere.
+
+**Paso 2. El que no da mensaje.** Con `datos`, el programa muestra `1.23 V`. La suma no acumula: `suma = lectura` reemplaza en lugar de sumar, así que al final `suma` es la última lectura, 4.9, y $4.9/4 = 1.225$.
+
+**Paso 3. Los dos arreglos.**
+
+```python
+def calcular_promedio(lecturas):
+    suma = 0
+    for lectura in lecturas:
+        suma += lectura
+    return suma / len(lecturas)
+
+
+datos = [5.1, 4.8, 5.0, 4.9]
+print(f"{calcular_promedio(datos):.2f} V")
+```
+
+```salida
+4.95 V
+```
+
+**Comprobación.** $(5.1 + 4.8 + 5.0 + 4.9)/4 = 19.8/4 = 4.95$.
+
+**Respuesta:** `dato` por `datos`, y `suma = lectura` por `suma += lectura`.
+:::
+
+## Resumen
+
+- Depurar es ir del síntoma a la causa.
+- Un traceback de varios niveles se lee de abajo arriba: el error, la línea donde ocurrió y las llamadas que llevaron ahí; `<module>` es el cuerpo principal.
+- Sin mensaje, `print` de control con las variables sospechosas, que se borran al terminar.
+- El depurador de IDLE (Debug > Debugger) ejecuta línea por línea: Step entra a las funciones, Over no, Out sale, Go sigue.
+- Un cambio, una prueba.

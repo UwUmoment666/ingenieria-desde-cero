@@ -1,0 +1,128 @@
+# Población, muestra y tipos de variables
+
+La estadística empieza con una pregunta sobre un grupo grande: qué fracción de los resistores de un día salió defectuosa, cuánto dura en promedio una batería. Casi nunca puedes revisar el grupo entero, así que revisas una parte y sacas conclusiones. En esta lección aprendes a nombrar el grupo, la parte y lo que mides en cada elemento.
+
+## La idea
+
+La **población** es el grupo completo sobre el que quieres saber algo: todos los resistores que fabricó una línea hoy. La **muestra** es la parte de la población que de verdad miras: los 40 resistores que sacaste para medir. Revisar la población entera se llama **censo**.
+
+Se toma una muestra porque el censo cuesta demasiado, toma demasiado tiempo o es imposible. A veces medir destruye lo que mides: para saber cuánto dura un foco hay que dejarlo encendido hasta que se queme.
+
+:::analogia
+Para saber si una olla de sopa está salada no te la tomas entera: pruebas una cucharada. La olla es la población y la cucharada es la muestra. Si revolviste bien, la cucharada dice cómo está toda la olla.
+:::
+
+Un número que describe a la población se llama **parámetro**; el mismo número calculado con la muestra se llama **estadístico**. La proporción de defectuosos de todo el día es un parámetro, y casi nunca la conoces. La proporción de defectuosos entre los 40 es un estadístico, y la usas para estimar el parámetro. En la Unidad 4 verás con cuidado qué tan cerca suele quedar uno del otro.
+
+![Población y muestra](fig-poblacion-muestra-y-variables-01.svg)
+<!-- FIGURA:
+Tipo: ilustración, ancho 340.
+Elementos: un rectángulo grande de línea continua que ocupa casi todo el ancho, con unos 60 puntos pequeños repartidos sin orden por dentro. Dentro del rectángulo, abajo a la derecha, un círculo de línea continua que encierra 8 de esos puntos. Los 8 puntos de dentro del círculo son llenos; los demás, vacíos (solo el contorno).
+Valores: ninguno.
+Flechas: ninguna.
+Etiquetas: "población" arriba a la izquierda, dentro del rectángulo. "muestra" debajo del círculo, dentro del rectángulo. Debajo del rectángulo, centrado, dos renglones: arriba "población: N elementos" y debajo "muestra: n elementos", con N y n en cursiva.
+-->
+
+Lo que mides en cada elemento es una **variable**: el color del encapsulado, la resistencia en ohmios. Las variables son de dos clases:
+
+- **Cualitativas**: el resultado es una categoría, una palabra. Si las categorías no tienen orden, la variable es **nominal** (color, marca). Si tienen un orden natural, es **ordinal** (calidad baja, media, alta).
+- **Cuantitativas**: el resultado es un número que mide o cuenta. Si cuenta y solo puede tomar valores sueltos (0, 1, 2, ...), es **discreta**. Si mide y puede tomar cualquier valor dentro de un intervalo, es **continua**.
+
+## Cómo se escribe
+
+El número de elementos de la población se escribe $N$ y el de la muestra, $n$. En una muestra, los datos de una variable se escriben $x_1, x_2, \dots, x_n$: $x_1$ es el dato del primer elemento y $x_n$ el del último.
+
+| Tipo | Clase | Ejemplo |
+|---|---|---|
+| Cualitativa | Nominal | Color del encapsulado |
+| Cualitativa | Ordinal | Calidad A, B o C |
+| Cuantitativa | Discreta | Soldaduras defectuosas |
+| Cuantitativa | Continua | Resistencia medida |
+
+:::idea
+La población es el grupo completo y la muestra la parte que mides. Una variable es cualitativa si da categorías (nominal sin orden, ordinal con orden) y cuantitativa si da números (discreta si cuenta, continua si mide).
+:::
+
+## Ejemplo guiado
+
+**Enunciado.** Una línea fabrica 5000 resistores al día. Al final del día se toman 40 al azar y de cada uno se anota el color del encapsulado, su clase de calidad (A, B o C), el número de soldaduras defectuosas y la resistencia medida en ohmios. Di cuál es la población, cuál la muestra, un parámetro y un estadístico, y clasifica las cuatro variables. (Datos inventados para el ejemplo.)
+
+**Paso 1. Población y muestra.** La población son los 5000 resistores del día ($N = 5000$). La muestra son los 40 que se midieron ($n = 40$).
+
+**Paso 2. Parámetro y estadístico.** La proporción de resistores de clase C entre los 5000 es un parámetro: describe a la población y no se conoce. La proporción de clase C entre los 40 es un estadístico: se calcula con la muestra.
+
+**Paso 3. Las variables.** El color da categorías sin orden: cualitativa nominal. La clase A, B o C da categorías con orden: cualitativa ordinal. Las soldaduras defectuosas se cuentan (0, 1, 2, ...): cuantitativa discreta. La resistencia se mide y puede valer 99.7 Ω o 100.13 Ω: cuantitativa continua.
+
+**Comprobación.** Para cada variable cuantitativa, pregúntate si tiene sentido un valor intermedio. "1.5 soldaduras defectuosas" no tiene sentido, así que es discreta; "100.25 Ω" sí, así que es continua.
+
+**Respuesta:** población: los 5000 resistores; muestra: los 40 medidos; parámetro: la proporción de clase C del día; estadístico: la proporción de clase C de los 40. Color: nominal; clase: ordinal; soldaduras: discreta; resistencia: continua.
+
+## Errores comunes
+
+:::cuidado
+- **Creer que todo número es cuantitativo.** Un código postal, un número de cédula o el número de un aula son etiquetas: no tiene sentido sumarlos ni promediarlos. Son cualitativas nominales.
+- **Confundir parámetro con estadístico.** El parámetro es de la población y casi nunca se conoce; el estadístico sale de la muestra y cambia si tomas otra muestra.
+- **Llamar discreta a una variable continua porque la redondeas.** Si anotas la resistencia con un decimal, igual es continua: el redondeo es del instrumento, no de la variable.
+- **Llamar población a "todas las personas".** La población es la que fija la pregunta: los resistores de hoy, no todos los resistores del mundo.
+:::
+
+## En la práctica
+
+:::practica
+Antes de calcular cualquier cosa, decide el tipo de cada variable, porque eso elige las herramientas: una variable cualitativa se resume con conteos y barras ("Tablas de frecuencias"), y una cuantitativa con medias, desviaciones e histogramas. En la Unidad 4 vuelve la pareja parámetro y estadístico, y en la Unidad 5 aprenderás a decir qué tan lejos puede estar uno del otro.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+Clasifica cada variable: (a) la marca de un celular; (b) la talla de una camiseta (S, M, L); (c) el número de llamadas que recibe una central en una hora; (d) el tiempo que tarda en cargarse una batería; (e) el código postal de una dirección.
+
+:::solucion
+**Paso 1.** (a) Categorías sin orden: cualitativa nominal. (b) Categorías con orden (S < M < L): cualitativa ordinal.
+
+**Paso 2.** (c) Se cuenta: cuantitativa discreta. (d) Se mide y puede tomar cualquier valor: cuantitativa continua.
+
+**Paso 3.** (e) Son números, pero son una etiqueta: promediar dos códigos postales no da nada útil. Cualitativa nominal.
+
+**Comprobación.** Solo (c) y (d) admiten sumas o promedios con sentido, y solo (d) admite valores intermedios cualesquiera.
+
+**Respuesta:** (a) nominal; (b) ordinal; (c) discreta; (d) continua; (e) nominal.
+:::
+
+### Ejercicio 2 (nivel 2)
+
+Una facultad tiene 4200 estudiantes. Se encuesta a 300 elegidos al azar y el 63 % de ellos dice que llega en bus. Di cuál es la población, cuál la muestra, cuál es el parámetro que interesa y cuál el estadístico. (Datos inventados.)
+
+:::solucion
+**Paso 1.** Población: los 4200 estudiantes de la facultad ($N = 4200$). Muestra: los 300 encuestados ($n = 300$).
+
+**Paso 2.** El parámetro es la proporción de los 4200 que llega en bus, que no se conoce. El estadístico es la proporción entre los 300: 0.63.
+
+**Comprobación.** El 63 % sale de contar respuestas de los 300, así que es de la muestra; si se encuestara a otros 300, saldría un número un poco distinto, y eso es lo que le pasa a un estadístico.
+
+**Respuesta:** población: 4200 estudiantes; muestra: 300; parámetro: proporción de toda la facultad que llega en bus; estadístico: 0.63.
+:::
+
+### Ejercicio 3 (nivel 3)
+
+Un fabricante quiere saber cuántas horas dura en promedio un foco de un lote de 2000. ¿Por qué no puede hacer un censo? ¿Qué variable mide y de qué tipo es? Si decide anotar solo si cada foco duró más de 1000 horas o no, ¿de qué tipo es esa nueva variable?
+
+:::solucion
+**Paso 1.** Para medir cuánto dura un foco hay que dejarlo encendido hasta que se queme. Un censo quemaría los 2000 focos y no quedaría nada que vender: la prueba es destructiva, así que se usa una muestra.
+
+**Paso 2.** La variable es la duración en horas: se mide y puede valer 1032.6 h, así que es cuantitativa continua.
+
+**Paso 3.** "Duró más de 1000 horas: sí o no" da dos categorías. Es cualitativa con dos categorías, también llamada binaria, y se trabaja como nominal: se cuentan los "sí" y los "no".
+
+**Comprobación.** Con la duración puedes calcular un promedio; con "sí o no" solo puedes contar cuántos dijeron "sí", que es lo que se hace con una variable cualitativa.
+
+**Respuesta:** no hay censo porque medir destruye el foco; la duración es cuantitativa continua; "más de 1000 h, sí o no" es cualitativa binaria, que se trata como nominal.
+:::
+
+## Resumen
+
+- La población es el grupo completo ($N$ elementos) y la muestra la parte que mides ($n$ elementos).
+- Un parámetro describe a la población; un estadístico, a la muestra.
+- Cualitativa: nominal (sin orden) u ordinal (con orden). Cuantitativa: discreta (cuenta) o continua (mide).
+- Un número que es solo una etiqueta, como un código postal, es cualitativo.

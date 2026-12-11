@@ -1,0 +1,146 @@
+# Aplicaciones de la integral triple
+
+Ya sabes calcular integrales triples en cartesianas, cilíndricas y esféricas. En esta lección las usas para describir un sólido real: cuánto pesa, dónde está su punto de equilibrio y cuánto le cuesta empezar a girar.
+
+## La idea
+
+Es la misma integral triple con distintas funciones dentro. Si un sólido $E$ tiene densidad $\rho(x, y, z)$, en kg/m³, una cajita de volumen $dV$ tiene masa $\rho\,dV$. Con eso:
+
+- **Volumen:** $V = \iiint_E 1\,dV$.
+- **Masa:** $m = \iiint_E \rho\,dV$.
+- **Centro de masa:** $\bar{x} = \dfrac{1}{m}\iiint_E x\rho\,dV$, y lo mismo para $\bar{y}$ y $\bar{z}$. Es el de la lección "Masa y centro de masa con integrales dobles" con una coordenada más.
+- **Momento de inercia respecto del eje $z$:** $I_z = \iiint_E (x^2 + y^2)\rho\,dV$. Cada cajita pesa su masa por el cuadrado de su distancia al eje, que es $x^2 + y^2$. Se mide en kg·m².
+
+En esta lección $\rho$ es siempre la densidad. Por eso aquí no se usan esféricas, cuya distancia al origen también se llama $\rho$: los sólidos redondos se hacen en cilíndricas.
+
+:::analogia
+Piensa en hacer girar una silla de oficina vacía y después con los brazos estirados sosteniendo dos botellas. Con las botellas lejos del eje cuesta mucho más arrancar el giro, aunque la masa extra sea poca. El momento de inercia cuenta la masa, pero sobre todo lo lejos que está del eje.
+:::
+
+## Atajos que ahorran cuentas
+
+- **Simetría.** Si el sólido y la densidad son simétricos respecto de un plano, el centro de masa está en ese plano. Un sólido con eje $z$ y densidad que solo depende de $r$ o de $z$ tiene $\bar{x} = \bar{y} = 0$.
+- **Densidad constante.** Se cancela en $\bar{x}$, $\bar{y}$ y $\bar{z}$: el centro de masa solo depende de la forma.
+- **Comprobar con fórmulas conocidas.** El momento de inercia de un cilindro macizo uniforme respecto de su eje es $\dfrac{1}{2} m R^2$; el centro de masa de un cono uniforme está a tres cuartos de la altura, contando desde la punta.
+
+:::idea
+Volumen, masa, centro de masa y momento de inercia son la misma integral triple con distinta función: $1$, $\rho$, $x\rho$ (y sus parejas) y $(x^2 + y^2)\rho$. La simetría y las coordenadas adecuadas ahorran casi todo el trabajo.
+:::
+
+## Ejemplo guiado
+
+### Ejemplo 1. Un cubo más denso arriba
+
+**Enunciado.** Un cubo de lado 1 m ocupa $[0, 1]^3$ (el cubo de lado 1 con una esquina en el origen) y su densidad es $\rho = 100(1 + z)$ kg/m³. Halla su masa y su centro de masa.
+
+**Paso 1. Masa.** $m = \int_0^1 \int_0^1 \int_0^1 100(1 + z)\,dz\,dy\,dx = 100 \cdot \dfrac{3}{2} = 150$ kg.
+
+**Paso 2. Simetría.** La densidad no depende de $x$ ni de $y$: $\bar{x} = \bar{y} = \dfrac{1}{2}$.
+
+**Paso 3. $\bar{z}$.** $\iiint z\rho\,dV = 100\int_0^1 (z + z^2)\,dz = 100\left(\dfrac{1}{2} + \dfrac{1}{3}\right) = \dfrac{250}{3}$, y $\bar{z} = \dfrac{250/3}{150} = \dfrac{5}{9} \approx 0.556$ m.
+
+**Comprobación.** El cubo es más denso arriba, así que $\bar{z}$ pasa de 0.5, pero poco: la densidad solo va de 100 a 200.
+
+**Respuesta:** $\boxed{m = 150 \text{ kg}, \quad (\bar{x}, \bar{y}, \bar{z}) = \left(\dfrac{1}{2}, \dfrac{1}{2}, \dfrac{5}{9}\right) \text{ m}}$
+
+### Ejemplo 2. El momento de inercia de un cilindro
+
+**Enunciado.** Un cilindro macizo de radio 0.5 m y altura 2 m, con su eje sobre el eje $z$, tiene densidad $\rho = 800$ kg/m³. Halla $I_z$.
+
+**Paso 1. En cilíndricas.** $x^2 + y^2 = r^2$ y $dV = r\,dz\,dr\,d\theta$, con $0 \le r \le 0.5$, $0 \le z \le 2$.
+
+**Paso 2. Integrar.**
+
+$$ I_z = \int_0^{2\pi} \int_0^{0.5} \int_0^2 800\,r^2 \cdot r\,dz\,dr\,d\theta = 800 \cdot 2\pi \cdot 2 \cdot \frac{0.5^4}{4} = 50\pi \approx 157.1 \text{ kg·m}^2 $$
+
+**Comprobación.** La masa es $800 \cdot \pi \cdot 0.5^2 \cdot 2 = 400\pi$ kg, y $\dfrac{1}{2} m R^2 = \dfrac{1}{2} \cdot 400\pi \cdot 0.25 = 50\pi$, la fórmula de Física: Mecánica.
+
+**Respuesta:** $\boxed{I_z = 50\pi \approx 157.1 \text{ kg·m}^2}$
+
+## Errores comunes
+
+:::cuidado
+- **Usar la distancia al origen en $I_z$.** La distancia al eje $z$ es $\sqrt{x^2 + y^2}$, no $\sqrt{x^2 + y^2 + z^2}$. En $I_z$ va $x^2 + y^2$.
+- **Olvidar dividir entre la masa.** $\iiint z\rho\,dV$ es un momento, no el centro de masa: falta dividir entre $m$.
+- **Unidades del momento de inercia.** Masa por distancia al cuadrado: kg·m², no kg·m.
+:::
+
+## En la práctica
+
+:::practica
+Los ingenieros calculan así cuánto cuesta acelerar el giro de un volante de inercia, un rotor o una rueda, y dónde apoyar una pieza para que no se vuelque. En Física: Mecánica, la lección "Momento de inercia por integración" hace los casos más simples con una sola integral; si quieres comparar, léela.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+Halla la masa de un cubo que ocupa $[0, 2]^3$, en m, con densidad $\rho = 3x$ kg/m³.
+
+:::solucion
+**Paso 1.** $\int_0^2 \int_0^2 \int_0^2 3x\,dx\,dy\,dz = 3 \cdot 2 \cdot 2 \cdot 2 = 24$, porque $\int_0^2 x\,dx = 2$.
+
+**Respuesta:** $\boxed{m = 24 \text{ kg}}$
+:::
+
+### Ejercicio 2 (nivel 2)
+
+Halla el centro de masa de una media bola maciza de radio 1 m, $x^2 + y^2 + z^2 \le 1$ con $z \ge 0$, de densidad constante. Hazlo en cilíndricas.
+
+:::solucion
+**Paso 1.** Por simetría, $\bar{x} = \bar{y} = 0$. La densidad se cancela.
+
+**Paso 2.** Volumen: la mitad de la bola, $\dfrac{2\pi}{3}$.
+
+**Paso 3.** En cilíndricas, $z$ va de 0 a $\sqrt{1 - r^2}$: $\iiint z\,dV = \int_0^{2\pi} \int_0^1 \dfrac{1 - r^2}{2}\,r\,dr\,d\theta = 2\pi \cdot \dfrac{1}{2}\left(\dfrac{1}{2} - \dfrac{1}{4}\right) = \dfrac{\pi}{4}$.
+
+**Paso 4.** $\bar{z} = \dfrac{\pi/4}{2\pi/3} = \dfrac{3}{8}$ m.
+
+**Comprobación.** Coincide con el ejercicio 3 de la lección "Integral triple en coordenadas esféricas", que dio $\dfrac{\pi}{4}$ para la misma integral.
+
+**Respuesta:** $\boxed{(\bar{x}, \bar{y}, \bar{z}) = \left(0, 0, \dfrac{3}{8}\right) \text{ m}}$
+:::
+
+### Ejercicio 3 (nivel 2)
+
+Halla $I_z$ de un cubo que ocupa $[0, 1]^3$, en m, con densidad $\rho = 1000$ kg/m³.
+
+:::solucion
+**Paso 1.** $I_z = 1000\iiint (x^2 + y^2)\,dV = 1000\left(\dfrac{1}{3} + \dfrac{1}{3}\right) = \dfrac{2000}{3}$, porque $\iiint x^2\,dV = \int_0^1 x^2\,dx = \dfrac{1}{3}$ y lo mismo con $y^2$.
+
+**Respuesta:** $\boxed{I_z = \dfrac{2000}{3} \approx 666.7 \text{ kg·m}^2}$
+:::
+
+### Ejercicio 4 (nivel 2)
+
+Halla la masa del sólido bajo $z = 4 - x^2 - y^2$ y sobre $z = 0$, en m, con densidad $\rho = 10z$ kg/m³.
+
+:::solucion
+**Paso 1.** $m = 10\iiint z\,dV$, y esa integral ya salió en el ejercicio 2 de la lección "Integral triple en coordenadas cilíndricas": $\dfrac{32\pi}{3}$.
+
+**Paso 2.** $m = \dfrac{320\pi}{3} \approx 335.1$ kg.
+
+**Respuesta:** $\boxed{m = \dfrac{320\pi}{3} \approx 335.1 \text{ kg}}$
+:::
+
+### Ejercicio 5 (nivel 3)
+
+Halla el centro de masa de un cono macizo de densidad constante, entre $z = \sqrt{x^2 + y^2}$ y $z = 2$, en m.
+
+:::solucion
+**Paso 1.** Por simetría, $\bar{x} = \bar{y} = 0$. El volumen salió en el ejercicio 4 de la lección "Integral triple en coordenadas cilíndricas": $\dfrac{8\pi}{3}$.
+
+**Paso 2.** $\iiint z\,dV = \int_0^{2\pi} \int_0^2 \int_r^2 z\,r\,dz\,dr\,d\theta = 2\pi\int_0^2 \dfrac{4 - r^2}{2}\,r\,dr = \pi\left(2r^2 - \dfrac{r^4}{4}\right)\Big|_0^2 = 4\pi$.
+
+**Paso 3.** $\bar{z} = \dfrac{4\pi}{8\pi/3} = \dfrac{3}{2}$ m.
+
+**Comprobación.** La punta del cono está en el origen y la tapa en $z = 2$: tres cuartos de la altura desde la punta es $\dfrac{3}{4} \cdot 2 = \dfrac{3}{2}$.
+
+**Respuesta:** $\boxed{(\bar{x}, \bar{y}, \bar{z}) = \left(0, 0, \dfrac{3}{2}\right) \text{ m}}$
+:::
+
+## Resumen
+
+- $V = \iiint_E dV$, $m = \iiint_E \rho\,dV$, $\bar{z} = \dfrac{1}{m}\iiint_E z\rho\,dV$ (y lo mismo con $x$ e $y$).
+- $I_z = \iiint_E (x^2 + y^2)\rho\,dV$, en kg·m².
+- La simetría da coordenadas del centro de masa sin cuentas, y las fórmulas conocidas sirven de comprobación.

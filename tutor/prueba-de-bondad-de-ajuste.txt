@@ -1,0 +1,183 @@
+# Prueba ji-cuadrado de bondad de ajuste
+
+Lanzas un dado 120 veces. Si es justo, esperas unas 20 veces cada cara. Te salen 15, 22, 18, 25, 17 y 23. Ninguna cara dio exactamente 20, pero eso es normal. ¿Cuánto tiene que alejarse para sospechar que el dado está cargado? Ya no hay una media ni una proporción: hay **varias categorías** y un modelo que dice cuánto debería caer en cada una.
+
+## La idea
+
+Para cada categoría se compara lo **observado** con lo **esperado** si el modelo es cierto. Cada diferencia se eleva al cuadrado (para que no se cancelen las de signo contrario) y se divide entre lo esperado (porque desviarse 5 de 20 pesa más que desviarse 5 de 500). La suma de todo eso mide cuánto se aleja la muestra del modelo.
+
+Si el modelo es cierto y las esperadas no son muy pequeñas, esa suma sigue aproximadamente una ji-cuadrado. Valores grandes van contra el modelo, así que la prueba es siempre de **cola derecha**.
+
+:::analogia
+Es como revisar si una ruleta está trucada anotando dónde cae. No esperas resultados perfectamente parejos, pero si un número sale el triple que los demás después de muchas jugadas, algo raro pasa. La prueba dice cuánta disparidad es "normal".
+:::
+
+## Cómo se escribe
+
+Con $k$ categorías, $n$ datos y el modelo que da la probabilidad $p_i$ de cada una:
+
+- Observadas: $o_i$, los conteos de la muestra.
+- Esperadas: $e_i = n\,p_i$.
+
+Se prueba $H_0$: los datos siguen el modelo, contra $H_1$: no lo siguen, con
+
+$$ \chi^2_0 = \sum_{i=1}^{k} \frac{(o_i - e_i)^2}{e_i} $$
+
+y se rechaza $H_0$ si $\chi^2_0 > \chi^2_{\alpha,\,\nu}$, con $\nu = k - 1$ grados de libertad. Si los $p_i$ del modelo se calcularon estimando parámetros con los mismos datos (por ejemplo, la $\lambda$ de una Poisson con la media de la muestra), se resta además un grado de libertad por cada parámetro estimado.
+
+**Condición.** Todas las esperadas deben ser al menos 5. Si alguna sale menor, se une con una categoría vecina y se recalcula $k$.
+
+:::idea
+$\chi^2_0 = \sum (o_i - e_i)^2/e_i$, con $e_i = n p_i$ y $\nu = k - 1$ (menos uno por parámetro estimado). Cola derecha. Esperadas de al menos 5.
+:::
+
+## Ejemplo guiado
+
+**Enunciado.** Un dado lanzado 120 veces dio 15, 22, 18, 25, 17 y 23 en las caras 1 a 6. Con $\alpha = 0.05$, ¿hay pruebas de que no es justo?
+
+**Paso 1.** $H_0$: el dado es justo ($p_i = 1/6$ para las seis caras). Esperadas: $e_i = 120/6 = 20$ en todas, mayores que 5.
+
+**Paso 2.** Diferencias $o_i - e_i$: −5, 2, −2, 5, −3, 3. Cuadrados: 25, 4, 4, 25, 9, 9. Suma 76.
+
+**Paso 3.** $\chi^2_0 = 76/20 = 3.8$. Grados de libertad $\nu = 6 - 1 = 5$; $\chi^2_{0.05,\,5} = 11.070$.
+
+**Paso 4.** $3.8 < 11.070$: no se rechaza $H_0$. Las diferencias son las que cabe esperar de un dado justo.
+
+**Comprobación.** Las observadas suman 120 y las esperadas también, como debe ser. R da $\chi^2_0 = 3.8$ y valor p 0.5785553.
+
+**Respuesta:** $\boxed{\chi^2_0 = 3.8 < 11.070}$: no se rechaza que el dado sea justo.
+
+## Errores comunes
+
+:::cuidado
+- **Usar proporciones o porcentajes en lugar de conteos.** La fórmula va con conteos; con porcentajes el $\chi^2_0$ cambia con la escala.
+- **Dividir entre las observadas.** El denominador es $e_i$.
+- **Usar $\nu = k$.** Es $k - 1$, porque los conteos tienen que sumar $n$; y uno menos por cada parámetro estimado.
+- **Dejar esperadas menores que 5.** La aproximación ji-cuadrado falla; hay que unir categorías.
+:::
+
+## En la práctica
+
+:::practica
+En R, `chisq.test(obs)` prueba que todas las categorías tengan la misma probabilidad; con otras proporciones se añade `p = c(...)`. `$expected` muestra las esperadas, para revisar que pasen de 5; si no, R da un aviso. En ingeniería se usa para revisar si los fallos se reparten igual entre turnos o días, o si unos conteos encajan con una Poisson.
+:::
+
+```r
+obs <- c(15, 22, 18, 25, 17, 23)
+r <- chisq.test(obs)
+r$statistic
+r$p.value
+```
+
+```salida
+X-squared 
+      3.8 
+[1] 0.5785553
+```
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+Un proveedor dice que sus componentes salen 50 % clase A, 30 % clase B y 20 % clase C. En una muestra de 200 hubo 92, 70 y 38. Calcula las esperadas y $\chi^2_0$, y decide con $\alpha = 0.05$.
+
+:::solucion
+**Paso 1.** Esperadas: $200 \cdot 0.5 = 100$, $200 \cdot 0.3 = 60$ y $200 \cdot 0.2 = 40$.
+
+**Paso 2.** $\chi^2_0 = 64/100 + 100/60 + 4/40 = 0.64 + 1.6667 + 0.1 = 2.4067$.
+
+**Paso 3.** $\nu = 2$ y $\chi^2_{0.05,\,2} = 5.991$. $2.4067 < 5.991$: no se rechaza lo que dice el proveedor.
+
+**Comprobación.** Observadas y esperadas suman 200.
+
+**Respuesta:** $\boxed{\chi^2_0 = 2.4067}$: no se rechaza $H_0$.
+:::
+
+### Ejercicio 2 (nivel 2)
+
+Un modelo da cinco categorías con probabilidades 0.40, 0.30, 0.20, 0.06 y 0.04. En 50 datos se observaron 18, 17, 9, 4 y 2. Revisa las esperadas, une las que haga falta y decide con $\alpha = 0.05$.
+
+:::solucion
+**Paso 1.** Esperadas: 20, 15, 10, 3 y 2. Las dos últimas son menores que 5.
+
+**Paso 2.** Se unen las dos últimas: esperada $3 + 2 = 5$, observada $4 + 2 = 6$. Quedan $k = 4$ categorías.
+
+**Paso 3.** $\chi^2_0 = 4/20 + 4/15 + 1/10 + 1/5 = 0.2 + 0.2667 + 0.1 + 0.2 = 0.7667$.
+
+**Paso 4.** $\nu = 3$ y $\chi^2_{0.05,\,3} = 7.815$. $0.7667 < 7.815$: no se rechaza $H_0$.
+
+**Comprobación.** Las esperadas finales (20, 15, 10, 5) suman 50 y todas llegan a 5.
+
+**Respuesta:** $\boxed{\chi^2_0 = 0.7667,\ \nu = 3}$: no se rechaza $H_0$.
+:::
+
+### Ejercicio 3 (nivel 2)
+
+Para el ejercicio 1 se corrió esto. Di qué hace el argumento `p`, qué muestra `$expected` y qué decide con $\alpha = 0.05$.
+
+```r
+r <- chisq.test(c(92, 70, 38), p = c(0.5, 0.3, 0.2))
+r$statistic
+r$p.value
+r$expected
+```
+
+```salida
+X-squared 
+ 2.406667 
+[1] 0.3001919
+[1] 100  60  40
+```
+
+:::solucion
+**Paso 1.** `p` da las probabilidades del modelo, 50 %, 30 % y 20 %; sin él, R supondría las tres iguales.
+
+**Paso 2.** `$expected` son las esperadas $n p_i$: 100, 60 y 40, todas al menos 5.
+
+**Paso 3.** $\chi^2_0 = 2.4067$ y valor p 0.3002 > 0.05: no se rechaza $H_0$.
+
+**Comprobación.** Coincide con el cálculo a mano del ejercicio 1.
+
+**Respuesta:** $\boxed{\text{valor p} = 0.3002}$: no se rechaza $H_0$.
+:::
+
+### Ejercicio 4 (nivel 2)
+
+En el ejemplo del dado, ¿qué caras aportan más a $\chi^2_0$? Si la cara 4 hubiera salido 40 veces (y la cara 1, 0 veces, para mantener 120), ¿se rechazaría $H_0$?
+
+:::solucion
+**Paso 1.** Los aportes son $25/20 = 1.25$ para las caras 1 y 4, $9/20 = 0.45$ para las 5 y 6, y $4/20 = 0.2$ para las 2 y 3. Las caras 1 y 4 aportan más.
+
+**Paso 2.** Con 0, 22, 18, 40, 17 y 23: aportes $400/20 + 4/20 + 4/20 + 400/20 + 9/20 + 9/20 = 20 + 0.2 + 0.2 + 20 + 0.45 + 0.45 = 41.3$.
+
+**Paso 3.** $41.3 > 11.070$: se rechazaría $H_0$.
+
+**Comprobación.** Los conteos nuevos suman $0 + 22 + 18 + 40 + 17 + 23 = 120$.
+
+**Respuesta:** caras 1 y 4; $\boxed{\chi^2_0 = 41.3}$, se rechazaría $H_0$.
+:::
+
+### Ejercicio 5 (nivel 3)
+
+Se contaron los defectos de 100 placas: 36 sin defectos, 38 con uno, 17 con dos y 9 con tres o más. La media de defectos de los datos es 1.0. Con $\alpha = 0.05$, ¿encajan con una Poisson con $\lambda = 1.0$?
+
+:::solucion
+**Paso 1.** Con "Distribución de Poisson" y $\lambda = 1$: $P(0) = 0.3679$, $P(1) = 0.3679$, $P(2) = 0.1839$ y $P(3 \text{ o más}) = 1 - 0.9197 = 0.0803$. Esperadas: 36.79, 36.79, 18.39 y 8.03, todas al menos 5.
+
+**Paso 2.** $\chi^2_0 = 0.79^2/36.79 + 1.21^2/36.79 + 1.39^2/18.39 + 0.97^2/8.03 = 0.0170 + 0.0398 + 0.1051 + 0.1172 = 0.2790$.
+
+**Paso 3.** $\lambda$ se estimó con los mismos datos: $\nu = 4 - 1 - 1 = 2$. $\chi^2_{0.05,\,2} = 5.991$.
+
+**Paso 4.** $0.2790 < 5.991$: no se rechaza que los defectos sigan una Poisson.
+
+**Comprobación.** Las esperadas suman $36.79 + 36.79 + 18.39 + 8.03 = 100$. Con las esperadas sin redondear, R da 0.2796; la diferencia viene de redondearlas a dos decimales y no cambia la decisión.
+
+**Respuesta:** $\boxed{\chi^2_0 = 0.2790,\ \nu = 2}$: no se rechaza el modelo de Poisson.
+:::
+
+## Resumen
+
+- Esperadas $e_i = n p_i$; $\chi^2_0 = \sum (o_i - e_i)^2/e_i$.
+- Cola derecha, con $\nu = k - 1$, menos uno por cada parámetro estimado con los datos.
+- Todas las esperadas de al menos 5; si no, se unen categorías.
+- En R, `chisq.test(obs, p = ...)` y `$expected` para revisar la condición.

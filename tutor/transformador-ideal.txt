@@ -1,0 +1,298 @@
+# Transformador ideal
+
+Un transformador es una pareja de inductores acoplados hecha para pasar energía de un circuito a otro. Cuando el acoplamiento es perfecto, todas las cuentas de las lecciones anteriores se reducen a un solo número: la relación entre las vueltas de los dos inductores. En esta lección aprendes a usar ese número para calcular voltajes, corrientes e impedancias a los dos lados de un transformador ideal.
+
+## La idea
+
+Enrolla dos inductores sobre la misma pieza cerrada de hierro, que se llama núcleo. El hierro guía el campo magnético, de modo que todo el campo de un inductor pasa por el otro. Cada vuelta de cable, sea del inductor que sea, rodea el mismo campo y recibe el mismo voltaje. Entonces el voltaje de cada inductor depende solo de cuántas vueltas tiene: el que tiene el doble de vueltas tiene el doble de voltaje.
+
+Así se sube o se baja un voltaje de corriente alterna (AC) con solo elegir las vueltas. Pero no sale gratis. El transformador no pone energía, así que la potencia que sale es la que entra: si el voltaje sube, la corriente baja en la misma proporción.
+
+:::analogia
+Piensa en los piñones de una bicicleta. Con el piñón grande avanzas poco por cada pedalada, pero empujas con mucha fuerza. Con el piñón pequeño avanzas mucho y empujas con poca. Los piñones no añaden nada: cambian fuerza por recorrido, y el trabajo que sale es el que tú pones. El transformador hace lo mismo con el voltaje y la corriente.
+:::
+
+## Cómo se escribe
+
+En esta lección, los fasores llevan valores eficaces, y se trabaja con voltios, amperios y ohmios.
+
+### Qué tiene de ideal
+
+Un transformador ideal cumple tres cosas:
+
+- El acoplamiento es perfecto: $k = 1$.
+- Las inductancias $L_1$, $L_2$ y $M$ son tan grandes que, comparado con ellas, lo demás del circuito no cuenta.
+- No tiene pérdidas: sus cables no tienen resistencia y el núcleo no se calienta.
+
+Un transformador real con núcleo de hierro se le parece mucho. Sus dos inductores se llaman primario y secundario. En otros textos los verás como devanados o bobinados.
+
+![El símbolo del transformador ideal, con el voltaje y la corriente de cada lado y sus referencias](fig-transformador-ideal-01.svg)
+<!-- FIGURA:
+Tipo: un transformador ideal suelto, sin el resto del circuito. Mide 340 unidades de ancho. No lleva fuentes, arco de dos puntas, letra M ni símbolo del nodo de referencia.
+Elementos: dos inductores verticales del mismo alto, a la misma altura, con un hueco entre los dos y sin ningún cable que los una. A la izquierda, el primario (cuatro semicírculos seguidos, uno debajo del otro y todos hacia la derecha). A la derecha, el secundario (cuatro semicírculos seguidos, uno debajo del otro y todos hacia la izquierda). En el centro del hueco, dos líneas rectas verticales y paralelas, del mismo alto que los inductores, muy cerca una de otra, que no tocan nada: son la marca del transformador ideal. De cada extremo de cada inductor sale un cable corto vertical que dobla en ángulo recto hacia fuera del hueco (hacia la izquierda en el primario y hacia la derecha en el secundario) y termina en un círculo pequeño sin relleno, que es un terminal suelto. Hay cuatro terminales sueltos y ningún punto negro de unión. Dos puntos de la convención de puntos, círculos pequeños rellenos que no tocan ninguna línea: uno junto al extremo superior del primario, entre el inductor y las dos líneas rectas, y otro junto al extremo superior del secundario, entre las dos líneas rectas y el inductor.
+Valores: justo encima de las dos líneas rectas, pegado a su extremo superior y centrado con ellas, el rótulo "1 : n", con la n en cursiva. Debajo del primario, centrado con él, "N_1"; debajo del secundario, centrado con él, "N_2": la N va en cursiva y el número es un subíndice.
+Flechas: dos flechas de corriente. Una encima del cable horizontal superior del primario, entre su terminal suelto y la esquina, que apunta hacia la derecha, hacia el inductor, con el rótulo "I_1" encima. Otra encima del cable horizontal superior del secundario, entre la esquina y su terminal suelto, que apunta hacia la derecha, alejándose del inductor, con el rótulo "I_2" encima. En los dos rótulos, la I va en negrita recta y el número es un subíndice.
+Etiquetas: todas en horizontal. A la izquierda del primario, por fuera, entre sus dos terminales sueltos, el signo + junto al terminal de arriba y el signo − junto al de abajo, con el rótulo "V_1" entre los dos. A la derecha del secundario, por fuera, entre sus dos terminales sueltos, el signo + junto al terminal de arriba y el signo − junto al de abajo, con el rótulo "V_2" entre los dos. La V va en negrita recta y el número es un subíndice.
+-->
+
+El símbolo lleva dos líneas rectas entre los inductores, que recuerdan el núcleo, y la relación de vueltas encima. Ya no lleva $M$.
+
+### La relación de vueltas
+
+Si el primario tiene $N_1$ vueltas y el secundario $N_2$, la relación de vueltas es
+
+$$ n = \frac{N_2}{N_1} $$
+
+No tiene unidad. En las primeras unidades, la letra $n$ sirvió para otras cosas, como contar cargas. Aquí es siempre la relación de vueltas. En las figuras se escribe con dos números: `1 : 2` quiere decir que el secundario tiene 2 vueltas por cada una del primario, y $n = 2$.
+
+### El voltaje
+
+$$ \mathbf{V}_2 = n \cdot \mathbf{V}_1 $$
+
+con los dos voltajes marcados con el signo + en el terminal con punto, como en la figura.
+
+Puedes comprobarlo con lo que ya sabes. Con el secundario abierto, el voltaje del primario es $j\omega L_1 \cdot \mathbf{I}_1$ y el inducido en el secundario, $j\omega M \cdot \mathbf{I}_1$. Su cociente es $\dfrac{M}{L_1}$. Con acoplamiento perfecto, $M = \sqrt{L_1 \cdot L_2}$, y el cociente queda en $\sqrt{\dfrac{L_2}{L_1}}$. Falta un dato, que aquí se da sin demostrar: en un mismo núcleo, la inductancia de un inductor es proporcional al cuadrado de sus vueltas. Entonces $\dfrac{L_2}{L_1} = \dfrac{N_2^2}{N_1^2}$, y su raíz es $\dfrac{N_2}{N_1}$.
+
+- Si $n$ es mayor que 1, el voltaje sube: el transformador es elevador.
+- Si $n$ es menor que 1, el voltaje baja: es reductor.
+
+### La corriente
+
+$$ \mathbf{I}_2 = \frac{\mathbf{I}_1}{n} $$
+
+con $\mathbf{I}_1$ entrando por el punto del primario e $\mathbf{I}_2$ saliendo por el punto del secundario, hacia la carga, como en la figura.
+
+La corriente va al revés que el voltaje: el elevador de voltaje baja la corriente, y el reductor la sube.
+
+### Si una referencia va al revés
+
+Las dos relaciones valen con las referencias de la figura. Si un voltaje está marcado con el + en el terminal sin punto, la relación de voltajes lleva un signo menos: $\mathbf{V}_2 = -n \cdot \mathbf{V}_1$. Si una de las corrientes tiene la flecha al revés, la que lleva el signo menos es la de corrientes. Si van al revés las dos de una misma relación, los signos se cancelan.
+
+### La potencia pasa entera
+
+Multiplica las dos relaciones, con el conjugado de la corriente:
+
+$$ \mathbf{V}_2 \cdot \mathbf{I}_2^* = n \cdot \mathbf{V}_1 \cdot \frac{\mathbf{I}_1^*}{n} = \mathbf{V}_1 \cdot \mathbf{I}_1^* $$
+
+La potencia compleja que entra por el primario es la que sale por el secundario, con su parte activa y su parte reactiva. El transformador ideal no absorbe ni guarda nada.
+
+### La carga vista desde el primario
+
+Conecta una impedancia $\mathbf{Z}_{\text{carga}}$ al secundario. En ella, $\mathbf{V}_2 = \mathbf{Z}_{\text{carga}} \cdot \mathbf{I}_2$. Lo que ve el primario es el cociente entre su voltaje y su corriente:
+
+$$ \frac{\mathbf{V}_1}{\mathbf{I}_1} = \frac{\mathbf{V}_2 / n}{n \cdot \mathbf{I}_2} = \frac{\mathbf{Z}_{\text{carga}}}{n^2} $$
+
+Desde el primario, el transformador con su carga se comporta como una sola impedancia, $\dfrac{\mathbf{Z}_{\text{carga}}}{n^2}$. Es la impedancia reflejada del transformador ideal, y es más simple que la de la lección anterior: no depende de la frecuencia ni de $M$, y no cambia lo inductivo por capacitivo.
+
+![Un circuito con una fuente, un transformador ideal y una impedancia de carga, y debajo su equivalente visto desde la fuente, con la impedancia de carga dividida entre n al cuadrado](fig-transformador-ideal-02.svg)
+<!-- FIGURA:
+Tipo: dos circuitos apilados, uno debajo del otro, con el signo "=" grande entre los dos. Mide 400 unidades de ancho. No llevan flechas, letras de nodos ni símbolo del nodo de referencia.
+Elementos: circuito de arriba, de izquierda a derecha: una fuente de voltaje independiente vertical (círculo con el signo + dentro, en su mitad superior, y el signo − dentro, en su mitad inferior); un transformador ideal, formado por el primario (inductor vertical de cuatro semicírculos seguidos, uno debajo del otro y todos hacia la derecha), dos líneas rectas verticales y paralelas en el hueco, y el secundario (inductor vertical de cuatro semicírculos, todos hacia la izquierda); y una impedancia cualquiera vertical (un rectángulo pequeño y vacío, de línea continua, más alto que ancho, en línea con el cable). Uniones: el extremo superior de la fuente se une por un cable superior al extremo superior del primario, y el extremo inferior de la fuente, por un cable inferior, al extremo inferior del primario: forman un lazo cerrado. El extremo superior del secundario se une por un cable superior al extremo superior del rectángulo, y el extremo inferior del secundario, por un cable inferior, al extremo inferior del rectángulo: forman otro lazo cerrado. Ningún cable une los dos lazos. Dos puntos de la convención de puntos, círculos pequeños rellenos que no tocan ninguna línea: uno junto al extremo superior del primario y otro junto al extremo superior del secundario, los dos dentro del hueco. No hay puntos negros de unión. Circuito de abajo: la misma fuente, en la misma posición, unida por un cable superior y otro inferior a una impedancia cualquiera vertical (un rectángulo igual), situada donde arriba está el primario. Es un lazo cerrado.
+Valores: en el circuito de arriba, la fuente lleva a su izquierda el rótulo "V_s"; encima de las dos líneas rectas, centrado, "1 : n", con la n en cursiva; el rectángulo lleva a su derecha el rótulo "Z_carga". En el circuito de abajo, la fuente lleva a su izquierda "V_s" y el rectángulo lleva a su derecha el rótulo "Z_carga / n²", escrito como una fracción en una línea, con el 2 como exponente de la n. En todos, la V y la Z van en negrita recta, la s es un subíndice y "carga" es un subíndice en texto recto.
+Flechas: ninguna.
+Etiquetas: todas en horizontal. Entre los dos circuitos, centrado, el signo "=" grande.
+-->
+
+### Solo con corriente que cambia
+
+Todo esto vale en AC. Con corriente continua (DC), la corriente del primario no cambia, no hay voltaje inducido y al secundario no llega nada. Un transformador no sirve para subir ni bajar un voltaje de DC.
+
+:::idea
+En un transformador ideal, la relación de vueltas $n = \dfrac{N_2}{N_1}$ lo decide todo: $\mathbf{V}_2 = n \cdot \mathbf{V}_1$, $\mathbf{I}_2 = \dfrac{\mathbf{I}_1}{n}$, y la potencia pasa entera. Desde el primario, la carga se ve como $\dfrac{\mathbf{Z}_{\text{carga}}}{n^2}$.
+:::
+
+## Ejemplo guiado
+
+### Ejemplo 1. Voltajes y corrientes
+
+**Enunciado.** Supón un transformador ideal con 1000 vueltas en el primario y 100 en el secundario. El primario está conectado a un tomacorriente de 120 V eficaces y el secundario, a una carga de 6 Ω. Calcula el voltaje de la carga y las corrientes del secundario y del primario, en valores eficaces.
+
+**Paso 1. Calcula la relación de vueltas.**
+
+$$ n = \frac{N_2}{N_1} = \frac{100}{1000} = 0.1 $$
+
+Es menor que 1: el transformador es reductor.
+
+**Paso 2. Calcula el voltaje del secundario,** que es el de la carga.
+
+Las letras en cursiva son aquí valores eficaces.
+
+$$ V_2 = n \cdot V_1 = 0.1 \cdot 120\ \text{V} = 12\ \text{V} $$
+
+**Paso 3. Calcula la corriente del secundario** con la ley de Ohm en la carga.
+
+$$ I_2 = \frac{12\ \text{V}}{6\ \Omega} = 2\ \text{A} $$
+
+**Paso 4. Calcula la corriente del primario.** De $I_2 = \dfrac{I_1}{n}$ sale $I_1 = n \cdot I_2$.
+
+$$ I_1 = 0.1 \cdot 2\ \text{A} = 0.2\ \text{A} = 200\ \text{mA} $$
+
+**Comprobación.** Con la potencia aparente, que tiene que ser la misma a los dos lados. Voltios por amperios da voltamperios. En el primario, $120\ \text{V} \cdot 0.2\ \text{A} = 24\ \text{VA}$. En el secundario, $12\ \text{V} \cdot 2\ \text{A} = 24\ \text{VA}$. Coincide.
+
+**Respuesta:** $\boxed{V_2 = 12\ \text{V}}$, $\boxed{I_2 = 2\ \text{A}}$ e $\boxed{I_1 = 200\ \text{mA}}$, en valores eficaces
+
+### Ejemplo 2. Un circuito con transformador
+
+**Enunciado.** El circuito de la figura está en el dominio de la frecuencia y sus fasores llevan valores eficaces. El transformador es ideal. Calcula $\mathbf{I}_1$, $\mathbf{V}_1$, $\mathbf{V}_2$ e $\mathbf{I}_2$.
+
+![Una fuente de voltaje con un resistor en serie, conectada al primario de un transformador ideal de relación 1 a 2, con una impedancia de carga en el secundario](fig-transformador-ideal-03.svg)
+<!-- FIGURA:
+Tipo: circuito en el dominio de la frecuencia formado por dos lazos unidos solo por un transformador ideal. Mide 520 unidades de ancho. No lleva arcos de malla, letras de nodos ni símbolo del nodo de referencia.
+Elementos: cuatro elementos y el transformador. Lazo izquierdo: en su lado izquierdo, una fuente de voltaje independiente vertical (círculo con el signo + dentro, en su mitad superior, y el signo − dentro, en su mitad inferior); en su lado superior, un resistor horizontal (zigzag); en su lado derecho, el primario del transformador, un inductor vertical (cuatro semicírculos seguidos, uno debajo del otro y todos hacia la derecha); su lado inferior es un cable recto. Lazo derecho: en su lado izquierdo, el secundario, un inductor vertical a la misma altura y del mismo alto que el primario (cuatro semicírculos seguidos, uno debajo del otro y todos hacia la izquierda); su lado superior es un cable recto; en su lado derecho, una impedancia cualquiera vertical (un rectángulo pequeño y vacío, de línea continua, más alto que ancho, en línea con el cable); su lado inferior es un cable recto. Entre el primario y el secundario hay un hueco con dos líneas rectas verticales y paralelas, del mismo alto que los inductores, que no tocan nada. Cada lazo es cerrado y ningún cable une uno con otro. No hay puntos negros de unión. Dos puntos de la convención de puntos, círculos pequeños rellenos dentro del hueco, que no tocan ninguna línea: uno junto al extremo superior del primario y otro junto al extremo superior del secundario.
+Valores: la fuente lleva a su izquierda el rótulo "100∠0° V ef". El resistor lleva debajo "2 Ω". Encima de las dos líneas rectas, centrado, "1 : 2". El rectángulo lleva a su derecha, por fuera, el rótulo "(16 + j32) Ω".
+Flechas: dos flechas de corriente. Una encima del cable superior del lazo izquierdo, entre el resistor y la esquina superior derecha de ese lazo, que apunta hacia la derecha, con el rótulo "I_1" encima. Otra encima del cable superior del lazo derecho, centrada, que apunta hacia la derecha, hacia la impedancia, con el rótulo "I_2" encima. La I va en negrita recta y el número es un subíndice.
+Etiquetas: todas en horizontal. A la izquierda del primario, dentro del lazo izquierdo, el signo + junto a su extremo superior y el signo − junto a su extremo inferior, con el rótulo "V_1" entre los dos. A la derecha del secundario, dentro del lazo derecho, el signo + junto a su extremo superior y el signo − junto a su extremo inferior, con el rótulo "V_2" entre los dos. La V va en negrita recta y el número es un subíndice.
+-->
+
+**Paso 1. Comprueba las referencias.** Los dos voltajes tienen el + en el terminal con punto, $\mathbf{I}_1$ entra por el punto del primario e $\mathbf{I}_2$ sale por el punto del secundario. Las relaciones valen sin signos menos, con $n = 2$.
+
+**Paso 2. Refleja la carga al primario.**
+
+$$ \frac{\mathbf{Z}_{\text{carga}}}{n^2} = \frac{(16 + j32)\ \Omega}{2^2} = (4 + j8)\ \Omega $$
+
+**Paso 3. Calcula $\mathbf{I}_1$.** La fuente ve el resistor de 2 Ω en serie con la carga reflejada: $(6 + j8)\ \Omega$. Voltios entre ohmios da amperios.
+
+$$ \mathbf{I}_1 = \frac{100\ \text{V}}{(6 + j8)\ \Omega} = \frac{100 \cdot (6 - j8)}{6^2 + 8^2}\ \text{A} = (6 - j8)\ \text{A} $$
+
+**Paso 4. Calcula $\mathbf{V}_1$.** Es el voltaje de la carga reflejada.
+
+$$ \mathbf{V}_1 = (4 + j8) \cdot (6 - j8) = 24 - j32 + j48 + 64 = (88 + j16)\ \text{V} $$
+
+**Paso 5. Pasa al secundario con la relación de vueltas.**
+
+$$ \mathbf{V}_2 = n \cdot \mathbf{V}_1 = 2 \cdot (88 + j16) = (176 + j32)\ \text{V} \qquad \mathbf{I}_2 = \frac{\mathbf{I}_1}{n} = \frac{6 - j8}{2} = (3 - j4)\ \text{A} $$
+
+**Comprobación.** En la carga de verdad tiene que cumplirse la ley de Ohm: $(16 + j32) \cdot (3 - j4) = 48 - j64 + j96 + 128 = (176 + j32)\ \text{V}$, que es $\mathbf{V}_2$. Coincide.
+
+**Respuesta:** $\boxed{\mathbf{I}_1 = (6 - j8)\ \text{A}}$, $\boxed{\mathbf{V}_1 = (88 + j16)\ \text{V}}$, $\boxed{\mathbf{V}_2 = (176 + j32)\ \text{V}}$ e $\boxed{\mathbf{I}_2 = (3 - j4)\ \text{A}}$
+
+El voltaje se duplicó y la corriente bajó a la mitad.
+
+## Errores comunes
+
+:::cuidado
+- **Invertir la relación.** El voltaje se multiplica por $n$ y la corriente se divide entre $n$. Si las dos suben a la vez, hay un error: el transformador estaría poniendo potencia.
+- **Reflejar con $n$ en lugar de $n^2$.** La carga se divide entre $n^2$, porque el voltaje cambia una vez y la corriente otra.
+- **Calcular $n$ al revés.** Es las vueltas del secundario entre las del primario. `1 : 2` da $n = 2$, y `2 : 1` da $n = 0.5$.
+- **Usarlo con DC.** Con una corriente que no cambia no hay voltaje inducido.
+- **Creer que un elevador da más potencia.** Sube el voltaje y baja la corriente: la potencia es la misma.
+- **Olvidar los puntos.** Las relaciones sin signo menos valen con las referencias de la figura 01. Si una está al revés, su relación cambia de signo.
+:::
+
+## En la práctica
+
+:::practica
+La red eléctrica existe como la conocemos gracias al transformador. Para llevar mucha potencia lejos conviene hacerlo con mucho voltaje y poca corriente, porque lo que se pierde en los cables depende de la corriente al cuadrado. Por eso el voltaje se eleva al salir de la central y se reduce, en varios pasos, hasta llegar a las casas.
+
+Un transformador real no es ideal: se calienta un poco, y con el secundario abierto sigue pasando una corriente pequeña por el primario. Pero los de la red se acercan tanto al ideal que estas tres fórmulas dan casi siempre una buena primera respuesta.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+El primario de un transformador ideal tiene 2000 vueltas y se conecta a 120 V eficaces. Se quiere que el secundario dé 6 V eficaces. Calcula la relación de vueltas y las vueltas del secundario. ¿Es elevador o reductor?
+
+:::solucion
+**Paso 1.** De $V_2 = n \cdot V_1$, despeja $n$. Voltios entre voltios no deja unidad.
+
+$$ n = \frac{V_2}{V_1} = \frac{6\ \text{V}}{120\ \text{V}} = 0.05 $$
+
+**Paso 2.** De $n = \dfrac{N_2}{N_1}$, despeja $N_2$.
+
+$$ N_2 = n \cdot N_1 = 0.05 \cdot 2000 = 100 $$
+
+**Comprobación.** $\dfrac{100}{2000} = 0.05$, y $0.05 \cdot 120\ \text{V} = 6\ \text{V}$. Coincide.
+
+**Respuesta:** $\boxed{n = 0.05}$ y $\boxed{100\ \text{vueltas}}$. Es reductor, porque $n$ es menor que 1
+:::
+
+### Ejercicio 2 (nivel 2)
+
+Un transformador ideal de relación `1 : 5` tiene 20 V eficaces en el primario y una carga de 500 Ω en el secundario. Calcula, en valores eficaces, el voltaje de la carga y las corrientes del secundario y del primario. ¿Qué resistencia ve el primario?
+
+:::solucion
+**Paso 1.** La relación de vueltas es $n = 5$. El voltaje de la carga:
+
+$$ V_2 = n \cdot V_1 = 5 \cdot 20\ \text{V} = 100\ \text{V} $$
+
+**Paso 2.** La corriente del secundario, con la ley de Ohm en la carga:
+
+$$ I_2 = \frac{100\ \text{V}}{500\ \Omega} = 0.2\ \text{A} = 200\ \text{mA} $$
+
+**Paso 3.** La corriente del primario, de $I_1 = n \cdot I_2$:
+
+$$ I_1 = 5 \cdot 0.2\ \text{A} = 1\ \text{A} $$
+
+**Paso 4.** Lo que ve el primario:
+
+$$ \frac{500\ \Omega}{n^2} = \frac{500\ \Omega}{5^2} = 20\ \Omega $$
+
+**Comprobación.** Con la ley de Ohm en el primario: $\dfrac{20\ \text{V}}{1\ \text{A}} = 20\ \Omega$, lo mismo que la carga reflejada. Y las potencias aparentes: $20\ \text{V} \cdot 1\ \text{A} = 20\ \text{VA}$ y $100\ \text{V} \cdot 0.2\ \text{A} = 20\ \text{VA}$. Coincide.
+
+**Respuesta:** $\boxed{V_2 = 100\ \text{V}}$, $\boxed{I_2 = 200\ \text{mA}}$ e $\boxed{I_1 = 1\ \text{A}}$; el primario ve $\boxed{20\ \Omega}$
+:::
+
+### Ejercicio 3 (nivel 3)
+
+El circuito de la figura está en el dominio de la frecuencia y sus fasores llevan valores eficaces. El transformador es ideal.
+
+a) Calcula $\mathbf{I}_1$ e $\mathbf{I}_2$.
+
+b) Calcula la potencia activa que absorbe la carga de 2 Ω.
+
+c) ¿Qué pasa si se cambia el transformador por otro? Calcula la relación de vueltas con la que la carga recibiría la máxima potencia activa, y cuánta recibiría.
+
+![Una fuente de voltaje con un resistor y un inductor en serie, conectada al primario de un transformador ideal de relación 2 a 1, con un resistor de carga en el secundario](fig-transformador-ideal-e3.svg)
+<!-- FIGURA:
+Tipo: circuito en el dominio de la frecuencia formado por dos lazos unidos solo por un transformador ideal. Mide 520 unidades de ancho. No lleva arcos de malla, letras de nodos, signos de polaridad fuera de la fuente ni símbolo del nodo de referencia.
+Elementos: cinco elementos y el transformador. Lazo izquierdo: en su lado izquierdo, una fuente de voltaje independiente vertical (círculo con el signo + dentro, en su mitad superior, y el signo − dentro, en su mitad inferior); en su lado superior, dos elementos horizontales, uno después del otro: a la izquierda, un resistor (zigzag), y a la derecha, un inductor (cuatro semicírculos seguidos, uno al lado del otro y todos hacia arriba), que no forma parte del transformador ni lleva punto; en su lado derecho, el primario del transformador, un inductor vertical (cuatro semicírculos seguidos, uno debajo del otro y todos hacia la derecha); su lado inferior es un cable recto. Lazo derecho: en su lado izquierdo, el secundario, un inductor vertical a la misma altura y del mismo alto que el primario (cuatro semicírculos seguidos, uno debajo del otro y todos hacia la izquierda); su lado superior es un cable recto; en su lado derecho, un resistor vertical (zigzag); su lado inferior es un cable recto. Entre el primario y el secundario hay un hueco con dos líneas rectas verticales y paralelas, del mismo alto que los inductores, que no tocan nada. Cada lazo es cerrado y ningún cable une uno con otro. No hay puntos negros de unión. Dos puntos de la convención de puntos, círculos pequeños rellenos dentro del hueco, que no tocan ninguna línea: uno junto al extremo superior del primario y otro junto al extremo superior del secundario.
+Valores: la fuente lleva a su izquierda el rótulo "100∠0° V ef". El resistor horizontal lleva debajo "4 Ω". El inductor horizontal lleva debajo "j16 Ω". Encima de las dos líneas rectas, centrado, "2 : 1". El resistor vertical lleva a su derecha, por fuera, "2 Ω".
+Flechas: dos flechas de corriente. Una encima del cable superior del lazo izquierdo, entre el inductor horizontal y la esquina superior derecha de ese lazo, que apunta hacia la derecha, con el rótulo "I_1" encima. Otra encima del cable superior del lazo derecho, centrada, que apunta hacia la derecha, hacia el resistor, con el rótulo "I_2" encima. La I va en negrita recta y el número es un subíndice.
+Etiquetas: ninguna más. Todos los rótulos van en horizontal.
+-->
+
+:::solucion
+**Paso 1.** Para el literal a), la relación `2 : 1` da $n = \dfrac{1}{2} = 0.5$. $\mathbf{I}_1$ entra por el punto del primario e $\mathbf{I}_2$ sale por el punto del secundario: la relación de corrientes vale sin signo menos.
+
+**Paso 2.** Refleja la carga al primario.
+
+$$ \frac{2\ \Omega}{n^2} = \frac{2\ \Omega}{0.5^2} = 8\ \Omega $$
+
+**Paso 3.** La fuente ve $4 + j16 + 8 = (12 + j16)\ \Omega$.
+
+$$ \mathbf{I}_1 = \frac{100\ \text{V}}{(12 + j16)\ \Omega} = \frac{100 \cdot (12 - j16)}{12^2 + 16^2}\ \text{A} = (3 - j4)\ \text{A} $$
+
+**Paso 4.** Pasa al secundario.
+
+$$ \mathbf{I}_2 = \frac{\mathbf{I}_1}{n} = \frac{3 - j4}{0.5} = (6 - j8)\ \text{A} $$
+
+**Paso 5.** Para el literal b), el valor eficaz de $\mathbf{I}_2$ al cuadrado es $6^2 + 8^2 = 100$, en amperios al cuadrado. Ohmios por amperios al cuadrado da vatios.
+
+$$ P = 2 \cdot 100\ \text{W} = 200\ \text{W} $$
+
+**Paso 6.** Para el literal c), desde la fuente la carga es un resistor de valor $\dfrac{2\ \Omega}{n^2}$, y lo que hay antes de él es $(4 + j16)\ \Omega$. En "Máxima transferencia de potencia en alterna" viste que, si la carga solo puede ser un resistor, el que más potencia recibe es el módulo de la impedancia que tiene delante.
+
+$$ \frac{2\ \Omega}{n^2} = |4 + j16|\ \Omega = \sqrt{4^2 + 16^2}\ \Omega \approx 16.49\ \Omega $$
+
+$$ n^2 = \frac{2}{16.49} \approx 0.1213 \qquad n \approx 0.3482 \approx 0.348 $$
+
+**Paso 7.** Con esa relación, la fuente ve $(4 + 16.49) + j16 = (20.49 + j16)\ \Omega$. El valor eficaz de $\mathbf{I}_1$ al cuadrado es
+
+$$ \frac{100^2}{20.49^2 + 16^2} \approx \frac{10000}{675.8} \approx 14.80 $$
+
+en amperios al cuadrado, y la carga reflejada absorbe $16.49 \cdot 14.80 \approx 244\ \text{W}$. Como el transformador no absorbe nada, es lo que recibe la carga de verdad.
+
+**Comprobación.** Para los literales a) y b), con la potencia vista desde el primario: la carga reflejada, de 8 Ω, absorbe $8 \cdot (3^2 + 4^2)\ \text{W} = 200\ \text{W}$, lo mismo que la carga de verdad. Para el literal c), 244 W es más que los 200 W de antes, como tiene que ser.
+
+**Respuesta:** a) $\boxed{\mathbf{I}_1 = (3 - j4)\ \text{A}}$ e $\boxed{\mathbf{I}_2 = (6 - j8)\ \text{A}}$ b) $\boxed{P = 200\ \text{W}}$ c) con $\boxed{n = 0.348}$ recibiría unos $\boxed{244\ \text{W}}$
+:::
+
+## Resumen
+
+- Un transformador ideal tiene acoplamiento perfecto, inductancias muy grandes y ninguna pérdida.
+- La relación de vueltas es $n = \dfrac{N_2}{N_1}$: las vueltas del secundario entre las del primario.
+- $\mathbf{V}_2 = n \cdot \mathbf{V}_1$ e $\mathbf{I}_2 = \dfrac{\mathbf{I}_1}{n}$, con las referencias de la figura 01. Si una va al revés, su relación cambia de signo.
+- La potencia compleja pasa entera del primario al secundario.
+- Desde el primario, la carga se ve como $\dfrac{\mathbf{Z}_{\text{carga}}}{n^2}$.
+- Solo funciona con corriente que cambia: con DC no pasa nada al secundario.

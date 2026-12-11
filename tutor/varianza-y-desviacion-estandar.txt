@@ -1,0 +1,196 @@
+# Varianza, desviación estándar y coeficiente de variación
+
+Dos sensores pueden dar la misma media y ser muy distintos: uno marca casi siempre lo mismo y el otro salta de un valor a otro. La media no ve esa diferencia. En esta lección aprendes a medir la **dispersión**, cuánto se separan los datos de su centro, con la varianza, la desviación estándar y el coeficiente de variación.
+
+## La idea
+
+La medida más simple es el **rango**: el dato mayor menos el menor. Es fácil, pero solo mira dos datos, y un atípico lo infla.
+
+Una medida que usa todos los datos parte de la **desviación** de cada uno respecto de la media, $x_i - \bar{x}$: cuánto se aleja y hacia qué lado. Promediarlas no sirve, porque las positivas y las negativas se cancelan y siempre suman 0. Por eso se elevan al cuadrado, se suman y se promedian: eso es la **varianza**. Como queda en unidades al cuadrado (V²), se le saca raíz y se obtiene la **desviación estándar**, en las mismas unidades que los datos. Es, en números redondos, la distancia típica de un dato a la media.
+
+![Dos conjuntos con la misma media y distinta dispersión](fig-varianza-y-desviacion-estandar-01.svg)
+<!-- FIGURA:
+Tipo: ilustración sobre dos rectas numéricas, ancho 340.
+Elementos: dos rectas horizontales iguales, una encima de otra, cada una con marcas en 4.0, 4.5, 5.0, 5.5 y 6.0. En la recta de arriba, cinco puntos llenos en 4.8, 4.9, 5.0, 5.1 y 5.2. En la recta de abajo, cinco puntos llenos en 4.2, 4.6, 5.0, 5.4 y 5.8. En las dos rectas, en x = 5.0, una línea vertical punteada corta que cruza la recta.
+Valores: ninguno además de las marcas.
+Flechas: ninguna.
+Etiquetas: a la izquierda de la recta de arriba, "sensor A"; a la izquierda de la de abajo, "sensor B". Encima de la línea punteada de arriba: "media 5.0". Debajo de toda la figura, centrado: "eje en V".
+-->
+
+:::analogia
+Piensa en las desviaciones como las distancias de unos dardos al centro del blanco. La desviación estándar es cuánto se alejan "en promedio", con la regla de que los dardos muy lejanos pesan más porque la distancia se eleva al cuadrado.
+:::
+
+## Cómo se escribe
+
+**Varianza de una muestra** de $n$ datos, con su media $\bar{x}$:
+
+$$ s^2 = \frac{1}{n - 1} \sum_{i=1}^{n} (x_i - \bar{x})^2 $$
+
+y la **desviación estándar**, $s = \sqrt{s^2}$.
+
+Se divide entre $n - 1$ y no entre $n$. La razón, en palabras: los datos están, en promedio, más cerca de su propia media $\bar{x}$ que de la media verdadera de la población, así que las desviaciones respecto de $\bar{x}$ salen un poco cortas; dividir entre un número algo menor lo compensa. Otra forma de verlo: como las $n$ desviaciones suman 0, conociendo $n - 1$ de ellas sale la última, así que solo $n - 1$ son libres. En "Estimadores puntuales e insesgados" (Unidad 4) verás por qué esa corrección es exacta.
+
+**Varianza de una población** entera de $N$ datos, con su media $\mu$: $\sigma^2 = \dfrac{1}{N} \sum (x_i - \mu)^2$, y $\sigma = \sqrt{\sigma^2}$. Se usa solo cuando tienes todos los datos de la población.
+
+**Fórmula abreviada.** Evita restar la media dato por dato:
+
+$$ s^2 = \frac{\sum x_i^2 - \dfrac{\left(\sum x_i\right)^2}{n}}{n - 1} $$
+
+**Coeficiente de variación**, la desviación como fracción de la media, en porcentaje: $\text{CV} = \dfrac{s}{\bar{x}} \cdot 100\ \%$. No tiene unidades, así que sirve para comparar la dispersión de datos con medias o unidades distintas.
+
+:::idea
+La varianza promedia las desviaciones al cuadrado, dividiendo entre $n - 1$ en una muestra; la desviación estándar es su raíz y tiene las unidades de los datos. El CV compara dispersiones sin unidades.
+:::
+
+## Ejemplo guiado
+
+**Enunciado.** Un sensor dio cinco lecturas, en V (datos inventados): 4.8, 5.1, 5.0, 4.9, 5.2. Son las mismas de "Estadísticas con arreglos y el parámetro axis", de Fundamentos de programación. Calcula el rango, la varianza, la desviación estándar y el CV de esta muestra.
+
+**Paso 1. Rango y media.** Rango: $5.2 - 4.8 = 0.4$ V. $\sum x_i = 25$, así que $\bar{x} = 25/5 = 5.0$ V.
+
+**Paso 2. Desviaciones al cuadrado.**
+
+| $x_i$ | $x_i - \bar{x}$ | $(x_i - \bar{x})^2$ |
+|---|---|---|
+| 4.8 | −0.2 | 0.04 |
+| 5.1 | 0.1 | 0.01 |
+| 5.0 | 0 | 0 |
+| 4.9 | −0.1 | 0.01 |
+| 5.2 | 0.2 | 0.04 |
+
+Las desviaciones suman 0 y los cuadrados suman 0.10.
+
+**Paso 3. Varianza y desviación.** $s^2 = \dfrac{0.10}{5 - 1} = 0.025\ \text{V}^2$ y $s = \sqrt{0.025} \approx 0.1581$ V.
+
+**Paso 4. CV.** $\text{CV} = \dfrac{0.1581}{5.0} \cdot 100\ \% \approx 3.16\ \%$.
+
+**Comprobación.** Con la fórmula abreviada: $\sum x_i^2 = 23.04 + 26.01 + 25 + 24.01 + 27.04 = 125.1$, y $s^2 = \dfrac{125.1 - 25^2/5}{4} = \dfrac{0.1}{4} = 0.025\ \text{V}^2$.
+
+**Respuesta:** rango 0.4 V, $s^2 = 0.025\ \text{V}^2$, $\boxed{s = 0.158\ \text{V}}$ y CV = 3.16 %.
+
+## Errores comunes
+
+:::cuidado
+- **Dividir entre $n$ en una muestra.** Con $n$ sale la de la población, más pequeña. En este ejemplo daría 0.141 V en vez de 0.158 V.
+- **Olvidar la raíz.** La varianza está en V²; la desviación estándar, en V. No se comparan entre sí.
+- **En la fórmula abreviada, cambiar $(\sum x_i)^2$ por $\sum x_i^2$.** Primero se suma y después se eleva al cuadrado.
+- **Comparar desviaciones de datos con medias muy distintas.** Una desviación de 2 g es mucho para un tornillo de 10 g y nada para un motor de 50 kg: para eso está el CV.
+- **Redondear la media antes de restar.** Las desviaciones se calculan con la media con al menos cuatro cifras.
+:::
+
+## En la práctica
+
+:::practica
+En R, `var` y `sd` dividen entre $n - 1$: dan la varianza y la desviación de una muestra, que es lo que casi siempre se necesita. En NumPy, en cambio, `std()` divide entre $n$; para la muestral hay que escribir `std(ddof=1)`, lo que quedó pendiente en "Estadísticas con arreglos y el parámetro axis". En control de calidad, una desviación que crece de un lote a otro es la primera señal de que una máquina se está desajustando.
+:::
+
+```r
+v5 <- c(4.8, 5.1, 5.0, 4.9, 5.2)  # V
+var(v5)
+sd(v5)
+100 * sd(v5) / mean(v5)
+```
+
+```salida
+[1] 0.025
+[1] 0.1581139
+[1] 3.162278
+```
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+Una muestra tiene los datos 2, 4, 4 y 6. Calcula el rango, la varianza y la desviación estándar.
+
+:::solucion
+**Paso 1.** Rango: $6 - 2 = 4$. Media: $16/4 = 4$.
+
+**Paso 2.** Desviaciones: $-2, 0, 0, 2$; al cuadrado suman $4 + 0 + 0 + 4 = 8$.
+
+**Paso 3.** $s^2 = 8/(4 - 1) \approx 2.667$ y $s = \sqrt{2.667} \approx 1.633$.
+
+**Comprobación.** Abreviada: $\sum x_i^2 = 4 + 16 + 16 + 36 = 72$ y $\dfrac{72 - 16^2/4}{3} = \dfrac{8}{3} \approx 2.667$.
+
+**Respuesta:** rango 4, $s^2 = 2.67$ y $\boxed{s = 1.63}$.
+:::
+
+### Ejercicio 2 (nivel 1)
+
+Una planta tiene exactamente cuatro motores, y sus vibraciones, en mm/s, son 2, 4, 4 y 6. ¿Cuál es la desviación estándar de esa población?
+
+:::solucion
+**Paso 1.** Son todos los motores, así que es una población: $\mu = 4$ y se divide entre $N = 4$.
+
+**Paso 2.** La suma de cuadrados es 8, como en el ejercicio 1: $\sigma^2 = 8/4 = 2$ y $\sigma = \sqrt{2} \approx 1.414$ mm/s.
+
+**Comprobación.** Sale menor que la $s = 1.633$ del ejercicio 1, que tiene los mismos números pero divide entre 3.
+
+**Respuesta:** $\boxed{\sigma = 1.41\ \text{mm/s}}$.
+:::
+
+### Ejercicio 3 (nivel 2)
+
+De una muestra de 6 datos solo se guardaron $\sum x_i = 30$ y $\sum x_i^2 = 160$. Calcula la media, la varianza y la desviación estándar.
+
+:::solucion
+**Paso 1.** $\bar{x} = 30/6 = 5$.
+
+**Paso 2.** Fórmula abreviada: $s^2 = \dfrac{160 - 30^2/6}{6 - 1} = \dfrac{160 - 150}{5} = 2$.
+
+**Paso 3.** $s = \sqrt{2} \approx 1.414$.
+
+**Comprobación.** Un conjunto que cumple los datos: 3, 4, 5, 5, 6, 7. Suma 30, cuadrados $9 + 16 + 25 + 25 + 36 + 49 = 160$, y sus desviaciones al cuadrado suman $4 + 1 + 0 + 0 + 1 + 4 = 10$, con $10/5 = 2$.
+
+**Respuesta:** $\bar{x} = 5$, $s^2 = 2$ y $\boxed{s = 1.41}$.
+:::
+
+### Ejercicio 4 (nivel 2)
+
+Un medidor A, en una prueba, dio una media de 50 g con $s = 2$ g. Un medidor B, con piezas más pequeñas, dio una media de 5 g con $s = 0.3$ g. ¿Cuál es más disperso en relación con lo que mide?
+
+:::solucion
+**Paso 1.** $\text{CV}_A = \dfrac{2}{50} \cdot 100\ \% = 4\ \%$.
+
+**Paso 2.** $\text{CV}_B = \dfrac{0.3}{5} \cdot 100\ \% = 6\ \%$.
+
+**Comprobación.** Aunque la desviación de B (0.3 g) es mucho menor que la de A (2 g), cada pieza de B pesa diez veces menos: en proporción, B varía más.
+
+**Respuesta:** B es más disperso en relación con lo que mide: $\boxed{6\ \%}$ contra 4 %.
+:::
+
+### Ejercicio 5 (nivel 3)
+
+Este programa resume los tiempos de carga de ocho baterías, en minutos (datos inventados). Con la salida: (a) da la desviación estándar y el CV; (b) si esas ocho fueran todas las baterías del lote, ¿cuál sería $\sigma$?
+
+```r
+carga <- c(52, 48, 55, 50, 47, 53, 49, 54)  # min
+mean(carga)
+var(carga)
+sd(carga)
+```
+
+```salida
+[1] 51
+[1] 8.571429
+[1] 2.9277
+```
+
+:::solucion
+**Paso 1 (a).** La tercera línea es `sd`: $s = 2.928$ min. Con la media de la primera, 51 min: $\text{CV} = \dfrac{2.9277}{51} \cdot 100\ \% \approx 5.74\ \%$.
+
+**Paso 2 (b).** `var` dividió $\sum (x_i - \bar{x})^2$ entre $n - 1 = 7$. Para la población se divide entre $N = 8$: $\sigma^2 = 8.571429 \cdot \dfrac{7}{8} = 7.5$, y $\sigma = \sqrt{7.5} \approx 2.739$ min.
+
+**Comprobación.** Desviaciones respecto de 51: $1, -3, 4, -1, -4, 2, -2, 3$, que suman 0; sus cuadrados suman $1 + 9 + 16 + 1 + 16 + 4 + 4 + 9 = 60$. $60/7 \approx 8.571$, como da R, y $60/8 = 7.5$.
+
+**Respuesta:** (a) $s = 2.93$ min y CV = 5.74 %; (b) $\boxed{\sigma = 2.74\ \text{min}}$.
+:::
+
+## Resumen
+
+- Rango: mayor menos menor. Sencillo, pero solo usa dos datos.
+- Muestra: $s^2 = \frac{1}{n - 1}\sum (x_i - \bar{x})^2$; población: $\sigma^2 = \frac{1}{N}\sum (x_i - \mu)^2$.
+- La desviación estándar es la raíz de la varianza y tiene las unidades de los datos.
+- Fórmula abreviada: $s^2 = \dfrac{\sum x_i^2 - (\sum x_i)^2/n}{n - 1}$.
+- CV $= s/\bar{x} \cdot 100\ \%$ compara dispersiones sin unidades. En R, `var` y `sd` ya dividen entre $n - 1$.

@@ -1,0 +1,142 @@
+# Rotar, reflejar y proyectar en el plano
+
+En esta lección ves las transformaciones lineales más comunes del plano: rotar, reflejar, proyectar y estirar. Para entender cada una basta mirar qué le hace a un cuadrado.
+
+## La idea
+
+Una transformación lineal del plano mueve todos los puntos a la vez. Como respeta sumas y múltiplos, manda rectas a rectas, deja fijo el origen y convierte una cuadrícula en otra cuadrícula, quizás girada, estirada o aplastada.
+
+Por eso, para ver qué hace, no hace falta seguir cada punto. Basta mirar qué le pasa al cuadrado que tiene lados $\vec{e}_1 = (1, 0)$ y $\vec{e}_2 = (0, 1)$, el **cuadrado unidad**.
+
+## Cómo se escribe
+
+Estas son las transformaciones lineales básicas del plano, todas de $\mathbb{R}^2$ en $\mathbb{R}^2$:
+
+| Transformación | Fórmula | Qué hace |
+|---|---|---|
+| Rotación en un ángulo $\theta$ | $T(x, y) = (x\cos\theta - y\sin\theta,\ x\sin\theta + y\cos\theta)$ | gira todo alrededor del origen, en sentido antihorario si $\theta > 0$ |
+| Reflexión en el eje $x$ | $T(x, y) = (x, -y)$ | voltea como un espejo puesto en el eje $x$ |
+| Reflexión en la recta $y = x$ | $T(x, y) = (y, x)$ | intercambia las dos coordenadas |
+| Proyección sobre el eje $x$ | $T(x, y) = (x, 0)$ | aplasta todo sobre el eje $x$ |
+| Estiramiento horizontal | $T(x, y) = (kx, y)$, con $k > 0$ | estira (o encoge, si $k < 1$) en la dirección $x$ |
+
+La fórmula de la rotación usa el seno y el coseno de la lección "Funciones trigonométricas y radianes" de Cálculo de una variable. Con $\theta = 90°$, $\cos\theta = 0$ y $\sin\theta = 1$, y queda $T(x, y) = (-y, x)$.
+
+Todas son lineales: cada componente es una suma de múltiplos de $x$ y de $y$, sin números sueltos ni potencias.
+
+:::idea
+Rotar, reflejar, proyectar y estirar son transformaciones lineales del plano. Para ver qué hace cada una, mira a dónde manda $\vec{e}_1$ y $\vec{e}_2$: ahí van los lados del cuadrado unidad.
+:::
+
+## Ejemplo guiado
+
+### Ejemplo 1. Rotar 90°
+
+**Enunciado.** Con la rotación de 90°, halla la imagen del cuadrado unidad y de $(1, 2)$.
+
+**Paso 1. La fórmula.** $T(x, y) = (-y, x)$.
+
+**Paso 2. Los lados.** $T(\vec{e}_1) = T(1, 0) = (0, 1)$ y $T(\vec{e}_2) = T(0, 1) = (-1, 0)$.
+
+**Paso 3. El cuadrado.** Sus vértices $(0, 0)$, $(1, 0)$, $(1, 1)$ y $(0, 1)$ van a $(0, 0)$, $(0, 1)$, $(-1, 1)$ y $(-1, 0)$.
+
+![Rotación de 90°: el cuadrado unidad antes y después](fig-transformaciones-lineales-del-plano-01.svg)
+<!-- FIGURA:
+Tipo: gráfica, ancho 340. Dos paneles, uno al lado del otro, con la misma escala.
+Elementos: en cada panel, ejes x e y de −2 a 2 con marcas en los enteros. Panel izquierdo: la cuadrícula de los enteros de −2 a 2 en línea punteada; el cuadrado de vértices (0, 0), (1, 0), (1, 1) y (0, 1) con rayado diagonal; flechas continuas desde el origen hasta (1, 0) y hasta (0, 1). Panel derecho: la misma cuadrícula punteada (al girar 90° cae sobre sí misma); el cuadrado de vértices (0, 0), (0, 1), (−1, 1) y (−1, 0) con rayado diagonal; flechas continuas desde el origen hasta (0, 1) y hasta (−1, 0).
+Valores: ninguno aparte de los números de los ejes.
+Flechas: las cuatro desde el origen, con punta en su extremo.
+Etiquetas: "antes" encima del panel izquierdo y "después" encima del derecho. En el izquierdo, "e₁" junto a (1, 0) y "e₂" junto a (0, 1), con flecha encima de la e. En el derecho, "T(e₁)" encima de (0, 1) y "T(e₂)" encima de (−1, 0), con flecha encima de la e.
+-->
+
+**Paso 4. El punto.** $T(1, 2) = (-2, 1)$.
+
+**Comprobación.** $(1, 2)$ y $(-2, 1)$ tienen la misma longitud, $\sqrt{5}$, y su producto punto (lección "Producto punto" de Física: Mecánica) es $-2 + 2 = 0$: son perpendiculares, como debe ser tras girar 90°.
+
+**Respuesta:** $\boxed{T(1, 2) = (-2, 1)}$
+
+### Ejemplo 2. Reflejar y rotar 60°
+
+**Enunciado.** Halla la reflexión de $(3, 1)$ en la recta $y = x$ y la rotación de $(2, 0)$ en 60°.
+
+**Paso 1. Reflexión.** $T(3, 1) = (1, 3)$.
+
+**Paso 2. Rotación.** Con $\cos 60° = \frac{1}{2}$ y $\sin 60° = \frac{\sqrt{3}}{2}$: $T(2, 0) = \left(2 \cdot \frac{1}{2} - 0,\ 2 \cdot \frac{\sqrt{3}}{2} + 0\right) = (1, \sqrt{3})$.
+
+**Comprobación.** La rotación no cambia la longitud: $\sqrt{1 + 3} = 2$, igual que la de $(2, 0)$.
+
+**Respuesta:** $\boxed{(1, 3);\ (1, \sqrt{3})}$
+
+## Errores comunes
+
+:::cuidado
+- **Girar en el sentido equivocado.** Un ángulo positivo gira en sentido antihorario: la rotación de 90° lleva $\vec{e}_1$ hacia arriba, a $(0, 1)$.
+- **Confundir la reflexión en $y = x$ con la del eje $x$.** La primera intercambia las coordenadas; la segunda solo cambia el signo de $y$.
+- **Pensar que trasladar es lineal.** Mover todo dos unidades a la derecha, $T(x, y) = (x + 2, y)$, no deja fijo el origen: no es lineal.
+:::
+
+## En la práctica
+
+:::practica
+Los programas de dibujo y los videojuegos giran, reflejan y estiran figuras con estas mismas fórmulas, aplicadas a cada vértice. Como son lineales, basta transformar los vértices y unirlos con rectas: los lados siguen siendo rectos.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+Con la proyección sobre el eje $x$, halla la imagen de $(3, -2)$. ¿Qué puntos van al origen?
+
+:::solucion
+**Paso 1.** $T(3, -2) = (3, 0)$.
+
+**Paso 2.** $T(x, y) = (0, 0)$ pide $x = 0$: son los puntos $(0, y)$, todo el eje $y$.
+
+**Comprobación.** $T(0, 5) = (0, 0)$.
+
+**Respuesta:** $\boxed{(3, 0);\ \text{el eje } y}$
+:::
+
+### Ejercicio 2 (nivel 2)
+
+Con el estiramiento $T(x, y) = (2x, y)$, halla la imagen del cuadrado unidad y su área.
+
+:::solucion
+**Paso 1.** Los vértices $(0, 0)$, $(1, 0)$, $(1, 1)$ y $(0, 1)$ van a $(0, 0)$, $(2, 0)$, $(2, 1)$ y $(0, 1)$.
+
+**Paso 2.** Es un rectángulo de base 2 y altura 1: área 2.
+
+![Estiramiento horizontal: el cuadrado unidad antes y después](fig-transformaciones-lineales-del-plano-02.svg)
+<!-- FIGURA:
+Tipo: gráfica, ancho 340. Dos paneles, uno al lado del otro, con la misma escala.
+Elementos: panel izquierdo con ejes x e y de −2 a 2; panel derecho con eje x de −4 a 4 y eje y de −2 a 2; marcas en los enteros. Panel izquierdo: la cuadrícula de los enteros de −2 a 2 en línea punteada; el cuadrado de vértices (0, 0), (1, 0), (1, 1) y (0, 1) con rayado diagonal; flechas continuas desde el origen hasta (1, 0) y hasta (0, 1). Panel derecho: la cuadrícula transformada en línea punteada, con rectas verticales en x = −4, −2, 0, 2 y 4 y horizontales en y = −2, −1, 0, 1 y 2; el rectángulo de vértices (0, 0), (2, 0), (2, 1) y (0, 1) con rayado diagonal; flechas continuas desde el origen hasta (2, 0) y hasta (0, 1).
+Valores: ninguno aparte de los números de los ejes.
+Flechas: las cuatro desde el origen, con punta en su extremo.
+Etiquetas: "antes" encima del panel izquierdo y "después" encima del derecho. En el izquierdo, "e₁" junto a (1, 0) y "e₂" junto a (0, 1), con flecha encima de la e. En el derecho, "T(e₁)" encima de (2, 0) y "T(e₂)" encima de (0, 1), con flecha encima de la e.
+-->
+
+**Comprobación.** $T(\vec{e}_1) = (2, 0)$ mide el doble y $T(\vec{e}_2) = (0, 1)$ no cambia.
+
+**Respuesta:** $\boxed{\text{rectángulo de vértices } (0, 0), (2, 0), (2, 1), (0, 1);\ \text{área } 2}$
+:::
+
+### Ejercicio 3 (nivel 2)
+
+Rota $(2, 2)$ en 45°.
+
+:::solucion
+**Paso 1.** $\cos 45° = \sin 45° = \frac{\sqrt{2}}{2}$.
+
+**Paso 2.** $T(2, 2) = \left(2 \cdot \frac{\sqrt{2}}{2} - 2 \cdot \frac{\sqrt{2}}{2},\ 2 \cdot \frac{\sqrt{2}}{2} + 2 \cdot \frac{\sqrt{2}}{2}\right) = (0, 2\sqrt{2})$.
+
+**Comprobación.** $(2, 2)$ está a 45° del eje $x$; girado 45° más, queda sobre el eje $y$. Su longitud, $\sqrt{8} = 2\sqrt{2}$, no cambia.
+
+**Respuesta:** $\boxed{(0, 2\sqrt{2})}$
+:::
+
+## Resumen
+
+- Rotar, reflejar, proyectar y estirar son transformaciones lineales del plano.
+- La rotación en $\theta$ es $T(x, y) = (x\cos\theta - y\sin\theta,\ x\sin\theta + y\cos\theta)$, antihoraria si $\theta > 0$.
+- Para ver qué hace una transformación, mira las imágenes de $\vec{e}_1$ y $\vec{e}_2$: son los lados del cuadrado transformado.
+- Trasladar no es lineal, porque mueve el origen.

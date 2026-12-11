@@ -1,0 +1,128 @@
+# Sistemas homogéneos
+
+En esta lección aprendes qué es un sistema homogéneo, por qué siempre tiene solución y cuándo tiene infinitas. También ves cómo sus soluciones sirven para escribir la solución general de cualquier sistema con la misma matriz.
+
+## La idea
+
+Si todos los números de la derecha son 0, poner todas las incógnitas en 0 funciona siempre: cada ecuación queda $0 = 0$. Por eso estos sistemas nunca son inconsistentes.
+
+La pregunta interesante es otra: ¿hay más soluciones, además del cero? La respuesta sale de los rangos de la lección anterior.
+
+## Cómo se escribe
+
+Un sistema es **homogéneo** si todos sus términos de la derecha son 0: $A\vec{x} = \vec{0}$, donde $\vec{0}$ es una columna de ceros. La solución con todas las incógnitas en 0 es la **solución trivial**, y cualquier otra es una solución no trivial.
+
+En la aumentada de un homogéneo, la última columna es de ceros y sigue de ceros después de cualquier operación de fila. Por eso el rango de $A$ y el de la aumentada son siempre iguales. Con $n$ incógnitas quedan dos casos:
+
+- si $\operatorname{rango}(A) = n$, solo está la trivial;
+- si $\operatorname{rango}(A)$ es menor que $n$, hay infinitas.
+
+Dos consecuencias rápidas:
+
+- Si hay más incógnitas que ecuaciones, el rango no puede llegar a $n$, porque no hay suficientes filas para tantos pivotes. Hay infinitas soluciones.
+- Si $A$ es cuadrada, solo está la trivial cuando $\det(A)$ es distinto de 0.
+
+:::idea
+Un sistema homogéneo $A\vec{x} = \vec{0}$ siempre tiene la solución trivial. Tiene infinitas si $\operatorname{rango}(A)$ es menor que el número de incógnitas, y eso pasa siempre que hay más incógnitas que ecuaciones.
+:::
+
+Hay una relación útil entre $A\vec{x} = \vec{b}$ y $A\vec{x} = \vec{0}$. Si $\vec{p}$ es una solución de $A\vec{x} = \vec{b}$ y $\vec{h}$ es una del homogéneo, entonces $A(\vec{p} + \vec{h}) = \vec{b} + \vec{0} = \vec{b}$. Así, todas las soluciones de $A\vec{x} = \vec{b}$ se escriben como una solución particular más todas las del homogéneo:
+
+$$ \vec{x} = \vec{p} + \vec{h} $$
+
+Es la forma $\vec{p} + t\,\vec{v}$ de la lección "Método de Gauss-Jordan y forma escalonada reducida": $t\,\vec{v}$ son las soluciones del homogéneo.
+
+## Ejemplo guiado
+
+### Ejemplo 1. Más incógnitas que ecuaciones
+
+**Enunciado.** Resuelve $x + 2y - z = 0$, $2x + 4y + z = 0$.
+
+**Paso 1.** Hay 3 incógnitas y 2 ecuaciones: ya se sabe que hay infinitas.
+
+**Paso 2.** Con $F_2 \to F_2 - 2F_1$ la fila 2 queda $(0, 0, 3, 0)$, así que $z = 0$.
+
+**Paso 3.** La columna de $y$ no tiene pivote: $y = t$. De la fila 1, $x = -2y + z = -2t$.
+
+**Comprobación.** Con $t = 1$, $(-2, 1, 0)$: $-2 + 2 - 0 = 0$ y $-4 + 4 + 0 = 0$.
+
+**Respuesta:** $\boxed{(x, y, z) = t(-2, 1, 0)}$
+
+### Ejemplo 2. Solo la trivial
+
+**Enunciado.** ¿Tiene soluciones no triviales $x + 2y - z = 0$, $2x + 5y + z = 0$, $-x + y + 4z = 0$?
+
+**Paso 1.** Es la matriz del ejemplo 1 de "Eliminación de Gauss y forma escalonada", con ceros a la derecha.
+
+**Paso 2.** Su determinante es el producto de la diagonal de su escalonada: $1 \cdot 1 \cdot (-6) = -6$. No es 0.
+
+**Comprobación.** Esa escalonada tenía 3 pivotes: rango 3, igual al número de incógnitas.
+
+**Respuesta:** $\boxed{\text{No: solo tiene la trivial, } (0, 0, 0)}$
+
+## Errores comunes
+
+:::cuidado
+- **Decir que un homogéneo puede no tener solución.** Siempre tiene la trivial.
+- **Dar solo la trivial sin revisar el rango.** Que el cero funcione no significa que sea la única.
+- **Sumar dos soluciones de $A\vec{x} = \vec{b}$ y esperar otra solución.** $A(\vec{p}_1 + \vec{p}_2) = 2\vec{b}$. Lo que se puede sumar a una solución es una del homogéneo.
+:::
+
+## En la práctica
+
+:::practica
+Los homogéneos aparecen cuando todo se equilibra sin nada que empuje desde afuera, como al balancear una reacción química: los átomos de cada tipo que entran son los que salen. En la lección "Aplicaciones de los sistemas lineales" vas a balancear una, y en la Unidad 5 los homogéneos sirven para encontrar vectores propios.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+¿Tiene soluciones no triviales $x - y = 0$, $2x + y = 0$?
+
+:::solucion
+**Paso 1.** $\det(A) = 1 \cdot 1 - (-1) \cdot 2 = 3$, distinto de 0.
+
+**Comprobación.** De la primera, $y = x$; en la segunda, $3x = 0$, así que $x = 0$ e $y = 0$.
+
+**Respuesta:** $\boxed{\text{No: solo la trivial}}$
+:::
+
+### Ejercicio 2 (nivel 2)
+
+Resuelve $x + y + z = 0$, $2x + y = 0$.
+
+:::solucion
+**Paso 1.** Con $F_2 \to F_2 - 2F_1$ la fila 2 queda $(0, -1, -2, 0)$, y con $F_2 \to -F_2$, $(0, 1, 2, 0)$.
+
+**Paso 2.** Con $F_1 \to F_1 - F_2$ la fila 1 queda $(1, 0, -1, 0)$.
+
+**Paso 3.** $z = t$ es libre; $x = t$ e $y = -2t$.
+
+**Comprobación.** Con $t = 1$, $(1, -2, 1)$: $1 - 2 + 1 = 0$ y $2 - 2 = 0$.
+
+**Respuesta:** $\boxed{(x, y, z) = t(1, -2, 1)}$
+:::
+
+### Ejercicio 3 (nivel 3)
+
+El sistema $x + 2y - z = 3$, $2x + 4y + z = 3$ tiene la misma matriz que el ejemplo 1. Comprueba que $(2, 0, -1)$ es una solución y escribe la solución general.
+
+:::solucion
+**Paso 1.** $(2, 0, -1)$: $2 + 0 + 1 = 3$ y $4 + 0 - 1 = 3$. Es una solución particular.
+
+**Paso 2.** Las soluciones del homogéneo son $t(-2, 1, 0)$, del ejemplo 1.
+
+**Paso 3.** La general es la particular más las del homogéneo.
+
+**Comprobación.** Con $t = 1$ sale $(0, 1, -1)$: $0 + 2 + 1 = 3$ y $0 + 4 - 1 = 3$.
+
+**Respuesta:** $\boxed{(x, y, z) = (2, 0, -1) + t(-2, 1, 0)}$
+:::
+
+## Resumen
+
+- Un sistema homogéneo, $A\vec{x} = \vec{0}$, siempre tiene la solución trivial.
+- Tiene infinitas si el rango de $A$ es menor que el número de incógnitas, y siempre que hay más incógnitas que ecuaciones.
+- Si $A$ es cuadrada, solo tiene la trivial cuando $\det(A)$ no es 0.
+- Toda solución de $A\vec{x} = \vec{b}$ es una particular más una del homogéneo.

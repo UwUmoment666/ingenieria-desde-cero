@@ -1,0 +1,247 @@
+# Broadcasting
+
+En "Operaciones elemento a elemento" los dos arreglos tenían que tener la misma forma. Pero ya habías hecho `voltajes / 100`, un arreglo entre un número, y funcionaba. Eso es un caso de **broadcasting** (difusión, en español, aunque casi todos usan la palabra en inglés): la regla con la que NumPy opera entre arreglos de formas distintas, repitiendo el más pequeño hasta que encaje con el grande. En esta lección aprendes cuándo funciona y cuándo no.
+
+## La idea
+
+Cuando dos formas no son iguales, NumPy intenta "estirar" la más pequeña sin copiar datos:
+
+- **Un número** se repite en todas las posiciones: `a * 2`.
+- **Una fila** (forma `(3,)`) junto a una tabla de 3 columnas (forma `(2, 3)`) se repite en **cada fila** de la tabla.
+- **Una columna** (forma `(2, 1)`) junto a una tabla de 2 filas se repite en **cada columna** de la tabla.
+
+La regla, dimensión por dimensión empezando por la derecha: dos largos encajan si son **iguales** o si uno de ellos es **1**. Si falta una dimensión, cuenta como 1. Si en alguna dimensión los largos son distintos y ninguno es 1, NumPy da `ValueError`.
+
+![Una fila de tres números se repite en cada fila de una tabla de 2 × 3](fig-broadcasting-01.svg)
+<!-- FIGURA:
+Tipo: diagrama de una suma, ancho 340.
+Elementos: a la izquierda, una cuadrícula de 2 filas por 3 columnas con 1 2 3 / 4 5 6. En el centro, el signo +. A la derecha, una cuadrícula de 2 filas por 3 columnas cuya fila de arriba tiene 10 20 30 en celdas de borde continuo, y cuya fila de abajo repite 10 20 30 en celdas de borde punteado y números en gris. Después, el signo = y una tercera cuadrícula de 2 × 3 con 11 22 33 / 14 25 36.
+Valores: los de las celdas.
+Flechas: una sola flecha corta, de línea continua con punta, que baja desde la fila de arriba de la segunda cuadrícula hasta su fila de abajo, a su derecha.
+Etiquetas: debajo de cada cuadrícula, en letra monoespaciada, su forma: "(2, 3)", "(3,)" y "(2, 3)". Junto a la flecha, "se repite".
+-->
+
+:::analogia
+Es como poner el mismo precio a toda una columna de una hoja de cálculo: no escribes el precio en cada fila, lo escribes una vez y "se aplica" a todas. NumPy hace eso con un número, con una fila o con una columna.
+:::
+
+## Cómo se escribe
+
+```python
+tabla + 10                  # un número
+tabla + np.array([1, 2, 3])  # una fila: cada fila
+tabla + np.array([[1],
+                  [2]])     # una columna: cada columna
+```
+
+- Una fila es un arreglo de una dimensión, como `np.array([1, 2, 3])`, de forma `(3,)`.
+- Una columna es un arreglo de dos dimensiones con una sola columna, como `np.array([[1], [2]])`, de forma `(2, 1)`. En la próxima lección verás una forma más corta de crearla.
+- Una fila y una columna juntas se estiran las dos y forman una tabla completa: `(3, 1)` con `(4,)` da `(3, 4)`.
+
+:::idea
+Con broadcasting, un número, una fila o una columna se repiten para encajar con una tabla. Dos largos encajan si son iguales o si uno es 1, comparando las formas desde la derecha.
+:::
+
+## Ejemplo guiado
+
+**Enunciado.** A la tabla `[[1, 2, 3], [4, 5, 6]]`, súmale primero la fila `[10, 20, 30]` y después la columna `[[10], [100]]`.
+
+**Paso 1. Las formas.** La tabla es `(2, 3)`, la fila `(3,)` y la columna `(2, 1)`.
+
+**Paso 2. Comprobar que encajan.** Con la fila: desde la derecha, 3 con 3 son iguales, y a la fila le falta la otra dimensión, que cuenta como 1. Con la columna: 3 con 1, y 2 con 2. Las dos encajan.
+
+**Paso 3. Sumar.**
+
+```python
+import numpy as np
+
+tabla = np.array([[1, 2, 3],
+                  [4, 5, 6]])
+fila = np.array([10, 20, 30])
+columna = np.array([[10],
+                    [100]])
+print(tabla + fila)
+print(tabla + columna)
+```
+
+```salida
+[[11 22 33]
+ [14 25 36]]
+[[ 11  12  13]
+ [104 105 106]]
+```
+
+**Comprobación.** Con la fila, cada fila de la tabla suma 10, 20 y 30: $1 + 10 = 11$, $4 + 10 = 14$. Con la columna, la primera fila suma 10 y la segunda 100: $1 + 10 = 11$, $4 + 100 = 104$.
+
+**Respuesta:** las dos tablas de arriba.
+
+## Errores comunes
+
+:::cuidado
+- **Querer sumar una columna escribiéndola como fila.** `np.array([10, 100])` es de forma `(2,)`: frente a una tabla `(2, 3)` se compara con las 3 columnas, y 2 con 3 no encaja.
+- **Leer mal el mensaje.** `ValueError: operands could not be broadcast together with shapes (2,3) (2,)` dice las dos formas que no encajaron: compáralas desde la derecha.
+- **Estirar sin querer.** Una fila `(4,)` y una columna `(3, 1)` no dan error: dan una tabla de 3 × 4. Si esperabas 4 o 3 números, revisa las formas.
+:::
+
+## En la práctica
+
+:::practica
+Broadcasting aparece en todo cálculo con tablas: restar a cada columna su promedio, aplicar un precio distinto a cada producto en muchos pedidos, o calcular una tabla de corrientes para varios voltajes y varias resistencias a la vez. Es la razón por la que en NumPy casi nunca hace falta un `for`.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+¿Qué muestra `tabla * 2`, con la tabla del ejemplo? ¿Qué forma tiene el `2` para NumPy?
+
+:::solucion
+**Paso 1.** Un número cuenta como un arreglo sin dimensiones, y encaja con cualquier forma: se repite en las seis posiciones.
+
+```python
+import numpy as np
+
+tabla = np.array([[1, 2, 3],
+                  [4, 5, 6]])
+print(tabla * 2)
+```
+
+```salida
+[[ 2  4  6]
+ [ 8 10 12]]
+```
+
+**Comprobación.** Cada elemento se duplica.
+
+**Respuesta:** la tabla con cada número multiplicado por 2; el `2` es el caso más simple de broadcasting.
+:::
+
+### Ejercicio 2 (nivel 2)
+
+Una tienda vende cuadernos a 2.50 dólares, lápices a 0.40 y reglas a 1.25. Dos pedidos llevan 3, 10 y 2 unidades, y 1, 5 y 4 unidades. Calcula, sin `for`, el costo de cada producto en cada pedido y el total de cada pedido.
+
+:::solucion
+**Paso 1.** Los pedidos forman una tabla `(2, 3)`, un pedido por fila. Los precios son una fila `(3,)`, que se repite en cada pedido:
+
+```python
+import numpy as np
+
+precios = np.array([2.50, 0.40, 1.25])  # dólares
+pedidos = np.array([[3, 10, 2],
+                    [1, 5, 4]])
+costos = pedidos * precios
+print(costos)
+print(costos.sum(axis=1))
+```
+
+```salida
+[[7.5 4.  2.5]
+ [2.5 2.  5. ]]
+[14.   9.5]
+```
+
+**Paso 2.** `sum(axis=1)` suma cada fila, es decir, cada pedido.
+
+**Comprobación.** Pedido 1: $3 \cdot 2.50 + 10 \cdot 0.40 + 2 \cdot 1.25 = 7.50 + 4.00 + 2.50 = 14.00$. Pedido 2: $2.50 + 2.00 + 5.00 = 9.50$.
+
+**Respuesta:** 14.00 y 9.50 dólares.
+:::
+
+### Ejercicio 3 (nivel 2)
+
+Un estudiante quiere sumar 1 a la primera fila de `tabla` y 2 a la segunda, y escribe `tabla + np.array([1, 2])`. ¿Por qué da error y cómo se arregla?
+
+:::solucion
+**Paso 1.** Las formas son `(2, 3)` y `(2,)`. Desde la derecha, el 3 de la tabla se compara con el 2 del arreglo: distintos y ninguno es 1. NumPy da `ValueError: operands could not be broadcast together with shapes (2,3) (2,)`.
+
+**Paso 2.** Lo que el estudiante quiere es una **columna**, de forma `(2, 1)`:
+
+```python
+import numpy as np
+
+tabla = np.array([[1, 2, 3],
+                  [4, 5, 6]])
+print(tabla + np.array([[1], [2]]))
+```
+
+```salida
+[[2 3 4]
+ [6 7 8]]
+```
+
+**Comprobación.** La primera fila sumó 1 y la segunda 2.
+
+**Respuesta:** `[1, 2]` es una fila de 2 y no encaja con 3 columnas; como columna, `[[1], [2]]`, funciona.
+:::
+
+### Ejercicio 4 (nivel 2)
+
+Con las notas de cuatro estudiantes en tres parciales (una fila por estudiante), resta a cada nota el promedio de su parcial, para ver quién quedó por encima y quién por debajo.
+
+:::solucion
+**Paso 1.** `notas.mean(axis=0)` da un promedio por parcial, de forma `(3,)`, que se repite en cada fila de la tabla `(4, 3)`:
+
+```python
+import numpy as np
+
+notas = np.array([[80, 70, 90],
+                  [60, 75, 66],
+                  [95, 85, 90],
+                  [70, 72, 80]])
+promedios = notas.mean(axis=0)
+print(promedios)
+print(notas - promedios)
+```
+
+```salida
+[76.25 75.5  81.5 ]
+[[  3.75  -5.5    8.5 ]
+ [-16.25  -0.5  -15.5 ]
+ [ 18.75   9.5    8.5 ]
+ [ -6.25  -3.5   -1.5 ]]
+```
+
+**Paso 2.** Un número positivo está por encima del promedio de ese parcial; uno negativo, por debajo.
+
+**Comprobación.** Primera nota: $80 - 76.25 = 3.75$. En cada columna, las diferencias suman 0: $3.75 - 16.25 + 18.75 - 6.25 = 0$.
+
+**Respuesta:** la tabla de diferencias; por ejemplo, el tercer estudiante quedó por encima en los tres parciales.
+:::
+
+### Ejercicio 5 (nivel 3)
+
+Arma la tabla de multiplicar de los números 1 a 3 por 1 a 4 (3 filas y 4 columnas) sin `for`, con una columna y una fila.
+
+:::solucion
+**Paso 1.** La columna `(3, 1)` tiene 1, 2 y 3; la fila `(4,)`, 1, 2, 3 y 4. Al multiplicarlas, las dos se estiran a `(3, 4)`:
+
+```python
+import numpy as np
+
+columna = np.array([[1], [2], [3]])
+fila = np.array([1, 2, 3, 4])
+tabla = columna * fila
+print(tabla)
+print(tabla.shape)
+```
+
+```salida
+[[ 1  2  3  4]
+ [ 2  4  6  8]
+ [ 3  6  9 12]]
+(3, 4)
+```
+
+**Paso 2.** En la posición `(i, j)` queda el número `i` de la columna por el número `j` de la fila.
+
+**Comprobación.** La casilla de la fila 2 y la columna 3 es $3 \cdot 4 = 12$.
+
+**Respuesta:** la tabla de arriba, de forma `(3, 4)`.
+:::
+
+## Resumen
+
+- Broadcasting repite un número, una fila o una columna para que encaje con una tabla.
+- Las formas se comparan desde la derecha: dos largos encajan si son iguales o si uno es 1.
+- Una fila es `(n,)`; una columna es `(n, 1)`.
+- Si no encajan, `ValueError` dice las dos formas.

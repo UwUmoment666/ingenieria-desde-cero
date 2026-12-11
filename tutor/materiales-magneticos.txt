@@ -1,0 +1,130 @@
+# Materiales magnéticos
+
+Hasta ahora todos los campos estaban en el vacío, o en el aire, que casi no cambia nada. Pero si metes un trozo de hierro dentro de un solenoide, el campo crece muchísimo. En esta lección ves por qué los materiales cambian el campo y cómo se clasifican según cuánto lo cambian.
+
+## La idea
+
+Cada átomo tiene electrones que giran, y cada electrón se porta como una espira diminuta con su propio momento magnético. En la mayoría de los materiales, esas espiras diminutas apuntan para todos lados y sus campos se cancelan. Cuando pones el material en un campo, se ordenan un poco, y su campo se suma al de afuera o se le resta.
+
+Según cómo responden, hay tres tipos:
+
+- **Paramagnéticos**, como el aluminio: sus espiras diminutas se alinean un poco con el campo y lo refuerzan muy poco. Un imán los atrae muy débilmente.
+- **Diamagnéticos**, como el cobre o el agua: el campo cambia el giro de sus electrones de modo que crean un campo opuesto, y lo debilitan muy poco. Un imán los empuja muy débilmente.
+- **Ferromagnéticos**, como el hierro, el níquel y el cobalto: sus átomos se ordenan en grupos, llamados dominios, que ya están alineados por dentro. Un campo pequeño hace crecer los dominios que apuntan como él, y el campo total se multiplica cientos o miles de veces.
+
+:::analogia
+Piensa en una multitud en una plaza. En un paramagnético, cada persona mira para cualquier lado, y cuando alguien grita "miren al norte", unas pocas giran. En un ferromagnético la gente ya está en grupos que miran juntos, y al grito los grupos que miran al norte crecen y se tragan a los otros: de pronto casi toda la plaza mira para el mismo lado.
+:::
+
+## Cómo se escribe
+
+### Permeabilidad relativa
+
+Si llenas un solenoide largo con un material, el campo de adentro se multiplica por un número, la permeabilidad relativa $\mu_r$:
+
+$$ B = \mu_r \mu_0 n I $$
+
+El producto $\mu = \mu_r \mu_0$ es la permeabilidad del material. En el vacío, $\mu_r = 1$.
+
+- Paramagnéticos: $\mu_r$ apenas mayor que 1.
+- Diamagnéticos: $\mu_r$ apenas menor que 1.
+- Ferromagnéticos: $\mu_r$ de cientos a miles.
+
+### Los ferromagnéticos no son tan simples
+
+En un ferromagnético, $\mu_r$ no es fijo: cambia con la corriente. Cuando casi todos los dominios ya están alineados, el material se satura y deja de reforzar el campo. Por eso, al calcular con un ferromagnético, el valor de $\mu_r$ siempre se da para una situación concreta.
+
+Además, guarda memoria. Si subes la corriente y luego la bajas a cero, parte de los dominios se queda alineada: el material queda magnetizado. Para borrarlo hay que pasar corriente al revés. Si dibujas el campo $B$ dentro del material contra la corriente, la subida y la bajada no van por la misma curva: forman un lazo, el lazo de histéresis.
+
+Si calientas un ferromagnético por encima de cierta temperatura, llamada temperatura de Curie, los dominios se desordenan y se porta como paramagnético.
+
+:::idea
+Dentro de un material, el campo de un solenoide se multiplica por la permeabilidad relativa: $B = \mu_r \mu_0 n I$. Paramagnéticos, $\mu_r$ apenas mayor que 1; diamagnéticos, apenas menor que 1; ferromagnéticos, de cientos a miles, sin un valor fijo y con histéresis.
+:::
+
+![Lazo de histéresis de un ferromagnético, sin números](fig-materiales-magneticos-01.svg)
+<!-- FIGURA:
+Tipo: gráfica cualitativa, ancho 340.
+Elementos: ejes cartesianos con el origen en el centro, sin números. Eje horizontal: corriente en el enrollado. Eje vertical: campo dentro del material. Una curva discontinua que sale del origen y sube curvándose hasta la esquina de arriba a la derecha, donde se aplana: la primera magnetización. Un lazo continuo cerrado, simétrico respecto al origen, con forma de S ancha: la rama de bajada pasa por encima del origen y corta el eje vertical en un punto positivo; la rama de subida pasa por debajo del origen y corta el eje vertical en el punto opuesto, negativo. Las dos ramas se juntan arriba a la derecha y abajo a la izquierda, donde se aplanan. Dos puntos negros pequeños: donde la rama de bajada corta el eje vertical (arriba) y donde corta el eje horizontal (a la izquierda del origen).
+Valores: ninguno.
+Flechas: sobre la rama de bajada, una punta de flecha hacia la izquierda; sobre la de subida, una hacia la derecha; sobre la curva discontinua, una hacia arriba a la derecha.
+Etiquetas: "I" en el extremo del eje horizontal, "B" en el extremo del eje vertical, "saturación" junto a la esquina de arriba a la derecha, "magnetización que queda" junto al punto del eje vertical, "corriente para borrarla" junto al punto del eje horizontal, "primera vez" junto a la curva discontinua.
+-->
+
+## Ejemplo guiado
+
+**Enunciado.** El solenoide de la lección "Campo de un solenoide y de un toroide", de 2000 vueltas por metro y 2 A, tenía 5.03 mT dentro. Supón que lo llenas con un núcleo de hierro que, con esa corriente, tiene $\mu_r = 200$. ¿Qué campo hay dentro ahora?
+
+**Paso 1. Sin núcleo.** $\mu_0 n I = (1.257 \times 10^{-6})(2000)(2) = 5.028 \times 10^{-3}$ T.
+
+**Paso 2. Con núcleo.** $B = \mu_r \mu_0 n I = 200(5.028 \times 10^{-3}) = 1.006$ T.
+
+**Comprobación.** El núcleo multiplica el campo por 200, y el resultado, de un tesla, es del orden del campo en un motor o en un imán fuerte. Sin núcleo, para lo mismo harían falta 400 A.
+
+**Respuesta:** $\boxed{B = 1.01\ \text{T}}$
+
+## Errores comunes
+
+:::cuidado
+- **Tomar $\mu_r$ de un ferromagnético como una constante.** Cambia con la corriente y se satura. Solo se usa un valor dado para una situación.
+- **Pensar que un diamagnético no tiene nada que ver con el magnetismo.** Sí responde: un imán lo empuja, aunque tan poco que en la vida diaria no se nota.
+- **Creer que un material atraído por un imán es un imán.** El hierro sin magnetizar es atraído porque el imán ordena sus dominios, no porque ya tenga polos.
+- **Confundir $\mu_r$ con el momento magnético.** El momento es $\vec{m}$; $\mu$ es siempre la permeabilidad.
+:::
+
+## En la práctica
+
+:::practica
+Los núcleos de los transformadores y de los motores son de hierro con un poco de silicio, en láminas delgadas: el hierro multiplica el campo y tiene histéresis angosta, así que pierde poca energía al cambiar de sentido muchas veces por segundo. Los imanes permanentes del refrigerador o de los parlantes se hacen con materiales de histéresis ancha, que se quedan magnetizados y son difíciles de borrar.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+Supón un material paramagnético con $\mu_r = 1.0001$. Si llenas con él un solenoide, ¿en qué porcentaje sube el campo de adentro?
+
+:::solucion
+**Paso 1.** El campo se multiplica por $\mu_r = 1.0001$, así que sube $1.0001 - 1 = 0.0001$ de su valor.
+
+**Paso 2.** En porcentaje: $0.0001 \cdot 100 = 0.01$ %.
+
+**Comprobación.** Con 5.03 mT, la subida sería de 0.5 μT: imposible de notar a simple vista.
+
+**Respuesta:** $\boxed{0.01\ \%}$
+:::
+
+### Ejercicio 2 (nivel 2)
+
+Llenas el solenoide con agua, que es diamagnética. ¿El campo de adentro sube o baja? ¿Qué le pasa a una gota de agua cerca del polo de un imán muy fuerte?
+
+:::solucion
+**Paso 1.** Un diamagnético tiene $\mu_r$ apenas menor que 1: el campo baja un poco.
+
+**Paso 2.** El agua crea un campo opuesto al del imán, y por eso el imán la empuja: la gota se aleja del polo.
+
+**Comprobación.** Es lo contrario de un paramagnético, que el imán atrae, y de un ferromagnético, que el imán atrae con fuerza.
+
+**Respuesta:** $\boxed{\text{el campo baja un poco; el imán empuja la gota}}$
+:::
+
+### Ejercicio 3 (nivel 2)
+
+Tienes dos materiales ferromagnéticos: uno con un lazo de histéresis ancho y otro con uno angosto. ¿Cuál usarías para un imán permanente y cuál para el núcleo de un transformador, que se magnetiza en un sentido y en el otro muchas veces por segundo?
+
+:::solucion
+**Paso 1. Imán permanente.** Tiene que quedarse magnetizado y ser difícil de borrar: lazo ancho, con mucha magnetización que queda y mucha corriente para borrarla.
+
+**Paso 2. Núcleo.** Cada vuelta del lazo gasta energía, que se va en calor. Con un lazo angosto se gasta poca energía en cada cambio de sentido.
+
+**Comprobación.** Coincide con En la práctica: hierro al silicio en los núcleos, materiales duros en los imanes.
+
+**Respuesta:** $\boxed{\text{ancho para el imán; angosto para el núcleo}}$
+:::
+
+## Resumen
+
+- Los átomos se portan como espiras diminutas; un campo de afuera las ordena un poco o mucho.
+- Dentro de un solenoide lleno de material, $B = \mu_r \mu_0 n I$.
+- Paramagnéticos: $\mu_r$ apenas mayor que 1. Diamagnéticos: apenas menor. Ferromagnéticos: de cientos a miles.
+- Los ferromagnéticos se saturan, guardan memoria y tienen un lazo de histéresis.

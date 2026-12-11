@@ -1,0 +1,304 @@
+# Circuitos magnéticamente acoplados
+
+Ya sabes cuánto vale el voltaje que un inductor induce en otro y con qué signo entra. Falta usarlo dentro de un circuito completo. En esta lección aprendes a resolver circuitos con inductores acoplados con el análisis de mallas de siempre, con un término más en cada inductor.
+
+## La idea
+
+En un circuito sin acoplamiento, el voltaje de cada elemento depende solo de su propia corriente. Con inductores acoplados eso deja de ser verdad para ellos: el voltaje de cada inductor depende de su corriente y también de la corriente del otro.
+
+No hace falta un método nuevo. El análisis de mallas ya tiene como incógnitas las corrientes, así que el voltaje inducido se escribe directamente con ellas. Lo único que cambia es que, al recorrer una malla y llegar a un inductor acoplado, se escriben dos términos en lugar de uno.
+
+:::analogia
+Piensa en dos personas con cuentas de banco separadas, y una transferencia automática entre las dos: cada vez que una recibe dinero, una parte pasa a la otra. Para cuadrar una cuenta no te basta con mirar sus propios movimientos: tienes que mirar también los de la otra. Las dos cuentas siguen siendo distintas, pero no se pueden cuadrar por separado.
+:::
+
+## Cómo se escribe
+
+### Los pasos
+
+1. **Pasa el circuito al dominio de la frecuencia.** Cada inductor acoplado queda con su impedancia, $j\omega L_1$ y $j\omega L_2$, y la pareja, con su $j\omega M$.
+2. **Asigna las corrientes de malla,** en sentido horario. En esta lección, $\mathbf{I}_1$ e $\mathbf{I}_2$ son corrientes de malla.
+3. **Escribe la ley de voltajes de Kirchhoff (LVK) en cada malla.** Cada inductor acoplado pone dos términos: el propio y el mutuo.
+4. **Resuelve** el sistema, como en "Análisis de circuitos en estado sinusoidal estable".
+
+### Los dos términos de un inductor
+
+Al recorrer una malla y pasar por un inductor acoplado:
+
+- El **término propio** es el de siempre: su impedancia por la corriente que lo atraviesa. Por ejemplo, $j\omega L_1 \cdot \mathbf{I}_1$.
+- El **término mutuo** es $j\omega M$ por la corriente de malla que pasa por el otro inductor. Por ejemplo, $j\omega M \cdot \mathbf{I}_2$.
+
+El signo del término mutuo sale de los puntos:
+
+- Lleva **el mismo signo que el término propio** si las dos corrientes de malla entran por los puntos de sus inductores, o si las dos salen.
+- Lleva **el signo contrario** si una entra por su punto y la otra sale por el suyo.
+
+Es el atajo de "Convención de puntos", dicho con corrientes de malla. Y vale lo mismo que allí: el término mutuo aparece en las dos ecuaciones, la de cada inductor, con el mismo signo en las dos.
+
+### Dos mallas sin ningún cable en común
+
+En muchos circuitos acoplados, las dos mallas no comparten ningún elemento ni ningún cable. Lo único que las une es el acoplamiento. Aun así forman un solo sistema de ecuaciones: la corriente de cada malla aparece en la ecuación de la otra a través del término mutuo.
+
+En esos circuitos, el inductor del lado de la fuente se llama primario y el del otro lado, secundario.
+
+### Por qué mallas y no nodos
+
+El análisis nodal necesita escribir la corriente de cada elemento con los voltajes de sus dos extremos. En un inductor acoplado no se puede hacer directamente, porque su voltaje depende de dos corrientes. Con mallas el problema no existe. Por eso, los circuitos con inductores acoplados se resuelven con mallas.
+
+:::idea
+Un circuito con inductores acoplados se resuelve con el análisis de mallas. Cada inductor acoplado pone dos términos en su malla: el propio, y el mutuo, que es $j\omega M$ por la corriente de malla del otro inductor. El mutuo lleva el signo del propio si las dos corrientes entran por los puntos o las dos salen, y el contrario si una entra y la otra sale.
+:::
+
+## Ejemplo guiado
+
+### Ejemplo 1. Dos mallas unidas solo por el acoplamiento
+
+**Enunciado.** El circuito de la figura está en el dominio de la frecuencia. Calcula las corrientes de malla $\mathbf{I}_1$ e $\mathbf{I}_2$.
+
+![Un circuito con dos mallas separadas: en la primera, una fuente de voltaje, un resistor y el primario; en la segunda, el secundario y un resistor de carga; los dos inductores están acoplados](fig-circuitos-magneticamente-acoplados-01.svg)
+<!-- FIGURA:
+Tipo: circuito en el dominio de la frecuencia formado por dos rectángulos de una ventana cada uno, uno al lado del otro, separados por un hueco y sin ningún cable que los una, con un arco de corriente de malla dentro de cada ventana. Mide 520 unidades de ancho. No lleva flechas de corriente encima de los cables, letras de nodos, símbolo del nodo de referencia ni signos de polaridad fuera de la fuente.
+Elementos: cinco elementos. Rectángulo izquierdo: en su lado izquierdo, una fuente de voltaje independiente vertical (círculo con el signo + dentro, en su mitad superior, y el signo − dentro, en su mitad inferior); en su lado superior, un resistor horizontal (zigzag); en su lado derecho, el primario, un inductor vertical (cuatro semicírculos seguidos, uno debajo del otro y todos hacia la derecha, hacia el hueco); su lado inferior es un cable recto. Rectángulo derecho: en su lado izquierdo, el secundario, un inductor vertical a la misma altura y del mismo alto que el primario (cuatro semicírculos seguidos, uno debajo del otro y todos hacia la izquierda, hacia el hueco); su lado superior es un cable recto; en su lado derecho, un resistor vertical (zigzag); su lado inferior es un cable recto. Cada rectángulo es un lazo cerrado y no hay puntos negros de unión. Dos puntos de la convención de puntos, círculos pequeños rellenos dentro del hueco, que no tocan ninguna línea: uno junto al extremo superior del primario y otro junto al extremo superior del secundario. Encima del hueco, un arco con una punta de flecha en cada uno de sus dos extremos, que va de encima del primario a encima del secundario.
+Valores: la fuente lleva a su izquierda el rótulo "12∠0° V". El resistor horizontal lleva debajo "2 kΩ". El primario lleva a su izquierda, dentro de la ventana izquierda, "j4 kΩ", a la altura de su tercio inferior, para que no toque el arco de malla. El secundario lleva a su derecha, dentro de la ventana derecha, "j2 kΩ", a la altura de su tercio inferior. Encima del arco de dos puntas, centrado, "j2 kΩ". El resistor vertical lleva a su derecha, por fuera, "2 kΩ".
+Flechas: dos arcos de corriente de malla, uno centrado dentro de cada ventana. Cada uno es un arco de línea continua, casi un círculo completo, con una punta de flecha en su extremo, que gira en sentido horario. No tocan ningún elemento, cable ni rótulo. El de la ventana izquierda lleva en su centro el rótulo "I_1" y el de la ventana derecha, "I_2": la I va en negrita recta y el número es un subíndice. No hay flechas encima de los cables.
+Etiquetas: ninguna más. Todos los rótulos van en horizontal.
+-->
+
+**Paso 1. Mira por dónde pasa cada corriente de malla.** $\mathbf{I}_1$ gira en sentido horario y baja por el primario: entra por su extremo superior, que tiene el punto. $\mathbf{I}_2$ gira en sentido horario y sube por el secundario: entra por su extremo inferior y sale por el superior, que tiene el punto. Una entra por su punto y la otra sale: el término mutuo lleva el signo contrario al del término propio.
+
+**Paso 2. Escribe la ecuación de la malla 1.** El recorrido entra a la fuente por el terminal −, pasa por el resistor y baja por el primario, con sus dos términos.
+
+$$ -12\ \text{V} + 2\ \text{k}\Omega \cdot \mathbf{I}_1 + j4\ \text{k}\Omega \cdot \mathbf{I}_1 - j2\ \text{k}\Omega \cdot \mathbf{I}_2 = 0\ \text{V} $$
+
+**Paso 3. Escribe la ecuación de la malla 2.** El recorrido sube por el secundario, con sus dos términos, y baja por el resistor.
+
+$$ j2\ \text{k}\Omega \cdot \mathbf{I}_2 - j2\ \text{k}\Omega \cdot \mathbf{I}_1 + 2\ \text{k}\Omega \cdot \mathbf{I}_2 = 0\ \text{V} $$
+
+**Paso 4. Junta los términos.** Con las impedancias en kiloohmios y las corrientes en miliamperios, cada término sale en voltios.
+
+$$ (2 + j4)\,\mathbf{I}_1 - j2\,\mathbf{I}_2 = 12 $$
+
+$$ -j2\,\mathbf{I}_1 + (2 + j2)\,\mathbf{I}_2 = 0 $$
+
+**Paso 5. Despeja $\mathbf{I}_2$ de la segunda ecuación.**
+
+$$ \mathbf{I}_2 = \frac{j2}{2 + j2} \cdot \mathbf{I}_1 = \frac{j2 \cdot (2 - j2)}{2^2 + 2^2} \cdot \mathbf{I}_1 = (0.5 + j0.5) \cdot \mathbf{I}_1 $$
+
+**Paso 6. Cambia $\mathbf{I}_2$ por eso en la primera ecuación.** El producto $-j2 \cdot (0.5 + j0.5)$ da $1 - j1$.
+
+$$ (2 + j4)\,\mathbf{I}_1 + (1 - j1)\,\mathbf{I}_1 = 12 \qquad (3 + j3)\,\mathbf{I}_1 = 12 $$
+
+$$ \mathbf{I}_1 = \frac{12}{3 + j3} = \frac{12 \cdot (3 - j3)}{3^2 + 3^2} = (2 - j2)\ \text{mA} $$
+
+**Paso 7. Calcula $\mathbf{I}_2$.**
+
+$$ \mathbf{I}_2 = (0.5 + j0.5) \cdot (2 - j2) = 1 - j1 + j1 - j^2 \cdot 1 = 2\ \text{mA} $$
+
+**Comprobación.** Sustituye en la ecuación de la malla 1, tal como quedó en el paso 4. $(2 + j4) \cdot (2 - j2) = 4 - j4 + j8 + 8 = 12 + j4$, y $-j2 \cdot 2 = -j4$. La suma es 12. Coincide.
+
+**Respuesta:** $\boxed{\mathbf{I}_1 = (2 - j2)\ \text{mA}}$ e $\boxed{\mathbf{I}_2 = 2\ \text{mA}}$
+
+Por el resistor de la derecha pasan 2 mA, aunque ningún cable lo une a la fuente.
+
+### Ejemplo 2. Con una rama compartida
+
+**Enunciado.** El circuito de la figura está en el dominio de la frecuencia. Los dos inductores están acoplados. Calcula las corrientes de malla $\mathbf{I}_1$ e $\mathbf{I}_2$.
+
+![Un circuito de dos mallas con una fuente de voltaje, dos inductores acoplados en el lado superior, un resistor compartido en el centro y un resistor a la derecha](fig-circuitos-magneticamente-acoplados-02.svg)
+<!-- FIGURA:
+Tipo: circuito rectangular con dos ventanas, en el dominio de la frecuencia, con un arco de corriente de malla dentro de cada ventana. Mide 400 unidades de ancho. No lleva flechas de corriente encima de los cables, letras de nodos, símbolo del nodo de referencia ni signos de polaridad fuera de la fuente.
+Elementos: cinco elementos. En el lado izquierdo del rectángulo, una fuente de voltaje independiente vertical (círculo con el signo + dentro, en su mitad superior, y el signo − dentro, en su mitad inferior). En el lado superior hay dos inductores horizontales (cada uno, cuatro semicírculos seguidos, uno al lado del otro y todos hacia arriba): el inductor 1 en la mitad izquierda y el inductor 2 en la mitad derecha. En el centro, un resistor vertical (zigzag), que va del lado superior al lado inferior y divide el rectángulo en dos ventanas. En el lado derecho del rectángulo, otro resistor vertical (zigzag). El lado inferior es un cable recto, sin elementos. Uniones: el extremo superior de la fuente se une, pasando por la esquina superior izquierda, al extremo izquierdo del inductor 1. Del extremo derecho del inductor 1 sale un tramo de cable hasta un punto negro de unión situado sobre el cable superior, encima del resistor central y apartado de los dos inductores; de ese punto negro baja el resistor central y sigue otro tramo de cable hasta el extremo izquierdo del inductor 2. El extremo derecho del inductor 2 se une, pasando por la esquina superior derecha, al extremo superior del resistor de la derecha. El extremo inferior del resistor central llega a otro punto negro sobre el cable inferior. El cable inferior une el extremo inferior de la fuente, ese punto negro y el extremo inferior del resistor de la derecha. Hay dos puntos negros de unión y ninguno toca un inductor. Dos puntos de la convención de puntos, círculos pequeños rellenos que no tocan ninguna línea: el del inductor 1, encima de su extremo izquierdo; el del inductor 2, encima de su extremo derecho. Por encima de los dos inductores, más arriba que los puntos, un arco con una punta de flecha en cada uno de sus dos extremos, que va de encima del centro del inductor 1 a encima del centro del inductor 2.
+Valores: la fuente lleva a su izquierda el rótulo "10∠0° V". El inductor 1 lleva debajo "j3 kΩ". El inductor 2 lleva debajo "j4 kΩ". Encima del arco de dos puntas, centrado, "j2 kΩ". El resistor central lleva a su derecha "2 kΩ", a la altura de su tercio inferior, para que no toque el arco de la ventana derecha. El resistor de la derecha lleva a su derecha, por fuera, "2 kΩ".
+Flechas: dos arcos de corriente de malla, uno centrado dentro de cada ventana. Cada uno es un arco de línea continua, casi un círculo completo, con una punta de flecha en su extremo, que gira en sentido horario. No tocan ningún elemento, cable ni rótulo. El de la ventana izquierda lleva en su centro el rótulo "I_1" y el de la ventana derecha, "I_2": la I va en negrita recta y el número es un subíndice. No hay flechas encima de los cables.
+Etiquetas: ninguna más. Todos los rótulos van en horizontal.
+-->
+
+**Paso 1. Mira por dónde pasa cada corriente de malla.** $\mathbf{I}_1$ pasa por el inductor 1 de izquierda a derecha: entra por su extremo izquierdo, que tiene el punto. $\mathbf{I}_2$ pasa por el inductor 2 de izquierda a derecha: entra por su extremo izquierdo y sale por el derecho, que tiene el punto. Una entra y la otra sale: signo contrario.
+
+**Paso 2. Escribe la ecuación de la malla 1.** Fuente, inductor 1 con sus dos términos y resistor compartido.
+
+$$ -10\ \text{V} + j3\ \text{k}\Omega \cdot \mathbf{I}_1 - j2\ \text{k}\Omega \cdot \mathbf{I}_2 + 2\ \text{k}\Omega \cdot (\mathbf{I}_1 - \mathbf{I}_2) = 0\ \text{V} $$
+
+**Paso 3. Escribe la ecuación de la malla 2.** Resistor compartido, inductor 2 con sus dos términos y resistor de la derecha.
+
+$$ 2\ \text{k}\Omega \cdot (\mathbf{I}_2 - \mathbf{I}_1) + j4\ \text{k}\Omega \cdot \mathbf{I}_2 - j2\ \text{k}\Omega \cdot \mathbf{I}_1 + 2\ \text{k}\Omega \cdot \mathbf{I}_2 = 0\ \text{V} $$
+
+**Paso 4. Junta los términos.** Ahora $\mathbf{I}_2$ aparece dos veces en la ecuación de la malla 1: por el resistor compartido y por el acoplamiento.
+
+$$ (2 + j3)\,\mathbf{I}_1 - (2 + j2)\,\mathbf{I}_2 = 10 $$
+
+$$ -(2 + j2)\,\mathbf{I}_1 + (4 + j4)\,\mathbf{I}_2 = 0 $$
+
+**Paso 5. Despeja $\mathbf{I}_2$ de la segunda ecuación.** $4 + j4$ es el doble de $2 + j2$.
+
+$$ \mathbf{I}_2 = \frac{2 + j2}{4 + j4} \cdot \mathbf{I}_1 = 0.5 \cdot \mathbf{I}_1 $$
+
+**Paso 6. Cambia $\mathbf{I}_2$ por eso en la primera ecuación.**
+
+$$ (2 + j3)\,\mathbf{I}_1 - (1 + j1)\,\mathbf{I}_1 = 10 \qquad (1 + j2)\,\mathbf{I}_1 = 10 $$
+
+$$ \mathbf{I}_1 = \frac{10}{1 + j2} = \frac{10 \cdot (1 - j2)}{1^2 + 2^2} = (2 - j4)\ \text{mA} \qquad \mathbf{I}_2 = 0.5 \cdot (2 - j4) = (1 - j2)\ \text{mA} $$
+
+**Comprobación.** Sustituye en la ecuación de la malla 1 del paso 4. $(2 + j3) \cdot (2 - j4) = 4 - j8 + j6 + 12 = 16 - j2$, y $(2 + j2) \cdot (1 - j2) = 2 - j4 + j2 + 4 = 6 - j2$. La resta es $16 - j2 - 6 + j2 = 10$. Coincide.
+
+**Respuesta:** $\boxed{\mathbf{I}_1 = (2 - j4)\ \text{mA}}$ e $\boxed{\mathbf{I}_2 = (1 - j2)\ \text{mA}}$
+
+## Errores comunes
+
+:::cuidado
+- **Olvidar el término mutuo.** Cada inductor acoplado pone dos términos. Si escribes uno solo, resolviste el circuito sin acoplamiento.
+- **Ponerlo en una sola ecuación.** El acoplamiento actúa en los dos inductores: el término mutuo va en la ecuación de cada uno.
+- **Multiplicar $j\omega M$ por la corriente del mismo inductor.** El término mutuo de un inductor lleva la corriente del otro.
+- **Decidir el signo con las corrientes reales.** Se decide con las corrientes de malla, tal como las dibujaste, antes de saber cuánto valen.
+- **Sumar $j\omega M$ a la impedancia del inductor.** Solo se pueden juntar cuando por los dos inductores pasa la misma corriente, como en la conexión en serie.
+- **Intentar resolverlo con nodos.** Con inductores acoplados, usa mallas.
+:::
+
+## En la práctica
+
+:::practica
+Así se calcula un transformador cuando no se puede tratar como ideal: dos mallas, una a cada lado, y el acoplamiento entre ellas. Es el caso de los que trabajan con señales pequeñas y de los cargadores inalámbricos, donde el acoplamiento es débil.
+
+En el Ejemplo 1, la fuente no ve el resistor de la derecha, pero su corriente depende de él. En la lección siguiente verás que todo el secundario se puede resumir en una sola impedancia puesta del lado de la fuente.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+El circuito de la figura está en el dominio de la frecuencia. El secundario está abierto. Calcula $\mathbf{V}_2$.
+
+![Una fuente de voltaje en serie con un resistor y el primario, acoplado a un secundario abierto que tiene el punto en su extremo inferior](fig-circuitos-magneticamente-acoplados-e1.svg)
+<!-- FIGURA:
+Tipo: circuito rectangular de una sola ventana, en el dominio de la frecuencia, con un segundo inductor suelto a su derecha, acoplado al del circuito. Mide 400 unidades de ancho. No lleva arcos de malla, letras de nodos ni símbolo del nodo de referencia.
+Elementos: cuatro elementos. En el lado izquierdo del rectángulo, una fuente de voltaje independiente vertical (círculo con el signo + dentro, en su mitad superior, y el signo − dentro, en su mitad inferior). En el lado superior, un resistor horizontal (zigzag). En el lado derecho del rectángulo, el primario, un inductor vertical (cuatro semicírculos seguidos, uno debajo del otro y todos hacia la derecha). El lado inferior es un cable recto. El rectángulo es un lazo cerrado, sin puntos negros de unión. A la derecha, separado por un hueco y sin ningún cable que lo una al rectángulo, el secundario, un inductor vertical a la misma altura y del mismo alto que el primario (cuatro semicírculos seguidos, uno debajo del otro y todos hacia la izquierda). De cada extremo del secundario sale un cable corto vertical que dobla en ángulo recto hacia la derecha y termina en un círculo pequeño sin relleno, que es un terminal suelto. Dos puntos de la convención de puntos, círculos pequeños rellenos dentro del hueco, que no tocan ninguna línea: uno junto al extremo superior del primario y otro junto al extremo inferior del secundario. Encima del hueco, un arco con una punta de flecha en cada uno de sus dos extremos, que va de encima del primario a encima del secundario.
+Valores: la fuente lleva a su izquierda el rótulo "12∠0° V". El resistor lleva debajo "3 kΩ". El primario lleva a su izquierda, dentro de la ventana, "j4 kΩ", a la altura de su mitad. Encima del arco, centrado, "j2 kΩ". El secundario no lleva rótulo de valor.
+Flechas: una flecha de corriente encima del cable superior, entre el resistor y la esquina superior derecha, que apunta hacia la derecha. Lleva encima el rótulo "I_1", con la I en negrita recta y el 1 como subíndice.
+Etiquetas: todas en horizontal. A la derecha del secundario, por fuera, entre sus dos terminales sueltos, el signo + junto al terminal de arriba y el signo − junto al terminal de abajo, con el rótulo "V_2" entre los dos, con la V en negrita recta y el 2 como subíndice.
+-->
+
+:::solucion
+**Paso 1.** Por el secundario no pasa corriente, así que no induce nada en el primario, y el lado de la fuente se resuelve solo. Voltios entre kiloohmios da miliamperios.
+
+$$ \mathbf{I}_1 = \frac{12\ \text{V}}{(3 + j4)\ \text{k}\Omega} = \frac{12 \cdot (3 - j4)}{3^2 + 4^2}\ \text{mA} = (1.44 - j1.92)\ \text{mA} $$
+
+**Paso 2.** Decide el signo del voltaje inducido. $\mathbf{I}_1$ baja por el primario: entra por su extremo superior, que tiene el punto. Entonces el voltaje que induce en el secundario tiene el + en su terminal con punto, que es el de abajo. $\mathbf{V}_2$ está marcado con el + arriba: lleva signo −.
+
+**Paso 3.** Calcula $\mathbf{V}_2$. Como no pasa corriente por el secundario, no tiene término propio.
+
+$$ \mathbf{V}_2 = -j2 \cdot \mathbf{I}_1 = -j2 \cdot (1.44 - j1.92) = -j2.88 + j^2 \cdot 3.84 = (-3.84 - j2.88)\ \text{V} $$
+
+**Comprobación.** La amplitud de $\mathbf{I}_1$ es $\sqrt{1.44^2 + 1.92^2} = 2.4\ \text{mA}$, y la de $\mathbf{V}_2$ tiene que ser $\omega M$ por ella: $2\ \text{k}\Omega \cdot 2.4\ \text{mA} = 4.8\ \text{V}$. Con el resultado: $\sqrt{3.84^2 + 2.88^2} = 4.8\ \text{V}$. Coincide.
+
+**Respuesta:** $\boxed{\mathbf{V}_2 = (-3.84 - j2.88)\ \text{V}}$
+:::
+
+### Ejercicio 2 (nivel 2)
+
+El circuito de la figura está en el dominio de la frecuencia. Calcula las corrientes de malla $\mathbf{I}_1$ e $\mathbf{I}_2$.
+
+![Un circuito con dos mallas separadas: en la primera, una fuente de voltaje, un resistor y el primario; en la segunda, el secundario, un capacitor y un resistor; el punto del secundario está en su extremo inferior](fig-circuitos-magneticamente-acoplados-e2.svg)
+<!-- FIGURA:
+Tipo: circuito en el dominio de la frecuencia formado por dos rectángulos de una ventana cada uno, uno al lado del otro, separados por un hueco y sin ningún cable que los una, con un arco de corriente de malla dentro de cada ventana. Mide 520 unidades de ancho. No lleva flechas de corriente encima de los cables, letras de nodos, símbolo del nodo de referencia ni signos de polaridad fuera de la fuente.
+Elementos: seis elementos. Rectángulo izquierdo: en su lado izquierdo, una fuente de voltaje independiente vertical (círculo con el signo + dentro, en su mitad superior, y el signo − dentro, en su mitad inferior); en su lado superior, un resistor horizontal (zigzag); en su lado derecho, el primario, un inductor vertical (cuatro semicírculos seguidos, uno debajo del otro y todos hacia la derecha, hacia el hueco); su lado inferior es un cable recto. Rectángulo derecho: en su lado izquierdo, el secundario, un inductor vertical a la misma altura y del mismo alto que el primario (cuatro semicírculos seguidos, uno debajo del otro y todos hacia la izquierda, hacia el hueco); en su lado superior, un capacitor horizontal (dos líneas rectas paralelas, verticales y del mismo largo, separadas por un espacio pequeño, con un cable que llega a cada una por fuera); en su lado derecho, un resistor vertical (zigzag); su lado inferior es un cable recto. Cada rectángulo es un lazo cerrado y no hay puntos negros de unión. Dos puntos de la convención de puntos, círculos pequeños rellenos dentro del hueco, que no tocan ninguna línea: uno junto al extremo superior del primario y otro junto al extremo inferior del secundario. Encima del hueco, un arco con una punta de flecha en cada uno de sus dos extremos, que va de encima del primario a encima del secundario.
+Valores: la fuente lleva a su izquierda el rótulo "10∠0° V". El resistor horizontal lleva debajo "1 kΩ". El primario lleva a su izquierda, dentro de la ventana izquierda, "j3 kΩ", a la altura de su tercio inferior. El secundario lleva a su derecha, dentro de la ventana derecha, "j6 kΩ", a la altura de su tercio inferior. Encima del arco de dos puntas, centrado, "j4 kΩ". El capacitor lleva debajo "−j2 kΩ". El resistor vertical lleva a su derecha, por fuera, "4 kΩ".
+Flechas: dos arcos de corriente de malla, uno centrado dentro de cada ventana. Cada uno es un arco de línea continua, casi un círculo completo, con una punta de flecha en su extremo, que gira en sentido horario. No tocan ningún elemento, cable ni rótulo. El de la ventana izquierda lleva en su centro el rótulo "I_1" y el de la ventana derecha, "I_2": la I va en negrita recta y el número es un subíndice.
+Etiquetas: ninguna más. Todos los rótulos van en horizontal.
+-->
+
+:::solucion
+**Paso 1.** Mira por dónde pasa cada corriente de malla. $\mathbf{I}_1$ baja por el primario: entra por su extremo superior, que tiene el punto. $\mathbf{I}_2$ sube por el secundario: entra por su extremo inferior, que tiene el punto. Las dos entran por los puntos: el término mutuo lleva el mismo signo que el propio.
+
+**Paso 2.** Escribe la ecuación de la malla 1.
+
+$$ -10\ \text{V} + 1\ \text{k}\Omega \cdot \mathbf{I}_1 + j3\ \text{k}\Omega \cdot \mathbf{I}_1 + j4\ \text{k}\Omega \cdot \mathbf{I}_2 = 0\ \text{V} $$
+
+**Paso 3.** Escribe la ecuación de la malla 2: secundario con sus dos términos, capacitor y resistor.
+
+$$ j6\ \text{k}\Omega \cdot \mathbf{I}_2 + j4\ \text{k}\Omega \cdot \mathbf{I}_1 - j2\ \text{k}\Omega \cdot \mathbf{I}_2 + 4\ \text{k}\Omega \cdot \mathbf{I}_2 = 0\ \text{V} $$
+
+**Paso 4.** Junta los términos. Con las impedancias en kiloohmios y las corrientes en miliamperios, cada término sale en voltios.
+
+$$ (1 + j3)\,\mathbf{I}_1 + j4\,\mathbf{I}_2 = 10 $$
+
+$$ j4\,\mathbf{I}_1 + (4 + j4)\,\mathbf{I}_2 = 0 $$
+
+**Paso 5.** Despeja $\mathbf{I}_2$ de la segunda ecuación.
+
+$$ \mathbf{I}_2 = \frac{-j4}{4 + j4} \cdot \mathbf{I}_1 = \frac{-j4 \cdot (4 - j4)}{4^2 + 4^2} \cdot \mathbf{I}_1 = (-0.5 - j0.5) \cdot \mathbf{I}_1 $$
+
+**Paso 6.** Cambia $\mathbf{I}_2$ por eso en la primera. El producto $j4 \cdot (-0.5 - j0.5)$ da $2 - j2$.
+
+$$ (1 + j3)\,\mathbf{I}_1 + (2 - j2)\,\mathbf{I}_1 = 10 \qquad (3 + j1)\,\mathbf{I}_1 = 10 $$
+
+$$ \mathbf{I}_1 = \frac{10}{3 + j1} = \frac{10 \cdot (3 - j1)}{3^2 + 1^2} = (3 - j1)\ \text{mA} $$
+
+**Paso 7.** Calcula $\mathbf{I}_2$.
+
+$$ \mathbf{I}_2 = (-0.5 - j0.5) \cdot (3 - j1) = -1.5 + j0.5 - j1.5 + j^2 \cdot 0.5 = (-2 - j1)\ \text{mA} $$
+
+**Comprobación.** Sustituye en la ecuación de la malla 2 del paso 4. $j4 \cdot (3 - j1) = 4 + j12$, y $(4 + j4) \cdot (-2 - j1) = -8 - j4 - j8 + 4 = -4 - j12$. La suma es 0. Coincide.
+
+**Respuesta:** $\boxed{\mathbf{I}_1 = (3 - j1)\ \text{mA}}$ e $\boxed{\mathbf{I}_2 = (-2 - j1)\ \text{mA}}$
+:::
+
+### Ejercicio 3 (nivel 3)
+
+El circuito de la figura es el del Ejemplo 2 con un solo cambio: el punto del inductor 2 está ahora en su extremo izquierdo.
+
+a) Calcula las corrientes de malla $\mathbf{I}_1$ e $\mathbf{I}_2$.
+
+b) Calcula la amplitud del voltaje del resistor de la derecha y compárala con la del Ejemplo 2.
+
+c) ¿Por qué cambia tanto, si solo se movió un punto?
+
+![El circuito de dos mallas del Ejemplo 2, con el punto del inductor 2 en su extremo izquierdo](fig-circuitos-magneticamente-acoplados-e3.svg)
+<!-- FIGURA:
+Tipo: circuito rectangular con dos ventanas, en el dominio de la frecuencia, con un arco de corriente de malla dentro de cada ventana. Mide 400 unidades de ancho. Es el mismo dibujo que `fig-circuitos-magneticamente-acoplados-02.svg`, con un solo cambio: la posición del punto del inductor 2.
+Elementos: los mismos cinco elementos, con las mismas posiciones y uniones: la fuente de voltaje independiente vertical en el lado izquierdo (con el signo + dentro, en su mitad superior, y el signo − dentro, en su mitad inferior); el inductor 1 horizontal en la mitad izquierda del lado superior y el inductor 2 horizontal en la mitad derecha (cada uno, cuatro semicírculos seguidos, uno al lado del otro y todos hacia arriba); el resistor vertical central, que baja de un punto negro de unión situado sobre el cable superior, entre los dos inductores y apartado de ellos, hasta otro punto negro sobre el cable inferior; el resistor vertical del lado derecho; el lado inferior es un cable recto. Hay dos puntos negros de unión y ninguno toca un inductor. Dos puntos de la convención de puntos, círculos pequeños rellenos que no tocan ninguna línea: el del inductor 1, encima de su extremo izquierdo, como antes; el del inductor 2, encima de su extremo izquierdo, que es el cambio. Por encima de los dos inductores, más arriba que los puntos, el arco con una punta de flecha en cada uno de sus dos extremos.
+Valores: no cambian. La fuente, "10∠0° V" a su izquierda. El inductor 1, "j3 kΩ" debajo. El inductor 2, "j4 kΩ" debajo. Encima del arco de dos puntas, "j2 kΩ". El resistor central, "2 kΩ" a su derecha, a la altura de su tercio inferior. El resistor de la derecha, "2 kΩ" a su derecha, por fuera.
+Flechas: no cambian. Dos arcos de corriente de malla en sentido horario, de línea continua, casi círculos completos, centrados en sus ventanas, con los rótulos "I_1" e "I_2" en su centro, la I en negrita recta y el número como subíndice.
+Etiquetas: ninguna más. Todos los rótulos van en horizontal.
+-->
+
+:::solucion
+**Paso 1.** Para el literal a), mira por dónde pasa cada corriente. $\mathbf{I}_1$ entra al inductor 1 por su extremo izquierdo, que tiene el punto. $\mathbf{I}_2$ entra al inductor 2 por su extremo izquierdo, que ahora también tiene el punto. Las dos entran: el término mutuo lleva el mismo signo que el propio.
+
+**Paso 2.** Escribe las dos ecuaciones. Son las del Ejemplo 2 con el signo del término mutuo cambiado.
+
+$$ -10\ \text{V} + j3\ \text{k}\Omega \cdot \mathbf{I}_1 + j2\ \text{k}\Omega \cdot \mathbf{I}_2 + 2\ \text{k}\Omega \cdot (\mathbf{I}_1 - \mathbf{I}_2) = 0\ \text{V} $$
+
+$$ 2\ \text{k}\Omega \cdot (\mathbf{I}_2 - \mathbf{I}_1) + j4\ \text{k}\Omega \cdot \mathbf{I}_2 + j2\ \text{k}\Omega \cdot \mathbf{I}_1 + 2\ \text{k}\Omega \cdot \mathbf{I}_2 = 0\ \text{V} $$
+
+**Paso 3.** Junta los términos.
+
+$$ (2 + j3)\,\mathbf{I}_1 + (-2 + j2)\,\mathbf{I}_2 = 10 $$
+
+$$ (-2 + j2)\,\mathbf{I}_1 + (4 + j4)\,\mathbf{I}_2 = 0 $$
+
+**Paso 4.** Despeja $\mathbf{I}_2$ de la segunda.
+
+$$ \mathbf{I}_2 = \frac{2 - j2}{4 + j4} \cdot \mathbf{I}_1 = \frac{(2 - j2) \cdot (4 - j4)}{4^2 + 4^2} \cdot \mathbf{I}_1 = \frac{-j16}{32} \cdot \mathbf{I}_1 = -j0.5 \cdot \mathbf{I}_1 $$
+
+**Paso 5.** Cambia $\mathbf{I}_2$ por eso en la primera. El producto $(-2 + j2) \cdot (-j0.5)$ da $1 + j1$.
+
+$$ (2 + j3)\,\mathbf{I}_1 + (1 + j1)\,\mathbf{I}_1 = 10 \qquad (3 + j4)\,\mathbf{I}_1 = 10 $$
+
+$$ \mathbf{I}_1 = \frac{10 \cdot (3 - j4)}{3^2 + 4^2} = (1.2 - j1.6)\ \text{mA} \qquad \mathbf{I}_2 = -j0.5 \cdot (1.2 - j1.6) = (-0.8 - j0.6)\ \text{mA} $$
+
+**Paso 6.** Para el literal b), por el resistor de la derecha pasa $\mathbf{I}_2$. Su amplitud es $\sqrt{0.8^2 + 0.6^2} = 1\ \text{mA}$, y la del voltaje, $2\ \text{k}\Omega \cdot 1\ \text{mA} = 2\ \text{V}$. En el Ejemplo 2, la amplitud de $\mathbf{I}_2$ era $\sqrt{1^2 + 2^2} \approx 2.236\ \text{mA}$, y la del voltaje, $2\ \text{k}\Omega \cdot 2.236\ \text{mA} \approx 4.472\ \text{V} \approx 4.47\ \text{V}$.
+
+**Paso 7.** Para el literal c), compara lo que multiplica a $\mathbf{I}_1$ después de sustituir: es lo que estorba a la fuente. En el Ejemplo 2 era $(1 + j2)\ \text{k}\Omega$, de módulo $\sqrt{1^2 + 2^2} \approx 2.236\ \text{k}\Omega$. Aquí es $(3 + j4)\ \text{k}\Omega$, de módulo 5 kΩ. Por eso la amplitud de $\mathbf{I}_1$ baja de 4.47 mA a 2 mA. En los dos circuitos, la amplitud de $\mathbf{I}_2$ es la mitad de la de $\mathbf{I}_1$, así que baja en la misma proporción. Con el punto a la derecha, el acoplamiento ayudaba a la fuente. Con el punto movido, le estorba: la fuente entrega menos corriente y todo lo demás baja con ella.
+
+**Comprobación.** Sustituye en la segunda ecuación del paso 3. $(-2 + j2) \cdot (1.2 - j1.6) = -2.4 + j3.2 + j2.4 + 3.2 = 0.8 + j5.6$, y $(4 + j4) \cdot (-0.8 - j0.6) = -3.2 - j2.4 - j3.2 + 2.4 = -0.8 - j5.6$. La suma es 0. Coincide.
+
+**Respuesta:** a) $\boxed{\mathbf{I}_1 = (1.2 - j1.6)\ \text{mA}}$ e $\boxed{\mathbf{I}_2 = (-0.8 - j0.6)\ \text{mA}}$ b) $\boxed{2\ \text{V}}$, frente a los 4.47 V del Ejemplo 2 c) con el punto movido, el acoplamiento le estorba a la fuente en lugar de ayudarla: la fuente entrega menos corriente y lo demás baja en la misma proporción
+:::
+
+## Resumen
+
+- Un circuito con inductores acoplados se resuelve con el análisis de mallas, en el dominio de la frecuencia.
+- Cada inductor acoplado pone dos términos en su malla: el propio y el mutuo, $j\omega M$ por la corriente de malla del otro inductor.
+- El término mutuo lleva el signo del propio si las dos corrientes de malla entran por los puntos o las dos salen, y el contrario si una entra y la otra sale.
+- El término mutuo va en las dos ecuaciones, con el mismo signo.
+- Dos mallas sin ningún cable en común forman un solo sistema si sus inductores están acoplados.

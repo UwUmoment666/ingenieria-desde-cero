@@ -1,0 +1,174 @@
+# Matriz aumentada y operaciones de fila
+
+En esta lección aprendes a escribir un sistema lineal como una matriz, la matriz aumentada, y las tres operaciones de fila que sirven para simplificarlo. También ves por qué esas operaciones no cambian las soluciones.
+
+## La idea
+
+Al resolver un sistema, las letras $x$, $y$, $z$ y los signos $=$ se copian una y otra vez sin cambiar. Lo único que cambia son los números. Por eso conviene escribir solo los números, cada ecuación en una fila y cada incógnita en una columna, y dejar las letras implícitas.
+
+Después se trabaja con las filas como se trabaja con las ecuaciones: se reordenan, se multiplican por un número o se suman entre sí. Cada uno de esos cambios deja un sistema más fácil, pero con las mismas soluciones.
+
+:::analogia
+Es como una receta pasada a una tabla: en vez de escribir "2 tazas de harina, 1 taza de azúcar", pones una columna para cada ingrediente y escribes solo las cantidades. Mientras no cambies el orden de las columnas, nadie se confunde.
+:::
+
+## Cómo se escribe
+
+Toma el sistema
+
+$$ \begin{cases} x + 2y - z = -1 \\ 2x + 5y + z = 0 \\ -x + y + 4z = 1 \end{cases} $$
+
+Los números que multiplican a las incógnitas forman la **matriz de coeficientes** $A$. Los números de la derecha forman una matriz columna $\vec{b}$, y las incógnitas otra, $\vec{x}$:
+
+$$ A = \begin{bmatrix} 1 & 2 & -1 \\ 2 & 5 & 1 \\ -1 & 1 & 4 \end{bmatrix}, \quad \vec{x} = \begin{bmatrix} x \\ y \\ z \end{bmatrix}, \quad \vec{b} = \begin{bmatrix} -1 \\ 0 \\ 1 \end{bmatrix} $$
+
+Con el producto de la lección "Producto de matrices", el sistema entero se escribe $A\vec{x} = \vec{b}$. La flecha sobre $\vec{x}$ y $\vec{b}$ marca que son matrices de una sola columna; en la Unidad 2 vas a ver que son vectores.
+
+La **matriz aumentada** $[A \mid \vec{b}]$ pone $\vec{b}$ al lado de $A$, separada por una barra que hace de signo igual:
+
+$$ \left[\begin{array}{ccc|c} 1 & 2 & -1 & -1 \\ 2 & 5 & 1 & 0 \\ -1 & 1 & 4 & 1 \end{array}\right] $$
+
+Si falta una incógnita en una ecuación, en su lugar va un 0. En otros libros la llaman matriz ampliada.
+
+Las **operaciones de fila** son tres, y la fila $i$ se llama $F_i$:
+
+| Operación | Cómo se escribe |
+|---|---|
+| Intercambiar dos filas | $F_1 \leftrightarrow F_2$ |
+| Multiplicar una fila por un número distinto de 0 | $F_2 \to \frac{1}{2}F_2$ |
+| Sumarle a una fila un múltiplo de otra | $F_2 \to F_2 - 3F_1$ |
+
+La flecha $\to$ se lee "se cambia por". Dos matrices que se obtienen una de otra con operaciones de fila son **equivalentes**, y entre ellas se escribe $\sim$.
+
+:::idea
+Las tres operaciones de fila (intercambiar, multiplicar por un número distinto de 0 y sumar un múltiplo de otra fila) cambian el sistema por uno más fácil con las mismas soluciones.
+:::
+
+¿Por qué no cambian las soluciones? Porque cada una se puede deshacer con otra operación de fila. Un intercambio se deshace intercambiando otra vez. Multiplicar por 2 se deshace multiplicando por $\frac{1}{2}$. Restar $3F_1$ se deshace sumando $3F_1$. Si una solución cumple el sistema de antes, cumple el de después, y al revés. Por eso el número que multiplica una fila no puede ser 0: eso no se puede deshacer.
+
+## Ejemplo guiado
+
+### Ejemplo 1. Dos operaciones sobre un sistema de 3 × 3
+
+**Enunciado.** En la aumentada del sistema de arriba, haz $F_2 \to F_2 - 2F_1$ y $F_3 \to F_3 + F_1$.
+
+**Paso 1. $F_2 \to F_2 - 2F_1$.** Fila por fila, entrada por entrada: $(2, 5, 1, 0) - 2(1, 2, -1, -1) = (0, 1, 3, 2)$.
+
+**Paso 2. $F_3 \to F_3 + F_1$.** $(-1, 1, 4, 1) + (1, 2, -1, -1) = (0, 3, 3, 0)$.
+
+**Paso 3.** La fila 1 no cambia:
+
+$$ \left[\begin{array}{ccc|c} 1 & 2 & -1 & -1 \\ 2 & 5 & 1 & 0 \\ -1 & 1 & 4 & 1 \end{array}\right] \sim \left[\begin{array}{ccc|c} 1 & 2 & -1 & -1 \\ 0 & 1 & 3 & 2 \\ 0 & 3 & 3 & 0 \end{array}\right] $$
+
+**Comprobación.** La nueva fila 2 dice $y + 3z = 2$. Con la solución $(2, -1, 1)$, que verás en la lección "Eliminación de Gauss y forma escalonada", da $-1 + 3 = 2$. La nueva fila 3 da $3(-1) + 3(1) = 0$.
+
+**Respuesta:** $\boxed{\left[\begin{array}{ccc|c} 1 & 2 & -1 & -1 \\ 0 & 1 & 3 & 2 \\ 0 & 3 & 3 & 0 \end{array}\right]}$
+
+### Ejemplo 2. Las soluciones no cambian
+
+**Enunciado.** Aplica $F_2 \to F_2 - F_1$ a $x + y = 3$, $x - y = 1$ y compara las soluciones.
+
+**Paso 1.** La aumentada es $\left[\begin{array}{cc|c} 1 & 1 & 3 \\ 1 & -1 & 1 \end{array}\right]$.
+
+**Paso 2.** $F_2 - F_1 = (1 - 1, -1 - 1, 1 - 3) = (0, -2, -2)$. El sistema nuevo es $x + y = 3$, $-2y = -2$.
+
+**Paso 3.** De la segunda, $y = 1$, y de la primera, $x = 2$. Es la misma solución de la lección anterior.
+
+**Comprobación.** $(2, 1)$ cumple las dos ecuaciones originales: $2 + 1 = 3$ y $2 - 1 = 1$.
+
+**Respuesta:** $\boxed{(2, 1) \text{ en los dos sistemas}}$
+
+## Errores comunes
+
+:::cuidado
+- **Olvidar la columna de la derecha.** La operación se hace en toda la fila, también después de la barra.
+- **No dejar 0 donde falta una incógnita.** En $x + 4z = -1$ la fila es $(1, 0, 4, -1)$. Sin el 0, los números se corren de columna.
+- **Escribir $F_2 \to 2F_2 - F_1$ como si fuera una sola operación.** Se puede, pero son dos: multiplicar $F_2$ por 2 y restar $F_1$. Al principio, hazlas por separado.
+:::
+
+## En la práctica
+
+:::practica
+Las calculadoras científicas y los programas que resuelven sistemas te piden justamente la matriz aumentada, fila por fila. Si un coeficiente se pone en la columna equivocada, la respuesta sale mal y la máquina no te avisa.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+Escribe la matriz aumentada de $3x - y + 2z = 5$, $x + 4z = -1$, $2y - z = 0$.
+
+:::solucion
+**Paso 1.** En la segunda falta $y$, y en la tercera falta $x$: en esos lugares va 0.
+
+**Paso 2.** Una fila por ecuación, en el orden $x$, $y$, $z$, y después de la barra el número de la derecha.
+
+**Comprobación.** La fila 3, $(0, 2, -1 \mid 0)$, se lee $0x + 2y - z = 0$, que es la tercera ecuación.
+
+**Respuesta:** $\boxed{\left[\begin{array}{ccc|c} 3 & -1 & 2 & 5 \\ 1 & 0 & 4 & -1 \\ 0 & 2 & -1 & 0 \end{array}\right]}$
+:::
+
+### Ejercicio 2 (nivel 1)
+
+Escribe el sistema de $\left[\begin{array}{cc|c} 1 & 2 & 5 \\ 0 & 1 & -3 \end{array}\right]$ y resuélvelo.
+
+:::solucion
+**Paso 1.** Con incógnitas $x$ e $y$: $x + 2y = 5$ y $y = -3$.
+
+**Paso 2.** En la primera, $x = 5 - 2(-3) = 11$.
+
+**Comprobación.** $11 + 2(-3) = 5$.
+
+**Respuesta:** $\boxed{x = 11,\ y = -3}$
+:::
+
+### Ejercicio 3 (nivel 2)
+
+Aplica $F_2 \to F_2 - 3F_1$ a $\left[\begin{array}{ccc|c} 1 & 2 & -1 & 4 \\ 3 & 5 & 0 & 2 \end{array}\right]$.
+
+:::solucion
+**Paso 1.** $3F_1 = (3, 6, -3, 12)$.
+
+**Paso 2.** $F_2 - 3F_1 = (3 - 3, 5 - 6, 0 + 3, 2 - 12) = (0, -1, 3, -10)$.
+
+**Comprobación.** Sumándole otra vez $3F_1$ a la fila nueva se recupera $(3, 5, 0, 2)$.
+
+**Respuesta:** $\boxed{\left[\begin{array}{ccc|c} 1 & 2 & -1 & 4 \\ 0 & -1 & 3 & -10 \end{array}\right]}$
+:::
+
+### Ejercicio 4 (nivel 2)
+
+¿Son equivalentes $\left[\begin{array}{cc|c} 1 & 1 & 3 \\ 2 & -1 & 0 \end{array}\right]$ y $\left[\begin{array}{cc|c} 1 & 1 & 3 \\ 0 & -3 & -6 \end{array}\right]$? Resuelve los dos.
+
+:::solucion
+**Paso 1.** En la primera, $F_2 \to F_2 - 2F_1$ da $(2 - 2, -1 - 2, 0 - 6) = (0, -3, -6)$. Se llega a la segunda: son equivalentes.
+
+**Paso 2.** De la segunda, $-3y = -6$, así que $y = 2$, y $x = 3 - 2 = 1$.
+
+**Comprobación.** En el primer sistema: $1 + 2 = 3$ y $2(1) - 2 = 0$.
+
+**Respuesta:** $\boxed{\text{Sí; los dos tienen la solución } (1, 2)}$
+:::
+
+### Ejercicio 5 (nivel 3)
+
+Verdadero o falso. Justifica: multiplicar una fila por 0 es una operación de fila válida.
+
+:::solucion
+**Paso 1.** Prueba con $x + y = 3$, $x - y = 1$, que tiene una sola solución, $(2, 1)$.
+
+**Paso 2.** Si multiplicas la fila 2 por 0, queda $x + y = 3$ y $0 = 0$. Ese sistema tiene infinitas soluciones, como $(0, 3)$, que no cumple $x - y = 1$.
+
+**Paso 3.** Las soluciones cambiaron, porque la operación no se puede deshacer: ningún número multiplicado por 0 devuelve la fila.
+
+**Comprobación.** $(0, 3)$ da $0 - 3 = -3$ en la ecuación borrada, no 1.
+
+**Respuesta:** $\boxed{\text{Falso}}$
+:::
+
+## Resumen
+
+- La matriz aumentada $[A \mid \vec{b}]$ guarda el sistema: una fila por ecuación y una columna por incógnita, con 0 donde falta una.
+- El sistema se escribe también $A\vec{x} = \vec{b}$.
+- Las operaciones de fila son tres: intercambiar dos filas, multiplicar una por un número distinto de 0 y sumarle a una el múltiplo de otra.
+- No cambian las soluciones porque cada una se puede deshacer.

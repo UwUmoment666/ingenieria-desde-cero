@@ -1,0 +1,253 @@
+# Recorrer y actualizar un diccionario
+
+Un diccionario no solo sirve para consultar. Su uso más potente es llevar la cuenta de muchas cosas a la vez: cuántas veces aparece cada palabra de un texto, cuánto se gastó en cada categoría. En esta lección aprendes a recorrer un diccionario y a usarlo como un acumulador con una casilla por clave.
+
+## La idea
+
+Un `for` sobre un diccionario recorre sus **claves**, en el orden en que se añadieron. Con tres métodos eliges qué recorrer:
+
+- `d.keys()`: las claves.
+- `d.values()`: los valores.
+- `d.items()`: los pares, como tuplas `(clave, valor)`, que se desempaquetan en el `for`.
+
+Y para contar o acumular por clave, la receta es una sola línea: `d[clave] = d.get(clave, 0) + 1`. Si la clave ya estaba, suma 1 a lo que tenía; si no, empieza desde 0. Es el contador de la Unidad 4, pero con un contador distinto para cada clave.
+
+:::analogia
+Es como contar votos en una pizarra: cuando sale un nombre nuevo, lo escribes con una raya; cuando sale uno que ya está, le añades otra raya. Al final, cada nombre tiene su cuenta.
+:::
+
+## Cómo se escribe
+
+```python
+for clave in d:
+    hacer_algo_con(clave, d[clave])
+
+for clave, valor in d.items():
+    hacer_algo_con(clave, valor)
+
+cuenta = {}
+for elemento in datos:
+    cuenta[elemento] = cuenta.get(elemento, 0) + 1
+```
+
+- `for clave, valor in d.items():` es la forma más clara cuando necesitas los dos.
+- `sum(d.values())`, `max(d.values())` y `len(d)` resumen el diccionario.
+- No añadas ni quites claves mientras lo recorres: Python se detiene con `RuntimeError`. Cambiar el valor de una clave que ya existe sí se puede.
+
+:::idea
+`for clave in d` recorre las claves; `for clave, valor in d.items()`, los pares. `d[clave] = d.get(clave, 0) + 1` cuenta por clave, y `d.get(clave, 0) + cantidad` acumula por clave.
+:::
+
+## Ejemplo guiado
+
+**Enunciado.** Cuenta cuántas veces aparece cada palabra en la frase "la ley de ohm dice que la corriente es igual al voltaje entre la resistencia". ¿Cuántas veces aparece "la"? ¿Cuántas palabras distintas hay?
+
+**Paso 1. Las palabras.** `split()` separa la frase en una lista de palabras.
+
+**Paso 2. Contar.** Un diccionario vacío y la receta de contar:
+
+```python
+texto = ("la ley de ohm dice que la corriente es igual "
+         "al voltaje entre la resistencia")
+cuenta = {}
+for palabra in texto.split():
+    cuenta[palabra] = cuenta.get(palabra, 0) + 1
+print(cuenta["la"])
+print(len(cuenta))
+print(sum(cuenta.values()))
+```
+
+```salida
+3
+13
+15
+```
+
+La frase va en dos cadenas seguidas, entre paréntesis: Python las une en una sola, y así ninguna línea pasa de 60 caracteres.
+
+**Paso 3. Seguir las primeras palabras.**
+
+| `palabra` | `cuenta.get(palabra, 0)` | `cuenta[palabra]` después |
+|---|---|---|
+| la | 0 | 1 |
+| ley | 0 | 1 |
+| … | … | … |
+| la (segunda vez) | 1 | 2 |
+
+**Comprobación.** La frase tiene 15 palabras: "la" 3 veces y otras 12 una vez cada una. Distintas: $1 + 12 = 13$. Y la suma de todas las cuentas da otra vez 15.
+
+**Respuesta:** "la" aparece 3 veces; hay 13 palabras distintas.
+
+## Errores comunes
+
+:::cuidado
+- **`cuenta[palabra] += 1` sin `get`.** La primera vez que aparece la palabra, la clave no existe y da `KeyError`.
+- **Recorrer `d` esperando los valores.** `for x in d` da las claves; los valores son `d.values()`.
+- **Añadir claves mientras recorres el mismo diccionario.** Da `RuntimeError`; arma otro diccionario.
+- **Desempaquetar `items()` en una sola variable.** `for par in d.items()` da tuplas; para tener clave y valor por separado, `for clave, valor in d.items()`.
+:::
+
+## En la práctica
+
+:::practica
+Contar y acumular por clave es la base de cualquier resumen de datos: ventas por producto, consumo por aparato, errores por tipo. En la Unidad 8, pandas hace estos resúmenes en una línea, pero por dentro sigue la misma idea de esta receta.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+¿Qué muestra este programa?
+
+```python
+notas = {"Ana": 72, "Luis": 55, "Eva": 90}
+for nombre, nota in notas.items():
+    print(f"{nombre:<6}{nota:>4}")
+print(sum(notas.values()))
+```
+
+:::solucion
+**Paso 1.** `items()` da los pares en el orden en que se crearon; el nombre se alinea a la izquierda en 6 caracteres y la nota a la derecha en 4.
+
+**Paso 2.** La suma de los valores es $72 + 55 + 90 = 217$.
+
+**Comprobación.** Cada línea tiene $6 + 4 = 10$ caracteres.
+
+**Respuesta:**
+
+```salida
+Ana     72
+Luis    55
+Eva     90
+217
+```
+:::
+
+### Ejercicio 2 (nivel 2)
+
+En una votación salieron estos votos: sí, no, sí, sí, abstención, no, sí. Escribe un programa que cuente los votos de cada opción y muestre el diccionario.
+
+:::solucion
+**Paso 1.** Los votos en una lista y la receta de contar:
+
+```python
+votos = ["sí", "no", "sí", "sí", "abstención", "no", "sí"]
+resultado = {}
+for voto in votos:
+    resultado[voto] = resultado.get(voto, 0) + 1
+print(resultado)
+```
+
+```salida
+{'sí': 4, 'no': 2, 'abstención': 1}
+```
+
+**Paso 2.** Las claves salen en el orden en que aparecieron por primera vez.
+
+**Comprobación.** $4 + 2 + 1 = 7$ votos.
+
+**Respuesta:** sí 4, no 2, abstención 1.
+:::
+
+### Ejercicio 3 (nivel 2)
+
+Estos son los gastos de una semana, como tuplas (categoría, monto en dólares): ("comida", 12.50), ("transporte", 3.00), ("comida", 8.25), ("libros", 20.00), ("transporte", 1.50). Muestra el total por categoría con dos decimales.
+
+:::solucion
+**Paso 1.** Es la receta de contar, pero sumando el monto en lugar de 1:
+
+```python
+gastos = [("comida", 12.50), ("transporte", 3.00),
+          ("comida", 8.25), ("libros", 20.00),
+          ("transporte", 1.50)]
+totales = {}
+for categoria, monto in gastos:
+    anterior = totales.get(categoria, 0)
+    totales[categoria] = anterior + monto
+for categoria, total in totales.items():
+    print(f"{categoria}: {total:.2f}")
+```
+
+```salida
+comida: 20.75
+transporte: 4.50
+libros: 20.00
+```
+
+**Paso 2.** El primer `for` desempaqueta cada tupla en `categoria` y `monto`.
+
+**Comprobación.** Comida: $12.50 + 8.25 = 20.75$; transporte: $3.00 + 1.50 = 4.50$.
+
+**Respuesta:** comida 20.75, transporte 4.50 y libros 20.00.
+:::
+
+### Ejercicio 4 (nivel 2)
+
+Con el diccionario de notas del ejercicio 1, escribe una función `encontrar_mejor(notas)` que devuelva el **nombre** de quien tiene la nota más alta, con la receta del máximo de la Unidad 4.
+
+:::solucion
+**Paso 1.** La receta guarda la clave del mejor encontrado hasta ahora, y compara su nota con la de cada nombre. Empieza con el primer nombre, que es el primer elemento de `list(notas)`:
+
+```python
+def encontrar_mejor(notas):
+    """Devuelve quién tiene la nota más alta."""
+    mejor = list(notas)[0]
+    for nombre in notas:
+        if notas[nombre] > notas[mejor]:
+            mejor = nombre
+    return mejor
+
+
+notas = {"Ana": 72, "Luis": 55, "Eva": 90}
+print(encontrar_mejor(notas))
+```
+
+```salida
+Eva
+```
+
+**Paso 2.** `list(notas)` da la lista de las claves, `['Ana', 'Luis', 'Eva']`. Si dos notas empatan, gana el primer nombre, porque `>` no cambia `mejor` cuando las notas son iguales.
+
+**Comprobación.** `max(notas.values())` es 90, y la clave con 90 es Eva.
+
+**Respuesta:** Eva.
+:::
+
+### Ejercicio 5 (nivel 3)
+
+Escribe una función `invertir(d)` que devuelva un diccionario nuevo con las claves y los valores intercambiados. Pruébala con `{"rojo": 2, "violeta": 7}`. ¿Qué pasa si dos claves tienen el mismo valor?
+
+:::solucion
+**Paso 1.** Se recorre `items()` y se guarda cada par al revés, en otro diccionario:
+
+```python
+def invertir(d):
+    """Diccionario nuevo con claves y valores cambiados."""
+    invertido = {}
+    for clave, valor in d.items():
+        invertido[valor] = clave
+    return invertido
+
+
+print(invertir({"rojo": 2, "violeta": 7}))
+print(invertir({"a": 1, "b": 1}))
+```
+
+```salida
+{2: 'rojo', 7: 'violeta'}
+{1: 'b'}
+```
+
+**Paso 2.** Si dos claves comparten valor, en el diccionario invertido las dos quieren la misma clave. Cada clave aparece una sola vez, así que la segunda reemplaza a la primera, y se pierde `'a'`.
+
+**Comprobación.** El diccionario original no cambió: la función arma uno nuevo.
+
+**Respuesta:** la función de arriba; con valores repetidos, queda solo la última clave.
+:::
+
+## Resumen
+
+- `for clave in d` recorre las claves; `d.values()` da los valores y `d.items()` los pares.
+- `for clave, valor in d.items():` desempaqueta cada par.
+- Contar por clave: `d[k] = d.get(k, 0) + 1`; acumular: `d[k] = d.get(k, 0) + cantidad`.
+- No se añaden ni quitan claves mientras se recorre el mismo diccionario.

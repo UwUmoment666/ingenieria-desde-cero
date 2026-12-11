@@ -1,0 +1,207 @@
+# Ejercicios tipo examen: Unidad 4
+
+En las lecciones de la Unidad 4, cada ejercicio pedía una norma, una base o una proyección. Un examen las encadena: una base que enderezas con Gram-Schmidt te sirve después para proyectar, y la proyección te da la distancia y el complemento. Son ocho problemas y están hechos para que cueste.
+
+## Cómo usar esta página
+
+- Resuelve cada ejercicio en papel antes de abrir su solución. Si te atascas más de veinte minutos en un literal, abre la solución, lee solo ese paso y sigue por tu cuenta.
+- Los literales están encadenados: casi siempre necesitas el resultado de uno para el siguiente.
+- Fíjate qué producto interno pide cada ejercicio. Si no dice nada, es el producto punto.
+- Antes de proyectar, revisa que la base sea ortogonal. Si no lo es, primero Gram-Schmidt.
+- Comprueba toda proyección: el resto tiene que ser ortogonal a cada vector de la base.
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 3)
+
+En $\mathbb{R}^2$ se define $\langle \vec{u}, \vec{v} \rangle = 2u_1 v_1 - u_1 v_2 - u_2 v_1 + k\,u_2 v_2$.
+
+a) ¿Para qué valores de $k$ es un producto interno?
+
+b) Con $k = 1$, calcula $\lVert (1, 1) \rVert$ y el ángulo entre $(1, 0)$ y $(0, 1)$.
+
+c) Con $k = 1$, halla un vector ortogonal a $(1, 0)$.
+
+:::solucion
+**Paso 1. Positividad.** Completando el cuadrado: $\langle \vec{u}, \vec{u} \rangle = 2u_1^2 - 2u_1 u_2 + k u_2^2 = 2\left(u_1 - \frac{u_2}{2}\right)^2 + \left(k - \frac{1}{2}\right)u_2^2$. Si $k > \frac{1}{2}$, solo vale 0 cuando $u_2 = 0$ y $u_1 = 0$. Si $k \le \frac{1}{2}$, con $\vec{u} = (1, 2)$ queda $0 + \left(k - \frac{1}{2}\right) \cdot 4 \le 0$. Simetría, suma y múltiplo se cumplen porque los términos cruzados tienen el mismo coeficiente.
+
+**Paso 2. Norma.** $\langle (1, 1), (1, 1) \rangle = 2 - 1 - 1 + 1 = 1$, así que $\lVert (1, 1) \rVert = 1$.
+
+**Paso 3. Ángulo.** $\langle (1, 0), (0, 1) \rangle = -1$, $\lVert (1, 0) \rVert = \sqrt{2}$ y $\lVert (0, 1) \rVert = 1$. Entonces $\cos\theta = -\frac{1}{\sqrt{2}}$ y $\theta = 135°$.
+
+**Paso 4. Ortogonal.** $\langle (1, 0), (a, b) \rangle = 2a - b = 0$. Con $a = 1$: $(1, 2)$.
+
+**Comprobación.** $\langle (1, 0), (1, 2) \rangle = 2 - 2 - 0 + 0 = 0$. Con este producto, los ejes ya no son perpendiculares y $(1, 0)$ y $(1, 2)$ sí lo son.
+
+**Respuesta:** $\boxed{\text{a) } k > \tfrac{1}{2};\ \text{b) } 1,\ 135°;\ \text{c) } (1, 2)}$
+:::
+
+### Ejercicio 2 (nivel 3)
+
+En $P_2$ con $\langle f, g \rangle = \int_{-1}^{1} f(x)\,g(x)\,dx$, sean $f = 1 + x$ y $g = x^2$.
+
+a) Calcula $\langle f, g \rangle$.
+
+b) Calcula $\lVert f \rVert$, $\lVert g \rVert$ y el ángulo entre ellas.
+
+c) Calcula la distancia entre $f$ y $g$.
+
+:::solucion
+**Paso 1.** $\langle f, g \rangle = \int_{-1}^{1} (x^2 + x^3)\,dx = \frac{2}{3} + 0 = \frac{2}{3}$.
+
+**Paso 2.** $\lVert f \rVert^2 = \int_{-1}^{1} (1 + 2x + x^2)\,dx = 2 + 0 + \frac{2}{3} = \frac{8}{3}$, así que $\lVert f \rVert = \frac{2\sqrt{6}}{3}$. $\lVert g \rVert^2 = \int_{-1}^{1} x^4\,dx = \frac{2}{5}$, así que $\lVert g \rVert = \frac{\sqrt{10}}{5}$.
+
+**Paso 3.** $\cos\theta = \dfrac{2/3}{\sqrt{8/3}\,\sqrt{2/5}} = \dfrac{2/3}{4/\sqrt{15}} = \dfrac{\sqrt{15}}{6} \approx 0.645$, así que $\theta \approx 49.8°$.
+
+**Paso 4.** $f - g = 1 + x - x^2$ y $(1 + x - x^2)^2 = 1 + 2x - x^2 - 2x^3 + x^4$. Su integral en $[-1, 1]$ es $2 - \frac{2}{3} + \frac{2}{5} = \frac{26}{15}$, y la distancia es $\sqrt{26/15} = \frac{\sqrt{390}}{15} \approx 1.32$.
+
+**Comprobación.** Cauchy-Schwarz: $\frac{2}{3} \approx 0.667 \le \frac{4}{\sqrt{15}} \approx 1.033$.
+
+**Respuesta:** $\boxed{\text{a) } \tfrac{2}{3};\ \text{b) } \tfrac{2\sqrt{6}}{3},\ \tfrac{\sqrt{10}}{5},\ \cos\theta = \tfrac{\sqrt{15}}{6};\ \text{c) } \tfrac{\sqrt{390}}{15}}$
+:::
+
+### Ejercicio 3 (nivel 2)
+
+Sea $Q = \dfrac{1}{3}\begin{bmatrix} 1 & 2 & 2 \\ 2 & 1 & -2 \\ 2 & -2 & 1 \end{bmatrix}$ y $B$ la base de $\mathbb{R}^3$ formada por sus columnas.
+
+a) Muestra que $Q$ es ortogonal.
+
+b) Halla $[\vec{v}]_B$ para $\vec{v} = (0, 3, 3)$ sin resolver ningún sistema.
+
+c) Comprueba que $\vec{v}$ y $[\vec{v}]_B$ tienen la misma norma.
+
+:::solucion
+**Paso 1.** Productos de dos en dos de $(1, 2, 2)$, $(2, 1, -2)$ y $(2, -2, 1)$: $2 + 2 - 4 = 0$, $2 - 4 + 2 = 0$ y $4 - 2 - 2 = 0$. Cada uno tiene norma 3, y dividido para 3 queda con norma 1. Las columnas son ortonormales: $Q^T Q = I$.
+
+**Paso 2.** En una base ortonormal, cada coordenada es un producto: $\frac{1}{3}(0 + 6 + 6) = 4$, $\frac{1}{3}(0 + 3 - 6) = -1$ y $\frac{1}{3}(0 - 6 + 3) = -1$. Es lo mismo que $Q^T \vec{v}$.
+
+**Paso 3.** $\lVert \vec{v} \rVert = \sqrt{0 + 9 + 9} = 3\sqrt{2}$ y $\lVert (4, -1, -1) \rVert = \sqrt{16 + 1 + 1} = 3\sqrt{2}$.
+
+**Comprobación.** $4 \cdot \frac{1}{3}(1, 2, 2) - \frac{1}{3}(2, 1, -2) - \frac{1}{3}(2, -2, 1) = \frac{1}{3}(0, 9, 9) = (0, 3, 3)$.
+
+**Respuesta:** $\boxed{\text{b) } [\vec{v}]_B = \begin{bmatrix} 4 \\ -1 \\ -1 \end{bmatrix};\ \text{c) las dos valen } 3\sqrt{2}}$
+:::
+
+### Ejercicio 4 (nivel 3)
+
+Sea $W = \operatorname{gen}\{(1, 1, 1, 1), (1, 2, 0, 1), (0, 1, 1, 2)\}$ en $\mathbb{R}^4$ y $\vec{v} = (2, 3, 1, 6)$.
+
+a) Halla una base ortogonal de $W$.
+
+b) Calcula $\operatorname{proy}_W \vec{v}$.
+
+c) Calcula la distancia de $\vec{v}$ a $W$.
+
+d) Halla una base de $W^{\perp}$.
+
+:::solucion
+**Paso 1. Gram-Schmidt.** $\vec{u}_1 = (1, 1, 1, 1)$. $\langle (1, 2, 0, 1), \vec{u}_1 \rangle = 4$, así que $\vec{u}_2 = (1, 2, 0, 1) - (1, 1, 1, 1) = (0, 1, -1, 0)$. $\langle (0, 1, 1, 2), \vec{u}_1 \rangle = 4$ y $\langle (0, 1, 1, 2), \vec{u}_2 \rangle = 0$, así que $\vec{u}_3 = (0, 1, 1, 2) - (1, 1, 1, 1) = (-1, 0, 0, 1)$.
+
+**Paso 2. Proyección.** $\frac{\langle \vec{v}, \vec{u}_1 \rangle}{4} = \frac{12}{4} = 3$, $\frac{\langle \vec{v}, \vec{u}_2 \rangle}{2} = \frac{2}{2} = 1$ y $\frac{\langle \vec{v}, \vec{u}_3 \rangle}{2} = \frac{4}{2} = 2$:
+
+$$ \operatorname{proy}_W \vec{v} = 3(1, 1, 1, 1) + (0, 1, -1, 0) + 2(-1, 0, 0, 1) = (1, 4, 2, 5) $$
+
+**Paso 3. Distancia.** El resto es $(2, 3, 1, 6) - (1, 4, 2, 5) = (1, -1, -1, 1)$, con norma $\sqrt{4} = 2$.
+
+**Paso 4. Complemento.** $\dim W = 3$, así que $\dim W^{\perp} = 1$. El resto está en $W^{\perp}$ y no es cero, así que basta.
+
+**Comprobación.** $(1, -1, -1, 1)$ es ortogonal a los tres vectores dados: $1 - 1 - 1 + 1 = 0$, $1 - 2 + 0 + 1 = 0$ y $0 - 1 - 1 + 2 = 0$.
+
+**Respuesta:** $\boxed{\text{a) } \{(1, 1, 1, 1), (0, 1, -1, 0), (-1, 0, 0, 1)\};\ \text{b) } (1, 4, 2, 5);\ \text{c) } 2;\ \text{d) } \{(1, -1, -1, 1)\}}$
+:::
+
+### Ejercicio 5 (nivel 3)
+
+Sea $W$ el subespacio de $\mathbb{R}^4$ formado por las soluciones de $x_1 + x_2 - x_3 = 0$ y $x_2 - x_4 = 0$.
+
+a) Halla una base de $W$ y una de $W^{\perp}$.
+
+b) Escribe $\vec{v} = (1, 3, 0, 0)$ como $\vec{w} + \vec{z}$, con $\vec{w}$ en $W$ y $\vec{z}$ en $W^{\perp}$.
+
+:::solucion
+**Paso 1. Base de $W$.** Libres $x_3$ y $x_4$: $x_2 = x_4$ y $x_1 = x_3 - x_4$. Con $x_3 = 1$, $x_4 = 0$: $(1, 0, 1, 0)$. Con $x_3 = 0$, $x_4 = 1$: $(-1, 1, 0, 1)$.
+
+**Paso 2. Base de $W^{\perp}$.** $W$ es el espacio nulo de la matriz con filas $(1, 1, -1, 0)$ y $(0, 1, 0, -1)$, así que $W^{\perp}$ es su espacio fila: $\{(1, 1, -1, 0), (0, 1, 0, -1)\}$. Dimensiones: $2 + 2 = 4$.
+
+**Paso 3. La parte en $W^{\perp}$.** $\vec{z} = c_1(1, 1, -1, 0) + c_2(0, 1, 0, -1)$, y $\vec{v} - \vec{z}$ tiene que cumplir las dos ecuaciones de $W$. Como $\vec{v}$ da $1 + 3 - 0 = 4$ y $3 - 0 = 3$, y cada fila contra $\vec{z}$ da $3c_1 + c_2$ y $c_1 + 2c_2$: $3c_1 + c_2 = 4$ y $c_1 + 2c_2 = 3$. Sale $c_1 = 1$, $c_2 = 1$.
+
+**Paso 4.** $\vec{z} = (1, 2, -1, -1)$ y $\vec{w} = \vec{v} - \vec{z} = (0, 1, 1, 1)$.
+
+**Comprobación.** $\vec{w}$ cumple $0 + 1 - 1 = 0$ y $1 - 1 = 0$. Y $\vec{w} \cdot \vec{z} = 0 + 2 - 1 - 1 = 0$.
+
+**Respuesta:** $\boxed{\text{a) } W: \{(1, 0, 1, 0), (-1, 1, 0, 1)\},\ W^{\perp}: \{(1, 1, -1, 0), (0, 1, 0, -1)\};\ \text{b) } (0, 1, 1, 1) + (1, 2, -1, -1)}$
+:::
+
+### Ejercicio 6 (nivel 2)
+
+Sea el plano $x - 2y + 2z = 0$ y $\vec{v} = (1, 1, 5)$.
+
+a) Calcula la distancia de $\vec{v}$ al plano.
+
+b) Halla el punto del plano más cercano a $\vec{v}$.
+
+c) Halla el reflejo de $\vec{v}$ respecto al plano.
+
+:::solucion
+**Paso 1.** El plano es el complemento ortogonal de la recta de $\vec{n} = (1, -2, 2)$. La parte de $\vec{v}$ fuera del plano es $\operatorname{proy}_{\vec{n}} \vec{v} = \frac{1 - 2 + 10}{9}(1, -2, 2) = (1, -2, 2)$, con norma 3.
+
+**Paso 2.** El punto más cercano es $\vec{v} - (1, -2, 2) = (0, 3, 3)$.
+
+**Paso 3.** Como en "Rotar, reflejar y proyectar en el plano", reflejar es pasar al otro lado del plano la misma distancia: $(0, 3, 3) - (1, -2, 2) = (-1, 5, 1)$.
+
+**Comprobación.** $(0, 3, 3)$ cumple $0 - 6 + 6 = 0$. El reflejo tiene la misma norma que $\vec{v}$: $\sqrt{27}$ las dos.
+
+**Respuesta:** $\boxed{\text{a) } 3;\ \text{b) } (0, 3, 3);\ \text{c) } (-1, 5, 1)}$
+:::
+
+### Ejercicio 7 (nivel 3)
+
+Supón que mides el voltaje entre los terminales de una batería con cuatro corrientes distintas: $I = 0.5$, $1.0$, $1.5$, $2.0$ A y $V = 8.8$, $8.7$, $8.3$, $8.2$ V. Según "Fuerza electromotriz y resistencia interna" de Física: Electricidad y magnetismo, $V = \mathcal{E} - Ir$.
+
+a) Estima $\mathcal{E}$ y $r$ por mínimos cuadrados.
+
+b) Calcula los restos y su suma de cuadrados.
+
+c) ¿Qué voltaje esperas con $2.5$ A?
+
+:::solucion
+**Paso 1.** Las incógnitas son $\mathcal{E}$ y $r$. Cada medición da $\mathcal{E} - I_i r = V_i$, así que $A$ tiene una columna de unos y otra con $-I_i$.
+
+**Paso 2.** $A^T A = \begin{bmatrix} 4 & -5 \\ -5 & 7.5 \end{bmatrix}$ y $A^T \vec{b} = (34,\ -41.95)$.
+
+**Paso 3.** $4\mathcal{E} - 5r = 34$ y $-5\mathcal{E} + 7.5r = -41.95$. De la primera, $\mathcal{E} = 8.5 + 1.25r$; en la segunda, $-42.5 - 6.25r + 7.5r = -41.95$, así que $1.25r = 0.55$ y $r = 0.44\ \Omega$. Entonces $\mathcal{E} = 8.5 + 0.55 = 9.05$ V.
+
+**Paso 4.** La recta da $8.83$, $8.61$, $8.39$ y $8.17$ V. Los restos son $-0.03$, $0.09$, $-0.09$ y $0.03$ V, y sus cuadrados suman $0.018$ V².
+
+**Paso 5.** $9.05 - 2.5 \cdot 0.44 = 7.95$ V.
+
+**Comprobación.** Los restos suman 0, como pide la columna de unos.
+
+**Respuesta:** $\boxed{\text{a) } \mathcal{E} = 9.05\ \text{V},\ r = 0.44\ \Omega;\ \text{b) } 0.018\ \text{V}^2;\ \text{c) } 7.95\ \text{V}}$
+:::
+
+### Ejercicio 8 (nivel 2)
+
+Verdadero o falso. Justifica cada uno.
+
+a) Si dos vectores de $\mathbb{R}^2$ son ortogonales con el producto punto, son ortogonales con cualquier producto interno.
+
+b) Toda matriz ortogonal tiene determinante $1$ o $-1$.
+
+c) Si $W^{\perp} = \{\vec{0}\}$ en $\mathbb{R}^n$, entonces $W = \mathbb{R}^n$.
+
+d) Toda matriz ortogonal es simétrica.
+
+:::solucion
+**Paso 1. a).** En el ejercicio 1, $(1, 0)$ y $(0, 1)$ son ortogonales con el producto punto, pero con el otro producto $\langle (1, 0), (0, 1) \rangle = -1$. Falso.
+
+**Paso 2. b).** $Q^T Q = I$, así que $\det(Q^T)\det(Q) = 1$. Como $\det(Q^T) = \det(Q)$, queda $\det(Q)^2 = 1$. Verdadero. La $Q$ del ejercicio 3 tiene determinante $-1$.
+
+**Paso 3. c).** $\dim W = n - \dim W^{\perp} = n - 0 = n$, y el único subespacio de $\mathbb{R}^n$ de dimensión $n$ es todo $\mathbb{R}^n$. Verdadero.
+
+**Paso 4. d).** La rotación de 45°, $\frac{1}{\sqrt{2}}\begin{bmatrix} 1 & -1 \\ 1 & 1 \end{bmatrix}$, es ortogonal y su transpuesta es distinta. Falso.
+
+**Comprobación.** En d), la transpuesta de esa rotación es la rotación de −45°, que es su inversa.
+
+**Respuesta:** $\boxed{\text{a) Falso};\ \text{b) Verdadero};\ \text{c) Verdadero};\ \text{d) Falso}}$
+:::

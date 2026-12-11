@@ -1,0 +1,163 @@
+# Matrices semejantes y diagonalización
+
+En esta lección aprendes a diagonalizar una matriz: escribirla, en la base de sus vectores propios, como una matriz diagonal. También aprendes a reconocer cuándo se puede y cuándo no.
+
+## La idea
+
+En "La matriz de una transformación en otras bases" viste que una buena base puede volver diagonal la matriz de una transformación. La mejor base posible es una de vectores propios: en ella la transformación solo estira cada eje por su valor propio, y su matriz tiene los valores propios en la diagonal y ceros en el resto.
+
+Eso funciona si hay suficientes vectores propios para formar una base. A veces no los hay.
+
+## Cómo se escribe
+
+**Matrices semejantes.** $A$ y $G$, de $n \times n$, son semejantes si $G = P^{-1}AP$ para alguna matriz invertible $P$. Son la misma transformación vista en dos bases. Las matrices semejantes tienen el mismo polinomio característico, y por eso los mismos valores propios, la misma traza y el mismo determinante.
+
+**Diagonalizable.** $A$ es diagonalizable si es semejante a una matriz diagonal $D$:
+
+$$ P^{-1}AP = D $$
+
+- $A$ es diagonalizable si y solo si tiene $n$ vectores propios linealmente independientes. Es lo mismo que pedir que, en cada valor propio, la multiplicidad geométrica sea igual a la algebraica.
+- Si $A$ tiene $n$ valores propios distintos, es diagonalizable.
+- **Cómo se arma.** Las columnas de $P$ son los vectores propios de una base de cada $E_\lambda$. $D$ lleva en la diagonal los valores propios, en el mismo orden que las columnas de $P$.
+- **Cómo se comprueba.** Con $AP = PD$, sin calcular $P^{-1}$: cada columna de $AP$ es $A\vec{v}_i$, y cada columna de $PD$ es $\lambda_i\vec{v}_i$.
+
+:::idea
+$A$ es diagonalizable si tiene $n$ vectores propios independientes. Con ellos en las columnas de $P$ y sus valores en $D$, $P^{-1}AP = D$.
+:::
+
+## Ejemplo guiado
+
+### Ejemplo 1. Una de $2 \times 2$
+
+**Enunciado.** Diagonaliza $A = \begin{bmatrix} 4 & -2 \\ 1 & 1 \end{bmatrix}$.
+
+**Paso 1.** Valores propios 2 y 3 ("Polinomio característico y multiplicidad algebraica", ejemplo 1). Son distintos: es diagonalizable.
+
+**Paso 2.** $E_2 = \operatorname{gen}\{(1, 1)\}$ y, con $A - 3I = \begin{bmatrix} 1 & -2 \\ 1 & -2 \end{bmatrix}$, $E_3 = \operatorname{gen}\{(2, 1)\}$.
+
+**Paso 3.** $P = \begin{bmatrix} 1 & 2 \\ 1 & 1 \end{bmatrix}$ y $D = \begin{bmatrix} 2 & 0 \\ 0 & 3 \end{bmatrix}$.
+
+**Comprobación.** $AP = \begin{bmatrix} 4 - 2 & 8 - 2 \\ 1 + 1 & 2 + 1 \end{bmatrix} = \begin{bmatrix} 2 & 6 \\ 2 & 3 \end{bmatrix}$ y $PD = \begin{bmatrix} 2 & 6 \\ 2 & 3 \end{bmatrix}$.
+
+**Respuesta:** $\boxed{P = \begin{bmatrix} 1 & 2 \\ 1 & 1 \end{bmatrix},\ D = \begin{bmatrix} 2 & 0 \\ 0 & 3 \end{bmatrix}}$
+
+### Ejemplo 2. Con un valor doble
+
+**Enunciado.** Diagonaliza $A = \begin{bmatrix} 2 & 1 & 1 \\ 1 & 2 & 1 \\ 1 & 1 & 2 \end{bmatrix}$.
+
+**Paso 1.** Por "Espacios propios y multiplicidad geométrica", ejemplo 2: $E_1$ tiene base $(-1, 1, 0)$, $(-1, 0, 1)$ y $E_4$, base $(1, 1, 1)$. Son tres vectores independientes.
+
+**Paso 2.** $P = \begin{bmatrix} -1 & -1 & 1 \\ 1 & 0 & 1 \\ 0 & 1 & 1 \end{bmatrix}$ y $D = \begin{bmatrix} 1 & 0 & 0 \\ 0 & 1 & 0 \\ 0 & 0 & 4 \end{bmatrix}$.
+
+**Comprobación.** Las dos primeras columnas de $AP$ son las de $P$ (valor 1) y la tercera es $(4, 4, 4)$. Eso es $PD$.
+
+**Respuesta:** $\boxed{P = \begin{bmatrix} -1 & -1 & 1 \\ 1 & 0 & 1 \\ 0 & 1 & 1 \end{bmatrix},\ D = \begin{bmatrix} 1 & 0 & 0 \\ 0 & 1 & 0 \\ 0 & 0 & 4 \end{bmatrix}}$
+
+### Ejemplo 3. Una que no se puede
+
+**Enunciado.** ¿Es diagonalizable $\begin{bmatrix} 2 & 1 \\ 0 & 2 \end{bmatrix}$?
+
+**Paso 1.** Su único valor propio, el 2, tiene multiplicidad algebraica 2 y geométrica 1 ("Espacios propios y multiplicidad geométrica", ejemplo 3).
+
+**Paso 2.** Solo hay un vector propio independiente, y se necesitan dos.
+
+**Comprobación.** Si fuera semejante a una diagonal, sería a $2I$, y entonces $A = P(2I)P^{-1} = 2I$. Pero $A \neq 2I$.
+
+**Respuesta:** $\boxed{\text{No es diagonalizable}}$
+
+## Errores comunes
+
+:::cuidado
+- **Cambiar el orden en $D$.** El valor propio de la columna $i$ de $D$ tiene que ser el del vector de la columna $i$ de $P$.
+- **Concluir que no es diagonalizable porque hay una raíz repetida.** El ejemplo 2 tiene un valor doble y sí se diagonaliza. Lo que decide es la multiplicidad geométrica.
+- **Calcular $P^{-1}$ para comprobar.** Basta $AP = PD$, que es más corto.
+:::
+
+## En la práctica
+
+:::practica
+Diagonalizar separa un problema acoplado en problemas sueltos: en la base de vectores propios, cada dirección evoluciona por su cuenta, multiplicada por su $\lambda$. Así se analizan las vibraciones de una estructura y, en Ecuaciones diferenciales, los sistemas de varias ecuaciones.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+Diagonaliza $\begin{bmatrix} 3 & 1 \\ 2 & 2 \end{bmatrix}$. Usa los espacios propios de "Espacios propios y multiplicidad geométrica", ejercicio 1.
+
+:::solucion
+**Paso 1.** $E_1 = \operatorname{gen}\{(1, -2)\}$ y $E_4 = \operatorname{gen}\{(1, 1)\}$.
+
+**Paso 2.** $P = \begin{bmatrix} 1 & 1 \\ -2 & 1 \end{bmatrix}$ y $D = \begin{bmatrix} 1 & 0 \\ 0 & 4 \end{bmatrix}$.
+
+**Comprobación.** $AP = \begin{bmatrix} 1 & 4 \\ -2 & 4 \end{bmatrix} = PD$.
+
+**Respuesta:** $\boxed{P = \begin{bmatrix} 1 & 1 \\ -2 & 1 \end{bmatrix},\ D = \begin{bmatrix} 1 & 0 \\ 0 & 4 \end{bmatrix}}$
+:::
+
+### Ejercicio 2 (nivel 2)
+
+Diagonaliza $\begin{bmatrix} 1 & 4 \\ 2 & 3 \end{bmatrix}$.
+
+:::solucion
+**Paso 1.** Valores 5 y $-1$, con $E_5 = \operatorname{gen}\{(1, 1)\}$ y $E_{-1} = \operatorname{gen}\{(2, -1)\}$ ("Polinomio característico y multiplicidad algebraica" y "Espacios propios y multiplicidad geométrica", ejercicio 2).
+
+**Paso 2.** $P = \begin{bmatrix} 1 & 2 \\ 1 & -1 \end{bmatrix}$ y $D = \begin{bmatrix} 5 & 0 \\ 0 & -1 \end{bmatrix}$.
+
+**Comprobación.** $AP = \begin{bmatrix} 5 & -2 \\ 5 & 1 \end{bmatrix} = PD$.
+
+**Respuesta:** $\boxed{P = \begin{bmatrix} 1 & 2 \\ 1 & -1 \end{bmatrix},\ D = \begin{bmatrix} 5 & 0 \\ 0 & -1 \end{bmatrix}}$
+:::
+
+### Ejercicio 3 (nivel 2)
+
+¿Es diagonalizable $\begin{bmatrix} 3 & 0 & 0 \\ 2 & 3 & 0 \\ 1 & 4 & -1 \end{bmatrix}$?
+
+:::solucion
+**Paso 1.** El 3 tiene multiplicidad algebraica 2 y geométrica 1 ("Espacios propios y multiplicidad geométrica", ejercicio 3).
+
+**Paso 2.** En total hay solo dos vectores propios independientes, $(0, 1, 1)$ y $(0, 0, 1)$, y se necesitan tres.
+
+**Comprobación.** Las dimensiones de los espacios propios suman $1 + 1 = 2 < 3$.
+
+**Respuesta:** $\boxed{\text{No es diagonalizable}}$
+:::
+
+### Ejercicio 4 (nivel 2)
+
+Verdadero o falso. Justifica: si $A$ es diagonalizable, entonces es invertible.
+
+:::solucion
+**Paso 1.** La matriz del ejemplo 2 de "Polinomio característico y multiplicidad algebraica" tiene valores propios 0, 1 y 3.
+
+**Paso 2.** Son tres valores distintos, así que es diagonalizable. Pero 0 es valor propio, así que no es invertible.
+
+**Comprobación.** Diagonalizable habla de cuántos vectores propios hay; invertible, de si el 0 es valor propio. Son preguntas distintas.
+
+**Respuesta:** $\boxed{\text{Falso}}$
+:::
+
+### Ejercicio 5 (nivel 3)
+
+Diagonaliza $A = \begin{bmatrix} 1 & 2 & 0 \\ 0 & 2 & 1 \\ 0 & 0 & 3 \end{bmatrix}$.
+
+:::solucion
+**Paso 1.** Es triangular: valores 1, 2 y 3, distintos. Es diagonalizable.
+
+**Paso 2. $E_1$.** $A - I = \begin{bmatrix} 0 & 2 & 0 \\ 0 & 1 & 1 \\ 0 & 0 & 2 \end{bmatrix}$: $y = 0$, $z = 0$. Base: $(1, 0, 0)$.
+
+**Paso 3. $E_2$.** $A - 2I = \begin{bmatrix} -1 & 2 & 0 \\ 0 & 0 & 1 \\ 0 & 0 & 1 \end{bmatrix}$: $z = 0$ y $x = 2y$. Base: $(2, 1, 0)$.
+
+**Paso 4. $E_3$.** $A - 3I = \begin{bmatrix} -2 & 2 & 0 \\ 0 & -1 & 1 \\ 0 & 0 & 0 \end{bmatrix}$: $y = z$ y $x = y$. Base: $(1, 1, 1)$.
+
+**Comprobación.** $A(2, 1, 0) = (4, 2, 0) = 2(2, 1, 0)$ y $A(1, 1, 1) = (3, 3, 3)$.
+
+**Respuesta:** $\boxed{P = \begin{bmatrix} 1 & 2 & 1 \\ 0 & 1 & 1 \\ 0 & 0 & 1 \end{bmatrix},\ D = \begin{bmatrix} 1 & 0 & 0 \\ 0 & 2 & 0 \\ 0 & 0 & 3 \end{bmatrix}}$
+:::
+
+## Resumen
+
+- $A$ y $G$ son semejantes si $G = P^{-1}AP$; tienen el mismo polinomio característico.
+- $A$ es diagonalizable si y solo si tiene $n$ vectores propios independientes; $n$ valores distintos bastan.
+- $P$ lleva los vectores propios en columnas y $D$ los valores propios en el mismo orden.
+- Se comprueba con $AP = PD$.

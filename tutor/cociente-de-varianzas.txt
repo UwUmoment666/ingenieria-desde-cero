@@ -1,0 +1,176 @@
+# Cociente de dos varianzas
+
+En "Diferencia de dos medias con t" tuviste que decidir si las baterías de los dos proveedores tienen la misma varianza. Lo hiciste mirando el cociente 1.61 "a ojo". Esta lección da la regla: comparar dos varianzas con una prueba. Y sirve por sí misma, porque muchas veces lo que importa no es la media sino qué proveedor es más **parejo**.
+
+## La idea
+
+Para comparar dos medias se restan; para comparar dos varianzas se **dividen**. Si las varianzas de las poblaciones fueran iguales, $s_1^2/s_2^2$ rondaría 1. En "Distribución F" viste que, con poblaciones normales, ese cociente (dividido entre $\sigma_1^2/\sigma_2^2$) sigue una F con $n_1 - 1$ y $n_2 - 1$ grados de libertad. Así que se mide qué tan lejos de 1 está, en la escala de la F.
+
+La F no es simétrica, y su tabla solo trae la cola derecha con $\alpha$ = 0.05 y 0.01. La cola izquierda sale con el recíproco, intercambiando los grados de libertad.
+
+:::analogia
+Dos tiradores con 10 disparos cada uno: para saber quién es más preciso no miras el centro de sus grupos, sino cuánto se dispersan. Si un grupo es tres veces más disperso que el otro, no parece casualidad; si es 1.2 veces, puede serlo.
+:::
+
+## Cómo se escribe
+
+Dos muestras independientes de poblaciones normales, con $s_1^2$, $s_2^2$, $\nu_1 = n_1 - 1$ y $\nu_2 = n_2 - 1$.
+
+**Prueba** de $H_0\!: \sigma_1^2 = \sigma_2^2$, con estadístico
+
+$$ f_0 = \frac{s_1^2}{s_2^2} $$
+
+| $H_1$ | Se rechaza $H_0$ si |
+|---|---|
+| $\sigma_1^2 > \sigma_2^2$ | $f_0 > f_{\alpha}(\nu_1, \nu_2)$ |
+| $\sigma_1^2 \ne \sigma_2^2$ | $f_0 > f_{\alpha/2}(\nu_1, \nu_2)$ o $f_0 < 1/f_{\alpha/2}(\nu_2, \nu_1)$ |
+
+Para una cola, conviene numerar las poblaciones de modo que $H_1$ sea "$\sigma_1^2 > \sigma_2^2$" y usar la cola derecha.
+
+**Intervalo** de nivel $1 - \alpha$ para $\sigma_1^2/\sigma_2^2$:
+
+$$ \frac{s_1^2}{s_2^2}\,\frac{1}{f_{\alpha/2}(\nu_1, \nu_2)} < \frac{\sigma_1^2}{\sigma_2^2} < \frac{s_1^2}{s_2^2}\,f_{\alpha/2}(\nu_2, \nu_1) $$
+
+Como la tabla trae $\alpha = 0.05$ y 0.01, con ella salen intervalos de 90 % y 98 % y pruebas de dos colas con $\alpha = 0.10$ y 0.02.
+
+:::idea
+$f_0 = s_1^2/s_2^2$ con $\nu_1 = n_1 - 1$ y $\nu_2 = n_2 - 1$; cola izquierda con el recíproco y los grados de libertad intercambiados. Si el intervalo para $\sigma_1^2/\sigma_2^2$ contiene a 1, las varianzas pueden ser iguales.
+:::
+
+## Ejemplo guiado
+
+**Enunciado.** Las baterías de "Diferencia de dos medias con t": proveedor A con $n_1 = 11$ y $s_1^2 = 0.71$; proveedor B con $n_2 = 13$ y $s_2^2 = 0.4419$. Con poblaciones normales, a) calcula un intervalo de 90 % para $\sigma_1^2/\sigma_2^2$; b) prueba $H_0\!: \sigma_1^2 = \sigma_2^2$ contra $H_1\!: \sigma_1^2 \ne \sigma_2^2$ con $\alpha = 0.10$.
+
+**Paso 1.** $f_0 = 0.71/0.4419 = 1.6066$. $\nu_1 = 10$, $\nu_2 = 12$. De la tabla: $f_{0.05}(10, 12) = 2.75$ y $f_{0.05}(12, 10) = 2.91$.
+
+**Paso 2.** Extremos: $1.6066/2.75 = 0.5842$ y $1.6066 \cdot 2.91 = 4.6752$.
+
+**Paso 3.** Región: $f_0 > 2.75$ o $f_0 < 1/2.91 = 0.3436$. Como $0.3436 < 1.6066 < 2.75$, no se rechaza $H_0$.
+
+**Paso 4.** No hay pruebas de que las varianzas sean distintas: queda justificada la varianza combinada que se usó en "Diferencia de dos medias con t".
+
+**Comprobación.** El 1 está dentro del intervalo, coherente con no rechazar. R, con la F sin redondear, da el intervalo 0.5835048 a 4.6800305 y valor p 0.431929; los extremos difieren en la tercera cifra porque la tabla da la F con dos decimales.
+
+**Respuesta:** a) $\boxed{0.5842 < \sigma_1^2/\sigma_2^2 < 4.6752}$; b) $f_0 = 1.6066$: no se rechaza $H_0$.
+
+## Errores comunes
+
+:::cuidado
+- **Dividir desviaciones en lugar de varianzas.** $f_0$ es $s_1^2/s_2^2$; con $s_1/s_2$ sale otro número.
+- **Leer la tabla con los grados de libertad al revés.** $f_{\alpha}(\nu_1, \nu_2)$ lleva primero los del numerador; $f_{0.05}(10, 12)$ y $f_{0.05}(12, 10)$ no son iguales.
+- **Buscar la cola izquierda en la tabla.** No está: es $1/f_{\alpha}(\nu_2, \nu_1)$.
+- **Usarla con datos que no son normales.** Esta prueba es muy sensible a esa condición, más que la t.
+:::
+
+## En la práctica
+
+:::practica
+En R, `var.test(a, b)` hace la prueba y da el intervalo; con `conf.level = 0.90` el intervalo es de 90 %. Los valores de la F los calcula sin redondear, así que sus extremos difieren un poco de los de la tabla. En un laboratorio, esta prueba decide qué instrumento o qué proveedor es más preciso, y por eso a veces importa más que la de las medias.
+:::
+
+```r
+a <- c(24.1, 25.3, 23.8, 26.0, 24.9, 25.5,
+       23.4, 24.7, 25.8, 24.2, 25.1)
+b <- c(23.2, 24.0, 22.5, 23.9, 24.6, 22.8,
+       23.5, 24.4, 23.1, 22.9, 24.2, 23.7, 23.0)
+v <- var.test(a, b, conf.level = 0.90)
+v$statistic
+v$p.value
+v$conf.int
+```
+
+```salida
+       F 
+1.606614 
+[1] 0.431929
+[1] 0.5835048 4.6800305
+attr(,"conf.level")
+[1] 0.9
+```
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+Dos muestras dieron $s_1 = 3.0$ con $n_1 = 9$ y $s_2 = 2.0$ con $n_2 = 16$. Calcula $f_0$ y sus grados de libertad.
+
+:::solucion
+**Paso 1.** $s_1^2 = 9$ y $s_2^2 = 4$.
+
+**Paso 2.** $f_0 = 9/4 = 2.25$, con $\nu_1 = 8$ y $\nu_2 = 15$.
+
+**Comprobación.** El cociente de desviaciones sería 1.5, y su cuadrado es 2.25: se dividen varianzas.
+
+**Respuesta:** $\boxed{f_0 = 2.25}$ con 8 y 15 grados de libertad.
+:::
+
+### Ejercicio 2 (nivel 2)
+
+Un proveedor nuevo (población 1) dio $s_1^2 = 9.2$ con $n_1 = 11$; el actual (población 2), $s_2^2 = 2.8$ con $n_2 = 13$. Con $\alpha = 0.05$ y poblaciones normales, ¿el nuevo es más variable?
+
+:::solucion
+**Paso 1.** $H_0\!: \sigma_1^2 = \sigma_2^2$ contra $H_1\!: \sigma_1^2 > \sigma_2^2$. $f_0 = 9.2/2.8 = 3.2857$.
+
+**Paso 2.** Región: $f_0 > f_{0.05}(10, 12) = 2.75$.
+
+**Paso 3.** $3.2857 > 2.75$: se rechaza $H_0$; el proveedor nuevo es más variable.
+
+**Comprobación.** $3.2857 < f_{0.01}(10, 12) = 4.30$: el valor p está entre 0.01 y 0.05. R da `pf(9.2/2.8, 10, 12, lower.tail = FALSE)` = 0.02746757.
+
+**Respuesta:** $\boxed{f_0 = 3.2857 > 2.75}$: se rechaza $H_0$.
+:::
+
+### Ejercicio 3 (nivel 2)
+
+Con el intervalo del ejemplo, da un intervalo de 90 % para $\sigma_1/\sigma_2$.
+
+:::solucion
+**Paso 1.** Raíz a cada extremo: $\sqrt{0.5842} = 0.7643$ y $\sqrt{4.6752} = 2.1622$.
+
+**Paso 2.** El intervalo para $\sigma_1/\sigma_2$ es de 0.7643 a 2.1622.
+
+**Comprobación.** $s_1/s_2 = 0.8426/0.6648 = 1.27$ queda dentro, y también el 1.
+
+**Respuesta:** $\boxed{0.7643 < \sigma_1/\sigma_2 < 2.1622}$
+:::
+
+### Ejercicio 4 (nivel 2)
+
+Explica cada número de la salida de `var.test` del recuadro "En la práctica" y qué decide con $\alpha = 0.10$.
+
+:::solucion
+**Paso 1.** `F` = 1.606614 es $f_0 = s_1^2/s_2^2$, varianza de `a` entre varianza de `b`.
+
+**Paso 2.** 0.431929 es el valor p de dos colas, la opción de `var.test` si no se le dice otra.
+
+**Paso 3.** 0.5835 a 4.6800 es el intervalo de 90 % para $\sigma_1^2/\sigma_2^2$, por `conf.level = 0.90`.
+
+**Paso 4.** $0.4319 > 0.10$: no se rechaza $H_0$.
+
+**Comprobación.** El intervalo contiene a 1, como debe cuando no se rechaza a dos colas con el $\alpha$ correspondiente.
+
+**Respuesta:** $\boxed{\text{valor p} = 0.4319}$: no se rechaza $H_0$; las varianzas pueden ser iguales.
+:::
+
+### Ejercicio 5 (nivel 3)
+
+Una colega aplicó la prueba F a tiempos de reparación de dos talleres, con 8 datos cada uno. Los tiempos tienen una cola larga a la derecha (casi todos cortos, unos pocos muy largos). Salió $f_0 = 4.1$ y rechazó $H_0$. ¿Qué le dirías?
+
+:::solucion
+**Paso 1.** La prueba F supone poblaciones normales, y es muy sensible a esa condición: con datos torcidos o con atípicos, rechaza $H_0$ mucho más seguido de lo que dice $\alpha$.
+
+**Paso 2.** Con 8 datos por grupo y una cola larga, un par de tiempos muy largos bastan para inflar una varianza. El $f_0 = 4.1$ puede deberse a eso.
+
+**Paso 3.** Antes de concluir: mirar los datos (diagrama de caja), revisar los atípicos y, si la forma no es normal, no confiar en esta prueba. Para comparar las medias, usar Welch, que no pide varianzas iguales, aunque con datos tan torcidos y tan pocos tampoco Welch es del todo confiable.
+
+**Comprobación.** La misma advertencia vale para el intervalo de la varianza de "Varianza de una población normal": la ji-cuadrado y la F son las más delicadas con la normalidad.
+
+**Respuesta:** $\boxed{\text{la conclusión no es confiable}}$: la F exige normalidad y estos datos no la cumplen.
+:::
+
+## Resumen
+
+- $f_0 = s_1^2/s_2^2$ con $\nu_1 = n_1 - 1$ y $\nu_2 = n_2 - 1$; cola izquierda con $1/f_{\alpha}(\nu_2, \nu_1)$.
+- Intervalo para $\sigma_1^2/\sigma_2^2$: $f_0/f_{\alpha/2}(\nu_1, \nu_2)$ a $f_0 \cdot f_{\alpha/2}(\nu_2, \nu_1)$; con la tabla, de 90 %.
+- Si el intervalo contiene a 1, la varianza combinada es razonable; si no, Welch.
+- Exige poblaciones normales y es muy sensible a esa condición.

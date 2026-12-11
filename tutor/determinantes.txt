@@ -1,0 +1,172 @@
+# Determinantes de 2 × 2 y 3 × 3
+
+En esta lección aprendes a sacar un número de una matriz cuadrada: su determinante. En esta materia ese número dice si un sistema de ecuaciones tiene una sola solución y si una matriz tiene inversa; en Cálculo vectorial sirve para el producto cruz, para los planos y para los cambios de variable en las integrales.
+
+## La idea
+
+En la lección "Matrices: qué son y sus tipos" viste que una matriz con tantas filas como columnas es cuadrada. A una matriz cuadrada se le puede sacar un número, su **determinante**, con una receta fija: multiplicar en cruz y restar, con signos que se alternan.
+
+:::analogia
+Es como una receta de cocina que siempre se sigue igual: no hace falta entender la química para que salga el pan. Aquí la receta es corta para 2 × 2, y para 3 × 3 se reduce a tres recetas de 2 × 2.
+:::
+
+## Cómo se escribe
+
+### Determinante de 2 × 2
+
+El determinante se escribe con barras verticales a los lados de la matriz. Se multiplica la diagonal que baja hacia la derecha y se le resta la que sube:
+
+$$ \begin{vmatrix} a & b \\ c & d \end{vmatrix} = ad - bc $$
+
+### Determinante de 3 × 3
+
+Se recorre la primera fila. Cada número de ella se multiplica por el determinante de 2 × 2 que queda al tachar su fila y su columna, y los tres productos llevan los signos $+$, $-$, $+$:
+
+$$ \begin{vmatrix} a_1 & a_2 & a_3 \\ b_1 & b_2 & b_3 \\ c_1 & c_2 & c_3 \end{vmatrix} = a_1 \begin{vmatrix} b_2 & b_3 \\ c_2 & c_3 \end{vmatrix} - a_2 \begin{vmatrix} b_1 & b_3 \\ c_1 & c_3 \end{vmatrix} + a_3 \begin{vmatrix} b_1 & b_2 \\ c_1 & c_2 \end{vmatrix} $$
+
+![Desarrollo de un determinante de 3 × 3 por la primera fila](fig-determinantes-01.svg)
+<!-- FIGURA:
+Tipo: ilustración, ancho 340.
+Elementos: arriba, una matriz de 3 × 3 con las letras a1 a3 en la primera fila, b1 a b3 en la segunda y c1 a c3 en la tercera, entre barras verticales; la primera fila rodeada por un rectángulo de doble línea. Debajo, tres matrices de 2 × 2 en fila, cada una entre barras verticales, con el número de la primera fila delante: "a1" delante de la matriz de b2, b3, c2, c3; "a2" delante de la matriz de b1, b3, c1, c3; "a3" delante de la matriz de b1, b2, c1, c2. Encima de cada una de las tres, su signo: "+", "−", "+".
+Valores: ninguno aparte de las letras.
+Flechas: tres líneas punteadas que bajan desde a1, a2 y a3 de la matriz grande hasta la matriz pequeña que les toca.
+Etiquetas: las letras con su número como subíndice. Los tres signos.
+-->
+
+Las matrices más grandes se desarrollan igual, por cualquier fila o columna: lo ves en la lección "Determinantes de cualquier orden por cofactores".
+
+### El producto cruz como determinante
+
+En la lección "Producto cruz" el producto se calculaba con la tabla de los unitarios. Con un determinante sale de una vez: en la primera fila van los unitarios, en la segunda las componentes de $\vec{A}$ y en la tercera las de $\vec{B}$.
+
+$$ \vec{A} \times \vec{B} = \begin{vmatrix} \hat{x} & \hat{y} & \hat{z} \\ A_x & A_y & A_z \\ B_x & B_y & B_z \end{vmatrix} $$
+
+La primera fila tiene vectores y no números: es una forma de escribir, no un determinante de verdad. Se desarrolla igual, con los signos $+$, $-$, $+$, y da las tres componentes del producto cruz.
+
+:::idea
+Un determinante de 2 × 2 es $ad - bc$. Uno de 3 × 3 se desarrolla por la primera fila con signos $+$, $-$, $+$. Con los unitarios en la primera fila, ese desarrollo es el producto cruz.
+:::
+
+## Ejemplo guiado
+
+### Ejemplo 1. Un determinante de 2 × 2
+
+**Enunciado.** Calcula $\begin{vmatrix} 3 & -1 \\ 4 & 2 \end{vmatrix}$.
+
+**Paso 1.** $3 \cdot 2 - (-1) \cdot 4 = 6 + 4 = 10$.
+
+**Comprobación.** Cambiar el orden de las filas cambia el signo: $\begin{vmatrix} 4 & 2 \\ 3 & -1 \end{vmatrix} = -4 - 6 = -10$.
+
+**Respuesta:** $\boxed{10}$
+
+### Ejemplo 2. Un determinante de 3 × 3 y un producto cruz
+
+**Enunciado.** a) Calcula $\begin{vmatrix} 1 & 2 & -1 \\ 0 & 3 & 2 \\ 4 & 1 & 1 \end{vmatrix}$. b) Calcula $\vec{A} \times \vec{B}$ con $\vec{A} = 2\,\hat{x} - \hat{y} + 3\,\hat{z}$ y $\vec{B} = \hat{x} + 4\,\hat{y} - 2\,\hat{z}$.
+
+**Paso 1. a), los tres determinantes pequeños.** $\begin{vmatrix} 3 & 2 \\ 1 & 1 \end{vmatrix} = 1$, $\begin{vmatrix} 0 & 2 \\ 4 & 1 \end{vmatrix} = -8$ y $\begin{vmatrix} 0 & 3 \\ 4 & 1 \end{vmatrix} = -12$.
+
+**Paso 2. a), con los signos.** $1 \cdot 1 - 2 \cdot (-8) + (-1) \cdot (-12) = 1 + 16 + 12 = 29$.
+
+**Paso 3. b), arma la matriz.**
+
+$$ \vec{A} \times \vec{B} = \begin{vmatrix} \hat{x} & \hat{y} & \hat{z} \\ 2 & -1 & 3 \\ 1 & 4 & -2 \end{vmatrix} $$
+
+**Paso 4. b), desarrolla.** $\hat{x}\,(2 - 12) - \hat{y}\,(-4 - 3) + \hat{z}\,(8 + 1) = -10\,\hat{x} + 7\,\hat{y} + 9\,\hat{z}$.
+
+**Comprobación.** b) Con la tabla de los unitarios sale lo mismo. Además, el resultado es perpendicular a los dos: con $\vec{A}$, $-20 - 7 + 27 = 0$; con $\vec{B}$, $-10 + 28 - 18 = 0$.
+
+**Respuesta:** a) $\boxed{29}$; b) $\boxed{\vec{A} \times \vec{B} = -10\,\hat{x} + 7\,\hat{y} + 9\,\hat{z}}$
+
+## Errores comunes
+
+:::cuidado
+- **Olvidar el signo del medio.** El segundo término del desarrollo va restando.
+- **Restar al revés en 2 × 2.** Es $ad - bc$: la diagonal que baja menos la que sube.
+- **Perder un negativo dentro.** En $(-1)(-12)$ el producto es positivo.
+- **Cambiar el orden de las filas en el producto cruz.** Poner $\vec{B}$ antes que $\vec{A}$ cambia el signo del resultado.
+:::
+
+## En la práctica
+
+:::practica
+En la lección "Ecuación del plano" de Cálculo vectorial, el vector perpendicular a un plano sale de este determinante. En Cálculo vectorial también, el determinante de una matriz de derivadas, el jacobiano, dice cuánto se estira un área al cambiar de coordenadas.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+Calcula $\begin{vmatrix} 5 & 2 \\ -3 & 1 \end{vmatrix}$.
+
+:::solucion
+**Paso 1.** $5 \cdot 1 - 2 \cdot (-3) = 5 + 6$.
+
+**Comprobación.** Intercambiando las filas: $-3 \cdot 2 - 1 \cdot 5 = -11$, el mismo número con el signo cambiado.
+
+**Respuesta:** $\boxed{11}$
+:::
+
+### Ejercicio 2 (nivel 1)
+
+Calcula $\begin{vmatrix} 2 & 0 & 1 \\ 1 & 3 & -1 \\ 0 & 4 & 2 \end{vmatrix}$.
+
+:::solucion
+**Paso 1.** Por la primera fila: $2\,(6 + 4) - 0 + 1\,(4 - 0)$.
+
+**Paso 2.** $20 + 4 = 24$. El cero de la primera fila ahorra un determinante.
+
+**Comprobación.** Por la primera columna: $2\,(6 + 4) - 1\,(0 - 4) + 0 = 24$.
+
+**Respuesta:** $\boxed{24}$
+:::
+
+### Ejercicio 3 (nivel 2)
+
+Calcula $(\hat{x} + \hat{y}) \times (\hat{y} + \hat{z})$ con un determinante.
+
+:::solucion
+**Paso 1.** Matriz: primera fila $\hat{x}, \hat{y}, \hat{z}$; segunda $1, 1, 0$; tercera $0, 1, 1$.
+
+**Paso 2.** $\hat{x}\,(1 - 0) - \hat{y}\,(1 - 0) + \hat{z}\,(1 - 0) = \hat{x} - \hat{y} + \hat{z}$.
+
+**Comprobación.** Con el primero: $1 - 1 + 0 = 0$; con el segundo: $0 - 1 + 1 = 0$. Es perpendicular a los dos.
+
+**Respuesta:** $\boxed{\hat{x} - \hat{y} + \hat{z}}$
+:::
+
+### Ejercicio 4 (nivel 2)
+
+Calcula el área del paralelogramo que forman $3\,\hat{x} + \hat{z}$ y $\hat{y} + 2\,\hat{z}$. Recuerda de la lección "Producto cruz" que esa área es la magnitud del producto cruz.
+
+:::solucion
+**Paso 1.** $\begin{vmatrix} \hat{x} & \hat{y} & \hat{z} \\ 3 & 0 & 1 \\ 0 & 1 & 2 \end{vmatrix} = \hat{x}\,(0 - 1) - \hat{y}\,(6 - 0) + \hat{z}\,(3 - 0) = -\hat{x} - 6\,\hat{y} + 3\,\hat{z}$.
+
+**Paso 2.** Magnitud: $\sqrt{1 + 36 + 9} = \sqrt{46}$.
+
+**Comprobación.** Perpendicular a $3\,\hat{x} + \hat{z}$: $-3 + 0 + 3 = 0$.
+
+**Respuesta:** $\boxed{\sqrt{46} \approx 6.78}$
+:::
+
+### Ejercicio 5 (nivel 3)
+
+¿Para qué valor de $k$ vale cero $\begin{vmatrix} 1 & 2 & k \\ 0 & 1 & 1 \\ 2 & k & 1 \end{vmatrix}$?
+
+:::solucion
+**Paso 1.** Por la primera fila: $1\,(1 - k) - 2\,(0 - 2) + k\,(0 - 2)$.
+
+**Paso 2.** $1 - k + 4 - 2k = 5 - 3k$.
+
+**Paso 3.** $5 - 3k = 0$ da $k = \dfrac{5}{3}$.
+
+**Comprobación.** Por la primera columna, con $k = \dfrac{5}{3}$: $1\left(1 - \dfrac{5}{3}\right) - 0 + 2\left(2 - \dfrac{5}{3}\right) = -\dfrac{2}{3} + \dfrac{2}{3} = 0$.
+
+**Respuesta:** $\boxed{k = \dfrac{5}{3}}$
+:::
+
+## Resumen
+
+- $\begin{vmatrix} a & b \\ c & d \end{vmatrix} = ad - bc$.
+- Uno de 3 × 3 se desarrolla por la primera fila, con signos $+$, $-$, $+$ y los determinantes de 2 × 2 que quedan al tachar.
+- Con $\hat{x}, \hat{y}, \hat{z}$ en la primera fila, el desarrollo da $\vec{A} \times \vec{B}$.
+- Cambiar el orden de dos filas cambia el signo del determinante.

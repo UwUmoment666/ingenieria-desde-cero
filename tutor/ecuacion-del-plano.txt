@@ -1,0 +1,178 @@
+# Ecuación del plano
+
+En esta lección escribes la ecuación de un plano en el espacio. La idea es la misma que en la recta, un punto y un vector, pero aquí el vector no va a lo largo del plano: es perpendicular a él.
+
+## La idea
+
+Una mesa es un trozo de plano. Si clavas una vela derecha en la mesa, la vela apunta en una sola dirección, perpendicular a la mesa. Al revés: si conoces un punto de la mesa y la dirección de la vela, la mesa queda fija. Todo lo que se mueve sobre la mesa forma ángulo recto con la vela.
+
+:::analogia
+Piensa en una puerta que gira sobre sus bisagras: el eje de las bisagras es un vector, y la puerta barre todos los planos que lo contienen. Para fijar un solo plano no sirve un vector dentro de él; sirve uno que lo atraviese de frente.
+:::
+
+## Cómo se escribe
+
+### Punto y vector normal
+
+Un vector perpendicular al plano se llama **vector normal**, $\vec{n} = a\,\hat{x} + b\,\hat{y} + c\,\hat{z}$. Si $\text{P}_0(x_0, y_0, z_0)$ está en el plano, un punto $(x, y, z)$ está en él cuando el vector que va de $\text{P}_0$ a ese punto es perpendicular a $\vec{n}$, es decir, cuando su producto punto vale cero:
+
+$$ a(x - x_0) + b(y - y_0) + c(z - z_0) = 0 $$
+
+Al desarrollar queda la **forma general**:
+
+$$ ax + by + cz = d $$
+
+Los coeficientes de $x$, $y$ y $z$ son las componentes de un vector normal. Se leen directamente.
+
+![El plano 2x + 3y + z = 6 en el primer octante y su vector normal](fig-ecuacion-del-plano-01.svg)
+<!-- FIGURA:
+Tipo: ilustración. Un plano visto en el primer octante y su vector normal.
+Elementos: tres ejes como en la figura de la lección "El espacio tridimensional: puntos, distancia y esferas", sin marcas intermedias. Un triángulo de línea continua cuyos vértices son los cortes del plano 2x + 3y + z = 6 con los ejes: (3, 0, 0) sobre el eje x, (0, 2, 0) sobre el eje y y (0, 0, 6) sobre el eje z. Cada lado del triángulo es una traza del plano con un plano coordenado. Un punto negro pequeño en P0 = (1, 1, 1), que está en el plano porque 2 + 3 + 1 = 6, dibujado dentro del triángulo. Desde P0, un vector de línea continua con punta, n = 2x̂ + 3ŷ + ẑ, dibujado a tamaño completo, de (1, 1, 1) a (3, 4, 2), que sale del plano hacia el lado contrario al origen. Si la punta se sale del dibujo, se alargan los ejes y y z lo necesario.
+Valores: los tres cortes llevan su número en el eje: "3" en el eje x, "2" en el eje y y "6" en el eje z.
+Flechas: la única flecha es el vector normal, con inicio en P0.
+Etiquetas: letras "x", "y" y "z" junto a la punta de cada eje. "P0" junto al punto, con el 0 como subíndice. "n" con flecha pequeña encima junto a la punta del vector. En una esquina libre de la figura, arriba a la derecha, el texto "2x + 3y + z = 6".
+-->
+
+### Cortes con los ejes
+
+Para dibujar un plano se buscan sus cortes con los ejes: en el eje $x$, $y = z = 0$; en el eje $y$, $x = z = 0$; en el eje $z$, $x = y = 0$. Los segmentos que los unen son las **trazas** del plano: sus cortes con los planos coordenados.
+
+### Plano por tres puntos
+
+Tres puntos A, B y C que no están en una misma recta fijan un plano. Los vectores $\overrightarrow{\text{AB}}$ y $\overrightarrow{\text{AC}}$ están en el plano, así que su producto cruz es perpendicular a él:
+
+$$ \vec{n} = \overrightarrow{\text{AB}} \times \overrightarrow{\text{AC}} $$
+
+Con ese $\vec{n}$ y el punto A se escribe la ecuación.
+
+:::idea
+Un plano es $a(x - x_0) + b(y - y_0) + c(z - z_0) = 0$, con $\vec{n} = a\,\hat{x} + b\,\hat{y} + c\,\hat{z}$ perpendicular a él. Por tres puntos, el normal es el producto cruz de dos vectores del plano.
+:::
+
+## Ejemplo guiado
+
+### Ejemplo 1. Punto y normal
+
+**Enunciado.** Escribe el plano que pasa por $(1, 1, 1)$ con normal $2\,\hat{x} + 3\,\hat{y} + \hat{z}$, y halla sus cortes con los ejes.
+
+**Paso 1.** $2(x - 1) + 3(y - 1) + (z - 1) = 0$.
+
+**Paso 2.** Desarrolla: $2x + 3y + z = 6$.
+
+**Paso 3. Cortes.** Eje $x$: $2x = 6$, $x = 3$. Eje $y$: $3y = 6$, $y = 2$. Eje $z$: $z = 6$.
+
+**Comprobación.** $(1, 1, 1)$: $2 + 3 + 1 = 6$.
+
+**Respuesta:** $\boxed{2x + 3y + z = 6}$, con cortes en $3$, $2$ y $6$.
+
+### Ejemplo 2. Tres puntos
+
+**Enunciado.** Halla el plano por $\text{A}(1, 0, 0)$, $\text{B}(0, 2, 0)$ y $\text{C}(0, 0, 3)$.
+
+**Paso 1. Dos vectores del plano.** $\overrightarrow{\text{AB}} = -\hat{x} + 2\,\hat{y}$ y $\overrightarrow{\text{AC}} = -\hat{x} + 3\,\hat{z}$.
+
+**Paso 2. Normal.**
+
+$$ \vec{n} = \begin{vmatrix} \hat{x} & \hat{y} & \hat{z} \\ -1 & 2 & 0 \\ -1 & 0 & 3 \end{vmatrix} = \hat{x}\,(6 - 0) - \hat{y}\,(-3 - 0) + \hat{z}\,(0 + 2) = 6\,\hat{x} + 3\,\hat{y} + 2\,\hat{z} $$
+
+**Paso 3. Ecuación con A.** $6(x - 1) + 3y + 2z = 0$, es decir, $6x + 3y + 2z = 6$.
+
+**Comprobación.** B: $0 + 6 + 0 = 6$. C: $0 + 0 + 6 = 6$.
+
+**Respuesta:** $\boxed{6x + 3y + 2z = 6}$
+
+## Errores comunes
+
+:::cuidado
+- **Usar un vector del plano como normal.** El normal es perpendicular al plano; $\overrightarrow{\text{AB}}$ está dentro de él.
+- **Equivocar el signo del término independiente.** Se calcula metiendo el punto: $2 \cdot 1 + 3 \cdot 1 + 1 \cdot 1 = 6$.
+- **Olvidar comprobar los otros dos puntos.** Si el plano por tres puntos no pasa por los tres, hay un error en el producto cruz.
+:::
+
+## En la práctica
+
+:::practica
+En los gráficos de computadora, cada superficie se aproxima con muchos triángulos planos, y el vector normal de cada uno decide cuánta luz recibe. En la Unidad 2 calcularás el plano que toca a una superficie curva en un punto, el plano tangente, con esta misma ecuación.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+Escribe el plano que pasa por $(2, -1, 3)$ con normal $\hat{x} - 2\,\hat{y} + 4\,\hat{z}$.
+
+:::solucion
+**Paso 1.** $(x - 2) - 2(y + 1) + 4(z - 3) = 0$.
+
+**Paso 2.** $x - 2y + 4z = 2 + 2 + 12 = 16$.
+
+**Comprobación.** $2 + 2 + 12 = 16$.
+
+**Respuesta:** $\boxed{x - 2y + 4z = 16}$
+:::
+
+### Ejercicio 2 (nivel 1)
+
+Halla los cortes de $3x - 2y + 6z = 12$ con los ejes.
+
+:::solucion
+**Paso 1.** Eje $x$: $3x = 12$, $x = 4$. Eje $y$: $-2y = 12$, $y = -6$. Eje $z$: $6z = 12$, $z = 2$.
+
+**Comprobación.** $(0, -6, 0)$: $0 + 12 + 0 = 12$.
+
+**Respuesta:** $\boxed{(4, 0, 0)}$, $\boxed{(0, -6, 0)}$, $\boxed{(0, 0, 2)}$
+:::
+
+### Ejercicio 3 (nivel 2)
+
+Halla el plano que pasa por $(1, 2, 3)$, $(2, 3, 1)$ y $(0, 1, 2)$.
+
+:::solucion
+**Paso 1. Vectores.** Desde $(1, 2, 3)$: $\hat{x} + \hat{y} - 2\,\hat{z}$ y $-\hat{x} - \hat{y} - \hat{z}$.
+
+**Paso 2. Normal.** $\begin{vmatrix} \hat{x} & \hat{y} & \hat{z} \\ 1 & 1 & -2 \\ -1 & -1 & -1 \end{vmatrix} = \hat{x}\,(-1 - 2) - \hat{y}\,(-1 - 2) + \hat{z}\,(-1 + 1) = -3\,\hat{x} + 3\,\hat{y}$.
+
+**Paso 3. Ecuación.** Se puede dividir el normal entre $-3$: $\hat{x} - \hat{y}$. Con $(1, 2, 3)$: $(x - 1) - (y - 2) = 0$, es decir, $x - y = -1$.
+
+**Comprobación.** $(2, 3, 1)$: $2 - 3 = -1$. $(0, 1, 2)$: $0 - 1 = -1$. Como no aparece $z$, el plano es paralelo al eje $z$: cualquier altura vale.
+
+**Respuesta:** $\boxed{x - y = -1}$
+:::
+
+### Ejercicio 4 (nivel 2)
+
+Halla el plano que pasa por $(1, 0, -1)$ y es paralelo a $2x - y + z = 5$.
+
+:::solucion
+**Paso 1.** Dos planos paralelos tienen el mismo normal: $2\,\hat{x} - \hat{y} + \hat{z}$.
+
+**Paso 2.** $2x - y + z = 2 \cdot 1 - 0 + (-1) = 1$.
+
+**Comprobación.** Mismos coeficientes que el plano dado y distinto término independiente: paralelo y distinto.
+
+**Respuesta:** $\boxed{2x - y + z = 1}$
+:::
+
+### Ejercicio 5 (nivel 3)
+
+Halla el plano que contiene a la recta $x = 1 + t$, $y = t$, $z = 2 - t$ y al punto $(0, 1, 0)$.
+
+:::solucion
+**Paso 1. Dos vectores del plano.** El director de la recta, $\hat{x} + \hat{y} - \hat{z}$, y el que va de $(1, 0, 2)$, que es un punto de la recta, a $(0, 1, 0)$: $-\hat{x} + \hat{y} - 2\,\hat{z}$.
+
+**Paso 2. Normal.** $\begin{vmatrix} \hat{x} & \hat{y} & \hat{z} \\ 1 & 1 & -1 \\ -1 & 1 & -2 \end{vmatrix} = \hat{x}\,(-2 + 1) - \hat{y}\,(-2 - 1) + \hat{z}\,(1 + 1) = -\hat{x} + 3\,\hat{y} + 2\,\hat{z}$.
+
+**Paso 3. Ecuación con $(1, 0, 2)$.** $-(x - 1) + 3y + 2(z - 2) = 0$, es decir, $-x + 3y + 2z = 3$, o $x - 3y - 2z = -3$.
+
+**Comprobación.** $(0, 1, 0)$: $0 - 3 - 0 = -3$. Un punto cualquiera de la recta: $(1 + t) - 3t - 2(2 - t) = -3$, para todo $t$.
+
+**Respuesta:** $\boxed{x - 3y - 2z = -3}$
+:::
+
+## Resumen
+
+- Un plano queda fijo con un punto y un vector normal $\vec{n} = a\,\hat{x} + b\,\hat{y} + c\,\hat{z}$.
+- Su ecuación es $a(x - x_0) + b(y - y_0) + c(z - z_0) = 0$, o $ax + by + cz = d$.
+- Los coeficientes de $x$, $y$ y $z$ son un vector normal.
+- Por tres puntos, $\vec{n} = \overrightarrow{\text{AB}} \times \overrightarrow{\text{AC}}$.
+- Para dibujarlo se buscan sus cortes con los ejes.

@@ -1,0 +1,186 @@
+# Fem inducida por un flujo variable
+
+En la lección "Ley de Faraday" el flujo cambiaba y aparecía una fuerza electromotriz (fem) en la espira. Aquí la espira está quieta y lo que cambia es el campo magnético. Vas a ver que la fem no la crea la espira: el campo que cambia crea un campo eléctrico en todo el espacio, haya cable o no.
+
+## La idea
+
+En la Unidad 1, el campo eléctrico nacía en las cargas y moría en otras cargas. El que aparece ahora es distinto: no nace en ningún lado. Da vueltas alrededor de la región donde $\vec{B}$ cambia, como el campo magnético da vueltas alrededor de un hilo.
+
+Una espira puesta ahí solo le da a las cargas un camino para seguir ese campo. Por eso hay fem aunque nada se mueva.
+
+:::analogia
+Piensa en el agua de una piscina redonda que empieza a girar. El remolino existe aunque no pongas nada adentro. Si sueltas un anillo de corcho, el agua lo arrastra en círculo. El anillo no crea el remolino: solo lo deja ver.
+:::
+
+## Cómo se escribe
+
+### La ley en forma de camino
+
+Para una espira quieta, la fem es la integral del campo eléctrico a lo largo de ella. La ley de Faraday queda:
+
+$$ \oint_C \vec{E} \cdot d\vec{\ell} = -\frac{d\Phi}{dt} = -\int_S \frac{\partial \vec{B}}{\partial t} \cdot d\vec{S} $$
+
+- $C$ es el camino cerrado, y $S$ cualquier superficie que tenga a $C$ de borde, con $\hat{n}$ ligada al sentido de $C$ por la mano derecha.
+- $\dfrac{\partial \vec{B}}{\partial t}$ es el ritmo de cambio de $\vec{B}$ en cada punto, en teslas por segundo (T/s). Se escribe con $\partial$ porque $\vec{B}$ también cambia de un punto a otro, y aquí solo cuenta cómo cambia en el tiempo.
+
+### Este campo no es conservativo
+
+En la lección "Potencial eléctrico" viste que $\oint_C \vec{E} \cdot d\vec{\ell} = 0$: el trabajo no dependía del camino y por eso existía el potencial. Con un $\vec{B}$ que cambia, esa integral ya no es cero. El campo inducido no tiene potencial: el trabajo para dar una vuelta completa no se anula.
+
+Lo de la Unidad 1 sigue valiendo para el campo de las cargas. El campo inducido se suma a él.
+
+### El campo en una región circular
+
+Supón que $\vec{B}$ es uniforme dentro de un cilindro de radio $a$, apunta a lo largo del eje y cambia al ritmo $\dfrac{dB}{dt}$. Por simetría, $\vec{E}$ va en círculos alrededor del eje y tiene el mismo tamaño en todo un círculo de radio $r$. El camino es ese círculo:
+
+- Dentro, $r < a$: $E \cdot 2\pi r = \pi r^2\,\dfrac{dB}{dt}$, que da $E = \dfrac{r}{2}\,\dfrac{dB}{dt}$.
+- Fuera, $r > a$: el flujo es solo el del cilindro, $E \cdot 2\pi r = \pi a^2\,\dfrac{dB}{dt}$, que da $E = \dfrac{a^2}{2r}\,\dfrac{dB}{dt}$.
+
+El sentido de $\vec{E}$ es el de la corriente que daría Lenz en una espira puesta en ese círculo.
+
+![Campo eléctrico inducido alrededor de un campo magnético que crece](fig-fem-por-flujo-variable-01.svg)
+<!-- FIGURA:
+Tipo: ilustración en dos dimensiones, vista desde arriba (el eje del cilindro sale del dibujo).
+Elementos: en el centro, una circunferencia de línea continua: el borde de la región con campo. Dentro, una cuadrícula de cinco círculos pequeños con un punto dentro: el campo que sale hacia el lector, como en la viñeta "Corriente perpendicular al dibujo" de la sección 6 del 04b. Tres circunferencias auxiliares de línea punteada, concéntricas con la región: una dentro de ella y dos fuera. Sobre cada circunferencia punteada, una punta de flecha en su punto más alto.
+Valores: ninguno.
+Flechas: las puntas de flecha de las tres circunferencias punteadas apuntan hacia la derecha en su punto más alto, es decir, sentido horario visto desde el lector.
+Etiquetas: junto a la región, por dentro, "B crece", con la B en cursiva y flecha encima. Junto a la circunferencia punteada de más afuera, "E", con flecha encima. Una cota punteada del centro al borde de la región con "a", en cursiva.
+-->
+
+### Con un flujo sinusoidal
+
+Si el flujo de un inductor es $\Phi(t) = \Phi_m \cos(\omega t)$, su ritmo de cambio sigue la regla de la lección "Capacitancia e inductancia" de Circuitos: $\dfrac{d\Phi}{dt} = \omega\,\Phi_m \cos(\omega t + 90^\circ)$. Con el menos de Faraday:
+
+$$ \mathcal{E}(t) = N\,\omega\,\Phi_m \cos(\omega t - 90^\circ) $$
+
+porque cambiar el signo de una sinusoide es moverla 180°. La amplitud de la fem es
+
+$$ \mathcal{E}_m = N\,\omega\,\Phi_m $$
+
+Crece con las vueltas, con el flujo y con la frecuencia.
+
+### Dos inductores en el mismo núcleo
+
+Si dos inductores abrazan el mismo núcleo, los atraviesa el mismo flujo. Cada vuelta tiene la misma fem, así que
+
+$$ \frac{\mathcal{E}_2}{\mathcal{E}_1} = \frac{N_2}{N_1} $$
+
+Es la razón de vueltas de la lección "Transformador ideal" de Circuitos. Allá se dio como regla; aquí sale de la ley de Faraday.
+
+![Dos inductores en el mismo núcleo](fig-fem-por-flujo-variable-02.svg)
+<!-- FIGURA:
+Tipo: ilustración de un núcleo magnético. Mide 340 unidades de ancho.
+Elementos: el marco rectangular de doble línea de `fig-reluctancia-y-circuitos-magneticos-01.svg` (rectángulo exterior y otro interior centrado, de línea continua, con una banda del mismo ancho entre los dos). En la columna izquierda, a media altura, un inductor de cuatro trazos cortos e inclinados, paralelos, que cruzan la columna, con dos cables horizontales hacia la izquierda terminados en círculos pequeños sin relleno. En la columna derecha, igual, otro inductor de dos trazos, bien separados entre sí para que se vean como dos vueltas, con dos cables horizontales hacia la derecha terminados en círculos pequeños sin relleno. Una línea auxiliar punteada cerrada por el centro de la banda, con una punta de flecha en su tramo superior hacia la derecha.
+Valores: a la izquierda del inductor izquierdo, entre sus cables, "N1"; a la derecha del inductor derecho, entre sus cables, "N2", con la N en cursiva y el número como subíndice.
+Flechas: ninguna flecha de corriente.
+Etiquetas: dentro del hueco del núcleo, junto al tramo superior de la línea punteada, "Φ(t)".
+-->
+
+:::idea
+Un campo magnético que cambia crea un campo eléctrico que da vueltas:
+
+$$ \oint_C \vec{E} \cdot d\vec{\ell} = -\frac{d\Phi}{dt} $$
+
+Ese campo no es conservativo. Con $\Phi(t) = \Phi_m \cos(\omega t)$, la fem de $N$ vueltas tiene amplitud $\mathcal{E}_m = N\,\omega\,\Phi_m$. En un mismo núcleo, $\dfrac{\mathcal{E}_2}{\mathcal{E}_1} = \dfrac{N_2}{N_1}$.
+:::
+
+## Ejemplo guiado
+
+### Ejemplo 1. El campo alrededor de un cilindro
+
+**Enunciado.** Un campo magnético uniforme llena un cilindro de radio 20 mm y crece a 50 T/s. Fuera del cilindro no hay campo magnético. Calcula el campo eléctrico inducido a 10 mm y a 50 mm del eje, y la fem en una espira circular de radio 50 mm con el mismo eje.
+
+**Paso 1. Dentro, a 10 mm:**
+
+$$ E = \frac{r}{2}\,\frac{dB}{dt} = \frac{0.01}{2} \cdot 50\ \text{V/m} = 0.25\ \text{V/m} $$
+
+**Paso 2. Fuera, a 50 mm:**
+
+$$ E = \frac{a^2}{2r}\,\frac{dB}{dt} = \frac{0.02^2}{2 \cdot 0.05} \cdot 50\ \text{V/m} = 0.2\ \text{V/m} $$
+
+**Paso 3. La fem en la espira** es el ritmo de cambio del flujo que encierra, que es solo el del cilindro: $\pi \cdot 0.02^2 \cdot 50 \approx 62.8$ mV.
+
+**Comprobación.** Con el campo del paso 2 por el largo de la espira: $0.2 \cdot 2\pi \cdot 0.05 \approx 62.8$ mV.
+
+**Respuesta:** $\boxed{0.25\ \text{V/m}}$ a 10 mm, $\boxed{0.2\ \text{V/m}}$ a 50 mm y $\boxed{62.8\ \text{mV}}$ en la espira. Hay campo eléctrico donde no hay campo magnético.
+
+### Ejemplo 2. Un flujo sinusoidal
+
+**Enunciado.** Un inductor de 500 vueltas abraza un núcleo con flujo $\Phi(t) = 2\cos(377t)$ mWb. Los 377 rad/s son los de 60 Hz. Calcula la amplitud de la fem. En el mismo núcleo hay otro inductor de 50 vueltas: ¿qué amplitud tiene su fem?
+
+**Paso 1.** $\mathcal{E}_m = N\,\omega\,\Phi_m = 500 \cdot 377 \cdot 0.002 = 377$ V.
+
+**Paso 2. El segundo inductor:** $\mathcal{E}_2 = 377 \cdot \dfrac{50}{500} = 37.7$ V.
+
+**Comprobación.** Directo: $50 \cdot 377 \cdot 0.002 = 37.7$ V.
+
+**Respuesta:** $\boxed{\mathcal{E}_m = 377\ \text{V}}$ y $\boxed{37.7\ \text{V}}$ en el segundo inductor.
+
+## Errores comunes
+
+:::cuidado
+- **Calcular un potencial para el campo inducido.** No existe: la integral por un camino cerrado no es cero.
+- **Usar el área de la espira cuando el campo no la llena.** Cuenta solo el flujo que la atraviesa. En el ejemplo 1, con la espira de 50 mm, el área que vale es la del cilindro.
+- **Pensar que fuera del campo magnético no hay campo eléctrico.** Lo hay, y baja como $\dfrac{1}{r}$.
+- **Olvidar $\omega$ en la amplitud.** La fem es proporcional al ritmo de cambio, no al flujo solo.
+- **Usar la frecuencia en hercios en lugar de $\omega$.** Para 60 Hz, $\omega = 2\pi \cdot 60 \approx 377$ rad/s.
+:::
+
+## En la práctica
+
+:::practica
+Una cocina de inducción tiene debajo del vidrio un inductor con corriente alterna. Su campo magnético cambia muy rápido, induce campos eléctricos que dan vueltas dentro del fondo de la olla, y las corrientes que siguen esos campos calientan el metal. El vidrio no se calienta por sí mismo: no conduce y en él no circulan corrientes.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+Un inductor de 200 vueltas tiene un flujo de amplitud 1 mWb que varía como un coseno con $\omega = 1000$ rad/s. Calcula la amplitud de la fem.
+
+:::solucion
+**Paso 1.** $\mathcal{E}_m = 200 \cdot 1000 \cdot 0.001 = 200$ V.
+
+**Comprobación.** Unidades: rad/s por Wb da Wb/s, que son voltios.
+
+**Respuesta:** $\boxed{\mathcal{E}_m = 200\ \text{V}}$
+:::
+
+### Ejercicio 2 (nivel 2)
+
+Un campo magnético uniforme llena un cilindro de radio 50 mm y crece a 10 T/s. Calcula el campo eléctrico inducido a 30 mm del eje.
+
+:::solucion
+**Paso 1.** 30 mm está dentro, así que vale $E = \dfrac{r}{2}\,\dfrac{dB}{dt}$.
+
+**Paso 2.** $E = \dfrac{0.03}{2} \cdot 10 = 0.15$ V/m.
+
+**Comprobación.** Por el círculo: $0.15 \cdot 2\pi \cdot 0.03 \approx 28.3$ mV, y $\pi \cdot 0.03^2 \cdot 10 \approx 28.3$ mV.
+
+**Respuesta:** $\boxed{E = 0.15\ \text{V/m}}$
+:::
+
+### Ejercicio 3 (nivel 3)
+
+Quieres un inductor cuya fem tenga 120 V de amplitud a 377 rad/s. El núcleo tiene $5 \times 10^{-4}$ m² de sección y, para no saturarse, el campo en él no debe pasar de 1.2 T de amplitud. ¿Cuántas vueltas necesitas como mínimo?
+
+:::solucion
+**Paso 1. El flujo máximo:** $\Phi_m = 1.2 \cdot 5 \times 10^{-4} = 6 \times 10^{-4}$ Wb.
+
+**Paso 2. Las vueltas:**
+
+$$ N = \frac{\mathcal{E}_m}{\omega\,\Phi_m} = \frac{120}{377 \cdot 6 \times 10^{-4}} \approx 530.5 $$
+
+**Paso 3. Redondeo.** Con 530 vueltas, el flujo tendría que pasar un poco de $6 \times 10^{-4}$ Wb para dar 120 V. Se redondea hacia arriba: 531 vueltas.
+
+**Comprobación.** $531 \cdot 377 \cdot 6 \times 10^{-4} \approx 120.1$ V.
+
+**Respuesta:** $\boxed{N = 531\ \text{vueltas}}$
+:::
+
+## Resumen
+
+- Un campo magnético que cambia crea un campo eléctrico que da vueltas: $\oint_C \vec{E} \cdot d\vec{\ell} = -\dfrac{d\Phi}{dt}$.
+- Ese campo no es conservativo y no tiene potencial. Existe aunque no haya espira, también donde no hay campo magnético.
+- En una región circular, $E = \dfrac{r}{2}\,\dfrac{dB}{dt}$ dentro y $E = \dfrac{a^2}{2r}\,\dfrac{dB}{dt}$ fuera.
+- Con un flujo sinusoidal, $\mathcal{E}_m = N\,\omega\,\Phi_m$. En un mismo núcleo, las fem van en la razón de las vueltas.

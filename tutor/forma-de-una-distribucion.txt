@@ -1,0 +1,148 @@
+# Forma de una distribución: simetría y sesgo
+
+Ya sabes medir el centro y la dispersión de unos datos. Falta la tercera cosa que se ve en un histograma: su **forma**. ¿Los datos se reparten igual a los dos lados del centro, o tienen una cola larga hacia un lado? Esa pregunta decide si la media representa bien a los datos y, más adelante, qué modelo de probabilidad conviene usar.
+
+## La idea
+
+Una **distribución** es la manera en que los datos se reparten a lo largo de sus valores: lo que dibuja el histograma.
+
+- Es **simétrica** si un lado es casi el espejo del otro. La media y la mediana quedan juntas, en el centro.
+- Está **sesgada a la derecha** si tiene una cola larga hacia los valores altos: la mayoría de los datos son bajos y unos pocos son muy altos. Esos pocos arrastran la media hacia la cola, así que la media queda **a la derecha** de la mediana.
+- Está **sesgada a la izquierda** si la cola larga va hacia los valores bajos. La media queda **a la izquierda** de la mediana.
+
+El nombre del sesgo es el lado de la cola, no el lado donde se amontonan los datos. Los tiempos del servidor de "Media, mediana y moda" (casi todos entre 12 y 16 ms y uno de 60 ms) están sesgados a la derecha, y por eso su media, 20 ms, quedó por encima de la mediana, 15 ms.
+
+![Tres formas de una distribución](fig-forma-de-una-distribucion-01.svg)
+<!-- FIGURA:
+Tipo: gráfica, tres paneles apilados de arriba hacia abajo, ancho 340.
+Elementos: cada panel tiene un eje horizontal sin números y una curva continua y suave por encima, sin eje vertical. Panel de arriba: una campana simétrica centrada en el medio del panel. Panel del medio: una curva que sube rápido cerca del borde izquierdo, llega a su punto más alto a un cuarto del ancho y baja despacio hasta casi tocar el eje en el borde derecho (cola larga a la derecha). Panel de abajo: la imagen en espejo de la del medio (sube despacio desde el borde izquierdo, punto más alto a tres cuartos del ancho, baja rápido a la derecha).
+Valores: en cada panel, dos líneas verticales desde el eje hasta la curva: la mediana en línea discontinua y la media en línea punteada. Arriba coinciden en el centro (una sola línea discontinua). En el medio, la mediana a 0.35 del ancho y la media a 0.45. Abajo, la mediana a 0.65 y la media a 0.55.
+Flechas: ninguna.
+Etiquetas: a la izquierda de cada panel, en su parte de arriba: "simétrica", "sesgada a la derecha" y "sesgada a la izquierda", partido en dos renglones si no cabe ("sesgada" arriba y "a la derecha" abajo). Debajo del eje de cada panel, bajo la línea de la mediana, "mediana"; bajo la de la media, en un segundo renglón para que no choquen, "media". En el panel de arriba, debajo de la línea única, "media = mediana".
+-->
+
+:::analogia
+Piensa en los sueldos de una empresa: casi todos ganan parecido y el gerente gana muchísimo más. Ese único sueldo alto estira la cola a la derecha y sube el promedio, pero no mueve el sueldo del medio.
+:::
+
+## Cómo se escribe
+
+Para medir el sesgo con un número se usa el **coeficiente de sesgo de Pearson**:
+
+$$ \text{sesgo} = \frac{3\,(\bar{x} - \tilde{x})}{s} $$
+
+- Cerca de 0: casi simétrica.
+- Positivo: sesgada a la derecha (la media pasa a la mediana).
+- Negativo: sesgada a la izquierda.
+
+Cuanto más lejos de 0, más marcado es el sesgo. Dividir entre $s$ lo deja sin unidades, así que sirve para comparar conjuntos distintos. Hay otras fórmulas del sesgo; los programas suelen usar una basada en las desviaciones al cubo, que puede dar otro número pero el mismo signo en casos claros.
+
+Otra medida de forma, la **curtosis**, describe qué tan pesadas son las colas comparadas con las de una campana; no se usa en este sitio.
+
+:::idea
+La cola larga da nombre al sesgo y arrastra hacia ella a la media. Simétrica: media y mediana juntas. Sesgada a la derecha: media mayor que la mediana. Sesgada a la izquierda: media menor.
+:::
+
+## Ejemplo guiado
+
+**Enunciado.** Los tiempos del servidor de "Media, mediana y moda" (12, 15, 14, 13, 15, 15, 16, 60 ms) tienen media 20 ms, mediana 15 ms y desviación estándar 16.213 ms. Calcula el coeficiente de sesgo de Pearson y di la forma.
+
+**Paso 1. Diferencia entre media y mediana.** $\bar{x} - \tilde{x} = 20 - 15 = 5$ ms.
+
+**Paso 2. Coeficiente.** $\text{sesgo} = \dfrac{3 \cdot 5}{16.213} \approx 0.9252$.
+
+**Paso 3. Leerlo.** Es positivo y lejos de 0: sesgada a la derecha, con la cola hacia los tiempos altos.
+
+**Comprobación.** Sin cálculo: la media (20) es mayor que la mediana (15), y el dato que se separa de los demás, 60, es alto. Las dos cosas dicen "cola a la derecha".
+
+**Respuesta:** $\boxed{\text{sesgo} = 0.925}$: los tiempos están sesgados a la derecha.
+
+## Errores comunes
+
+:::cuidado
+- **Nombrar el sesgo por el lado donde se amontonan los datos.** Si casi todos son bajos y hay unos pocos altos, el sesgo es a la derecha, el lado de la cola.
+- **Creer que media igual a mediana garantiza simetría.** Es una pista, no una prueba; mira también el histograma.
+- **Usar el coeficiente con muy pocos datos.** Con cinco datos, un solo valor cambia mucho el signo; el número sirve más con conjuntos medianos o grandes.
+- **Comparar coeficientes calculados con fórmulas distintas.** Si uno viene de Pearson y otro de un programa, pueden no coincidir.
+:::
+
+## En la práctica
+
+:::practica
+R base no trae una función de sesgo, pero el de Pearson sale con una línea. Muchos datos de ingeniería son sesgados a la derecha porque no pueden bajar de 0 y sí pueden subir mucho: tiempos de espera, duraciones de componentes, consumos. Para ellos, en la Unidad 3 verás modelos sesgados como la exponencial y la gamma, y la normal se reserva para datos simétricos.
+:::
+
+```r
+tiempos <- c(12, 15, 14, 13, 15, 15, 16, 60)  # ms
+3 * (mean(tiempos) - median(tiempos)) / sd(tiempos)
+```
+
+```salida
+[1] 0.9251909
+```
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+Un conjunto de datos tiene media 50 y mediana 55. ¿Hacia qué lado está sesgado? ¿Dónde está la cola larga?
+
+:::solucion
+**Paso 1.** La media (50) es menor que la mediana (55): algo arrastra la media hacia abajo.
+
+**Paso 2.** Lo que la arrastra es una cola de valores bajos: sesgada a la izquierda.
+
+**Comprobación.** El coeficiente tendría signo de $50 - 55 = -5$: negativo, a la izquierda.
+
+**Respuesta:** $\boxed{\text{sesgada a la izquierda}}$, con la cola larga hacia los valores bajos.
+:::
+
+### Ejercicio 2 (nivel 2)
+
+Los 20 voltajes de "Tablas de frecuencias" tienen media 5.03 V, mediana 4.95 V y desviación estándar 0.5469 V. Calcula el coeficiente de sesgo y compáralo con el de los tiempos del servidor (0.925).
+
+:::solucion
+**Paso 1.** $\text{sesgo} = \dfrac{3 \cdot (5.03 - 4.95)}{0.5469} = \dfrac{0.24}{0.5469} \approx 0.4388$.
+
+**Paso 2.** Positivo, así que la cola va a la derecha, pero es menos de la mitad del de los tiempos del servidor: un sesgo leve.
+
+**Comprobación.** En el histograma de "Histograma, polígono de frecuencias y ojiva", la barra más alta está en la segunda clase y a la derecha hay barras de 6, 3 y 1: una cola corta hacia los valores altos.
+
+**Respuesta:** $\boxed{\text{sesgo} = 0.439}$: sesgo leve a la derecha, menor que el del servidor.
+:::
+
+### Ejercicio 3 (nivel 3)
+
+Este programa resume las notas de diez estudiantes en un examen fácil (datos inventados). Con la salida, calcula el coeficiente de sesgo, di la forma y explica qué notas la causan.
+
+```r
+notas <- c(9.5, 9.0, 8.8, 9.2, 7.0, 9.6, 8.5, 5.5, 9.1, 8.9)
+mean(notas)
+median(notas)
+sd(notas)
+```
+
+```salida
+[1] 8.51
+[1] 8.95
+[1] 1.282749
+```
+
+:::solucion
+**Paso 1.** De las tres líneas: $\bar{x} = 8.51$, $\tilde{x} = 8.95$ y $s = 1.282749$.
+
+**Paso 2.** $\text{sesgo} = \dfrac{3 \cdot (8.51 - 8.95)}{1.2827} = \dfrac{-1.32}{1.2827} \approx -1.029$.
+
+**Paso 3.** Negativo: sesgada a la izquierda. Casi todas las notas están entre 8.5 y 9.6; el 7.0 y sobre todo el 5.5 forman una cola hacia abajo y bajan la media.
+
+**Comprobación.** Sin el 5.5 y el 7.0, la media de las otras ocho sería $72.6/8 = 9.075$, mucho más cerca de la mediana.
+
+**Respuesta:** $\boxed{\text{sesgo} = -1.03}$: sesgada a la izquierda, por las notas de 7.0 y 5.5.
+:::
+
+## Resumen
+
+- Simétrica: media y mediana juntas. Sesgada a la derecha: cola a la derecha y media mayor que la mediana. A la izquierda: al revés.
+- El sesgo se nombra por el lado de la cola.
+- Coeficiente de Pearson: $3(\bar{x} - \tilde{x})/s$; su signo da el lado y su tamaño cuánto.
+- Datos que no bajan de 0, como tiempos y duraciones, suelen ser sesgados a la derecha.

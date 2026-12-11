@@ -1,0 +1,166 @@
+# Principio de conteo y permutaciones
+
+Con tres fusibles, el árbol de "Experimento, espacio muestral y eventos" tenía 8 caminos y se podía dibujar. Con diez fusibles tendría 1024, y ya nadie lo dibuja. Para calcular probabilidades muchas veces basta saber **cuántos** resultados hay, sin escribirlos. En esta lección aprendes a contarlos con el principio multiplicativo y las permutaciones.
+
+## La idea
+
+**Principio multiplicativo.** Si una tarea se hace en etapas, la primera de $n_1$ maneras, la segunda de $n_2$ maneras sin importar cómo se hizo la primera, y así, el total de maneras es el producto $n_1 \cdot n_2 \cdots$. Es lo que hace el árbol: cada rama de una etapa se abre en todas las de la siguiente.
+
+Una **permutación** es un ordenamiento. Si ordenas en fila 4 resistores distintos, para el primer lugar tienes 4 opciones, para el segundo quedan 3, luego 2 y luego 1: $4 \cdot 3 \cdot 2 \cdot 1 = 24$ filas distintas.
+
+![Árbol del principio multiplicativo](fig-principio-de-conteo-y-permutaciones-01.svg)
+<!-- FIGURA:
+Tipo: diagrama de árbol, de izquierda a derecha, ancho 340.
+Elementos: un punto de partida a la izquierda. Dos ramas rectas de línea continua, sin punta, hacia dos nodos: "1" arriba y "2" abajo. De cada uno de esos dos nodos salen tres ramas hacia tres nodos: "a", "b" y "c", de arriba hacia abajo. Quedan seis puntas en una columna, con la misma separación vertical.
+Valores: a la derecha de cada punta, en una columna fija, el camino: 1a, 1b, 1c, 2a, 2b, 2c.
+Flechas: ninguna.
+Etiquetas: encima de la primera columna de nodos: "2 maneras"; encima de la segunda: "3 maneras". Debajo de la columna de caminos: "2 · 3 = 6".
+-->
+
+:::analogia
+Es como vestirse con 2 pantalones y 3 camisas: con cada pantalón puedes ponerte cualquiera de las 3 camisas, así que hay $2 \cdot 3 = 6$ maneras de vestirse.
+:::
+
+## Cómo se escribe
+
+**Factorial.** Para un entero $n \ge 1$, $n! = n \cdot (n - 1) \cdots 2 \cdot 1$, que se lee "$n$ factorial": $4! = 24$. Por convenio, $0! = 1$. (La lección "Criterios de la razón y de la raíz", de Ecuaciones diferenciales, usa el factorial en series, si quieres profundizar.)
+
+**Ordenar $n$ objetos distintos:** $n!$ maneras.
+
+**Permutaciones de $n$ en $k$.** Ordenar $k$ objetos elegidos de $n$ distintos (importa cuáles y en qué orden):
+
+$$ {}_nP_k = \frac{n!}{(n - k)!} = n \cdot (n - 1) \cdots (n - k + 1) $$
+
+Esa $P$ no es una probabilidad: es la letra de "permutaciones". La calculadora la tiene como nPr.
+
+**Objetos repetidos.** Ordenar $n$ objetos donde hay $n_1$ iguales de un tipo, $n_2$ de otro, y así: $\dfrac{n!}{n_1!\,n_2! \cdots}$. Se divide porque cambiar de lugar dos objetos iguales no da un orden nuevo.
+
+:::idea
+Si una tarea tiene etapas, se multiplican las maneras de cada una. Ordenar $k$ de $n$ objetos distintos da ${}_nP_k = n!/(n - k)!$; con objetos repetidos, se divide entre el factorial de cada grupo de iguales.
+:::
+
+## Ejemplo guiado
+
+**Enunciado.** (a) ¿Cuántos códigos de 3 letras distintas se forman con A, B, C, D y E? (b) ¿De cuántas maneras se ordenan 4 resistores distintos en una fila? (c) ¿Cuántas filas distintas se forman con dos resistores iguales de 1 kΩ y tres iguales de 2 kΩ?
+
+**Paso 1 (a).** Importa el orden (ABC y BAC son códigos distintos) y no se repiten letras: ${}_5P_3 = 5 \cdot 4 \cdot 3 = 60$.
+
+**Paso 2 (b).** Todos en fila: $4! = 24$.
+
+**Paso 3 (c).** Son 5 objetos con dos grupos de iguales: $\dfrac{5!}{2!\,3!} = \dfrac{120}{2 \cdot 6} = 10$.
+
+**Comprobación.** En (c), cada fila queda fijada al elegir los dos lugares de los de 1 kΩ: 12, 13, 14, 15, 23, 24, 25, 34, 35, 45. Son 10.
+
+**Respuesta:** (a) 60 códigos; (b) 24 maneras; (c) $\boxed{10}$ filas.
+
+## Errores comunes
+
+:::cuidado
+- **Sumar en vez de multiplicar.** Con 2 pantalones y 3 camisas hay 6 maneras de vestirse, no 5.
+- **Leer ${}_nP_k$ como una probabilidad.** Es un conteo y puede ser mayor que 1.
+- **Olvidar dividir con objetos repetidos.** Dos resistores iguales intercambiados dan la misma fila.
+- **Escribir $0! = 0$.** Vale 1; así ${}_nP_n = n!/0! = n!$ tiene sentido.
+:::
+
+## En la práctica
+
+:::practica
+En R, `factorial(n)` da $n!$ y `prod(5:3)` multiplica $5 \cdot 4 \cdot 3$, que es ${}_5P_3$. Los conteos crecen muy rápido: $10!$ ya pasa de tres millones, y por eso con pocos caracteres distintos ya se forman muchísimas contraseñas. En la próxima lección verás el caso en que el orden no importa.
+:::
+
+```r
+factorial(4)
+prod(5:3)
+factorial(5) / (factorial(2) * factorial(3))
+```
+
+```salida
+[1] 24
+[1] 60
+[1] 10
+```
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+Un menú tiene 3 entradas, 4 platos fuertes y 2 postres. ¿Cuántas comidas distintas de entrada, plato fuerte y postre se pueden pedir?
+
+:::solucion
+**Paso 1.** Tres etapas independientes: $3 \cdot 4 \cdot 2 = 24$.
+
+**Comprobación.** Para cada entrada hay $4 \cdot 2 = 8$ maneras de elegir plato y postre, y $3 \cdot 8 = 24$.
+
+**Respuesta:** $\boxed{24}$ comidas.
+:::
+
+### Ejercicio 2 (nivel 1)
+
+¿De cuántas maneras se pueden ordenar 6 piezas distintas en una banda transportadora?
+
+:::solucion
+**Paso 1.** $6! = 6 \cdot 5 \cdot 4 \cdot 3 \cdot 2 \cdot 1 = 720$.
+
+**Comprobación.** $6! = 6 \cdot 5! = 6 \cdot 120 = 720$.
+
+**Respuesta:** $\boxed{720}$ maneras.
+:::
+
+### Ejercicio 3 (nivel 2)
+
+Ocho personas postulan para tres cargos distintos: jefe, subjefe y secretario. Una persona no puede tener dos cargos. ¿De cuántas maneras se pueden repartir?
+
+:::solucion
+**Paso 1.** Importa quién queda en cada cargo, así que importa el orden: ${}_8P_3 = 8 \cdot 7 \cdot 6 = 336$.
+
+**Comprobación.** Con la fórmula: $\dfrac{8!}{5!} = \dfrac{8 \cdot 7 \cdot 6 \cdot 5!}{5!} = 336$.
+
+**Respuesta:** $\boxed{336}$ maneras.
+:::
+
+### Ejercicio 4 (nivel 2)
+
+Un estudiante escribió este programa para contar de cuántas maneras se asignan 3 tareas distintas a 7 técnicos, una tarea por técnico. ¿Qué cuenta cada línea? ¿Por qué las dos primeras dan lo mismo? ¿Qué muestra la tercera y por qué?
+
+```r
+factorial(7) / factorial(4)
+prod(7:5)
+factorial(0)
+```
+
+```salida
+[1] 210
+[1] 210
+[1] 1
+```
+
+:::solucion
+**Paso 1.** La primera línea es $\dfrac{7!}{(7 - 3)!} = {}_7P_3$, y la segunda es $7 \cdot 6 \cdot 5$. Son la misma cuenta: al dividir $7!$ entre $4!$ se cancelan $4 \cdot 3 \cdot 2 \cdot 1$ y quedan $7 \cdot 6 \cdot 5 = 210$.
+
+**Paso 2.** La tercera muestra $0! = 1$, el convenio de esta lección.
+
+**Comprobación.** Por el principio multiplicativo: la primera tarea tiene 7 técnicos posibles, la segunda 6 y la tercera 5: $7 \cdot 6 \cdot 5 = 210$.
+
+**Respuesta:** las dos primeras cuentan ${}_7P_3 = \boxed{210}$ maneras; la tercera muestra que $0! = 1$.
+:::
+
+### Ejercicio 5 (nivel 3)
+
+¿Cuántas "palabras" distintas (con o sin sentido) se forman ordenando todas las letras de SENSOR? ¿Cuántas de ellas empiezan con S?
+
+:::solucion
+**Paso 1.** SENSOR tiene 6 letras, con la S dos veces y las demás una: $\dfrac{6!}{2!} = \dfrac{720}{2} = 360$.
+
+**Paso 2.** Si empieza con S, se fija una S al principio y se ordenan las 5 letras que quedan, E, N, S, O y R, todas distintas: $5! = 120$.
+
+**Comprobación.** De las 6 posiciones de la primera letra, en 2 de cada 6 sale una S (hay dos S de seis letras): $360 \cdot \dfrac{2}{6} = 120$.
+
+**Respuesta:** 360 palabras, de las cuales $\boxed{120}$ empiezan con S.
+:::
+
+## Resumen
+
+- Principio multiplicativo: con etapas de $n_1$, $n_2$, ... maneras, el total es $n_1 \cdot n_2 \cdots$.
+- $n! = n(n - 1) \cdots 1$ y $0! = 1$.
+- ${}_nP_k = n!/(n - k)!$ ordena $k$ de $n$ objetos distintos; esa $P$ no es probabilidad.
+- Con objetos repetidos: $n!/(n_1!\,n_2! \cdots)$.

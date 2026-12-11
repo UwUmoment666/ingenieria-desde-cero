@@ -1,0 +1,278 @@
+# Ejercicios tipo examen: Unidad 1
+
+En las lecciones de la Unidad 1 cada ejercicio usaba una sola herramienta. Aquí tienes que elegirlas tú, encadenar varias en un mismo conjunto de datos y decir qué significa cada número. Son ocho problemas, todos con datos inventados, y dos de ellos te dan la salida de un programa de R para que la leas.
+
+## Cómo usar esta página
+
+- Resuelve cada ejercicio en papel, con calculadora, antes de abrir su solución. Si te atascas en un literal, abre la solución, lee solo ese paso y sigue por tu cuenta.
+- Usa los métodos de las lecciones: clases que incluyen su límite inferior, $s$ con $n - 1$, cuartiles en la posición $(n + 1)p$ y cercas a 1.5 RIC.
+- Guarda al menos cuatro cifras en los cálculos intermedios y redondea solo al final.
+- En los literales de "qué pasa si", piensa primero qué medida debería moverse y cuál no, y después calcula.
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 3)
+
+Una prueba de descarga midió la duración de 30 baterías, en horas, ya ordenadas: 19.4, 20.0, 20.1, 20.5, 20.8, 21.0, 22.3, 22.3, 22.9, 23.7, 23.9, 23.9, 24.8, 25.7, 26.1, 26.2, 26.4, 26.8, 26.8, 26.9, 27.1, 27.2, 27.3, 27.4, 29.8, 30.5, 31.2, 31.3, 33.1, 45.7. La suma de los datos es 781.1 h.
+
+a) Elige el número de clases con la regla de Sturges y un ancho entero. Empieza en 18 h y arma la tabla con marca, frecuencia, relativa y acumulada.
+
+b) Describe la forma del histograma.
+
+c) Calcula la media con la tabla y compárala con la media de los datos.
+
+d) Con la ojiva, estima cuántas baterías duraron menos de 25 h y compara con el conteo real.
+
+e) Se descubre que el 45.7 era un error de digitación y el valor real es 25.7. ¿Qué cambia en la tabla y cuánto cambia la media de los datos?
+
+:::solucion
+**Paso 1 (a).** $k \approx 1 + 3.322 \log_{10} 30 \approx 5.91$, así que 6 clases. Rango: $45.7 - 19.4 = 26.3$ h; $26.3/6 \approx 4.38$, que sube a 5 h. Clases desde 18: 18 a 23, 23 a 28, 28 a 33, 33 a 38, 38 a 43 y 43 a 48.
+
+| Clase (h) | Marca | Frec. | Relativa | Acumulada |
+|---|---|---|---|---|
+| 18 a 23 | 20.5 | 9 | 0.30 | 9 |
+| 23 a 28 | 25.5 | 15 | 0.50 | 24 |
+| 28 a 33 | 30.5 | 4 | 0.1333 | 28 |
+| 33 a 38 | 35.5 | 1 | 0.0333 | 29 |
+| 38 a 43 | 40.5 | 0 | 0 | 29 |
+| 43 a 48 | 45.5 | 1 | 0.0333 | 30 |
+
+**Paso 2 (b).** La clase más alta es la de 23 a 28 h (la mitad de los datos); a la derecha las barras bajan a 4, 1, 0 y 1. Cola a la derecha, alargada por un solo dato, 45.7 h, separado de los demás por una clase vacía.
+
+**Paso 3 (c).** $\sum f_j m_j = 9 \cdot 20.5 + 15 \cdot 25.5 + 4 \cdot 30.5 + 1 \cdot 35.5 + 0 + 1 \cdot 45.5 = 770$, y $770/30 \approx 25.67$ h. Con los datos: $781.1/30 \approx 26.04$ h. Difieren en 0.37 h porque la tabla supone que cada dato vale su marca.
+
+**Paso 4 (d).** 25 está en la clase de 23 a 28, con acumulada previa 9 y $f = 15$: $9 + \dfrac{25 - 23}{5} \cdot 15 = 15$. Contando, los menores que 25 van de 19.4 a 24.8: son 13. La ojiva supone que los 15 datos de la clase están parejos entre 23 y 28, pero en realidad se amontonan entre 26 y 27.5.
+
+**Paso 5 (e).** El 25.7 cae en la clase de 23 a 28, que pasa a 16, y la última queda en 0: las dos últimas clases quedan vacías y conviene quitarlas: sin el 45.7, el rango baja a $33.1 - 19.4 = 13.7$ h y con Sturges ($13.7/6 \approx 2.28$, que sube a 3 h) se armaría otra tabla. La suma baja 20 h: $761.1/30 \approx 25.37$ h, 0.67 h menos.
+
+**Comprobación.** Frecuencias $9 + 15 + 4 + 1 + 0 + 1 = 30$ y relativas $0.30 + 0.50 + 0.1333 + 0.0333 + 0 + 0.0333 \approx 1$.
+
+**Respuesta:** a) 6 clases de 5 h, frecuencias 9, 15, 4, 1, 0, 1; b) cola a la derecha por un dato; c) 25.67 h con la tabla contra 26.04 h; d) la ojiva estima 15 y son 13; e) la media baja a $\boxed{25.37\ \text{h}}$ y las dos últimas clases quedan vacías.
+:::
+
+### Ejercicio 2 (nivel 3)
+
+Un manómetro dio seis lecturas, en kPa: 98.6, 101.4, 100.2, 99.8, 100.6, 99.4.
+
+a) Calcula la media, la desviación estándar y el CV.
+
+b) Calcula el puntaje z de la lectura 101.4.
+
+c) Se descubre que el manómetro marcaba 2 kPa de menos, y se suma 2 kPa a cada lectura. ¿Qué pasa con la media, la desviación, el CV y el z de esa lectura? Responde primero sin calcular y después compruébalo.
+
+d) Si en vez de eso las lecturas originales se pasan a Pa (multiplicando por 1000), ¿qué pasa con las mismas cuatro medidas?
+
+:::solucion
+**Paso 1 (a).** $\sum x_i = 600$ y $\bar{x} = 100$ kPa. Desviaciones: $-1.4, 1.4, 0.2, -0.2, 0.6, -0.6$; sus cuadrados suman $1.96 + 1.96 + 0.04 + 0.04 + 0.36 + 0.36 = 4.72$. $s^2 = 4.72/5 = 0.944$ y $s \approx 0.9716$ kPa. CV $= 0.9716/100 \cdot 100\ \% \approx 0.97\ \%$.
+
+**Paso 2 (b).** $z = \dfrac{101.4 - 100}{0.9716} \approx 1.441$.
+
+**Paso 3 (c).** Sumar lo mismo a todos corre los datos sin separarlos: la media sube 2 (a 102 kPa), las desviaciones no cambian, así que $s$ sigue en 0.9716 kPa, y el z tampoco cambia ($\frac{103.4 - 102}{0.9716} \approx 1.441$). El CV sí cambia, porque divide entre una media mayor: $0.9716/102 \cdot 100\ \% \approx 0.95\ \%$.
+
+**Paso 4 (d).** Multiplicar por 1000 estira todo igual: media 100 000 Pa y $s \approx 971.6$ Pa. El CV no cambia (0.97 %), porque numerador y denominador se multiplican por lo mismo, y el z tampoco, porque no tiene unidades.
+
+**Comprobación.** Con la fórmula abreviada: $\sum x_i^2 = 60\,004.72$ y $\dfrac{60\,004.72 - 600^2/6}{5} = \dfrac{4.72}{5} = 0.944$.
+
+**Respuesta:** a) $\bar{x} = 100$ kPa, $s = 0.972$ kPa, CV = 0.97 %; b) $z = 1.44$; c) media 102 kPa, $s$ y z iguales, CV $\boxed{0.95\ \%}$; d) media y $s$ por 1000, CV y z iguales.
+:::
+
+### Ejercicio 3 (nivel 3)
+
+Se midió el tiempo de armado de una pieza, en minutos, en dos turnos, con once operarios cada uno. Día: 31, 33, 34, 34, 35, 36, 36, 37, 38, 39, 47. Noche: 22, 29, 30, 31, 32, 33, 35, 36, 37, 38, 40.
+
+a) Da los cinco números de cada turno.
+
+b) Calcula las cercas de cada turno y di qué datos son atípicos. ¿Es atípico el 22 del turno de noche?
+
+c) ¿Qué turno es más parejo según el rango y según el RIC? Explica por qué no coinciden.
+
+d) Si se quita el 47 del turno de día por ser un error de registro, ¿cuáles son sus nuevos cuartiles?
+
+:::solucion
+**Paso 1 (a).** Con $n = 11$, las posiciones son 3, 6 y 9, enteras. Día: 31, 34, 36, 38, 47. Noche: 22, 30, 33, 37, 40.
+
+**Paso 2 (b).** Día: RIC $= 4$, $1.5 \cdot 4 = 6$, cercas 28 y 44: el 47 es atípico. Noche: RIC $= 7$, $1.5 \cdot 7 = 10.5$, cercas 19.5 y 47.5: no hay atípicos. El 22 queda dentro, porque el turno de noche es más disperso y sus cercas están más lejos.
+
+**Paso 3 (c).** Rangos: día $47 - 31 = 16$ y noche $40 - 22 = 18$; RIC: día 4 y noche 7. Los dos dicen que el día es más parejo, pero el rango casi los iguala, porque en el día lo infla un solo dato, el 47. El RIC, que no mira los extremos, muestra que la mitad central del día es casi la mitad de ancha.
+
+**Paso 4 (d).** Sin el 47, $n = 10$: 31, 33, 34, 34, 35, 36, 36, 37, 38, 39. Posiciones 2.75, 5.5 y 8.25: $Q_1 = 33 + 0.75 \cdot 1 = 33.75$, $Q_2 = (35 + 36)/2 = 35.5$ y $Q_3 = 37 + 0.25 \cdot 1 = 37.25$.
+
+**Comprobación.** En el día, entre $Q_1 = 34$ y $Q_3 = 38$ quedan los datos de las posiciones 3 a 9, siete de once, cerca de la mitad como debe ser con pocos datos.
+
+**Respuesta:** a) día 31, 34, 36, 38, 47 y noche 22, 30, 33, 37, 40; b) atípico solo el 47 (cercas del día 28 y 44); el 22 no; c) el día, con RIC 4 contra 7; d) $\boxed{Q_1 = 33.75,\ Q_2 = 35.5,\ Q_3 = 37.25}$.
+:::
+
+### Ejercicio 4 (nivel 3)
+
+Este programa resume el diámetro de doce piezas de dos máquinas, en mm.
+
+```r
+m1 <- c(50.2, 49.8, 50.5, 50.1, 49.9, 50.3, 50.0, 50.4,
+        49.7, 50.2, 50.1, 52.6)
+m2 <- c(49.1, 50.8, 50.3, 49.5, 51.2, 50.0, 49.8, 50.6,
+        51.0, 49.3, 50.4, 50.0)
+c(mean(m1), mean(m2))
+c(sd(m1), sd(m2))
+quantile(m1, type = 6)
+quantile(m2, type = 6)
+```
+
+```salida
+[1] 50.31667 50.16667
+[1] 0.7565872 0.6705945
+    0%    25%    50%    75%   100% 
+49.700 49.925 50.150 50.375 52.600 
+    0%    25%    50%    75%   100% 
+49.100 49.575 50.150 50.750 51.200 
+```
+
+a) Según la desviación estándar, ¿qué máquina es más dispersa? ¿Y según el RIC?
+
+b) Busca los atípicos de cada máquina con las cercas.
+
+c) Calcula el coeficiente de sesgo de Pearson de cada una.
+
+d) Sin la pieza atípica, la máquina 1 tiene $s = 0.2468$ mm. ¿Cuál máquina es más pareja de verdad? Explica la contradicción del literal a.
+
+:::solucion
+**Paso 1 (a).** La segunda línea da las desviaciones: 0.7566 mm la máquina 1 y 0.6706 mm la 2; por $s$, la 1 es más dispersa. Con las columnas `25%` y `75%`: RIC de la 1, $50.375 - 49.925 = 0.45$ mm; de la 2, $50.75 - 49.575 = 1.175$ mm; por RIC, la 2 es más dispersa.
+
+**Paso 2 (b).** Máquina 1: $1.5 \cdot 0.45 = 0.675$, cercas 49.25 y 51.05: el 52.6 es atípico. Máquina 2: $1.5 \cdot 1.175 = 1.7625$, cercas 47.8125 y 52.5125: ninguno.
+
+**Paso 3 (c).** Las dos medianas (`50%`) son 50.15. Máquina 1: $3 \cdot (50.31667 - 50.15)/0.7565872 \approx 0.661$. Máquina 2: $3 \cdot (50.16667 - 50.15)/0.6705945 \approx 0.075$.
+
+**Paso 4 (d).** Sin el atípico, la máquina 1 baja a $s = 0.2468$ mm, menos de la mitad que la 2. La 1 es más pareja: su $s$ grande del literal a lo producía una sola pieza, que también le da el sesgo a la derecha del literal c. El RIC no se dejó engañar porque no mira los extremos.
+
+**Comprobación.** $Q_1$ de la máquina 1 a mano: ordenados 49.7, 49.8, 49.9, 50.0, 50.1, 50.1, 50.2, 50.2, 50.3, 50.4, 50.5, 52.6; posición $13 \cdot 0.25 = 3.25$: $49.9 + 0.25 \cdot 0.1 = 49.925$, como en la salida.
+
+**Respuesta:** a) por $s$ la 1, por RIC la 2; b) atípico el 52.6 de la máquina 1; c) 0.661 y 0.075; d) la máquina 1, con $\boxed{s = 0.247\ \text{mm}}$ sin el atípico.
+:::
+
+### Ejercicio 5 (nivel 3)
+
+Una tabla de 40 datos agrupados quedó incompleta. Clases: 0 a 4, 4 a 8, 8 a 12, 12 a 16 y 16 a 20. Se sabe que las relativas de las dos primeras son 0.075 y 0.225, que la acumulada de la tercera es 26 y que la quinta tiene 4 datos.
+
+a) Completa las frecuencias y las acumuladas.
+
+b) Calcula la media con la tabla.
+
+c) Estima con la ojiva la mediana y el percentil 75.
+
+d) Estima qué porcentaje de los datos pasa de 15.
+
+:::solucion
+**Paso 1 (a).** $0.075 \cdot 40 = 3$ y $0.225 \cdot 40 = 9$. La tercera: $26 - 3 - 9 = 14$. La cuarta: $40 - 26 - 4 = 10$. Acumuladas: 3, 12, 26, 36, 40.
+
+**Paso 2 (b).** Marcas 2, 6, 10, 14, 18: $\sum f_j m_j = 6 + 54 + 140 + 140 + 72 = 412$ y $412/40 = 10.3$.
+
+**Paso 3 (c).** La mediana deja 20 datos debajo: está en la clase de 8 a 12 (acumulada previa 12, $f = 14$). $8 + \dfrac{20 - 12}{14} \cdot 4 \approx 10.29$. El percentil 75 deja 30 debajo: clase de 12 a 16 (previa 26, $f = 10$). $12 + \dfrac{30 - 26}{10} \cdot 4 = 13.6$.
+
+**Paso 4 (d).** Debajo de 15: $26 + \dfrac{15 - 12}{4} \cdot 10 = 33.5$. Encima: $40 - 33.5 = 6.5$, y $6.5/40 = 0.1625$.
+
+**Comprobación.** $3 + 9 + 14 + 10 + 4 = 40$. La mediana estimada, 10.29, queda cerca de la media, 10.3, lo que encaja con unas frecuencias casi simétricas (3, 9, 14, 10, 4).
+
+**Respuesta:** a) frecuencias 3, 9, 14, 10, 4; b) 10.3; c) mediana 10.29 y percentil 75, 13.6; d) $\boxed{16.25\ \%}$.
+:::
+
+### Ejercicio 6 (nivel 3)
+
+En un lote, la longitud de unas piezas tiene media 12.40 mm y desviación estándar 0.15 mm. Una pieza se manda a revisión si su puntaje z es mayor que 2 o menor que −2.
+
+a) ¿Entre qué longitudes no se revisa una pieza?
+
+b) Para piezas de 12.05, 12.38 y 12.74 mm, calcula su z y di cuáles se revisan.
+
+c) Si las longitudes se midieran en μm, ¿cambia alguna decisión?
+
+d) Otro lote tiene media 12.45 mm y desviación 0.10 mm. Una pieza de 12.66 mm, ¿se revisa en el primer lote? ¿Y en el segundo?
+
+:::solucion
+**Paso 1 (a).** $12.40 \pm 2 \cdot 0.15$: de 12.10 a 12.70 mm.
+
+**Paso 2 (b).** $z = \frac{12.05 - 12.40}{0.15} \approx -2.333$; $z = \frac{12.38 - 12.40}{0.15} \approx -0.133$; $z = \frac{12.74 - 12.40}{0.15} \approx 2.267$. Se revisan la de 12.05 y la de 12.74.
+
+**Paso 3 (c).** No: el z no tiene unidades. Con μm, $\frac{12\,050 - 12\,400}{150}$ da el mismo $-2.333$.
+
+**Paso 4 (d).** Primer lote: $z = \frac{12.66 - 12.40}{0.15} \approx 1.733$: no se revisa. Segundo lote: $z = \frac{12.66 - 12.45}{0.10} = 2.1$: sí se revisa. En el segundo lote las piezas varían menos, así que la misma longitud queda más lejos de lo normal.
+
+**Comprobación.** Con el intervalo del literal a: 12.05 y 12.74 quedan fuera de 12.10 a 12.70, y 12.38 dentro.
+
+**Respuesta:** a) de 12.10 a 12.70 mm; b) se revisan 12.05 ($z = -2.33$) y 12.74 ($z = 2.27$); c) no; d) no en el primero ($z = 1.73$) y sí en el segundo, $\boxed{z = 2.1}$.
+:::
+
+### Ejercicio 7 (nivel 3)
+
+Nueve reparaciones de un equipo tomaron, en horas: 1.5, 2.0, 2.0, 2.5, 3.0, 3.0, 3.5, 4.0, 14.0.
+
+a) Calcula la media, la mediana, la desviación estándar y el coeficiente de sesgo.
+
+b) ¿Es atípico el 14.0? Usa las cercas.
+
+c) Un informe debe dar "el tiempo típico de una reparación" y "cuánto varía". ¿Qué dos medidas eliges y por qué?
+
+d) Si se quita el 14.0, ¿cuánto cambian la media, la mediana y la desviación estándar? ¿Confirma tu elección del literal c?
+
+:::solucion
+**Paso 1 (a).** $\sum x_i = 35.5$ y $\bar{x} = 35.5/9 \approx 3.944$ h. Mediana: el quinto dato, 3.0 h. $\sum x_i^2 = 2.25 + 4 + 4 + 6.25 + 9 + 9 + 12.25 + 16 + 196 = 258.75$, $s^2 = \dfrac{258.75 - 35.5^2/9}{8} \approx 14.84$ y $s \approx 3.852$ h. Sesgo: $\dfrac{3 \cdot (3.944 - 3.0)}{3.852} \approx 0.735$.
+
+**Paso 2 (b).** Posiciones 2.5, 5 y 7.5: $Q_1 = 2.0$, $Q_2 = 3.0$, $Q_3 = 3.5 + 0.5 \cdot 0.5 = 3.75$. RIC $= 1.75$, cerca superior $3.75 + 2.625 = 6.375$: el 14.0 es atípico.
+
+**Paso 3 (c).** Los datos están sesgados a la derecha por un atípico: la mediana (3.0 h) representa mejor el tiempo típico que la media, y el RIC (1.75 h) mide la variación sin dejarse llevar por el 14.0, a diferencia de $s$.
+
+**Paso 4 (d).** Sin el 14.0, $n = 8$: media $21.5/8 \approx 2.688$ h (bajó 1.26 h), mediana $(2.5 + 3.0)/2 = 2.75$ h (bajó 0.25 h) y $s \approx 0.8425$ h (de 3.85 a 0.84). La mediana casi no se movió: confirma la elección.
+
+**Comprobación.** Desviaciones sin el 14.0 respecto de 2.6875: sus cuadrados suman $4.96875$, y $\sqrt{4.96875/7} \approx 0.8425$.
+
+**Respuesta:** a) $\bar{x} = 3.94$ h, $\tilde{x} = 3.0$ h, $s = 3.85$ h, sesgo 0.735; b) sí (cerca 6.375 h); c) mediana y RIC; d) media 2.69 h, mediana 2.75 h y $\boxed{s = 0.843\ \text{h}}$: la mediana fue la que menos cambió.
+:::
+
+### Ejercicio 8 (nivel 3)
+
+Este programa agrupa el consumo eléctrico diario de una oficina durante 40 días, en kWh.
+
+```r
+consumo <- c(10.9, 11.1, 11.9, 11.9, 12.6, 13.4, 13.5, 13.5,
+             13.7, 13.9, 14.2, 14.3, 14.4, 14.6, 14.8, 14.8,
+             14.9, 15.0, 15.0, 15.1, 15.2, 15.3, 15.4, 15.6,
+             15.6, 16.4, 16.4, 16.6, 16.8, 16.9, 17.1, 17.1,
+             17.2, 17.3, 17.5, 17.7, 18.0, 18.4, 18.8, 19.3)
+clases <- cut(consumo, breaks = seq(10, 20, by = 2),
+              right = FALSE, include.lowest = TRUE)
+frec <- table(clases)
+frec
+cumsum(frec)
+mean(consumo)
+median(consumo)
+```
+
+```salida
+clases
+[10,12) [12,14) [14,16) [16,18) [18,20] 
+      4       6      15      11       4 
+[10,12) [12,14) [14,16) [16,18) [18,20] 
+      4      10      25      36      40 
+[1] 15.3025
+[1] 15.15
+```
+
+a) ¿Qué fracción de los días se consumió de 14 a 18 kWh?
+
+b) Calcula la media con la tabla y compárala con la que da R.
+
+c) Estima la mediana con la ojiva y compárala con la de R.
+
+d) Estima con la ojiva cuántos días se consumió menos de 15 kWh y cuéntalos en el vector.
+
+:::solucion
+**Paso 1 (a).** Las clases `[14,16)` y `[16,18)` tienen 15 y 11 días: $26/40 = 0.65$.
+
+**Paso 2 (b).** Marcas 11, 13, 15, 17, 19: $\sum f_j m_j = 44 + 78 + 225 + 187 + 76 = 610$ y $610/40 = 15.25$ kWh. R da 15.3025 kWh (tercera línea de números), 0.05 kWh más.
+
+**Paso 3 (c).** La mitad, 20, está en `[14,16)`, con acumulada previa 10 y $f = 15$: $14 + \dfrac{20 - 10}{15} \cdot 2 \approx 15.33$ kWh. R da 15.15 kWh: la ojiva se pasa por 0.18 kWh.
+
+**Paso 4 (d).** $10 + \dfrac{15 - 14}{2} \cdot 15 = 17.5$, unos 18 días. En el vector, los menores que 15 van de 10.9 a 14.9: son 17.
+
+**Comprobación.** $4 + 6 + 15 + 11 + 4 = 40$, la última acumulada.
+
+**Respuesta:** a) 0.65; b) 15.25 kWh con la tabla y 15.30 kWh con R; c) 15.33 kWh con la ojiva y 15.15 kWh con R; d) la ojiva estima 17.5 y son $\boxed{17}$ días.
+:::

@@ -1,0 +1,167 @@
+# Diferencia de dos proporciones
+
+Una línea con el proceso viejo dio 48 piezas con defecto de 200; con el proceso nuevo, 30 de 200. El 24 % contra el 15 %. ¿El proceso nuevo de verdad baja los defectos, o la diferencia es suerte? Es juntar dos ideas que ya tienes: la proporción de "Una proporción" y la resta de dos muestras de "Diferencia de dos medias con muestras grandes".
+
+## La idea
+
+Se mira $\hat{p}_1 - \hat{p}_2$. Con muestras independientes y grandes, es aproximadamente normal, y su varianza es la suma de las dos varianzas, igual que con las medias.
+
+Y aparece el mismo detalle de "Una proporción": el error estándar depende de los $p$ verdaderos. En el **intervalo** se usan $\hat{p}_1$ y $\hat{p}_2$. En la **prueba**, si $H_0\!: p_1 = p_2$ es cierta, las dos muestras vienen de poblaciones con la misma proporción, y lo mejor es estimarla juntando todo: la **proporción combinada**.
+
+:::analogia
+Si sospechas que dos monedas son iguales, para estimar su probabilidad de cara no la calculas con cada una por separado: juntas todos los lanzamientos. Eso es suponer $H_0$ y sacar el máximo de los datos.
+:::
+
+## Cómo se escribe
+
+Dos muestras independientes: $x_1$ éxitos en $n_1$ y $x_2$ en $n_2$; $\hat{p}_1 = x_1/n_1$ y $\hat{p}_2 = x_2/n_2$. Hacen falta al menos 5 éxitos y 5 fracasos en cada muestra.
+
+**Intervalo** de nivel $1 - \alpha$ para $p_1 - p_2$:
+
+$$ (\hat{p}_1 - \hat{p}_2) \pm z_{\alpha/2}\sqrt{\frac{\hat{p}_1\hat{q}_1}{n_1} + \frac{\hat{p}_2\hat{q}_2}{n_2}} $$
+
+**Prueba** de $H_0\!: p_1 = p_2$. La proporción combinada, sin subíndice, es
+
+$$ \hat{p} = \frac{x_1 + x_2}{n_1 + n_2}, \qquad \hat{q} = 1 - \hat{p} $$
+
+y el estadístico
+
+$$ z_0 = \frac{\hat{p}_1 - \hat{p}_2}{\sqrt{\hat{p}\hat{q}\left(\dfrac{1}{n_1} + \dfrac{1}{n_2}\right)}} $$
+
+con las regiones y valores p de siempre. Como en "Una proporción", sin corrección por continuidad.
+
+:::idea
+Intervalo con $\hat{p}_1$ y $\hat{p}_2$ por separado; prueba con la proporción combinada $\hat{p} = (x_1 + x_2)/(n_1 + n_2)$, porque se calcula suponiendo $p_1 = p_2$.
+:::
+
+## Ejemplo guiado
+
+**Enunciado.** Proceso viejo: 48 defectuosas de 200. Proceso nuevo: 30 de 200. a) Calcula un intervalo de 95 % para $p_1 - p_2$. b) Con $\alpha = 0.05$, ¿las proporciones de defectuosas son distintas?
+
+**Paso 1.** $\hat{p}_1 = 0.24$ y $\hat{p}_2 = 0.15$; diferencia 0.09. Hay al menos 30 éxitos y 152 fracasos en cada muestra.
+
+**Paso 2.** Error estándar del intervalo: $\sqrt{0.24 \cdot 0.76/200 + 0.15 \cdot 0.85/200} = \sqrt{0.0015495} \approx 0.03936$. Margen $1.960 \cdot 0.03936 \approx 0.0772$. Intervalo de 0.0128 a 0.1672.
+
+**Paso 3.** $H_0\!: p_1 = p_2$ contra $H_1\!: p_1 \ne p_2$. Proporción combinada $\hat{p} = 78/400 = 0.195$. Error estándar de la prueba: $\sqrt{0.195 \cdot 0.805 \cdot (1/200 + 1/200)} \approx 0.03962$. $z_0 = 0.09/0.03962 = 2.27$.
+
+**Paso 4.** Valor p $= 2(1 - \Phi(2.27)) = 2(1 - 0.9884) = 0.0232 \le 0.05$: se rechaza $H_0$. Los dos procesos tienen proporciones de defectuosas distintas.
+
+**Comprobación.** El 0 queda fuera del intervalo. R da valor p 0.02311213 (la diferencia en la cuarta cifra viene de redondear $z_0$) e intervalo 0.01284859 a 0.16715141.
+
+**Respuesta:** a) $\boxed{0.0128 < p_1 - p_2 < 0.1672}$; b) $z_0 = 2.27$, valor p 0.0232: se rechaza $H_0$.
+
+## Errores comunes
+
+:::cuidado
+- **Usar la proporción combinada en el intervalo.** El intervalo no supone $p_1 = p_2$; va con $\hat{p}_1$ y $\hat{p}_2$.
+- **Promediar $\hat{p}_1$ y $\hat{p}_2$ para la combinada.** Es $(x_1 + x_2)/(n_1 + n_2)$; solo coincide con el promedio si $n_1 = n_2$.
+- **Restar las varianzas.** Se suman, como con las medias.
+- **Usarla con muestras pareadas.** Si son las mismas unidades antes y después, las muestras no son independientes.
+:::
+
+## En la práctica
+
+:::practica
+En R, `prop.test(c(x1, x2), c(n1, n2), correct = FALSE)` hace esta prueba. Aquí, a diferencia de "Una proporción", el intervalo que da sí es el de la lección. `X-squared` es otra vez $z_0^2$. Así se comparan tasas de fallas entre dos lotes, dos turnos o dos proveedores.
+:::
+
+```r
+r <- prop.test(c(48, 30), c(200, 200), correct = FALSE)
+r$statistic
+r$p.value
+r$conf.int
+```
+
+```salida
+X-squared 
+ 5.160057 
+[1] 0.02311213
+[1] 0.01284859 0.16715141
+attr(,"conf.level")
+[1] 0.95
+```
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+En una muestra de 150 tarjetas del proveedor A, el 30 % falló una prueba; de 180 del B, el 22 %. Calcula el error estándar de $\hat{p}_1 - \hat{p}_2$ para el intervalo.
+
+:::solucion
+**Paso 1.** $0.30 \cdot 0.70/150 = 0.0014$ y $0.22 \cdot 0.78/180 \approx 0.000953$.
+
+**Paso 2.** Suma $0.002353$; raíz $\approx 0.0485$.
+
+**Comprobación.** Mayor que el error de cada proporción sola ($0.0374$ y $0.0309$): la diferencia acumula las dos.
+
+**Respuesta:** $\boxed{0.0485}$
+:::
+
+### Ejercicio 2 (nivel 2)
+
+Con los datos del ejemplo, prueba que el proceso nuevo tiene menos defectuosas: $H_1\!: p_1 > p_2$, con $\alpha = 0.05$.
+
+:::solucion
+**Paso 1.** $z_0 = 2.27$, igual que antes.
+
+**Paso 2.** Una cola: valor p $= 1 - 0.9884 = 0.0116$.
+
+**Paso 3.** $0.0116 \le 0.05$: se rechaza $H_0$; el proceso nuevo da menos defectuosas.
+
+**Comprobación.** Con la región: $2.27 > 1.645$.
+
+**Respuesta:** $\boxed{\text{valor p} = 0.0116}$: se rechaza $H_0$.
+:::
+
+### Ejercicio 3 (nivel 2)
+
+Con los datos del ejemplo, calcula el intervalo de 90 % para $p_1 - p_2$.
+
+:::solucion
+**Paso 1.** Margen $1.645 \cdot 0.03936 \approx 0.0648$.
+
+**Paso 2.** $0.09 \pm 0.0648$: de 0.0252 a 0.1548.
+
+**Comprobación.** Más angosto que el de 95 % (0.0128 a 0.1672).
+
+**Respuesta:** $\boxed{0.0252 < p_1 - p_2 < 0.1548}$
+:::
+
+### Ejercicio 4 (nivel 2)
+
+Explica cada número de la salida del recuadro "En la práctica" y relaciona `X-squared` con el $z_0$ del ejemplo.
+
+:::solucion
+**Paso 1.** `X-squared` = 5.160057 es $z_0^2$: $\sqrt{5.160057} = 2.2716$, el $z_0$ del ejemplo.
+
+**Paso 2.** 0.02311213 es el valor p de dos colas.
+
+**Paso 3.** 0.0128 a 0.1672 es el intervalo de 95 % para $p_1 - p_2$, el mismo de la lección.
+
+**Comprobación.** Con $\alpha = 0.05$, el valor p rechaza y el intervalo deja fuera al 0: coinciden.
+
+**Respuesta:** $\boxed{z_0 = \sqrt{5.1601} = 2.27}$, valor p 0.0231, intervalo 0.0128 a 0.1672.
+:::
+
+### Ejercicio 5 (nivel 3)
+
+En el ejemplo, el error estándar del intervalo fue 0.03936 y el de la prueba 0.03962. ¿Por qué la prueba junta las dos muestras y el intervalo no?
+
+:::solucion
+**Paso 1.** La prueba se calcula suponiendo $H_0$ cierta: $p_1 = p_2 = p$. Si las dos proporciones son la misma, la mejor estimación de ese $p$ usa los 400 datos: $\hat{p} = 0.195$.
+
+**Paso 2.** El intervalo no supone nada sobre $p_1$ y $p_2$; precisamente quiere estimar cuánto difieren. Juntarlos sería suponer lo que se quiere medir.
+
+**Paso 3.** Es la misma lógica de "Una proporción": la prueba usa el valor de $H_0$ y el intervalo, las estimaciones.
+
+**Comprobación.** Los dos errores salen parecidos (0.0394 y 0.0396) porque $\hat{p}_1$ y $\hat{p}_2$ no están muy lejos de 0.195.
+
+**Respuesta:** $\boxed{\text{la prueba supone } p_1 = p_2;\ \text{el intervalo no}}$.
+:::
+
+## Resumen
+
+- Intervalo: $(\hat{p}_1 - \hat{p}_2) \pm z_{\alpha/2}\sqrt{\hat{p}_1\hat{q}_1/n_1 + \hat{p}_2\hat{q}_2/n_2}$.
+- Prueba: proporción combinada $\hat{p} = (x_1 + x_2)/(n_1 + n_2)$ y $z_0 = (\hat{p}_1 - \hat{p}_2)/\sqrt{\hat{p}\hat{q}(1/n_1 + 1/n_2)}$.
+- Sin corrección por continuidad; muestras grandes e independientes.
+- En R, `prop.test(c(x1, x2), c(n1, n2), correct = FALSE)`; aquí su intervalo es el de la lección.

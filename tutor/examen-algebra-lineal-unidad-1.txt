@@ -1,0 +1,263 @@
+# Ejercicios tipo examen: Unidad 1
+
+En las lecciones de la Unidad 1, cada ejercicio pedía una sola cosa: resolver, contar pivotes o sacar una inversa. Un examen las encadena. Aquí un sistema de 4 × 4 te da también su determinante, un parámetro decide si hay una solución o ninguna, y una red de calles tiene dos grados de libertad que hay que acotar con las condiciones del problema. Son ocho problemas y están hechos para que cueste.
+
+## Cómo usar esta página
+
+- Resuelve cada ejercicio en papel antes de abrir su solución. Si te atascas más de veinte minutos en un literal, abre la solución, lee solo ese paso y sigue por tu cuenta.
+- Los literales están encadenados: casi siempre necesitas el resultado de uno para el siguiente.
+- Escribe cada operación de fila que haces, como $F_2 \to F_2 - 2F_1$. Si te equivocas, así encuentras dónde.
+- Comprueba toda solución en las ecuaciones originales, no en la escalonada. Comprueba toda inversa multiplicando: $AA^{-1}$ tiene que dar $I$.
+- En los de verdadero o falso, un contraejemplo basta para "falso". Para "verdadero" hace falta una razón que valga siempre.
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 3)
+
+Sea el sistema
+
+$$ \begin{cases} x_1 + x_2 + 2x_4 = 3 \\ 2x_1 + 3x_2 + x_3 + 4x_4 = 6 \\ -x_1 + 2x_3 + x_4 = 1 \\ x_1 + 2x_2 + x_3 + 5x_4 = 6 \end{cases} $$
+
+a) Resuélvelo por eliminación de Gauss.
+
+b) Con las operaciones que hiciste en a), calcula $\det(A)$ sin desarrollar por cofactores.
+
+c) Calcula $\det(A^{-1})$, $\det(2A)$ y $\det(A^T A)$.
+
+d) ¿Tiene el sistema homogéneo $A\vec{x} = \vec{0}$ soluciones no triviales? Justifica sin resolverlo.
+
+:::solucion
+**Paso 1. Primera columna.** Con $F_2 \to F_2 - 2F_1$, $F_3 \to F_3 + F_1$ y $F_4 \to F_4 - F_1$:
+
+$$ \left[\begin{array}{cccc|c} 1 & 1 & 0 & 2 & 3 \\ 0 & 1 & 1 & 0 & 0 \\ 0 & 1 & 2 & 3 & 4 \\ 0 & 1 & 1 & 3 & 3 \end{array}\right] $$
+
+**Paso 2. Segunda columna.** Con $F_3 \to F_3 - F_2$ y $F_4 \to F_4 - F_2$:
+
+$$ \left[\begin{array}{cccc|c} 1 & 1 & 0 & 2 & 3 \\ 0 & 1 & 1 & 0 & 0 \\ 0 & 0 & 1 & 3 & 4 \\ 0 & 0 & 0 & 3 & 3 \end{array}\right] $$
+
+Ya está escalonada: la columna 3 tiene ceros debajo del pivote.
+
+**Paso 3. Sustitución hacia atrás.** $3x_4 = 3$, así que $x_4 = 1$. $x_3 + 3x_4 = 4$, así que $x_3 = 1$. $x_2 + x_3 = 0$, así que $x_2 = -1$. $x_1 + x_2 + 2x_4 = 3$, así que $x_1 = 3 + 1 - 2 = 2$.
+
+**Paso 4. Determinante.** Solo se sumaron múltiplos de filas, sin intercambios ni escalados, así que el determinante no cambió. La escalonada es triangular, con diagonal 1, 1, 1, 3: $\det(A) = 3$.
+
+**Paso 5. Los otros determinantes.** $\det(A^{-1}) = \dfrac{1}{3}$. $\det(2A) = 2^4 \cdot 3 = 48$. $\det(A^T A) = \det(A^T)\det(A) = 3 \cdot 3 = 9$.
+
+**Paso 6. Homogéneo.** $\det(A) = 3$, distinto de 0: $A$ es invertible y $A\vec{x} = \vec{0}$ solo tiene la trivial.
+
+**Comprobación.** En las cuatro ecuaciones originales con $(2, -1, 1, 1)$: $2 - 1 + 2 = 3$; $4 - 3 + 1 + 4 = 6$; $-2 + 2 + 1 = 1$; $2 - 2 + 1 + 5 = 6$.
+
+**Respuesta:** $\boxed{\text{a) } (2, -1, 1, 1);\ \text{b) } 3;\ \text{c) } \tfrac{1}{3},\ 48,\ 9;\ \text{d) no}}$
+:::
+
+### Ejercicio 2 (nivel 3)
+
+Sea el sistema
+
+$$ \begin{cases} x_1 + 2x_2 - x_3 + x_4 = 3 \\ 2x_1 + 4x_2 - x_3 + 4x_4 = 8 \\ x_1 + 2x_2 + 3x_4 = 5 \end{cases} $$
+
+a) Halla su solución general por Gauss-Jordan y escríbela como $\vec{x} = \vec{p} + s\,\vec{v} + t\,\vec{w}$.
+
+b) ¿Cuál es el rango de $A$? ¿Cuadra con el número de parámetros?
+
+c) Halla la solución que tiene $x_1 = 0$ y $x_3 = 0$.
+
+d) Si el 5 de la tercera ecuación se cambia por un número $c$, ¿para qué valores de $c$ sigue habiendo solución?
+
+:::solucion
+**Paso 1. Reducida.** Con $F_2 \to F_2 - 2F_1$ y $F_3 \to F_3 - F_1$, las filas 2 y 3 quedan $(0, 0, 1, 2, 2)$ y $(0, 0, 1, 2, 2)$. Con $F_3 \to F_3 - F_2$ la fila 3 queda de ceros, y con $F_1 \to F_1 + F_2$:
+
+$$ \left[\begin{array}{cccc|c} 1 & 2 & 0 & 3 & 5 \\ 0 & 0 & 1 & 2 & 2 \\ 0 & 0 & 0 & 0 & 0 \end{array}\right] $$
+
+**Paso 2. Variables.** Pivotes en las columnas de $x_1$ y $x_3$. Libres: $x_2 = s$ y $x_4 = t$. Entonces $x_1 = 5 - 2s - 3t$ y $x_3 = 2 - 2t$.
+
+$$ \vec{x} = \begin{bmatrix} 5 \\ 0 \\ 2 \\ 0 \end{bmatrix} + s \begin{bmatrix} -2 \\ 1 \\ 0 \\ 0 \end{bmatrix} + t \begin{bmatrix} -3 \\ 0 \\ -2 \\ 1 \end{bmatrix} $$
+
+**Paso 3. Rango.** Dos pivotes: $\operatorname{rango}(A) = 2$. Con 4 incógnitas quedan $4 - 2 = 2$ parámetros, que son $s$ y $t$.
+
+**Paso 4. La solución pedida.** $x_3 = 0$ da $t = 1$. Entonces $x_1 = 5 - 2s - 3 = 0$ da $s = 1$. Es $(0, 1, 0, 1)$.
+
+**Paso 5. Cambiar el 5.** La fila 3 de $A$ es la fila 2 menos la fila 1: $(2 - 1, 4 - 2, -1 + 1, 4 - 1) = (1, 2, 0, 3)$. Al reducir, la fila 3 de la aumentada queda $(0, 0, 0, 0 \mid c - 8 + 3) = (0, 0, 0, 0 \mid c - 5)$. Hay solución solo si $c = 5$.
+
+**Comprobación.** $(0, 1, 0, 1)$: $0 + 2 - 0 + 1 = 3$; $0 + 4 - 0 + 4 = 8$; $0 + 2 + 0 + 3 = 5$. Las columnas de $s$ y de $t$ dan 0 en las tres ecuaciones: por ejemplo, $(-3, 0, -2, 1)$ en la primera da $-3 + 0 + 2 + 1 = 0$.
+
+**Respuesta:** $\boxed{\text{a) } (5 - 2s - 3t,\ s,\ 2 - 2t,\ t);\ \text{b) } 2;\ \text{c) } (0, 1, 0, 1);\ \text{d) solo } c = 5}$
+:::
+
+### Ejercicio 3 (nivel 3)
+
+Sea el sistema
+
+$$ \begin{cases} x + y + 2z = 1 \\ 2x + (k + 2)y + 4z = k + 2 \\ x + y + (k + 4)z = k + 1 \end{cases} $$
+
+a) Calcula $\det(A)$ y di para qué valores de $k$ hay una sola solución.
+
+b) Estudia por separado cada valor de $k$ que encontraste en a).
+
+c) Cuando hay una sola solución, escríbela en función de $k$. ¿Qué incógnita no depende de $k$?
+
+d) Comprueba c) con $k = 1$.
+
+:::solucion
+**Paso 1. Escalonada con $k$.** Con $F_2 \to F_2 - 2F_1$ y $F_3 \to F_3 - F_1$:
+
+$$ \left[\begin{array}{ccc|c} 1 & 1 & 2 & 1 \\ 0 & k & 0 & k \\ 0 & 0 & k + 2 & k \end{array}\right] $$
+
+Es triangular y solo se sumaron múltiplos de filas: $\det(A) = 1 \cdot k \cdot (k + 2) = k(k + 2)$. Hay una sola solución si $k$ no es 0 ni $-2$.
+
+**Paso 2. $k = 0$.** La fila 2 queda de ceros y la fila 3 es $(0, 0, 2 \mid 0)$. Rangos 2 y 2 con 3 incógnitas: infinitas. $z = 0$ y $x + y = 1$: $(1 - t, t, 0)$.
+
+**Paso 3. $k = -2$.** La fila 3 es $(0, 0, 0 \mid -2)$: dice $0 = -2$. Ninguna solución.
+
+**Paso 4. Una sola.** De la fila 2, $ky = k$ da $y = 1$. De la fila 3, $z = \dfrac{k}{k + 2}$. De la fila 1, $x = 1 - 1 - 2z = -\dfrac{2k}{k + 2}$. La incógnita $y$ vale 1 siempre.
+
+**Paso 5. $k = 1$.** Sale $\left(-\dfrac{2}{3}, 1, \dfrac{1}{3}\right)$.
+
+**Comprobación.** Con $k = 1$ en las ecuaciones originales: $-\frac{2}{3} + 1 + \frac{2}{3} = 1$; $-\frac{4}{3} + 3 + \frac{4}{3} = 3$; $-\frac{2}{3} + 1 + \frac{5}{3} = 2$.
+
+**Respuesta:** $\boxed{\text{a) } k(k + 2);\ \text{b) } k = 0 \text{: infinitas, } (1 - t,\ t,\ 0);\ k = -2 \text{: ninguna};\ \text{c) } \left(-\tfrac{2k}{k + 2},\ 1,\ \tfrac{k}{k + 2}\right)}$
+:::
+
+### Ejercicio 4 (nivel 3)
+
+Sea $A = \begin{bmatrix} 1 & 0 & a \\ 2 & 1 & 0 \\ 0 & 1 & 1 \end{bmatrix}$.
+
+a) ¿Para qué valores de $a$ es invertible?
+
+b) Con $a = -1$, halla $A^{-1}$ por Gauss-Jordan.
+
+c) Con $a = -1$, resuelve $A\vec{x} = \vec{b}$ para $\vec{b} = (1, 0, 2)$ y para $\vec{b} = (0, 1, 1)$, usando la inversa.
+
+d) Con $a = -\frac{1}{2}$, ¿para qué valores de $c$ tiene solución $A\vec{x} = (1, 0, c)$? Para ese valor, ¿cuántas soluciones hay?
+
+:::solucion
+**Paso 1. Determinante.** Por la primera fila: $1(1 - 0) - 0 + a(2 - 0) = 1 + 2a$. Es invertible si $a$ no es $-\frac{1}{2}$.
+
+**Paso 2. Inversa con $a = -1$.** En $[A \mid I]$, con $F_2 \to F_2 - 2F_1$ la fila 2 queda $(0, 1, 2 \mid -2, 1, 0)$. Con $F_3 \to F_3 - F_2$ la fila 3 queda $(0, 0, -1 \mid 2, -1, 1)$, y con $F_3 \to -F_3$, $(0, 0, 1 \mid -2, 1, -1)$. Con $F_2 \to F_2 - 2F_3$ queda $(0, 1, 0 \mid 2, -1, 2)$, y con $F_1 \to F_1 + F_3$, $(1, 0, 0 \mid -1, 1, -1)$.
+
+$$ A^{-1} = \begin{bmatrix} -1 & 1 & -1 \\ 2 & -1 & 2 \\ -2 & 1 & -1 \end{bmatrix} $$
+
+**Paso 3. Los dos sistemas.** $A^{-1}(1, 0, 2) = (-1 - 2,\ 2 + 4,\ -2 - 2) = (-3, 6, -4)$. $A^{-1}(0, 1, 1) = (1 - 1,\ -1 + 2,\ 1 - 1) = (0, 1, 0)$.
+
+**Paso 4. $a = -\frac{1}{2}$.** La fila 2 de $A$ menos dos veces la fila 1 da $(0, 1, 1)$, que es la fila 3. Al reducir, la fila 3 de la aumentada queda $(0, 0, 0 \mid c - (0 - 2)) = (0, 0, 0 \mid c + 2)$. Hay solución solo si $c = -2$, y entonces los rangos son 2 y 2 con 3 incógnitas: infinitas.
+
+**Comprobación.** $AA^{-1}$ con $a = -1$: fila 1 de $A$, $(1, 0, -1)$, por las columnas de $A^{-1}$: $(-1 + 2,\ 1 - 1,\ -1 + 1) = (1, 0, 0)$. Y $(-3, 6, -4)$ en $A\vec{x}$: $-3 + 4 = 1$; $-6 + 6 = 0$; $6 - 4 = 2$.
+
+**Respuesta:** $\boxed{\text{a) } a \ne -\tfrac{1}{2};\ \text{c) } (-3, 6, -4) \text{ y } (0, 1, 0);\ \text{d) } c = -2, \text{ infinitas}}$
+:::
+
+### Ejercicio 5 (nivel 3)
+
+Verdadero o falso. Justifica cada uno.
+
+a) Si $A\vec{x} = \vec{0}$ tiene una solución no trivial, entonces $A\vec{x} = \vec{b}$ tiene infinitas soluciones para cualquier $\vec{b}$.
+
+b) Si un sistema lineal tiene dos soluciones distintas, tiene infinitas.
+
+c) Si $A$ es de 3 × 3 y $A^2 = O$, entonces $A$ no es invertible.
+
+:::solucion
+**Paso 1. a) Falso.** Con $A = \begin{bmatrix} 1 & 1 \\ 1 & 1 \end{bmatrix}$, el homogéneo tiene $(1, -1)$. Pero $x + y = 1$, $x + y = 2$ no tiene ninguna solución. Si $A\vec{x} = \vec{b}$ tiene alguna solución, tiene infinitas; puede no tener ninguna.
+
+**Paso 2. b) Verdadero.** Si $\vec{p}_1$ y $\vec{p}_2$ son soluciones distintas, $A(\vec{p}_2 - \vec{p}_1) = \vec{b} - \vec{b} = \vec{0}$. Entonces $\vec{h} = \vec{p}_2 - \vec{p}_1$ es una solución no trivial del homogéneo, y $\vec{p}_1 + t\,\vec{h}$ es solución para cada $t$.
+
+**Paso 3. c) Verdadero.** $\det(A^2) = \det(A)^2 = \det(O) = 0$, así que $\det(A) = 0$.
+
+**Comprobación.** En b), $A(\vec{p}_1 + t\vec{h}) = \vec{b} + t\,\vec{0} = \vec{b}$. En c), un ejemplo: $A = \begin{bmatrix} 0 & 1 & 0 \\ 0 & 0 & 0 \\ 0 & 0 & 0 \end{bmatrix}$ cumple $A^2 = O$ y tiene determinante 0.
+
+**Respuesta:** $\boxed{\text{a) falso;\ b) verdadero;\ c) verdadero}}$
+:::
+
+### Ejercicio 6 (nivel 3)
+
+Verdadero o falso. Justifica cada uno.
+
+a) Si $A$ y $B$ son invertibles y del mismo tamaño, $A + B$ es invertible.
+
+b) Si $A$ es cuadrada y $\det(A) = 0$, entonces $A\vec{x} = \vec{b}$ no tiene solución para ningún $\vec{b}$.
+
+c) Un sistema homogéneo de 3 ecuaciones con 5 incógnitas tiene una solución general con al menos 2 parámetros.
+
+:::solucion
+**Paso 1. a) Falso.** $A = I_2$ y $B = -I_2$ son invertibles, pero $A + B = O$ no lo es.
+
+**Paso 2. b) Falso.** Con $\vec{b} = \vec{0}$ siempre está la solución trivial. Con $\det(A) = 0$, lo que falla es que haya una sola.
+
+**Paso 3. c) Verdadero.** Con 3 filas hay a lo más 3 pivotes: $\operatorname{rango}(A) \le 3$. Los parámetros son $5 - \operatorname{rango}(A)$, que es al menos 2.
+
+**Comprobación.** En a), $\det(I_2) = 1$ y $\det(-I_2) = (-1)^2 = 1$, pero $\det(O) = 0$. En c), un ejemplo con rango 3: $x_1 = 0$, $x_2 = 0$, $x_3 = 0$ deja libres a $x_4$ y $x_5$.
+
+**Respuesta:** $\boxed{\text{a) falso;\ b) falso;\ c) verdadero}}$
+:::
+
+### Ejercicio 7 (nivel 3)
+
+La figura muestra cuatro cruces de calles de un solo sentido, con el tráfico externo en autos por hora.
+
+![Red de cuatro cruces con una calle diagonal](fig-examen-algebra-lineal-unidad-1-e7.svg)
+<!-- FIGURA:
+Tipo: esquema, ancho 340.
+Elementos: cuatro puntos en los vértices de un cuadrado, A arriba a la izquierda, B arriba a la derecha, C abajo a la derecha y D abajo a la izquierda. Cinco segmentos continuos (calles internas): los cuatro lados del cuadrado y la diagonal de A a C. De A, B, C y D sale un segmento corto hacia afuera del cuadrado (calle externa).
+Valores: en A, 300 entra. En B, 100 entra. En C, 250 sale. En D, 150 sale.
+Flechas: una flecha a la mitad de cada calle interna: de A hacia B, de B hacia C, de C hacia D, de D hacia A y de A hacia C por la diagonal. En cada calle externa, hacia el punto si entra y hacia afuera si sale.
+Etiquetas: "A", "B", "C" y "D" junto a sus puntos, por fuera. "x_1" sobre A-B, "x_2" junto a B-C, "x_3" bajo C-D, "x_4" junto a D-A y "x_5" junto a la diagonal, con el número como subíndice. Cada número externo junto a su flecha.
+-->
+
+a) Plantea el sistema y halla su solución general, con $x_4 = s$ y $x_5 = t$.
+
+b) Si la calle D-A se cierra ($x_4 = 0$), ¿entre qué valores puede estar $x_5$?
+
+c) Además, la calle A-B admite como máximo 200 autos por hora. ¿Entre qué valores queda ahora $x_5$?
+
+d) Con la calle D-A cerrada, ¿qué valor de $x_5$ hace mínimo el tráfico total en las cinco calles internas? ¿Cuánto vale ese mínimo?
+
+:::solucion
+**Paso 1. Una ecuación por cruce.** A: $300 + x_4 = x_1 + x_5$. B: $x_1 + 100 = x_2$. C: $x_2 + x_5 = x_3 + 250$. D: $x_3 = x_4 + 150$.
+
+**Paso 2. Solución.** Con $x_4 = s$ y $x_5 = t$: de A, $x_1 = 300 + s - t$; de B, $x_2 = 400 + s - t$; de D, $x_3 = s + 150$. La ecuación de C se cumple sola: $400 + s - t + t = s + 400$. Hay 3 pivotes y 5 incógnitas, así que 2 parámetros.
+
+**Paso 3. $x_4 = 0$.** $x_1 = 300 - t$, $x_2 = 400 - t$, $x_3 = 150$. Todos tienen que ser 0 o más: $t$ entre 0 y 300.
+
+**Paso 4. Con el máximo en A-B.** $300 - t \le 200$ da $t \ge 100$. Queda $t$ entre 100 y 300.
+
+**Paso 5. Tráfico total.** Con $s = 0$: $(300 - t) + (400 - t) + 150 + 0 + t = 850 - t$. Es mínimo con el mayor $t$ permitido en b), $t = 300$, y vale 550.
+
+**Comprobación.** Con $s = 0$, $t = 300$: $x_1 = 0$, $x_2 = 100$, $x_3 = 150$, $x_5 = 300$. En C entran $100 + 300 = 400$ y salen $150 + 250 = 400$. En toda la red entran $300 + 100 = 400$ y salen $250 + 150 = 400$.
+
+**Respuesta:** $\boxed{\text{a) } (300 + s - t,\ 400 + s - t,\ s + 150,\ s,\ t);\ \text{b) } 0 \text{ a } 300;\ \text{c) } 100 \text{ a } 300;\ \text{d) } 300, \text{ total } 550}$
+:::
+
+### Ejercicio 8 (nivel 3)
+
+El circuito de la figura tiene cuatro ramas entre el cable de arriba y el de abajo.
+
+![Circuito de cuatro ramas en paralelo con dos fuentes](fig-examen-algebra-lineal-unidad-1-e8.svg)
+<!-- FIGURA:
+Tipo: circuito, ancho 340.
+Elementos: cuatro ramas verticales en paralelo entre un cable de arriba y uno de abajo, con un punto de unión en cada extremo de las dos ramas centrales (arriba y abajo). Rama 1 (la de la izquierda), de arriba hacia abajo: un resistor y una fuente de voltaje con el + arriba. Rama 2: un resistor. Rama 3: un resistor. Rama 4 (la de la derecha), de arriba hacia abajo: un resistor y una fuente de voltaje con el + arriba.
+Valores: rama 1 "1 Ω" y "10 V"; rama 2 "3 Ω"; rama 3 "6 Ω"; rama 4 "2 Ω" y "V_4". Cada valor a la derecha de su resistor o de su fuente.
+Flechas: flechas de corriente sobre el cable: I_1 en la rama 1, hacia arriba; I_2, I_3 e I_4 en las ramas 2, 3 y 4, hacia abajo.
+Etiquetas: "I_1", "I_2", "I_3" e "I_4" junto a su flecha, con el número como subíndice. "V_4" con 4 como subíndice.
+-->
+
+a) Con $V_4 = 4$ V, plantea un sistema de 4 ecuaciones con $I_1$, $I_2$, $I_3$ e $I_4$: una con la regla de los nodos y tres con la de los lazos.
+
+b) Resuélvelo.
+
+c) ¿Qué valor de $V_4$ hace que $I_4 = 0$? ¿Cuánto valen entonces las otras corrientes?
+
+d) Si se quita la rama 4 entera, ¿cuánto valen $I_1$, $I_2$ e $I_3$? Explica por qué sale lo mismo que en c).
+
+:::solucion
+**Paso 1. Ecuaciones.** Nodo de arriba: $I_1 = I_2 + I_3 + I_4$. Lazo de las ramas 1 y 2: $10 = 1 \cdot I_1 + 3I_2$. Lazo de las ramas 2 y 3: $3I_2 = 6I_3$. Lazo de las ramas 3 y 4: $6I_3 = 2I_4 + 4$.
+
+**Paso 2. Resolver.** De la tercera, $I_2 = 2I_3$. De la cuarta, $I_4 = 3I_3 - 2$. En la primera, $I_1 = 2I_3 + I_3 + 3I_3 - 2 = 6I_3 - 2$. En la segunda: $6I_3 - 2 + 6I_3 = 10$, así que $I_3 = 1$ A. Entonces $I_2 = 2$ A, $I_4 = 1$ A e $I_1 = 4$ A.
+
+**Paso 3. $I_4 = 0$.** Con $V_4$ como incógnita: $I_2 = 2I_3$, $I_1 = 3I_3$ y $10 = 3I_3 + 6I_3$, así que $I_3 = \dfrac{10}{9}$ A, $I_2 = \dfrac{20}{9}$ A e $I_1 = \dfrac{10}{3}$ A. La cuarta da $V_4 = 6I_3 = \dfrac{20}{3}$ V.
+
+**Paso 4. Sin la rama 4.** Quedan $I_1 = I_2 + I_3$, $10 = I_1 + 3I_2$ y $3I_2 = 6I_3$: es el mismo sistema del Paso 3 sin $I_4$. Las corrientes son las mismas. Si por una rama no pasa corriente, quitarla no cambia nada en el resto.
+
+**Comprobación.** En b): $4 = 2 + 1 + 1$; $4 + 6 = 10$; $6 = 6$; $6 = 2 + 4$. En c): $\frac{10}{3} = \frac{20}{9} + \frac{10}{9}$.
+
+**Respuesta:** $\boxed{\text{b) } I_1 = 4,\ I_2 = 2,\ I_3 = 1,\ I_4 = 1 \text{ A};\ \text{c) } V_4 = \tfrac{20}{3}\ \text{V};\ I_1 = \tfrac{10}{3},\ I_2 = \tfrac{20}{9},\ I_3 = \tfrac{10}{9} \text{ A}}$
+:::

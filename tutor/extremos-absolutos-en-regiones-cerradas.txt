@@ -1,0 +1,181 @@
+# Teorema del valor extremo y extremos en regiones cerradas
+
+Hasta ahora buscaste máximos y mínimos locales: los más altos o bajos de su vecindario. Muchas veces lo que importa es el mayor y el menor de todos sobre una región: la temperatura más alta de una placa, el costo más bajo dentro de lo permitido. En esta lección aprendes cuándo existen y cómo encontrarlos.
+
+## La idea
+
+En la lección "Puntos críticos y extremos absolutos", una función continua en un intervalo cerrado $[a, b]$ tenía siempre máximo y mínimo, y se buscaban en los puntos críticos y en los dos extremos del intervalo. En dos variables, el intervalo pasa a ser una región, y sus dos extremos pasan a ser todo su borde: una curva entera. El máximo y el mínimo están en un punto crítico de dentro o en algún punto del borde.
+
+:::analogia
+Piensa en un terreno cercado. El punto más alto del terreno está en la cima de alguna loma de adentro o pegado a la cerca, si el terreno sigue subiendo hacia afuera. Para encontrarlo, revisas las cimas de adentro y recorres toda la cerca.
+:::
+
+## Cómo se escribe
+
+**Teorema del valor extremo.** Si $f$ es continua en una región $R$ cerrada y acotada (lección "Conjuntos abiertos, cerrados y acotados"), entonces $f$ alcanza en $R$ un **máximo absoluto** y un **mínimo absoluto**: hay puntos de $R$ donde $f$ vale más, y menos, que en cualquier otro punto de $R$.
+
+Las dos condiciones hacen falta. En el disco abierto $x^2 + y^2 < 1$, la función $x^2 + y^2$ se acerca a 1 sin llegar nunca. En todo el plano, que no es acotado, $x + y$ no tiene máximo.
+
+**Receta.** Para $f$ continua en $R$ cerrada y acotada:
+
+1. Halla los puntos críticos de $f$ que están **dentro** de $R$ y evalúa $f$ en ellos. No hace falta clasificarlos.
+2. Divide el **borde** en tramos (lados, arcos). En cada uno, escribe $f$ como función de una variable y busca sus extremos como en Cálculo de una variable, incluidos los extremos de cada tramo, que son las **esquinas** de $R$.
+3. Compara todos los valores: el mayor es el máximo absoluto y el menor, el mínimo absoluto.
+
+![El rectángulo del ejemplo 2 con sus cuatro lados](fig-extremos-absolutos-en-regiones-cerradas-01.svg)
+<!-- FIGURA:
+Tipo: gráfica, ancho 340, con la misma escala en los dos ejes.
+Elementos: eje x de −0.5 a 4 con marcas en 1, 2 y 3. Eje y de −0.5 a 5 con marcas en 1, 2, 3 y 4. El rectángulo de vértices (0, 0), (3, 0), (3, 4) y (0, 4), con sus cuatro lados en línea continua y el interior rayado. Puntos negros en las cuatro esquinas y en (0, 2).
+Valores: las marcas llevan sus números.
+Flechas: ninguna.
+Etiquetas: "x" y "y" junto a la punta de cada eje. Junto a cada lado, por fuera, su número dentro de un círculo: "1" debajo del lado de abajo, "2" a la derecha del lado derecho, "3" encima del lado de arriba y "4" a la izquierda del lado izquierdo. "(0, 2)" junto a su punto, por dentro del rectángulo. "R" dentro del rectángulo, cerca del centro.
+-->
+
+:::idea
+Una función continua en una región cerrada y acotada tiene máximo y mínimo absolutos. Están en puntos críticos de dentro o en el borde: se evalúa $f$ en todos los candidatos y se comparan.
+:::
+
+## Ejemplo guiado
+
+### Ejemplo 1. En un disco
+
+**Enunciado.** Halla el máximo y el mínimo absolutos de $f(x, y) = x^2 + y^2 - 2x$ en el disco cerrado $R = \{(x, y) \mid x^2 + y^2 \le 4\}$.
+
+**Paso 1. Dentro.** $f_x = 2x - 2$ y $f_y = 2y$ se anulan en $(1, 0)$, que está dentro ($1 < 4$). $f(1, 0) = 1 - 2 = -1$.
+
+**Paso 2. El borde.** En la circunferencia, $x^2 + y^2 = 4$, así que $f = 4 - 2x$, con $x$ de $-2$ a $2$. Es una recta en $x$: su mayor valor está en $x = -2$, con $f = 8$, y el menor en $x = 2$, con $f = 0$. Los puntos son $(-2, 0)$ y $(2, 0)$.
+
+**Paso 3. Comparar.** Candidatos: $-1$, $8$ y $0$.
+
+**Comprobación.** $f = (x - 1)^2 + y^2 - 1$ es la distancia al cuadrado a $(1, 0)$, menos 1. Dentro del disco, el punto más cercano a $(1, 0)$ es él mismo, y el más lejano, $(-2, 0)$, a distancia 3: $9 - 1 = 8$.
+
+**Respuesta:** $\boxed{\text{máximo } 8 \text{ en } (-2, 0), \ \text{mínimo } -1 \text{ en } (1, 0)}$
+
+### Ejemplo 2. En un rectángulo
+
+**Enunciado.** Halla el máximo y el mínimo absolutos de $f(x, y) = xy - 2x$ en el rectángulo $R$ de la figura: $0 \le x \le 3$, $0 \le y \le 4$.
+
+**Paso 1. Dentro.** $f_x = y - 2$ y $f_y = x$ se anulan en $(0, 2)$, que está en el borde, no dentro. No hay críticos dentro.
+
+**Paso 2. Lado 1, $y = 0$.** $f = -2x$, con $x$ de 0 a 3: va de 0 a $-6$.
+
+**Paso 3. Lado 2, $x = 3$.** $f = 3y - 6$, con $y$ de 0 a 4: va de $-6$ a 6.
+
+**Paso 4. Lado 3, $y = 4$.** $f = 4x - 2x = 2x$: va de 0 a 6.
+
+**Paso 5. Lado 4, $x = 0$.** $f = 0$ en todo el lado.
+
+**Paso 6. Comparar.** El mayor valor es 6, en la esquina $(3, 4)$; el menor, $-6$, en $(3, 0)$.
+
+**Comprobación.** En cada lado, $f$ es de primer grado en la variable que se mueve, así que sus extremos están en las esquinas: $f(0, 0) = 0$, $f(3, 0) = -6$, $f(3, 4) = 6$, $f(0, 4) = 0$.
+
+**Respuesta:** $\boxed{\text{máximo } 6 \text{ en } (3, 4), \ \text{mínimo } -6 \text{ en } (3, 0)}$
+
+## Errores comunes
+
+:::cuidado
+- **Quedarse con los puntos críticos.** El máximo o el mínimo absoluto puede estar en el borde, como en los dos ejemplos.
+- **Olvidar las esquinas.** Son los extremos de cada tramo del borde; en una recta, los valores extremos están siempre ahí.
+- **Clasificar los críticos con el hessiano.** No hace falta: basta evaluar y comparar. Un punto de silla de dentro solo pierde en la comparación.
+- **Contar un crítico que cae fuera de $R$.** Solo cuentan los que están dentro de la región.
+:::
+
+## En la práctica
+
+:::practica
+Al diseñar una placa electrónica, la temperatura depende de la posición, y lo que importa es el punto más caliente de toda la placa, no el de una zona. Como la placa es una región cerrada y acotada, ese punto existe, y está en un punto crítico de dentro o en el borde.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+Halla el máximo y el mínimo absolutos de $f(x, y) = x^2 + y^2$ en el cuadrado $-1 \le x \le 2$, $-1 \le y \le 2$.
+
+:::solucion
+**Paso 1. Dentro.** El único crítico es $(0, 0)$, con $f = 0$.
+
+**Paso 2. Borde.** $f$ es la distancia al origen al cuadrado. En cada lado, su mayor valor está en una esquina: $f(-1, -1) = 2$, $f(2, -1) = 5$, $f(2, 2) = 8$ y $f(-1, 2) = 5$.
+
+**Paso 3. Comparar.** El mínimo es 0 y el máximo, 8.
+
+**Comprobación.** $(2, 2)$ es la esquina más lejana del origen.
+
+**Respuesta:** $\boxed{\text{mínimo } 0 \text{ en } (0, 0), \ \text{máximo } 8 \text{ en } (2, 2)}$
+:::
+
+### Ejercicio 2 (nivel 2)
+
+Halla el máximo y el mínimo absolutos de $f(x, y) = x^2 - xy + y^2 + 1$ en el triángulo de vértices $(0, 0)$, $(2, 0)$ y $(0, 2)$.
+
+:::solucion
+**Paso 1. Dentro.** $f_x = 2x - y = 0$ y $f_y = 2y - x = 0$ dan $(0, 0)$, que es un vértice. Nada dentro.
+
+**Paso 2. Lado $y = 0$.** $f = x^2 + 1$, de 1 a 5.
+
+**Paso 3. Lado $x = 0$.** $f = y^2 + 1$, de 1 a 5.
+
+**Paso 4. Hipotenusa $x + y = 2$.** Con $y = 2 - x$: $f = x^2 - x(2 - x) + (2 - x)^2 + 1 = 3x^2 - 6x + 5$, con $x$ de 0 a 2. Su derivada, $6x - 6$, se anula en $x = 1$: $f(1, 1) = 2$. En las esquinas, 5.
+
+**Paso 5. Comparar.** Valores: 1, 5 y 2.
+
+**Comprobación.** $f(1, 1) = 1 - 1 + 1 + 1 = 2$, directo.
+
+**Respuesta:** $\boxed{\text{máximo } 5 \text{ en } (2, 0) \text{ y } (0, 2), \ \text{mínimo } 1 \text{ en } (0, 0)}$
+:::
+
+### Ejercicio 3 (nivel 2)
+
+Halla el máximo y el mínimo absolutos de $f(x, y) = 2x + y$ en el disco $x^2 + y^2 \le 4$.
+
+:::solucion
+**Paso 1. Dentro.** $f_x = 2$ y $f_y = 1$ nunca son cero: no hay críticos.
+
+**Paso 2. Borde.** Con $x = 2\cos t$, $y = 2\sin t$: $f = 4\cos t + 2\sin t$. Su derivada, $-4\sin t + 2\cos t$, se anula con $\tan t = \dfrac{1}{2}$: $\cos t = \pm\dfrac{2}{\sqrt{5}}$ y $\sin t = \pm\dfrac{1}{\sqrt{5}}$, con el mismo signo.
+
+**Paso 3. Valores.** Con el signo $+$: $f = \dfrac{8}{\sqrt{5}} + \dfrac{2}{\sqrt{5}} = \dfrac{10}{\sqrt{5}} = 2\sqrt{5}$, en $\left(\dfrac{4\sqrt{5}}{5}, \dfrac{2\sqrt{5}}{5}\right)$. Con el signo $-$: $-2\sqrt{5}$, en el punto opuesto.
+
+**Comprobación.** El punto de máximo es $\dfrac{2}{\sqrt{5}}(2, 1)$: está en la dirección del gradiente $2\,\hat{x} + \hat{y}$, que es hacia donde $f$ crece más rápido.
+
+**Respuesta:** $\boxed{\text{máximo } 2\sqrt{5} \text{ en } \left(\dfrac{4\sqrt{5}}{5}, \dfrac{2\sqrt{5}}{5}\right), \ \text{mínimo } -2\sqrt{5}}$. Con Lagrange se resuelve sin parametrizar, en el ejercicio 2 de la lección siguiente.
+:::
+
+### Ejercicio 4 (nivel 2)
+
+Halla el máximo y el mínimo absolutos de $f(x, y) = x^2 y$ en el rectángulo $-1 \le x \le 1$, $0 \le y \le 2$.
+
+:::solucion
+**Paso 1. Dentro.** $f_x = 2xy = 0$ y $f_y = x^2 = 0$ piden $x = 0$: todos los puntos de la recta $x = 0$ son críticos, con $f = 0$.
+
+**Paso 2. Borde.** En $y = 0$, $f = 0$. En $y = 2$, $f = 2x^2$, de 0 a 2. En $x = \pm 1$, $f = y$, de 0 a 2.
+
+**Paso 3. Comparar.** El mayor valor es 2, en $(1, 2)$ y $(-1, 2)$. El menor es 0, en toda la recta $x = 0$ de la región y en todo el lado $y = 0$.
+
+**Comprobación.** $x^2 \ge 0$ e $y \ge 0$ en $R$, así que $f \ge 0$; y $f \le 1 \cdot 2 = 2$.
+
+**Respuesta:** $\boxed{\text{máximo } 2 \text{ en } (\pm 1, 2), \ \text{mínimo } 0}$
+:::
+
+### Ejercicio 5 (nivel 3)
+
+La temperatura de una placa circular $x^2 + y^2 \le 4$, en metros, es $T(x, y) = 2x^2 + y^2 - 2y$ grados. Halla el punto más caliente y el más frío.
+
+:::solucion
+**Paso 1. Dentro.** $T_x = 4x = 0$ y $T_y = 2y - 2 = 0$ dan $(0, 1)$, dentro. $T(0, 1) = 1 - 2 = -1$.
+
+**Paso 2. Borde.** Con $x^2 = 4 - y^2$: $T = 8 - 2y^2 + y^2 - 2y = 8 - y^2 - 2y$, con $y$ de $-2$ a $2$.
+
+**Paso 3. Extremos en el borde.** La derivada, $-2y - 2$, se anula en $y = -1$: $T = 8 - 1 + 2 = 9$, en $x = \pm\sqrt{3}$. En los extremos del tramo: $y = 2$ da $T = 0$, en $(0, 2)$; $y = -2$ da $T = 8$, en $(0, -2)$.
+
+**Paso 4. Comparar.** Valores: $-1$, $9$, $0$ y $8$.
+
+**Comprobación.** $T(\sqrt{3}, -1) = 6 + 1 + 2 = 9$, y el punto está en el borde: $3 + 1 = 4$.
+
+**Respuesta:** $\boxed{\text{más caliente: } 9 \text{ grados en } (\pm\sqrt{3}, -1); \ \text{más frío: } -1 \text{ grado en } (0, 1)}$
+:::
+
+## Resumen
+
+- Continua en una región cerrada y acotada: hay máximo y mínimo absolutos.
+- Candidatos: críticos de dentro, extremos de $f$ en cada tramo del borde y esquinas.
+- Se evalúa $f$ en todos y se comparan; no hace falta clasificar.

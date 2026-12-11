@@ -1,0 +1,118 @@
+# Coeficiente de correlación
+
+La covarianza dice hacia dónde se mueven juntas dos variables, pero su tamaño depende de las unidades: la misma relación medida en milímetros en lugar de metros da una covarianza mil veces mayor. Para saber si una relación es fuerte o débil hace falta un número que no dependa de las unidades. Ese número es el **coeficiente de correlación**.
+
+## La idea
+
+Si divides la covarianza entre las dos desviaciones estándar, las unidades se cancelan y el resultado queda siempre entre −1 y 1. Los extremos tienen un significado preciso: $\rho = 1$ o $\rho = -1$ solo cuando $Y$ es exactamente una recta en $X$, creciente o decreciente. Cerca de 0, no hay una tendencia lineal.
+
+![Tres nubes de puntos con correlación cercana a 1, cercana a 0 y cercana a −1](fig-coeficiente-de-correlacion-01.svg)
+
+<!-- FIGURA:
+Tipo: tres diagramas de dispersión esquemáticos lado a lado, ancho 340.
+Elementos: tres paneles cuadrados del mismo tamaño, cada uno con ejes "x" y "y" sin números. Panel izquierdo: unos 15 puntos alineados casi en una recta que sube de abajo a la izquierda a arriba a la derecha, con poca dispersión. Panel central: unos 15 puntos repartidos sin tendencia en todo el panel. Panel derecho: unos 15 puntos alineados casi en una recta que baja de arriba a la izquierda a abajo a la derecha, con poca dispersión. Todos los puntos son círculos rellenos del mismo tamaño.
+Valores: no son datos reales; solo muestran la forma.
+Flechas: ninguna.
+Etiquetas: bajo cada panel, de izquierda a derecha: "ρ cerca de 1", "ρ cerca de 0", "ρ cerca de −1".
+-->
+
+:::analogia
+Es como poner una nota de 0 a 100 en lugar de contar puntos en bruto: no importa en qué escala se midió, la nota se compara siempre igual.
+:::
+
+## Cómo se escribe
+
+El **coeficiente de correlación** de $X$ y $Y$ es
+
+$$ \rho = \frac{\operatorname{Cov}(X, Y)}{\sigma_X\,\sigma_Y} $$
+
+Cumple $-1 \le \rho \le 1$ y no tiene unidades. Si $Y = a + bX$ con $b \ne 0$, $\rho = 1$ cuando $b > 0$ y $\rho = -1$ cuando $b < 0$. Si $X$ y $Y$ son independientes, $\rho = 0$; el revés, igual que con la covarianza, no vale.
+
+:::idea
+$\rho = \operatorname{Cov}(X, Y)/(\sigma_X\,\sigma_Y)$, entre −1 y 1, sin unidades. Mide qué tan cerca de una recta está la relación; $\pm 1$ es una recta exacta.
+:::
+
+## Ejemplo guiado
+
+**Enunciado.** Con la tabla de defectos de "Distribución conjunta de dos variables discretas", donde $\operatorname{Cov}(X, Y) = 0.05$, $\mu_X = 0.75$ y $\mu_Y = 0.4$, calcula $\rho$.
+
+**Paso 1.** $E(X^2) = 0^2(0.45) + 1^2(0.35) + 2^2(0.20) = 1.15$, así que $\sigma_X^2 = 1.15 - 0.75^2 = 0.5875$.
+
+**Paso 2.** $E(Y^2) = 0^2(0.6) + 1^2(0.4) = 0.4$, así que $\sigma_Y^2 = 0.4 - 0.4^2 = 0.24$.
+
+**Paso 3.**
+
+$$ \rho = \frac{0.05}{\sqrt{0.5875 \cdot 0.24}} = \frac{0.05}{\sqrt{0.141}} \approx \frac{0.05}{0.3755} \approx 0.1332 $$
+
+**Comprobación.** Está entre −1 y 1 y es positiva, como la covarianza. Es pequeña: la relación entre los dos tipos de defecto existe, pero es débil.
+
+**Respuesta:** $\boxed{\rho \approx 0.1332}$
+
+## Errores comunes
+
+:::cuidado
+- **Dividir entre las varianzas.** Se divide entre las desviaciones estándar, $\sigma_X\,\sigma_Y$.
+- **Leer $\rho = 0$ como "no hay relación".** Solo dice que no hay relación lineal; puede haber una curva, como $Y = X^2$ en la lección anterior.
+- **Leer $\rho$ como causa.** Que dos variables suban juntas no dice que una provoque la otra; la Unidad 6 vuelve sobre esto.
+- **Aceptar un $\rho$ fuera de $[-1, 1]$.** Es señal segura de un error de cuenta.
+:::
+
+## En la práctica
+
+:::practica
+La correlación se usa para decidir si vale la pena medir una variable a través de otra más fácil de medir: si la temperatura de un motor y su consumo de corriente tienen $\rho$ cercano a 1, una sirve para vigilar la otra. En la Unidad 6 calcularás la correlación a partir de datos, con la función `cor()` de R.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+Si $\operatorname{Cov}(X, Y) = 6$, $\sigma_X = 3$ y $\sigma_Y = 4$, calcula $\rho$.
+
+:::solucion
+**Paso 1.** $\rho = \dfrac{6}{3 \cdot 4}$.
+
+**Paso 2.** $\rho = 6/12 = 0.5$.
+
+**Comprobación.** Está entre −1 y 1.
+
+**Respuesta:** $\boxed{\rho = 0.5}$
+:::
+
+### Ejercicio 2 (nivel 2)
+
+Con $f(x, y) = x + y$ en el cuadrado unidad, en "Covarianza" salió $\operatorname{Cov}(X, Y) = -1/144$ y $\mu_X = \mu_Y = 7/12$. Calcula $\rho$.
+
+:::solucion
+**Paso 1.** $E(X^2) = \displaystyle\int_0^1 x^2\left(x + \frac{1}{2}\right)dx = \frac{1}{4} + \frac{1}{6} = \frac{5}{12}$, así que $\sigma_X^2 = \dfrac{5}{12} - \dfrac{49}{144} = \dfrac{11}{144}$.
+
+**Paso 2.** Por simetría, $\sigma_Y^2 = 11/144$, y $\sigma_X\,\sigma_Y = 11/144$.
+
+**Paso 3.** $\rho = \dfrac{-1/144}{11/144} = -\dfrac{1}{11} \approx -0.0909$.
+
+**Comprobación.** Es negativa como la covarianza y muy cercana a 0: la relación lineal es casi nula.
+
+**Respuesta:** $\boxed{\rho = -1/11 \approx -0.0909}$
+:::
+
+### Ejercicio 3 (nivel 3)
+
+$X$ tiene media $\mu$ y desviación estándar $\sigma > 0$, y $Y = 3 - 2X$. Demuestra que $\rho = -1$.
+
+:::solucion
+**Paso 1.** $\mu_Y = 3 - 2\mu$, así que $Y - \mu_Y = -2(X - \mu)$.
+
+**Paso 2.** $\operatorname{Cov}(X, Y) = E\big[(X - \mu)(-2)(X - \mu)\big] = -2\sigma^2$, y $\sigma_Y = 2\sigma$.
+
+**Paso 3.** $\rho = \dfrac{-2\sigma^2}{\sigma \cdot 2\sigma} = -1$.
+
+**Comprobación.** $Y$ es una recta decreciente en $X$, justo el caso en que $\rho = -1$.
+
+**Respuesta:** $\boxed{\rho = -1}$
+:::
+
+## Resumen
+
+- $\rho = \operatorname{Cov}(X, Y)/(\sigma_X\,\sigma_Y)$, sin unidades.
+- $-1 \le \rho \le 1$; $\pm 1$ solo con una recta exacta.
+- Independientes da $\rho = 0$; $\rho = 0$ solo dice que no hay relación lineal.

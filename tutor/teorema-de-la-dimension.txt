@@ -1,0 +1,119 @@
+# Teorema de la dimensión
+
+En esta lección aprendes que las dimensiones del núcleo y de la imagen de una transformación lineal siempre suman la dimensión del espacio de salida. Con eso, si conoces una, sabes la otra sin hacer cuentas.
+
+## La idea
+
+Una transformación lineal recibe un espacio con cierto número de direcciones libres. Algunas se pierden: van a parar al cero, y forman el núcleo. Las demás sobreviven y llenan la imagen.
+
+Ninguna dirección se crea de la nada ni desaparece sin dejar rastro. Lo que se pierde más lo que sobrevive da todo lo que entró.
+
+## Cómo se escribe
+
+**Teorema de la dimensión.** Si $T: V \to W$ es lineal y $V$ tiene dimensión finita, entonces
+
+$$ \dim \operatorname{Nu}(T) + \dim \operatorname{Im}(T) = \dim V $$
+
+Para $T: \mathbb{R}^n \to \mathbb{R}^m$ es lo mismo que rango más nulidad, de la lección "Espacio nulo y nulidad de una matriz": $\dim \operatorname{Im}(T) = \operatorname{rango}([T])$ y $\dim \operatorname{Nu}(T) = \operatorname{nulidad}([T])$, y las dos suman $n$, el número de columnas de $[T]$.
+
+Se usa sobre todo para no calcular. Dos consecuencias que salen enseguida:
+
+- $\dim \operatorname{Im}(T) \leq \dim V$: una transformación no puede llenar un espacio más grande que el que recibe.
+- $\dim \operatorname{Im}(T) \leq \dim W$, porque la imagen está dentro de $W$.
+
+Ojo: lo que suma $\dim V$ es el espacio de **salida**, no el de llegada.
+
+:::idea
+$\dim \operatorname{Nu}(T) + \dim \operatorname{Im}(T) = \dim V$, donde $V$ es el espacio de salida. Si sabes una de las dos dimensiones, tienes la otra.
+:::
+
+## Ejemplo guiado
+
+### Ejemplo 1. Comprobarlo con un caso conocido
+
+**Enunciado.** Comprueba el teorema con la $T$ del ejemplo 1 de "Núcleo e imagen", de $\mathbb{R}^3$ en $\mathbb{R}^3$.
+
+**Paso 1.** Allí, $\operatorname{Nu}(T) = \operatorname{gen}\{(1, -1, 1)\}$, de dimensión 1.
+
+**Paso 2.** $\operatorname{Im}(T)$ era un plano, de dimensión 2.
+
+**Comprobación.** $1 + 2 = 3 = \dim \mathbb{R}^3$.
+
+**Respuesta:** $\boxed{1 + 2 = 3}$
+
+### Ejemplo 2. Saber el núcleo sin calcularlo
+
+**Enunciado.** $T: \mathbb{R}^4 \to \mathbb{R}^2$ es lineal y su imagen es todo $\mathbb{R}^2$. ¿Qué dimensión tiene su núcleo?
+
+**Paso 1.** $\dim \operatorname{Im}(T) = 2$.
+
+**Paso 2.** $\dim \operatorname{Nu}(T) = 4 - 2 = 2$.
+
+**Comprobación.** Un caso concreto: $[T] = \begin{bmatrix} 1 & 0 & 1 & 0 \\ 0 & 1 & 0 & 1 \end{bmatrix}$ tiene pivotes en las columnas 1 y 2, así que su imagen es $\mathbb{R}^2$. Su núcleo tiene base $(-1, 0, 1, 0)$ y $(0, -1, 0, 1)$: dimensión 2.
+
+**Respuesta:** $\boxed{\dim \operatorname{Nu}(T) = 2}$
+
+## Errores comunes
+
+:::cuidado
+- **Sumar la dimensión de llegada.** En el ejemplo 2, $2 + 2 = 4$ es la dimensión de $\mathbb{R}^4$, de donde sale $T$, no la de $\mathbb{R}^2$.
+- **Creer que la imagen puede ser más grande que lo que entra.** Una $T: \mathbb{R}^2 \to \mathbb{R}^3$ tiene una imagen de dimensión 2 como mucho: un plano, nunca todo $\mathbb{R}^3$.
+- **Usarlo con dimensión infinita.** El teorema pide que $V$ tenga dimensión finita, como $\mathbb{R}^n$, $P_n$ o $M_{m \times n}$.
+:::
+
+## En la práctica
+
+:::practica
+Si un sistema tiene más entradas que salidas, como 4 perillas que controlan 2 lecturas, el teorema asegura que hay combinaciones de perillas que no cambian nada: el núcleo tiene al menos dimensión 2. Eso da libertad para cumplir otras metas, como gastar menos energía, sin mover las lecturas.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+$T: \mathbb{R}^5 \to \mathbb{R}^3$ es lineal, con $\dim \operatorname{Im}(T) = 3$. ¿Qué dimensión tiene su núcleo?
+
+:::solucion
+**Paso 1.** $\dim \operatorname{Nu}(T) + 3 = 5$.
+
+**Paso 2.** $\dim \operatorname{Nu}(T) = 2$.
+
+**Comprobación.** Con matrices: $[T]$ es de $3 \times 5$ con rango 3, y la nulidad es $5 - 3 = 2$.
+
+**Respuesta:** $\boxed{\dim \operatorname{Nu}(T) = 2}$
+:::
+
+### Ejercicio 2 (nivel 2)
+
+Verdadero o falso. Justifica: existe una transformación lineal $T: \mathbb{R}^3 \to \mathbb{R}^5$ cuya imagen es todo $\mathbb{R}^5$.
+
+:::solucion
+**Paso 1.** Por el teorema, $\dim \operatorname{Im}(T) = 3 - \dim \operatorname{Nu}(T) \leq 3$.
+
+**Paso 2.** $\mathbb{R}^5$ tiene dimensión 5, y $3 < 5$: la imagen nunca puede ser todo $\mathbb{R}^5$.
+
+**Comprobación.** $[T]$ sería de $5 \times 3$, con 3 columnas: su espacio columna tiene dimensión 3 como mucho.
+
+**Respuesta:** $\boxed{\text{Falso}}$
+:::
+
+### Ejercicio 3 (nivel 2)
+
+Comprueba el teorema con $D: P_3 \to P_2$, $D(p) = p'(x)$.
+
+:::solucion
+**Paso 1. Núcleo.** Las derivadas que dan cero son las de las constantes: dimensión 1.
+
+**Paso 2. Imagen.** Todo $r + sx + tx^2$ es la derivada de $rx + \frac{s}{2}x^2 + \frac{t}{3}x^3$: la imagen es $P_2$, de dimensión 3.
+
+**Comprobación.** $1 + 3 = 4 = \dim P_3$.
+
+**Respuesta:** $\boxed{1 + 3 = 4}$
+:::
+
+## Resumen
+
+- $\dim \operatorname{Nu}(T) + \dim \operatorname{Im}(T) = \dim V$, con $V$ el espacio de salida y de dimensión finita.
+- Con matrices, es rango más nulidad igual al número de columnas.
+- La imagen nunca tiene más dimensión que el espacio de salida ni que el de llegada.
+- Sirve para saber una dimensión sin calcularla.

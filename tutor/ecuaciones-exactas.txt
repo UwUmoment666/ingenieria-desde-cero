@@ -1,0 +1,162 @@
+# Ecuaciones exactas
+
+Algunas ecuaciones de primer orden no son separables ni lineales, pero esconden una función de dos variables que se mantiene constante sobre cada solución. Si la encuentras, la ecuación queda resuelta. Es la misma idea que viste en "Campos conservativos e independencia de la trayectoria", ahora usada para resolver ecuaciones.
+
+## La idea
+
+Sobre una curva de nivel $F(x, y) = c$, la función $F$ no cambia. Si derivas esa igualdad con respecto a $x$, sale una ecuación diferencial que la curva cumple. Una ecuación exacta es justamente una que salió así: el trabajo es ir al revés, de la ecuación a $F$.
+
+:::analogia
+Piensa en las curvas de nivel de un mapa de montaña. Si caminas por una de ellas, tu altura no cambia. La ecuación exacta te dice cómo moverte sin subir ni bajar; la solución es la curva de nivel.
+:::
+
+## Cómo se escribe
+
+Una ecuación de primer orden se puede escribir en forma diferencial:
+
+$$ M(x, y)\,dx + N(x, y)\,dy = 0 $$
+
+que equivale a $M + N\,y' = 0$. Es **exacta** si existe una función $F(x, y)$ con
+
+$$ \frac{\partial F}{\partial x} = M, \qquad \frac{\partial F}{\partial y} = N $$
+
+Entonces, sobre una solución, $\dfrac{d}{dx}F(x, y) = M + N\,y' = 0$, y la solución es $F(x, y) = c$, casi siempre en forma implícita. Como las derivadas parciales cruzadas de $F$ son iguales, hace falta que
+
+$$ \frac{\partial M}{\partial y} = \frac{\partial N}{\partial x} $$
+
+Si $M$ y $N$ tienen derivadas continuas en un rectángulo, esa condición también basta.
+
+:::idea
+$M\,dx + N\,dy = 0$ es exacta si $\dfrac{\partial M}{\partial y} = \dfrac{\partial N}{\partial x}$. Para hallar $F$: integra $M$ con respecto a $x$, agrega una $g(y)$ en vez de constante, y fija $g$ pidiendo $\dfrac{\partial F}{\partial y} = N$. La solución es $F(x, y) = c$.
+:::
+
+## Ejemplo guiado
+
+### Ejemplo 1
+
+**Enunciado.** Resuelve $(2xy + 3)\,dx + (x^2 - 1)\,dy = 0$.
+
+**Paso 1. Prueba.** $\dfrac{\partial M}{\partial y} = 2x$ y $\dfrac{\partial N}{\partial x} = 2x$: es exacta.
+
+**Paso 2. Integra $M$ en $x$.** $F = \displaystyle\int (2xy + 3)\,dx = x^2 y + 3x + g(y)$. La "constante" puede depender de $y$, porque al derivar en $x$ desaparece.
+
+**Paso 3. Fija $g$.** $\dfrac{\partial F}{\partial y} = x^2 + g'(y)$ debe ser $N = x^2 - 1$, así que $g'(y) = -1$ y $g = -y$.
+
+**Paso 4.** $F = x^2 y + 3x - y$, y la solución es $F = c$.
+
+**Comprobación.** $\dfrac{\partial F}{\partial x} = 2xy + 3 = M$ y $\dfrac{\partial F}{\partial y} = x^2 - 1 = N$.
+
+**Respuesta:** $\boxed{x^2 y + 3x - y = c}$
+
+### Ejemplo 2
+
+**Enunciado.** Resuelve $(e^y + 2x)\,dx + (x\,e^y + 3y^2)\,dy = 0$.
+
+**Paso 1. Prueba.** $\dfrac{\partial M}{\partial y} = e^y = \dfrac{\partial N}{\partial x}$.
+
+**Paso 2.** $F = x\,e^y + x^2 + g(y)$.
+
+**Paso 3.** $\dfrac{\partial F}{\partial y} = x\,e^y + g'(y) = x\,e^y + 3y^2$, así que $g = y^3$.
+
+**Comprobación.** $\dfrac{\partial F}{\partial x} = e^y + 2x = M$ y $\dfrac{\partial F}{\partial y} = x\,e^y + 3y^2 = N$.
+
+**Respuesta:** $\boxed{x\,e^y + x^2 + y^3 = c}$
+
+## Errores comunes
+
+:::cuidado
+- **Poner una constante en vez de $g(y)$.** Al integrar en $x$, todo lo que depende solo de $y$ se comporta como constante; si escribes un número, pierdes el término $-y$ del ejemplo 1.
+- **Cruzar mal las derivadas.** Se compara $M$ derivada en $y$ con $N$ derivada en $x$, no $M$ en $x$.
+- **Dar $F$ como respuesta.** La solución es la igualdad $F(x, y) = c$, no la función $F$ sola.
+:::
+
+## En la práctica
+
+:::practica
+En física, $F$ suele ser una cantidad que se conserva, como la energía. Por eso las curvas solución de una ecuación exacta son curvas donde algo no cambia, igual que las curvas de nivel del potencial de un campo conservativo.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+Resuelve $(3x^2 + y)\,dx + (x + 4y)\,dy = 0$.
+
+:::solucion
+**Paso 1.** $\dfrac{\partial M}{\partial y} = 1 = \dfrac{\partial N}{\partial x}$: exacta.
+
+**Paso 2.** $F = x^3 + xy + g(y)$; $\dfrac{\partial F}{\partial y} = x + g'(y) = x + 4y$, así que $g = 2y^2$.
+
+**Comprobación.** $\dfrac{\partial F}{\partial x} = 3x^2 + y$ y $\dfrac{\partial F}{\partial y} = x + 4y$.
+
+**Respuesta:** $\boxed{x^3 + xy + 2y^2 = c}$
+:::
+
+### Ejercicio 2 (nivel 1)
+
+¿Es exacta $(y^2 + x)\,dx + xy\,dy = 0$?
+
+:::solucion
+**Paso 1.** $\dfrac{\partial M}{\partial y} = 2y$.
+
+**Paso 2.** $\dfrac{\partial N}{\partial x} = y$.
+
+**Paso 3.** $2y \neq y$ (salvo en $y = 0$): no es exacta.
+
+**Comprobación.** En el punto $(1, 1)$: $2 \neq 1$.
+
+**Respuesta:** $\boxed{\text{No es exacta}}$
+:::
+
+### Ejercicio 3 (nivel 2)
+
+Resuelve $(2x + y\cos xy)\,dx + (x\cos xy + 1)\,dy = 0$.
+
+:::solucion
+**Paso 1.** $\dfrac{\partial M}{\partial y} = \cos xy - xy\sin xy$ y $\dfrac{\partial N}{\partial x} = \cos xy - xy\sin xy$: exacta.
+
+**Paso 2.** $F = x^2 + \sin(xy) + g(y)$, porque la derivada de $\sin(xy)$ en $x$ es $y\cos xy$.
+
+**Paso 3.** $\dfrac{\partial F}{\partial y} = x\cos xy + g'(y) = x\cos xy + 1$: $g = y$.
+
+**Comprobación.** $\dfrac{\partial F}{\partial x} = 2x + y\cos xy = M$.
+
+**Respuesta:** $\boxed{x^2 + \sin(xy) + y = c}$
+:::
+
+### Ejercicio 4 (nivel 2)
+
+Resuelve $(y^2 - 2x)\,dx + (2xy + 1)\,dy = 0$ con $y(1) = 2$.
+
+:::solucion
+**Paso 1.** $\dfrac{\partial M}{\partial y} = 2y = \dfrac{\partial N}{\partial x}$.
+
+**Paso 2.** $F = xy^2 - x^2 + g(y)$; $\dfrac{\partial F}{\partial y} = 2xy + g'(y) = 2xy + 1$: $g = y$.
+
+**Paso 3.** En $(1, 2)$: $F = 1 \cdot 4 - 1 + 2 = 5$.
+
+**Comprobación.** $\dfrac{\partial F}{\partial x} = y^2 - 2x = M$ y $\dfrac{\partial F}{\partial y} = 2xy + 1 = N$.
+
+**Respuesta:** $\boxed{xy^2 - x^2 + y = 5}$
+:::
+
+### Ejercicio 5 (nivel 3)
+
+Halla $k$ para que $(2xy^2 + 2x)\,dx + (kx^2 y + 1)\,dy = 0$ sea exacta, y resuélvela con ese $k$.
+
+:::solucion
+**Paso 1.** $\dfrac{\partial M}{\partial y} = 4xy$ y $\dfrac{\partial N}{\partial x} = 2kxy$. Son iguales si $k = 2$.
+
+**Paso 2.** $F = x^2 y^2 + x^2 + g(y)$; $\dfrac{\partial F}{\partial y} = 2x^2 y + g'(y) = 2x^2 y + 1$: $g = y$.
+
+**Comprobación.** $\dfrac{\partial F}{\partial x} = 2xy^2 + 2x = M$.
+
+**Respuesta:** $\boxed{k = 2;\ x^2 y^2 + x^2 + y = c}$
+:::
+
+## Resumen
+
+- $M\,dx + N\,dy = 0$ es exacta si $\dfrac{\partial M}{\partial y} = \dfrac{\partial N}{\partial x}$.
+- Entonces hay una $F$ con $\dfrac{\partial F}{\partial x} = M$ y $\dfrac{\partial F}{\partial y} = N$, y la solución es $F(x, y) = c$.
+- $F$ se halla integrando $M$ en $x$, con una $g(y)$ que se fija comparando con $N$.
+- La solución suele quedar en forma implícita.

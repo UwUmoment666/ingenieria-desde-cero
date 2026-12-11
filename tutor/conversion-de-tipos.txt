@@ -1,0 +1,224 @@
+# Conversión entre tipos
+
+`input` siempre devuelve texto, y con texto no se puede sumar. En esta lección aprendes a convertir un valor de un tipo a otro, que es lo que hace falta para hacer cuentas con los datos que escribe el usuario.
+
+## La idea
+
+El texto `"220"` y el número `220` se ven parecidos, pero para Python son cosas distintas: el primero se pega con `+` y el segundo se suma. **Convertir** es crear un valor nuevo, de otro tipo, a partir del que tienes.
+
+:::analogia
+Es como cambiar dinero en una casa de cambio: entregas billetes de un tipo y te dan el valor equivalente en otro. Si llevas algo que no es dinero, no te lo cambian.
+:::
+
+## Cómo se escribe
+
+Cada tipo tiene una instrucción con su mismo nombre que convierte a ese tipo:
+
+```python
+int(valor)    # a entero
+float(valor)  # a flotante
+str(valor)    # a cadena
+bool(valor)   # a booleano
+```
+
+Cómo se comporta cada una:
+
+- `int("42")` da `42`, y `int(3.9)` da `3`: **corta los decimales**, no redondea. `int(-3.9)` da `-3`.
+- `float("2.5")` da `2.5`, y `float(7)` da `7.0`.
+- `str(7)` da `"7"`, un texto que se puede pegar con otro.
+- `bool(0)`, `bool(0.0)` y `bool("")` dan `False`; cualquier otro número o texto da `True`.
+
+Si el valor no tiene sentido en el tipo nuevo, la conversión falla con un `ValueError`, un error de valor: `int("hola")` o `int("3.5")`, porque `"3.5"` no es la escritura de un entero.
+
+Para pedir un número, la conversión va alrededor del `input`:
+
+```python
+resistencia = float(input("Resistencia en ohmios: "))
+```
+
+Primero se ejecuta `input`, que devuelve el texto, y después `float` lo convierte.
+
+:::idea
+`int`, `float`, `str` y `bool` crean un valor nuevo del tipo que nombran. Para hacer cuentas con lo que escribe el usuario, se convierte con `float(input(...))` o `int(input(...))`.
+:::
+
+## Ejemplo guiado
+
+**Enunciado.** Escribe un programa que pida dos resistencias en ohmios y muestre su resistencia en serie, que es la suma. Pruébalo con 220 y 330.
+
+**Paso 1. Pedir y convertir.** Cada dato se convierte a flotante en cuanto se recibe, porque una resistencia puede tener decimales:
+
+```python
+r1 = float(input("R1 en ohmios: "))
+r2 = float(input("R2 en ohmios: "))
+```
+
+**Paso 2. Sumar y mostrar.** El programa completo:
+
+```python
+r1 = float(input("R1 en ohmios: "))
+r2 = float(input("R2 en ohmios: "))
+r_serie = r1 + r2  # Ω
+print("Resistencia en serie:", r_serie, "ohmios")
+```
+
+```salida
+R1 en ohmios: 220
+R2 en ohmios: 330
+Resistencia en serie: 550.0 ohmios
+```
+
+**Comprobación.** Sin las conversiones, `r1 + r2` pegaría los dos textos:
+
+```python
+r1 = input("R1 en ohmios: ")
+r2 = input("R2 en ohmios: ")
+print("Resistencia en serie:", r1 + r2, "ohmios")
+```
+
+```salida
+R1 en ohmios: 220
+R2 en ohmios: 330
+Resistencia en serie: 220330 ohmios
+```
+
+220 + 330 = 550, así que la versión con `float` es la correcta.
+
+**Respuesta:** el programa del paso 2, que con 220 y 330 muestra `550.0`.
+
+## Errores comunes
+
+:::cuidado
+- **Convertir después de usar.** `r1 + r2` con dos textos ya pegó los textos; la conversión tiene que ir antes de la cuenta, mejor junto al `input`.
+- **Esperar que `int` redondee.** `int(3.9)` da 3. Para redondear se usa `round`.
+- **Usar `int` con un texto con decimales.** `int("3.5")` falla. Si el dato puede tener decimales, usa `float`.
+- **Usar `+` para unir un texto y un número.** `"Total: " + 5` falla; se convierte con `str(5)` o se usan comas en `print`.
+:::
+
+## En la práctica
+
+:::practica
+Todo dato que llega de fuera del programa, desde el teclado o desde un archivo, llega como texto y hay que convertirlo antes de calcular. Por eso las conversiones aparecen en casi todos los programas. Si el usuario escribe algo que no es un número, el programa se detiene con `ValueError`; en la Unidad 7 vas a ver cómo atrapar ese tipo de errores sin que el programa se caiga.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+¿Qué muestra este programa?
+
+```python
+print(int(3.9))
+print(float("2.5"))
+print(str(7) + "0")
+```
+
+:::solucion
+**Paso 1.** `int(3.9)` corta los decimales: `3`.
+
+**Paso 2.** `float("2.5")` convierte el texto en el número 2.5.
+
+**Paso 3.** `str(7)` es el texto `"7"`, y `+` lo pega con `"0"`: `70`, que es texto, no setenta.
+
+**Comprobación.** Si fuera `7 + 0`, con números, saldría `7`.
+
+**Respuesta:**
+
+```salida
+3
+2.5
+70
+```
+:::
+
+### Ejercicio 2 (nivel 2)
+
+Este programa tiene un error a propósito.
+
+```python
+valor = int("3.5")
+print(valor)
+```
+
+```salida
+ValueError: invalid literal for int() with base 10: '3.5'
+```
+
+a) ¿Qué dice el mensaje?
+
+b) Corrígelo para que muestre la parte entera del número, `3`.
+
+:::solucion
+**Paso 1 (literal a).** El mensaje dice que `'3.5'` no es la escritura de un entero en base 10: `int` no acepta un texto con decimales.
+
+**Paso 2 (literal b).** Se convierte primero a flotante, que sí acepta decimales, y después a entero, que corta:
+
+```python
+valor = int(float("3.5"))
+print(valor)
+```
+
+```salida
+3
+```
+
+**Comprobación.** `float("3.5")` da 3.5 y `int(3.5)` da 3.
+
+**Respuesta:** a) que `'3.5'` no es un entero. b) `int(float("3.5"))`.
+:::
+
+### Ejercicio 3 (nivel 3)
+
+Escribe un programa que pida una temperatura en grados Celsius y la muestre en Fahrenheit, con $F = \dfrac{9}{5}C + 32$. Debe funcionar así con 25 y con −40:
+
+```salida
+Temperatura en °C: 25
+77.0
+```
+
+```salida
+Temperatura en °C: -40
+-40.0
+```
+
+:::solucion
+**Paso 1.** La temperatura puede tener decimales: `float(input(...))`.
+
+**Paso 2.** La fórmula, con la multiplicación y la división antes de la suma:
+
+```python
+celsius = float(input("Temperatura en °C: "))
+fahrenheit = celsius * 9 / 5 + 32
+print(fahrenheit)
+```
+
+```salida
+Temperatura en °C: 25
+77.0
+```
+
+**Comprobación.** Con −40:
+
+```python
+celsius = float(input("Temperatura en °C: "))
+fahrenheit = celsius * 9 / 5 + 32
+print(fahrenheit)
+```
+
+```salida
+Temperatura en °C: -40
+-40.0
+```
+
+A mano: $\dfrac{9}{5} \cdot 25 + 32 = 45 + 32 = 77$ y $\dfrac{9}{5} \cdot (-40) + 32 = -72 + 32 = -40$. A −40 las dos escalas coinciden.
+
+**Respuesta:** el programa de tres líneas de arriba.
+:::
+
+## Resumen
+
+- `int`, `float`, `str` y `bool` convierten un valor al tipo que nombran.
+- `int` corta los decimales, no redondea.
+- Una conversión sin sentido, como `int("hola")`, falla con `ValueError`.
+- Para hacer cuentas con lo que escribe el usuario: `float(input("..."))` o `int(input("..."))`.
+- `bool` da `False` con 0 y con el texto vacío, y `True` con todo lo demás.

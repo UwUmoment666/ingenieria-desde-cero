@@ -1,0 +1,152 @@
+# Materiales ferromagnéticos
+
+En la lección anterior, los materiales eran lineales: $\vec{B} = \mu\,\vec{H}$ con un $\mu$ fijo. Los ferromagnéticos, como el hierro, son los que de verdad se usan en motores, transformadores e imanes, y no son lineales. Aquí ves cómo se describen y por qué un imán se queda magnetizado.
+
+## La idea
+
+En un ferromagnético, los átomos vecinos ya están alineados entre sí en zonas pequeñas, llamadas dominios. Sin campo, cada dominio apunta a un lado distinto y se cancelan. Al aplicar un campo, los dominios que apuntan a favor crecen y los demás se achican, y la magnetización sube muy rápido. Cuando casi todos apuntan a favor, ya no hay más que alinear: el material se satura.
+
+Al quitar el campo, los dominios no vuelven del todo a como estaban. Queda una magnetización: así se hace un imán. Para borrarla hay que aplicar un campo en contra.
+
+:::analogia
+Piensa en un camino de tierra que se pisa todos los días. Cuanto más se pisa, más marcado queda, hasta que ya no se marca más. Si dejan de pisarlo, la huella no desaparece sola: hay que rellenarla a propósito.
+:::
+
+## Cómo se escribe
+
+### La curva de magnetización
+
+Se dibuja $B$ contra $H$ partiendo de un material sin magnetizar. Al principio sube despacio, después muy rápido y al final se aplana, en la saturación. No es una recta, así que $\mu$ no es un número fijo. En cada punto se puede calcular
+
+$$ \mu_r = \frac{B}{\mu_0\,H} $$
+
+que es grande en la parte empinada y baja cerca de la saturación. Los datos de la curva se dan siempre como "Supón que".
+
+![Curva de magnetización](fig-materiales-ferromagneticos-01.svg)
+<!-- FIGURA:
+Tipo: gráfica de una curva.
+Elementos: eje horizontal de 0 a 2000, con marcas en 0, 500, 1000, 1500 y 2000; eje vertical de 0 a 1.6, con marcas en 0, 0.4, 0.8, 1.2 y 1.6. Una curva de línea continua que sale de (0, 0), sube con poca pendiente al principio, se empina mucho, pasa por (200, 1.0), se curva y sigue casi plana hasta (2000, 1.5). Un punto negro pequeño en (200, 1.0) y otro en (2000, 1.5).
+Valores: las marcas de los ejes llevan sus números.
+Flechas: ninguna.
+Etiquetas: debajo del eje horizontal, "H (A/m)"; encima del eje vertical, en horizontal, "B (T)". Junto a la parte plana, "saturación".
+-->
+
+### El lazo de histéresis
+
+Si después de saturar el material se baja $H$ hasta cero, $B$ no vuelve a cero: queda la remanencia, $B_{\text{r}}$. Para que $B$ llegue a cero hay que aplicar un $H$ en contra, el campo coercitivo, $H_{\text{c}}$. Si se sigue hasta saturar al revés y se vuelve, el camino forma un lazo cerrado: el lazo de histéresis.
+
+### La energía de cada ciclo
+
+Cada vez que se recorre el lazo completo, el material gasta una energía por metro cúbico igual al área encerrada por el lazo en la gráfica de $B$ contra $H$. La unidad sale de multiplicar A/m por T, que da J/m³: joules por metro cúbico. Esa energía se vuelve calor. Si el ciclo se repite, por ejemplo 60 ciclos por segundo, la potencia por metro cúbico es el área por 60.
+
+Un material blando tiene un lazo delgado, con $H_{\text{c}}$ pequeño: gasta poco en cada ciclo y sirve para transformadores. Un material duro tiene un lazo ancho, con $H_{\text{c}}$ grande: cuesta mucho borrarle la magnetización y sirve para imanes.
+
+![Lazo de histéresis](fig-materiales-ferromagneticos-02.svg)
+<!-- FIGURA:
+Tipo: gráfica de una curva cerrada.
+Elementos: ejes que se cruzan en el centro: el horizontal de −100 a 100, con marcas en −100, −50, 0, 50 y 100; el vertical de −1.6 a 1.6, con marcas en −1.2, 0 y 1.2. Una curva cerrada de línea continua con forma de S estirada: la rama de bajada pasa por (0, 1.2) y por (−50, 0); la de subida pasa por (0, −1.2) y por (50, 0). Arriba a la derecha y abajo a la izquierda las dos ramas se juntan en punta. Una punta de flecha en la rama de bajada, hacia la izquierda, y otra en la de subida, hacia la derecha.
+Valores: las marcas de los ejes llevan sus números.
+Flechas: las dos puntas en la curva, como se dijo.
+Etiquetas: debajo del eje horizontal, "H (A/m)"; encima del vertical, en horizontal, "B (T)". Junto al punto (0, 1.2), "B_r", con r como subíndice. Junto al punto (−50, 0), "−H_c", con c como subíndice.
+-->
+
+:::idea
+En un ferromagnético, $B$ no es proporcional a $H$: la curva se satura y $\mu_r = \dfrac{B}{\mu_0\,H}$ cambia de un punto a otro. El lazo de histéresis deja una remanencia $B_{\text{r}}$ y pide un campo coercitivo $H_{\text{c}}$ para borrarla. Cada ciclo gasta una energía por metro cúbico igual al área del lazo, en J/m³.
+:::
+
+## Ejemplo guiado
+
+### Ejemplo 1. La permeabilidad cambia
+
+**Enunciado.** Supón que la curva de un material pasa por $B = 1.0$ T con $H = 200$ A/m y por $B = 1.5$ T con $H = 2000$ A/m. Calcula $\mu_r$ en los dos puntos.
+
+**Paso 1.** $\mu_r = \dfrac{1.0}{1.257 \times 10^{-6} \cdot 200} \approx 3978$.
+
+**Paso 2.** $\mu_r = \dfrac{1.5}{1.257 \times 10^{-6} \cdot 2000} \approx 597$.
+
+**Comprobación.** Para subir de 1.0 a 1.5 T hizo falta diez veces más $H$: cerca de la saturación, el material ya casi no ayuda.
+
+**Respuesta:** $\boxed{\mu_r \approx 3978}$ a 1.0 T y $\boxed{\mu_r \approx 597}$ a 1.5 T.
+
+### Ejemplo 2. La energía del lazo
+
+**Enunciado.** Supón un lazo idealizado como un rectángulo, de $-50$ a $50$ A/m y de $-1.2$ a $1.2$ T. Calcula la energía por metro cúbico de cada ciclo, la potencia por metro cúbico a 60 ciclos por segundo y la potencia en un núcleo de 1 litro.
+
+**Paso 1. El área:** $(50 + 50) \cdot (1.2 + 1.2) = 100 \cdot 2.4 = 240$ J/m³.
+
+**Paso 2. A 60 ciclos por segundo:** $240 \cdot 60 = 14\,400$ W/m³ $= 14.4$ kW/m³.
+
+**Paso 3. En 1 litro,** $10^{-3}$ m³: $14.4$ W.
+
+**Comprobación.** Las unidades: A/m por T da J/m³, y J/m³ por ciclos por segundo da W/m³.
+
+**Respuesta:** $\boxed{240\ \text{J/m}^3}$ por ciclo, $\boxed{14.4\ \text{kW/m}^3}$ y $\boxed{14.4\ \text{W}}$ en el núcleo.
+
+## Errores comunes
+
+:::cuidado
+- **Usar un solo $\mu_r$ para todo el rango.** En un ferromagnético, $\mu_r$ depende de en qué punto de la curva estés.
+- **Pensar que al quitar la corriente el campo vuelve a cero.** Queda la remanencia.
+- **Confundir remanencia con saturación.** La saturación es el máximo de $B$; la remanencia es lo que queda con $H = 0$.
+- **Olvidar las unidades del área del lazo.** A/m por T da J/m³, energía por metro cúbico en cada ciclo.
+:::
+
+## En la práctica
+
+:::practica
+Los núcleos de los transformadores se hacen con materiales blandos, de lazo delgado, porque recorren el lazo muchas veces por segundo y cada vuelta se vuelve calor. Los imanes de los parlantes y de los motores pequeños se hacen con materiales duros, de lazo ancho, para que no pierdan su magnetización con facilidad.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+Supón que en un punto de la curva de un material, $B = 0.8$ T con $H = 100$ A/m. Calcula $\mu_r$.
+
+:::solucion
+**Paso 1.** $\mu_r = \dfrac{0.8}{1.257 \times 10^{-6} \cdot 100} \approx 6364$.
+
+**Comprobación.** $6364 \cdot 1.257 \times 10^{-6} \cdot 100 \approx 0.800$ T.
+
+**Respuesta:** $\boxed{\mu_r \approx 6364}$
+:::
+
+### Ejercicio 2 (nivel 2)
+
+Un toroide de 200 vueltas tiene un núcleo con la curva del ejemplo 1 y un radio medio de 50 mm. ¿Qué corriente hace falta para tener 1.0 T en el radio medio? ¿Y para 1.5 T?
+
+:::solucion
+**Paso 1. Para 1.0 T,** la curva pide $H = 200$ A/m. Con Ampère: $N\,I = H \cdot 2\pi r$.
+
+$$ I = \frac{200 \cdot 2\pi \cdot 0.05}{200}\ \text{A} \approx 0.314\ \text{A} $$
+
+**Paso 2. Para 1.5 T,** $H = 2000$ A/m: diez veces más, $I \approx 3.14$ A.
+
+**Comprobación.** Con un núcleo lineal de $\mu_r = 3978$, 3.14 A darían 10 T, algo que este material no alcanza: por eso no se puede usar el $\mu_r$ de un punto en todo el rango.
+
+**Respuesta:** $\boxed{I = 0.314\ \text{A}}$ para 1.0 T y $\boxed{I = 3.14\ \text{A}}$ para 1.5 T.
+:::
+
+### Ejercicio 3 (nivel 3)
+
+Supón dos materiales con lazos idealizados como rectángulos. El blando va de $-50$ a $50$ A/m y de $-1.2$ a $1.2$ T. El duro va de $-50\,000$ a $50\,000$ A/m y de $-1.0$ a $1.0$ T. Calcula la energía por ciclo de cada uno y la potencia por metro cúbico a 60 ciclos por segundo. ¿Cuál sirve para un transformador y cuál para un imán?
+
+:::solucion
+**Paso 1. Blando:** 240 J/m³ por ciclo, del ejemplo 2, y 14.4 kW/m³.
+
+**Paso 2. Duro:** $(100\,000) \cdot (2.0) = 2 \times 10^{5}$ J/m³ por ciclo; a 60 ciclos por segundo, $1.2 \times 10^{7}$ W/m³ $= 12$ MW/m³.
+
+**Paso 3.** El blando gasta unas 833 veces menos: sirve para el núcleo de un transformador. El duro necesita 50 000 A/m en contra para perder su magnetización: sirve para un imán.
+
+**Comprobación.** $\dfrac{2 \times 10^{5}}{240} \approx 833$.
+
+**Respuesta:** blando $\boxed{240\ \text{J/m}^3}$ y $\boxed{14.4\ \text{kW/m}^3}$; duro $\boxed{200\ \text{kJ/m}^3}$ y $\boxed{12\ \text{MW/m}^3}$. El blando, para transformadores; el duro, para imanes.
+:::
+
+## Resumen
+
+- En un ferromagnético, los dominios se alinean con el campo y la magnetización sube rápido hasta saturarse.
+- La curva de $B$ contra $H$ no es una recta: $\mu_r = \dfrac{B}{\mu_0\,H}$ cambia de un punto a otro.
+- Lazo de histéresis: al quitar $H$ queda la remanencia $B_{\text{r}}$; para borrarla hace falta el campo coercitivo $H_{\text{c}}$.
+- Cada ciclo gasta una energía por metro cúbico igual al área del lazo, en J/m³.
+- Materiales blandos para transformadores; duros para imanes.

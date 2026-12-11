@@ -1,0 +1,339 @@
+# Análisis de mallas
+
+El análisis nodal toma como incógnitas los voltajes de los nodos y escribe la ley de corrientes de Kirchhoff. El análisis de mallas hace lo mismo con los papeles cambiados: las incógnitas son corrientes, y la ley que escribes es la de voltajes. Con esas corrientes sale cualquier otra cantidad con la ley de Ohm.
+
+## La idea
+
+Una malla es un lazo que no encierra ningún elemento: cada ventana del dibujo. A cada malla le asignas una corriente que da la vuelta completa a su ventana. Se llama corriente de malla.
+
+Si un resistor está en el borde del circuito, pertenece a una sola malla, y por él pasa la corriente de esa malla. Si está entre dos ventanas, pertenece a dos mallas, y por él pasan las dos corrientes de malla a la vez, una en cada sentido. La corriente del resistor es la diferencia.
+
+Lo demás ya lo sabes hacer. En cada malla escribes la ley de voltajes de Kirchhoff (LVK), con los voltajes de los resistores puestos en función de las corrientes de malla. Sale una ecuación por malla.
+
+:::analogia
+Dos pistas de carreras están pegadas y comparten una recta. En cada pista los corredores dan vueltas en sentido horario, así que en la recta común los de una pista van en un sentido y los de la otra en el contrario. Si por una pista pasan 5 corredores por minuto y por la otra 2, por la recta común el paso neto es de 3 por minuto, en el sentido de la primera. Cada pista hace el papel de una malla, y la recta común hace el papel del resistor compartido.
+:::
+
+![Un circuito con una fuente de voltaje y tres resistores, con las corrientes de malla I_1 e I_2 dibujadas dentro de sus dos ventanas](fig-analisis-de-mallas-01.svg)
+<!-- FIGURA:
+Tipo: circuito rectangular con dos ventanas, con un arco de corriente de malla dentro de cada ventana. Mide 340 unidades de ancho. No lleva flechas de corriente encima de los cables, letras de nodos, símbolo del nodo de referencia ni signos de polaridad fuera de la fuente.
+Elementos: cuatro elementos. En el lado izquierdo del rectángulo, una fuente de voltaje independiente vertical (círculo con el signo + dentro, en su mitad superior, y el signo − dentro, en su mitad inferior). En el lado superior, un solo resistor horizontal (zigzag), R_1, en la mitad izquierda; la mitad derecha del lado superior es cable recto, sin elementos. En el centro, un resistor vertical, R_2, que va del lado superior al lado inferior y divide el rectángulo en dos ventanas. En el lado derecho, un resistor vertical, R_3. El lado inferior es un cable recto, sin elementos. Uniones: el extremo superior de la fuente se une con un cable, pasando por la esquina superior izquierda, al extremo izquierdo de R_1. El extremo derecho de R_1 llega a un punto negro de unión, situado en el lado superior, en la misma vertical que R_2. De ese punto negro salen dos tramos de cable: uno hacia abajo, hasta el extremo superior de R_2, y otro hacia la derecha, que sigue por el lado superior, pasa por la esquina superior derecha y baja hasta el extremo superior de R_3. El extremo inferior de R_3, el extremo inferior de R_2 y el extremo inferior de la fuente se unen por el cable inferior, que va de la esquina inferior izquierda a la esquina inferior derecha y tiene un punto negro de unión donde llega R_2. Hay dos puntos negros en total, los dos en la misma vertical que R_2.
+Valores: la fuente lleva a su izquierda el rótulo "V_s", donde la V es una letra de cantidad y la s es un subíndice. "R_1" debajo de su resistor. "R_2" a la derecha de su resistor, a la altura del tercio superior del resistor, para que no toque el arco de la ventana derecha, y "R_3" a la derecha del suyo, a la altura de la mitad del resistor. En los tres resistores, el número es un subíndice. Ningún resistor lleva valor en ohmios.
+Flechas: dos arcos de corriente de malla, uno centrado dentro de cada ventana. Cada uno es un arco de línea continua, casi un círculo completo, con una punta de flecha en su extremo, que gira en sentido horario. No tocan ningún elemento, cable ni rótulo. El arco de la ventana izquierda lleva en su centro el rótulo "I_1" y el de la ventana derecha lleva en su centro el rótulo "I_2": la I es una letra de cantidad y el número es un subíndice. No hay flechas encima de los cables.
+Etiquetas: ninguna más. Las ventanas no llevan los textos "malla 1" ni "malla 2": el rótulo de cada arco hace ese papel.
+-->
+
+## Cómo se escribe
+
+Las mallas se numeran de izquierda a derecha, y la corriente de la malla 1 se escribe $I_1$. En la figura se dibuja como un arco dentro de su ventana. Todas se toman en sentido horario. Si una corriente de malla en realidad gira al revés, su valor sale negativo.
+
+En esta lección, $I_1$ e $I_2$ son siempre corrientes de malla, no las corrientes de $R_1$ y $R_2$. La corriente de un resistor se dice con palabras o se escribe con las corrientes de malla.
+
+El método se llama análisis de mallas, y también lo verás como método de mallas o método de las corrientes de malla.
+
+### La corriente de un resistor
+
+Mira la figura. $R_1$ y $R_3$ están en el borde. Por $R_1$ pasa $I_1$, hacia la derecha, y por $R_3$ pasa $I_2$, hacia abajo.
+
+$R_2$ es compartido. $I_1$ pasa por él hacia abajo e $I_2$ pasa hacia arriba. Su corriente hacia abajo, que es el sentido de la malla 1, es $I_1 - I_2$. Su corriente hacia arriba, que es el sentido de la malla 2, es $I_2 - I_1$. Va primero la corriente de la malla desde la que miras.
+
+### El voltaje que baja en un resistor
+
+Recorres la malla 1 en el sentido de su corriente. Al pasar por un resistor, el voltaje baja, y la ley de Ohm dice cuánto. En el resistor compartido:
+
+$$ V = R \cdot (I_1 - I_2) $$
+
+- $V$ es el voltaje que baja en el resistor al recorrer la malla 1, en voltios (V).
+- $R$ es la resistencia, en ohmios (Ω).
+- $I_1$ es la corriente de la malla donde escribes la ecuación, en amperios (A).
+- $I_2$ es la corriente de la malla que está al otro lado del resistor, en amperios (A).
+
+Si el resistor es solo de la malla 1, no hay nada al otro lado y el voltaje que baja es $R \cdot I_1$.
+
+En la LVK con signos, los voltajes que bajan cuentan como positivos y la suma da cero. Así que en cada malla sumas un término de estos por cada resistor, siempre con la corriente de la propia malla primero.
+
+Una fuente de voltaje pone su valor directamente. Lleva el signo del terminal por donde el recorrido entra a ella: signo − si entras por el terminal −, porque ahí el voltaje sube, y signo + si entras por el terminal +.
+
+:::idea
+Análisis de mallas: le pones a cada malla una corriente en sentido horario y escribes la LVK en cada una. El voltaje que baja en un resistor al recorrer la malla 1 es $R \cdot (I_1 - I_2)$, o $R \cdot I_1$ si el resistor es solo de esa malla.
+:::
+
+### Los pasos
+
+1. Numera las mallas y dibuja su corriente en sentido horario.
+2. Anota las corrientes de malla que ya conoces. Una fuente de corriente que está en el borde, en una sola malla, fija la corriente de esa malla. Si su flecha va en el sentido de la malla, la corriente de malla es el valor de la fuente. Si va en contra, lleva signo menos: una fuente de 3 mA con la flecha en contra de la malla 2 da $I_2 = -3\ \text{mA}$. En esa malla no escribes ecuación.
+3. En cada malla de corriente desconocida, escribe la LVK con los voltajes que bajan.
+4. Resuelve las ecuaciones. Hay tantas como incógnitas.
+5. Con las corrientes de malla, calcula lo que te pidan.
+
+Una fuente de corriente que está entre dos mallas no encaja en el paso 2. Ese caso es el tema de la lección siguiente.
+
+## Ejemplo guiado
+
+### Ejemplo 1. El mismo circuito, con el otro método
+
+**Enunciado.** Vuelve al circuito de la primera figura. La fuente es de 20 V, $R_1$ es de 2 kΩ, $R_2$ es de 4 kΩ y $R_3$ es de 12 kΩ. Calcula $I_1$ e $I_2$.
+
+**Paso 1. Dibuja las corrientes de malla.** Ya están en la figura. No hay fuentes de corriente, así que las dos son incógnitas.
+
+**Paso 2. Escribe la LVK en la malla 1.** Empieza abajo a la izquierda y recorre en sentido horario. Entras a la fuente por su terminal −: va con signo −. Después pasas por $R_1$, que es solo de esta malla, y por $R_2$, que tiene al otro lado la malla 2.
+
+$$ -20\ \text{V} + 2\ \text{k}\Omega \cdot I_1 + 4\ \text{k}\Omega \cdot (I_1 - I_2) = 0\ \text{V} $$
+
+**Paso 3. Ordénala.** Escribe la ecuación solo con los números. Con las resistencias en kiloohmios y las corrientes en miliamperios, cada término sale en voltios.
+
+$$ -20 + 2\,I_1 + 4 \cdot (I_1 - I_2) = 0 $$
+
+Abre el paréntesis, junta términos y pasa el 20 al otro lado. Todo se puede dividir entre 2:
+
+$$ 6\,I_1 - 4\,I_2 = 20 \qquad 3\,I_1 - 2\,I_2 = 10 $$
+
+**Paso 4. Escribe la LVK en la malla 2.** Pasas por $R_2$ hacia arriba y por $R_3$ hacia abajo. Ahora la malla propia es la 2, así que el término de $R_2$ empieza por $I_2$.
+
+$$ 4\ \text{k}\Omega \cdot (I_2 - I_1) + 12\ \text{k}\Omega \cdot I_2 = 0\ \text{V} $$
+
+**Paso 5. Ordénala.** Solo con los números, abre el paréntesis y junta términos:
+
+$$ -4\,I_1 + 16\,I_2 = 0 \qquad I_1 = 4\,I_2 $$
+
+**Paso 6. Resuelve.** Cambia $I_1$ por $4\,I_2$ en la ecuación del paso 3:
+
+$$ 3 \cdot (4\,I_2) - 2\,I_2 = 10 \qquad 10\,I_2 = 10 \qquad I_2 = 1\ \text{mA} $$
+
+Y entonces $I_1 = 4 \cdot 1\ \text{mA} = 4\ \text{mA}$.
+
+**Comprobación.** Este circuito es el del ejemplo 1 de la lección "Análisis nodal", donde el nodo de arriba de $R_2$ salió a 12 V. Aquí, por $R_2$ bajan $4\ \text{mA} - 1\ \text{mA} = 3\ \text{mA}$, y su voltaje es $4\ \text{k}\Omega \cdot 3\ \text{mA} = 12\ \text{V}$. Los dos métodos dan lo mismo.
+
+Las potencias también cuadran. Por la fuente pasa $I_1$, que sale por su terminal +: entrega $20\ \text{V} \cdot 4\ \text{mA} = 80\ \text{mW}$. Los resistores disipan, de $R_1$ a $R_3$:
+
+$$ (4\ \text{mA})^{2} \cdot 2\ \text{k}\Omega = 32\ \text{mW} \qquad (3\ \text{mA})^{2} \cdot 4\ \text{k}\Omega = 36\ \text{mW} \qquad (1\ \text{mA})^{2} \cdot 12\ \text{k}\Omega = 12\ \text{mW} $$
+
+Suman 80 mW.
+
+**Respuesta:** $\boxed{I_1 = 4\ \text{mA}}$ y $\boxed{I_2 = 1\ \text{mA}}$
+
+### Ejemplo 2. Dos fuentes de voltaje
+
+**Enunciado.** En el circuito de la figura, $R_1$ es de 2 kΩ, $R_2$ es de 2 kΩ y $R_3$ es de 4 kΩ. Calcula $I_1$ e $I_2$.
+
+![Un circuito con una fuente de voltaje de 14 V, tres resistores y una fuente de voltaje de 2 V, con las corrientes de malla I_1 e I_2 dibujadas dentro de sus dos ventanas](fig-analisis-de-mallas-02.svg)
+<!-- FIGURA:
+Tipo: circuito rectangular con dos ventanas, con un arco de corriente de malla dentro de cada ventana. Mide 340 unidades de ancho. No lleva flechas de corriente encima de los cables, letras de nodos, símbolo del nodo de referencia ni signos de polaridad fuera de las fuentes.
+Elementos: cinco elementos. En el lado izquierdo del rectángulo, una fuente de voltaje independiente vertical (círculo con el signo + dentro, en su mitad superior, y el signo − dentro, en su mitad inferior). En el lado superior hay dos resistores horizontales (zigzag): R_1 en la mitad izquierda y R_3 en la mitad derecha. En el centro, un resistor vertical, R_2, que va del lado superior al lado inferior y divide el rectángulo en dos ventanas. En el lado derecho del rectángulo, otra fuente de voltaje independiente vertical, con la misma polaridad que la primera: el signo + dentro, en su mitad superior, y el signo − dentro, en su mitad inferior. El lado inferior es un cable recto, sin elementos. Uniones: el extremo superior de la fuente de la izquierda se une con un cable, pasando por la esquina superior izquierda, al extremo izquierdo de R_1. El extremo derecho de R_1, el extremo izquierdo de R_3 y el extremo superior de R_2 se unen en un punto negro de unión, situado en el lado superior, en la misma vertical que R_2. El extremo derecho de R_3 se une con un cable, pasando por la esquina superior derecha, al extremo superior de la fuente de la derecha. Los extremos inferiores de las dos fuentes y de R_2 se unen por el cable inferior, que va de la esquina inferior izquierda a la esquina inferior derecha y tiene un punto negro de unión donde llega R_2. Hay dos puntos negros en total, los dos en la misma vertical que R_2.
+Valores: la fuente de la izquierda lleva a su izquierda el rótulo "14 V". La fuente de la derecha lleva a su derecha el rótulo "2 V". "R_1" y "R_3" debajo de sus resistores, pegados a ellos, sin tocar los arcos. "R_2" a la derecha de su resistor, a la altura del tercio superior del resistor, para que no toque el arco de la ventana derecha. En los tres resistores, el número es un subíndice. Ningún resistor lleva su valor en ohmios en la figura: los valores están en el enunciado.
+Flechas: dos arcos de corriente de malla, uno centrado dentro de cada ventana. Cada uno es un arco de línea continua, casi un círculo completo, con una punta de flecha en su extremo, que gira en sentido horario. No tocan ningún elemento, cable ni rótulo. El arco de la ventana izquierda lleva en su centro el rótulo "I_1" y el de la ventana derecha lleva en su centro el rótulo "I_2": la I es una letra de cantidad y el número es un subíndice. No hay flechas encima de los cables.
+Etiquetas: ninguna más. Las ventanas no llevan los textos "malla 1" ni "malla 2".
+-->
+
+**Paso 1. Escribe la LVK en la malla 1.** Entras a la fuente de 14 V por su terminal −: va con signo −. $R_1$ es solo de esta malla y $R_2$ tiene al otro lado la malla 2.
+
+$$ -14\ \text{V} + 2\ \text{k}\Omega \cdot I_1 + 2\ \text{k}\Omega \cdot (I_1 - I_2) = 0\ \text{V} $$
+
+**Paso 2. Ordénala.** Solo con los números, abre el paréntesis, junta términos y pasa el 14 al otro lado. Todo se puede dividir entre 2:
+
+$$ 4\,I_1 - 2\,I_2 = 14 \qquad 2\,I_1 - I_2 = 7 $$
+
+**Paso 3. Escribe la LVK en la malla 2.** Pasas por $R_2$ hacia arriba, por $R_3$ hacia la derecha y bajas por la fuente de 2 V. A esa fuente entras por su terminal +: va con signo +.
+
+$$ 2\ \text{k}\Omega \cdot (I_2 - I_1) + 4\ \text{k}\Omega \cdot I_2 + 2\ \text{V} = 0\ \text{V} $$
+
+**Paso 4. Ordénala.** Solo con los números, abre el paréntesis, junta términos y pasa el 2 al otro lado, con $I_1$ primero:
+
+$$ -2\,I_1 + 6\,I_2 = -2 $$
+
+**Paso 5. Suma las dos ecuaciones.** Una tiene $2\,I_1$ y la otra $-2\,I_1$, así que al sumar lado con lado $I_1$ desaparece:
+
+$$ -I_2 + 6\,I_2 = 7 - 2 \qquad 5\,I_2 = 5 \qquad I_2 = 1\ \text{mA} $$
+
+**Paso 6. Vuelve por la otra incógnita.** Pon $I_2 = 1$ en la ecuación del paso 2:
+
+$$ 2\,I_1 - 1 = 7 \qquad 2\,I_1 = 8 \qquad I_1 = 4\ \text{mA} $$
+
+**Comprobación.** Primero, la ecuación que no usaste en el paso 6, la del paso 4: $-2 \cdot 4 + 6 \cdot 1 = -2$. Se cumple.
+
+Después, las potencias. Por la fuente de 14 V pasa $I_1$, que sale por su terminal +: entrega $14\ \text{V} \cdot 4\ \text{mA} = 56\ \text{mW}$. Por la fuente de 2 V pasa $I_2$, que entra por su terminal +: absorbe $2\ \text{V} \cdot 1\ \text{mA} = 2\ \text{mW}$. Por $R_2$ bajan 3 mA. Los resistores disipan, de $R_1$ a $R_3$:
+
+$$ (4\ \text{mA})^{2} \cdot 2\ \text{k}\Omega = 32\ \text{mW} \qquad (3\ \text{mA})^{2} \cdot 2\ \text{k}\Omega = 18\ \text{mW} \qquad (1\ \text{mA})^{2} \cdot 4\ \text{k}\Omega = 4\ \text{mW} $$
+
+$$ 32\ \text{mW} + 18\ \text{mW} + 4\ \text{mW} + 2\ \text{mW} = 56\ \text{mW} $$
+
+**Respuesta:** $\boxed{I_1 = 4\ \text{mA}}$ y $\boxed{I_2 = 1\ \text{mA}}$
+
+## Errores comunes
+
+:::cuidado
+- **Invertir la resta.** En la ecuación de la malla 1, el resistor compartido pone $R \cdot (I_1 - I_2)$. En la de la malla 2, el mismo resistor pone $R \cdot (I_2 - I_1)$. Siempre va primero la corriente de la malla donde estás escribiendo.
+- **Tratar un resistor compartido como si fuera de una sola malla.** Por él pasan las dos corrientes de malla. Si escribes solo $R \cdot I_1$, te falta la mitad.
+- **Equivocar el signo de una fuente de voltaje.** Mira por qué terminal entras al recorrer la malla. Si entras por el −, va con signo −. Si entras por el +, con signo +.
+- **Confundir la corriente de malla con la de un resistor.** Solo coinciden en los resistores del borde. En uno compartido, la corriente es la diferencia de las dos.
+- **Escribir una ecuación en una malla de corriente conocida.** Si una fuente de corriente ya fija la corriente de la malla, esa corriente es un dato. Además, el voltaje de esa fuente no lo conoces, y no podrías escribir su término.
+- **Mezclar unidades.** Si las resistencias van en kiloohmios, las corrientes van en miliamperios.
+:::
+
+## En la práctica
+
+:::practica
+Una corriente de malla es una herramienta de cálculo. En un cable del borde coincide con la corriente que pasa por él. En una rama compartida, lo que pasa de verdad es la diferencia de las dos corrientes de malla.
+
+Este método solo sirve si el circuito se puede dibujar en un plano sin que se crucen cables, porque de ahí salen las ventanas. Todos los circuitos de estas lecciones se pueden dibujar así.
+
+En la lección siguiente verás qué hacer cuando una fuente de corriente está entre dos mallas. Ese caso se resuelve con una supermalla.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+Vuelve al circuito de la primera figura de la lección. Supón que $I_1 = 5\ \text{mA}$, $I_2 = 2\ \text{mA}$ y que $R_2$ es de 3 kΩ.
+
+a) Calcula la corriente que pasa por $R_2$ hacia abajo, que es el sentido de la malla 1.
+
+b) Calcula el voltaje de $R_2$.
+
+c) Calcula la corriente que pasa por $R_2$ hacia arriba, que es el sentido de la malla 2, y di qué significa su signo.
+
+:::solucion
+**Paso 1.** Para el literal a), miras desde la malla 1, así que su corriente va primero.
+
+$$ I_1 - I_2 = 5\ \text{mA} - 2\ \text{mA} = 3\ \text{mA} $$
+
+**Paso 2.** Para el literal b), usa la ley de Ohm con esa corriente. Kiloohmios por miliamperios da voltios.
+
+$$ V = R_2 \cdot (I_1 - I_2) = 3\ \text{k}\Omega \cdot 3\ \text{mA} = 9\ \text{V} $$
+
+La corriente real baja por $R_2$, así que el terminal + es el de arriba.
+
+**Paso 3.** Para el literal c), miras desde la malla 2.
+
+$$ I_2 - I_1 = 2\ \text{mA} - 5\ \text{mA} = -3\ \text{mA} $$
+
+Es negativa: la corriente real no sube por $R_2$, sino que baja, con 3 mA.
+
+**Comprobación.** Los literales a) y c) describen la misma corriente, vista desde cada malla: 3 mA hacia abajo. Es el caso de la analogía, con 5 y 2 corredores por minuto.
+
+**Respuesta:** a) $\boxed{3\ \text{mA}}$ b) $\boxed{V = 9\ \text{V}}$, con el terminal + arriba c) $\boxed{-3\ \text{mA}}$, la corriente real baja por $R_2$ con 3 mA
+:::
+
+### Ejercicio 2 (nivel 2)
+
+En el circuito de la figura, la fuente de voltaje es de 10 V, la fuente de corriente es de 3 mA, $R_1$ es de 2 kΩ y $R_2$ es de 6 kΩ.
+
+a) Calcula $I_1$.
+
+b) Calcula la corriente que pasa por $R_2$ hacia abajo.
+
+c) Calcula la potencia que absorbe la fuente de corriente.
+
+![Un circuito con una fuente de voltaje de 10 V, dos resistores y una fuente de corriente de 3 mA con la flecha hacia abajo, con las corrientes de malla I_1 e I_2](fig-analisis-de-mallas-e2.svg)
+<!-- FIGURA:
+Tipo: circuito rectangular con dos ventanas, con un arco de corriente de malla dentro de cada ventana. Mide 340 unidades de ancho. No lleva flechas de corriente encima de los cables, letras de nodos, símbolo del nodo de referencia ni signos de polaridad fuera de la fuente de voltaje.
+Elementos: cuatro elementos. En el lado izquierdo del rectángulo, una fuente de voltaje independiente vertical (círculo con el signo + dentro, en su mitad superior, y el signo − dentro, en su mitad inferior). En el lado superior, un solo resistor horizontal (zigzag), R_1, en la mitad izquierda; la mitad derecha del lado superior es cable recto, sin elementos. En el centro, un resistor vertical, R_2, que va del lado superior al lado inferior y divide el rectángulo en dos ventanas. En el lado derecho del rectángulo, una fuente de corriente independiente vertical (círculo con una flecha dentro). El lado inferior es un cable recto, sin elementos. Uniones: el extremo superior de la fuente de voltaje se une con un cable, pasando por la esquina superior izquierda, al extremo izquierdo de R_1. El extremo derecho de R_1 llega a un punto negro de unión, situado en el lado superior, en la misma vertical que R_2. De ese punto negro salen dos tramos de cable: uno hacia abajo, hasta el extremo superior de R_2, y otro hacia la derecha, que sigue por el lado superior, pasa por la esquina superior derecha y baja hasta el extremo superior de la fuente de corriente. Los extremos inferiores de las dos fuentes y de R_2 se unen por el cable inferior, que va de la esquina inferior izquierda a la esquina inferior derecha y tiene un punto negro de unión donde llega R_2. Hay dos puntos negros en total, los dos en la misma vertical que R_2.
+Valores: la fuente de voltaje lleva a su izquierda el rótulo "10 V". La fuente de corriente lleva a su derecha el rótulo "3 mA". "R_1" debajo de su resistor, pegado a él, sin tocar el arco. "R_2" a la derecha de su resistor, a la altura del tercio superior del resistor, para que no toque el arco de la ventana derecha. En los dos resistores, el número es un subíndice. Ningún resistor lleva su valor en ohmios en la figura: los valores están en el enunciado.
+Flechas: tres. La de la fuente de corriente es la que va dentro de su círculo: es vertical y apunta hacia abajo (va en el mismo sentido que el arco de la ventana derecha al pasar por ese lado). Las otras dos son los arcos de corriente de malla, uno centrado dentro de cada ventana: cada uno es un arco de línea continua, casi un círculo completo, con una punta de flecha en su extremo, que gira en sentido horario. No tocan ningún elemento, cable ni rótulo. El arco de la ventana izquierda lleva en su centro el rótulo "I_1" y el de la ventana derecha lleva en su centro el rótulo "I_2": la I es una letra de cantidad y el número es un subíndice. No hay flechas encima de los cables.
+Etiquetas: ninguna más. Las ventanas no llevan los textos "malla 1" ni "malla 2".
+-->
+
+:::solucion
+**Paso 1.** Anota lo que conoces. La fuente de corriente está en el borde, solo en la malla 2. La malla 2 pasa por ese lado hacia abajo, y la flecha de la fuente también apunta hacia abajo: $I_2 = 3\ \text{mA}$. La única incógnita es $I_1$.
+
+**Paso 2.** Para el literal a), escribe la LVK en la malla 1. Entras a la fuente de voltaje por su terminal −: va con signo −. $R_1$ es solo de esta malla y $R_2$ tiene al otro lado la malla 2, de 3 mA.
+
+$$ -10\ \text{V} + 2\ \text{k}\Omega \cdot I_1 + 6\ \text{k}\Omega \cdot (I_1 - 3\ \text{mA}) = 0\ \text{V} $$
+
+**Paso 3.** Despeja. Solo con los números, con las resistencias en kiloohmios y las corrientes en miliamperios, cada término sale en voltios.
+
+$$ -10 + 2\,I_1 + 6\,I_1 - 18 = 0 \qquad 8\,I_1 = 28 \qquad I_1 = 3.5\ \text{mA} $$
+
+**Paso 4.** Para el literal b), miras desde la malla 1, que es la que pasa por $R_2$ hacia abajo.
+
+$$ I_1 - I_2 = 3.5\ \text{mA} - 3\ \text{mA} = 0.5\ \text{mA} $$
+
+**Paso 5.** Para el literal c), hace falta el voltaje de la fuente de corriente. Está conectada directamente a $R_2$, así que tiene su mismo voltaje. Por $R_2$ baja 0.5 mA: su voltaje es $6\ \text{k}\Omega \cdot 0.5\ \text{mA} = 3\ \text{V}$, con el terminal + arriba. Es lo mismo que dice la LVK en la malla 2: lo que sube en $R_2$ baja en la fuente. La fuente de corriente tiene entonces 3 V, con el + arriba, y su flecha entra por ese terminal. Se cumple la convención pasiva de signos. Voltios por miliamperios da milivatios.
+
+$$ P = 3\ \text{V} \cdot 3\ \text{mA} = 9\ \text{mW} $$
+
+Es positiva: la fuente de corriente absorbe potencia.
+
+**Comprobación.** Por la fuente de voltaje pasa $I_1$, que sale por su terminal +: entrega $10\ \text{V} \cdot 3.5\ \text{mA} = 35\ \text{mW}$. Los resistores disipan:
+
+$$ (3.5\ \text{mA})^{2} \cdot 2\ \text{k}\Omega = 24.5\ \text{mW} \qquad (0.5\ \text{mA})^{2} \cdot 6\ \text{k}\Omega = 1.5\ \text{mW} $$
+
+$$ 24.5\ \text{mW} + 1.5\ \text{mW} + 9\ \text{mW} = 35\ \text{mW} $$
+
+**Respuesta:** a) $\boxed{I_1 = 3.5\ \text{mA}}$ b) $\boxed{0.5\ \text{mA}}$ c) $\boxed{P = 9\ \text{mW}}$, la fuente de corriente absorbe 9 mW
+:::
+
+### Ejercicio 3 (nivel 3)
+
+En el circuito de la figura, la fuente de voltaje es de 30 V, la fuente de corriente es de 4 mA, $R_1$ es de 2 kΩ, $R_2$ es de 4 kΩ, $R_3$ es de 1 kΩ y $R_4$ es de 3 kΩ.
+
+a) Calcula $I_1$ e $I_2$.
+
+b) Calcula la corriente que pasa por $R_4$ hacia abajo.
+
+![Un circuito con una fuente de voltaje de 30 V, cuatro resistores y una fuente de corriente de 4 mA con la flecha hacia abajo, con las corrientes de malla I_1, I_2 e I_3](fig-analisis-de-mallas-e3.svg)
+<!-- FIGURA:
+Tipo: circuito rectangular con tres ventanas, con un arco de corriente de malla dentro de cada ventana. Mide 340 unidades de ancho. Los cuatro elementos verticales se reparten a lo ancho con la misma separación. No lleva flechas de corriente encima de los cables, letras de nodos, símbolo del nodo de referencia ni signos de polaridad fuera de la fuente de voltaje.
+Elementos: seis elementos. En el lado izquierdo del rectángulo, una fuente de voltaje independiente vertical (círculo con el signo + dentro, en su mitad superior, y el signo − dentro, en su mitad inferior). En el lado superior hay dos resistores horizontales (zigzag): R_1 en el primer tercio, contando desde la izquierda, y R_3 en el segundo tercio; el último tercio del lado superior es cable recto, sin elementos. Hay dos resistores verticales, que van del lado superior al lado inferior: R_2, entre el primer tercio y el segundo, y R_4, entre el segundo tercio y el tercero. En el lado derecho del rectángulo, una fuente de corriente independiente vertical (círculo con una flecha dentro). El lado inferior es un cable recto, sin elementos. Uniones: el extremo superior de la fuente de voltaje se une con un cable, pasando por la esquina superior izquierda, al extremo izquierdo de R_1. El extremo derecho de R_1, el extremo izquierdo de R_3 y el extremo superior de R_2 se unen en un primer punto negro de unión, situado en el lado superior, en la misma vertical que R_2. El extremo derecho de R_3 llega a un segundo punto negro de unión, situado en el lado superior, en la misma vertical que R_4. De ese segundo punto salen otros dos tramos de cable: uno hacia abajo, hasta el extremo superior de R_4, y otro hacia la derecha, que sigue por el lado superior, pasa por la esquina superior derecha y baja hasta el extremo superior de la fuente de corriente. Los extremos inferiores de la fuente de voltaje, de R_2, de R_4 y de la fuente de corriente se unen todos por el cable inferior, que va de la esquina inferior izquierda a la esquina inferior derecha y tiene dos puntos negros de unión: uno donde llega R_2 y otro donde llega R_4. Hay cuatro puntos negros en total: dos arriba y dos abajo.
+Valores: la fuente de voltaje lleva a su izquierda el rótulo "30 V". La fuente de corriente lleva a su derecha el rótulo "4 mA". "R_1" y "R_3" debajo de sus resistores, pegados a ellos, sin tocar los arcos. "R_2" y "R_4" a la derecha de los suyos, a la altura del tercio superior de cada resistor, para que no toquen el arco de la ventana que tienen a su derecha. En los cuatro resistores, el número es un subíndice. Ningún resistor lleva su valor en ohmios en la figura: los valores están en el enunciado.
+Flechas: cuatro. La de la fuente de corriente es la que va dentro de su círculo: es vertical y apunta hacia abajo (va en el mismo sentido que el arco de la ventana derecha al pasar por ese lado). Las otras tres son los arcos de corriente de malla, uno centrado dentro de cada ventana, en la mitad inferior de la ventana si hace falta para no tocar los rótulos: cada uno es un arco de línea continua, casi un círculo completo, con una punta de flecha en su extremo, que gira en sentido horario. No tocan ningún elemento, cable ni rótulo. De izquierda a derecha, llevan en su centro los rótulos "I_1", "I_2" e "I_3": la I es una letra de cantidad y el número es un subíndice. No hay flechas encima de los cables.
+Etiquetas: ninguna más. Las ventanas no llevan los textos "malla 1", "malla 2" ni "malla 3".
+-->
+
+:::solucion
+**Paso 1.** Anota lo que conoces. La fuente de corriente está en el borde, solo en la malla 3, y su flecha va en el sentido de esa malla: $I_3 = 4\ \text{mA}$. Las incógnitas son $I_1$ e $I_2$.
+
+**Paso 2.** Escribe la LVK en la malla 1. Entras a la fuente de voltaje por su terminal −. $R_1$ es solo de esta malla y $R_2$ tiene al otro lado la malla 2.
+
+$$ -30\ \text{V} + 2\ \text{k}\Omega \cdot I_1 + 4\ \text{k}\Omega \cdot (I_1 - I_2) = 0\ \text{V} $$
+
+**Paso 3.** Ordénala. Solo con los números, con las resistencias en kiloohmios y las corrientes en miliamperios, cada término sale en voltios. Abre el paréntesis, junta términos y pasa el 30 al otro lado. Todo se puede dividir entre 2:
+
+$$ 6\,I_1 - 4\,I_2 = 30 \qquad 3\,I_1 - 2\,I_2 = 15 $$
+
+**Paso 4.** Escribe la LVK en la malla 2. Tiene tres resistores: $R_2$, con la malla 1 al otro lado, $R_3$, que es solo de esta malla, y $R_4$, con la malla 3 al otro lado, de 4 mA.
+
+$$ 4\ \text{k}\Omega \cdot (I_2 - I_1) + 1\ \text{k}\Omega \cdot I_2 + 3\ \text{k}\Omega \cdot (I_2 - 4\ \text{mA}) = 0\ \text{V} $$
+
+**Paso 5.** Ordénala. Solo con los números, abre los paréntesis:
+
+$$ 4\,I_2 - 4\,I_1 + I_2 + 3\,I_2 - 12 = 0 $$
+
+Junta términos y pasa el 12 al otro lado, con $I_1$ primero. Todo se puede dividir entre 4:
+
+$$ -4\,I_1 + 8\,I_2 = 12 \qquad -I_1 + 2\,I_2 = 3 $$
+
+**Paso 6.** Suma las ecuaciones de los pasos 3 y 5. Una tiene $-2\,I_2$ y la otra $2\,I_2$, así que $I_2$ desaparece:
+
+$$ 3\,I_1 - I_1 = 15 + 3 \qquad 2\,I_1 = 18 \qquad I_1 = 9\ \text{mA} $$
+
+**Paso 7.** Vuelve por la otra incógnita. Pon $I_1 = 9$ en la ecuación del paso 5:
+
+$$ -9 + 2\,I_2 = 3 \qquad 2\,I_2 = 12 \qquad I_2 = 6\ \text{mA} $$
+
+**Paso 8.** Para el literal b), la malla que pasa por $R_4$ hacia abajo es la 2, así que su corriente va primero.
+
+$$ I_2 - I_3 = 6\ \text{mA} - 4\ \text{mA} = 2\ \text{mA} $$
+
+**Comprobación.** Primero, la ecuación que no usaste en el paso 7, la del paso 3: $3 \cdot 9 - 2 \cdot 6 = 27 - 12 = 15$. Se cumple.
+
+Después, las potencias. Por la fuente de voltaje pasa $I_1$, que sale por su terminal +: entrega $30\ \text{V} \cdot 9\ \text{mA} = 270\ \text{mW}$. Por $R_2$ bajan $9\ \text{mA} - 6\ \text{mA} = 3\ \text{mA}$. Los cuatro resistores disipan, de $R_1$ a $R_4$:
+
+$$ (9\ \text{mA})^{2} \cdot 2\ \text{k}\Omega = 162\ \text{mW} \qquad (3\ \text{mA})^{2} \cdot 4\ \text{k}\Omega = 36\ \text{mW} $$
+
+$$ (6\ \text{mA})^{2} \cdot 1\ \text{k}\Omega = 36\ \text{mW} \qquad (2\ \text{mA})^{2} \cdot 3\ \text{k}\Omega = 12\ \text{mW} $$
+
+La fuente de corriente está conectada directamente a $R_4$, así que tiene su mismo voltaje: $3\ \text{k}\Omega \cdot 2\ \text{mA} = 6\ \text{V}$, con el + arriba, porque la corriente de $R_4$ baja. La flecha de la fuente entra por ese terminal: absorbe $6\ \text{V} \cdot 4\ \text{mA} = 24\ \text{mW}$. Lo que se entrega es lo que se absorbe:
+
+$$ 162\ \text{mW} + 36\ \text{mW} + 36\ \text{mW} + 12\ \text{mW} + 24\ \text{mW} = 270\ \text{mW} $$
+
+**Respuesta:** a) $\boxed{I_1 = 9\ \text{mA}}$ e $\boxed{I_2 = 6\ \text{mA}}$ b) $\boxed{2\ \text{mA}}$
+:::
+
+## Resumen
+
+- Una corriente de malla da la vuelta a su ventana en sentido horario. Hay una por malla, y son las incógnitas.
+- Por un resistor del borde pasa la corriente de su malla. Por uno compartido pasa la diferencia de las dos.
+- El voltaje que baja en un resistor al recorrer la malla 1 es $R \cdot (I_1 - I_2)$, con la corriente de la propia malla primero.
+- En cada malla de corriente desconocida se escribe la LVK con los voltajes que bajan. Una fuente de voltaje lleva el signo del terminal por donde entras.
+- Una fuente de corriente del borde fija la corriente de su malla, y ahí no se escribe ecuación.

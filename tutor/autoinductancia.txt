@@ -1,0 +1,160 @@
+# Autoinductancia
+
+En la lección anterior un enrollado le inducía una fem a otro. Pero el campo de un enrollado también atraviesa sus propias vueltas. Si su corriente cambia, su propio flujo cambia, y aparece en él mismo una fuerza electromotriz (fem). Esa fem frena los cambios de corriente, y es lo que hace que un inductor se resista a que su corriente cambie de golpe.
+
+## La idea
+
+Un enrollado con corriente tiene un flujo por sus propias vueltas, proporcional a su corriente. Mientras la corriente no cambia, nada. Si sube, el flujo sube y, por la ley de Lenz, aparece una fem que empuja en contra de la corriente, para frenar la subida. Si baja, la fem empuja a favor, para sostenerla.
+
+Un enrollado hecho para aprovechar esto se llama inductor, y la constante que une su corriente con su propio flujo es la autoinductancia, o simplemente inductancia. Es la inercia de la corriente: así como una masa se resiste a cambiar de velocidad, un inductor se resiste a cambiar de corriente.
+
+:::analogia
+Es como empujar un carrito de supermercado lleno. Cuesta arrancarlo, y una vez que va, cuesta frenarlo. El inductor hace lo mismo con la corriente: no la deja arrancar ni parar de golpe.
+:::
+
+## Cómo se escribe
+
+### La autoinductancia
+
+Para un enrollado de $N$ vueltas con flujo $\Phi_B$ por cada vuelta, debido a su propia corriente $I$:
+
+$$ L = \frac{N\Phi_B}{I} $$
+
+Se mide en henrios, como la mutua.
+
+### La fem
+
+Por la ley de Faraday, como $N\Phi_B = LI$:
+
+$$ \mathcal{E} = -L\frac{dI}{dt} $$
+
+El signo menos dice que la fem se opone al cambio de corriente. En un circuito se usa el voltaje del inductor, con el + por donde entra la corriente: $v_L = L\dfrac{di}{dt}$. Si la corriente crece, ese terminal está a mayor potencial, como si el inductor "frenara" la corriente que llega.
+
+### Solenoide y toroide
+
+Un solenoide de $N$ vueltas, largo $\ell$ y área $A$ tiene dentro $B = \mu_0\dfrac{N}{\ell}I$, y cada vuelta encierra $BA$:
+
+$$ L = \frac{N BA}{I} = \frac{\mu_0 N^2 A}{\ell} $$
+
+Un toroide delgado de $N$ vueltas, con área de corte $A$ y radio medio $r$, tiene $B = \dfrac{\mu_0 NI}{2\pi r}$ casi igual en todo el corte:
+
+$$ L = \frac{\mu_0 N^2 A}{2\pi r} $$
+
+Con un núcleo de permeabilidad relativa $\mu_r$, las dos se multiplican por $\mu_r$.
+
+:::idea
+La autoinductancia $L = \dfrac{N\Phi_B}{I}$, en henrios, mide cuánto flujo propio crea un enrollado por amperio. Si su corriente cambia, aparece $\mathcal{E} = -L\dfrac{dI}{dt}$, que se opone al cambio. Solenoide: $L = \dfrac{\mu_0 N^2 A}{\ell}$.
+:::
+
+![Inductor con la corriente que crece y la polaridad de su voltaje](fig-autoinductancia-01.svg)
+<!-- FIGURA:
+Tipo: circuito, ancho 340.
+Elementos: un inductor horizontal del 04 (cuatro semicírculos seguidos) en el centro, con un cable corto a cada lado que termina en un círculo pequeño sin relleno.
+Valores: ninguno.
+Flechas: flecha de corriente sobre el cable izquierdo, hacia la derecha, entrando al inductor.
+Etiquetas: "L" encima del inductor, "i crece" junto a la flecha de corriente, "+" junto al extremo izquierdo del inductor y "−" junto al derecho, "v_L = L di/dt" debajo del inductor, con L como subíndice de v.
+-->
+
+## Ejemplo guiado
+
+**Enunciado.** Un solenoide de 25 cm de largo tiene 500 vueltas de 2 cm² de área. ¿Cuál es su inductancia? Si su corriente baja 3 A en 1 ms, a ritmo constante, ¿qué fem aparece?
+
+**Paso 1. Datos.** $N = 500$, $\ell = 0.25$ m y $A = 2 \times 10^{-4}$ m².
+
+**Paso 2. Inductancia.** $L = \dfrac{\mu_0 N^2 A}{\ell} = \dfrac{(1.257 \times 10^{-6})(500)^2(2 \times 10^{-4})}{0.25} = \dfrac{(1.257 \times 10^{-6})(2.5 \times 10^{5})(2 \times 10^{-4})}{0.25} = \dfrac{6.285 \times 10^{-5}}{0.25} = 2.514 \times 10^{-4}$ H.
+
+**Paso 3. Fem.** La corriente cambia a $\dfrac{3}{10^{-3}} = 3000$ A/s. $|\mathcal{E}| = L\left|\dfrac{dI}{dt}\right| = (2.514 \times 10^{-4})(3000) = 0.7542$ V.
+
+**Comprobación.** Como la corriente baja, la fem empuja a favor de ella, tratando de sostenerla. Y por el flujo: con 1 A el campo es $\mu_0\dfrac{N}{\ell} = (1.257 \times 10^{-6})(2000) = 2.514 \times 10^{-3}$ T, y $N\Phi_B = (500)(2.514 \times 10^{-3})(2 \times 10^{-4}) = 2.514 \times 10^{-4}$ Wb por amperio, la misma $L$.
+
+**Respuesta:** $\boxed{L = 251\ \mu\text{H};\ |\mathcal{E}| = 0.754\ \text{V}}$
+
+## Errores comunes
+
+:::cuidado
+- **Usar $N$ en lugar de $N^2$.** El número de vueltas entra dos veces: una en el campo y otra al contar el flujo de todas las vueltas.
+- **Creer que un inductor se opone a la corriente.** Se opone a que la corriente cambie. Con corriente constante, su fem es cero.
+- **Confundir $L$ con el largo.** $L$ es la inductancia; el largo del solenoide es $\ell$.
+- **Olvidar el núcleo.** Un núcleo de hierro multiplica $L$ por $\mu_r$, que puede ser de cientos.
+:::
+
+## En la práctica
+
+:::practica
+Si abres de golpe un interruptor en un circuito con un inductor grande, la corriente quiere bajar a cero en un instante, $\dfrac{dI}{dt}$ es enorme y la fem también: salta una chispa entre los contactos. Por eso los relés y los motores llevan a veces un diodo o un resistor en paralelo, para darle a la corriente un camino por donde bajar despacio. La lección "Cálculo de la inductancia propia" de Teoría Electromagnética calcula $L$ de otras formas, como la de un cable coaxial; es una buena lectura para profundizar.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+Por un inductor de 10 mH la corriente crece a 50 A/s. ¿Qué fem aparece?
+
+:::solucion
+**Paso 1.** $|\mathcal{E}| = L\dfrac{dI}{dt} = (0.01)(50) = 0.5$ V.
+
+**Comprobación.** Unidades: H·A/s = (V·s/A)(A/s) = V.
+
+**Respuesta:** $\boxed{|\mathcal{E}| = 0.5\ \text{V}}$
+:::
+
+### Ejercicio 2 (nivel 1)
+
+Si enrollas el doble de vueltas en el mismo largo y con la misma área, ¿qué pasa con la inductancia del solenoide?
+
+:::solucion
+**Paso 1.** $L$ es proporcional a $N^2$: con el doble de vueltas, $2^2 = 4$ veces.
+
+**Comprobación.** Con el doble de vueltas por metro el campo se duplica, y hay el doble de vueltas que lo encierran: $2 \cdot 2 = 4$.
+
+**Respuesta:** $\boxed{\text{se multiplica por 4}}$
+:::
+
+### Ejercicio 3 (nivel 2)
+
+Un toroide delgado tiene 300 vueltas, un área de corte de 1 cm² y un radio medio de 8 cm. ¿Cuál es su inductancia?
+
+:::solucion
+**Paso 1.** $L = \dfrac{\mu_0 N^2 A}{2\pi r} = (2 \times 10^{-7})\dfrac{(300)^2(10^{-4})}{0.08}$.
+
+**Paso 2.** $(300)^2(10^{-4}) = 9$, y $(2 \times 10^{-7})\dfrac{9}{0.08} = (2 \times 10^{-7})(112.5) = 2.25 \times 10^{-5}$ H.
+
+**Comprobación.** Un toroide es un solenoide doblado, de largo $2\pi r = 0.5027$ m: $\dfrac{(1.257 \times 10^{-6})(9 \times 10^{4})(10^{-4})}{0.5027} = 2.250 \times 10^{-5}$ H.
+
+**Respuesta:** $\boxed{L = 22.5\ \mu\text{H}}$
+:::
+
+### Ejercicio 4 (nivel 2)
+
+Por un inductor de 20 mH pasa una corriente $I = 0.5t^2$ A, con $t$ en segundos. ¿Qué fem hay en $t = 3$ s?
+
+:::solucion
+**Paso 1.** $\dfrac{dI}{dt} = t$ A/s; en $t = 3$ s vale 3 A/s.
+
+**Paso 2.** $|\mathcal{E}| = (0.02)(3) = 0.06$ V.
+
+**Comprobación.** La corriente crece, así que la fem se opone a ella.
+
+**Respuesta:** $\boxed{|\mathcal{E}| = 0.06\ \text{V}}$
+:::
+
+### Ejercicio 5 (nivel 3)
+
+Supón que al solenoide del ejemplo le pones un núcleo con $\mu_r = 100$. ¿Cuál es su inductancia? ¿Qué fem aparece si la corriente baja 3 A en 1 ms?
+
+:::solucion
+**Paso 1.** $L = \mu_r(2.514 \times 10^{-4}) = 100(2.514 \times 10^{-4}) = 2.514 \times 10^{-2}$ H.
+
+**Paso 2.** $|\mathcal{E}| = (2.514 \times 10^{-2})(3000) = 75.42$ V.
+
+**Comprobación.** Las dos cosas son 100 veces las del ejemplo: $100(0.7542) = 75.42$ V. Con un núcleo, cortar la corriente de golpe da fem grandes, como dice En la práctica.
+
+**Respuesta:** $\boxed{L = 25.1\ \text{mH};\ |\mathcal{E}| = 75.4\ \text{V}}$
+:::
+
+## Resumen
+
+- La autoinductancia $L = \dfrac{N\Phi_B}{I}$ mide el flujo propio por amperio, en henrios.
+- Si la corriente cambia, aparece $\mathcal{E} = -L\dfrac{dI}{dt}$, que se opone al cambio.
+- Solenoide: $L = \dfrac{\mu_0 N^2 A}{\ell}$; toroide delgado: $L = \dfrac{\mu_0 N^2 A}{2\pi r}$.
+- En un circuito, $v_L = L\dfrac{di}{dt}$, con el + por donde entra la corriente.

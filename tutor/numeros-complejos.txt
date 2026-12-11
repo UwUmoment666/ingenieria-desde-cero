@@ -1,0 +1,263 @@
+# Números complejos
+
+En corriente alterna (AC), un voltaje ya no se describe con un solo número: hacen falta dos, su tamaño y su adelanto. Los números complejos guardan esos dos datos en uno solo. En esta lección aprendes qué son y cómo se escriben. No hay circuitos todavía: primero la herramienta.
+
+## La idea
+
+Los números que has usado hasta ahora caben en una recta: el cero en el centro, los positivos a un lado y los negativos al otro. Para decir dónde está un número en esa recta basta un dato.
+
+Un número complejo no vive en una recta, sino en un plano. Es un punto, y para decir dónde está un punto de un plano hacen falta dos datos.
+
+:::analogia
+Piensa en cómo le explicas a alguien dónde queda una tienda. Puedes decirle "camina 4 cuadras al este y 3 al norte". O puedes señalar con el brazo y decirle "está a 5 cuadras en esa dirección". Son dos maneras de dar el mismo lugar, y en las dos hacen falta dos datos. Un número complejo también se puede escribir de esas dos maneras.
+:::
+
+![El número complejo 4 + j3 dibujado como un punto del plano, con una flecha desde el origen](fig-numeros-complejos-01.svg)
+<!-- FIGURA:
+Tipo: gráfica cartesiana con los cuatro cuadrantes, con cuadrícula tenue. Mide 340 unidades de ancho. Los dos ejes usan la misma escala, de modo que una unidad horizontal mide lo mismo que una vertical.
+Elementos: eje horizontal de −2 a 6 con marcas cada 1. Eje vertical de −2 a 5 con marcas cada 1. Los ejes se cruzan en el origen. Un punto negro relleno en la posición (4, 3). Una flecha de línea continua, con punta, que va del origen al punto (4, 3). Dos líneas punteadas auxiliares: una vertical que baja del punto (4, 3) al eje horizontal, en (4, 0), y una horizontal que va del punto (4, 3) al eje vertical, en (0, 3).
+Valores: las marcas de los ejes llevan sus números. El número 4 del eje horizontal y el número 3 del eje vertical van en seminegrita, porque son los dos datos del punto.
+Flechas: solo la flecha que va del origen al punto (4, 3). No es una flecha de corriente. No lleva rótulo sobre ella.
+Etiquetas: todas en horizontal. Junto al extremo derecho del eje horizontal, debajo del eje, "Re". Encima del extremo superior del eje vertical, "Im". Junto al punto (4, 3), arriba y a la derecha, "4 + j3".
+-->
+
+## Cómo se escribe
+
+### La unidad imaginaria
+
+Ningún número de la recta, multiplicado por sí mismo, da un resultado negativo: $2 \cdot 2 = 4$ y también $(-2) \cdot (-2) = 4$. Para salir de la recta se inventa un número nuevo que sí lo hace. Se llama unidad imaginaria y se escribe $j$:
+
+$$ j^2 = -1 $$
+
+En los libros de matemáticas se escribe $i$. En circuitos se usa $j$, porque la $i$ ya es la corriente.
+
+### Forma rectangular
+
+Un número complejo se escribe como la suma de dos partes:
+
+$$ z = a + jb $$
+
+- $z$ es el número complejo.
+- $a$ es la parte real. Es un número normal.
+- $b$ es la parte imaginaria. También es un número normal: es el que acompaña a la $j$.
+
+En $z = 4 + j3$, la parte real es 4 y la parte imaginaria es 3. En $z = 2 - j5$, la parte imaginaria es −5: el signo es parte de ella. La $j$ se escribe delante del número.
+
+Para dibujarlo se usa el plano complejo. El eje horizontal es el eje real y el vertical es el eje imaginario. La parte real dice cuánto avanzas hacia la derecha y la imaginaria, cuánto subes. Si una parte es negativa, vas hacia la izquierda o hacia abajo. Esta manera de escribirlo se llama forma rectangular.
+
+Un número sin parte imaginaria, como 4, cae sobre el eje real: los números de siempre son complejos con $b = 0$. Uno sin parte real, como $j3$, cae sobre el eje imaginario.
+
+### Un repaso de triángulos
+
+La otra forma de escribir un número complejo sale de un triángulo, así que conviene recordar tres cosas.
+
+En la figura de arriba, la flecha, la línea punteada vertical y el eje real forman un triángulo rectángulo: tiene un ángulo de 90°. Los dos lados que forman ese ángulo se llaman catetos, y el lado largo, el de enfrente, se llama hipotenusa.
+
+![Un triángulo rectángulo con catetos 4 y 3, hipotenusa 5 y un ángulo de 36.9°](fig-numeros-complejos-02.svg)
+<!-- FIGURA:
+Tipo: ilustración de un triángulo rectángulo, sin ejes ni cuadrícula. Mide 340 unidades de ancho.
+Elementos: un triángulo rectángulo de línea continua con el cateto horizontal abajo, de longitud 4, el cateto vertical a la derecha, de longitud 3, y la hipotenusa que sube del vértice inferior izquierdo al vértice superior derecho. El ángulo recto está en el vértice inferior derecho y se marca con un cuadrado pequeño. En el vértice inferior izquierdo, un arco punteado pequeño entre el cateto horizontal y la hipotenusa marca el ángulo.
+Valores: debajo del cateto horizontal, centrado, "4". A la derecha del cateto vertical, centrado en altura, "3". Encima de la hipotenusa, hacia su mitad y a la izquierda de ella, "5". Junto al arco, dentro del triángulo, "36.9°".
+Flechas: ninguna.
+Etiquetas: todas en horizontal. Debajo del "4", en otro renglón, "cateto junto al ángulo". A la derecha del "3", en dos renglones, "cateto" y "de enfrente". Encima del "5", "hipotenusa". Ningún texto va girado ni toca al triángulo.
+-->
+
+1. **El teorema de Pitágoras.** La hipotenusa al cuadrado es la suma de los catetos al cuadrado. Con catetos 4 y 3: $\sqrt{4^2 + 3^2} = \sqrt{25} = 5$.
+2. **Seno, coseno y tangente.** Son tres cocientes entre los lados, y dependen solo del ángulo. El coseno es el cateto que está junto al ángulo entre la hipotenusa. El seno es el cateto de enfrente entre la hipotenusa. La tangente es el cateto de enfrente entre el que está junto al ángulo.
+3. **La arcotangente.** Hace el camino de vuelta: le das el cociente de los catetos y te devuelve el ángulo. En el triángulo de la figura, $\arctan\dfrac{3}{4} \approx 36.87^\circ$. En la calculadora suele aparecer como $\tan^{-1}$.
+4. **Ángulos de más de 90° o negativos.** El coseno y el seno también existen para ellos, aunque ya no haya un triángulo que dibujar. Son las dos coordenadas del punto que está a distancia 1 del origen en esa dirección: el coseno es la horizontal y el seno, la vertical. Por eso pueden salir negativos. La calculadora ya los da con su signo.
+
+En esta unidad los ángulos se miden en grados. Una vuelta completa son 360°. Antes de usar la calculadora, revisa que esté en grados y no en radianes.
+
+### Forma polar
+
+La forma polar da los otros dos datos del mismo punto: a qué distancia está del origen y en qué dirección.
+
+$$ z = |z| \angle \theta $$
+
+- $|z|$ es el módulo: el largo de la flecha que va del origen al punto. Nunca es negativo.
+- $\theta$ es el ángulo de esa flecha, medido desde el lado positivo del eje real. Es positivo en sentido antihorario y negativo en sentido horario. Se escribe entre −180° y 180°.
+
+El símbolo $\angle$ se lee "ángulo". El número de la primera figura es $5 \angle 36.9^\circ$: una flecha de largo 5 que apunta 36.9° por encima del eje real.
+
+### De rectangular a polar
+
+El módulo sale de Pitágoras, con las dos partes como catetos:
+
+$$ |z| = \sqrt{a^2 + b^2} $$
+
+El ángulo sale de la arcotangente:
+
+$$ \theta = \arctan\frac{b}{a} $$
+
+Aquí hay una trampa. La calculadora solo recibe el cociente $\dfrac{b}{a}$, y no sabe si el signo menos venía de arriba o de abajo. Por eso siempre devuelve un ángulo entre −90° y 90°, es decir, una flecha que apunta hacia la derecha. Si la parte real es negativa, el punto está a la izquierda y hay que corregir:
+
+- Si $a$ es positiva, el ángulo de la calculadora es el correcto.
+- Si $a$ es negativa y $b$ es positiva, suma 180°.
+- Si $a$ es negativa y $b$ es negativa, resta 180°.
+
+Si el punto cae sobre un eje, no hace falta la fórmula, y con $a = 0$ ni siquiera se puede usar, porque no se divide entre cero. El ángulo se lee del dibujo: 0° hacia la derecha, 90° hacia arriba, 180° hacia la izquierda y −90° hacia abajo.
+
+![Cuatro números complejos, uno en cada cuadrante del plano, con sus ángulos](fig-numeros-complejos-03.svg)
+<!-- FIGURA:
+Tipo: gráfica cartesiana con los cuatro cuadrantes, sin cuadrícula. Mide 340 unidades de ancho. Los dos ejes usan la misma escala.
+Elementos: eje horizontal de −6 a 6 con marcas cada 2. Eje vertical de −5 a 5 con marcas cada 1. Los ejes se cruzan en el origen. Cuatro flechas de línea continua, con punta, que salen del origen y llegan a los puntos (4, 3), (−4, 3), (−4, −3) y (4, −3). Las cuatro miden lo mismo.
+Valores: las marcas de los ejes no llevan números, para no chocar con los rótulos.
+Flechas: las cuatro flechas descritas. Ninguna es una flecha de corriente.
+Etiquetas: todas en horizontal, cada una en dos renglones y por fuera de la punta de su flecha. Junto a la punta en (4, 3), arriba a la derecha: "4 + j3" y debajo "36.9°". Junto a la punta en (−4, 3), arriba a la izquierda: "−4 + j3" y debajo "143°". Junto a la punta en (−4, −3), abajo a la izquierda: "−4 − j3" y debajo "−143°". Junto a la punta en (4, −3), abajo a la derecha: "4 − j3" y debajo "−36.9°". Junto al extremo derecho del eje horizontal, debajo del eje, "Re". Encima del extremo superior del eje vertical, "Im".
+-->
+
+Los cuatro números de la figura tienen módulo 5. Para $-4 + j3$, la calculadora da $\arctan\dfrac{3}{-4} \approx -36.87^\circ$, que apunta abajo a la derecha. El punto está arriba a la izquierda, así que el ángulo es $-36.87^\circ + 180^\circ = 143.13^\circ$, unos 143°.
+
+### De polar a rectangular
+
+Este sentido no tiene trampa. Las dos partes salen del coseno y del seno:
+
+$$ a = |z| \cdot \cos\theta \qquad b = |z| \cdot \sin\theta $$
+
+El coseno y el seno ya traen el signo correcto para cualquier ángulo.
+
+:::idea
+Un número complejo es un punto del plano. La forma rectangular, $a + jb$, dice cuánto a la derecha y cuánto hacia arriba. La forma polar, $|z| \angle \theta$, dice a qué distancia y en qué dirección. Son dos maneras de escribir el mismo número.
+:::
+
+## Ejemplo guiado
+
+### Ejemplo 1. De rectangular a polar
+
+**Enunciado.** Escribe $z = -6 + j8$ en forma polar.
+
+**Paso 1. Ubica el punto.** La parte real es negativa y la imaginaria es positiva: el punto está arriba a la izquierda. El ángulo tiene que quedar entre 90° y 180°.
+
+**Paso 2. Calcula el módulo.**
+
+$$ |z| = \sqrt{(-6)^2 + 8^2} = \sqrt{100} = 10 $$
+
+**Paso 3. Calcula el ángulo.** La calculadora da
+
+$$ \arctan\frac{8}{-6} \approx -53.13^\circ $$
+
+Ese ángulo apunta abajo a la derecha. Como $a$ es negativa y $b$ es positiva, suma 180°:
+
+$$ \theta = -53.13^\circ + 180^\circ = 126.87^\circ \approx 127^\circ $$
+
+**Comprobación.** Vuelve a la forma rectangular con el ángulo de dos decimales. $10 \cdot \cos 126.87^\circ \approx -6.00$ y $10 \cdot \sin 126.87^\circ \approx 8.00$. Son las dos partes del enunciado.
+
+**Respuesta:** $\boxed{z = 10 \angle 127^\circ}$
+
+### Ejemplo 2. De polar a rectangular
+
+**Enunciado.** Escribe $z = 8 \angle -60^\circ$ en forma rectangular.
+
+**Paso 1. Ubica el punto.** El ángulo es negativo y no pasa de −90°: la flecha apunta abajo a la derecha. La parte real tiene que salir positiva y la imaginaria, negativa.
+
+**Paso 2. Calcula las dos partes.**
+
+$$ a = 8 \cdot \cos(-60^\circ) = 4 \qquad b = 8 \cdot \sin(-60^\circ) \approx -6.928 \approx -6.93 $$
+
+**Comprobación.** Calcula el módulo con las dos partes: $\sqrt{4^2 + (-6.928)^2} = \sqrt{48.00} \approx 8.00$. Y el ángulo: $\arctan\dfrac{-6.928}{4} \approx -60.0^\circ$, sin corrección porque $a$ es positiva. Coinciden con el enunciado.
+
+**Respuesta:** $\boxed{z = 4 - j6.93}$
+
+## Errores comunes
+
+:::cuidado
+- **Quedarse con el ángulo de la calculadora sin mirar el cuadrante.** Si la parte real es negativa, hay que sumar o restar 180°. Ubica siempre el punto antes de calcular.
+- **Tener la calculadora en radianes.** Todos los ángulos de esta unidad van en grados.
+- **Perder el signo de la parte imaginaria.** En $2 - j5$, la parte imaginaria es −5, no 5.
+- **Escribir un módulo negativo.** El módulo es un largo. El signo de un número complejo va en su ángulo: $-4$ es $4 \angle 180^\circ$.
+- **Creer que la parte imaginaria incluye la $j$.** La parte imaginaria de $4 + j3$ es 3.
+- **Escribir $i$ en lugar de $j$.** En circuitos, la $i$ es la corriente.
+:::
+
+## En la práctica
+
+:::practica
+En el resto de la unidad, cada voltaje y cada corriente de AC se va a escribir como un número complejo: el módulo dirá su tamaño y el ángulo, su adelanto. Las dos formas se usan todo el tiempo, y pasar de una a otra se vuelve rutina.
+
+Muchas calculadoras científicas hacen esta conversión con una función propia. Vale la pena buscarla en la tuya, y también saber hacerla a mano, para darte cuenta cuando un resultado cae en el cuadrante equivocado.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+Escribe $z = 5 + j12$ en forma polar.
+
+:::solucion
+**Paso 1.** Ubica el punto. Las dos partes son positivas: está arriba a la derecha, y el ángulo queda entre 0° y 90°.
+
+**Paso 2.** Calcula el módulo.
+
+$$ |z| = \sqrt{5^2 + 12^2} = \sqrt{169} = 13 $$
+
+**Paso 3.** Calcula el ángulo. Como $a$ es positiva, no hay corrección.
+
+$$ \theta = \arctan\frac{12}{5} \approx 67.38^\circ \approx 67.4^\circ $$
+
+**Comprobación.** $13 \cdot \cos 67.38^\circ \approx 5.00$ y $13 \cdot \sin 67.38^\circ \approx 12.0$. Coinciden con el enunciado.
+
+**Respuesta:** $\boxed{z = 13 \angle 67.4^\circ}$
+:::
+
+### Ejercicio 2 (nivel 2)
+
+a) Escribe en forma polar, sin calculadora, los números $j3$, $-4$ y $-j5$.
+
+b) Escribe $20 \angle -135^\circ$ en forma rectangular.
+
+:::solucion
+**Paso 1.** Para el literal a), dibuja cada punto. Los tres caen sobre un eje, así que el módulo y el ángulo se leen del dibujo, sin la arcotangente.
+
+- $j3$ está sobre el eje imaginario, 3 hacia arriba: módulo 3 y ángulo 90°.
+- $-4$ está sobre el eje real, 4 hacia la izquierda: módulo 4 y ángulo 180°.
+- $-j5$ está sobre el eje imaginario, 5 hacia abajo: módulo 5 y ángulo −90°.
+
+**Paso 2.** Para el literal b), ubica el punto. Un ángulo de −135° apunta abajo a la izquierda: las dos partes tienen que salir negativas.
+
+$$ a = 20 \cdot \cos(-135^\circ) \approx -14.14 \approx -14.1 \qquad b = 20 \cdot \sin(-135^\circ) \approx -14.14 \approx -14.1 $$
+
+**Comprobación.** Para el literal b), el módulo es $\sqrt{(-14.14)^2 + (-14.14)^2} = \sqrt{399.9} \approx 20.0$. La calculadora da $\arctan\dfrac{-14.14}{-14.14} = 45^\circ$; como las dos partes son negativas, se restan 180°: −135°. Coincide.
+
+**Respuesta:** a) $\boxed{j3 = 3 \angle 90^\circ}$, $\boxed{-4 = 4 \angle 180^\circ}$ y $\boxed{-j5 = 5 \angle -90^\circ}$ b) $\boxed{-14.1 - j14.1}$
+:::
+
+### Ejercicio 3 (nivel 3)
+
+a) Escribe $z = -9 - j12$ en forma polar.
+
+b) Un compañero respondió $15 \angle 53.1^\circ$. ¿Qué número escribió en realidad, en forma rectangular, y qué paso se saltó?
+
+:::solucion
+**Paso 1.** Para el literal a), ubica el punto. Las dos partes son negativas: está abajo a la izquierda, y el ángulo queda entre −180° y −90°.
+
+**Paso 2.** Calcula el módulo.
+
+$$ |z| = \sqrt{(-9)^2 + (-12)^2} = \sqrt{225} = 15 $$
+
+**Paso 3.** Calcula el ángulo. La calculadora da
+
+$$ \arctan\frac{-12}{-9} \approx 53.13^\circ $$
+
+Los dos signos menos se cancelan y la calculadora devuelve un ángulo que apunta arriba a la derecha. Como $a$ y $b$ son negativas, resta 180°:
+
+$$ \theta = 53.13^\circ - 180^\circ = -126.87^\circ \approx -127^\circ $$
+
+**Paso 4.** Para el literal b), pasa la respuesta del compañero a forma rectangular.
+
+$$ a = 15 \cdot \cos 53.13^\circ \approx 9.00 \qquad b = 15 \cdot \sin 53.13^\circ \approx 12.0 $$
+
+Escribió $9 + j12$: el punto de enfrente, al otro lado del origen. Se saltó la corrección de cuadrante.
+
+**Comprobación.** Para el literal a), $15 \cdot \cos(-126.87^\circ) \approx -9.00$ y $15 \cdot \sin(-126.87^\circ) \approx -12.0$. Coinciden con el enunciado.
+
+**Respuesta:** a) $\boxed{z = 15 \angle -127^\circ}$ b) $\boxed{9 + j12}$, le faltó restar 180° porque la parte real es negativa
+:::
+
+## Resumen
+
+- La unidad imaginaria es $j$, y $j^2 = -1$.
+- Forma rectangular: $z = a + jb$, con la parte real $a$ y la parte imaginaria $b$.
+- Forma polar: $z = |z| \angle \theta$, con el módulo $|z|$ y el ángulo $\theta$ en grados, entre −180° y 180°.
+- De rectangular a polar: $|z| = \sqrt{a^2 + b^2}$ y $\theta = \arctan\dfrac{b}{a}$, sumando o restando 180° si $a$ es negativa.
+- De polar a rectangular: $a = |z| \cdot \cos\theta$ y $b = |z| \cdot \sin\theta$.

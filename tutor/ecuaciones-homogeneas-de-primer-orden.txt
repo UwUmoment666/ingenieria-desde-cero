@@ -1,0 +1,170 @@
+# Ecuaciones homogéneas y la sustitución y = ux
+
+Hay ecuaciones que no se separan tal como vienen, pero se separan después de un cambio de variable. La primera familia de este tipo son las ecuaciones homogéneas: en ellas la pendiente solo depende de la dirección del punto, no de lo lejos que esté del origen.
+
+## La idea
+
+En $y' = \dfrac{x + y}{x}$, si duplicas $x$ y $y$ a la vez, la pendiente no cambia: $\dfrac{2x + 2y}{2x}$ es lo mismo. La pendiente depende solo del cociente $\dfrac yx$. Si llamas $u$ a ese cociente, la ecuación queda en $u$ y $x$, y se separa.
+
+:::analogia
+Una foto que amplías al doble conserva sus ángulos. En una ecuación homogénea, la pendiente es como un ángulo de la foto: no cambia al ampliar.
+:::
+
+## Cómo se escribe
+
+Una función $f(x, y)$ es **homogénea de grado $n$** si
+
+$$ f(tx, ty) = t^n f(x, y) $$
+
+para todo $t > 0$. Por ejemplo, $x^2 + xy$ es de grado 2, y $\dfrac{x^2 + y^2}{xy}$ es de grado 0.
+
+La ecuación $y' = f(x, y)$ se llama **homogénea** si $f$ es homogénea de grado 0. Entonces $f$ depende solo de $\dfrac yx$, y el cambio
+
+$$ y = u\,x, \qquad y' = u + x\,u' $$
+
+(regla del producto, con $u$ función de $x$) la vuelve separable en $u$ y $x$. Al final se regresa con $u = \dfrac yx$.
+
+:::idea
+Si $y' = f(x, y)$ con $f(tx, ty) = f(x, y)$, sustituye $y = ux$ y $y' = u + x\,u'$. La ecuación queda separable en $u$ y $x$. Resuélvela y cambia $u$ por $\dfrac yx$.
+:::
+
+## Ejemplo guiado
+
+### Ejemplo 1
+
+**Enunciado.** Resuelve $y' = \dfrac{x^2 + y^2}{xy}$.
+
+**Paso 1. Grado.** $\dfrac{t^2 x^2 + t^2 y^2}{t^2 xy} = \dfrac{x^2 + y^2}{xy}$: grado 0.
+
+**Paso 2. Sustituye.** Dividiendo arriba y abajo entre $x^2$: $f = \dfrac{1 + u^2}{u} = \dfrac1u + u$. Queda $u + x\,u' = \dfrac1u + u$, o sea $x\,u' = \dfrac1u$.
+
+**Paso 3. Separa.** $u\,du = \dfrac{dx}{x}$, así que $\dfrac{u^2}{2} = \ln\lvert x\rvert + C$.
+
+**Paso 4. Regresa.** $\dfrac{y^2}{x^2} = 2\ln\lvert x\rvert + c$, así que $y^2 = 2x^2\ln\lvert x\rvert + c\,x^2$.
+
+**Comprobación.** Derivando implícitamente: $2y\,y' = 4x\ln\lvert x\rvert + 2x + 2cx$, así que $y' = \dfrac{x(2\ln\lvert x\rvert + 1 + c)}{y}$. Y $\dfrac{x^2 + y^2}{xy} = \dfrac{x^2 + 2x^2\ln\lvert x\rvert + cx^2}{xy} = \dfrac{x(1 + 2\ln\lvert x\rvert + c)}{y}$.
+
+**Respuesta:** $\boxed{y^2 = 2x^2\ln\lvert x\rvert + c\,x^2}$
+
+### Ejemplo 2
+
+**Enunciado.** Resuelve $y' = \dfrac{x + y}{x}$.
+
+**Paso 1.** $f = 1 + \dfrac yx = 1 + u$: grado 0.
+
+**Paso 2.** $u + x\,u' = 1 + u$, así que $u' = \dfrac1x$ y $u = \ln\lvert x\rvert + c$.
+
+**Paso 3.** $y = x\ln\lvert x\rvert + c\,x$.
+
+**Comprobación.** $y' = \ln\lvert x\rvert + 1 + c$ y $\dfrac{x + y}{x} = 1 + \ln\lvert x\rvert + c$.
+
+**Respuesta:** $\boxed{y = x\ln\lvert x\rvert + c\,x}$
+
+Esta ecuación también es lineal, $y' - \dfrac yx = 1$. Una ecuación puede caber en dos tipos; elegir el método más corto se ve en "Qué método usar".
+
+## Errores comunes
+
+:::cuidado
+- **"Homogénea" tiene dos sentidos.** Aquí significa $f(tx, ty) = f(x, y)$. En la Unidad 3, una ecuación lineal homogénea es la que está igualada a cero. Son ideas distintas con el mismo nombre.
+- **Olvidar el término $u$ en $y'$.** $y = ux$ da $y' = u + x\,u'$, no $y' = u'$.
+- **No regresar a $y$.** La respuesta se da en $x$ y $y$, cambiando $u$ por $\dfrac yx$.
+:::
+
+## En la práctica
+
+:::practica
+Las ecuaciones homogéneas aparecen en problemas de geometría, como las curvas que cortan a otras con un ángulo fijo, y en modelos donde solo importan las proporciones. La técnica de cambiar de variable para llegar a una ecuación conocida es la que vas a usar en las dos lecciones siguientes.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+¿Cuáles de estas $f$ dan una ecuación $y' = f(x, y)$ que se resuelve con $y = ux$? (a) $\dfrac{x^2 + y^2}{xy}$; (b) $x + y + 1$; (c) $\dfrac{x^3 + y^3}{x^2 y}$; (d) $\dfrac yx + \ln\dfrac yx$.
+
+:::solucion
+**Paso 1.** (a) Grado 0, como en el ejemplo 1: sí.
+
+**Paso 2.** (b) $tx + ty + 1 \neq x + y + 1$: no es de grado 0. No.
+
+**Paso 3.** (c) $\dfrac{t^3(x^3 + y^3)}{t^3 x^2 y}$: grado 0, sí.
+
+**Paso 4.** (d) Depende solo de $\dfrac yx$, que no cambia al multiplicar por $t$: sí.
+
+**Comprobación.** (b) en $(1, 1)$ vale 3 y en $(2, 2)$ vale 5: cambia al ampliar.
+
+**Respuesta:** $\boxed{\text{(a), (c) y (d)}}$
+:::
+
+### Ejercicio 2 (nivel 1)
+
+Resuelve $y' = \dfrac{2x + y}{x}$.
+
+:::solucion
+**Paso 1.** $u + x\,u' = 2 + u$, así que $u' = \dfrac2x$ y $u = 2\ln\lvert x\rvert + c$.
+
+**Paso 2.** $y = 2x\ln\lvert x\rvert + c\,x$.
+
+**Comprobación.** $y' = 2\ln\lvert x\rvert + 2 + c$ y $\dfrac{2x + y}{x} = 2 + 2\ln\lvert x\rvert + c$.
+
+**Respuesta:** $\boxed{y = 2x\ln\lvert x\rvert + c\,x}$
+:::
+
+### Ejercicio 3 (nivel 2)
+
+Resuelve $x^2 y' = y^2 + 2xy$ con $y(1) = 1$, para $0 < x < 2$.
+
+:::solucion
+**Paso 1.** $y' = u^2 + 2u$, así que $u + x\,u' = u^2 + 2u$ y $x\,u' = u^2 + u$.
+
+**Paso 2.** $\dfrac{du}{u(u + 1)} = \dfrac{dx}{x}$. Con fracciones parciales: $\ln\left\lvert\dfrac{u}{u + 1}\right\rvert = \ln\lvert x\rvert + C$, así que $\dfrac{u}{u + 1} = c\,x$.
+
+**Paso 3.** Dato: $u(1) = 1$, así que $c = \tfrac12$. Entonces $2u = x(u + 1)$ y $u = \dfrac{x}{2 - x}$.
+
+**Paso 4.** $y = u\,x = \dfrac{x^2}{2 - x}$.
+
+**Comprobación.** $y' = \dfrac{4x - x^2}{(2 - x)^2}$, así que $x^2 y' = \dfrac{4x^3 - x^4}{(2 - x)^2}$. Y $y^2 + 2xy = \dfrac{x^4 + 2x^3(2 - x)}{(2 - x)^2} = \dfrac{4x^3 - x^4}{(2 - x)^2}$. Además $y(1) = 1$.
+
+**Respuesta:** $\boxed{y = \dfrac{x^2}{2 - x}}$
+:::
+
+### Ejercicio 4 (nivel 2)
+
+Resuelve $2xy\,y' = x^2 + 3y^2$.
+
+:::solucion
+**Paso 1.** $y' = \dfrac{1 + 3u^2}{2u}$, así que $x\,u' = \dfrac{1 + 3u^2}{2u} - u = \dfrac{1 + u^2}{2u}$.
+
+**Paso 2.** $\dfrac{2u\,du}{1 + u^2} = \dfrac{dx}{x}$, así que $\ln(1 + u^2) = \ln\lvert x\rvert + C$ y $1 + u^2 = c\,x$.
+
+**Paso 3.** $1 + \dfrac{y^2}{x^2} = c\,x$, es decir, $x^2 + y^2 = c\,x^3$.
+
+**Comprobación.** Derivando: $2x + 2y\,y' = 3cx^2$. Con $c = \dfrac{x^2 + y^2}{x^3}$: $2y\,y' = \dfrac{3(x^2 + y^2)}{x} - 2x = \dfrac{x^2 + 3y^2}{x}$, que es la ecuación dividida entre $x$.
+
+**Respuesta:** $\boxed{x^2 + y^2 = c\,x^3}$
+:::
+
+### Ejercicio 5 (nivel 3)
+
+Resuelve $x\,y' = y + \sqrt{x^2 + y^2}$ con $y(1) = 0$, para $x > 0$.
+
+:::solucion
+**Paso 1.** Dividiendo entre $x$ (con $x > 0$, $\sqrt{x^2 + y^2} = x\sqrt{1 + u^2}$): $y' = u + \sqrt{1 + u^2}$.
+
+**Paso 2.** $u + x\,u' = u + \sqrt{1 + u^2}$, así que $\dfrac{du}{\sqrt{1 + u^2}} = \dfrac{dx}{x}$.
+
+**Paso 3.** La integral de la izquierda sale en "Sustitución trigonométrica": $\ln\left(u + \sqrt{1 + u^2}\right) = \ln x + C$. Con $u(1) = 0$: $C = 0$, así que $u + \sqrt{1 + u^2} = x$.
+
+**Paso 4.** $\sqrt{1 + u^2} = x - u$; al cuadrado, $1 + u^2 = x^2 - 2xu + u^2$, así que $u = \dfrac{x^2 - 1}{2x}$ y $y = \dfrac{x^2 - 1}{2}$.
+
+**Comprobación.** $y' = x$, así que $x\,y' = x^2$. Y $x^2 + y^2 = \dfrac{(x^2 + 1)^2}{4}$, así que $y + \sqrt{x^2 + y^2} = \dfrac{x^2 - 1}{2} + \dfrac{x^2 + 1}{2} = x^2$. Además $y(1) = 0$.
+
+**Respuesta:** $\boxed{y = \dfrac{x^2 - 1}{2}}$
+:::
+
+## Resumen
+
+- $f$ es homogénea de grado $n$ si $f(tx, ty) = t^n f(x, y)$.
+- Si $y' = f(x, y)$ con $f$ de grado 0, la pendiente depende solo de $\dfrac yx$.
+- El cambio $y = ux$, $y' = u + x\,u'$, la vuelve separable.
+- "Homogénea" significa otra cosa en las ecuaciones lineales de la Unidad 3.

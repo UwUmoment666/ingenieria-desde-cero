@@ -1,0 +1,127 @@
+# Condición suficiente de diferenciabilidad
+
+Revisar la definición de la lección "Diferenciabilidad" cada vez es largo. En esta lección ves un atajo: si las parciales son continuas, la función ya es diferenciable. También ves que el atajo no funciona al revés.
+
+## La idea
+
+El problema de las parciales es que solo miran dos direcciones. Pero si las parciales existen **cerca** del punto, no solo en él, y además cambian sin saltos, la superficie no tiene dónde esconder un pliegue: la función es diferenciable.
+
+:::analogia
+Piensa en revisar si un piso está nivelado. Medir la pendiente en un solo punto, en dos direcciones, no te dice si hay una grada escondida en diagonal. Pero si mides en todos los puntos alrededor y las pendientes cambian suavemente, de a poco, ya sabes que no hay gradas.
+:::
+
+## Cómo se escribe
+
+**Teorema.** Si $f_x$ y $f_y$ existen en una región abierta alrededor de $(a, b)$ y son continuas en $(a, b)$, entonces $f$ es diferenciable en $(a, b)$.
+
+Con tres variables vale igual, con las tres parciales.
+
+En la práctica: las funciones armadas con polinomios, exponenciales, senos, cosenos, logaritmos y raíces tienen parciales que se arman con las mismas piezas, y son continuas donde la fórmula tiene sentido. Por eso son diferenciables en todo su dominio, salvo en los puntos donde la fórmula de alguna parcial falla, como el cero de una raíz o de un denominador. Esos puntos se revisan con la definición.
+
+Las implicaciones van en un solo sentido:
+
+- si las parciales son continuas, la función es diferenciable, y si es diferenciable, es continua y tiene parciales;
+- pero una función puede ser continua y tener parciales sin ser diferenciable (ejemplo 2);
+- y puede ser diferenciable con parciales que no son continuas, aunque en esta materia no aparece ningún caso así.
+
+:::idea
+Si las parciales existen cerca del punto y son continuas en él, la función es diferenciable ahí. Lo contrario no vale: que una función sea continua y tenga parciales no la hace diferenciable.
+:::
+
+## Ejemplo guiado
+
+### Ejemplo 1. Con el teorema
+
+**Enunciado.** ¿Dónde es diferenciable $f(x, y) = e^x \sin y$?
+
+**Paso 1. Parciales.** $f_x = e^x\sin y$ y $f_y = e^x\cos y$.
+
+**Paso 2. Continuas.** Son productos de exponenciales y senos o cosenos: continuas en todo el plano.
+
+**Paso 3. Concluir.** Por el teorema, $f$ es diferenciable en todo el plano.
+
+**Comprobación.** El plano que aproxima en el origen es $z = 0 + 0 \cdot x + 1 \cdot y = y$. En $(0.01, 0.01)$: $f = e^{0.01}\sin 0.01 \approx 0.0101$, y el plano da 0.01.
+
+**Respuesta:** $\boxed{\text{diferenciable en todo el plano}}$
+
+### Ejemplo 2. Continua, con parciales, y no diferenciable
+
+**Enunciado.** Sea $f(x, y) = \dfrac{xy}{\sqrt{x^2 + y^2}}$ fuera del origen y $f(0, 0) = 0$. Muestra que es continua y tiene parciales en el origen, pero no es diferenciable ahí.
+
+**Paso 1. Continua.** Por el ejercicio 2 de la lección "Límites con polares y con el emparedado", el límite en el origen es 0, que es $f(0, 0)$.
+
+**Paso 2. Parciales.** $f(h, 0) = 0$ para todo $h$, así que $f_x(0, 0) = 0$; igual, $f_y(0, 0) = 0$.
+
+**Paso 3. El error.** El plano candidato es $z = 0$, y el error es $E(h, k) = f(h, k) = \dfrac{hk}{\sqrt{h^2 + k^2}}$. Dividido entre la distancia: $\dfrac{hk}{h^2 + k^2}$.
+
+**Paso 4. ¿Va a 0?** Por la recta $k = h$: $\dfrac{h^2}{2h^2} = \dfrac{1}{2}$. No va a 0: no es diferenciable.
+
+**Comprobación.** El teorema no se aplica: fuera del origen, $f_x = \dfrac{y^3}{(x^2 + y^2)^{3/2}}$, que vale 1 en todo el eje $y$ positivo y 0 en el origen. No es continua.
+
+**Respuesta:** $\boxed{\text{continua, con } f_x = f_y = 0, \text{ y no diferenciable en el origen}}$
+
+## Errores comunes
+
+:::cuidado
+- **Usar el teorema al revés.** Si las parciales no son continuas, el teorema no dice nada: hay que ir a la definición.
+- **Revisar las parciales solo en el punto.** El teorema pide que existan alrededor y que sean continuas en el punto.
+- **Concluir "diferenciable" porque la función es continua.** El ejemplo 2 es continua y no lo es.
+:::
+
+## En la práctica
+
+:::practica
+En casi todos los ejercicios de la materia, la diferenciabilidad se resuelve con una frase: "las parciales son continuas en todo el dominio". Los puntos raros, como el origen de una función por partes, son los que se revisan con la definición, y suelen ser pregunta de examen.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+¿Dónde es diferenciable $f(x, y) = x^3 + xy^2$?
+
+:::solucion
+**Paso 1.** $f_x = 3x^2 + y^2$ y $f_y = 2xy$: polinomios.
+
+**Paso 2.** Los polinomios son continuos en todo el plano.
+
+**Comprobación.** En $(1, 1)$, $f_x = 4$ y $f_y = 2$, sin problema.
+
+**Respuesta:** $\boxed{\text{diferenciable en todo el plano}}$
+:::
+
+### Ejercicio 2 (nivel 2)
+
+¿Dónde es diferenciable $f(x, y) = \ln(x^2 + y^2)$?
+
+:::solucion
+**Paso 1.** El dominio es el plano sin el origen.
+
+**Paso 2.** $f_x = \dfrac{2x}{x^2 + y^2}$ y $f_y = \dfrac{2y}{x^2 + y^2}$: continuas donde el denominador no es cero, que es todo el dominio.
+
+**Comprobación.** En el origen ni siquiera hay valor: $\ln 0$ no existe.
+
+**Respuesta:** $\boxed{\text{diferenciable en todo el plano menos el origen}}$
+:::
+
+### Ejercicio 3 (nivel 3)
+
+Sea $f(x, y) = \dfrac{x^3}{x^2 + y^2}$ fuera del origen y $f(0, 0) = 0$. Halla las parciales en el origen y decide si es diferenciable ahí.
+
+:::solucion
+**Paso 1. Parciales.** $f(h, 0) = \dfrac{h^3}{h^2} = h$, así que $f_x(0, 0) = \lim \dfrac{h}{h} = 1$. $f(0, k) = 0$, así que $f_y(0, 0) = 0$.
+
+**Paso 2. Error.** El plano candidato es $z = x$. $E = \dfrac{x^3}{x^2 + y^2} - x = \dfrac{x^3 - x^3 - xy^2}{x^2 + y^2} = -\dfrac{xy^2}{x^2 + y^2}$.
+
+**Paso 3. Dividir entre la distancia, por $y = x$ con $x > 0$.** $E = -\dfrac{x^3}{2x^2} = -\dfrac{x}{2}$ y la distancia es $\sqrt{2}\,x$: el cociente es $-\dfrac{1}{2\sqrt{2}}$, que no va a 0.
+
+**Comprobación.** La función sí es continua: en polares es $r\cos^3\theta$, acotada por $r$.
+
+**Respuesta:** $\boxed{f_x(0, 0) = 1,\ f_y(0, 0) = 0}$, y $\boxed{\text{no es diferenciable en el origen}}$
+:::
+
+## Resumen
+
+- Parciales que existen alrededor y son continuas en el punto garantizan que la función es diferenciable.
+- Por eso las funciones de siempre son diferenciables en todo su dominio.
+- Una función puede ser continua y tener parciales sin ser diferenciable: en los puntos raros se usa la definición.

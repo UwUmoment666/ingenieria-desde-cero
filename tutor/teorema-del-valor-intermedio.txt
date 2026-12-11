@@ -1,0 +1,145 @@
+# Teorema del valor intermedio
+
+En esta lección aprendes un teorema que convierte la continuidad en algo útil: si una función continua pasa de un valor a otro, toma todos los valores intermedios. Con él puedes probar que una ecuación tiene solución sin resolverla, y aproximar esa solución tanto como quieras con el método de bisección.
+
+## La idea
+
+Si a las 6 de la mañana la temperatura era 15 grados y a las 2 de la tarde era 28, en algún momento entre esas horas fue exactamente 20 grados. La temperatura no salta: para ir de 15 a 28 tiene que pasar por todos los valores de en medio. Lo mismo vale para cualquier función continua.
+
+:::analogia
+Es como cruzar un río a nado de una orilla a la otra. Si empiezas en la orilla sur y terminas en la norte, en algún momento estuviste en la línea del medio del río. No hay forma de cruzar sin pasar por ahí, salvo saltando, y una función continua no salta.
+:::
+
+## Cómo se escribe
+
+**Teorema del valor intermedio.** Si $f$ es continua en $[a, b]$ y $N$ es cualquier número entre $f(a)$ y $f(b)$, entonces existe al menos un $c$ en $(a, b)$ con $f(c) = N$.
+
+**Caso de las raíces.** Si $f$ es continua en $[a, b]$ y $f(a)$ y $f(b)$ tienen signos distintos, entonces existe al menos un $c$ en $(a, b)$ con $f(c) = 0$. Es el teorema con $N = 0$, y en otros libros se llama teorema de Bolzano.
+
+Tres cosas que conviene tener claras:
+
+- **Dice que existe, no dónde está.** Para ubicarlo se usa la bisección.
+- **La continuidad es necesaria.** $\dfrac{1}{x}$ va de $-1$ en $x = -1$ a 1 en $x = 1$, y nunca vale 0. No contradice el teorema, porque no es continua en $[-1, 1]$.
+- **Puede haber más de un $c$.** El teorema garantiza al menos uno.
+
+### Para una ecuación
+
+Para probar que $g(x) = h(x)$ tiene solución, se pasa todo a un lado: $f(x) = g(x) - h(x)$, y se busca un cambio de signo.
+
+### Método de bisección
+
+1. Empieza con $[a, b]$ donde $f$ cambia de signo.
+2. Evalúa $f$ en el punto medio, $m = \dfrac{a + b}{2}$.
+3. Quédate con la mitad donde sigue habiendo cambio de signo.
+4. Repite. Cada paso parte el intervalo por la mitad.
+
+:::idea
+Si $f$ es continua en $[a, b]$, toma todos los valores entre $f(a)$ y $f(b)$. En particular, si $f(a)$ y $f(b)$ tienen signos distintos, $f$ tiene una raíz en $(a, b)$. La bisección la encierra en intervalos cada vez más pequeños.
+:::
+
+## Ejemplo guiado
+
+**Enunciado.** Prueba que $x^3 + x - 1 = 0$ tiene una solución en $(0, 1)$ y haz tres pasos de bisección.
+
+**Paso 1. Continuidad.** $f(x) = x^3 + x - 1$ es un polinomio: continua en $[0, 1]$.
+
+**Paso 2. Signos en los extremos.** $f(0) = -1 < 0$ y $f(1) = 1 + 1 - 1 = 1 > 0$. Por el teorema, hay una raíz en $(0, 1)$.
+
+**Paso 3. Bisección.**
+
+| Punto medio | $f$ en el punto | Nuevo intervalo |
+|---|---|---|
+| 0.5 | $-0.375$ | $(0.5, 1)$ |
+| 0.75 | $\approx 0.172$ | $(0.5, 0.75)$ |
+| 0.625 | $\approx -0.131$ | $(0.625, 0.75)$ |
+
+En cada fila, el nuevo intervalo es la mitad cuyos extremos tienen signos distintos.
+
+![Gráfica de y = x³ + x − 1 en [0, 1], cruzando el eje x cerca de 0.68](fig-teorema-del-valor-intermedio-01.svg)
+<!-- FIGURA:
+Tipo: gráfica, ancho 340.
+Elementos: eje x de −0.2 a 1.2 con marcas en 0.5 y 1. Eje y de −1.5 a 1.5 con marcas en −1 y 1. La curva y = x³ + x − 1 en línea continua, de x = 0 a x = 1. Punto marcado en (0, −1) y punto marcado en (1, 1). Punto marcado en el cruce con el eje x, en (0.682, 0). Comprobación: la curva sube todo el tiempo y pasa por (0.5, −0.375).
+Valores: las marcas de los ejes llevan sus números.
+Flechas: ninguna, salvo las puntas de los ejes.
+Etiquetas: "(0, −1)" junto al punto de abajo, a su derecha. "(1, 1)" junto al punto de arriba, a su izquierda. "raíz ≈ 0.682" junto al cruce, debajo. Ejes con su letra junto a la punta.
+-->
+
+**Comprobación.** Con más pasos, la raíz resulta $\approx 0.682$, que está dentro de $(0.625, 0.75)$. $f(0.682) \approx -0.0008$, casi 0.
+
+**Respuesta:** hay una raíz en $(0, 1)$, y después de tres pasos está en $\boxed{(0.625, 0.75)}$; con más pasos, $\approx 0.682$.
+
+## Errores comunes
+
+:::cuidado
+- **Usar el teorema sin revisar la continuidad.** Sin continuidad no dice nada, como en el caso de $\dfrac{1}{x}$.
+- **Concluir que no hay raíz porque no hay cambio de signo.** $x^2 - 1$ es positiva en $-2$ y en 2, y tiene dos raíces en medio. Sin cambio de signo el teorema no dice nada.
+- **Pensar que el teorema dice dónde está la raíz.** Solo dice que existe en el intervalo.
+- **Quedarse con la mitad equivocada en la bisección.** Se conserva la mitad cuyos extremos tienen signos distintos.
+:::
+
+## En la práctica
+
+:::practica
+La bisección es uno de los métodos que usan las calculadoras y los programas para resolver ecuaciones que no tienen fórmula. Es lento pero seguro: cada paso parte el error por la mitad, así que 10 pasos lo dividen entre $2^{10} = 1024$. Hay métodos más rápidos que usan la derivada, la herramienta de la Unidad 2.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+Prueba que la ecuación $\cos x = x$ tiene una solución en $\left(0, \dfrac{\pi}{2}\right)$.
+
+:::solucion
+**Paso 1. Pasar a un lado.** $f(x) = \cos x - x$. Es continua (resta de continuas).
+
+**Paso 2. Extremos.** $f(0) = 1 - 0 = 1 > 0$. $f\left(\dfrac{\pi}{2}\right) = 0 - \dfrac{\pi}{2} < 0$.
+
+**Paso 3.** Signos distintos: hay un $c$ en $\left(0, \dfrac{\pi}{2}\right)$ con $\cos c = c$.
+
+**Comprobación.** $f\left(\dfrac{\pi}{2}\right) = -\dfrac{\pi}{2} \approx -1.571$, negativo.
+
+**Respuesta:** $\boxed{\text{hay una solución en } \left(0, \dfrac{\pi}{2}\right)}$
+:::
+
+### Ejercicio 2 (nivel 2)
+
+Prueba que $x^4 - 3x + 1 = 0$ tiene al menos dos soluciones en $[0, 2]$.
+
+:::solucion
+**Paso 1. Continuidad.** Polinomio: continua en $[0, 2]$.
+
+**Paso 2. Valores.** $f(0) = 1$, $f(1) = 1 - 3 + 1 = -1$ y $f(2) = 16 - 6 + 1 = 11$.
+
+**Paso 3. Dos cambios de signo.** De positivo a negativo en $[0, 1]$: una raíz en $(0, 1)$. De negativo a positivo en $[1, 2]$: otra en $(1, 2)$. Esos intervalos no se solapan, así que son dos raíces distintas.
+
+**Comprobación.** El 1 no es raíz, porque $f(1) = -1 \ne 0$: las dos raíces están en intervalos abiertos separados.
+
+**Respuesta:** $\boxed{\text{al menos una raíz en } (0, 1) \text{ y otra en } (1, 2)}$
+:::
+
+### Ejercicio 3 (nivel 3)
+
+Haz tres pasos de bisección con $f(x) = x^2 - 2$ en $[1, 2]$ para ubicar $\sqrt{2}$.
+
+:::solucion
+**Paso 1. Extremos.** $f(1) = -1 < 0$ y $f(2) = 2 > 0$.
+
+**Paso 2. Bisección.**
+
+| Punto medio | $f$ en el punto | Nuevo intervalo |
+|---|---|---|
+| 1.5 | 0.25 | $(1, 1.5)$ |
+| 1.25 | $-0.4375$ | $(1.25, 1.5)$ |
+| 1.375 | $\approx -0.109$ | $(1.375, 1.5)$ |
+
+**Comprobación.** $\sqrt{2} \approx 1.414$, que está en $(1.375, 1.5)$.
+
+**Respuesta:** $\boxed{\sqrt{2} \text{ está en } (1.375, 1.5)}$
+:::
+
+## Resumen
+
+- Si $f$ es continua en $[a, b]$, toma todos los valores entre $f(a)$ y $f(b)$.
+- Si además $f(a)$ y $f(b)$ tienen signos distintos, $f$ tiene una raíz en $(a, b)$.
+- Sin continuidad, el teorema no dice nada.
+- La bisección parte el intervalo por la mitad en cada paso y encierra la raíz.

@@ -1,0 +1,168 @@
+# Superficies orientadas y flujo de un campo vectorial
+
+Pon una red en un río. ¿Cuánta agua la atraviesa por segundo? Depende de qué tan rápido va el agua, de cómo está puesta la red y de qué lado cuentas como "pasar". En esta lección aprendes a calcular esa cantidad para cualquier campo vectorial y cualquier superficie: el flujo.
+
+## La idea
+
+Solo la parte del campo perpendicular a la superficie la atraviesa; la parte tangente se desliza por encima. Si $\hat{n}$ es un vector normal unitario, la parte que atraviesa es $\vec{F} \cdot \hat{n}$. El flujo suma esa cantidad sobre toda la superficie, con cada trozo pesado por su área, como en la lección "Integral de superficie de un campo escalar".
+
+Antes hay que decir de qué lado a qué lado se cuenta. Una superficie tiene dos caras, y en cada punto hay dos normales unitarios, uno por cara. **Orientar** una superficie es escoger uno de los dos en cada punto, de forma que cambie sin saltos al moverse por ella. Una superficie cerrada, como una esfera, se orienta siempre **hacia afuera**, salvo que se diga otra cosa.
+
+Casi todas las superficies se pueden orientar. La excepción conocida es la banda de Möbius, una cinta pegada con media vuelta: tiene una sola cara, y si llevas un normal por toda la cinta vuelve apuntando al revés.
+
+:::analogia
+Piensa en el viento contra una vela. Si sopla de frente, empuja toda la vela; si sopla de lado, casi no. Lo que cuenta es la parte del viento que va perpendicular a la tela, y si sopla por detrás, cuenta con el signo cambiado.
+:::
+
+![Una media esfera con dos vectores normales hacia afuera](fig-flujo-a-traves-de-una-superficie-01.svg)
+<!-- FIGURA:
+Tipo: ilustración, ancho 340, con los ejes y la perspectiva de la §6 del 04e.
+Elementos: ejes x, y y z con punta. La media esfera x² + y² + z² = 1 con z ≥ 0, dibujada con su contorno, que es su traza en el plano x = 0 (la media circunferencia de (0, −1, 0) a (0, 1, 0) pasando por (0, 0, 1)), y su borde, la circunferencia x² + y² = 1 en z = 0, dibujada como la elipse de perspectiva. La parte de detrás del borde, en línea discontinua. Dos puntos sobre la superficie, sin caja, los dos en la parte de delante: (0.5, −0.5, 0.707) y (0.5, 0.5, 0.707).
+Valores: marcas en y = 1 y en z = 1, con sus números.
+Flechas: dos vectores normales en línea continua, de largo 0.6: desde (0.5, −0.5, 0.707), en la dirección (0.5, −0.5, 0.707), hasta (0.8, −0.8, 1.131); desde (0.5, 0.5, 0.707), en la dirección (0.5, 0.5, 0.707), hasta (0.8, 0.8, 1.131).
+Etiquetas: "x", "y" y "z" junto a las puntas. "n̂" junto a la punta de cada vector normal. "S" junto a la superficie, a la izquierda.
+-->
+
+En la figura, la media esfera orientada hacia afuera, con dos de sus normales unitarios.
+
+## La fórmula
+
+$$ \iint_S \vec{F} \cdot d\vec{S} = \iint_S \vec{F} \cdot \hat{n}\,dS $$
+
+Con una parametrización, $\hat{n}\,dS = \pm(\vec{r}_u \times \vec{r}_v)\,du\,dv$, porque $\hat{n}$ es $\vec{r}_u \times \vec{r}_v$ dividido entre su magnitud y $dS$ es esa magnitud por $du\,dv$. Las magnitudes se cancelan:
+
+$$ \iint_S \vec{F} \cdot d\vec{S} = \pm\iint_G \vec{F}(\vec{r}(u, v)) \cdot (\vec{r}_u \times \vec{r}_v)\,du\,dv $$
+
+El signo es $+$ si $\vec{r}_u \times \vec{r}_v$ apunta al lado escogido y $-$ si apunta al otro. Para una gráfica $z = g(x, y)$ orientada hacia arriba, el vector es $-g_x\,\hat{x} - g_y\,\hat{y} + \hat{z}$ y el signo es $+$.
+
+Si la superficie es cerrada, la integral se escribe $\oiint_S \vec{F} \cdot d\vec{S}$, con normal hacia afuera.
+
+:::idea
+El flujo $\iint_S \vec{F} \cdot d\vec{S}$ suma la parte del campo que atraviesa la superficie, $\vec{F} \cdot \hat{n}$. Se calcula con $\vec{F} \cdot (\vec{r}_u \times \vec{r}_v)$, con el signo que dé el lado escogido.
+:::
+
+## Ejemplo guiado
+
+### Ejemplo 1. Un campo que sale del origen
+
+**Enunciado.** Calcula el flujo de $\vec{F} = x\,\hat{x} + y\,\hat{y} + z\,\hat{z}$ hacia afuera por la esfera de radio 2.
+
+**Paso 1. El normal.** En la esfera de radio 2, el normal unitario hacia afuera es el punto dividido entre 2: $\hat{n} = \dfrac{x\,\hat{x} + y\,\hat{y} + z\,\hat{z}}{2}$.
+
+**Paso 2. La parte que atraviesa.** $\vec{F} \cdot \hat{n} = \dfrac{x^2 + y^2 + z^2}{2} = \dfrac{4}{2} = 2$ en todos los puntos.
+
+**Paso 3. Sumar.** $\oiint_S \vec{F} \cdot d\vec{S} = \oiint_S 2\,dS = 2 \cdot 16\pi = 32\pi$.
+
+**Comprobación.** Con la parametrización: por el ejemplo 2 de la lección "Superficies paramétricas", $\vec{r}_\phi \times \vec{r}_\theta = 2\sin\phi\,\vec{r}$, hacia afuera. Entonces $\vec{F} \cdot (\vec{r}_\phi \times \vec{r}_\theta) = 2\sin\phi\,\lvert\vec{r}\rvert^2 = 8\sin\phi$, y $\int_0^{2\pi} \int_0^\pi 8\sin\phi\,d\phi\,d\theta = 2\pi \cdot 16 = 32\pi$.
+
+**Respuesta:** $\boxed{\oiint_S \vec{F} \cdot d\vec{S} = 32\pi}$
+
+### Ejemplo 2. Por un paraboloide
+
+**Enunciado.** Calcula el flujo de $\vec{F} = x\,\hat{x} + y\,\hat{y}$ hacia arriba por el paraboloide $z = 4 - x^2 - y^2$, $z \ge 0$.
+
+**Paso 1. El vector normal.** Con $g = 4 - x^2 - y^2$, $g_x = -2x$ y $g_y = -2y$. Hacia arriba: $-g_x\,\hat{x} - g_y\,\hat{y} + \hat{z} = 2x\,\hat{x} + 2y\,\hat{y} + \hat{z}$.
+
+**Paso 2. Producto punto.** $\vec{F} \cdot (2x\,\hat{x} + 2y\,\hat{y} + \hat{z}) = 2x^2 + 2y^2$.
+
+**Paso 3. Integrar en la sombra.** Con $z \ge 0$, la sombra es el disco de radio 2. En polares:
+
+$$ \iint_R 2(x^2 + y^2)\,dA = \int_0^{2\pi} \int_0^2 2r^2 \cdot r\,dr\,d\theta = 2\pi \cdot \frac{2r^4}{4}\Big|_0^2 = 2\pi \cdot 8 = 16\pi $$
+
+**Comprobación.** Con $\vec{r}(r, \theta) = r\cos\theta\,\hat{x} + r\sin\theta\,\hat{y} + (4 - r^2)\,\hat{z}$ sale $\vec{r}_r \times \vec{r}_\theta = 2r^2\cos\theta\,\hat{x} + 2r^2\sin\theta\,\hat{y} + r\,\hat{z}$, hacia arriba porque $r \ge 0$. El producto punto con $\vec{F}$ es $2r^3\cos^2\theta + 2r^3\sin^2\theta = 2r^3$, el mismo integrando del paso 3.
+
+**Respuesta:** $\boxed{\iint_S \vec{F} \cdot d\vec{S} = 16\pi}$
+
+## Errores comunes
+
+:::cuidado
+- **No mirar hacia dónde apunta $\vec{r}_u \times \vec{r}_v$.** Si apunta al lado contrario del pedido, el flujo sale con el signo cambiado. Mira un punto fácil, como la cima de una esfera, y decide.
+- **Dividir entre la magnitud del normal.** En $\vec{F} \cdot (\vec{r}_u \times \vec{r}_v)\,du\,dv$ la magnitud ya se canceló con la de $dS$. Si además divides, el resultado sale mal.
+- **Confundir flujo con integral de un campo escalar.** El flujo es de un campo vectorial y puede ser negativo; $\iint_S f\,dS$ con $f$ positiva no.
+:::
+
+## En la práctica
+
+:::practica
+El caudal de agua por una compuerta es el flujo del campo de velocidades por la compuerta. En la lección "Ley de Gauss" de Teoría Electromagnética, el flujo eléctrico es esta misma integral con otro campo.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+Calcula el flujo de $\vec{F} = 3\,\hat{z}$ hacia arriba por el disco $x^2 + y^2 \le 4$ del plano $z = 0$.
+
+:::solucion
+**Paso 1.** Hacia arriba, $\hat{n} = \hat{z}$, y $\vec{F} \cdot \hat{n} = 3$.
+
+**Paso 2.** Flujo $= 3 \cdot (\text{área del disco}) = 3 \cdot 4\pi = 12\pi$.
+
+**Respuesta:** $\boxed{12\pi}$
+:::
+
+### Ejercicio 2 (nivel 2)
+
+Calcula el flujo de $\vec{F} = x\,\hat{x} + y\,\hat{y}$ hacia afuera por el cilindro de radio 2, con $0 \le z \le 3$ (sin tapas).
+
+:::solucion
+**Paso 1.** Por el ejemplo 1 de la lección "Superficies paramétricas", $\vec{r}_\theta \times \vec{r}_z = 2\cos\theta\,\hat{x} + 2\sin\theta\,\hat{y}$, hacia afuera.
+
+**Paso 2.** En el cilindro, $\vec{F} = 2\cos\theta\,\hat{x} + 2\sin\theta\,\hat{y}$, y el producto punto da $4\cos^2\theta + 4\sin^2\theta = 4$.
+
+**Paso 3.** $\int_0^3 \int_0^{2\pi} 4\,d\theta\,dz = 4 \cdot 2\pi \cdot 3 = 24\pi$.
+
+**Comprobación.** $\hat{n} = \cos\theta\,\hat{x} + \sin\theta\,\hat{y}$ y $\vec{F} \cdot \hat{n} = 2$ en todo el cilindro, de área $12\pi$: $2 \cdot 12\pi = 24\pi$.
+
+**Respuesta:** $\boxed{24\pi}$
+:::
+
+### Ejercicio 3 (nivel 2)
+
+Calcula el flujo de $\vec{F} = z\,\hat{z}$ hacia afuera por la media esfera de arriba de radio 1.
+
+:::solucion
+**Paso 1.** Con la esfera de radio 1, $\vec{r}_\phi \times \vec{r}_\theta = \sin\phi\,(\sin\phi\cos\theta\,\hat{x} + \sin\phi\sin\theta\,\hat{y} + \cos\phi\,\hat{z})$, hacia afuera, y $z = \cos\phi$.
+
+**Paso 2.** $\vec{F} \cdot (\vec{r}_\phi \times \vec{r}_\theta) = \cos\phi \cdot \sin\phi\cos\phi = \cos^2\phi\sin\phi$.
+
+**Paso 3.** $\int_0^{2\pi} \int_0^{\pi/2} \cos^2\phi\sin\phi\,d\phi\,d\theta = 2\pi \cdot \left(-\dfrac{\cos^3\phi}{3}\right)\Big|_0^{\pi/2} = 2\pi \cdot \dfrac{1}{3} = \dfrac{2\pi}{3}$.
+
+**Respuesta:** $\boxed{\dfrac{2\pi}{3}}$
+:::
+
+### Ejercicio 4 (nivel 2)
+
+Calcula el flujo de $\vec{F} = x\,\hat{z}$ hacia arriba por el trozo del plano $z = 1 - x - y$ del primer octante.
+
+:::solucion
+**Paso 1.** Con $g = 1 - x - y$, el vector hacia arriba es $\hat{x} + \hat{y} + \hat{z}$.
+
+**Paso 2.** $\vec{F} \cdot (\hat{x} + \hat{y} + \hat{z}) = x$.
+
+**Paso 3.** La sombra es el triángulo $0 \le x \le 1$, $0 \le y \le 1 - x$: $\int_0^1 \int_0^{1 - x} x\,dy\,dx = \int_0^1 (x - x^2)\,dx = \dfrac{1}{2} - \dfrac{1}{3} = \dfrac{1}{6}$.
+
+**Respuesta:** $\boxed{\dfrac{1}{6}}$
+:::
+
+### Ejercicio 5 (nivel 3)
+
+Calcula el flujo de $\vec{F} = x\,\hat{x} + y^2\,\hat{y} + z\,\hat{z}$ hacia afuera por las seis caras del cubo $[0, 1]^3$, el cubo de lado 1 con $x$, $y$ y $z$ entre 0 y 1.
+
+:::solucion
+**Paso 1. Caras $x = 1$ y $x = 0$.** En $x = 1$, $\hat{n} = \hat{x}$ y $\vec{F} \cdot \hat{n} = 1$: flujo 1. En $x = 0$, $\hat{n} = -\hat{x}$ y $\vec{F} \cdot \hat{n} = -x = 0$: flujo 0.
+
+**Paso 2. Caras $y = 1$ e $y = 0$.** En $y = 1$, $\vec{F} \cdot \hat{y} = y^2 = 1$: flujo 1. En $y = 0$, $-y^2 = 0$: flujo 0.
+
+**Paso 3. Caras $z = 1$ y $z = 0$.** Igual que en $x$: flujo 1 y 0.
+
+**Paso 4.** Total: $1 + 0 + 1 + 0 + 1 + 0 = 3$. En la lección "Teorema de Gauss (de la divergencia)" se rehace con una sola integral triple.
+
+**Respuesta:** $\boxed{\oiint_S \vec{F} \cdot d\vec{S} = 3}$
+:::
+
+## Resumen
+
+- Orientar una superficie es escoger un lado con un normal unitario $\hat{n}$ que cambia sin saltos; las cerradas, hacia afuera.
+- $\iint_S \vec{F} \cdot d\vec{S} = \iint_S \vec{F} \cdot \hat{n}\,dS = \pm\iint_G \vec{F}(\vec{r}(u, v)) \cdot (\vec{r}_u \times \vec{r}_v)\,du\,dv$.
+- Para una gráfica hacia arriba, el vector es $-g_x\,\hat{x} - g_y\,\hat{y} + \hat{z}$.

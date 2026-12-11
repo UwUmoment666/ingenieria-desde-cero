@@ -1,0 +1,161 @@
+# Margen de error y tamaño de muestra
+
+En "Intervalo de confianza para la media" saliste con $5.08 \pm 0.0653$ V. Ese $0.0653$ es el **margen de error**: lo más que, con la confianza elegida, esperas que $\bar{x}$ se aleje de $\mu$. Si tu jefe te dice "quiero la media con un error de 0.05 V como mucho", la pregunta es al revés: ¿cuántas fuentes tengo que medir?
+
+## La idea
+
+El margen depende de tres cosas: la confianza que pides, cuánto varían los datos y cuántos datos tienes. Las dos primeras casi siempre te las imponen. La única que controlas es $n$, y entra con raíz cuadrada: para partir el margen a la mitad no basta duplicar la muestra, hay que cuadruplicarla.
+
+Por eso se calcula $n$ **antes** de medir. Medir de más cuesta tiempo y dinero; medir de menos deja un intervalo tan ancho que no sirve para decidir nada.
+
+:::analogia
+Es como enfocar una foto. Cada dato nuevo afina un poco, pero cada vez menos: pasar de borroso a aceptable es barato, pasar de bueno a perfecto cuesta muchísimo más.
+:::
+
+## Cómo se escribe
+
+El **margen de error** de un intervalo de nivel $1 - \alpha$ para $\mu$ es
+
+$$ B = z_{\alpha/2}\,\frac{\sigma}{\sqrt{n}} $$
+
+y el intervalo es $\bar{x} - B < \mu < \bar{x} + B$. Se usa la letra $B$ porque la $E$ ya es el valor esperado.
+
+Si quieres que el margen no pase de $B$, despejas $n$:
+
+$$ n = \left(\frac{z_{\alpha/2}\,\sigma}{B}\right)^2 $$
+
+El resultado casi nunca es entero, y siempre se redondea **hacia arriba**: con un dato menos, el margen pasaría del que pediste. Si sale 61.47, la respuesta es 62, no 61.
+
+Si no conoces $\sigma$, se toma una **muestra piloto** pequeña, se calcula su $s$ y se usa en lugar de $\sigma$. Es una estimación: si la $s$ del piloto salió baja por azar, el $n$ quedará corto.
+
+:::idea
+$B = z_{\alpha/2}\,\sigma/\sqrt{n}$ y $n = (z_{\alpha/2}\,\sigma/B)^2$, siempre hacia arriba al entero. Margen a la mitad pide cuatro veces más datos.
+:::
+
+## Ejemplo guiado
+
+**Enunciado.** Las fuentes de la línea tienen $\sigma = 0.2$ V. ¿Cuántas hay que medir para estimar la media con un margen de error de 0.05 V como mucho, con 95 % de confianza?
+
+**Paso 1.** Con 95 %, $z_{0.025} = 1.960$.
+
+**Paso 2.** $n = \left(\dfrac{1.960 \cdot 0.2}{0.05}\right)^2 = 7.84^2 = 61.47$.
+
+**Paso 3.** Hacia arriba: 62 fuentes.
+
+**Comprobación.** Con $n = 62$, $B = 1.960 \cdot 0.2/\sqrt{62} \approx 0.0498$ V, que no pasa de 0.05. Con 61 saldría $0.0502$ V, que sí pasa.
+
+**Respuesta:** $\boxed{n = 62}$ fuentes.
+
+## Errores comunes
+
+:::cuidado
+- **Redondear al entero más cercano.** 61.47 no es 61: con 61 el margen pasa de lo pedido. Siempre hacia arriba, aunque el decimal sea 0.01.
+- **Olvidar elevar al cuadrado.** $z\sigma/B$ da $\sqrt{n}$, no $n$.
+- **Creer que duplicar $n$ parte el margen a la mitad.** Lo divide entre $\sqrt{2} \approx 1.41$; para la mitad, cuatro veces $n$.
+- **Confundir $B$ con el ancho del intervalo.** El ancho es $2B$.
+:::
+
+## En la práctica
+
+:::practica
+En R, `ceiling()` redondea hacia arriba, justo lo que pide el tamaño de muestra. Con `qnorm(0.975)` el $z$ va sin redondear, y aun así el resultado entero no cambia. En la industria y en las encuestas, el tamaño de muestra se fija así antes de empezar, y suele añadirse un poco más por los datos que se pierden.
+:::
+
+```r
+ceiling((qnorm(0.975) * 0.2 / 0.05)^2)
+```
+
+```salida
+[1] 62
+```
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+Con $\sigma = 0.2$ V y 95 % de confianza, ¿qué margen de error se obtiene con una muestra de 100 fuentes?
+
+:::solucion
+**Paso 1.** $\sigma/\sqrt{100} = 0.02$ V.
+
+**Paso 2.** $B = 1.960 \cdot 0.02 = 0.0392$ V.
+
+**Comprobación.** Con más datos que en el ejemplo (100 frente a 62), el margen sale menor que 0.05 V.
+
+**Respuesta:** $\boxed{B = 0.0392 \text{ V}}$
+:::
+
+### Ejercicio 2 (nivel 2)
+
+Repite el ejemplo pidiendo 99 % de confianza.
+
+:::solucion
+**Paso 1.** $z_{0.005} = 2.576$.
+
+**Paso 2.** $n = (2.576 \cdot 0.2/0.05)^2 = 10.304^2 = 106.17$.
+
+**Paso 3.** Hacia arriba: 107.
+
+**Comprobación.** Más confianza con el mismo margen pide más datos: 107 frente a 62.
+
+**Respuesta:** $\boxed{n = 107}$ fuentes.
+:::
+
+### Ejercicio 3 (nivel 2)
+
+Ahora se pide un margen de 0.025 V, la mitad del ejemplo, con 95 %. ¿Cuántas fuentes hay que medir? Compara con el ejemplo.
+
+:::solucion
+**Paso 1.** $n = (1.960 \cdot 0.2/0.025)^2 = 15.68^2 = 245.86$.
+
+**Paso 2.** Hacia arriba: 246.
+
+**Comprobación.** Sin redondear, $245.86$ es exactamente cuatro veces $61.47$: la mitad de margen pide cuatro veces los datos.
+
+**Respuesta:** $\boxed{n = 246}$ fuentes, unas cuatro veces las 62 del ejemplo.
+:::
+
+### Ejercicio 4 (nivel 2)
+
+Di qué calcula este programa y por qué usa `ceiling` y no `round`.
+
+```r
+ceiling((qnorm(0.975) * 0.2 / 0.05)^2)
+```
+
+```salida
+[1] 62
+```
+
+:::solucion
+**Paso 1.** `qnorm(0.975)` es $z_{0.025}$. La expresión es $(z_{0.025}\,\sigma/B)^2$ con $\sigma = 0.2$ y $B = 0.05$: el tamaño de muestra del ejemplo.
+
+**Paso 2.** Sin redondear da unos 61.46. `round` daría 61 y el margen pasaría de 0.05 V; `ceiling` sube a 62.
+
+**Comprobación.** Coincide con el 62 del ejemplo hecho con la tabla.
+
+**Respuesta:** el tamaño de muestra para $B = 0.05$ V con 95 %, $\boxed{62}$; `ceiling` porque el redondeo es siempre hacia arriba.
+:::
+
+### Ejercicio 5 (nivel 3)
+
+En otra línea no se conoce $\sigma$. Una muestra piloto de 15 resistencias dio $s = 0.25$ Ω. ¿Cuántas hay que medir para un margen de 0.05 Ω con 95 %? ¿Qué riesgo tiene este cálculo?
+
+:::solucion
+**Paso 1.** Se usa la $s$ del piloto en lugar de $\sigma$: $n = (1.960 \cdot 0.25/0.05)^2 = 9.8^2 = 96.04$.
+
+**Paso 2.** Hacia arriba: 97. Como ya tienes 15, faltan 82 más, si el piloto fue aleatorio de la misma línea.
+
+**Paso 3.** El riesgo: $s$ sale de solo 15 datos y puede quedar por debajo de $\sigma$. Si $\sigma$ es mayor, con 97 datos el margen pasa de 0.05 Ω. Por eso a veces se infla un poco el $n$.
+
+**Comprobación.** $96.04$ subió a 97 aunque el decimal era 0.04: el redondeo es siempre hacia arriba.
+
+**Respuesta:** $\boxed{n = 97}$; el $n$ depende de una $s$ que es solo una estimación de $\sigma$.
+:::
+
+## Resumen
+
+- Margen de error: $B = z_{\alpha/2}\,\sigma/\sqrt{n}$; el intervalo es $\bar{x} \pm B$ y su ancho $2B$.
+- Tamaño de muestra: $n = (z_{\alpha/2}\,\sigma/B)^2$, siempre hacia arriba al entero.
+- Más confianza o menos margen, más datos; la mitad de margen, cuatro veces $n$.
+- Sin $\sigma$, una muestra piloto da $s$, con el riesgo de quedarse corto.

@@ -1,0 +1,156 @@
+# Estadísticos y distribuciones muestrales
+
+Mides 10 resistores de un lote y su media sale 100.3 Ω. Si tu compañero toma otros 10 del mismo lote, su media saldrá distinta, quizá 99.8 Ω. ¿Cuál de las dos es la buena? Ninguna es "la" media del lote: cada una es un valor de algo que varía de muestra en muestra. Para sacar conclusiones de una muestra hay que saber cuánto varía, y eso es lo que estudia esta unidad.
+
+## La idea
+
+En "Población, muestra y tipos de variables" viste que un **parámetro** describe la población (como $\mu$) y un **estadístico** describe una muestra (como $\bar{x}$). El parámetro es un número fijo, aunque no lo conozcas. El estadístico, en cambio, depende de qué datos salieron: antes de tomar la muestra es una **variable aleatoria**, y por eso se escribe con mayúscula, $\bar{X}$.
+
+Como toda variable aleatoria, un estadístico tiene una distribución: la lista de valores que puede tomar, con su probabilidad. Se llama **distribución muestral**. Con una población pequeña se puede construir a mano, escribiendo todas las muestras posibles.
+
+![Barras de la población {1, 3, 5} y de la media de dos datos](fig-estadisticos-y-distribuciones-muestrales-01.svg)
+
+<!-- FIGURA:
+Tipo: dos gráficas de barras lado a lado, ancho 340.
+Elementos: panel izquierdo, título "Población": eje horizontal "x (min)" con marcas en 1, 2, 3, 4 y 5; eje vertical "probabilidad" de 0 a 0.4 con marcas cada 0.1; tres barras delgadas con hueco entre ellas, en x = 1, 3 y 5, de altura 0.333. Panel derecho, título "Media de 2 datos": mismos ejes, con rótulo horizontal "x̄ (min)"; cinco barras en 1, 2, 3, 4 y 5 de alturas 0.111, 0.222, 0.333, 0.222 y 0.111. Las barras de los dos paneles sin relleno de color, con borde continuo.
+Valores: los de Elementos.
+Flechas: ninguna.
+Etiquetas: sobre cada barra del panel derecho su fracción: "1/9", "2/9", "3/9", "2/9", "1/9".
+-->
+
+:::analogia
+Es como sacar una foto de un grupo que se mueve. Cada foto sale un poco distinta; la distribución muestral es el álbum completo con todas las fotos posibles, y dice qué tan distinta puede salir la tuya.
+:::
+
+## Cómo se escribe
+
+Una **muestra aleatoria** de tamaño $n$ son variables $X_1, X_2, \ldots, X_n$ independientes y con la misma distribución que la población. Si la población es pequeña, eso pide muestrear **con reemplazo**; si es muy grande frente a $n$, sin reemplazo da casi lo mismo.
+
+Un **estadístico** es cualquier cuenta hecha con la muestra, como
+
+$$ \bar{X} = \frac{1}{n}\sum_{i=1}^{n} X_i $$
+
+Su **distribución muestral** es la distribución de esa variable aleatoria. Por "Media y varianza de una combinación lineal", para una muestra aleatoria:
+
+$$ E(\bar{X}) = \mu \qquad \operatorname{Var}(\bar{X}) = \frac{\sigma^2}{n} $$
+
+:::idea
+Un estadístico, como $\bar{X}$, es una variable aleatoria: cambia de muestra en muestra. Su distribución muestral dice qué valores toma y con qué probabilidad. Para la media, $E(\bar{X}) = \mu$ y $\operatorname{Var}(\bar{X}) = \sigma^2/n$.
+:::
+
+## Ejemplo guiado
+
+**Enunciado.** Un proceso dura 1, 3 o 5 min, cada valor con probabilidad 1/3. Se toman muestras de $n = 2$ con reemplazo. Halla la distribución muestral de $\bar{X}$ y comprueba su media y su varianza.
+
+**Paso 1.** La población: $\mu = (1 + 3 + 5)/3 = 3$ min y $\sigma^2 = \big((1 - 3)^2 + 0 + (5 - 3)^2\big)/3 = 8/3 \approx 2.6667$ min².
+
+**Paso 2.** Hay $3 \cdot 3 = 9$ muestras, todas con probabilidad 1/9. Sus medias:
+
+| Muestras | $\bar{x}$ | Probabilidad |
+|---|---|---|
+| (1, 1) | 1 | 1/9 |
+| (1, 3), (3, 1) | 2 | 2/9 |
+| (1, 5), (3, 3), (5, 1) | 3 | 3/9 |
+| (3, 5), (5, 3) | 4 | 2/9 |
+| (5, 5) | 5 | 1/9 |
+
+**Paso 3.** $E(\bar{X}) = (1 \cdot 1 + 2 \cdot 2 + 3 \cdot 3 + 4 \cdot 2 + 5 \cdot 1)/9 = 27/9 = 3$ min.
+
+**Paso 4.** $\operatorname{Var}(\bar{X}) = \big(4 \cdot 1 + 1 \cdot 2 + 0 \cdot 3 + 1 \cdot 2 + 4 \cdot 1\big)/9 = 12/9 = 4/3 \approx 1.3333$ min².
+
+**Comprobación.** $\sigma^2/n = (8/3)/2 = 4/3$. Y la figura muestra lo que dicen los números: la media de dos datos se amontona en el centro más que la población.
+
+**Respuesta:** $\bar{X}$ vale 1, 2, 3, 4, 5 con 1/9, 2/9, 3/9, 2/9, 1/9; $E(\bar{X}) = 3$ min y $\boxed{\operatorname{Var}(\bar{X}) = 4/3 \approx 1.3333 \text{ min}^2}$.
+
+## Errores comunes
+
+:::cuidado
+- **Tratar $\bar{x}$ como si fuera $\mu$.** La media de tu muestra es una estimación; $\mu$ es fijo y casi nunca lo conoces.
+- **Confundir la distribución de la población con la de $\bar{X}$.** Tienen la misma media, pero la de $\bar{X}$ está más concentrada.
+- **Olvidar el orden al contar muestras con reemplazo.** (1, 3) y (3, 1) son muestras distintas.
+- **Usar $\sigma^2/n$ sin muestra aleatoria.** La fórmula pide datos independientes.
+:::
+
+## En la práctica
+
+:::practica
+En R, `expand.grid()` arma todas las combinaciones de valores, una muestra por fila; `rowMeans()` da la media de cada fila y `table(m) / 9` cuenta cuántas veces sale cada media y lo divide entre el número de muestras. Con una población real no se pueden listar todas las muestras: por eso las próximas lecciones dan la distribución de $\bar{X}$ con fórmulas.
+:::
+
+```r
+m <- rowMeans(expand.grid(c(1, 3, 5), c(1, 3, 5)))
+table(m) / 9
+```
+
+```salida
+m
+        1         2         3         4         5 
+0.1111111 0.2222222 0.3333333 0.2222222 0.1111111 
+```
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+Di si cada uno es un parámetro o un estadístico: $\mu$, $\bar{x}$, $s$, $\sigma$, $\hat{p}$, $p$.
+
+:::solucion
+**Paso 1.** Describen la población, y son fijos: $\mu$, $\sigma$ y $p$.
+
+**Paso 2.** Se calculan con la muestra: $\bar{x}$, $s$ y $\hat{p}$.
+
+**Comprobación.** La regla de la notación: letras griegas y $p$ para la población; barra, $s$ y gorro para la muestra.
+
+**Respuesta:** parámetros $\boxed{\mu,\ \sigma,\ p}$; estadísticos $\boxed{\bar{x},\ s,\ \hat{p}}$.
+:::
+
+### Ejercicio 2 (nivel 2)
+
+Una población toma los valores 0 y 3 con probabilidad 1/2 cada uno. Este programa arma las muestras de $n = 3$ con reemplazo. Di cuál es la distribución muestral de $\bar{X}$, calcula $P(\bar{X} \ge 2)$ y comprueba $\operatorname{Var}(\bar{X})$.
+
+```r
+v <- c(0, 3)
+m <- rowMeans(expand.grid(v, v, v))
+table(m) / 8
+```
+
+```salida
+m
+    0     1     2     3 
+0.125 0.375 0.375 0.125 
+```
+
+:::solucion
+**Paso 1.** Hay $2^3 = 8$ muestras. $\bar{X}$ vale 0, 1, 2 y 3 con 0.125, 0.375, 0.375 y 0.125.
+
+**Paso 2.** $P(\bar{X} \ge 2) = 0.375 + 0.125 = 0.5$.
+
+**Paso 3.** La población tiene $\mu = 1.5$ y $\sigma^2 = 2.25$. $\operatorname{Var}(\bar{X}) = 0.125(2.25) + 0.375(0.25) + 0.375(0.25) + 0.125(2.25) = 0.75$.
+
+**Comprobación.** $\sigma^2/n = 2.25/3 = 0.75$.
+
+**Respuesta:** $\boxed{P(\bar{X} \ge 2) = 0.5}$ y $\operatorname{Var}(\bar{X}) = 0.75$.
+:::
+
+### Ejercicio 3 (nivel 3)
+
+Con la población {1, 3, 5} del ejemplo, toma ahora muestras de $n = 2$ **sin** reemplazo. Halla la distribución de $\bar{X}$ y su varianza, y explica por qué sale menor que $4/3$.
+
+:::solucion
+**Paso 1.** Sin reemplazo y sin orden hay $\binom{3}{2} = 3$ muestras: {1, 3}, {1, 5} y {3, 5}, con medias 2, 3 y 4, cada una con probabilidad 1/3.
+
+**Paso 2.** $E(\bar{X}) = 3$ y $\operatorname{Var}(\bar{X}) = (1 + 0 + 1)/3 = 2/3 \approx 0.6667$.
+
+**Paso 3.** Sin reemplazo los datos ya no son independientes: si salió el 1, ya no puede salir otra vez. Se cumple el mismo factor de "Distribución hipergeométrica": $\dfrac{N - n}{N - 1}\cdot\dfrac{\sigma^2}{n} = \dfrac{3 - 2}{3 - 1}\cdot\dfrac{4}{3} = \dfrac{2}{3}$.
+
+**Comprobación.** Las medias extremas, 1 y 5, necesitan repetir un valor, y eso ya no puede pasar.
+
+**Respuesta:** $\bar{X}$ vale 2, 3, 4 con 1/3 cada uno y $\boxed{\operatorname{Var}(\bar{X}) = 2/3 \approx 0.6667}$.
+:::
+
+## Resumen
+
+- Parámetro: fijo, de la población. Estadístico: cambia con la muestra; es una variable aleatoria.
+- Muestra aleatoria: $X_1, \ldots, X_n$ independientes con la distribución de la población.
+- La distribución muestral de $\bar{X}$ tiene $E(\bar{X}) = \mu$ y $\operatorname{Var}(\bar{X}) = \sigma^2/n$.
+- Sin reemplazo en una población pequeña, la varianza baja por el factor $(N - n)/(N - 1)$.

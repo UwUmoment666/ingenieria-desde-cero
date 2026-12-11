@@ -1,0 +1,166 @@
+# Una varilla que se mueve en un campo magnético
+
+En la lección anterior el flujo cambiaba porque cambiaba el campo. Ahora el campo se queda quieto y lo que cambia es el circuito: una varilla que se desliza sobre dos rieles hace crecer el área de la espira. Es el caso más sencillo para ver de dónde sale la energía eléctrica de un generador.
+
+## La idea
+
+Dos rieles paralelos están unidos por un resistor en un extremo, y sobre ellos se apoya una varilla de metal. Todo está en un campo magnético perpendicular. Si empujas la varilla, el área encerrada por los rieles, el resistor y la varilla crece, el flujo crece y aparece una fuerza electromotriz (fem).
+
+Se puede ver también sin flujo. Las cargas de la varilla se mueven con ella dentro del campo, y cada una siente la fuerza magnética $q\vec{v} \times \vec{B}$, que las empuja a lo largo de la varilla. Esa fuerza hace de fuente.
+
+Por la varilla pasa entonces una corriente, y una corriente en un campo siente una fuerza. Por la ley de Lenz, esa fuerza frena la varilla. Para que siga a rapidez constante hay que seguir empujando, y el trabajo de tu mano es justo la energía que el resistor convierte en calor.
+
+:::analogia
+Es como pedalear una bicicleta con dínamo para encender la luz. Con la luz apagada, pedaleas suelto; al encenderla, sientes que cuesta más. El esfuerzo extra de tus piernas es la energía que termina como luz.
+:::
+
+![Rieles, varilla que se mueve, campo entrando, corriente y fuerza que frena](fig-fem-de-movimiento-01.svg)
+<!-- FIGURA:
+Tipo: ilustración, ancho 340.
+Elementos: dos rieles horizontales continuos y paralelos, de 280 unidades, separados 120 unidades en vertical. En su extremo izquierdo, un resistor vertical del 04 que une los dos rieles. Una varilla vertical continua, 180 unidades a la derecha del resistor, que toca los dos rieles. En toda la zona, una cuadrícula de círculos pequeños con una X dentro, cada 40 unidades, para el campo que entra en el papel. Una cota punteada con marca corta en cada extremo, a la derecha de la varilla, a lo largo de ella.
+Valores: ninguno.
+Flechas: a media altura de la varilla, a su derecha, una flecha discontinua con punta abierta hacia la derecha, para la velocidad. Sobre la varilla, una flecha de corriente hacia arriba. A media altura de la varilla, a su izquierda, una flecha continua con punta llena hacia la izquierda, para la fuerza que la frena.
+Etiquetas: "R" junto al resistor, "v" junto a la flecha de velocidad, "I" junto a la flecha de corriente, "F" junto a la fuerza, "ℓ" junto a la cota, "B entrando" junto a la cuadrícula, arriba a la izquierda.
+-->
+
+## Cómo se escribe
+
+### La fem
+
+La varilla tiene largo $\ell$ y se mueve con rapidez $v$, perpendicular a ella y al campo $B$. Si $x$ es la distancia del resistor a la varilla, el área de la espira es $\ell x$ y el flujo, $\Phi_B = B\ell x$. Como $\dfrac{dx}{dt} = v$, la ley de Faraday da:
+
+$$ \mathcal{E} = B\ell v $$
+
+Con la fuerza magnética sale lo mismo: cada carga siente $qvB$ a lo largo de la varilla, y el trabajo por unidad de carga al recorrerla es $vB\ell$.
+
+### Corriente, fuerza y potencia
+
+Con un resistor $R$ en el circuito, y si los rieles y la varilla casi no tienen resistencia, la corriente es $I = \dfrac{B\ell v}{R}$. La varilla siente la fuerza de la lección "Fuerza sobre un conductor con corriente":
+
+$$ F = I\ell B $$
+
+opuesta a la velocidad. Para mantener la rapidez constante hay que empujar con esa misma fuerza, y la potencia que entregas es
+
+$$ P = Fv = I\ell Bv = I\mathcal{E} = I^2R $$
+
+que es justo la que el resistor convierte en calor.
+
+:::idea
+Una varilla de largo $\ell$ que se mueve con rapidez $v$ perpendicular a un campo $B$ tiene una fem $\mathcal{E} = B\ell v$. La corriente que produce siente una fuerza $F = I\ell B$ que la frena, y el trabajo para empujarla es la energía que llega al circuito.
+:::
+
+### Corrientes de Foucault
+
+Si en lugar de una varilla se mueve una placa de metal entera dentro de un campo, en la placa aparecen corrientes que giran en remolinos, las corrientes de Foucault (en algunos libros, corrientes parásitas). Por la ley de Lenz, también frenan el movimiento, y su energía se vuelve calor en la placa. Así funcionan los frenos magnéticos de algunos trenes y montañas rusas: no hay contacto, y el frenado es más fuerte cuanto más rápido va el carro. En los núcleos de los transformadores, en cambio, son una pérdida, y por eso se hacen de láminas delgadas aisladas, que cortan los remolinos.
+
+## Ejemplo guiado
+
+**Enunciado.** Una varilla de 0.5 m se mueve a 4 m/s sobre dos rieles, en un campo perpendicular de 0.6 T. El circuito tiene 2 Ω. Halla la fem, la corriente, la fuerza que hay que hacer para mantener la rapidez y la potencia.
+
+**Paso 1. Fem.** $\mathcal{E} = B\ell v = (0.6)(0.5)(4) = 1.2$ V.
+
+**Paso 2. Corriente.** $I = \dfrac{\mathcal{E}}{R} = \dfrac{1.2}{2} = 0.6$ A.
+
+**Paso 3. Fuerza.** $F = I\ell B = (0.6)(0.5)(0.6) = 0.18$ N, opuesta a la velocidad. Hay que empujar con 0.18 N hacia adelante.
+
+**Paso 4. Potencia.** $P = Fv = (0.18)(4) = 0.72$ W.
+
+**Comprobación.** La potencia en el resistor es $I^2R = (0.6)^2(2) = 0.72$ W. Coincide: todo lo que empujas llega al resistor.
+
+**Respuesta:** $\boxed{\mathcal{E} = 1.2\ \text{V},\ I = 0.6\ \text{A},\ F = 0.18\ \text{N},\ P = 0.72\ \text{W}}$
+
+## Errores comunes
+
+:::cuidado
+- **Usar el largo de los rieles.** El $\ell$ de $B\ell v$ es el largo de la varilla entre los rieles, el que se mueve.
+- **Pensar que la fuerza magnética empuja la varilla hacia adelante.** Siempre la frena; si la ayudara, la energía saldría de la nada.
+- **Creer que hace falta fuerza para mantener la rapidez sin corriente.** Si el circuito está abierto, no hay corriente ni fuerza que frene, aunque sí hay fem.
+- **Olvidar que $\mathcal{E} = B\ell v$ pide todo perpendicular.** Varilla, velocidad y campo tienen que ser perpendiculares entre sí.
+:::
+
+## En la práctica
+
+:::practica
+Un avión de metal que vuela en el campo de la Tierra es una varilla en movimiento, y entre las puntas de sus alas aparece una fem. Es pequeña y no sirve para nada: no se puede aprovechar, porque cualquier cable que la mida se mueve con el avión y tiene la misma fem. Pero con satélites que arrastran un cable de varios kilómetros se ha probado generar electricidad de esta manera.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+Una varilla de 0.2 m se mueve a 10 m/s, perpendicular a un campo de 0.05 T. ¿Qué fem tiene?
+
+:::solucion
+**Paso 1.** $\mathcal{E} = B\ell v = (0.05)(0.2)(10) = 0.1$ V.
+
+**Comprobación.** Unidades: T·m·m/s = (Wb/m²)·m²/s = Wb/s = V.
+
+**Respuesta:** $\boxed{\mathcal{E} = 0.1\ \text{V}}$
+:::
+
+### Ejercicio 2 (nivel 2)
+
+En la figura, la varilla se mueve hacia la derecha y el campo entra en el papel. Halla el sentido de la corriente en la varilla de dos maneras: con la ley de Lenz y con la fuerza $q\vec{v} \times \vec{B}$ sobre una carga positiva.
+
+:::solucion
+**Paso 1. Con Lenz.** La varilla se aleja del resistor y el área crece: crece el flujo que entra en el papel. El campo inducido sale del papel, así que la corriente gira en sentido antihorario. En la varilla, que es el lado derecho de la espira, sube.
+
+**Paso 2. Con la fuerza.** $\vec{v}$ va hacia $+\hat{x}$ y $\vec{B}$ hacia $-\hat{z}$: $\vec{v} \times \vec{B} = vB\,(\hat{x} \times (-\hat{z})) = vB\,\hat{y}$. Una carga positiva es empujada hacia arriba en la varilla.
+
+**Comprobación.** Las dos maneras dan lo mismo, y es la flecha de corriente de la figura.
+
+**Respuesta:** $\boxed{\text{hacia arriba en la varilla, antihoraria en la espira}}$
+:::
+
+### Ejercicio 3 (nivel 2)
+
+Supón que la parte vertical del campo de la Tierra vale 30 μT donde vuela un avión de 30 m de punta a punta de las alas, a 250 m/s en horizontal. ¿Qué fem hay entre las puntas?
+
+:::solucion
+**Paso 1.** Las alas son la varilla: $\ell = 30$ m. La velocidad es horizontal y la parte vertical del campo es perpendicular a las alas y a la velocidad.
+
+**Paso 2.** $\mathcal{E} = B\ell v = (30 \times 10^{-6})(30)(250) = 0.225$ V.
+
+**Comprobación.** Es pequeña, como dice En la práctica, aunque el avión va rapidísimo.
+
+**Respuesta:** $\boxed{\mathcal{E} = 0.225\ \text{V}}$
+:::
+
+### Ejercicio 4 (nivel 2)
+
+Con los datos del ejemplo ($\ell = 0.5$ m, $B = 0.6$ T, $R = 2\ \Omega$), ¿a qué rapidez hay que mover la varilla para tener 2 A?
+
+:::solucion
+**Paso 1.** Hace falta $\mathcal{E} = IR = (2)(2) = 4$ V.
+
+**Paso 2.** $v = \dfrac{\mathcal{E}}{B\ell} = \dfrac{4}{(0.6)(0.5)} = 13.33$ m/s.
+
+**Comprobación.** $(0.6)(0.5)(13.33) = 4.00$ V y $\dfrac{4}{2} = 2$ A.
+
+**Respuesta:** $\boxed{v = 13.3\ \text{m/s}}$
+:::
+
+### Ejercicio 5 (nivel 3)
+
+Ahora los rieles son verticales, con el resistor arriba, y la varilla de 25 g cae por ellos sin fricción, con los mismos $\ell = 0.5$ m, $B = 0.6$ T y $R = 2\ \Omega$. El campo es perpendicular al plano de los rieles. ¿Qué rapidez alcanza al final?
+
+:::solucion
+**Paso 1. Fuerzas.** Hacia abajo, el peso $mg$. Hacia arriba, la fuerza magnética, que frena la caída: $F = I\ell B = \dfrac{B\ell v}{R}\,\ell B = \dfrac{B^2\ell^2 v}{R}$.
+
+**Paso 2. Rapidez final.** Al principio la fuerza magnética es pequeña y la varilla acelera. Mientras más rápido cae, más la frena, hasta que las dos fuerzas se igualan y la rapidez ya no cambia:
+
+$$ mg = \frac{B^2\ell^2 v}{R} $$
+
+**Paso 3.** $v = \dfrac{mgR}{B^2\ell^2} = \dfrac{(0.025)(9.8)(2)}{(0.6)^2(0.5)^2} = \dfrac{0.49}{0.09} = 5.444$ m/s.
+
+**Comprobación.** A esa rapidez, $I = \dfrac{(0.6)(0.5)(5.444)}{2} = 0.8167$ A y $F = (0.8167)(0.5)(0.6) = 0.2450$ N, igual al peso, $(0.025)(9.8) = 0.245$ N.
+
+**Respuesta:** $\boxed{v = 5.44\ \text{m/s}}$
+:::
+
+## Resumen
+
+- Una varilla de largo $\ell$ que se mueve con rapidez $v$ perpendicular a $B$ tiene $\mathcal{E} = B\ell v$.
+- Sale de la ley de Faraday (el área crece) o de la fuerza $q\vec{v} \times \vec{B}$ sobre sus cargas.
+- La corriente siente $F = I\ell B$, que frena; la potencia para empujarla es $I^2R$.
+- Una placa que se mueve en un campo tiene corrientes de Foucault, que también frenan.

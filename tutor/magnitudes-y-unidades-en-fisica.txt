@@ -1,0 +1,171 @@
+# Magnitudes físicas, dimensiones y conversión de unidades
+
+En esta lección aprendes dos herramientas que vas a usar en toda la materia: pasar una medida de una unidad a otra sin equivocarte, y revisar si una fórmula tiene sentido mirando solo sus unidades. Las dos te ahorran errores antes de hacer una sola cuenta.
+
+## La idea
+
+Todo lo que se mide en física es una **magnitud**: una longitud, una masa, un tiempo, una velocidad. Algunas son básicas y las demás se arman con ellas. La velocidad, por ejemplo, es una longitud dividida entre un tiempo.
+
+A esa receta se le llama la **dimensión** de la magnitud. En mecánica bastan tres dimensiones básicas: longitud, masa y tiempo. Cualquier otra magnitud de la materia es una combinación de esas tres.
+
+:::analogia
+No se suman peras con manzanas. Si alguien te dice que tiene "3 peras más 2 manzanas igual a 5 peras", sabes que está mal sin contar nada. Con las fórmulas pasa lo mismo: si un lado da metros y el otro da segundos, la fórmula está mal, aunque todavía no hayas puesto un solo número.
+:::
+
+La segunda idea es más práctica. Cuando cambias de unidad, la medida no cambia: 1 km y 1000 m son la misma distancia. Por eso, para convertir, multiplicas por un cociente que vale exactamente 1, como $\dfrac{1000\ \text{m}}{1\ \text{km}}$. El número cambia, la cantidad no.
+
+![Cadena de conversión de 90 km/h a m/s](fig-magnitudes-y-unidades-en-fisica-01.svg)
+<!-- FIGURA:
+Tipo: ilustración, ancho 340.
+Elementos: dos recuadros de esquinas redondeadas en fila horizontal, uno a la izquierda y otro a la derecha, unidos por una flecha. Sobre la flecha, dos fracciones una al lado de la otra.
+Valores: ninguno aparte de las etiquetas.
+Flechas: una flecha horizontal del recuadro izquierdo al derecho, apuntando a la derecha.
+Etiquetas: dentro del recuadro izquierdo "90 km/h"; dentro del derecho "25 m/s". Sobre la flecha, a la izquierda, la fracción "1000 m" arriba y "1 km" abajo; a la derecha, la fracción "1 h" arriba y "3600 s" abajo.
+-->
+
+## Cómo se escribe
+
+### Dimensiones
+
+Las tres dimensiones básicas se escriben con letras rectas: L para longitud, M para masa y T para tiempo. La dimensión de una magnitud se escribe entre corchetes:
+
+$$ [v] = \frac{\text{L}}{\text{T}} \qquad [a] = \frac{\text{L}}{\text{T}^2} \qquad [F] = \frac{\text{M} \cdot \text{L}}{\text{T}^2} $$
+
+Aquí $v$ es una velocidad, en m/s; $a$ una aceleración, en m/s²; y $F$ una fuerza, en newtons, N. Las vas a conocer en las próximas lecciones: por ahora basta con saber de qué están hechas.
+
+Un número sin unidad, como el 2 o el $\dfrac{1}{2}$, no tiene dimensión.
+
+:::idea
+En una ecuación física, todos los términos que se suman o se igualan tienen que tener la misma dimensión. Si no la tienen, la ecuación está mal.
+:::
+
+Esto se llama **análisis dimensional**. Sirve para descartar fórmulas equivocadas. No sirve para confirmar que una fórmula está bien del todo: un factor como el $\dfrac{1}{2}$ no tiene dimensión y el análisis no lo ve.
+
+### Conversión de unidades
+
+Para convertir, escribe la medida y multiplícala por cocientes que valen 1, puestos de modo que la unidad que quieres quitar quede una vez arriba y una vez abajo y se cancele:
+
+$$ 72\ \text{km/h} = 72 \cdot \frac{1000\ \text{m}}{1\ \text{km}} \cdot \frac{1\ \text{h}}{3600\ \text{s}} = 20\ \text{m/s} $$
+
+Kilómetros entre kilómetros se cancelan, y horas entre horas también. Queda metros entre segundos. Antes de calcular, toda medida de la materia se pasa al Sistema Internacional: metros, kilogramos y segundos.
+
+## Ejemplo guiado
+
+### Ejemplo 1. Convertir una velocidad
+
+**Enunciado.** Un bus va a 90 km/h. ¿Cuánto es en m/s?
+
+**Paso 1. Los dos factores.** Para quitar los kilómetros, $\dfrac{1000\ \text{m}}{1\ \text{km}}$. Para quitar las horas, que están abajo, $\dfrac{1\ \text{h}}{3600\ \text{s}}$, con las horas arriba.
+
+**Paso 2. Multiplicar.** $90\ \text{km/h} \cdot \dfrac{1000\ \text{m}}{1\ \text{km}} \cdot \dfrac{1\ \text{h}}{3600\ \text{s}} = 90 \cdot \dfrac{1000}{3600}\ \text{m/s} = 25\ \text{m/s}$.
+
+**Comprobación.** Pasar de km/h a m/s es dividir entre 3.6, porque $\dfrac{1000}{3600} = \dfrac{1}{3.6}$: $\dfrac{90}{3.6} = 25$.
+
+**Respuesta:** $\boxed{90\ \text{km/h} = 25\ \text{m/s}}$
+
+### Ejemplo 2. Revisar una fórmula
+
+**Enunciado.** La fórmula $x = x_0 + v_0 t + \frac{1}{2} a t^2$ es una que deducirás en la lección "Movimiento con aceleración constante". En ella, $x$ y $x_0$ son posiciones, $v_0$ una velocidad, $a$ una aceleración y $t$ un tiempo. ¿Es dimensionalmente correcta?
+
+**Paso 1. Dimensión de cada término.** $[x] = \text{L}$ y $[x_0] = \text{L}$. $[v_0 t] = \dfrac{\text{L}}{\text{T}} \cdot \text{T} = \text{L}$. $\left[\frac{1}{2} a t^2\right] = \dfrac{\text{L}}{\text{T}^2} \cdot \text{T}^2 = \text{L}$, y el $\dfrac{1}{2}$ no tiene dimensión.
+
+**Paso 2. Comparar.** Los cuatro términos son longitudes.
+
+**Comprobación.** Si cambias $t^2$ por $t$ en el último término, ese término daría $\dfrac{\text{L}}{\text{T}}$ y la fórmula quedaría mal. El análisis sí detecta ese error.
+
+**Respuesta:** $\boxed{\text{Sí: todos los términos tienen dimensión L}}$
+
+## Errores comunes
+
+:::cuidado
+- **Poner el factor al revés.** Si escribes $\dfrac{1\ \text{km}}{1000\ \text{m}}$ cuando quieres quitar kilómetros, las unidades no se cancelan y el número sale mil veces mal. Mira siempre que la unidad que quitas quede arriba y abajo.
+- **Multiplicar por 3.6 en vez de dividir.** De km/h a m/s se divide entre 3.6. Revisa el tamaño: 1 m/s es poco, así que el número en m/s tiene que ser menor.
+- **Creer que el análisis dimensional confirma la fórmula.** Solo la descarta si está mal. Un factor $\dfrac{1}{2}$ o $2\pi$ que falta no cambia las dimensiones.
+- **Calcular con minutos u horas.** Pasa todo a segundos antes de meterlo en una fórmula.
+:::
+
+## En la práctica
+
+:::practica
+Cuando termines un ejercicio largo, revisa las unidades de la respuesta. Si te piden una velocidad y te sale en m/s², hay un error en algún paso. Ingenieros y físicos hacen esta revisión siempre, porque es rápida y atrapa muchos errores de álgebra.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+Pasa 54 km/h a m/s.
+
+:::solucion
+**Paso 1.** $54\ \text{km/h} \cdot \dfrac{1000\ \text{m}}{1\ \text{km}} \cdot \dfrac{1\ \text{h}}{3600\ \text{s}} = 54 \cdot \dfrac{1000}{3600}\ \text{m/s} = 15\ \text{m/s}$.
+
+**Comprobación.** $\dfrac{54}{3.6} = 15$.
+
+**Respuesta:** $\boxed{15\ \text{m/s}}$
+:::
+
+### Ejercicio 2 (nivel 1)
+
+Un viaje dura 2.5 h. ¿Cuántos segundos son?
+
+:::solucion
+**Paso 1.** $2.5\ \text{h} \cdot \dfrac{3600\ \text{s}}{1\ \text{h}} = 9000\ \text{s}$.
+
+**Comprobación.** 2 h son 7200 s y media hora son 1800 s: $7200 + 1800 = 9000$.
+
+**Respuesta:** $\boxed{9000\ \text{s}}$
+:::
+
+### Ejercicio 3 (nivel 2)
+
+¿Es dimensionalmente correcta la fórmula $v^2 = v_0^2 + 2a\,\Delta x$, donde $v$ y $v_0$ son velocidades, $a$ una aceleración y $\Delta x$ una distancia?
+
+:::solucion
+**Paso 1.** $[v^2] = [v_0^2] = \dfrac{\text{L}^2}{\text{T}^2}$.
+
+**Paso 2.** $[2a\,\Delta x] = \dfrac{\text{L}}{\text{T}^2} \cdot \text{L} = \dfrac{\text{L}^2}{\text{T}^2}$. El 2 no tiene dimensión.
+
+**Comprobación.** Los tres términos tienen la misma dimensión.
+
+**Respuesta:** $\boxed{\text{Sí: los tres términos son } \text{L}^2/\text{T}^2}$
+:::
+
+### Ejercicio 4 (nivel 2)
+
+Dos compañeros escriben la rapidez de un objeto que parte del reposo con aceleración $a$ durante un tiempo $t$. Uno escribe $v = at$ y el otro $v = at^2$. ¿Cuál está mal?
+
+:::solucion
+**Paso 1.** $[at] = \dfrac{\text{L}}{\text{T}^2} \cdot \text{T} = \dfrac{\text{L}}{\text{T}}$, que es una velocidad.
+
+**Paso 2.** $[at^2] = \dfrac{\text{L}}{\text{T}^2} \cdot \text{T}^2 = \text{L}$, que es una longitud, no una velocidad.
+
+**Comprobación.** Con $a = 2\ \text{m/s}^2$ y $t = 3\ \text{s}$, la segunda daría "18 m", que no es una rapidez.
+
+**Respuesta:** $\boxed{v = at^2 \text{ está mal}}$
+:::
+
+### Ejercicio 5 (nivel 3)
+
+El período $T$ de un péndulo, el tiempo que tarda en ir y volver, depende solo del largo $\ell$ de la cuerda y de la aceleración de la gravedad $g$, que se mide en m/s². Supón que $T = C\,\ell^a g^b$, con $C$ un número sin dimensión. Halla $a$ y $b$.
+
+Cuidado con las letras: $T$ en cursiva es el período, una cantidad; T recta es la dimensión de tiempo. Aquí $[T] = \text{T}$.
+
+:::solucion
+**Paso 1. Dimensiones de cada lado.** A la izquierda, $[T] = \text{T}$. A la derecha, $[\ell^a g^b] = \text{L}^a \cdot \dfrac{\text{L}^b}{\text{T}^{2b}} = \text{L}^{a+b}\,\text{T}^{-2b}$.
+
+**Paso 2. Igualar exponentes.** De L: $a + b = 0$. De T: $-2b = 1$, así que $b = -\dfrac{1}{2}$ y $a = \dfrac{1}{2}$.
+
+**Paso 3. La fórmula.** $T = C\,\ell^{1/2} g^{-1/2} = C\sqrt{\dfrac{\ell}{g}}$.
+
+**Comprobación.** $\sqrt{\dfrac{\text{m}}{\text{m/s}^2}} = \sqrt{\text{s}^2} = \text{s}$. El número $C$ no sale del análisis: sale al estudiar oscilaciones, y vale $2\pi$.
+
+**Respuesta:** $\boxed{a = \dfrac{1}{2},\ b = -\dfrac{1}{2}}$, es decir, $T = C\sqrt{\ell/g}$
+:::
+
+## Resumen
+
+- Una magnitud se arma con tres dimensiones básicas: longitud L, masa M y tiempo T.
+- Todos los términos de una ecuación física tienen la misma dimensión. Si no, la ecuación está mal.
+- El análisis dimensional descarta fórmulas, pero no ve los números sin dimensión.
+- Para convertir, se multiplica por cocientes que valen 1, con la unidad que se quita arriba y abajo.
+- De km/h a m/s se divide entre 3.6. Todo se pasa al Sistema Internacional antes de calcular.

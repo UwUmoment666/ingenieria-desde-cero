@@ -1,0 +1,182 @@
+# Números enteros y flotantes
+
+Python guarda los números de dos maneras distintas, y saber cuál está usando te ahorra sorpresas. En esta lección ves los enteros y los flotantes, por qué `0.1 + 0.2` no da exactamente `0.3` y cómo redondear un resultado.
+
+## La idea
+
+Hay números que cuentan y números que miden. Cuántos resistores hay en una caja es un número entero: 3, nunca 3.5. El voltaje de una batería es una medida y puede tener decimales: 1.5 V. Python tiene un tipo de dato para cada caso.
+
+:::analogia
+Contar monedas y pesar harina. Las monedas se cuentan exactas, una por una. La harina se pesa, y la balanza da un número con decimales que nunca es perfecto: se acerca tanto como le permiten sus cifras.
+:::
+
+## Cómo se escribe
+
+Un **tipo de dato** dice qué clase de valor guarda una variable. Para los números hay dos:
+
+- **Entero**, que Python llama `int`: un número sin punto decimal, como `3`, `-12` o `2026`. Es exacto.
+- **Flotante**, que Python llama `float`: un número con punto decimal, como `1.5`, `-0.25` o `3.0`. Es una aproximación.
+
+La instrucción `type` dice el tipo de un valor:
+
+```python
+print(type(3))
+print(type(3.0))
+```
+
+```salida
+<class 'int'>
+<class 'float'>
+```
+
+`3` y `3.0` valen lo mismo, pero son de tipos distintos. Tres reglas sobre los flotantes:
+
+- **La división `/` siempre da flotante,** aunque sea exacta: `6 / 2` da `3.0`.
+- **Notación científica** con la letra `e`: `1.602e-19` es $1.602 \times 10^{-19}$.
+- **Un flotante es una aproximación.** La computadora guarda los números en binario, y muchos decimales, como 0.1, no tienen una escritura binaria exacta. Por eso aparecen cifras raras al final de algunos resultados.
+
+Para mostrar un resultado con menos cifras se usa `round(numero, cifras_decimales)`: `round(3.14159, 2)` da `3.14`.
+
+:::idea
+Los enteros (`int`) son exactos y sirven para contar; los flotantes (`float`) tienen punto decimal, sirven para medir y son una aproximación. La división `/` siempre da un flotante.
+:::
+
+## Ejemplo guiado
+
+**Enunciado.** Un objeto tiene $3 \times 10^{15}$ electrones de más. Cada uno tiene una carga de $1.602 \times 10^{-19}$ C. Calcula la carga total con Python y muéstrala, primero tal cual y después con 7 decimales.
+
+**Paso 1. Los datos en notación científica.** El número de electrones se cuenta, pero como es tan grande se escribe en notación científica, y eso da un flotante.
+
+```python
+electrones = 3e15
+carga_electron = 1.602e-19  # C
+```
+
+**Paso 2. La cuenta y la salida.** El programa completo:
+
+```python
+electrones = 3e15
+carga_electron = 1.602e-19  # C
+carga = electrones * carga_electron  # C
+print(carga)
+print(round(carga, 7))
+```
+
+```salida
+0.00048059999999999997
+0.0004806
+```
+
+La primera línea muestra la aproximación tal como la guardó la computadora: el valor exacto, 0.0004806, no se puede guardar en binario y queda un poco por debajo. `round` lo deja en 7 decimales.
+
+**Comprobación.** A mano: $3 \cdot 1.602 = 4.806$ y $10^{15} \cdot 10^{-19} = 10^{-4}$, así que la carga es $4.806 \times 10^{-4}$ C $= 0.0004806$ C.
+
+**Respuesta:** la carga es $\boxed{0.0004806\ \text{C}}$; Python la muestra como `0.00048059999999999997` sin redondear.
+
+## Errores comunes
+
+:::cuidado
+- **Creer que un flotante es exacto.** Las últimas cifras de un flotante pueden salir raras. Para mostrarlo, redondea.
+- **Esperar un entero de `/`.** `6 / 2` da `3.0`, no `3`. Si necesitas un entero, la lección siguiente muestra `//`.
+- **Escribir la coma decimal.** En Python el decimal va con punto: `1.5`. `1,5` no es un número.
+- **Confundir `1.602e-19` con una resta.** La `e` dentro de un número es "por diez a la", no la letra de una variable.
+:::
+
+## En la práctica
+
+:::practica
+Que un flotante sea una aproximación casi nunca importa en ingeniería, porque los datos medidos ya traen menos cifras que las que guarda la computadora: unas 16. Importa en dos casos: cuando se comparan dos flotantes, que verás en la lección de booleanos, y cuando se suman millones de valores, donde los errores pequeños se acumulan. Métodos numéricos estudia esto con detalle.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+¿Qué muestra este programa?
+
+```python
+print(type(5))
+print(type(5.0))
+print(type(10 / 5))
+```
+
+:::solucion
+**Paso 1.** `5` no tiene punto: es entero. `5.0` sí: es flotante.
+
+**Paso 2.** `10 / 5` vale 2, pero `/` siempre da flotante: `2.0`.
+
+**Comprobación.** `print(10 / 5)` mostraría `2.0`, con su punto.
+
+**Respuesta:**
+
+```salida
+<class 'int'>
+<class 'float'>
+<class 'float'>
+```
+:::
+
+### Ejercicio 2 (nivel 2)
+
+¿Qué muestra este programa?
+
+```python
+print(7 / 2)
+print(6 / 2)
+print(0.1 + 0.2)
+print(round(0.1 + 0.2, 2))
+```
+
+:::solucion
+**Paso 1.** `7 / 2` es 3.5 y `6 / 2` es 3, pero como flotante: `3.0`.
+
+**Paso 2.** 0.1 y 0.2 se guardan como aproximaciones, y su suma queda un poco por encima de 0.3.
+
+**Paso 3.** Con `round(..., 2)` se queda en dos decimales: `0.3`.
+
+**Comprobación.** El error de la suma está en la cifra 17 después del punto, lejos de las dos que pide `round`.
+
+**Respuesta:**
+
+```salida
+3.5
+3.0
+0.30000000000000004
+0.3
+```
+:::
+
+### Ejercicio 3 (nivel 3)
+
+a) Escribe un programa que guarde una masa de 2.5 kg y la aceleración de la gravedad, 9.81 m/s², calcule el peso ($P = m \cdot g$) y lo muestre redondeado a un decimal.
+
+b) `round(2.675, 2)` da `2.67`, no `2.68`. ¿Por qué?
+
+:::solucion
+**Paso 1 (literal a).** Los datos en variables, con su unidad en un comentario, y la cuenta:
+
+```python
+masa = 2.5  # kg
+gravedad = 9.81  # m/s²
+peso = masa * gravedad  # N
+print(round(peso, 1))
+```
+
+```salida
+24.5
+```
+
+**Paso 2 (literal b).** 2.675 no se puede guardar exacto en binario. El flotante que se guarda es un poco menor, algo como 2.67499999..., y redondeado a dos decimales da 2.67.
+
+**Comprobación.** A mano, $2.5 \cdot 9.81 = 24.525$ N, que con un decimal es 24.5.
+
+**Respuesta:** a) el peso es $\boxed{24.5\ \text{N}}$, con el programa de arriba. b) porque el 2.675 guardado es un poco menor que 2.675.
+:::
+
+## Resumen
+
+- Un entero (`int`) no tiene punto decimal y es exacto. Un flotante (`float`) tiene punto decimal y es una aproximación.
+- `type(valor)` dice el tipo de un valor.
+- `/` siempre da un flotante, aunque la división sea exacta.
+- La notación científica se escribe con `e`: `1.602e-19`.
+- `round(numero, decimales)` redondea un resultado para mostrarlo.

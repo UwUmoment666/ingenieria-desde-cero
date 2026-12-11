@@ -1,0 +1,115 @@
+# Puntos ordinarios y puntos singulares
+
+Ecuaciones como $(x^2 - 4)y'' + xy' + y = 0$ no tienen coeficientes constantes ni son de Cauchy-Euler, y sus soluciones no se escriben con funciones conocidas. Lo que sí se puede hacer es buscarlas como series de potencias. Esta lección dice dónde vale la pena intentarlo y hasta dónde llegará la serie.
+
+## La idea
+
+Una serie alrededor de $x_0$ solo puede funcionar si la ecuación se porta bien cerca de $x_0$. Si un coeficiente se va al infinito en algún punto, la solución puede romperse ahí, y la serie no puede pasar más allá de ese punto. Por eso basta mirar los coeficientes para saber dónde se puede empezar y qué radio tendrá la serie, sin haberla calculado.
+
+:::analogia
+Es como saber hasta dónde llega la cobertura de una antena: no necesitas recorrer la zona, basta ver dónde está el primer cerro que la tapa.
+:::
+
+## Cómo se escribe
+
+Pon la ecuación en forma estándar, $y'' + P(x)\,y' + Q(x)\,y = 0$. Cuando $P$ y $Q$ son cocientes de polinomios:
+
+- $x_0$ es un **punto ordinario** si ningún denominador de $P$ ni de $Q$ se anula en $x_0$.
+- $x_0$ es un **punto singular** si alguno se anula. Cuentan también las raíces complejas de los denominadores.
+
+**Resultado.** Alrededor de un punto ordinario $x_0$ hay dos soluciones independientes de la forma $\sum c_n(x - x_0)^n$, y las dos convergen por lo menos hasta el punto singular más cercano a $x_0$. La distancia a un singular complejo $a + bi$ se mide en el plano complejo: desde $x_0$ es $\sqrt{(a - x_0)^2 + b^2}$.
+
+Alrededor de un punto singular la serie común puede fallar. Para esos casos existe el método de Frobenius, que no entra en este curso. Un ejemplo es la Cauchy-Euler: en forma estándar, $y'' + \dfrac axy' + \dfrac b{x^2}y = 0$, así que $x = 0$ es singular, y por eso sus soluciones, como $x^{-1}$ o $\ln x$, se rompen ahí.
+
+:::idea
+En forma estándar, los ceros de los denominadores (reales o complejos) son los puntos singulares. Alrededor de cualquier otro punto hay dos soluciones en serie, con radio de convergencia de al menos la distancia al singular más cercano.
+:::
+
+## Ejemplo guiado
+
+### Ejemplo 1. Singulares reales
+
+**Enunciado.** Halla los puntos singulares de $(x^2 - 4)y'' + xy' + y = 0$ y el radio mínimo de una serie alrededor de $x_0 = 0$.
+
+**Paso 1.** $P = \dfrac{x}{x^2 - 4}$, $Q = \dfrac{1}{x^2 - 4}$. El denominador se anula en $x = \pm 2$.
+
+**Paso 2.** $0$ es ordinario, y los dos singulares están a distancia 2.
+
+**Comprobación.** En $x = 0$, $x^2 - 4 = -4 \neq 0$.
+
+**Respuesta:** singulares $\pm 2$; radio de al menos $\boxed{2}$
+
+### Ejemplo 2. Singulares complejos
+
+**Enunciado.** Para $(x^2 + 1)y'' + y = 0$, halla el radio mínimo de una serie alrededor de $x_0 = 0$ y alrededor de $x_0 = 1$.
+
+**Paso 1.** El denominador de $Q = \dfrac{1}{x^2 + 1}$ no se anula en ningún real, pero sí en $x = \pm i$, es decir, en los puntos $(0, 1)$ y $(0, -1)$ del plano complejo.
+
+**Paso 2.** Desde 0: distancia 1. Desde 1: $\sqrt{(0 - 1)^2 + 1^2} = \sqrt2 = 1.414$.
+
+**Comprobación.** Los dos singulares están a la misma distancia de cada centro, porque son simétricos respecto del eje real.
+
+**Respuesta:** al menos $\boxed{1}$ alrededor de 0 y $\boxed{\sqrt2 \approx 1.414}$ alrededor de 1.
+
+## Errores comunes
+
+:::cuidado
+- **Mirar solo los singulares reales.** Con $x^2 + 1$ en el denominador no hay ninguno real, y aun así el radio desde 0 es 1, no infinito.
+- **Olvidar la forma estándar.** El coeficiente de $y''$ tiene que ser 1 antes de mirar denominadores.
+- **Leer el radio como exacto.** El resultado da un mínimo: la serie puede converger más lejos.
+:::
+
+## En la práctica
+
+:::practica
+Los programas que resuelven ecuaciones con series usan este radio para saber hasta dónde confiar en unos cuantos términos. Si necesitan llegar más lejos, vuelven a centrar la serie en un punto nuevo, más adelante, con los valores que ya calcularon como datos iniciales.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+Halla los puntos singulares de $xy'' + y' + xy = 0$.
+
+:::solucion
+**Paso 1.** Forma estándar: $y'' + \dfrac1xy' + y = 0$. Solo $P$ tiene denominador, que se anula en $x = 0$.
+
+**Comprobación.** $Q = 1$ no tiene denominador.
+
+**Respuesta:** $\boxed{x = 0}$ es el único punto singular. (Es la ecuación de Bessel de orden cero; alrededor de 0 se resuelve con Frobenius.)
+:::
+
+### Ejercicio 2 (nivel 2)
+
+Halla el radio mínimo de una serie alrededor de $x_0 = 1$ para $(x - 3)y'' + y = 0$.
+
+:::solucion
+**Paso 1.** $Q = \dfrac1{x - 3}$: singular en $x = 3$.
+
+**Paso 2.** Distancia de 1 a 3: 2.
+
+**Comprobación.** En $x = 1$, $x - 3 = -2 \neq 0$: 1 es ordinario.
+
+**Respuesta:** $\boxed{2}$
+:::
+
+### Ejercicio 3 (nivel 2)
+
+Halla el radio mínimo de una serie alrededor de $x_0 = 4$ para $(x^2 + 9)y'' + xy' - y = 0$.
+
+:::solucion
+**Paso 1.** $x^2 + 9 = 0$ en $x = \pm 3i$, los puntos $(0, \pm 3)$ del plano complejo.
+
+**Paso 2.** Desde $(4, 0)$: $\sqrt{4^2 + 3^2} = 5$.
+
+**Comprobación.** $(4 - 3i)(4 + 3i) = 16 + 9 = 25 = 4^2 + 9$, el valor del denominador en $x = 4$.
+
+**Respuesta:** $\boxed{5}$
+:::
+
+## Resumen
+
+- En forma estándar, un punto es singular si anula un denominador de $P$ o de $Q$; si no, es ordinario.
+- Los singulares complejos también cuentan, con su distancia medida en el plano complejo.
+- Alrededor de un punto ordinario hay dos soluciones en serie, con radio de al menos la distancia al singular más cercano.
+- Alrededor de un singular hace falta otro método (Frobenius), que no entra aquí.

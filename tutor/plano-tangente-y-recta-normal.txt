@@ -1,0 +1,174 @@
+# Plano tangente y recta normal a una superficie
+
+En la lección "Ecuación del plano" viste que un plano queda fijo con un punto y un vector normal. En esta lección encuentras ese vector normal para el plano que toca a una superficie en un punto: es el gradiente.
+
+## La idea
+
+En la lección anterior viste que el gradiente es perpendicular a la curva de nivel. Lo mismo pasa una dimensión más arriba: el gradiente de $F(x, y, z)$ es perpendicular a la superficie de nivel $F = k$. Un vector perpendicular a la superficie es justo lo que hace falta para escribir el plano que la toca.
+
+:::analogia
+Piensa en una pelota de fútbol apoyada en el piso. El piso es el plano tangente: toca la pelota en un punto. Un palo clavado en ese punto, saliendo derecho hacia afuera de la pelota, es la recta normal. El palo es perpendicular al piso.
+:::
+
+## Cómo se escribe
+
+### Superficie de nivel $F(x, y, z) = k$
+
+Toda curva sobre la superficie cumple $F = k$, así que $F$ no cambia al recorrerla: su derivada direccional en la dirección de la curva es 0. Entonces $\nabla F$ es perpendicular a la dirección de toda curva de la superficie que pase por el punto, es decir, perpendicular a la superficie.
+
+En el punto $(x_0, y_0, z_0)$, con $\nabla F \neq \vec{0}$, el **plano tangente** es
+
+$$ F_x\,(x - x_0) + F_y\,(y - y_0) + F_z\,(z - z_0) = 0 $$
+
+con las parciales evaluadas en el punto. La **recta normal** pasa por el punto con director $\nabla F$:
+
+$$ \begin{cases} x = x_0 + F_x\,t \\ y = y_0 + F_y\,t \\ z = z_0 + F_z\,t \end{cases} $$
+
+### Gráfica $z = f(x, y)$
+
+Se escribe como $F(x, y, z) = f(x, y) - z = 0$. Entonces $\nabla F = f_x\,\hat{x} + f_y\,\hat{y} - \hat{z}$, y el plano tangente queda
+
+$$ z = z_0 + f_x\,(x - x_0) + f_y\,(y - y_0) $$
+
+que es el plano que aproxima de la lección "Diferenciabilidad".
+
+![Elipsoide con su plano tangente y su normal](fig-plano-tangente-y-recta-normal-01.svg)
+<!-- FIGURA:
+Tipo: ilustración, ancho 340, con los ejes y la perspectiva de la §6 del 04e.
+Elementos: tres ejes en perspectiva. El elipsoide x² + 2y² + 3z² = 6, con semiejes √6 ≈ 2.45 en x, √3 ≈ 1.73 en y y √2 ≈ 1.41 en z, dibujado con su contorno (la traza del plano x = 0, la elipse 2y² + 3z² = 6) y la traza con z = 0 (la elipse x² + 2y² = 6) vista en perspectiva, con su mitad de detrás discontinua. Un punto negro en (1, 1, 1), con su caja punteada hasta los tres planos coordenados. Un trozo del plano x + 2y + 3z = 6 como un paralelogramo de vértices, en orden, (2, 0.5, 1), (0, 0.5, 5/3), (0, 1.5, 1) y (2, 1.5, 1/3), en línea continua. Desde el punto, el vector normal 2x̂ + 4ŷ + 6ẑ dibujado a un cuarto de su tamaño (hasta (1.5, 2, 2.5)), en línea continua con punta.
+Valores: ninguno.
+Flechas: el vector normal.
+Etiquetas: "x", "y" y "z" junto a las puntas. "(1, 1, 1)" junto al punto. "∇F" junto a la punta del vector.
+-->
+
+:::idea
+$\nabla F$ es perpendicular a la superficie $F = k$. El plano tangente en un punto tiene a $\nabla F$ como normal, y la recta normal tiene a $\nabla F$ como director. Para $z = f(x, y)$, el plano es $z = z_0 + f_x\,(x - x_0) + f_y\,(y - y_0)$.
+:::
+
+## Ejemplo guiado
+
+### Ejemplo 1. Una superficie de nivel
+
+**Enunciado.** Halla el plano tangente y la recta normal al elipsoide $x^2 + 2y^2 + 3z^2 = 6$ en $(1, 1, 1)$.
+
+**Paso 1. ¿Está el punto?** $1 + 2 + 3 = 6$. Sí.
+
+**Paso 2. Gradiente.** $\nabla F = 2x\,\hat{x} + 4y\,\hat{y} + 6z\,\hat{z}$; en el punto, $2\,\hat{x} + 4\,\hat{y} + 6\,\hat{z}$.
+
+**Paso 3. Plano.** $2(x - 1) + 4(y - 1) + 6(z - 1) = 0$. Dividiendo entre 2: $x + 2y + 3z = 6$.
+
+**Paso 4. Recta normal.** $x = 1 + t$, $y = 1 + 2t$, $z = 1 + 3t$ (con el gradiente dividido entre 2, que es paralelo).
+
+**Comprobación.** El punto cumple el plano: $1 + 2 + 3 = 6$. El director de la recta, $\hat{x} + 2\,\hat{y} + 3\,\hat{z}$, es el normal del plano.
+
+**Respuesta:** plano $\boxed{x + 2y + 3z = 6}$; recta $\boxed{x = 1 + t,\ y = 1 + 2t,\ z = 1 + 3t}$
+
+### Ejemplo 2. Una gráfica
+
+**Enunciado.** Halla el plano tangente a $z = x^2 + y^2$ en $(1, 2, 5)$.
+
+**Paso 1. Parciales.** $f_x = 2x = 2$ y $f_y = 2y = 4$ en $(1, 2)$.
+
+**Paso 2. Plano.** $z = 5 + 2(x - 1) + 4(y - 2)$, que ordenado es $2x + 4y - z = 5$.
+
+**Comprobación.** El punto lo cumple: $2 + 8 - 5 = 5$. Con $F = x^2 + y^2 - z$, el gradiente es $2\,\hat{x} + 4\,\hat{y} - \hat{z}$, el mismo normal.
+
+**Respuesta:** $\boxed{2x + 4y - z = 5}$
+
+## Errores comunes
+
+:::cuidado
+- **Usar $f$ en vez de $F$ para una gráfica.** El normal de $z = f(x, y)$ tiene un $-1$ en $\hat{z}$: $f_x\,\hat{x} + f_y\,\hat{y} - \hat{z}$.
+- **Evaluar el gradiente en un punto que no está en la superficie.** Primero se comprueba que el punto la cumple.
+- **Usar el gradiente cuando vale $\vec{0}$.** En ese punto no da dirección y el método no sirve; pasa, por ejemplo, en la punta de un cono.
+:::
+
+## En la práctica
+
+:::practica
+En gráficos por computadora, el brillo de una superficie se calcula con su vector normal en cada punto. En ingeniería, el plano tangente sirve para aproximar una superficie curva por un trozo plano, por ejemplo al calcular cómo rebota algo sobre ella.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+Halla el plano tangente a la esfera $x^2 + y^2 + z^2 = 9$ en $(2, 2, 1)$.
+
+:::solucion
+**Paso 1.** $\nabla F = 2x\,\hat{x} + 2y\,\hat{y} + 2z\,\hat{z}$; en el punto, $4\,\hat{x} + 4\,\hat{y} + 2\,\hat{z}$.
+
+**Paso 2.** $4(x - 2) + 4(y - 2) + 2(z - 1) = 0$; entre 2: $2x + 2y + z = 9$.
+
+**Comprobación.** El normal apunta del centro de la esfera al punto, como debe ser en una esfera.
+
+**Respuesta:** $\boxed{2x + 2y + z = 9}$
+:::
+
+### Ejercicio 2 (nivel 2)
+
+Halla el plano tangente a $z = xy$ en $(2, 3, 6)$.
+
+:::solucion
+**Paso 1.** $f_x = y = 3$ y $f_y = x = 2$.
+
+**Paso 2.** $z = 6 + 3(x - 2) + 2(y - 3)$, o sea, $3x + 2y - z = 6$.
+
+**Comprobación.** $6 + 6 - 6 = 6$.
+
+**Respuesta:** $\boxed{3x + 2y - z = 6}$
+:::
+
+### Ejercicio 3 (nivel 2)
+
+Halla el plano tangente y la recta normal a $xyz = 6$ en $(1, 2, 3)$.
+
+:::solucion
+**Paso 1.** $\nabla F = yz\,\hat{x} + xz\,\hat{y} + xy\,\hat{z}$; en el punto, $6\,\hat{x} + 3\,\hat{y} + 2\,\hat{z}$.
+
+**Paso 2.** $6(x - 1) + 3(y - 2) + 2(z - 3) = 0$, o sea, $6x + 3y + 2z = 18$.
+
+**Paso 3.** Recta: $x = 1 + 6t$, $y = 2 + 3t$, $z = 3 + 2t$.
+
+**Comprobación.** $6 + 6 + 6 = 18$.
+
+**Respuesta:** $\boxed{6x + 3y + 2z = 18}$; recta $\boxed{x = 1 + 6t,\ y = 2 + 3t,\ z = 3 + 2t}$
+:::
+
+### Ejercicio 4 (nivel 3)
+
+Halla el plano tangente al cono $z = \sqrt{x^2 + y^2}$ en $(3, 4, 5)$. ¿Pasa por el origen?
+
+:::solucion
+**Paso 1.** $f_x = \dfrac{x}{\sqrt{x^2 + y^2}} = \dfrac{3}{5}$ y $f_y = \dfrac{4}{5}$.
+
+**Paso 2.** $z = 5 + \dfrac{3}{5}(x - 3) + \dfrac{4}{5}(y - 4)$. Por 5: $5z = 25 + 3x - 9 + 4y - 16$, o sea, $3x + 4y - 5z = 0$.
+
+**Paso 3.** El origen lo cumple: el plano pasa por la punta del cono. El plano toca al cono a lo largo de toda la recta que va de la punta a $(3, 4, 5)$.
+
+**Comprobación.** El punto $(6, 8, 10)$, de esa recta, está en el cono ($\sqrt{100} = 10$) y en el plano ($18 + 32 - 50 = 0$).
+
+**Respuesta:** $\boxed{3x + 4y - 5z = 0}$, que $\boxed{\text{sí pasa por el origen}}$
+:::
+
+### Ejercicio 5 (nivel 3)
+
+¿En qué punto del paraboloide $z = x^2 + y^2$ el plano tangente es paralelo a $2x + 4y - z = 1$? ¿Y en qué punto es horizontal?
+
+:::solucion
+**Paso 1.** El normal en $(x, y)$ es $2x\,\hat{x} + 2y\,\hat{y} - \hat{z}$, y el del plano dado, $2\,\hat{x} + 4\,\hat{y} - \hat{z}$. Como los dos tienen $-1$ en $\hat{z}$, tienen que ser iguales: $2x = 2$ y $2y = 4$.
+
+**Paso 2.** $x = 1$, $y = 2$, $z = 5$.
+
+**Paso 3. Horizontal.** El normal tiene que ser vertical: $2x = 0$ y $2y = 0$. Es el origen, el fondo del paraboloide.
+
+**Comprobación.** En $(1, 2, 5)$ el plano tangente es $2x + 4y - z = 5$ (ejemplo 2): paralelo a $2x + 4y - z = 1$, y distinto.
+
+**Respuesta:** $\boxed{(1, 2, 5)}$; horizontal en $\boxed{(0, 0, 0)}$
+:::
+
+## Resumen
+
+- $\nabla F$ es perpendicular a la superficie de nivel $F = k$.
+- Plano tangente: $F_x\,(x - x_0) + F_y\,(y - y_0) + F_z\,(z - z_0) = 0$. Recta normal: el punto más $t\,\nabla F$.
+- Para $z = f(x, y)$: $z = z_0 + f_x\,(x - x_0) + f_y\,(y - y_0)$.

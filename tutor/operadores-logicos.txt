@@ -1,0 +1,261 @@
+# Condiciones compuestas: and, or y not
+
+Una fuente de 5 V sirve si su voltaje está cerca de 5 V **y** si entrega la corriente que necesitas. Un día es fin de semana si es sábado **o** domingo. En esta lección aprendes a escribir esas condiciones dobles con los operadores lógicos `and`, `or` y `not`.
+
+## La idea
+
+Los **operadores lógicos** juntan booleanos y dan otro booleano:
+
+- `a and b` es `True` solo si **las dos** son verdaderas.
+- `a or b` es `True` si **al menos una** es verdadera.
+- `not a` da lo contrario de `a`.
+
+Son el "y", el "o" y el "no" del español, escritos en inglés y con reglas exactas, que dan las tablas de abajo.
+
+:::analogia
+`and` es un examen con dos partes que tienes que aprobar las dos. `or` es una puerta con dos llaves: cualquiera de las dos abre. `not` es el interruptor que invierte la luz.
+:::
+
+## Cómo se escribe
+
+Las tablas de verdad dicen el resultado para cada combinación:
+
+| `a` | `b` | `a and b` |
+|---|---|---|
+| `True` | `True` | `True` |
+| `True` | `False` | `False` |
+| `False` | `True` | `False` |
+| `False` | `False` | `False` |
+
+| `a` | `b` | `a or b` |
+|---|---|---|
+| `True` | `True` | `True` |
+| `True` | `False` | `True` |
+| `False` | `True` | `True` |
+| `False` | `False` | `False` |
+
+- **Orden:** primero las comparaciones, luego `not`, luego `and`, y al final `or`. Igual que con `*` y `+`, los paréntesis aclaran o cambian el orden: `(a or b) and c`.
+- **Rangos:** para "x entre 0 y 10", Python permite encadenar comparaciones como en matemáticas: `0 <= x <= 10`, que es lo mismo que `0 <= x and x <= 10`.
+- **Python no evalúa de más.** En `a and b`, si `a` es falsa, el resultado ya es `False` y `b` ni se calcula. En `a or b`, si `a` es verdadera, `b` tampoco. Esto permite escribir `n != 0 and 10 / n > 2` sin miedo a dividir entre cero.
+
+:::idea
+`and` exige las dos condiciones; `or`, al menos una; `not` invierte. Se evalúan después de las comparaciones, en el orden `not`, `and`, `or`, y los paréntesis lo cambian. Un rango se escribe `a <= x <= b`.
+:::
+
+## Ejemplo guiado
+
+**Enunciado.** En este ejemplo, una fuente de 5 V es aceptable si su voltaje medido está entre 4.75 V y 5.25 V, bordes incluidos, y si la corriente que pide la carga es menor que 0.5 A. Escribe una función que lo decida y pruébala con (5.1 V, 0.3 A), (4.6 V, 0.2 A) y (5.0 V, 0.7 A).
+
+**Paso 1. Las dos condiciones.** El voltaje en su rango es `4.75 <= voltaje <= 5.25`. La corriente es `corriente < 0.5`. Tienen que cumplirse las dos: `and`.
+
+**Paso 2. La función.** Devuelve directamente la condición compuesta, que ya es un booleano:
+
+```python
+def es_fuente_aceptable(voltaje, corriente):
+    """Dice si sirve: 4.75 a 5.25 V y menos de 0.5 A."""
+    voltaje_bien = 4.75 <= voltaje <= 5.25
+    return voltaje_bien and corriente < 0.5
+
+
+print(es_fuente_aceptable(5.1, 0.3))
+print(es_fuente_aceptable(4.6, 0.2))
+print(es_fuente_aceptable(5.0, 0.7))
+```
+
+```salida
+True
+False
+False
+```
+
+**Paso 3. Por qué falla cada una.** La primera cumple las dos. La segunda falla en el voltaje (4.6 es menor que 4.75). La tercera tiene buen voltaje, pero 0.7 A no es menor que 0.5 A.
+
+**Comprobación.** Con `or` en lugar de `and`, las tres darían `True`, porque cada una cumple al menos una condición: el `and` es el que exige las dos.
+
+**Respuesta:** solo la primera fuente es aceptable.
+
+## Errores comunes
+
+:::cuidado
+- **`dia == "sábado" or "domingo"`.** Python lo lee como `(dia == "sábado") or "domingo"`, y una cadena no vacía cuenta como verdadera: la condición se cumple siempre. Se escribe `dia == "sábado" or dia == "domingo"`.
+- **`and` donde va `or` en un rango de fuera.** "Menor que 0 y mayor que 10" no lo cumple ningún número. Fuera del rango es `x < 0 or x > 10`.
+- **`not` sin paréntesis.** `not a == b` funciona porque la comparación va primero, pero `not (a or b)` y `not a or b` son cosas distintas.
+- **Escribir `&&`, `||` o `!`** como en otros lenguajes. En Python son palabras: `and`, `or`, `not`.
+:::
+
+## En la práctica
+
+:::practica
+Las condiciones compuestas son las que más errores esconden, porque se leen bien en español y se escriben mal en Python. Una buena costumbre: guarda cada parte en una variable con nombre, como `voltaje_bien` en el ejemplo, y junta las variables al final. Y prueba cada borde con `assert`.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+¿Qué muestra este programa?
+
+```python
+print(True and False)
+print(True or False)
+print(not True)
+print(5 > 3 and 2 > 4)
+```
+
+:::solucion
+**Paso 1.** Por las tablas: `True and False` es `False`; `True or False` es `True`; `not True` es `False`.
+
+**Paso 2.** En la última, primero las comparaciones: `5 > 3` es `True` y `2 > 4` es `False`. `True and False` es `False`.
+
+**Comprobación.** `and` necesita las dos verdaderas; aquí una falla.
+
+**Respuesta:**
+
+```salida
+False
+True
+False
+False
+```
+:::
+
+### Ejercicio 2 (nivel 1)
+
+¿Qué muestra este programa?
+
+```python
+x = 7
+print(0 <= x <= 10)
+print(1 < x < 5)
+```
+
+:::solucion
+**Paso 1.** 7 está entre 0 y 10: `True`.
+
+**Paso 2.** `1 < 7` es verdadero, pero `7 < 5` no: `False`.
+
+**Comprobación.** `1 < x < 5` es lo mismo que `1 < x and x < 5`, y la segunda parte falla.
+
+**Respuesta:**
+
+```salida
+True
+False
+```
+:::
+
+### Ejercicio 3 (nivel 2)
+
+Este programa debería mostrar `Fin de semana` solo el sábado y el domingo, pero también lo muestra el lunes. ¿Qué está mal? Arréglalo.
+
+```python
+dia = "lunes"
+if dia == "sábado" or "domingo":
+    print("Fin de semana")
+else:
+    print("Día de semana")
+```
+
+```salida
+Fin de semana
+```
+
+:::solucion
+**Paso 1.** La condición se lee como `(dia == "sábado") or "domingo"`. La primera parte es `False`, pero `"domingo"` es una cadena no vacía, que Python toma como verdadera. El `or` da verdadero siempre.
+
+**Paso 2.** Cada lado del `or` tiene que ser una comparación completa:
+
+```python
+dia = "lunes"
+if dia == "sábado" or dia == "domingo":
+    print("Fin de semana")
+else:
+    print("Día de semana")
+```
+
+```salida
+Día de semana
+```
+
+**Comprobación.** Con `dia = "domingo"`, la segunda comparación es `True` y sale `Fin de semana`.
+
+**Respuesta:** falta repetir `dia ==` en la segunda parte del `or`.
+:::
+
+### Ejercicio 4 (nivel 2)
+
+Reescribe la condición `not (x < 0 or x > 10)` sin `not`, con una comparación encadenada. Comprueba que las dos dan lo mismo con −1, 5 y 11.
+
+:::solucion
+**Paso 1.** `x < 0 or x > 10` es "fuera del rango de 0 a 10". Su contrario es "dentro del rango, bordes incluidos": `0 <= x <= 10`.
+
+**Paso 2.** Una función muestra las dos en la misma línea, y se llama con los tres valores:
+
+```python
+def comparar(x):
+    print(not (x < 0 or x > 10), 0 <= x <= 10)
+
+
+comparar(-1)
+comparar(5)
+comparar(11)
+```
+
+```salida
+False False
+True True
+False False
+```
+
+**Comprobación.** −1 y 11 están fuera y 5 está dentro, y las dos columnas coinciden en cada línea.
+
+**Respuesta:** `0 <= x <= 10`.
+:::
+
+### Ejercicio 5 (nivel 3)
+
+Escribe una función `clasificar_triangulo(a, b, c)` que reciba las longitudes de los tres lados y devuelva `equilátero` si los tres son iguales, `isósceles` si exactamente dos lo son y `escaleno` si no hay dos iguales. Pruébala con (3, 3, 3), (3, 3, 5), (3, 4, 5) y (5, 3, 3). Al final debe mostrar:
+
+```salida
+Pruebas superadas
+```
+
+:::solucion
+**Paso 1.** Tres iguales: `a == b and b == c`. Si eso no se cumple, basta con que algún par sea igual para el isósceles: `a == b or b == c or a == c`. Lo que queda es escaleno.
+
+```python
+def clasificar_triangulo(a, b, c):
+    """Tipo de triángulo según sus lados."""
+    if a == b and b == c:
+        return "equilátero"
+    elif a == b or b == c or a == c:
+        return "isósceles"
+    else:
+        return "escaleno"
+
+
+assert clasificar_triangulo(3, 3, 3) == "equilátero"
+assert clasificar_triangulo(3, 3, 5) == "isósceles"
+assert clasificar_triangulo(3, 4, 5) == "escaleno"
+assert clasificar_triangulo(5, 3, 3) == "isósceles"
+print("Pruebas superadas")
+```
+
+```salida
+Pruebas superadas
+```
+
+**Paso 2.** El orden importa: un equilátero también cumple la condición del isósceles, así que tiene que ir primero.
+
+**Comprobación.** (5, 3, 3) prueba el par que no está al principio: `a == b` es falso, pero `b == c` es verdadero.
+
+**Respuesta:** el programa de arriba.
+:::
+
+## Resumen
+
+- `and` es verdadero solo si las dos condiciones lo son; `or`, si al menos una lo es; `not` invierte.
+- Orden: comparaciones, `not`, `and`, `or`; los paréntesis lo cambian.
+- `a <= x <= b` escribe un rango como en matemáticas.
+- Cada lado de un `and` o un `or` es una condición completa: `dia == "sábado" or dia == "domingo"`.
+- Python deja de evaluar cuando ya sabe el resultado.

@@ -1,0 +1,114 @@
+# Longitud de arco en cartesianas
+
+En esta lección aprendes a medir cuánto mide una curva, como si la estiraras hasta dejarla recta. Para un segmento basta el teorema de Pitágoras. Para una curva, se usa Pitágoras en cada pedacito y se suma.
+
+## La idea
+
+Un pedazo muy pequeño de curva es casi recto. Si avanza $dx$ en horizontal y $dy$ en vertical, su largo, $ds$, es la hipotenusa $\sqrt{dx^2 + dy^2}$. Sacando $dx$ de la raíz: $\sqrt{1 + \left(\dfrac{dy}{dx}\right)^2}\,dx$. Sumar todas las hipotenusas es integrar.
+
+![Un tramo de curva con una hipotenusa pequeña y sus catetos dx y dy](fig-longitud-de-arco-01.svg)
+<!-- FIGURA:
+Tipo: ilustración, ancho 340.
+Elementos: una curva suave creciente en línea continua, de abajo a la izquierda hacia arriba a la derecha. Sobre ella, dos puntos marcados cercanos entre sí, en la mitad de la curva. Entre los dos puntos, un segmento recto continuo que sigue la curva (la hipotenusa). Desde el punto de la izquierda, un segmento horizontal punteado hacia la derecha, y desde su extremo un segmento vertical punteado hacia arriba hasta el punto de la derecha: forman un triángulo rectángulo con la hipotenusa. El triángulo se dibuja agrandado respecto de la curva, para que se lea.
+Valores: ninguno aparte de las etiquetas.
+Flechas: ninguna.
+Etiquetas: "dx" debajo del cateto horizontal. "dy" a la derecha del cateto vertical. "ds" arriba a la izquierda de la hipotenusa.
+-->
+
+:::analogia
+Es como medir un camino de montaña con pasos. Cada paso es casi recto, y el largo de cada uno depende de cuánto avanzas y de cuánto subes. El largo del camino es la suma de los pasos.
+:::
+
+## Cómo se escribe
+
+Si $f$ tiene derivada continua en $[a, b]$, la longitud de la curva $y = f(x)$ entre $a$ y $b$ es
+
+$$ s = \int_a^b \sqrt{1 + \left(\frac{dy}{dx}\right)^2}\,dx $$
+
+La raíz hace que muy pocas curvas den una integral que se pueda calcular a mano. Las que sí, casi siempre tienen un truco: $1 + \left(\dfrac{dy}{dx}\right)^2$ resulta un cuadrado perfecto, o una identidad lo simplifica.
+
+:::idea
+$s = \int_a^b \sqrt{1 + \left(\dfrac{dy}{dx}\right)^2}\,dx$: el teorema de Pitágoras en cada pedacito, sumado. Primero se deriva, se eleva al cuadrado, se suma 1 y se simplifica antes de integrar.
+:::
+
+## Ejemplo guiado
+
+**Enunciado.** Halla la longitud de $y = \dfrac{2}{3}x^{3/2}$ entre $x = 0$ y $x = 3$.
+
+**Paso 1. Derivar.** $\dfrac{dy}{dx} = x^{1/2}$.
+
+**Paso 2. Simplificar.** $1 + \left(x^{1/2}\right)^2 = 1 + x$.
+
+**Paso 3. Integrar.** $s = \int_0^3 \sqrt{1 + x}\,dx = \dfrac{2}{3}(1 + x)^{3/2}\Big|_0^3 = \dfrac{2}{3}(8 - 1) = \dfrac{14}{3}$.
+
+**Comprobación.** La curva va de $(0, 0)$ a $\left(3, 2\sqrt{3}\right) \approx (3, 3.46)$. El segmento recto entre esos puntos mide $\sqrt{9 + 12} \approx 4.58$, y la curva, $\dfrac{14}{3} \approx 4.67$, un poco más, como debe ser.
+
+**Respuesta:** $\boxed{\dfrac{14}{3}}$
+
+## Errores comunes
+
+:::cuidado
+- **Olvidar el 1.** La raíz es de $1 + \left(\dfrac{dy}{dx}\right)^2$, no de $\left(\dfrac{dy}{dx}\right)^2$.
+- **Sacar la raíz término a término.** $\sqrt{1 + u^2}$ no es $1 + u$.
+- **Dar una longitud menor que la del segmento.** La recta es el camino más corto entre dos puntos: si la curva te da menos, hay un error.
+:::
+
+## En la práctica
+
+:::practica
+La longitud de arco dice cuánto cable hace falta para un tendido que cuelga entre dos postes, cuánto riel lleva una curva de una vía o cuánta tela cubre un techo curvo. Cuando la integral no sale a mano, se calcula con un programa, pero la fórmula es la misma.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+Halla con la fórmula la longitud de $y = 2x + 1$ entre $x = 0$ y $x = 3$, y comprueba con Pitágoras.
+
+:::solucion
+**Paso 1.** $\dfrac{dy}{dx} = 2$: $s = \int_0^3 \sqrt{1 + 4}\,dx = 3\sqrt{5}$.
+
+**Comprobación.** El segmento va de $(0, 1)$ a $(3, 7)$: $\sqrt{3^2 + 6^2} = \sqrt{45} = 3\sqrt{5}$.
+
+**Respuesta:** $\boxed{3\sqrt{5}}$
+:::
+
+### Ejercicio 2 (nivel 2)
+
+Halla la longitud de $y = \dfrac{x^2}{2} - \dfrac{\ln x}{4}$ entre $x = 1$ y $x = 2$.
+
+:::solucion
+**Paso 1. Derivar.** $\dfrac{dy}{dx} = x - \dfrac{1}{4x}$.
+
+**Paso 2. El cuadrado perfecto.** $\left(x - \dfrac{1}{4x}\right)^2 = x^2 - \dfrac{1}{2} + \dfrac{1}{16x^2}$. Sumando 1: $x^2 + \dfrac{1}{2} + \dfrac{1}{16x^2} = \left(x + \dfrac{1}{4x}\right)^2$.
+
+**Paso 3. Integrar.** $\int_1^2 \left(x + \dfrac{1}{4x}\right)dx = \dfrac{x^2}{2} + \dfrac{\ln x}{4}\Big|_1^2 = \dfrac{3}{2} + \dfrac{\ln 2}{4}$.
+
+**Comprobación.** $\approx 1.673$. La curva va de $(1, 0.5)$ a $(2, 1.827)$; el segmento mide $\sqrt{1 + 1.760} \approx 1.661$, un poco menos.
+
+**Respuesta:** $\boxed{\dfrac{3}{2} + \dfrac{\ln 2}{4}}$
+:::
+
+### Ejercicio 3 (nivel 3)
+
+Halla la longitud de $y = \ln(\cos x)$ entre $x = 0$ y $x = \dfrac{\pi}{4}$.
+
+:::solucion
+**Paso 1. Derivar.** $\dfrac{dy}{dx} = \dfrac{-\sin x}{\cos x} = -\tan x$.
+
+**Paso 2. Identidad.** $1 + \tan^2 x = \sec^2 x$, y $\sqrt{\sec^2 x} = \sec x$, que es positivo en el intervalo.
+
+**Paso 3. Integrar.** Con la integral de la secante de "Integrales de tangente y secante":
+
+$$ \int_0^{\pi/4}\sec x\,dx = \ln\lvert\sec x + \tan x\rvert\Big|_0^{\pi/4} = \ln\left(\sqrt{2} + 1\right) - \ln 1 $$
+
+**Comprobación.** $\ln(\sqrt{2} + 1) \approx 0.8814$. La curva va de $(0, 0)$ a $\left(\dfrac{\pi}{4}, \ln\dfrac{\sqrt{2}}{2}\right) \approx (0.785, -0.347)$; el segmento mide $\approx 0.859$, un poco menos.
+
+**Respuesta:** $\boxed{\ln\left(\sqrt{2} + 1\right)}$
+:::
+
+## Resumen
+
+- $s = \int_a^b \sqrt{1 + \left(\dfrac{dy}{dx}\right)^2}\,dx$.
+- Se deriva, se eleva, se suma 1 y se simplifica antes de integrar.
+- La curva siempre mide más que el segmento entre sus extremos.

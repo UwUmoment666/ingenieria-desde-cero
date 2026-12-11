@@ -1,0 +1,166 @@
+# Cambio de orden de integración
+
+En la lección "Integral doble en regiones generales" viste que muchas regiones se pueden leer con franjas verticales o con franjas horizontales. A veces te dan la integral escrita en un orden y en ese orden no se puede hacer. En esta lección aprendes a cambiarla al otro.
+
+## La idea
+
+La integral $\int_0^4 \int_{\sqrt{x}}^2 \cos(y^3)\,dy\,dx$ pide integrar primero $\cos(y^3)$ respecto de $y$. Esa función no tiene antiderivada que se pueda escribir con las funciones conocidas. Parece un callejón sin salida.
+
+Pero la integral doble es un número que no depende de cómo barres la región. Si en vez de franjas verticales usas horizontales, la integral de dentro pasa a ser respecto de $x$, y $\cos(y^3)$ es una constante para esa integral. El problema desaparece.
+
+Lo único difícil es reescribir los límites, y eso se hace con un dibujo.
+
+:::analogia
+Piensa en contar las baldosas de un piso de forma rara. Puedes contar columna por columna o fila por fila: el total es el mismo. A veces las columnas son fáciles de contar y las filas no, o al revés.
+:::
+
+## La receta
+
+1. **Leer la región de los límites que te dan.** En $\int_a^b \int_{g_1(x)}^{g_2(x)} f\,dy\,dx$, la región es $a \le x \le b$, $g_1(x) \le y \le g_2(x)$.
+2. **Dibujarla.** Dibuja las curvas $y = g_1(x)$, $y = g_2(x)$ y las rectas $x = a$, $x = b$, y marca los puntos de corte.
+3. **Leerla con la otra franja.** Con franjas horizontales: ¿de qué $y$ a qué $y$ va la región? Esos son los límites de fuera. Para una $y$ fija, ¿de qué curva a qué curva va $x$? Despeja $x$ de cada curva: esos son los de dentro.
+4. **Integrar en el nuevo orden.**
+
+Si al leer con la otra franja la región sale en dos piezas, se escriben dos integrales. Y al revés: dos integrales que barren regiones vecinas pueden juntarse en una con el otro orden (ejemplo 2).
+
+![Una región bajo una recta y sobre una raíz, con una franja vertical y otra horizontal](fig-cambio-de-orden-de-integracion-01.svg)
+<!-- FIGURA:
+Tipo: gráfica, ancho 340, con la misma escala en los dos ejes.
+Elementos: eje x de −0.5 a 4.8 con marcas en 1, 2, 3 y 4. Eje y de −0.5 a 2.8 con marcas en 1 y 2. La curva y = √x de x = 0 a x = 4.5 en línea continua. La recta y = 2 de x = 0 a x = 4.5 en línea continua. La región entre el eje y, la recta y = 2 y la curva y = √x (para 0 ≤ x ≤ 4), con rayado diagonal. Una franja vertical en doble línea en x = 1, de (1, 1) a (1, 2). Una franja horizontal en doble línea en y = 1.5, de (0, 1.5) a (2.25, 1.5). Un punto negro en (4, 2).
+Valores: las marcas llevan sus números.
+Flechas: ninguna.
+Etiquetas: "x" y "y" junto a la punta de cada eje. "y = √x" junto a la curva, abajo a la derecha, cerca de (3.3, 1.5). "y = 2" sobre la recta, cerca de (4.4, 2.3). "(4, 2)" junto al punto, abajo a la derecha.
+-->
+
+En la figura, la franja vertical va de la curva a la recta: $y$ de $\sqrt{x}$ a 2. La horizontal va del eje $y$ a la curva: $x$ de 0 a $y^2$.
+
+:::idea
+Para cambiar el orden: dibuja la región desde los límites dados, léela con la otra franja y escribe los nuevos límites. El valor de la integral no cambia; lo que cambia es si la puedes calcular.
+:::
+
+## Ejemplo guiado
+
+### Ejemplo 1. Una integral que solo sale al revés
+
+**Enunciado.** Calcula $\int_0^4 \int_{\sqrt{x}}^2 \cos(y^3)\,dy\,dx$.
+
+**Paso 1. Región.** $0 \le x \le 4$ y $\sqrt{x} \le y \le 2$: entre la curva $y = \sqrt{x}$ y la recta $y = 2$, a la derecha del eje $y$ (figura). La curva llega a $y = 2$ en $x = 4$.
+
+**Paso 2. Otra franja.** Con franjas horizontales, $y$ va de 0 a 2. Para una $y$ fija, $x$ va del eje $y$ ($x = 0$) a la curva; de $y = \sqrt{x}$ sale $x = y^2$.
+
+**Paso 3. Nuevo orden.** $\int_0^2 \int_0^{y^2} \cos(y^3)\,dx\,dy$.
+
+**Paso 4. Dentro.** $\cos(y^3)$ no depende de $x$: $\int_0^{y^2} \cos(y^3)\,dx = y^2\cos(y^3)$.
+
+**Paso 5. Fuera.** Con $u = y^3$, $du = 3y^2\,dy$:
+
+$$ \int_0^2 y^2\cos(y^3)\,dy = \frac{\sin(y^3)}{3}\Big|_0^2 = \frac{\sin 8}{3} \approx 0.3298 $$
+
+**Comprobación.** La región tiene área $\int_0^2 y^2\,dy = \dfrac{8}{3}$ y $\lvert \cos(y^3) \rvert \le 1$: el resultado tiene que estar entre $-\dfrac{8}{3}$ y $\dfrac{8}{3}$, y lo está.
+
+**Respuesta:** $\boxed{\dfrac{\sin 8}{3} \approx 0.3298}$
+
+### Ejemplo 2. Dos integrales que se juntan en una
+
+**Enunciado.** Escribe $\int_0^1 \int_0^y x\,dx\,dy + \int_1^2 \int_0^{2 - y} x\,dx\,dy$ como una sola integral y calcula su valor.
+
+**Paso 1. Regiones.** La primera: $0 \le y \le 1$ y $0 \le x \le y$, el triángulo de vértices $(0, 0)$, $(0, 1)$ y $(1, 1)$. La segunda: $1 \le y \le 2$ y $0 \le x \le 2 - y$, el triángulo de vértices $(0, 1)$, $(1, 1)$ y $(0, 2)$. Juntas forman el triángulo de vértices $(0, 0)$, $(1, 1)$ y $(0, 2)$.
+
+**Paso 2. Otra franja.** Con franjas verticales, $x$ va de 0 a 1, y cada franja va de la recta $y = x$ a la recta $y = 2 - x$: una sola pieza.
+
+**Paso 3. Una integral.** $\int_0^1 \int_x^{2 - x} x\,dy\,dx = \int_0^1 x(2 - 2x)\,dx = 1 - \dfrac{2}{3} = \dfrac{1}{3}$.
+
+**Comprobación.** Las dos integrales dadas: $\int_0^1 \dfrac{y^2}{2}\,dy = \dfrac{1}{6}$ y $\int_1^2 \dfrac{(2 - y)^2}{2}\,dy = \dfrac{1}{6}$. Suman $\dfrac{1}{3}$.
+
+**Respuesta:** $\boxed{\int_0^1 \int_x^{2 - x} x\,dy\,dx = \dfrac{1}{3}}$
+
+## Errores comunes
+
+:::cuidado
+- **Cambiar solo el orden de $dx$ y $dy$.** Los límites no se intercambian tal cual: $\int_0^4 \int_{\sqrt{x}}^2 f\,dy\,dx$ no es $\int_{\sqrt{x}}^2 \int_0^4 f\,dx\,dy$. Esa segunda expresión ni siquiera da un número.
+- **Cambiar sin dibujar.** Los nuevos límites salen del dibujo. Sin él, es fácil quedarse con la parte equivocada de la región.
+- **Despejar mal.** De $y = \sqrt{x}$ sale $x = y^2$; de $y = x^2$, con $x \ge 0$, sale $x = \sqrt{y}$.
+- **Olvidar una pieza.** Si la nueva franja cambia de curva a media región, hacen falta dos integrales.
+:::
+
+## En la práctica
+
+:::practica
+Los programas que calculan integrales también cambian el orden cuando conviene. Pero el cambio de orden es sobre todo una herramienta para entender una región: leerla de dos maneras es la mejor prueba de que la dibujaste bien.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+Cambia el orden de $\int_0^1 \int_0^x f(x, y)\,dy\,dx$.
+
+:::solucion
+**Paso 1.** Región: $0 \le x \le 1$, $0 \le y \le x$, el triángulo de vértices $(0, 0)$, $(1, 0)$ y $(1, 1)$.
+
+**Paso 2.** Con franjas horizontales, $y$ va de 0 a 1 y $x$ va de la recta $x = y$ a la recta $x = 1$.
+
+**Respuesta:** $\boxed{\int_0^1 \int_y^1 f(x, y)\,dx\,dy}$
+:::
+
+### Ejercicio 2 (nivel 2)
+
+Calcula $\int_0^2 \int_{y/2}^1 \cos(x^2)\,dx\,dy$.
+
+:::solucion
+**Paso 1.** Región: $0 \le y \le 2$ y $\dfrac{y}{2} \le x \le 1$: entre la recta $y = 2x$, la recta $x = 1$ y el eje $x$.
+
+**Paso 2.** Con franjas verticales, $x$ va de 0 a 1 e $y$ de 0 a $2x$.
+
+**Paso 3.** $\int_0^1 \int_0^{2x} \cos(x^2)\,dy\,dx = \int_0^1 2x\cos(x^2)\,dx = \sin(x^2)\Big|_0^1 = \sin 1 \approx 0.8415$.
+
+**Respuesta:** $\boxed{\sin 1 \approx 0.8415}$
+:::
+
+### Ejercicio 3 (nivel 2)
+
+Calcula $\int_0^1 \int_{x^2}^1 x^3 e^{y^3}\,dy\,dx$.
+
+:::solucion
+**Paso 1.** Región: $0 \le x \le 1$, $x^2 \le y \le 1$. Con franjas horizontales, $y$ de 0 a 1 y $x$ de 0 a $\sqrt{y}$.
+
+**Paso 2.** $\int_0^{\sqrt{y}} x^3\,dx = \dfrac{y^2}{4}$.
+
+**Paso 3.** $\int_0^1 \dfrac{y^2}{4}\,e^{y^3}\,dy = \dfrac{1}{12}\,e^{y^3}\Big|_0^1 = \dfrac{e - 1}{12}$.
+
+**Respuesta:** $\boxed{\dfrac{e - 1}{12}}$
+:::
+
+### Ejercicio 4 (nivel 2)
+
+Calcula $\int_{-1}^1 \int_{x^2}^1 x^2\,dy\,dx$ en el orden dado y en el otro.
+
+:::solucion
+**Paso 1. Orden dado.** $\int_{-1}^1 x^2(1 - x^2)\,dx = 2\left(\dfrac{1}{3} - \dfrac{1}{5}\right) = \dfrac{4}{15}$.
+
+**Paso 2. Otro orden.** La región está entre $y = x^2$ e $y = 1$. Con franjas horizontales, $y$ va de 0 a 1 y $x$ de $-\sqrt{y}$ a $\sqrt{y}$.
+
+**Paso 3.** $\int_{-\sqrt{y}}^{\sqrt{y}} x^2\,dx = \dfrac{2}{3}\,y^{3/2}$ y $\int_0^1 \dfrac{2}{3}\,y^{3/2}\,dy = \dfrac{2}{3} \cdot \dfrac{2}{5} = \dfrac{4}{15}$.
+
+**Respuesta:** $\boxed{\dfrac{4}{15} \text{ en los dos órdenes}}$
+:::
+
+### Ejercicio 5 (nivel 3)
+
+Calcula $\int_0^4 \int_{\sqrt{y}}^2 \dfrac{y}{x^5 + 1}\,dx\,dy$.
+
+:::solucion
+**Paso 1.** Región: $0 \le y \le 4$ y $\sqrt{y} \le x \le 2$, entre la parábola $y = x^2$, la recta $x = 2$ y el eje $x$. Con franjas verticales: $x$ de 0 a 2 e $y$ de 0 a $x^2$.
+
+**Paso 2.** $\int_0^{x^2} \dfrac{y}{x^5 + 1}\,dy = \dfrac{x^4}{2(x^5 + 1)}$.
+
+**Paso 3.** Con $u = x^5 + 1$, $du = 5x^4\,dx$: $\int_0^2 \dfrac{x^4}{2(x^5 + 1)}\,dx = \dfrac{1}{10}\ln(x^5 + 1)\Big|_0^2 = \dfrac{\ln 33}{10}$.
+
+**Respuesta:** $\boxed{\dfrac{\ln 33}{10}}$
+:::
+
+## Resumen
+
+- La integral doble no depende del orden; los límites sí.
+- Receta: leer la región de los límites, dibujarla y leerla con la otra franja.
+- Sirve cuando la integral de dentro no sale en el orden dado, o para juntar o separar piezas.

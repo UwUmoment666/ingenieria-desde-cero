@@ -1,0 +1,162 @@
+# Campo de corriente estacionaria
+
+En esta lección juntas lo que sabes del campo dentro de un conductor con corriente: qué reglas cumple, dónde puede haber carga y qué pasa cuando la corriente cruza de un material a otro. Las reglas se parecen mucho a las de los dieléctricos de la Unidad 2.
+
+## La idea
+
+Con corriente estacionaria, la carga se mueve, pero el reparto de carga no cambia: en cada punto entra tanta como sale. Por eso el campo que produce esa carga es como un campo electrostático, y las reglas de las Unidades 1 y 2 siguen sirviendo, con $\vec{J}$ en lugar de $\vec{D}$ y $\sigma$ en lugar de $\varepsilon$.
+
+:::analogia
+Piensa en un río que corre siempre igual. El agua se mueve, pero el nivel de cada punto no cambia: lo que llega es lo que se va. Si miras una foto del río hoy y otra mañana, son la misma. Con una corriente estacionaria pasa igual con la carga.
+:::
+
+## Cómo se escribe
+
+### Las dos reglas
+
+- **La corriente no se acumula:** $\nabla \cdot \vec{J} = 0$, de la lección "Ecuación de continuidad".
+- **El campo sigue saliendo de un potencial:** la integral de $\vec{E}$ en un camino cerrado sigue siendo cero, como en la lección "Potencial eléctrico", porque lo produce un reparto de carga que no cambia. Por eso tiene sentido hablar del voltaje entre dos puntos de un conductor.
+
+### Dentro de un conductor no hay carga
+
+En un conductor de un solo material, $\vec{E} = \dfrac{\vec{J}}{\sigma}$ con $\sigma$ igual en todas partes, así que $\nabla \cdot \vec{E} = \dfrac{\nabla \cdot \vec{J}}{\sigma} = 0$. Con la lección "Divergencia", eso quiere decir que dentro no hay carga. La carga que guía a la corriente está solo en las superficies y en las fronteras entre materiales.
+
+### Entre dos conductores
+
+Pon un conductor 1, con $\sigma_1$, y un conductor 2, con $\sigma_2$, con $\hat{n}$ del 1 al 2. Con la misma caja y el mismo camino de la lección "Condiciones de frontera entre dieléctricos":
+
+- **La parte normal de $\vec{J}$ pasa igual,** $J_{\text{n}1} = J_{\text{n}2}$, porque lo que entra a la caja sale.
+- **La parte tangencial de $\vec{E}$ pasa igual,** $E_{\text{t}1} = E_{\text{t}2}$, porque la integral de $\vec{E}$ en el camino cerrado es cero.
+
+Como $\vec{J} = \sigma\,\vec{E}$, la corriente se quiebra igual que el campo en un dieléctrico, con $\sigma$ en lugar de $\varepsilon$:
+
+$$ \frac{\tan\theta_1}{\tan\theta_2} = \frac{\sigma_1}{\sigma_2} $$
+
+La parte normal de $\vec{E}$ sí cambia: $E_{\text{n}1} = \dfrac{J_{\text{n}}}{\sigma_1}$ y $E_{\text{n}2} = \dfrac{J_{\text{n}}}{\sigma_2}$. Ese salto lo produce una carga en la frontera. Con la regla de $\vec{D}$ de la Unidad 2:
+
+$$ \rho_S = D_{\text{n}2} - D_{\text{n}1} = J_{\text{n}} \left( \frac{\varepsilon_2}{\sigma_2} - \frac{\varepsilon_1}{\sigma_1} \right) $$
+
+![La corriente que cruza de un conductor a otro](fig-campo-de-corriente-estacionaria-01.svg)
+<!-- FIGURA:
+Tipo: diagrama en dos dimensiones. La frontera entre dos conductores y la densidad de corriente a cada lado.
+Elementos: una línea horizontal de línea continua que cruza la figura por la mitad: es la frontera. Las dos mitades sin rayado ni relleno. Una línea vertical de línea punteada que cruza la frontera en el centro: es la normal. Un vector de línea continua que llega desde abajo a la izquierda al cruce de la frontera con la normal, a 36.9° de la normal, de 5 unidades de largo. Desde el mismo cruce, un vector de línea continua que sube hacia la derecha, a 56.3° de la normal, de 7.2 unidades de largo. Un arco pequeño de línea punteada entre la normal y cada vector.
+Valores: ninguno.
+Flechas: los dos vectores, con la punta hacia arriba a la derecha.
+Etiquetas: junto al vector de abajo, "J₁" con flecha sobre la J; junto al de arriba, "J₂" con flecha sobre la J. Junto a los arcos, "θ₁" abajo y "θ₂" arriba. En el margen derecho, a la altura de la mitad de abajo, "σ₁", y a la altura de la de arriba, "σ₂ = 2σ₁". Junto al extremo de arriba de la línea punteada, "n" con gorro.
+-->
+
+### Junto a un aislante
+
+Un aislante tiene $\sigma = 0$: no deja pasar corriente. Así que, en la superficie de un conductor que da a un aislante, $J_{\text{n}} = 0$: la corriente corre pegada a la superficie, sin salirse. Por eso la corriente de un cable sigue al cable aunque se doble. Afuera, en el aislante, el campo sí puede tener parte normal, por la carga que queda en la superficie del conductor.
+
+:::idea
+Con corriente estacionaria, $\nabla \cdot \vec{J} = 0$, la integral de $\vec{E}$ en un camino cerrado es cero y dentro de un conductor de un solo material no hay carga. Entre dos conductores, $J_{\text{n}1} = J_{\text{n}2}$ y $E_{\text{t}1} = E_{\text{t}2}$, con $\dfrac{\tan\theta_1}{\tan\theta_2} = \dfrac{\sigma_1}{\sigma_2}$. Junto a un aislante, $J_{\text{n}} = 0$.
+:::
+
+## Ejemplo guiado
+
+### Ejemplo 1. Una barra de dos materiales
+
+**Enunciado.** Una barra tiene un tramo con $\sigma_1 = 1$ MS/m seguido de uno con $\sigma_2 = 2$ MS/m. La corriente la recorre a lo largo, con $J = 1$ MA/m², y cruza la frontera de frente. Calcula el campo en cada tramo y la carga por metro cuadrado de la frontera. Supón $\varepsilon = \varepsilon_0$ en los dos metales.
+
+**Paso 1. $J$ pasa igual:** $J = 10^{6}$ A/m² en los dos tramos.
+
+**Paso 2. Los campos:** $E_1 = \dfrac{10^{6}}{10^{6}} = 1$ V/m y $E_2 = \dfrac{10^{6}}{2 \times 10^{6}} = 0.5$ V/m.
+
+**Paso 3. La carga de la frontera,** con $\hat{n}$ del 1 al 2, en el sentido de la corriente:
+
+$$ \rho_S = \varepsilon_0\,(E_2 - E_1) = 8.854 \times 10^{-12} \cdot (0.5 - 1)\ \text{C/m}^2 \approx -4.43 \times 10^{-12}\ \text{C/m}^2 = -4.43\ \text{pC/m}^2 $$
+
+**Comprobación.** Con la fórmula: $10^{6} \cdot \left( \dfrac{\varepsilon_0}{2 \times 10^{6}} - \dfrac{\varepsilon_0}{10^{6}} \right) = -0.5\,\varepsilon_0 \approx -4.43 \times 10^{-12}$ C/m². Es una carga diminuta: basta muy poca para cambiar el campo.
+
+**Respuesta:** $\boxed{E_1 = 1\ \text{V/m}}$, $\boxed{E_2 = 0.5\ \text{V/m}}$ y $\boxed{\rho_S = -4.43\ \text{pC/m}^2}$
+
+### Ejemplo 2. La corriente se quiebra
+
+**Enunciado.** El plano $y = 0$ separa dos conductores: abajo uno con $\sigma_1$ y arriba otro con $\sigma_2 = 2\sigma_1$. Abajo, justo en la frontera, $\vec{J}_1 = (3\,\hat{x} + 4\,\hat{y})$ A/m². Calcula $\vec{J}_2$ y los ángulos con la normal.
+
+**Paso 1. La normal pasa igual:** $J_{\text{n}} = 4$ A/m².
+
+**Paso 2. La tangencial de $\vec{E}$ pasa igual,** así que la de $\vec{J}$ se multiplica por $\dfrac{\sigma_2}{\sigma_1} = 2$: $J_{\text{t}2} = 6$ A/m².
+
+$$ \vec{J}_2 = (6\,\hat{x} + 4\,\hat{y})\ \text{A/m}^2 $$
+
+**Paso 3. Los ángulos:** $\theta_1 = \tan^{-1}\dfrac{3}{4} \approx 36.9°$ y $\theta_2 = \tan^{-1}\dfrac{6}{4} \approx 56.3°$.
+
+**Comprobación.** $\dfrac{\tan\theta_1}{\tan\theta_2} = \dfrac{0.75}{1.5} = 0.5 = \dfrac{\sigma_1}{\sigma_2}$.
+
+**Respuesta:** $\boxed{\vec{J}_2 = (6\,\hat{x} + 4\,\hat{y})\ \text{A/m}^2}$, con $\boxed{\theta_1 = 36.9°}$ y $\boxed{\theta_2 = 56.3°}$
+
+## Errores comunes
+
+:::cuidado
+- **Hacer pasar igual la parte normal de $\vec{E}$.** Entre conductores, la que pasa igual es la normal de $\vec{J}$.
+- **Pensar que no hay carga en ninguna parte.** Dentro de un solo material no hay, pero en las fronteras y en las superficies sí. Es poca, pero es la que guía a la corriente.
+- **Creer que la corriente puede salir por la superficie hacia el aire.** Si fuera hay un aislante, $J_{\text{n}} = 0$.
+- **Usar $\varepsilon$ en la ley de los ángulos.** En corriente estacionaria, la que manda es $\sigma$.
+:::
+
+## En la práctica
+
+:::practica
+Las mismas cuentas sirven para un electrodo enterrado: la corriente que entra a la tierra se reparte según la conductividad de cada capa del suelo. Y la comparación entre $\vec{D}$ y $\vec{J}$ tiene un uso directo en la lección que sigue: si conoces la capacitancia de una forma, conoces también su resistencia.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+Una corriente de 2 A pasa de frente de un conductor con $\sigma_1 = 10^{7}$ S/m a otro con $\sigma_2 = 2 \times 10^{6}$ S/m, por una sección de 1 mm². Calcula la densidad de corriente y el campo a cada lado.
+
+:::solucion
+**Paso 1.** $J = \dfrac{2}{10^{-6}} = 2 \times 10^{6}$ A/m², igual a los dos lados porque cruza de frente.
+
+**Paso 2.** $E_1 = \dfrac{2 \times 10^{6}}{10^{7}} = 0.2$ V/m y $E_2 = \dfrac{2 \times 10^{6}}{2 \times 10^{6}} = 1$ V/m.
+
+**Comprobación.** El de menor conductividad se lleva cinco veces más campo, como dice $\dfrac{\sigma_1}{\sigma_2} = 5$.
+
+**Respuesta:** $\boxed{J = 2\ \text{MA/m}^2}$, $\boxed{E_1 = 0.2\ \text{V/m}}$ y $\boxed{E_2 = 1\ \text{V/m}}$
+:::
+
+### Ejercicio 2 (nivel 2)
+
+Una corriente de 1 MA/m² llega a la frontera entre dos conductores formando 30° con la normal, desde el lado de $\sigma_1 = 1$ MS/m. Al otro lado, $\sigma_2 = 4$ MS/m. Calcula el ángulo con la normal al otro lado y el tamaño de $\vec{J}_2$.
+
+:::solucion
+**Paso 1.** Las partes de $\vec{J}_1$: normal $10^{6} \cdot \cos 30° \approx 866$ kA/m² y tangencial $10^{6} \cdot \sin 30° = 500$ kA/m².
+
+**Paso 2.** Al otro lado, la normal sigue en 866 kA/m² y la tangencial se multiplica por 4: 2 MA/m².
+
+**Paso 3.** El ángulo y el tamaño:
+
+$$ \theta_2 = \tan^{-1}\frac{2000}{866} \approx 66.6° \qquad J_2 = \sqrt{0.866^2 + 2^2}\ \text{MA/m}^2 \approx 2.18\ \text{MA/m}^2 $$
+
+**Comprobación.** $\tan\theta_2 = 4 \tan 30° \approx 2.309$, y $\tan^{-1} 2.309 \approx 66.6°$.
+
+**Respuesta:** $\boxed{\theta_2 = 66.6°}$ y $\boxed{J_2 = 2.18\ \text{MA/m}^2}$
+:::
+
+### Ejercicio 3 (nivel 3)
+
+Dos materiales poco conductores están en contacto: el 1 con $\sigma_1 = 10$ S/m y $\varepsilon_r = 2$, el 2 con $\sigma_2 = 5$ S/m y $\varepsilon_r = 4$. Una corriente de 100 A/m² cruza de frente del 1 al 2. Calcula el campo a cada lado y la carga por metro cuadrado que queda en la frontera.
+
+:::solucion
+**Paso 1.** Los campos: $E_1 = \dfrac{100}{10} = 10$ V/m y $E_2 = \dfrac{100}{5} = 20$ V/m.
+
+**Paso 2.** Los desplazamientos: $D_1 = 2 \cdot 8.854 \times 10^{-12} \cdot 10 \approx 1.771 \times 10^{-10}$ C/m² y $D_2 = 4 \cdot 8.854 \times 10^{-12} \cdot 20 \approx 7.083 \times 10^{-10}$ C/m².
+
+**Paso 3.** La carga de la frontera, con $\hat{n}$ del 1 al 2:
+
+$$ \rho_S = D_2 - D_1 \approx 5.31 \times 10^{-10}\ \text{C/m}^2 = 531\ \text{pC/m}^2 $$
+
+**Comprobación.** Con la fórmula: $100 \cdot \varepsilon_0 \left( \dfrac{4}{5} - \dfrac{2}{10} \right) = 60\,\varepsilon_0 \approx 5.31 \times 10^{-10}$ C/m².
+
+**Respuesta:** $\boxed{E_1 = 10\ \text{V/m}}$, $\boxed{E_2 = 20\ \text{V/m}}$ y $\boxed{\rho_S = 531\ \text{pC/m}^2}$
+:::
+
+## Resumen
+
+- Con corriente estacionaria, $\nabla \cdot \vec{J} = 0$ y la integral de $\vec{E}$ en un camino cerrado es cero.
+- Dentro de un conductor de un solo material no hay carga; la que guía a la corriente está en superficies y fronteras.
+- Entre dos conductores, $J_{\text{n}}$ y $E_{\text{t}}$ pasan iguales, y $\dfrac{\tan\theta_1}{\tan\theta_2} = \dfrac{\sigma_1}{\sigma_2}$. En la frontera queda $\rho_S = J_{\text{n}} \left( \dfrac{\varepsilon_2}{\sigma_2} - \dfrac{\varepsilon_1}{\sigma_1} \right)$.
+- Junto a un aislante, $J_{\text{n}} = 0$: la corriente corre pegada a la superficie.

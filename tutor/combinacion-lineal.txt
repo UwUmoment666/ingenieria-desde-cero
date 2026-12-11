@@ -1,0 +1,156 @@
+# Combinación lineal
+
+En esta lección aprendes qué es una combinación lineal: sumar vectores multiplicados por números. También aprendes a averiguar si un vector se puede armar con otros, lo que lleva siempre a un sistema lineal como los de la Unidad 1.
+
+## La idea
+
+Imagina que solo puedes moverte con dos tipos de pasos: uno que va $(1, 2, -1)$ y otro que va $(2, 1, 1)$. Puedes dar cualquier cantidad de cada uno, también hacia atrás o a medias. ¿A qué lugares llegas? ¿Puedes llegar a $(4, 5, -1)$?
+
+Llegar a un lugar es encontrar cuántos pasos de cada tipo dar. Esas cantidades son incógnitas, y cada componente da una ecuación. La pregunta "¿se puede armar este vector?" es la pregunta "¿tiene solución este sistema?".
+
+## Cómo se escribe
+
+Una **combinación lineal** de los vectores $\vec{v}_1, \dots, \vec{v}_k$ es cualquier vector de la forma
+
+$$ c_1\vec{v}_1 + c_2\vec{v}_2 + \cdots + c_k\vec{v}_k $$
+
+donde $c_1, \dots, c_k$ son números, los **coeficientes**.
+
+Para saber si $\vec{w}$ es combinación lineal de $\vec{v}_1, \dots, \vec{v}_k$, se plantea $c_1\vec{v}_1 + \cdots + c_k\vec{v}_k = \vec{w}$ y se iguala componente por componente. Sale un sistema cuya matriz tiene a los $\vec{v}_i$ como columnas y a $\vec{w}$ a la derecha:
+
+$$ \left[\, \vec{v}_1 \ \ \vec{v}_2 \ \ \cdots \ \ \vec{v}_k \mid \vec{w} \,\right] $$
+
+Si el sistema tiene solución, $\vec{w}$ es combinación lineal y la solución da los coeficientes. Si no tiene, no lo es. Los rangos de la lección "Rango y existencia de soluciones" lo deciden.
+
+En $P_n$ se igualan los coeficientes de cada potencia de $x$, y en $M_{m \times n}$, las entradas. El sistema sale igual.
+
+:::idea
+$\vec{w}$ es combinación lineal de $\vec{v}_1, \dots, \vec{v}_k$ si y solo si el sistema con los $\vec{v}_i$ en columnas y $\vec{w}$ a la derecha tiene solución. La solución da los coeficientes.
+:::
+
+## Ejemplo guiado
+
+### Ejemplo 1. Sí y no en $\mathbb{R}^3$
+
+**Enunciado.** Con $\vec{v}_1 = (1, 2, -1)$ y $\vec{v}_2 = (2, 1, 1)$, ¿son $(4, 5, -1)$ y $(1, 1, 1)$ combinaciones lineales de ellos?
+
+**Paso 1. El sistema para $(4, 5, -1)$.** $c_1 + 2c_2 = 4$, $2c_1 + c_2 = 5$, $-c_1 + c_2 = -1$.
+
+$$ \left[\begin{array}{cc|c} 1 & 2 & 4 \\ 2 & 1 & 5 \\ -1 & 1 & -1 \end{array}\right] \sim \left[\begin{array}{cc|c} 1 & 2 & 4 \\ 0 & -3 & -3 \\ 0 & 3 & 3 \end{array}\right] \sim \left[\begin{array}{cc|c} 1 & 2 & 4 \\ 0 & -3 & -3 \\ 0 & 0 & 0 \end{array}\right] $$
+
+con $F_2 \to F_2 - 2F_1$, $F_3 \to F_3 + F_1$ y después $F_3 \to F_3 + F_2$. Sale $c_2 = 1$ y $c_1 = 2$.
+
+**Paso 2. El sistema para $(1, 1, 1)$.** Con las mismas operaciones, la última columna pasa de $(1, 1, 1)$ a $(1, -1, 2)$ y después a $(1, -1, 1)$. La fila 3 queda $[0 \ 0 \mid 1]$: no hay solución.
+
+**Comprobación.** $2(1, 2, -1) + (2, 1, 1) = (4, 5, -1)$. Para $(1, 1, 1)$, los rangos son 2 y 3.
+
+**Respuesta:** $\boxed{(4, 5, -1) = 2\vec{v}_1 + \vec{v}_2;\ (1, 1, 1) \text{ no es combinación lineal}}$
+
+### Ejemplo 2. En $P_2$
+
+**Enunciado.** Escribe $3 + x + 2x^2$ como combinación lineal de $1 + x$, $x + x^2$ y $1 + x^2$.
+
+**Paso 1.** $a(1 + x) + b(x + x^2) + c(1 + x^2) = (a + c) + (a + b)x + (b + c)x^2$.
+
+**Paso 2.** Igualando coeficientes: $a + c = 3$, $a + b = 1$, $b + c = 2$.
+
+**Paso 3.** Sumando las tres: $2(a + b + c) = 6$, así que $a + b + c = 3$. Entonces $b = 3 - 3 = 0$, $c = 3 - 1 = 2$ y $a = 3 - 2 = 1$.
+
+**Comprobación.** $(1 + x) + 0 + 2(1 + x^2) = 3 + x + 2x^2$.
+
+**Respuesta:** $\boxed{3 + x + 2x^2 = 1 \cdot (1 + x) + 0 \cdot (x + x^2) + 2(1 + x^2)}$
+
+## Errores comunes
+
+:::cuidado
+- **Poner los vectores en filas.** Cada vector va en una columna: así cada fila del sistema es una componente.
+- **Dar por buena una solución sin probarla en todas las componentes.** En el ejemplo 1, $c_1 = 2$ y $c_2 = 1$ salen de las dos primeras ecuaciones, pero hay que revisar la tercera.
+- **Pensar que un coeficiente 0 no cuenta.** En el ejemplo 2, $b = 0$ es parte de la respuesta.
+:::
+
+## En la práctica
+
+:::practica
+Los colores de una pantalla son combinaciones de rojo, verde y azul: cada píxel guarda tres coeficientes. Preguntar si un color se puede mostrar es preguntar si es combinación de los tres colores base con coeficientes entre 0 y 1.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+Escribe $(7, 3)$ como combinación lineal de $(1, 1)$ y $(2, 0)$.
+
+:::solucion
+**Paso 1.** $a(1, 1) + b(2, 0) = (a + 2b, a)$. De la segunda componente, $a = 3$.
+
+**Paso 2.** $3 + 2b = 7$, así que $b = 2$.
+
+**Comprobación.** $3(1, 1) + 2(2, 0) = (7, 3)$.
+
+**Respuesta:** $\boxed{(7, 3) = 3(1, 1) + 2(2, 0)}$
+:::
+
+### Ejercicio 2 (nivel 2)
+
+¿Es $(1, 2, 3)$ combinación lineal de $(1, 0, 1)$ y $(0, 1, 1)$?
+
+:::solucion
+**Paso 1.** $a(1, 0, 1) + b(0, 1, 1) = (a, b, a + b)$. Las dos primeras dan $a = 1$ y $b = 2$.
+
+**Paso 2.** La tercera pide $a + b = 3$: $1 + 2 = 3$. Se cumple.
+
+**Comprobación.** $(1, 0, 1) + 2(0, 1, 1) = (1, 2, 3)$.
+
+**Respuesta:** $\boxed{\text{Sí: } (1, 2, 3) = (1, 0, 1) + 2(0, 1, 1)}$
+:::
+
+### Ejercicio 3 (nivel 2)
+
+¿Es $(1, 1, 0)$ combinación lineal de $(1, 0, 1)$ y $(0, 1, 1)$?
+
+:::solucion
+**Paso 1.** Como en el ejercicio 2, las dos primeras componentes dan $a = 1$ y $b = 1$.
+
+**Paso 2.** La tercera pide $a + b = 0$, pero $1 + 1 = 2$.
+
+**Comprobación.** $(1, 0, 1) + (0, 1, 1) = (1, 1, 2)$, no $(1, 1, 0)$.
+
+**Respuesta:** $\boxed{\text{No}}$
+:::
+
+### Ejercicio 4 (nivel 2)
+
+Escribe $\begin{bmatrix} 3 & 1 \\ 1 & -1 \end{bmatrix}$ como combinación lineal de $\begin{bmatrix} 1 & 0 \\ 0 & -1 \end{bmatrix}$, $\begin{bmatrix} 0 & 1 \\ 1 & 0 \end{bmatrix}$ e $I_2$.
+
+:::solucion
+**Paso 1.** $a\begin{bmatrix} 1 & 0 \\ 0 & -1 \end{bmatrix} + b\begin{bmatrix} 0 & 1 \\ 1 & 0 \end{bmatrix} + c\begin{bmatrix} 1 & 0 \\ 0 & 1 \end{bmatrix} = \begin{bmatrix} a + c & b \\ b & -a + c \end{bmatrix}$.
+
+**Paso 2.** $a + c = 3$, $b = 1$ y $-a + c = -1$. Sumando la primera y la tercera, $2c = 2$: $c = 1$ y $a = 2$.
+
+**Comprobación.** Entrada (2, 2): $-2 + 1 = -1$.
+
+**Respuesta:** $\boxed{2\begin{bmatrix} 1 & 0 \\ 0 & -1 \end{bmatrix} + \begin{bmatrix} 0 & 1 \\ 1 & 0 \end{bmatrix} + I_2}$
+:::
+
+### Ejercicio 5 (nivel 3)
+
+¿Para qué valor de $k$ es $(1, k, 5)$ combinación lineal de $(1, 2, 3)$ y $(0, 1, 1)$?
+
+:::solucion
+**Paso 1.** $a(1, 2, 3) + b(0, 1, 1) = (a, 2a + b, 3a + b)$. La primera componente da $a = 1$.
+
+**Paso 2.** La tercera, $3 + b = 5$, da $b = 2$.
+
+**Paso 3.** La segunda tiene que valer $2 + 2 = 4$: $k = 4$.
+
+**Comprobación.** $(1, 2, 3) + 2(0, 1, 1) = (1, 4, 5)$.
+
+**Respuesta:** $\boxed{k = 4}$
+:::
+
+## Resumen
+
+- Una combinación lineal es $c_1\vec{v}_1 + \cdots + c_k\vec{v}_k$, con números como coeficientes.
+- Saber si $\vec{w}$ es combinación de unos vectores es saber si un sistema tiene solución.
+- El sistema lleva los vectores en columnas y $\vec{w}$ a la derecha.
+- En polinomios se igualan coeficientes y en matrices, entradas.

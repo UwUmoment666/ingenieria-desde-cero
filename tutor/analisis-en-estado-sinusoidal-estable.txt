@@ -1,0 +1,290 @@
+# Análisis de circuitos en estado sinusoidal estable
+
+En la lección anterior resolviste circuitos de corriente alterna (AC) que se dejaban reducir con series, paralelos y divisores. Cuando el circuito no se deja, hacen falta los dos métodos generales de la Unidad 2: el análisis nodal y el análisis de mallas. Aquí los usas con fasores e impedancias.
+
+## La idea
+
+No hay un método nuevo que aprender. Lo que hay es una receta de tres pasos que junta lo que ya sabes: pasas el circuito al dominio de la frecuencia, lo resuelves ahí como si fuera de corriente continua (DC), con números complejos, y devuelves la respuesta al tiempo.
+
+El paso del medio es el largo, pero no trae nada nuevo. Las ecuaciones de nodo y de malla salen de la ley de Ohm y de las leyes de Kirchhoff, y las tres valen con fasores. Así que se escriben igual.
+
+:::analogia
+Es como recibir un problema en un idioma que te cuesta. Lo traduces a tu idioma, lo resuelves con calma y traduces la respuesta de vuelta. El trabajo de pensar ocurre en el idioma cómodo. Aquí el idioma cómodo es el dominio de la frecuencia, donde no hay funciones del tiempo: solo números complejos.
+:::
+
+## Cómo se escribe
+
+### Los tres pasos
+
+1. **Pasa al dominio de la frecuencia.** Cada fuente sinusoidal se cambia por su fasor y cada elemento, por su impedancia, con la frecuencia angular de las fuentes.
+2. **Resuelve con fasores.** Usa el análisis nodal o el de mallas, como en DC. Las incógnitas son fasores y los coeficientes, números complejos.
+3. **Vuelve al tiempo.** Pasa cada fasor que te pidan a forma polar y escribe su coseno, con la misma frecuencia angular.
+
+Si el circuito ya viene en el dominio de la frecuencia y te piden fasores, solo queda el paso 2.
+
+### El análisis nodal con fasores
+
+Se elige el nodo de referencia y se da un fasor de voltaje a cada uno de los otros nodos: $\mathbf{V}_a$, $\mathbf{V}_b$. La ecuación de un nodo dice que la suma de las corrientes que salen de él es cero. El término de cada elemento es el voltaje de ese nodo menos el del otro extremo, entre la impedancia:
+
+$$ \frac{\mathbf{V}_a - \mathbf{V}_b}{\mathbf{Z}} $$
+
+Una fuente de corriente pone su fasor, con signo + si su flecha sale del nodo y con signo − si entra.
+
+### El análisis de mallas con fasores
+
+Se da un fasor de corriente a cada malla, en sentido horario: $\mathbf{I}_1$, $\mathbf{I}_2$. En esta lección, como en "Análisis de mallas", $\mathbf{I}$ con número es siempre una corriente de malla. La ecuación de una malla dice que la suma de los voltajes que bajan al recorrerla es cero. El término de un elemento compartido es su impedancia por la corriente de esa malla menos la de la otra:
+
+$$ \mathbf{Z} \cdot (\mathbf{I}_1 - \mathbf{I}_2) $$
+
+Una fuente de voltaje pone su fasor, con el signo del terminal por donde el recorrido entra a ella.
+
+### Tres consejos para las cuentas
+
+- **Dividir entre $j$ es multiplicar por $-j$.** Y dividir entre $-j$ es multiplicar por $j$. Así, $\dfrac{\mathbf{V}_a}{-j2} = j0.5\,\mathbf{V}_a$.
+- **Quita los denominadores pronto.** Multiplica toda la ecuación por un número que los elimine, igual que en DC.
+- **Junta los términos en forma rectangular.** El coeficiente de cada incógnita queda como un número complejo: $(2 + j1)\,\mathbf{V}_a$. Para despejar divides entre él, con el conjugado o en forma polar.
+
+### El límite del método
+
+Todo esto supone que todas las fuentes del circuito tienen la misma frecuencia. Solo así cada elemento tiene una impedancia única y los fasores se pueden sumar. Qué hacer cuando las frecuencias son distintas es parte de la lección siguiente.
+
+:::idea
+Un circuito en estado sinusoidal estable se resuelve en tres pasos: pasar al dominio de la frecuencia, resolver con el análisis nodal o el de mallas usando fasores e impedancias, y volver al tiempo. Las ecuaciones tienen la misma forma que en DC. Sus coeficientes son números complejos.
+:::
+
+## Ejemplo guiado
+
+### Ejemplo 1. Nodos, con una incógnita
+
+**Enunciado.** En el circuito de arriba de la figura, $v_s(t) = 20\cos(5000t)\ \text{V}$ e $i_s(t) = 2\cos(5000t + 90^\circ)\ \text{mA}$. Calcula $v_a(t)$, el voltaje del nodo $a$.
+
+![Un circuito con una fuente de voltaje, una fuente de corriente, dos resistores y un capacitor, en el dominio del tiempo y en el dominio de la frecuencia](fig-analisis-en-estado-sinusoidal-estable-01.svg)
+<!-- FIGURA:
+Tipo: dos circuitos rectangulares de tres ventanas, apilados, uno debajo del otro, cada uno con un rótulo encima. Es el mismo circuito en los dos dominios. No llevan signo "=" entre los dos. Mide 340 unidades de ancho. No llevan arco de recorrido, flechas encima de los cables ni signos de polaridad fuera de la fuente de voltaje.
+Elementos: los dos circuitos tienen el mismo tamaño y los mismos cinco elementos en los mismos lugares, alineados en vertical. Hay cuatro ramas verticales, repartidas a lo ancho con la misma separación. De izquierda a derecha. Primera, en el lado izquierdo del rectángulo: una fuente de voltaje independiente vertical (círculo con el signo + dentro, en su mitad superior, y el signo − dentro, en su mitad inferior). Segunda: un resistor vertical (zigzag), R_2. Tercera: un capacitor vertical (dos líneas rectas paralelas, horizontales y del mismo largo, separadas por un espacio pequeño, con un cable que llega a cada una por fuera). Cuarta, en el lado derecho del rectángulo: una fuente de corriente independiente vertical (círculo con una flecha dentro). En el lado superior hay un solo elemento: un resistor horizontal (zigzag), R_1, en el tramo que va de la primera rama a la segunda. El resto del lado superior es cable recto. El lado inferior es un cable recto, sin elementos. Uniones: el extremo superior de la fuente de voltaje se une con un cable, pasando por la esquina superior izquierda, al extremo izquierdo de R_1. El extremo derecho de R_1 llega a un punto negro de unión situado en el lado superior, en la misma vertical que R_2; de ahí baja un cable al extremo superior de R_2. El cable superior sigue hacia la derecha hasta otro punto negro, en la misma vertical que el capacitor, del que baja un cable al extremo superior del capacitor, y sigue hasta la esquina superior derecha, donde baja al extremo superior de la fuente de corriente. Los extremos inferiores de los cuatro elementos verticales se unen por el cable inferior, que va de la esquina inferior izquierda a la esquina inferior derecha y tiene un punto negro donde llega R_2 y otro donde llega el capacitor. Hay cuatro puntos negros en cada circuito. Símbolo del nodo de referencia, en cada circuito: del punto negro de abajo que está en la vertical de R_2 baja un tramo corto de cable vertical, por fuera del rectángulo, que termina en tres rayas horizontales, una debajo de otra y cada una más corta que la de arriba, centradas en ese tramo.
+Valores: Circuito de arriba: la fuente de voltaje lleva a su izquierda el rótulo "v_s(t)"; R_1 lleva debajo "2 kΩ"; R_2 lleva a su derecha "2 kΩ", a la altura de su mitad; el capacitor lleva a su derecha "100 nF", a la altura de su mitad; la fuente de corriente lleva a su derecha el rótulo "i_s(t)". En v_s(t) e i_s(t), la primera letra es minúscula y la s es un subíndice. Circuito de abajo: la fuente de voltaje lleva a su izquierda "20∠0° V"; R_1 lleva debajo "2 kΩ"; R_2 lleva a su derecha "2 kΩ"; el capacitor lleva a su derecha "−j2 kΩ"; la fuente de corriente lleva a su derecha "j2 mA".
+Flechas: en cada circuito, solo la flecha que va dentro del círculo de la fuente de corriente: es vertical y apunta hacia arriba, hacia el cable superior.
+Etiquetas: todas en horizontal. Encima del circuito de arriba, centrado, "dominio del tiempo". Encima del circuito de abajo, centrado, "dominio de la frecuencia". En cada circuito, la letra "a" encima del punto negro de arriba que está en la vertical de R_2. El nodo de referencia no lleva letra.
+-->
+
+**Paso 1. Pasa al dominio de la frecuencia.** Los fasores de las fuentes son $\mathbf{V}_s = 20 \angle 0^\circ\ \text{V}$ e $\mathbf{I}_s = 2 \angle 90^\circ\ \text{mA} = j2\ \text{mA}$. Para el capacitor, con $\omega = 5000\ \text{rad/s}$ y la capacitancia en faradios:
+
+$$ \omega C = 5000\ \text{rad/s} \cdot (100 \times 10^{-9}\ \text{F}) = 0.0005\ \text{S} \qquad \mathbf{Z}_C = -j \cdot \frac{1}{0.0005\ \text{S}} = -j2000\ \Omega = -j2\ \text{k}\Omega $$
+
+Queda el circuito de abajo de la figura. Todo el cable superior, a la derecha del resistor de arriba, es el nodo $a$.
+
+**Paso 2. Escribe la ecuación del nodo $a$.** Salen tres corrientes: por el resistor de arriba, por el resistor vertical y por el capacitor. La fuente de corriente entra al nodo: signo −.
+
+$$ \frac{\mathbf{V}_a - 20\ \text{V}}{2\ \text{k}\Omega} + \frac{\mathbf{V}_a}{2\ \text{k}\Omega} + \frac{\mathbf{V}_a}{-j2\ \text{k}\Omega} - j2\ \text{mA} = 0\ \text{mA} $$
+
+**Paso 3. Resuelve.** Con los voltajes en voltios y las impedancias en kiloohmios, cada término sale en miliamperios. Multiplica todo por 2; en el tercer término, dividir entre $-j$ es multiplicar por $j$.
+
+$$ (\mathbf{V}_a - 20) + \mathbf{V}_a + j1\,\mathbf{V}_a - j4 = 0 $$
+
+$$ (2 + j1)\,\mathbf{V}_a = 20 + j4 $$
+
+$$ \mathbf{V}_a = \frac{20 + j4}{2 + j1} = \frac{(20 + j4) \cdot (2 - j1)}{2^2 + 1^2} = \frac{44 - j12}{5} = (8.8 - j2.4)\ \text{V} $$
+
+**Paso 4. Vuelve al tiempo.** Pasa el fasor a forma polar.
+
+$$ |\mathbf{V}_a| = \sqrt{8.8^2 + 2.4^2} \approx 9.121 \qquad \arctan\frac{-2.4}{8.8} \approx -15.26^\circ $$
+
+El número está en el cuarto cuadrante y el ángulo se queda así. $\mathbf{V}_a = 9.121 \angle -15.26^\circ\ \text{V}$.
+
+**Comprobación.** Sustituye en la ecuación del nodo. Por el resistor de arriba sale $\dfrac{8.8 - j2.4 - 20}{2} = (-5.6 - j1.2)\ \text{mA}$. Por el resistor vertical, $(4.4 - j1.2)\ \text{mA}$. Por el capacitor, $\dfrac{j \cdot (8.8 - j2.4)}{2} = (1.2 + j4.4)\ \text{mA}$. Las tres suman $j2\ \text{mA}$, justo lo que entra por la fuente de corriente. Coincide.
+
+**Respuesta:** $\boxed{v_a(t) = 9.12\cos(5000t - 15.3^\circ)\ \text{V}}$
+
+### Ejemplo 2. Mallas, con dos incógnitas
+
+**Enunciado.** El circuito de la figura está en el dominio de la frecuencia. Calcula las corrientes de malla $\mathbf{I}_1$ e $\mathbf{I}_2$.
+
+![Un circuito de dos mallas con una fuente de voltaje, dos resistores, un inductor y un capacitor, en el dominio de la frecuencia](fig-analisis-en-estado-sinusoidal-estable-02.svg)
+<!-- FIGURA:
+Tipo: circuito rectangular con dos ventanas, en el dominio de la frecuencia, con un arco de corriente de malla dentro de cada ventana. Mide 340 unidades de ancho. No lleva flechas de corriente encima de los cables, letras de nodos, símbolo del nodo de referencia ni signos de polaridad fuera de la fuente.
+Elementos: cinco elementos. En el lado izquierdo del rectángulo, una fuente de voltaje independiente vertical (círculo con el signo + dentro, en su mitad superior, y el signo − dentro, en su mitad inferior). En el lado superior hay dos elementos horizontales: en la mitad izquierda, un resistor (zigzag); en la mitad derecha, un capacitor horizontal (dos líneas rectas paralelas, verticales y del mismo largo, separadas por un espacio pequeño, con un cable que llega a cada una por fuera). En el centro, un inductor vertical (cuatro semicírculos seguidos, uno debajo del otro y todos hacia la derecha), que va del lado superior al lado inferior y divide el rectángulo en dos ventanas. En el lado derecho del rectángulo, un resistor vertical (zigzag). El lado inferior es un cable recto, sin elementos. Uniones: el extremo superior de la fuente se une, pasando por la esquina superior izquierda, al extremo izquierdo del resistor horizontal. El extremo derecho de ese resistor llega a un punto negro de unión, situado en el lado superior, en la misma vertical que el inductor. De ese punto negro salen dos tramos de cable: uno hacia abajo, hasta el extremo superior del inductor, y otro hacia la derecha, hasta el extremo izquierdo del capacitor. El extremo derecho del capacitor se une con un cable, pasando por la esquina superior derecha, al extremo superior del resistor vertical. El extremo inferior del resistor vertical, el del inductor y el de la fuente se unen por el cable inferior, que va de la esquina inferior izquierda a la esquina inferior derecha y tiene un punto negro de unión donde llega el inductor. Hay dos puntos negros en total, los dos en la misma vertical que el inductor.
+Valores: la fuente lleva a su izquierda el rótulo "12∠0° V". El resistor horizontal lleva debajo "2 kΩ". El capacitor lleva debajo "−j4 kΩ". El inductor lleva a su derecha "j2 kΩ", a la altura del tercio superior del inductor, para que no toque el arco de la ventana derecha. El resistor vertical lleva a su derecha "2 kΩ", a la altura de su mitad.
+Flechas: dos arcos de corriente de malla, uno centrado dentro de cada ventana. Cada uno es un arco de línea continua, casi un círculo completo, con una punta de flecha en su extremo, que gira en sentido horario. No tocan ningún elemento, cable ni rótulo. El arco de la ventana izquierda lleva en su centro el rótulo "I_1" y el de la ventana derecha, "I_2": la I va en negrita recta y el número es un subíndice. No hay flechas encima de los cables.
+Etiquetas: ninguna más. Todos los rótulos van en horizontal.
+-->
+
+**Paso 1. Escribe la ecuación de la malla 1.** El recorrido entra a la fuente por el terminal −, pasa por el resistor de 2 kΩ y baja por el inductor, que comparte con la malla 2.
+
+$$ -12\ \text{V} + 2\ \text{k}\Omega \cdot \mathbf{I}_1 + j2\ \text{k}\Omega \cdot (\mathbf{I}_1 - \mathbf{I}_2) = 0\ \text{V} $$
+
+**Paso 2. Escribe la ecuación de la malla 2.** El recorrido sube por el inductor, pasa por el capacitor y baja por el resistor de la derecha.
+
+$$ j2\ \text{k}\Omega \cdot (\mathbf{I}_2 - \mathbf{I}_1) - j4\ \text{k}\Omega \cdot \mathbf{I}_2 + 2\ \text{k}\Omega \cdot \mathbf{I}_2 = 0\ \text{V} $$
+
+**Paso 3. Junta los términos.** Con las impedancias en kiloohmios y las corrientes en miliamperios, cada término sale en voltios.
+
+$$ (2 + j2)\,\mathbf{I}_1 - j2\,\mathbf{I}_2 = 12 $$
+
+$$ -j2\,\mathbf{I}_1 + (2 - j2)\,\mathbf{I}_2 = 0 $$
+
+**Paso 4. Despeja $\mathbf{I}_2$ de la segunda ecuación.**
+
+$$ \mathbf{I}_2 = \frac{j2}{2 - j2} \cdot \mathbf{I}_1 = \frac{j2 \cdot (2 + j2)}{2^2 + 2^2} \cdot \mathbf{I}_1 = (-0.5 + j0.5) \cdot \mathbf{I}_1 $$
+
+**Paso 5. Cambia $\mathbf{I}_2$ por eso en la primera ecuación.** El producto $-j2 \cdot (-0.5 + j0.5)$ da $1 + j1$.
+
+$$ (2 + j2)\,\mathbf{I}_1 + (1 + j1)\,\mathbf{I}_1 = 12 \qquad (3 + j3)\,\mathbf{I}_1 = 12 $$
+
+$$ \mathbf{I}_1 = \frac{12}{3 + j3} = \frac{12 \cdot (3 - j3)}{3^2 + 3^2} = (2 - j2)\ \text{mA} $$
+
+**Paso 6. Calcula $\mathbf{I}_2$.**
+
+$$ \mathbf{I}_2 = (-0.5 + j0.5) \cdot (2 - j2) = -1 + j1 + j1 - j^2 \cdot 1 = j2\ \text{mA} $$
+
+**Comprobación.** Sustituye en la ecuación de la malla 2, tal como salió en el paso 2. $\mathbf{I}_2 - \mathbf{I}_1 = -2 + j4$, así que el primer término es $j2 \cdot (-2 + j4) = -8 - j4$. El segundo es $-j4 \cdot j2 = 8$. El tercero es $2 \cdot j2 = j4$. La suma es $-8 - j4 + 8 + j4 = 0$. Coincide.
+
+**Respuesta:** $\boxed{\mathbf{I}_1 = (2 - j2)\ \text{mA}}$ e $\boxed{\mathbf{I}_2 = j2\ \text{mA}}$
+
+## Errores comunes
+
+:::cuidado
+- **Escribir ecuaciones con henrios o faradios.** Antes de la primera ecuación, cada inductor y cada capacitor tiene que estar como impedancia.
+- **Perder el signo al dividir entre $j$.** $\dfrac{1}{j} = -j$ y $\dfrac{1}{-j} = j$. Es el error más frecuente de toda la unidad.
+- **Entregar el fasor cuando piden la función del tiempo.** Si la pregunta es $v_a(t)$, la respuesta es un coseno.
+- **Olvidar $\omega$ al volver.** El coseno lleva la frecuencia angular de las fuentes: $\cos(5000t - 15.3^\circ)$, no $\cos(t - 15.3^\circ)$.
+- **Usar el método con fuentes de frecuencias distintas.** Un solo circuito en el dominio de la frecuencia sirve para una sola frecuencia.
+:::
+
+## En la práctica
+
+:::practica
+Los programas que simulan circuitos tienen un tipo de análisis para corriente alterna que hace estos mismos pasos: cambia cada elemento por su impedancia a la frecuencia pedida, arma las ecuaciones de nodo con números complejos y las resuelve. Lo repiten para cientos de frecuencias en un instante.
+
+A mano, dos incógnitas complejas ya dan bastante trabajo. Por eso, en circuitos grandes, las ecuaciones se plantean a mano y el sistema se resuelve con una calculadora que maneje números complejos.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+Un circuito tiene una fuente $v_s(t) = 10\cos(2000t + 30^\circ)\ \text{V}$, un resistor de 1 kΩ, un inductor de 250 mH y un capacitor de 1 μF. Escribe el fasor de la fuente y la impedancia de cada elemento. No hace falta resolver el circuito.
+
+:::solucion
+**Paso 1.** El fasor de la fuente es $\mathbf{V}_s = 10 \angle 30^\circ\ \text{V}$. En forma rectangular, $10\cos 30^\circ \approx 8.66$ y $10\sin 30^\circ = 5$.
+
+**Paso 2.** El resistor: $\mathbf{Z}_R = 1\ \text{k}\Omega$.
+
+**Paso 3.** El inductor, con $\omega = 2000\ \text{rad/s}$ y la inductancia en henrios.
+
+$$ \mathbf{Z}_L = j \cdot 2000\ \text{rad/s} \cdot 0.25\ \text{H} = j500\ \Omega $$
+
+**Paso 4.** El capacitor, con la capacitancia en faradios.
+
+$$ \omega C = 2000\ \text{rad/s} \cdot (1 \times 10^{-6}\ \text{F}) = 0.002\ \text{S} \qquad \mathbf{Z}_C = -j \cdot \frac{1}{0.002\ \text{S}} = -j500\ \Omega $$
+
+**Comprobación.** El módulo del fasor tiene que ser la amplitud: $\sqrt{8.66^2 + 5^2} \approx 10$. Coincide. La impedancia del inductor es imaginaria positiva y la del capacitor, imaginaria negativa, como debe ser.
+
+**Respuesta:** $\boxed{\mathbf{V}_s = (8.66 + j5)\ \text{V}}$, $\boxed{\mathbf{Z}_R = 1\ \text{k}\Omega}$, $\boxed{\mathbf{Z}_L = j500\ \Omega}$ y $\boxed{\mathbf{Z}_C = -j500\ \Omega}$
+:::
+
+### Ejercicio 2 (nivel 2)
+
+En el circuito de la figura, $v_s(t) = 10\cos(10000t)\ \text{V}$. Calcula $v_a(t)$ con el análisis nodal.
+
+![Una fuente de voltaje sinusoidal unida por un capacitor a un nodo del que cuelgan un resistor y un inductor, en el dominio del tiempo](fig-analisis-en-estado-sinusoidal-estable-e2.svg)
+<!-- FIGURA:
+Tipo: circuito rectangular con dos ventanas, en el dominio del tiempo, con la letra de un nodo y el símbolo del nodo de referencia debajo. Mide 340 unidades de ancho. No lleva flechas de corriente, arco de recorrido ni signos de polaridad fuera de la fuente.
+Elementos: cuatro elementos. En el lado izquierdo del rectángulo, una fuente de voltaje independiente vertical (círculo con el signo + dentro, en su mitad superior, y el signo − dentro, en su mitad inferior). En el lado superior, un solo elemento, en la mitad izquierda: un capacitor horizontal (dos líneas rectas paralelas, verticales y del mismo largo, separadas por un espacio pequeño, con un cable que llega a cada una por fuera); la mitad derecha del lado superior es cable recto. En el centro, un resistor vertical (zigzag), que va del lado superior al lado inferior y divide el rectángulo en dos ventanas. En el lado derecho, un inductor vertical (cuatro semicírculos seguidos, uno debajo del otro y todos hacia la derecha). El lado inferior es un cable recto, sin elementos. Uniones: el extremo superior de la fuente se une con un cable, pasando por la esquina superior izquierda, al extremo izquierdo del capacitor. El extremo derecho del capacitor llega a un punto negro de unión, situado en el lado superior, en la misma vertical que el resistor. De ese punto negro salen dos tramos de cable: uno hacia abajo, hasta el extremo superior del resistor, y otro hacia la derecha, que sigue por el lado superior, pasa por la esquina superior derecha y baja hasta el extremo superior del inductor. El extremo inferior del inductor, el del resistor y el de la fuente se unen por el cable inferior, que va de la esquina inferior izquierda a la esquina inferior derecha y tiene un punto negro de unión donde llega el resistor. Hay dos puntos negros en total. Símbolo del nodo de referencia: del punto negro de abajo baja un tramo corto de cable vertical, por fuera del rectángulo, que termina en tres rayas horizontales, una debajo de otra y cada una más corta que la de arriba, centradas en ese tramo.
+Valores: la fuente lleva a su izquierda el rótulo "v_s(t)", con la v minúscula y la s como subíndice. El capacitor lleva debajo "20 nF". El resistor lleva a su derecha "5 kΩ", a la altura de su mitad. El inductor lleva a su derecha "500 mH", a la altura de su mitad.
+Flechas: ninguna.
+Etiquetas: todas en horizontal. La letra "a" encima del punto negro de arriba. El nodo de referencia no lleva letra.
+-->
+
+:::solucion
+**Paso 1.** Pasa al dominio de la frecuencia, con $\omega = 10000\ \text{rad/s}$. $\mathbf{V}_s = 10 \angle 0^\circ\ \text{V}$.
+
+$$ \omega C = 10000\ \text{rad/s} \cdot (20 \times 10^{-9}\ \text{F}) = 0.0002\ \text{S} \qquad \mathbf{Z}_C = -j \cdot \frac{1}{0.0002\ \text{S}} = -j5000\ \Omega = -j5\ \text{k}\Omega $$
+
+$$ \mathbf{Z}_L = j \cdot 10000\ \text{rad/s} \cdot 0.5\ \text{H} = j5000\ \Omega = j5\ \text{k}\Omega $$
+
+**Paso 2.** Escribe la ecuación del nodo $a$. Salen tres corrientes: por el capacitor, por el resistor y por el inductor.
+
+$$ \frac{\mathbf{V}_a - 10\ \text{V}}{-j5\ \text{k}\Omega} + \frac{\mathbf{V}_a}{5\ \text{k}\Omega} + \frac{\mathbf{V}_a}{j5\ \text{k}\Omega} = 0\ \text{mA} $$
+
+**Paso 3.** Resuelve. Con los voltajes en voltios y las impedancias en kiloohmios, cada término sale en miliamperios. Multiplica todo por 5. Dividir entre $-j$ es multiplicar por $j$, y dividir entre $j$ es multiplicar por $-j$.
+
+$$ j1 \cdot (\mathbf{V}_a - 10) + \mathbf{V}_a - j1\,\mathbf{V}_a = 0 $$
+
+Los términos $j1\,\mathbf{V}_a$ y $-j1\,\mathbf{V}_a$ se cancelan, y queda $\mathbf{V}_a - j10 = 0$.
+
+$$ \mathbf{V}_a = j10\ \text{V} = 10 \angle 90^\circ\ \text{V} $$
+
+**Paso 4.** Vuelve al tiempo, con 10000 rad/s.
+
+**Comprobación.** Por el capacitor sale $\dfrac{j10 - 10}{-j5} = \dfrac{j \cdot (j10 - 10)}{5} = (-2 - j2)\ \text{mA}$. Por el resistor, $j2\ \text{mA}$. Por el inductor, $\dfrac{j10}{j5} = 2\ \text{mA}$. La suma es cero. Coincide.
+
+**Respuesta:** $\boxed{v_a(t) = 10\cos(10000t + 90^\circ)\ \text{V}}$
+:::
+
+### Ejercicio 3 (nivel 3)
+
+El circuito de la figura está en el dominio de la frecuencia.
+
+a) Calcula los voltajes de nodo $\mathbf{V}_a$ y $\mathbf{V}_b$.
+
+b) Calcula el fasor de la corriente que pasa por el capacitor, del nodo $a$ hacia el nodo $b$.
+
+![Un circuito de dos nodos con una fuente de corriente, dos resistores, un capacitor y un inductor, en el dominio de la frecuencia](fig-analisis-en-estado-sinusoidal-estable-e3.svg)
+<!-- FIGURA:
+Tipo: circuito rectangular con tres ventanas, en el dominio de la frecuencia, con las letras de dos nodos y el símbolo del nodo de referencia debajo. Mide 340 unidades de ancho. No lleva flechas encima de los cables, arco de recorrido ni signos de polaridad.
+Elementos: cinco elementos. Hay cuatro ramas verticales, repartidas a lo ancho con la misma separación. De izquierda a derecha. Primera, en el lado izquierdo del rectángulo: una fuente de corriente independiente vertical (círculo con una flecha dentro). Segunda: un resistor vertical (zigzag). Tercera: otro resistor vertical (zigzag). Cuarta, en el lado derecho del rectángulo: un inductor vertical (cuatro semicírculos seguidos, uno debajo del otro y todos hacia la derecha). En el lado superior hay un solo elemento: un capacitor horizontal (dos líneas rectas paralelas, verticales y del mismo largo, separadas por un espacio pequeño, con un cable que llega a cada una por fuera), en el tramo que va de la segunda rama a la tercera. El resto del lado superior es cable recto. El lado inferior es un cable recto, sin elementos. Uniones: el extremo superior de la fuente de corriente se une con un cable, pasando por la esquina superior izquierda, a un punto negro de unión situado en el lado superior, en la misma vertical que el primer resistor. De ese punto negro salen dos tramos: uno hacia abajo, hasta el extremo superior del primer resistor, y otro hacia la derecha, hasta el extremo izquierdo del capacitor. El extremo derecho del capacitor llega a otro punto negro, en la misma vertical que el segundo resistor. De ese punto negro salen dos tramos: uno hacia abajo, hasta el extremo superior del segundo resistor, y otro hacia la derecha, que sigue por el lado superior, pasa por la esquina superior derecha y baja hasta el extremo superior del inductor. Los extremos inferiores de los cuatro elementos verticales se unen por el cable inferior, que va de la esquina inferior izquierda a la esquina inferior derecha y tiene un punto negro donde llega cada resistor. Hay cuatro puntos negros en total. Símbolo del nodo de referencia: del punto negro de abajo que está en la vertical del primer resistor baja un tramo corto de cable vertical, por fuera del rectángulo, que termina en tres rayas horizontales, una debajo de otra y cada una más corta que la de arriba, centradas en ese tramo.
+Valores: la fuente de corriente lleva a su izquierda el rótulo "6∠0° mA". El primer resistor lleva a su derecha "2 kΩ", a la altura de su mitad. El capacitor lleva debajo "−j2 kΩ". El segundo resistor lleva a su derecha "2 kΩ", a la altura de su mitad. El inductor lleva a su derecha "j1 kΩ", a la altura de su mitad.
+Flechas: solo la que va dentro del círculo de la fuente de corriente: es vertical y apunta hacia arriba, hacia el cable superior.
+Etiquetas: todas en horizontal. La letra "a" encima del punto negro de arriba que está en la vertical del primer resistor. La letra "b" encima del punto negro de arriba que está en la vertical del segundo resistor. El nodo de referencia no lleva letra.
+-->
+
+:::solucion
+**Paso 1.** Escribe la ecuación del nodo $a$. La fuente de corriente entra al nodo: signo −. Salen dos corrientes, por el resistor y por el capacitor.
+
+$$ -6\ \text{mA} + \frac{\mathbf{V}_a}{2\ \text{k}\Omega} + \frac{\mathbf{V}_a - \mathbf{V}_b}{-j2\ \text{k}\Omega} = 0\ \text{mA} $$
+
+**Paso 2.** Escribe la ecuación del nodo $b$. Salen tres corrientes: por el capacitor, por el resistor y por el inductor.
+
+$$ \frac{\mathbf{V}_b - \mathbf{V}_a}{-j2\ \text{k}\Omega} + \frac{\mathbf{V}_b}{2\ \text{k}\Omega} + \frac{\mathbf{V}_b}{j1\ \text{k}\Omega} = 0\ \text{mA} $$
+
+**Paso 3.** Quita los denominadores. Con los voltajes en voltios y las impedancias en kiloohmios, cada término sale en miliamperios. Multiplica las dos ecuaciones por 2. Dividir entre $-j$ es multiplicar por $j$, y dividir entre $j$ es multiplicar por $-j$.
+
+$$ -12 + \mathbf{V}_a + j1 \cdot (\mathbf{V}_a - \mathbf{V}_b) = 0 \qquad j1 \cdot (\mathbf{V}_b - \mathbf{V}_a) + \mathbf{V}_b - j2\,\mathbf{V}_b = 0 $$
+
+**Paso 4.** Junta los términos.
+
+$$ (1 + j1)\,\mathbf{V}_a - j1\,\mathbf{V}_b = 12 $$
+
+$$ -j1\,\mathbf{V}_a + (1 - j1)\,\mathbf{V}_b = 0 $$
+
+**Paso 5.** Despeja $\mathbf{V}_b$ de la segunda ecuación.
+
+$$ \mathbf{V}_b = \frac{j1}{1 - j1} \cdot \mathbf{V}_a = \frac{j1 \cdot (1 + j1)}{1^2 + 1^2} \cdot \mathbf{V}_a = (-0.5 + j0.5) \cdot \mathbf{V}_a $$
+
+**Paso 6.** Cambia $\mathbf{V}_b$ por eso en la primera. El producto $-j1 \cdot (-0.5 + j0.5)$ da $0.5 + j0.5$.
+
+$$ (1 + j1)\,\mathbf{V}_a + (0.5 + j0.5)\,\mathbf{V}_a = 12 \qquad (1.5 + j1.5)\,\mathbf{V}_a = 12 $$
+
+$$ \mathbf{V}_a = \frac{12}{1.5 + j1.5} = \frac{12 \cdot (1.5 - j1.5)}{1.5^2 + 1.5^2} = (4 - j4)\ \text{V} $$
+
+**Paso 7.** Calcula $\mathbf{V}_b$.
+
+$$ \mathbf{V}_b = (-0.5 + j0.5) \cdot (4 - j4) = -2 + j2 + j2 - j^2 \cdot 2 = j4\ \text{V} $$
+
+**Paso 8.** Para el literal b), usa la ley de Ohm en el capacitor, con el voltaje del nodo $a$ menos el del nodo $b$. Voltios entre kiloohmios da miliamperios.
+
+$$ \frac{\mathbf{V}_a - \mathbf{V}_b}{-j2} = \frac{4 - j8}{-j2} = \frac{j \cdot (4 - j8)}{2} = (4 + j2)\ \text{mA} $$
+
+**Comprobación.** En el nodo $a$: por el resistor sale $\dfrac{4 - j4}{2} = (2 - j2)\ \text{mA}$ y por el capacitor, $(4 + j2)\ \text{mA}$. Suman $6\ \text{mA}$, lo que entra por la fuente. En el nodo $b$: por el resistor sale $\dfrac{j4}{2} = j2\ \text{mA}$ y por el inductor, $\dfrac{j4}{j1} = 4\ \text{mA}$. Suman $(4 + j2)\ \text{mA}$, lo que llega por el capacitor. Coinciden.
+
+**Respuesta:** a) $\boxed{\mathbf{V}_a = (4 - j4)\ \text{V}}$ y $\boxed{\mathbf{V}_b = j4\ \text{V}}$ b) $\boxed{(4 + j2)\ \text{mA}}$
+:::
+
+## Resumen
+
+- Un circuito de AC se resuelve en tres pasos: pasar al dominio de la frecuencia, resolver con fasores y volver al tiempo.
+- La ecuación de un nodo lleva términos $\dfrac{\mathbf{V}_a - \mathbf{V}_b}{\mathbf{Z}}$, y la de una malla, términos $\mathbf{Z} \cdot (\mathbf{I}_1 - \mathbf{I}_2)$.
+- Las reglas de signos de las fuentes son las de DC.
+- Dividir entre $j$ es multiplicar por $-j$.
+- Los términos se juntan en forma rectangular, y el coeficiente de cada incógnita es un número complejo.
+- El método vale cuando todas las fuentes tienen la misma frecuencia.

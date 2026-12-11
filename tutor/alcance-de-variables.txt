@@ -1,0 +1,245 @@
+# Alcance de las variables
+
+Si dentro de una función creas una variable `peso`, ¿la puedes usar después, fuera de la función? No. En esta lección ves hasta dónde llega cada variable, que es lo que se llama su **alcance**, y por qué eso te protege de errores.
+
+## La idea
+
+Cada vez que llamas a una función, Python le da un espacio propio para sus variables. Las que se crean ahí, incluidos los parámetros, son **locales**: existen mientras la función se ejecuta y desaparecen cuando termina. Las que se crean fuera de toda función, en el cuerpo del programa, son **globales**.
+
+Una función puede **leer** una variable global. Pero si dentro de la función **asignas** un nombre, ese nombre es local, aunque fuera exista uno igual.
+
+![El espacio de una función dentro del espacio del programa](fig-alcance-de-variables-01.svg)
+<!-- FIGURA:
+Tipo: ilustración, diagrama de cajas anidadas, ancho 340.
+Elementos: un rectángulo grande con el título "programa" en la esquina superior izquierda; dentro, a la izquierda, los nombres GRAVEDAD y resultado en letra monoespaciada, uno debajo del otro. A la derecha, dentro del rectángulo grande, un rectángulo más pequeño con el título "calcular_peso" y dentro los nombres masa y peso, en letra monoespaciada.
+Valores: ninguno.
+Flechas: una flecha de línea continua con punta desde el nombre peso, en la caja pequeña, hasta el nombre GRAVEDAD, en la caja grande, con la etiqueta "se puede leer". Una flecha de línea punteada con punta desde el nombre resultado hasta el borde de la caja pequeña, cruzada por una X, con la etiqueta "no se ve desde fuera".
+Etiquetas: ninguna además de las de las flechas.
+-->
+
+:::analogia
+Es como un taller dentro de una fábrica. Desde el taller se ve el reloj de la fábrica (lees una global). Pero las herramientas que dejas sobre la mesa del taller no se ven desde la fábrica, y se guardan al cerrar el taller (las locales desaparecen al terminar la función).
+:::
+
+## Cómo se escribe
+
+No hay nada nuevo que escribir: el alcance depende de dónde se crea la variable.
+
+```python
+GRAVEDAD = 9.81  # global
+
+
+def nombre_de_la_funcion(parametro):
+    variable_local = parametro * GRAVEDAD
+    return variable_local
+```
+
+- `parametro` y `variable_local` son locales: fuera de la función no existen.
+- `GRAVEDAD` es global: la función la puede leer.
+- Las constantes globales en MAYÚSCULAS, como `GRAVEDAD`, son la forma sana de usar una global: se leen y nunca se cambian.
+
+Existe la palabra `global`, que permite a una función cambiar una variable global. Funciona, pero hace que un dato cambie desde lugares que no se ven al leer el programa. Lo que se recomienda es lo de la lección anterior: el dato entra por un parámetro y sale con `return`.
+
+:::idea
+Lo que se crea dentro de una función, parámetros incluidos, es local: solo existe durante la llamada. La función puede leer una global, pero asignar un nombre dentro crea una local nueva. Los datos entran por parámetros y salen con `return`.
+:::
+
+## Ejemplo guiado
+
+**Enunciado.** Escribe una función que reciba una masa en kilogramos y devuelva su peso en newtons, $P = m \cdot g$, usando una constante global `GRAVEDAD = 9.81`. Úsala con 2 kg. Después intenta mostrar la variable `peso` fuera de la función y explica qué pasa.
+
+**Paso 1. La función.** `masa` y `peso` son locales; `GRAVEDAD` se lee desde fuera:
+
+```python
+GRAVEDAD = 9.81  # m/s²
+
+
+def calcular_peso(masa):
+    peso = masa * GRAVEDAD  # N
+    return peso
+
+
+resultado = calcular_peso(2)  # N
+print(resultado)
+```
+
+```salida
+19.62
+```
+
+**Paso 2. Pedir `peso` desde fuera.** Se añade una línea al final del programa anterior:
+
+```python
+GRAVEDAD = 9.81  # m/s²
+
+
+def calcular_peso(masa):
+    peso = masa * GRAVEDAD  # N
+    return peso
+
+
+resultado = calcular_peso(2)  # N
+print(resultado)
+print(peso)
+```
+
+```salida
+19.62
+NameError: name 'peso' is not defined
+```
+
+`peso` existió solo mientras corría `calcular_peso`. El valor sí salió de la función, pero por el `return`, y quedó guardado en `resultado`.
+
+**Comprobación.** $2 \cdot 9.81 = 19.62$ N.
+
+**Respuesta:** el peso es 19.62 N. Fuera de la función, `peso` no existe: el resultado se usa a través de `resultado`.
+
+## Errores comunes
+
+:::cuidado
+- **Usar fuera una variable local.** Da `NameError`. Lo que necesites fuera tiene que salir con `return`.
+- **Querer cambiar una global dentro.** Si dentro de la función escribes `contador = contador + 1` y `contador` es global, Python la trata como local, que todavía no tiene valor: `UnboundLocalError: cannot access local variable 'contador' where it is not associated with a value`.
+- **Creer que una local cambia la global del mismo nombre.** `x = 5` dentro de una función crea otra `x`; la de fuera queda igual.
+- **Usar `global` para todo.** Funciona, pero el programa se vuelve difícil de seguir. Parámetro y `return` hacen lo mismo y se ven.
+:::
+
+## En la práctica
+
+:::practica
+Que cada función tenga su espacio propio es lo que permite usar funciones escritas por otros sin miedo: `math.sqrt` puede tener variables internas que se llamen como las tuyas, y no se pisan. Por eso conviene que tus funciones trabajen solo con sus parámetros: así sirven en cualquier programa.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+¿Qué muestra este programa?
+
+```python
+x = 10
+
+
+def cambiar():
+    x = 5
+    print(x)
+
+
+cambiar()
+print(x)
+```
+
+:::solucion
+**Paso 1.** Dentro de `cambiar`, `x = 5` crea una `x` local. El `print` de adentro muestra esa: 5.
+
+**Paso 2.** Al terminar la función, la `x` local desaparece. El `print` de fuera muestra la global, que nunca cambió: 10.
+
+**Comprobación.** Son dos variables distintas con el mismo nombre, cada una en su espacio.
+
+**Respuesta:**
+
+```salida
+5
+10
+```
+:::
+
+### Ejercicio 2 (nivel 2)
+
+Este programa tiene un error a propósito. ¿Qué dice el mensaje y cómo se arregla sin usar `global`?
+
+```python
+contador = 0
+
+
+def sumar_uno():
+    contador = contador + 1
+
+
+sumar_uno()
+print(contador)
+```
+
+```salida
+UnboundLocalError: cannot access local variable 'contador' where it is not associated with a value
+```
+
+:::solucion
+**Paso 1.** `contador = contador + 1` asigna `contador`, así que dentro de la función `contador` es local. Para sumarle 1, Python necesita su valor, y la local todavía no tiene ninguno: eso dice el mensaje.
+
+**Paso 2.** El valor entra por un parámetro y sale con `return`, y fuera se guarda:
+
+```python
+contador = 0
+
+
+def sumar_uno(valor):
+    return valor + 1
+
+
+contador = sumar_uno(contador)
+print(contador)
+```
+
+```salida
+1
+```
+
+**Comprobación.** Ahora la función no toca nada de fuera: recibe 0 y devuelve 1, y es la línea de fuera la que cambia `contador`.
+
+**Respuesta:** la función trata `contador` como local sin valor; se arregla pasándolo como parámetro y devolviendo el resultado.
+:::
+
+### Ejercicio 3 (nivel 3)
+
+Este programa funciona, pero usa `global`. Reescríbelo para que `agregar` reciba el total y el precio como parámetros y devuelva el total nuevo. La salida debe seguir siendo la misma.
+
+```python
+total = 0
+
+
+def agregar(precio):
+    global total
+    total = total + precio
+
+
+agregar(2.50)
+agregar(1.25)
+print(f"Total: {total:.2f}")
+```
+
+```salida
+Total: 3.75
+```
+
+:::solucion
+**Paso 1.** La función recibe los dos datos y devuelve la suma. No sabe nada de las variables de fuera:
+
+```python
+def agregar(total, precio):
+    return total + precio
+
+
+total = 0
+total = agregar(total, 2.50)
+total = agregar(total, 1.25)
+print(f"Total: {total:.2f}")
+```
+
+```salida
+Total: 3.75
+```
+
+**Paso 2.** Ahora, al leer las líneas de fuera, se ve dónde cambia `total`: en cada asignación. En la versión con `global`, para saberlo había que leer el cuerpo de la función.
+
+**Comprobación.** $2.50 + 1.25 = 3.75$, igual que antes.
+
+**Respuesta:** el programa de arriba.
+:::
+
+## Resumen
+
+- El alcance de una variable es la parte del programa donde existe.
+- Las variables creadas dentro de una función, parámetros incluidos, son locales: desaparecen al terminar la llamada.
+- Una función puede leer una global, pero asignar un nombre dentro crea una local.
+- Lo que hace falta fuera sale con `return`.
+- `global` existe, pero lo recomendado es parámetro y `return`; las constantes en MAYÚSCULAS se leen y no se cambian.

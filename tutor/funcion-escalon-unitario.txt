@@ -1,0 +1,168 @@
+# Función escalón unitario y segundo teorema de traslación
+
+Un interruptor que se cierra en $t = 2$ s o un motor que se apaga en $t = 5$ s dan fuerzas definidas por partes. Con la Unidad 3 habría que resolver un problema por tramo y empalmarlos. Con Laplace basta una función que "encienda" en el instante justo, y esta lección la presenta.
+
+## La idea
+
+La función escalón vale 0 hasta un instante $a$ y 1 desde ahí. Multiplicar cualquier función por ella la deja apagada antes de $a$ y encendida después. Al transformar, encender una función con un retraso $a$ solo añade el factor $e^{-as}$: el retraso en el tiempo se vuelve una multiplicación en $s$.
+
+:::analogia
+Es como un temporizador en un enchufe: el aparato no cambia, solo empieza a funcionar a la hora que fijaste.
+:::
+
+## Cómo se escribe
+
+$$ \mathcal{U}(t - a) = \begin{cases} 0, & 0 \le t < a \\ 1, & t \ge a \end{cases} \qquad a \ge 0 $$
+
+Algunos libros la llaman función de Heaviside. Con ella, una función por partes como las de "Funciones definidas por partes" se escribe en una sola línea: $g(t)$ en $a \le t < b$ y $0$ fuera es $g(t)\left[\mathcal{U}(t - a) - \mathcal{U}(t - b)\right]$.
+
+![Escalón 2U(t − 1) y onda cuadrada de periodo 2](fig-funcion-escalon-unitario-01.svg)
+<!-- FIGURA:
+Tipo: gráfica en dos paneles, uno al lado del otro, ancho 340, misma escala vertical. Panel izquierdo: eje t de 0 a 3.5 y eje vertical de 0 a 2.5, marcas en t = 1, 2, 3 y en 1 y 2 del vertical, con números. Panel derecho: eje t de 0 a 6.5 y eje vertical de −1.5 a 1.5, marcas en t = 1, 2, ..., 6 y en −1 y 1, con números.
+Elementos: panel izquierdo, la función 2𝒰(t − 1): segmento horizontal en y = 0 de t = 0 a t = 1, con un círculo vacío en (1, 0); segmento horizontal en y = 2 de t = 1 a t = 3.5, con un círculo relleno en (1, 2). Sin línea vertical en el salto. Panel derecho, la onda cuadrada de periodo 2: vale 1 en [0, 1), −1 en [1, 2), 1 en [2, 3), y así hasta t = 6. Cada tramo horizontal con un círculo relleno en su extremo izquierdo y uno vacío en el derecho. Sin líneas verticales en los saltos.
+Valores: ninguno.
+Flechas: ninguna.
+Etiquetas: encima del panel izquierdo "2𝒰(t − 1)" con la U caligráfica; encima del derecho "onda cuadrada, periodo 2". Letra t junto al extremo derecho de cada eje horizontal.
+-->
+
+A la izquierda, un escalón de altura 2 que se enciende en $t = 1$. A la derecha, una onda cuadrada: se escribe con infinitos escalones, y su transformada llega en "Transformada de una función periódica".
+
+**Transformada del escalón.** $\displaystyle\int_a^\infty e^{-st}\,dt = \frac{e^{-as}}{s}$.
+
+**Segundo teorema de traslación.** Si $f(t)$ se retrasa $a$ unidades y se enciende en $a$:
+
+$$ \mathscr{L}\{f(t - a)\,\mathcal{U}(t - a)\} = e^{-as}F(s) $$
+
+Cuando la función no viene escrita con $t - a$, sirve la otra forma:
+
+$$ \mathscr{L}\{g(t)\,\mathcal{U}(t - a)\} = e^{-as}\,\mathscr{L}\{g(t + a)\} $$
+
+Para invertir, $\mathscr{L}^{-1}\{e^{-as}F(s)\} = f(t - a)\,\mathcal{U}(t - a)$.
+
+Filas nuevas para la tabla de la materia:
+
+| $f(t)$ | $F(s)$ |
+|---|---|
+| $\mathcal{U}(t - a)$ | $\dfrac{e^{-as}}{s}$ |
+| $f(t - a)\,\mathcal{U}(t - a)$ | $e^{-as}F(s)$ |
+
+:::idea
+$\mathcal{U}(t - a)$ enciende en $t = a$. Retrasar una función $a$ unidades multiplica su transformada por $e^{-as}$, y un $e^{-as}$ en $F(s)$ significa, al invertir, una función que empieza en $t = a$.
+:::
+
+## Ejemplo guiado
+
+### Ejemplo 1. Un pulso
+
+**Enunciado.** $f(t) = 3$ en $2 \le t < 5$ y $0$ fuera. Escríbela con escalones y transfórmala.
+
+**Paso 1.** Se enciende 3 en $t = 2$ y se apaga en $t = 5$: $f = 3\mathcal{U}(t - 2) - 3\mathcal{U}(t - 5)$.
+
+**Paso 2.** $F = 3\dfrac{e^{-2s}}{s} - 3\dfrac{e^{-5s}}{s}$.
+
+**Comprobación.** Con la definición: $\int_2^5 3e^{-st}\,dt = \dfrac3s\left(e^{-2s} - e^{-5s}\right)$.
+
+**Respuesta:** $\boxed{F(s) = \dfrac{3\left(e^{-2s} - e^{-5s}\right)}{s}}$
+
+### Ejemplo 2. Invertir con retraso
+
+**Enunciado.** Halla $\mathscr{L}^{-1}\left\{\dfrac{e^{-2s}}{s^2 + 1}\right\}$.
+
+**Paso 1.** Sin el factor, $\dfrac1{s^2 + 1} \to \sin t$.
+
+**Paso 2.** $e^{-2s}$ retrasa 2 unidades y enciende en $t = 2$.
+
+**Comprobación.** Para $t < 2$ vale 0; en $t = 2$ empieza en $\sin 0 = 0$, sin salto.
+
+**Respuesta:** $\boxed{\sin(t - 2)\,\mathcal{U}(t - 2)}$
+
+## Errores comunes
+
+:::cuidado
+- **Retrasar solo el escalón.** $\mathscr{L}\{t\,\mathcal{U}(t - 2)\}$ no es $e^{-2s}\dfrac1{s^2}$: la función tiene que estar escrita con $t - 2$, o usar la forma con $g(t + a)$.
+- **Olvidar el escalón al invertir.** $e^{-2s}\dfrac1{s^2 + 1}$ da $\sin(t - 2)$ solo desde $t = 2$; antes vale 0.
+- **Escribir un pulso con un solo escalón.** Encender y apagar necesita dos: uno que suma y otro que resta.
+:::
+
+## En la práctica
+
+:::practica
+Cerrar un interruptor en $t = 0$ es justo $\mathcal{E}\,\mathcal{U}(t)$, y abrirlo en $t = 3$ s le resta $\mathcal{E}\,\mathcal{U}(t - 3)$. En "Problemas de aplicación con Laplace" verás circuitos y resortes con fuerzas así, resueltos en un solo paso.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+$f(t) = t$ en $0 \le t < 1$ y $f(t) = 1$ para $t \ge 1$. Escríbela con escalones y transfórmala.
+
+:::solucion
+**Paso 1.** $f = t + (1 - t)\mathcal{U}(t - 1) = t - (t - 1)\mathcal{U}(t - 1)$.
+
+**Paso 2.** $\mathscr{L}\{t\} = \dfrac1{s^2}$ y $\mathscr{L}\{(t - 1)\mathcal{U}(t - 1)\} = \dfrac{e^{-s}}{s^2}$.
+
+**Comprobación.** Para $t \ge 1$: $t - (t - 1) = 1$.
+
+**Respuesta:** $\boxed{F(s) = \dfrac{1 - e^{-s}}{s^2}}$
+:::
+
+### Ejercicio 2 (nivel 1)
+
+Halla $\mathscr{L}\{(t - 3)^2\,\mathcal{U}(t - 3)\}$.
+
+:::solucion
+**Paso 1.** Ya está escrita con $t - 3$: $f(t) = t^2$, $F = \dfrac2{s^3}$, $a = 3$.
+
+**Comprobación.** Sin retraso sería $\dfrac2{s^3}$.
+
+**Respuesta:** $\boxed{\dfrac{2e^{-3s}}{s^3}}$
+:::
+
+### Ejercicio 3 (nivel 2)
+
+Halla $\mathscr{L}\{t\,\mathcal{U}(t - 2)\}$.
+
+:::solucion
+**Paso 1.** Con la forma de $g(t + a)$: $g(t + 2) = t + 2$.
+
+**Paso 2.** $\mathscr{L}\{t + 2\} = \dfrac1{s^2} + \dfrac2s$.
+
+**Comprobación.** También $t = (t - 2) + 2$: $\mathscr{L}\{(t - 2)\mathcal{U}(t - 2)\} + 2\mathscr{L}\{\mathcal{U}(t - 2)\} = \dfrac{e^{-2s}}{s^2} + \dfrac{2e^{-2s}}{s}$.
+
+**Respuesta:** $\boxed{e^{-2s}\left(\dfrac1{s^2} + \dfrac2s\right)}$
+:::
+
+### Ejercicio 4 (nivel 2)
+
+Halla $\mathscr{L}^{-1}\left\{\dfrac{s\,e^{-\pi s}}{s^2 + 4}\right\}$.
+
+:::solucion
+**Paso 1.** $\dfrac{s}{s^2 + 4} \to \cos 2t$; retrasada $\pi$: $\cos 2(t - \pi)\,\mathcal{U}(t - \pi)$.
+
+**Paso 2.** $\cos(2t - 2\pi) = \cos 2t$.
+
+**Comprobación.** El coseno tiene periodo $\pi$ en $2t$, así que el retraso de $\pi$ no lo cambia.
+
+**Respuesta:** $\boxed{\cos 2t\,\mathcal{U}(t - \pi)}$
+:::
+
+### Ejercicio 5 (nivel 3)
+
+Resuelve $y' + y = \mathcal{U}(t - 1)$ con $y(0) = 0$.
+
+:::solucion
+**Paso 1.** $sY + Y = \dfrac{e^{-s}}{s}$, $Y = e^{-s}\dfrac1{s(s + 1)} = e^{-s}\left(\dfrac1s - \dfrac1{s + 1}\right)$.
+
+**Paso 2.** $\dfrac1s - \dfrac1{s + 1} \to 1 - e^{-t}$, retrasada 1.
+
+**Comprobación.** Para $t < 1$, $y = 0$ resuelve $y' + y = 0$. Para $t \ge 1$, $y' + y = e^{-(t - 1)} + 1 - e^{-(t - 1)} = 1$, y $y(1) = 0$: no hay salto.
+
+**Respuesta:** $\boxed{y = \left(1 - e^{-(t - 1)}\right)\mathcal{U}(t - 1)}$
+:::
+
+## Resumen
+
+- $\mathcal{U}(t - a)$ vale 0 antes de $a$ y 1 desde $a$; $\mathscr{L}\{\mathcal{U}(t - a)\} = \dfrac{e^{-as}}{s}$.
+- Un tramo $g(t)$ entre $a$ y $b$ es $g(t)[\mathcal{U}(t - a) - \mathcal{U}(t - b)]$.
+- $\mathscr{L}\{f(t - a)\mathcal{U}(t - a)\} = e^{-as}F(s)$, o $e^{-as}\mathscr{L}\{g(t + a)\}$.
+- Un $e^{-as}$ en $F(s)$ significa una función que empieza en $t = a$.

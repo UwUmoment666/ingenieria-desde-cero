@@ -1,0 +1,122 @@
+# Variables aleatorias discretas y continuas
+
+En la Unidad 2 los resultados de un experimento eran cosas como "BDB" o "cara y 4". Para hacer cuentas con ellos conviene cambiarlos por números: cuántas piezas salieron defectuosas, cuántas horas duró un componente. La regla que hace ese cambio es una **variable aleatoria**, y con ella empieza toda la Unidad 3.
+
+## La idea
+
+Revisas tres fusibles y cada uno sale bueno (B) o defectuoso (D). El espacio muestral tiene 8 resultados, como en "Experimento, espacio muestral y eventos". Si lo que te importa es cuántos salieron defectuosos, a cada resultado le asignas ese número: a BBB le toca 0, a BDB le toca 1, a DDD le toca 3. Esa asignación es la variable aleatoria.
+
+Se llama aleatoria porque antes de hacer el experimento no sabes qué número va a salir; se llama variable porque puede tomar varios valores. Pero no es un número al azar: es una regla fija, y lo que cambia de una vez a otra es el resultado del experimento.
+
+![Los 8 resultados de tres fusibles y el número de defectuosos de cada uno](fig-variables-aleatorias-01.svg)
+
+<!-- FIGURA:
+Tipo: diagrama de asignación, ancho 340.
+Elementos: a la izquierda, una columna de 8 rótulos de resultados, de arriba hacia abajo: BBB, BBD, BDB, DBB, BDD, DBD, DDB, DDD. A la derecha, una columna de 4 números, de arriba hacia abajo: 0, 1, 2, 3, más separados entre sí que los rótulos. De cada resultado sale una flecha de línea continua hacia su número.
+Valores: BBB va a 0; BBD, BDB y DBB van a 1; BDD, DBD y DDB van a 2; DDD va a 3.
+Flechas: ocho, cada una de un resultado de la izquierda a un número de la derecha, con punta en el número.
+Etiquetas: encima de la columna izquierda: "resultado"; encima de la columna derecha: "x". Debajo de toda la figura, centrado: "X = número de defectuosos".
+-->
+
+:::analogia
+Una variable aleatoria es como el marcador de un partido. El partido es el experimento, con mil cosas que pasan; el marcador se queda solo con un número que resume lo que te interesa.
+:::
+
+## Cómo se escribe
+
+La variable aleatoria se escribe con **mayúscula** ($X$, $Y$, $T$) y un valor que puede tomar, con **minúscula** ($x$, $y$, $t$). Así, $X = 2$ es el evento "salieron exactamente 2 defectuosos", y $P(X = 2)$ es su probabilidad. Con los fusibles, el evento $X = 1$ es $\{BBD, BDB, DBB\}$.
+
+Hay dos tipos:
+
+- **Discreta**: sus valores se pueden contar uno por uno. Pueden ser finitos (0, 1, 2, 3) o seguir sin fin (1, 2, 3, ...), como el número de intentos hasta que algo sale bien. Suelen venir de **contar**.
+- **Continua**: puede tomar cualquier valor de un intervalo, como un tiempo de falla $T$ en $[0, \infty)$ o un voltaje entre 4.5 V y 5.5 V. Suelen venir de **medir**.
+
+Que un instrumento muestre pocos decimales no hace discreta a una medida: el tiempo de falla sigue siendo continuo aunque el reloj marque horas enteras.
+
+:::idea
+Una variable aleatoria es una regla que le da un número a cada resultado. Se escribe $X$ y su valor $x$. Es discreta si sus valores se cuentan uno a uno, y continua si llena un intervalo.
+:::
+
+## Ejemplo guiado
+
+**Enunciado.** Se revisan tres fusibles. $X$ es el número de defectuosos y $T$ el tiempo, en horas, que dura el primero de ellos antes de fallar. ¿Qué valores puede tomar cada variable? ¿Qué resultados forman el evento $X = 2$? ¿Es cada una discreta o continua?
+
+**Paso 1. Valores de $X$.** Con tres fusibles puede haber 0, 1, 2 o 3 defectuosos: $x \in \{0, 1, 2, 3\}$.
+
+**Paso 2. El evento $X = 2$.** Los resultados con exactamente dos D: $\{BDD, DBD, DDB\}$.
+
+**Paso 3. Valores de $T$.** Un tiempo puede ser cualquier número no negativo: $t \in [0, \infty)$.
+
+**Paso 4. Tipo.** $X$ cuenta, con cuatro valores sueltos: discreta. $T$ mide, en un intervalo: continua.
+
+**Comprobación.** Cada uno de los 8 resultados cae en un solo valor de $X$: 1 da 0, 3 dan 1, 3 dan 2 y 1 da 3, y $1 + 3 + 3 + 1 = 8$.
+
+**Respuesta:** $X$ toma 0, 1, 2 o 3 y es $\boxed{\text{discreta}}$; $X = 2$ es $\{BDD, DBD, DDB\}$; $T$ toma valores en $[0, \infty)$ y es $\boxed{\text{continua}}$.
+
+## Errores comunes
+
+:::cuidado
+- **Pensar que una variable aleatoria es un número al azar.** Es una regla fija; lo que cambia es el resultado del experimento.
+- **Confundir $X$ con $x$.** $X$ es la variable; $x$ es uno de sus valores. $P(X = x)$ tiene las dos.
+- **Llamar discreta a una medida porque el aparato redondea.** Un tiempo o un voltaje son continuos.
+- **Creer que discreta quiere decir finita.** El número de intentos hasta el primer éxito es discreto y no tiene un máximo.
+:::
+
+## En la práctica
+
+:::practica
+Casi todo lo que se controla en una planta es una variable aleatoria: el número de piezas defectuosas en un lote o de fallas en un mes (discretas), la vida de un componente o el diámetro de un eje (continuas). Saber de qué tipo es dice qué herramienta usar: las discretas se trabajan con sumas y las continuas con integrales, como verás en las próximas lecciones.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+Se lanzan dos dados y $X$ es la suma de los puntos. ¿Qué valores puede tomar $X$? ¿Qué resultados forman el evento $X = 3$?
+
+:::solucion
+**Paso 1.** La suma mínima es $1 + 1 = 2$ y la máxima $6 + 6 = 12$, y se alcanzan todos los enteros entre ellas: $x \in \{2, 3, \dots, 12\}$.
+
+**Paso 2.** $X = 3$ es $\{(1, 2), (2, 1)\}$.
+
+**Comprobación.** Son 11 valores para 36 resultados: varios resultados comparten valor, como en los fusibles.
+
+**Respuesta:** de $\boxed{2 \text{ a } 12}$, y $X = 3$ es $\{(1, 2), (2, 1)\}$.
+:::
+
+### Ejercicio 2 (nivel 2)
+
+Di si cada variable es discreta o continua: (a) piezas defectuosas en una caja de 50; (b) voltaje de salida de una fuente; (c) llamadas que entran a una central en una hora; (d) temperatura de un motor; (e) número de intentos hasta que una conexión se establece; (f) masa de un paquete.
+
+:::solucion
+**Paso 1.** Las que cuentan: (a) de 0 a 50, (c) 0, 1, 2, ... y (e) 1, 2, 3, ... Son discretas.
+
+**Paso 2.** Las que miden: (b), (d) y (f) toman cualquier valor de un intervalo. Son continuas.
+
+**Comprobación.** (c) y (e) no tienen máximo y aun así son discretas: sus valores se cuentan uno por uno.
+
+**Respuesta:** discretas (a), (c) y (e); continuas (b), (d) y (f).
+:::
+
+### Ejercicio 3 (nivel 3)
+
+Se lanza una moneda hasta que sale cara, y $X$ es el número de lanzamientos. Escribe los resultados que corresponden a $X = 1$, $X = 2$ y $X = 3$. ¿Qué valores puede tomar $X$? ¿Es discreta o continua, y por qué no la contradice que no tenga máximo?
+
+:::solucion
+**Paso 1.** $X = 1$: C. $X = 2$: SC (sello y luego cara). $X = 3$: SSC.
+
+**Paso 2.** Puede salir sello muchas veces seguidas, así que no hay un tope: $x \in \{1, 2, 3, \dots\}$.
+
+**Paso 3.** Sus valores se cuentan uno a uno, sin nada entre 2 y 3: es discreta. "Continua" no quiere decir "sin fin", sino "llena un intervalo".
+
+**Comprobación.** A cada resultado (C, SC, SSC, ...) le toca un solo valor de $X$, y a cada valor un solo resultado.
+
+**Respuesta:** $x = 1, 2, 3, \dots$, y $X$ es $\boxed{\text{discreta}}$ aunque no tenga máximo.
+:::
+
+## Resumen
+
+- Variable aleatoria: regla que da un número a cada resultado. $X$ la variable, $x$ un valor.
+- $X = x$ es un evento, y $P(X = x)$ su probabilidad.
+- Discreta: valores que se cuentan (finitos o sin fin). Continua: llena un intervalo.
+- Contar suele dar discretas; medir, continuas.

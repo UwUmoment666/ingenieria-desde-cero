@@ -1,0 +1,170 @@
+# Ecuación de la recta en el espacio
+
+En esta lección escribes la ecuación de una recta en tres dimensiones. En el plano bastaba con la pendiente; en el espacio no hay una sola pendiente, así que la recta se describe con un punto y un vector que da su dirección.
+
+## La idea
+
+Un carro va por una autopista recta. Si sabes dónde estaba al principio y con qué velocidad va, sabes dónde está en cada instante: el punto de partida más el tiempo por la velocidad. La recta es todo el camino que puede recorrer, hacia adelante y hacia atrás.
+
+:::analogia
+Es como dar indicaciones: "sal de la puerta de la casa y camina siempre en la dirección de la torre". Con el punto de salida y la dirección, cualquiera recorre la misma recta, por lejos que vaya.
+:::
+
+## Cómo se escribe
+
+### Forma vectorial
+
+Una recta que pasa por el punto con vector de posición $\vec{r}_0$ y tiene la dirección del vector $\vec{d}$, llamado **vector director**, es
+
+$$ \vec{r}(t) = \vec{r}_0 + t\,\vec{d} $$
+
+Cada número $t$ da un punto de la recta: con $t = 0$ el punto de partida, con $t = 1$ el que está un $\vec{d}$ más allá, con $t$ negativo los que quedan detrás. Es una curva paramétrica, como las de la lección "Curvas paramétricas", con parámetro $t$.
+
+![Recta que pasa por un punto con la dirección de un vector](fig-recta-en-el-espacio-01.svg)
+<!-- FIGURA:
+Tipo: ilustración, ancho 340.
+Elementos: tres ejes en perspectiva, cada uno terminado en punta: z hacia arriba, y hacia la derecha y x en diagonal hacia abajo a la izquierda, más corto. Un punto negro pequeño en el espacio, arriba a la izquierda del eje z, y un vector de línea continua con punta desde el origen hasta ese punto. Desde ese punto, otro vector de línea continua con punta, más corto, hacia arriba y a la derecha. Una recta de línea continua que pasa por el punto, sigue la dirección del segundo vector y se prolonga a los dos lados hasta cerca de los bordes de la figura. Un segundo punto negro pequeño sobre la recta, en la punta del segundo vector.
+Valores: ninguno.
+Flechas: los dos vectores, el primero del origen al punto y el segundo del punto hacia arriba a la derecha.
+Etiquetas: "x", "y", "z" junto a la punta de cada eje. "r0" con flecha pequeña encima y el 0 como subíndice, junto al primer vector. "d" con flecha pequeña encima junto al segundo vector. "t = 0" junto al primer punto y "t = 1" junto al segundo.
+-->
+
+### Ecuaciones paramétricas
+
+Si $\vec{r}_0$ corresponde al punto $(x_0, y_0, z_0)$ y $\vec{d} = a\,\hat{x} + b\,\hat{y} + c\,\hat{z}$, al separar componentes quedan
+
+$$ \begin{cases} x = x_0 + a\,t \\ y = y_0 + b\,t \\ z = z_0 + c\,t \end{cases} $$
+
+### Ecuaciones simétricas
+
+Si $a$, $b$ y $c$ no son cero, se despeja $t$ en las tres y se igualan:
+
+$$ \frac{x - x_0}{a} = \frac{y - y_0}{b} = \frac{z - z_0}{c} $$
+
+De esta forma se leen directamente un punto (lo que se resta arriba) y la dirección (los números de abajo).
+
+### Recta por dos puntos
+
+Si la recta pasa por A y B, el vector de A a B sirve de director: $\vec{d} = \overrightarrow{\text{AB}}$, y A sirve de punto.
+
+:::idea
+Una recta del espacio es $\vec{r}(t) = \vec{r}_0 + t\,\vec{d}$: un punto más todos los múltiplos de un vector director. Separada en componentes da las paramétricas; despejando $t$, las simétricas.
+:::
+
+## Ejemplo guiado
+
+**Enunciado.** a) Escribe la recta que pasa por $\text{A}(1, -2, 3)$ y $\text{B}(4, 0, 2)$ en forma vectorial, paramétrica y simétrica. b) ¿Está el punto $(7, 2, 1)$ en ella?
+
+**Paso 1. a), director.** $\vec{d} = \overrightarrow{\text{AB}} = (4 - 1)\,\hat{x} + (0 + 2)\,\hat{y} + (2 - 3)\,\hat{z} = 3\,\hat{x} + 2\,\hat{y} - \hat{z}$.
+
+**Paso 2. a), forma vectorial.** $\vec{r}(t) = (\hat{x} - 2\,\hat{y} + 3\,\hat{z}) + t\,(3\,\hat{x} + 2\,\hat{y} - \hat{z})$.
+
+**Paso 3. a), paramétricas.**
+
+$$ \begin{cases} x = 1 + 3t \\ y = -2 + 2t \\ z = 3 - t \end{cases} $$
+
+**Paso 4. a), simétricas.** $\dfrac{x - 1}{3} = \dfrac{y + 2}{2} = \dfrac{z - 3}{-1}$.
+
+**Paso 5. b), busca un $t$.** De $x$: $1 + 3t = 7$ da $t = 2$. Con $t = 2$: $y = -2 + 4 = 2$ y $z = 3 - 2 = 1$. Coinciden las tres.
+
+**Comprobación.** a) Con $t = 1$ sale $(4, 0, 2)$, que es B.
+
+**Respuesta:** a) $\boxed{x = 1 + 3t,\ y = -2 + 2t,\ z = 3 - t}$; b) $\boxed{\text{sí, con } t = 2}$
+
+## Errores comunes
+
+:::cuidado
+- **Leer mal el signo del punto en las simétricas.** En $\dfrac{y + 2}{2}$ el punto tiene $y_0 = -2$.
+- **Usar un punto como director.** El director es la resta $\overrightarrow{\text{AB}}$, no el punto B.
+- **Dar por bueno un punto con una sola coordenada.** Para que un punto esté en la recta, el mismo $t$ tiene que servir en las tres.
+- **Escribir simétricas con un cero abajo.** Si una componente de $\vec{d}$ es cero, esa coordenada queda fija y no entra en la cadena de igualdades.
+:::
+
+## En la práctica
+
+:::practica
+Los programas de gráficos 3D, como los de videojuegos, trazan rectas así para saber qué objeto toca la mirada de la cámara: un punto (el ojo) y una dirección. En la Unidad 4 de esta materia, una integral de línea por un tramo recto empieza escribiendo el tramo con esta misma forma.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+Escribe las paramétricas de la recta que pasa por $(0, 1, -1)$ con dirección $2\,\hat{x} - \hat{y} + 4\,\hat{z}$.
+
+:::solucion
+**Paso 1.** $x = 0 + 2t$, $y = 1 - t$, $z = -1 + 4t$.
+
+**Comprobación.** Con $t = 0$ sale $(0, 1, -1)$.
+
+**Respuesta:** $\boxed{x = 2t,\ y = 1 - t,\ z = -1 + 4t}$
+:::
+
+### Ejercicio 2 (nivel 1)
+
+Lee un punto y un vector director de $\dfrac{x - 2}{5} = \dfrac{y + 1}{-3} = \dfrac{z}{2}$.
+
+:::solucion
+**Paso 1. Punto.** Lo que se resta arriba: $x_0 = 2$, $y_0 = -1$, $z_0 = 0$.
+
+**Paso 2. Director.** Los números de abajo: $5$, $-3$, $2$.
+
+**Comprobación.** El punto $(2, -1, 0)$ hace cero las tres fracciones.
+
+**Respuesta:** punto $\boxed{(2, -1, 0)}$, director $\boxed{5\,\hat{x} - 3\,\hat{y} + 2\,\hat{z}}$
+:::
+
+### Ejercicio 3 (nivel 2)
+
+La recta que pasa por $(1, 1, 1)$ y $(3, -1, 4)$, ¿en qué punto corta al plano $xy$?
+
+:::solucion
+**Paso 1. Director.** $2\,\hat{x} - 2\,\hat{y} + 3\,\hat{z}$, y paramétricas $x = 1 + 2t$, $y = 1 - 2t$, $z = 1 + 3t$.
+
+**Paso 2. Plano $xy$.** Es $z = 0$: $1 + 3t = 0$, $t = -\dfrac{1}{3}$.
+
+**Paso 3. Punto.** $x = 1 - \dfrac{2}{3} = \dfrac{1}{3}$, $y = 1 + \dfrac{2}{3} = \dfrac{5}{3}$.
+
+**Comprobación.** Con $t = -\dfrac{1}{3}$, $z = 1 - 1 = 0$.
+
+**Respuesta:** $\boxed{\left( \dfrac{1}{3}, \dfrac{5}{3}, 0 \right)}$
+:::
+
+### Ejercicio 4 (nivel 2)
+
+Escribe la recta paralela al eje $z$ que pasa por $(2, -3, 5)$. ¿Tiene ecuaciones simétricas?
+
+:::solucion
+**Paso 1. Director.** El del eje $z$: $\vec{d} = \hat{z}$, es decir, $a = 0$, $b = 0$, $c = 1$.
+
+**Paso 2. Paramétricas.** $x = 2$, $y = -3$, $z = 5 + t$.
+
+**Paso 3. Simétricas.** No se pueden escribir con las tres fracciones, porque habría ceros abajo. Se dice: $x = 2$, $y = -3$ y $z$ toma cualquier valor.
+
+**Comprobación.** Todos sus puntos tienen $x = 2$ e $y = -3$, y solo cambia la altura: es vertical.
+
+**Respuesta:** $\boxed{x = 2,\ y = -3,\ z = 5 + t}$; sin simétricas de tres fracciones.
+:::
+
+### Ejercicio 5 (nivel 3)
+
+La recta $x = 1 + 2t$, $y = 3 - t$, $z = -2 + t$ corta a los tres planos coordenados. Halla los tres puntos.
+
+:::solucion
+**Paso 1. Plano $xy$ ($z = 0$).** $t = 2$: $(5, 1, 0)$.
+
+**Paso 2. Plano $xz$ ($y = 0$).** $t = 3$: $(7, 0, 1)$.
+
+**Paso 3. Plano $yz$ ($x = 0$).** $t = -\dfrac{1}{2}$: $\left( 0, \dfrac{7}{2}, -\dfrac{5}{2} \right)$.
+
+**Comprobación.** En cada punto, la coordenada del plano vale cero: $z = 0$, $y = 0$ y $x = 0$.
+
+**Respuesta:** $\boxed{(5, 1, 0)}$, $\boxed{(7, 0, 1)}$ y $\boxed{\left( 0, \dfrac{7}{2}, -\dfrac{5}{2} \right)}$
+:::
+
+## Resumen
+
+- Una recta queda fija con un punto $\vec{r}_0$ y un vector director $\vec{d}$: $\vec{r}(t) = \vec{r}_0 + t\,\vec{d}$.
+- Separando componentes salen las paramétricas.
+- Si ninguna componente de $\vec{d}$ es cero, despejando $t$ salen las simétricas, de donde se leen punto y dirección.
+- Por dos puntos A y B, el director es $\overrightarrow{\text{AB}}$.

@@ -1,0 +1,121 @@
+# La fórmula de Euler a partir de las series
+
+La serie de $e^x$ que viste en la lección anterior no pregunta qué clase de número es $x$: solo suma potencias. En esta lección metes en ella un número imaginario y sale una de las fórmulas más útiles de la matemática, la que une la exponencial con el seno y el coseno. La vas a usar en las Unidades 3 y 5 cada vez que aparezcan raíces complejas.
+
+## La idea
+
+Las potencias de $i$ se repiten cada cuatro: $i$, $-1$, $-i$, $1$. Si pones $i\theta$ en la serie de $e^x$, cada término cambia de signo o se vuelve imaginario siguiendo ese ciclo. Al separar los términos reales de los imaginarios, los reales son exactamente la serie del coseno y los imaginarios, la del seno.
+
+![El número e elevado a iθ en el plano complejo](fig-formula-de-euler-con-series-01.svg)
+<!-- FIGURA:
+Tipo: gráfica en el plano complejo, ancho 340. Ejes que se cruzan en el origen, de −1.4 a 1.4 en los dos, misma escala. Marcas en −1 y 1 de cada eje, con números.
+Elementos: la circunferencia de radio 1 centrada en el origen, en línea continua. Un punto relleno en (0.622, 0.783), que es (cos 0.9, sin 0.9). Un segmento continuo del origen a ese punto. Dos segmentos punteados (auxiliares): del punto a (0.622, 0) y del punto a (0, 0.783). Un arco punteado pequeño, de radio 0.3, desde el eje horizontal positivo hasta el segmento, que marca el ángulo.
+Valores: ninguno aparte de las marcas.
+Flechas: ninguna.
+Etiquetas: "parte real" junto al extremo derecho del eje horizontal, debajo del eje; "parte imaginaria" encima del extremo superior del eje vertical. "e^(iθ)" junto al punto, arriba a la derecha, con iθ como exponente. "θ" junto al arco, a su derecha. "cos θ" debajo del eje horizontal, bajo (0.622, 0). "sin θ" a la izquierda del eje vertical, junto a (0, 0.783).
+-->
+
+En la figura, $e^{i\theta}$ es el punto de la circunferencia de radio 1 que forma el ángulo $\theta$ con el eje horizontal: su parte real es $\cos\theta$ y su parte imaginaria, $\sin\theta$.
+
+## Cómo se escribe
+
+Como en la lección "Valores propios complejos", $i$ es el número con $i^2 = -1$. Sus potencias:
+
+$$ i^1 = i, \quad i^2 = -1, \quad i^3 = -i, \quad i^4 = 1, \quad i^5 = i, \ \dots $$
+
+Pon $x = i\theta$ en $e^x = \sum \dfrac{x^n}{n!}$:
+
+$$ e^{i\theta} = 1 + i\theta - \frac{\theta^2}{2!} - i\frac{\theta^3}{3!} + \frac{\theta^4}{4!} + i\frac{\theta^5}{5!} - \cdots $$
+
+Junta los términos sin $i$ y los términos con $i$:
+
+$$ e^{i\theta} = \left(1 - \frac{\theta^2}{2!} + \frac{\theta^4}{4!} - \cdots\right) + i\left(\theta - \frac{\theta^3}{3!} + \frac{\theta^5}{5!} - \cdots\right) $$
+
+El primer paréntesis es la serie del coseno y el segundo, la del seno.
+
+:::idea
+**Fórmula de Euler:** $e^{i\theta} = \cos\theta + i\sin\theta$. Y, si se acepta que $e^{p + q} = e^p e^q$ también con complejos, $e^{(a + bi)x} = e^{ax}\left(\cos bx + i\sin bx\right)$.
+:::
+
+Separar en dos grupos una serie infinita se puede hacer aquí porque las series del seno y del coseno convergen absolutamente para todo $\theta$.
+
+## Ejemplo guiado
+
+**Enunciado.** Calcula $e^{i\pi}$ y escribe $e^{(2 + 3i)x}$ separando su parte real y su parte imaginaria.
+
+**Paso 1.** $e^{i\pi} = \cos\pi + i\sin\pi = -1 + 0i = -1$.
+
+**Paso 2.** $e^{(2 + 3i)x} = e^{2x} e^{3ix} = e^{2x}(\cos 3x + i\sin 3x)$.
+
+**Paso 3.** Parte real: $e^{2x}\cos 3x$. Parte imaginaria: $e^{2x}\sin 3x$.
+
+**Comprobación.** En $x = 0$: $e^0 = 1$, y la fórmula da $e^0(\cos 0 + i\sin 0) = 1$.
+
+**Respuesta:** $\boxed{e^{i\pi} = -1;\ e^{(2 + 3i)x} = e^{2x}\cos 3x + i\,e^{2x}\sin 3x}$
+
+## Errores comunes
+
+:::cuidado
+- **Meter el $e^{ax}$ dentro del coseno.** $e^{(a + bi)x}$ es $e^{ax}$ multiplicando a $\cos bx + i\sin bx$; la parte real del exponente no entra en el ángulo.
+- **Equivocar el ciclo de $i$.** $i^3 = -i$, no $i$. Usa $i^2 = -1$ paso a paso.
+- **Decir que la parte imaginaria es $i\sin\theta$.** La parte imaginaria es el número real $\sin\theta$, el que multiplica a $i$.
+:::
+
+## En la práctica
+
+:::practica
+En la Unidad 3, cuando la ecuación característica tenga raíces $\alpha \pm \beta i$, esta fórmula convierte $e^{(\alpha + \beta i)x}$ en senos y cosenos, y por eso las soluciones oscilan. En Circuitos eléctricos la misma fórmula se escribe con $j$ y se usa para la corriente alterna: para profundizar, está "Fórmula de Euler y excitación compleja".
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+Calcula $e^{i\pi/2}$.
+
+:::solucion
+**Paso 1.** $e^{i\pi/2} = \cos\dfrac{\pi}{2} + i\sin\dfrac{\pi}{2}$.
+
+**Paso 2.** $\cos\dfrac{\pi}{2} = 0$ y $\sin\dfrac{\pi}{2} = 1$.
+
+**Comprobación.** Al cuadrado: $\left(e^{i\pi/2}\right)^2 = e^{i\pi} = -1$, y también $i^2 = -1$.
+
+**Respuesta:** $\boxed{e^{i\pi/2} = i}$
+:::
+
+### Ejercicio 2 (nivel 2)
+
+Separa la parte real y la parte imaginaria de $e^{(-1 + 2i)x}$.
+
+:::solucion
+**Paso 1.** $e^{(-1 + 2i)x} = e^{-x}e^{2ix} = e^{-x}(\cos 2x + i\sin 2x)$.
+
+**Paso 2.** Parte real: $e^{-x}\cos 2x$. Parte imaginaria: $e^{-x}\sin 2x$.
+
+**Comprobación.** En $x = 0$ las dos dan $1$ y $0$, como $e^0 = 1$.
+
+**Respuesta:** $\boxed{e^{-x}\cos 2x \ \text{y}\ e^{-x}\sin 2x}$
+:::
+
+### Ejercicio 3 (nivel 3)
+
+Escribe $\cos\theta$ y $\sin\theta$ usando solo $e^{i\theta}$ y $e^{-i\theta}$.
+
+:::solucion
+**Paso 1.** Con $-\theta$ en la fórmula: $e^{-i\theta} = \cos(-\theta) + i\sin(-\theta) = \cos\theta - i\sin\theta$.
+
+**Paso 2. Suma.** $e^{i\theta} + e^{-i\theta} = 2\cos\theta$, así que $\cos\theta = \dfrac{e^{i\theta} + e^{-i\theta}}{2}$.
+
+**Paso 3. Resta.** $e^{i\theta} - e^{-i\theta} = 2i\sin\theta$, así que $\sin\theta = \dfrac{e^{i\theta} - e^{-i\theta}}{2i}$.
+
+**Comprobación.** Con $\theta = 0$: $\dfrac{1 + 1}{2} = 1 = \cos 0$ y $\dfrac{1 - 1}{2i} = 0 = \sin 0$.
+
+**Respuesta:** $\boxed{\cos\theta = \dfrac{e^{i\theta} + e^{-i\theta}}{2},\ \sin\theta = \dfrac{e^{i\theta} - e^{-i\theta}}{2i}}$
+:::
+
+## Resumen
+
+- Las potencias de $i$ se repiten cada cuatro: $i, -1, -i, 1$.
+- Metiendo $i\theta$ en la serie de $e^x$ y separando, sale $e^{i\theta} = \cos\theta + i\sin\theta$.
+- $e^{(a + bi)x} = e^{ax}(\cos bx + i\sin bx)$: la parte real del exponente da el factor $e^{ax}$.
+- En el plano complejo, $e^{i\theta}$ es el punto de la circunferencia de radio 1 con ángulo $\theta$.

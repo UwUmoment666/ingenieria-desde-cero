@@ -1,0 +1,170 @@
+# Movimiento de proyectiles
+
+En esta lección aprendes a resolver el movimiento de cualquier objeto lanzado al aire: una pelota pateada, un chorro de agua, una piedra lanzada desde un barranco. Calculas cuánto sube, cuánto tarda y dónde cae.
+
+## La idea
+
+Un **proyectil** es un objeto lanzado que, después de salir, solo siente su peso. Su trayectoria es una curva, pero no hace falta estudiarla como curva: se parte en dos movimientos rectos.
+
+- En horizontal, nada lo empuja ni lo frena (sin contar el aire): va con velocidad constante.
+- En vertical, está en caída libre: aceleración $g$ hacia abajo.
+
+Los dos movimientos ocurren a la vez y no se estorban. Lo único que los une es el tiempo.
+
+:::analogia
+Si desde una mesa sueltas una moneda y, al mismo tiempo, lanzas otra horizontalmente, las dos tocan el suelo a la vez. La que lanzaste llega más lejos, pero cae igual de rápido. Ir de lado no cambia cómo caes.
+:::
+
+## Cómo se escribe
+
+Pon el origen en el punto de salida, $x$ horizontal hacia donde va el proyectil y $y$ hacia arriba. Si sale con rapidez $v_0$ a un ángulo $\theta$ sobre la horizontal, sus componentes iniciales son
+
+$$ v_{0x} = v_0\cos\theta \qquad v_{0y} = v_0\sin\theta $$
+
+y las ecuaciones de cada eje son las de las lecciones anteriores:
+
+$$ x = v_{0x}\,t \qquad v_x = v_{0x} $$
+
+$$ y = v_{0y}\,t - \frac{1}{2}gt^2 \qquad v_y = v_{0y} - gt $$
+
+El método siempre es el mismo: busca el tiempo con el eje que tenga los datos para eso, y úsalo en el otro eje.
+
+### Altura máxima y alcance
+
+En lo más alto, $v_y = 0$: el proyectil sube durante $\dfrac{v_{0y}}{g}$ y la altura máxima es $\dfrac{v_{0y}^2}{2g}$. Ahí la velocidad no es cero: queda $v_x$.
+
+Si vuelve a caer a la altura de donde salió, tarda el doble, $\dfrac{2v_{0y}}{g}$, y la distancia horizontal que recorre, el **alcance**, es
+
+$$ R = v_{0x}\cdot\frac{2v_{0y}}{g} = \frac{v_0^2\sin 2\theta}{g} $$
+
+usando $2\sin\theta\cos\theta = \sin 2\theta$. Esta fórmula solo vale si sale y cae a la misma altura.
+
+:::idea
+Un proyectil se mueve en horizontal con velocidad constante y en vertical en caída libre. Los dos movimientos solo comparten el tiempo.
+:::
+
+![Trayectoria del ejemplo guiado con su alcance y su altura máxima](fig-movimiento-de-proyectiles-01.svg)
+<!-- FIGURA:
+Tipo: gráfica, ancho 340.
+Elementos: eje horizontal x en metros, de 0 a 38, con marcas en 0, 10, 20, 30 y 35.3. Eje vertical y en metros, de 0 a 7, con marcas en 0 y 5.10. Curva continua de la trayectoria y = 0.5774x − 0.01633x², de x = 0 a x = 35.3 (pasa por (0, 0), (17.7, 5.10) y (35.3, 0)). Los puntos (0, 0) y (17.7, 5.10) marcados con círculos pequeños rellenos. Una línea punteada vertical auxiliar desde (17.7, 5.10) hasta el eje horizontal.
+Valores: las marcas de los ejes llevan sus números.
+Flechas: en el punto (0, 0), tres flechas discontinuas: la velocidad inicial a 30° sobre la horizontal, su componente horizontal sobre el eje x y su componente vertical hacia arriba sobre el eje y. En el punto (17.7, 5.10), una sola flecha discontinua horizontal hacia la derecha, más corta que la velocidad inicial y del mismo largo que la componente horizontal de la salida.
+Etiquetas: "x (m)" junto a la punta del eje horizontal, debajo. "y (m)" encima de la punta del eje vertical. "20 m/s" junto a la flecha de la velocidad inicial. "30°" junto a un arco entre el eje horizontal y esa flecha. "v_0x" junto a la componente horizontal y "v_0y" junto a la vertical, con 0x y 0y como subíndices. "v_x" junto a la flecha de lo más alto, con x como subíndice. Bajo el eje horizontal, una cota de x = 0 a x = 35.3 (línea punteada con una marca corta en cada extremo), con la etiqueta "alcance". Junto a la línea punteada, a su derecha, "altura máxima".
+-->
+
+## Ejemplo guiado
+
+**Enunciado.** Pateas una pelota desde el suelo a 20 m/s y 30° sobre la horizontal. Dejando de lado el aire, ¿qué altura máxima alcanza, cuánto tiempo está en el aire y a qué distancia cae?
+
+**Paso 1. Componentes.** $v_{0x} = 20\cos 30^\circ = 17.32$ m/s. $v_{0y} = 20\sin 30^\circ = 10$ m/s.
+
+**Paso 2. Altura máxima.** $\dfrac{v_{0y}^2}{2g} = \dfrac{100}{19.6} = 5.102$ m.
+
+**Paso 3. Tiempo de vuelo.** Vuelve a $y = 0$: $0 = 10t - 4.9t^2$ da $t = \dfrac{10}{4.9} = 2.041$ s.
+
+**Paso 4. Alcance.** $x = 17.32 \cdot 2.041 = 35.35$ m.
+
+**Comprobación.** Con la fórmula del alcance: $\dfrac{400\sin 60^\circ}{9.8} = \dfrac{346.4}{9.8} = 35.35$ m.
+
+**Respuesta:** $\boxed{5.10\ \text{m},\ 2.04\ \text{s},\ 35.3\ \text{m}}$
+
+## Errores comunes
+
+:::cuidado
+- **Poner $v = 0$ en lo más alto.** Solo $v_y$ se anula. La componente horizontal sigue igual durante todo el vuelo.
+- **Usar la fórmula del alcance cuando no cae a la misma altura.** Si sale de un techo o cae sobre una pared, hay que resolver con las ecuaciones de cada eje.
+- **Poner aceleración en $x$.** Sin aire, $a_x = 0$. La única aceleración es $g$, hacia abajo.
+- **Cambiar seno por coseno.** Con el ángulo medido desde la horizontal, $v_{0x}$ lleva coseno y $v_{0y}$ lleva seno.
+:::
+
+## En la práctica
+
+:::practica
+En la vida real el aire frena a los proyectiles y el alcance sale menor que el de la fórmula, sobre todo con objetos livianos y rápidos. Aun así, el modelo sin aire es el punto de partida en ingeniería: con él se diseñan las primeras versiones de un sistema de riego por aspersión o de una fuente de agua, y luego se corrige con mediciones.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+Una pelota rueda por una mesa y sale del borde a 5 m/s en horizontal. El borde está a 19.6 m sobre el suelo. ¿Cuánto tarda en caer y a qué distancia horizontal del borde cae?
+
+:::solucion
+**Paso 1. Vertical.** $v_{0y} = 0$: $-19.6 = -4.9t^2$ da $t = 2$ s.
+
+**Paso 2. Horizontal.** $x = 5 \cdot 2 = 10$ m.
+
+**Comprobación.** El tiempo de caída es el mismo que si se soltara desde el reposo: $\sqrt{\dfrac{2(19.6)}{9.8}} = 2$ s.
+
+**Respuesta:** $\boxed{2\ \text{s},\ 10\ \text{m}}$
+:::
+
+### Ejercicio 2 (nivel 1)
+
+Un proyectil sale del suelo con $v_{0x} = 15$ m/s y $v_{0y} = 20$ m/s. ¿Qué altura máxima alcanza y cuál es su alcance?
+
+:::solucion
+**Paso 1.** Altura máxima: $\dfrac{20^2}{19.6} = 20.41$ m.
+
+**Paso 2.** Tiempo de vuelo: $\dfrac{2(20)}{9.8} = 4.082$ s. Alcance: $15 \cdot 4.082 = 61.22$ m.
+
+**Comprobación.** $v_0 = 25$ m/s y $\sin 2\theta = 2\cdot\dfrac{20}{25}\cdot\dfrac{15}{25} = 0.96$: $\dfrac{625(0.96)}{9.8} = 61.22$ m.
+
+**Respuesta:** $\boxed{20.4\ \text{m},\ 61.2\ \text{m}}$
+:::
+
+### Ejercicio 3 (nivel 2)
+
+Una manguera lanza agua a 14 m/s desde el nivel del suelo. ¿A qué ángulo hay que inclinarla para que el agua llegue lo más lejos posible, y a qué distancia llega? Compara el alcance a 30° y a 60°.
+
+:::solucion
+**Paso 1. Alcance máximo.** $R = \dfrac{v_0^2\sin 2\theta}{g}$ es máximo cuando $\sin 2\theta = 1$, es decir, $\theta = 45^\circ$. $R = \dfrac{196}{9.8} = 20$ m.
+
+**Paso 2. A 30° y a 60°.** $\sin 60^\circ = \sin 120^\circ = 0.8660$: los dos dan $\dfrac{196(0.8660)}{9.8} = 17.32$ m.
+
+**Comprobación.** 30° y 60° suman 90°. Dos ángulos que suman 90° dan el mismo alcance: uno va bajo y rápido, el otro alto y lento.
+
+**Respuesta:** $\boxed{45^\circ,\ 20\ \text{m}}$; a 30° y a 60°, $\boxed{17.3\ \text{m}}$ los dos.
+:::
+
+### Ejercicio 4 (nivel 2)
+
+Pateas una pelota desde el suelo a 18 m/s y 40° sobre la horizontal, hacia una pared que está a 20 m. ¿A qué altura golpea la pared?
+
+:::solucion
+**Paso 1. Componentes.** $v_{0x} = 18\cos 40^\circ = 13.79$ m/s. $v_{0y} = 18\sin 40^\circ = 11.57$ m/s.
+
+**Paso 2. Tiempo hasta la pared.** $t = \dfrac{20}{13.79} = 1.450$ s.
+
+**Paso 3. Altura.** $y = 11.57(1.450) - 4.9(1.450)^2 = 16.78 - 10.31 = 6.47$ m.
+
+**Comprobación.** Sube durante $\dfrac{11.57}{9.8} = 1.181$ s, así que a los 1.450 s ya va bajando. La altura máxima es $\dfrac{11.57^2}{19.6} = 6.83$ m, y 6.47 m queda un poco por debajo, como tiene que ser.
+
+**Respuesta:** $\boxed{6.47\ \text{m}}$
+:::
+
+### Ejercicio 5 (nivel 3)
+
+Lanzas una pelota a 15 m/s y 35° sobre la horizontal desde 1.5 m de altura. ¿Cuánto tarda en tocar el suelo y a qué distancia horizontal cae?
+
+:::solucion
+**Paso 1. Componentes.** $v_{0x} = 15\cos 35^\circ = 12.29$ m/s. $v_{0y} = 15\sin 35^\circ = 8.604$ m/s.
+
+**Paso 2. Ecuación vertical.** Con el origen en el punto de salida, el suelo está en $y = -1.5$ m: $-1.5 = 8.604t - 4.9t^2$, es decir, $4.9t^2 - 8.604t - 1.5 = 0$.
+
+**Paso 3. Raíz positiva.** $t = \dfrac{8.604 + \sqrt{74.03 + 29.4}}{9.8} = \dfrac{8.604 + 10.17}{9.8} = 1.916$ s.
+
+**Paso 4. Alcance.** $x = 12.29 \cdot 1.916 = 23.54$ m.
+
+**Comprobación.** Si cayera a la altura de salida, tardaría $\dfrac{2(8.604)}{9.8} = 1.756$ s. Tarda un poco más porque además baja 1.5 m. La fórmula del alcance daría $\dfrac{225\sin 70^\circ}{9.8} = 21.57$ m, menos que 23.54 m: esa fórmula no vale aquí.
+
+**Respuesta:** $\boxed{1.92\ \text{s},\ 23.5\ \text{m}}$
+:::
+
+## Resumen
+
+- Un proyectil va con $v_x$ constante en horizontal y en caída libre en vertical.
+- $v_{0x} = v_0\cos\theta$ y $v_{0y} = v_0\sin\theta$, con $\theta$ desde la horizontal.
+- El tiempo se saca con un eje y se usa en el otro.
+- En lo más alto $v_y = 0$; la altura máxima es $\dfrac{v_{0y}^2}{2g}$.
+- Solo si sale y cae a la misma altura, $R = \dfrac{v_0^2\sin 2\theta}{g}$, máximo a 45°.

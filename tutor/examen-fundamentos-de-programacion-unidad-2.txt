@@ -1,0 +1,456 @@
+# Ejercicios tipo examen: Unidad 2
+
+En un examen de programación casi nunca falla la idea: falla un detalle, como un `input` sin convertir, un paréntesis de menos o un índice que empieza en 1. Estos ocho problemas juntan los temas de las Unidades 1 y 2, y en cada uno hay un literal que pregunta qué pasa si algo cambia.
+
+## Cómo usar esta página
+
+- Resuelve cada ejercicio en papel y después escríbelo en IDLE para ejecutarlo. Abre la solución solo cuando tu programa funcione o cuando lleves veinte minutos atascado en un literal.
+- En los de "qué muestra", escribe la salida exacta, línea por línea, antes de ejecutar.
+- Prueba cada programa con los datos del enunciado y con al menos otro dato que tú elijas, incluido un caso borde.
+- Todavía no hay funciones propias, `if` ni ciclos: todo se resuelve con lo de estas dos unidades.
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 3)
+
+Un cronómetro marca la duración de una prueba en segundos.
+
+a) Escribe un algoritmo, en pasos numerados, que reciba los segundos y muestre cuántas horas, minutos y segundos son.
+
+b) Dibuja su diagrama de flujo.
+
+c) Escribe el programa. Con 7384 debe mostrar:
+
+```salida
+Duración en segundos: 7384
+2 h 3 min 4 s
+```
+
+d) ¿Qué muestra con 59? ¿Hace falta cambiar algo para que funcione?
+
+:::solucion
+**Paso 1 (literal a).** El algoritmo:
+
+1. Recibe la duración $d$ en segundos.
+2. Las horas son la división entera de $d$ entre 3600.
+3. Los minutos son la división entera entre 60 de lo que sobra al dividir $d$ entre 3600.
+4. Los segundos son lo que sobra al dividir $d$ entre 60.
+5. Muestra horas, minutos y segundos.
+
+**Paso 2 (literal b).** El diagrama tiene un paralelogramo de entrada, tres rectángulos de proceso y un paralelogramo de salida, en una sola columna: no hay decisiones ni ciclos.
+
+![Diagrama de flujo que pasa segundos a horas, minutos y segundos](fig-examen-fundamentos-de-programacion-unidad-2-e1-s1.svg)
+<!-- FIGURA:
+Tipo: diagrama de flujo, de arriba hacia abajo, en una sola columna centrada, ancho 340.
+Elementos: de arriba hacia abajo: óvalo "inicio"; paralelogramo "leer d"; rectángulo "h = d // 3600"; rectángulo "m = d % 3600 // 60"; rectángulo "s = d % 60"; paralelogramo "mostrar h, m, s"; óvalo "fin". Los textos de los rectángulos y las letras de los paralelogramos, en letra monoespaciada.
+Valores: ninguno.
+Flechas: una flecha de línea continua con punta entre cada dos figuras vecinas, hacia abajo.
+Etiquetas: ninguna aparte de los textos de las figuras.
+-->
+
+**Paso 3 (literal c).** El programa sigue el algoritmo paso por paso:
+
+```python
+duracion = int(input("Duración en segundos: "))
+horas = duracion // 3600
+minutos = duracion % 3600 // 60
+segundos = duracion % 60
+print(f"{horas} h {minutos} min {segundos} s")
+```
+
+```salida
+Duración en segundos: 7384
+2 h 3 min 4 s
+```
+
+**Paso 4 (literal d).** Con 59 no hace falta cambiar nada: las horas y los minutos salen 0.
+
+```python
+duracion = int(input("Duración en segundos: "))
+horas = duracion // 3600
+minutos = duracion % 3600 // 60
+segundos = duracion % 60
+print(f"{horas} h {minutos} min {segundos} s")
+```
+
+```salida
+Duración en segundos: 59
+0 h 0 min 59 s
+```
+
+**Comprobación.** $2 \cdot 3600 + 3 \cdot 60 + 4 = 7200 + 180 + 4 = 7384$.
+
+**Respuesta:** a) y b) el algoritmo de cinco pasos y su diagrama. c) el programa de arriba. d) muestra `0 h 0 min 59 s`, sin cambios.
+:::
+
+### Ejercicio 2 (nivel 3)
+
+Este programa tiene un error.
+
+```python
+precio = 2.5
+cantidad = 4
+total = precio * cantidad
+print(f"Total: {total}")
+promedio = total / cantidad_items
+print(promedio)
+```
+
+a) ¿Qué muestra antes de detenerse?
+
+b) ¿Qué tipo de error sale, en qué línea y por qué?
+
+c) Corrígelo para que muestre el precio promedio por unidad. ¿Qué muestra?
+
+:::solucion
+**Paso 1 (literal a).** Las líneas 1 a 4 están bien y se ejecutan: muestra `Total: 10.0`.
+
+**Paso 2 (literal b).** En la línea 5 se usa `cantidad_items`, que nunca recibió un valor. Es un `NameError`:
+
+```salida
+Total: 10.0
+NameError: name 'cantidad_items' is not defined
+```
+
+**Paso 3 (literal c).** La variable correcta es `cantidad`:
+
+```python
+precio = 2.5
+cantidad = 4
+total = precio * cantidad
+print(f"Total: {total}")
+promedio = total / cantidad
+print(promedio)
+```
+
+```salida
+Total: 10.0
+2.5
+```
+
+**Comprobación.** El promedio por unidad es el mismo precio, 2.5, porque todas las unidades cuestan igual.
+
+**Respuesta:** a) `Total: 10.0`. b) `NameError` en la línea 5: `cantidad_items` no existe. c) con `cantidad`, muestra `Total: 10.0` y `2.5`.
+:::
+
+### Ejercicio 3 (nivel 3)
+
+Un programa pide el voltaje de una fuente y la resistencia conectada, y muestra la corriente en miliamperios con dos decimales y la potencia en vatios con tres decimales, con $I = V/R$ y $P = V \cdot I$.
+
+a) Escríbelo. Con 9 V y 330 Ω debe mostrar:
+
+```salida
+Voltaje en V: 9
+Resistencia en ohmios: 330
+Corriente: 27.27 mA
+Potencia: 0.245 W
+```
+
+b) ¿Qué pasa si el usuario escribe 0 como resistencia?
+
+c) ¿Y si escribe `1k`?
+
+:::solucion
+**Paso 1 (literal a).** Los dos datos con `float`, las cuentas en unidades sin prefijo y la corriente pasada a mA solo al mostrarla:
+
+```python
+voltaje = float(input("Voltaje en V: "))
+resistencia = float(input("Resistencia en ohmios: "))
+corriente = voltaje / resistencia  # A
+potencia = voltaje * corriente  # W
+print(f"Corriente: {corriente * 1000:.2f} mA")
+print(f"Potencia: {potencia:.3f} W")
+```
+
+```salida
+Voltaje en V: 9
+Resistencia en ohmios: 330
+Corriente: 27.27 mA
+Potencia: 0.245 W
+```
+
+**Paso 2 (literal b).** Dividir entre cero detiene el programa en la tercera línea:
+
+```python
+voltaje = float(input("Voltaje en V: "))
+resistencia = float(input("Resistencia en ohmios: "))
+corriente = voltaje / resistencia  # A
+potencia = voltaje * corriente  # W
+print(f"Corriente: {corriente * 1000:.2f} mA")
+print(f"Potencia: {potencia:.3f} W")
+```
+
+```salida
+Voltaje en V: 9
+Resistencia en ohmios: 0
+ZeroDivisionError: division by zero
+```
+
+En versiones viejas de Python el mensaje dice `float division by zero`.
+
+**Paso 3 (literal c).** `float("1k")` no tiene sentido como número: el programa se detiene en la segunda línea con `ValueError`, antes de calcular nada. El usuario tiene que escribir `1000`.
+
+**Comprobación.** $9/330 = 0.027273$ A $= 27.27$ mA y $P = 9^2/330 = 0.24545$ W, que con tres decimales es 0.245 W.
+
+**Respuesta:** a) el programa de arriba. b) `ZeroDivisionError`. c) `ValueError` al convertir `1k`.
+:::
+
+### Ejercicio 4 (nivel 3)
+
+a) ¿Qué muestra este programa?
+
+```python
+mitad = 0.1 + 0.1 + 0.1 + 0.1 + 0.1
+suma = mitad + 0.1 + 0.1 + 0.1 + 0.1 + 0.1
+print(suma)
+print(suma == 1.0)
+print(abs(suma - 1.0) < 1e-9)
+```
+
+b) ¿Por qué la segunda línea da `False`, si diez veces 0.1 es 1?
+
+c) Si en vez de la suma a mano se usa `sum([0.1] * 10)`, el resultado sale `1.0`. ¿Quiere decir que ya se puede comparar con `==`?
+
+:::solucion
+**Paso 1 (literal a).** Cada 0.1 es una aproximación, y en diez sumas el error se acumula:
+
+```salida
+0.9999999999999999
+False
+True
+```
+
+**Paso 2 (literal b).** 0.1 no se guarda exacto en binario. El resultado queda a unos $10^{-16}$ de 1, y `==` exige igualdad exacta.
+
+**Paso 3 (literal c).** No. `sum` compensa los errores y por eso esta vez da `1.0`, pero con otros números o con otras cuentas el error vuelve a aparecer. La regla no cambia: los flotantes se comparan con una tolerancia.
+
+```python
+print(sum([0.1] * 10))
+```
+
+```salida
+1.0
+```
+
+**Comprobación.** $1 - 0.9999999999999999 \approx 1.1 \times 10^{-16}$, mucho menor que $10^{-9}$: por eso la tercera línea da `True`.
+
+**Respuesta:** a) `0.9999999999999999`, `False` y `True`. b) por la aproximación de 0.1. c) no: con flotantes se usa siempre la tolerancia.
+:::
+
+### Ejercicio 5 (nivel 3)
+
+El código de un curso tiene la forma `"FISG1005-P2"`: la materia, un guion y el paralelo.
+
+a) Con `split`, separa la materia y el paralelo.
+
+b) De la materia, saca las letras y el número, y muestra el número más uno, como entero.
+
+c) Muestra el número del paralelo como entero, sin la `P`.
+
+d) ¿Funcionaría tu programa con `"MATG1045-P12"`? ¿Y si hubieras sacado el paralelo con `codigo[-1]`?
+
+:::solucion
+**Paso 1 (literal a).** `split("-")` da una lista de dos cadenas:
+
+```python
+codigo = "FISG1005-P2"
+partes = codigo.split("-")
+materia = partes[0]
+paralelo = partes[1]
+letras = materia[:4]
+numero = int(materia[4:])
+print(materia, paralelo)
+print(letras, numero + 1)
+print(int(paralelo[1:]))
+```
+
+```salida
+FISG1005 P2
+FISG 1006
+2
+```
+
+**Paso 2 (literal b).** Las letras son los cuatro primeros caracteres; el número, el resto, convertido con `int` para poder sumarle 1.
+
+**Paso 3 (literal c).** `paralelo[1:]` quita la `P` y deja `"2"`; `int` lo convierte.
+
+**Paso 4 (literal d).** Con `"MATG1045-P12"`, el `split` y `paralelo[1:]` siguen funcionando, porque no dependen del largo:
+
+```python
+codigo = "MATG1045-P12"
+partes = codigo.split("-")
+materia = partes[0]
+paralelo = partes[1]
+letras = materia[:4]
+numero = int(materia[4:])
+print(materia, paralelo)
+print(letras, numero + 1)
+print(int(paralelo[1:]))
+```
+
+```salida
+MATG1045 P12
+MATG 1046
+12
+```
+
+Con `codigo[-1]` saldría solo `2`, el último carácter, en lugar de 12.
+
+**Comprobación.** En los dos casos, `materia + "-" + paralelo` reconstruye el código.
+
+**Respuesta:** a) a c) el programa de arriba. d) sí funciona con `split`; con `codigo[-1]` daría 2 en lugar de 12.
+:::
+
+### Ejercicio 6 (nivel 3)
+
+Escribe un programa que muestre esta factura, con los productos alineados a la izquierda en un ancho de 10 y los importes a la derecha en un ancho de 8, con dos decimales. Los precios son 0.15 por resistor, 0.40 por capacitor y 1.25 por LED, y se compran 20, 5 y 4 (datos inventados para el ejemplo).
+
+```salida
+Resistor      3.00
+Capacitor     2.00
+LED           5.00
+Total        10.00
+```
+
+a) Escribe el programa, con una variable para cada importe.
+
+b) Si el precio del LED sube a 1.30, ¿qué líneas de la salida cambian?
+
+:::solucion
+**Paso 1 (literal a).** Cada importe es precio por cantidad. Cada línea es una f-string con `<10` para el nombre y `>8.2f` para el importe:
+
+```python
+resistores = 0.15 * 20
+capacitores = 0.40 * 5
+leds = 1.25 * 4
+total = resistores + capacitores + leds
+print(f"{'Resistor':<10}{resistores:>8.2f}")
+print(f"{'Capacitor':<10}{capacitores:>8.2f}")
+print(f"{'LED':<10}{leds:>8.2f}")
+print(f"{'Total':<10}{total:>8.2f}")
+```
+
+```salida
+Resistor      3.00
+Capacitor     2.00
+LED           5.00
+Total        10.00
+```
+
+**Paso 2 (literal b).** Cambian la línea del LED, $1.30 \cdot 4 = 5.20$, y el total, 10.20. Las otras dos no.
+
+**Comprobación.** $3 + 2 + 5 = 10$. Las cuatro líneas miden 18 caracteres, $10 + 8$, y los puntos decimales quedan en la misma columna.
+
+**Respuesta:** a) el programa de arriba. b) la del LED (5.20) y la del total (10.20).
+:::
+
+### Ejercicio 7 (nivel 3)
+
+Un sensor dio cinco lecturas, en voltios: 12.1, 12.4, 98.0, 12.2 y 12.3. La de 98.0 es un error de lectura.
+
+a) Quita la lectura errónea sin escribir su valor a mano.
+
+b) Llega una lectura nueva, 12.5. Añádela.
+
+c) Ordena las lecturas y muestra la mediana, que es la del medio de la lista ordenada.
+
+d) Si la lista tuviera dos lecturas de 98.0, ¿bastaría lo que hiciste en el literal a?
+
+:::solucion
+**Paso 1 (literal a).** La errónea es la mayor: `remove(max(lecturas))`.
+
+**Paso 2 (literal b).** `append(12.5)`.
+
+**Paso 3 (literal c).** Con 5 lecturas ordenadas, la del medio tiene índice 2, que es `len(lecturas) // 2`:
+
+```python
+lecturas = [12.1, 12.4, 98.0, 12.2, 12.3]  # V
+lecturas.remove(max(lecturas))
+lecturas.append(12.5)
+lecturas.sort()
+print(lecturas)
+print(lecturas[len(lecturas) // 2])
+```
+
+```salida
+[12.1, 12.2, 12.3, 12.4, 12.5]
+12.3
+```
+
+**Paso 4 (literal d).** No: `remove` quita solo la primera aparición, y la otra de 98.0 quedaría en la lista. Habría que repetir la instrucción, y en la Unidad 4 verás cómo hacerlo mientras quede alguna.
+
+**Comprobación.** La mediana, 12.3, tiene dos lecturas por debajo y dos por encima.
+
+**Respuesta:** a) a c) el programa de arriba, con mediana $\boxed{12.3\ \text{V}}$. d) no, `remove` quita una sola.
+:::
+
+### Ejercicio 8 (nivel 3)
+
+El usuario escribe tres mediciones en una sola línea, separadas por comas: `12.5,13.1,12.9`.
+
+a) Escribe un programa que las lea con un solo `input`, las convierta y muestre el promedio con dos decimales.
+
+b) ¿Qué pasa si el usuario escribe `12.5, 13.1, 12.9`, con un espacio después de cada coma?
+
+c) ¿Y si escribe los números con coma decimal y separados por punto y coma, `12,5;13,1;12,9`? Cambia el programa para que acepte esa forma.
+
+:::solucion
+**Paso 1 (literal a).** `split(",")` da una lista de tres cadenas; cada una se convierte con `float`:
+
+```python
+texto = input("Mediciones: ")
+partes = texto.split(",")
+a = float(partes[0])
+b = float(partes[1])
+c = float(partes[2])
+promedio = (a + b + c) / 3
+print(f"Promedio: {promedio:.2f}")
+```
+
+```salida
+Mediciones: 12.5,13.1,12.9
+Promedio: 12.83
+```
+
+**Paso 2 (literal b).** Los trozos quedan con un espacio delante, como `" 13.1"`, pero `float` ignora los espacios de los bordes. El programa funciona igual:
+
+```python
+texto = input("Mediciones: ")
+partes = texto.split(",")
+a = float(partes[0])
+b = float(partes[1])
+c = float(partes[2])
+promedio = (a + b + c) / 3
+print(f"Promedio: {promedio:.2f}")
+```
+
+```salida
+Mediciones: 12.5, 13.1, 12.9
+Promedio: 12.83
+```
+
+Fallaría solo si hubiera un espacio dentro de un número, como `13. 1`.
+
+**Paso 3 (literal c).** Primero se parte por `;` y después, en cada trozo, se cambia la coma por punto:
+
+```python
+texto = input("Mediciones: ")
+partes = texto.split(";")
+a = float(partes[0].replace(",", "."))
+b = float(partes[1].replace(",", "."))
+c = float(partes[2].replace(",", "."))
+promedio = (a + b + c) / 3
+print(f"Promedio: {promedio:.2f}")
+```
+
+```salida
+Mediciones: 12,5;13,1;12,9
+Promedio: 12.83
+```
+
+Si se partiera por `,` como antes, saldrían seis trozos y `float("5;13")` fallaría.
+
+**Comprobación.** $(12.5 + 13.1 + 12.9)/3 = 38.5/3 = 12.833...$, que con dos decimales es 12.83.
+
+**Respuesta:** a) el primer programa, promedio $\boxed{12.83}$. b) funciona igual. c) el tercer programa, con `split(";")` y `replace(",", ".")`.
+:::

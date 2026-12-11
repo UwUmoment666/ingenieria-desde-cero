@@ -1,0 +1,261 @@
+# Impedancia reflejada
+
+En la lección anterior resolviste circuitos de dos mallas unidas solo por el acoplamiento. Muchas veces lo único que interesa es el lado de la fuente: qué corriente entrega y cuánta potencia. En esta lección aprendes a resumir todo el secundario en una sola impedancia, la impedancia reflejada, y a resolver el primario como un circuito de una malla.
+
+## La idea
+
+La fuente está conectada al primario. No tiene ningún cable hacia el secundario, así que no lo "ve". Pero lo nota: si conectas una carga al secundario, la corriente que entrega la fuente cambia.
+
+Desde el lado de la fuente, eso es lo mismo que pasaría si alguien hubiera puesto una impedancia más en serie con el primario. Esa impedancia no existe como elemento, pero resume todo lo que hace el secundario. Se llama impedancia reflejada, porque es el secundario visto desde el primario, como en un espejo.
+
+:::analogia
+Piensa que remas en un bote y llevas otro bote amarrado detrás con una cuerda. No necesitas mirar atrás para saber si el otro bote va vacío o cargado: lo notas en los remos. Para ti, llevar el segundo bote es igual que remar en un bote más pesado. La impedancia reflejada es ese peso de más: lo que el secundario le añade al primario.
+:::
+
+## Cómo se escribe
+
+### El circuito
+
+El circuito es el de dos mallas unidas solo por el acoplamiento. En otros textos se llama transformador lineal. Para escribirlo corto, cada malla se resume en una impedancia:
+
+- $\mathbf{Z}_1$ es la impedancia de la malla del primario sin contar el acoplamiento: todo lo que está en serie con la fuente, con $j\omega L_1$ incluido.
+- $\mathbf{Z}_2$ es la impedancia de la malla del secundario sin contar el acoplamiento: $j\omega L_2$ más todo lo que tenga conectado, con la carga incluida.
+
+En esta lección, $\mathbf{Z}_1$ y $\mathbf{Z}_2$ son impedancias de una malla entera, no de un elemento.
+
+![Un circuito de dos mallas unidas solo por el acoplamiento, con un contorno punteado alrededor de lo que forma la impedancia de la malla del primario y otro alrededor de lo que forma la del secundario](fig-impedancia-reflejada-01.svg)
+<!-- FIGURA:
+Tipo: circuito en el dominio de la frecuencia formado por dos rectángulos de una ventana cada uno, uno al lado del otro, separados por un hueco ancho, donde caben los dos puntos y los bordes de los dos contornos, y sin ningún cable que los una, con un arco de corriente de malla dentro de cada ventana y dos contornos punteados. Mide 520 unidades de ancho. No lleva letras de nodos, símbolo del nodo de referencia ni signos de polaridad fuera de la fuente.
+Elementos: cinco elementos. Rectángulo izquierdo: en su lado izquierdo, una fuente de voltaje independiente vertical (círculo con el signo + dentro, en su mitad superior, y el signo − dentro, en su mitad inferior); en su lado superior, un resistor horizontal (zigzag); en su lado derecho, el primario, un inductor vertical (cuatro semicírculos seguidos, uno debajo del otro y todos hacia la derecha, hacia el hueco); su lado inferior es un cable recto. Rectángulo derecho: en su lado izquierdo, el secundario, un inductor vertical a la misma altura y del mismo alto que el primario (cuatro semicírculos seguidos, uno debajo del otro y todos hacia la izquierda, hacia el hueco); su lado superior es un cable recto; en su lado derecho, una impedancia cualquiera vertical (un rectángulo pequeño y vacío, de línea continua, más alto que ancho, en línea con el cable); su lado inferior es un cable recto. Cada rectángulo es un lazo cerrado y no hay puntos negros de unión. Dos puntos de la convención de puntos, círculos pequeños rellenos dentro del hueco, que no tocan ninguna línea: uno junto al extremo superior del primario y otro junto al extremo superior del secundario. Encima del hueco, un arco con una punta de flecha en cada uno de sus dos extremos, que va de encima del primario a encima del secundario. Dos contornos punteados cerrados, como líneas auxiliares: el primero es un rectángulo que encierra toda la malla del primario menos la fuente: el resistor horizontal, el primario y los cables superior e inferior, y su lado izquierdo cruza esos dos cables justo a la derecha de la fuente; el segundo encierra el secundario y la impedancia cualquiera, con los cables que los unen, es decir, todo el rectángulo derecho. Los dos contornos no se tocan entre sí y ninguno encierra el arco de dos puntas.
+Valores: la fuente lleva a su izquierda el rótulo "V_s", con la V en negrita recta y la s como subíndice. El resistor lleva debajo "R_1". El primario lleva a su izquierda, dentro de la ventana, "jωL_1", a la altura de su tercio inferior. El secundario lleva a su derecha, dentro de la ventana, "jωL_2", a la altura de su tercio inferior. Encima del arco de dos puntas, centrado, "jωM". La impedancia cualquiera lleva a su izquierda, dentro de la ventana derecha, "Z_carga", con la Z en negrita recta y "carga" como subíndice en texto recto. En R_1, L_1 y L_2, la letra va en cursiva y el número es un subíndice.
+Flechas: dos arcos de corriente de malla, uno centrado dentro de cada ventana. Cada uno es un arco de línea continua, casi un círculo completo, con una punta de flecha en su extremo, que gira en sentido horario. No tocan ningún elemento, cable, rótulo ni contorno. El de la ventana izquierda lleva en su centro el rótulo "I_1" y el de la ventana derecha, "I_2": la I va en negrita recta y el número es un subíndice.
+Etiquetas: todas en horizontal. Encima del primer contorno, por fuera y a la izquierda del arco de dos puntas, el rótulo "Z_1". Debajo del segundo contorno, por fuera y centrado con él, el rótulo "Z_2". En los dos, la Z va en negrita recta y el número es un subíndice.
+-->
+
+En la figura, $\mathbf{Z}_1 = R_1 + j\omega L_1$ y $\mathbf{Z}_2 = j\omega L_2 + \mathbf{Z}_{\text{carga}}$.
+
+### De dos ecuaciones a una
+
+Con los puntos de la figura, $\mathbf{I}_1$ entra por su punto e $\mathbf{I}_2$ sale por el suyo, así que el término mutuo lleva el signo contrario al propio. Las ecuaciones de las dos mallas son
+
+$$ \mathbf{Z}_1 \cdot \mathbf{I}_1 - j\omega M \cdot \mathbf{I}_2 = \mathbf{V}_s \qquad -j\omega M \cdot \mathbf{I}_1 + \mathbf{Z}_2 \cdot \mathbf{I}_2 = 0 $$
+
+De la segunda sale la corriente del secundario:
+
+$$ \mathbf{I}_2 = \frac{j\omega M}{\mathbf{Z}_2} \cdot \mathbf{I}_1 $$
+
+Al cambiar $\mathbf{I}_2$ por eso en la primera aparece $j\omega M \cdot j\omega M = j^2 \cdot (\omega M)^2 = -(\omega M)^2$, y el signo menos de delante lo vuelve positivo:
+
+$$ \left(\mathbf{Z}_1 + \frac{(\omega M)^2}{\mathbf{Z}_2}\right) \cdot \mathbf{I}_1 = \mathbf{V}_s $$
+
+Es la ecuación de una sola malla: la fuente, con $\mathbf{Z}_1$ y una impedancia más en serie.
+
+### La impedancia reflejada
+
+$$ \mathbf{Z}_{\text{ref}} = \frac{(\omega M)^2}{\mathbf{Z}_2} $$
+
+- $\mathbf{Z}_{\text{ref}}$ es la impedancia reflejada, en ohmios (Ω).
+- $\omega M$ es la frecuencia angular por la inductancia mutua, en ohmios (Ω). Va al cuadrado y sin la $j$.
+- $\mathbf{Z}_2$ es la impedancia de la malla del secundario, en ohmios (Ω).
+
+Ohmios al cuadrado entre ohmios da ohmios. La impedancia que ve la fuente es
+
+$$ \mathbf{Z}_1 + \mathbf{Z}_{\text{ref}} $$
+
+![El circuito que ve la fuente: la impedancia de la malla del primario en serie con la impedancia reflejada](fig-impedancia-reflejada-02.svg)
+<!-- FIGURA:
+Tipo: circuito de un solo lazo rectangular, en el dominio de la frecuencia, con un rótulo encima. Mide 340 unidades de ancho. No lleva inductores, puntos de la convención de puntos, símbolo del nodo de referencia ni signos de polaridad fuera de la fuente.
+Elementos: tres elementos. En el lado izquierdo, una fuente de voltaje independiente vertical (círculo con el signo + dentro, en su mitad superior, y el signo − dentro, en su mitad inferior). En el lado superior, una impedancia cualquiera horizontal (un rectángulo pequeño y vacío, de línea continua, más ancho que alto, en línea con el cable). En el lado derecho, otra impedancia cualquiera, vertical (un rectángulo igual, más alto que ancho). El lado inferior es un cable recto. Es un lazo cerrado, sin puntos negros de unión.
+Valores: la fuente lleva a su izquierda el rótulo "V_s", con la V en negrita recta y la s como subíndice. El rectángulo horizontal lleva debajo el rótulo "Z_1". El rectángulo vertical lleva a su derecha, por fuera, el rótulo "Z_ref". En los dos, la Z va en negrita recta; el 1 es un subíndice y "ref" es un subíndice en texto recto.
+Flechas: una flecha de corriente encima del cable superior, entre la esquina superior izquierda y el rectángulo horizontal, que apunta hacia la derecha. Lleva encima el rótulo "I_1", con la I en negrita recta y el 1 como subíndice.
+Etiquetas: todas en horizontal. Encima del circuito, centrado, el rótulo "lo que ve la fuente".
+-->
+
+### Lo que dice la fórmula
+
+- **No depende de los puntos.** Con los puntos al revés, los dos términos mutuos cambian de signo, y al multiplicarse entre sí dan lo mismo. $M$ aparece al cuadrado.
+- **Lo inductivo se refleja como capacitivo, y al revés.** $\mathbf{Z}_2$ está dividiendo, y al dividir entre un número complejo su ángulo cambia de signo.
+- **Con el secundario abierto no se refleja nada.** No pasa corriente por él, $\mathbf{Z}_2$ es tan grande como se quiera y $\mathbf{Z}_{\text{ref}}$ vale cero. La fuente ve solo $\mathbf{Z}_1$.
+- **Cuanto mayor es $M$, más se nota el secundario.** Sin acoplamiento, $M = 0$ y la fuente tampoco ve nada.
+
+### La potencia que cruza
+
+El acoplamiento no absorbe potencia activa: dos inductores solo guardan y devuelven. Entonces, la potencia activa que la fuente le entrega a $\mathbf{Z}_{\text{ref}}$ es justo la que llega al secundario. Si la parte real de $\mathbf{Z}_{\text{ref}}$ es $R_{\text{ref}}$, con amplitudes vale
+
+$$ P = \frac{1}{2} \cdot R_{\text{ref}} \cdot I_m^2 $$
+
+donde $I_m$ es la amplitud de $\mathbf{I}_1$.
+
+### Para qué sirve y para qué no
+
+$\mathbf{Z}_{\text{ref}}$ sirve para calcular lo que pasa del lado de la fuente. No es un elemento del circuito. Para saber algo del secundario, como su corriente, hay que volver al circuito original, con $\mathbf{I}_1$ ya calculada.
+
+:::idea
+Desde la fuente, todo el secundario se ve como una impedancia más en serie con el primario: la impedancia reflejada, $\mathbf{Z}_{\text{ref}} = \dfrac{(\omega M)^2}{\mathbf{Z}_2}$, donde $\mathbf{Z}_2$ es la impedancia de la malla del secundario. La fuente ve $\mathbf{Z}_1 + \mathbf{Z}_{\text{ref}}$.
+:::
+
+## Ejemplo guiado
+
+### Ejemplo 1. Lo que ve la fuente
+
+**Enunciado.** En el circuito del Ejemplo 1 de "Circuitos magnéticamente acoplados", la fuente es de $12\angle 0^\circ\ \text{V}$. En la malla del primario hay un resistor de 2 kΩ y el primario, de $j4\ \text{k}\Omega$. En la del secundario están el secundario, de $j2\ \text{k}\Omega$, y un resistor de carga de 2 kΩ. Además, $j\omega M = j2\ \text{k}\Omega$. Calcula la impedancia reflejada, la impedancia que ve la fuente y la corriente $\mathbf{I}_1$.
+
+**Paso 1. Escribe la impedancia de cada malla.**
+
+$$ \mathbf{Z}_1 = (2 + j4)\ \text{k}\Omega \qquad \mathbf{Z}_2 = (2 + j2)\ \text{k}\Omega $$
+
+**Paso 2. Calcula la impedancia reflejada.** $\omega M = 2\ \text{k}\Omega$. Kiloohmios al cuadrado entre kiloohmios da kiloohmios.
+
+$$ \mathbf{Z}_{\text{ref}} = \frac{(\omega M)^2}{\mathbf{Z}_2} = \frac{2^2}{2 + j2}\ \text{k}\Omega = \frac{4 \cdot (2 - j2)}{2^2 + 2^2}\ \text{k}\Omega = (1 - j1)\ \text{k}\Omega $$
+
+El secundario es inductivo y se refleja como capacitivo.
+
+**Paso 3. Suma para tener lo que ve la fuente.**
+
+$$ \mathbf{Z}_1 + \mathbf{Z}_{\text{ref}} = (2 + j4) + (1 - j1) = (3 + j3)\ \text{k}\Omega $$
+
+**Paso 4. Calcula la corriente.** Voltios entre kiloohmios da miliamperios.
+
+$$ \mathbf{I}_1 = \frac{12\ \text{V}}{(3 + j3)\ \text{k}\Omega} = \frac{12 \cdot (3 - j3)}{3^2 + 3^2}\ \text{mA} = (2 - j2)\ \text{mA} $$
+
+**Comprobación.** Es la misma $\mathbf{I}_1$ que salió allí con las dos ecuaciones de malla, $(2 - j2)\ \text{mA}$. Coincide.
+
+**Respuesta:** $\boxed{\mathbf{Z}_{\text{ref}} = (1 - j1)\ \text{k}\Omega}$, la fuente ve $\boxed{(3 + j3)\ \text{k}\Omega}$ e $\boxed{\mathbf{I}_1 = (2 - j2)\ \text{mA}}$
+
+### Ejemplo 2. La potencia que cruza
+
+**Enunciado.** En el mismo circuito, calcula la potencia activa que llega al secundario y comprueba que es la que absorbe el resistor de carga. Allí salió $\mathbf{I}_2 = 2\ \text{mA}$.
+
+**Paso 1. Calcula el cuadrado de la amplitud de $\mathbf{I}_1$.** $I_m^2 = 2^2 + 2^2 = 8$, en miliamperios al cuadrado.
+
+**Paso 2. Calcula la potencia que absorbe la parte real de $\mathbf{Z}_{\text{ref}}$.** Es $R_{\text{ref}} = 1\ \text{k}\Omega$. Kiloohmios por miliamperios al cuadrado da milivatios.
+
+$$ P = \frac{1}{2} \cdot R_{\text{ref}} \cdot I_m^2 = \frac{1}{2} \cdot 1 \cdot 8\ \text{mW} = 4\ \text{mW} $$
+
+**Comprobación.** En el circuito original, por el resistor de carga de 2 kΩ pasa $\mathbf{I}_2$, de 2 mA de amplitud. Absorbe $\dfrac{1}{2} \cdot 2\ \text{k}\Omega \cdot (2\ \text{mA})^2 = 4\ \text{mW}$. Coincide.
+
+**Respuesta:** $\boxed{P = 4\ \text{mW}}$
+
+## Errores comunes
+
+:::cuidado
+- **Dejar $j\omega L_2$ fuera de $\mathbf{Z}_2$.** $\mathbf{Z}_2$ es toda la malla del secundario: el inductor y lo que tenga conectado.
+- **Olvidar el cuadrado.** Arriba va $(\omega M)^2$, no $\omega M$.
+- **Poner la $j$ dentro del cuadrado.** Con $(j\omega M)^2$ sale un signo menos que no va. La fórmula lleva $\omega M$, sin la $j$.
+- **Multiplicar en lugar de dividir.** $\mathbf{Z}_2$ va en el denominador: un secundario con mucha impedancia se refleja poco.
+- **Usar $\mathbf{Z}_{\text{ref}}$ para algo del secundario.** Solo vale visto desde la fuente. Para la corriente o el voltaje de la carga, vuelve al circuito original.
+- **Preocuparse por los puntos.** La impedancia reflejada no depende de ellos. Los puntos solo hacen falta para el signo de $\mathbf{I}_2$.
+:::
+
+## En la práctica
+
+:::practica
+Un lector de tarjetas sin contacto funciona con esta idea. El lector tiene un inductor por el que pasa corriente alterna (AC). Cuando acercas la tarjeta, que lleva otro inductor, el lector nota que su propia corriente cambia: es la impedancia que la tarjeta le refleja. Así sabe que hay una tarjeta sin que nada la toque.
+
+En la lección siguiente, el acoplamiento se vuelve perfecto y las inductancias, muy grandes. La reflexión queda entonces mucho más simple: depende solo de las vueltas de cada inductor.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+En un circuito de dos mallas unidas solo por el acoplamiento, $\omega M = 3\ \text{k}\Omega$ y la impedancia de la malla del secundario es $\mathbf{Z}_2 = (3 + j3)\ \text{k}\Omega$. Calcula la impedancia reflejada.
+
+:::solucion
+**Paso 1.** Aplica la fórmula. Kiloohmios al cuadrado entre kiloohmios da kiloohmios.
+
+$$ \mathbf{Z}_{\text{ref}} = \frac{(\omega M)^2}{\mathbf{Z}_2} = \frac{3^2}{3 + j3}\ \text{k}\Omega = \frac{9 \cdot (3 - j3)}{3^2 + 3^2}\ \text{k}\Omega = (1.5 - j1.5)\ \text{k}\Omega $$
+
+**Comprobación.** Al revés: $\mathbf{Z}_{\text{ref}} \cdot \mathbf{Z}_2$ tiene que dar $(\omega M)^2 = 9$. $(1.5 - j1.5) \cdot (3 + j3) = 4.5 + j4.5 - j4.5 + 4.5 = 9$. Coincide.
+
+**Respuesta:** $\boxed{\mathbf{Z}_{\text{ref}} = (1.5 - j1.5)\ \text{k}\Omega}$
+:::
+
+### Ejercicio 2 (nivel 2)
+
+En el circuito del Ejercicio 2 de "Circuitos magnéticamente acoplados", la fuente es de $10\angle 0^\circ\ \text{V}$. En la malla del primario hay un resistor de 1 kΩ y el primario, de $j3\ \text{k}\Omega$. En la del secundario están el secundario, de $j6\ \text{k}\Omega$, un capacitor de $-j2\ \text{k}\Omega$ y un resistor de 4 kΩ. Además, $j\omega M = j4\ \text{k}\Omega$. Calcula la impedancia que ve la fuente y la corriente $\mathbf{I}_1$.
+
+:::solucion
+**Paso 1.** Escribe la impedancia de cada malla.
+
+$$ \mathbf{Z}_1 = (1 + j3)\ \text{k}\Omega \qquad \mathbf{Z}_2 = j6 - j2 + 4 = (4 + j4)\ \text{k}\Omega $$
+
+**Paso 2.** Calcula la impedancia reflejada, con $\omega M = 4\ \text{k}\Omega$.
+
+$$ \mathbf{Z}_{\text{ref}} = \frac{4^2}{4 + j4}\ \text{k}\Omega = \frac{16 \cdot (4 - j4)}{4^2 + 4^2}\ \text{k}\Omega = (2 - j2)\ \text{k}\Omega $$
+
+**Paso 3.** Suma.
+
+$$ \mathbf{Z}_1 + \mathbf{Z}_{\text{ref}} = (1 + j3) + (2 - j2) = (3 + j1)\ \text{k}\Omega $$
+
+**Paso 4.** Calcula la corriente.
+
+$$ \mathbf{I}_1 = \frac{10\ \text{V}}{(3 + j1)\ \text{k}\Omega} = \frac{10 \cdot (3 - j1)}{3^2 + 1^2}\ \text{mA} = (3 - j1)\ \text{mA} $$
+
+**Comprobación.** Es la misma $\mathbf{I}_1$ que salió allí con las dos ecuaciones de malla. Coincide.
+
+**Respuesta:** la fuente ve $\boxed{(3 + j1)\ \text{k}\Omega}$ e $\boxed{\mathbf{I}_1 = (3 - j1)\ \text{mA}}$
+:::
+
+### Ejercicio 3 (nivel 3)
+
+El circuito de la figura está en el dominio de la frecuencia, con fasores de amplitud.
+
+a) Calcula la impedancia reflejada.
+
+b) Calcula la corriente $\mathbf{I}_1$.
+
+c) Calcula la corriente $\mathbf{I}_2$.
+
+d) Calcula la potencia activa que entrega la fuente y la que absorbe cada resistor.
+
+![Un circuito con dos mallas separadas: en la primera, una fuente de voltaje, un resistor y el primario; en la segunda, el secundario, un capacitor y un resistor de carga](fig-impedancia-reflejada-e3.svg)
+<!-- FIGURA:
+Tipo: circuito en el dominio de la frecuencia formado por dos rectángulos de una ventana cada uno, uno al lado del otro, separados por un hueco y sin ningún cable que los una, con un arco de corriente de malla dentro de cada ventana. Mide 520 unidades de ancho. No lleva contornos punteados, letras de nodos, símbolo del nodo de referencia ni signos de polaridad fuera de la fuente.
+Elementos: seis elementos. Rectángulo izquierdo: en su lado izquierdo, una fuente de voltaje independiente vertical (círculo con el signo + dentro, en su mitad superior, y el signo − dentro, en su mitad inferior); en su lado superior, un resistor horizontal (zigzag); en su lado derecho, el primario, un inductor vertical (cuatro semicírculos seguidos, uno debajo del otro y todos hacia la derecha, hacia el hueco); su lado inferior es un cable recto. Rectángulo derecho: en su lado izquierdo, el secundario, un inductor vertical a la misma altura y del mismo alto que el primario (cuatro semicírculos seguidos, uno debajo del otro y todos hacia la izquierda, hacia el hueco); en su lado superior, un capacitor horizontal (dos líneas rectas paralelas, verticales y del mismo largo, separadas por un espacio pequeño, con un cable que llega a cada una por fuera); en su lado derecho, un resistor vertical (zigzag); su lado inferior es un cable recto. Cada rectángulo es un lazo cerrado y no hay puntos negros de unión. Dos puntos de la convención de puntos, círculos pequeños rellenos dentro del hueco, que no tocan ninguna línea: uno junto al extremo superior del primario y otro junto al extremo superior del secundario. Encima del hueco, un arco con una punta de flecha en cada uno de sus dos extremos, que va de encima del primario a encima del secundario.
+Valores: la fuente lleva a su izquierda el rótulo "12∠0° V". El resistor horizontal lleva debajo "2 kΩ". El primario lleva a su izquierda, dentro de la ventana izquierda, "j4 kΩ", a la altura de su tercio inferior. El secundario lleva a su derecha, dentro de la ventana derecha, "j5 kΩ", a la altura de su tercio inferior. Encima del arco de dos puntas, centrado, "j4 kΩ". El capacitor lleva debajo "−j3 kΩ". El resistor vertical lleva a su derecha, por fuera, "2 kΩ".
+Flechas: dos arcos de corriente de malla, uno centrado dentro de cada ventana. Cada uno es un arco de línea continua, casi un círculo completo, con una punta de flecha en su extremo, que gira en sentido horario. No tocan ningún elemento, cable ni rótulo. El de la ventana izquierda lleva en su centro el rótulo "I_1" y el de la ventana derecha, "I_2": la I va en negrita recta y el número es un subíndice.
+Etiquetas: ninguna más. Todos los rótulos van en horizontal.
+-->
+
+:::solucion
+**Paso 1.** Para el literal a), escribe la impedancia de cada malla.
+
+$$ \mathbf{Z}_1 = (2 + j4)\ \text{k}\Omega \qquad \mathbf{Z}_2 = j5 - j3 + 2 = (2 + j2)\ \text{k}\Omega $$
+
+**Paso 2.** Calcula la impedancia reflejada, con $\omega M = 4\ \text{k}\Omega$.
+
+$$ \mathbf{Z}_{\text{ref}} = \frac{4^2}{2 + j2}\ \text{k}\Omega = \frac{16 \cdot (2 - j2)}{2^2 + 2^2}\ \text{k}\Omega = (4 - j4)\ \text{k}\Omega $$
+
+**Paso 3.** Para el literal b), suma lo que ve la fuente. La parte imaginaria se cancela.
+
+$$ \mathbf{Z}_1 + \mathbf{Z}_{\text{ref}} = (2 + j4) + (4 - j4) = 6\ \text{k}\Omega \qquad \mathbf{I}_1 = \frac{12\ \text{V}}{6\ \text{k}\Omega} = 2\ \text{mA} $$
+
+**Paso 4.** Para el literal c), vuelve al circuito original y escribe la ecuación de la malla 2. $\mathbf{I}_1$ baja por el primario y entra por su punto. $\mathbf{I}_2$ sube por el secundario y sale por su punto. Una entra y la otra sale: el término mutuo lleva el signo contrario al propio.
+
+$$ j5\ \text{k}\Omega \cdot \mathbf{I}_2 - j4\ \text{k}\Omega \cdot \mathbf{I}_1 - j3\ \text{k}\Omega \cdot \mathbf{I}_2 + 2\ \text{k}\Omega \cdot \mathbf{I}_2 = 0\ \text{V} $$
+
+**Paso 5.** Junta los términos y despeja. Con las impedancias en kiloohmios y las corrientes en miliamperios, cada término sale en voltios.
+
+$$ (2 + j2)\,\mathbf{I}_2 = j4\,\mathbf{I}_1 = j8 \qquad \mathbf{I}_2 = \frac{j8}{2 + j2} = \frac{j8 \cdot (2 - j2)}{2^2 + 2^2} = (2 + j2)\ \text{mA} $$
+
+**Paso 6.** Para el literal d), la fuente. Su voltaje y $\mathbf{I}_1$ están en fase, y la corriente sale por su terminal +, así que entrega potencia.
+
+$$ \frac{1}{2} \cdot 12\ \text{V} \cdot 2\ \text{mA} = 12\ \text{mW} $$
+
+**Paso 7.** Los resistores. Por el de la malla del primario pasa $\mathbf{I}_1$, de 2 mA de amplitud. Por el de carga pasa $\mathbf{I}_2$, con $I_m^2 = 2^2 + 2^2 = 8$, en miliamperios al cuadrado.
+
+$$ \frac{1}{2} \cdot 2\ \text{k}\Omega \cdot (2\ \text{mA})^2 = 4\ \text{mW} \qquad \frac{1}{2} \cdot 2 \cdot 8\ \text{mW} = 8\ \text{mW} $$
+
+**Comprobación.** Los dos resistores absorben $4\ \text{mW} + 8\ \text{mW} = 12\ \text{mW}$, lo que entrega la fuente. Y la parte real de $\mathbf{Z}_{\text{ref}}$, 4 kΩ, absorbe $\dfrac{1}{2} \cdot 4\ \text{k}\Omega \cdot (2\ \text{mA})^2 = 8\ \text{mW}$, lo mismo que el resistor de carga. Coincide.
+
+**Respuesta:** a) $\boxed{\mathbf{Z}_{\text{ref}} = (4 - j4)\ \text{k}\Omega}$ b) $\boxed{\mathbf{I}_1 = 2\ \text{mA}}$ c) $\boxed{\mathbf{I}_2 = (2 + j2)\ \text{mA}}$ d) la fuente entrega $\boxed{12\ \text{mW}}$; el resistor de la malla del primario absorbe $\boxed{4\ \text{mW}}$ y el de carga, $\boxed{8\ \text{mW}}$
+:::
+
+## Resumen
+
+- Desde la fuente, el secundario se ve como una impedancia más en serie con el primario: la impedancia reflejada.
+- $\mathbf{Z}_{\text{ref}} = \dfrac{(\omega M)^2}{\mathbf{Z}_2}$, con $\mathbf{Z}_2$ la impedancia de toda la malla del secundario.
+- La fuente ve $\mathbf{Z}_1 + \mathbf{Z}_{\text{ref}}$, y con eso se calcula $\mathbf{I}_1$ como en un circuito de una malla.
+- No depende de los puntos. Un secundario inductivo se refleja como capacitivo, y al revés.
+- La potencia activa que absorbe la parte real de $\mathbf{Z}_{\text{ref}}$ es la que llega al secundario.

@@ -1,0 +1,197 @@
+# Análisis de varianza de un factor
+
+Tienes tres métodos de ensamble y mides el tiempo de 5 ensamblajes con cada uno. Las medias salen 13, 16 y 13 min. ¿Algún método es distinto, o todo es ruido? Con dos grupos usarías la t de "Diferencia de dos medias con t". Con tres o más, la herramienta es el **análisis de varianza**, ANOVA.
+
+## La idea
+
+¿Por qué no hacer tres pruebas t, A contra B, A contra C y B contra C? Porque cada una tiene su 5 % de falsa alarma, y con tres la probabilidad de que alguna suene sin razón sube a cerca del 14 %. ANOVA hace **una sola** prueba de $H_0$: todas las medias son iguales.
+
+La idea está en el nombre: se compara la variación de los datos en dos partes. La variación **entre grupos** mide cuánto se separan las medias de los grupos. La variación **dentro de los grupos** mide el ruido normal de cada método. Si las medias de verdad son iguales, las dos deberían ser parecidas; si la de entre grupos es mucho mayor, algún grupo es distinto. Ese cociente sigue una F, la de "Cociente de dos varianzas".
+
+![Tiempos de los tres métodos con sus medias](fig-anova-de-un-factor-01.svg)
+
+<!-- FIGURA:
+Tipo: diagrama de puntos por grupo, ancho 340.
+Elementos: eje vertical "tiempo (min)" de 10 a 19 con marcas en 10, 12, 14, 16 y 18. Tres columnas de puntos llenos sobre el eje horizontal, rotuladas "A", "B" y "C". A: puntos en 12, 14, 13, 15 y 11. B: puntos en 15, 17, 16, 18 y 14. C: puntos en 13, 12, 15, 14 y 11. Un segmento horizontal corto en la media de cada grupo: 13 en A, 16 en B, 13 en C. Una línea horizontal discontinua que cruza toda la figura en 14, la media general.
+Valores: medias de grupo 13, 16 y 13; media general 14.
+Flechas: ninguna.
+Etiquetas: "media general 14" sobre la línea discontinua, a la derecha; "13", "16" y "13" junto a cada segmento de media.
+-->
+
+:::analogia
+Tres hornos y varias mediciones de temperatura en cada uno. Si las diferencias entre hornos son del mismo tamaño que el vaivén normal de cada horno, no puedes decir que uno calienta más. Si entre hornos hay mucha más diferencia que dentro de cada uno, sí.
+:::
+
+## Cómo se escribe
+
+Hay $k$ grupos; el grupo $i$ tiene $n_i$ datos y media $\bar{y}_i$. $N$ es el total de datos de todos los grupos (aquí no es el tamaño de una población), y $\bar{y}$ la media general.
+
+**Sumas de cuadrados.**
+
+$$ SC_{trat} = \sum_{i=1}^{k} n_i(\bar{y}_i - \bar{y})^2 \qquad SCE = \sum_{i=1}^{k}\sum_{j=1}^{n_i} (y_{ij} - \bar{y}_i)^2 \qquad SCT = SC_{trat} + SCE $$
+
+$SC_{trat}$ es la variación entre grupos ("tratamientos"); $SCE$, la de dentro (el error); $SCT$, la total, cada dato contra la media general.
+
+**Tabla ANOVA.**
+
+| Fuente | gl | SC | CM | $f_0$ |
+|---|---|---|---|---|
+| Tratamientos | $k - 1$ | $SC_{trat}$ | $SC_{trat}/(k - 1)$ | $CM_{trat}/CME$ |
+| Error | $N - k$ | $SCE$ | $SCE/(N - k)$ | |
+| Total | $N - 1$ | $SCT$ | | |
+
+Se prueba $H_0\!: \mu_1 = \mu_2 = \dots = \mu_k$ contra $H_1$: al menos una media es distinta, y se rechaza si $f_0 > f_{\alpha}(k - 1, N - k)$. Siempre cola derecha.
+
+**Supuestos.** Muestras independientes, poblaciones normales y la misma varianza en todos los grupos.
+
+**Si se rechaza**, ANOVA no dice **cuál** media es distinta. Para eso hay métodos de comparaciones múltiples, como el de Tukey, que quedan fuera de esta lección.
+
+:::idea
+$SCT = SC_{trat} + SCE$. $f_0 = CM_{trat}/CME$ con $k - 1$ y $N - k$ grados de libertad; se rechaza si pasa de $f_{\alpha}(k - 1, N - k)$. Una sola prueba para todas las medias.
+:::
+
+## Ejemplo guiado
+
+**Enunciado.** Tiempos de ensamble, en minutos. A: 12, 14, 13, 15, 11. B: 15, 17, 16, 18, 14. C: 13, 12, 15, 14, 11. Con $\alpha = 0.05$, ¿los tres métodos tienen el mismo tiempo medio?
+
+**Paso 1.** Medias: $\bar{y}_A = 65/5 = 13$, $\bar{y}_B = 80/5 = 16$, $\bar{y}_C = 65/5 = 13$; media general $\bar{y} = 210/15 = 14$.
+
+**Paso 2.** Entre grupos: $SC_{trat} = 5(13 - 14)^2 + 5(16 - 14)^2 + 5(13 - 14)^2 = 5 + 20 + 5 = 30$.
+
+**Paso 3.** Dentro: en A, $1 + 1 + 0 + 4 + 4 = 10$; en B, lo mismo, 10; en C, $0 + 1 + 4 + 1 + 4 = 10$. $SCE = 30$.
+
+**Paso 4.** $k = 3$, $N = 15$: $CM_{trat} = 30/2 = 15$, $CME = 30/12 = 2.5$ y $f_0 = 15/2.5 = 6$.
+
+**Paso 5.** $f_{0.05}(2, 12) = 3.89$. Como $6 > 3.89$, se rechaza $H_0$: al menos un método tiene un tiempo medio distinto.
+
+**Comprobación.** $SCT$ directo, cada dato contra 14: $15 + 30 + 15 = 60 = 30 + 30$. R da `F value` 6 y `Pr(>F)` 0.0156.
+
+**Respuesta:** $\boxed{f_0 = 6 > 3.89}$: se rechaza $H_0$; los tres métodos no tienen el mismo tiempo medio.
+
+## Errores comunes
+
+:::cuidado
+- **Hacer varias pruebas t en lugar de ANOVA.** El error tipo I total sube con cada prueba.
+- **Usar $N - 1$ en el error.** El error tiene $N - k$ grados de libertad; $N - 1$ es el del total.
+- **Concluir cuál grupo es distinto solo con ANOVA.** El rechazo dice que no son todas iguales; para saber cuál, hace falta otro método.
+- **Dividir sumas de cuadrados en lugar de cuadrados medios.** $f_0$ es $CM_{trat}/CME$, no $SC_{trat}/SCE$.
+:::
+
+## En la práctica
+
+:::practica
+En R, los datos van en un vector y los grupos en un `factor`; `summary(aov(y ~ g))` da la tabla. R nombra las columnas `Df` (grados de libertad), `Sum Sq` (SC), `Mean Sq` (CM), `F value` ($f_0$) y `Pr(>F)` (valor p), y a la fila del error la llama `Residuals`. Sin la línea `options(show.signif.stars = FALSE)`, R añade estrellas junto al valor p y una línea `Signif. codes` que las explica; en las evaluaciones suelen aparecer: más estrellas, valor p más pequeño.
+:::
+
+```r
+y <- c(12, 14, 13, 15, 11, 15, 17, 16, 18, 14,
+       13, 12, 15, 14, 11)
+g <- factor(rep(c("A", "B", "C"), each = 5))
+options(show.signif.stars = FALSE)
+summary(aov(y ~ g))
+```
+
+```salida
+            Df Sum Sq Mean Sq F value Pr(>F)
+g            2     30    15.0       6 0.0156
+Residuals   12     30     2.5               
+```
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+Se comparan 4 materiales con 6 probetas de cada uno. Da los grados de libertad de tratamientos, error y total.
+
+:::solucion
+**Paso 1.** $k = 4$ y $N = 24$.
+
+**Paso 2.** Tratamientos $k - 1 = 3$; error $N - k = 20$; total $N - 1 = 23$.
+
+**Comprobación.** $3 + 20 = 23$.
+
+**Respuesta:** $\boxed{3,\ 20 \text{ y } 23}$
+:::
+
+### Ejercicio 2 (nivel 2)
+
+Con los 4 materiales del ejercicio 1 salió $SC_{trat} = 48$ y $SCE = 100$. Completa la tabla ANOVA y decide con $\alpha = 0.05$.
+
+:::solucion
+**Paso 1.** $CM_{trat} = 48/3 = 16$ y $CME = 100/20 = 5$.
+
+**Paso 2.** $f_0 = 16/5 = 3.2$; $SCT = 148$ con 23 grados de libertad.
+
+**Paso 3.** $f_{0.05}(3, 20) = 3.10$. Como $3.2 > 3.10$, se rechaza $H_0$.
+
+**Comprobación.** Pasa por poco: R da `pf(3.2, 3, 20, lower.tail = FALSE)` = 0.04546723, apenas menor que 0.05.
+
+**Respuesta:** $\boxed{f_0 = 3.2 > 3.10}$: se rechaza $H_0$.
+:::
+
+### Ejercicio 3 (nivel 2)
+
+En el ejemplo de los métodos de ensamble, ¿se rechaza $H_0$ con $\alpha = 0.01$? Acota el valor p con la tabla.
+
+:::solucion
+**Paso 1.** $f_{0.01}(2, 12) = 6.93$. Como $6 < 6.93$, no se rechaza con $\alpha = 0.01$.
+
+**Paso 2.** $f_0 = 6$ queda entre $f_{0.05} = 3.89$ y $f_{0.01} = 6.93$: el valor p está entre 0.01 y 0.05.
+
+**Comprobación.** R da 0.0156, dentro de la cota.
+
+**Respuesta:** $\boxed{\text{no se rechaza con } \alpha = 0.01}$; valor p entre 0.01 y 0.05.
+:::
+
+### Ejercicio 4 (nivel 2)
+
+Se midió la resistencia de 4 piezas de cada uno de 3 proveedores. Di qué significan los números de la salida y qué decide con $\alpha = 0.05$.
+
+```r
+r <- c(20, 22, 21, 23, 22, 24, 23, 25, 21, 21, 22, 20)
+p <- factor(rep(c("P1", "P2", "P3"), each = 4))
+options(show.signif.stars = FALSE)
+summary(aov(r ~ p))
+```
+
+```salida
+            Df Sum Sq Mean Sq F value Pr(>F)
+p            2     14   7.000    5.25 0.0308
+Residuals    9     12   1.333               
+```
+
+:::solucion
+**Paso 1.** Fila `p`: 2 grados de libertad ($k - 1$), $SC_{trat} = 14$, $CM_{trat} = 7$. Fila `Residuals`: 9 grados de libertad ($N - k = 12 - 3$), $SCE = 12$, $CME = 1.333$.
+
+**Paso 2.** $f_0 = 7/1.333 = 5.25$ y valor p 0.0308.
+
+**Paso 3.** $0.0308 \le 0.05$: se rechaza $H_0$; al menos un proveedor tiene distinta resistencia media.
+
+**Comprobación.** Con la tabla, $f_{0.05}(2, 9) = 4.26$ y $5.25 > 4.26$.
+
+**Respuesta:** $\boxed{f_0 = 5.25,\ \text{valor p} = 0.0308}$: se rechaza $H_0$.
+:::
+
+### Ejercicio 5 (nivel 3)
+
+Con tres grupos, alguien hace las tres pruebas t por pares, cada una con $\alpha = 0.05$. Si las tres medias son iguales y las pruebas fueran independientes, ¿cuál es la probabilidad de al menos una falsa alarma? ¿Qué pasa con 6 grupos?
+
+:::solucion
+**Paso 1.** Cada prueba no da falsa alarma con probabilidad 0.95. Las tres: $0.95^3 = 0.8574$.
+
+**Paso 2.** Al menos una falsa alarma: $1 - 0.8574 = 0.1426$, casi tres veces el 0.05 que se quería.
+
+**Paso 3.** Con 6 grupos hay $\binom{6}{2} = 15$ pares: $1 - 0.95^{15} = 0.5367$, más de la mitad.
+
+**Comprobación.** En la realidad las pruebas por pares no son independientes (comparten grupos), pero la idea se mantiene: el error crece con el número de pruebas, y ANOVA lo evita con una sola.
+
+**Respuesta:** $\boxed{0.1426}$ con 3 grupos; $0.5367$ con 6.
+:::
+
+## Resumen
+
+- ANOVA prueba $H_0\!: \mu_1 = \dots = \mu_k$ con una sola prueba.
+- $SCT = SC_{trat} + SCE$; $f_0 = CM_{trat}/CME$ con $k - 1$ y $N - k$ grados de libertad, cola derecha.
+- Supuestos: independencia, normalidad y varianzas iguales.
+- Rechazar no dice cuál media es distinta (para eso, Tukey u otro método).
+- En R, `summary(aov(y ~ g))`, con `g` un factor.

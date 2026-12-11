@@ -1,0 +1,265 @@
+# Teorema de Thévenin
+
+Muchas veces solo te interesa un elemento del circuito, el que está conectado entre dos terminales, y quieres saber qué le pasa cuando lo cambias por otro. El teorema de Thévenin te deja guardar todo lo demás en una fuente y un resistor, calculados una sola vez.
+
+## La idea
+
+En "Transformación de fuentes" viste dos cajas cerradas que, desde sus terminales, respondían igual. Aquí la idea va más lejos: un circuito lineal entero, con todas sus fuentes y resistores, responde desde dos de sus terminales igual que una caja muy simple, con una fuente de voltaje y un resistor en serie.
+
+Esa caja simple es el equivalente de Thévenin. Es una forma en serie, como las de "Transformación de fuentes", así que también se puede transformar. De eso trata la lección siguiente.
+
+:::analogia
+Piensa en una pila que ya no está nueva. Por dentro es complicada, pero a ti solo te importa qué le da a lo que le conectes. Puedes imaginarla como una fuente de voltaje con un resistor en serie: cuanta más corriente le pides, más voltaje se queda en ese resistor y menos llega afuera. La pila hace el papel del circuito, y lo que le conectas hace el papel del elemento que te interesa.
+:::
+
+## Cómo se escribe
+
+### El teorema
+
+:::idea
+Desde dos terminales $a$ y $b$, un circuito lineal equivale a una fuente de voltaje $V_{\text{Th}}$ en serie con un resistor $R_{\text{Th}}$. A cualquier cosa que conectes entre $a$ y $b$, el circuito y su equivalente le dan el mismo voltaje y la misma corriente.
+:::
+
+Aquí el teorema se enuncia y se usa. No se demuestra. En cada ejemplo lo vas a comprobar resolviendo el circuito original.
+
+![Arriba, un rectángulo que representa un circuito lineal con terminales a y b; abajo, una fuente de voltaje en serie con un resistor, con terminales a y b](fig-teorema-de-thevenin-01.svg)
+<!-- FIGURA:
+Tipo: dos diagramas apilados, uno debajo del otro, con el signo "=" grande entre los dos, como fija el 04 para un circuito y su equivalente. Mide 340 unidades de ancho. Cada diagrama termina a la derecha en dos terminales sueltos. No lleva flechas ni símbolo del nodo de referencia.
+Elementos: diagrama de arriba: un rectángulo vacío, de línea continua, que representa un circuito cualquiera. No es un elemento de circuito y no lleva nada dibujado dentro, salvo su rótulo. De su lado derecho salen dos cables horizontales, uno cerca de la esquina superior derecha y otro cerca de la esquina inferior derecha. Cada cable termina en un círculo pequeño sin relleno: el de arriba es el terminal a y el de abajo es el terminal b. Entre a y b no hay nada. Diagrama de abajo, el equivalente de Thévenin: a la izquierda, una fuente de voltaje independiente vertical (círculo con el signo + dentro, en su mitad superior, y el signo − dentro, en su mitad inferior). Del extremo superior de la fuente sube un cable corto, gira a la derecha y llega al extremo izquierdo de un resistor horizontal (zigzag). Del extremo derecho del resistor sale un cable horizontal que termina en un círculo pequeño sin relleno: el terminal a. Del extremo inferior de la fuente baja un cable corto, gira a la derecha y sigue en horizontal hasta otro círculo pequeño sin relleno: el terminal b. Entre a y b no hay nada. Los terminales a y b quedan en la misma vertical en los dos diagramas.
+Valores: en el diagrama de abajo, la fuente lleva a su izquierda el rótulo "V_Th" y el resistor lleva debajo el rótulo "R_Th". En los dos, la primera letra es una letra de cantidad y "Th" es un subíndice en texto recto. Ningún elemento lleva valor con número.
+Flechas: ninguna.
+Etiquetas: todas en horizontal. Dentro del rectángulo del diagrama de arriba, centrado, el rótulo "circuito lineal", en dos renglones si no cabe en uno. En cada diagrama, la letra "a" a la derecha del terminal de arriba y la letra "b" a la derecha del terminal de abajo. El signo "=" grande va centrado entre los dos diagramas.
+-->
+
+### El voltaje de Thévenin
+
+$V_{\text{Th}}$ es el voltaje entre $a$ y $b$ cuando no hay nada conectado entre ellos, con el + en $a$. Se llama también voltaje de circuito abierto. Lo calculas en el circuito original con el método que quieras: un divisor, el análisis nodal, la superposición.
+
+Tiene sentido: si al equivalente no le conectas nada, no pasa corriente por $R_{\text{Th}}$, el resistor no tiene voltaje y entre $a$ y $b$ aparece todo $V_{\text{Th}}$.
+
+### La resistencia de Thévenin
+
+$R_{\text{Th}}$ es la resistencia vista desde $a$ y $b$ con todas las fuentes independientes apagadas.
+
+La resistencia vista desde $a$ y $b$ es la resistencia equivalente entre esos dos terminales: la que encontraría lo que conectes ahí. Para calcularla te paras en $a$ y $b$, miras hacia dentro del circuito y combinas los resistores en serie y en paralelo desde ese punto de vista.
+
+Las fuentes se apagan como en "Teorema de superposición": la de voltaje se cambia por un cable y la de corriente por un circuito abierto.
+
+También tiene sentido: si apagas $V_{\text{Th}}$ en el equivalente, queda un cable, y entre $a$ y $b$ solo está $R_{\text{Th}}$.
+
+### Usar el equivalente
+
+Cuando conectas un resistor $R$ entre $a$ y $b$, el equivalente y ese resistor forman un solo lazo. La corriente del resistor es
+
+$$ I = \frac{V_{\text{Th}}}{R_{\text{Th}} + R} $$
+
+- $I$ es la corriente del resistor conectado, en amperios (A).
+- $V_{\text{Th}}$ es el voltaje de Thévenin, en voltios (V).
+- $R_{\text{Th}}$ es la resistencia de Thévenin, en ohmios (Ω).
+- $R$ es la resistencia del resistor conectado entre $a$ y $b$, en ohmios (Ω).
+
+Su voltaje sale con la ley de Ohm. Si cambias el resistor por otro, solo repites esta cuenta. El circuito original no se vuelve a resolver.
+
+### Cuándo vale este camino
+
+Apagar las fuentes y combinar resistores sirve cuando el circuito solo tiene fuentes independientes. Con fuentes dependientes, que no se apagan, $R_{\text{Th}}$ se calcula por otro camino, que verás en la lección "Teorema de Norton".
+
+## Ejemplo guiado
+
+### Ejemplo 1. Un divisor visto desde sus terminales
+
+**Enunciado.** En el circuito de arriba de la figura, $R_1$ es de 4 kΩ y $R_2$ es de 12 kΩ. Calcula su equivalente de Thévenin desde $a$ y $b$. Después calcula la corriente y el voltaje de un resistor de 6 kΩ conectado entre $a$ y $b$, y los de uno de 1.5 kΩ.
+
+![Arriba, una fuente de 12 V con dos resistores y terminales a y b en los extremos del segundo; abajo, su equivalente de Thévenin, de 9 V y 3 kΩ](fig-teorema-de-thevenin-02.svg)
+<!-- FIGURA:
+Tipo: dos circuitos apilados, uno debajo del otro, con el signo "=" grande entre los dos. Mide 340 unidades de ancho. Cada uno termina a la derecha en dos terminales sueltos. No lleva flechas, símbolo del nodo de referencia ni signos de polaridad fuera de las fuentes.
+Elementos: circuito de arriba, el original: un lazo rectangular con tres elementos. En el lado izquierdo, una fuente de voltaje independiente vertical (círculo con el signo + dentro, en su mitad superior, y el signo − dentro, en su mitad inferior). En el lado superior, un resistor horizontal (zigzag), R_1. En el lado derecho, un resistor vertical, R_2. El lado inferior es un cable recto. El extremo superior de la fuente se une, pasando por la esquina superior izquierda, al extremo izquierdo de R_1; el extremo derecho de R_1 llega a la esquina superior derecha, de donde baja el cable hasta el extremo superior de R_2; el extremo inferior de R_2 llega a la esquina inferior derecha y vuelve por el cable inferior al extremo inferior de la fuente. En la esquina superior derecha hay un punto negro de unión, del que sale un cable horizontal hacia la derecha que termina en un círculo pequeño sin relleno: el terminal a. En la esquina inferior derecha hay otro punto negro de unión, del que sale un cable horizontal hacia la derecha que termina en otro círculo pequeño sin relleno: el terminal b. Entre a y b no hay nada. Circuito de abajo, el equivalente: a la izquierda, una fuente de voltaje independiente vertical, dibujada igual. Del extremo superior de la fuente sube un cable corto, gira a la derecha y llega al extremo izquierdo de un resistor horizontal. Del extremo derecho del resistor sale un cable horizontal que termina en un círculo pequeño sin relleno: el terminal a. Del extremo inferior de la fuente baja un cable corto, gira a la derecha y sigue en horizontal hasta otro círculo pequeño sin relleno: el terminal b. Entre a y b no hay nada. Los terminales a y b quedan en la misma vertical en los dos circuitos.
+Valores: circuito de arriba: la fuente lleva a su izquierda el rótulo "12 V"; "R_1" debajo de su resistor; "R_2" a la izquierda de su resistor, a la altura de la mitad del resistor. En los dos, el número es un subíndice. Circuito de abajo: la fuente lleva a su izquierda el rótulo "9 V" y el resistor lleva debajo el rótulo "3 kΩ".
+Flechas: ninguna.
+Etiquetas: todas en horizontal. En cada circuito, la letra "a" a la derecha del terminal de arriba y la letra "b" a la derecha del terminal de abajo. El signo "=" grande va centrado entre los dos circuitos.
+-->
+
+**Paso 1. Calcula el voltaje de Thévenin.** Sin nada entre $a$ y $b$, $R_1$ y $R_2$ están en serie con la fuente. El voltaje entre $a$ y $b$ es el de $R_2$, y sale con un divisor de voltaje. Kiloohmios entre kiloohmios no deja unidad.
+
+$$ V_{\text{Th}} = 12\ \text{V} \cdot \frac{12}{4 + 12} = 9\ \text{V} $$
+
+**Paso 2. Calcula la resistencia de Thévenin.** Apaga la fuente: queda un cable en su lugar. Mira desde $a$ y $b$. De $a$ a $b$ puedes ir por $R_2$, o por $R_1$ y el cable. Los dos resistores quedan entre los mismos dos nodos: están en paralelo.
+
+$$ R_{\text{Th}} = \frac{4 \cdot 12}{4 + 12}\ \text{k}\Omega = 3\ \text{k}\Omega $$
+
+El equivalente es el circuito de abajo de la figura: 9 V en serie con 3 kΩ.
+
+**Paso 3. Conecta el resistor de 6 kΩ.** Voltios entre kiloohmios da miliamperios, y kiloohmios por miliamperios da voltios.
+
+$$ I = \frac{9\ \text{V}}{3\ \text{k}\Omega + 6\ \text{k}\Omega} = 1\ \text{mA} \qquad V = 6\ \text{k}\Omega \cdot 1\ \text{mA} = 6\ \text{V} $$
+
+**Paso 4. Cambia al resistor de 1.5 kΩ.** Solo repites la cuenta.
+
+$$ I = \frac{9\ \text{V}}{3\ \text{k}\Omega + 1.5\ \text{k}\Omega} = 2\ \text{mA} \qquad V = 1.5\ \text{k}\Omega \cdot 2\ \text{mA} = 3\ \text{V} $$
+
+**Comprobación.** Resuelve el circuito original con el resistor de 6 kΩ conectado. Queda en paralelo con $R_2$: $\dfrac{12 \cdot 6}{12 + 6}\ \text{k}\Omega = 4\ \text{k}\Omega$. El divisor de voltaje con $R_1$ da $12\ \text{V} \cdot \dfrac{4}{4 + 4} = 6\ \text{V}$. Coincide con el paso 3.
+
+**Respuesta:** $\boxed{V_{\text{Th}} = 9\ \text{V}}$ y $\boxed{R_{\text{Th}} = 3\ \text{k}\Omega}$. Con 6 kΩ: $\boxed{1\ \text{mA}}$ y $\boxed{6\ \text{V}}$. Con 1.5 kΩ: $\boxed{2\ \text{mA}}$ y $\boxed{3\ \text{V}}$
+
+### Ejemplo 2. Un resistor que no lleva corriente
+
+**Enunciado.** En el circuito de la figura, $R_1$ es de 3 kΩ, $R_2$ es de 6 kΩ y $R_3$ es de 4 kΩ. Calcula el equivalente de Thévenin desde $a$ y $b$ y la corriente de un resistor de 6 kΩ conectado entre $a$ y $b$.
+
+![Un circuito con una fuente de voltaje de 18 V y tres resistores, con terminales a y b a la derecha](fig-teorema-de-thevenin-03.svg)
+<!-- FIGURA:
+Tipo: circuito abierto por la derecha, que termina en dos terminales sueltos. Mide 340 unidades de ancho. Tiene una sola ventana cerrada, la de la izquierda. No lleva flechas, letras de nodos distintas de a y b, símbolo del nodo de referencia ni signos de polaridad fuera de la fuente.
+Elementos: cuatro elementos. A la izquierda, una fuente de voltaje independiente vertical (círculo con el signo + dentro, en su mitad superior, y el signo − dentro, en su mitad inferior). En la línea superior hay dos resistores horizontales (zigzag): R_1 en la mitad izquierda y R_3 en la mitad derecha. En el centro, un resistor vertical, R_2, que va de la línea superior a la línea inferior. La línea inferior es un cable recto, sin elementos. Uniones: el extremo superior de la fuente se une, pasando por la esquina superior izquierda, al extremo izquierdo de R_1. El extremo derecho de R_1 llega a un punto negro de unión en la línea superior, en la misma vertical que R_2. De ese punto sale un tramo hacia abajo, hasta el extremo superior de R_2, y otro hacia la derecha, hasta el extremo izquierdo de R_3. Del extremo derecho de R_3 sale un cable horizontal que termina en un círculo pequeño sin relleno: el terminal a. El extremo inferior de la fuente se une, pasando por la esquina inferior izquierda, al cable inferior, que tiene un punto negro de unión donde llega el extremo inferior de R_2 y sigue hacia la derecha hasta otro círculo pequeño sin relleno, en la misma vertical que el terminal a: el terminal b. Entre a y b no hay nada: no hay lado derecho. Hay dos puntos negros en total, los dos en la misma vertical que R_2.
+Valores: la fuente lleva a su izquierda el rótulo "18 V". "R_1" debajo de su resistor. "R_3" debajo de su resistor. "R_2" a la derecha de su resistor, a la altura de la mitad del resistor. En los tres, el número es un subíndice. Ningún resistor lleva su valor en ohmios en la figura: los valores están en el enunciado.
+Flechas: ninguna.
+Etiquetas: todas en horizontal. La letra "a" a la derecha del terminal de arriba y la letra "b" a la derecha del terminal de abajo.
+-->
+
+**Paso 1. Calcula el voltaje de Thévenin.** Sin nada entre $a$ y $b$, el extremo derecho de $R_3$ queda suelto. Por $R_3$ no pasa corriente y, por la ley de Ohm, no tiene voltaje. Entonces el terminal $a$ está al mismo voltaje que el extremo de arriba de $R_2$, y el voltaje entre $a$ y $b$ es el de $R_2$. $R_1$ y $R_2$ forman un divisor de voltaje.
+
+$$ V_{\text{Th}} = 18\ \text{V} \cdot \frac{6}{3 + 6} = 12\ \text{V} $$
+
+**Paso 2. Calcula la resistencia de Thévenin.** Apaga la fuente, como en la figura siguiente. Mira desde $a$ y $b$. Entrando por $a$ pasas por $R_3$. Después el camino se abre en dos, $R_2$ y $R_1$ con el cable, que llegan los dos al nodo de $b$. $R_1$ y $R_2$ están en paralelo, y ese paralelo está en serie con $R_3$.
+
+$$ \frac{3 \cdot 6}{3 + 6}\ \text{k}\Omega = 2\ \text{k}\Omega \qquad R_{\text{Th}} = 2\ \text{k}\Omega + 4\ \text{k}\Omega = 6\ \text{k}\Omega $$
+
+$R_3$ no contó para $V_{\text{Th}}$ y sí cuenta para $R_{\text{Th}}$. No es una contradicción. $V_{\text{Th}}$ se calcula sin nada conectado, y entonces por $R_3$ no pasa corriente. $R_{\text{Th}}$ dice qué encuentra lo que conectes, y la corriente de lo que conectes tiene que pasar por $R_3$.
+
+![El circuito anterior con la fuente apagada: un cable en el lugar de la fuente](fig-teorema-de-thevenin-04.svg)
+<!-- FIGURA:
+Tipo: el circuito de fig-teorema-de-thevenin-03.svg con la fuente de voltaje apagada. Mide 340 unidades de ancho. Tiene el mismo tamaño y los resistores están en la misma posición. Lleva un rótulo corto encima. No lleva flechas, símbolo del nodo de referencia ni signos de polaridad.
+Elementos: igual que fig-teorema-de-thevenin-03.svg, con R_1, R_2 y R_3 en su sitio, los mismos dos puntos negros y los mismos terminales a y b, salvo que la fuente de voltaje no está. En su lugar hay un cable recto vertical que une la esquina superior izquierda con la esquina inferior izquierda, sin ningún símbolo.
+Valores: "R_1" debajo de su resistor. "R_3" debajo de su resistor. "R_2" a la derecha de su resistor, a la altura de la mitad del resistor. En los tres, el número es un subíndice. Ningún resistor lleva su valor en ohmios.
+Flechas: ninguna.
+Etiquetas: todas en horizontal. Encima del circuito, el rótulo "fuente apagada". La letra "a" a la derecha del terminal de arriba y la letra "b" a la derecha del terminal de abajo.
+-->
+
+**Paso 3. Conecta el resistor de 6 kΩ.**
+
+$$ I = \frac{12\ \text{V}}{6\ \text{k}\Omega + 6\ \text{k}\Omega} = 1\ \text{mA} $$
+
+**Comprobación.** Resuelve el circuito original con el resistor de 6 kΩ conectado. Está en serie con $R_3$: 10 kΩ. Eso queda en paralelo con $R_2$: $\dfrac{10 \cdot 6}{10 + 6}\ \text{k}\Omega = 3.75\ \text{k}\Omega$. El divisor de voltaje con $R_1$ da el voltaje de $R_2$: $18\ \text{V} \cdot \dfrac{3.75}{3 + 3.75} = 10\ \text{V}$. Ese voltaje está sobre los 10 kΩ: $\dfrac{10\ \text{V}}{10\ \text{k}\Omega} = 1\ \text{mA}$. Coincide.
+
+**Respuesta:** $\boxed{V_{\text{Th}} = 12\ \text{V}}$, $\boxed{R_{\text{Th}} = 6\ \text{k}\Omega}$ y $\boxed{I = 1\ \text{mA}}$
+
+## Errores comunes
+
+:::cuidado
+- **Calcular $V_{\text{Th}}$ con algo conectado entre $a$ y $b$.** Es el voltaje con los terminales sin nada.
+- **Calcular $R_{\text{Th}}$ sin apagar las fuentes, o apagarlas al revés.** La de voltaje es un cable y la de corriente un circuito abierto.
+- **Mirar desde la fuente.** $R_{\text{Th}}$ se mira desde $a$ y $b$. Dos resistores que desde la fuente están en serie pueden estar en paralelo desde los terminales.
+- **Darle voltaje a un resistor sin corriente.** Un resistor con un extremo suelto no cambia $V_{\text{Th}}$.
+- **Dejar fuera de $R_{\text{Th}}$ ese mismo resistor.** Para $R_{\text{Th}}$ sí cuenta.
+- **Calcular potencias de dentro con el equivalente.** Solo vale de los terminales hacia fuera, igual que una transformación de fuentes.
+:::
+
+## En la práctica
+
+:::practica
+El equivalente de Thévenin resume en dos números cómo se porta un circuito desde un par de terminales: el voltaje que da sin nada conectado y cuánto baja ese voltaje cuando le pides corriente. Es una manera habitual de describir una fuente que no es ideal.
+
+Es útil sobre todo cuando lo que conectas va a cambiar. Calculas el equivalente una vez y pruebas todos los resistores que quieras con una división.
+
+En la lección siguiente verás el teorema de Norton, que hace lo mismo con una fuente de corriente.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+El equivalente de Thévenin de un circuito desde sus terminales $a$ y $b$ es de 9 V y 1 kΩ. Calcula la corriente y el voltaje de un resistor conectado entre $a$ y $b$ si es de:
+
+a) 2 kΩ
+
+b) 8 kΩ
+
+:::solucion
+**Paso 1.** Para el literal a), el resistor queda en un lazo con la fuente de 9 V y el resistor de 1 kΩ.
+
+$$ I = \frac{9\ \text{V}}{1\ \text{k}\Omega + 2\ \text{k}\Omega} = 3\ \text{mA} \qquad V = 2\ \text{k}\Omega \cdot 3\ \text{mA} = 6\ \text{V} $$
+
+**Paso 2.** Para el literal b), repite la cuenta.
+
+$$ I = \frac{9\ \text{V}}{1\ \text{k}\Omega + 8\ \text{k}\Omega} = 1\ \text{mA} \qquad V = 8\ \text{k}\Omega \cdot 1\ \text{mA} = 8\ \text{V} $$
+
+**Comprobación.** Con la ley de voltajes de Kirchhoff (LVK) en el lazo, el voltaje de $R_{\text{Th}}$ más el del resistor conectado debe dar 9 V. En a), $1\ \text{k}\Omega \cdot 3\ \text{mA} = 3\ \text{V}$, y $3\ \text{V} + 6\ \text{V} = 9\ \text{V}$. En b), $1\ \text{k}\Omega \cdot 1\ \text{mA} = 1\ \text{V}$, y $1\ \text{V} + 8\ \text{V} = 9\ \text{V}$.
+
+**Respuesta:** a) $\boxed{3\ \text{mA}}$ y $\boxed{6\ \text{V}}$ b) $\boxed{1\ \text{mA}}$ y $\boxed{8\ \text{V}}$
+:::
+
+### Ejercicio 2 (nivel 2)
+
+En el circuito de la figura, la fuente es de 30 V, $R_1$ es de 10 kΩ y $R_2$ es de 15 kΩ. Calcula el equivalente de Thévenin desde $a$ y $b$, y la corriente y el voltaje de un resistor de 3 kΩ conectado entre $a$ y $b$.
+
+![Una fuente de voltaje de 30 V con dos resistores y terminales a y b en los extremos del segundo](fig-teorema-de-thevenin-e2.svg)
+<!-- FIGURA:
+Tipo: circuito de un lazo rectangular con dos terminales sueltos a la derecha. Mide 340 unidades de ancho. No lleva flechas, símbolo del nodo de referencia ni signos de polaridad fuera de la fuente.
+Elementos: tres elementos. En el lado izquierdo, una fuente de voltaje independiente vertical (círculo con el signo + dentro, en su mitad superior, y el signo − dentro, en su mitad inferior). En el lado superior, un resistor horizontal (zigzag), R_1. En el lado derecho, un resistor vertical, R_2. El lado inferior es un cable recto. El extremo superior de la fuente se une, pasando por la esquina superior izquierda, al extremo izquierdo de R_1; el extremo derecho de R_1 llega a la esquina superior derecha, de donde baja el cable hasta el extremo superior de R_2; el extremo inferior de R_2 llega a la esquina inferior derecha y vuelve por el cable inferior al extremo inferior de la fuente. En la esquina superior derecha hay un punto negro de unión, del que sale un cable horizontal hacia la derecha que termina en un círculo pequeño sin relleno: el terminal a. En la esquina inferior derecha hay otro punto negro de unión, del que sale un cable horizontal hacia la derecha que termina en otro círculo pequeño sin relleno: el terminal b. Entre a y b no hay nada.
+Valores: la fuente lleva a su izquierda el rótulo "30 V". "R_1" debajo de su resistor. "R_2" a la izquierda de su resistor, a la altura de la mitad del resistor. En los dos, el número es un subíndice. Ningún resistor lleva su valor en ohmios en la figura: los valores están en el enunciado.
+Flechas: ninguna.
+Etiquetas: todas en horizontal. La letra "a" a la derecha del terminal de arriba y la letra "b" a la derecha del terminal de abajo.
+-->
+
+:::solucion
+**Paso 1.** Calcula el voltaje de Thévenin. Sin nada entre $a$ y $b$, es el voltaje de $R_2$ en el divisor.
+
+$$ V_{\text{Th}} = 30\ \text{V} \cdot \frac{15}{10 + 15} = 18\ \text{V} $$
+
+**Paso 2.** Calcula la resistencia de Thévenin. Con la fuente cambiada por un cable, $R_1$ y $R_2$ quedan en paralelo desde $a$ y $b$.
+
+$$ R_{\text{Th}} = \frac{10 \cdot 15}{10 + 15}\ \text{k}\Omega = 6\ \text{k}\Omega $$
+
+**Paso 3.** Conecta el resistor de 3 kΩ.
+
+$$ I = \frac{18\ \text{V}}{6\ \text{k}\Omega + 3\ \text{k}\Omega} = 2\ \text{mA} \qquad V = 3\ \text{k}\Omega \cdot 2\ \text{mA} = 6\ \text{V} $$
+
+**Comprobación.** En el circuito original, el resistor de 3 kΩ queda en paralelo con $R_2$: $\dfrac{15 \cdot 3}{15 + 3}\ \text{k}\Omega = 2.5\ \text{k}\Omega$. El divisor con $R_1$ da $30\ \text{V} \cdot \dfrac{2.5}{10 + 2.5} = 6\ \text{V}$. Coincide.
+
+**Respuesta:** $\boxed{V_{\text{Th}} = 18\ \text{V}}$ y $\boxed{R_{\text{Th}} = 6\ \text{k}\Omega}$. Con 3 kΩ: $\boxed{2\ \text{mA}}$ y $\boxed{6\ \text{V}}$
+:::
+
+### Ejercicio 3 (nivel 3)
+
+En el circuito de la figura, la fuente de voltaje es de 12 V, la fuente de corriente es de 3 mA, $R_1$ es de 6 kΩ y $R_2$ es de 3 kΩ. Calcula el equivalente de Thévenin desde $a$ y $b$, y la corriente y el voltaje de un resistor de 3 kΩ conectado entre $a$ y $b$.
+
+![Un circuito con una fuente de voltaje de 12 V, dos resistores y una fuente de corriente de 3 mA con la flecha hacia arriba, con terminales a y b a la derecha](fig-teorema-de-thevenin-e3.svg)
+<!-- FIGURA:
+Tipo: circuito rectangular con dos ventanas y dos terminales sueltos a la derecha. Mide 340 unidades de ancho. No lleva flechas encima de los cables, arcos de corriente de malla, símbolo del nodo de referencia ni signos de polaridad fuera de la fuente de voltaje.
+Elementos: cuatro elementos. En el lado izquierdo del rectángulo, una fuente de voltaje independiente vertical (círculo con el signo + dentro, en su mitad superior, y el signo − dentro, en su mitad inferior). En el lado superior, un solo resistor horizontal (zigzag), R_1, en la mitad izquierda; la mitad derecha del lado superior es cable recto, sin elementos. En el centro, un resistor vertical, R_2, que va del lado superior al lado inferior y divide el rectángulo en dos ventanas. En el lado derecho del rectángulo, una fuente de corriente independiente vertical (círculo con una flecha dentro). El lado inferior es un cable recto, sin elementos. Uniones: el extremo superior de la fuente de voltaje se une, pasando por la esquina superior izquierda, al extremo izquierdo de R_1. El extremo derecho de R_1 llega a un punto negro de unión en el lado superior, en la misma vertical que R_2. De ese punto sale un tramo hacia abajo, hasta el extremo superior de R_2, y otro hacia la derecha, hasta la esquina superior derecha, de donde baja el cable hasta el extremo superior de la fuente de corriente. Los extremos inferiores de las dos fuentes y de R_2 se unen por el cable inferior, que tiene un punto negro de unión donde llega R_2. En la esquina superior derecha hay un punto negro de unión, del que sale un cable horizontal hacia la derecha que termina en un círculo pequeño sin relleno: el terminal a. En la esquina inferior derecha hay otro punto negro de unión, del que sale un cable horizontal hacia la derecha que termina en otro círculo pequeño sin relleno: el terminal b. Entre a y b no hay nada. Hay cuatro puntos negros en total: dos en la misma vertical que R_2 y dos en las esquinas del lado derecho.
+Valores: la fuente de voltaje lleva a su izquierda el rótulo "12 V". La fuente de corriente lleva a su izquierda el rótulo "3 mA", dentro de la ventana derecha, para no chocar con los terminales. "R_1" debajo de su resistor. "R_2" a la izquierda de su resistor, a la altura de la mitad del resistor. En los dos resistores, el número es un subíndice. Ningún resistor lleva su valor en ohmios en la figura: los valores están en el enunciado.
+Flechas: solo la que va dentro del círculo de la fuente de corriente. Es vertical y apunta hacia arriba.
+Etiquetas: todas en horizontal. La letra "a" a la derecha del terminal de arriba y la letra "b" a la derecha del terminal de abajo.
+-->
+
+:::solucion
+**Paso 1.** Calcula el voltaje de Thévenin. Sin nada entre $a$ y $b$, es el voltaje del nodo de arriba de $R_2$, con el + arriba. Hay dos fuentes: usa la superposición. Con solo la fuente de 12 V, la de corriente queda abierta y hay un divisor: $12\ \text{V} \cdot \dfrac{3}{6 + 3} = 4\ \text{V}$. Con solo la fuente de 3 mA, la de voltaje queda como un cable, $R_1$ y $R_2$ quedan en paralelo, $\dfrac{6 \cdot 3}{6 + 3}\ \text{k}\Omega = 2\ \text{k}\Omega$, y el voltaje es $2\ \text{k}\Omega \cdot 3\ \text{mA} = 6\ \text{V}$.
+
+$$ V_{\text{Th}} = 4\ \text{V} + 6\ \text{V} = 10\ \text{V} $$
+
+**Paso 2.** Calcula la resistencia de Thévenin. Apaga las dos fuentes: un cable en el lugar de la de voltaje y un circuito abierto en el lugar de la de corriente. Desde $a$ y $b$ quedan $R_1$ y $R_2$ en paralelo.
+
+$$ R_{\text{Th}} = \frac{6 \cdot 3}{6 + 3}\ \text{k}\Omega = 2\ \text{k}\Omega $$
+
+**Paso 3.** Conecta el resistor de 3 kΩ.
+
+$$ I = \frac{10\ \text{V}}{2\ \text{k}\Omega + 3\ \text{k}\Omega} = 2\ \text{mA} \qquad V = 3\ \text{k}\Omega \cdot 2\ \text{mA} = 6\ \text{V} $$
+
+**Comprobación.** Con el análisis nodal en el circuito original, con el resistor de 3 kΩ conectado. El nodo de arriba es la única incógnita, $V$. Llegan $R_1$, que tiene al otro lado los 12 V, $R_2$, el resistor de 3 kΩ y la fuente de 3 mA, cuya flecha entra.
+
+$$ \frac{V - 12\ \text{V}}{6\ \text{k}\Omega} + \frac{V}{3\ \text{k}\Omega} + \frac{V}{3\ \text{k}\Omega} - 3\ \text{mA} = 0\ \text{mA} $$
+
+Solo con los números, multiplica todo por 6:
+
+$$ (V - 12) + 2\,V + 2\,V - 18 = 0 \qquad 5\,V = 30 \qquad V = 6\ \text{V} $$
+
+Coincide.
+
+**Respuesta:** $\boxed{V_{\text{Th}} = 10\ \text{V}}$ y $\boxed{R_{\text{Th}} = 2\ \text{k}\Omega}$. Con 3 kΩ: $\boxed{2\ \text{mA}}$ y $\boxed{6\ \text{V}}$
+:::
+
+## Resumen
+
+- Desde dos terminales, un circuito lineal equivale a una fuente $V_{\text{Th}}$ en serie con un resistor $R_{\text{Th}}$.
+- $V_{\text{Th}}$ es el voltaje entre $a$ y $b$ sin nada conectado.
+- $R_{\text{Th}}$ es la resistencia vista desde $a$ y $b$ con las fuentes independientes apagadas.
+- Con un resistor $R$ conectado, su corriente es $V_{\text{Th}}$ entre $R_{\text{Th}} + R$.
+- El equivalente solo vale de los terminales hacia fuera.

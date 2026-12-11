@@ -1,0 +1,171 @@
+# Campo de un conductor recto
+
+En la lección anterior viste el campo de un trozo pequeño de corriente. Un alambre recto es una fila de trozos, y su campo es la suma de todos. En esta lección haces esa suma con una integral, igual que hiciste con la varilla cargada, y llegas a una de las fórmulas más usadas del magnetismo.
+
+## La idea
+
+Toma un alambre recto con corriente y un punto P a su lado. Cada trozo del alambre crea en P un campo, y todos apuntan hacia el mismo lado: con la corriente hacia la derecha y P arriba del alambre, todos salen del papel. Por eso los tamaños se suman directamente, sin componentes que se cancelen.
+
+Los trozos cercanos a P aportan mucho; los lejanos, poco, porque están más lejos y además casi en la recta del alambre, donde el seno es pequeño. Si el alambre es muy largo, los trozos de las puntas casi no aportan y el resultado deja de depender del largo.
+
+Las líneas de campo de un alambre largo son círculos alrededor de él. El sentido lo da la mano derecha: el pulgar en el sentido de la corriente y los dedos doblados dan el sentido de giro.
+
+:::analogia
+Es como el remolino que deja una cuchara al revolver una taza de café, pero al revés: aquí la corriente es el eje, y el campo da vueltas a su alrededor como el café alrededor de la cuchara.
+:::
+
+![Tramo recto de alambre, un trozo dx y el punto P](fig-campo-de-un-conductor-recto-01.svg)
+<!-- FIGURA:
+Tipo: ilustración, ancho 340.
+Elementos: un segmento horizontal continuo de 240 unidades, el tramo de alambre, con su centro O marcado con un punto pequeño. Un punto negro pequeño P a 70 unidades encima de O. Una línea punteada vertical de O a P. Un trozo pequeño del alambre, a la derecha de O, resaltado con dos marcas cortas en sus extremos. Una recta punteada desde ese trozo hasta P. En P, un círculo pequeño con un punto dentro, para el campo que sale del papel. Cotas punteadas con marca corta en cada extremo: una bajo el alambre de O hasta el trozo, otra bajo el alambre de O hasta el extremo derecho.
+Valores: ninguno.
+Flechas: flecha de corriente sobre el alambre, a la izquierda de O, hacia la derecha.
+Etiquetas: "I" junto a la flecha de corriente, "O" bajo el punto O, "P" junto a P, "a" junto a la línea vertical, "r" junto a la recta del trozo a P, "dx" sobre el trozo, "x" junto a la cota corta, "L" junto a la cota larga, "dB saliendo" junto al círculo de P.
+-->
+
+## Cómo se escribe
+
+### La integral
+
+Pon el alambre sobre el eje $x$, de $-L$ a $L$, y el punto P a una distancia $a$ del centro, en la perpendicular. Un trozo $dx$ en la posición $x$ está a $r = \sqrt{x^2 + a^2}$ de P, y el seno del ángulo entre la corriente y la recta del trozo a P es $\dfrac{a}{r}$. Por la lección anterior:
+
+$$ dB = \frac{\mu_0}{4\pi}\,\frac{I\,dx}{r^2}\,\frac{a}{r} = \frac{\mu_0 I a}{4\pi}\,\frac{dx}{(x^2 + a^2)^{3/2}} $$
+
+La integral es de tabla, la misma de la lección "Campo de una varilla cargada", y se resuelve en la lección "Sustitución trigonométrica" de Cálculo de una variable:
+
+$$ \int \frac{dx}{(x^2 + a^2)^{3/2}} = \frac{x}{a^2\sqrt{x^2 + a^2}} + C $$
+
+Sumando de $-L$ a $L$:
+
+$$ B = \frac{\mu_0 I a}{4\pi}\,\frac{x}{a^2\sqrt{x^2 + a^2}}\Big|_{-L}^{L} = \frac{\mu_0 I}{2\pi a}\,\frac{L}{\sqrt{L^2 + a^2}} $$
+
+### Alambre muy largo
+
+Si $L$ es mucho mayor que $a$, $\dfrac{L}{\sqrt{L^2 + a^2}}$ se acerca a 1, y queda la fórmula del alambre largo, que se escribe con $r$ para la distancia al alambre:
+
+$$ B = \frac{\mu_0 I}{2\pi r} $$
+
+Con $\dfrac{\mu_0}{2\pi} = 2 \times 10^{-7}$ T·m/A, el cálculo es directo.
+
+:::idea
+Un tramo recto de largo $2L$ crea en su perpendicular central $B = \dfrac{\mu_0 I}{2\pi a}\dfrac{L}{\sqrt{L^2 + a^2}}$. Un alambre muy largo crea $B = \dfrac{\mu_0 I}{2\pi r}$, en círculos alrededor de él según la mano derecha.
+:::
+
+![Líneas de campo circulares alrededor de un alambre largo, con la mano derecha](fig-campo-de-un-conductor-recto-02.svg)
+<!-- FIGURA:
+Tipo: ilustración, ancho 340.
+Elementos: vista de frente, con el alambre perpendicular al papel: un círculo pequeño con un punto dentro en el centro, para la corriente que sale del papel. Alrededor, tres círculos continuos concéntricos, de radios 30, 60 y 90, para las líneas de campo. Un punto negro pequeño P sobre el círculo de radio 60, a la derecha del centro.
+Valores: ninguno.
+Flechas: cada círculo lleva una punta de flecha en sentido antihorario. En P, una flecha discontinua con punta abierta hacia arriba, tangente al círculo, para el campo.
+Etiquetas: "I saliendo" junto al alambre, "B" junto a la flecha de P, "r" junto a un radio punteado desde el centro hasta P.
+-->
+
+## Ejemplo guiado
+
+**Enunciado.** Un alambre lleva 5 A. ¿Qué campo crea a 2 cm si es muy largo? ¿Y si es un tramo de 10 cm y el punto está a 2 cm de su centro, en la perpendicular?
+
+**Paso 1. Muy largo.** $B = \dfrac{\mu_0 I}{2\pi r} = (2 \times 10^{-7})\dfrac{5}{0.02} = 5 \times 10^{-5}$ T.
+
+**Paso 2. Tramo de 10 cm.** $L = 0.05$ m y $a = 0.02$ m: $\sqrt{L^2 + a^2} = \sqrt{0.0025 + 0.0004} = 0.05385$ m.
+
+**Paso 3.** $B = (5 \times 10^{-5})\dfrac{0.05}{0.05385} = (5 \times 10^{-5})(0.9285) = 4.642 \times 10^{-5}$ T.
+
+**Comprobación.** El tramo da un poco menos que el alambre largo, porque le faltan los trozos de las puntas. Y la razón $\dfrac{L}{\sqrt{L^2 + a^2}}$ está entre 0 y 1, como debe.
+
+**Respuesta:** $\boxed{\text{muy largo: } 50\ \mu\text{T};\ \text{tramo de 10 cm: } 46.4\ \mu\text{T}}$
+
+## Errores comunes
+
+:::cuidado
+- **Usar $\dfrac{\mu_0}{4\pi}$ en la fórmula del alambre largo.** Es $\dfrac{\mu_0}{2\pi}$: la integral de los dos lados aporta el doble.
+- **Poner el campo apuntando hacia el alambre.** Es tangente a círculos alrededor de él.
+- **Usar la fórmula del alambre largo para un tramo corto.** Vale solo si el tramo es mucho más largo que la distancia al punto.
+- **Sumar campos de dos alambres sin mirar el sentido.** Cada uno gira según su corriente; en un punto pueden sumarse o restarse.
+:::
+
+## En la práctica
+
+:::practica
+Por los cables de una casa pasan unos pocos amperios, y a un centímetro el campo es de decenas de microtesla, del orden del de la Tierra. Por eso una brújula junto a un cable con mucha corriente puede marcar mal. Los cables de un aparato llevan la ida y la vuelta juntas: sus campos son opuestos y casi se cancelan.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+¿A qué distancia de un alambre largo con 10 A el campo vale 1 mT?
+
+:::solucion
+**Paso 1.** $r = \dfrac{\mu_0 I}{2\pi B} = (2 \times 10^{-7})\dfrac{10}{10^{-3}} = 2 \times 10^{-3}$ m.
+
+**Comprobación.** $(2 \times 10^{-7})\dfrac{10}{0.002} = 10^{-3}$ T.
+
+**Respuesta:** $\boxed{r = 2\ \text{mm}}$
+:::
+
+### Ejercicio 2 (nivel 2)
+
+Dos alambres largos y paralelos están a 4 cm, con 10 A cada uno en sentidos opuestos. ¿Qué campo hay en el punto medio?
+
+:::solucion
+**Paso 1. Cada uno.** A 2 cm: $(2 \times 10^{-7})\dfrac{10}{0.02} = 10^{-4}$ T.
+
+**Paso 2. Sentidos.** Con la mano derecha, el campo de uno en el punto medio apunta, por ejemplo, saliendo del papel. El otro tiene la corriente al revés y está del otro lado del punto: las dos cosas cambian el sentido, así que también sale. Se suman.
+
+**Paso 3.** $B = 2 \times 10^{-4}$ T.
+
+**Comprobación.** Con corrientes opuestas, entre los alambres los campos se refuerzan: el punto medio tiene más campo que cualquiera de los dos solo.
+
+**Respuesta:** $\boxed{B = 200\ \mu\text{T}}$
+:::
+
+### Ejercicio 3 (nivel 2)
+
+Repite el ejercicio anterior con las dos corrientes en el mismo sentido.
+
+:::solucion
+**Paso 1.** Cada alambre aporta $10^{-4}$ T en el punto medio.
+
+**Paso 2.** Ahora solo cambia el lado: los dos campos son opuestos y se cancelan.
+
+**Comprobación.** Por simetría, en el punto medio no hay ninguna dirección preferida que no se invierta al intercambiar los alambres: el campo tiene que ser cero.
+
+**Respuesta:** $\boxed{B = 0}$
+:::
+
+### Ejercicio 4 (nivel 2)
+
+Un alambre empieza en un punto O y sigue en línea recta muy lejos, con 4 A. ¿Qué campo hay en un punto P a 1 cm de O, en la perpendicular al alambre que pasa por O?
+
+:::solucion
+**Paso 1.** Es la misma integral, ahora de $0$ a un $L$ muy grande: $B = \dfrac{\mu_0 I a}{4\pi}\,\dfrac{x}{a^2\sqrt{x^2 + a^2}}\Big|_0^L$.
+
+**Paso 2.** Con $L$ muy grande, el valor en $L$ es casi $\dfrac{1}{a^2}$, y en 0 es 0: $B = \dfrac{\mu_0 I}{4\pi a} = 10^{-7}\dfrac{4}{0.01} = 4 \times 10^{-5}$ T.
+
+**Comprobación.** Es la mitad del alambre largo completo, $(2 \times 10^{-7})\dfrac{4}{0.01} = 8 \times 10^{-5}$ T: falta la otra mitad, que aportaría lo mismo.
+
+**Respuesta:** $\boxed{B = 40\ \mu\text{T}}$
+:::
+
+### Ejercicio 5 (nivel 3)
+
+Una espira cuadrada de 10 cm de lado lleva 2 A. ¿Qué campo hay en su centro?
+
+:::solucion
+**Paso 1. Un lado.** Es un tramo de $2L = 10$ cm, con el centro a $a = 5$ cm en su perpendicular central: $\sqrt{L^2 + a^2} = \sqrt{0.0025 + 0.0025} = 0.07071$ m.
+
+**Paso 2.** $B_1 = \dfrac{\mu_0 I}{2\pi a}\dfrac{L}{\sqrt{L^2 + a^2}} = (2 \times 10^{-7})\dfrac{2}{0.05}\cdot\dfrac{0.05}{0.07071} = (8 \times 10^{-6})(0.7071) = 5.657 \times 10^{-6}$ T.
+
+**Paso 3. Los cuatro lados.** Con la mano derecha, los cuatro dan campo hacia el mismo lado en el centro: $B = 4(5.657 \times 10^{-6}) = 2.263 \times 10^{-5}$ T.
+
+**Comprobación.** Una espira circular con la misma corriente y radio 5 cm, que verás en la lección "Campo de una espira circular", da $\dfrac{\mu_0 I}{2R} = \dfrac{(1.257 \times 10^{-6})(2)}{0.1} = 2.514 \times 10^{-5}$ T, tiene un campo parecido y un poco mayor, porque toda ella está a 5 cm del centro y el cuadrado tiene las esquinas más lejos.
+
+**Respuesta:** $\boxed{B = 22.6\ \mu\text{T}}$
+:::
+
+## Resumen
+
+- El campo de un alambre recto es la suma con integral de los campos de sus trozos.
+- Tramo de largo $2L$, en su perpendicular central: $B = \dfrac{\mu_0 I}{2\pi a}\dfrac{L}{\sqrt{L^2 + a^2}}$.
+- Alambre muy largo: $B = \dfrac{\mu_0 I}{2\pi r}$, con $\dfrac{\mu_0}{2\pi} = 2 \times 10^{-7}$ T·m/A.
+- Las líneas son círculos alrededor del alambre, con el sentido de la mano derecha.

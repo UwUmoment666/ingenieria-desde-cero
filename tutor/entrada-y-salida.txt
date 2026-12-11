@@ -1,0 +1,257 @@
+# Entrada y salida: input y print
+
+Hasta aquí los datos estaban escritos dentro del programa. En esta lección aprendes a pedírselos a quien lo usa, con `input`, y a mostrar varios valores en una sola línea con `print`.
+
+## La idea
+
+Un programa útil conversa: pide datos, hace algo con ellos y muestra el resultado. Lo que entra es la **entrada** y lo que sale, la **salida**. `input` se encarga de la entrada y `print`, de la salida.
+
+:::analogia
+Es como un cajero automático: te muestra un mensaje ("Escribe el monto"), espera a que escribas y presiones Enter, y después te muestra el resultado.
+:::
+
+## Cómo se escribe
+
+```python
+variable = input("mensaje")
+```
+
+`input` muestra el mensaje, espera a que el usuario escriba algo y presione Enter, y **devuelve lo escrito como una cadena** de texto, aunque sea un número. Esa cadena se guarda en la variable.
+
+**Varios valores en un `print`.** Si separas los valores con comas, `print` los muestra en la misma línea, con un espacio entre cada dos:
+
+```python
+print(valor1, valor2, valor3)
+```
+
+Dos opciones cambian ese comportamiento:
+
+- `sep="..."` cambia el espacio entre valores por el texto que pongas.
+- `end="..."` cambia el salto de línea del final. Con `end=""`, el siguiente `print` sigue en la misma línea.
+
+**Unir textos con `+`.** Dos cadenas se pegan con `+`, sin espacio: `"Hola" + "Ana"` da `HolaAna`.
+
+:::idea
+`input("mensaje")` pide un dato y lo devuelve siempre como cadena. `print` muestra varios valores separados por comas; `sep` cambia el separador y `end` lo que va al final.
+:::
+
+## Ejemplo guiado
+
+**Enunciado.** Escribe un programa que pida el nombre y la carrera de un estudiante y responda con una línea como `Hola Ana, estudias Electricidad`. Pruébalo escribiendo Ana y Electricidad.
+
+**Paso 1. Pedir los datos.** Un `input` para cada uno, con un mensaje claro:
+
+```python
+nombre = input("Escribe tu nombre: ")
+carrera = input("Escribe tu carrera: ")
+```
+
+El espacio al final del mensaje separa lo que escribe el usuario.
+
+**Paso 2. La respuesta.** La coma tiene que ir pegada al nombre. Con `print("Hola", nombre, ",", ...)` saldría `Ana ,`, con un espacio de más. Se pega con `+`: `nombre + ","`. El programa completo:
+
+```python
+nombre = input("Escribe tu nombre: ")
+carrera = input("Escribe tu carrera: ")
+print("Hola", nombre + ",", "estudias", carrera)
+```
+
+Si escribes Ana y Electricidad:
+
+```salida
+Escribe tu nombre: Ana
+Escribe tu carrera: Electricidad
+Hola Ana, estudias Electricidad
+```
+
+**Comprobación.** Con Luis y Mecatrónica, la última línea es `Hola Luis, estudias Mecatrónica`: el programa sirve para cualquier dato.
+
+```python
+nombre = input("Escribe tu nombre: ")
+carrera = input("Escribe tu carrera: ")
+print("Hola", nombre + ",", "estudias", carrera)
+```
+
+```salida
+Escribe tu nombre: Luis
+Escribe tu carrera: Mecatrónica
+Hola Luis, estudias Mecatrónica
+```
+
+**Respuesta:** el programa de tres líneas del paso 2.
+
+## Errores comunes
+
+:::cuidado
+- **Sumar con lo que da `input`.** Si el usuario escribe 7, `input` devuelve el texto `"7"`, no el número. `"7" + 1` es un error y `"7" + "7"` da `77`. La lección siguiente muestra cómo pasarlo a número.
+- **Olvidar el espacio al final del mensaje.** Sin él, lo que escribe el usuario queda pegado: `Escribe tu nombre:Ana`.
+- **Pegar textos con coma y esperar que no haya espacio.** Las comas de `print` ponen un espacio; para pegar sin espacio se usa `+`.
+- **Pegar un texto con un número usando `+`.** `"Edad: " + 18` es un error. Con comas, `print("Edad:", 18)`, sí funciona.
+:::
+
+## En la práctica
+
+:::practica
+En los programas de ingeniería, los datos casi nunca se escriben a mano uno por uno: se leen de archivos, como verás en la Unidad 7. Pero `input` es la forma más simple de probar un programa con datos distintos sin cambiar el código, y la vas a usar en muchos ejercicios.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+¿Qué muestra este programa?
+
+```python
+print("a", "b", "c", sep="-")
+print("x", end="")
+print("y")
+```
+
+:::solucion
+**Paso 1.** En la primera línea, el separador es `-` en vez del espacio: `a-b-c`.
+
+**Paso 2.** La segunda muestra `x` y no salta de línea, porque `end=""`. La tercera muestra `y` a continuación.
+
+**Comprobación.** Hay tres `print`, pero solo dos líneas de salida, porque uno no saltó.
+
+**Respuesta:**
+
+```salida
+a-b-c
+xy
+```
+:::
+
+### Ejercicio 2 (nivel 1)
+
+¿Qué muestra este programa si el usuario escribe 7?
+
+```python
+n = input("n: ")
+print(n + n)
+```
+
+:::solucion
+**Paso 1.** `input` devuelve el texto `"7"`.
+
+**Paso 2.** `+` entre dos textos los pega: `"7" + "7"` es `"77"`.
+
+**Comprobación.** Si `n` fuera el número 7, la suma daría 14; que salga 77 muestra que es texto.
+
+**Respuesta:**
+
+```salida
+n: 7
+77
+```
+:::
+
+### Ejercicio 3 (nivel 2)
+
+Este programa tiene un error a propósito. Si el usuario escribe 18, ¿qué pasa y por qué?
+
+```python
+edad = input("Edad: ")
+print(edad + 1)
+```
+
+:::solucion
+**Paso 1.** `edad` es el texto `"18"`, y `1` es un número.
+
+**Paso 2.** `+` no puede pegar un texto con un número ni sumarlos: Python se detiene con un `TypeError`, un error de tipos. El mensaje dice, en inglés, que solo puede pegar una cadena con otra cadena, no con un entero:
+
+```salida
+Edad: 18
+TypeError: can only concatenate str (not "int") to str
+```
+
+**Comprobación.** El error sale en la segunda línea; la primera sí se ejecutó, por eso se ve el mensaje `Edad: 18`.
+
+**Respuesta:** da `TypeError` porque `input` devolvió un texto. Para sumar hay que convertirlo a número, como enseña la lección siguiente.
+:::
+
+### Ejercicio 4 (nivel 2)
+
+Escribe un programa que pida una ciudad y un país y los muestre separados por ` - `. Con Guayaquil y Ecuador, y con Quito y Ecuador, debe mostrar:
+
+```salida
+Ciudad: Guayaquil
+País: Ecuador
+Guayaquil - Ecuador
+```
+
+```salida
+Ciudad: Quito
+País: Ecuador
+Quito - Ecuador
+```
+
+:::solucion
+**Paso 1.** Dos `input`, uno por dato.
+
+**Paso 2.** Un `print` con los dos valores y `sep=" - "`:
+
+```python
+ciudad = input("Ciudad: ")
+pais = input("País: ")
+print(ciudad, pais, sep=" - ")
+```
+
+```salida
+Ciudad: Guayaquil
+País: Ecuador
+Guayaquil - Ecuador
+```
+
+**Comprobación.** Con el segundo caso:
+
+```python
+ciudad = input("Ciudad: ")
+pais = input("País: ")
+print(ciudad, pais, sep=" - ")
+```
+
+```salida
+Ciudad: Quito
+País: Ecuador
+Quito - Ecuador
+```
+
+El separador tiene un espacio a cada lado, por eso no hace falta poner espacios en los datos. El nombre de la variable, `pais`, va sin tilde; el mensaje, con tilde.
+
+**Respuesta:** el programa de tres líneas de arriba.
+:::
+
+### Ejercicio 5 (nivel 3)
+
+¿Qué muestra este programa? Cuidado con el `end` de la segunda línea.
+
+```python
+print(1, 2, 3, sep="")
+print("total:", 4 * 5, end=" ")
+print("unidades")
+```
+
+:::solucion
+**Paso 1.** Con `sep=""`, los tres números quedan pegados: `123`.
+
+**Paso 2.** La segunda muestra `total: 20`, con el espacio normal entre sus dos valores, y termina con un espacio en lugar del salto de línea.
+
+**Paso 3.** La tercera sigue en la misma línea: `unidades`.
+
+**Comprobación.** La cuenta `4 * 5` se hace antes de mostrarla: 20.
+
+**Respuesta:**
+
+```salida
+123
+total: 20 unidades
+```
+:::
+
+## Resumen
+
+- `input("mensaje")` muestra el mensaje, espera y devuelve lo escrito como cadena, aunque sea un número.
+- `print(a, b, c)` muestra varios valores separados por un espacio.
+- `sep` cambia el separador y `end` lo que va al final de la línea.
+- `+` pega dos cadenas sin espacio, pero no puede pegar una cadena con un número.

@@ -1,0 +1,138 @@
+# Distribución uniforme continua
+
+Llegas a una parada sin mirar el horario, y el bus pasa cada 15 minutos. Tu espera puede ser cualquier tiempo entre 0 y 15 minutos, y no hay ninguna razón para que un tiempo sea más probable que otro. Ese es el primer modelo continuo: la **distribución uniforme continua**, la versión con intervalos de la uniforme discreta.
+
+## La idea
+
+Si todos los valores de un intervalo son igual de probables, la densidad es plana: un rectángulo. Como el área total tiene que ser 1, la altura es 1 dividido entre el ancho del intervalo.
+
+Las probabilidades son áreas de rectángulos más angostos: base por altura. La probabilidad de un tramo es su largo dividido entre el largo total.
+
+![Densidad uniforme en [0, 15] con el tramo de 10 a 15 rayado](fig-distribucion-uniforme-continua-01.svg)
+
+<!-- FIGURA:
+Tipo: gráfica de una densidad continua, ancho 340.
+Elementos: eje horizontal "x (min)" de −2 a 17 con marcas en 0, 5, 10 y 15. Eje vertical "f(x)" de 0 a 0.1 con marcas en 0.05 y 0.1. Un segmento horizontal de línea continua a la altura 1/15 de x = 0 a x = 15, con segmentos verticales de línea continua en x = 0 y x = 15 desde el eje hasta esa altura. Fuera de [0, 15], la densidad va sobre el eje. La región bajo el segmento entre x = 10 y x = 15 va con rayado diagonal de un solo color.
+Valores: altura 1/15 ≈ 0.0667.
+Flechas: ninguna.
+Etiquetas: "1/15" a la izquierda del segmento horizontal, junto al eje vertical; "1/3" encima de la región rayada.
+-->
+
+:::analogia
+Es como una regla de 15 cm pintada entera del mismo color. Si tiras un punto al azar sobre ella, la chance de caer en los últimos 5 cm es 5 de 15, un tercio.
+:::
+
+## Cómo se escribe
+
+$X$ tiene **distribución uniforme continua** en $[a, b]$ si
+
+$$ f(x) = \frac{1}{b - a}, \quad a \le x \le b $$
+
+y 0 fuera del intervalo. Para un tramo $[c, d]$ dentro de $[a, b]$:
+
+$$ P(c \le X \le d) = \frac{d - c}{b - a} $$
+
+Su acumulada es $F(x) = \dfrac{x - a}{b - a}$ dentro del intervalo, y su media y su varianza son
+
+$$ \mu = \frac{a + b}{2} \qquad \sigma^2 = \frac{(b - a)^2}{12} $$
+
+Salen de integrar $x\,f(x)$ y $x^2 f(x)$ como en "Valor esperado" y "Varianza de una variable aleatoria".
+
+:::idea
+Densidad plana $1/(b - a)$ en $[a, b]$. La probabilidad de un tramo es su largo entre el largo total. Media en el centro, $(a + b)/2$, y varianza $(b - a)^2/12$.
+:::
+
+## Ejemplo guiado
+
+**Enunciado.** El bus pasa cada 15 minutos y llegas a la parada al azar, así que tu espera $X$ es uniforme en $[0, 15]$ min. Calcula la probabilidad de esperar más de 10 minutos, la espera media y la desviación estándar.
+
+**Paso 1.** $f(x) = 1/15$ en $[0, 15]$.
+
+**Paso 2.** $P(X > 10) = \dfrac{15 - 10}{15} = \dfrac{1}{3} \approx 0.3333$.
+
+**Paso 3.** $\mu = \dfrac{0 + 15}{2} = 7.5$ min.
+
+**Paso 4.** $\sigma^2 = \dfrac{15^2}{12} = 18.75$ y $\sigma = \sqrt{18.75} \approx 4.3301$ min.
+
+**Comprobación.** $\displaystyle\int_0^{15} x \cdot \frac{1}{15}\,dx = \frac{1}{15} \cdot \frac{225}{2} = 7.5$.
+
+**Respuesta:** $\boxed{P(X > 10) \approx 0.3333}$, $\mu = 7.5$ min y $\sigma \approx 4.3301$ min.
+
+## Errores comunes
+
+:::cuidado
+- **Poner altura 1.** La altura es $1/(b - a)$; solo vale 1 si el intervalo mide 1.
+- **Dividir entre $b$ en vez de $b - a$.** Si el intervalo no empieza en 0, el largo total es $b - a$.
+- **Usar $(b - a)^2/12$ como desviación estándar.** Esa es la varianza; $\sigma$ es su raíz.
+:::
+
+## En la práctica
+
+:::practica
+La uniforme continua modela el error de redondeo de un instrumento (entre −0.5 y 0.5 de la última cifra) o el momento en que llega algo que no está sincronizado con nada. También es la base de las simulaciones: los programas generan primero números uniformes en $[0, 1]$ y de ellos sacan los de otras distribuciones. En R, `punif(x, min = a, max = b)` da $F(x)$.
+:::
+
+```r
+punif(15, min = 0, max = 15) - punif(10, min = 0, max = 15)
+```
+
+```salida
+[1] 0.3333333
+```
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+$X$ es uniforme en $[2, 6]$. Calcula $P(3 < X < 4.5)$.
+
+:::solucion
+**Paso 1.** $P = \dfrac{4.5 - 3}{6 - 2} = \dfrac{1.5}{4} = 0.375$.
+
+**Comprobación.** Con la acumulada: $F(4.5) - F(3) = \dfrac{2.5}{4} - \dfrac{1}{4} = 0.375$.
+
+**Respuesta:** $\boxed{0.375}$
+:::
+
+### Ejercicio 2 (nivel 2)
+
+El tiempo de un proceso es uniforme entre 10 s y 30 s. Con la salida, di cuál es la probabilidad de que tarde 18 s o menos. Calcula también la media y la varianza del tiempo.
+
+```r
+punif(18, min = 10, max = 30)
+```
+
+```salida
+[1] 0.4
+```
+
+:::solucion
+**Paso 1.** `punif` da $F(18) = P(X \le 18) = 0.4$.
+
+**Paso 2.** $\mu = \dfrac{10 + 30}{2} = 20$ s y $\sigma^2 = \dfrac{20^2}{12} = \dfrac{400}{12} \approx 33.3333$ s².
+
+**Comprobación.** $F(18) = \dfrac{18 - 10}{30 - 10} = \dfrac{8}{20} = 0.4$.
+
+**Respuesta:** $\boxed{P(X \le 18) = 0.4}$, $\mu = 20$ s y $\sigma^2 \approx 33.3333$ s².
+:::
+
+### Ejercicio 3 (nivel 3)
+
+$X$ es uniforme en $[0, b]$ y se sabe que $P(X < 5) = 0.25$. ¿Cuánto vale $b$? ¿Cuál es entonces la media?
+
+:::solucion
+**Paso 1.** $P(X < 5) = \dfrac{5}{b} = 0.25$, así que $b = 20$.
+
+**Paso 2.** $\mu = \dfrac{0 + 20}{2} = 10$.
+
+**Comprobación.** Con $b = 20$, el tramo $[0, 5]$ es la cuarta parte de $[0, 20]$.
+
+**Respuesta:** $\boxed{b = 20}$ y $\mu = 10$.
+:::
+
+## Resumen
+
+- Uniforme continua en $[a, b]$: $f(x) = 1/(b - a)$.
+- $P(c \le X \le d) = (d - c)/(b - a)$; $F(x) = (x - a)/(b - a)$.
+- $\mu = (a + b)/2$, $\sigma^2 = (b - a)^2/12$.
+- En R, `punif(x, min = a, max = b)`.

@@ -1,0 +1,178 @@
+# Cálculo de la inductancia propia
+
+En la lección "Capacitancia e inductancia" de Circuitos, la inductancia $L$ venía dada: un inductor de 50 mH era un dato. Aquí ves de dónde sale ese número. Depende de las vueltas, de la forma y del material, y se calcula con lo que ya sabes del flujo.
+
+## La idea
+
+Por un inductor pasa una corriente, y esa corriente crea un flujo que atraviesa sus propias vueltas. Si la corriente cambia, el flujo cambia, y por la ley de Faraday aparece una fem en el mismo inductor. La inductancia mide cuánto flujo abraza el inductor por cada amperio. Mientras más flujo por amperio, más fem cuando la corriente cambia.
+
+:::analogia
+Piensa en una rueda pesada. Cuesta ponerla a girar y cuesta frenarla: se resiste a los cambios de su giro. Un inductor se resiste a los cambios de su corriente, y la inductancia es lo "pesado" que es. Las vueltas y el hierro lo hacen más pesado.
+:::
+
+## Cómo se escribe
+
+### La definición
+
+Si un inductor de $N$ vueltas lleva la corriente $I$ y cada vuelta abraza el flujo $\Phi$:
+
+$$ L = \frac{N\,\Phi}{I} $$
+
+- $L$ es la inductancia, en henrios (H). Un henrio es un weber por amperio, Wb/A.
+- $N\,\Phi$ es el flujo total que abrazan las vueltas, en webers.
+
+Si la corriente cambia, $N\,\Phi = L\,i$ cambia con ella, y la ley de Faraday da una fem de tamaño $L\,\dfrac{di}{dt}$. Es la ley del inductor de Circuitos, $v = L\,\dfrac{di}{dt}$. Ahí la fem aparece como voltaje entre los terminales, con la convención pasiva.
+
+### Con un núcleo
+
+En la lección "Reluctancia y circuitos magnéticos" el flujo era $\Phi = \dfrac{N\,I}{\mathcal{R}}$. Al meterlo en la definición:
+
+$$ L = \frac{N^2}{\mathcal{R}} $$
+
+La inductancia crece con el cuadrado de las vueltas: con el doble de vueltas, el doble de flujo y el doble de vueltas que lo abrazan. Y baja con la reluctancia: un entrehierro la reduce mucho.
+
+### El solenoide largo
+
+Dentro de un solenoide de $N$ vueltas y largo $\ell$, la lección "Aplicaciones de la ley de Ampère" da $B = \mu_0\,\dfrac{N}{\ell}\,I$, uniforme en el corte $S$. Con un núcleo lineal de permeabilidad $\mu$, $\mu_0$ pasa a $\mu$. Entonces $\Phi = \mu\,\dfrac{N}{\ell}\,I\,S$ y
+
+$$ L = \frac{\mu\,N^2 S}{\ell} $$
+
+Es $\dfrac{N^2}{\mathcal{R}}$ con $\mathcal{R} = \dfrac{\ell}{\mu\,S}$.
+
+### El cable coaxial
+
+Un coaxial con conductor interior de radio $a$ y exterior de radio $b$ lleva $I$ por uno y la devuelve por el otro. Entre los dos, $B = \dfrac{\mu_0\,I}{2\pi r}$. El flujo que pasa entre ellos por cada metro de cable se suma por franjas de ancho $dr$, como en "Flujo magnético":
+
+$$ \frac{\Phi}{\ell} = \int_a^b \frac{\mu_0\,I}{2\pi r}\,dr = \frac{\mu_0\,I}{2\pi}\ln\frac{b}{a} $$
+
+Con una sola "vuelta", la inductancia por metro es
+
+$$ \frac{L}{\ell} = \frac{\mu_0}{2\pi}\ln\frac{b}{a} $$
+
+Esta es la parte del flujo que pasa entre los conductores. El flujo dentro del propio conductor interior añade un poco más, y aquí se deja de lado.
+
+![Corte de un cable coaxial con la franja de flujo](fig-calculo-de-inductancia-propia-01.svg)
+<!-- FIGURA:
+Tipo: ilustración en dos dimensiones, corte longitudinal (el cable acostado, cortado por un plano que pasa por su eje).
+Elementos: una línea auxiliar punteada horizontal en el centro: el eje. Encima del eje, una franja horizontal estrecha, sin rayado, con "σ" dentro: el conductor interior visto en corte, que va de la línea del eje hasta la altura a. Más arriba, otra franja horizontal sin rayado, también con "σ" dentro: el conductor exterior, que empieza a la altura b. Entre las dos franjas, un rectángulo de línea punteada que ocupa todo el espacio entre ellas y tiene un largo marcado: la superficie por la que pasa el flujo. Dentro de ese rectángulo, una fila de cuatro círculos pequeños con un punto dentro: el campo que sale hacia el lector, como en la viñeta "Corriente perpendicular al dibujo" de la sección 6 del 04b.
+Valores: ninguno.
+Flechas: sobre el conductor interior, una flecha de corriente del 04 hacia la derecha; sobre el exterior, una hacia la izquierda.
+Etiquetas: junto a la flecha del interior, "I"; junto a la del exterior, "I". Una cota punteada vertical del eje al borde de arriba del conductor interior, con "a"; otra del eje al borde de abajo del exterior, con "b", las dos en cursiva. Debajo del eje, una cota punteada horizontal del largo del rectángulo, con "ℓ", en cursiva.
+-->
+
+:::idea
+La inductancia es el flujo que abrazan las vueltas por amperio:
+
+$$ L = \frac{N\,\Phi}{I} = \frac{N^2}{\mathcal{R}} $$
+
+en henrios, con 1 H = 1 Wb/A. Un solenoide largo tiene $L = \dfrac{\mu\,N^2 S}{\ell}$, y un coaxial, $\dfrac{L}{\ell} = \dfrac{\mu_0}{2\pi}\ln\dfrac{b}{a}$ entre sus conductores.
+:::
+
+## Ejemplo guiado
+
+### Ejemplo 1. Un inductor con núcleo
+
+**Enunciado.** El núcleo cerrado de la lección "Reluctancia y circuitos magnéticos" tiene 200 kAv/Wb. Se le enrolla un inductor de 500 vueltas. Calcula su inductancia. Después, con el entrehierro de 1 mm de esa lección, la reluctancia sube a 2.189 MAv/Wb: calcula la nueva inductancia.
+
+**Paso 1. Sin entrehierro:**
+
+$$ L = \frac{500^2}{2 \times 10^{5}}\ \text{H} = 1.25\ \text{H} $$
+
+**Paso 2. Con entrehierro:**
+
+$$ L = \frac{500^2}{2.189 \times 10^{6}}\ \text{H} \approx 0.114\ \text{H} $$
+
+**Comprobación.** Con 0.4 A, sin entrehierro: $\Phi = \dfrac{500 \cdot 0.4}{2 \times 10^{5}} = 1$ mWb y $\dfrac{N\,\Phi}{I} = \dfrac{500 \cdot 0.001}{0.4} = 1.25$ H.
+
+**Respuesta:** $\boxed{L = 1.25\ \text{H}}$ sin entrehierro y $\boxed{L = 114\ \text{mH}}$ con él.
+
+### Ejemplo 2. Un coaxial
+
+**Enunciado.** Un coaxial tiene un conductor interior de radio 1 mm y uno exterior de radio 4 mm, con aire entre ellos. Calcula su inductancia por metro.
+
+**Paso 1.** $\dfrac{\mu_0}{2\pi} = 2.000 \times 10^{-7}$ H/m y $\ln 4 \approx 1.386$.
+
+**Paso 2.** $\dfrac{L}{\ell} = 2.000 \times 10^{-7} \cdot 1.386\ \text{H/m} \approx 2.77 \times 10^{-7}$ H/m.
+
+**Comprobación.** Con 1 A, el flujo por metro es $2 \times 10^{-7} \cdot 1.386 \approx 0.277$ μWb, y dividido entre 1 A da lo mismo.
+
+**Respuesta:** $\boxed{\dfrac{L}{\ell} = 0.277\ \mu\text{H/m}}$
+
+## Errores comunes
+
+:::cuidado
+- **Usar $N$ en lugar de $N^2$.** Las vueltas cuentan dos veces: crean el flujo y lo abrazan.
+- **Pensar que la inductancia depende de la corriente.** En un material lineal no depende: al doble de corriente, doble de flujo. Con hierro cerca de la saturación sí cambia.
+- **Olvidar el entrehierro.** Un milímetro de aire puede bajar la inductancia diez veces.
+- **Creer que el coaxial está completo.** La fórmula cuenta el flujo entre los conductores. Dentro del conductor interior también hay flujo, y añade un poco.
+- **No pasar los milímetros a metros** en el área y en el largo.
+:::
+
+## En la práctica
+
+:::practica
+Por esto un inductor de varios henrios para una fuente de alimentación es pesado y lleva hierro, mientras que los de microhenrios de un circuito de radio son unas pocas vueltas de alambre en el aire. Y por esto los cables de una línea larga tienen inductancia aunque nadie les haya enrollado vueltas.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+Un solenoide de aire tiene 1000 vueltas, 0.5 m de largo y radio 10 mm. Calcula su inductancia.
+
+:::solucion
+**Paso 1.** $S = \pi \cdot 0.01^2 \approx 3.142 \times 10^{-4}$ m².
+
+**Paso 2.**
+
+$$ L = \frac{1.257 \times 10^{-6} \cdot 1000^2 \cdot 3.142 \times 10^{-4}}{0.5}\ \text{H} \approx 7.90 \times 10^{-4}\ \text{H} $$
+
+**Comprobación.** Con la reluctancia: $\mathcal{R} = \dfrac{0.5}{1.257 \times 10^{-6} \cdot 3.142 \times 10^{-4}} \approx 1.266 \times 10^{9}$ Av/Wb y $\dfrac{10^{6}}{1.266 \times 10^{9}} \approx 0.790$ mH.
+
+**Respuesta:** $\boxed{L = 0.790\ \text{mH}}$
+:::
+
+### Ejercicio 2 (nivel 2)
+
+Supón un toroide de 200 vueltas con núcleo lineal de $\mu_r = 1000$ y sección rectangular: radio interior 40 mm, exterior 60 mm y alto 20 mm. Calcula su inductancia.
+
+:::solucion
+**Paso 1. El campo:** por la ley de Ampère generalizada, $H = \dfrac{N\,I}{2\pi r}$ y $B = \dfrac{\mu\,N\,I}{2\pi r}$, con $\mu = 1.257 \times 10^{-3}$ H/m.
+
+**Paso 2. El flujo,** por franjas de ancho $dr$ y alto 0.02 m:
+
+$$ \Phi = \frac{\mu\,N\,I \cdot 0.02}{2\pi}\ln 1.5 $$
+
+**Paso 3. La inductancia:**
+
+$$ L = \frac{N\,\Phi}{I} = \frac{1.257 \times 10^{-3} \cdot 200^2 \cdot 0.02}{2\pi}\ln 1.5\ \text{H} \approx 64.9\ \text{mH} $$
+
+**Comprobación.** Con el radio medio, 50 mm: $\mathcal{R} = \dfrac{2\pi \cdot 0.05}{1.257 \times 10^{-3} \cdot 4 \times 10^{-4}} \approx 6.25 \times 10^{5}$ Av/Wb y $\dfrac{200^2}{6.25 \times 10^{5}} \approx 64.0$ mH, muy cerca.
+
+**Respuesta:** $\boxed{L = 64.9\ \text{mH}}$
+:::
+
+### Ejercicio 3 (nivel 3)
+
+Necesitas un inductor de 0.5 H con 500 vueltas. El núcleo de hierro tiene 200 kAv/Wb y una sección de $4 \times 10^{-4}$ m². Con el núcleo cerrado la inductancia es de 1.25 H, demasiada. ¿Qué entrehierro hay que cortar? Toma el largo del hierro igual que antes.
+
+:::solucion
+**Paso 1. La reluctancia que hace falta:** $\mathcal{R} = \dfrac{N^2}{L} = \dfrac{500^2}{0.5} = 5 \times 10^{5}$ Av/Wb.
+
+**Paso 2. La que tiene que poner el aire:** $5 \times 10^{5} - 2 \times 10^{5} = 3 \times 10^{5}$ Av/Wb.
+
+**Paso 3. El largo del entrehierro,** de $\mathcal{R} = \dfrac{\ell}{\mu_0\,S}$:
+
+$$ \ell = 3 \times 10^{5} \cdot 1.257 \times 10^{-6} \cdot 4 \times 10^{-4}\ \text{m} \approx 1.51 \times 10^{-4}\ \text{m} $$
+
+**Comprobación.** $\dfrac{1.508 \times 10^{-4}}{1.257 \times 10^{-6} \cdot 4 \times 10^{-4}} \approx 3.00 \times 10^{5}$ Av/Wb, y $\dfrac{500^2}{5 \times 10^{5}} = 0.5$ H.
+
+**Respuesta:** $\boxed{0.151\ \text{mm}}$
+:::
+
+## Resumen
+
+- La inductancia es el flujo que abrazan las vueltas por amperio: $L = \dfrac{N\,\Phi}{I}$, en henrios, con 1 H = 1 Wb/A.
+- Con un núcleo, $L = \dfrac{N^2}{\mathcal{R}}$: crece con el cuadrado de las vueltas y baja con un entrehierro.
+- Solenoide largo: $L = \dfrac{\mu\,N^2 S}{\ell}$. Coaxial, entre conductores: $\dfrac{L}{\ell} = \dfrac{\mu_0}{2\pi}\ln\dfrac{b}{a}$.
+- De $N\,\Phi = L\,i$ y la ley de Faraday sale la ley del inductor de Circuitos, $v = L\,\dfrac{di}{dt}$.

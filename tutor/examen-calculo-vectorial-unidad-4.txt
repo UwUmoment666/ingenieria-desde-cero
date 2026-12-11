@@ -1,0 +1,233 @@
+# Ejercicios tipo examen: Unidad 4
+
+En las lecciones de la Unidad 4, cada ejercicio venía con su herramienta puesta: polares, cilíndricas, un cambio de variables. Un examen te da la región o el sólido y te deja elegir. Aquí un camino cerrado da un número que no es cero, un campo depende de dos constantes para ser conservativo, una integral solo sale al revés, una elipse inclinada se vuelve recta con un cambio de variables y dos sólidos se calculan de dos maneras para comprobar. Son ocho problemas, del más llevadero al más difícil, y están hechos para que cueste.
+
+## Cómo usar esta página
+
+- Resuelve cada ejercicio en papel antes de abrir su solución. Si te atascas más de veinte minutos en un literal, abre la solución, lee solo ese paso y sigue por tu cuenta.
+- Los literales están encadenados: casi siempre necesitas el resultado de uno para el siguiente.
+- Dibuja siempre la región o el corte del sólido antes de poner límites. La mitad de los errores de esta unidad son límites mal leídos.
+- Antes de integrar, decide las coordenadas: si la región tiene un centro o un eje, polares, cilíndricas o esféricas; si tiene lados rectos inclinados, un cambio de variables.
+- Al final, compara con algo que sepas: una fórmula de área o de volumen, el otro orden o las otras coordenadas.
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 3)
+
+Sea $C$ el borde del triángulo de vértices $(0, 0)$, $(1, 0)$ y $(0, 1)$, recorrido en ese orden.
+
+a) Calcula la longitud de $C$ con integrales de línea.
+
+b) Calcula $\oint_C (x + y)\,ds$.
+
+c) Calcula $\oint_C \vec{F} \cdot d\vec{r}$ para $\vec{F} = -y\,\hat{x} + x\,\hat{y}$.
+
+d) ¿Cuánto da c) si el triángulo se recorre en el orden $(0, 0)$, $(0, 1)$, $(1, 0)$? ¿Y b)?
+
+e) Explica con la prueba de las derivadas cruzadas por qué c) no da 0.
+
+:::solucion
+**Paso 1. Tramos.** $C_1$: de $(0, 0)$ a $(1, 0)$, $\vec{r} = t\,\hat{x}$. $C_2$: de $(1, 0)$ a $(0, 1)$, $\vec{r} = (1 - t)\,\hat{x} + t\,\hat{y}$. $C_3$: de $(0, 1)$ a $(0, 0)$, $\vec{r} = (1 - t)\,\hat{y}$. En los tres, $0 \le t \le 1$, con rapidez 1, $\sqrt{2}$ y 1.
+
+**Paso 2. a)** $1 + \sqrt{2} + 1 = 2 + \sqrt{2}$.
+
+**Paso 3. b)** En $C_1$, $x + y = t$: $\int_0^1 t\,dt = \dfrac{1}{2}$. En $C_2$, $x + y = 1$: $\int_0^1 1 \cdot \sqrt{2}\,dt = \sqrt{2}$. En $C_3$, $x + y = 1 - t$: $\dfrac{1}{2}$. Total: $1 + \sqrt{2}$.
+
+**Paso 4. c)** En $C_1$, $\vec{F} = t\,\hat{y}$ y $\vec{r}\,' = \hat{x}$: 0. En $C_2$, $\vec{F} = -t\,\hat{x} + (1 - t)\,\hat{y}$ y $\vec{r}\,' = -\hat{x} + \hat{y}$: $\vec{F} \cdot \vec{r}\,' = t + 1 - t = 1$, y la integral da 1. En $C_3$, $\vec{F} = -(1 - t)\,\hat{x}$ y $\vec{r}\,' = -\hat{y}$: 0. Total: 1.
+
+**Paso 5. d)** Al revés, la integral de un campo vectorial cambia de signo: $-1$. La de b) es de un campo escalar y no cambia: $1 + \sqrt{2}$.
+
+**Paso 6. e)** $P = -y$ y $Q = x$: $P_y = -1$ y $Q_x = 1$. No son iguales, así que el campo no es conservativo y su integral en una curva cerrada puede no ser 0.
+
+**Comprobación.** El resultado de c), 1, es el doble del área del triángulo, $\dfrac{1}{2}$. No es casualidad: en la Unidad 5, el teorema de Green explica por qué.
+
+**Respuesta:** $\boxed{\text{a) } 2 + \sqrt{2}, \ \text{b) } 1 + \sqrt{2}, \ \text{c) } 1, \ \text{d) } -1 \text{ y } 1 + \sqrt{2}}$
+:::
+
+### Ejercicio 2 (nivel 3)
+
+Sea $\vec{F} = (2xy + az^2)\,\hat{x} + (x^2 + z)\,\hat{y} + (4xz + cy)\,\hat{z}$, con $a$ y $c$ constantes.
+
+a) Halla $a$ y $c$ para que $\vec{F}$ sea conservativo en todo el espacio.
+
+b) Con esos valores, halla una función potencial $f$.
+
+c) Calcula $\int_C \vec{F} \cdot d\vec{r}$ sobre la curva $\vec{r}(t) = \cos t\,\hat{x} + \sin t\,\hat{y} + \dfrac{t}{\pi}\,\hat{z}$, con $0 \le t \le \pi$.
+
+d) Con $a = 0$ y $c = 1$, calcula la integral de $(0, 0, 0)$ a $(1, 1, 1)$ por el segmento recto, y por el camino que va en línea recta a $(1, 0, 0)$, luego a $(1, 1, 0)$ y luego a $(1, 1, 1)$. ¿Qué concluyes?
+
+:::solucion
+**Paso 1. a) Rotacional.** Componente $\hat{x}$: $R_y - Q_z = c - 1$. Componente $\hat{y}$ (con su signo): $P_z - R_x = 2az - 4z$. Componente $\hat{z}$: $Q_x - P_y = 2x - 2x = 0$. Para que todas sean 0 en todo punto: $c = 1$ y $a = 2$.
+
+**Paso 2. b) Potencial.** Integrando $P = 2xy + 2z^2$ en $x$: $f = x^2 y + 2xz^2 + g(y, z)$. Con $Q$: $f_y = x^2 + g_y = x^2 + z$, así que $g = yz + h(z)$. Con $R$: $f_z = 4xz + y + h'(z) = 4xz + y$, así que $h$ es constante. $f = x^2 y + 2xz^2 + yz$.
+
+**Paso 3. c)** La curva va de $\vec{r}(0) = (1, 0, 0)$ a $\vec{r}(\pi) = (-1, 0, 1)$. $f(-1, 0, 1) - f(1, 0, 0) = (0 - 2 + 0) - 0 = -2$.
+
+**Paso 4. d)** Con $a = 0$, $\vec{F} = \nabla f - 2z^2\,\hat{x}$. La parte $\nabla f$ da $f(1, 1, 1) - f(0, 0, 0) = 1 + 2 + 1 = 4$ por cualquier camino. Falta restar $\int_C 2z^2\,dx$. Por el segmento, $x = y = z = t$: $\int_0^1 2t^2\,dt = \dfrac{2}{3}$, y la integral da $4 - \dfrac{2}{3} = \dfrac{10}{3}$. Por el camino quebrado, solo el primer tramo tiene $dx$, y ahí $z = 0$: no resta nada, y la integral da 4.
+
+**Paso 5. Conclusión.** Con $a = 0$ el campo no es conservativo: dos caminos con los mismos extremos dan distinto.
+
+**Comprobación.** Por otro camino con los mismos extremos, el segmento $\vec{r} = (1 - 2t)\,\hat{x} + t\,\hat{z}$, $0 \le t \le 1$: $\vec{r}\,' = -2\,\hat{x} + \hat{z}$, $P = 2t^2$ y $R = 4(1 - 2t)t$, así que $\vec{F} \cdot \vec{r}\,' = -4t^2 + 4t - 8t^2 = 4t - 12t^2$ y $\int_0^1 (4t - 12t^2)\,dt = 2 - 4 = -2$.
+
+**Respuesta:** $\boxed{\text{a) } a = 2,\ c = 1, \ \text{b) } f = x^2 y + 2xz^2 + yz, \ \text{c) } -2, \ \text{d) } \dfrac{10}{3} \text{ y } 4}$
+:::
+
+### Ejercicio 3 (nivel 3)
+
+Sea $I = \int_0^2 \int_x^2 2y^2\sin(xy)\,dy\,dx$.
+
+a) Dibuja la región de integración y descríbela como región tipo II.
+
+b) Explica por qué conviene cambiar el orden y escribe la integral en el otro orden.
+
+c) Calcula $I$.
+
+d) Halla el valor promedio de $2y^2\sin(xy)$ en la región.
+
+:::solucion
+**Paso 1. a)** $0 \le x \le 2$ y $x \le y \le 2$: el triángulo de vértices $(0, 0)$, $(0, 2)$ y $(2, 2)$, entre la recta $y = x$, la recta $y = 2$ y el eje $y$. Como tipo II: $0 \le y \le 2$, $0 \le x \le y$.
+
+**Paso 2. b)** Integrar $y^2\sin(xy)$ respecto de $y$ pide partes dos veces. Respecto de $x$ es directo: $y^2$ es constante y $\sin(xy)$ tiene antiderivada $-\dfrac{\cos(xy)}{y}$. En el otro orden: $I = \int_0^2 \int_0^y 2y^2\sin(xy)\,dx\,dy$.
+
+**Paso 3. c) Dentro.** $\int_0^y 2y^2\sin(xy)\,dx = 2y^2 \cdot \dfrac{1 - \cos(y^2)}{y} = 2y\left(1 - \cos(y^2)\right)$.
+
+**Paso 4. Fuera.** Con $u = y^2$: $\int_0^2 2y\left(1 - \cos(y^2)\right) dy = \left(y^2 - \sin(y^2)\right)\Big|_0^2 = 4 - \sin 4 \approx 4.757$.
+
+**Paso 5. d)** El triángulo tiene área 2. Promedio: $\dfrac{4 - \sin 4}{2} \approx 2.378$.
+
+**Comprobación.** $\sin 4 \approx -0.757$, así que $I$ pasa un poco de 4. La función vale como mucho $2 \cdot 4 = 8$ en un triángulo de área 2: $I$ no puede pasar de 16, y no pasa.
+
+**Respuesta:** $\boxed{\text{c) } I = 4 - \sin 4 \approx 4.757, \ \text{d) } \dfrac{4 - \sin 4}{2} \approx 2.378}$
+:::
+
+### Ejercicio 4 (nivel 3)
+
+Sea $R$ la región que está dentro de la circunferencia $r = 2\cos\theta$ y fuera de la circunferencia $r = 1$.
+
+a) Halla dónde se cortan las dos circunferencias y escribe $R$ en polares.
+
+b) Halla el área de $R$.
+
+c) Calcula $\iint_R x\,dA$.
+
+d) Halla $\bar{x}$, el centroide de $R$ en la dirección $x$, y explica por qué es mayor que 1.
+
+:::solucion
+**Paso 1. a)** $2\cos\theta = 1$ da $\theta = \pm\dfrac{\pi}{3}$. Entre esos ángulos, la circunferencia $r = 2\cos\theta$ está por fuera de $r = 1$. $R$: $-\dfrac{\pi}{3} \le \theta \le \dfrac{\pi}{3}$, $1 \le r \le 2\cos\theta$.
+
+**Paso 2. b)** $A = \int_{-\pi/3}^{\pi/3} \dfrac{4\cos^2\theta - 1}{2}\,d\theta = \int_{-\pi/3}^{\pi/3} \left(\dfrac{1}{2} + \cos 2\theta\right) d\theta = \dfrac{\pi}{3} + \sin\dfrac{2\pi}{3} = \dfrac{\pi}{3} + \dfrac{\sqrt{3}}{2} \approx 1.913$.
+
+**Paso 3. c)** $\iint_R x\,dA = \int_{-\pi/3}^{\pi/3} \int_1^{2\cos\theta} r^2\cos\theta\,dr\,d\theta = \int_{-\pi/3}^{\pi/3} \cos\theta\,\dfrac{8\cos^3\theta - 1}{3}\,d\theta$.
+
+**Paso 4.** $\int_{-\pi/3}^{\pi/3} \cos^4\theta\,d\theta = \dfrac{\pi}{4} + \dfrac{7\sqrt{3}}{32}$ (con $\cos^4\theta = \dfrac{3}{8} + \dfrac{\cos 2\theta}{2} + \dfrac{\cos 4\theta}{8}$) y $\int_{-\pi/3}^{\pi/3} \cos\theta\,d\theta = \sqrt{3}$. Entonces $\dfrac{8}{3}\left(\dfrac{\pi}{4} + \dfrac{7\sqrt{3}}{32}\right) - \dfrac{\sqrt{3}}{3} = \dfrac{2\pi}{3} + \dfrac{\sqrt{3}}{4} \approx 2.527$.
+
+**Paso 5. d)** $\bar{x} = \dfrac{2\pi/3 + \sqrt{3}/4}{\pi/3 + \sqrt{3}/2} = \dfrac{8\pi + 3\sqrt{3}}{4\pi + 6\sqrt{3}} \approx 1.321$. El círculo $r = 2\cos\theta$ tiene centro en $(1, 0)$; a $R$ se le quitó la parte del lado del origen, así que su centroide se corre a la derecha de 1.
+
+**Comprobación.** La región está entre $x = \dfrac{1}{2}$ (donde se cortan las circunferencias) y $x = 2$, y $\bar{x}$ queda adentro.
+
+**Respuesta:** $\boxed{\text{b) } \dfrac{\pi}{3} + \dfrac{\sqrt{3}}{2}, \ \text{c) } \dfrac{2\pi}{3} + \dfrac{\sqrt{3}}{4}, \ \text{d) } \bar{x} = \dfrac{8\pi + 3\sqrt{3}}{4\pi + 6\sqrt{3}} \approx 1.321}$
+:::
+
+### Ejercicio 5 (nivel 3)
+
+Sea $R$ la región $x^2 + xy + y^2 \le 3$, una elipse inclinada.
+
+a) Con $u = x + y$, $v = x - y$, escribe $x$ e $y$ en función de $u$ y $v$, halla el valor absoluto del jacobiano y prueba que la región pasa a ser $\dfrac{u^2}{4} + \dfrac{v^2}{12} \le 1$.
+
+b) Halla el área de $R$.
+
+c) Calcula $\iint_R (x + y)^2\,dA$ y $\iint_R (x - y)^2\,dA$.
+
+d) Usa c) para calcular $\iint_R (x^2 + y^2)\,dA$ sin integrar otra vez.
+
+:::solucion
+**Paso 1. a)** $x = \dfrac{u + v}{2}$, $y = \dfrac{u - v}{2}$, y el valor absoluto del jacobiano es $\dfrac{1}{2}$, como en el ejemplo 2 de la lección "Jacobiano y cambio de variables en integrales dobles". Además $x^2 + y^2 = \dfrac{u^2 + v^2}{2}$ y $xy = \dfrac{u^2 - v^2}{4}$, así que $x^2 + xy + y^2 = \dfrac{3u^2 + v^2}{4}$. La región es $3u^2 + v^2 \le 12$, o sea $\dfrac{u^2}{4} + \dfrac{v^2}{12} \le 1$.
+
+**Paso 2. b)** En el plano $uv$ es una elipse de semiejes 2 (en $u$) y $2\sqrt{3}$ (en $v$), de área $\pi \cdot 2\sqrt{3} \cdot 2 = 4\sqrt{3}\,\pi$. Por el jacobiano: $A = \dfrac{1}{2} \cdot 4\sqrt{3}\,\pi = 2\sqrt{3}\,\pi$.
+
+**Paso 3. c)** Con $u = 2s\cos\theta$, $v = 2\sqrt{3}\,s\sin\theta$ ($0 \le s \le 1$), el jacobiano de esta segunda sustitución es $4\sqrt{3}\,s$. Entonces $\iint_R (x + y)^2\,dA = \dfrac{1}{2}\iint u^2\,du\,dv = \dfrac{1}{2}\int_0^{2\pi} \int_0^1 4s^2\cos^2\theta \cdot 4\sqrt{3}\,s\,ds\,d\theta = \dfrac{1}{2} \cdot 16\sqrt{3} \cdot \dfrac{1}{4} \cdot \pi = 2\sqrt{3}\,\pi$. Igual, con $v^2 = 12s^2\sin^2\theta$: $\iint_R (x - y)^2\,dA = 6\sqrt{3}\,\pi$.
+
+**Paso 4. d)** $x^2 + y^2 = \dfrac{(x + y)^2 + (x - y)^2}{2}$. Entonces $\iint_R (x^2 + y^2)\,dA = \dfrac{2\sqrt{3}\,\pi + 6\sqrt{3}\,\pi}{2} = 4\sqrt{3}\,\pi$.
+
+**Comprobación.** La elipse se estira en la dirección $v$ (la de la recta $y = -x$), y por eso $(x - y)^2$ pesa tres veces más que $(x + y)^2$: el cociente de los semiejes al cuadrado, $\dfrac{12}{4} = 3$.
+
+**Respuesta:** $\boxed{\text{b) } 2\sqrt{3}\,\pi, \ \text{c) } 2\sqrt{3}\,\pi \text{ y } 6\sqrt{3}\,\pi, \ \text{d) } 4\sqrt{3}\,\pi}$
+:::
+
+### Ejercicio 6 (nivel 3)
+
+Un sólido está limitado por el paraboloide $z = x^2 + y^2$ (abajo) y el plano $z = 4y$ (arriba), con las distancias en m.
+
+a) Halla la curva donde se cortan y la sombra del sólido en el plano $xy$.
+
+b) Escribe la sombra en polares y calcula el volumen.
+
+c) Comprueba el volumen completando el cuadrado: escribe la altura $4y - x^2 - y^2$ con $y - 2$.
+
+d) Da el volumen con decimales.
+
+:::solucion
+**Paso 1. a)** $x^2 + y^2 = 4y$ da $x^2 + (y - 2)^2 = 4$: la sombra es el disco de centro $(0, 2)$ y radio 2.
+
+**Paso 2. b)** En polares, $r^2 = 4r\sin\theta$ da $r = 4\sin\theta$, con $0 \le \theta \le \pi$. La altura es $4r\sin\theta - r^2$:
+
+$$ V = \int_0^\pi \int_0^{4\sin\theta} (4r\sin\theta - r^2)\,r\,dr\,d\theta = \int_0^\pi \left(\frac{256}{3} - 64\right)\sin^4\theta\,d\theta = \frac{64}{3} \cdot \frac{3\pi}{8} = 8\pi $$
+
+con $\int_0^\pi \sin^4\theta\,d\theta = \dfrac{3\pi}{8}$.
+
+**Paso 3. c)** $4y - x^2 - y^2 = 4 - x^2 - (y - 2)^2$. Con polares centradas en $(0, 2)$, la altura es $4 - r^2$ sobre el disco de radio 2: $2\pi\int_0^2 (4 - r^2)\,r\,dr = 2\pi(8 - 4) = 8\pi$.
+
+**Paso 4. d)** $8\pi \approx 25.13$ m³.
+
+**Respuesta:** $\boxed{V = 8\pi \approx 25.13 \text{ m}^3}$
+:::
+
+### Ejercicio 7 (nivel 3)
+
+Una pieza de densidad $\rho = 500$ kg/m³ ocupa el sólido entre el cono $z = \sqrt{x^2 + y^2}$ (abajo) y el paraboloide $z = 2 - x^2 - y^2$ (arriba), con las distancias en m.
+
+a) Halla dónde se cortan y calcula el volumen de la pieza.
+
+b) Halla su centro de masa.
+
+c) Halla su masa y su momento de inercia $I_z$.
+
+:::solucion
+**Paso 1. a)** En cilíndricas, $r = 2 - r^2$ da $r^2 + r - 2 = 0$, $r = 1$ (la otra raíz es negativa), a la altura $z = 1$. $V = 2\pi\int_0^1 (2 - r^2 - r)\,r\,dr = 2\pi\left(1 - \dfrac{1}{4} - \dfrac{1}{3}\right) = \dfrac{5\pi}{6} \approx 2.618$ m³.
+
+**Paso 2. b)** Por simetría, $\bar{x} = \bar{y} = 0$, y la densidad constante se cancela. $\iiint z\,dV = 2\pi\int_0^1 \dfrac{(2 - r^2)^2 - r^2}{2}\,r\,dr = \pi\int_0^1 (4r - 5r^3 + r^5)\,dr = \pi\left(2 - \dfrac{5}{4} + \dfrac{1}{6}\right) = \dfrac{11\pi}{12}$. $\bar{z} = \dfrac{11\pi/12}{5\pi/6} = \dfrac{11}{10}$ m.
+
+**Paso 3. c) Masa.** $m = 500 \cdot \dfrac{5\pi}{6} = \dfrac{1250\pi}{3} \approx 1309$ kg.
+
+**Paso 4. Momento de inercia.** $I_z = 500 \cdot 2\pi\int_0^1 (2 - r^2 - r)\,r^3\,dr = 1000\pi\left(\dfrac{1}{2} - \dfrac{1}{6} - \dfrac{1}{5}\right) = 1000\pi \cdot \dfrac{2}{15} = \dfrac{400\pi}{3} \approx 418.9$ kg·m².
+
+**Comprobación.** $\bar{z} = 1.1$ queda entre la punta del cono, $z = 0$, y la cima del paraboloide, $z = 2$, por encima de la mitad: la pieza es más ancha arriba.
+
+**Respuesta:** $\boxed{V = \dfrac{5\pi}{6} \text{ m}^3, \ \bar{z} = \dfrac{11}{10} \text{ m}, \ m \approx 1309 \text{ kg}, \ I_z = \dfrac{400\pi}{3} \approx 418.9 \text{ kg·m}^2}$
+:::
+
+### Ejercicio 8 (nivel 3)
+
+Sea $E$ el sólido dentro de la esfera $x^2 + y^2 + z^2 = 4$ y dentro del cono que forma un ángulo de $\dfrac{\pi}{3}$ con el eje $z$, abierto hacia arriba.
+
+a) Escribe $E$ en esféricas y calcula su volumen.
+
+b) Comprueba el volumen en cilíndricas.
+
+c) Halla $\bar{z}$, la altura del centroide.
+
+d) Calcula $\iiint_E (x^2 + y^2)\,dV$.
+
+:::solucion
+**Paso 1. a)** $0 \le \rho \le 2$, $0 \le \phi \le \dfrac{\pi}{3}$, $0 \le \theta \le 2\pi$. $V = 2\pi\left(1 - \cos\dfrac{\pi}{3}\right)\dfrac{8}{3} = 2\pi \cdot \dfrac{1}{2} \cdot \dfrac{8}{3} = \dfrac{8\pi}{3}$.
+
+**Paso 2. b)** El cono es $z = \dfrac{r}{\sqrt{3}}$ (porque $\tan\dfrac{\pi}{3} = \dfrac{r}{z} = \sqrt{3}$) y corta la esfera en $r = \sqrt{3}$, $z = 1$. $V = 2\pi\int_0^{\sqrt{3}} \left(\sqrt{4 - r^2} - \dfrac{r}{\sqrt{3}}\right) r\,dr = 2\pi\left(\dfrac{8 - 1}{3} - 1\right) = 2\pi \cdot \dfrac{4}{3} = \dfrac{8\pi}{3}$.
+
+**Paso 3. c)** $\iiint z\,dV = 2\pi\int_0^{\pi/3} \cos\phi\sin\phi\,d\phi \int_0^2 \rho^3\,d\rho = 2\pi \cdot \dfrac{3}{8} \cdot 4 = 3\pi$, con $\int_0^{\pi/3} \cos\phi\sin\phi\,d\phi = \dfrac{\sin^2(\pi/3)}{2} = \dfrac{3}{8}$. $\bar{z} = \dfrac{3\pi}{8\pi/3} = \dfrac{9}{8}$.
+
+**Paso 4. d)** $x^2 + y^2 = \rho^2\sin^2\phi$: $\iiint (x^2 + y^2)\,dV = 2\pi\int_0^{\pi/3} \sin^3\phi\,d\phi \int_0^2 \rho^4\,d\rho$. Con $\sin^3\phi = \sin\phi\,(1 - \cos^2\phi)$: $\int_0^{\pi/3} \sin^3\phi\,d\phi = \left(-\cos\phi + \dfrac{\cos^3\phi}{3}\right)\Big|_0^{\pi/3} = \dfrac{5}{24}$. Total: $2\pi \cdot \dfrac{5}{24} \cdot \dfrac{32}{5} = \dfrac{8\pi}{3}$.
+
+**Comprobación.** $\bar{z} = \dfrac{9}{8}$ queda entre 1 (donde el cono toca la esfera) y 2 (el polo): el sólido es ancho arriba y angosto en la punta.
+
+**Respuesta:** $\boxed{\text{a) } \dfrac{8\pi}{3}, \ \text{c) } \bar{z} = \dfrac{9}{8}, \ \text{d) } \dfrac{8\pi}{3}}$
+:::

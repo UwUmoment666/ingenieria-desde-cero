@@ -1,0 +1,287 @@
+# Gráficas de líneas y de puntos
+
+Una tabla de números dice qué pasó; una gráfica lo muestra de un vistazo. En esta lección vas a dibujar con matplotlib, la biblioteca de gráficas de Python, la curva de carga de un capacitor y otras funciones, y a dejar cada gráfica lista para un informe: con sus ejes rotulados, título, cuadrícula y leyenda.
+
+## La idea
+
+matplotlib dibuja a partir de dos listas o arreglos del mismo largo: los valores de $x$ y los de $y$. El punto número $k$ de la gráfica es $(x_k, y_k)$. Hay dos formas básicas:
+
+- **Gráfica de líneas** (`plot`): une los puntos en orden con segmentos rectos. Sirve para una función o para una medición que cambia con el tiempo.
+- **Gráfica de puntos** (`scatter`): dibuja cada punto suelto, sin unirlos. Sirve para datos medidos, donde no sabes qué pasa entre un punto y el siguiente.
+
+Una curva que se ve suave es una gráfica de líneas con muchos puntos: con 101 puntos, los segmentos son tan cortos que no se notan. Es la misma malla de "Tablas de valores de una función".
+
+:::analogia
+Es como dibujar en papel cuadriculado: ubicas cada punto con sus dos coordenadas y después decides si los unes con una regla o los dejas sueltos.
+:::
+
+## Cómo se escribe
+
+```python
+import matplotlib.pyplot as plt
+
+plt.plot(x, y, marker="o", label="nombre")
+plt.scatter(x, y, label="nombre")
+plt.xlabel("texto del eje x")
+plt.ylabel("texto del eje y")
+plt.title("título")
+plt.grid(True)
+plt.legend()
+plt.savefig("grafica.png")
+plt.show()
+```
+
+- `import matplotlib.pyplot as plt` es la forma de costumbre; `pyplot` es la parte de matplotlib que dibuja.
+- `plt.plot(x, y)` dibuja la gráfica de líneas. `x` e `y` pueden ser listas, arreglos de NumPy o columnas de una tabla de datos. `marker="o"` marca además cada punto con un círculo.
+- `plt.scatter(x, y)` dibuja la gráfica de puntos.
+- `xlabel`, `ylabel` y `title` rotulan los ejes y ponen el título. Un eje siempre dice qué es y en qué unidad: `"tiempo (s)"`.
+- `plt.grid(True)` dibuja una cuadrícula que ayuda a leer valores.
+- `label="..."` en cada `plot` o `scatter`, y después `plt.legend()`, ponen un recuadro que dice qué es cada curva. Hace falta cuando hay más de una.
+- `plt.savefig("grafica.png")` guarda la gráfica como imagen en la carpeta de trabajo. Va **antes** de `show`.
+- `plt.show()` abre la ventana con la gráfica. El programa queda esperando hasta que la cierras.
+
+Cada instrucción añade algo a la misma gráfica, hasta el `show`. El programa no muestra nada en la consola: lo que produce es la gráfica.
+
+:::idea
+`plt.plot(x, y)` une los puntos con líneas y `plt.scatter(x, y)` los deja sueltos. Rotula los ejes con su unidad, añade título, cuadrícula y leyenda, y termina con `plt.show()`.
+:::
+
+## Ejemplo guiado
+
+**Enunciado.** Dibuja la curva de carga del capacitor de `carga.csv`, el archivo de "Archivos CSV", con los puntos marcados, ejes rotulados, título y cuadrícula.
+
+**Paso 1. El archivo.** Guárdalo como `carga.csv`:
+
+```texto
+tiempo,voltaje
+0.0,0.00
+0.5,3.93
+1.0,6.32
+1.5,7.77
+2.0,8.65
+```
+
+**Paso 2. Los datos.** Se lee con `read_csv`, y las dos columnas son la $x$ y la $y$.
+
+**Paso 3. La gráfica.** Línea con círculos en los cinco puntos medidos, y los rótulos:
+
+```python
+import matplotlib.pyplot as plt
+import pandas as pd
+
+carga = pd.read_csv("carga.csv")
+plt.plot(carga["tiempo"], carga["voltaje"], marker="o")
+plt.xlabel("tiempo (s)")
+plt.ylabel("voltaje (V)")
+plt.title("Carga del capacitor")
+plt.grid(True)
+plt.show()
+```
+
+![Curva de carga del capacitor con los cinco puntos de carga.csv](fig-graficas-con-matplotlib-01.svg)
+<!-- FIGURA:
+Tipo: gráfica de datos con línea y marcadores, ancho 340. Es la gráfica que produce el programa del ejemplo guiado, dibujada con el estilo del sitio.
+Elementos: eje horizontal "tiempo (s)" de 0 a 2, con marcas en 0, 0.5, 1, 1.5 y 2. Eje vertical "voltaje (V)" de 0 a 9, con marcas en 0, 2, 4, 6 y 8. Cuadrícula fina de líneas punteadas en cada marca de los dos ejes. Cinco puntos marcados con círculos rellenos en (0, 0), (0.5, 3.93), (1, 6.32), (1.5, 7.77) y (2, 8.65), unidos en orden por segmentos rectos de línea continua (no una curva suave).
+Valores: los números de las marcas de los ejes. Ningún valor junto a los puntos.
+Flechas: ninguna.
+Etiquetas: "tiempo (s)" debajo del eje horizontal, centrado. "voltaje (V)" a la izquierda del eje vertical, escrito en horizontal encima del eje (el sitio no gira texto). Título "Carga del capacitor" arriba, centrado.
+-->
+
+**Comprobación.** La curva sube cada vez más despacio, como una carga RC. En $t = 1$ s pasa por 6.32 V, el 63.2 % de los 10 V de la fuente, como dice "Circuito RC: carga y descarga".
+
+**Respuesta:** la gráfica de la figura: cinco puntos unidos por segmentos, de 0 V a 8.65 V en 2 s.
+
+## Errores comunes
+
+:::cuidado
+- **Olvidar `plt.show()`.** Al ejecutar desde IDLE, el programa termina sin abrir ninguna ventana.
+- **`savefig` después de `show`.** Al cerrar la ventana, la gráfica se borra, y `savefig` guarda una imagen en blanco.
+- **`x` e `y` de distinto largo.** Da `ValueError: x and y must have same first dimension...`. Cada $x$ necesita su $y$.
+- **Ejes sin rótulo o sin unidad.** La gráfica se ve bien, pero nadie sabe qué muestra. Siempre `xlabel` y `ylabel` con la unidad.
+- **Una curva con pocos puntos.** Con 5 puntos, $\sin x$ se ve como un zigzag. Usa una malla de 100 puntos o más para una función.
+- **`legend()` sin `label`.** Si ninguna curva tiene `label`, la leyenda sale vacía y matplotlib da un aviso.
+:::
+
+## En la práctica
+
+:::practica
+Toda medición de laboratorio termina en una gráfica: la curva de carga de un capacitor, la respuesta de un filtro, la temperatura de un motor. Comparar en la misma gráfica los puntos medidos (`scatter`) con la curva teórica (`plot`) es la forma más rápida de ver si el experimento salió bien. Para el informe, guarda la gráfica con `savefig` y pégala como imagen.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+Este programa termina sin errores, pero no aparece ninguna gráfica. ¿Qué le falta?
+
+```python
+import matplotlib.pyplot as plt
+
+plt.plot([0, 1, 2, 3], [0, 1, 4, 9])
+plt.xlabel("x")
+plt.ylabel("y")
+```
+
+:::solucion
+**Paso 1.** Las tres instrucciones arman la gráfica en la memoria, pero ninguna la muestra.
+
+**Paso 2.** Falta `plt.show()` al final. Con esa línea, se abre la ventana con los cuatro puntos de $y = x^2$ unidos por segmentos.
+
+**Comprobación.** Los puntos son $(0, 0)$, $(1, 1)$, $(2, 4)$ y $(3, 9)$: $y = x^2$.
+
+**Respuesta:** falta `plt.show()` al final.
+:::
+
+### Ejercicio 2 (nivel 1)
+
+Este programa tiene un error a propósito. Encuéntralo y corrígelo.
+
+```python
+import matplotlib.pyplot as plt
+
+tiempo = [0, 1, 2, 3, 4]  # s
+corriente = [0.0, 0.8, 1.2, 1.4]  # A
+plt.plot(tiempo, corriente)
+plt.show()
+```
+
+```salida
+ValueError: x and y must have same first dimension, but have shapes (5,) and (4,)
+```
+
+:::solucion
+**Paso 1.** El mensaje dice que $x$ tiene 5 valores y $y$ tiene 4: falta una corriente, la del instante 4 s.
+
+**Paso 2.** Se completa la lista de corrientes con el dato que falta, por ejemplo 1.5 A, o se quita el último tiempo. Con las dos listas de 5 elementos, la gráfica se dibuja.
+
+**Comprobación.** `len(tiempo)` y `len(corriente)` tienen que dar el mismo número antes de graficar.
+
+**Respuesta:** las dos listas tienen distinto largo, 5 y 4; hay que completar `corriente` o recortar `tiempo`.
+:::
+
+### Ejercicio 3 (nivel 2)
+
+Los datos de `carga.csv` se inventaron con la fórmula $v = 10(1 - e^{-t})$ V. Dibuja en la misma gráfica la curva de la fórmula, con 101 puntos de 0 a 2 s, y los cinco datos del archivo como puntos sueltos, con una leyenda que diga cuál es cuál.
+
+:::solucion
+**Paso 1.** La curva teórica es una malla de `linspace` y la fórmula evaluada con NumPy, dibujada con `plot`. Los datos van con `scatter`. Cada uno con su `label`.
+
+**Paso 2.** El programa:
+
+```python
+import matplotlib.pyplot as plt
+import numpy as np
+import pandas as pd
+
+carga = pd.read_csv("carga.csv")
+t = np.linspace(0, 2, 101)  # s
+v = 10 * (1 - np.exp(-t))  # V
+plt.plot(t, v, label="fórmula")
+plt.scatter(carga["tiempo"], carga["voltaje"],
+            label="carga.csv")
+plt.xlabel("tiempo (s)")
+plt.ylabel("voltaje (V)")
+plt.legend()
+plt.grid(True)
+plt.show()
+```
+
+![Curva teórica de carga con los cinco datos de carga.csv encima](fig-graficas-con-matplotlib-e3.svg)
+<!-- FIGURA:
+Tipo: gráfica de una función y de datos sueltos en los mismos ejes, ancho 340. Es la gráfica que produce el programa del ejercicio 4, dibujada con el estilo del sitio.
+Elementos: eje horizontal "tiempo (s)" de 0 a 2, con marcas en 0, 0.5, 1, 1.5 y 2. Eje vertical "voltaje (V)" de 0 a 9, con marcas en 0, 2, 4, 6 y 8. Cuadrícula fina punteada. Curva continua y suave de v = 10(1 − e^(−t)) de (0, 0) a (2, 8.65), cóncava hacia abajo, que pasa por (0.5, 3.93), (1, 6.32) y (1.5, 7.77). Cinco círculos rellenos, sin línea entre ellos, exactamente sobre la curva, en (0, 0), (0.5, 3.93), (1, 6.32), (1.5, 7.77) y (2, 8.65).
+Valores: los números de las marcas de los ejes.
+Flechas: ninguna.
+Etiquetas: rótulos de los ejes como en la figura 01. Recuadro de leyenda arriba a la izquierda, dentro de los ejes, con dos renglones: un tramo corto de línea continua y "fórmula"; un círculo relleno y "carga.csv".
+-->
+
+**Comprobación.** Los cinco puntos caen sobre la curva, porque se calcularon con la misma fórmula: por ejemplo, $10(1 - e^{-1}) = 6.32$ V.
+
+**Respuesta:** la gráfica de la figura, con la curva y los cinco puntos encima.
+:::
+
+### Ejercicio 4 (nivel 2)
+
+Dibuja un periodo de $v(t) = 10 \sin(2\pi \cdot 50\,t)$ V, el voltaje de "Tablas de valores de una función", con 200 puntos, con el tiempo en milisegundos en el eje horizontal. Guarda la gráfica en `senoide.png`.
+
+:::solucion
+**Paso 1.** El periodo es $1/50 = 0.02$ s. La malla va en segundos, en unidades del SI, y se dibuja `t * 1000` para que el eje quede en ms.
+
+**Paso 2.** El programa, con `savefig` antes de `show`:
+
+```python
+import matplotlib.pyplot as plt
+import numpy as np
+
+t = np.linspace(0, 0.02, 200)  # s
+v = 10 * np.sin(2 * np.pi * 50 * t)  # V
+plt.plot(t * 1000, v)
+plt.xlabel("tiempo (ms)")
+plt.ylabel("voltaje (V)")
+plt.title("Voltaje de 50 Hz")
+plt.grid(True)
+plt.savefig("senoide.png")
+plt.show()
+```
+
+![Un periodo de una sinusoide de 10 V de amplitud y 50 Hz](fig-graficas-con-matplotlib-e4.svg)
+<!-- FIGURA:
+Tipo: gráfica de una función, ancho 340. Es la gráfica que produce el programa del ejercicio 4, dibujada con el estilo del sitio.
+Elementos: eje horizontal "tiempo (ms)" de 0 a 20, con marcas en 0, 5, 10, 15 y 20. Eje vertical "voltaje (V)" de −10 a 10, con marcas en −10, −5, 0, 5 y 10. Cuadrícula fina punteada. Curva continua y suave de un periodo de seno: empieza en (0, 0), sube al máximo en (5, 10), baja cruzando el cero en (10, 0), llega al mínimo en (15, −10) y vuelve a (20, 0).
+Valores: los números de las marcas de los ejes.
+Flechas: ninguna.
+Etiquetas: rótulos de los ejes como en la figura 01. Título "Voltaje de 50 Hz" arriba, centrado.
+-->
+
+**Comprobación.** A los 5 ms, $\sin(2\pi \cdot 50 \cdot 0.005) = \sin(\pi/2) = 1$ y $v = 10$ V: el máximo está a un cuarto de periodo, como en "Tablas de valores de una función".
+
+**Respuesta:** la gráfica de la figura, guardada además en `senoide.png`, en la carpeta del programa.
+:::
+
+### Ejercicio 5 (nivel 3)
+
+En la misma gráfica, dibuja de 0 a 5 s la carga $v = 10(1 - e^{-t})$ V y la descarga $v = 10\,e^{-t}$ V de un capacitor con $\tau = 1$ s, con 101 puntos y leyenda. ¿En qué instante se cruzan las dos curvas y a qué voltaje?
+
+:::solucion
+**Paso 1.** Una malla, dos fórmulas, dos `plot` con su `label`. `linestyle="--"` dibuja la descarga con línea discontinua, para distinguirla aunque se imprima en blanco y negro.
+
+**Paso 2.** El programa:
+
+```python
+import matplotlib.pyplot as plt
+import numpy as np
+
+t = np.linspace(0, 5, 101)  # s
+plt.plot(t, 10 * (1 - np.exp(-t)), label="carga")
+plt.plot(t, 10 * np.exp(-t), label="descarga",
+         linestyle="--")
+plt.xlabel("tiempo (s)")
+plt.ylabel("voltaje (V)")
+plt.legend()
+plt.grid(True)
+plt.show()
+```
+
+![Curvas de carga y descarga de un capacitor que se cruzan a 5 V](fig-graficas-con-matplotlib-e5.svg)
+<!-- FIGURA:
+Tipo: gráfica de dos funciones en los mismos ejes, ancho 340. Es la gráfica que produce el programa del ejercicio 5, dibujada con el estilo del sitio.
+Elementos: eje horizontal "tiempo (s)" de 0 a 5, con marcas en 0, 1, 2, 3, 4 y 5. Eje vertical "voltaje (V)" de 0 a 10, con marcas en 0, 2, 4, 6, 8 y 10. Cuadrícula fina punteada. Curva de carga, de línea continua: sube de (0, 0), pasa por (1, 6.32) y (2, 8.65) y llega casi a 10 en (5, 9.93). Curva de descarga, de línea discontinua: baja de (0, 10), pasa por (1, 3.68) y (2, 1.35) y llega casi a 0 en (5, 0.07). Las dos curvas se cruzan en (0.69, 5), marcado con un punto pequeño relleno (lo añade el sitio; el programa no lo dibuja).
+Valores: los números de las marcas de los ejes. Junto al punto de cruce, a su derecha: "(0.69, 5)".
+Flechas: ninguna.
+Etiquetas: rótulos de los ejes como en la figura 01. Recuadro de leyenda a la derecha, a media altura, dentro de los ejes, con dos renglones: tramo de línea continua y "carga"; tramo de línea discontinua y "descarga".
+-->
+
+**Paso 3.** Se cruzan cuando $10(1 - e^{-t}) = 10\,e^{-t}$, es decir, $e^{-t} = 0.5$ y $t = \ln 2 = 0.693$ s, a $10 \cdot 0.5 = 5$ V.
+
+**Comprobación.** En $t = 0.693$ s: $10\,e^{-0.693} = 5.00$ V y $10(1 - 0.5) = 5$ V.
+
+**Respuesta:** se cruzan en $\boxed{t = \ln 2 \approx 0.693\ \text{s}}$, a 5 V.
+:::
+
+## Resumen
+
+- `import matplotlib.pyplot as plt`; `plt.plot(x, y)` une los puntos y `plt.scatter(x, y)` los deja sueltos.
+- `xlabel`, `ylabel` (con unidad), `title` y `grid(True)` dejan la gráfica legible.
+- Con varias curvas, `label=` en cada una y `plt.legend()`.
+- `plt.savefig("nombre.png")` guarda la imagen y va antes de `plt.show()`, que abre la ventana.
+- Una función se dibuja con una malla de muchos puntos; unos datos medidos, con `scatter` o con marcadores.

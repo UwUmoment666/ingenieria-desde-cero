@@ -1,0 +1,171 @@
+# Determinantes de cualquier orden por cofactores
+
+En esta lección aprendes a calcular el determinante de una matriz cuadrada de cualquier tamaño. La receta de 3 × 3 por la primera fila se generaliza: sirve con cualquier fila o columna, y elegir bien cuál ahorra casi todo el trabajo.
+
+## La idea
+
+En la lección "Determinantes de 2 × 2 y 3 × 3" desarrollaste un determinante de 3 × 3 por la primera fila: cada número de esa fila por el determinante pequeño que queda al tachar su fila y su columna, con signos $+$, $-$, $+$. Esa misma receta funciona con cualquier fila o columna y con matrices de cualquier tamaño: un 4 × 4 se reduce a cuatro de 3 × 3, y cada uno de esos a tres de 2 × 2.
+
+El truco está en elegir. Cada cero de la fila elegida multiplica a un determinante entero que ya no hace falta calcular.
+
+:::analogia
+Es como revisar una lista de deudas: si casi todos te deben cero, solo haces la cuenta de los que sí te deben. Por eso se elige la fila o la columna con más ceros.
+:::
+
+## Cómo se escribe
+
+Para una matriz cuadrada $A$:
+
+- El **menor** $M_{ij}$ es el determinante de la matriz que queda al tachar la fila $i$ y la columna $j$.
+- El **cofactor** es el menor con su signo: $C_{ij} = (-1)^{i+j} M_{ij}$.
+
+El signo $(-1)^{i+j}$ es $+$ si $i + j$ es par y $-$ si es impar. Forma un tablero que empieza con $+$ arriba a la izquierda.
+
+![El tablero de signos de los cofactores de 4 × 4](fig-determinantes-por-cofactores-01.svg)
+<!-- FIGURA:
+Tipo: ilustración, ancho 340. Sin ejes.
+Elementos: una matriz de 4 × 4 entre corchetes, con los signos en columnas fijas. Fila 1: +, −, +, −. Fila 2: −, +, −, +. Fila 3: +, −, +, −. Fila 4: −, +, −, +. El signo de la fila 2 y la columna 3 (un −) dentro de un cuadrado de doble línea.
+Valores: ninguno.
+Flechas: una línea punteada sin punta desde el cuadrado hasta un rótulo debajo de la matriz.
+Etiquetas: al final de la línea punteada, debajo de la matriz, "(−1)²⁺³ = −1", con 2 + 3 como exponente. Encima de la matriz, "signos de los cofactores".
+-->
+
+El **determinante**, que en el texto se escribe $\det(A)$ y es lo mismo que las barras, se desarrolla por cualquier fila $i$:
+
+$$ \det(A) = a_{i1} C_{i1} + a_{i2} C_{i2} + \dots + a_{in} C_{in} $$
+
+o por cualquier columna $j$, igual pero bajando por la columna. Todas las elecciones dan el mismo número.
+
+### El determinante de una matriz triangular
+
+Si $A$ es triangular, su determinante es el producto de la diagonal. Desarrollando una triangular superior por la primera columna, solo queda $a_{11}$ por el determinante de otra triangular más pequeña, y así hasta el final.
+
+:::idea
+$\det(A)$ se desarrolla por cualquier fila o columna: cada entrada por su cofactor $C_{ij} = (-1)^{i+j} M_{ij}$. Conviene la fila o la columna con más ceros. En una triangular, es el producto de la diagonal.
+:::
+
+## Ejemplo guiado
+
+### Ejemplo 1. Elegir la columna con ceros
+
+**Enunciado.** Calcula $\det(A)$ para $A = \begin{bmatrix} 2 & 0 & 1 \\ 3 & 0 & -1 \\ 1 & 4 & 2 \end{bmatrix}$.
+
+**Paso 1. Elige.** La columna 2 tiene dos ceros: solo queda el término de $a_{32} = 4$.
+
+**Paso 2. El menor.** Tachando la fila 3 y la columna 2: $M_{32} = \begin{vmatrix} 2 & 1 \\ 3 & -1 \end{vmatrix} = -2 - 3 = -5$.
+
+**Paso 3. El cofactor.** $3 + 2 = 5$ es impar: $C_{32} = -M_{32} = 5$. Entonces $\det(A) = 4 \cdot 5 = 20$.
+
+**Comprobación.** Por la primera fila: $2(0 + 4) - 0 + 1(12 - 0) = 8 + 12 = 20$.
+
+**Respuesta:** $\boxed{\det(A) = 20}$
+
+### Ejemplo 2. Un determinante de 4 × 4
+
+**Enunciado.** Calcula $\det(A)$ para $A = \begin{bmatrix} 1 & 0 & 2 & 0 \\ 3 & 1 & 0 & -1 \\ 0 & 0 & 1 & 0 \\ 2 & 0 & 4 & 5 \end{bmatrix}$.
+
+**Paso 1. Elige.** La fila 3 tiene un solo número distinto de cero, $a_{33} = 1$, con signo $+$ porque $3 + 3$ es par.
+
+**Paso 2. El menor.** Tachando la fila 3 y la columna 3: $M_{33} = \begin{vmatrix} 1 & 0 & 0 \\ 3 & 1 & -1 \\ 2 & 0 & 5 \end{vmatrix}$. Por su primera fila, que tiene dos ceros: $1 \cdot (5 - 0) = 5$.
+
+**Paso 3.** $\det(A) = 1 \cdot C_{33} = 5$.
+
+**Comprobación.** Por la columna 2 de la matriz original, que solo tiene el 1 de la fila 2 (signo $+$), sale el mismo 5 al desarrollar el 3 × 3 que queda.
+
+**Respuesta:** $\boxed{\det(A) = 5}$
+
+## Errores comunes
+
+:::cuidado
+- **Olvidar el signo del cofactor.** El menor no es el cofactor: hay que multiplicarlo por $(-1)^{i+j}$.
+- **Usar los signos $+$, $-$, $+$ de la primera fila en otra fila.** La fila 2 empieza con $-$.
+- **Tachar mal.** Se tacha la fila y la columna de la entrada, no la fila y la columna siguientes.
+- **Elegir la fila sin ceros.** Da el mismo resultado, pero con muchas más cuentas y más ocasiones de equivocarse.
+:::
+
+## En la práctica
+
+:::practica
+Ningún programa calcula así un determinante de 100 × 100: serían más productos que átomos en la Tierra. Usan las operaciones de fila de la lección "Propiedades de los determinantes", que es la siguiente. Los cofactores sirven para los tamaños de examen y para la matriz adjunta de la Unidad 1.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+Para $A = \begin{bmatrix} 1 & -2 & 3 \\ 0 & 4 & 1 \\ 5 & 2 & -1 \end{bmatrix}$, calcula el cofactor $C_{23}$.
+
+:::solucion
+**Paso 1.** Tachando la fila 2 y la columna 3: $M_{23} = \begin{vmatrix} 1 & -2 \\ 5 & 2 \end{vmatrix} = 2 + 10 = 12$.
+
+**Paso 2.** $2 + 3 = 5$ es impar: $C_{23} = -12$.
+
+**Comprobación.** En el tablero de signos, la fila 2 es $-$, $+$, $-$: la posición 3 lleva $-$.
+
+**Respuesta:** $\boxed{C_{23} = -12}$
+:::
+
+### Ejercicio 2 (nivel 1)
+
+Calcula $\begin{vmatrix} 3 & 1 & 0 \\ -2 & 4 & 0 \\ 5 & 7 & 2 \end{vmatrix}$ eligiendo bien.
+
+:::solucion
+**Paso 1.** La columna 3 tiene dos ceros; queda el 2 de la posición (3, 3), con signo $+$.
+
+**Paso 2.** $M_{33} = \begin{vmatrix} 3 & 1 \\ -2 & 4 \end{vmatrix} = 12 + 2 = 14$, y el determinante es $2 \cdot 14 = 28$.
+
+**Comprobación.** Por la primera fila: $3(8 - 0) - 1(-4 - 0) + 0 = 24 + 4 = 28$.
+
+**Respuesta:** $\boxed{28}$
+:::
+
+### Ejercicio 3 (nivel 2)
+
+Calcula $\begin{vmatrix} 2 & 5 & -1 & 7 \\ 0 & -3 & 4 & 1 \\ 0 & 0 & 1 & 6 \\ 0 & 0 & 0 & 4 \end{vmatrix}$.
+
+:::solucion
+**Paso 1.** Es triangular superior: el determinante es el producto de la diagonal.
+
+**Paso 2.** $2 \cdot (-3) \cdot 1 \cdot 4 = -24$.
+
+**Comprobación.** Por la primera columna queda $2$ por el determinante triangular de 3 × 3 con diagonal $-3$, $1$, $4$, que es $-12$: $2 \cdot (-12) = -24$.
+
+**Respuesta:** $\boxed{-24}$
+:::
+
+### Ejercicio 4 (nivel 2)
+
+Calcula $\begin{vmatrix} 1 & 2 & 0 & 3 \\ 0 & 1 & 0 & -1 \\ 2 & 0 & 3 & 1 \\ 0 & 4 & 0 & 2 \end{vmatrix}$.
+
+:::solucion
+**Paso 1.** La columna 3 tiene un solo número distinto de cero, el 3 de la posición (3, 3), con signo $+$.
+
+**Paso 2.** Tachando la fila 3 y la columna 3: $M_{33} = \begin{vmatrix} 1 & 2 & 3 \\ 0 & 1 & -1 \\ 0 & 4 & 2 \end{vmatrix}$. Por la primera columna: $1 \cdot (2 + 4) = 6$.
+
+**Paso 3.** El determinante es $3 \cdot 6 = 18$.
+
+**Comprobación.** El 3 × 3 por su primera fila: $1(2 + 4) - 2(0 - 0) + 3(0 - 0) = 6$.
+
+**Respuesta:** $\boxed{18}$
+:::
+
+### Ejercicio 5 (nivel 3)
+
+Halla los valores de $x$ que hacen cero $\begin{vmatrix} x & 1 & 0 \\ 1 & x & 1 \\ 0 & 1 & x \end{vmatrix}$.
+
+:::solucion
+**Paso 1.** Por la primera fila: $x(x^2 - 1) - 1(x - 0) + 0 = x^3 - 2x$.
+
+**Paso 2.** $x^3 - 2x = x(x^2 - 2) = 0$ da $x = 0$ o $x^2 = 2$.
+
+**Comprobación.** Con $x = 0$ la matriz tiene la fila 1 igual a la fila 3, $(0, 1, 0)$; por la primera columna da $-1 \cdot (0 - 0) = 0$.
+
+**Respuesta:** $\boxed{x = 0,\ x = \sqrt{2},\ x = -\sqrt{2}}$
+:::
+
+## Resumen
+
+- Menor $M_{ij}$: el determinante al tachar la fila $i$ y la columna $j$. Cofactor: $C_{ij} = (-1)^{i+j} M_{ij}$.
+- $\det(A)$ se desarrolla por cualquier fila o columna, y todas dan lo mismo.
+- Conviene la fila o columna con más ceros.
+- En una matriz triangular, el determinante es el producto de la diagonal.

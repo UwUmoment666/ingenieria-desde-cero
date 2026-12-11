@@ -1,0 +1,114 @@
+# Condiciones de equilibrio
+
+En esta lección aprendes qué hace falta para que un cuerpo extendido, como una tabla o una viga, se quede quieto. Para una partícula bastaba con que las fuerzas se anularan. Para un cuerpo que puede girar, hace falta algo más.
+
+## La idea
+
+Pon una regla sobre la mesa y empújala con un dedo en una punta hacia adelante y con otro dedo en la otra punta hacia atrás, con la misma fuerza. Las fuerzas se anulan, pero la regla gira. Para que un cuerpo rígido se quede quieto, no basta con que no avance: tampoco debe girar.
+
+:::analogia
+Piensa en un balancín con dos niños. Si pesan igual y se sientan a la misma distancia del apoyo, queda quieto. Si uno se corre hacia afuera, las fuerzas siguen siendo las mismas, pero el balancín se inclina hacia su lado: cambió el torque, no la fuerza.
+:::
+
+![Tabla sobre dos apoyos con una persona](fig-condiciones-de-equilibrio-01.svg)
+<!-- FIGURA:
+Tipo: ilustración en dos paneles, uno encima del otro, ancho 340.
+Elementos: panel de arriba: una tabla horizontal como un rectángulo delgado de 240 unidades, apoyada en sus dos puntas sobre dos triángulos pequeños, que descansan en un piso con rayado corto diagonal por debajo. Una persona de palitos de pie sobre la tabla, a un tercio de su largo desde la izquierda. Panel de abajo: el diagrama de cuerpo libre de la tabla: el rectángulo delgado solo, con su centro marcado.
+Valores: en el panel de arriba, una cota horizontal debajo del piso, de punta a punta de la tabla, y otra encima, desde la punta izquierda hasta la persona: líneas punteadas con una marca corta en cada extremo.
+Flechas: en el panel de abajo, cuatro flechas continuas: hacia arriba desde la punta izquierda; hacia arriba desde la punta derecha; hacia abajo desde el centro; y hacia abajo desde el punto donde está la persona, más larga que la del centro.
+Etiquetas: en el panel de arriba, "10 kg" encima de la tabla, a la derecha, "60 kg" junto a la persona, "3 m" junto a la cota de abajo y "1 m" junto a la de arriba. En el de abajo, "n_izq" y "n_der" junto a las flechas hacia arriba, con izq y der como subíndices, "w_tabla" junto a la del centro y "w_persona" junto a la de la persona, con sus subíndices.
+-->
+
+## Cómo se escribe
+
+Un cuerpo rígido está en **equilibrio** si no acelera ni empieza a girar. Por la primera ley de Newton y por $\sum \tau = I\alpha$, eso pide dos condiciones:
+
+$$ \sum \vec{F} = 0 \qquad\qquad \sum \vec{\tau} = 0 $$
+
+Newtons en la primera, N·m en la segunda. En el plano son tres ecuaciones: $\sum F_x = 0$, $\sum F_y = 0$ y $\sum \tau = 0$.
+
+- Si $\sum \vec{F} = 0$, la suma de los torques da lo mismo respecto de cualquier punto. Puedes elegir el que más te convenga.
+- Conviene tomar torques respecto del punto donde actúa una fuerza que no conoces: esa fuerza no hace torque ahí y desaparece de la ecuación.
+- Con $\sum \vec{F} = 0$ solo, el cuerpo puede girar; con $\sum \vec{\tau} = 0$ solo, puede avanzar. Hacen falta las dos.
+
+:::idea
+Un cuerpo rígido está en equilibrio si $\sum\vec{F} = 0$ y $\sum\vec{\tau} = 0$; el torque se puede tomar respecto de cualquier punto.
+:::
+
+## Ejemplo guiado
+
+**Enunciado.** Una tabla uniforme de 3 m y 10 kg está apoyada en sus dos puntas. Una persona de 60 kg está de pie a 1 m de la punta izquierda. ¿Con qué fuerza empuja cada apoyo?
+
+**Paso 1. Fuerzas.** Peso de la tabla, $10 \cdot 9.8 = 98$ N, en su centro, a 1.5 m. Peso de la persona, $60 \cdot 9.8 = 588$ N, a 1 m. Normales $n_{\text{izq}}$ y $n_{\text{der}}$ hacia arriba en las puntas.
+
+**Paso 2. Torques respecto del apoyo izquierdo.** Así $n_{\text{izq}}$ no aparece. Antihorario positivo: $n_{\text{der}} \cdot 3 - 98 \cdot 1.5 - 588 \cdot 1 = 0$, así que $n_{\text{der}} = \dfrac{147 + 588}{3} = 245$ N.
+
+**Paso 3. Fuerzas verticales.** $n_{\text{izq}} + 245 - 98 - 588 = 0$, así que $n_{\text{izq}} = 441$ N.
+
+**Comprobación.** El apoyo izquierdo lleva más, porque la persona está más cerca de él. Y la suma, $441 + 245 = 686$ N, es el peso total.
+
+**Respuesta:** $\boxed{n_{\text{izq}} = 441\ \text{N};\ n_{\text{der}} = 245\ \text{N}}$
+
+## Errores comunes
+
+:::cuidado
+- **Usar solo $\sum F = 0$.** Con dos apoyos hay dos incógnitas y una sola ecuación vertical: falta la de torques.
+- **Olvidar el peso del propio cuerpo.** La tabla también pesa, y su peso actúa en su centro.
+- **Mezclar sentidos de giro.** Elige qué sentido es positivo y respétalo en todos los torques.
+:::
+
+## En la práctica
+
+:::practica
+Las básculas de camiones en las carreteras pesan cada eje por separado. Con el peso en cada eje y la distancia entre ellos, los mismos cálculos de esta lección dicen dónde está el peso de la carga y si va mal repartida.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+En un balancín cuya tabla no tiene masa, un niño de 30 kg se sienta a 1.5 m del apoyo. ¿A qué distancia del apoyo, del otro lado, debe sentarse un niño de 20 kg para que el balancín quede en equilibrio?
+
+:::solucion
+**Paso 1. Torques respecto del apoyo.** $30 \cdot 9.8 \cdot 1.5 = 20 \cdot 9.8 \cdot d$.
+
+**Paso 2.** $d = \dfrac{30 \cdot 1.5}{20} = 2.25$ m.
+
+**Comprobación.** El niño más liviano va más lejos: $30 \cdot 1.5 = 45$ y $20 \cdot 2.25 = 45$.
+
+**Respuesta:** $\boxed{d = 2.25\ \text{m}}$
+:::
+
+### Ejercicio 2 (nivel 2)
+
+En el ejemplo guiado, calcula la suma de los torques respecto del punto donde está la persona, con los valores que salieron. ¿Da cero?
+
+:::solucion
+**Paso 1. Brazos.** Desde la persona, en $x = 1$ m: el apoyo izquierdo está 1 m a la izquierda, el centro de la tabla 0.5 m a la derecha y el apoyo derecho 2 m a la derecha. El peso de la persona no hace torque ahí.
+
+**Paso 2. Suma, antihorario positivo.** $245 \cdot 2 - 98 \cdot 0.5 - 441 \cdot 1 = 490 - 49 - 441 = 0$.
+
+**Comprobación.** Con $\sum F = 0$, cualquier punto sirve: respecto del apoyo izquierdo también daba cero.
+
+**Respuesta:** $\boxed{\text{sí, da cero}}$
+:::
+
+### Ejercicio 3 (nivel 2)
+
+Una regla está sobre una mesa sin fricción. Le aplicas dos fuerzas horizontales de 10 N, iguales y opuestas, perpendiculares a la regla, en dos puntos separados 0.5 m. Las dos fuerzas no están en la misma recta. ¿Está la regla en equilibrio?
+
+:::solucion
+**Paso 1. Fuerzas.** $10 - 10 = 0$: la suma de fuerzas es cero y el centro de la regla no acelera.
+
+**Paso 2. Torques.** Respecto del punto donde actúa una de ellas, la otra tiene brazo 0.5 m: $\tau = 10 \cdot 0.5 = 5$ N·m.
+
+**Comprobación.** Respecto del punto medio entre las dos, cada una hace $10 \cdot 0.25 = 2.5$ N·m en el mismo sentido: también 5 N·m.
+
+**Respuesta:** $\boxed{\text{no: } \sum F = 0 \text{ pero } \tau = 5\ \text{N·m, y empieza a girar}}$
+:::
+
+## Resumen
+
+- Equilibrio de un cuerpo rígido: $\sum\vec{F} = 0$ y $\sum\vec{\tau} = 0$.
+- En el plano son tres ecuaciones.
+- Toma torques respecto del punto donde actúa una fuerza desconocida.

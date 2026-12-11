@@ -1,0 +1,128 @@
+# Límite de una composición
+
+En esta lección aprendes a calcular el límite de una función dentro de otra, como $\sqrt{\text{algo}}$ o $\ln(\text{algo})$. La regla es corta: si la función de fuera es continua, el límite entra. Con ella justificas los dos límites de "Límites exponenciales y logarítmicos" que se dieron como dato.
+
+## La idea
+
+Mira $\sqrt{\dfrac{x^2 - 1}{x - 1}}$ cerca de $x = 1$. Lo de dentro va a 2, por lo que viste en "Límites de funciones racionales". La raíz cuadrada es continua en 2, así que no hace cosas raras cerca de 2: si lo de dentro está cerca de 2, la raíz está cerca de $\sqrt{2}$.
+
+:::analogia
+Es como una cadena de dos máquinas. La primera produce piezas cada vez más cerca de un tamaño. La segunda las pule, y es una máquina "suave": piezas parecidas salen parecidas. Entonces lo que sale de la segunda se acerca a lo que daría pulir la pieza ideal.
+:::
+
+## Cómo se escribe
+
+**Teorema.** Si $\lim_{x \to a} g(x) = b$ y $f$ es continua en $b$, entonces
+
+$$ \lim_{x \to a} f(g(x)) = f\left(\lim_{x \to a} g(x)\right) = f(b) $$
+
+El límite "entra" en la función de fuera. Funciona igual con laterales y con $x \to \pm\infty$.
+
+**Consecuencia.** Si $g$ es continua en $a$ y $f$ es continua en $g(a)$, entonces $f(g(x))$ es continua en $a$. Una composición de funciones continuas es continua.
+
+### Cómo se usa
+
+1. Identifica la función de fuera, $f$, y la de dentro, $g$, como en "Composición de funciones".
+2. Calcula el límite de lo de dentro, con las técnicas de esta unidad.
+3. Revisa que la de fuera sea continua en ese valor.
+4. Evalúa la de fuera en ese valor.
+
+### Los dos datos de "Límites exponenciales y logarítmicos"
+
+**El de $\ln$.** Por las leyes de los logaritmos, $\dfrac{\ln(1 + x)}{x} = \dfrac{1}{x}\ln(1 + x) = \ln\left[(1 + x)^{1/x}\right]$. Lo de dentro va a $e$, y $\ln$ es continua en $e$:
+
+$$ \lim_{x \to 0} \frac{\ln(1 + x)}{x} = \ln e = 1 $$
+
+**El de $e^x$.** Sea $u = e^x - 1$. Cuando $x \to 0$, $u \to e^0 - 1 = 0$ (porque $e^x$ es continua), y $x = \ln(1 + u)$. Entonces
+
+$$ \frac{e^x - 1}{x} = \frac{u}{\ln(1 + u)} = \frac{1}{\frac{\ln(1 + u)}{u}} \to \frac{1}{1} = 1 $$
+
+:::idea
+Si $g(x) \to b$ y $f$ es continua en $b$, entonces $f(g(x)) \to f(b)$: el límite entra en la función de fuera. Una composición de funciones continuas es continua.
+:::
+
+## Ejemplo guiado
+
+**Enunciado.** Calcula $\lim_{x \to 1} \sqrt{\dfrac{x^2 - 1}{x - 1}}$.
+
+**Paso 1. Fuera y dentro.** Fuera, $f(u) = \sqrt{u}$. Dentro, $g(x) = \dfrac{x^2 - 1}{x - 1}$.
+
+**Paso 2. Límite de dentro.** Sustituir da $\dfrac{0}{0}$. Factorizando, $\dfrac{(x - 1)(x + 1)}{x - 1} = x + 1 \to 2$.
+
+**Paso 3. ¿Es continua la de fuera en 2?** $\sqrt{u}$ es continua en $[0, \infty)$, y 2 está ahí.
+
+**Paso 4. Evaluar.** $\sqrt{2}$.
+
+**Comprobación.** Con $x = 1.01$: lo de dentro vale 2.01, y $\sqrt{2.01} \approx 1.4177$; $\sqrt{2} \approx 1.4142$.
+
+**Respuesta:** $\boxed{\lim_{x \to 1} \sqrt{\dfrac{x^2 - 1}{x - 1}} = \sqrt{2}}$
+
+## Errores comunes
+
+:::cuidado
+- **Meter el límite en una función que no es continua ahí.** Si lo de dentro va a 0, $\ln$ no es continua en 0 (ni siquiera está definida): no se puede escribir $\ln 0$.
+- **Calcular la función de fuera antes de resolver el $\dfrac{0}{0}$ de dentro.** Primero se resuelve el límite de dentro y después se evalúa fuera.
+- **Separar mal.** $\ln\dfrac{x^2 - 4}{x - 2}$ es $\ln$ de todo el cociente, no un cociente de logaritmos.
+- **Creer que hace falta que $g(a)$ exista.** Solo importa el límite de $g$, no su valor en $a$.
+:::
+
+## En la práctica
+
+:::practica
+Este teorema es el que permite calcular con confianza expresiones largas: una calculadora o un programa evalúan una función dentro de otra, y la continuidad garantiza que un error pequeño en la entrada da un error pequeño en la salida. En la Unidad 2 tiene un pariente, la regla de la cadena, que hace lo mismo para derivadas.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+Calcula $\lim_{x \to 2} \ln\dfrac{x^2 - 4}{x - 2}$.
+
+:::solucion
+**Paso 1. Dentro.** $\dfrac{(x - 2)(x + 2)}{x - 2} = x + 2 \to 4$.
+
+**Paso 2. Fuera.** $\ln$ es continua en 4, porque 4 es positivo.
+
+**Comprobación.** Con $x = 2.01$: $\ln 4.01 \approx 1.3888$, y $\ln 4 \approx 1.3863$.
+
+**Respuesta:** $\boxed{\ln 4}$
+:::
+
+### Ejercicio 2 (nivel 2)
+
+Calcula $\lim_{x \to 0} \cos\left(\pi \cdot \dfrac{\sin x}{x}\right)$.
+
+:::solucion
+**Paso 1. Dentro.** $\pi \cdot \dfrac{\sin x}{x} \to \pi \cdot 1 = \pi$ (de "Límites trigonométricos").
+
+**Paso 2. Fuera.** $\cos$ es continua en toda la recta.
+
+**Paso 3.** $\cos \pi = -1$.
+
+**Comprobación.** Con $x = 0.01$: $\dfrac{\sin 0.01}{0.01} \approx 0.99998$, y $\cos(0.99998\pi) \approx -0.9999999986$.
+
+**Respuesta:** $\boxed{-1}$
+:::
+
+### Ejercicio 3 (nivel 3)
+
+Calcula $\lim_{x \to 0} e^{(\sqrt{x + 9} - 3)/x}$.
+
+:::solucion
+**Paso 1. Dentro.** El exponente, $\dfrac{\sqrt{x + 9} - 3}{x}$, da $\dfrac{0}{0}$. Con el conjugado: $\dfrac{x + 9 - 9}{x\left(\sqrt{x + 9} + 3\right)} = \dfrac{1}{\sqrt{x + 9} + 3} \to \dfrac{1}{6}$.
+
+**Paso 2. Fuera.** $e^u$ es continua en toda la recta.
+
+**Paso 3.** $e^{1/6}$.
+
+**Comprobación.** Con $x = 0.01$: el exponente vale $\approx 0.166620$, y $e^{0.166620} \approx 1.18131$; $e^{1/6} \approx 1.18136$.
+
+**Respuesta:** $\boxed{e^{1/6}}$
+:::
+
+## Resumen
+
+- Si $g(x) \to b$ y $f$ es continua en $b$, entonces $\lim f(g(x)) = f(b)$.
+- Primero se calcula el límite de dentro y después se evalúa fuera.
+- Una composición de funciones continuas es continua.
+- Con esto, $\dfrac{\ln(1 + x)}{x} \to \ln e = 1$ y $\dfrac{e^x - 1}{x} \to 1$.

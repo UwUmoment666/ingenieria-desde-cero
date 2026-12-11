@@ -1,0 +1,265 @@
+# Ejercicios tipo examen: Unidad 5
+
+En las lecciones de la Unidad 5, cada ejercicio decía qué teorema usar. En un examen te dan un campo y una curva o una superficie, y decidir el camino es la mitad del problema. Aquí una superficie se mide de dos formas, un flujo se calcula pieza por pieza y se comprueba con Gauss, un campo con hueco da resultados distintos según la curva rodee o no el origen, y un campo sin rotacional circula igual. Son ocho problemas, del más llevadero al más difícil, y están hechos para que cueste.
+
+## Cómo usar esta página
+
+- Resuelve cada ejercicio en papel antes de abrir su solución. Si te atascas más de veinte minutos en un literal, abre la solución, lee solo ese paso y sigue por tu cuenta.
+- Los literales están encadenados: casi siempre necesitas el resultado de uno para el siguiente.
+- Antes de calcular, dibuja la curva o la superficie y decide hacia dónde apunta el normal y en qué sentido va el borde. La mayoría de los errores de esta unidad son de signo.
+- Pregúntate siempre si un teorema ahorra trabajo: una curva cerrada en el plano pide Green; un borde en el espacio, Stokes; una superficie cerrada, Gauss.
+- Al final, comprueba por el otro lado del teorema o con una fórmula de geometría.
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 3)
+
+Sea $S$ la superficie $\vec{r}(u, v) = (u + v)\,\hat{x} + (u - v)\,\hat{y} + uv\,\hat{z}$, con $u^2 + v^2 \le 1$.
+
+a) Muestra que $S$ es un trozo de la gráfica $z = \dfrac{x^2 - y^2}{4}$.
+
+b) Halla $\vec{r}_u \times \vec{r}_v$.
+
+c) Halla la ecuación del plano tangente a $S$ en el punto con $u = v = 1$, si se extendiera la superficie hasta ahí, y compruébala con la gráfica.
+
+d) Halla el área de $S$ con la parametrización y compruébala como gráfica.
+
+:::solucion
+**Paso 1. a)** Con $x = u + v$ e $y = u - v$: $x^2 - y^2 = (u + v)^2 - (u - v)^2 = 4uv$. Entonces $\dfrac{x^2 - y^2}{4} = uv = z$.
+
+**Paso 2. b)** $\vec{r}_u = \hat{x} + \hat{y} + v\,\hat{z}$ y $\vec{r}_v = \hat{x} - \hat{y} + u\,\hat{z}$.
+
+$$ \vec{r}_u \times \vec{r}_v = \begin{vmatrix} \hat{x} & \hat{y} & \hat{z} \\ 1 & 1 & v \\ 1 & -1 & u \end{vmatrix} = +\,\hat{x}(u + v) - \hat{y}(u - v) + \hat{z}(-1 - 1) = (u + v)\,\hat{x} + (v - u)\,\hat{y} - 2\,\hat{z} $$
+
+**Paso 3. c)** Con $u = v = 1$, el punto es $(2, 0, 1)$ y el normal es $2\,\hat{x} - 2\,\hat{z}$. El plano: $2(x - 2) - 2(z - 1) = 0$, es decir, $z = x - 1$. Con la gráfica, $z_x = \dfrac{x}{2} = 1$ y $z_y = -\dfrac{y}{2} = 0$ en $(2, 0)$: $z - 1 = 1 \cdot (x - 2)$, el mismo plano.
+
+**Paso 4. d)** $\lvert \vec{r}_u \times \vec{r}_v \rvert = \sqrt{(u + v)^2 + (v - u)^2 + 4} = \sqrt{2u^2 + 2v^2 + 4}$. En polares en el plano $uv$:
+
+$$ A = \int_0^{2\pi} \int_0^1 \sqrt{2r^2 + 4}\,r\,dr\,d\theta = 2\pi \cdot \frac{(2r^2 + 4)^{3/2}}{6}\Big|_0^1 = \frac{\pi\left(6^{3/2} - 8\right)}{3} = \frac{\pi\left(6\sqrt{6} - 8\right)}{3} \approx 7.01 $$
+
+**Comprobación.** Como $x^2 + y^2 = 2(u^2 + v^2)$, la sombra de $S$ es el disco $x^2 + y^2 \le 2$. Como gráfica, $\sqrt{1 + \dfrac{x^2}{4} + \dfrac{y^2}{4}} = \sqrt{1 + \dfrac{r^2}{4}}$, y $2\pi\int_0^{\sqrt{2}} \sqrt{1 + \dfrac{r^2}{4}}\,r\,dr = 2\pi \cdot \dfrac{4}{3}\left[\left(\dfrac{3}{2}\right)^{3/2} - 1\right] = 2\sqrt{6}\,\pi - \dfrac{8\pi}{3}$, que es lo mismo.
+
+**Respuesta:** $\boxed{\text{b) } (u + v)\,\hat{x} + (v - u)\,\hat{y} - 2\,\hat{z}, \ \text{c) } z = x - 1, \ \text{d) } A = \dfrac{\pi\left(6\sqrt{6} - 8\right)}{3} \approx 7.01}$
+:::
+
+### Ejercicio 2 (nivel 3)
+
+Un embudo de chapa tiene la forma del cono $z = \sqrt{x^2 + y^2}$ entre $z = 1$ y $z = 2$, en m. La chapa es más gruesa arriba: su densidad es $\rho = z$ kg/m².
+
+a) Halla el área de chapa.
+
+b) Halla la masa del embudo.
+
+c) Halla la altura $\bar{z}$ de su centro de masa. Como en la lección "Masa y centro de masa con integrales dobles", $\bar{z} = \dfrac{1}{m}\iint_S z\rho\,dS$.
+
+d) Si la chapa tuviera la misma densidad en todas partes, ¿dónde quedaría $\bar{z}$? Explica por qué c) da más.
+
+:::solucion
+**Paso 1. Parametrización.** Con la del cono, $z = r$ y $dS = r\sqrt{2}\,dr\,d\theta$, con $1 \le r \le 2$.
+
+**Paso 2. a)** $A = 2\pi\sqrt{2}\int_1^2 r\,dr = 2\pi\sqrt{2} \cdot \dfrac{3}{2} = 3\sqrt{2}\,\pi \approx 13.33$ m².
+
+**Paso 3. b)** $m = \iint_S z\,dS = 2\pi\sqrt{2}\int_1^2 r^2\,dr = 2\pi\sqrt{2} \cdot \dfrac{7}{3} = \dfrac{14\sqrt{2}\,\pi}{3} \approx 20.73$ kg.
+
+**Paso 4. c)** $\iint_S z \cdot z\,dS = 2\pi\sqrt{2}\int_1^2 r^3\,dr = 2\pi\sqrt{2} \cdot \dfrac{15}{4} = \dfrac{15\sqrt{2}\,\pi}{2}$. Entonces $\bar{z} = \dfrac{15\sqrt{2}\,\pi/2}{14\sqrt{2}\,\pi/3} = \dfrac{45}{28} \approx 1.61$ m. Por simetría, $\bar{x} = \bar{y} = 0$.
+
+**Paso 5. d)** Con densidad constante, $\bar{z} = \dfrac{\iint_S z\,dS}{A} = \dfrac{14\sqrt{2}\,\pi/3}{3\sqrt{2}\,\pi} = \dfrac{14}{9} \approx 1.56$ m. En c) la chapa pesa más arriba, y el centro de masa sube.
+
+**Comprobación.** Las dos alturas quedan entre 1 y 2, y las dos por encima de 1.5: aunque la densidad fuera constante, arriba hay más chapa, porque el cono es más ancho.
+
+**Respuesta:** $\boxed{\text{a) } 3\sqrt{2}\,\pi \approx 13.33 \text{ m}^2, \ \text{b) } \dfrac{14\sqrt{2}\,\pi}{3} \approx 20.73 \text{ kg}, \ \text{c) } \dfrac{45}{28} \approx 1.61 \text{ m}, \ \text{d) } \dfrac{14}{9} \approx 1.56 \text{ m}}$
+:::
+
+### Ejercicio 3 (nivel 3)
+
+Sea $\vec{F} = x\,\hat{x} + y\,\hat{y} - z\,\hat{z}$, y sea $E$ el cono macizo con $\sqrt{x^2 + y^2} \le z \le 2$. Su borde tiene dos piezas: la pared del cono, $z = \sqrt{x^2 + y^2}$ con $0 \le z \le 2$, y la tapa, el disco $x^2 + y^2 \le 4$ en $z = 2$.
+
+a) Calcula el flujo de $\vec{F}$ por la pared, hacia afuera de $E$ (alejándose del eje, hacia abajo).
+
+b) Calcula el flujo por la tapa, hacia afuera de $E$.
+
+c) Suma los dos: es el flujo hacia afuera por todo el borde de $E$.
+
+d) Comprueba c) con el teorema de Gauss.
+
+:::solucion
+**Paso 1. El normal de la pared.** Con la parametrización del cono, $\vec{r}_r \times \vec{r}_\theta = -r\cos\theta\,\hat{x} - r\sin\theta\,\hat{y} + r\,\hat{z}$, que apunta hacia arriba y hacia el eje: hacia adentro de $E$. Hacia afuera es el contrario, $r\cos\theta\,\hat{x} + r\sin\theta\,\hat{y} - r\,\hat{z}$.
+
+**Paso 2. a)** En la pared, $\vec{F} = r\cos\theta\,\hat{x} + r\sin\theta\,\hat{y} - r\,\hat{z}$. El producto punto es $r^2\cos^2\theta + r^2\sin^2\theta + r^2 = 2r^2$, y
+
+$$ \int_0^{2\pi} \int_0^2 2r^2\,dr\,d\theta = 2\pi \cdot \frac{16}{3} = \frac{32\pi}{3} $$
+
+**Paso 3. b)** En la tapa, hacia afuera es $\hat{z}$, y $\vec{F} \cdot \hat{z} = -z = -2$. Flujo: $-2 \cdot 4\pi = -8\pi$.
+
+**Paso 4. c)** $\dfrac{32\pi}{3} - 8\pi = \dfrac{8\pi}{3}$.
+
+**Paso 5. d)** $\nabla \cdot \vec{F} = 1 + 1 - 1 = 1$, así que la integral triple es el volumen del cono, de radio 2 y altura 2: $\dfrac{1}{3}\pi \cdot 4 \cdot 2 = \dfrac{8\pi}{3}$. Coincide.
+
+**Respuesta:** $\boxed{\text{a) } \dfrac{32\pi}{3}, \ \text{b) } -8\pi, \ \text{c) } \dfrac{8\pi}{3}, \ \text{d) igual que c)}}$
+:::
+
+### Ejercicio 4 (nivel 3)
+
+Sea $C$ el borde del pentágono de vértices $(0, 0)$, $(3, 0)$, $(4, 2)$, $(2, 4)$ y $(0, 3)$, recorrido en ese orden.
+
+a) Halla el área del pentágono con la fórmula del polígono.
+
+b) Calcula $\oint_C (x^2 - 2y)\,dx + (y^3 + x)\,dy$.
+
+c) Con Green y $P = 0$, $Q = \dfrac{x^2}{2}$, escribe $\iint_R x\,dA$ como una integral de línea, calcúlala y halla la $\bar{x}$ del centroide del pentágono.
+
+d) ¿Cuánto da b) si se recorre en el orden contrario?
+
+:::solucion
+**Paso 1. a)** En ese orden va en sentido antihorario. Términos $x_i y_{i+1} - x_{i+1} y_i$: $0$, $3 \cdot 2 - 4 \cdot 0 = 6$, $4 \cdot 4 - 2 \cdot 2 = 12$, $2 \cdot 3 - 0 \cdot 4 = 6$ y $0$. $A = \dfrac{1}{2}(24) = 12$.
+
+**Paso 2. b)** $Q_x - P_y = 1 - (-2) = 3$. Por Green, $3 \cdot 12 = 36$.
+
+**Paso 3. c)** $Q_x - P_y = x$, así que $\iint_R x\,dA = \oint_C \dfrac{x^2}{2}\,dy$. Lado por lado, con $dy = 0$ en los horizontales:
+
+- De $(0, 0)$ a $(3, 0)$: 0.
+- De $(3, 0)$ a $(4, 2)$: $x = 3 + t$, $dy = 2\,dt$: $\int_0^1 (3 + t)^2\,dt = \dfrac{37}{3}$.
+- De $(4, 2)$ a $(2, 4)$: $x = 4 - 2t$, $dy = 2\,dt$: $\int_0^1 (4 - 2t)^2\,dt = \dfrac{28}{3}$.
+- De $(2, 4)$ a $(0, 3)$: $x = 2 - 2t$, $dy = -dt$: $-\int_0^1 \dfrac{(2 - 2t)^2}{2}\,dt = -\dfrac{2}{3}$.
+- De $(0, 3)$ a $(0, 0)$: $x = 0$, da 0.
+
+Suma: $\dfrac{37 + 28 - 2}{3} = 21$. Entonces $\bar{x} = \dfrac{21}{12} = \dfrac{7}{4}$.
+
+**Comprobación.** Con tres triángulos desde el origen: el de $(3, 0)$ y $(4, 2)$ tiene área 3 y centroide en $x = \dfrac{7}{3}$; el de $(4, 2)$ y $(2, 4)$, área 6 y $x = 2$; el de $(2, 4)$ y $(0, 3)$, área 3 y $x = \dfrac{2}{3}$. Las áreas suman 12 y los momentos $7 + 12 + 2 = 21$.
+
+**Paso 4. d)** En sentido horario, $-36$.
+
+**Respuesta:** $\boxed{\text{a) } 12, \ \text{b) } 36, \ \text{c) } \bar{x} = \dfrac{7}{4}, \ \text{d) } -36}$
+:::
+
+### Ejercicio 5 (nivel 3)
+
+Sea $\vec{G} = \left(\dfrac{-y}{x^2 + y^2} - y\right)\hat{x} + \left(\dfrac{x}{x^2 + y^2} + x\right)\hat{y}$, que no está definido en el origen. Todas las curvas van en sentido antihorario.
+
+a) Calcula $Q_x - P_y$ fuera del origen.
+
+b) Calcula $\oint_C \vec{G} \cdot d\vec{r}$ en la circunferencia de radio 1 centrada en el origen.
+
+c) Calcula la circulación por la circunferencia de radio 1 centrada en $(3, 0)$.
+
+d) Calcula la circulación por la elipse $\dfrac{x^2}{9} + \dfrac{y^2}{4} = 1$.
+
+e) ¿Y por el borde del cuadrado $\lvert x \rvert \le 2$, $\lvert y \rvert \le 2$?
+
+:::solucion
+**Paso 1. a)** $\vec{G}$ es la suma del campo del hueco, $\dfrac{-y\,\hat{x} + x\,\hat{y}}{x^2 + y^2}$, que tiene $Q_x - P_y = 0$ (lección "Aplicaciones del teorema de Green"), y de $-y\,\hat{x} + x\,\hat{y}$, que tiene $1 - (-1) = 2$. Total: 2.
+
+**Paso 2. Separar.** La circulación de $\vec{G}$ es la del campo del hueco más la de $-y\,\hat{x} + x\,\hat{y}$. La primera vale $2\pi$ si la curva rodea el origen y 0 si no. La segunda, por Green, es 2 por el área encerrada.
+
+**Paso 3. b)** Rodea el origen: $2\pi + 2 \cdot \pi = 4\pi$.
+
+**Paso 4. c)** No rodea el origen, y dentro de ella $\vec{G}$ está definido: Green da $2 \cdot \pi = 2\pi$.
+
+**Paso 5. d)** Rodea el origen y encierra un área de $6\pi$: $2\pi + 12\pi = 14\pi$.
+
+**Paso 6. e)** Rodea el origen y encierra un área de 16: $2\pi + 32$.
+
+**Comprobación.** En b), directo con $x = \cos t$, $y = \sin t$: el campo del hueco da $1\,dt$ y el otro da $\sin^2 t + \cos^2 t = 1$; en total $2\,dt$ y la integral es $4\pi$.
+
+**Respuesta:** $\boxed{\text{a) } 2, \ \text{b) } 4\pi, \ \text{c) } 2\pi, \ \text{d) } 14\pi, \ \text{e) } 2\pi + 32}$
+:::
+
+### Ejercicio 6 (nivel 3)
+
+Sea $C$ el borde del triángulo que el plano $2x + y + 2z = 2$ corta en el primer octante, de vértices $(1, 0, 0)$, $(0, 2, 0)$ y $(0, 0, 1)$, recorrido en ese orden. Sea $\vec{F} = (z - y)\,\hat{x} + (x + z)\,\hat{y} + (y - x)\,\hat{z}$.
+
+a) Halla $\nabla \times \vec{F}$.
+
+b) Calcula $\oint_C \vec{F} \cdot d\vec{r}$ con el teorema de Stokes.
+
+c) Compruébalo con la integral de línea, lado por lado.
+
+d) ¿Cuánto da si se recorre en el orden contrario?
+
+e) ¿Cambia la respuesta de b) si a $\vec{F}$ se le suma $\nabla(xyz)$?
+
+:::solucion
+**Paso 1. a)**
+
+$$ \nabla \times \vec{F} = \begin{vmatrix} \hat{x} & \hat{y} & \hat{z} \\ \dfrac{\partial}{\partial x} & \dfrac{\partial}{\partial y} & \dfrac{\partial}{\partial z} \\ z - y & x + z & y - x \end{vmatrix} = +\,\hat{x}(1 - 1) - \hat{y}(-1 - 1) + \hat{z}(1 + 1) = 2\,\hat{y} + 2\,\hat{z} $$
+
+**Paso 2. b)** Visto desde arriba, el orden $(1, 0)$, $(0, 2)$, $(0, 0)$ es antihorario, así que la superficie, el triángulo plano, va hacia arriba. Es la gráfica $z = 1 - x - \dfrac{y}{2}$, con vector $\hat{x} + \dfrac{1}{2}\,\hat{y} + \hat{z}$. El producto punto con el rotacional: $0 + 1 + 2 = 3$. La sombra es el triángulo de vértices $(0, 0)$, $(1, 0)$ y $(0, 2)$, de área 1: flujo $3 \cdot 1 = 3$.
+
+**Paso 3. c)** Con $t$ de 0 a 1:
+
+- De $(1, 0, 0)$ a $(0, 2, 0)$: $\vec{r} = (1 - t)\,\hat{x} + 2t\,\hat{y}$, $\vec{F} = -2t\,\hat{x} + (1 - t)\,\hat{y} + (3t - 1)\,\hat{z}$, $\vec{r}\,' = -\hat{x} + 2\,\hat{y}$: producto $2t + 2 - 2t = 2$, integral 2.
+- De $(0, 2, 0)$ a $(0, 0, 1)$: $\vec{r} = (2 - 2t)\,\hat{y} + t\,\hat{z}$, $\vec{F} = (3t - 2)\,\hat{x} + t\,\hat{y} + (2 - 2t)\,\hat{z}$, $\vec{r}\,' = -2\,\hat{y} + \hat{z}$: producto $2 - 4t$, integral 0.
+- De $(0, 0, 1)$ a $(1, 0, 0)$: $\vec{r} = t\,\hat{x} + (1 - t)\,\hat{z}$, $\vec{F} = (1 - t)\,\hat{x} + \hat{y} - t\,\hat{z}$, $\vec{r}\,' = \hat{x} - \hat{z}$: producto $1 - t + t = 1$, integral 1.
+
+Suma: $2 + 0 + 1 = 3$.
+
+**Paso 4. d)** $-3$.
+
+**Paso 5. e)** No. El rotacional de un gradiente es $\vec{0}$, así que el rotacional, y con él el flujo de b), no cambia: sigue en 3.
+
+**Respuesta:** $\boxed{\text{a) } 2\,\hat{y} + 2\,\hat{z}, \ \text{b) } 3, \ \text{d) } -3, \ \text{e) no cambia}}$
+:::
+
+### Ejercicio 7 (nivel 3)
+
+Sea $E$ el sólido dentro del cilindro $x^2 + y^2 \le 4$, entre el plano $z = 0$ y el plano inclinado $z = 4 - y$. Sea $\vec{F} = xy^2\,\hat{x} + x^2 y\,\hat{y} + z\,\hat{z}$.
+
+a) Halla $\nabla \cdot \vec{F}$.
+
+b) Con Gauss, halla el flujo hacia afuera por todo el borde de $E$.
+
+c) Halla el flujo por el piso, hacia afuera de $E$.
+
+d) Halla el flujo por el techo inclinado, hacia arriba.
+
+e) Halla el flujo por la pared del cilindro, hacia afuera, sin integrar sobre ella, y compruébalo integrando.
+
+:::solucion
+**Paso 1. a)** $\nabla \cdot \vec{F} = y^2 + x^2 + 1$.
+
+**Paso 2. b)** En cilíndricas, $0 \le z \le 4 - r\sin\theta$ (positivo, porque $r\sin\theta \le 2$):
+
+$$ \int_0^{2\pi} \int_0^2 (r^2 + 1)(4 - r\sin\theta)\,r\,dr\,d\theta $$
+
+El término con $\sin\theta$ da 0 al integrar $\theta$. Queda $4 \cdot 2\pi\int_0^2 (r^3 + r)\,dr = 8\pi(4 + 2) = 48\pi$.
+
+**Paso 3. c)** En $z = 0$, hacia afuera es $-\hat{z}$, y $\vec{F} \cdot (-\hat{z}) = -z = 0$: flujo 0.
+
+**Paso 4. d)** Con $g = 4 - y$, el vector hacia arriba es $\hat{y} + \hat{z}$. $\vec{F} \cdot (\hat{y} + \hat{z}) = x^2 y + z = x^2 y + 4 - y$. Sobre el disco de radio 2, $x^2 y$ e $y$ dan 0 por simetría, y queda $4 \cdot 4\pi = 16\pi$.
+
+**Paso 5. e)** Por resta: $48\pi - 0 - 16\pi = 32\pi$.
+
+**Comprobación.** En la pared, con $\vec{r}(\theta, z) = 2\cos\theta\,\hat{x} + 2\sin\theta\,\hat{y} + z\,\hat{z}$, el normal hacia afuera es $2\cos\theta\,\hat{x} + 2\sin\theta\,\hat{y}$. El producto punto da $(8\cos\theta\sin^2\theta)(2\cos\theta) + (8\cos^2\theta\sin\theta)(2\sin\theta) = 32\sin^2\theta\cos^2\theta$. Con $z$ de 0 a $4 - 2\sin\theta$: $\int_0^{2\pi} 32\sin^2\theta\cos^2\theta\,(4 - 2\sin\theta)\,d\theta = 128 \cdot \dfrac{\pi}{4} - 0 = 32\pi$.
+
+**Respuesta:** $\boxed{\text{a) } x^2 + y^2 + 1, \ \text{b) } 48\pi, \ \text{c) } 0, \ \text{d) } 16\pi, \ \text{e) } 32\pi}$
+:::
+
+### Ejercicio 8 (nivel 3)
+
+Sea $\vec{G} = \dfrac{-y\,\hat{x} + x\,\hat{y}}{x^2 + y^2}$ como campo del espacio: no está definido en el eje $z$. Todas las curvas van en sentido antihorario vistas desde arriba.
+
+a) Muestra que $\nabla \times \vec{G} = \vec{0}$ fuera del eje $z$.
+
+b) Calcula la circulación por la circunferencia $x^2 + y^2 = 1$ del plano $z = 5$.
+
+c) Si el rotacional es $\vec{0}$, ¿por qué b) no contradice el teorema de Stokes?
+
+d) Calcula la circulación por la circunferencia de radio 1 centrada en $(3, 0, 0)$ del plano $xy$.
+
+e) Calcula la circulación por la curva donde el plano $z = y$ corta al cilindro $x^2 + y^2 = 1$.
+
+:::solucion
+**Paso 1. a)** $\vec{G}$ no tiene componente $\hat{z}$ y no depende de $z$, así que las componentes $\hat{x}$ e $\hat{y}$ del rotacional son 0. La $\hat{z}$ es $Q_x - P_y = 0$, como en la lección "Aplicaciones del teorema de Green".
+
+**Paso 2. b)** Con $\vec{r}(t) = \cos t\,\hat{x} + \sin t\,\hat{y} + 5\,\hat{z}$: $\vec{G} \cdot \vec{r}\,'(t) = \sin^2 t + \cos^2 t = 1$, y la integral es $2\pi$.
+
+**Paso 3. c)** Stokes pide que el campo tenga derivadas continuas en toda una superficie con ese borde. Cualquier superficie cuyo borde rodee el eje $z$ lo cruza, y ahí $\vec{G}$ no está definido. Stokes no se puede usar, y la circulación no tiene por qué ser 0.
+
+**Paso 4. d)** Esa circunferencia no rodea el eje $z$. El disco que encierra no lo toca, el rotacional es $\vec{0}$ en él y, por Stokes, la circulación es 0.
+
+**Paso 5. e)** Con $\vec{r}(t) = \cos t\,\hat{x} + \sin t\,\hat{y} + \sin t\,\hat{z}$: como $\vec{G}$ no tiene componente $\hat{z}$, el producto punto es el mismo de b), 1, y la integral es $2\pi$.
+
+**Comprobación.** El trozo del cilindro $x^2 + y^2 = 1$ que queda entre la curva de e) y la circunferencia de b) no toca el eje $z$ y tiene rotacional $\vec{0}$. Por Stokes en ese trozo, las dos circulaciones en el mismo sentido son iguales.
+
+**Respuesta:** $\boxed{\text{a) } \vec{0}, \ \text{b) } 2\pi, \ \text{d) } 0, \ \text{e) } 2\pi}$
+:::

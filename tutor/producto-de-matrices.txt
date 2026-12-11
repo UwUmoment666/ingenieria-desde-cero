@@ -1,0 +1,171 @@
+# Producto de matrices
+
+En esta lección aprendes a multiplicar dos matrices. No se hace casilla por casilla, sino fila por columna, y eso tiene dos consecuencias que no pasan con los números: no siempre se puede multiplicar, y el orden de los factores cambia el resultado.
+
+## La idea
+
+Una cafetería tiene dos locales y vende café pequeño, mediano y grande. Una matriz dice cuántas tazas de cada tamaño vende cada local: una fila por local y una columna por tamaño. Otra matriz es la receta: una fila por tamaño y una columna por ingrediente (gramos de café y mililitros de leche).
+
+¿Cuántos gramos de café gasta el local 2? Se toma su fila de ventas y la columna del café en la receta, se multiplican los números que se corresponden (tazas pequeñas por gramos de la pequeña, y así) y se suman. Eso es una entrada del producto: **fila por columna**.
+
+:::analogia
+Es como pagar en el supermercado: la lista de cantidades (una fila) se multiplica por la lista de precios (una columna), producto por producto, y se suma todo. Para que funcione, cada cantidad tiene que tener su precio: las dos listas tienen que ser igual de largas.
+:::
+
+## Cómo se escribe
+
+Si $A$ es de $m \times n$ y $B$ es de $n \times p$, el producto $AB$ es de $m \times p$, y su entrada $(i, j)$ es la fila $i$ de $A$ por la columna $j$ de $B$:
+
+$$ (AB)_{ij} = a_{i1} b_{1j} + a_{i2} b_{2j} + \dots + a_{in} b_{nj} $$
+
+El producto existe solo si las columnas de la primera son tantas como las filas de la segunda.
+
+![Una entrada del producto, fila por columna](fig-producto-de-matrices-01.svg)
+<!-- FIGURA:
+Tipo: ilustración, ancho 340. Sin ejes.
+Elementos: tres matrices en fila, de izquierda a derecha, cada una entre corchetes con los números en columnas fijas. Primera, A de 2 × 3: fila 1: 1, 2, 0; fila 2: −1, 3, 4. Segunda, B de 3 × 2: fila 1: 2, 1; fila 2: 0, −1; fila 3: 5, 2. Tercera, AB de 2 × 2: fila 1: 2, −1; fila 2: 18, 4. Entre la segunda y la tercera, el signo "=". La fila 2 de A dentro de un rectángulo horizontal de doble línea. La columna 1 de B dentro de un rectángulo vertical de doble línea. El 18 de AB dentro de un cuadrado de doble línea.
+Valores: ninguno aparte de los números.
+Flechas: dos líneas punteadas sin punta: una desde el rectángulo de la fila 2 de A y otra desde el rectángulo de la columna 1 de B, las dos hasta el cuadrado del 18.
+Etiquetas: "A", "B" y "AB" debajo de cada matriz. Debajo de "A", en un renglón aparte, "2 × 3"; debajo de "B", "3 × 2". Un arco punteado por debajo une el 3 de "2 × 3" con el 3 de "3 × 2", con el rótulo "tienen que coincidir" debajo del arco. Debajo de "AB", "2 × 2". Encima de todo, la cuenta "(−1)(2) + (3)(0) + (4)(5) = 18".
+-->
+
+La **potencia** $A^2 = AA$ solo existe si $A$ es cuadrada. La identidad hace de 1: $AI = IA = A$.
+
+### Lo que no pasa con los números
+
+- **El orden importa.** En general $AB$ no es igual a $BA$. A veces uno existe y el otro no; a veces los dos existen y son distintos.
+- **Un producto puede dar cero sin que ningún factor sea cero:**
+
+$$ \begin{bmatrix} 1 & 1 \\ 1 & 1 \end{bmatrix} \begin{bmatrix} 1 & -1 \\ -1 & 1 \end{bmatrix} = \begin{bmatrix} 0 & 0 \\ 0 & 0 \end{bmatrix} $$
+
+:::idea
+Cada entrada de $AB$ es una fila de $A$ por una columna de $B$. Se puede multiplicar si las columnas de $A$ son tantas como las filas de $B$, y $AB$ casi nunca es igual a $BA$.
+:::
+
+## Ejemplo guiado
+
+### Ejemplo 1. Un producto y el producto al revés
+
+**Enunciado.** Con $A = \begin{bmatrix} 1 & 2 & 0 \\ -1 & 3 & 4 \end{bmatrix}$ y $B = \begin{bmatrix} 2 & 1 \\ 0 & -1 \\ 5 & 2 \end{bmatrix}$, calcula $AB$ y $BA$.
+
+**Paso 1. ¿Existe $AB$?** $A$ es de 2 × 3 y $B$ de 3 × 2: los 3 coinciden, y $AB$ es de 2 × 2.
+
+**Paso 2. Fila 1 de $A$.** Por la columna 1 de $B$: $1 \cdot 2 + 2 \cdot 0 + 0 \cdot 5 = 2$. Por la columna 2: $1 \cdot 1 + 2 \cdot (-1) + 0 \cdot 2 = -1$.
+
+**Paso 3. Fila 2 de $A$.** Por la columna 1: $-2 + 0 + 20 = 18$. Por la columna 2: $-1 - 3 + 8 = 4$.
+
+**Paso 4. ¿Y $BA$?** $B$ es de 3 × 2 y $A$ de 2 × 3: también existe, pero es de 3 × 3. Fila por fila: $\begin{bmatrix} 1 & 7 & 4 \\ 1 & -3 & -4 \\ 3 & 16 & 8 \end{bmatrix}$.
+
+**Comprobación.** La entrada (3, 2) de $BA$ es la fila 3 de $B$ por la columna 2 de $A$: $5 \cdot 2 + 2 \cdot 3 = 16$.
+
+**Respuesta:** $\boxed{AB = \begin{bmatrix} 2 & -1 \\ 18 & 4 \end{bmatrix},\ BA = \begin{bmatrix} 1 & 7 & 4 \\ 1 & -3 & -4 \\ 3 & 16 & 8 \end{bmatrix}}$
+
+### Ejemplo 2. Mismo tamaño, distinto resultado
+
+**Enunciado.** Con $C = \begin{bmatrix} 1 & 1 \\ 0 & 1 \end{bmatrix}$ y $D = \begin{bmatrix} 1 & 0 \\ 1 & 1 \end{bmatrix}$, compara $CD$ con $DC$.
+
+**Paso 1.** $CD$: fila 1 de $C$, $(1, 1)$, por las columnas de $D$ da $2$ y $1$; fila 2, $(0, 1)$, da $1$ y $1$.
+
+**Paso 2.** $DC$: fila 1 de $D$, $(1, 0)$, da $1$ y $1$; fila 2, $(1, 1)$, da $1$ y $2$.
+
+**Comprobación.** Las dos son de 2 × 2 y sus entradas suman 5, pero están en lugares distintos.
+
+**Respuesta:** $\boxed{CD = \begin{bmatrix} 2 & 1 \\ 1 & 1 \end{bmatrix} \neq DC = \begin{bmatrix} 1 & 1 \\ 1 & 2 \end{bmatrix}}$
+
+## Errores comunes
+
+:::cuidado
+- **Multiplicar casilla por casilla.** El producto de matrices es fila por columna; casilla por casilla da otra cosa.
+- **Cambiar el orden.** $AB$ y $BA$ son, en general, distintos. Al despejar hay que cuidar de qué lado se multiplica.
+- **No revisar los tamaños.** Antes de multiplicar, mira que las columnas de la primera coincidan con las filas de la segunda.
+- **Concluir que un factor es cero.** Si $AB = O$, no se puede decir que $A = O$ o $B = O$.
+:::
+
+## En la práctica
+
+:::practica
+Un sistema de ecuaciones se escribe como el producto de su matriz de coeficientes por una matriz columna de incógnitas, igualado a la columna de los términos independientes. Es lo que hace la Unidad 1. En Cálculo vectorial, la regla de la cadena con varias variables es un producto de matrices jacobianas (lección "Matriz jacobiana").
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+Calcula $\begin{bmatrix} 2 & -1 \\ 0 & 3 \end{bmatrix}\begin{bmatrix} 1 \\ 4 \end{bmatrix}$.
+
+:::solucion
+**Paso 1.** Es de 2 × 2 por 2 × 1: el resultado es de 2 × 1.
+
+**Paso 2.** Fila 1: $2 \cdot 1 + (-1) \cdot 4 = -2$. Fila 2: $0 \cdot 1 + 3 \cdot 4 = 12$.
+
+**Comprobación.** El tamaño del resultado, 2 × 1, coincide con el de dos números en columna.
+
+**Respuesta:** $\boxed{\begin{bmatrix} -2 \\ 12 \end{bmatrix}}$
+:::
+
+### Ejercicio 2 (nivel 1)
+
+$A$ es de 2 × 3 y $B$ es de 3 × 4. ¿Existen $AB$ y $BA$? Si existen, ¿de qué tamaño son?
+
+:::solucion
+**Paso 1.** $AB$: 2 × 3 por 3 × 4; los 3 coinciden, y el resultado es de 2 × 4.
+
+**Paso 2.** $BA$: 3 × 4 por 2 × 3; las 4 columnas de $B$ no coinciden con las 2 filas de $A$.
+
+**Comprobación.** El tamaño del producto son los números de fuera: 2 y 4.
+
+**Respuesta:** $\boxed{AB \text{ es de } 2 \times 4,\ BA \text{ no existe}}$
+:::
+
+### Ejercicio 3 (nivel 2)
+
+Calcula $A^2$ para $A = \begin{bmatrix} 1 & 2 \\ 3 & -1 \end{bmatrix}$.
+
+:::solucion
+**Paso 1.** Fila 1 de $A$ por sus columnas: $1 + 6 = 7$ y $2 - 2 = 0$.
+
+**Paso 2.** Fila 2: $3 - 3 = 0$ y $6 + 1 = 7$.
+
+**Comprobación.** El resultado es $7I$: multiplicar por $A$ dos veces equivale a multiplicar por 7.
+
+**Respuesta:** $\boxed{A^2 = \begin{bmatrix} 7 & 0 \\ 0 & 7 \end{bmatrix}}$
+:::
+
+### Ejercicio 4 (nivel 2)
+
+Escribe el sistema $2x - y + z = 3$, $x + 3z = 2$, $4y - z = 4$ como una matriz de coeficientes por una matriz columna de incógnitas, y comprueba con ese producto que $x = 2$, $y = 1$, $z = 0$ es solución.
+
+:::solucion
+**Paso 1.** Cada fila lleva los coeficientes de $x$, $y$ y $z$ de una ecuación, con 0 donde falta una incógnita:
+
+$$ \begin{bmatrix} 2 & -1 & 1 \\ 1 & 0 & 3 \\ 0 & 4 & -1 \end{bmatrix} \begin{bmatrix} x \\ y \\ z \end{bmatrix} = \begin{bmatrix} 3 \\ 2 \\ 4 \end{bmatrix} $$
+
+**Paso 2.** Con la columna $(2, 1, 0)$: fila 1, $4 - 1 + 0 = 3$; fila 2, $2 + 0 + 0 = 2$; fila 3, $0 + 4 - 0 = 4$.
+
+**Comprobación.** Sale la columna $(3, 2, 4)$, la de los términos independientes.
+
+**Respuesta:** $\boxed{\text{Sí es solución}}$
+:::
+
+### Ejercicio 5 (nivel 3)
+
+Halla todas las matrices $X = \begin{bmatrix} a & b \\ c & d \end{bmatrix}$ que conmutan con $C = \begin{bmatrix} 1 & 1 \\ 0 & 1 \end{bmatrix}$, es decir, que cumplen $CX = XC$.
+
+:::solucion
+**Paso 1.** $CX = \begin{bmatrix} a + c & b + d \\ c & d \end{bmatrix}$ y $XC = \begin{bmatrix} a & a + b \\ c & c + d \end{bmatrix}$.
+
+**Paso 2.** Igualando casillas: $a + c = a$ da $c = 0$; $b + d = a + b$ da $d = a$; $d = c + d$ da otra vez $c = 0$.
+
+**Paso 3.** $a$ y $b$ quedan libres.
+
+**Comprobación.** Con $a = 2$, $b = 5$: $C\begin{bmatrix} 2 & 5 \\ 0 & 2 \end{bmatrix} = \begin{bmatrix} 2 & 7 \\ 0 & 2 \end{bmatrix}$ y $\begin{bmatrix} 2 & 5 \\ 0 & 2 \end{bmatrix}C = \begin{bmatrix} 2 & 7 \\ 0 & 2 \end{bmatrix}$.
+
+**Respuesta:** $\boxed{X = \begin{bmatrix} a & b \\ 0 & a \end{bmatrix} \text{ con } a, b \text{ cualesquiera}}$
+:::
+
+## Resumen
+
+- $(AB)_{ij}$ es la fila $i$ de $A$ por la columna $j$ de $B$.
+- $m \times n$ por $n \times p$ da $m \times p$; si los números de dentro no coinciden, el producto no existe.
+- $AB$ y $BA$ son, en general, distintos.
+- $AI = IA = A$, y $AB = O$ no obliga a que $A$ o $B$ sean cero.

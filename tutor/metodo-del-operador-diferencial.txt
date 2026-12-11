@@ -1,0 +1,155 @@
+# Método del operador diferencial
+
+Ya sabes escribir un sistema con una matriz. Ahora toca resolverlo. El primer método no necesita nada nuevo: con el operador $D$ de "El operador diferencial y los anuladores" se elimina una incógnita igual que en un sistema de ecuaciones algebraicas, y queda una sola ecuación de las que ya resuelves.
+
+## La idea
+
+En un sistema algebraico como $x - 2y = 0$, $-3x + 2y = 4$, multiplicas una ecuación por un número y la sumas a la otra para que desaparezca $y$. Con $D$, cada ecuación diferencial se ve igual, solo que los coeficientes son polinomios en $D$. Multiplicar por $(D - 2)$ es aplicar ese operador a toda la ecuación, y como los operadores con coeficientes constantes se pueden multiplicar en cualquier orden, la eliminación funciona.
+
+:::analogia
+Es la misma receta de la eliminación de Gauss con otros ingredientes: donde antes multiplicabas por 3, ahora "multiplicas" por $D - 2$, que significa derivar y restar el doble.
+:::
+
+## Cómo se escribe
+
+$D$ es derivar respecto de $t$: $Dx = \dfrac{dx}{dt}$ y $D^2x = \dfrac{d^2x}{dt^2}$. El sistema se ordena con las incógnitas a la izquierda:
+
+$$ P_{11}(D)\,x + P_{12}(D)\,y = g_1(t), \qquad P_{21}(D)\,x + P_{22}(D)\,y = g_2(t) $$
+
+Los pasos son:
+
+1. Aplica un operador a cada ecuación de modo que, al sumarlas, desaparezca $y$.
+2. Resuelve la ecuación que queda para $x$, con las técnicas de la Unidad 3.
+3. Saca $y$ de una de las ecuaciones originales, sin resolver otra ecuación para ella.
+
+El **determinante del sistema** es $P_{11}P_{22} - P_{12}P_{21}$, un polinomio en $D$. Su grado es el número de constantes arbitrarias de la solución general.
+
+:::idea
+Escribe el sistema con $D$, elimina una incógnita aplicando operadores como en Gauss, resuelve la ecuación que queda y saca la otra incógnita de una ecuación original. El grado del determinante en $D$ dice cuántas constantes lleva la solución.
+:::
+
+## Ejemplo guiado
+
+### Ejemplo 1. Eliminar una incógnita
+
+**Enunciado.** Resuelve $\dfrac{dx}{dt} = x + 2y$, $\dfrac{dy}{dt} = 3x + 2y$.
+
+**Paso 1.** Con $D$: $(D - 1)x - 2y = 0$ y $-3x + (D - 2)y = 0$.
+
+**Paso 2.** Aplica $(D - 2)$ a la primera y multiplica la segunda por 2: $(D - 2)(D - 1)x - 2(D - 2)y = 0$ y $-6x + 2(D - 2)y = 0$. Al sumar se va $y$: $\left[(D - 2)(D - 1) - 6\right]x = 0$, o sea $(D^2 - 3D - 4)x = (D - 4)(D + 1)x = 0$.
+
+**Paso 3.** $x = c_1e^{4t} + c_2e^{-t}$.
+
+**Paso 4.** De la primera ecuación, $y = \tfrac12\left(\dfrac{dx}{dt} - x\right) = \tfrac12\left(3c_1e^{4t} - 2c_2e^{-t}\right)$.
+
+**Comprobación.** El determinante es $(D - 1)(D - 2) - 6$, de grado 2: dos constantes. Es la solución de "Sistemas de ecuaciones diferenciales lineales" con otra $c_1$.
+
+**Respuesta:** $\boxed{x = c_1e^{4t} + c_2e^{-t},\quad y = \tfrac32c_1e^{4t} - c_2e^{-t}}$
+
+### Ejemplo 2. Un sistema con término forzante
+
+**Enunciado.** Resuelve $Dx - y = 0$, $x + Dy = 2$.
+
+**Paso 1.** De la primera, $y = Dx$. En la segunda: $x + D^2x = 2$, o sea $(D^2 + 1)x = 2$.
+
+**Paso 2.** $x_c = c_1\cos t + c_2\sin t$, y una solución particular constante es $x_p = 2$.
+
+**Paso 3.** $y = Dx = -c_1\sin t + c_2\cos t$.
+
+**Comprobación.** $x + Dy = c_1\cos t + c_2\sin t + 2 - c_1\cos t - c_2\sin t = 2$.
+
+**Respuesta:** $\boxed{x = c_1\cos t + c_2\sin t + 2,\quad y = -c_1\sin t + c_2\cos t}$
+
+## Errores comunes
+
+:::cuidado
+- **Resolver $y$ con otra ecuación aparte.** Saldrían dos constantes nuevas que no son libres; habría que relacionarlas con las de $x$. Sácala de una ecuación original.
+- **Tratar $D$ como un número que se cancela.** $D$ se aplica a lo que está a su derecha: $(D - 2)y$ es $\dfrac{dy}{dt} - 2y$, no $y(D - 2)$ con $D$ suelto.
+- **Contar constantes por el orden de las ecuaciones.** Dos ecuaciones de primer orden no siempre dan dos constantes: lo dice el grado del determinante.
+:::
+
+## En la práctica
+
+:::practica
+Este método es el más directo a mano para sistemas pequeños. Para sistemas grandes, el de valores propios que empieza en "Sistemas con valores propios reales y distintos" es el que usan los programas, porque trabaja con la matriz sin eliminar a mano.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+Resuelve $\dfrac{dx}{dt} = 2y$, $\dfrac{dy}{dt} = 2x$.
+
+:::solucion
+**Paso 1.** Deriva la primera: $D^2x = 2Dy = 4x$, así que $(D^2 - 4)x = 0$.
+
+**Paso 2.** $x = c_1e^{2t} + c_2e^{-2t}$, y $y = \tfrac12Dx$.
+
+**Comprobación.** $\dfrac{dy}{dt} = 2c_1e^{2t} + 2c_2e^{-2t} = 2x$.
+
+**Respuesta:** $\boxed{x = c_1e^{2t} + c_2e^{-2t},\quad y = c_1e^{2t} - c_2e^{-2t}}$
+:::
+
+### Ejercicio 2 (nivel 1)
+
+Resuelve $\dfrac{dx}{dt} = x$, $\dfrac{dy}{dt} = x + y$.
+
+:::solucion
+**Paso 1.** La primera sola da $x = c_1e^t$.
+
+**Paso 2.** La segunda queda $(D - 1)y = c_1e^t$. El forzante choca con la solución complementaria $e^t$, así que $y_p = kte^t$ y $k = c_1$.
+
+**Comprobación.** $\dfrac{dy}{dt} = c_1e^t + (c_2 + c_1t)e^t = x + y$.
+
+**Respuesta:** $\boxed{x = c_1e^t,\quad y = (c_2 + c_1t)e^t}$
+:::
+
+### Ejercicio 3 (nivel 2)
+
+Resuelve $\dfrac{dx}{dt} = -y$, $\dfrac{dy}{dt} = x$, con $x(0) = 1$ e $y(0) = 0$.
+
+:::solucion
+**Paso 1.** $D^2x = -Dy = -x$: $(D^2 + 1)x = 0$, así que $x = c_1\cos t + c_2\sin t$.
+
+**Paso 2.** $y = -Dx = c_1\sin t - c_2\cos t$. Con los datos: $c_1 = 1$ y $-c_2 = 0$.
+
+**Comprobación.** $x^2 + y^2 = 1$ siempre: el punto $(x, y)$ recorre un círculo.
+
+**Respuesta:** $\boxed{x = \cos t,\quad y = \sin t}$
+:::
+
+### Ejercicio 4 (nivel 2)
+
+Resuelve $\dfrac{dx}{dt} - y = t$, $\dfrac{dy}{dt} - x = 0$.
+
+:::solucion
+**Paso 1.** De la segunda, $x = Dy$. En la primera: $D^2y - y = t$.
+
+**Paso 2.** $y_c = c_1e^t + c_2e^{-t}$ y $y_p = -t$. Luego $x = Dy = c_1e^t - c_2e^{-t} - 1$.
+
+**Comprobación.** $\dfrac{dx}{dt} - y = c_1e^t + c_2e^{-t} - c_1e^t - c_2e^{-t} + t = t$.
+
+**Respuesta:** $\boxed{x = c_1e^t - c_2e^{-t} - 1,\quad y = c_1e^t + c_2e^{-t} - t}$
+:::
+
+### Ejercicio 5 (nivel 3)
+
+Resuelve $(D + 1)x + Dy = 0$, $Dx + (D + 1)y = 0$. ¿Cuántas constantes lleva la solución?
+
+:::solucion
+**Paso 1.** Determinante: $(D + 1)^2 - D^2 = 2D + 1$, de grado 1: una sola constante.
+
+**Paso 2.** Aplica $(D + 1)$ a la primera, $D$ a la segunda y resta: $(2D + 1)x = 0$, así que $x = c_1e^{-t/2}$.
+
+**Paso 3.** Restando las ecuaciones originales: $x - y = 0$, así que $y = x$.
+
+**Comprobación.** $(D + 1)x + Dy = -\tfrac12c_1e^{-t/2} + c_1e^{-t/2} - \tfrac12c_1e^{-t/2} = 0$.
+
+**Respuesta:** $\boxed{x = y = c_1e^{-t/2}}$, con una sola constante.
+:::
+
+## Resumen
+
+- Con $D$, un sistema se resuelve eliminando una incógnita como en Gauss, con polinomios en $D$ como coeficientes.
+- La otra incógnita se saca de una ecuación original, no resolviendo otra ecuación.
+- El grado del determinante en $D$ es el número de constantes de la solución general.

@@ -1,0 +1,313 @@
+# Ejercicios tipo examen: Unidad 1
+
+En las lecciones de la Unidad 1, cada ejercicio usaba una sola técnica: factorizar, racionalizar, completar un $\dfrac{\sin u}{u}$. Un examen las junta y no te dice cuál toca. Aquí un mismo límite pide conjugado y después límite trigonométrico, una función por partes pide tres constantes a la vez y una función racional esconde un hueco junto a su asíntota. Son ocho problemas, del más llevadero al más difícil, y están hechos para que cueste.
+
+## Cómo usar esta página
+
+- Resuelve cada ejercicio en papel antes de abrir su solución. Si te atascas más de veinte minutos en un literal, abre la solución, lee solo ese paso y sigue por tu cuenta.
+- Los literales están encadenados: casi siempre necesitas el resultado de uno para el siguiente.
+- Antes de cualquier técnica, sustituye. Si sale un número, ya terminaste. Si sale una forma indeterminada, mira qué la produce: un factor, una raíz, un seno, un $1^\infty$.
+- Cuando un límite te dé $\infty$, di de qué lado y con qué signo. Cuando no exista, di por qué: laterales distintos, oscilación o crecimiento sin tope.
+- Haz siempre la comprobación con un número cercano. La calculadora va en radianes.
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 3)
+
+Sea
+
+$$ f(x) = \begin{cases} \dfrac{\sqrt{x + 3} - 2}{x - 1} & \text{si } -3 \le x < 1 \\ a & \text{si } x = 1 \\ \dfrac{x^2 + bx + c}{x - 1} & \text{si } x > 1 \end{cases} $$
+
+a) Calcula $\lim_{x \to 1^-} f(x)$.
+
+b) Explica por qué $\lim_{x \to 1^+} f(x)$ solo puede ser un número si $1 + b + c = 0$.
+
+c) Halla $a$, $b$ y $c$ para que $f$ sea continua en $x = 1$.
+
+d) ¿Qué tipo de discontinuidad tiene $f$ en $x = 1$ si $b = c = 0$? ¿Y si $b = -1$ y $c = 0$?
+
+:::solucion
+**Paso 1. Lateral izquierdo.** Sustituir da $\dfrac{0}{0}$. Con el conjugado: $\dfrac{(x + 3) - 4}{(x - 1)\left(\sqrt{x + 3} + 2\right)} = \dfrac{1}{\sqrt{x + 3} + 2} \to \dfrac{1}{4}$.
+
+**Paso 2. Por qué hace falta $1 + b + c = 0$.** Por la derecha el denominador va a 0. Si el numerador no fuera a 0, sería un número distinto de 0 entre 0, y el lateral sería $\pm\infty$. El numerador en 1 vale $1 + b + c$, que tiene que ser 0.
+
+**Paso 3. Lateral derecho.** Con $c = -1 - b$, el numerador es $x^2 + bx - 1 - b = (x - 1)(x + 1 + b)$. Comprobación del factor: $(x - 1)(x + 1 + b) = x^2 + bx - 1 - b$. Al cancelar queda $x + 1 + b \to 2 + b$.
+
+**Paso 4. Continuidad.** Los dos laterales y $f(1)$ tienen que ser iguales: $2 + b = \dfrac{1}{4}$, así que $b = -\dfrac{7}{4}$; $c = -1 + \dfrac{7}{4} = \dfrac{3}{4}$; y $a = \dfrac{1}{4}$.
+
+**Paso 5. Si $b = c = 0$.** Por la derecha queda $\dfrac{x^2}{x - 1}$: en 1 da $\dfrac{1}{0}$, positivo entre positivo pequeño: $\infty$. Discontinuidad infinita.
+
+**Paso 6. Si $b = -1$, $c = 0$.** $1 + b + c = 0$, y el lateral derecho es $\dfrac{x(x - 1)}{x - 1} = x \to 1$. Los laterales son $\dfrac{1}{4}$ y 1: de salto, con cualquier $a$.
+
+**Comprobación.** Con los valores del literal c), $f(1.01) = \dfrac{1.0201 - 1.7675 + 0.75}{0.01} = 0.26$ y $f(0.99) = \dfrac{\sqrt{3.99} - 2}{-0.01} \approx 0.2502$, los dos cerca de $\dfrac{1}{4}$.
+
+**Respuesta:** a) $\boxed{\dfrac{1}{4}}$. c) $\boxed{a = \dfrac{1}{4},\ b = -\dfrac{7}{4},\ c = \dfrac{3}{4}}$. d) $\boxed{\text{infinita}}$ con $b = c = 0$ y $\boxed{\text{de salto}}$ con $b = -1$, $c = 0$.
+:::
+
+### Ejercicio 2 (nivel 3)
+
+Sea $f(x) = \dfrac{x^3 - x^2 - 4x + 4}{x^2 + x - 6}$.
+
+a) Halla el dominio de $f$ y clasifica cada discontinuidad.
+
+b) Calcula los laterales en la asíntota vertical.
+
+c) Halla la asíntota oblicua y di si la gráfica la corta.
+
+d) Si el denominador fuera $x^2 - x - 2$, ¿qué cambiaría en a), b) y c)?
+
+:::solucion
+**Paso 1. Factorizar.** Arriba, por agrupación: $x^2(x - 1) - 4(x - 1) = (x - 1)(x - 2)(x + 2)$. Abajo: $(x + 3)(x - 2)$.
+
+**Paso 2. Dominio y simplificación.** El denominador se anula en $x = -3$ y $x = 2$: el dominio es la recta sin esos dos puntos. Para $x \ne 2$:
+
+$$ f(x) = \frac{(x - 1)(x + 2)}{x + 3} $$
+
+**Paso 3. En $x = 2$.** Sale $\dfrac{0}{0}$ y, simplificada, vale $\dfrac{1 \cdot 4}{5} = \dfrac{4}{5}$: hay límite. Discontinuidad evitable, un hueco en $\left(2, \dfrac{4}{5}\right)$.
+
+**Paso 4. En $x = -3$.** Arriba, $(-4)(-1) = 4$; abajo, 0: discontinuidad infinita. Por la izquierda $x + 3 < 0$: $-\infty$. Por la derecha: $\infty$.
+
+**Paso 5. Oblicua.** $(x - 1)(x + 2) = x^2 + x - 2$. División sintética entre $x + 3$, con $c = -3$ y los coeficientes 1, 1 y $-2$: baja el 1; $1 \cdot (-3) = -3$, $1 - 3 = -2$; $-2 \cdot (-3) = 6$, $-2 + 6 = 4$. Cociente $x - 2$ y resto 4:
+
+$$ f(x) = x - 2 + \frac{4}{x + 3} $$
+
+La asíntota oblicua es $y = x - 2$.
+
+**Paso 6. ¿La corta?** Haría falta $\dfrac{4}{x + 3} = 0$, que no pasa nunca. La gráfica no la corta: va por encima para $x > -3$ y por debajo para $x < -3$.
+
+![Gráfica de f con el hueco en x = 2 y sus dos asíntotas](fig-examen-calculo-unidad-1-e2-s1.svg)
+<!-- FIGURA:
+Tipo: gráfica, ancho 520.
+Elementos: eje x de −10 a 6 con marcas en −8, −6, −4, −2, 2 y 4. Eje y de −16 a 8 con marcas en −12, −8, −4 y 4. La curva y = (x − 1)(x + 2)/(x + 3) en línea continua, en dos ramas: una de x = −10 a x = −3.3 y otra de x = −2.7 a x = 6, recortadas a la ventana. En la rama derecha, un hueco (círculo vacío) en (2, 0.8). Recta punteada y = x − 2, de x = −10 a x = 6. Recta punteada vertical x = −3, de y = −16 a y = 8. Comprobación: la rama derecha pasa por (−2, 0), (0, −0.667), (1, 0) y (5, 3.5); la rama izquierda pasa por (−5, −9) y (−10, −12.571), y queda por debajo de la recta y = x − 2.
+Valores: las marcas de los ejes llevan sus números.
+Flechas: ninguna, salvo las puntas de los ejes.
+Etiquetas: "(2, 4/5)" junto al hueco, debajo a la derecha. "y = x − 2" junto a la recta punteada inclinada, cerca de (5, 3), debajo. "x = −3" junto a la recta vertical, arriba, a su derecha. Ejes con su letra junto a la punta.
+-->
+
+**Paso 7. Con el otro denominador.** $x^2 - x - 2 = (x - 2)(x + 1)$. Para $x \ne 2$, $f(x) = \dfrac{(x - 1)(x + 2)}{x + 1}$:
+
+- En $x = 2$ sigue habiendo hueco, ahora en $\left(2, \dfrac{4}{3}\right)$.
+- La asíntota vertical pasa a $x = -1$. Arriba, $(-2)(1) = -2$, negativo. Por la izquierda $x + 1 < 0$: negativo entre negativo, $\infty$. Por la derecha: $-\infty$. Los signos se invierten respecto de b).
+- División: $\dfrac{x^2 + x - 2}{x + 1} = x - \dfrac{2}{x + 1}$. La oblicua es $y = x$, y tampoco se corta.
+
+**Comprobación.** Con la forma simplificada, $f(-2.99) = \dfrac{(-3.99)(-0.99)}{0.01} \approx 395$, grande y positivo, como dice b) por la derecha.
+
+**Respuesta:** a) dominio sin $-3$ ni $2$; $\boxed{x = 2 \text{ evitable},\ x = -3 \text{ infinita}}$. b) $\boxed{\lim_{x \to -3^-} = -\infty,\ \lim_{x \to -3^+} = \infty}$. c) $\boxed{y = x - 2}$, que la gráfica no corta. d) hueco en $\left(2, \dfrac{4}{3}\right)$, asíntota $x = -1$ con los signos al revés, oblicua $y = x$.
+:::
+
+### Ejercicio 3 (nivel 3)
+
+Calcula:
+
+a) $\lim_{x \to 0} \dfrac{1 - \cos 3x}{x \sin 2x}$
+
+b) $\lim_{x \to 0} \dfrac{\tan x - \sin x}{x^3}$
+
+c) $\lim_{x \to \pi/2} \dfrac{1 - \sin x}{\left(\dfrac{\pi}{2} - x\right)^2}$
+
+d) $\lim_{x \to \infty} x \sin\dfrac{1}{x}$ y $\lim_{x \to 0} x \sin\dfrac{1}{x}$. ¿Por qué dan distinto si la fórmula es la misma?
+
+:::solucion
+**Paso 1. a), arriba.** Del ejercicio 3 de "Límites trigonométricos", $\dfrac{1 - \cos u}{u^2} \to \dfrac{1}{2}$ cuando $u \to 0$. Con $u = 3x$: $1 - \cos 3x = \dfrac{1 - \cos 3x}{(3x)^2} \cdot 9x^2$.
+
+**Paso 2. a), abajo.** $x \sin 2x = \dfrac{\sin 2x}{2x} \cdot 2x^2$.
+
+**Paso 3. a), juntar.** $\dfrac{\dfrac{1}{2} \cdot 9x^2}{1 \cdot 2x^2} = \dfrac{9}{4}$.
+
+**Paso 4. b), factorizar.** $\tan x - \sin x = \dfrac{\sin x}{\cos x} - \sin x = \dfrac{\sin x(1 - \cos x)}{\cos x}$.
+
+**Paso 5. b), separar.**
+
+$$ \frac{\tan x - \sin x}{x^3} = \frac{\sin x}{x} \cdot \frac{1 - \cos x}{x^2} \cdot \frac{1}{\cos x} \to 1 \cdot \frac{1}{2} \cdot 1 = \frac{1}{2} $$
+
+**Paso 6. c), cambio de variable.** $u = \dfrac{\pi}{2} - x \to 0$. Como $x = \dfrac{\pi}{2} - u$, $\sin x = \sin\left(\dfrac{\pi}{2} + (-u)\right) = \sin\dfrac{\pi}{2}\cos(-u) + \cos\dfrac{\pi}{2}\sin(-u) = \cos u$ (seno de una suma, con $-u$; el coseno es par). Queda $\dfrac{1 - \cos u}{u^2} \to \dfrac{1}{2}$.
+
+**Paso 7. d), al infinito.** Con $u = \dfrac{1}{x}$, que va a 0 cuando $x \to \infty$: $x \sin\dfrac{1}{x} = \dfrac{\sin u}{u} \to 1$.
+
+**Paso 8. d), en 0.** Ahora $\dfrac{1}{x}$ crece sin tope y el seno oscila, pero $\left\lvert x \sin\dfrac{1}{x} \right\rvert \le \lvert x \rvert \to 0$. Por el emparedado, 0.
+
+**Paso 9. Por qué dan distinto.** En el primero, lo de dentro del seno va a 0 y el seno se parece a su argumento. En el segundo, lo de dentro crece sin tope, el seno solo oscila entre $-1$ y 1, y lo que manda es el factor $x$, que va a 0.
+
+**Comprobación.** Con $x = 0.01$: a) $\dfrac{1 - \cos 0.03}{0.01 \sin 0.02} \approx 2.24998$; b) $\dfrac{\tan 0.01 - \sin 0.01}{10^{-6}} \approx 0.50001$.
+
+**Respuesta:** a) $\boxed{\dfrac{9}{4}}$. b) $\boxed{\dfrac{1}{2}}$. c) $\boxed{\dfrac{1}{2}}$. d) $\boxed{1}$ al infinito y $\boxed{0}$ en 0.
+:::
+
+### Ejercicio 4 (nivel 3)
+
+a) Calcula $\lim_{x \to 0}(1 + \sin x)^{1/x}$.
+
+b) Calcula $\lim_{x \to 0} \dfrac{3^x - 1}{x}$.
+
+c) Calcula $\lim_{x \to 0} \dfrac{\ln(1 + 2x)}{\sin 3x}$.
+
+d) Halla $a$ para que $\lim_{x \to 0} \dfrac{e^{ax} - \cos x}{x} = 3$.
+
+:::solucion
+**Paso 1. a), forma.** Base $\to 1$ y exponente sin tope: $1^\infty$. Aquí el exponente $\dfrac{1}{x}$ no es $\dfrac{1}{\sin x}$, así que se pasa a la base $e$: $(1 + \sin x)^{1/x} = e^{\dfrac{1}{x}\ln(1 + \sin x)}$.
+
+**Paso 2. a), exponente.** $\dfrac{\ln(1 + \sin x)}{x} = \dfrac{\ln(1 + \sin x)}{\sin x} \cdot \dfrac{\sin x}{x}$. Como $\sin x \to 0$, el primer factor va a 1 (con $u = \sin x$ en el dato de $\ln$); el segundo, a 1.
+
+**Paso 3. a), fuera.** $e^u$ es continua: el límite es $e^1 = e$.
+
+**Paso 4. b).** $3^x = e^{x\ln 3}$. Con $k = \ln 3$: $\dfrac{e^{kx} - 1}{x} = k \cdot \dfrac{e^{kx} - 1}{kx} \to k = \ln 3$.
+
+**Paso 5. c).** $\dfrac{\ln(1 + 2x)}{\sin 3x} = \dfrac{\ln(1 + 2x)}{2x} \cdot \dfrac{3x}{\sin 3x} \cdot \dfrac{2x}{3x} \to 1 \cdot 1 \cdot \dfrac{2}{3}$.
+
+**Paso 6. d), separar.** Sumar y restar 1: $\dfrac{e^{ax} - \cos x}{x} = \dfrac{e^{ax} - 1}{x} + \dfrac{1 - \cos x}{x} \to a + 0 = a$.
+
+**Paso 7. d), igualar.** $a = 3$.
+
+**Comprobación.** Con $x = 0.001$: a) $(1 + \sin 0.001)^{1000} \approx 2.7169$; b) $\dfrac{3^{0.001} - 1}{0.001} \approx 1.0992$, y $\ln 3 \approx 1.0986$.
+
+**Respuesta:** a) $\boxed{e}$. b) $\boxed{\ln 3}$. c) $\boxed{\dfrac{2}{3}}$. d) $\boxed{a = 3}$.
+:::
+
+### Ejercicio 5 (nivel 3)
+
+a) Prueba que $\lim_{x \to 2}(x^2 + x) = 6$ y da el $\delta$ que sirve con $\varepsilon = 0.03$.
+
+b) Comprueba tu $\delta$ con $x = 2.004$.
+
+c) Prueba que $\lim_{x \to 1} \dfrac{1}{x} = 1$.
+
+d) En c), ¿por qué no sirve pedir $\delta \le 1$, como en a)?
+
+:::solucion
+**Paso 1. a), factorizar.** $\lvert x^2 + x - 6 \rvert = \lvert x - 2 \rvert \, \lvert x + 3 \rvert$.
+
+**Paso 2. a), acotar.** Con $\delta \le 1$: $1 < x < 3$, así que $4 < x + 3 < 6$ y $\lvert x + 3 \rvert < 6$.
+
+**Paso 3. a), elegir.** $\lvert x^2 + x - 6 \rvert < 6 \lvert x - 2 \rvert < \varepsilon$ si $\lvert x - 2 \rvert < \dfrac{\varepsilon}{6}$. Se toma $\delta = \min\left(1, \dfrac{\varepsilon}{6}\right)$. Con $\varepsilon = 0.03$: $\delta = \min(1, 0.005) = 0.005$.
+
+**Paso 4. b).** $\lvert 2.004 - 2 \rvert = 0.004 < 0.005$. $2.004^2 + 2.004 = 4.016016 + 2.004 = 6.020016$. Está a 0.020016 de 6, menos que 0.03.
+
+**Paso 5. c), escribir.** $\left\lvert \dfrac{1}{x} - 1 \right\rvert = \dfrac{\lvert 1 - x \rvert}{\lvert x \rvert} = \dfrac{\lvert x - 1 \rvert}{\lvert x \rvert}$. Estorba el $\dfrac{1}{\lvert x \rvert}$.
+
+**Paso 6. c), acotar con $\delta \le \dfrac{1}{2}$.** Entonces $\dfrac{1}{2} < x < \dfrac{3}{2}$, y $\dfrac{1}{\lvert x \rvert} < 2$.
+
+**Paso 7. c), elegir.** $\dfrac{\lvert x - 1 \rvert}{\lvert x \rvert} < 2\lvert x - 1 \rvert < \varepsilon$ si $\lvert x - 1 \rvert < \dfrac{\varepsilon}{2}$. Se toma $\delta = \min\left(\dfrac{1}{2}, \dfrac{\varepsilon}{2}\right)$.
+
+**Paso 8. d).** Con $\delta \le 1$, $x$ podría estar en $(0, 2)$, muy cerca de 0. Ahí $\dfrac{1}{\lvert x \rvert}$ no tiene tope, y no hay número que lo acote. Hay que pedir una bola que se quede lejos de 0, como la de radio $\dfrac{1}{2}$.
+
+**Comprobación.** c) con $\varepsilon = 0.1$: $\delta = 0.05$. Con $x = 0.951$: $\dfrac{1}{0.951} \approx 1.0515$, a 0.0515 de 1, menos que 0.1.
+
+**Respuesta:** a) $\boxed{\delta = \min\left(1, \dfrac{\varepsilon}{6}\right)}$; con $\varepsilon = 0.03$, $\boxed{\delta = 0.005}$. c) $\boxed{\delta = \min\left(\dfrac{1}{2}, \dfrac{\varepsilon}{2}\right)}$.
+:::
+
+### Ejercicio 6 (nivel 3)
+
+Sea $f(x) = x^3 - 3x + 1$.
+
+a) Prueba que $f$ tiene tres raíces en $(-2, 2)$ y di en qué intervalos de longitud 1 o 2 están.
+
+b) Haz tres pasos de bisección para la raíz que está en $(0, 1)$.
+
+c) Sea $h(x) = \dfrac{1}{f(x)}$. Se cumple $h(0) = 1$ y $h(1) = -1$. ¿Tiene $h$ una raíz en $(0, 1)$?
+
+d) ¿Puede $f$ tener una cuarta raíz?
+
+:::solucion
+**Paso 1. a), valores.** $f(-2) = -8 + 6 + 1 = -1$, $f(0) = 1$, $f(1) = 1 - 3 + 1 = -1$ y $f(2) = 8 - 6 + 1 = 3$.
+
+**Paso 2. a), cambios de signo.** $f$ es un polinomio, continua. Hay cambio de signo en $(-2, 0)$, en $(0, 1)$ y en $(1, 2)$: una raíz en cada uno, tres distintas.
+
+**Paso 3. b), bisección.**
+
+| Punto medio | $f$ en el punto | Nuevo intervalo |
+|---|---|---|
+| 0.5 | $-0.375$ | $(0, 0.5)$ |
+| 0.25 | $\approx 0.266$ | $(0.25, 0.5)$ |
+| 0.375 | $\approx -0.072$ | $(0.25, 0.375)$ |
+
+![Gráfica de f con sus tres raíces](fig-examen-calculo-unidad-1-e6-s1.svg)
+<!-- FIGURA:
+Tipo: gráfica, ancho 340.
+Elementos: eje x de −2.5 a 2.5 con marcas en −2, −1, 1 y 2. Eje y de −3 a 4.5 con marcas en −2, −1, 1, 2, 3 y 4. La curva y = x³ − 3x + 1 en línea continua, de x = −2.1 a x = 2.1 (vale −1.96 en x = −2.1 y 3.96 en x = 2.1). Puntos marcados en los tres cruces con el eje x: (−1.879, 0), (0.347, 0) y (1.532, 0). Comprobación: la curva pasa por (−2, −1), (0, 1), (1, −1) y (2, 3); tiene un máximo en (−1, 3) y un mínimo en (1, −1).
+Valores: las marcas de los ejes llevan sus números.
+Flechas: ninguna, salvo las puntas de los ejes.
+Etiquetas: "−1.88", "0.35" y "1.53" debajo de cada cruce. Ejes con su letra junto a la punta.
+-->
+
+**Paso 4. c).** $h$ nunca vale 0: es 1 dividido entre algo, y una fracción con numerador 1 no se anula. El teorema no se aplica porque $h$ no es continua en $[0, 1]$: en la raíz de $f$ que está en $(0.25, 0.375)$, $h$ tiene una asíntota vertical.
+
+**Paso 5. d).** Un polinomio de grado 3 tiene como mucho 3 raíces. Con a), tiene exactamente 3.
+
+**Comprobación.** La raíz de $(0, 1)$ es $\approx 0.3473$, dentro de $(0.25, 0.375)$.
+
+**Respuesta:** a) raíces en $\boxed{(-2, 0),\ (0, 1),\ (1, 2)}$. b) $\boxed{(0.25, 0.375)}$. c) $\boxed{\text{no}}$: $h$ no es continua en $[0, 1]$. d) $\boxed{\text{no}}$.
+:::
+
+### Ejercicio 7 (nivel 3)
+
+Sea $g(x) = \sqrt{4x^2 + 3x}$.
+
+a) Halla el dominio de $g$ y di dónde es continua.
+
+b) Calcula $\lim_{x \to \infty}\left(g(x) - 2x\right)$ y $\lim_{x \to -\infty}\left(g(x) - 2x\right)$.
+
+c) Halla las asíntotas oblicuas de $g$.
+
+d) ¿Por qué en b) los dos lados dan resultados tan distintos?
+
+:::solucion
+**Paso 1. a), dominio.** $4x^2 + 3x = x(4x + 3) \ge 0$. Tabla de signos con las raíces $-\dfrac{3}{4}$ y 0: el producto es positivo o cero en $\left(-\infty, -\dfrac{3}{4}\right]$ y en $[0, \infty)$.
+
+**Paso 2. a), continuidad.** Raíz de un polinomio no negativo: continua en su dominio, con continuidad por la izquierda en $-\dfrac{3}{4}$ y por la derecha en 0.
+
+**Paso 3. b), hacia $+\infty$.** Forma $\infty - \infty$. Conjugado:
+
+$$ \frac{4x^2 + 3x - 4x^2}{\sqrt{4x^2 + 3x} + 2x} = \frac{3x}{x\left(\sqrt{4 + \frac{3}{x}} + 2\right)} \to \frac{3}{4} $$
+
+**Paso 4. b), hacia $-\infty$.** Ahora $-2x$ es positivo y $g(x)$ también: la suma de dos cosas positivas que crecen sin tope. No hay indeterminación: $\infty$.
+
+**Paso 5. c), hacia $+\infty$.** $m = \lim \dfrac{g(x)}{x} = \lim \sqrt{4 + \dfrac{3}{x}} = 2$, y $b = \lim(g(x) - 2x) = \dfrac{3}{4}$ por b). Asíntota $y = 2x + \dfrac{3}{4}$.
+
+**Paso 6. c), hacia $-\infty$, la pendiente.** $\sqrt{x^2} = -x$: $\dfrac{g(x)}{x} = \dfrac{-x\sqrt{4 + \dfrac{3}{x}}}{x} \to -2$.
+
+**Paso 7. c), hacia $-\infty$, el corte.** $b = \lim(g(x) + 2x)$, forma $\infty - \infty$. Conjugado:
+
+$$ \frac{4x^2 + 3x - 4x^2}{\sqrt{4x^2 + 3x} - 2x} = \frac{3x}{-x\left(\sqrt{4 + \frac{3}{x}} + 2\right)} \to -\frac{3}{4} $$
+
+Asíntota $y = -2x - \dfrac{3}{4}$.
+
+**Paso 8. d).** Hacia $-\infty$, $g$ se pega a $-2x$, no a $2x$. Restarle $2x$ no cancela nada: es como sumar $4\lvert x \rvert$. La resta que sí se cancela a la izquierda es $g(x) + 2x$, la del paso 7.
+
+**Comprobación.** Completando el cuadrado, $4x^2 + 3x = \left(2x + \dfrac{3}{4}\right)^2 - \dfrac{9}{16}$. Lejos, $g(x) \approx \left\lvert 2x + \dfrac{3}{4} \right\rvert$, que es $2x + \dfrac{3}{4}$ a la derecha y $-2x - \dfrac{3}{4}$ a la izquierda.
+
+**Respuesta:** a) dominio $\boxed{\left(-\infty, -\dfrac{3}{4}\right] \cup [0, \infty)}$, continua en todo él. b) $\boxed{\dfrac{3}{4}}$ y $\boxed{\infty}$. c) $\boxed{y = 2x + \dfrac{3}{4}}$ hacia $+\infty$ y $\boxed{y = -2x - \dfrac{3}{4}}$ hacia $-\infty$.
+:::
+
+### Ejercicio 8 (nivel 3)
+
+Calcula:
+
+a) $\lim_{x \to 1} \dfrac{x^4 - 3x^2 + 2}{x^3 - 1}$
+
+b) $\lim_{x \to 2} \dfrac{x^3 - 3x^2 + 4}{x^3 - 4x^2 + 4x}$
+
+c) $\lim_{x \to 1} \dfrac{x^n - 1}{x - 1}$ para $n = 2, 3, 4$, y adivina el valor para cualquier entero $n \ge 2$.
+
+d) $\lim_{x \to 0} \dfrac{\sqrt[3]{1 + x} - 1}{x}$
+
+:::solucion
+**Paso 1. a), arriba.** $x^4 - 3x^2 + 2$ es una cuadrática en $x^2$: $(x^2 - 1)(x^2 - 2) = (x - 1)(x + 1)(x^2 - 2)$.
+
+**Paso 2. a), abajo.** Diferencia de cubos: $x^3 - 1 = (x - 1)(x^2 + x + 1)$.
+
+**Paso 3. a), cancelar.** $\dfrac{(x + 1)(x^2 - 2)}{x^2 + x + 1} \to \dfrac{2 \cdot (-1)}{3} = -\dfrac{2}{3}$.
+
+**Paso 4. b), arriba.** En 2 vale $8 - 12 + 4 = 0$. División sintética entre $x - 2$ con 1, $-3$, 0 y 4: baja el 1; $2 - 3 = -1$; $-2 + 0 = -2$; $-4 + 4 = 0$. Cociente $x^2 - x - 2 = (x - 2)(x + 1)$. Así, arriba es $(x - 2)^2(x + 1)$.
+
+**Paso 5. b), abajo.** $x(x^2 - 4x + 4) = x(x - 2)^2$.
+
+**Paso 6. b), cancelar dos veces.** $\dfrac{(x - 2)^2(x + 1)}{x(x - 2)^2} = \dfrac{x + 1}{x} \to \dfrac{3}{2}$. Si cancelas una sola vez, vuelve a salir $\dfrac{0}{0}$.
+
+**Paso 7. c).** $\dfrac{x^2 - 1}{x - 1} = x + 1 \to 2$. $\dfrac{x^3 - 1}{x - 1} = x^2 + x + 1 \to 3$. $\dfrac{x^4 - 1}{x - 1} = x^3 + x^2 + x + 1 \to 4$ (división sintética con 1, 0, 0, 0 y $-1$). En general, el cociente tiene $n$ términos, cada uno vale 1 en $x = 1$: el límite es $n$.
+
+**Paso 8. d).** Con $u = \sqrt[3]{1 + x}$: $x = u^3 - 1$ y $u \to 1$. Queda $\dfrac{u - 1}{u^3 - 1} = \dfrac{1}{u^2 + u + 1} \to \dfrac{1}{3}$.
+
+**Comprobación.** a) con $x = 1.01$: $\dfrac{1.04060401 - 3.0603 + 2}{0.030301} \approx -0.6500$. d) con $x = 0.001$: $\dfrac{\sqrt[3]{1.001} - 1}{0.001} \approx 0.33322$.
+
+**Respuesta:** a) $\boxed{-\dfrac{2}{3}}$. b) $\boxed{\dfrac{3}{2}}$. c) $\boxed{2,\ 3,\ 4}$, y en general $\boxed{n}$. d) $\boxed{\dfrac{1}{3}}$.
+:::

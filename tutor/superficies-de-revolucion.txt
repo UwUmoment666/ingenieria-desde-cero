@@ -1,0 +1,130 @@
+# Superficies de revolución
+
+En esta lección giras una curva plana alrededor de un eje y escribes la ecuación de la superficie que barre. Es la misma idea de giro de la lección "Volumen por discos y arandelas", pero aquí interesa la superficie, no el volumen.
+
+## La idea
+
+Un alfarero hace un jarrón con un torno: el barro gira y la mano le da forma a un solo perfil. Todo el jarrón sale de ese perfil girando alrededor del eje del torno. Cada punto del perfil dibuja un círculo, y todos los círculos juntos forman la superficie.
+
+:::analogia
+Si haces girar rápido una cuerda con una curva dibujada en ella, ves una superficie borrosa con forma de copa. Cada punto de la curva traza un círculo, y el radio de ese círculo es la distancia del punto al eje.
+:::
+
+## Cómo se escribe
+
+Toma una curva en el plano $yz$, escrita con $y \ge 0$, y gírala alrededor del eje $z$. En la curva, $y$ es la distancia del punto al eje $z$. Después del giro, un punto $(x, y, z)$ está a distancia $\sqrt{x^2 + y^2}$ del eje $z$. Así que:
+
+$$ \text{la } y \text{ de la curva se cambia por } \sqrt{x^2 + y^2} $$
+
+La regla es la misma con cualquier eje: la variable del eje de giro se queda, y la otra se cambia por la distancia a ese eje.
+
+| Eje de giro | La distancia se cambia por |
+|---|---|
+| $x$ | $\sqrt{y^2 + z^2}$ |
+| $y$ | $\sqrt{x^2 + z^2}$ |
+| $z$ | $\sqrt{x^2 + y^2}$ |
+
+![La curva z = y² y el paraboloide que barre al girar](fig-superficies-de-revolucion-01.svg)
+<!-- FIGURA:
+Tipo: ilustración en dos paneles lado a lado, ancho 340.
+Elementos: panel izquierdo: gráfica en el plano con eje horizontal y de 0 a 2.5 y eje vertical z de 0 a 4.5, con la misma escala, y la curva z = y² de y = 0 a y = 2 en línea continua; un punto marcado en (1.5, 2.25) y una cota horizontal punteada desde el eje z hasta ese punto. Panel derecho: tres ejes en perspectiva como en la lección "El espacio tridimensional: puntos, distancia y esferas" y el paraboloide z = x² + y² de z = 0 a z = 4, con contorno lateral dado por la traza del plano x = 0 y la elipse de arriba (círculo de radio 2 en perspectiva) continua; a la altura z = 2.25, el círculo de radio 1.5 en perspectiva con doble línea, que es el que traza el punto marcado del panel izquierdo; su mitad de detrás en discontinua.
+Valores: en el panel izquierdo, marcas en el eje y en 1 y 2 y en el eje z en 1, 2, 3 y 4, con sus números.
+Flechas: en el panel derecho, una punta de flecha pequeña sobre el círculo de doble línea, en su parte de delante, que indica el sentido del giro.
+Etiquetas: panel izquierdo: "y" y "z" junto a la punta de cada eje, "z = y²" junto a la curva y "distancia al eje" junto a la cota. Panel derecho: "x", "y", "z" junto a las puntas y "z = x² + y²" en una esquina libre.
+-->
+
+:::idea
+Al girar una curva alrededor de un eje, la variable de ese eje se queda y la distancia al eje se cambia por la raíz de la suma de los cuadrados de las otras dos variables.
+:::
+
+## Ejemplo guiado
+
+### Ejemplo 1. Una parábola alrededor del eje z
+
+**Enunciado.** Gira la curva $z = y^2$ del plano $yz$ alrededor del eje $z$.
+
+**Paso 1.** El eje es $z$: $z$ se queda, $y$ se cambia por $\sqrt{x^2 + y^2}$.
+
+**Paso 2.** $z = \left(\sqrt{x^2 + y^2}\right)^2 = x^2 + y^2$.
+
+**Comprobación.** El punto $(1, 1, 2)$ está a distancia $\sqrt{2}$ del eje, y en la curva el punto de altura 2 está a $y = \sqrt{2}$. Cumple $2 = 1 + 1$.
+
+**Respuesta:** $\boxed{z = x^2 + y^2}$, el paraboloide de la lección "Cuádricas: elipsoides y paraboloides".
+
+### Ejemplo 2. Una recta alrededor del eje z
+
+**Enunciado.** Gira la recta $z = 2y$, con $y \ge 0$, del plano $yz$ alrededor del eje $z$.
+
+**Paso 1.** $z = 2\sqrt{x^2 + y^2}$.
+
+**Paso 2.** Es la mitad de arriba de un cono: elevando al cuadrado, $z^2 = 4(x^2 + y^2)$, con $z \ge 0$.
+
+**Comprobación.** $(1, 0, 2)$: $2 = 2 \cdot 1$.
+
+**Respuesta:** $\boxed{z = 2\sqrt{x^2 + y^2}}$, un cono abierto hacia arriba.
+
+## Errores comunes
+
+:::cuidado
+- **Cambiar la variable equivocada.** Se queda la del eje de giro; se cambia la otra.
+- **Olvidar la raíz.** La distancia al eje $z$ es $\sqrt{x^2 + y^2}$, no $x^2 + y^2$.
+- **Elevar al cuadrado sin avisar.** Al quitar la raíz aparece la otra mitad, la de signo contrario: hay que decir qué mitad es.
+:::
+
+## En la práctica
+
+:::practica
+Botellas, focos, ollas y tanques se diseñan dibujando su perfil y girándolo, que es justo lo que hacen los programas de diseño mecánico con la herramienta de revolución. En la Unidad 5, el área de estas superficies se calcula con una integral.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+Gira $y = x^2$ del plano $xy$ alrededor del eje $y$.
+
+:::solucion
+**Paso 1.** El eje es $y$: $y$ se queda y $x$ se cambia por $\sqrt{x^2 + z^2}$.
+
+**Paso 2.** $y = x^2 + z^2$.
+
+**Comprobación.** $(0, 4, 2)$ está a 2 del eje $y$ y cumple $4 = 0 + 4$.
+
+**Respuesta:** $\boxed{y = x^2 + z^2}$
+:::
+
+### Ejercicio 2 (nivel 2)
+
+Gira el círculo $(y - 3)^2 + z^2 = 1$ del plano $yz$ alrededor del eje $z$.
+
+:::solucion
+**Paso 1.** El eje es $z$: $y$ se cambia por $\sqrt{x^2 + y^2}$.
+
+**Paso 2.** $\left(\sqrt{x^2 + y^2} - 3\right)^2 + z^2 = 1$.
+
+**Paso 3.** Es una dona: un tubo de radio 1 cuyo centro da vueltas a 3 del eje. Se llama **toro**.
+
+**Comprobación.** Los puntos $(2, 0, 0)$, $(4, 0, 0)$, $(0, 4, 0)$ y $(3, 0, 1)$ cumplen la ecuación: los tres primeros son el borde de adentro y de afuera de la dona, y el último es su parte más alta.
+
+**Respuesta:** $\boxed{\left(\sqrt{x^2 + y^2} - 3\right)^2 + z^2 = 1}$
+:::
+
+### Ejercicio 3 (nivel 3)
+
+¿Qué curva y qué eje dan la superficie $x^2 + z^2 = e^{2y}$?
+
+:::solucion
+**Paso 1.** Aparece $x^2 + z^2$: es la distancia al eje $y$ al cuadrado. El eje de giro es $y$.
+
+**Paso 2.** Sacando raíz: $\sqrt{x^2 + z^2} = e^y$. En el plano $yz$ (con $x = 0$ y $z \ge 0$): $z = e^y$.
+
+**Comprobación.** Girando $z = e^y$ alrededor del eje $y$: $\sqrt{x^2 + z^2} = e^y$, y elevando al cuadrado sale la ecuación dada.
+
+**Respuesta:** la curva $\boxed{z = e^y}$ girada alrededor del $\boxed{\text{eje } y}$
+:::
+
+## Resumen
+
+- Una superficie de revolución sale de girar una curva plana alrededor de un eje.
+- La variable del eje de giro se queda; la distancia al eje se cambia por la raíz de la suma de los cuadrados de las otras dos variables.
+- Si una ecuación trae $x^2 + y^2$ (o $y^2 + z^2$, o $x^2 + z^2$) junta, es de revolución alrededor del eje que falta.

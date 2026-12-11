@@ -1,0 +1,179 @@
+# Criterio de la segunda derivada con el hessiano
+
+En la lección "Puntos críticos y extremos relativos" hallaste puntos críticos y los clasificaste a mano, completando cuadrados o mirando trayectorias. Eso no siempre es fácil. En una variable, el signo de $f''$ clasificaba los críticos. En esta lección aprendes la versión de dos variables: un número hecho con las tres segundas derivadas.
+
+## La idea
+
+En un punto crítico, el gradiente es cero, así que la fórmula de la lección "Fórmula de Taylor de primer y segundo orden en varias variables" se queda sin la parte lineal:
+
+$$ f(a + h, b + k) \approx f(a, b) + \frac{1}{2}\left(f_{xx}\,h^2 + 2 f_{xy}\,hk + f_{yy}\,k^2\right) $$
+
+Cerca del punto, lo que decide si la función sube o baja es el paréntesis. Si es positivo en toda dirección, la función sube al alejarte: mínimo. Si es negativo en toda dirección: máximo. Si es positivo en unas direcciones y negativo en otras: silla.
+
+:::analogia
+Piensa en una canica puesta en el punto. Si el terreno se curva hacia arriba en todas las direcciones, como un plato, la canica se queda: mínimo. Si se curva hacia abajo en todas, como un domo, rueda hacia cualquier lado desde la cima: máximo. Si sube por delante y baja por los lados, como una silla, rueda hacia un costado: ni lo uno ni lo otro.
+:::
+
+## Cómo se escribe
+
+Sea $(a, b)$ un punto crítico de $f$, con segundas derivadas continuas cerca de él, y
+
+$$ D = f_{xx}(a, b)\,f_{yy}(a, b) - \left[f_{xy}(a, b)\right]^2 $$
+
+el determinante de la hessiana $H = \begin{bmatrix} f_{xx} & f_{xy} \\ f_{xy} & f_{yy} \end{bmatrix}$ en ese punto.
+
+- Si $D > 0$ y $f_{xx}(a, b) > 0$: **mínimo local**.
+- Si $D > 0$ y $f_{xx}(a, b) < 0$: **máximo local**.
+- Si $D < 0$: **punto de silla**.
+- Si $D = 0$: el criterio **no decide**. Hay que estudiar la función de otra manera.
+
+**Por qué funciona.** Llama $A = f_{xx}$, $B = f_{xy}$ y $C = f_{yy}$ en el punto. Si $A$ no es cero, completando el cuadrado en $h$:
+
+$$ A h^2 + 2B hk + C k^2 = A\left[\left(h + \frac{B}{A}k\right)^2 + \frac{AC - B^2}{A^2}\,k^2\right] $$
+
+y $AC - B^2$ es $D$. Si $D > 0$, el corchete es suma de dos cosas que no son negativas, y solo vale cero si $h = k = 0$: todo el paréntesis tiene el signo de $A$, en toda dirección. Si $D < 0$, el corchete es positivo con $k = 0$ y negativo con $h = -\dfrac{B}{A}k$: cambia de signo, y es silla. Con $D = 0$, la parte cuadrática se anula en alguna dirección y deciden los términos de grado 3 o más, que Taylor de segundo orden no ve.
+
+Con $D > 0$, $f_{xx}$ y $f_{yy}$ tienen el mismo signo, porque su producto es mayor que $f_{xy}^2$, que no es negativo. Por eso basta mirar $f_{xx}$.
+
+:::idea
+En un punto crítico, $D = f_{xx} f_{yy} - f_{xy}^2$. Con $D > 0$, mínimo si $f_{xx} > 0$ y máximo si $f_{xx} < 0$. Con $D < 0$, punto de silla. Con $D = 0$, el criterio no dice nada.
+:::
+
+## Ejemplo guiado
+
+### Ejemplo 1. Un mínimo y una silla
+
+**Enunciado.** Clasifica los puntos críticos de $f(x, y) = x^3 - 3x + y^2$, que son $(1, 0)$ y $(-1, 0)$ (ejercicio 2 de la lección anterior).
+
+**Paso 1. Segundas derivadas.** $f_{xx} = 6x$, $f_{yy} = 2$ y $f_{xy} = 0$. Así $D = 6x \cdot 2 - 0 = 12x$.
+
+**Paso 2. En $(1, 0)$.** $D = 12 > 0$ y $f_{xx} = 6 > 0$: mínimo local, con $f(1, 0) = 1 - 3 = -2$.
+
+**Paso 3. En $(-1, 0)$.** $D = -12 < 0$: punto de silla, con $f(-1, 0) = 2$.
+
+**Comprobación.** En $(-1, 0)$, por el eje $x$: $f(x, 0) = x^3 - 3x$ tiene un máximo en $x = -1$ (su segunda derivada, $6x$, vale $-6$). Por la recta $x = -1$: $f(-1, y) = 2 + y^2$ tiene un mínimo. Sube en una dirección y baja en otra: silla.
+
+**Respuesta:** $\boxed{\text{mínimo local } -2 \text{ en } (1, 0); \ \text{silla en } (-1, 0)}$
+
+### Ejemplo 2. Cuando no decide
+
+**Enunciado.** Aplica el criterio a $f(x, y) = x^4 + y^4$ y a $g(x, y) = x^4 - y^4$ en el origen.
+
+**Paso 1. Críticos.** $f_x = 4x^3$ y $f_y = 4y^3$ se anulan en $(0, 0)$; $g$ también.
+
+**Paso 2. Segundas derivadas.** Para las dos, $f_{xx} = \pm 12x^2$, $f_{yy} = \pm 12y^2$ y $f_{xy} = 0$, todas cero en el origen. $D = 0$ en los dos casos.
+
+**Paso 3. Mirar las funciones.** $f = x^4 + y^4$ vale 0 en el origen y es positiva en cualquier otro punto: mínimo. $g = x^4 - y^4$ es positiva por el eje $x$ y negativa por el eje $y$: silla.
+
+**Comprobación.** Las dos tienen el mismo $D$ y se portan distinto: el criterio no podía decidir.
+
+**Respuesta:** $\boxed{D = 0 \text{ en ambas}: \ f \text{ tiene mínimo}, \ g \text{ tiene silla}}$
+
+## Errores comunes
+
+:::cuidado
+- **Mirar $f_{xx}$ cuando $D < 0$.** Con $D$ negativo es silla, sea cual sea el signo de $f_{xx}$.
+- **Olvidar el cuadrado de $f_{xy}$.** $D = f_{xx} f_{yy} - f_{xy}^2$. Sin el cuadrado, el signo puede salir mal.
+- **Decir "no hay extremo" cuando $D = 0$.** El criterio no decide; puede haber máximo, mínimo o silla (ejemplo 2).
+- **Aplicarlo a un punto que no es crítico.** Primero se resuelve $\nabla f = \vec{0}$; el criterio solo clasifica esos puntos.
+:::
+
+## En la práctica
+
+:::practica
+En química, una molécula estable está en un mínimo de su energía, que depende de las posiciones de sus átomos. Los programas de simulación buscan puntos con gradiente cero y miran la hessiana: si todas las direcciones suben, es una forma estable; si una baja, es un punto de silla, el estado de paso de una reacción.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+Halla y clasifica los puntos críticos de $f(x, y) = x^2 + xy + y^2 - 3x$.
+
+:::solucion
+**Paso 1.** $f_x = 2x + y - 3 = 0$ y $f_y = x + 2y = 0$. De la segunda, $x = -2y$; en la primera, $-4y + y = 3$, así que $y = -1$ y $x = 2$.
+
+**Paso 2.** $f_{xx} = 2$, $f_{yy} = 2$, $f_{xy} = 1$: $D = 4 - 1 = 3 > 0$ y $f_{xx} > 0$. Mínimo.
+
+**Paso 3.** $f(2, -1) = 4 - 2 + 1 - 6 = -3$.
+
+**Comprobación.** $f(0, 0) = 0$ y $f(3, 0) = 0$, los dos por encima de $-3$.
+
+**Respuesta:** $\boxed{\text{mínimo local } -3 \text{ en } (2, -1)}$
+:::
+
+### Ejercicio 2 (nivel 2)
+
+Halla y clasifica los puntos críticos de $f(x, y) = 2x^3 + 6xy + 3y^2$.
+
+:::solucion
+**Paso 1.** $f_x = 6x^2 + 6y = 0$ y $f_y = 6x + 6y = 0$. De la segunda, $y = -x$; en la primera, $6x^2 - 6x = 0$, o sea $x = 0$ o $x = 1$. Puntos: $(0, 0)$ y $(1, -1)$.
+
+**Paso 2.** $f_{xx} = 12x$, $f_{yy} = 6$, $f_{xy} = 6$: $D = 72x - 36$.
+
+**Paso 3.** En $(0, 0)$: $D = -36 < 0$, silla. En $(1, -1)$: $D = 36 > 0$ y $f_{xx} = 12 > 0$, mínimo, con $f = 2 - 6 + 3 = -1$.
+
+**Comprobación.** En el origen, por la recta $y = -x$: $f = 2x^3 - 6x^2 + 3x^2 = 2x^3 - 3x^2$, que es negativa cerca de 0; por el eje $y$: $f = 3y^2$, positiva. Silla.
+
+**Respuesta:** $\boxed{\text{silla en } (0, 0); \ \text{mínimo local } -1 \text{ en } (1, -1)}$
+:::
+
+### Ejercicio 3 (nivel 2)
+
+Halla y clasifica los puntos críticos de $f(x, y) = x^3 - 3xy + y^2$.
+
+:::solucion
+**Paso 1.** $f_x = 3x^2 - 3y = 0$ da $y = x^2$; $f_y = -3x + 2y = 0$ da $y = \dfrac{3x}{2}$. Igualando, $x^2 = \dfrac{3x}{2}$: $x = 0$ o $x = \dfrac{3}{2}$. Puntos: $(0, 0)$ y $\left(\dfrac{3}{2}, \dfrac{9}{4}\right)$.
+
+**Paso 2.** $f_{xx} = 6x$, $f_{yy} = 2$, $f_{xy} = -3$: $D = 12x - 9$.
+
+**Paso 3.** En $(0, 0)$: $D = -9 < 0$, silla. En $\left(\dfrac{3}{2}, \dfrac{9}{4}\right)$: $D = 18 - 9 = 9 > 0$ y $f_{xx} = 9 > 0$, mínimo.
+
+**Paso 4.** $f\left(\dfrac{3}{2}, \dfrac{9}{4}\right) = \dfrac{27}{8} - \dfrac{81}{8} + \dfrac{81}{16} = \dfrac{54 - 162 + 81}{16} = -\dfrac{27}{16}$.
+
+**Comprobación.** $\dfrac{9}{4} = \left(\dfrac{3}{2}\right)^2$ y $\dfrac{9}{4} = \dfrac{3}{2} \cdot \dfrac{3}{2}$: el punto cumple las dos ecuaciones del paso 1.
+
+**Respuesta:** $\boxed{\text{silla en } (0, 0); \ \text{mínimo local } -\dfrac{27}{16} \text{ en } \left(\dfrac{3}{2}, \dfrac{9}{4}\right)}$
+:::
+
+### Ejercicio 4 (nivel 3)
+
+Clasifica los cinco puntos críticos de $f(x, y) = xy\,e^{-(x^2 + y^2)/2}$ (ejercicio 5 de la lección anterior).
+
+:::solucion
+**Paso 1. Segundas derivadas.** Con $E = e^{-(x^2 + y^2)/2}$ y derivando $f_x = y(1 - x^2)E$ y $f_y = x(1 - y^2)E$:
+
+$$ f_{xx} = xy(x^2 - 3)E, \qquad f_{yy} = xy(y^2 - 3)E, \qquad f_{xy} = (1 - x^2)(1 - y^2)E $$
+
+**Paso 2. En $(0, 0)$.** $f_{xx} = f_{yy} = 0$ y $f_{xy} = 1$: $D = -1 < 0$, silla.
+
+**Paso 3. En $(1, 1)$ y $(-1, -1)$.** $xy = 1$ y $E = e^{-1}$: $f_{xx} = f_{yy} = -2e^{-1}$ y $f_{xy} = 0$. $D = 4e^{-2} > 0$ con $f_{xx} < 0$: máximos, con $f = e^{-1}$.
+
+**Paso 4. En $(1, -1)$ y $(-1, 1)$.** $xy = -1$: $f_{xx} = f_{yy} = 2e^{-1}$, $f_{xy} = 0$. $D = 4e^{-2} > 0$ con $f_{xx} > 0$: mínimos, con $f = -e^{-1}$.
+
+**Comprobación.** $f$ es positiva en los cuadrantes primero y tercero y negativa en el segundo y el cuarto: los máximos caen en los primeros y los mínimos en los otros. Y $e^{-1} \approx 0.37$.
+
+**Respuesta:** $\boxed{\text{silla en } (0, 0); \ \text{máximos } e^{-1} \text{ en } \pm(1, 1); \ \text{mínimos } -e^{-1} \text{ en } \pm(1, -1)}$
+:::
+
+### Ejercicio 5 (nivel 3)
+
+Aplica el criterio a $f(x, y) = x^2 + y^3$ en su punto crítico. Si no decide, clasifícalo de otra manera.
+
+:::solucion
+**Paso 1.** $f_x = 2x$ y $f_y = 3y^2$: el único crítico es $(0, 0)$, con $f = 0$.
+
+**Paso 2.** $f_{xx} = 2$, $f_{yy} = 6y = 0$ y $f_{xy} = 0$: $D = 0$. No decide.
+
+**Paso 3.** Por el eje $y$: $f(0, y) = y^3$, positiva con $y > 0$ y negativa con $y < 0$. Cerca del origen hay valores mayores y menores que 0.
+
+**Comprobación.** $f(0, 0.1) = 0.001$ y $f(0, -0.1) = -0.001$.
+
+**Respuesta:** $\boxed{D = 0; \ (0, 0) \text{ no es extremo}}$
+:::
+
+## Resumen
+
+- En un punto crítico, $D = f_{xx} f_{yy} - f_{xy}^2$ es el determinante de la hessiana.
+- $D > 0$: mínimo si $f_{xx} > 0$, máximo si $f_{xx} < 0$. $D < 0$: silla.
+- $D = 0$: el criterio no decide; se estudia la función directamente.

@@ -1,0 +1,178 @@
+# Potencial de distribuciones de carga
+
+En esta lección calculas el potencial de un anillo y de un disco con la misma receta de los trocitos que usaste para el campo. Vas a ver que es más corta, porque el potencial es un escalar.
+
+## La idea
+
+Para el campo de un anillo tuviste que mirar hacia dónde apuntaba el campo de cada trocito y quedarte con la parte que no se cancelaba. Con el potencial no hace falta nada de eso: cada trocito aporta un número, y los números se suman sin mirar direcciones.
+
+:::analogia
+Piensa en la diferencia entre sumar empujones y sumar monedas. Para saber hacia dónde te mueven varios empujones tienes que ver la dirección de cada uno. Para saber cuánto dinero tienes, solo sumas lo que vale cada moneda. El campo se suma como empujones; el potencial, como monedas.
+:::
+
+## Cómo se escribe
+
+### La receta
+
+Cada trocito de carga $dQ$ es una carga puntual, y su potencial en un punto a distancia $R$ es el de la lección anterior. Sumando todos:
+
+$$ V = \frac{1}{4\pi\varepsilon_0}\int \frac{dQ}{R} $$
+
+- $dQ$ es la carga del trocito: $\rho_\ell\,d\ell$, $\rho_S\,dS$ o $\rho_v\,dv$, según la forma.
+- $R$ es la distancia del trocito al punto.
+- La referencia, con potencial cero, está muy lejos.
+
+No hay vectores ni componentes. Lo único que hay que hacer es escribir bien $dQ$ y $R$.
+
+### El anillo
+
+Un anillo de radio $a$ y carga $Q$, y un punto en su eje a una altura $z$. Todos los trocitos están a la misma distancia del punto, $R = \sqrt{a^2 + z^2}$, así que la distancia sale de la integral y la suma de los $dQ$ es $Q$:
+
+$$ V = \frac{1}{4\pi\varepsilon_0} \cdot \frac{Q}{\sqrt{a^2 + z^2}} $$
+
+![Un anillo, uno de sus trocitos y su distancia a un punto del eje](fig-potencial-de-distribuciones-de-carga-01.svg)
+<!-- FIGURA:
+Tipo: ilustración en perspectiva. Un anillo horizontal, su eje y la distancia de un trocito a un punto del eje.
+Elementos: una elipse ancha y achatada de línea continua, que representa un anillo horizontal visto un poco desde arriba, en la parte de abajo de la figura, con ocho signos + repartidos sobre ella. Un eje vertical de línea continua, terminado en punta arriba, que pasa por el centro de la elipse y sube hasta casi el borde superior. Un punto negro pequeño sobre el eje, a una altura sobre el centro igual al radio horizontal de la elipse. Un trocito corto del anillo destacado con doble línea, en el extremo derecho de la elipse. Una línea auxiliar punteada del trocito al punto. Una línea auxiliar punteada horizontal del centro de la elipse al trocito. A la izquierda del eje, separada de él, una cota vertical, de línea auxiliar punteada con una marca corta en cada extremo, que va de la altura del centro de la elipse a la altura del punto.
+Valores: ninguno.
+Flechas: ninguna.
+Etiquetas: junto al trocito, a su derecha, "dQ". A la izquierda del punto, la letra "P". Debajo de la línea punteada horizontal, en su centro, la letra "a". Junto a la línea punteada que va del trocito al punto, en su centro, a la derecha, la letra "R". A la izquierda de la cota, en su centro, la letra "z". Junto a la punta del eje, a su derecha, la letra "z".
+-->
+
+En el centro del anillo, con $z = 0$, el potencial es $\dfrac{1}{4\pi\varepsilon_0} \cdot \dfrac{Q}{a}$. No es cero, aunque ahí el campo sí lo sea.
+
+### El disco
+
+Un disco de radio $a$ con carga uniforme $\rho_S$, y un punto en su eje a una altura $z$. Como en la lección "Campo eléctrico de un anillo, un disco y un plano", pártelo en anillos de radio $r$ y ancho $dr$, con carga $dQ = \rho_S \cdot 2\pi r\,dr$. Cada anillo aporta el potencial de la fórmula de arriba:
+
+$$ dV = \frac{1}{4\pi\varepsilon_0} \cdot \frac{\rho_S\,2\pi r\,dr}{\sqrt{r^2 + z^2}} = \frac{\rho_S}{2\varepsilon_0} \cdot \frac{r\,dr}{\sqrt{r^2 + z^2}} $$
+
+Esta integral es de tabla: $\int \dfrac{r\,dr}{\sqrt{r^2 + z^2}} = \sqrt{r^2 + z^2}$. Evaluada de 0 a $a$ da $\sqrt{a^2 + z^2} - z$, y queda:
+
+$$ V = \frac{\rho_S}{2\varepsilon_0}\left(\sqrt{z^2 + a^2} - z\right) $$
+
+En el centro del disco, con $z = 0$, es $V = \dfrac{\rho_S\,a}{2\varepsilon_0}$.
+
+:::idea
+El potencial de una carga repartida es $V = \dfrac{1}{4\pi\varepsilon_0}\int \dfrac{dQ}{R}$: una suma de números, sin componentes. En el eje de un anillo, $V = \dfrac{1}{4\pi\varepsilon_0} \cdot \dfrac{Q}{\sqrt{a^2 + z^2}}$, y en el eje de un disco, $V = \dfrac{\rho_S}{2\varepsilon_0}\left(\sqrt{z^2 + a^2} - z\right)$.
+:::
+
+## Ejemplo guiado
+
+### Ejemplo 1. Un anillo
+
+**Enunciado.** Un anillo de radio 100 mm tiene una carga de 4 nC. Calcula el potencial en su eje a 100 mm de su centro, y en su centro.
+
+**Paso 1. Pasa los datos a unidades sin prefijo.** $Q = 4 \times 10^{-9}\ \text{C}$, $a = 0.1\ \text{m}$ y $z = 0.1\ \text{m}$.
+
+**Paso 2. Calcula la distancia de cada trocito al punto.**
+
+$$ R = \sqrt{0.01 + 0.01}\ \text{m} = \sqrt{0.02}\ \text{m} \approx 0.1414\ \text{m} $$
+
+**Paso 3. Usa la fórmula del anillo.**
+
+$$ V = 8.988 \times 10^{9} \cdot \frac{4 \times 10^{-9}}{0.1414}\ \text{V} \approx 254.2\ \text{V} \approx 254\ \text{V} $$
+
+**Paso 4. En el centro,** $R = a = 0.1\ \text{m}$:
+
+$$ V = 8.988 \times 10^{9} \cdot \frac{4 \times 10^{-9}}{0.1}\ \text{V} \approx 359.5\ \text{V} \approx 360\ \text{V} $$
+
+**Comprobación.** En la lección "Campo eléctrico de un anillo, un disco y un plano", el campo de este mismo anillo en su centro era cero. El potencial no: todos los trocitos están a 0.1 m del centro y todos aportan un número positivo. Campo cero no quiere decir potencial cero.
+
+**Respuesta:** $\boxed{V = 254\ \text{V}}$ a 100 mm, y $\boxed{V = 360\ \text{V}}$ en el centro.
+
+### Ejemplo 2. El centro de un disco
+
+**Enunciado.** Un disco de radio 100 mm tiene una carga uniforme de 2 μC/m². Calcula el potencial en su centro.
+
+**Paso 1. Pasa los datos a unidades sin prefijo.** $\rho_S = 2 \times 10^{-6}\ \text{C/m}^2$ y $a = 0.1\ \text{m}$.
+
+**Paso 2. Usa la fórmula del disco con $z = 0$.**
+
+$$ V = \frac{\rho_S\,a}{2\varepsilon_0} = \frac{2 \times 10^{-6} \cdot 0.1}{2 \cdot 8.854 \times 10^{-12}}\ \text{V} \approx 1.129 \times 10^{4}\ \text{V} \approx 11.3\ \text{kV} $$
+
+**Comprobación.** La carga del disco es $2 \times 10^{-6} \cdot \pi \cdot 0.01\ \text{C} \approx 62.8\ \text{nC}$. Si toda estuviera en el borde, a 0.1 m del centro, daría $8.988 \times 10^{9} \cdot \dfrac{62.8 \times 10^{-9}}{0.1}\ \text{V} \approx 5.65\ \text{kV}$. El disco real tiene carga más cerca del centro, así que tiene que dar más: 11.3 kV lo es.
+
+**Respuesta:** $\boxed{V = 11.3\ \text{kV}}$
+
+## Errores comunes
+
+:::cuidado
+- **Buscar componentes en el potencial.** El potencial no tiene dirección. No hay nada que se cancele por simetría: los aportes se suman con su signo.
+- **Usar $R^2$ en vez de $R$.** El potencial de un trocito baja con $\dfrac{1}{R}$, no con $\dfrac{1}{R^2}$ como el campo.
+- **Pensar que donde el campo es cero el potencial también.** En el centro de un anillo el campo es cero y el potencial no.
+- **Usar $a$ como distancia en el eje.** La distancia de cada trocito al punto es $\sqrt{a^2 + z^2}$. Solo en el centro vale $a$.
+:::
+
+## En la práctica
+
+:::practica
+Calcular primero el potencial y después sacar el campo de él suele ser más corto que calcular el campo directamente, porque se suman números y no vectores. En la lección siguiente aprendes a sacar el campo a partir del potencial.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+Un anillo de radio 200 mm tiene una carga de 10 nC. Calcula el potencial en su centro.
+
+:::solucion
+**Paso 1.** Datos sin prefijo: $Q = 10 \times 10^{-9}\ \text{C}$ y $a = 0.2\ \text{m}$.
+
+**Paso 2.** En el centro, todos los trocitos están a 0.2 m.
+
+$$ V = 8.988 \times 10^{9} \cdot \frac{10 \times 10^{-9}}{0.2}\ \text{V} = 449.4\ \text{V} \approx 449\ \text{V} $$
+
+**Comprobación.** Es el potencial de una carga puntual de 10 nC a 0.2 m, porque toda la carga está a esa distancia.
+
+**Respuesta:** $\boxed{V = 449\ \text{V}}$
+:::
+
+### Ejercicio 2 (nivel 2)
+
+El mismo anillo del ejercicio 1. Calcula el potencial en su eje a 150 mm de su centro.
+
+:::solucion
+**Paso 1.** Calcula la distancia de cada trocito al punto, con $z = 0.15\ \text{m}$.
+
+$$ R = \sqrt{0.04 + 0.0225}\ \text{m} = \sqrt{0.0625}\ \text{m} = 0.25\ \text{m} $$
+
+**Paso 2.** Usa la fórmula del anillo.
+
+$$ V = 8.988 \times 10^{9} \cdot \frac{10 \times 10^{-9}}{0.25}\ \text{V} \approx 359.5\ \text{V} \approx 360\ \text{V} $$
+
+**Comprobación.** El punto está más lejos de los trocitos que el centro, 0.25 m contra 0.2 m, así que el potencial tiene que ser menor que 449 V. Lo es.
+
+**Respuesta:** $\boxed{V = 360\ \text{V}}$
+:::
+
+### Ejercicio 3 (nivel 3)
+
+Un disco de radio 200 mm tiene una carga uniforme de 5 μC/m². Calcula el potencial en su eje a 100 mm de su centro.
+
+:::solucion
+**Paso 1.** Datos sin prefijo: $\rho_S = 5 \times 10^{-6}\ \text{C/m}^2$, $a = 0.2\ \text{m}$ y $z = 0.1\ \text{m}$.
+
+**Paso 2.** Calcula el factor de delante.
+
+$$ \frac{\rho_S}{2\varepsilon_0} = \frac{5 \times 10^{-6}}{2 \cdot 8.854 \times 10^{-12}}\ \text{V/m} \approx 2.824 \times 10^{5}\ \text{V/m} $$
+
+**Paso 3.** Calcula el paréntesis, en metros.
+
+$$ \sqrt{0.01 + 0.04} - 0.1 = \sqrt{0.05} - 0.1 \approx 0.2236 - 0.1 = 0.1236 $$
+
+**Paso 4.** Multiplica. Voltios por metro por metros da voltios.
+
+$$ V \approx 2.824 \times 10^{5} \cdot 0.1236\ \text{V} \approx 3.490 \times 10^{4}\ \text{V} \approx 34.9\ \text{kV} $$
+
+**Comprobación.** En el centro el potencial sería $2.824 \times 10^{5} \cdot 0.2\ \text{V} \approx 56.5\ \text{kV}$. A 100 mm tiene que ser menor, porque el punto está más lejos de toda la carga. 34.9 kV lo es.
+
+**Respuesta:** $\boxed{V = 34.9\ \text{kV}}$
+:::
+
+## Resumen
+
+- El potencial de una carga repartida es $V = \dfrac{1}{4\pi\varepsilon_0}\int \dfrac{dQ}{R}$, una suma de números sin componentes.
+- En el eje de un anillo: $V = \dfrac{1}{4\pi\varepsilon_0} \cdot \dfrac{Q}{\sqrt{a^2 + z^2}}$.
+- En el eje de un disco: $V = \dfrac{\rho_S}{2\varepsilon_0}\left(\sqrt{z^2 + a^2} - z\right)$.
+- Donde el campo es cero, el potencial no tiene por qué serlo.

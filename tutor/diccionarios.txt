@@ -1,0 +1,252 @@
+# Diccionarios
+
+Cada color de las bandas de un resistor vale un número: el rojo vale 2, el violeta 7. Con una lista tendrías que recordar en qué posición está cada color. Con un diccionario preguntas directamente "¿cuánto vale el rojo?". En esta lección aprendes a usarlos.
+
+## La idea
+
+Un **diccionario** guarda **pares clave: valor**. La **clave** es lo que usas para buscar, como el color, y el **valor** es lo que encuentras, como el número. No se busca por posición sino por clave, igual que en un diccionario de papel se busca por la palabra y no por el número de página.
+
+Cada clave aparece una sola vez. Si guardas otro valor con una clave que ya existe, reemplaza al anterior. Los pares se conservan en el orden en que se añadieron.
+
+:::analogia
+Es como los casilleros de un gimnasio con el nombre de cada socio en la puerta: no recuerdas que el de Ana es el número 37, solo buscas la puerta que dice "Ana".
+:::
+
+## Cómo se escribe
+
+```python
+colores = {"negro": 0, "rojo": 2, "violeta": 7}
+```
+
+| Lo que escribes | Qué hace |
+|---|---|
+| `d[clave]` | el valor de esa clave; si no existe, `KeyError` |
+| `d.get(clave)` | el valor, o `None` si la clave no existe |
+| `d.get(clave, otro)` | el valor, o `otro` si la clave no existe |
+| `d[clave] = valor` | añade el par, o cambia el valor si la clave ya estaba |
+| `del d[clave]` | quita el par |
+| `clave in d` | dice si la clave está (no busca entre los valores) |
+| `len(d)` | cuántos pares tiene |
+
+- Las claves suelen ser cadenas o números. Tienen que ser de un tipo que no cambia: una lista no sirve como clave.
+- Los valores pueden ser de cualquier tipo, incluso listas u otros diccionarios.
+- El diccionario vacío es `{}`.
+
+:::idea
+Un diccionario guarda pares clave: valor y se consulta por clave: `d[clave]`, o `d.get(clave, otro)` si puede no estar. `d[clave] = valor` añade o cambia, `del d[clave]` quita, e `in` busca entre las claves.
+:::
+
+## Ejemplo guiado
+
+**Enunciado.** Guarda en un diccionario el valor de los colores negro (0), rojo (2) y violeta (7). Consulta el rojo, consulta el azul sin que el programa falle, añade el azul (6) y muestra el diccionario. Luego, en este ejemplo, calcula el valor de un resistor con las bandas rojo, violeta y negro: las dos primeras son las cifras y la tercera es el multiplicador, una potencia de 10 (sin contar la banda de tolerancia).
+
+**Paso 1. Consultar.** `colores["rojo"]` da 2. El azul todavía no está: con corchetes daría `KeyError`, así que se usa `get`.
+
+**Paso 2. Añadir y calcular.** El valor es $(10 \cdot \text{cifra 1} + \text{cifra 2}) \cdot 10^{\text{multiplicador}}$:
+
+```python
+colores = {"negro": 0, "rojo": 2, "violeta": 7}
+print(colores["rojo"])
+print(colores.get("azul"))
+colores["azul"] = 6
+print(colores)
+cifras = 10 * colores["rojo"] + colores["violeta"]
+valor = cifras * 10**colores["negro"]  # Ω
+print(f"{valor} Ω")
+```
+
+```salida
+2
+None
+{'negro': 0, 'rojo': 2, 'violeta': 7, 'azul': 6}
+27 Ω
+```
+
+**Paso 3. El orden.** El azul aparece al final porque fue el último en añadirse.
+
+**Comprobación.** Rojo y violeta son las cifras 2 y 7: 27. El multiplicador negro es $10^0 = 1$: 27 Ω.
+
+**Respuesta:** el resistor es de 27 Ω.
+
+## Errores comunes
+
+:::cuidado
+- **Pedir una clave que no existe con corchetes.** `colores["verde"]` da `KeyError: 'verde'`. Si la clave puede faltar, `get`.
+- **Buscar por posición.** `colores[0]` busca la **clave** 0, no el primer par, y da `KeyError` si no existe.
+- **Buscar un valor con `in`.** `2 in colores` da `False` aunque el rojo valga 2: `in` mira las claves.
+- **Usar una lista como clave.** Da `TypeError: cannot use 'list' as a dict key (unhashable type: 'list')`. Las versiones viejas de Python dicen solo `unhashable type: 'list'`. Si hace falta una clave de varias partes, se usa una tupla.
+:::
+
+## En la práctica
+
+:::practica
+Los diccionarios están en todas partes: un catálogo de componentes por código, las notas por nombre de estudiante, la configuración de un programa. Cuando te descubras recorriendo una lista para encontrar "el de tal nombre", es la señal de que esos datos querían ser un diccionario.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+¿Qué muestra este programa?
+
+```python
+precios = {"resistor": 0.10, "led": 0.25}
+print(precios["led"])
+print(precios.get("capacitor", 0))
+print(len(precios))
+```
+
+:::solucion
+**Paso 1.** El precio del led es 0.25.
+
+**Paso 2.** El capacitor no está: `get` devuelve el valor por omisión, 0.
+
+**Paso 3.** Hay 2 pares.
+
+**Comprobación.** `get` no añadió el capacitor: `len` sigue en 2.
+
+**Respuesta:**
+
+```salida
+0.25
+0
+2
+```
+:::
+
+### Ejercicio 2 (nivel 1)
+
+Este programa tiene un error a propósito. ¿Qué dice el mensaje y cómo se arregla para que muestre 0 si el color no está?
+
+```python
+colores = {"negro": 0, "rojo": 2}
+print(colores["verde"])
+```
+
+```salida
+KeyError: 'verde'
+```
+
+:::solucion
+**Paso 1.** `KeyError` dice que la clave `'verde'` no está en el diccionario.
+
+**Paso 2.** `get` con valor por omisión no falla:
+
+```python
+colores = {"negro": 0, "rojo": 2}
+print(colores.get("verde", 0))
+```
+
+```salida
+0
+```
+
+**Comprobación.** Con `"rojo"`, `get` devuelve 2, igual que los corchetes.
+
+**Respuesta:** `colores.get("verde", 0)`.
+:::
+
+### Ejercicio 3 (nivel 2)
+
+¿Qué muestra este programa?
+
+```python
+stock = {"led": 50, "resistor": 200}
+stock["led"] = 45
+stock["boton"] = 10
+del stock["resistor"]
+print(stock)
+```
+
+:::solucion
+**Paso 1.** `"led"` ya existía: su valor cambia a 45, y conserva su lugar.
+
+**Paso 2.** `"boton"` no existía: se añade al final.
+
+**Paso 3.** `del` quita el resistor.
+
+**Comprobación.** Quedan 2 pares.
+
+**Respuesta:**
+
+```salida
+{'led': 45, 'boton': 10}
+```
+:::
+
+### Ejercicio 4 (nivel 2)
+
+¿Qué muestra este programa? ¿Por qué el segundo da `False`?
+
+```python
+colores = {"negro": 0, "rojo": 2, "violeta": 7}
+print("rojo" in colores)
+print(2 in colores)
+print(2 in colores.values())
+```
+
+:::solucion
+**Paso 1.** `"rojo"` es una clave: `True`.
+
+**Paso 2.** 2 es un valor, no una clave, y `in` busca entre las claves: `False`.
+
+**Paso 3.** `colores.values()` da los valores, y ahí sí está el 2: `True`.
+
+**Comprobación.** `values()` se ve con detalle en la lección siguiente.
+
+**Respuesta:**
+
+```salida
+True
+False
+True
+```
+:::
+
+### Ejercicio 5 (nivel 3)
+
+Con el código de colores completo (negro 0, marrón 1, rojo 2, naranja 3, amarillo 4, verde 5, azul 6, violeta 7, gris 8, blanco 9), escribe una función `calcular_valor_de_bandas(banda1, banda2, multiplicador)` que devuelva el valor del resistor en ohmios, como en el ejemplo. Pruébala con rojo-violeta-negro (27 Ω), amarillo-violeta-rojo (4700 Ω) y marrón-negro-naranja (10 kΩ, que en el código es 10000, en ohmios).
+
+:::solucion
+**Paso 1.** El diccionario es una constante, fuera de la función, en mayúsculas. Se parte en varias líneas dentro de las llaves:
+
+```python
+CODIGO = {"negro": 0, "marrón": 1, "rojo": 2,
+          "naranja": 3, "amarillo": 4, "verde": 5,
+          "azul": 6, "violeta": 7, "gris": 8,
+          "blanco": 9}
+
+
+def calcular_valor_de_bandas(banda1, banda2, multiplicador):
+    """Valor en Ω de un resistor de tres bandas de color."""
+    cifras = 10 * CODIGO[banda1] + CODIGO[banda2]
+    return cifras * 10**CODIGO[multiplicador]
+
+
+r = calcular_valor_de_bandas("rojo", "violeta", "negro")
+assert r == 27
+r = calcular_valor_de_bandas("amarillo", "violeta", "rojo")
+assert r == 4700
+r = calcular_valor_de_bandas("marrón", "negro", "naranja")
+assert r == 10000
+print("Pruebas superadas")
+```
+
+```salida
+Pruebas superadas
+```
+
+**Paso 2.** Las claves llevan tildes (`"marrón"`) porque son cadenas, y en las cadenas las tildes sí van.
+
+**Comprobación.** Amarillo-violeta es 47 y rojo multiplica por $10^2$: 4700 Ω. Marrón-negro es 10 y naranja multiplica por $10^3$: 10 kΩ.
+
+**Respuesta:** la función de arriba.
+:::
+
+## Resumen
+
+- Un diccionario guarda pares clave: valor y se busca por clave.
+- `d[clave]` da el valor o `KeyError`; `d.get(clave, otro)` no falla.
+- `d[clave] = valor` añade o cambia; `del d[clave]` quita.
+- `in` busca entre las claves; los valores están en `d.values()`.
+- Las claves son de tipos que no cambian; los pares conservan el orden en que se añadieron.

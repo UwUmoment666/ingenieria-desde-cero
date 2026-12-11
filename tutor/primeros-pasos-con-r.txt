@@ -1,0 +1,229 @@
+# Primeros pasos con R
+
+R es un lenguaje hecho para la estadística: con una línea calcula una media, dibuja un histograma o hace una prueba de hipótesis. En las lecciones de esta materia cada cálculo se hace primero a mano, con tabla o calculadora, y después se comprueba con un programa corto de R. Aquí aprendes lo mínimo para escribir esos programas y, sobre todo, para leer lo que R te responde.
+
+## La idea
+
+Un programa de R es una lista de instrucciones que la computadora sigue en orden, igual que en "Qué es programar". Los datos se guardan en un **vector**: una fila de valores con un nombre, como `temperaturas`. Sobre el vector se aplican **funciones**: `sum(temperaturas)` suma todos sus valores de una vez.
+
+Para empezar necesitas R, que es gratis. Lo descargas de su página oficial (CRAN) y lo instalas como cualquier programa. Muchos prefieren usarlo desde RStudio, un programa aparte que muestra en una sola ventana el script, la consola y las gráficas; es cómodo, pero no es obligatorio.
+
+Escribes las instrucciones en un archivo de texto que termina en `.R`, un **script**, y lo ejecutas. En RStudio, con el botón Source; en una terminal, con `Rscript programa.R`. Las salidas de este sitio son las que da R en inglés. Si tu R está en español, algunas líneas, como los mensajes de error, pueden salir traducidas.
+
+:::analogia
+Un vector es como una columna de una hoja de cálculo con nombre arriba: guarda varios números juntos y le puedes pedir el total de la columna entera sin ir celda por celda.
+:::
+
+## Cómo se escribe
+
+```r
+nombre <- c(valor1, valor2, valor3)
+length(nombre)
+sum(nombre)
+sort(nombre)
+```
+
+- `<-` guarda lo de la derecha con el nombre de la izquierda. Se lee "recibe". R también acepta `=`, pero en este sitio se usa siempre `<-`.
+- `c()` junta valores en un vector. Los valores van separados por comas, con punto decimal.
+- `length` da cuántos datos hay, $n$. `sum` los suma. `sort` los ordena de menor a mayor.
+- Un nombre va en minúsculas, sin tildes ni ñ, con guion bajo si tiene dos palabras: `tiempo_falla`. R distingue mayúsculas: `Datos` y `datos` son dos nombres distintos.
+- `#` empieza un comentario: R ignora el resto de la línea.
+
+Cuando una línea del script da un resultado, R lo muestra. El `[1]` del principio no es parte del resultado: dice que el primer valor de esa fila es el elemento 1 del vector. Un vector largo ocupa varias filas, y cada fila empieza con la posición de su primer valor, como `[13]`.
+
+Para leer datos de un archivo CSV, `read.csv("archivo.csv")` lo carga como una tabla, y `datos$columna` saca una columna como vector. El archivo tiene que estar en la carpeta de trabajo de R; en RStudio la eliges en Session, Set Working Directory.
+
+:::idea
+Los datos se guardan en un vector con `<-` y `c()`, y las funciones como `length`, `sum` y `sort` trabajan sobre el vector entero. El `[1]` de la salida es una posición, no un dato.
+:::
+
+## Ejemplo guiado
+
+**Enunciado.** Un sensor anotó seis temperaturas en °C: 24.5, 26.1, 25.3, 27.8, 26.4 y 25.9 (datos inventados). Con R, guárdalas, di cuántas son, súmalas, calcula su promedio como suma entre número de datos y ordénalas. Después, haz lo mismo leyendo los datos de un archivo CSV.
+
+**Paso 1. Guardar los datos.** Una línea con `c()`:
+
+```r
+temperaturas <- c(24.5, 26.1, 25.3, 27.8, 26.4, 25.9)
+```
+
+**Paso 2. Resumir.** Cada línea da un resultado, y R lo muestra con su `[1]`:
+
+```r
+temperaturas <- c(24.5, 26.1, 25.3, 27.8, 26.4, 25.9)
+length(temperaturas)
+sum(temperaturas)
+sum(temperaturas) / length(temperaturas)
+sort(temperaturas)
+```
+
+```salida
+[1] 6
+[1] 156
+[1] 26
+[1] 24.5 25.3 25.9 26.1 26.4 27.8
+```
+
+**Paso 3. Leer los datos de un archivo.** Guarda esto como `lecturas.csv` en la carpeta de trabajo:
+
+```texto
+hora,temperatura
+8,24.5
+9,26.1
+10,25.3
+11,27.8
+12,26.4
+13,25.9
+```
+
+`read.csv` lo carga como una tabla, con los nombres de las columnas arriba y el número de cada fila a la izquierda:
+
+```r
+datos <- read.csv("lecturas.csv")
+datos
+sum(datos$temperatura)
+```
+
+```salida
+  hora temperatura
+1    8        24.5
+2    9        26.1
+3   10        25.3
+4   11        27.8
+5   12        26.4
+6   13        25.9
+[1] 156
+```
+
+**Comprobación.** A mano: $24.5 + 26.1 + 25.3 + 27.8 + 26.4 + 25.9 = 156$ y $156/6 = 26$. Las dos formas de cargar los datos dan la misma suma.
+
+**Respuesta:** 6 datos, suma $156$ °C, promedio $\boxed{26\ ^\circ\text{C}}$, y ordenados 24.5, 25.3, 25.9, 26.1, 26.4, 27.8.
+
+## Errores comunes
+
+:::cuidado
+- **Leer el `[1]` como un dato.** En `[1] 6`, el resultado es 6; el `[1]` es la posición.
+- **Escribir coma decimal.** `c(24,5, 26,1)` no da dos datos: da cuatro, 24, 5, 26 y 1. En R el decimal es el punto.
+- **Olvidar una coma entre valores.** `c(4, 5 6)` da `Error: unexpected numeric constant`. El mensaje cita la línea hasta donde R se confundió.
+- **Cambiar mayúsculas.** Si guardaste `temperaturas`, `Temperaturas` no existe: `Error: object 'Temperaturas' not found`.
+- **El archivo en otra carpeta.** `read.csv` busca en la carpeta de trabajo. Si no lo encuentra, avisa con `cannot open file`.
+:::
+
+## En la práctica
+
+:::practica
+Desde la próxima lección, cada tema trae en esta caja un programa corto de R que hace con una función lo que la lección hizo a mano: `table` para contar, `mean` y `sd` para resumir, `quantile` para los cuartiles. En los exámenes de la materia es común que te den un programa y su salida y te pregunten qué se lee ahí, así que vale la pena acostumbrarte a leer salidas. Solo se usa R base, lo que trae R al instalarlo, sin paquetes.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+¿Qué muestra este programa?
+
+```r
+corrientes <- c(12, 8, 15, 10)  # mA
+sort(corrientes)
+length(corrientes)
+sum(corrientes)
+```
+
+:::solucion
+**Paso 1.** `sort` ordena de menor a mayor: 8, 10, 12, 15.
+
+**Paso 2.** `length` cuenta 4 valores y `sum` da $12 + 8 + 15 + 10 = 45$.
+
+**Comprobación.** Al ejecutarlo:
+
+```r
+corrientes <- c(12, 8, 15, 10)  # mA
+sort(corrientes)
+length(corrientes)
+sum(corrientes)
+```
+
+```salida
+[1]  8 10 12 15
+[1] 4
+[1] 45
+```
+
+R deja un espacio extra antes del 8 para que todos los números ocupen el mismo ancho.
+
+**Respuesta:** tres filas: `[1]  8 10 12 15`, `[1] 4` y `[1] 45`.
+:::
+
+### Ejercicio 2 (nivel 2)
+
+Este programa debería mostrar la suma de tres voltajes, pero da error. Encuentra el error y corrígelo.
+
+```r
+voltajes <- c(4.8, 5.1 5.0)
+sum(voltajes)
+```
+
+```salida
+Error: unexpected numeric constant in "voltajes <- c(4.8, 5.1 5.0"
+```
+
+:::solucion
+**Paso 1.** El mensaje cita la línea hasta `5.1 5.0`: después de `5.1` R esperaba una coma o un paréntesis, y encontró otro número.
+
+**Paso 2.** Falta la coma entre `5.1` y `5.0`:
+
+```r
+voltajes <- c(4.8, 5.1, 5.0)
+sum(voltajes)
+```
+
+```salida
+[1] 14.9
+```
+
+**Comprobación.** $4.8 + 5.1 + 5.0 = 14.9$.
+
+**Respuesta:** falta una coma: `c(4.8, 5.1, 5.0)`; la suma es $\boxed{14.9\ \text{V}}$.
+:::
+
+### Ejercicio 3 (nivel 3)
+
+El archivo `consumo.csv` tiene el consumo de cuatro meses, en kWh:
+
+```texto
+mes,kwh
+1,120
+2,135
+3,128
+4,141
+```
+
+Un estudiante escribió `datos <- read.csv(consumo.csv)` y después `sum(datos$kwh)`. La primera línea da error. Corrígela y di qué muestra el programa completo, y cuál es el consumo promedio por mes.
+
+:::solucion
+**Paso 1.** El nombre del archivo es un texto y va entre comillas dobles: `read.csv("consumo.csv")`. Sin comillas, R busca un objeto llamado `consumo.csv` y no lo encuentra.
+
+**Paso 2.** El programa corregido:
+
+```r
+datos <- read.csv("consumo.csv")
+sum(datos$kwh)
+sum(datos$kwh) / length(datos$kwh)
+```
+
+```salida
+[1] 524
+[1] 131
+```
+
+**Comprobación.** $120 + 135 + 128 + 141 = 524$ y $524/4 = 131$.
+
+**Respuesta:** la línea correcta es `datos <- read.csv("consumo.csv")`; la suma es 524 kWh y el promedio, $\boxed{131\ \text{kWh}}$ por mes.
+:::
+
+## Resumen
+
+- Un script de R es un archivo `.R` que se ejecuta con Source (RStudio) o con `Rscript`.
+- `nombre <- c(...)` guarda un vector; `length`, `sum` y `sort` lo resumen o lo ordenan.
+- El `[1]` de la salida es la posición del primer valor de la fila, no un dato.
+- `read.csv("archivo.csv")` carga una tabla y `datos$columna` saca una columna.
+- Decimales con punto, comas entre valores y cuidado con las mayúsculas.

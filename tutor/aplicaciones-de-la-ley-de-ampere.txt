@@ -1,0 +1,221 @@
+# Aplicaciones de la ley de Ampère
+
+En la lección "Aplicaciones de la ley de Gauss" sacaste campos eléctricos con una superficie bien escogida. Aquí haces lo mismo con la ley de Ampère y un camino bien escogido. Salen cuatro casos que se usan todo el tiempo: el hilo grueso, el cable coaxial, el solenoide y el toroide.
+
+## La idea
+
+La ley de Ampère siempre se cumple, pero solo te da el campo si escoges un camino donde el campo tenga el mismo tamaño en todos sus puntos y vaya a lo largo de él. Entonces la integral es $B$ por la longitud del camino, y despejas.
+
+Para eso necesitas simetría: saber de antemano hacia dónde apunta el campo y de qué depende su tamaño. Con un hilo o un cable, el campo da vueltas y solo depende de la distancia al eje: el camino es un círculo. Con un solenoide, el campo dentro va a lo largo del eje y es parejo: el camino es un rectángulo.
+
+:::analogia
+Es como medir tu paso dando una vuelta a una pista. Si caminas siempre con el mismo paso, el largo de la vuelta es tu paso por el número de pasos, y despejas el paso. Si el paso cambiara, solo sabrías el promedio.
+:::
+
+## Cómo se escribe
+
+La receta tiene tres pasos:
+
+1. Usa la simetría para decir hacia dónde apunta $\vec{B}$ y de qué depende.
+2. Escoge un camino donde $\vec{B}$ vaya a lo largo y tenga el mismo tamaño, o donde sea perpendicular al camino (ahí no aporta).
+3. Calcula $I_{\text{enc}}$ y despeja $B$ de $\oint \vec{B} \cdot d\vec{\ell} = \mu_0\,I_{\text{enc}}$.
+
+### Hilo grueso
+
+Un hilo de radio $a$ lleva una corriente $I$ repartida pareja en su sección. Con un círculo de radio $r$:
+
+- **Fuera** ($r \geq a$): el círculo encierra toda la corriente, y sale lo mismo que con un hilo delgado: $B = \dfrac{\mu_0\,I}{2\pi r}$.
+- **Dentro** ($r < a$): el círculo encierra solo la parte de la sección que queda dentro, $I_{\text{enc}} = I \cdot \dfrac{\pi r^2}{\pi a^2} = I\,\dfrac{r^2}{a^2}$. Entonces
+
+$$ B \cdot 2\pi r = \mu_0\,I\,\frac{r^2}{a^2} $$
+
+Despejando:
+
+$$ B = \frac{\mu_0\,I\,r}{2\pi a^2} $$
+
+Dentro, el campo crece en línea recta desde cero en el centro; fuera, baja como $\dfrac{1}{r}$. El máximo está en la superficie.
+
+![Corte de un hilo grueso con dos caminos](fig-aplicaciones-de-la-ley-de-ampere-01.svg)
+<!-- FIGURA:
+Tipo: ilustración en dos dimensiones, corte perpendicular al hilo.
+Elementos: un círculo de línea continua, sin rayado: la sección del hilo. Dentro, en una cuadrícula de tres por tres, puntos pequeños que indican que la corriente sale del dibujo en toda la sección. Una circunferencia de línea punteada dentro del hilo, con la mitad del radio del hilo, con una punta en sentido antihorario. Otra circunferencia de línea punteada fuera del hilo, con el doble del radio del hilo, con una punta en sentido antihorario.
+Valores: ninguno.
+Flechas: las dos puntas de los caminos, en sentido antihorario.
+Etiquetas: junto al hilo, "I". Una cota punteada desde el centro hasta el borde del hilo, hacia la derecha, con "a". Junto a la circunferencia interior, "camino 1"; junto a la exterior, "camino 2".
+-->
+
+### Cable coaxial
+
+Un conductor central lleva $I$ hacia un lado y una funda cilíndrica que lo rodea lleva la misma $I$ de vuelta. Entre los dos, un círculo encierra solo la del central: $B = \dfrac{\mu_0\,I}{2\pi r}$. Fuera de la funda, encierra las dos, que se restan: $I_{\text{enc}} = 0$ y $B = 0$. Por eso un coaxial no crea campo fuera.
+
+### Solenoide largo
+
+Un solenoide es un cable enrollado en muchas vueltas apretadas, como un resorte. Si es largo comparado con su diámetro, dentro el campo es parejo y va a lo largo del eje, y fuera es casi cero.
+
+Toma un camino rectangular con un lado de largo $\ell$ dentro, paralelo al eje, y el lado opuesto fuera. Los dos lados que cruzan las vueltas son perpendiculares al campo de dentro y no aportan; el lado de fuera tampoco, porque ahí el campo es casi cero. Solo queda $B\,\ell$. Si el solenoide tiene $N$ vueltas en un largo $\ell$, el rectángulo encierra $N$ veces la corriente:
+
+$$ B\,\ell = \mu_0\,N\,I $$
+
+Despejando:
+
+$$ B = \mu_0\,\frac{N}{\ell}\,I $$
+
+$\dfrac{N}{\ell}$ es el número de vueltas por metro. El campo no depende del radio ni de en qué punto de dentro estés.
+
+![Corte de un solenoide con un camino rectangular](fig-aplicaciones-de-la-ley-de-ampere-02.svg)
+<!-- FIGURA:
+Tipo: ilustración en dos dimensiones, corte por un plano que contiene el eje del solenoide.
+Elementos: arriba, una fila horizontal de ocho círculos pequeños con un punto dentro (corriente saliendo); abajo, paralela, una fila de ocho círculos pequeños con una equis dentro (corriente entrando). Entre las dos filas, tres líneas de campo horizontales de línea continua, cada una con una punta de flecha a media línea hacia la derecha. Un rectángulo de línea punteada cuyo lado de abajo va dentro del solenoide, entre las líneas de campo, y cuyo lado de arriba va por encima de la fila de arriba, fuera del solenoide; sus lados verticales cruzan la fila de arriba. El rectángulo lleva una punta en su lado de abajo hacia la derecha.
+Valores: ninguno.
+Flechas: las líneas de campo, hacia la derecha. La punta del rectángulo, hacia la derecha en el lado de abajo.
+Etiquetas: sobre la línea de campo de en medio, "B" con flecha encima. Una cota punteada bajo el lado de abajo del rectángulo, con "ℓ". Junto al rectángulo, "camino". Junto a la fila de arriba, "I".
+-->
+
+### Toroide
+
+Un toroide es un solenoide doblado en forma de rosquilla, con $N$ vueltas. El campo da vueltas dentro de la rosquilla. Con un círculo de radio $r$ dentro de ella, el camino atraviesa las $N$ vueltas una vez:
+
+$$ B \cdot 2\pi r = \mu_0\,N\,I $$
+
+Despejando:
+
+$$ B = \frac{\mu_0\,N\,I}{2\pi r} $$
+
+Fuera de la rosquilla, por dentro del agujero o por fuera de todo, el campo es cero: un círculo en el agujero no encierra corriente, y uno por fuera de todo encierra los $N$ tramos de cable del borde interior, con la corriente en un sentido, y los $N$ del borde exterior, con la corriente al revés, que se restan.
+
+![Toroide con un camino circular](fig-aplicaciones-de-la-ley-de-ampere-03.svg)
+<!-- FIGURA:
+Tipo: ilustración en dos dimensiones, vista desde arriba.
+Elementos: dos circunferencias concéntricas de línea continua: el borde interior y el exterior de la rosquilla. Sobre el borde interior, doce círculos pequeños repartidos con un punto dentro (corriente saliendo); sobre el borde exterior, doce círculos pequeños repartidos con una equis dentro (corriente entrando). Entre los dos bordes, una circunferencia de línea punteada, concéntrica, con una punta que indica sentido antihorario: el camino.
+Valores: ninguno.
+Flechas: la punta del camino, en sentido antihorario.
+Etiquetas: junto al camino, "camino". Una cota punteada desde el centro hasta el camino, hacia la derecha, con "r". Fuera de la rosquilla, "N vueltas".
+-->
+
+:::idea
+Con simetría, la ley de Ampère da el campo:
+
+- Hilo grueso de radio $a$: $B = \dfrac{\mu_0\,I\,r}{2\pi a^2}$ dentro y $B = \dfrac{\mu_0\,I}{2\pi r}$ fuera.
+- Coaxial: $B = \dfrac{\mu_0\,I}{2\pi r}$ entre los conductores y cero fuera.
+- Solenoide largo: $B = \mu_0\,\dfrac{N}{\ell}\,I$ dentro y casi cero fuera.
+- Toroide: $B = \dfrac{\mu_0\,N\,I}{2\pi r}$ dentro de la rosquilla y cero fuera.
+:::
+
+## Ejemplo guiado
+
+### Ejemplo 1. Hilo grueso
+
+**Enunciado.** Un hilo de radio 2 mm lleva 20 A repartidos parejo. Calcula el campo a 1 mm del eje, en la superficie y a 10 mm del eje.
+
+**Paso 1. Sin prefijos:** $a = 0.002$ m, $a^2 = 4 \times 10^{-6}$ m².
+
+**Paso 2. A 1 mm, dentro:**
+
+$$ B = \frac{1.257 \times 10^{-6} \cdot 20 \cdot 0.001}{2\pi \cdot 4 \times 10^{-6}}\ \text{T} \approx 1.00 \times 10^{-3}\ \text{T} = 1.00\ \text{mT} $$
+
+**Paso 3. En la superficie,** el doble de distancia, el doble de campo: 2.00 mT.
+
+**Paso 4. A 10 mm, fuera:**
+
+$$ B = \frac{1.257 \times 10^{-6} \cdot 20}{2\pi \cdot 0.01}\ \text{T} \approx 4.00 \times 10^{-4}\ \text{T} = 0.400\ \text{mT} $$
+
+**Comprobación.** En la superficie, las dos fórmulas tienen que dar lo mismo: con la de fuera, $\dfrac{\mu_0 \cdot 20}{2\pi \cdot 0.002} \approx 2.00$ mT. A 10 mm, cinco veces más lejos que la superficie, el campo es la quinta parte: 0.400 mT.
+
+**Respuesta:** $\boxed{1.00\ \text{mT}}$ a 1 mm, $\boxed{2.00\ \text{mT}}$ en la superficie y $\boxed{0.400\ \text{mT}}$ a 10 mm.
+
+### Ejemplo 2. Solenoide
+
+**Enunciado.** Un solenoide largo tiene 2000 vueltas por metro y lleva 2 A. Calcula el campo dentro.
+
+**Paso 1.**
+
+$$ B = \mu_0\,\frac{N}{\ell}\,I = 1.257 \times 10^{-6} \cdot 2000 \cdot 2\ \text{T} \approx 5.03 \times 10^{-3}\ \text{T} = 5.03\ \text{mT} $$
+
+**Comprobación.** El campo crece con las vueltas por metro y con la corriente. Con la mitad de vueltas por metro, 1000, daría la mitad, 2.51 mT.
+
+**Respuesta:** $\boxed{B = 5.03\ \text{mT}}$, a lo largo del eje.
+
+### Ejemplo 3. Toroide
+
+**Enunciado.** Un toroide de 1000 vueltas lleva 0.5 A. Calcula el campo dentro de la rosquilla, a 100 mm del centro.
+
+**Paso 1.**
+
+$$ B = \frac{1.257 \times 10^{-6} \cdot 1000 \cdot 0.5}{2\pi \cdot 0.1}\ \text{T} \approx 1.00 \times 10^{-3}\ \text{T} = 1.00\ \text{mT} $$
+
+**Comprobación.** La longitud del círculo es $2\pi \cdot 0.1 \approx 0.628$ m, y $\dfrac{1000}{0.628} \approx 1592$ vueltas por metro. Un solenoide con esas vueltas por metro y 0.5 A da $\mu_0 \cdot 1592 \cdot 0.5 \approx 1.00$ mT: un toroide es un solenoide doblado.
+
+**Respuesta:** $\boxed{B = 1.00\ \text{mT}}$
+
+## Errores comunes
+
+:::cuidado
+- **Usar toda la corriente dentro del hilo grueso.** Un círculo de dentro encierra solo la parte de la sección que queda dentro.
+- **Poner el largo del solenoide en vez de las vueltas por metro.** La fórmula usa $\dfrac{N}{\ell}$. Si te dan las vueltas y el largo, divide.
+- **Usar la fórmula del solenoide en uno corto.** Vale si el largo es mucho mayor que el diámetro. En uno corto, el campo cerca de los extremos es menor.
+- **Pensar que el campo del toroide es parejo.** Depende de $r$: es mayor cerca del borde interior.
+:::
+
+## En la práctica
+
+:::practica
+Los toroides se usan como núcleos de inductores y transformadores pequeños justamente porque su campo queda encerrado en la rosquilla: casi no molesta a los circuitos de al lado. Por la misma razón, el cable coaxial lleva señales sin crear campo fuera.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+Un solenoide de 500 vueltas y 250 mm de largo lleva 1.5 A. Calcula el campo dentro.
+
+:::solucion
+**Paso 1.** Las vueltas por metro: $\dfrac{N}{\ell} = \dfrac{500}{0.25} = 2000$.
+
+**Paso 2.** $B = 1.257 \times 10^{-6} \cdot 2000 \cdot 1.5\ \text{T} \approx 3.77 \times 10^{-3}$ T.
+
+**Comprobación.** Las mismas vueltas por metro que el ejemplo 2 con $\dfrac{1.5}{2}$ de la corriente: $0.75 \cdot 5.03 \approx 3.77$ mT.
+
+**Respuesta:** $\boxed{B = 3.77\ \text{mT}}$
+:::
+
+### Ejercicio 2 (nivel 2)
+
+Un cable coaxial tiene un conductor central de radio 1 mm y una funda que va de 4 mm a 5 mm del eje. Lleva 10 A por el central y los mismos 10 A de vuelta por la funda. Calcula el campo a 3 mm del eje y a 8 mm del eje.
+
+:::solucion
+**Paso 1. A 3 mm.** Está entre el central y la funda: el círculo encierra solo los 10 A del central.
+
+$$ B = \frac{1.257 \times 10^{-6} \cdot 10}{2\pi \cdot 0.003}\ \text{T} \approx 6.67 \times 10^{-4}\ \text{T} = 0.667\ \text{mT} $$
+
+**Paso 2. A 8 mm.** Está fuera de todo: el círculo encierra 10 A de ida y 10 A de vuelta, $I_{\text{enc}} = 0$, así que $B = 0$.
+
+**Comprobación.** A 3 mm el resultado es el de un hilo de 10 A: la funda, por fuera del camino, no cuenta.
+
+**Respuesta:** $\boxed{B = 0.667\ \text{mT}}$ a 3 mm y $\boxed{B = 0}$ a 8 mm.
+:::
+
+### Ejercicio 3 (nivel 3)
+
+Un toroide de 200 vueltas lleva 3 A. Su rosquilla va de 40 mm a 60 mm del centro. Calcula el campo en el borde interior y en el exterior, y di cuánto vale en el agujero del centro.
+
+:::solucion
+**Paso 1. Borde interior,** $r = 0.04$ m:
+
+$$ B = \frac{1.257 \times 10^{-6} \cdot 200 \cdot 3}{2\pi \cdot 0.04}\ \text{T} \approx 3.00 \times 10^{-3}\ \text{T} = 3.00\ \text{mT} $$
+
+**Paso 2. Borde exterior,** $r = 0.06$ m: $3.00 \cdot \dfrac{0.04}{0.06} = 2.00$ mT.
+
+**Paso 3. El agujero.** Un círculo dentro del agujero no atraviesa ninguna vuelta: $I_{\text{enc}} = 0$ y $B = 0$.
+
+**Comprobación.** El campo baja como $\dfrac{1}{r}$: del borde interior al exterior la distancia sube 1.5 veces y el campo baja 1.5 veces.
+
+**Respuesta:** $\boxed{3.00\ \text{mT}}$ en el borde interior, $\boxed{2.00\ \text{mT}}$ en el exterior y $\boxed{0}$ en el agujero.
+:::
+
+## Resumen
+
+- La ley de Ampère da el campo cuando la simetría permite un camino donde $\vec{B}$ vaya a lo largo y tenga el mismo tamaño.
+- Hilo grueso: $B = \dfrac{\mu_0\,I\,r}{2\pi a^2}$ dentro y $\dfrac{\mu_0\,I}{2\pi r}$ fuera; el máximo está en la superficie.
+- Coaxial: campo solo entre los conductores.
+- Solenoide largo: $B = \mu_0\,\dfrac{N}{\ell}\,I$ dentro, parejo.
+- Toroide: $B = \dfrac{\mu_0\,N\,I}{2\pi r}$ dentro de la rosquilla y cero fuera.

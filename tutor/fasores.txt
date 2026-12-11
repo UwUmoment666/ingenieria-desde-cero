@@ -1,0 +1,243 @@
+# Fasores
+
+En la lección anterior, el factor $e^{j\omega t}$ entraba en la cuenta, salía igual y no hacía nada. Aquí se deja de escribir. Lo que queda es un número complejo fijo, el fasor, y con él vas a resolver todos los circuitos de corriente alterna (AC) de esta materia.
+
+## La idea
+
+En un circuito en estado sinusoidal estable, todos los voltajes y todas las corrientes son sinusoides de la misma frecuencia, la de la fuente. Vistos como números complejos que giran, todos giran al mismo ritmo. Nunca se alcanzan ni se separan: el ángulo entre dos de ellos es siempre el mismo.
+
+Entonces el giro no aporta nada. Para distinguir un voltaje de otro basta saber dos cosas de cada uno: su amplitud y su fase. Es decir, dónde estaba cada flecha en $t = 0$.
+
+:::analogia
+Piensa en los caballos de un carrusel. Todos dan la vuelta al mismo ritmo, así que no hace falta un video para saber cuál va delante y por cuánto: basta una foto. El fasor es esa foto, tomada en $t = 0$.
+:::
+
+![Una sinusoide de 10 V de amplitud y 30 grados de fase, y debajo su fasor dibujado en el plano complejo](fig-fasores-01.svg)
+<!-- FIGURA:
+Tipo: dos gráficas apiladas, una debajo de la otra, cada una con un rótulo encima. No son equivalentes entre sí y no llevan signo "=" entre las dos. Mide 340 unidades de ancho.
+Elementos: gráfica de arriba, cartesiana, con valores positivos y negativos en el eje vertical y cuadrícula tenue: eje horizontal de 0 a 360 con marcas cada 90; eje vertical de −10 a 10 con marcas en −10, 0 y 10; el eje vertical cruza al horizontal en el origen y el eje horizontal está a la altura del valor 0; una curva continua y suave, de línea continua, la función 10·cos(x + 30°) con el ángulo x del eje en grados, dibujada para todo el eje. Comprobación: vale 8.66 en x = 0° y 360°, vale 0 en x = 60° y 240°, vale −10 en x = 150°, vale 10 en x = 330°. Gráfica de abajo, plano complejo con los dos ejes a la misma escala, sin cuadrícula: eje horizontal de −2 a 12 con marcas cada 2 y eje vertical de −2 a 8 con marcas cada 2, que se cruzan en el origen; una flecha de línea continua, con punta, del origen al punto (8.66, 5); un arco punteado, como línea auxiliar, cerca del origen, que va del lado positivo del eje horizontal a la flecha en sentido antihorario.
+Valores: en la gráfica de arriba, las marcas llevan sus números, y las del eje horizontal llevan el signo de grado: "0°", "90°", "180°", "270°", "360°". En la gráfica de abajo, las marcas llevan sus números.
+Flechas: solo la flecha del plano complejo. No es una flecha de corriente.
+Etiquetas: todas en horizontal. Encima de la gráfica de arriba, "dominio del tiempo". Junto al extremo derecho de su eje horizontal, debajo, "ωt". Encima del extremo superior de su eje vertical, "v (V)". Encima de la gráfica de abajo, "dominio de la frecuencia". Junto al extremo derecho de su eje horizontal, debajo, "Re". Encima del extremo superior de su eje vertical, "Im". Encima de la punta de la flecha, "V = 10∠30° V", con la primera V en negrita recta, porque es un fasor. Junto al arco, por fuera, "30°".
+-->
+
+## Cómo se escribe
+
+### De dónde sale
+
+Parte del número que gira y separa el exponente en dos, porque al multiplicar se suman los exponentes:
+
+$$ V_m e^{j(\omega t + \phi)} = V_m e^{j\phi} \cdot e^{j\omega t} $$
+
+El segundo factor, $e^{j\omega t}$, es el giro. Es el mismo para todo el circuito. El primer factor no depende del tiempo y es distinto para cada voltaje y cada corriente. Es $V_m e^{j\phi}$, o sea, $V_m \angle \phi$. Ese es el fasor:
+
+$$ \mathbf{V} = V_m \angle \phi $$
+
+- $\mathbf{V}$ es el fasor del voltaje. Es un número complejo.
+- $V_m$ es la amplitud de la sinusoide. Es el módulo del fasor.
+- $\phi$ es la fase de la sinusoide. Es el ángulo del fasor.
+
+El fasor de una corriente es igual: $\mathbf{I} = I_m \angle \phi$. Los fasores se escriben en mayúscula y en negrita, para distinguirlos de los números normales. A mano no hay negrita: márcalo con una raya encima de la letra. Tu profesor puede usar otra marca.
+
+### Del tiempo al fasor
+
+1. Escribe la sinusoide como coseno y con amplitud positiva.
+2. La amplitud es el módulo.
+3. La fase es el ángulo.
+
+La sinusoide $v(t) = 10\cos(1000t + 30^\circ)\ \text{V}$ tiene el fasor $\mathbf{V} = 10 \angle 30^\circ\ \text{V}$. El fasor lleva la unidad de su sinusoide.
+
+### Del fasor al tiempo
+
+1. Escribe el fasor en forma polar.
+2. El módulo es la amplitud y el ángulo es la fase.
+3. Añade la frecuencia angular.
+
+El tercer paso necesita un dato de fuera. El fasor no guarda $\omega$: la frecuencia la da el enunciado, y es la de la fuente.
+
+### Dos dominios
+
+Las dos maneras de escribir lo mismo tienen nombre. La sinusoide, con su $t$, está en el dominio del tiempo. El fasor está en el dominio de la frecuencia. Pasar de uno a otro no cambia el circuito: cambia la manera de anotarlo.
+
+### Sumar sinusoides
+
+Aquí está la primera ganancia. La suma de dos sinusoides de la misma frecuencia es otra sinusoide de esa frecuencia, y su fasor es la suma de los dos fasores:
+
+$$ v(t) = v_1(t) + v_2(t) \qquad \mathbf{V} = \mathbf{V}_1 + \mathbf{V}_2 $$
+
+Sumar cosenos directamente pide fórmulas de trigonometría. Sumar fasores es sumar dos números complejos, en forma rectangular.
+
+### Lo que un fasor no es
+
+- No es una función del tiempo. Es un número fijo, y nunca lleva una $t$.
+- No es la sinusoide. Es su resumen: de él se recupera la sinusoide añadiendo $\omega$.
+- No sirve para mezclar frecuencias. Dos fasores solo se pueden sumar o comparar si sus sinusoides tienen la misma frecuencia.
+- No sirve para multiplicar sinusoides. El producto de dos sinusoides no es el producto de sus fasores.
+
+:::idea
+El fasor de una sinusoide es el número complejo que tiene su amplitud como módulo y su fase como ángulo: $\mathbf{V} = V_m \angle \phi$. La frecuencia no está en el fasor, porque es la misma en todo el circuito.
+:::
+
+## Ejemplo guiado
+
+### Ejemplo 1. Ida y vuelta
+
+**Enunciado.** a) Escribe el fasor de $v(t) = 10\cos(1000t + 30^\circ)\ \text{V}$, en forma rectangular. b) En el mismo circuito, una corriente tiene el fasor $\mathbf{I} = (3 - j4)\ \text{mA}$. Escribe $i(t)$.
+
+**Paso 1. Para el literal a), lee la amplitud y la fase.** Ya es un coseno con amplitud positiva.
+
+$$ \mathbf{V} = 10 \angle 30^\circ\ \text{V} $$
+
+**Paso 2. Pásalo a forma rectangular.**
+
+$$ 10\cos 30^\circ \approx 8.660 \approx 8.66 \qquad 10\sin 30^\circ = 5 $$
+
+**Paso 3. Para el literal b), pasa el fasor a forma polar.** La parte real es positiva, así que no hay corrección de cuadrante.
+
+$$ I_m = \sqrt{3^2 + (-4)^2} = 5\ \text{mA} \qquad \phi = \arctan\frac{-4}{3} \approx -53.13^\circ \approx -53.1^\circ $$
+
+**Paso 4. Añade la frecuencia angular.** Es la misma del voltaje, porque están en el mismo circuito: 1000 rad/s.
+
+**Comprobación.** En $t = 0$, cada sinusoide vale la parte real de su fasor. $v(0) = 10\cos 30^\circ \approx 8.66\ \text{V}$, y la parte real de $\mathbf{V}$ es 8.66. $i(0) = 5\cos(-53.13^\circ) \approx 3.00\ \text{mA}$, y la parte real de $\mathbf{I}$ es 3. Coinciden.
+
+**Respuesta:** a) $\boxed{\mathbf{V} = (8.66 + j5)\ \text{V}}$ b) $\boxed{i(t) = 5\cos(1000t - 53.1^\circ)\ \text{mA}}$
+
+### Ejemplo 2. Sumar dos sinusoides
+
+**Enunciado.** Calcula $v(t) = v_1(t) + v_2(t)$, con $v_1(t) = 6\cos(\omega t)\ \text{V}$ y $v_2(t) = 8\cos(\omega t + 90^\circ)\ \text{V}$.
+
+**Paso 1. Escribe los dos fasores.**
+
+$$ \mathbf{V}_1 = 6 \angle 0^\circ\ \text{V} = 6\ \text{V} \qquad \mathbf{V}_2 = 8 \angle 90^\circ\ \text{V} = j8\ \text{V} $$
+
+**Paso 2. Súmalos en forma rectangular.**
+
+$$ \mathbf{V} = \mathbf{V}_1 + \mathbf{V}_2 = (6 + j8)\ \text{V} $$
+
+**Paso 3. Pasa la suma a forma polar.**
+
+$$ V_m = \sqrt{6^2 + 8^2} = 10\ \text{V} \qquad \phi = \arctan\frac{8}{6} \approx 53.13^\circ \approx 53.1^\circ $$
+
+**Paso 4. Vuelve al tiempo.** La frecuencia angular es la misma $\omega$ de las dos sinusoides.
+
+La amplitud de la suma es 10 V, no 14 V. Las dos sinusoides no llegan a su máximo al mismo tiempo, así que sus amplitudes no se suman.
+
+**Comprobación.** En $t = 0$: $v_1(0) + v_2(0) = 6\cos 0^\circ + 8\cos 90^\circ = 6\ \text{V}$, y la respuesta da $10\cos 53.13^\circ \approx 6.00\ \text{V}$. Coincide.
+
+**Respuesta:** $\boxed{v(t) = 10\cos(\omega t + 53.1^\circ)\ \text{V}}$
+
+## Errores comunes
+
+:::cuidado
+- **Sacar el fasor de un seno sin pasarlo a coseno.** Primero se restan los 90°. El fasor de $12\sin(\omega t + 20^\circ)$ es $12 \angle -70^\circ$.
+- **Sumar las amplitudes.** Se suman los fasores, en forma rectangular. La amplitud de la suma casi nunca es la suma de las amplitudes.
+- **Olvidar la frecuencia al volver al tiempo.** El fasor no la guarda. Hay que añadirla.
+- **Escribir una $t$ en un fasor.** Un fasor es un número fijo.
+- **Mezclar frecuencias.** Dos sinusoides de frecuencias distintas no se suman con fasores.
+- **Igualar el fasor a la sinusoide.** $\mathbf{V}$ y $v(t)$ no son iguales: uno es el resumen de la otra.
+:::
+
+## En la práctica
+
+:::practica
+Con fasores, un circuito de AC se resuelve con las mismas herramientas de las Unidades 1 y 2. Las leyes de Kirchhoff son sumas, y las sumas de sinusoides ya viste que pasan a ser sumas de fasores. Y las leyes del capacitor y del inductor, que pedían ritmos de cambio, se vuelven multiplicaciones por $j\omega C$ y por $j\omega L$.
+
+Falta juntar esas dos cosas en una sola idea, la impedancia. Antes conviene aprender a dibujar los fasores, que es la lección siguiente.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+Escribe el fasor de $i(t) = 4\cos(2000t - 30^\circ)\ \text{mA}$, en forma rectangular.
+
+:::solucion
+**Paso 1.** Lee la amplitud y la fase. Ya es un coseno con amplitud positiva.
+
+$$ \mathbf{I} = 4 \angle -30^\circ\ \text{mA} $$
+
+**Paso 2.** Pásalo a forma rectangular.
+
+$$ 4\cos(-30^\circ) \approx 3.464 \approx 3.46 \qquad 4\sin(-30^\circ) = -2 $$
+
+**Comprobación.** El módulo tiene que ser la amplitud: $\sqrt{3.464^2 + (-2)^2} = \sqrt{16.00} \approx 4.00$. Coincide.
+
+**Respuesta:** $\boxed{\mathbf{I} = (3.46 - j2)\ \text{mA}}$
+:::
+
+### Ejercicio 2 (nivel 2)
+
+a) En un circuito con $\omega = 500\ \text{rad/s}$, un voltaje tiene el fasor $\mathbf{V} = (-5 + j5)\ \text{V}$. Escribe $v(t)$.
+
+b) Escribe el fasor de $v(t) = 12\sin(377t + 20^\circ)\ \text{V}$, en forma rectangular.
+
+:::solucion
+**Paso 1.** Para el literal a), pasa el fasor a forma polar. La parte real es negativa y la imaginaria es positiva: el punto está arriba a la izquierda.
+
+$$ V_m = \sqrt{(-5)^2 + 5^2} \approx 7.071\ \text{V} \approx 7.07\ \text{V} $$
+
+La calculadora da $\arctan\dfrac{5}{-5} = -45^\circ$. Como la parte real es negativa y la imaginaria es positiva, se suman 180°: $\phi = 135^\circ$.
+
+**Paso 2.** Añade la frecuencia angular, 500 rad/s.
+
+**Paso 3.** Para el literal b), pasa el seno a coseno restando 90°.
+
+$$ v(t) = 12\cos(377t + 20^\circ - 90^\circ)\ \text{V} = 12\cos(377t - 70^\circ)\ \text{V} $$
+
+**Paso 4.** Lee el fasor y pásalo a forma rectangular.
+
+$$ \mathbf{V} = 12 \angle -70^\circ\ \text{V} \qquad 12\cos(-70^\circ) \approx 4.104 \approx 4.10 \qquad 12\sin(-70^\circ) \approx -11.28 \approx -11.3 $$
+
+**Comprobación.** Para el literal a), en $t = 0$: $7.071\cos 135^\circ \approx -5.00\ \text{V}$, la parte real del fasor. Para el literal b), en $t = 0$: $12\sin 20^\circ \approx 4.10\ \text{V}$, la parte real del fasor. Coinciden.
+
+**Respuesta:** a) $\boxed{v(t) = 7.07\cos(500t + 135^\circ)\ \text{V}}$ b) $\boxed{\mathbf{V} = (4.10 - j11.3)\ \text{V}}$
+:::
+
+### Ejercicio 3 (nivel 3)
+
+Al nodo de la figura entran dos corrientes, $i_1(t) = 10\cos(5000t + 30^\circ)\ \text{mA}$ e $i_2(t) = 10\cos(5000t - 90^\circ)\ \text{mA}$, y sale una tercera, $i(t)$. Escribe $i(t)$.
+
+![Un nodo con tres cables: por dos entran las corrientes i_1 e i_2 y por el tercero sale la corriente i](fig-fasores-e3.svg)
+<!-- FIGURA:
+Tipo: nodo suelto, dibujado sin el resto del circuito. Mide 340 unidades de ancho.
+Elementos: un punto negro relleno en el centro. De él salen tres tramos de cable rectos: uno horizontal hacia la izquierda, uno vertical hacia arriba y uno horizontal hacia la derecha. Los tres terminan sin círculo, porque el cable sigue.
+Valores: ninguno.
+Flechas: tres flechas de corriente, una sobre cada tramo. La del tramo izquierdo apunta hacia la derecha, hacia el nodo, y lleva encima el rótulo "i_1". La del tramo de arriba apunta hacia abajo, hacia el nodo, y lleva a su derecha el rótulo "i_2". La del tramo derecho apunta hacia la derecha, alejándose del nodo, y lleva encima el rótulo "i". Las letras van en minúscula y los números son subíndices.
+Etiquetas: ninguna más.
+-->
+
+:::solucion
+**Paso 1.** Escribe la ley de corrientes de Kirchhoff (LCK) en el tiempo. Vale en cada instante: lo que sale es lo que entra.
+
+$$ i(t) = i_1(t) + i_2(t) $$
+
+**Paso 2.** Las tres son sinusoides de la misma frecuencia, así que la suma se hace con fasores.
+
+$$ \mathbf{I}_1 = 10 \angle 30^\circ\ \text{mA} \qquad \mathbf{I}_2 = 10 \angle -90^\circ\ \text{mA} $$
+
+**Paso 3.** Pasa los dos a forma rectangular.
+
+$$ \mathbf{I}_1 \approx (8.660 + j5)\ \text{mA} \qquad \mathbf{I}_2 = -j10\ \text{mA} $$
+
+**Paso 4.** Suma.
+
+$$ \mathbf{I} = \mathbf{I}_1 + \mathbf{I}_2 \approx (8.660 + j5 - j10)\ \text{mA} = (8.660 - j5)\ \text{mA} $$
+
+**Paso 5.** Pasa a forma polar. La parte real es positiva, así que no hay corrección.
+
+$$ I_m = \sqrt{8.660^2 + (-5)^2} \approx 10.0\ \text{mA} \qquad \phi = \arctan\frac{-5}{8.660} \approx -30.0^\circ $$
+
+**Paso 6.** Vuelve al tiempo, con 5000 rad/s.
+
+**Comprobación.** En $t = 0$: $i_1(0) + i_2(0) = 10\cos 30^\circ + 10\cos(-90^\circ) \approx 8.66\ \text{mA}$, y la respuesta da $10\cos(-30^\circ) \approx 8.66\ \text{mA}$. Coincide.
+
+**Respuesta:** $\boxed{i(t) = 10\cos(5000t - 30^\circ)\ \text{mA}}$
+:::
+
+## Resumen
+
+- El fasor de $V_m \cos(\omega t + \phi)$ es $\mathbf{V} = V_m \angle \phi$: la amplitud es el módulo y la fase es el ángulo.
+- Para sacar un fasor, la sinusoide va como coseno y con amplitud positiva.
+- Para volver al tiempo hay que añadir $\omega$, que el fasor no guarda.
+- La suma de sinusoides de la misma frecuencia es la suma de sus fasores.
+- La sinusoide está en el dominio del tiempo y el fasor, en el dominio de la frecuencia.

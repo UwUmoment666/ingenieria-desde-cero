@@ -1,0 +1,140 @@
+# Composición de funciones
+
+En esta lección aprendes a encadenar dos funciones: el resultado de una se convierte en la entrada de la otra. También aprendes el camino de vuelta, que es mirar una función complicada y ver que está hecha de dos más sencillas, una dentro de la otra. Ese camino de vuelta es la base de la regla de la cadena de la Unidad 2.
+
+## La idea
+
+En una fábrica de pan, una máquina convierte el trigo en harina y otra convierte la harina en pan. Lo que sale de la primera entra en la segunda. Si solo miras la entrada y la salida, ves trigo que se convierte en pan, pero dentro hay dos pasos.
+
+**Componer** dos funciones es exactamente eso: aplicar una y meter su resultado en la otra.
+
+:::analogia
+Piensa en convertir una temperatura de grados Celsius a Fahrenheit y luego redondearla. Son dos operaciones en fila. Si cambias el orden, primero redondear y luego convertir, el resultado puede ser distinto.
+:::
+
+## Cómo se escribe
+
+Si $f$ y $g$ son funciones, la composición "primero $g$, después $f$" se escribe
+
+$$ f(g(x)) $$
+
+y se lee "$f$ de $g$ de $x$". A $g$ se le llama la **función de dentro** y a $f$ la **función de fuera**. En algunos libros verás la misma composición escrita como $(f \circ g)(x)$, con un círculo pequeño; aquí se escribe siempre $f(g(x))$.
+
+Para calcularla, se reemplaza la $x$ de $f$ por toda la expresión $g(x)$, con paréntesis.
+
+![Dos máquinas en fila: g y después f](fig-composicion-de-funciones-01.svg)
+<!-- FIGURA:
+Tipo: ilustración, ancho 340.
+Elementos: dos rectángulos iguales en fila horizontal, separados por un espacio. Dentro del de la izquierda, la letra "g"; dentro del de la derecha, "f". Una flecha horizontal entra por el lado izquierdo del primer rectángulo; otra flecha va del lado derecho del primero al lado izquierdo del segundo; otra sale por el lado derecho del segundo.
+Valores: ninguno.
+Flechas: las tres flechas horizontales, todas hacia la derecha.
+Etiquetas: encima de la primera flecha, "x"; encima de la segunda, "g(x)"; encima de la tercera, "f(g(x))".
+-->
+
+### El orden importa
+
+En general, $f(g(x))$ y $g(f(x))$ son funciones distintas. No es como multiplicar números, donde el orden no cambia el resultado.
+
+### El dominio
+
+Para poder calcular $f(g(x))$, primero hay que poder calcular $g(x)$, y después $f$ tiene que aceptar ese resultado. Por eso el dominio de la composición se busca en la expresión completa, con las reglas de siempre: nada de dividir entre cero ni de raíces de negativos.
+
+:::idea
+$f(g(x))$ es aplicar primero $g$ y después $f$ al resultado. El orden importa. Para reconocer una composición, busca qué operación se hace primero (la de dentro) y cuál se hace al final (la de fuera).
+:::
+
+### Descomponer
+
+El camino de vuelta es mirar una función y ver de qué dos está hecha. Pregúntate: si tuvieras que calcularla con la calculadora, ¿qué harías primero y qué al final? Lo primero es la función de dentro, y lo último, la de fuera.
+
+Para nombrar la de dentro se usa la letra $u$. Por ejemplo, en $(3x + 2)^5$ calculas primero $3x + 2$ y al final elevas a la quinta: la de dentro es $u = 3x + 2$ y la de fuera es $u^5$.
+
+## Ejemplo guiado
+
+**Enunciado.** Sean $f(x) = \sqrt{x}$ y $g(x) = x - 1$. Calcula $f(g(x))$ y $g(f(x))$, con su dominio.
+
+**Paso 1. $f(g(x))$.** Reemplaza la $x$ de $f$ por $g(x) = x - 1$:
+
+$$ f(g(x)) = \sqrt{x - 1} $$
+
+Dominio: $x - 1 \ge 0$, o sea $x \ge 1$.
+
+**Paso 2. $g(f(x))$.** Reemplaza la $x$ de $g$ por $f(x) = \sqrt{x}$:
+
+$$ g(f(x)) = \sqrt{x} - 1 $$
+
+Dominio: la raíz pide $x \ge 0$.
+
+**Comprobación.** Con $x = 4$: $f(g(4)) = f(3) = \sqrt{3}$, y $g(f(4)) = g(2) = 1$. Son distintos, como se esperaba. Con $x = 0.5$: $g(f(0.5)) = \sqrt{0.5} - 1$ se puede calcular, pero $f(g(0.5)) = \sqrt{-0.5}$ no.
+
+**Respuesta:** $\boxed{f(g(x)) = \sqrt{x - 1}}$ con dominio $[1, \infty)$, y $\boxed{g(f(x)) = \sqrt{x} - 1}$ con dominio $[0, \infty)$.
+
+## Errores comunes
+
+:::cuidado
+- **Multiplicar en lugar de componer.** $f(g(x))$ no es $f(x) \cdot g(x)$.
+- **Cambiar el orden.** $f(g(x))$ empieza por $g$, la que está más cerca de la $x$.
+- **Olvidar los paréntesis** al reemplazar. Con $f(x) = x^2$ y $g(x) = 3x + 1$, $f(g(x)) = (3x + 1)^2$, no $3x + 1^2$.
+- **Buscar el dominio solo en la función de fuera.** Hay que mirar la expresión completa.
+:::
+
+## En la práctica
+
+:::practica
+Casi todas las funciones que vas a derivar en la Unidad 2 son composiciones: $\sin(3x)$, $e^{-x^2}$, $\sqrt{1 + x^2}$. La regla de la cadena dice cómo derivarlas, y lo primero que pide es exactamente lo de esta lección: reconocer la función de dentro y la de fuera.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+Sean $f(x) = x^2$ y $g(x) = 3x + 1$. Calcula $f(g(2))$ y $g(f(2))$.
+
+:::solucion
+**Paso 1.** $g(2) = 7$, y $f(7) = 49$.
+
+**Paso 2.** $f(2) = 4$, y $g(4) = 13$.
+
+**Comprobación.** Con las fórmulas completas: $f(g(x)) = (3x + 1)^2$ da $49$ en $x = 2$, y $g(f(x)) = 3x^2 + 1$ da $13$.
+
+**Respuesta:** $\boxed{f(g(2)) = 49}$ y $\boxed{g(f(2)) = 13}$
+:::
+
+### Ejercicio 2 (nivel 2)
+
+Sean $f(x) = \dfrac{1}{x}$ y $g(x) = x^2 + 1$. Calcula $f(g(x))$ y $g(f(x))$.
+
+:::solucion
+**Paso 1.** Reemplaza la $x$ de $f$ por $x^2 + 1$:
+
+$$ f(g(x)) = \frac{1}{x^2 + 1} $$
+
+**Paso 2.** Reemplaza la $x$ de $g$ por $\dfrac{1}{x}$:
+
+$$ g(f(x)) = \left(\frac{1}{x}\right)^2 + 1 = \frac{1}{x^2} + 1 $$
+
+**Comprobación.** Con $x = 1$: $f(g(1)) = f(2) = \dfrac{1}{2}$ y la fórmula da $\dfrac{1}{2}$; $g(f(1)) = g(1) = 2$ y la fórmula da $1 + 1 = 2$.
+
+**Respuesta:** $\boxed{f(g(x)) = \dfrac{1}{x^2 + 1}}$ y $\boxed{g(f(x)) = \dfrac{1}{x^2} + 1}$
+:::
+
+### Ejercicio 3 (nivel 3)
+
+Escribe cada función como $f(g(x))$, diciendo cuál es la de dentro y cuál la de fuera: a) $(2x - 5)^7$; b) $\sqrt{3x^2 + 1}$.
+
+:::solucion
+**Paso 1. a)** Con la calculadora harías primero $2x - 5$ y al final elevarías a la séptima. Dentro: $u = 2x - 5$. Fuera: $u^7$.
+
+**Paso 2. b)** Primero calculas $3x^2 + 1$ y al final sacas la raíz. Dentro: $u = 3x^2 + 1$. Fuera: $\sqrt{u}$.
+
+**Comprobación.** Al recomponer: en a), poner $u = 2x - 5$ en $u^7$ da $(2x - 5)^7$; en b), poner $u = 3x^2 + 1$ en $\sqrt{u}$ da $\sqrt{3x^2 + 1}$.
+
+**Respuesta:** a) $\boxed{g(x) = 2x - 5,\ f(u) = u^7}$; b) $\boxed{g(x) = 3x^2 + 1,\ f(u) = \sqrt{u}}$
+:::
+
+## Resumen
+
+- $f(g(x))$: primero $g$, después $f$. Se calcula reemplazando la $x$ de $f$ por $g(x)$, con paréntesis.
+- El orden importa: $f(g(x))$ y $g(f(x))$ suelen ser distintas.
+- El dominio se busca en la expresión completa.
+- Para descomponer: lo que se calcula primero es la función de dentro, $u$; lo último, la de fuera.

@@ -1,0 +1,175 @@
+# Media y varianza de una combinación lineal
+
+Conectas en serie un resistor de 100 Ω y uno de 220 Ω. Ninguno mide exactamente su valor nominal: cada uno varía de pieza en pieza. ¿Cuánto varía la resistencia total? No hace falta conocer la distribución de la suma para responder: basta con las medias, las varianzas y la covarianza de cada pieza. Esta cuenta es también la base de la Unidad 4, donde la media de una muestra es una suma de variables.
+
+## La idea
+
+La media de una suma es la suma de las medias, siempre. Con la varianza hay que tener cuidado: si las dos variables tienden a desviarse juntas, sus errores se refuerzan y la suma varía más; si tienden a desviarse en sentidos opuestos, se compensan. Eso es lo que mide la covarianza, y por eso aparece en la fórmula.
+
+Si las variables son independientes, la covarianza es 0 y las varianzas simplemente se suman. Ojo: se suman las varianzas, no las desviaciones estándar. Y en una diferencia también se suman, porque restar una variable no le quita su variación.
+
+:::analogia
+Es como medir una distancia con dos tramos de cinta. Si cada tramo tiene su propio error, al juntarlos los errores no se restan: a veces se cancelan y a veces se acumulan, y en promedio el total es menos preciso que cada tramo.
+:::
+
+## Cómo se escribe
+
+Para constantes $a$ y $b$:
+
+$$ E(aX + bY) = a\,\mu_X + b\,\mu_Y $$
+
+$$ \operatorname{Var}(aX + bY) = a^2\sigma_X^2 + b^2\sigma_Y^2 + 2ab\operatorname{Cov}(X, Y) $$
+
+Si $X$ y $Y$ son independientes:
+
+$$ \operatorname{Var}(aX + bY) = a^2\sigma_X^2 + b^2\sigma_Y^2 $$
+
+Con $a = 1$ y $b = -1$: $\operatorname{Var}(X - Y) = \sigma_X^2 + \sigma_Y^2$ si son independientes, porque $b^2 = 1$.
+
+Para $n$ variables independientes $X_1, \ldots, X_n$ con la misma media $\mu$ y la misma varianza $\sigma^2$, su promedio $\bar{X} = (X_1 + \cdots + X_n)/n$ tiene
+
+$$ E(\bar{X}) = \mu \qquad \operatorname{Var}(\bar{X}) = \frac{\sigma^2}{n} $$
+
+porque cada término lleva el coeficiente $1/n$ y hay $n$ términos: $n \cdot \sigma^2/n^2 = \sigma^2/n$. La Unidad 4 empieza con este resultado.
+
+:::idea
+$E(aX + bY) = a\mu_X + b\mu_Y$ siempre. $\operatorname{Var}(aX + bY) = a^2\sigma_X^2 + b^2\sigma_Y^2 + 2ab\operatorname{Cov}$; si son independientes, sin el último término. Se suman varianzas, no desviaciones estándar.
+:::
+
+## Ejemplo guiado
+
+**Enunciado.** Un resistor de 100 Ω tiene desviación estándar 2 Ω y uno de 220 Ω tiene 4 Ω. Salen de lotes distintos, así que son independientes. Calcula la media y la desviación estándar de la resistencia en serie, $R = R_1 + R_2$.
+
+**Paso 1.** Media: $E(R) = 100 + 220 = 320$ Ω.
+
+**Paso 2.** Varianza, con $a = b = 1$ y covarianza 0: $\operatorname{Var}(R) = 2^2 + 4^2 = 4 + 16 = 20$ Ω².
+
+**Paso 3.** Desviación estándar: $\sigma_R = \sqrt{20} \approx 4.4721$ Ω.
+
+**Comprobación.** Es más que cada desviación por separado y menos que su suma, $2 + 4 = 6$ Ω: sumar las desviaciones estándar exageraría la variación. La simulación de "En la práctica" da 319.9996 Ω y 4.473979 Ω.
+
+**Respuesta:** $E(R) = 320$ Ω y $\boxed{\sigma_R \approx 4.4721 \ \Omega}$.
+
+## Errores comunes
+
+:::cuidado
+- **Sumar desviaciones estándar.** Se suman varianzas y después se saca la raíz.
+- **Restar varianzas en una diferencia.** $\operatorname{Var}(X - Y) = \sigma_X^2 + \sigma_Y^2$ si son independientes: el coeficiente −1 entra al cuadrado.
+- **Olvidar el cuadrado de las constantes.** $\operatorname{Var}(2X) = 4\sigma_X^2$, no $2\sigma_X^2$.
+- **Quitar la covarianza sin saber si son independientes.** Si comparten una causa, la covarianza puede no ser 0.
+:::
+
+## En la práctica
+
+:::practica
+Una simulación comprueba la fórmula: R genera muchas parejas de resistores al azar, las suma y calcula la media y la desviación estándar de las sumas. Aquí se simulan con distribución normal, pero la fórmula de la media y la varianza vale para cualquier distribución. `set.seed(1)` fija el punto de partida del azar para que el resultado sea siempre el mismo; el número sale cerca de la fórmula, no igual, porque es una simulación.
+:::
+
+```r
+set.seed(1)
+r1 <- rnorm(100000, mean = 100, sd = 2)
+r2 <- rnorm(100000, mean = 220, sd = 4)
+total <- r1 + r2
+mean(total)
+sd(total)
+```
+
+```salida
+[1] 319.9996
+[1] 4.473979
+```
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+$\mu_X = 5$ y $\mu_Y = 2$. Calcula $E(2X - 3Y)$.
+
+:::solucion
+**Paso 1.** $E(2X - 3Y) = 2\mu_X - 3\mu_Y$.
+
+**Paso 2.** $2 \cdot 5 - 3 \cdot 2 = 10 - 6 = 4$.
+
+**Comprobación.** No hizo falta saber nada de la relación entre $X$ y $Y$: la regla de la media vale siempre.
+
+**Respuesta:** $\boxed{4}$
+:::
+
+### Ejercicio 2 (nivel 1)
+
+$X$ y $Y$ son independientes, con $\sigma_X = 3$ y $\sigma_Y = 4$. Calcula $\operatorname{Var}(X - Y)$ y $\sigma_{X - Y}$.
+
+:::solucion
+**Paso 1.** $\operatorname{Var}(X - Y) = 1^2 \cdot 9 + (-1)^2 \cdot 16 = 25$.
+
+**Paso 2.** $\sigma_{X - Y} = \sqrt{25} = 5$.
+
+**Comprobación.** Es la misma varianza que tendría $X + Y$: el signo no cambia la varianza de variables independientes.
+
+**Respuesta:** $\boxed{\operatorname{Var}(X - Y) = 25}$ y $\sigma_{X - Y} = 5$.
+:::
+
+### Ejercicio 3 (nivel 2)
+
+$\sigma_X^2 = 9$, $\sigma_Y^2 = 16$ y $\operatorname{Cov}(X, Y) = 2$. Calcula $\operatorname{Var}(X + Y)$.
+
+:::solucion
+**Paso 1.** $\operatorname{Var}(X + Y) = 9 + 16 + 2 \cdot 1 \cdot 1 \cdot 2$.
+
+**Paso 2.** $25 + 4 = 29$.
+
+**Comprobación.** Pasa de 25, el valor con independencia, porque la covarianza positiva hace que los errores se refuercen.
+
+**Respuesta:** $\boxed{29}$
+:::
+
+### Ejercicio 4 (nivel 2)
+
+$X$ y $Y$ son las del ejercicio 2, con medias 50 y 20. Este programa simula $X - Y$. Di qué valores predice la fórmula y compáralos con la salida.
+
+```r
+set.seed(1)
+x <- rnorm(100000, mean = 50, sd = 3)
+y <- rnorm(100000, mean = 20, sd = 4)
+d <- x - y
+mean(d)
+var(d)
+```
+
+```salida
+[1] 29.98915
+[1] 25.17807
+```
+
+:::solucion
+**Paso 1.** La fórmula predice $E(X - Y) = 50 - 20 = 30$ y, del ejercicio 2, $\operatorname{Var}(X - Y) = 25$.
+
+**Paso 2.** La simulación da 29.98915 y 25.17807: muy cerca de 30 y 25.
+
+**Comprobación.** No coinciden exacto porque son 100000 valores al azar, no toda la distribución. Y la varianza sale cerca de 25, no de $16 - 9 = 7$: la resta no resta varianzas.
+
+**Respuesta:** $\boxed{E(X - Y) = 30}$ y $\boxed{\operatorname{Var}(X - Y) = 25}$; la simulación las confirma.
+:::
+
+### Ejercicio 5 (nivel 3)
+
+Mides cuatro veces la misma longitud. Las mediciones son independientes y cada una tiene varianza 16 mm². Calcula la varianza y la desviación estándar del promedio de las cuatro.
+
+:::solucion
+**Paso 1.** $\bar{X} = \frac{1}{4}(X_1 + X_2 + X_3 + X_4)$: cada término lleva el coeficiente $1/4$.
+
+**Paso 2.** $\operatorname{Var}(\bar{X}) = 4 \cdot \dfrac{1}{16} \cdot 16 = 4$ mm², que es $\sigma^2/n = 16/4$.
+
+**Paso 3.** $\sigma_{\bar{X}} = \sqrt{4} = 2$ mm.
+
+**Comprobación.** Cada medición sola tiene $\sigma = 4$ mm; promediar cuatro reduce la desviación a la mitad, $4/\sqrt{4} = 2$.
+
+**Respuesta:** $\boxed{\operatorname{Var}(\bar{X}) = 4 \text{ mm}^2}$ y $\boxed{\sigma_{\bar{X}} = 2 \text{ mm}}$.
+:::
+
+## Resumen
+
+- $E(aX + bY) = a\mu_X + b\mu_Y$, siempre.
+- $\operatorname{Var}(aX + bY) = a^2\sigma_X^2 + b^2\sigma_Y^2 + 2ab\operatorname{Cov}(X, Y)$; con independencia, sin la covarianza.
+- Se suman varianzas, también en una diferencia.
+- Promedio de $n$ independientes iguales: media $\mu$ y varianza $\sigma^2/n$.

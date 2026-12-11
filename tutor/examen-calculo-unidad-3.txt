@@ -1,0 +1,326 @@
+# Ejercicios tipo examen: Unidad 3
+
+En las lecciones de la Unidad 3, cada ejercicio venía después de su técnica, así que ya sabías cuál usar. En un examen nadie te lo dice: la integral llega sola y tienes que reconocerla, a veces combinar dos técnicas y a veces comprobar que dos respuestas que se ven distintas son la misma. Aquí hay ocho problemas, del más llevadero al más difícil.
+
+## Cómo usar esta página
+
+- Resuelve cada ejercicio en papel antes de abrir su solución. Si te atascas más de veinte minutos en un literal, abre la solución, lee solo ese paso y sigue por tu cuenta.
+- Antes de integrar, mira la integral un momento y pregúntate qué técnica toca, como en "Qué técnica usar".
+- Toda integral indefinida lleva su $+ C$.
+- Cierra siempre derivando tu respuesta, o comparando su pendiente con el integrando en un número. La calculadora va en radianes.
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 3)
+
+Sea la integral $\int x^3\sqrt{x^2 + 1}\,dx$.
+
+a) Calcúlala con el cambio $u = x^2 + 1$. Pista: escribe $x^3\,dx$ como $x^2 \cdot x\,dx$.
+
+b) Calcúlala por partes, tomando $x^2$ como la parte que se deriva.
+
+c) Las dos respuestas se ven distintas. Demuestra que son la misma función.
+
+:::solucion
+**Paso 1. a), cambio de variable.** Con $u = x^2 + 1$: $du = 2x\,dx$, así que $x\,dx = \dfrac{du}{2}$, y $x^2 = u - 1$.
+
+$$ \int x^3\sqrt{x^2 + 1}\,dx = \frac{1}{2}\int (u - 1)u^{1/2}\,du = \frac{1}{2}\int \left(u^{3/2} - u^{1/2}\right)du = \frac{u^{5/2}}{5} - \frac{u^{3/2}}{3} + C $$
+
+Volviendo a $x$: $\dfrac{(x^2 + 1)^{5/2}}{5} - \dfrac{(x^2 + 1)^{3/2}}{3} + C$.
+
+**Paso 2. b), elegir las partes.** La parte que se deriva es $x^2$, y la que se integra es $x\sqrt{x^2 + 1}\,dx$, que sale con un cambio rápido: su antiderivada es $\dfrac{(x^2 + 1)^{3/2}}{3}$. La derivada de $x^2$ es $2x$.
+
+**Paso 3. b), aplicar la fórmula.**
+
+$$ \int x^3\sqrt{x^2 + 1}\,dx = \frac{x^2(x^2 + 1)^{3/2}}{3} - \int \frac{2x(x^2 + 1)^{3/2}}{3}\,dx = \frac{x^2(x^2 + 1)^{3/2}}{3} - \frac{2(x^2 + 1)^{5/2}}{15} + C $$
+
+La última integral sale con $u = x^2 + 1$ otra vez.
+
+**Paso 4. c), sacar factor común.** En las dos respuestas se puede sacar $(x^2 + 1)^{3/2}$. En la de a):
+
+$$ (x^2 + 1)^{3/2}\left(\frac{x^2 + 1}{5} - \frac{1}{3}\right) = (x^2 + 1)^{3/2}\,\frac{3x^2 - 2}{15} $$
+
+En la de b):
+
+$$ (x^2 + 1)^{3/2}\left(\frac{x^2}{3} - \frac{2(x^2 + 1)}{15}\right) = (x^2 + 1)^{3/2}\,\frac{3x^2 - 2}{15} $$
+
+Son la misma expresión: aquí ni siquiera difieren en una constante.
+
+**Comprobación.** La pendiente de $\dfrac{(x^2 + 1)^{3/2}(3x^2 - 2)}{15}$ cerca de $x = 1$, con un paso de 0.001, da $\approx 1.41421$, y el integrando en 1 vale $\sqrt{2} \approx 1.41421$.
+
+**Respuesta:** a) y b) $\boxed{\dfrac{(x^2 + 1)^{3/2}(3x^2 - 2)}{15} + C}$, escrita de dos maneras que se reducen a esta.
+:::
+
+### Ejercicio 2 (nivel 3)
+
+Llama $I_n = \int \sin^n x\,dx$, con $n$ un entero mayor o igual que 2.
+
+a) Integra por partes, con $\sin^{n - 1}x$ como la parte que se deriva y $\sin x\,dx$ como la que se integra, y usa $\cos^2 x = 1 - \sin^2 x$ para llegar a
+
+$$ I_n = -\frac{\sin^{n - 1}x\cos x}{n} + \frac{n - 1}{n}\,I_{n - 2} $$
+
+b) Con esa fórmula, calcula $I_4$. Usa que $I_0 = x + C$.
+
+c) En "Integrales de potencias de seno y coseno" la misma integral salió $\dfrac{3x}{8} - \dfrac{\sin 2x}{4} + \dfrac{\sin 4x}{32} + C$. Compara las dos respuestas en $x = 1$, sin la constante.
+
+d) Calcula $I_5$. Usa que $I_1 = -\cos x + C$.
+
+e) Con $\tan^2 x = \sec^2 x - 1$, calcula $\int \tan^4 x\,dx$.
+
+:::solucion
+**Paso 1. a), las partes.** La derivada de $\sin^{n - 1}x$ es $(n - 1)\sin^{n - 2}x\cos x$, y la antiderivada de $\sin x$ es $-\cos x$:
+
+$$ I_n = -\sin^{n - 1}x\cos x + (n - 1)\int \sin^{n - 2}x\cos^2 x\,dx $$
+
+**Paso 2. a), volver a la integral original.** Con $\cos^2 x = 1 - \sin^2 x$, la integral de la derecha es $I_{n - 2} - I_n$:
+
+$$ I_n = -\sin^{n - 1}x\cos x + (n - 1)I_{n - 2} - (n - 1)I_n $$
+
+Pasando $(n - 1)I_n$ a la izquierda queda $nI_n = -\sin^{n - 1}x\cos x + (n - 1)I_{n - 2}$. Dividiendo entre $n$ sale la fórmula. Es el mismo truco del caso que vuelve a la integral original, en "Integración por partes".
+
+**Paso 3. b), bajar de dos en dos.** Con $n = 2$: $I_2 = -\dfrac{\sin x\cos x}{2} + \dfrac{1}{2}I_0 = -\dfrac{\sin x\cos x}{2} + \dfrac{x}{2}$. Con $n = 4$:
+
+$$ I_4 = -\frac{\sin^3 x\cos x}{4} + \frac{3}{4}I_2 = -\frac{\sin^3 x\cos x}{4} - \frac{3\sin x\cos x}{8} + \frac{3x}{8} + C $$
+
+**Paso 4. c), comparar en un número.** En $x = 1$, la respuesta de b) da $\approx 0.124026$ y la de la lección también da $\approx 0.124026$. Con $x = 0.5$, las dos dan $\approx 0.005548$. No solo difieren en una constante: son la misma función, escrita con potencias en vez de ángulos dobles.
+
+**Paso 5. d), potencia impar.** $I_3 = -\dfrac{\sin^2 x\cos x}{3} + \dfrac{2}{3}I_1 = -\dfrac{\sin^2 x\cos x}{3} - \dfrac{2\cos x}{3}$. Luego
+
+$$ I_5 = -\frac{\sin^4 x\cos x}{5} + \frac{4}{5}I_3 = -\frac{\sin^4 x\cos x}{5} - \frac{4\sin^2 x\cos x}{15} - \frac{8\cos x}{15} + C $$
+
+**Paso 6. e), la tangente.** $\tan^4 x = \tan^2 x(\sec^2 x - 1) = \tan^2 x\sec^2 x - \tan^2 x$, y $\tan^2 x = \sec^2 x - 1$ otra vez:
+
+$$ \int \tan^4 x\,dx = \int \tan^2 x\sec^2 x\,dx - \int (\sec^2 x - 1)\,dx = \frac{\tan^3 x}{3} - \tan x + x + C $$
+
+La primera integral sale con $u = \tan x$.
+
+**Comprobación.** Derivando e): $\tan^2 x\sec^2 x - \sec^2 x + 1 = \sec^2 x(\tan^2 x - 1) + 1$. Con $\sec^2 x = \tan^2 x + 1$, es $\tan^4 x - 1 + 1 = \tan^4 x$.
+
+**Respuesta:** b) $\boxed{I_4 = -\dfrac{\sin^3 x\cos x}{4} - \dfrac{3\sin x\cos x}{8} + \dfrac{3x}{8} + C}$. c) Valen lo mismo: son la misma función. d) $\boxed{I_5 = -\dfrac{\sin^4 x\cos x}{5} - \dfrac{4\sin^2 x\cos x}{15} - \dfrac{8\cos x}{15} + C}$. e) $\boxed{\dfrac{\tan^3 x}{3} - \tan x + x + C}$
+:::
+
+### Ejercicio 3 (nivel 3)
+
+a) Calcula $\int e^{2x}\cos 3x\,dx$.
+
+b) Sin repetir las partes, deduce $\int e^{2x}\sin 3x\,dx$ del trabajo de a).
+
+c) Repite a) con letras, para $\int e^{ax}\cos bx\,dx$, con $a$ y $b$ distintos de 0, y comprueba que con $a = 2$ y $b = 3$ sale lo mismo.
+
+:::solucion
+**Paso 1. a), primeras partes.** Llama $J = \int e^{2x}\cos 3x\,dx$ y $K = \int e^{2x}\sin 3x\,dx$. Se deriva el coseno y se integra la exponencial:
+
+$$ J = \frac{e^{2x}\cos 3x}{2} + \frac{3}{2}K $$
+
+**Paso 2. a), segundas partes.** En $K$ se deriva el seno y se integra la exponencial:
+
+$$ K = \frac{e^{2x}\sin 3x}{2} - \frac{3}{2}J $$
+
+**Paso 3. a), despejar.** Sustituyendo $K$ en la ecuación de $J$:
+
+$$ J = \frac{e^{2x}\cos 3x}{2} + \frac{3e^{2x}\sin 3x}{4} - \frac{9}{4}J $$
+
+Así $\dfrac{13}{4}J = \dfrac{e^{2x}(2\cos 3x + 3\sin 3x)}{4}$, y $J = \dfrac{e^{2x}(2\cos 3x + 3\sin 3x)}{13}$.
+
+**Paso 4. b).** Del paso 2, $K = \dfrac{e^{2x}\sin 3x}{2} - \dfrac{3}{2}J$. Con el $J$ del paso 3:
+
+$$ K = \frac{13e^{2x}\sin 3x - 6e^{2x}\cos 3x - 9e^{2x}\sin 3x}{26} = \frac{e^{2x}(2\sin 3x - 3\cos 3x)}{13} $$
+
+**Paso 5. c), con letras.** Los mismos dos pasos dan $J = \dfrac{e^{ax}\cos bx}{a} + \dfrac{b}{a}K$ y $K = \dfrac{e^{ax}\sin bx}{a} - \dfrac{b}{a}J$. Sustituyendo y multiplicando por $a^2$:
+
+$$ (a^2 + b^2)J = e^{ax}(a\cos bx + b\sin bx) $$
+
+Con $a = 2$ y $b = 3$: $a^2 + b^2 = 13$ y el paréntesis es $2\cos 3x + 3\sin 3x$. Es la respuesta de a).
+
+**Comprobación.** La pendiente de la respuesta de a) cerca de $x = 0.5$, con un paso de 0.001, da $\approx 0.19228$, y $e^{1}\cos 1.5 \approx 0.19228$.
+
+**Respuesta:** a) $\boxed{\dfrac{e^{2x}(2\cos 3x + 3\sin 3x)}{13} + C}$. b) $\boxed{\dfrac{e^{2x}(2\sin 3x - 3\cos 3x)}{13} + C}$. c) $\boxed{\dfrac{e^{ax}(a\cos bx + b\sin bx)}{a^2 + b^2} + C}$
+:::
+
+### Ejercicio 4 (nivel 3)
+
+Calcula
+
+$$ \int \frac{x^4 + 2x^2 + x + 3}{x^3 + x}\,dx $$
+
+a) Explica por qué no puedes ir directo a fracciones parciales y haz lo que toca primero.
+
+b) Factoriza el denominador y halla las letras $A$, $B$ y $D$ de la descomposición.
+
+c) Integra.
+
+d) ¿Para qué valores de $x$ vale la respuesta?
+
+:::solucion
+**Paso 1. a), dividir.** El grado de arriba (4) es mayor que el de abajo (3): primero se divide. $x^4 + 2x^2 + x + 3 = x(x^3 + x) + (x^2 + x + 3)$, así que
+
+$$ \frac{x^4 + 2x^2 + x + 3}{x^3 + x} = x + \frac{x^2 + x + 3}{x^3 + x} $$
+
+**Paso 2. b), factorizar.** $x^3 + x = x(x^2 + 1)$, y $x^2 + 1$ no tiene raíces reales. La forma es
+
+$$ \frac{x^2 + x + 3}{x(x^2 + 1)} = \frac{A}{x} + \frac{Bx + D}{x^2 + 1} $$
+
+**Paso 3. b), hallar las letras.** Multiplicando por $x(x^2 + 1)$: $x^2 + x + 3 = A(x^2 + 1) + (Bx + D)x$. Con $x = 0$: $A = 3$. Comparando $x^2$: $A + B = 1$, así que $B = -2$. Comparando $x$: $D = 1$.
+
+**Paso 4. c), integrar cada pedazo.**
+
+$$ \int \left(x + \frac{3}{x} + \frac{-2x + 1}{x^2 + 1}\right)dx = \frac{x^2}{2} + 3\ln\lvert x\rvert - \ln(x^2 + 1) + \arctan x + C $$
+
+La fracción $\dfrac{-2x + 1}{x^2 + 1}$ se parte en $-\dfrac{2x}{x^2 + 1}$, que da $-\ln(x^2 + 1)$, y $\dfrac{1}{x^2 + 1}$, que da $\arctan x$.
+
+**Paso 5. d), dominio.** El integrando no existe en $x = 0$, y la respuesta tampoco, por $\ln\lvert x\rvert$. Vale para $x > 0$ y para $x < 0$, cada lado con su constante. $x^2 + 1$ nunca es 0, así que ese logaritmo no necesita barras.
+
+**Comprobación.** La pendiente de la respuesta cerca de $x = 1$, con un paso de 0.001, da $\approx 3.5$, y el integrando en 1 vale $\dfrac{1 + 2 + 1 + 3}{2} = 3.5$.
+
+**Respuesta:** b) $\boxed{A = 3,\ B = -2,\ D = 1}$. c) $\boxed{\dfrac{x^2}{2} + 3\ln\lvert x\rvert - \ln(x^2 + 1) + \arctan x + C}$. d) Para todo $x \ne 0$.
+:::
+
+### Ejercicio 5 (nivel 3)
+
+Sea la integral $\int \sqrt{3 - 2x - x^2}\,dx$.
+
+a) ¿Para qué valores de $x$ existe el integrando?
+
+b) Completa el cuadrado dentro de la raíz y elige la sustitución trigonométrica.
+
+c) Calcula la integral. Dibuja el triángulo para volver a $x$.
+
+d) La gráfica de $y = \sqrt{3 - 2x - x^2}$ es una figura conocida. ¿Cuál?
+
+:::solucion
+**Paso 1. a).** Hace falta $3 - 2x - x^2 \ge 0$, es decir, $x^2 + 2x - 3 \le 0$, o $(x + 3)(x - 1) \le 0$: $-3 \le x \le 1$.
+
+**Paso 2. b), completar el cuadrado.** $3 - 2x - x^2 = 3 - (x^2 + 2x) = 3 - \left[(x + 1)^2 - 1\right] = 4 - (x + 1)^2$. Es la forma $a^2 - u^2$ con $a = 2$ y $u = x + 1$: se usa $x + 1 = 2\sin\theta$.
+
+**Paso 3. c), sustituir.** $dx = 2\cos\theta\,d\theta$ y $\sqrt{4 - 4\sin^2\theta} = 2\cos\theta$ (con $\theta$ entre $-\dfrac{\pi}{2}$ y $\dfrac{\pi}{2}$, el coseno es positivo):
+
+$$ \int 2\cos\theta \cdot 2\cos\theta\,d\theta = 4\int \cos^2\theta\,d\theta = 2\theta + \sin 2\theta + C = 2\theta + 2\sin\theta\cos\theta + C $$
+
+**Paso 4. c), el triángulo.** $\sin\theta = \dfrac{x + 1}{2}$: cateto opuesto $x + 1$ e hipotenusa 2. El otro cateto es $\sqrt{4 - (x + 1)^2} = \sqrt{3 - 2x - x^2}$.
+
+![Triángulo para x + 1 = 2 sin θ](fig-examen-calculo-unidad-3-e5-s1.svg)
+<!-- FIGURA:
+Tipo: ilustración, ancho 340.
+Elementos: un triángulo rectángulo con el ángulo recto abajo a la derecha. El ángulo θ abajo a la izquierda, marcado con un arco pequeño. El cateto horizontal abajo, el cateto vertical a la derecha y la hipotenusa inclinada.
+Valores: ninguno aparte de las etiquetas.
+Flechas: ninguna.
+Etiquetas: "θ" junto al arco. "2" sobre la hipotenusa, en su mitad. "x + 1" a la derecha del cateto vertical. "√(3 − 2x − x²)" debajo del cateto horizontal.
+-->
+
+Así $\cos\theta = \dfrac{\sqrt{3 - 2x - x^2}}{2}$ y $\theta = \arcsin\dfrac{x + 1}{2}$. Sustituyendo:
+
+$$ 2\arcsin\frac{x + 1}{2} + 2 \cdot \frac{x + 1}{2} \cdot \frac{\sqrt{3 - 2x - x^2}}{2} + C = 2\arcsin\frac{x + 1}{2} + \frac{(x + 1)\sqrt{3 - 2x - x^2}}{2} + C $$
+
+**Paso 5. d).** $y = \sqrt{4 - (x + 1)^2}$ con $y \ge 0$ cumple $(x + 1)^2 + y^2 = 4$: es la mitad de arriba de la circunferencia de centro $(-1, 0)$ y radio 2. Por eso el integrando solo existe entre $-3$ y 1.
+
+**Comprobación.** La pendiente de la respuesta cerca de $x = 0$, con un paso de 0.001, da $\approx 1.73205$, y el integrando en 0 vale $\sqrt{3} \approx 1.73205$.
+
+**Respuesta:** a) $-3 \le x \le 1$. b) $\boxed{x + 1 = 2\sin\theta}$. c) $\boxed{2\arcsin\dfrac{x + 1}{2} + \dfrac{(x + 1)\sqrt{3 - 2x - x^2}}{2} + C}$. d) La mitad de arriba de la circunferencia de centro $(-1, 0)$ y radio 2.
+:::
+
+### Ejercicio 6 (nivel 3)
+
+Sea la integral $\int \frac{dx}{1 + e^x}$.
+
+a) Multiplica arriba y abajo por $e^{-x}$ y termina con un cambio de variable.
+
+b) Ahora hazla con $u = e^x$, que la convierte en una de fracciones parciales.
+
+c) Demuestra que las dos respuestas son la misma función.
+
+d) Explica por qué el cambio $u = 1 + e^x$ no es directo.
+
+:::solucion
+**Paso 1. a).** $\dfrac{1}{1 + e^x} = \dfrac{e^{-x}}{e^{-x} + 1}$. Con $u = e^{-x} + 1$: $du = -e^{-x}\,dx$, y
+
+$$ \int \frac{e^{-x}}{e^{-x} + 1}\,dx = -\int \frac{du}{u} = -\ln(1 + e^{-x}) + C $$
+
+No hacen falta barras: $1 + e^{-x}$ siempre es positivo.
+
+**Paso 2. b), cambio.** Con $u = e^x$: $du = e^x\,dx = u\,dx$, así que $dx = \dfrac{du}{u}$, y la integral es $\int \frac{du}{u(1 + u)}$.
+
+**Paso 3. b), fracciones parciales.** $\dfrac{1}{u(1 + u)} = \dfrac{A}{u} + \dfrac{B}{1 + u}$. Con $u = 0$, $A = 1$; con $u = -1$, $B = -1$. Integrando: $\ln\lvert u\rvert - \ln\lvert 1 + u\rvert$. Como $u = e^x > 0$, queda $x - \ln(1 + e^x) + C$.
+
+**Paso 4. c).** Dentro del logaritmo de a), $1 + e^{-x} = \dfrac{e^x + 1}{e^x}$. Entonces
+
+$$ -\ln(1 + e^{-x}) = -\left[\ln(e^x + 1) - x\right] = x - \ln(1 + e^x) $$
+
+Son iguales, sin siquiera una constante de diferencia.
+
+**Paso 5. d).** Con $u = 1 + e^x$, $du = e^x\,dx$. El integrando no trae ese $e^x$ arriba, así que $dx$ queda como $\dfrac{du}{u - 1}$ y aparece $\int \frac{du}{u(u - 1)}$: funciona, pero hay que despejar $dx$ y deja otras fracciones parciales. El cambio solo es directo cuando la derivada de $u$ ya está en el integrando.
+
+**Comprobación.** En $x = 0$, las dos respuestas dan $-\ln 2 \approx -0.6931$; en $x = 1$, las dos dan $\approx -0.3133$.
+
+**Respuesta:** a) $\boxed{-\ln(1 + e^{-x}) + C}$. b) $\boxed{x - \ln(1 + e^x) + C}$. c) Son la misma función. d) Funciona, pero hay que despejar $dx$ y deja otras fracciones parciales, porque $e^x\,dx$ no está en el integrando.
+:::
+
+### Ejercicio 7 (nivel 3)
+
+Calcula por partes. En cada una, la elección de las partes no es la de siempre.
+
+a) $\int x\arctan x\,dx$. Pista: como antiderivada de $x$, usa $\dfrac{x^2 + 1}{2}$ en vez de $\dfrac{x^2}{2}$.
+
+b) $\int \arcsin x\,dx$, con $-1 < x < 1$.
+
+c) $\int x^3e^{x^2}\,dx$. Pista: $e^{x^2}$ no tiene antiderivada que puedas escribir, pero $xe^{x^2}$ sí.
+
+:::solucion
+**Paso 1. a).** Se deriva $\arctan x$, que da $\dfrac{1}{1 + x^2}$, y se integra $x$, con antiderivada $\dfrac{x^2 + 1}{2}$ (cualquier antiderivada sirve):
+
+$$ \int x\arctan x\,dx = \frac{(x^2 + 1)\arctan x}{2} - \int \frac{x^2 + 1}{2} \cdot \frac{1}{1 + x^2}\,dx = \frac{(x^2 + 1)\arctan x}{2} - \frac{x}{2} + C $$
+
+El $+1$ hace que la segunda integral se simplifique sola. Con $\dfrac{x^2}{2}$ también se llega, pero hay que dividir $\dfrac{x^2}{1 + x^2}$.
+
+**Paso 2. b).** Solo hay una función: se deriva $\arcsin x$ y se integra $1$, con antiderivada $x$:
+
+$$ \int \arcsin x\,dx = x\arcsin x - \int \frac{x}{\sqrt{1 - x^2}}\,dx $$
+
+La última sale con $u = 1 - x^2$: vale $-\sqrt{1 - x^2}$. Queda $x\arcsin x + \sqrt{1 - x^2} + C$.
+
+**Paso 3. c).** Se escribe $x^3e^{x^2} = x^2 \cdot xe^{x^2}$. Se deriva $x^2$, que da $2x$, y se integra $xe^{x^2}$, con antiderivada $\dfrac{e^{x^2}}{2}$:
+
+$$ \int x^3e^{x^2}\,dx = \frac{x^2e^{x^2}}{2} - \int xe^{x^2}\,dx = \frac{x^2e^{x^2}}{2} - \frac{e^{x^2}}{2} + C = \frac{(x^2 - 1)e^{x^2}}{2} + C $$
+
+**Comprobación.** a) La pendiente de la respuesta cerca de $x = 1$, con un paso de 0.001, da $\approx 0.785398$, y $1 \cdot \arctan 1 = \dfrac{\pi}{4} \approx 0.785398$. c) Derivando: $xe^{x^2} + (x^2 - 1)xe^{x^2} = x^3e^{x^2}$.
+
+**Respuesta:** a) $\boxed{\dfrac{(x^2 + 1)\arctan x}{2} - \dfrac{x}{2} + C}$. b) $\boxed{x\arcsin x + \sqrt{1 - x^2} + C}$. c) $\boxed{\dfrac{(x^2 - 1)e^{x^2}}{2} + C}$
+:::
+
+### Ejercicio 8 (nivel 3)
+
+a) Un compañero integra $\int \frac{1}{x}\,dx$ por partes, derivando $\dfrac{1}{x}$ e integrando $1$. Llega a $\int \frac{1}{x}\,dx = 1 + \int \frac{1}{x}\,dx$, resta la integral de los dos lados y concluye que $0 = 1$. Rehaz su cuenta y explica dónde está el error.
+
+b) Otros tres compañeros calculan $\int \sin x\cos x\,dx$. Uno usa $u = \sin x$, otro usa $u = \cos x$ y otro escribe $\sin x\cos x = \dfrac{\sin 2x}{2}$. ¿Qué respuesta obtiene cada uno?
+
+c) ¿En cuánto difieren las respuestas de b)? Grafica las dos primeras.
+
+d) ¿Cuál de las tres vale 0 en $x = 0$ sin añadir constante? ¿Qué constante hay que sumar a cada una de las otras para que también valga 0 ahí?
+
+:::solucion
+**Paso 1. a), rehacer.** La derivada de $\dfrac{1}{x}$ es $-\dfrac{1}{x^2}$ y la antiderivada de $1$ es $x$:
+
+$$ \int \frac{1}{x}\,dx = \frac{1}{x} \cdot x - \int x\left(-\frac{1}{x^2}\right)dx = 1 + \int \frac{1}{x}\,dx $$
+
+La cuenta está bien hecha.
+
+**Paso 2. a), el error.** Una integral indefinida no es una función sino una familia: $\ln\lvert x\rvert + C$, con cualquier $C$. Sumarle 1 a la familia da la misma familia, porque $C + 1$ es otra constante cualquiera. "Restar la integral de los dos lados" trata la familia como si fuera un número. Lo que sí se puede decir es $\ln\lvert x\rvert + C_1 = 1 + \ln\lvert x\rvert + C_2$, que solo dice $C_1 = C_2 + 1$.
+
+**Paso 3. b).** Con $u = \sin x$: $\int u\,du = \dfrac{\sin^2 x}{2}$. Con $u = \cos x$, $du = -\sin x\,dx$: $-\int u\,du = -\dfrac{\cos^2 x}{2}$. Con el ángulo doble: $\dfrac{1}{2}\int \sin 2x\,dx = -\dfrac{\cos 2x}{4}$.
+
+**Paso 4. c), las diferencias.** $\dfrac{\sin^2 x}{2} - \left(-\dfrac{\cos^2 x}{2}\right) = \dfrac{\sin^2 x + \cos^2 x}{2} = \dfrac{1}{2}$. Y con $\cos 2x = 1 - 2\sin^2 x$: $\dfrac{\sin^2 x}{2} - \left(-\dfrac{\cos 2x}{4}\right) = \dfrac{\sin^2 x}{2} + \dfrac{1 - 2\sin^2 x}{4} = \dfrac{1}{4}$. Las tres son correctas: difieren en constantes.
+
+![Las antiderivadas sin²x/2 y −cos²x/2: la misma forma, separadas 1/2](fig-examen-calculo-unidad-3-e8-s1.svg)
+<!-- FIGURA:
+Tipo: gráfica, ancho 340.
+Elementos: eje x de 0 a 3.4 con marcas en 0.5, 1, 1.5, 2 y en π ≈ 3.14. Eje y de −0.6 a 0.6 con marcas en −0.5, −0.25, 0.25 y 0.5. La curva y = sin²(x)/2 en línea continua, para x de 0 a π: empieza en (0, 0), sube hasta (1.57, 0.5) y baja a (3.14, 0). La curva y = −cos²(x)/2 en línea discontinua, para x de 0 a π: empieza en (0, −0.5), sube hasta (1.57, 0) y baja a (3.14, −0.5). Un segmento vertical punteado en x = 0.8, desde la curva discontinua (0.8, −0.243) hasta la continua (0.8, 0.257), con una cota a su lado.
+Valores: las marcas de los ejes llevan sus números.
+Flechas: solo las puntas de los ejes.
+Etiquetas: "sin²x / 2" arriba de la curva continua, cerca de (2.3, 0.5). "−cos²x / 2" debajo de la curva discontinua, cerca de (2.3, −0.52). "1/2" junto a la cota, a la derecha del segmento. "π" debajo de su marca. Ejes con su letra junto a la punta.
+-->
+
+**Paso 5. d).** $\dfrac{\sin^2 0}{2} = 0$: la primera ya vale 0. $-\dfrac{\cos^2 0}{2} = -\dfrac{1}{2}$: hay que sumarle $\dfrac{1}{2}$. $-\dfrac{\cos 0}{4} = -\dfrac{1}{4}$: hay que sumarle $\dfrac{1}{4}$. Las constantes que hay que sumar son las mismas diferencias de c).
+
+**Comprobación.** En $x = 1$: $\dfrac{\sin^2 1}{2} + \dfrac{\cos^2 1}{2} = 0.5$ y $\dfrac{\sin^2 1}{2} + \dfrac{\cos 2}{4} = 0.25$.
+
+**Respuesta:** a) No hay error en la cuenta: $\boxed{\text{las dos integrales difieren en una constante}}$, y no se pueden restar como números. b) $\dfrac{\sin^2 x}{2} + C$, $-\dfrac{\cos^2 x}{2} + C$ y $-\dfrac{\cos 2x}{4} + C$. c) $\boxed{\dfrac{1}{2}}$ entre las dos primeras y $\boxed{\dfrac{1}{4}}$ entre la primera y la tercera. d) La primera; a las otras se suma $\dfrac{1}{2}$ y $\dfrac{1}{4}$.
+:::

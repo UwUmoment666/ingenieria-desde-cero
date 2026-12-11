@@ -1,0 +1,190 @@
+# Circuito RC: carga y descarga
+
+Hasta ahora las corrientes no cambiaban con el tiempo. Si en un circuito hay un capacitor, sí cambian: al cerrar el interruptor la corriente arranca fuerte y se va apagando mientras el capacitor se llena. En esta lección ves cómo empieza, cómo termina y qué pasa en medio.
+
+## La idea
+
+Conecta una fuente, un resistor y un capacitor descargado en serie, y cierra el interruptor. Al principio el capacitor no tiene carga y su voltaje es cero: para la corriente es como un cable, y toda la fuente queda en el resistor. La corriente arranca en $\mathcal{E}/R$.
+
+A medida que entra carga, el voltaje del capacitor sube y al resistor le queda menos voltaje, así que la corriente baja. Y si la corriente baja, el capacitor se llena cada vez más despacio. Al final el capacitor tiene todo el voltaje de la fuente, ya no pasa corriente y el capacitor se comporta como un circuito abierto.
+
+La descarga es lo contrario: un capacitor cargado conectado a un resistor empuja una corriente que se apaga a medida que se vacía.
+
+:::analogia
+Es como llenar una piscina inflable con una manguera que pierde presión mientras más sube el agua. Al principio entra mucha agua; cerca del borde, apenas un hilo. La piscina se llena casi toda bastante rápido, pero el último poquito tarda muchísimo.
+:::
+
+![Fuente, interruptor, resistor y capacitor en serie](fig-circuito-rc-01.svg)
+<!-- FIGURA:
+Tipo: circuito, ancho 340.
+Elementos: un solo lazo rectangular. En el lado izquierdo, una fuente de voltaje con el + arriba. En el cable de arriba, de izquierda a derecha, un interruptor abierto (del 04f) y un resistor horizontal. En el lado derecho, un capacitor vertical con el símbolo del 04.
+Valores: ninguno.
+Flechas: flecha de corriente sobre el cable de arriba, entre el interruptor y el resistor, hacia la derecha.
+Etiquetas: "ℰ" a la izquierda de la fuente. "R" sobre el resistor. "C" a la derecha del capacitor. "i" junto a la flecha. "t = 0" sobre el interruptor.
+-->
+
+## Cómo se escribe
+
+### Valores inicial y final de la carga
+
+Con el capacitor descargado y el interruptor recién cerrado:
+
+$$ i(0) = I_0 = \frac{\mathcal{E}}{R} \qquad v_C(0) = 0 $$
+
+Mucho tiempo después:
+
+$$ i = 0 \qquad v_C = \mathcal{E} \qquad Q_{\text{f}} = C\mathcal{E} $$
+
+### Constante de tiempo
+
+El ritmo lo fija la **constante de tiempo**:
+
+$$ \tau = RC $$
+
+En segundos: ohmios por faradios da $\dfrac{\text{V}}{\text{A}} \cdot \dfrac{\text{C}}{\text{V}} = \dfrac{\text{C}}{\text{A}} = \text{s}$.
+
+### La exponencial
+
+Al cargar:
+
+$$ v_C(t) = \mathcal{E}\left(1 - e^{-t/\tau}\right) \qquad i(t) = \frac{\mathcal{E}}{R}e^{-t/\tau} $$
+
+Al descargar desde un voltaje $V_0$:
+
+$$ v_C(t) = V_0\,e^{-t/\tau} \qquad i(t) = \frac{V_0}{R}e^{-t/\tau} $$
+
+En $t = \tau$ la exponencial vale $e^{-1} = 0.368$: al cargar, el capacitor ya tiene el 63.2 % del voltaje final; al descargar, le queda el 36.8 %.
+
+### De dónde sale la exponencial
+
+La regla de los lazos, recorriendo el circuito en el sentido de $i$, da $\mathcal{E} - iR - \dfrac{q}{C} = 0$. Como la corriente es lo que entra al capacitor por segundo, $i = \dfrac{dq}{dt}$:
+
+$$ \frac{dq}{dt} = \frac{C\mathcal{E} - q}{RC} $$
+
+Es una ecuación de las que se separan, como en la lección "Movimiento con aceleración variable" de Física: Mecánica. Las $q$ a un lado y las $t$ al otro:
+
+$$ \int \frac{dq}{C\mathcal{E} - q} = \int \frac{dt}{\tau} \qquad -\ln(C\mathcal{E} - q) = \frac{t}{\tau} + A $$
+
+Aquí la constante se llama $A$ para no confundirla con la capacitancia. En $t = 0$, $q = 0$, así que $A = -\ln(C\mathcal{E})$. Juntando los logaritmos, $\ln\dfrac{C\mathcal{E} - q}{C\mathcal{E}} = -\dfrac{t}{\tau}$, y aplicando la exponencial, $q = C\mathcal{E}\left(1 - e^{-t/\tau}\right)$. Dividiendo entre $C$ sale $v_C(t)$.
+
+:::idea
+Al cargar, la corriente empieza en $\mathcal{E}/R$ y termina en cero; el voltaje del capacitor empieza en cero y termina en $\mathcal{E}$. En medio, todo cambia con $e^{-t/\tau}$, con $\tau = RC$.
+:::
+
+![Voltaje del capacitor al cargar y al descargar](fig-circuito-rc-02.svg)
+<!-- FIGURA:
+Tipo: gráfica, ancho 340, dos paneles uno al lado del otro.
+Elementos: en cada panel, eje horizontal t y eje vertical v_C, sin números. Panel izquierdo ("carga"): una curva continua que sale del origen subiendo empinada y se dobla hasta quedar casi horizontal, acercándose a una línea punteada horizontal a la altura ℰ sin tocarla. Panel derecho ("descarga"): una curva continua que sale de la altura V_0 en el eje vertical bajando empinada y se dobla hasta quedar casi horizontal, acercándose al eje horizontal sin tocarlo. En cada panel, una línea punteada vertical en t = τ, desde el eje hasta la curva, y una punteada horizontal desde ese punto de la curva hasta el eje vertical.
+Valores: panel izquierdo: marca "ℰ" en el eje vertical, marca "0.632ℰ" a la altura del punto en τ, marca "τ" en el eje horizontal. Panel derecho: marca "V_0" en el eje vertical, marca "0.368V_0" a la altura del punto en τ, marca "τ" en el eje horizontal.
+Flechas: ninguna.
+Etiquetas: "carga" sobre el panel izquierdo y "descarga" sobre el derecho. "t" al final de cada eje horizontal y "v_C" al final de cada eje vertical, con C como subíndice. V_0 con 0 como subíndice.
+-->
+
+## Ejemplo guiado
+
+**Enunciado.** En el circuito de la figura, $\mathcal{E} = 12$ V, $R = 10$ kΩ y $C = 100$ μF, y el capacitor empieza descargado. Halla la constante de tiempo, la corriente y el voltaje del capacitor al cerrar el interruptor y mucho después, la carga final y el voltaje del capacitor en $t = 2$ s.
+
+**Paso 1. Constante de tiempo.** $\tau = RC = (1 \times 10^4)(1 \times 10^{-4}) = 1$ s.
+
+**Paso 2. Al cerrar.** $i(0) = \dfrac{12}{1 \times 10^4} = 1.2 \times 10^{-3}$ A $= 1.2$ mA, y $v_C(0) = 0$.
+
+**Paso 3. Mucho después.** $i = 0$ y $v_C = 12$ V. La carga es $Q_{\text{f}} = C\mathcal{E} = (1 \times 10^{-4})(12) = 1.2 \times 10^{-3}$ C $= 1.2$ mC.
+
+**Paso 4. En $t = 2$ s.** $v_C(2) = 12\left(1 - e^{-2}\right) = 12(1 - 0.1353) = 12(0.8647) = 10.38$ V.
+
+**Comprobación.** En ese instante, el resistor tiene $i R = (1.2\ \text{mA})(e^{-2})(10\ \text{k}\Omega) = 12(0.1353) = 1.624$ V, y $10.38 + 1.624 = 12.00$ V, lo de la fuente.
+
+**Respuesta:** $\boxed{\tau = 1\ \text{s};\ i(0) = 1.2\ \text{mA},\ v_C(0) = 0;\ \text{al final}\ i = 0,\ v_C = 12\ \text{V},\ Q_{\text{f}} = 1.2\ \text{mC};\ v_C(2\ \text{s}) = 10.4\ \text{V}}$
+
+## Errores comunes
+
+:::cuidado
+- **Pensar que el capacitor se carga en un tiempo $\tau$.** En $\tau$ apenas llega al 63.2 %. En teoría nunca llega al 100 %; en la práctica, después de unos $5\tau$ se toma como cargado.
+- **Usar la carga del capacitor como si fuera la corriente.** La carga sube y la corriente baja: van al revés.
+- **Creer que la corriente es cero al cerrar porque el capacitor está vacío.** Es al revés: vacío no le opone voltaje a la fuente, y la corriente es la máxima, $\mathcal{E}/R$.
+- **Confundir la $e$ de la exponencial con otra cosa.** Es el número $e = 2.718$; en estas lecciones no aparece la carga del electrón.
+:::
+
+## En la práctica
+
+:::practica
+El flash de una cámara carga un capacitor durante unos segundos y lo descarga en un instante por una resistencia muy pequeña: por eso hay que esperar entre una foto y otra. Muchos cargadores dejan su luz encendida unos segundos después de desenchufarlos: es un capacitor de adentro que se descarga.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+¿Cuánto vale la constante de tiempo de un resistor de 2 kΩ con un capacitor de 50 μF?
+
+:::solucion
+**Paso 1.** $\tau = RC = (2 \times 10^3)(5 \times 10^{-5}) = 0.1$ s.
+
+**Comprobación.** $2 \cdot 5 = 10$ y $10^3 \cdot 10^{-5} = 10^{-2}$, así que $\tau = 10 \times 10^{-2} = 0.1$ s.
+
+**Respuesta:** $\boxed{\tau = 0.1\ \text{s}}$
+:::
+
+### Ejercicio 2 (nivel 1)
+
+Un capacitor se carga a través de un resistor desde cero. ¿Qué porcentaje de su carga final tiene después de $5\tau$?
+
+:::solucion
+**Paso 1.** La carga sigue la misma forma que el voltaje: $\dfrac{q}{Q_{\text{f}}} = 1 - e^{-5}$.
+
+**Paso 2.** $1 - 0.006738 = 0.9933$, es decir, 99.3 %.
+
+**Comprobación.** Le falta $e^{-5} = 0.67$ %, menos de una centésima: por eso se toma como cargado.
+
+**Respuesta:** $\boxed{99.3\ \%}$
+:::
+
+### Ejercicio 3 (nivel 2)
+
+El capacitor del ejemplo guiado, ya cargado a 12 V, se desconecta de la fuente y se conecta solo al resistor de 10 kΩ. ¿Qué voltaje tiene en $t = 0.5$ s?
+
+:::solucion
+**Paso 1.** Es una descarga con $V_0 = 12$ V y $\tau = 1$ s.
+
+**Paso 2.** $v_C(0.5) = 12e^{-0.5} = 12(0.6065) = 7.278$ V.
+
+**Comprobación.** Está entre 12 V y $12e^{-1} = 4.415$ V, el valor en $t = \tau$, como debe ser en $t = 0.5\tau$.
+
+**Respuesta:** $\boxed{v_C(0.5\ \text{s}) = 7.28\ \text{V}}$
+:::
+
+### Ejercicio 4 (nivel 2)
+
+En la descarga del ejercicio anterior, ¿en qué instante llega el voltaje a la mitad?
+
+:::solucion
+**Paso 1.** $V_0e^{-t/\tau} = \dfrac{V_0}{2}$, así que $e^{-t/\tau} = \dfrac{1}{2}$.
+
+**Paso 2.** Con logaritmo natural, $-\dfrac{t}{\tau} = \ln\dfrac{1}{2} = -\ln 2$, y $t = \tau\ln 2 = (1)(0.6931) = 0.6931$ s.
+
+**Comprobación.** $12e^{-0.6931} = 12(0.5000) = 6.000$ V.
+
+**Respuesta:** $\boxed{t = \tau\ln 2 = 0.693\ \text{s}}$
+:::
+
+### Ejercicio 5 (nivel 3)
+
+En la carga del ejemplo guiado, ¿qué corriente pasa y qué potencia se vuelve calor en el resistor en $t = \tau$?
+
+:::solucion
+**Paso 1. Corriente.** $i(\tau) = \dfrac{\mathcal{E}}{R}e^{-1} = (1.2\ \text{mA})(0.3679) = 0.4415$ mA.
+
+**Paso 2. Potencia.** $P = i^2R = (4.415 \times 10^{-4})^2(1 \times 10^4) = (1.949 \times 10^{-7})(1 \times 10^4) = 1.949 \times 10^{-3}$ W.
+
+**Comprobación.** El resistor tiene $\mathcal{E} - v_C = 12e^{-1} = 4.415$ V, y $\dfrac{(4.415)^2}{1 \times 10^4} = \dfrac{19.49}{1 \times 10^4} = 1.949 \times 10^{-3}$ W.
+
+**Respuesta:** $\boxed{i(\tau) = 0.441\ \text{mA};\ P = 1.95\ \text{mW}}$
+:::
+
+## Resumen
+
+- Al cerrar, un capacitor descargado se comporta como un cable: $i(0) = \mathcal{E}/R$.
+- Al final se comporta como un circuito abierto: $i = 0$, $v_C = \mathcal{E}$, $Q_{\text{f}} = C\mathcal{E}$.
+- La constante de tiempo es $\tau = RC$, en segundos.
+- Carga: $v_C = \mathcal{E}(1 - e^{-t/\tau})$. Descarga: $v_C = V_0e^{-t/\tau}$. La corriente decae como $e^{-t/\tau}$ en los dos casos.
+- En $\tau$ se llega al 63.2 % del cambio; después de unos $5\tau$, se toma como terminado.

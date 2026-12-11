@@ -1,0 +1,113 @@
+# Propiedades de la integral definida
+
+En esta lección aprendes las reglas que permiten calcular integrales a partir de otras ya conocidas, sin volver a la definición. Todas salen de que la integral es un límite de sumas, y las sumas cumplen esas mismas reglas.
+
+## La idea
+
+Una integral definida suma muchos pedazos $f(x)\,\Delta x$. Por eso hereda lo que hacen las sumas: si cada pedazo se multiplica por 3, la suma se multiplica por 3; si juntas dos sumas, sumas sus resultados; si sumas un tramo y luego el siguiente, es como sumar todo de una vez.
+
+:::analogia
+Es como el dinero que entra a una cuenta. Lo que entró de enero a marzo, más lo que entró de marzo a junio, es lo que entró de enero a junio. Y si cada depósito hubiera sido el doble, el total también sería el doble.
+:::
+
+## Cómo se escribe
+
+Para $f$ y $g$ continuas y $k$ un número:
+
+- **Lineal.** $\int_a^b k\,f(x)\,dx = k\int_a^b f(x)\,dx$ y $\int_a^b \left[f(x) + g(x)\right]dx = \int_a^b f(x)\,dx + \int_a^b g(x)\,dx$.
+- **Aditiva en el intervalo.** $\int_a^b f(x)\,dx + \int_b^c f(x)\,dx = \int_a^c f(x)\,dx$.
+- **Intervalo vacío.** $\int_a^a f(x)\,dx = 0$: no hay ancho.
+- **Orden de los límites.** $\int_b^a f(x)\,dx = -\int_a^b f(x)\,dx$. Recorrer el intervalo al revés hace $\Delta x$ negativo.
+- **Comparación.** Si $f(x) \le g(x)$ en $[a, b]$, con $a < b$, entonces $\int_a^b f(x)\,dx \le \int_a^b g(x)\,dx$. En particular, si $m \le f(x) \le M$ en $[a, b]$:
+
+$$ m(b - a) \le \int_a^b f(x)\,dx \le M(b - a) $$
+
+![El área bajo una curva entre a y c, partida en b](fig-propiedades-de-la-integral-definida-01.svg)
+<!-- FIGURA:
+Tipo: gráfica, ancho 340.
+Elementos: eje x de −0.3 a 5.5, sin marcas numéricas. Eje y de −0.3 a 3.5, sin marcas. La curva y = 1 + 0.5 sin(x) + 0.1x en línea continua, de x = 0.5 a x = 5. Región con rayado diagonal entre la curva y el eje x, de x = 1 a x = 4.5. Una recta vertical punteada en x = 2.8, desde el eje x hasta la curva.
+Valores: ninguno aparte de las etiquetas.
+Flechas: solo las puntas de los ejes.
+Etiquetas: "a" debajo del eje en x = 1. "b" debajo del eje en x = 2.8. "c" debajo del eje en x = 4.5. "f" junto a la curva, arriba a la derecha. Ejes con su letra junto a la punta.
+-->
+
+:::idea
+La integral definida es lineal, se parte en intervalos seguidos, vale 0 en un intervalo de ancho 0 y cambia de signo al invertir los límites. Si una función es mayor que otra, su integral también.
+:::
+
+## Ejemplo guiado
+
+**Enunciado.** Se sabe que $\int_0^5 f(x)\,dx = 7$, $\int_0^2 f(x)\,dx = 3$ y $\int_0^2 g(x)\,dx = -1$. Calcula a) $\int_2^5 f(x)\,dx$ y b) $\int_0^2 \left[2f(x) - 3g(x)\right]dx$.
+
+**Paso 1. a), partir.** $\int_0^2 f + \int_2^5 f = \int_0^5 f$, así que $\int_2^5 f = 7 - 3 = 4$.
+
+**Paso 2. b), linealidad.** $2\int_0^2 f - 3\int_0^2 g = 2 \cdot 3 - 3 \cdot (-1) = 6 + 3 = 9$.
+
+**Comprobación.** En a), $3 + 4 = 7$. En b), el signo: restar $3 \cdot (-1)$ es sumar 3.
+
+**Respuesta:** a) $\boxed{4}$; b) $\boxed{9}$
+
+## Errores comunes
+
+:::cuidado
+- **Partir mal el intervalo.** Los tramos deben ser seguidos: $\int_0^2 + \int_2^5$, no $\int_0^2 + \int_3^5$.
+- **Olvidar el signo al invertir.** $\int_5^0 f$ no es 7, es $-7$.
+- **Multiplicar integrales.** $\int_a^b f(x)g(x)\,dx$ no es $\int_a^b f(x)\,dx \cdot \int_a^b g(x)\,dx$.
+- **Comparar con los límites al revés.** La comparación vale con $a < b$.
+:::
+
+## En la práctica
+
+:::practica
+La comparación sirve para acotar una integral que no se puede calcular exactamente. Antes de una simulación larga, un ingeniero estima "esto da entre 1 y 3": si el programa devuelve 40, sabe que hay un error.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+Con $\int_0^5 f(x)\,dx = 7$, calcula $\int_5^0 f(x)\,dx$ y $\int_3^3 f(x)\,dx$.
+
+:::solucion
+**Paso 1.** Invertir los límites cambia el signo: $\int_5^0 f = -7$.
+
+**Paso 2.** Un intervalo de ancho 0 da 0.
+
+**Comprobación.** $\int_0^5 f + \int_5^0 f = \int_0^0 f = 0$, y $7 + (-7) = 0$.
+
+**Respuesta:** $\boxed{-7}$ y $\boxed{0}$
+:::
+
+### Ejercicio 2 (nivel 2)
+
+En "Suma de Riemann e integral definida" salió $\int_0^1 (x^2 + 1)\,dx = \dfrac{4}{3}$. Con eso, y sabiendo que $\int_0^1 x\,dx = \dfrac{1}{2}$ (un triángulo), calcula $\int_0^1 (6x^2 - 4x + 1)\,dx$.
+
+:::solucion
+**Paso 1. $\int_0^1 x^2$.** $\int_0^1 (x^2 + 1) = \int_0^1 x^2 + \int_0^1 1$, y $\int_0^1 1 = 1$ (un cuadrado). Así $\int_0^1 x^2 = \dfrac{4}{3} - 1 = \dfrac{1}{3}$.
+
+**Paso 2. Linealidad.** $6 \cdot \dfrac{1}{3} - 4 \cdot \dfrac{1}{2} + 1 = 2 - 2 + 1 = 1$.
+
+**Comprobación.** $6x^2 - 4x + 1$ es positiva en $[0, 1]$ (su discriminante, $16 - 24$, es negativo), así que el resultado debe ser positivo, y lo es.
+
+**Respuesta:** $\boxed{1}$
+:::
+
+### Ejercicio 3 (nivel 3)
+
+Acota $\int_0^1 e^{x^2}\,dx$ sin calcularla.
+
+:::solucion
+**Paso 1. Mínimo y máximo.** En $[0, 1]$, $x^2$ va de 0 a 1, y $e^{x^2}$ crece de $e^0 = 1$ a $e^1 = e$.
+
+**Paso 2. Comparación.** $1 \cdot (1 - 0) \le \int_0^1 e^{x^2}\,dx \le e \cdot (1 - 0)$.
+
+**Comprobación.** El valor real, calculado con un programa, es $\approx 1.4627$, que está entre 1 y $e \approx 2.718$. $e^{x^2}$ no tiene antiderivada que se pueda escribir, así que acotar es lo mejor que se puede hacer a mano.
+
+**Respuesta:** $\boxed{1 \le \int_0^1 e^{x^2}\,dx \le e}$
+:::
+
+## Resumen
+
+- Las constantes salen y la integral de una suma es la suma de las integrales.
+- $\int_a^b + \int_b^c = \int_a^c$; $\int_a^a = 0$; $\int_b^a = -\int_a^b$.
+- Si $f \le g$, $\int f \le \int g$; con $m \le f \le M$, la integral está entre $m(b - a)$ y $M(b - a)$.

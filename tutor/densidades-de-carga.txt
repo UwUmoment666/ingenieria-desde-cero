@@ -1,0 +1,184 @@
+# Densidades de carga
+
+En esta lección aprendes a describir una carga que no está en un punto sino repartida: a lo largo de un cable, sobre una placa o dentro de un objeto. Es el paso previo a calcular el campo de esas formas, que es lo que hacen las lecciones que siguen.
+
+## La idea
+
+Hasta ahora las cargas eran puntuales. Pero un cable cargado tiene billones de cargas elementales repartidas a lo largo, y nadie las cuenta una por una. Lo que se dice es cuánta carga hay en cada metro de cable.
+
+:::analogia
+Piensa en cómo se vende la tela o el cable de cobre: no te dicen cuántos hilos tiene, te dicen el precio por metro. Para saber cuánto pagas, multiplicas el precio por metro por los metros que compras. Si el precio cambiara a lo largo del rollo, tendrías que sumar trozo por trozo.
+:::
+
+Con la carga pasa igual. Según la forma del objeto, la carga se reparte de tres maneras:
+
+- A lo largo de una línea, como un cable delgado: carga por cada metro.
+- Sobre una superficie, como una placa delgada: carga por cada metro cuadrado.
+- Dentro de un volumen, como una nube o un bloque: carga por cada metro cúbico.
+
+Esa cantidad de carga por unidad de tamaño se llama **densidad de carga**.
+
+![Carga repartida en una línea, en una superficie y en un volumen](fig-densidades-de-carga-01.svg)
+<!-- FIGURA:
+Tipo: ilustración en tres paneles del mismo tamaño, lado a lado.
+Elementos: Panel izquierdo: una línea recta horizontal de línea continua, con seis signos + repartidos encima a la misma distancia. Un tramo corto de la línea, cerca de su centro, se destaca con doble línea. Panel central: un rectángulo en perspectiva, como una placa vista desde arriba y un poco de lado, con nueve signos + repartidos sobre él en tres filas. Un cuadrito pequeño de la placa, cerca de su centro, se destaca con contorno de doble línea. Panel derecho: un cubo en perspectiva, de línea continua, con ocho signos + repartidos dentro. Una cajita pequeña dentro del cubo se destaca con contorno de doble línea.
+Valores: ninguno.
+Flechas: ninguna.
+Etiquetas: debajo del panel izquierdo, "ρ_ℓ", con la ℓ como subíndice, y debajo, en otro renglón, "C/m". Debajo del panel central, "ρ_S", con la S como subíndice, y debajo, "C/m²", con el 2 como exponente. Debajo del panel derecho, "ρ_v", con la v como subíndice, y debajo, "C/m³", con el 3 como exponente. Junto a cada parte destacada, unida a ella por una línea punteada corta, el texto "dQ".
+-->
+
+## Cómo se escribe
+
+### Las tres densidades
+
+Las tres llevan la letra griega $\rho$ (rho), con un subíndice que dice cómo está repartida la carga:
+
+| Densidad | Se escribe | Unidad |
+|---|---|---|
+| Lineal, por metro | $\rho_\ell$ | C/m |
+| Superficial, por metro cuadrado | $\rho_S$ | C/m² |
+| Volumétrica, por metro cúbico | $\rho_v$ | C/m³ |
+
+Los prefijos van siempre en la unidad de arriba: 20 nC/m, 3 μC/m², 5 μC/m³.
+
+En esta materia, antes de calcular, todo se pasa a unidades sin prefijo. Hay una excepción que se usa en esta lección: si solo multiplicas una densidad por un tamaño, o la integras, la densidad puede quedarse con su prefijo y el resultado sale con ese mismo prefijo. Las medidas sí van siempre en metros. En cuanto aparece una constante como $\varepsilon_0$, vuelve la regla de siempre.
+
+### La carga de un trocito
+
+Lo que se usa todo el tiempo en esta unidad es la carga de un trocito muy pequeño del objeto, $dQ$. Es la densidad por el tamaño del trocito:
+
+$$ dQ = \rho_\ell\,d\ell \qquad dQ = \rho_S\,dS \qquad dQ = \rho_v\,dv $$
+
+Los elementos $d\ell$, $dS$ y $dv$ son los de la lección "Elementos diferenciales de longitud, área y volumen". Un trocito así es tan pequeño que se trata como una carga puntual, y eso es lo que permite calcular su campo con la fórmula de la lección anterior.
+
+### La carga total
+
+La carga total es la suma de las cargas de todos los trocitos, es decir, una integral:
+
+$$ Q = \int \rho_\ell\,d\ell \qquad Q = \int_S \rho_S\,dS \qquad Q = \int_v \rho_v\,dv $$
+
+Si la densidad es la misma en todo el objeto, se dice que la carga está repartida de manera **uniforme**, y la integral es una multiplicación: densidad por longitud, por área o por volumen.
+
+Si la densidad cambia de un punto a otro, se da con una frase como "vale $4r$ μC/m³, con $r$ en metros". Quiere decir que donde $r$ vale 0.01 m la densidad es 0.04 μC/m³, donde vale 0.02 m es 0.08 μC/m³, y así. Entonces hay que integrar.
+
+:::idea
+Una carga repartida se describe con su densidad: carga por metro ($\rho_\ell$), por metro cuadrado ($\rho_S$) o por metro cúbico ($\rho_v$). Un trocito tiene carga $dQ$ igual a la densidad por su tamaño, y la carga total es la integral de esos trocitos.
+:::
+
+## Ejemplo guiado
+
+### Ejemplo 1. Una línea uniforme
+
+**Enunciado.** Un hilo de 2 m tiene una carga repartida de manera uniforme de 3 nC/m. ¿Cuál es su carga total?
+
+**Paso 1. Identifica la densidad.** Es una densidad lineal y uniforme: $\rho_\ell = 3\ \text{nC/m}$.
+
+**Paso 2. Multiplica por la longitud.** Nanocoulombs por metro por metros da nanocoulombs.
+
+$$ Q = \rho_\ell \cdot \ell = 3\ \text{nC/m} \cdot 2\ \text{m} = 6\ \text{nC} $$
+
+**Comprobación.** Con la integral: $\int_0^2 3\,d\ell = 3 \cdot 2 = 6$, en nanocoulombs.
+
+**Respuesta:** $\boxed{Q = 6\ \text{nC}}$
+
+### Ejemplo 2. Un disco uniforme
+
+**Enunciado.** Un disco delgado de radio 100 mm tiene una carga repartida de manera uniforme sobre su cara de 5 μC/m². ¿Cuál es su carga total?
+
+**Paso 1. Calcula el área.** Pasa el radio a metros: 0.1 m.
+
+$$ S = \pi \cdot (0.1\ \text{m})^{2} = 0.01\pi\ \text{m}^2 \approx 0.03142\ \text{m}^2 $$
+
+**Paso 2. Multiplica por la densidad.**
+
+$$ Q = \rho_S \cdot S = (5 \times 10^{-6}\ \text{C/m}^2) \cdot (0.01\pi\ \text{m}^2) \approx 1.571 \times 10^{-7}\ \text{C} \approx 157\ \text{nC} $$
+
+**Comprobación.** Con una integral doble en polares, con $dS = r\,dr\,d\phi$: $\int_0^{2\pi}\int_0^{0.1} 5 \times 10^{-6} \cdot r\,dr\,d\phi = 5 \times 10^{-6} \cdot \dfrac{0.1^2}{2} \cdot 2\pi \approx 1.571 \times 10^{-7}$, en coulombs. Coincide.
+
+**Respuesta:** $\boxed{Q = 157\ \text{nC}}$
+
+## Errores comunes
+
+:::cuidado
+- **Usar la densidad equivocada.** Un cable delgado lleva densidad lineal y una placa delgada, superficial. Las unidades lo dicen: C/m, C/m² o C/m³.
+- **Dejar los milímetros en un área.** Un área de 200 mm por 300 mm no es 60000 m². Primero pasa cada lado a metros y después multiplica.
+- **Multiplicar cuando la densidad cambia.** Densidad por tamaño solo vale si la carga es uniforme. Si la densidad depende de la posición, hay que integrar.
+- **Olvidar el factor del elemento diferencial.** En un cilindro, $dv = r\,dr\,d\phi\,dz$. Sin la $r$, la carga sale mal.
+:::
+
+## En la práctica
+
+:::practica
+Las densidades de carga son la forma de describir casi todos los objetos cargados reales: las placas de un capacitor llevan carga superficial, el conductor central de un cable coaxial lleva carga lineal y una nube de tormenta tiene carga volumétrica.
+
+En la lección siguiente se usa el $dQ$ de un trocito de línea para calcular su campo, y se suman los campos de todos los trocitos. Es la misma receta de esta lección, pero sumando vectores en lugar de cargas.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+Una placa rectangular de 200 mm por 300 mm tiene una carga uniforme de 40 nC/m². ¿Cuál es su carga total?
+
+:::solucion
+**Paso 1.** Calcula el área en metros cuadrados.
+
+$$ S = 0.2\ \text{m} \cdot 0.3\ \text{m} = 0.06\ \text{m}^2 $$
+
+**Paso 2.** Multiplica por la densidad. Nanocoulombs por metro cuadrado por metros cuadrados da nanocoulombs.
+
+$$ Q = 40\ \text{nC/m}^2 \cdot 0.06\ \text{m}^2 = 2.4\ \text{nC} $$
+
+**Comprobación.** La placa tiene menos de un metro cuadrado, así que su carga tiene que ser menor que 40 nC. 2.4 nC lo es.
+
+**Respuesta:** $\boxed{Q = 2.4\ \text{nC}}$
+:::
+
+### Ejercicio 2 (nivel 2)
+
+Un hilo va de $x = 0$ a $x = 2\ \text{m}$. Su densidad de carga crece a lo largo: vale $6x$ nC/m, con $x$ en metros. ¿Cuál es su carga total?
+
+:::solucion
+**Paso 1.** La densidad cambia, así que hay que integrar. El hilo va a lo largo de $x$, así que $d\ell = dx$.
+
+$$ Q = \int_0^2 6x\,dx $$
+
+**Paso 2.** Integra con la regla de la potencia. El resultado queda en nanocoulombs.
+
+$$ \int_0^2 6x\,dx = 3x^2 \Big|_0^2 = 12 $$
+
+**Comprobación.** La densidad sube en línea recta de 0 a 12 nC/m, así que su promedio es 6 nC/m. Con el promedio: $6\ \text{nC/m} \cdot 2\ \text{m} = 12\ \text{nC}$. Coincide.
+
+**Respuesta:** $\boxed{Q = 12\ \text{nC}}$
+:::
+
+### Ejercicio 3 (nivel 3)
+
+Un cilindro de radio 50 mm y altura 200 mm tiene una carga repartida en su interior. La densidad crece hacia la pared: vale $4r$ μC/m³, con $r$ en metros, donde $r$ es la distancia al eje del cilindro. ¿Cuál es su carga total?
+
+:::solucion
+**Paso 1.** Pasa las medidas a metros: radio 0.05 m y altura 0.2 m. La densidad se queda en μC/m³, así que el total sale en microcoulombs. Es un cilindro, así que $dv = r\,dr\,d\phi\,dz$.
+
+$$ Q = \int_0^{0.2} \int_0^{2\pi} \int_0^{0.05} 4r \cdot r\,dr\,d\phi\,dz $$
+
+**Paso 2.** Integra en $r$. Junta primero las potencias: $4r \cdot r = 4r^2$.
+
+$$ \int_0^{0.05} 4r^2\,dr = \frac{4r^3}{3} \Big|_0^{0.05} = \frac{4 \cdot 1.25 \times 10^{-4}}{3} \approx 1.667 \times 10^{-4} $$
+
+**Paso 3.** Integra en $\phi$ y en $z$: dan $2\pi$ y 0.2.
+
+**Paso 4.** Multiplica los tres resultados.
+
+$$ Q = 1.667 \times 10^{-4} \cdot 2\pi \cdot 0.2\ \mu\text{C} \approx 2.094 \times 10^{-4}\ \mu\text{C} \approx 209\ \text{pC} $$
+
+**Comprobación.** El volumen del cilindro es $\pi \cdot 0.05^2 \cdot 0.2\ \text{m}^3 \approx 1.571 \times 10^{-3}\ \text{m}^3$. La densidad va de 0 en el eje a $4 \cdot 0.05 = 0.2$ μC/m³ en la pared. La carga tiene que estar entre 0 y $0.2 \cdot 1.571 \times 10^{-3}\ \mu\text{C} \approx 3.14 \times 10^{-4}\ \mu\text{C}$, y lo está.
+
+**Respuesta:** $\boxed{Q = 209\ \text{pC}}$
+:::
+
+## Resumen
+
+- Una carga repartida se describe con su densidad: $\rho_\ell$ en C/m, $\rho_S$ en C/m² y $\rho_v$ en C/m³.
+- La carga de un trocito es $dQ = \rho_\ell\,d\ell$, $\rho_S\,dS$ o $\rho_v\,dv$, y se trata como una carga puntual.
+- La carga total es la integral de esos trocitos.
+- Si la carga es uniforme, la integral es densidad por longitud, por área o por volumen.

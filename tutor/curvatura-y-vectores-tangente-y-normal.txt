@@ -1,0 +1,180 @@
+# Vectores tangente y normal, y curvatura
+
+Una recta no se dobla; un círculo chico se dobla mucho; uno grande, poco. En esta lección le pones un número a eso: la curvatura. Para medirla necesitas dos vectores que acompañan a la curva en cada punto, el tangente unitario y la normal unitaria.
+
+## La idea
+
+En cada punto de una curva hay una dirección de avance: la del tangente. Si caminas sobre una recta, esa dirección nunca cambia. Si caminas sobre una curva, la dirección gira mientras avanzas. La curvatura es cuánto gira esa dirección por cada unidad de camino recorrido.
+
+Se mide por unidad de camino, y no por unidad de tiempo, para que no dependa de lo rápido que la recorras: la misma curva tiene que tener la misma curvatura la recorras despacio o deprisa.
+
+:::analogia
+Piensa en manejar por una carretera. En una recta, el volante va derecho. En una curva cerrada tienes que girarlo mucho para avanzar unos pocos metros; en una curva abierta, poco. Lo que mide la curvatura es cuánto giras por cada metro de carretera, sin importar si vas a 30 o a 90.
+:::
+
+## Cómo se escribe
+
+Para una curva $\vec{r}(t)$ con $\vec{r}\,'(t)$ distinto de cero:
+
+- El **tangente unitario** es la velocidad dividida entre su tamaño:
+
+$$ \hat{T}(t) = \frac{\vec{r}\,'(t)}{\lvert \vec{r}\,'(t) \rvert} $$
+
+- La **curvatura** es lo que cambia $\hat{T}$ por unidad de longitud de arco $s$. Como $\dfrac{ds}{dt} = \lvert \vec{r}\,'(t) \rvert$ (lección "Longitud de arco en el espacio"), se calcula con $t$:
+
+$$ \kappa = \left\lvert \frac{d\hat{T}}{ds} \right\rvert = \frac{\lvert \hat{T}\,'(t) \rvert}{\lvert \vec{r}\,'(t) \rvert} $$
+
+- La **normal unitaria** apunta hacia donde gira la curva:
+
+$$ \hat{N}(t) = \frac{\hat{T}\,'(t)}{\lvert \hat{T}\,'(t) \rvert} $$
+
+$\hat{N}$ es perpendicular a $\hat{T}$. La razón: $\hat{T} \cdot \hat{T} = 1$ en todo $t$, y al derivar queda $2\,\hat{T} \cdot \hat{T}\,' = 0$. Un vector de tamaño fijo solo puede cambiar de dirección, y ese cambio es perpendicular a él. Se define $\hat{N}$ solo donde $\hat{T}\,'$ no es cero.
+
+Un tercer vector, $\hat{B} = \hat{T} \times \hat{N}$, la **binormal**, completa los tres perpendiculares entre sí; en esta materia solo se nombra.
+
+Derivar $\hat{T}$ suele ser largo, por la raíz del denominador. Hay una fórmula que usa solo $\vec{r}\,'$ y $\vec{r}\,''$. Sale en cuatro líneas:
+
+1. $\vec{r}\,' = \lvert \vec{r}\,' \rvert\,\hat{T}$, por la definición de $\hat{T}$.
+2. Derivando: $\vec{r}\,'' = \dfrac{d\lvert \vec{r}\,' \rvert}{dt}\,\hat{T} + \lvert \vec{r}\,' \rvert\,\hat{T}\,'$, y $\hat{T}\,' = \lvert \hat{T}\,' \rvert\,\hat{N} = \kappa\,\lvert \vec{r}\,' \rvert\,\hat{N}$.
+3. Al hacer $\vec{r}\,' \times \vec{r}\,''$, el término con $\hat{T}$ se anula, porque $\hat{T} \times \hat{T} = \vec{0}$: queda $\vec{r}\,' \times \vec{r}\,'' = \kappa\,\lvert \vec{r}\,' \rvert^3\,(\hat{T} \times \hat{N})$.
+4. $\hat{T}$ y $\hat{N}$ son unitarios y perpendiculares, así que $\lvert \hat{T} \times \hat{N} \rvert = 1$. Despejando:
+
+$$ \kappa = \frac{\lvert \vec{r}\,'(t) \times \vec{r}\,''(t) \rvert}{\lvert \vec{r}\,'(t) \rvert^3} $$
+
+Una curva del plano se trata como una del espacio con componente $\hat{z}$ igual a cero.
+
+![Parábola con su círculo de curvatura en el origen](fig-curvatura-y-vectores-tangente-y-normal-01.svg)
+<!-- FIGURA:
+Tipo: ilustración, ancho 340, con la misma escala horizontal y vertical.
+Elementos: sin ejes, porque los dos vectores irían encima de ellos. La parábola y = x² de x = −1.3 a x = 1.3, en línea continua. El círculo de centro (0, 0.5) y radio 0.5, en línea discontinua, que toca la parábola en su vértice, el origen. Un punto negro en el origen. Desde el origen, dos vectores unitarios en línea continua con punta: uno hasta (1, 0) y otro hasta (0, 1), que llega al punto más alto del círculo.
+Valores: ninguno.
+Flechas: los dos vectores unitarios.
+Etiquetas: "y = x²" junto a la parábola, a la derecha, cerca de (1.2, 1.44). "T̂" junto a la punta del vector horizontal, debajo. "N̂" junto a la punta del vector vertical, a la izquierda. "radio 1/2" junto al círculo, a la izquierda, cerca de (−0.5, 0.5).
+-->
+
+En la figura, la curvatura de la parábola en el origen es 2 (ejercicio 1), y el círculo que mejor la abraza ahí tiene radio $\dfrac{1}{2} = \dfrac{1}{\kappa}$. Ese es el sentido de la curvatura: en cada punto, la curva se dobla como un círculo de radio $\dfrac{1}{\kappa}$, y $\hat{N}$ apunta hacia su centro.
+
+:::idea
+$\hat{T} = \dfrac{\vec{r}\,'}{\lvert \vec{r}\,' \rvert}$, $\hat{N} = \dfrac{\hat{T}\,'}{\lvert \hat{T}\,' \rvert}$ y $\kappa = \dfrac{\lvert \hat{T}\,' \rvert}{\lvert \vec{r}\,' \rvert} = \dfrac{\lvert \vec{r}\,' \times \vec{r}\,'' \rvert}{\lvert \vec{r}\,' \rvert^3}$. Una curva con curvatura $\kappa$ se dobla, en ese punto, como un círculo de radio $\dfrac{1}{\kappa}$.
+:::
+
+## Ejemplo guiado
+
+### Ejemplo 1. Un círculo de radio 3
+
+**Enunciado.** Halla la curvatura del círculo $\vec{r}(t) = 3\cos t\,\hat{x} + 3\sin t\,\hat{y}$.
+
+**Paso 1. Tangente.** $\vec{r}\,' = -3\sin t\,\hat{x} + 3\cos t\,\hat{y}$, de tamaño 3. Entonces $\hat{T} = -\sin t\,\hat{x} + \cos t\,\hat{y}$.
+
+**Paso 2. Derivar $\hat{T}$.** $\hat{T}\,' = -\cos t\,\hat{x} - \sin t\,\hat{y}$, de tamaño 1.
+
+**Paso 3. Curvatura.** $\kappa = \dfrac{1}{3}$.
+
+**Comprobación.** $\hat{N} = -\cos t\,\hat{x} - \sin t\,\hat{y}$ es $-\dfrac{\vec{r}}{3}$: apunta del punto al centro, como debe. Y el radio del círculo es $\dfrac{1}{\kappa} = 3$.
+
+**Respuesta:** $\boxed{\kappa = \dfrac{1}{3}}$
+
+Un círculo de radio $a$ tiene curvatura $\dfrac{1}{a}$ en todos sus puntos: cuanto más chico, más curvo.
+
+### Ejemplo 2. La hélice, de las dos maneras
+
+**Enunciado.** Halla $\hat{T}$, $\hat{N}$ y $\kappa$ de la hélice $\vec{r}(t) = 3\cos t\,\hat{x} + 3\sin t\,\hat{y} + 4t\,\hat{z}$. Después comprueba $\kappa$ con la fórmula del producto cruz.
+
+**Paso 1. Tangente.** $\vec{r}\,' = -3\sin t\,\hat{x} + 3\cos t\,\hat{y} + 4\,\hat{z}$, de tamaño $\sqrt{9 + 16} = 5$. Así que
+
+$$ \hat{T} = -\frac{3}{5}\sin t\,\hat{x} + \frac{3}{5}\cos t\,\hat{y} + \frac{4}{5}\,\hat{z} $$
+
+**Paso 2. Derivar $\hat{T}$.** $\hat{T}\,' = -\dfrac{3}{5}\cos t\,\hat{x} - \dfrac{3}{5}\sin t\,\hat{y}$, de tamaño $\dfrac{3}{5}$.
+
+**Paso 3. Normal y curvatura.** $\hat{N} = -\cos t\,\hat{x} - \sin t\,\hat{y}$, y $\kappa = \dfrac{3/5}{5} = \dfrac{3}{25}$.
+
+**Paso 4. Con el producto cruz.** $\vec{r}\,'' = -3\cos t\,\hat{x} - 3\sin t\,\hat{y}$. Entonces
+
+$$ \vec{r}\,' \times \vec{r}\,'' = \begin{vmatrix} \hat{x} & \hat{y} & \hat{z} \\ -3\sin t & 3\cos t & 4 \\ -3\cos t & -3\sin t & 0 \end{vmatrix} = \hat{x}\,(0 + 12\sin t) - \hat{y}\,(0 + 12\cos t) + \hat{z}\,(9\sin^2 t + 9\cos^2 t) = 12\sin t\,\hat{x} - 12\cos t\,\hat{y} + 9\,\hat{z} $$
+
+de tamaño $\sqrt{144 + 81} = 15$. Y $\kappa = \dfrac{15}{5^3} = \dfrac{15}{125} = \dfrac{3}{25}$, lo mismo.
+
+**Comprobación.** $\hat{T} \cdot \hat{N} = \dfrac{3}{5}\sin t\cos t - \dfrac{3}{5}\cos t\sin t + 0 = 0$: son perpendiculares. $\hat{N}$ es horizontal y apunta hacia el eje $z$, el eje de la hélice. La curvatura, $\dfrac{3}{25} = 0.12$, es menor que la del círculo de radio 3 ($\dfrac{1}{3}$): al subir, la hélice se estira y se dobla menos.
+
+**Respuesta:** $\boxed{\hat{N} = -\cos t\,\hat{x} - \sin t\,\hat{y}, \quad \kappa = \dfrac{3}{25}}$
+
+## Errores comunes
+
+:::cuidado
+- **Quedarse con $\lvert \hat{T}\,' \rvert$.** $\lvert \hat{T}\,'(t) \rvert$ es lo que gira $\hat{T}$ por unidad de $t$, no de longitud. Falta dividir entre $\lvert \vec{r}\,' \rvert$. Si no, la misma curva recorrida más deprisa saldría más curva.
+- **Elevar al cuadrado en vez de al cubo.** En la fórmula del producto cruz, el denominador es $\lvert \vec{r}\,' \rvert^3$.
+- **Tomar $\vec{r}\,''$ como la normal.** La aceleración tiene, en general, una parte en la dirección de $\hat{T}$ (paso 2 de la deducción). Solo cuando la rapidez es constante, como en el ejemplo 2, $\vec{r}\,''$ apunta como $\hat{N}$.
+- **Olvidar normalizar $\hat{T}\,'$.** $\hat{N}$ es unitario: hay que dividir $\hat{T}\,'$ entre su tamaño.
+:::
+
+## En la práctica
+
+:::practica
+En una carretera o en una vía de tren, la curvatura dice cuánto hay que peraltar la curva: con curvatura $\kappa$ y rapidez $v$, la aceleración hacia el centro vale $\kappa v^2$, la de un círculo de radio $\dfrac{1}{\kappa}$. Por eso las vías no pasan de golpe de una recta a un arco de círculo: la curvatura saltaría de 0 a $\dfrac{1}{a}$, y el pasajero sentiría un tirón. Entre las dos ponen un tramo en que la curvatura crece poco a poco.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 2)
+
+Halla la curvatura de la parábola $\vec{r}(t) = t\,\hat{x} + t^2\,\hat{y}$ en $t = 0$ y en $t = 1$.
+
+:::solucion
+**Paso 1.** $\vec{r}\,' = \hat{x} + 2t\,\hat{y}$ y $\vec{r}\,'' = 2\,\hat{y}$.
+
+**Paso 2.** $\vec{r}\,' \times \vec{r}\,'' = 2\,\hat{z}$, de tamaño 2. Y $\lvert \vec{r}\,' \rvert^3 = (1 + 4t^2)^{3/2}$.
+
+**Paso 3.** $\kappa(t) = \dfrac{2}{(1 + 4t^2)^{3/2}}$. En $t = 0$, $\kappa = 2$. En $t = 1$, $\kappa = \dfrac{2}{5^{3/2}} = \dfrac{2}{5\sqrt{5}} = \dfrac{2\sqrt{5}}{25}$.
+
+**Comprobación.** $\dfrac{2\sqrt{5}}{25} \approx 0.179$, mucho menos que 2: la parábola es más curva en el vértice y se abre al alejarse. En $t = 0$, el círculo que la abraza tiene radio $\dfrac{1}{2}$, el de la figura.
+
+**Respuesta:** $\boxed{\kappa(0) = 2, \quad \kappa(1) = \dfrac{2\sqrt{5}}{25}}$
+:::
+
+### Ejercicio 2 (nivel 2)
+
+Halla la curvatura de la hélice $\vec{r}(t) = \cos t\,\hat{x} + \sin t\,\hat{y} + t\,\hat{z}$.
+
+:::solucion
+**Paso 1.** $\vec{r}\,' = -\sin t\,\hat{x} + \cos t\,\hat{y} + \hat{z}$, de tamaño $\sqrt{2}$. $\vec{r}\,'' = -\cos t\,\hat{x} - \sin t\,\hat{y}$.
+
+**Paso 2.**
+
+$$ \vec{r}\,' \times \vec{r}\,'' = \begin{vmatrix} \hat{x} & \hat{y} & \hat{z} \\ -\sin t & \cos t & 1 \\ -\cos t & -\sin t & 0 \end{vmatrix} = \hat{x}\,(0 + \sin t) - \hat{y}\,(0 + \cos t) + \hat{z}\,(\sin^2 t + \cos^2 t) = \sin t\,\hat{x} - \cos t\,\hat{y} + \hat{z} $$
+
+de tamaño $\sqrt{2}$.
+
+**Paso 3.** $\kappa = \dfrac{\sqrt{2}}{(\sqrt{2})^3} = \dfrac{\sqrt{2}}{2\sqrt{2}} = \dfrac{1}{2}$.
+
+**Comprobación.** Con la definición: $\hat{T}\,' = \dfrac{1}{\sqrt{2}}(-\cos t\,\hat{x} - \sin t\,\hat{y})$, de tamaño $\dfrac{1}{\sqrt{2}}$, y $\dfrac{1/\sqrt{2}}{\sqrt{2}} = \dfrac{1}{2}$.
+
+**Respuesta:** $\boxed{\kappa = \dfrac{1}{2}}$
+:::
+
+### Ejercicio 3 (nivel 3)
+
+Halla la curvatura de $\vec{r}(t) = t\,\hat{x} + t^2\,\hat{y} + t^3\,\hat{z}$ en $t = 0$ y en $t = 1$.
+
+:::solucion
+**Paso 1.** $\vec{r}\,' = \hat{x} + 2t\,\hat{y} + 3t^2\,\hat{z}$ y $\vec{r}\,'' = 2\,\hat{y} + 6t\,\hat{z}$.
+
+**Paso 2. En $t = 0$.** $\vec{r}\,' = \hat{x}$ y $\vec{r}\,'' = 2\,\hat{y}$. El producto cruz es $2\,\hat{z}$, de tamaño 2, y $\lvert \vec{r}\,' \rvert^3 = 1$. Así que $\kappa = 2$.
+
+**Paso 3. En $t = 1$.** $\vec{r}\,' = \hat{x} + 2\,\hat{y} + 3\,\hat{z}$ y $\vec{r}\,'' = 2\,\hat{y} + 6\,\hat{z}$.
+
+$$ \vec{r}\,' \times \vec{r}\,'' = \begin{vmatrix} \hat{x} & \hat{y} & \hat{z} \\ 1 & 2 & 3 \\ 0 & 2 & 6 \end{vmatrix} = \hat{x}\,(12 - 6) - \hat{y}\,(6 - 0) + \hat{z}\,(2 - 0) = 6\,\hat{x} - 6\,\hat{y} + 2\,\hat{z} $$
+
+de tamaño $\sqrt{36 + 36 + 4} = \sqrt{76} = 2\sqrt{19}$. Y $\lvert \vec{r}\,' \rvert^3 = (\sqrt{14})^3 = 14\sqrt{14}$.
+
+**Paso 4.** $\kappa = \dfrac{2\sqrt{19}}{14\sqrt{14}} = \dfrac{\sqrt{19}}{7\sqrt{14}} = \dfrac{\sqrt{266}}{98}$.
+
+**Comprobación.** El producto cruz es perpendicular a $\vec{r}\,'$: $6 - 12 + 6 = 0$. Y $\dfrac{\sqrt{266}}{98} \approx 0.166$: lejos del origen, la curva se ha abierto, como la parábola del ejercicio 1.
+
+**Respuesta:** $\boxed{\kappa(0) = 2, \quad \kappa(1) = \dfrac{\sqrt{266}}{98} \approx 0.166}$
+:::
+
+## Resumen
+
+- $\hat{T} = \dfrac{\vec{r}\,'}{\lvert \vec{r}\,' \rvert}$ es la dirección de avance; $\hat{N} = \dfrac{\hat{T}\,'}{\lvert \hat{T}\,' \rvert}$, perpendicular a $\hat{T}$, apunta hacia donde gira la curva.
+- La curvatura es lo que gira $\hat{T}$ por unidad de longitud: $\kappa = \dfrac{\lvert \hat{T}\,' \rvert}{\lvert \vec{r}\,' \rvert} = \dfrac{\lvert \vec{r}\,' \times \vec{r}\,'' \rvert}{\lvert \vec{r}\,' \rvert^3}$.
+- Un círculo de radio $a$ tiene $\kappa = \dfrac{1}{a}$; una recta, $\kappa = 0$.

@@ -1,0 +1,171 @@
+# Clasificación de formas cuadráticas y ejes principales
+
+En esta lección aprendes a decidir, sin probar puntos, si una forma cuadrática es siempre positiva, siempre negativa o cambia de signo. La respuesta está en los signos de sus valores propios. Con lo mismo se dibuja una elipse o una hipérbola girada.
+
+## La idea
+
+En la lección anterior, girando los ejes, una forma quedó como $\lambda_1\tilde{x}^2 + \lambda_2\tilde{y}^2$. Ahí se lee todo: si los dos $\lambda$ son positivos, la forma solo puede dar positivo, salvo en el origen. Si uno es positivo y otro negativo, hay direcciones donde da positivo y otras donde da negativo.
+
+Y la curva $Q(\vec{x}) = c$ queda, en los ejes nuevos, como una elipse o una hipérbola sin girar. Sus ejes son las direcciones propias.
+
+## Cómo se escribe
+
+Sea $Q(\vec{x}) = \vec{x}^T A\vec{x}$ con $A$ simétrica. Para todo $\vec{x} \neq \vec{0}$, la forma es:
+
+| Valores propios de $A$ | $Q(\vec{x})$ | Se llama |
+|---|---|---|
+| todos positivos | $> 0$ | definida positiva |
+| todos negativos | $< 0$ | definida negativa |
+| positivos y negativos | cambia de signo | indefinida |
+| $\ge 0$, con algún 0 | $\ge 0$ | semidefinida positiva |
+| $\le 0$, con algún 0 | $\le 0$ | semidefinida negativa |
+
+**Atajo en $2 \times 2$.** Con $A = \begin{bmatrix} a & b \\ b & c \end{bmatrix}$: si $\det(A) > 0$, los dos valores propios tienen el mismo signo (su producto es positivo), y ese signo es el de $a$. Si $\det(A) < 0$, tienen signos distintos. Es la misma cuenta del criterio con el hessiano de "Criterio de la segunda derivada con el hessiano" de Cálculo vectorial: allí, la forma es la de las segundas derivadas.
+
+**Cónicas giradas.** La curva $ax^2 + bxy + cy^2 = k$, con $k > 0$, en los ejes nuevos es $\lambda_1\tilde{x}^2 + \lambda_2\tilde{y}^2 = k$:
+
+- elipse, si $\lambda_1$ y $\lambda_2$ son positivos, con semiejes $\sqrt{k/\lambda_1}$ y $\sqrt{k/\lambda_2}$;
+- hipérbola, si tienen signos distintos.
+
+Sus **ejes principales** son las rectas de los vectores propios.
+
+:::idea
+Los signos de los valores propios clasifican la forma: todos positivos, definida positiva; todos negativos, definida negativa; mezclados, indefinida. Los vectores propios dan los ejes de la cónica.
+:::
+
+## Ejemplo guiado
+
+### Ejemplo 1. Tres formas
+
+**Enunciado.** Clasifica $Q_1 = 3x^2 + 2xy + 3y^2$, $Q_2 = x^2 + 4xy + y^2$ y $Q_3 = x^2 + 2xy + y^2$.
+
+**Paso 1.** $Q_1$ tiene valores 4 y 2 ("Formas cuadráticas", ejemplo 3): definida positiva.
+
+**Paso 2.** $Q_2$ tiene matriz $\begin{bmatrix} 1 & 2 \\ 2 & 1 \end{bmatrix}$, con valores 3 y $-1$ ("Valores y vectores propios", ejemplo 1): indefinida.
+
+**Paso 3.** $Q_3$ tiene matriz $\begin{bmatrix} 1 & 1 \\ 1 & 1 \end{bmatrix}$, con traza 2 y determinante 0: valores 2 y 0. Semidefinida positiva.
+
+**Comprobación.** $Q_2(1, -1) = 1 - 4 + 1 = -2$ y $Q_2(1, 1) = 6$: cambia de signo. $Q_3 = (x + y)^2$, que vale 0 en toda la recta $y = -x$.
+
+**Respuesta:** $\boxed{Q_1 \text{ definida positiva};\ Q_2 \text{ indefinida};\ Q_3 \text{ semidefinida positiva}}$
+
+### Ejemplo 2. Una elipse girada
+
+**Enunciado.** Identifica la curva $5x^2 + 4xy + 2y^2 = 6$ y halla sus ejes principales.
+
+**Paso 1.** Por "Formas cuadráticas", ejercicio 4: con $\vec{x} = P\tilde{\vec{x}}$, la forma es $\tilde{x}^2 + 6\tilde{y}^2$. La curva es $\tilde{x}^2 + 6\tilde{y}^2 = 6$, es decir $\frac{\tilde{x}^2}{6} + \tilde{y}^2 = 1$.
+
+**Paso 2.** Es una elipse con semieje $\sqrt{6} \approx 2.45$ sobre el eje $\tilde{x}$ y semieje 1 sobre el eje $\tilde{y}$.
+
+**Paso 3.** El eje $\tilde{x}$ es la recta de $(1, -2)$ (valor 1) y el eje $\tilde{y}$, la de $(2, 1)$ (valor 6).
+
+**Comprobación.** El punto $\sqrt{6} \cdot \frac{1}{\sqrt{5}}(1, -2) \approx (1.10, -2.19)$ da $\frac{6}{5}(5 - 8 + 8) = 6$: está en la curva.
+
+**Respuesta:** $\boxed{\text{Elipse; ejes en las rectas de } (1, -2) \text{ y } (2, 1),\ \text{semiejes } \sqrt{6} \text{ y } 1}$
+
+![Elipse girada con sus dos ejes principales en línea discontinua](fig-clasificacion-de-formas-cuadraticas-01.svg)
+
+<!-- FIGURA:
+Tipo: gráfica, ancho 340. Ejes x e y que se cruzan en el origen, de −3 a 3 en los dos, misma escala, sin unidad; marcas en los enteros, con números.
+Elementos: la elipse 5x² + 4xy + 2y² = 6 en línea continua. Sus vértices están en (1.10, −2.19) y (−1.10, 2.19), a distancia √6 del origen, y en (0.89, 0.45) y (−0.89, −0.45), a distancia 1. La recta de dirección (1, −2), es decir y = −2x, y la recta de dirección (2, 1), es decir y = x/2, las dos en línea discontinua, recortadas a la gráfica.
+Valores: ninguno.
+Flechas: ninguna.
+Etiquetas: "x̃" junto al extremo inferior derecho de la recta y = −2x; "ỹ" junto al extremo superior derecho de la recta y = x/2. Las tildes van encima de las letras. Letras x e y junto a los extremos de los ejes.
+-->
+
+## Errores comunes
+
+:::cuidado
+- **Mirar los coeficientes en vez de los valores propios.** $x^2 + 4xy + y^2$ tiene los dos cuadrados positivos y es indefinida: el cruzado pesa más.
+- **Olvidar la semidefinida.** Si un valor propio es 0, la forma vale 0 en toda una dirección distinta del origen: no es definida.
+- **Confundir los semiejes.** El semieje en la dirección de $\lambda_i$ es $\sqrt{k/\lambda_i}$: el valor más grande da el semieje más corto.
+:::
+
+## En la práctica
+
+:::practica
+Para saber si un punto crítico de una función de dos variables es mínimo, máximo o silla, se clasifica la forma de sus segundas derivadas: definida positiva es mínimo, definida negativa es máximo, indefinida es silla. Es lo que hace "Criterio de la segunda derivada con el hessiano" de Cálculo vectorial.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+Clasifica $-2x^2 - 3y^2$.
+
+:::solucion
+**Paso 1.** La matriz es diagonal con $-2$ y $-3$: esos son sus valores propios.
+
+**Paso 2.** Los dos son negativos.
+
+**Comprobación.** Para cualquier $(x, y) \neq (0, 0)$, la suma de dos términos no positivos, uno de ellos negativo, es negativa.
+
+**Respuesta:** $\boxed{\text{Definida negativa}}$
+:::
+
+### Ejercicio 2 (nivel 2)
+
+Clasifica $x^2 - 4xy + 5y^2$ sin hallar sus valores propios.
+
+:::solucion
+**Paso 1.** La matriz es $\begin{bmatrix} 1 & -2 \\ -2 & 5 \end{bmatrix}$ ("Formas cuadráticas", ejercicio 1).
+
+**Paso 2.** $\det = 5 - 4 = 1 > 0$: los dos valores tienen el mismo signo. El de $a = 1$ es positivo.
+
+**Comprobación.** Los valores son $3 \pm 2\sqrt{2}$, y $3 - 2\sqrt{2} \approx 0.17 > 0$. También $x^2 - 4xy + 5y^2 = (x - 2y)^2 + y^2$.
+
+**Respuesta:** $\boxed{\text{Definida positiva}}$
+:::
+
+### Ejercicio 3 (nivel 2)
+
+Identifica la curva $x^2 + 4xy + y^2 = 3$.
+
+:::solucion
+**Paso 1.** La matriz $\begin{bmatrix} 1 & 2 \\ 2 & 1 \end{bmatrix}$ tiene valores 3, con $(1, 1)$, y $-1$, con $(1, -1)$.
+
+**Paso 2.** En los ejes nuevos: $3\tilde{x}^2 - \tilde{y}^2 = 3$, es decir $\tilde{x}^2 - \frac{\tilde{y}^2}{3} = 1$.
+
+**Paso 3.** Signos distintos: es una hipérbola, con vértices sobre la recta de $(1, 1)$, a distancia 1 del origen.
+
+**Comprobación.** El vértice $\frac{1}{\sqrt{2}}(1, 1)$ da $\frac{1 + 4 + 1}{2} = 3$.
+
+**Respuesta:** $\boxed{\text{Hipérbola con ejes en las rectas de } (1, 1) \text{ y } (1, -1)}$
+:::
+
+### Ejercicio 4 (nivel 2)
+
+Clasifica $2x^2 + 2y^2 + 2z^2 + 2xy + 2xz + 2yz$.
+
+:::solucion
+**Paso 1.** Por "Formas cuadráticas", ejercicio 5, es $\tilde{x}^2 + \tilde{y}^2 + 4\tilde{z}^2$.
+
+**Paso 2.** Los valores 1, 1 y 4 son positivos.
+
+**Comprobación.** También es $(x + y)^2 + (x + z)^2 + (y + z)^2$, que solo vale 0 si $x = y = z = 0$.
+
+**Respuesta:** $\boxed{\text{Definida positiva}}$
+:::
+
+### Ejercicio 5 (nivel 3)
+
+Clasifica $Q = 4xy + 4xz + 4yz$ y da un punto donde sea positiva y otro donde sea negativa.
+
+:::solucion
+**Paso 1.** La matriz es $\begin{bmatrix} 0 & 2 & 2 \\ 2 & 0 & 2 \\ 2 & 2 & 0 \end{bmatrix}$, con valores 4 y $-2$ doble ("Matrices simétricas y diagonalización ortogonal", ejercicio 5).
+
+**Paso 2.** Signos distintos: indefinida.
+
+**Paso 3.** En un vector propio de 4, como $(1, 1, 1)$, da positivo; en uno de $-2$, como $(-1, 1, 0)$, da negativo.
+
+**Comprobación.** $Q(1, 1, 1) = 4 + 4 + 4 = 12$ y $Q(-1, 1, 0) = -4$.
+
+**Respuesta:** $\boxed{\text{Indefinida};\ Q(1, 1, 1) = 12,\ Q(-1, 1, 0) = -4}$
+:::
+
+## Resumen
+
+- Una forma cuadrática es definida positiva si todos sus valores propios son positivos, definida negativa si todos son negativos e indefinida si hay de los dos signos.
+- Con algún valor propio 0, es semidefinida.
+- En $2 \times 2$, $\det(A) > 0$ y $a > 0$ dicen definida positiva; $\det(A) < 0$ dice indefinida.
+- La cónica $Q(\vec{x}) = k$ tiene sus ejes principales en las direcciones propias; con valores positivos es una elipse y con signos distintos, una hipérbola.

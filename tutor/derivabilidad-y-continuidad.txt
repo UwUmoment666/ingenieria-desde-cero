@@ -1,0 +1,160 @@
+# Derivabilidad y continuidad
+
+En esta lección aprendes la relación entre las dos propiedades más importantes de una función en un punto: ser continua y ser derivable. Una implica la otra, pero solo en un sentido. Con las derivadas laterales vas a poder decidir si una función por partes es derivable donde cambia la fórmula.
+
+## La idea
+
+Para tener tangente, una gráfica tiene que verse recta al hacer zoom. Si la gráfica salta, no hay zoom que la arregle: no es derivable. Pero una gráfica puede ser continua y aun así no verse recta de cerca: si tiene un pico, al hacer zoom sigue viéndose el pico. Y si la curva se pone vertical, la tangente existe pero su pendiente no es un número.
+
+:::analogia
+Es como una carretera. Si tiene un corte, no puedes pasar (discontinua). Si no tiene cortes pero hace una curva cerrada en ángulo, puedes pasar, pero el volante tiene que girar de golpe: no hay una sola dirección en la esquina (continua, no derivable).
+:::
+
+## Cómo se escribe
+
+### Derivable implica continua
+
+**Teorema.** Si $f$ es derivable en $a$, entonces $f$ es continua en $a$.
+
+**Por qué.** Para $h \ne 0$:
+
+$$ f(a + h) - f(a) = \frac{f(a + h) - f(a)}{h} \cdot h $$
+
+Cuando $h \to 0$, el primer factor va a $f'(a)$, un número, y el segundo va a 0. El producto va a $f'(a) \cdot 0 = 0$, así que $f(a + h) \to f(a)$: es la continuidad.
+
+Lo contrario no es cierto: hay funciones continuas que no son derivables.
+
+### Derivadas laterales
+
+Como con los límites, se puede derivar por cada lado:
+
+$$ f'_-(a) = \lim_{h \to 0^-} \frac{f(a + h) - f(a)}{h} \qquad f'_+(a) = \lim_{h \to 0^+} \frac{f(a + h) - f(a)}{h} $$
+
+$f$ es derivable en $a$ solo si las dos existen y son iguales.
+
+### Dónde falla la derivada
+
+| Caso | Qué pasa | Ejemplo |
+|---|---|---|
+| Pico | continua, laterales distintas | $\lvert x \rvert$ en 0 |
+| Salto | discontinua: no puede ser derivable | un escalón |
+| Tangente vertical | el cociente crece sin tope | $\sqrt[3]{x}$ en 0 |
+
+### En funciones por partes
+
+En el punto $a$ donde cambia la fórmula:
+
+1. Revisa la continuidad. Si falla, no es derivable y terminaste.
+2. Si es continua, deriva cada fórmula y evalúa en $a$. Si los dos números coinciden, es derivable. (Esto vale cuando cada fórmula es derivable cerca de $a$, como en los polinomios.)
+
+:::idea
+Derivable implica continua; continua no implica derivable. Una función continua deja de ser derivable en un pico (derivadas laterales distintas) o en una tangente vertical. Una discontinua nunca es derivable.
+:::
+
+## Ejemplo guiado
+
+**Enunciado.** Estudia la continuidad y la derivabilidad de $f(x) = \lvert x \rvert$ en $x = 0$.
+
+**Paso 1. Continuidad.** $\lim_{x \to 0} \lvert x \rvert = 0 = f(0)$. Es continua.
+
+**Paso 2. Lateral izquierda.** Para $h < 0$, $\lvert h \rvert = -h$: $\dfrac{\lvert h \rvert - 0}{h} = \dfrac{-h}{h} = -1$.
+
+**Paso 3. Lateral derecha.** Para $h > 0$: $\dfrac{h}{h} = 1$.
+
+**Paso 4.** $-1 \ne 1$: no es derivable en 0.
+
+![Gráfica de |x| con el pico en el origen](fig-derivabilidad-y-continuidad-01.svg)
+<!-- FIGURA:
+Tipo: gráfica, ancho 340.
+Elementos: eje x de −3 a 3 con marcas en −2, −1, 1 y 2. Eje y de −1 a 3 con marcas en 1 y 2. La función y = |x| en línea continua, de x = −3 a x = 3, con el pico en el origen. Punto marcado en (0, 0). Comprobación: pasa por (−2, 2) y (2, 2).
+Valores: las marcas de los ejes llevan sus números.
+Flechas: ninguna, salvo las puntas de los ejes.
+Etiquetas: "pendiente −1" junto al tramo izquierdo, cerca de (−2, 1.4), a su izquierda. "pendiente 1" junto al tramo derecho, cerca de (2, 1.4), a su derecha. Ejes con su letra junto a la punta.
+-->
+
+**Comprobación.** A la izquierda, $\lvert x \rvert = -x$, una recta de pendiente $-1$; a la derecha, $x$, de pendiente 1. Ningún número sirve como pendiente en el pico.
+
+**Respuesta:** $\boxed{\text{continua y no derivable en } x = 0}$, con derivadas laterales $-1$ y 1.
+
+## Errores comunes
+
+:::cuidado
+- **Pensar que continua implica derivable.** $\lvert x \rvert$ es continua en 0 y no es derivable.
+- **Comparar las derivadas de los trozos sin revisar antes la continuidad.** Si la función salta, las pendientes pueden coincidir y aun así no ser derivable.
+- **Decir que no hay tangente en $\sqrt[3]{x}$.** Sí hay: es el eje $y$. Lo que no existe es la derivada, porque una recta vertical no tiene pendiente.
+- **Usar el renglón de $x = a$ para la derivada lateral.** Cada lateral usa la fórmula de su lado, como en los límites.
+:::
+
+## En la práctica
+
+:::practica
+Los picos aparecen en modelos que cambian de régimen de golpe: un resorte que toca un tope, una tarifa que cambia de tramo. En esos puntos la razón de cambio no está definida, y los programas de cálculo numérico tienen que tratarlos aparte. Al diseñar curvas a trozos, como una rampa, se piden continuidad y derivabilidad en las uniones para que no haya ni cortes ni esquinas.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+Sea $f(x) = x^2$ si $x \le 1$, y $f(x) = 2x - 1$ si $x > 1$. ¿Es continua y derivable en $x = 1$?
+
+:::solucion
+**Paso 1. Continuidad.** $f(1) = 1$. Izquierda: $x^2 \to 1$. Derecha: $2x - 1 \to 1$. Es continua.
+
+**Paso 2. Pendientes.** La derivada de $x^2$ es $2x$, que en 1 vale 2. La de $2x - 1$ es 2.
+
+**Paso 3.** Coinciden: es derivable, con $f'(1) = 2$.
+
+**Comprobación.** La recta $2x - 1$ es justo la tangente a $x^2$ en $(1, 1)$, que viste en "Recta tangente y razón de cambio".
+
+**Respuesta:** $\boxed{\text{continua y derivable},\ f'(1) = 2}$
+:::
+
+### Ejercicio 2 (nivel 2)
+
+Muestra que $f(x) = \sqrt[3]{x}$ no es derivable en $x = 0$ y di cómo es su tangente ahí.
+
+:::solucion
+**Paso 1. Cociente.** $\dfrac{\sqrt[3]{h} - 0}{h} = \dfrac{h^{1/3}}{h} = \dfrac{1}{h^{2/3}}$.
+
+**Paso 2.** $h^{2/3} = \left(\sqrt[3]{h}\right)^2$ es positivo y va a 0 por los dos lados. El cociente crece sin tope: $\infty$. No es derivable.
+
+**Paso 3. La tangente.** Las secantes se ponen cada vez más empinadas: la tangente es la recta vertical $x = 0$, el eje $y$.
+
+![Gráfica de la raíz cúbica, vertical en el origen](fig-derivabilidad-y-continuidad-02.svg)
+<!-- FIGURA:
+Tipo: gráfica, ancho 340.
+Elementos: eje x de −8 a 8 con marcas en −8, −4, 4 y 8. Eje y de −2.5 a 2.5 con marcas en −2, −1, 1 y 2. La curva y = ∛x en línea continua, de x = −8 a x = 8, vertical en el origen. Punto marcado en (0, 0). Comprobación: pasa por (−8, −2), (−1, −1), (1, 1) y (8, 2).
+Valores: las marcas de los ejes llevan sus números.
+Flechas: ninguna, salvo las puntas de los ejes.
+Etiquetas: "y = ∛x" junto a la curva, cerca de (6, 2.2). Ejes con su letra junto a la punta.
+-->
+
+**Comprobación.** Con $h = 0.001$: $\dfrac{0.1}{0.001} = 100$; con $h = 10^{-6}$: $\dfrac{0.01}{10^{-6}} = 10^4$.
+
+**Respuesta:** $\boxed{\text{no es derivable en } 0}$; la tangente es la recta vertical $x = 0$.
+:::
+
+### Ejercicio 3 (nivel 3)
+
+Halla $a$ y $b$ para que sea derivable en $x = 2$:
+
+$$ f(x) = \begin{cases} x^2 & \text{si } x \le 2 \\ ax + b & \text{si } x > 2 \end{cases} $$
+
+:::solucion
+**Paso 1. Continuidad.** Izquierda y $f(2)$: 4. Derecha: $2a + b$. Primera ecuación: $2a + b = 4$.
+
+**Paso 2. Pendientes.** Izquierda: $2x$ en 2 da 4. Derecha: $a$. Segunda ecuación: $a = 4$.
+
+**Paso 3.** $b = 4 - 2 \cdot 4 = -4$.
+
+**Comprobación.** $4x - 4$ es la tangente a $x^2$ en $(2, 4)$: pasa por $(2, 4)$ y tiene pendiente 4.
+
+**Respuesta:** $\boxed{a = 4,\ b = -4}$
+:::
+
+## Resumen
+
+- Derivable en $a$ implica continua en $a$; al revés no.
+- Las derivadas laterales tienen que existir y coincidir.
+- No hay derivada en picos, en saltos ni en tangentes verticales.
+- En una función por partes: primero continuidad, después las pendientes de cada lado.

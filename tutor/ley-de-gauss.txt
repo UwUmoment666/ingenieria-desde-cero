@@ -1,0 +1,169 @@
+# Ley de Gauss
+
+En esta lección aprendes una de las leyes centrales del electromagnetismo: la que relaciona el campo que sale de una superficie cerrada con la carga que hay dentro. En la lección siguiente la usas para calcular campos en tres líneas.
+
+## La idea
+
+Las líneas de campo salen de las cargas positivas. Imagina una carga encerrada en una bolsa. Todas sus líneas de campo tienen que atravesar la bolsa para salir, sea la bolsa grande o pequeña, redonda o arrugada. Lo que cruza la bolsa no depende de su forma: depende solo de la carga que hay dentro.
+
+:::analogia
+Piensa en un aspersor de jardín encerrado dentro de una carpa. Toda el agua que sale del aspersor termina mojando la tela de la carpa, sea la carpa grande o pequeña, alta o baja. Si quieres saber cuánta agua sale del aspersor, basta con medir cuánta atraviesa la tela. Y una manguera que pasa de largo por fuera, entrando por un lado y saliendo por el otro, no suma nada.
+:::
+
+Las cargas de fuera de la bolsa hacen lo mismo que la manguera: sus líneas entran por un lado y salen por el otro. Lo que entra cuenta negativo y lo que sale, positivo, así que se cancelan.
+
+## Cómo se escribe
+
+### La ley
+
+En la lección "Superficies orientadas y flujo de un campo vectorial" de Cálculo vectorial viste el flujo de un campo por una superficie cerrada, con la normal hacia fuera. Para el campo eléctrico, la **ley de Gauss** dice:
+
+$$ \oint_S \vec{E} \cdot d\vec{S} = \frac{Q_{\text{enc}}}{\varepsilon_0} $$
+
+- $\oint_S \vec{E} \cdot d\vec{S}$ es el flujo de $\vec{E}$ por la superficie cerrada $S$. Se mide en V·m (voltios metro), porque es campo por área.
+- $Q_{\text{enc}}$ es la carga encerrada: la suma, con su signo, de todas las cargas que están dentro de la superficie.
+- $\varepsilon_0 = 8.854 \times 10^{-12}\ \text{F/m}$.
+
+Las cargas de fuera no aparecen. Sí cambian el campo en cada punto de la superficie, pero su flujo total es cero.
+
+### Por qué funciona
+
+Mira el caso más simple: una carga puntual $Q$ en el centro de una esfera de radio $r$. En toda la esfera el campo vale $\dfrac{1}{4\pi\varepsilon_0} \cdot \dfrac{Q}{r^2}$ y apunta hacia fuera, igual que la normal. El flujo es el campo por el área de la esfera, $4\pi r^2$:
+
+$$ \oint_S \vec{E} \cdot d\vec{S} = \frac{1}{4\pi\varepsilon_0} \cdot \frac{Q}{r^2} \cdot 4\pi r^2 = \frac{Q}{\varepsilon_0} $$
+
+El radio se fue. El campo baja con $\dfrac{1}{r^2}$ y el área sube con $r^2$, y las dos cosas se compensan justo. Por eso cualquier esfera da el mismo flujo, y como las mismas líneas cruzan cualquier otra superficie que encierre la carga, cualquier forma da el mismo flujo.
+
+![Una carga y dos superficies cerradas distintas que la encierran](fig-ley-de-gauss-01.svg)
+<!-- FIGURA:
+Tipo: ilustración. Una carga, sus líneas de campo y dos superficies cerradas que la encierran, vistas en corte.
+Elementos: una carga con el signo + dentro de un círculo pequeño, en el centro de la figura. Ocho líneas de campo rectas de línea continua que salen del borde de la carga hacia fuera, repartidas cada 45 grados, hasta el borde de la figura, cada una con una punta de flecha cerca de su extremo exterior, alejándose de la carga. Un círculo de línea punteada con centro en la carga, de radio igual a un cuarto del ancho de la figura. Una curva cerrada de línea punteada, irregular, como una papa, que rodea al círculo sin tocarlo, más cerca de él por la izquierda y más lejos por la derecha. La separación más pequeña entre las dos es de un octavo del radio del círculo. Cada línea de campo cruza una vez el círculo y una vez la curva irregular.
+Valores: ninguno.
+Flechas: ninguna flecha de corriente. Las puntas de las líneas de campo, ya dichas.
+Etiquetas: junto al círculo, abajo a la izquierda, por dentro de la curva irregular, "S_1", con el 1 como subíndice. Junto a la curva irregular, arriba a la derecha, por fuera, "S_2", con el 2 como subíndice.
+-->
+
+![Una carga fuera de una superficie cerrada](fig-ley-de-gauss-02.svg)
+<!-- FIGURA:
+Tipo: ilustración. Una superficie cerrada vista en corte y una carga fuera de ella.
+Elementos: un círculo de línea punteada en la mitad derecha de la figura, de radio igual a un quinto del ancho de la figura. Una carga con el signo + dentro de un círculo pequeño, en la mitad izquierda de la figura, a la altura del centro del círculo punteado. Cinco líneas de campo de línea continua que salen de la carga hacia la derecha en abanico: la del centro es horizontal y las otras se abren un poco hacia arriba y hacia abajo. Tres de ellas, la del centro y las dos más cercanas, atraviesan el círculo punteado: entran por su lado izquierdo y salen por su lado derecho. Las dos de los extremos pasan por encima y por debajo del círculo sin tocarlo. Cada línea lleva una punta de flecha antes del círculo y otra después, apuntando hacia la derecha. Las dos puntas por línea son a propósito, para leer dónde entra y dónde sale; no se cambian por una sola a media línea.
+Valores: ninguno.
+Flechas: ninguna flecha de corriente. Las puntas de las líneas de campo, ya dichas.
+Etiquetas: junto al punto donde la línea del centro entra al círculo, a su izquierda, arriba, el texto "entra". Junto al punto donde sale, a su derecha, arriba, el texto "sale". Debajo del círculo, el texto "Q_enc = 0", con "enc" como subíndice.
+-->
+
+:::idea
+El flujo de $\vec{E}$ por cualquier superficie cerrada es la carga encerrada entre $\varepsilon_0$: $\oint_S \vec{E} \cdot d\vec{S} = \dfrac{Q_{\text{enc}}}{\varepsilon_0}$. No depende de la forma de la superficie ni de las cargas que quedan fuera.
+:::
+
+## Ejemplo guiado
+
+### Ejemplo 1. Una carga dentro
+
+**Enunciado.** Una carga de 3 nC está dentro de una superficie cerrada. Calcula el flujo de $\vec{E}$ por la superficie.
+
+**Paso 1. Identifica la carga encerrada.** $Q_{\text{enc}} = 3 \times 10^{-9}\ \text{C}$.
+
+**Paso 2. Usa la ley de Gauss.**
+
+$$ \oint_S \vec{E} \cdot d\vec{S} = \frac{3 \times 10^{-9}}{8.854 \times 10^{-12}}\ \text{V·m} \approx 338.8\ \text{V·m} \approx 339\ \text{V·m} $$
+
+**Comprobación.** Con una esfera de 1 m de radio centrada en la carga: el campo vale $8.988 \times 10^{9} \cdot 3 \times 10^{-9}\ \text{V/m} \approx 26.96\ \text{V/m}$ y el área es $4\pi\ \text{m}^2 \approx 12.57\ \text{m}^2$. Su producto es 338.8 V·m. Coincide.
+
+**Respuesta:** $\boxed{339\ \text{V·m}}$
+
+### Ejemplo 2. Cargas dentro y fuera
+
+**Enunciado.** Dentro de una superficie cerrada hay una carga de 5 nC y otra de −2 nC. Fuera hay una de 7 nC. Calcula el flujo de $\vec{E}$ por la superficie.
+
+**Paso 1. Suma las cargas de dentro, con su signo.** La de fuera no cuenta.
+
+$$ Q_{\text{enc}} = 5\ \text{nC} - 2\ \text{nC} = 3\ \text{nC} $$
+
+**Paso 2. Usa la ley de Gauss.** Es la misma carga encerrada del ejemplo 1.
+
+$$ \oint_S \vec{E} \cdot d\vec{S} = \frac{3 \times 10^{-9}}{8.854 \times 10^{-12}}\ \text{V·m} \approx 339\ \text{V·m} $$
+
+**Comprobación.** La carga de 7 nC sí cambia el campo en cada punto de la superficie, pero sus líneas entran y salen, y su flujo total es cero. Por eso el resultado es el mismo del ejemplo 1.
+
+**Respuesta:** $\boxed{339\ \text{V·m}}$
+
+## Errores comunes
+
+:::cuidado
+- **Contar las cargas de fuera.** Solo entra $Q_{\text{enc}}$. Las de fuera cambian el campo, no el flujo total.
+- **Olvidar el signo de las cargas.** La carga encerrada es la suma con signo. Una carga positiva y una negativa iguales dentro dan flujo cero.
+- **Pensar que flujo cero quiere decir campo cero.** Si la carga encerrada es cero, el flujo total es cero, pero el campo en la superficie puede no serlo: puede entrar por un lado y salir por otro.
+- **Usar la ley con una superficie abierta.** La ley de Gauss vale solo para superficies cerradas, que encierran un volumen.
+:::
+
+## En la práctica
+
+:::practica
+La ley de Gauss sirve en dos sentidos. Si conoces la carga, te dice cuánto campo sale. Si mides el campo alrededor de un objeto, te dice cuánta carga tiene dentro, sin abrirlo.
+
+Su uso más fuerte es el de la lección siguiente: cuando la forma tiene simetría, la ley de Gauss da el campo en un par de líneas, sin integrar trocito por trocito.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+Una carga de 8 nC está dentro de una superficie cerrada. Calcula el flujo de $\vec{E}$ por ella.
+
+:::solucion
+**Paso 1.** La carga encerrada sin prefijo es $8 \times 10^{-9}\ \text{C}$.
+
+**Paso 2.** Usa la ley de Gauss.
+
+$$ \oint_S \vec{E} \cdot d\vec{S} = \frac{8 \times 10^{-9}}{8.854 \times 10^{-12}}\ \text{V·m} \approx 903.5\ \text{V·m} \approx 904\ \text{V·m} $$
+
+**Comprobación.** Es 8/3 del flujo del ejemplo 1: $338.8 \cdot \dfrac{8}{3} \approx 903.5$. Coincide.
+
+**Respuesta:** $\boxed{904\ \text{V·m}}$
+:::
+
+### Ejercicio 2 (nivel 2)
+
+Se mide que el flujo de $\vec{E}$ por una superficie cerrada es de 1.5 kV·m. ¿Cuánta carga encierra?
+
+:::solucion
+**Paso 1.** Despeja la carga de la ley de Gauss.
+
+$$ Q_{\text{enc}} = \varepsilon_0 \cdot \oint_S \vec{E} \cdot d\vec{S} $$
+
+**Paso 2.** Sustituye sin prefijos: 1500 V·m.
+
+$$ Q_{\text{enc}} = 8.854 \times 10^{-12} \cdot 1500\ \text{C} \approx 1.328 \times 10^{-8}\ \text{C} \approx 13.3\ \text{nC} $$
+
+**Comprobación.** Con 13.28 nC: $\dfrac{1.328 \times 10^{-8}}{8.854 \times 10^{-12}}\ \text{V·m} \approx 1500\ \text{V·m}$.
+
+**Respuesta:** $\boxed{Q_{\text{enc}} = 13.3\ \text{nC}}$
+:::
+
+### Ejercicio 3 (nivel 3)
+
+Una carga de 6 nC está en el centro de un cubo. Calcula el flujo de $\vec{E}$ por una sola cara del cubo.
+
+:::solucion
+**Paso 1.** Calcula el flujo por todo el cubo, que es una superficie cerrada.
+
+$$ \oint_S \vec{E} \cdot d\vec{S} = \frac{6 \times 10^{-9}}{8.854 \times 10^{-12}}\ \text{V·m} \approx 677.7\ \text{V·m} $$
+
+**Paso 2.** Usa la simetría. La carga está en el centro, así que el cubo se ve igual desde la carga hacia cualquiera de sus seis caras. Las seis caras reciben el mismo flujo.
+
+**Paso 3.** Divide entre seis.
+
+$$ \frac{677.7}{6}\ \text{V·m} \approx 112.9\ \text{V·m} \approx 113\ \text{V·m} $$
+
+**Comprobación.** Sin la ley de Gauss, habría que integrar el campo de la carga sobre un cuadrado, con un ángulo distinto en cada punto. La simetría lo evita. Seis caras por 112.9 V·m vuelven a dar 677.7 V·m.
+
+**Respuesta:** $\boxed{113\ \text{V·m}}$
+:::
+
+## Resumen
+
+- La ley de Gauss: $\oint_S \vec{E} \cdot d\vec{S} = \dfrac{Q_{\text{enc}}}{\varepsilon_0}$, para cualquier superficie cerrada.
+- El flujo de $\vec{E}$ se mide en V·m.
+- Solo cuenta la carga encerrada, con su signo. Las cargas de fuera cambian el campo pero no el flujo total.
+- El flujo no depende de la forma de la superficie: las mismas líneas de campo cruzan cualquier superficie que encierre la carga.

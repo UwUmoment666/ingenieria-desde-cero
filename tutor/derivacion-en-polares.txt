@@ -1,0 +1,178 @@
+# Derivación en coordenadas polares
+
+En esta lección aprendes a hallar la pendiente de la tangente a una curva escrita en polares, como la cardioide. No hace falta pasarla a cartesianas: basta verla como una curva paramétrica cuyo parámetro es el ángulo.
+
+## La idea
+
+En "Coordenadas polares" viste que una curva $r = r(\theta)$ es una paramétrica: el ángulo $\theta$ hace el papel de $t$. En "Derivación paramétrica" aprendiste a hallar la pendiente de una paramétrica dividiendo dos derivadas. Esta lección junta las dos cosas.
+
+:::analogia
+Piensa en el foco de un faro que gira. El ángulo avanza, y la distancia hasta donde llega la luz cambia según la costa. La forma de la costa sale de cómo cambian a la vez el ángulo y la distancia, igual que la pendiente de una paramétrica sale de cómo cambian $x$ y $y$ con $t$.
+:::
+
+## Cómo se escribe
+
+La curva $r = r(\theta)$ es la paramétrica
+
+$$ x = r\cos\theta, \qquad y = r\sin\theta $$
+
+donde $r$ depende de $\theta$. Se deriva cada una respecto de $\theta$ con la regla del producto:
+
+$$ \frac{dx}{d\theta} = \frac{dr}{d\theta}\cos\theta - r\sin\theta, \qquad \frac{dy}{d\theta} = \frac{dr}{d\theta}\sin\theta + r\cos\theta $$
+
+Y la pendiente es el cociente, como en cualquier paramétrica:
+
+$$ \frac{dy}{dx} = \frac{\dfrac{dr}{d\theta}\sin\theta + r\cos\theta}{\dfrac{dr}{d\theta}\cos\theta - r\sin\theta} \qquad \text{donde el denominador no es } 0 $$
+
+No hace falta memorizarla: basta recordar $x = r\cos\theta$, $y = r\sin\theta$ y derivar.
+
+### Tangentes horizontales y verticales
+
+- **Horizontal:** $\dfrac{dy}{d\theta} = 0$ y $\dfrac{dx}{d\theta} \ne 0$.
+- **Vertical:** $\dfrac{dx}{d\theta} = 0$ y $\dfrac{dy}{d\theta} \ne 0$.
+- Si las dos son 0, la fórmula no decide. En las curvas que pasan por el polo esto suele ocurrir justo ahí.
+
+:::idea
+Una curva polar $r = r(\theta)$ es la paramétrica $x = r\cos\theta$, $y = r\sin\theta$. Se derivan las dos respecto de $\theta$ con la regla del producto, y $\dfrac{dy}{dx}$ es el cociente $\dfrac{dy/d\theta}{dx/d\theta}$.
+:::
+
+## Ejemplo guiado
+
+**Enunciado.** Halla la pendiente de la tangente a la cardioide $r = 1 + \cos\theta$ en $\theta = \dfrac{\pi}{2}$, y la ecuación de esa tangente.
+
+**Paso 1. Datos en el punto.** $r = 1 + \cos\dfrac{\pi}{2} = 1$ y $\dfrac{dr}{d\theta} = -\sin\theta = -1$. Con $\cos\dfrac{\pi}{2} = 0$ y $\sin\dfrac{\pi}{2} = 1$.
+
+**Paso 2. Numerador.** $\dfrac{dy}{d\theta} = (-1)(1) + (1)(0) = -1$.
+
+**Paso 3. Denominador.** $\dfrac{dx}{d\theta} = (-1)(0) - (1)(1) = -1$.
+
+**Paso 4. Pendiente.** $\dfrac{dy}{dx} = \dfrac{-1}{-1} = 1$.
+
+**Paso 5. Tangente.** El punto es $x = 1 \cdot 0 = 0$, $y = 1 \cdot 1 = 1$, es decir, $(0, 1)$. La recta es $y - 1 = 1 \cdot (x - 0)$: $y = x + 1$.
+
+![La cardioide r = 1 + cos θ con su tangente en (0, 1)](fig-derivacion-en-polares-01.svg)
+<!-- FIGURA:
+Tipo: gráfica, ancho 340, con la misma escala en los dos ejes.
+Elementos: eje x de −1.5 a 2.5 con marcas en −1, 1 y 2. Eje y de −1.5 a 2 con marcas en −1 y 1. La cardioide x = (1 + cos θ)cos θ, y = (1 + cos θ)sin θ, con θ de 0 a 2π, en línea continua: pasa por (2, 0), (0, 1), (0, 0) y (0, −1), con una punta en el origen que apunta hacia la derecha. La tangente y = x + 1 en línea discontinua, de x = −1.2 a x = 0.8. Punto marcado en (0, 1).
+Valores: las marcas de los ejes llevan sus números.
+Flechas: solo las puntas de los ejes.
+Etiquetas: "(0, 1)" a la derecha del punto, a su misma altura. "y = x + 1" junto al extremo superior de la tangente, a su derecha. Ejes con su letra junto a la punta.
+-->
+
+**Comprobación.** Con $\theta = \dfrac{\pi}{2} + 0.001$: $r \approx 0.999$, $x \approx -0.000999$ y $y \approx 0.998999$. Cociente: $\dfrac{0.998999 - 1}{-0.000999 - 0} \approx 1.002$, cerca de 1.
+
+**Respuesta:** pendiente $\boxed{1}$; tangente $\boxed{y = x + 1}$
+
+## Errores comunes
+
+:::cuidado
+- **Tomar $\dfrac{dr}{d\theta}$ como la pendiente.** $\dfrac{dr}{d\theta}$ dice cómo cambia la distancia al polo, no cuánto sube la curva por cada paso a la derecha.
+- **Olvidar la regla del producto.** En $x = r\cos\theta$, $r$ también depende de $\theta$.
+- **Evaluar con $\theta$ en grados.** Todo va en radianes.
+- **Dar un punto con $(r, \theta)$ en la ecuación de la tangente.** La recta se escribe en $x$ y $y$: primero se pasa el punto a cartesianas.
+:::
+
+## En la práctica
+
+:::practica
+En el diseño de levas, piezas que giran y empujan una varilla, el borde se describe en polares: para cada ángulo, la distancia al eje. La pendiente del borde dice con qué inclinación empuja la leva en cada momento, y una pendiente brusca significa golpes y desgaste.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+Halla la pendiente de la tangente al círculo $r = 2$ en $\theta = \dfrac{\pi}{4}$.
+
+:::solucion
+**Paso 1.** $r = 2$ y $\dfrac{dr}{d\theta} = 0$.
+
+**Paso 2.** $\dfrac{dy}{d\theta} = 0 + 2\cos\dfrac{\pi}{4} = \sqrt{2}$ y $\dfrac{dx}{d\theta} = 0 - 2\sin\dfrac{\pi}{4} = -\sqrt{2}$.
+
+**Paso 3.** $\dfrac{dy}{dx} = \dfrac{\sqrt{2}}{-\sqrt{2}} = -1$.
+
+**Comprobación.** El punto es $(\sqrt{2}, \sqrt{2})$ y el radio hasta él tiene pendiente 1. La tangente a un círculo es perpendicular al radio: $1 \cdot (-1) = -1$.
+
+**Respuesta:** $\boxed{-1}$
+:::
+
+### Ejercicio 2 (nivel 2)
+
+Halla la pendiente de la tangente a $r = 4\cos\theta$ en $\theta = \dfrac{\pi}{6}$.
+
+:::solucion
+**Paso 1.** $r = 4 \cdot \dfrac{\sqrt{3}}{2} = 2\sqrt{3}$ y $\dfrac{dr}{d\theta} = -4\sin\dfrac{\pi}{6} = -2$.
+
+**Paso 2. Numerador.** $(-2)\left(\dfrac{1}{2}\right) + 2\sqrt{3} \cdot \dfrac{\sqrt{3}}{2} = -1 + 3 = 2$.
+
+**Paso 3. Denominador.** $(-2)\left(\dfrac{\sqrt{3}}{2}\right) - 2\sqrt{3} \cdot \dfrac{1}{2} = -\sqrt{3} - \sqrt{3} = -2\sqrt{3}$.
+
+**Paso 4.** $\dfrac{dy}{dx} = \dfrac{2}{-2\sqrt{3}} = -\dfrac{1}{\sqrt{3}} = -\dfrac{\sqrt{3}}{3}$.
+
+**Comprobación.** La curva es el círculo de centro $(2, 0)$. El punto es $(3, \sqrt{3})$ y el radio desde el centro tiene pendiente $\dfrac{\sqrt{3}}{1} = \sqrt{3}$; la perpendicular tiene pendiente $-\dfrac{1}{\sqrt{3}} \approx -0.577$.
+
+**Respuesta:** $\boxed{-\dfrac{\sqrt{3}}{3}}$
+:::
+
+### Ejercicio 3 (nivel 2)
+
+Halla la pendiente de la tangente a la espiral $r = \theta$ en $\theta = \dfrac{\pi}{2}$.
+
+:::solucion
+**Paso 1.** $r = \dfrac{\pi}{2}$ y $\dfrac{dr}{d\theta} = 1$.
+
+**Paso 2. Numerador.** $1 \cdot 1 + \dfrac{\pi}{2} \cdot 0 = 1$.
+
+**Paso 3. Denominador.** $1 \cdot 0 - \dfrac{\pi}{2} \cdot 1 = -\dfrac{\pi}{2}$.
+
+**Paso 4.** $\dfrac{dy}{dx} = \dfrac{1}{-\pi/2} = -\dfrac{2}{\pi}$.
+
+**Comprobación.** $-\dfrac{2}{\pi} \approx -0.637$. El punto es $\left(0, \dfrac{\pi}{2}\right)$. Con $\theta = \dfrac{\pi}{2} + 0.001$: $x \approx -0.001572$ y $y \approx 1.571796$. Cociente: $\dfrac{0.000999}{-0.001572} \approx -0.636$.
+
+**Respuesta:** $\boxed{-\dfrac{2}{\pi}}$
+:::
+
+### Ejercicio 4 (nivel 2)
+
+Halla la pendiente de la tangente a $r = e^\theta$ en $\theta = 0$.
+
+:::solucion
+**Paso 1.** $r = e^0 = 1$ y $\dfrac{dr}{d\theta} = e^\theta = 1$.
+
+**Paso 2. Numerador.** $1 \cdot 0 + 1 \cdot 1 = 1$.
+
+**Paso 3. Denominador.** $1 \cdot 1 - 1 \cdot 0 = 1$.
+
+**Paso 4.** $\dfrac{dy}{dx} = 1$.
+
+**Comprobación.** El punto es $(1, 0)$. Con $\theta = 0.001$: $x \approx 1.0010$ y $y \approx 0.0010$, una subida igual al avance.
+
+**Respuesta:** $\boxed{1}$
+:::
+
+### Ejercicio 5 (nivel 3)
+
+Halla los ángulos $\theta$ de $[0, 2\pi)$ donde la cardioide $r = 1 + \cos\theta$ tiene tangente horizontal, fuera del polo.
+
+:::solucion
+**Paso 1. $\dfrac{dy}{d\theta}$.** Con $\dfrac{dr}{d\theta} = -\sin\theta$:
+
+$$ \frac{dy}{d\theta} = -\sin^2\theta + (1 + \cos\theta)\cos\theta = \cos^2\theta - \sin^2\theta + \cos\theta $$
+
+**Paso 2. Solo coseno.** Con $\sin^2\theta = 1 - \cos^2\theta$: $\dfrac{dy}{d\theta} = 2\cos^2\theta + \cos\theta - 1 = (2\cos\theta - 1)(\cos\theta + 1)$.
+
+**Paso 3. Igualar a 0.** $\cos\theta = \dfrac{1}{2}$ da $\theta = \dfrac{\pi}{3}$ y $\dfrac{5\pi}{3}$. $\cos\theta = -1$ da $\theta = \pi$.
+
+**Paso 4. Revisar $\dfrac{dx}{d\theta}$.** $\dfrac{dx}{d\theta} = -\sin\theta\cos\theta - (1 + \cos\theta)\sin\theta$. En $\dfrac{\pi}{3}$ vale $-\dfrac{\sqrt{3}}{4} - \dfrac{3\sqrt{3}}{4} = -\sqrt{3}$, y en $\dfrac{5\pi}{3}$, $\sqrt{3}$: no son 0. En $\pi$ vale 0: las dos derivadas son 0 y la fórmula no decide. Ese punto es el polo, la punta de la cardioide, que se estudia aparte y queda fuera de lo pedido.
+
+**Comprobación.** En $\theta = \dfrac{\pi}{3}$, $r = \dfrac{3}{2}$ y el punto es $\left(\dfrac{3}{4}, \dfrac{3\sqrt{3}}{4}\right) \approx (0.75, 1.299)$, el punto más alto de la cardioide.
+
+**Respuesta:** $\boxed{\theta = \dfrac{\pi}{3} \text{ y } \theta = \dfrac{5\pi}{3}}$
+:::
+
+## Resumen
+
+- Una curva polar $r = r(\theta)$ es la paramétrica $x = r\cos\theta$, $y = r\sin\theta$.
+- $\dfrac{dx}{d\theta}$ y $\dfrac{dy}{d\theta}$ salen con la regla del producto, porque $r$ depende de $\theta$.
+- $\dfrac{dy}{dx} = \dfrac{dy/d\theta}{dx/d\theta}$.
+- Tangente horizontal donde $\dfrac{dy}{d\theta} = 0$ y $\dfrac{dx}{d\theta} \ne 0$; si las dos son 0, el punto se estudia aparte.

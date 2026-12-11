@@ -1,0 +1,168 @@
+# Mínimos cuadrados
+
+En esta lección aprendes qué hacer cuando un sistema $A\vec{x} = \vec{b}$ no tiene solución: buscar el $\vec{x}$ que deja $A\vec{x}$ lo más cerca posible de $\vec{b}$. Así se ajusta una recta a datos de laboratorio.
+
+## La idea
+
+Mides tres puntos que deberían caer en una recta, pero por los errores de medición no caen. Ninguna recta pasa por los tres, así que el sistema que pide "la recta pasa por los tres puntos" no tiene solución.
+
+Lo razonable es buscar la recta que pase lo más cerca posible de todos. Eso es una proyección: $A\vec{x}$ recorre el espacio columna $C(A)$, y el punto de $C(A)$ más cercano a $\vec{b}$ es $\operatorname{proy}_{C(A)} \vec{b}$.
+
+## Cómo se escribe
+
+Una **solución de mínimos cuadrados** de $A\vec{x} = \vec{b}$ es un $\hat{\vec{x}}$ (se lee "x sombrero") que hace lo más pequeña posible la distancia $\lVert \vec{b} - A\hat{\vec{x}} \rVert$.
+
+En el mejor $\hat{\vec{x}}$, el resto $\vec{b} - A\hat{\vec{x}}$ es perpendicular a $C(A)$, es decir, a cada columna de $A$. Eso es $A^T(\vec{b} - A\hat{\vec{x}}) = \vec{0}$, que se ordena en las **ecuaciones normales**:
+
+$$ A^T A\,\hat{\vec{x}} = A^T \vec{b} $$
+
+Si las columnas de $A$ son independientes, $A^T A$ es invertible y hay un solo $\hat{\vec{x}}$. El nombre viene de que se hace mínima la suma de los cuadrados de las componentes del resto.
+
+**Ajustar una recta.** Para los puntos $(t_1, y_1), \dots, (t_m, y_m)$ y la recta $y = c_0 + c_1 t$:
+
+$$ A = \begin{bmatrix} 1 & t_1 \\ \vdots & \vdots \\ 1 & t_m \end{bmatrix}, \quad \hat{\vec{x}} = \begin{bmatrix} c_0 \\ c_1 \end{bmatrix}, \quad \vec{b} = \begin{bmatrix} y_1 \\ \vdots \\ y_m \end{bmatrix} $$
+
+Para una parábola $y = c_0 + c_1 t + c_2 t^2$ se añade una columna con los $t_i^2$.
+
+![Tres puntos medidos, la recta de mínimos cuadrados y las distancias verticales de cada punto a la recta](fig-minimos-cuadrados-01.svg)
+
+<!-- FIGURA:
+Tipo: gráfica, ancho 340. Ejes t (horizontal) e y que se cruzan en el origen, de −0.5 a 2.5 en t y de −0.5 a 5 en y, misma escala, sin unidad; marcas en los enteros, con números.
+Elementos: tres puntos rellenos en (0, 1), (1, 2) y (2, 4). La recta y = 5/6 + 1.5t en línea continua, de t = −0.5 a t = 2.5. Tres segmentos verticales en línea discontinua, uno por punto, del punto a la recta: de (0, 1) a (0, 5/6), de (1, 2) a (1, 7/3) y de (2, 4) a (2, 23/6).
+Valores: ninguno.
+Flechas: ninguna.
+Etiquetas: rótulo "y = 5/6 + 1.5t" junto al extremo derecho de la recta, por debajo de ella. Letras t e y junto a los extremos de los ejes.
+-->
+
+:::idea
+Si $A\vec{x} = \vec{b}$ no tiene solución, resuelve $A^T A\,\hat{\vec{x}} = A^T \vec{b}$. Ese $\hat{\vec{x}}$ deja $A\hat{\vec{x}}$ lo más cerca posible de $\vec{b}$.
+:::
+
+## Ejemplo guiado
+
+### Ejemplo 1. La recta de la figura
+
+**Enunciado.** Ajusta una recta $y = c_0 + c_1 t$ a los puntos $(0, 1)$, $(1, 2)$ y $(2, 4)$.
+
+**Paso 1.** $A = \begin{bmatrix} 1 & 0 \\ 1 & 1 \\ 1 & 2 \end{bmatrix}$ y $\vec{b} = (1, 2, 4)$.
+
+**Paso 2.** $A^T A = \begin{bmatrix} 3 & 3 \\ 3 & 5 \end{bmatrix}$ y $A^T \vec{b} = (1 + 2 + 4,\ 0 + 2 + 8) = (7, 10)$.
+
+**Paso 3.** $3c_0 + 3c_1 = 7$ y $3c_0 + 5c_1 = 10$. Restando, $2c_1 = 3$, así que $c_1 = \frac{3}{2}$ y $c_0 = \frac{7 - 9/2}{3} = \frac{5}{6}$.
+
+**Comprobación.** Los restos son $1 - \frac{5}{6} = \frac{1}{6}$, $2 - \frac{7}{3} = -\frac{1}{3}$ y $4 - \frac{23}{6} = \frac{1}{6}$. Son perpendiculares a las dos columnas: $\frac{1}{6} - \frac{1}{3} + \frac{1}{6} = 0$ y $0 - \frac{1}{3} + \frac{2}{6} = 0$.
+
+**Respuesta:** $\boxed{y = \tfrac{5}{6} + \tfrac{3}{2}t}$
+
+### Ejemplo 2. Un resistor en el laboratorio
+
+**Enunciado.** Supón que mides la corriente y el voltaje de un resistor: $I = 0.1$, $0.2$, $0.3$, $0.4$ A y $V = 1.1$, $1.9$, $3.2$, $3.8$ V. Por la ley de Ohm, de "Ley de Ohm y potencia eléctrica" de Física: Electricidad y magnetismo, $V = RI$: una recta que pasa por el origen. Estima $R$.
+
+**Paso 1.** Solo hay una incógnita, $R$. $A$ es la columna de las corrientes y $\vec{b}$, la de los voltajes.
+
+**Paso 2.** $A^T A = 0.01 + 0.04 + 0.09 + 0.16 = 0.30$ y $A^T \vec{b} = 0.11 + 0.38 + 0.96 + 1.52 = 2.97$.
+
+**Paso 3.** $0.30\,R = 2.97$, así que $R = 9.9\ \Omega$.
+
+**Comprobación.** Cada medición sola daría $11$, $9.5$, $10.7$ y $9.5\ \Omega$; el ajuste queda entre ellas.
+
+**Respuesta:** $\boxed{R = 9.9\ \Omega}$
+
+## Errores comunes
+
+:::cuidado
+- **Resolver $A\vec{x} = \vec{b}$ con solo algunas ecuaciones.** Tomar dos de los tres puntos da una recta que pasa exacta por esos dos y lejos del tercero. Hay que usar todas las ecuaciones a la vez, con $A^T A$.
+- **Multiplicar en el orden equivocado.** Es $A^T A$, una matriz cuadrada pequeña, no $AA^T$.
+- **Olvidar la columna de unos.** Si la recta no tiene por qué pasar por el origen, $A$ lleva una columna de unos para $c_0$. Si pasa por el origen, como en el ejemplo 2, no la lleva.
+:::
+
+## En la práctica
+
+:::practica
+La línea de tendencia que dibuja una hoja de cálculo sobre unos datos se calcula exactamente así. Lo mismo hacen los programas que calibran un sensor a partir de mediciones.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+Ajusta una recta $y = c_0 + c_1 t$ a $(1, 2)$, $(2, 3)$ y $(3, 5)$.
+
+:::solucion
+**Paso 1.** $A^T A = \begin{bmatrix} 3 & 6 \\ 6 & 14 \end{bmatrix}$ y $A^T \vec{b} = (2 + 3 + 5,\ 2 + 6 + 15) = (10, 23)$.
+
+**Paso 2.** $3c_0 + 6c_1 = 10$ y $6c_0 + 14c_1 = 23$. Restando el doble de la primera: $2c_1 = 3$, $c_1 = \frac{3}{2}$, y $c_0 = \frac{10 - 9}{3} = \frac{1}{3}$.
+
+**Comprobación.** Los restos son $2 - \frac{11}{6} = \frac{1}{6}$, $3 - \frac{10}{3} = -\frac{1}{3}$ y $5 - \frac{29}{6} = \frac{1}{6}$, que suman 0.
+
+**Respuesta:** $\boxed{y = \tfrac{1}{3} + \tfrac{3}{2}t}$
+:::
+
+### Ejercicio 2 (nivel 2)
+
+El sistema $x + y = 3$, $x - y = 1$, $x = 1$ no tiene solución. Halla su solución de mínimos cuadrados y el error $\lVert \vec{b} - A\hat{\vec{x}} \rVert$.
+
+:::solucion
+**Paso 1.** $A = \begin{bmatrix} 1 & 1 \\ 1 & -1 \\ 1 & 0 \end{bmatrix}$, $\vec{b} = (3, 1, 1)$, $A^T A = \begin{bmatrix} 3 & 0 \\ 0 & 2 \end{bmatrix}$ y $A^T \vec{b} = (5, 2)$.
+
+**Paso 2.** $3x = 5$ y $2y = 2$: $x = \frac{5}{3}$, $y = 1$.
+
+**Paso 3.** $A\hat{\vec{x}} = \left(\frac{8}{3}, \frac{2}{3}, \frac{5}{3}\right)$ y el resto es $\frac{1}{3}(1, 1, -2)$, con norma $\frac{\sqrt{6}}{3}$.
+
+**Comprobación.** Las dos primeras ecuaciones piden $x = 2$ y la tercera $x = 1$: el ajuste queda en medio, con $x = \frac{5}{3}$.
+
+**Respuesta:** $\boxed{x = \tfrac{5}{3},\ y = 1;\ \text{error } \tfrac{\sqrt{6}}{3}}$
+:::
+
+### Ejercicio 3 (nivel 2)
+
+Verdadero o falso. Justifica: si las columnas de $A$ son independientes y $A\vec{x} = \vec{b}$ sí tiene solución, la solución de mínimos cuadrados es esa misma. Prueba con $A = \begin{bmatrix} 1 & 2 \\ 0 & 1 \\ 1 & 0 \end{bmatrix}$ y $\vec{b} = (-1, -1, 1)$.
+
+:::solucion
+**Paso 1.** Si $A\vec{x} = \vec{b}$, el resto es $\vec{0}$, que no se puede achicar más. Y con columnas independientes hay un solo $\hat{\vec{x}}$.
+
+**Paso 2.** Con los datos: $A^T A = \begin{bmatrix} 2 & 2 \\ 2 & 5 \end{bmatrix}$ y $A^T \vec{b} = (0, -3)$. Con $\hat{\vec{x}} = (x, y)$: $2x + 2y = 0$ y $2x + 5y = -3$. Restando, $3y = -3$, así que $y = -1$ y $x = 1$.
+
+**Comprobación.** $A(1, -1) = (1 - 2,\ -1,\ 1) = (-1, -1, 1) = \vec{b}$: es solución exacta.
+
+**Respuesta:** $\boxed{\text{Verdadero}}$
+:::
+
+### Ejercicio 4 (nivel 2)
+
+Supón que estiras un resorte $0.01$, $0.02$ y $0.03$ m, y mides que hace falta una fuerza de $2.1$, $3.9$ y $6.0$ N. La fuerza que aplicas es $F = kx$, una recta por el origen (es el tamaño de la $F_x = -kx$ de "Fuerza de un resorte" de Física: Mecánica). Estima $k$.
+
+:::solucion
+**Paso 1.** $A^T A = 0.0001 + 0.0004 + 0.0009 = 0.0014$ y $A^T \vec{b} = 0.021 + 0.078 + 0.18 = 0.279$.
+
+**Paso 2.** $k = \frac{0.279}{0.0014} \approx 199.3$ N/m.
+
+**Comprobación.** Cada medición sola da $210$, $195$ y $200$ N/m; el ajuste queda entre ellas.
+
+**Respuesta:** $\boxed{k \approx 199\ \text{N/m}}$
+:::
+
+### Ejercicio 5 (nivel 3)
+
+Ajusta una parábola $y = c_0 + c_1 t + c_2 t^2$ a $(-1, 3)$, $(0, 1)$, $(1, 0)$ y $(2, 2)$.
+
+:::solucion
+**Paso 1.** Las columnas de $A$ son $(1, 1, 1, 1)$, $(-1, 0, 1, 2)$ y $(1, 0, 1, 4)$, y $\vec{b} = (3, 1, 0, 2)$.
+
+**Paso 2.** $A^T A = \begin{bmatrix} 4 & 2 & 6 \\ 2 & 6 & 8 \\ 6 & 8 & 18 \end{bmatrix}$ y $A^T \vec{b} = (6, 1, 11)$.
+
+**Paso 3.** Dividiendo la primera ecuación para 2: $2c_0 + c_1 + 3c_2 = 3$. Restándola de la segunda: $5c_1 + 5c_2 = -2$. Restando su triple de la tercera: $5c_1 + 9c_2 = 2$.
+
+**Paso 4.** Restando las dos últimas: $4c_2 = 4$, así que $c_2 = 1$, $c_1 = \frac{-2 - 5}{5} = -\frac{7}{5}$ y $c_0 = \frac{3 + 7/5 - 3}{2} = \frac{7}{10}$.
+
+**Comprobación.** En $t = -1, 0, 1, 2$ la parábola da $3.1$, $0.7$, $0.3$ y $1.9$. Los restos, $-0.1$, $0.3$, $-0.3$ y $0.1$, suman 0.
+
+**Respuesta:** $\boxed{y = \tfrac{7}{10} - \tfrac{7}{5}t + t^2}$
+:::
+
+## Resumen
+
+- Si $A\vec{x} = \vec{b}$ no tiene solución, la de mínimos cuadrados $\hat{\vec{x}}$ resuelve $A^T A\,\hat{\vec{x}} = A^T \vec{b}$.
+- $A\hat{\vec{x}}$ es la proyección de $\vec{b}$ sobre $C(A)$, y el resto es perpendicular a las columnas.
+- Para ajustar $y = c_0 + c_1 t$, $A$ tiene una columna de unos y otra con los $t_i$.
+- Si el sistema sí tiene solución y las columnas son independientes, mínimos cuadrados da esa misma solución.

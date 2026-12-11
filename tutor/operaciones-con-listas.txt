@@ -1,0 +1,254 @@
+# Operaciones con listas
+
+Una lista crece y se achica: llegan datos nuevos, se descartan los malos, se ordenan. En esta lección ves los métodos que hacen todo eso y las funciones que resumen una lista en un solo número, como su promedio.
+
+## La idea
+
+Las listas, como las cadenas, tienen métodos. La diferencia es que los métodos de una lista **la cambian en su lugar**: después de añadir un elemento, la misma lista tiene uno más. Además, Python trae funciones que reciben una lista y devuelven un resumen: cuántos elementos, su suma, el mayor y el menor.
+
+:::analogia
+Es como una libreta de notas de un curso: añades la nota de un estudiante nuevo, tachas la de uno que se retiró, las ordenas de menor a mayor y al final sacas el promedio. Es siempre la misma libreta.
+:::
+
+## Cómo se escribe
+
+**Métodos que cambian la lista** (cada fila parte de `x = [5, 3, 8]`):
+
+| Método | Qué hace | Con `x = [5, 3, 8]` |
+|---|---|---|
+| `append(valor)` | añade al final | `x.append(1)` deja `[5, 3, 8, 1]` |
+| `insert(i, valor)` | añade en la posición `i` | `x.insert(0, 9)` deja `[9, 5, 3, 8]` |
+| `remove(valor)` | quita la primera aparición del valor | `x.remove(3)` deja `[5, 8]` |
+| `pop()` | quita el último y lo devuelve | `x.pop()` devuelve 8 y deja `[5, 3]` |
+| `sort()` | ordena de menor a mayor | `x.sort()` deja `[3, 5, 8]` |
+
+Estos métodos, salvo `pop`, devuelven `None`, un valor especial que quiere decir "nada". Por eso no se escribe `x = x.sort()`.
+
+**Funciones y operadores que no cambian la lista:**
+
+- `len(x)`, `sum(x)`, `max(x)`, `min(x)`: largo, suma, mayor y menor.
+- `sorted(x)` devuelve una lista nueva ordenada y deja `x` igual.
+- `valor in x` da `True` si el valor está en la lista; `x.index(valor)` da su índice.
+- `x + y` une dos listas en una nueva y `x * 2` la repite.
+- `"separador".join(lista_de_cadenas)` une los elementos en una sola cadena.
+- `x[:]` es una copia de la lista entera.
+
+:::idea
+`append`, `insert`, `remove`, `pop` y `sort` cambian la lista en su lugar. `len`, `sum`, `max`, `min` y `sorted` la resumen o devuelven algo nuevo sin cambiarla. El promedio es `sum(x) / len(x)`.
+:::
+
+## Ejemplo guiado
+
+**Enunciado.** Las notas de un curso son 70, 85 y 60. Llega una nota nueva, 92, y se retira el estudiante que tenía 60. Muestra las notas ordenadas y el promedio con dos decimales.
+
+**Paso 1. Añadir y quitar.** `append(92)` añade al final y `remove(60)` quita el 60.
+
+**Paso 2. Ordenar.** `sort()` ordena la misma lista.
+
+**Paso 3. Promedio.** La suma entre la cantidad de notas. El programa completo:
+
+```python
+notas = [70, 85, 60]
+notas.append(92)
+notas.remove(60)
+notas.sort()
+promedio = sum(notas) / len(notas)
+print(notas)
+print(f"Promedio: {promedio:.2f}")
+```
+
+```salida
+[70, 85, 92]
+Promedio: 82.33
+```
+
+**Comprobación.** $70 + 85 + 92 = 247$ y $247/3 = 82.333...$, que con dos decimales es 82.33. El promedio está entre la nota menor y la mayor, como debe ser.
+
+**Respuesta:** las notas quedan `[70, 85, 92]` y el promedio es $\boxed{82.33}$.
+
+## Errores comunes
+
+:::cuidado
+- **Escribir `x = x.sort()`.** `sort` devuelve `None`, y `x` se pierde. Se escribe `x.sort()` solo, o `y = sorted(x)`.
+- **Confundir `remove` con `pop`.** `remove(3)` quita el valor 3; `pop(3)` quita el elemento de índice 3.
+- **Quitar algo que no está.** `x.remove(7)` sin un 7 en la lista da `ValueError`. Pregunta antes con `7 in x`.
+- **Creer que `y = x` copia la lista.** Las dos variables quedan apuntando a la misma lista, y un cambio en una se ve en la otra. Para copiar, `y = x[:]`. La lección "Paso de parámetros: valores y referencias" de la Unidad 3 lo explica con un dibujo.
+:::
+
+## En la práctica
+
+:::practica
+Lo que hiciste con las notas es lo que hace cualquier programa que procesa mediciones: juntar datos, descartar los malos, ordenarlos y resumirlos. `sum(x) / len(x)` es el promedio; con `max` y `min` sacas el rango. En la Unidad 4 vas a programar tú mismo el máximo con un ciclo, para entender cómo funciona por dentro.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+¿Qué muestra este programa?
+
+```python
+componentes = ["R1", "R2"]
+componentes.insert(1, "C1")
+componentes.append("L1")
+print(componentes)
+print(len(componentes))
+```
+
+:::solucion
+**Paso 1.** `insert(1, "C1")` pone `C1` en la posición 1 y corre `R2` a la 2: `['R1', 'C1', 'R2']`.
+
+**Paso 2.** `append("L1")` lo añade al final.
+
+**Comprobación.** Empezó con 2 elementos y se añadieron 2: quedan 4.
+
+**Respuesta:**
+
+```salida
+['R1', 'C1', 'R2', 'L1']
+4
+```
+:::
+
+### Ejercicio 2 (nivel 1)
+
+¿Qué muestra este programa?
+
+```python
+x = [5, 3, 8]
+y = sorted(x)
+print(y)
+print(x)
+print(x.sort())
+print(x)
+```
+
+:::solucion
+**Paso 1.** `sorted(x)` devuelve una lista nueva ordenada; `x` no cambia.
+
+**Paso 2.** `x.sort()` ordena `x` y devuelve `None`, que es lo que muestra el tercer `print`. Después, `x` ya está ordenada.
+
+**Comprobación.** La segunda línea muestra `x` antes de `sort` y la cuarta, después.
+
+**Respuesta:**
+
+```salida
+[3, 5, 8]
+[5, 3, 8]
+None
+[3, 5, 8]
+```
+:::
+
+### Ejercicio 3 (nivel 2)
+
+¿Qué muestra este programa?
+
+```python
+leyes = ["Ohm", "Kirchhoff", "Faraday"]
+print("Ohm" in leyes)
+print("Gauss" in leyes)
+print(leyes.index("Kirchhoff"))
+print(" - ".join(leyes))
+```
+
+:::solucion
+**Paso 1.** `"Ohm"` está en la lista: `True`. `"Gauss"` no: `False`.
+
+**Paso 2.** `"Kirchhoff"` está en el índice 1.
+
+**Paso 3.** `join` une las tres cadenas con `" - "` entre cada dos.
+
+**Comprobación.** El separador va entre elementos, no al principio ni al final.
+
+**Respuesta:**
+
+```salida
+True
+False
+1
+Ohm - Kirchhoff - Faraday
+```
+:::
+
+### Ejercicio 4 (nivel 2)
+
+Este programa debía mostrar la lista ordenada, pero muestra otra cosa. ¿Qué muestra y por qué? Corrígelo.
+
+```python
+valores = [4, 1, 3]
+valores = valores.sort()
+print(valores)
+```
+
+:::solucion
+**Paso 1.** `valores.sort()` ordena la lista, pero devuelve `None`, y ese `None` se guarda en `valores`. La lista ordenada se pierde:
+
+```salida
+None
+```
+
+**Paso 2.** Se llama a `sort` sin asignar:
+
+```python
+valores = [4, 1, 3]
+valores.sort()
+print(valores)
+```
+
+```salida
+[1, 3, 4]
+```
+
+**Comprobación.** No hay mensaje de error; el problema solo se ve mirando la salida.
+
+**Respuesta:** muestra `None` porque `sort` no devuelve la lista; se corrige con `valores.sort()` sin asignar.
+:::
+
+### Ejercicio 5 (nivel 3)
+
+Un termómetro tomó seis temperaturas, en °C: 24.5, 26.1, 23.8, 27.4, 25.3 y 22.9 (datos inventados para el ejemplo). Escribe un programa que muestre la máxima, la mínima, el promedio y el rango (máxima menos mínima), los dos últimos con un decimal. Debe mostrar:
+
+```salida
+Máxima: 27.4 °C
+Mínima: 22.9 °C
+Promedio: 25.0 °C
+Rango: 4.5 °C
+```
+
+:::solucion
+**Paso 1.** `max`, `min`, `sum` y `len` resumen la lista.
+
+**Paso 2.** El programa, con f-strings:
+
+```python
+temperaturas = [24.5, 26.1, 23.8, 27.4, 25.3, 22.9]  # °C
+maxima = max(temperaturas)
+minima = min(temperaturas)
+promedio = sum(temperaturas) / len(temperaturas)
+rango = maxima - minima
+print(f"Máxima: {maxima} °C")
+print(f"Mínima: {minima} °C")
+print(f"Promedio: {promedio:.1f} °C")
+print(f"Rango: {rango:.1f} °C")
+```
+
+```salida
+Máxima: 27.4 °C
+Mínima: 22.9 °C
+Promedio: 25.0 °C
+Rango: 4.5 °C
+```
+
+**Comprobación.** La suma es $24.5 + 26.1 + 23.8 + 27.4 + 25.3 + 22.9 = 150.0$, y $150.0/6 = 25.0$. El rango es $27.4 - 22.9 = 4.5$.
+
+**Respuesta:** el programa de arriba.
+:::
+
+## Resumen
+
+- `append`, `insert`, `remove`, `pop` y `sort` cambian la lista en su lugar y no devuelven la lista.
+- `len`, `sum`, `max` y `min` resumen una lista; el promedio es `sum(x) / len(x)`.
+- `sorted(x)` devuelve una lista nueva ordenada.
+- `in` pregunta si un valor está; `index` da su posición; `join` une cadenas.
+- `y = x` no copia la lista: para copiarla, `y = x[:]`.

@@ -1,0 +1,148 @@
+# Integrales de tangente y secante
+
+En esta lección completas la tabla con las cuatro funciones trigonométricas que faltaban, y aprendes a integrar potencias de tangente y secante. La idea es la misma de la lección anterior: guardar un factor que haga de $du$.
+
+## La idea
+
+Tangente y secante se llevan como seno y coseno: la derivada de $\tan x$ es $\sec^2 x$ y la de $\sec x$ es $\sec x\tan x$. Además, $1 + \tan^2 x = \sec^2 x$. Con esas tres piezas, casi todo producto de potencias de tangente y secante se vuelve un polinomio en $u$.
+
+:::analogia
+Es como un rompecabezas en que dos piezas encajan siempre juntas. Si en la caja hay un $\sec^2 x$, lo separas y es tu $du$ para $u = \tan x$. Si hay un $\sec x\tan x$, es tu $du$ para $u = \sec x$.
+:::
+
+## Cómo se escribe
+
+### Las cuatro integrales básicas
+
+| $f(x)$ | $\int f(x)\,dx$ |
+|---|---|
+| $\tan x$ | $-\ln\lvert\cos x\rvert + C$ |
+| $\cot x$ | $\ln\lvert\sin x\rvert + C$ |
+| $\sec x$ | $\ln\lvert\sec x + \tan x\rvert + C$ |
+| $\csc x$ | $-\ln\lvert\csc x + \cot x\rvert + C$ |
+
+La de $\tan x$ sale de $\tan x = \dfrac{\sin x}{\cos x}$ con $u = \cos x$ (ejercicio 1); la de $\cot x$, igual con $u = \sin x$. La de $\sec x$ tiene un truco, en el ejemplo; la de $\csc x$ se hace con el mismo truco.
+
+### Potencias de tangente y secante
+
+Para $\int\tan^m x\sec^n x\,dx$:
+
+- **Secante con potencia par.** Se guarda un $\sec^2 x$, el resto de secantes se pasa con $\sec^2 x = 1 + \tan^2 x$, y $u = \tan x$.
+- **Tangente con potencia impar.** Se guarda un $\sec x\tan x$, el resto de tangentes se pasa con $\tan^2 x = \sec^2 x - 1$, y $u = \sec x$.
+- **Tangente sola**, $\tan^m x$: se separa un $\tan^2 x = \sec^2 x - 1$ y se repite (ejercicios 2 y 5).
+
+:::idea
+Con potencia par de secante, guarda $\sec^2 x$ y usa $u = \tan x$. Con potencia impar de tangente, guarda $\sec x\tan x$ y usa $u = \sec x$. La identidad que lo pasa todo es $1 + \tan^2 x = \sec^2 x$.
+:::
+
+## Ejemplo guiado
+
+**Enunciado.** Calcula a) $\int\sec x\,dx$ y b) $\int\tan^2 x\sec^4 x\,dx$.
+
+**Paso 1. a), el truco.** Multiplicar arriba y abajo por $\sec x + \tan x$:
+
+$$ \int\sec x \cdot \frac{\sec x + \tan x}{\sec x + \tan x}\,dx = \int\frac{\sec^2 x + \sec x\tan x}{\sec x + \tan x}\,dx $$
+
+**Paso 2. a), cambio.** $u = \sec x + \tan x$, $du = (\sec x\tan x + \sec^2 x)\,dx$: es justo el numerador. $\int\dfrac{du}{u} = \ln\lvert u \rvert + C$.
+
+**Paso 3. b), secante par.** $\sec^4 x = \sec^2 x \cdot \sec^2 x = (1 + \tan^2 x)\sec^2 x$.
+
+**Paso 4. b), cambio.** $u = \tan x$, $du = \sec^2 x\,dx$: $\int u^2(1 + u^2)\,du = \dfrac{u^3}{3} + \dfrac{u^5}{5} + C$.
+
+**Comprobación.** a) $\dfrac{d}{dx}\left[\ln\lvert\sec x + \tan x\rvert\right] = \dfrac{\sec x\tan x + \sec^2 x}{\sec x + \tan x} = \sec x$. b) $\dfrac{d}{dx}\left[\dfrac{\tan^3 x}{3} + \dfrac{\tan^5 x}{5}\right] = (\tan^2 x + \tan^4 x)\sec^2 x = \tan^2 x(1 + \tan^2 x)\sec^2 x = \tan^2 x\sec^4 x$.
+
+**Respuesta:** a) $\boxed{\ln\lvert\sec x + \tan x\rvert + C}$; b) $\boxed{\dfrac{\tan^3 x}{3} + \dfrac{\tan^5 x}{5} + C}$
+
+## Errores comunes
+
+:::cuidado
+- **Escribir $\int\tan x\,dx = \sec^2 x$.** Eso es la derivada. La integral es $-\ln\lvert\cos x\rvert + C$.
+- **Guardar el factor equivocado.** Con secante par se guarda $\sec^2 x$; con tangente impar, $\sec x\tan x$.
+- **Olvidar el valor absoluto** en los logaritmos de la tabla.
+- **Pensar que $\ln\lvert\sec x\rvert$ es otra respuesta.** Es la misma: $-\ln\lvert\cos x\rvert = \ln\left\lvert\dfrac{1}{\cos x}\right\rvert = \ln\lvert\sec x\rvert$.
+:::
+
+## En la práctica
+
+:::practica
+La integral de $\sec x$ aparece en la proyección de Mercator, la de los mapas del mundo más comunes: la distancia de un paralelo al ecuador en el mapa es proporcional a $\int\sec\phi\,d\phi$, con $\phi$ la latitud. Por eso Groenlandia se ve tan grande en esos mapas: cerca de los polos, $\sec\phi$ crece sin tope.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+Calcula $\int\tan x\,dx$.
+
+:::solucion
+**Paso 1.** $\tan x = \dfrac{\sin x}{\cos x}$. Con $u = \cos x$, $du = -\sin x\,dx$.
+
+**Paso 2.** $\int\dfrac{-du}{u} = -\ln\lvert u \rvert + C$.
+
+**Comprobación.** $\dfrac{d}{dx}\left[-\ln\lvert\cos x\rvert\right] = -\dfrac{-\sin x}{\cos x} = \tan x$.
+
+**Respuesta:** $\boxed{-\ln\lvert\cos x\rvert + C}$
+:::
+
+### Ejercicio 2 (nivel 2)
+
+Calcula $\int\tan^2 x\,dx$.
+
+:::solucion
+**Paso 1.** $\tan^2 x = \sec^2 x - 1$.
+
+**Paso 2.** $\int\sec^2 x\,dx - \int 1\,dx = \tan x - x + C$.
+
+**Comprobación.** $\dfrac{d}{dx}\left[\tan x - x\right] = \sec^2 x - 1 = \tan^2 x$.
+
+**Respuesta:** $\boxed{\tan x - x + C}$
+:::
+
+### Ejercicio 3 (nivel 2)
+
+Calcula $\int\sec^2 x\tan x\,dx$.
+
+:::solucion
+**Paso 1.** $u = \tan x$, $du = \sec^2 x\,dx$: $\int u\,du = \dfrac{u^2}{2} + C$.
+
+**Comprobación.** $\dfrac{d}{dx}\left[\dfrac{\tan^2 x}{2}\right] = \tan x\sec^2 x$.
+
+**Respuesta:** $\boxed{\dfrac{\tan^2 x}{2} + C}$
+:::
+
+### Ejercicio 4 (nivel 2)
+
+Calcula $\int\tan^3 x\sec x\,dx$.
+
+:::solucion
+**Paso 1. Tangente impar.** $\tan^3 x\sec x = \tan^2 x \cdot \sec x\tan x = (\sec^2 x - 1)\sec x\tan x$.
+
+**Paso 2.** $u = \sec x$, $du = \sec x\tan x\,dx$: $\int(u^2 - 1)\,du = \dfrac{u^3}{3} - u + C$.
+
+**Comprobación.** $\dfrac{d}{dx}\left[\dfrac{\sec^3 x}{3} - \sec x\right] = \sec^2 x \cdot \sec x\tan x - \sec x\tan x = \sec x\tan x(\sec^2 x - 1) = \sec x\tan^3 x$.
+
+**Respuesta:** $\boxed{\dfrac{\sec^3 x}{3} - \sec x + C}$
+:::
+
+### Ejercicio 5 (nivel 3)
+
+Calcula $\int\tan^3 x\,dx$.
+
+:::solucion
+**Paso 1. Separar un $\tan^2 x$.** $\tan^3 x = \tan x(\sec^2 x - 1) = \tan x\sec^2 x - \tan x$.
+
+**Paso 2. Cada parte.** $\int\tan x\sec^2 x\,dx = \dfrac{\tan^2 x}{2}$ (ejercicio 3), y $\int\tan x\,dx = -\ln\lvert\cos x\rvert$ (ejercicio 1).
+
+**Paso 3. Restar.** $\dfrac{\tan^2 x}{2} + \ln\lvert\cos x\rvert + C$.
+
+**Comprobación.** $\dfrac{d}{dx}\left[\dfrac{\tan^2 x}{2} + \ln\lvert\cos x\rvert\right] = \tan x\sec^2 x - \tan x = \tan x(\sec^2 x - 1) = \tan^3 x$.
+
+**Respuesta:** $\boxed{\dfrac{\tan^2 x}{2} + \ln\lvert\cos x\rvert + C}$
+:::
+
+## Resumen
+
+- $\int\tan x\,dx = -\ln\lvert\cos x\rvert + C$ y $\int\sec x\,dx = \ln\lvert\sec x + \tan x\rvert + C$; cotangente y cosecante, en la tabla.
+- Secante par: se guarda $\sec^2 x$ y $u = \tan x$.
+- Tangente impar: se guarda $\sec x\tan x$ y $u = \sec x$.
+- La identidad clave es $1 + \tan^2 x = \sec^2 x$.

@@ -1,0 +1,238 @@
+# Máxima transferencia de potencia
+
+Ya sabes resumir un circuito en su equivalente de Thévenin y calcular qué le pasa a cualquier resistor que le conectes. Queda una pregunta: de todos los resistores posibles, ¿cuál recibe más potencia? La respuesta es corta y cierra la unidad.
+
+## La idea
+
+Piensa en los dos extremos. Si conectas un resistor muy pequeño, pasa mucha corriente, pero el resistor casi no tiene voltaje. Si conectas uno muy grande, tiene casi todo el voltaje, pero casi no pasa corriente. La potencia es voltaje por corriente, así que en los dos extremos es poca. El máximo tiene que estar en algún punto intermedio.
+
+:::analogia
+Piensa en las marchas de una bicicleta. Con una marcha muy liviana pedaleas rapidísimo y casi no empujas. Con una muy pesada empujas con todo y el pedal casi no se mueve. Hay una marcha intermedia en la que le sacas más provecho a tus piernas. Tus piernas hacen el papel del circuito, y la marcha hace el papel del resistor que eliges.
+:::
+
+## Cómo se escribe
+
+### El resistor de carga
+
+El resistor conectado entre $a$ y $b$, al que quieres entregarle potencia, se llama resistor de carga, o la carga. Su resistencia se escribe $R_{\text{L}}$. Esta carga no tiene que ver con la carga eléctrica $Q$: es solo el nombre de lo que el circuito alimenta.
+
+![El equivalente de Thévenin con el resistor de carga conectado entre los terminales a y b](fig-maxima-transferencia-de-potencia-01.svg)
+<!-- FIGURA:
+Tipo: circuito de un solo lazo rectangular. Mide 340 unidades de ancho. No lleva flechas, símbolo del nodo de referencia ni signos de polaridad fuera de la fuente.
+Elementos: tres elementos. En el lado izquierdo, una fuente de voltaje independiente vertical (círculo con el signo + dentro, en su mitad superior, y el signo − dentro, en su mitad inferior). En el lado superior, un resistor horizontal (zigzag), el de Thévenin, en la mitad izquierda; la mitad derecha del lado superior es cable recto. En el lado derecho, un resistor vertical, el de carga. El lado inferior es un cable recto. El extremo superior de la fuente se une, pasando por la esquina superior izquierda, al extremo izquierdo del resistor horizontal; del extremo derecho de ese resistor sigue el cable superior hasta la esquina superior derecha y baja al extremo superior del resistor vertical; el extremo inferior del resistor vertical vuelve por el cable inferior al extremo inferior de la fuente. Sobre el cable superior, entre el resistor horizontal y la esquina superior derecha, hay un círculo pequeño sin relleno: el terminal a. Sobre el cable inferior, en la misma vertical que el terminal a, hay otro círculo pequeño sin relleno: el terminal b. Los cables pasan por los dos terminales sin interrumpirse.
+Valores: la fuente lleva a su izquierda el rótulo "V_Th". El resistor horizontal lleva debajo el rótulo "R_Th". El resistor vertical lleva a su derecha el rótulo "R_L". En los tres, la primera letra es una letra de cantidad, y "Th" y "L" son subíndices en texto recto. Ningún elemento lleva valor con número.
+Flechas: ninguna.
+Etiquetas: todas en horizontal. La letra "a" encima del terminal de arriba y la letra "b" debajo del terminal de abajo.
+-->
+
+### Probar con números
+
+Toma un equivalente con $V_{\text{Th}} = 12\ \text{V}$ y $R_{\text{Th}} = 2\ \text{k}\Omega$, y prueba cuatro cargas. Para cada una, la corriente es $I = \dfrac{V_{\text{Th}}}{R_{\text{Th}} + R_{\text{L}}}$ y la potencia de la carga es $P = R_{\text{L}} \cdot I^2$. Kiloohmios por miliamperios al cuadrado da milivatios.
+
+| $R_{\text{L}}$ | $I$ | $P$ |
+|---|---|---|
+| 1 kΩ | 4 mA | 16 mW |
+| 2 kΩ | 3 mA | 18 mW |
+| 4 kΩ | 2 mA | 16 mW |
+| 6 kΩ | 1.5 mA | 13.5 mW |
+
+La potencia sube, llega a su valor más alto con 2 kΩ y vuelve a bajar. Los 2 kΩ son justo el valor de $R_{\text{Th}}$.
+
+### El teorema
+
+:::idea
+Un circuito le entrega la máxima potencia a un resistor de carga cuando la resistencia de la carga es igual a su resistencia de Thévenin: $R_{\text{L}} = R_{\text{Th}}$.
+:::
+
+La tabla muestra el máximo, no lo demuestra. La demostración usa herramientas que aquí no se han visto, así que el teorema se enuncia y se usa.
+
+### La potencia máxima
+
+Cuando $R_{\text{L}} = R_{\text{Th}}$, los dos resistores son iguales y se reparten el voltaje por la mitad: la carga tiene $\dfrac{V_{\text{Th}}}{2}$. La corriente es $\dfrac{V_{\text{Th}}}{2\,R_{\text{Th}}}$. Multiplica el voltaje por la corriente:
+
+$$ P_{\text{máx}} = \frac{V_{\text{Th}}^2}{4\,R_{\text{Th}}} $$
+
+- $P_{\text{máx}}$ es la potencia máxima que puede recibir la carga, en vatios (W).
+- $V_{\text{Th}}$ es el voltaje de Thévenin, en voltios (V).
+- $R_{\text{Th}}$ es la resistencia de Thévenin, en ohmios (Ω).
+
+Con los números de la tabla: $\dfrac{(12\ \text{V})^2}{4 \cdot 2\ \text{k}\Omega} = 18\ \text{mW}$. Voltios al cuadrado entre kiloohmios da milivatios.
+
+### Lo que el teorema no dice
+
+El teorema vale cuando el circuito ya está dado, con su $R_{\text{Th}}$ fija, y lo que eliges es la carga. Si fuera al revés, con la carga fija y la posibilidad de cambiar $R_{\text{Th}}$, lo mejor no sería igualarlas: sería hacer $R_{\text{Th}}$ lo más pequeña posible, para que se quede con menos voltaje.
+
+## Ejemplo guiado
+
+### Ejemplo 1. Desde un circuito completo
+
+**Enunciado.** El circuito de la figura es el del Ejemplo 2 de "Teorema de Thévenin", ahora con un resistor de carga entre $a$ y $b$: $R_1$ es de 3 kΩ, $R_2$ es de 6 kΩ y $R_3$ es de 4 kΩ. Calcula el valor de $R_{\text{L}}$ que recibe la máxima potencia, y esa potencia.
+
+![Un circuito con una fuente de voltaje de 18 V, tres resistores y un resistor de carga entre los terminales a y b](fig-maxima-transferencia-de-potencia-02.svg)
+<!-- FIGURA:
+Tipo: circuito rectangular con dos ventanas. Mide 340 unidades de ancho. No lleva flechas, letras de nodos distintas de a y b, símbolo del nodo de referencia ni signos de polaridad fuera de la fuente.
+Elementos: cinco elementos. En el lado izquierdo del rectángulo, una fuente de voltaje independiente vertical (círculo con el signo + dentro, en su mitad superior, y el signo − dentro, en su mitad inferior). En el lado superior hay dos resistores horizontales (zigzag): R_1 en la mitad izquierda y R_3 en la mitad derecha. En el centro, un resistor vertical, R_2, que va del lado superior al lado inferior y divide el rectángulo en dos ventanas. En el lado derecho del rectángulo, un resistor vertical, el de carga. El lado inferior es un cable recto, sin elementos. Uniones: el extremo superior de la fuente se une, pasando por la esquina superior izquierda, al extremo izquierdo de R_1. El extremo derecho de R_1 llega a un punto negro de unión en el lado superior, en la misma vertical que R_2. De ese punto sale un tramo hacia abajo, hasta el extremo superior de R_2, y otro hacia la derecha, hasta el extremo izquierdo de R_3. El extremo derecho de R_3 se une, pasando por la esquina superior derecha, al extremo superior del resistor de carga. Los extremos inferiores de la fuente, de R_2 y del resistor de carga se unen por el cable inferior, que tiene un punto negro de unión donde llega R_2. En la esquina superior derecha hay un círculo pequeño sin relleno: el terminal a. En la esquina inferior derecha hay otro círculo pequeño sin relleno: el terminal b. Los cables pasan por los dos terminales sin interrumpirse. Hay dos puntos negros en total, los dos en la misma vertical que R_2.
+Valores: la fuente lleva a su izquierda el rótulo "18 V". "R_1" debajo de su resistor. "R_3" debajo de su resistor. "R_2" a la derecha de su resistor, a la altura de la mitad del resistor. El resistor de carga lleva a su derecha el rótulo "R_L", con la L como subíndice en texto recto. En R_1, R_2 y R_3 el número es un subíndice. Ningún resistor lleva su valor en ohmios en la figura: los valores están en el enunciado.
+Flechas: ninguna.
+Etiquetas: todas en horizontal. La letra "a" encima del terminal de arriba, por fuera del rectángulo, y la letra "b" debajo del terminal de abajo, por fuera del rectángulo.
+-->
+
+**Paso 1. Calcula el equivalente de Thévenin sin la carga.** Quita $R_{\text{L}}$. Sin nada entre $a$ y $b$, $R_3$ no lleva corriente y el voltaje entre $a$ y $b$ es el de $R_2$ en el divisor.
+
+$$ V_{\text{Th}} = 18\ \text{V} \cdot \frac{6}{3 + 6} = 12\ \text{V} $$
+
+Con la fuente apagada, desde $a$ y $b$ se ve $R_3$ en serie con el paralelo de $R_1$ y $R_2$.
+
+$$ R_{\text{Th}} = \frac{3 \cdot 6}{3 + 6}\ \text{k}\Omega + 4\ \text{k}\Omega = 6\ \text{k}\Omega $$
+
+**Paso 2. Elige la carga.** La máxima potencia llega con $R_{\text{L}} = R_{\text{Th}} = 6\ \text{k}\Omega$.
+
+**Paso 3. Calcula la potencia máxima.** Voltios al cuadrado entre kiloohmios da milivatios.
+
+$$ P_{\text{máx}} = \frac{(12\ \text{V})^2}{4 \cdot 6\ \text{k}\Omega} = 6\ \text{mW} $$
+
+**Comprobación.** Por el otro camino, con la corriente. Con la carga de 6 kΩ, $I = \dfrac{12\ \text{V}}{6\ \text{k}\Omega + 6\ \text{k}\Omega} = 1\ \text{mA}$, y la potencia es $6\ \text{k}\Omega \cdot (1\ \text{mA})^2 = 6\ \text{mW}$. Coincide.
+
+**Respuesta:** $\boxed{R_{\text{L}} = 6\ \text{k}\Omega}$ y $\boxed{P_{\text{máx}} = 6\ \text{mW}}$
+
+### Ejemplo 2. Desde un equivalente de Norton
+
+**Enunciado.** El equivalente de Norton de un circuito es de 6 mA y 3 kΩ. Calcula la carga que recibe la máxima potencia y esa potencia. Compárala con la que recibirían una carga de 6 kΩ y una de 1.5 kΩ.
+
+**Paso 1. Elige la carga.** La resistencia de Norton es la misma de Thévenin: $R_{\text{L}} = 3\ \text{k}\Omega$.
+
+**Paso 2. Calcula la potencia máxima.** Hace falta $V_{\text{Th}}$. Kiloohmios por miliamperios da voltios.
+
+$$ V_{\text{Th}} = 3\ \text{k}\Omega \cdot 6\ \text{mA} = 18\ \text{V} \qquad P_{\text{máx}} = \frac{(18\ \text{V})^2}{4 \cdot 3\ \text{k}\Omega} = 27\ \text{mW} $$
+
+**Paso 3. Prueba las otras dos cargas.** En el equivalente de Norton, la carga forma un divisor de corriente con los 3 kΩ.
+
+Con 6 kΩ: $I = 6\ \text{mA} \cdot \dfrac{3}{3 + 6} = 2\ \text{mA}$, y $P = 6\ \text{k}\Omega \cdot (2\ \text{mA})^2 = 24\ \text{mW}$.
+
+Con 1.5 kΩ: $I = 6\ \text{mA} \cdot \dfrac{3}{3 + 1.5} = 4\ \text{mA}$, y $P = 1.5\ \text{k}\Omega \cdot (4\ \text{mA})^2 = 24\ \text{mW}$.
+
+Las dos quedan por debajo de 27 mW, una con el doble de resistencia y la otra con la mitad.
+
+**Comprobación.** Calcula la potencia máxima directamente en el equivalente de Norton. Con la carga de 3 kΩ, los dos resistores son iguales y a la carga le toca la mitad de la corriente, 3 mA. $P = 3\ \text{k}\Omega \cdot (3\ \text{mA})^2 = 27\ \text{mW}$. Coincide.
+
+**Respuesta:** $\boxed{R_{\text{L}} = 3\ \text{k}\Omega}$ y $\boxed{P_{\text{máx}} = 27\ \text{mW}}$. Con 6 kΩ y con 1.5 kΩ, $\boxed{24\ \text{mW}}$
+
+## Errores comunes
+
+:::cuidado
+- **Igualar la carga a un resistor del circuito.** Se iguala a $R_{\text{Th}}$, que casi nunca es uno de los resistores del dibujo.
+- **Calcular $R_{\text{Th}}$ con la carga puesta.** El equivalente se calcula sin la carga.
+- **Usar todo $V_{\text{Th}}$ como voltaje de la carga.** Con la carga igual a $R_{\text{Th}}$, le toca la mitad. De ahí sale el 4 de la fórmula.
+- **Igualar $R_{\text{Th}}$ a la carga cuando lo que puedes cambiar es $R_{\text{Th}}$.** En ese caso conviene la $R_{\text{Th}}$ más pequeña.
+- **Creer que máxima potencia es siempre lo mejor.** Mira la sección siguiente.
+:::
+
+## En la práctica
+
+:::practica
+Con la carga igual a $R_{\text{Th}}$, en el equivalente los dos resistores llevan la misma corriente y disipan lo mismo. De lo que entrega la fuente $V_{\text{Th}}$, a la carga le llega la mitad. Recuerda que eso se dice del equivalente: por dentro, el circuito original reparte la potencia a su manera, como viste en "Transformación de fuentes".
+
+Por eso no siempre se busca la máxima potencia. Cuando lo que importa es no desperdiciar, se prefiere una carga mucho mayor que $R_{\text{Th}}$: recibe menos potencia, pero casi todo el voltaje.
+
+Con esta lección termina la unidad. Ya puedes resolver un circuito de corriente continua (DC) por nodos o por mallas, simplificarlo con transformaciones y resumirlo en un equivalente.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+El equivalente de Thévenin de un circuito es de 20 V y 5 kΩ. ¿Qué resistor de carga recibe la máxima potencia, y cuánta recibe?
+
+:::solucion
+**Paso 1.** La carga es igual a la resistencia de Thévenin: $R_{\text{L}} = 5\ \text{k}\Omega$.
+
+**Paso 2.** Calcula la potencia máxima. Voltios al cuadrado entre kiloohmios da milivatios.
+
+$$ P_{\text{máx}} = \frac{(20\ \text{V})^2}{4 \cdot 5\ \text{k}\Omega} = 20\ \text{mW} $$
+
+**Comprobación.** Con la corriente. $I = \dfrac{20\ \text{V}}{5\ \text{k}\Omega + 5\ \text{k}\Omega} = 2\ \text{mA}$, y $5\ \text{k}\Omega \cdot (2\ \text{mA})^2 = 20\ \text{mW}$. Coincide.
+
+**Respuesta:** $\boxed{R_{\text{L}} = 5\ \text{k}\Omega}$ y $\boxed{P_{\text{máx}} = 20\ \text{mW}}$
+:::
+
+### Ejercicio 2 (nivel 2)
+
+En el circuito de la figura, la fuente es de 20 V, $R_1$ es de 5 kΩ y $R_2$ es de 20 kΩ. Calcula el resistor de carga que, conectado entre $a$ y $b$, recibe la máxima potencia, y esa potencia.
+
+![Una fuente de voltaje de 20 V con dos resistores y terminales a y b en los extremos del segundo](fig-maxima-transferencia-de-potencia-e2.svg)
+<!-- FIGURA:
+Tipo: circuito de un lazo rectangular con dos terminales sueltos a la derecha. Mide 340 unidades de ancho. No lleva flechas, símbolo del nodo de referencia ni signos de polaridad fuera de la fuente. No se dibuja el resistor de carga.
+Elementos: tres elementos. En el lado izquierdo, una fuente de voltaje independiente vertical (círculo con el signo + dentro, en su mitad superior, y el signo − dentro, en su mitad inferior). En el lado superior, un resistor horizontal (zigzag), R_1. En el lado derecho, un resistor vertical, R_2. El lado inferior es un cable recto. El extremo superior de la fuente se une, pasando por la esquina superior izquierda, al extremo izquierdo de R_1; el extremo derecho de R_1 llega a la esquina superior derecha, de donde baja el cable hasta el extremo superior de R_2; el extremo inferior de R_2 llega a la esquina inferior derecha y vuelve por el cable inferior al extremo inferior de la fuente. En la esquina superior derecha hay un punto negro de unión, del que sale un cable horizontal hacia la derecha que termina en un círculo pequeño sin relleno: el terminal a. En la esquina inferior derecha hay otro punto negro de unión, del que sale un cable horizontal hacia la derecha que termina en otro círculo pequeño sin relleno: el terminal b. Entre a y b no hay nada.
+Valores: la fuente lleva a su izquierda el rótulo "20 V". "R_1" debajo de su resistor. "R_2" a la izquierda de su resistor, a la altura de la mitad del resistor. En los dos, el número es un subíndice. Ningún resistor lleva su valor en ohmios en la figura: los valores están en el enunciado.
+Flechas: ninguna.
+Etiquetas: todas en horizontal. La letra "a" a la derecha del terminal de arriba y la letra "b" a la derecha del terminal de abajo.
+-->
+
+:::solucion
+**Paso 1.** Calcula el equivalente de Thévenin. Sin nada entre $a$ y $b$, el voltaje es el de $R_2$ en el divisor. Con la fuente apagada, $R_1$ y $R_2$ quedan en paralelo desde $a$ y $b$.
+
+$$ V_{\text{Th}} = 20\ \text{V} \cdot \frac{20}{5 + 20} = 16\ \text{V} \qquad R_{\text{Th}} = \frac{5 \cdot 20}{5 + 20}\ \text{k}\Omega = 4\ \text{k}\Omega $$
+
+**Paso 2.** Elige la carga: $R_{\text{L}} = 4\ \text{k}\Omega$.
+
+**Paso 3.** Calcula la potencia máxima.
+
+$$ P_{\text{máx}} = \frac{(16\ \text{V})^2}{4 \cdot 4\ \text{k}\Omega} = 16\ \text{mW} $$
+
+**Comprobación.** En el circuito original, con la carga de 4 kΩ conectada. Queda en paralelo con $R_2$: $\dfrac{20 \cdot 4}{20 + 4}\ \text{k}\Omega = \dfrac{10}{3}\ \text{k}\Omega$. El divisor de voltaje con $R_1$ da
+
+$$ 20\ \text{V} \cdot \frac{10/3}{5 + 10/3} = 20\ \text{V} \cdot \frac{10}{25} = 8\ \text{V} $$
+
+Es la mitad de $V_{\text{Th}}$, como debe ser. La potencia de la carga es $\dfrac{(8\ \text{V})^2}{4\ \text{k}\Omega} = 16\ \text{mW}$. Coincide.
+
+**Respuesta:** $\boxed{R_{\text{L}} = 4\ \text{k}\Omega}$ y $\boxed{P_{\text{máx}} = 16\ \text{mW}}$
+:::
+
+### Ejercicio 3 (nivel 3)
+
+El circuito de la figura es el del Ejercicio 3 de "Teorema de Thévenin": la fuente de voltaje es de 12 V, la fuente de corriente es de 3 mA, $R_1$ es de 6 kΩ y $R_2$ es de 3 kΩ. Allí salió $V_{\text{Th}} = 10\ \text{V}$ y $R_{\text{Th}} = 2\ \text{k}\Omega$ desde $a$ y $b$.
+
+a) ¿Qué resistor de carga recibe la máxima potencia, y cuánta recibe?
+
+b) Si solo tienes un resistor de 3 kΩ, ¿cuánta potencia recibe?
+
+![Un circuito con una fuente de voltaje de 12 V, dos resistores y una fuente de corriente de 3 mA con la flecha hacia arriba, con terminales a y b a la derecha](fig-maxima-transferencia-de-potencia-e3.svg)
+<!-- FIGURA:
+Tipo: circuito rectangular con dos ventanas y dos terminales sueltos a la derecha. Mide 340 unidades de ancho. No lleva flechas encima de los cables, arcos de corriente de malla, símbolo del nodo de referencia ni signos de polaridad fuera de la fuente de voltaje. No se dibuja el resistor de carga.
+Elementos: cuatro elementos. En el lado izquierdo del rectángulo, una fuente de voltaje independiente vertical (círculo con el signo + dentro, en su mitad superior, y el signo − dentro, en su mitad inferior). En el lado superior, un solo resistor horizontal (zigzag), R_1, en la mitad izquierda; la mitad derecha del lado superior es cable recto, sin elementos. En el centro, un resistor vertical, R_2, que va del lado superior al lado inferior y divide el rectángulo en dos ventanas. En el lado derecho del rectángulo, una fuente de corriente independiente vertical (círculo con una flecha dentro). El lado inferior es un cable recto, sin elementos. Uniones: el extremo superior de la fuente de voltaje se une, pasando por la esquina superior izquierda, al extremo izquierdo de R_1. El extremo derecho de R_1 llega a un punto negro de unión en el lado superior, en la misma vertical que R_2. De ese punto sale un tramo hacia abajo, hasta el extremo superior de R_2, y otro hacia la derecha, hasta la esquina superior derecha, de donde baja el cable hasta el extremo superior de la fuente de corriente. Los extremos inferiores de las dos fuentes y de R_2 se unen por el cable inferior, que tiene un punto negro de unión donde llega R_2. En la esquina superior derecha hay un punto negro de unión, del que sale un cable horizontal hacia la derecha que termina en un círculo pequeño sin relleno: el terminal a. En la esquina inferior derecha hay otro punto negro de unión, del que sale un cable horizontal hacia la derecha que termina en otro círculo pequeño sin relleno: el terminal b. Entre a y b no hay nada. Hay cuatro puntos negros en total: dos en la misma vertical que R_2 y dos en las esquinas del lado derecho.
+Valores: la fuente de voltaje lleva a su izquierda el rótulo "12 V". La fuente de corriente lleva a su izquierda el rótulo "3 mA", dentro de la ventana derecha, para no chocar con los terminales. "R_1" debajo de su resistor. "R_2" a la izquierda de su resistor, a la altura de la mitad del resistor. En los dos resistores, el número es un subíndice. Ningún resistor lleva su valor en ohmios en la figura: los valores están en el enunciado.
+Flechas: solo la que va dentro del círculo de la fuente de corriente. Es vertical y apunta hacia arriba.
+Etiquetas: todas en horizontal. La letra "a" a la derecha del terminal de arriba y la letra "b" a la derecha del terminal de abajo.
+-->
+
+:::solucion
+**Paso 1.** Para el literal a), la carga es igual a la resistencia de Thévenin: $R_{\text{L}} = 2\ \text{k}\Omega$.
+
+$$ P_{\text{máx}} = \frac{(10\ \text{V})^2}{4 \cdot 2\ \text{k}\Omega} = 12.5\ \text{mW} $$
+
+**Paso 2.** Para el literal b), usa el equivalente con la carga de 3 kΩ.
+
+$$ I = \frac{10\ \text{V}}{2\ \text{k}\Omega + 3\ \text{k}\Omega} = 2\ \text{mA} \qquad P = 3\ \text{k}\Omega \cdot (2\ \text{mA})^2 = 12\ \text{mW} $$
+
+Es casi lo mismo que el máximo. Cerca del máximo la potencia cambia poco: una carga parecida a $R_{\text{Th}}$ recibe casi tanta potencia como la carga exacta.
+
+**Comprobación.** Con el análisis nodal en el circuito original, con la carga de 2 kΩ del literal a). El nodo de arriba es la única incógnita, $V$. Llegan $R_1$, que tiene al otro lado los 12 V, $R_2$, la carga y la fuente de 3 mA, cuya flecha entra.
+
+$$ \frac{V - 12\ \text{V}}{6\ \text{k}\Omega} + \frac{V}{3\ \text{k}\Omega} + \frac{V}{2\ \text{k}\Omega} - 3\ \text{mA} = 0\ \text{mA} $$
+
+Solo con los números, multiplica todo por 6:
+
+$$ (V - 12) + 2\,V + 3\,V - 18 = 0 \qquad 6\,V = 30 \qquad V = 5\ \text{V} $$
+
+Es la mitad de $V_{\text{Th}}$. La potencia de la carga es $\dfrac{(5\ \text{V})^2}{2\ \text{k}\Omega} = 12.5\ \text{mW}$. Coincide.
+
+**Respuesta:** a) $\boxed{R_{\text{L}} = 2\ \text{k}\Omega}$ y $\boxed{P_{\text{máx}} = 12.5\ \text{mW}}$ b) $\boxed{12\ \text{mW}}$
+:::
+
+## Resumen
+
+- El resistor de carga es el que se conecta entre $a$ y $b$ para recibir potencia. Su resistencia es $R_{\text{L}}$.
+- La carga recibe la máxima potencia cuando $R_{\text{L}} = R_{\text{Th}}$.
+- En ese caso la carga tiene la mitad de $V_{\text{Th}}$, y la potencia máxima es $V_{\text{Th}}^2$ entre $4\,R_{\text{Th}}$.
+- El teorema vale para elegir la carga con el circuito ya dado, no al revés.
+- Máxima potencia no es lo mismo que menor desperdicio.

@@ -1,0 +1,185 @@
+# Ejercicios tipo examen: Unidad 4
+
+En un examen de Laplace casi nunca falla la idea: fallan las fracciones parciales, un signo al completar el cuadrado o un escalón mal corrido. Estos ocho problemas mezclan las técnicas de la unidad con resortes y circuitos, y piden explicar qué cambia cuando cambia un dato.
+
+## Cómo usar esta página
+
+- Resuelve cada ejercicio en papel antes de abrir su solución. Si te atascas más de veinte minutos en un literal, abre la solución, lee solo ese paso y sigue por tu cuenta.
+- Los literales están encadenados: casi siempre necesitas el resultado de uno para el siguiente.
+- Ten a mano la tabla de la materia, la que empezó en "Linealidad y la tabla de transformadas básicas" y creció en toda la unidad.
+- Comprueba cada fracción parcial evaluando en un valor de $s$, y cada solución en su ecuación y en sus datos.
+- En los de verdadero o falso, un contraejemplo basta para "falso". Para "verdadero" hace falta una razón que valga siempre.
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 2)
+
+Sea $f(t) = 0$ para $0 \le t < 1$ y $f(t) = t$ para $t \ge 1$.
+
+a) Halla $F(s)$ con la definición.
+
+b) Escribe $f$ con un escalón y halla $F(s)$ con el segundo teorema de traslación.
+
+c) Verdadero o falso. Justifica: $e^{3t}\cos t$ tiene transformada para $s > 3$.
+
+:::solucion
+**Paso 1 (a).** $F(s) = \displaystyle\int_1^\infty te^{-st}\,dt$. Por partes, con $u = t$ y $dv = e^{-st}dt$: $\left[-\dfrac{te^{-st}}{s}\right]_1^\infty + \dfrac1s\displaystyle\int_1^\infty e^{-st}\,dt = \dfrac{e^{-s}}{s} + \dfrac{e^{-s}}{s^2}$, para $s > 0$.
+
+**Paso 2 (b).** $f(t) = t\,\mathcal{U}(t - 1)$. Con la forma con $g(t + a)$ del segundo teorema de traslación: $e^{-s}\mathscr{L}\{t + 1\} = e^{-s}\left(\dfrac1{s^2} + \dfrac1s\right)$.
+
+**Paso 3 (c).** $\lvert e^{3t}\cos t\rvert \le e^{3t}$: es de orden exponencial con $c = 3$, así que la transformada existe para $s > 3$. Por el primer teorema de traslación es $\dfrac{s - 3}{(s - 3)^2 + 1}$.
+
+**Comprobación.** (a) y (b) dan lo mismo.
+
+**Respuesta:** a) y b) $\boxed{F(s) = e^{-s}\left(\dfrac1s + \dfrac1{s^2}\right)}$ c) $\boxed{\text{Verdadero}}$
+:::
+
+### Ejercicio 2 (nivel 2)
+
+a) Halla $\mathscr{L}^{-1}\left\{\dfrac{3s + 5}{s^2 + 2s + 10}\right\}$.
+
+b) Halla $\mathscr{L}^{-1}\left\{\dfrac{2s^2 + 1}{s(s + 1)^2}\right\}$.
+
+:::solucion
+**Paso 1 (a).** $s^2 + 2s + 10 = (s + 1)^2 + 9$, y $3s + 5 = 3(s + 1) + 2$. Así que $F = 3\cdot\dfrac{s + 1}{(s + 1)^2 + 9} + \dfrac23\cdot\dfrac{3}{(s + 1)^2 + 9}$.
+
+**Paso 2 (a).** Con el primer teorema de traslación: $3e^{-t}\cos 3t + \tfrac23e^{-t}\sin 3t$.
+
+**Paso 3 (b).** $\dfrac{2s^2 + 1}{s(s + 1)^2} = \dfrac As + \dfrac B{s + 1} + \dfrac C{(s + 1)^2}$. Con $s = 0$: $A = 1$. Con $s = -1$: $C = \dfrac{3}{-1} = -3$. Coeficiente de $s^2$: $A + B = 2$, así que $B = 1$.
+
+**Comprobación.** (b) en $s = 1$: $\dfrac34$ y $1 + \tfrac12 - \tfrac34 = \tfrac34$.
+
+**Respuesta:** a) $\boxed{e^{-t}\left(3\cos 3t + \tfrac23\sin 3t\right)}$ b) $\boxed{1 + e^{-t} - 3te^{-t}}$
+:::
+
+### Ejercicio 3 (nivel 2)
+
+Resuelve $y'' - 3y' + 2y = e^{3t}$ con $y(0) = 1$, $y'(0) = 0$.
+
+a) Halla $Y(s)$.
+
+b) Halla $y(t)$.
+
+:::solucion
+**Paso 1 (a).** $s^2Y - s - 3(sY - 1) + 2Y = \dfrac1{s - 3}$, así que $(s - 1)(s - 2)Y = s - 3 + \dfrac1{s - 3} = \dfrac{(s - 3)^2 + 1}{s - 3}$.
+
+**Paso 2 (b).** $Y = \dfrac{(s - 3)^2 + 1}{(s - 1)(s - 2)(s - 3)}$. Con $s = 1$: $\dfrac{5}{2}$; con $s = 2$: $\dfrac{2}{-1} = -2$; con $s = 3$: $\dfrac12$.
+
+**Comprobación.** $y(0) = \tfrac52 - 2 + \tfrac12 = 1$ y $y'(0) = \tfrac52 - 4 + \tfrac32 = 0$.
+
+**Respuesta:** a) $\boxed{Y = \dfrac{(s - 3)^2 + 1}{(s - 1)(s - 2)(s - 3)}}$ b) $\boxed{y = \tfrac52e^t - 2e^{2t} + \tfrac12e^{3t}}$
+:::
+
+### Ejercicio 4 (nivel 3)
+
+Sea $f(t) = 2$ para $0 \le t < 2$ y $f(t) = t$ para $t \ge 2$.
+
+a) Escribe $f$ con escalones.
+
+b) Halla $F(s)$.
+
+c) Resuelve $y' + y = f(t)$ con $y(0) = 0$.
+
+:::solucion
+**Paso 1 (a).** Desde $t = 2$ hay que cambiar 2 por $t$, o sea sumar $t - 2$: $f = 2 + (t - 2)\,\mathcal{U}(t - 2)$.
+
+**Paso 2 (b).** $F = \dfrac2s + \dfrac{e^{-2s}}{s^2}$.
+
+**Paso 3 (c).** $(s + 1)Y = F$: $Y = \dfrac{2}{s(s + 1)} + e^{-2s}\dfrac1{s^2(s + 1)}$, con $\dfrac{2}{s(s + 1)} = \dfrac2s - \dfrac2{s + 1}$ y $\dfrac1{s^2(s + 1)} = \dfrac1{s^2} - \dfrac1s + \dfrac1{s + 1}$.
+
+**Paso 4 (c).** La inversa del segundo es $t - 1 + e^{-t}$, retrasada 2: $(t - 3 + e^{-(t - 2)})\,\mathcal{U}(t - 2)$.
+
+**Comprobación.** En $t = 2$ el término nuevo vale $-1 + 1 = 0$: $y$ no salta. Para $t > 2$, $y = 2 - 2e^{-t} + t - 3 + e^{-(t - 2)}$ y $y' + y = t$.
+
+**Respuesta:** a) $\boxed{f = 2 + (t - 2)\,\mathcal{U}(t - 2)}$ b) $\boxed{F = \dfrac2s + \dfrac{e^{-2s}}{s^2}}$ c) $\boxed{y = 2(1 - e^{-t}) + \left(t - 3 + e^{-(t - 2)}\right)\mathcal{U}(t - 2)}$
+:::
+
+### Ejercicio 5 (nivel 2)
+
+a) Halla $e^t * e^{2t}$ con la transformada.
+
+b) Resuelve la ecuación integral $y(t) = t - \displaystyle\int_0^t (t - \sigma)\,y(\sigma)\,d\sigma$.
+
+:::solucion
+**Paso 1 (a).** $\mathscr{L}\{e^t * e^{2t}\} = \dfrac1{(s - 1)(s - 2)} = \dfrac1{s - 2} - \dfrac1{s - 1}$.
+
+**Paso 2 (b).** La integral es $t * y$, así que $Y = \dfrac1{s^2} - \dfrac{Y}{s^2}$. Despejando, $Y\left(1 + \dfrac1{s^2}\right) = \dfrac1{s^2}$ y $Y = \dfrac1{s^2 + 1}$.
+
+**Comprobación.** (a) con la integral: $\displaystyle\int_0^t e^\sigma e^{2(t - \sigma)}\,d\sigma = e^{2t}(1 - e^{-t})$. (b): $\displaystyle\int_0^t (t - \sigma)\sin\sigma\,d\sigma = t - \sin t$, y $t - (t - \sin t) = \sin t$.
+
+**Respuesta:** a) $\boxed{e^{2t} - e^t}$ b) $\boxed{y = \sin t}$
+:::
+
+### Ejercicio 6 (nivel 2)
+
+Una señal vale 1 durante el primer segundo y 0 los dos siguientes, y se repite cada 3 s.
+
+a) Halla su transformada con la fórmula de las funciones periódicas.
+
+b) Escríbela con escalones, $\mathcal{U}(t) - \mathcal{U}(t - 1) + \mathcal{U}(t - 3) - \mathcal{U}(t - 4) + \cdots$, y obtén el mismo resultado sumando una serie geométrica.
+
+:::solucion
+**Paso 1 (a).** Con $T = 3$: $F = \dfrac{1}{1 - e^{-3s}}\displaystyle\int_0^1 e^{-st}\,dt = \dfrac{1 - e^{-s}}{s(1 - e^{-3s})}$.
+
+**Paso 2 (b).** Cada par de escalones da $\dfrac{1 - e^{-s}}{s}$, retrasado 0, 3, 6, … s: $\dfrac{1 - e^{-s}}{s}\left(1 + e^{-3s} + e^{-6s} + \cdots\right)$.
+
+**Paso 3 (b).** Es una serie geométrica de razón $e^{-3s} < 1$ para $s > 0$, que suma $\dfrac1{1 - e^{-3s}}$.
+
+**Comprobación.** Los dos caminos dan la misma expresión.
+
+**Respuesta:** $\boxed{F(s) = \dfrac{1 - e^{-s}}{s\left(1 - e^{-3s}\right)}}$
+:::
+
+### Ejercicio 7 (nivel 3)
+
+Una masa de 1 kg cuelga de un resorte de $k = 4$ N/m, sin roce. Con $v = \dfrac{dx}{dt}$, los datos son $x(0) = 1$ m y $v(0) = 0$.
+
+a) En $t = \dfrac{\pi}{2}$ s recibe un golpe de impulso 2 N·s hacia abajo. Halla $x(t)$.
+
+b) ¿Cuál es la amplitud antes y después del golpe?
+
+c) ¿Qué pasa si el mismo golpe llega en $t = \dfrac{\pi}{4}$ s?
+
+d) Verdadero o falso. Justifica: un golpe en el sentido positivo siempre aumenta la amplitud.
+
+:::solucion
+**Paso 1 (a).** $\dfrac{d^2x}{dt^2} + 4x = 2\,\delta\left(t - \tfrac{\pi}{2}\right)$. Transformada: $s^2X - s + 4X = 2e^{-\pi s/2}$, así que $X = \dfrac{s}{s^2 + 4} + \dfrac{2e^{-\pi s/2}}{s^2 + 4}$.
+
+**Paso 2 (a).** $x = \cos 2t + \sin 2\left(t - \tfrac{\pi}{2}\right)\mathcal{U}\left(t - \tfrac{\pi}{2}\right)$, y $\sin(2t - \pi) = -\sin 2t$.
+
+**Paso 3 (b).** Antes, $\cos 2t$: amplitud 1 m. Después, $\cos 2t - \sin 2t$: amplitud $\sqrt{1^2 + 1^2} = \sqrt2$ m.
+
+**Paso 4 (c).** Ahora $x = \cos 2t + \sin 2\left(t - \tfrac{\pi}{4}\right)\mathcal{U}\left(t - \tfrac{\pi}{4}\right)$, y $\sin\left(2t - \tfrac{\pi}{2}\right) = -\cos 2t$: desde $\tfrac{\pi}{4}$, $x = 0$. La masa pasaba por el equilibrio subiendo a 2 m/s, y el golpe le quita justo esa velocidad: se queda quieta.
+
+**Paso 5 (d).** Falso: (c) es un contraejemplo. Si el golpe va contra la velocidad, la reduce.
+
+**Comprobación.** (a): en $t = \tfrac{\pi}{2}$, $x = -1$ y $v = 0$; el golpe le da 2 m/s, y la amplitud es $\sqrt{1 + (2/2)^2} = \sqrt2$, con $\omega_0 = 2$.
+
+**Respuesta:** a) $\boxed{x = \cos 2t - \sin 2t\,\mathcal{U}\left(t - \tfrac{\pi}{2}\right)\ \text{m}}$ b) $\boxed{1\ \text{m} \text{ y } \sqrt2\ \text{m}}$ c) $\boxed{x = 0 \text{ desde } t = \tfrac{\pi}{4}}$ d) $\boxed{\text{Falso}}$
+:::
+
+### Ejercicio 8 (nivel 3)
+
+Un RLC en serie tiene $L = 1$ H, $R = 2$ Ω y $C = 0.5$ F, con $q(0) = 0$ e $i(0) = 0$. La fuente da 5 V entre $t = 0$ y $t = 2$ s, y 0 V después.
+
+a) Escribe la ecuación integro-diferencial y halla $I(s)$.
+
+b) Halla $i(t)$.
+
+c) ¿El circuito es sobreamortiguado, crítico o subamortiguado?
+
+d) Verdadero o falso. Justifica: en $t = 2$ s la corriente salta, porque la fuente se apaga de golpe.
+
+:::solucion
+**Paso 1 (a).** $\dfrac{di}{dt} + 2i + 2\displaystyle\int_0^t i(\sigma)\,d\sigma = 5\left[\mathcal{U}(t) - \mathcal{U}(t - 2)\right]$. Transformada: $\left(s + 2 + \dfrac2s\right)I = \dfrac{5(1 - e^{-2s})}{s}$, así que $I = \dfrac{5(1 - e^{-2s})}{s^2 + 2s + 2}$.
+
+**Paso 2 (b).** $\dfrac{5}{(s + 1)^2 + 1}$ da $5e^{-t}\sin t$, y $e^{-2s}$ la retrasa 2.
+
+**Paso 3 (c).** $\lambda = \dfrac{R}{2L} = 1$ y $\omega_0 = \dfrac1{\sqrt{LC}} = \sqrt2$: $\lambda < \omega_0$, subamortiguado, con $\omega_1 = \sqrt{2 - 1} = 1$ rad/s, como sale en (b).
+
+**Paso 4 (d).** Falso. En $t = 2$ el término nuevo vale $5e^{0}\sin 0 = 0$, así que la corriente es continua: $i(2) = 5e^{-2}\sin 2 = 0.615$ A por los dos lados. El inductor no deja que la corriente salte; lo que salta es $\dfrac{di}{dt}$.
+
+**Comprobación.** $i(0) = 0$. Para $0 < t < 2$, $5e^{-t}\sin t$ con su integral cumple la ecuación (por ejemplo, $i(1) = 1.548$ A).
+
+**Respuesta:** a) $\boxed{I = \dfrac{5(1 - e^{-2s})}{s^2 + 2s + 2}}$ b) $\boxed{i = 5e^{-t}\sin t - 5e^{-(t - 2)}\sin(t - 2)\,\mathcal{U}(t - 2)\ \text{A}}$ c) $\boxed{\text{subamortiguado}}$ d) $\boxed{\text{Falso}}$
+:::

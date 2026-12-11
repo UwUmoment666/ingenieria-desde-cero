@@ -1,0 +1,156 @@
+# Matrices simétricas y diagonalización ortogonal
+
+En esta lección aprendes que las matrices simétricas son las más amables: siempre se pueden diagonalizar, sus valores propios son reales y sus direcciones propias son perpendiculares entre sí. Por eso la matriz que las diagonaliza puede ser ortogonal.
+
+## La idea
+
+Una matriz simétrica, $A^T = A$, estira el espacio en direcciones perpendiculares entre sí, como si apretaras una pelota a lo largo de unos ejes. No hay rotaciones escondidas ni direcciones que falten.
+
+Si tomas esas direcciones con largo 1, forman una base ortonormal. Y con una base ortonormal en las columnas, la inversa de la matriz es solo su transpuesta: diagonalizar sale casi gratis.
+
+## Cómo se escribe
+
+Si $A$ es simétrica:
+
+1. Todos sus valores propios son reales.
+2. Los vectores propios de valores propios distintos son ortogonales. La razón: si $A\vec{v}_1 = \lambda_1\vec{v}_1$ y $A\vec{v}_2 = \lambda_2\vec{v}_2$, entonces $\lambda_1\,\vec{v}_1 \cdot \vec{v}_2 = (A\vec{v}_1) \cdot \vec{v}_2 = \vec{v}_1^T A^T\vec{v}_2 = \vec{v}_1^T A\vec{v}_2 = \lambda_2\,\vec{v}_1 \cdot \vec{v}_2$. Si $\lambda_1 \neq \lambda_2$, el producto tiene que ser 0.
+3. Siempre es diagonalizable, y con una matriz ortogonal $Q$ (de "Conjuntos ortogonales y ortonormales"):
+
+$$ Q^T A Q = D $$
+
+**Cómo se arma $Q$.**
+
+- Halla una base de cada espacio propio.
+- Si un espacio propio tiene dimensión 2 o más, vuelve ortogonal su base con "Proceso de Gram-Schmidt". Los de espacios distintos ya son ortogonales entre sí.
+- Normaliza todos los vectores y ponlos como columnas de $Q$, con los valores propios en $D$ en el mismo orden.
+
+:::idea
+Una matriz simétrica siempre se diagonaliza con una matriz ortogonal: $Q^TAQ = D$, con vectores propios ortonormales en las columnas de $Q$.
+:::
+
+## Ejemplo guiado
+
+### Ejemplo 1. Una de $2 \times 2$
+
+**Enunciado.** Diagonaliza ortogonalmente $A = \begin{bmatrix} 3 & 1 \\ 1 & 3 \end{bmatrix}$.
+
+**Paso 1.** Traza 6 y determinante 8: $\lambda^2 - 6\lambda + 8 = (\lambda - 4)(\lambda - 2)$.
+
+**Paso 2.** $A - 4I = \begin{bmatrix} -1 & 1 \\ 1 & -1 \end{bmatrix}$ da $(1, 1)$; $A - 2I = \begin{bmatrix} 1 & 1 \\ 1 & 1 \end{bmatrix}$ da $(1, -1)$. Ya son ortogonales.
+
+**Paso 3.** Las dos tienen norma $\sqrt{2}$:
+
+$$ Q = \frac{1}{\sqrt{2}}\begin{bmatrix} 1 & 1 \\ 1 & -1 \end{bmatrix}, \quad D = \begin{bmatrix} 4 & 0 \\ 0 & 2 \end{bmatrix} $$
+
+**Comprobación.** $AQ = \frac{1}{\sqrt{2}}\begin{bmatrix} 4 & 2 \\ 4 & -2 \end{bmatrix} = QD$.
+
+**Respuesta:** $\boxed{Q = \tfrac{1}{\sqrt{2}}\begin{bmatrix} 1 & 1 \\ 1 & -1 \end{bmatrix},\ D = \begin{bmatrix} 4 & 0 \\ 0 & 2 \end{bmatrix}}$
+
+### Ejemplo 2. Con un espacio propio de dimensión 2
+
+**Enunciado.** Diagonaliza ortogonalmente $A = \begin{bmatrix} 2 & 1 & 1 \\ 1 & 2 & 1 \\ 1 & 1 & 2 \end{bmatrix}$.
+
+**Paso 1.** Por "Espacios propios y multiplicidad geométrica", ejemplo 2: $E_1$ tiene base $(-1, 1, 0)$, $(-1, 0, 1)$ y $E_4$, base $(1, 1, 1)$.
+
+**Paso 2.** La base de $E_1$ no es ortogonal: el producto da 1. Gram-Schmidt: $(-1, 0, 1) - \frac{1}{2}(-1, 1, 0) = \left(-\frac{1}{2}, -\frac{1}{2}, 1\right)$, o $(-1, -1, 2)$ por el truco de escalar.
+
+**Paso 3.** Normas $\sqrt{2}$, $\sqrt{6}$ y $\sqrt{3}$. $Q$ tiene columnas $\frac{1}{\sqrt{2}}(-1, 1, 0)$, $\frac{1}{\sqrt{6}}(-1, -1, 2)$ y $\frac{1}{\sqrt{3}}(1, 1, 1)$, y $D = \operatorname{diag}(1, 1, 4)$.
+
+**Comprobación.** Los tres productos: $1 - 1 + 0 = 0$, $-1 + 1 + 0 = 0$ y $-1 - 1 + 2 = 0$. Y $A(-1, -1, 2) = (-1, -1, 2)$: sigue siendo vector propio de 1.
+
+**Respuesta:** $\boxed{Q = \begin{bmatrix} -\frac{1}{\sqrt{2}} & -\frac{1}{\sqrt{6}} & \frac{1}{\sqrt{3}} \\ \frac{1}{\sqrt{2}} & -\frac{1}{\sqrt{6}} & \frac{1}{\sqrt{3}} \\ 0 & \frac{2}{\sqrt{6}} & \frac{1}{\sqrt{3}} \end{bmatrix},\ D = \begin{bmatrix} 1 & 0 & 0 \\ 0 & 1 & 0 \\ 0 & 0 & 4 \end{bmatrix}}$
+
+## Errores comunes
+
+:::cuidado
+- **No normalizar.** Con vectores ortogonales pero sin norma 1, la inversa no es la transpuesta y la fórmula $Q^TAQ = D$ no se cumple.
+- **Aplicar Gram-Schmidt entre espacios propios distintos.** No hace falta: ya son ortogonales. Solo dentro de un mismo $E_\lambda$.
+- **Esperar esto de una matriz que no es simétrica.** $\begin{bmatrix} 4 & -2 \\ 1 & 1 \end{bmatrix}$ tiene vectores propios $(1, 1)$ y $(2, 1)$, que no son perpendiculares.
+:::
+
+## En la práctica
+
+:::practica
+Las matrices que describen los esfuerzos dentro de un material, la inercia de un cuerpo que gira o la forma de un elipsoide son simétricas. Sus direcciones propias perpendiculares se llaman ejes principales, y en ellos todo se separa por direcciones.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+Diagonaliza ortogonalmente $\begin{bmatrix} 5 & 2 \\ 2 & 2 \end{bmatrix}$.
+
+:::solucion
+**Paso 1.** Traza 7 y determinante 6: valores 1 y 6.
+
+**Paso 2.** $A - I = \begin{bmatrix} 4 & 2 \\ 2 & 1 \end{bmatrix}$ da $(1, -2)$; $A - 6I = \begin{bmatrix} -1 & 2 \\ 2 & -4 \end{bmatrix}$ da $(2, 1)$. Normas $\sqrt{5}$.
+
+**Comprobación.** $(1, -2) \cdot (2, 1) = 0$ y $A(2, 1) = (12, 6) = 6(2, 1)$.
+
+**Respuesta:** $\boxed{Q = \tfrac{1}{\sqrt{5}}\begin{bmatrix} 1 & 2 \\ -2 & 1 \end{bmatrix},\ D = \begin{bmatrix} 1 & 0 \\ 0 & 6 \end{bmatrix}}$
+:::
+
+### Ejercicio 2 (nivel 2)
+
+Diagonaliza ortogonalmente $\begin{bmatrix} 1 & 3 \\ 3 & 1 \end{bmatrix}$.
+
+:::solucion
+**Paso 1.** Traza 2 y determinante $-8$: $(\lambda - 4)(\lambda + 2)$.
+
+**Paso 2.** $\lambda = 4$ da $(1, 1)$ y $\lambda = -2$ da $(1, -1)$.
+
+**Comprobación.** $A(1, -1) = (-2, 2) = -2(1, -1)$.
+
+**Respuesta:** $\boxed{Q = \tfrac{1}{\sqrt{2}}\begin{bmatrix} 1 & 1 \\ 1 & -1 \end{bmatrix},\ D = \begin{bmatrix} 4 & 0 \\ 0 & -2 \end{bmatrix}}$
+:::
+
+### Ejercicio 3 (nivel 2)
+
+La matriz $A = \begin{bmatrix} 1 & 1 & 0 \\ 1 & 2 & 1 \\ 0 & 1 & 1 \end{bmatrix}$ es simétrica. Con sus espacios propios de "Espacios propios y multiplicidad geométrica", ejemplo 1, diagonalízala ortogonalmente.
+
+:::solucion
+**Paso 1.** Vectores $(1, -1, 1)$, $(1, 0, -1)$ y $(1, 2, 1)$ para 0, 1 y 3. Son de valores distintos, así que ya son ortogonales.
+
+**Paso 2.** Normas $\sqrt{3}$, $\sqrt{2}$ y $\sqrt{6}$.
+
+**Comprobación.** $1 + 0 - 1 = 0$, $1 - 2 + 1 = 0$ y $1 + 0 - 1 = 0$.
+
+**Respuesta:** $\boxed{Q \text{ con columnas } \tfrac{1}{\sqrt{3}}(1, -1, 1),\ \tfrac{1}{\sqrt{2}}(1, 0, -1),\ \tfrac{1}{\sqrt{6}}(1, 2, 1);\ D = \operatorname{diag}(0, 1, 3)}$
+:::
+
+### Ejercicio 4 (nivel 2)
+
+Verdadero o falso. Justifica: toda matriz simétrica es diagonalizable.
+
+:::solucion
+**Paso 1.** Es el punto 3 de la lección: una simétrica siempre se diagonaliza, y además con una $Q$ ortogonal.
+
+**Paso 2.** La matriz $\begin{bmatrix} 2 & 1 \\ 0 & 2 \end{bmatrix}$, que no es diagonalizable, no es simétrica: no la contradice.
+
+**Comprobación.** Su versión simétrica, $\begin{bmatrix} 2 & 1 \\ 1 & 2 \end{bmatrix}$, tiene valores 3 y 1, distintos.
+
+**Respuesta:** $\boxed{\text{Verdadero}}$
+:::
+
+### Ejercicio 5 (nivel 3)
+
+Diagonaliza ortogonalmente $A = \begin{bmatrix} 0 & 2 & 2 \\ 2 & 0 & 2 \\ 2 & 2 & 0 \end{bmatrix}$. Sus valores propios son 4 y $-2$ (doble).
+
+:::solucion
+**Paso 1. $\lambda = 4$.** Cada fila de $A$ suma 4, así que $(1, 1, 1)$ es vector propio.
+
+**Paso 2. $\lambda = -2$.** $A + 2I$ tiene las tres filas iguales a $(2, 2, 2)$: queda $x + y + z = 0$, con base $(-1, 1, 0)$, $(-1, 0, 1)$.
+
+**Paso 3.** Gram-Schmidt en $E_{-2}$, como en el ejemplo 2: $(-1, 1, 0)$ y $(-1, -1, 2)$.
+
+**Comprobación.** $A(-1, -1, 2) = (-2 + 4,\ -2 + 4,\ -2 - 2) = (2, 2, -4) = -2(-1, -1, 2)$.
+
+**Respuesta:** $\boxed{Q \text{ con columnas } \tfrac{1}{\sqrt{3}}(1, 1, 1),\ \tfrac{1}{\sqrt{2}}(-1, 1, 0),\ \tfrac{1}{\sqrt{6}}(-1, -1, 2);\ D = \operatorname{diag}(4, -2, -2)}$
+:::
+
+## Resumen
+
+- Una matriz simétrica tiene valores propios reales y vectores propios ortogonales si sus valores son distintos.
+- Siempre se diagonaliza con una matriz ortogonal: $Q^TAQ = D$.
+- Gram-Schmidt solo hace falta dentro de un espacio propio de dimensión 2 o más.
+- Al final se normaliza: las columnas de $Q$ tienen norma 1.

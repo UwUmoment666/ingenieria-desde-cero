@@ -1,0 +1,266 @@
+# Ejercicios tipo examen: Unidad 2
+
+En las lecciones de la Unidad 2 cada ejercicio pedía una regla a la vez. Aquí tienes que reconocer cuál usar, encadenar varias en un mismo problema y comprobar que lo que sale tiene sentido. Son ocho problemas, todos con datos inventados, y dos de ellos te dan la salida de un programa de R para que la leas.
+
+## Cómo usar esta página
+
+- Resuelve cada ejercicio en papel, con calculadora, antes de abrir su solución. Si te atascas en un literal, abre la solución, lee solo ese paso y sigue por tu cuenta.
+- Antes de calcular, escribe con letras los eventos y lo que te piden: $P(A \mid B)$ y $P(B \mid A)$ no son lo mismo.
+- Si hay etapas o causas, dibuja el árbol o la tabla. Comprueba que las ramas de cada nodo y las celdas de la tabla suman lo que deben.
+- Guarda al menos cuatro cifras en los cálculos intermedios y redondea solo al final, a cuatro decimales.
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 3)
+
+Un lote tiene 15 chips, 4 de ellos defectuosos. Se eligen 5 al azar para probarlos.
+
+a) ¿Cuántas muestras distintas de 5 chips hay?
+
+b) ¿Cuál es la probabilidad de que salgan exactamente 2 defectuosos?
+
+c) ¿Cuál es la probabilidad de que salga al menos un defectuoso?
+
+d) ¿Qué pasa con la probabilidad de (c) si se eligen 6 chips en vez de 5? Calcúlala y explica por qué cambia en ese sentido.
+
+:::solucion
+**Paso 1 (a).** El orden no importa: $\dbinom{15}{5} = 3003$.
+
+**Paso 2 (b).** Dos de los 4 defectuosos y tres de los 11 buenos: $\dbinom{4}{2}\dbinom{11}{3} = 6 \cdot 165 = 990$. $P = 990/3003 \approx 0.3297$.
+
+**Paso 3 (c).** Ninguno defectuoso: $\dbinom{11}{5} = 462$. $P(\text{al menos uno}) = 1 - 462/3003 \approx 0.8462$.
+
+**Paso 4 (d).** Con 6: $\dbinom{15}{6} = 5005$ y $\dbinom{11}{6} = 462$. $P = 1 - 462/5005 \approx 0.9077$. Sube, porque con un chip más es más difícil que todos salgan buenos.
+
+**Comprobación.** En (c), por casos: con 1, 2, 3 y 4 defectuosos hay $4 \cdot 330 + 990 + 4 \cdot 55 + 1 \cdot 11 = 1320 + 990 + 220 + 11 = 2541$ muestras, y $2541/3003 \approx 0.8462$.
+
+**Respuesta:** a) 3003; b) 0.3297; c) $\boxed{0.8462}$; d) 0.9077, más alta.
+:::
+
+### Ejercicio 2 (nivel 3)
+
+Se inspeccionaron 100 motores. 30 tenían falla eléctrica ($E$), 25 falla mecánica ($M$) y 20 falla térmica ($T$). Tenían $E$ y $M$ 10 motores, $E$ y $T$ 8, $M$ y $T$ 6, y las tres fallas 3. Se elige un motor al azar.
+
+a) Dibuja el diagrama de Venn con el número de motores de cada región.
+
+b) ¿Cuál es la probabilidad de que tenga al menos una falla? ¿Y ninguna?
+
+c) ¿Cuál es la probabilidad de que tenga exactamente una falla?
+
+d) Calcula $P(E \mid M)$. ¿Son independientes $E$ y $M$?
+
+:::solucion
+**Paso 1 (a).** Se llena de adentro hacia afuera. Las tres: 3. Solo $E$ y $M$: $10 - 3 = 7$; solo $E$ y $T$: $8 - 3 = 5$; solo $M$ y $T$: $6 - 3 = 3$. Solo $E$: $30 - 7 - 5 - 3 = 15$; solo $M$: $25 - 7 - 3 - 3 = 12$; solo $T$: $20 - 5 - 3 - 3 = 9$. Fuera de los tres círculos: $100 - 54 = 46$.
+
+**Paso 2 (b).** $P(E \cup M \cup T) = 0.3 + 0.25 + 0.2 - 0.1 - 0.08 - 0.06 + 0.03 = 0.54$. Ninguna: $1 - 0.54 = 0.46$.
+
+**Paso 3 (c).** $15 + 12 + 9 = 36$ motores: $P = 0.36$.
+
+**Paso 4 (d).** $P(E \mid M) = 10/25 = 0.4$, distinta de $P(E) = 0.3$. No son independientes: un motor con falla mecánica tiene más probabilidad de tener también falla eléctrica.
+
+**Comprobación.** Las ocho regiones suman $3 + 7 + 5 + 3 + 15 + 12 + 9 + 46 = 100$.
+
+**Respuesta:** b) 0.54 y 0.46; c) $\boxed{0.36}$; d) 0.4, no son independientes.
+:::
+
+### Ejercicio 3 (nivel 3)
+
+Una planta tiene tres líneas de producción. Este programa resume las piezas revisadas en una semana.
+
+```r
+tabla <- matrix(c(190, 138, 44, 10, 12, 6), nrow = 3)
+dimnames(tabla) <- list(linea = c("L1", "L2", "L3"),
+                        estado = c("buena", "defect"))
+addmargins(tabla)
+prop.table(tabla, margin = 1)
+round(prop.table(tabla, margin = 2), 4)
+```
+
+```salida
+     estado
+linea buena defect Sum
+  L1    190     10 200
+  L2    138     12 150
+  L3     44      6  50
+  Sum   372     28 400
+     estado
+linea buena defect
+   L1  0.95   0.05
+   L2  0.92   0.08
+   L3  0.88   0.12
+     estado
+linea  buena defect
+   L1 0.5108 0.3571
+   L2 0.3710 0.4286
+   L3 0.1183 0.2143
+```
+
+a) ¿Qué hace `addmargins`? Calcula $P(D)$, donde $D$ es "defectuosa".
+
+b) ¿Qué línea tiene la mayor probabilidad de defectuosa? ¿En qué parte de la salida lo ves?
+
+c) Si una pieza es defectuosa, ¿de qué línea es más probable que venga? Explica por qué no es la misma respuesta que en (b).
+
+d) ¿Son independientes "la pieza es de L3" y "la pieza es defectuosa"?
+
+:::solucion
+**Paso 1 (a).** `addmargins` añade los totales de filas y columnas (`Sum`). $P(D) = 28/400 = 0.07$.
+
+**Paso 2 (b).** En la segunda tabla, que divide cada fila entre su total: $P(D \mid L3) = 0.12$, la mayor.
+
+**Paso 3 (c).** En la tercera tabla, columna `defect`: $P(L2 \mid D) \approx 0.4286$ es la mayor. L3 tiene la peor tasa, pero produce tan poco (50 de 400) que aporta solo 6 de las 28 defectuosas; L2 aporta 12.
+
+**Paso 4 (d).** $P(D \mid L3) = 0.12 \ne P(D) = 0.07$: no son independientes.
+
+**Comprobación.** $P(L3 \mid D) = 6/28 \approx 0.2143$, como en la salida, y la columna `defect` suma $0.3571 + 0.4286 + 0.2143 = 1$.
+
+**Respuesta:** a) 0.07; b) L3, con 0.12; c) $\boxed{L2, \text{ con } 0.4286}$; d) no son independientes.
+:::
+
+### Ejercicio 4 (nivel 3)
+
+El sistema de la figura tiene dos ramas en paralelo y, después, un componente en serie. La rama de arriba tiene dos componentes en serie, de confiabilidades 0.9 y 0.95; la de abajo, otros dos en serie, de 0.8 y 0.9. El componente final tiene 0.99. Todos fallan de forma independiente.
+
+![Dos ramas en paralelo de dos bloques cada una, seguidas de un bloque en serie](fig-examen-estadistica-unidad-2-e4.svg)
+
+<!-- FIGURA:
+Tipo: diagrama de bloques, ancho 340.
+Elementos: una línea horizontal continua entra por la izquierda y se abre en dos ramas, una arriba y otra abajo. Cada rama pasa por dos rectángulos puestos uno tras otro. Las dos ramas se vuelven a juntar en una sola línea, que sigue hacia la derecha, pasa por un quinto rectángulo y sale por la derecha.
+Valores: rama de arriba, de izquierda a derecha: "0.9" y "0.95". Rama de abajo: "0.8" y "0.9". Quinto rectángulo: "0.99".
+Flechas: ninguna.
+Etiquetas: encima de los rectángulos de arriba: "C1" y "C2"; debajo de los de abajo: "C3" y "C4"; encima del quinto: "C5".
+-->
+
+a) Calcula la confiabilidad de cada rama y la del sistema.
+
+b) ¿Cuál es la probabilidad de que al menos una de las dos ramas falle?
+
+c) ¿Qué pasa con la confiabilidad del sistema si se quita la rama de abajo? Di cuánto aporta esa rama.
+
+:::solucion
+**Paso 1 (a).** Rama de arriba: $0.9 \cdot 0.95 = 0.855$. Rama de abajo: $0.8 \cdot 0.9 = 0.72$.
+
+**Paso 2 (a).** Las dos en paralelo fallan si fallan las dos: $(1 - 0.855)(1 - 0.72) = 0.145 \cdot 0.28 = 0.0406$. Funcionan con $1 - 0.0406 = 0.9594$.
+
+**Paso 3 (a).** Con C5 en serie: $0.9594 \cdot 0.99 \approx 0.9498$.
+
+**Paso 4 (b).** "Al menos una falla" es el complemento de "funcionan las dos": $1 - 0.855 \cdot 0.72 = 1 - 0.6156 = 0.3844$.
+
+**Paso 5 (c).** Sin la rama de abajo queda una serie de C1, C2 y C5: $0.855 \cdot 0.99 = 0.84645$, que se escribe 0.8465. La rama de abajo sube la confiabilidad de 0.8465 a 0.9498, unos 0.10.
+
+**Comprobación.** El sistema es menos confiable que C5 solo ($0.9498 < 0.99$) y más que cualquiera de las ramas, como debe ser.
+
+**Respuesta:** a) 0.855, 0.72 y $\boxed{0.9498}$; b) 0.3844; c) baja a 0.8465.
+:::
+
+### Ejercicio 5 (nivel 3)
+
+Una empresa compra un repuesto a tres proveedores: 50 % al proveedor 1, 30 % al 2 y 20 % al 3. Son defectuosos el 2 %, el 3 % y el 6 % de sus repuestos, en ese orden.
+
+a) Calcula la probabilidad de que un repuesto al azar sea defectuoso.
+
+b) Si un repuesto es defectuoso, calcula la probabilidad de que venga de cada proveedor.
+
+c) La empresa deja de comprar al proveedor 3 y reparte sus compras entre los otros dos en la misma proporción que antes (5 a 3). ¿Cuál es ahora la probabilidad de un repuesto defectuoso?
+
+:::solucion
+**Paso 1 (a).** Caminos a $D$: $0.5 \cdot 0.02 = 0.01$, $0.3 \cdot 0.03 = 0.009$ y $0.2 \cdot 0.06 = 0.012$. $P(D) = 0.031$.
+
+**Paso 2 (b).** $P(1 \mid D) = 0.01/0.031 \approx 0.3226$, $P(2 \mid D) = 0.009/0.031 \approx 0.2903$ y $P(3 \mid D) = 0.012/0.031 \approx 0.3871$.
+
+**Paso 3 (c).** En proporción 5 a 3: $5/8 = 0.625$ y $3/8 = 0.375$. $P(D) = 0.625 \cdot 0.02 + 0.375 \cdot 0.03 = 0.0125 + 0.01125 = 0.02375 \approx 0.0238$.
+
+**Comprobación.** $0.3226 + 0.2903 + 0.3871 = 1$. En (c), $P(D)$ quedó entre 0.02 y 0.03, como debe ser con solo esos dos proveedores.
+
+**Respuesta:** a) 0.031; b) 0.3226, 0.2903 y $\boxed{0.3871}$; c) 0.0238.
+:::
+
+### Ejercicio 6 (nivel 3)
+
+Un sensor vigila un motor que puede estar en tres estados: normal (probabilidad 0.9), con desgaste (0.08) o a punto de fallar (0.02). El sensor da alarma con probabilidad 0.05 si el motor está normal, 0.4 si tiene desgaste y 0.95 si está a punto de fallar. Este programa hace las cuentas.
+
+```r
+estado <- c("normal", "desgaste", "falla")
+previa <- c(0.9, 0.08, 0.02)
+alarma <- c(0.05, 0.4, 0.95)
+names(previa) <- estado
+conjunta <- previa * alarma
+sum(conjunta)
+round(conjunta / sum(conjunta), 4)
+```
+
+```salida
+[1] 0.096
+  normal desgaste    falla 
+  0.4688   0.3333   0.1979 
+```
+
+a) ¿Qué representa `conjunta`? ¿Y `sum(conjunta)`?
+
+b) Si suena la alarma, ¿cuál es el estado más probable? ¿Qué probabilidad tiene el motor de estar a punto de fallar?
+
+c) Si no suena la alarma, ¿cuál es la probabilidad de que esté a punto de fallar? Calcúlala a mano.
+
+:::solucion
+**Paso 1 (a).** `conjunta` son los caminos del árbol, $P(\text{estado} \cap \text{alarma})$: 0.045, 0.032 y 0.019. Su suma es la probabilidad total de alarma, $0.096$.
+
+**Paso 2 (b).** La mayor posterior es "normal", con 0.4688: casi la mitad de las alarmas son falsas. $P(\text{falla} \mid \text{alarma}) \approx 0.1979$, diez veces la previa de 0.02.
+
+**Paso 3 (c).** Sin alarma con falla: $0.02 \cdot (1 - 0.95) = 0.001$. $P(\text{sin alarma}) = 1 - 0.096 = 0.904$. $P(\text{falla} \mid \text{sin alarma}) = 0.001/0.904 \approx 0.0011$.
+
+**Comprobación.** $0.019/0.096 \approx 0.1979$, como en la salida, y las tres posteriores suman $0.4688 + 0.3333 + 0.1979 = 1$.
+
+**Respuesta:** a) caminos del árbol y $P(\text{alarma}) = 0.096$; b) normal, y 0.1979 para falla; c) $\boxed{0.0011}$.
+:::
+
+### Ejercicio 7 (nivel 3)
+
+Un lote tiene 12 piezas, 3 de ellas defectuosas. Se sacan dos, una tras otra.
+
+a) Sin reemplazo, calcula la probabilidad de que las dos sean defectuosas. ¿Y con reemplazo?
+
+b) Sin reemplazo, calcula la probabilidad de que la segunda sea defectuosa.
+
+c) Sin reemplazo, ¿son independientes "la primera es defectuosa" y "la segunda es defectuosa"?
+
+d) Sin reemplazo, si la segunda salió defectuosa, ¿cuál es la probabilidad de que la primera también lo haya sido?
+
+:::solucion
+**Paso 1 (a).** Sin reemplazo: $\dfrac{3}{12} \cdot \dfrac{2}{11} = \dfrac{6}{132} \approx 0.0455$. Con reemplazo: $\dfrac{3}{12} \cdot \dfrac{3}{12} = 0.0625$.
+
+**Paso 2 (b).** Por probabilidad total, según cómo salió la primera: $\dfrac{3}{12} \cdot \dfrac{2}{11} + \dfrac{9}{12} \cdot \dfrac{3}{11} = \dfrac{6 + 27}{132} = \dfrac{33}{132} = 0.25$.
+
+**Paso 3 (c).** $P(D_1)\,P(D_2) = 0.25 \cdot 0.25 = 0.0625 \ne 0.0455$: no son independientes.
+
+**Paso 4 (d).** $P(D_1 \mid D_2) = \dfrac{6/132}{33/132} = \dfrac{6}{33} \approx 0.1818$.
+
+**Comprobación.** En (b), la segunda pieza, sin mirar la primera, es cualquiera de las 12 con la misma probabilidad: $3/12 = 0.25$. En (d), dado que la segunda es defectuosa, la primera es una de las otras 11, con 2 defectuosas: $2/11 \approx 0.1818$.
+
+**Respuesta:** a) 0.0455 y 0.0625; b) 0.25; c) no; d) $\boxed{0.1818}$.
+:::
+
+### Ejercicio 8 (nivel 3)
+
+Se sabe que $P(A) = 0.4$ y $P(B) = 0.5$. Calcula $P(A \cup B)$ en cada caso.
+
+a) Si $A$ y $B$ son mutuamente excluyentes.
+
+b) Si $A$ y $B$ son independientes.
+
+c) Si $P(A \mid B) = 0.6$. En este caso, calcula también $P(B \mid A)$.
+
+d) Sin saber nada más, ¿entre qué valores puede estar $P(A \cup B)$? Di en qué caso se da cada extremo.
+
+:::solucion
+**Paso 1 (a).** $P(A \cap B) = 0$: $P(A \cup B) = 0.4 + 0.5 = 0.9$.
+
+**Paso 2 (b).** $P(A \cap B) = 0.4 \cdot 0.5 = 0.2$: $P(A \cup B) = 0.9 - 0.2 = 0.7$.
+
+**Paso 3 (c).** $P(A \cap B) = 0.5 \cdot 0.6 = 0.3$: $P(A \cup B) = 0.9 - 0.3 = 0.6$. $P(B \mid A) = 0.3/0.4 = 0.75$.
+
+**Paso 4 (d).** $P(A \cap B)$ no puede pasar de $P(A) = 0.4$, y llega a 0.4 si $A$ está dentro de $B$: la unión es entonces $0.9 - 0.4 = 0.5$. Lo menos que puede valer la intersección es 0, cuando son excluyentes: la unión es 0.9.
+
+**Comprobación.** Los casos (a), (b) y (c) dan 0.9, 0.7 y 0.6, todos entre 0.5 y 0.9.
+
+**Respuesta:** a) 0.9; b) 0.7; c) 0.6 y $P(B \mid A) = 0.75$; d) $\boxed{0.5 \le P(A \cup B) \le 0.9}$.
+:::

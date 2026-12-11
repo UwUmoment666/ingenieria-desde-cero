@@ -1,0 +1,163 @@
+# Coordenadas polares
+
+En esta lección aprendes otra manera de ubicar un punto en el plano: con su distancia al origen y el ángulo que forma con el eje $x$. Verás cómo pasar de estas coordenadas a las de siempre y de vuelta, y cómo se ven dos curvas típicas, el círculo y la cardioide.
+
+## La idea
+
+Para decirle a alguien dónde está un barco, puedes dar dos medidas en cuadrícula: "3 km al este y 4 km al norte". O puedes decir "a 5 km, en esta dirección". Las dos describen el mismo punto. La segunda es la que usa un radar, que gira y mide distancias.
+
+:::analogia
+Es como las manecillas de un reloj. Para saber a qué punto apunta la punta de una manecilla basta su largo y su ángulo. No hace falta decir cuánto avanza a la derecha y cuánto hacia arriba.
+:::
+
+## Cómo se escribe
+
+### El punto
+
+Un punto en **coordenadas polares** se escribe $(r, \theta)$:
+
+- $r$ es la distancia del punto al origen, que aquí se llama **polo**.
+- $\theta$ es el ángulo desde la parte positiva del eje $x$ hasta el segmento que une el polo con el punto, medido en radianes y en sentido antihorario.
+
+![El punto (2, π/3) en coordenadas polares](fig-coordenadas-polares-01.svg)
+<!-- FIGURA:
+Tipo: ilustración, ancho 340, con la misma escala en los dos ejes.
+Elementos: ejes x y y de −0.5 a 2.5, con marcas en 1 y 2. Un segmento continuo desde el origen hasta el punto (1, 1.732), marcado con un punto negro. Un arco pequeño, de radio 0.5, centrado en el origen, desde la parte positiva del eje x hasta el segmento. Dos segmentos punteados auxiliares: uno vertical desde el punto hasta (1, 0) y otro horizontal desde el punto hasta (0, 1.732).
+Valores: las marcas de los ejes llevan sus números.
+Flechas: una punta en el extremo del arco que toca el segmento, que indica el sentido antihorario. Las puntas de los ejes.
+Etiquetas: "r = 2" junto a la mitad del segmento, a su izquierda y arriba. "θ = π/3" junto al arco, a la derecha del segmento punteado vertical de x = 1. "(2, π/3)" junto al punto, a su derecha. Un solo "1" bajo el pie del segmento punteado vertical, que coincide con la marca 1 del eje x. "√3" a la izquierda del extremo del segmento punteado horizontal. Ejes con su letra junto a la punta.
+-->
+
+### De polares a cartesianas
+
+El triángulo de la figura da las dos fórmulas:
+
+$$ x = r\cos\theta, \qquad y = r\sin\theta $$
+
+### De cartesianas a polares
+
+$$ r = \sqrt{x^2 + y^2}, \qquad \tan\theta = \frac{y}{x} $$
+
+La tangente no basta para hallar $\theta$: $\arctan$ solo da ángulos entre $-\dfrac{\pi}{2}$ y $\dfrac{\pi}{2}$. Primero mira en qué cuadrante está el punto y elige el ángulo de ese cuadrante.
+
+### Curvas en polares
+
+Una ecuación como $r = 1 + \cos\theta$ da, para cada ángulo, la distancia al polo. Es una curva paramétrica con parámetro $\theta$:
+
+$$ x = r(\theta)\cos\theta, \qquad y = r(\theta)\sin\theta $$
+
+Para dibujarla se hace una tabla de $\theta$ y $r$, como con cualquier paramétrica. En esta lección, $r$ nunca es negativo.
+
+Para reconocerla en cartesianas, se busca que aparezcan $r\cos\theta$, $r\sin\theta$ o $r^2$, y se cambian por $x$, $y$ y $x^2 + y^2$. A veces hay que multiplicar antes toda la ecuación por $r$.
+
+La **cardioide** $r = 1 + \cos\theta$ tiene forma de corazón: vale 2 en $\theta = 0$, 1 en $\theta = \dfrac{\pi}{2}$ y 0 en $\theta = \pi$, donde toca el polo.
+
+![La cardioide r = 1 + cos θ](fig-coordenadas-polares-02.svg)
+<!-- FIGURA:
+Tipo: gráfica, ancho 340, con la misma escala en los dos ejes.
+Elementos: eje x de −1 a 2.5 con marcas en −1, 1 y 2. Eje y de −1.5 a 1.5 con marcas en −1 y 1. La curva x = (1 + cos θ)cos θ, y = (1 + cos θ)sin θ, con θ de 0 a 2π, en línea continua: pasa por (2, 0), (0, 1), (0, 0), (0, −1) y vuelve a (2, 0). Cerca del origen la curva queda a la izquierda del eje y (su x más pequeño es −0.25) y forma una punta en el origen que apunta hacia la derecha, hacia dentro de la curva. Puntos marcados en (2, 0), (0, 1) y (0, −1).
+Valores: las marcas de los ejes llevan sus números.
+Flechas: solo las puntas de los ejes.
+Etiquetas: "r = 1 + cos θ" arriba a la derecha de la curva, cerca de (1.3, 1.2). Ejes con su letra junto a la punta.
+-->
+
+:::idea
+En polares, un punto es $(r, \theta)$: distancia al polo y ángulo desde el eje $x$. Se pasa a cartesianas con $x = r\cos\theta$ y $y = r\sin\theta$. De vuelta, $r = \sqrt{x^2 + y^2}$ y $\theta$ se elige según el cuadrante, no solo con $\arctan$.
+:::
+
+## Ejemplo guiado
+
+**Enunciado.** a) Pasa $\left(2, \dfrac{\pi}{3}\right)$ a cartesianas. b) Pasa $(-1, 1)$ a polares. c) Escribe en cartesianas la curva $r = 4\cos\theta$, con $\theta$ de $-\dfrac{\pi}{2}$ a $\dfrac{\pi}{2}$, y di qué curva es.
+
+**Paso 1. a).** $x = 2\cos\dfrac{\pi}{3} = 2 \cdot \dfrac{1}{2} = 1$ y $y = 2\sin\dfrac{\pi}{3} = 2 \cdot \dfrac{\sqrt{3}}{2} = \sqrt{3}$. El punto es $(1, \sqrt{3})$.
+
+**Paso 2. b), distancia.** $r = \sqrt{(-1)^2 + 1^2} = \sqrt{2}$.
+
+**Paso 3. b), ángulo.** $\tan\theta = \dfrac{1}{-1} = -1$. El punto tiene $x$ negativo y $y$ positivo: está en el segundo cuadrante. Ahí, el ángulo con tangente $-1$ es $\theta = \pi - \dfrac{\pi}{4} = \dfrac{3\pi}{4}$.
+
+**Paso 4. c), multiplicar por $r$.** $r^2 = 4r\cos\theta$.
+
+**Paso 5. c), cambiar.** $x^2 + y^2 = 4x$.
+
+**Paso 6. c), completar el cuadrado.** $x^2 - 4x + 4 + y^2 = 4$, es decir, $(x - 2)^2 + y^2 = 4$. Es un círculo de centro $(2, 0)$ y radio 2, que pasa por el polo.
+
+![El círculo r = 4 cos θ, de centro (2, 0) y radio 2](fig-coordenadas-polares-03.svg)
+<!-- FIGURA:
+Tipo: gráfica, ancho 340, con la misma escala en los dos ejes.
+Elementos: eje x de −1 a 5 con marcas en 1, 2, 3 y 4. Eje y de −3 a 3 con marcas en −2, −1, 1 y 2. El círculo de centro (2, 0) y radio 2 en línea continua, que pasa por (0, 0), (4, 0), (2, 2) y (2, −2). El centro (2, 0) marcado con un punto pequeño.
+Valores: las marcas de los ejes llevan sus números.
+Flechas: solo las puntas de los ejes.
+Etiquetas: "r = 4 cos θ" arriba a la derecha del círculo, cerca de (3.8, 2.2). Ejes con su letra junto a la punta.
+-->
+
+**Comprobación.** a) $1^2 + (\sqrt{3})^2 = 4$, y $r = 2$. b) $\sqrt{2}\cos\dfrac{3\pi}{4} = \sqrt{2} \cdot \left(-\dfrac{\sqrt{2}}{2}\right) = -1$ y $\sqrt{2}\sin\dfrac{3\pi}{4} = 1$. c) Con $\theta = 0$, $r = 4$: el punto $(4, 0)$ cumple $(4 - 2)^2 + 0 = 4$.
+
+**Respuesta:** a) $\boxed{(1, \sqrt{3})}$; b) $\boxed{\left(\sqrt{2}, \dfrac{3\pi}{4}\right)}$; c) $\boxed{(x - 2)^2 + y^2 = 4}$, un círculo de centro $(2, 0)$ y radio 2.
+
+## Errores comunes
+
+:::cuidado
+- **Usar $\arctan$ sin mirar el cuadrante.** Para $(-1, 1)$, $\arctan(-1) = -\dfrac{\pi}{4}$ apunta al cuarto cuadrante, que es el punto $(1, -1)$.
+- **Calcular en grados.** $\theta$ va en radianes; pon la calculadora en radianes.
+- **Cambiar $r$ por $x$.** $r$ es la distancia al polo; $x = r\cos\theta$.
+- **Olvidar multiplicar por $r$.** $r = 4\cos\theta$ no tiene $r\cos\theta$ a la vista; aparece al multiplicar por $r$.
+:::
+
+## En la práctica
+
+:::practica
+Un radar o un sonar mide justo $r$ y $\theta$: la distancia al objeto y hacia dónde apunta la antena. En Teoría Electromagnética, la lección "Coordenadas cartesianas, cilíndricas y esféricas" usa la misma idea con un eje $z$ añadido; allí el ángulo se llama $\phi$. Muchos patrones de antenas y micrófonos se dibujan en polares, porque dicen cuánto captan en cada dirección.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+Pasa $\left(3, \dfrac{\pi}{2}\right)$ a cartesianas.
+
+:::solucion
+**Paso 1.** $x = 3\cos\dfrac{\pi}{2} = 3 \cdot 0 = 0$.
+
+**Paso 2.** $y = 3\sin\dfrac{\pi}{2} = 3 \cdot 1 = 3$.
+
+**Comprobación.** El ángulo $\dfrac{\pi}{2}$ apunta hacia arriba, por el eje $y$, y el punto está a 3 del polo.
+
+**Respuesta:** $\boxed{(0, 3)}$
+:::
+
+### Ejercicio 2 (nivel 2)
+
+Pasa $\left(2, \dfrac{5\pi}{6}\right)$ a cartesianas.
+
+:::solucion
+**Paso 1.** $\cos\dfrac{5\pi}{6} = -\dfrac{\sqrt{3}}{2}$ y $\sin\dfrac{5\pi}{6} = \dfrac{1}{2}$: el ángulo está en el segundo cuadrante.
+
+**Paso 2.** $x = 2 \cdot \left(-\dfrac{\sqrt{3}}{2}\right) = -\sqrt{3}$ y $y = 2 \cdot \dfrac{1}{2} = 1$.
+
+**Comprobación.** $(-\sqrt{3})^2 + 1^2 = 4$, así que $r = 2$. Con la calculadora: $x \approx -1.732$.
+
+**Respuesta:** $\boxed{(-\sqrt{3}, 1)}$
+:::
+
+### Ejercicio 3 (nivel 3)
+
+a) Escribe en cartesianas la curva $r = 2\sin\theta$, con $\theta$ de 0 a $\pi$, y di qué curva es. b) Calcula $r$ en la cardioide $r = 1 + \cos\theta$ para $\theta = 0$, $\dfrac{\pi}{2}$ y $\pi$.
+
+:::solucion
+**Paso 1. a), multiplicar por $r$.** $r^2 = 2r\sin\theta$, es decir, $x^2 + y^2 = 2y$.
+
+**Paso 2. a), completar el cuadrado.** $x^2 + y^2 - 2y + 1 = 1$: $x^2 + (y - 1)^2 = 1$. Es un círculo de centro $(0, 1)$ y radio 1.
+
+**Paso 3. b).** $1 + \cos 0 = 2$; $1 + \cos\dfrac{\pi}{2} = 1$; $1 + \cos\pi = 0$.
+
+**Comprobación.** a) Con $\theta = \dfrac{\pi}{2}$, $r = 2$: el punto $(0, 2)$ cumple $0 + 1^2 = 1$. b) Los tres valores coinciden con los puntos $(2, 0)$, $(0, 1)$ y el polo de la figura de la cardioide.
+
+**Respuesta:** a) $\boxed{x^2 + (y - 1)^2 = 1}$, un círculo de centro $(0, 1)$ y radio 1; b) $\boxed{r = 2,\ 1,\ 0}$
+:::
+
+## Resumen
+
+- En polares, un punto es $(r, \theta)$: distancia al polo y ángulo desde el eje $x$, en radianes.
+- $x = r\cos\theta$, $y = r\sin\theta$; $r = \sqrt{x^2 + y^2}$, y $\theta$ según el cuadrante.
+- Una curva $r = r(\theta)$ es una paramétrica con parámetro $\theta$.
+- Para pasarla a cartesianas se buscan $r\cos\theta$, $r\sin\theta$ y $r^2$, multiplicando por $r$ si hace falta.

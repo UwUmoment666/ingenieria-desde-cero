@@ -1,0 +1,183 @@
+# Límites trigonométricos
+
+En esta lección pruebas que $\lim_{x \to 0} \dfrac{\sin x}{x} = 1$, el límite que estimaste con una tabla en "La idea de límite". Después aprendes a llevar otros límites con senos, cosenos y tangentes a esa forma. En la Unidad 2, este límite es el que da la derivada del seno.
+
+## La idea
+
+Para ángulos pequeños, medidos en radianes, $\sin x$ y $x$ son casi iguales. Con $x = 0.1$, $\sin x \approx 0.0998$. Su cociente se acerca a 1. La prueba usa tres áreas en el círculo de radio 1 y el teorema del emparedado.
+
+:::analogia
+Es como mirar un arco de una rueda muy grande desde muy cerca: el arco parece recto. Cuando el ángulo es pequeño, el arco (que mide $x$) y la altura del triángulo (que mide $\sin x$) son casi la misma línea.
+:::
+
+## Cómo se escribe
+
+### El límite fundamental
+
+$$ \lim_{x \to 0} \frac{\sin x}{x} = 1 $$
+
+**Por qué.** Toma $0 < x < \dfrac{\pi}{2}$ en el círculo de radio 1. Hay tres figuras, una dentro de otra:
+
+- Un triángulo pequeño, de base 1 y altura $\sin x$: área $\dfrac{1}{2}\sin x$.
+- El sector de ángulo $x$: área $\dfrac{1}{2} \cdot 1^2 \cdot x = \dfrac{x}{2}$ (de "Funciones trigonométricas y radianes").
+- Un triángulo grande, de base 1 y altura $\tan x$: área $\dfrac{1}{2}\tan x$.
+
+![Círculo de radio 1 con el triángulo pequeño, el sector y el triángulo grande](fig-limites-trigonometricos-01.svg)
+<!-- FIGURA:
+Tipo: ilustración, ancho 340.
+Elementos: un cuarto de círculo de radio 1 con centro O en el origen, de (1, 0) a (0, 1), en línea continua. Ejes x e y cortos, con punta. Un ángulo x de unos 50 grados desde el eje x positivo. Punto A en (1, 0). Punto P sobre el círculo, en (cos x, sin x). Punto T en (1, tan x), sobre la recta vertical x = 1. Segmentos continuos: O a P, O a A, O a T (el segmento O a T pasa por P), y A a T vertical. Segmento punteado de P bajando vertical hasta el eje x, que marca la altura sin x. Triángulo pequeño OAP, sector OAP limitado por el arco de A a P, triángulo grande OAT.
+Valores: ninguno.
+Flechas: ninguna, salvo las puntas de los ejes.
+Etiquetas: "O" en el origen, "A" junto a (1, 0) abajo, "P" junto al punto del círculo arriba a la izquierda, "T" junto a (1, tan x) a la derecha. "x" en el ángulo, cerca de O. "sin x" junto al segmento punteado, a su izquierda. "tan x" junto al segmento A a T, a su derecha. "1" junto al segmento O a A, debajo.
+-->
+
+Como cada figura queda dentro de la siguiente:
+
+$$ \frac{1}{2}\sin x \le \frac{x}{2} \le \frac{1}{2}\tan x $$
+
+Multiplica por $\dfrac{2}{\sin x}$, que es positivo, y toma los inversos (lo que da vuelta las desigualdades):
+
+$$ \cos x \le \frac{\sin x}{x} \le 1 $$
+
+Cuando $x \to 0$, $\cos x \to \cos 0 = 1$ (se ve en su gráfica) y la cota de arriba ya es 1. Por el teorema del emparedado, $\dfrac{\sin x}{x} \to 1$ por la derecha. Por la izquierda sale lo mismo, porque $\dfrac{\sin(-x)}{-x} = \dfrac{\sin x}{x}$.
+
+### Cómo se usa
+
+El límite vale con cualquier cosa en lugar de $x$, siempre que esa cosa vaya a 0 y sea la misma arriba y abajo:
+
+$$ \lim_{x \to 0} \frac{\sin(kx)}{kx} = 1 $$
+
+porque cuando $x$ va a 0, $kx$ también. Las estrategias:
+
+- **Completar el denominador.** $\dfrac{\sin 5x}{x} = 5 \cdot \dfrac{\sin 5x}{5x}$.
+- **Pasar a senos y cosenos.** $\tan x = \dfrac{\sin x}{\cos x}$.
+- **Multiplicar por el conjugado** cuando aparece $1 - \cos x$, para usar $1 - \cos^2 x = \sin^2 x$.
+- **Cambiar de variable** cuando $x$ no va a 0: si $x \to \pi$, se toma $u = x - \pi$, que va a 0.
+
+:::idea
+$\lim_{x \to 0} \dfrac{\sin x}{x} = 1$, con $x$ en radianes. Vale también con $kx$, o con cualquier expresión que vaya a 0, si es la misma arriba y abajo. Los demás límites trigonométricos se llevan a esta forma.
+:::
+
+## Ejemplo guiado
+
+**Enunciado.** Calcula $\lim_{x \to 0} \dfrac{\sin 5x}{x}$ y $\lim_{x \to 0} \dfrac{1 - \cos x}{x}$.
+
+**Paso 1. Completar.** Para tener $5x$ abajo, multiplica y divide entre 5:
+
+$$ \frac{\sin 5x}{x} = 5 \cdot \frac{\sin 5x}{5x} $$
+
+**Paso 2.** Cuando $x$ va a 0, $5x$ también, y $\dfrac{\sin 5x}{5x} \to 1$. El primer límite es $5 \cdot 1 = 5$.
+
+**Paso 3. Conjugado en el segundo.** Multiplica arriba y abajo por $1 + \cos x$:
+
+$$ \frac{1 - \cos x}{x} \cdot \frac{1 + \cos x}{1 + \cos x} = \frac{1 - \cos^2 x}{x(1 + \cos x)} = \frac{\sin^2 x}{x(1 + \cos x)} $$
+
+**Paso 4. Separar.** $\dfrac{\sin x}{x} \cdot \dfrac{\sin x}{1 + \cos x}$. El primer factor va a 1 y el segundo a $\dfrac{0}{1 + 1} = 0$. El producto va a 0.
+
+**Comprobación.** Con $x = 0.01$: $\dfrac{\sin 0.05}{0.01} \approx 4.9979$ y $\dfrac{1 - \cos 0.01}{0.01} \approx 0.0050$.
+
+**Respuesta:** $\boxed{\lim_{x \to 0} \dfrac{\sin 5x}{x} = 5}$ y $\boxed{\lim_{x \to 0} \dfrac{1 - \cos x}{x} = 0}$
+
+## Errores comunes
+
+:::cuidado
+- **Calcular en grados.** Con grados, $\dfrac{\sin x}{x}$ va a $\dfrac{\pi}{180}$, no a 1. Todo el cálculo usa radianes.
+- **Cancelar el $x$ del seno:** $\dfrac{\sin 5x}{x} \ne \sin 5$. $\sin 5x$ es una función de $5x$, no un producto de $\sin$ por $5x$.
+- **Usar $\dfrac{\sin u}{u} \to 1$ cuando $u$ no va a 0.** $\lim_{x \to \pi} \dfrac{\sin x}{x} = \dfrac{0}{\pi} = 0$: aquí se sustituye directamente.
+- **Desarrollar $\dfrac{\sin 5x}{5x}$ con algo distinto abajo.** Lo de dentro del seno y lo de abajo tienen que ser iguales.
+:::
+
+## En la práctica
+
+:::practica
+Para ángulos pequeños, en ingeniería se usa $\sin x \approx x$ y $\tan x \approx x$. Con ese atajo se resuelve el péndulo simple o se calcula cuánto se tuerce una viga. El límite de esta lección dice que el atajo es tanto mejor cuanto más pequeño es el ángulo, y que solo vale en radianes.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+Calcula $\lim_{x \to 0} \dfrac{\sin 3x}{\sin 2x}$.
+
+:::solucion
+**Paso 1. Completar arriba y abajo.**
+
+$$ \frac{\sin 3x}{\sin 2x} = \frac{\sin 3x}{3x} \cdot \frac{2x}{\sin 2x} \cdot \frac{3x}{2x} $$
+
+**Paso 2.** Los dos primeros factores van a 1, y $\dfrac{3x}{2x} = \dfrac{3}{2}$.
+
+**Comprobación.** Con $x = 0.01$: $\dfrac{\sin 0.03}{\sin 0.02} \approx \dfrac{0.029996}{0.019999} \approx 1.4999$.
+
+**Respuesta:** $\boxed{\dfrac{3}{2}}$
+:::
+
+### Ejercicio 2 (nivel 1)
+
+Calcula $\lim_{x \to 0} \dfrac{\tan x}{x}$.
+
+:::solucion
+**Paso 1.** $\dfrac{\tan x}{x} = \dfrac{\sin x}{x} \cdot \dfrac{1}{\cos x}$.
+
+**Paso 2.** $1 \cdot \dfrac{1}{\cos 0} = 1 \cdot 1 = 1$.
+
+**Comprobación.** Con $x = 0.01$: $\dfrac{\tan 0.01}{0.01} \approx 1.00003$.
+
+**Respuesta:** $\boxed{1}$
+:::
+
+### Ejercicio 3 (nivel 2)
+
+Calcula $\lim_{x \to 0} \dfrac{1 - \cos x}{x^2}$.
+
+:::solucion
+**Paso 1. Conjugado.** Como en el ejemplo, $\dfrac{1 - \cos x}{x^2} = \dfrac{\sin^2 x}{x^2(1 + \cos x)}$.
+
+**Paso 2. Separar.** $\left(\dfrac{\sin x}{x}\right)^2 \cdot \dfrac{1}{1 + \cos x}$.
+
+**Paso 3.** $1^2 \cdot \dfrac{1}{2} = \dfrac{1}{2}$.
+
+**Comprobación.** Con $x = 0.01$: $\dfrac{1 - \cos 0.01}{0.0001} \approx 0.499996$.
+
+**Respuesta:** $\boxed{\dfrac{1}{2}}$
+:::
+
+### Ejercicio 4 (nivel 2)
+
+Calcula $\lim_{x \to 0} \dfrac{\sin(x^2)}{x}$.
+
+:::solucion
+**Paso 1. Completar con $x^2$.** $\dfrac{\sin(x^2)}{x} = \dfrac{\sin(x^2)}{x^2} \cdot x$.
+
+**Paso 2.** Cuando $x$ va a 0, $x^2$ también, así que el primer factor va a 1. El segundo va a 0.
+
+**Paso 3.** $1 \cdot 0 = 0$.
+
+**Comprobación.** Con $x = 0.1$: $\dfrac{\sin 0.01}{0.1} \approx 0.099998$, cerca de 0 y casi igual a $x$.
+
+**Respuesta:** $\boxed{0}$
+:::
+
+### Ejercicio 5 (nivel 3)
+
+Calcula $\lim_{x \to \pi} \dfrac{\sin x}{x - \pi}$.
+
+:::solucion
+**Paso 1.** Sustituir da $\dfrac{0}{0}$. Pero $x$ no va a 0, así que el límite fundamental no se aplica tal cual.
+
+**Paso 2. Cambiar de variable.** Sea $u = x - \pi$. Cuando $x \to \pi$, $u \to 0$, y $x = u + \pi$.
+
+**Paso 3. Seno de una suma.** $\sin(u + \pi) = \sin u \cos \pi + \cos u \sin \pi = -\sin u$.
+
+**Paso 4.** $\dfrac{\sin x}{x - \pi} = \dfrac{-\sin u}{u} \to -1$.
+
+**Comprobación.** Con $x = 3.15$: $\dfrac{\sin 3.15}{3.15 - \pi} \approx \dfrac{-0.0084072}{0.0084073} \approx -0.99999$.
+
+**Respuesta:** $\boxed{-1}$
+:::
+
+## Resumen
+
+- $\lim_{x \to 0} \dfrac{\sin x}{x} = 1$, con $x$ en radianes; se prueba con tres áreas y el emparedado.
+- Vale con cualquier expresión que vaya a 0, igual arriba y dentro del seno.
+- $\lim_{x \to 0} \dfrac{1 - \cos x}{x} = 0$ y $\lim_{x \to 0} \dfrac{1 - \cos x}{x^2} = \dfrac{1}{2}$, con el conjugado.
+- Si $x$ no va a 0, cambia de variable para que vaya.

@@ -1,0 +1,162 @@
+# Movimiento relativo y transformación de Galileo
+
+En esta lección aprendes que la velocidad de un objeto depende de quién la mide, y cómo pasar de una medición a otra. Con eso resuelves problemas de botes que cruzan ríos, aviones con viento en contra y lluvia que parece inclinada desde un carro.
+
+## La idea
+
+Vas sentado en un bus que avanza a 15 m/s. Para ti, la persona del asiento de al lado está quieta. Para alguien parado en la vereda, esa persona va a 15 m/s. Los dos tienen razón: cada uno mide desde su lugar.
+
+Ese "lugar desde donde se mide" se llama **marco de referencia**: un observador con sus ejes y su reloj. La velocidad de un objeto siempre se da respecto de algún marco, aunque casi siempre se sobreentiende que es el suelo.
+
+:::analogia
+Piensa en una escalera eléctrica. Si caminas hacia arriba por ella, avanzas lo que caminas más lo que avanza la escalera. Si caminas hacia abajo por una escalera que sube, puedes quedarte en el mismo lugar respecto del edificio aunque estés caminando. Tu velocidad respecto del edificio es tu velocidad respecto de la escalera más la de la escalera.
+:::
+
+## Cómo se escribe
+
+La velocidad de A respecto de B se escribe $\vec{v}_{\text{A/B}}$ y se lee "velocidad de A respecto de B". Igual para la posición, $\vec{r}_{\text{A/B}}$.
+
+Si P es un objeto y A y B son dos marcos, la posición de P vista desde A es su posición vista desde B más la posición de B vista desde A:
+
+$$ \vec{r}_{\text{P/A}} = \vec{r}_{\text{P/B}} + \vec{r}_{\text{B/A}} $$
+
+Derivando respecto del tiempo sale la regla de las velocidades:
+
+$$ \vec{v}_{\text{P/A}} = \vec{v}_{\text{P/B}} + \vec{v}_{\text{B/A}} $$
+
+Para que la suma esté bien escrita, las letras de adentro tienen que coincidir: P/B y B/A dan P/A. Además, $\vec{v}_{\text{A/B}} = -\vec{v}_{\text{B/A}}$: si tú ves que el bus se aleja hacia el norte, el bus te ve alejarte hacia el sur.
+
+Estas dos ecuaciones se llaman **transformación de Galileo**. Si B se mueve respecto de A con velocidad constante, derivando otra vez sale que la aceleración de P es la misma vista desde los dos marcos. Valen en toda la mecánica de esta materia y solo fallan a velocidades cercanas a la de la luz.
+
+Las sumas son de vectores. En una dimensión se suman con signo; en dos, por componentes o con un triángulo.
+
+:::idea
+$\vec{v}_{\text{P/A}} = \vec{v}_{\text{P/B}} + \vec{v}_{\text{B/A}}$: la velocidad de P respecto de A es la de P respecto de B más la de B respecto de A. Las letras de adentro tienen que coincidir.
+:::
+
+## Ejemplo guiado
+
+**Enunciado.** Un río de 80 m de ancho corre a 3 m/s. Un bote, que respecto del agua va a 4 m/s, apunta de frente hacia la otra orilla. ¿Con qué velocidad se mueve respecto de la orilla, cuánto tarda en cruzar y cuántos metros lo arrastra el río?
+
+![Velocidades del bote que cruza un río](fig-movimiento-relativo-01.svg)
+<!-- FIGURA:
+Tipo: ilustración, ancho 340.
+Elementos: dos líneas horizontales continuas, una arriba y otra abajo, que son las orillas, con rayado corto diagonal del lado de afuera del río (arriba de la superior y debajo de la inferior). Entre las orillas, el agua sin relleno. Un bote dibujado como un óvalo pequeño sobre la orilla de abajo, a la izquierda de la figura.
+Valores: ninguno aparte de las etiquetas.
+Flechas: tres flechas discontinuas que forman un triángulo rectángulo, todas con su origen o su punta en el bote. Una sale del bote hacia arriba, perpendicular a las orillas, de largo 4 unidades. Otra sale de la punta de la primera hacia la derecha, paralela a las orillas, de largo 3 unidades. La tercera sale del bote y llega a la punta de la segunda, en diagonal hacia arriba a la derecha, de largo 5 unidades. Una flecha discontinua pequeña cerca de la orilla de arriba, a la derecha, hacia la derecha, para indicar hacia dónde corre el río.
+Etiquetas: "v bote/agua = 4 m/s" junto a la flecha vertical, a su izquierda. "v agua/orilla = 3 m/s" encima de la flecha horizontal, empezando a la altura de la punta de la flecha vertical. "v bote/orilla" junto a la flecha diagonal, a su derecha, por debajo de su mitad. "corriente" junto a la flecha discontinua pequeña, a media altura del río. "80 m" junto a una cota vertical a la derecha de la figura, entre las dos orillas: línea punteada con una marca corta en cada extremo.
+-->
+
+**Paso 1. La regla.** $\vec{v}_{\text{bote/orilla}} = \vec{v}_{\text{bote/agua}} + \vec{v}_{\text{agua/orilla}}$. Con $x$ río abajo y $y$ hacia la otra orilla: $4\,\hat{y} + 3\,\hat{x}$.
+
+**Paso 2. Tamaño y dirección.** $\sqrt{9 + 16} = 5$ m/s, a $\arctan\dfrac{3}{4} = 36.9^\circ$ de la perpendicular, río abajo.
+
+**Paso 3. Tiempo.** Solo la componente $y$ lo hace cruzar: $\dfrac{80\ \text{m}}{4\ \text{m/s}} = 20$ s.
+
+**Paso 4. Arrastre.** En esos 20 s, el río lo lleva $3 \cdot 20 = 60$ m río abajo.
+
+**Comprobación.** A 5 m/s durante 20 s recorre 100 m, la hipotenusa de un triángulo de catetos 80 y 60 m.
+
+**Respuesta:** $\boxed{5\ \text{m/s a } 36.9^\circ \text{ río abajo},\ 20\ \text{s},\ 60\ \text{m}}$
+
+## Errores comunes
+
+:::cuidado
+- **Sumar los tamaños.** 4 m/s y 3 m/s no dan 7 m/s si son perpendiculares. Se suman como vectores.
+- **Encadenar mal las letras.** $\vec{v}_{\text{P/B}} + \vec{v}_{\text{A/B}}$ no da nada útil. Revisa que las letras de adentro coincidan, y si no, cambia el signo de una: $\vec{v}_{\text{B/A}} = -\vec{v}_{\text{A/B}}$.
+- **Confundir hacia dónde apunta con hacia dónde va.** El bote apunta de frente, pero avanza en diagonal. Su velocidad respecto del agua no es su velocidad respecto de la orilla.
+- **Usar la velocidad equivocada para el tiempo.** El tiempo de cruce sale de la componente perpendicular a las orillas.
+:::
+
+## En la práctica
+
+:::practica
+Los pilotos de avión hacen esta cuenta en cada vuelo. La velocidad del avión respecto del aire la da el motor; la del aire respecto del suelo es el viento. Para llegar a su destino, el piloto apunta el avión un poco contra el viento, como en el ejercicio 5. Con viento de cola el vuelo es más corto, y con viento en contra, más largo.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+Un tren va a 20 m/s hacia el este. Un pasajero camina dentro del tren a 1.5 m/s hacia el frente. ¿Cuál es la velocidad del pasajero respecto del suelo? ¿Y si camina hacia atrás?
+
+:::solucion
+**Paso 1.** Con el este positivo: $v_{\text{P/S}} = v_{\text{P/T}} + v_{\text{T/S}} = 1.5 + 20 = 21.5$ m/s.
+
+**Paso 2.** Hacia atrás: $-1.5 + 20 = 18.5$ m/s.
+
+**Comprobación.** Los dos resultados son positivos: el pasajero va hacia el este en los dos casos, porque camina más lento que el tren.
+
+**Respuesta:** $\boxed{21.5\ \text{m/s},\ 18.5\ \text{m/s}}$, los dos hacia el este.
+:::
+
+### Ejercicio 2 (nivel 1)
+
+Dos carros van en sentidos opuestos por una carretera recta, uno a 25 m/s hacia el norte y el otro a 15 m/s hacia el sur. ¿A qué velocidad ve cada conductor que se acerca el otro?
+
+:::solucion
+**Paso 1.** Con el norte positivo: $v_{\text{A/S}} = 25$ y $v_{\text{B/S}} = -15$.
+
+**Paso 2.** $v_{\text{B/A}} = v_{\text{B/S}} + v_{\text{S/A}} = -15 - 25 = -40$ m/s.
+
+**Comprobación.** $v_{\text{A/B}} = 40$ m/s: cada uno ve al otro acercarse a 40 m/s, en sentidos opuestos.
+
+**Respuesta:** $\boxed{40\ \text{m/s}}$
+:::
+
+### Ejercicio 3 (nivel 2)
+
+La lluvia cae vertical a 8 m/s respecto del suelo. Un carro avanza a 6 m/s. ¿Con qué rapidez y con qué inclinación ve caer la lluvia el conductor?
+
+:::solucion
+**Paso 1. La regla.** $\vec{v}_{\text{L/C}} = \vec{v}_{\text{L/S}} + \vec{v}_{\text{S/C}}$. Con $x$ hacia donde va el carro y $y$ hacia arriba: $\vec{v}_{\text{L/S}} = -8\,\hat{y}$ y $\vec{v}_{\text{S/C}} = -6\,\hat{x}$.
+
+**Paso 2. Suma.** $\vec{v}_{\text{L/C}} = (-6\,\hat{x} - 8\,\hat{y})$ m/s. Rapidez: $\sqrt{36 + 64} = 10$ m/s.
+
+**Paso 3. Inclinación.** Respecto de la vertical: $\arctan\dfrac{6}{8} = 36.9^\circ$, inclinada hacia atrás.
+
+**Comprobación.** El conductor ve la lluvia venir de adelante, por eso el parabrisas se moja más que el vidrio de atrás.
+
+**Respuesta:** $\boxed{10\ \text{m/s},\ 36.9^\circ \text{ respecto de la vertical}}$
+:::
+
+### Ejercicio 4 (nivel 2)
+
+El bote del ejemplo, ahora a 5 m/s respecto del agua, quiere llegar justo enfrente, en un río de 80 m de ancho que corre a 3 m/s. ¿Hacia dónde debe apuntar y cuánto tarda en cruzar?
+
+:::solucion
+**Paso 1. Condición.** La velocidad respecto de la orilla tiene que ser perpendicular a las orillas: la componente río abajo debe ser cero.
+
+**Paso 2. Ángulo.** El bote apunta un ángulo $\theta$ río arriba, de modo que $5\sin\theta = 3$: $\theta = \arcsin 0.6 = 36.9^\circ$ río arriba de la perpendicular.
+
+**Paso 3. Rapidez de cruce.** $5\cos\theta = \sqrt{25 - 9} = 4$ m/s. Tiempo: $\dfrac{80}{4} = 20$ s.
+
+**Comprobación.** $(-3\,\hat{x} + 4\,\hat{y}) + 3\,\hat{x} = 4\,\hat{y}$: respecto de la orilla, solo avanza de frente.
+
+**Respuesta:** $\boxed{36.9^\circ \text{ río arriba},\ 20\ \text{s}}$
+:::
+
+### Ejercicio 5 (nivel 3)
+
+Un avión vuela a 60 m/s respecto del aire. El viento sopla a 20 m/s hacia el este. El piloto quiere ir hacia el norte, a una ciudad que está a 50 km. ¿Hacia dónde debe apuntar el avión, qué rapidez tiene respecto del suelo y cuánto tarda?
+
+:::solucion
+**Paso 1. La regla.** $\vec{v}_{\text{av/S}} = \vec{v}_{\text{av/aire}} + \vec{v}_{\text{aire/S}}$, con $x$ al este y $y$ al norte. $\vec{v}_{\text{aire/S}} = 20\,\hat{x}$.
+
+**Paso 2. Rumbo.** Para que la suma no tenga componente este, el avión apunta un ángulo $\theta$ al oeste del norte con $60\sin\theta = 20$: $\theta = \arcsin\dfrac{1}{3} = 19.47^\circ$.
+
+**Paso 3. Rapidez respecto del suelo.** $60\cos\theta = \sqrt{3600 - 400} = 56.57$ m/s, hacia el norte.
+
+**Paso 4. Tiempo.** $50\ \text{km} = 5.0 \times 10^4\ \text{m}$. $t = \dfrac{5.0 \times 10^4\ \text{m}}{56.57\ \text{m/s}} = 883.9$ s.
+
+**Comprobación.** $(-20\,\hat{x} + 56.57\,\hat{y}) + 20\,\hat{x} = 56.57\,\hat{y}$. El tiempo es unos 14.7 min: tarda más que sin viento ($\dfrac{5.0 \times 10^4}{60} = 833$ s), porque parte del motor se usa para compensar el viento.
+
+**Respuesta:** $\boxed{19.5^\circ \text{ al oeste del norte},\ 56.6\ \text{m/s},\ 884\ \text{s}}$
+:::
+
+## Resumen
+
+- La velocidad depende del marco de referencia desde donde se mide.
+- $\vec{v}_{\text{P/A}} = \vec{v}_{\text{P/B}} + \vec{v}_{\text{B/A}}$, con las letras de adentro iguales, y $\vec{v}_{\text{A/B}} = -\vec{v}_{\text{B/A}}$.
+- Las velocidades se suman como vectores: con signo en una dimensión, por componentes en dos.
+- Con marcos que se mueven a velocidad constante, la aceleración es la misma en los dos.

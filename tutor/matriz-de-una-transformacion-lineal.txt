@@ -1,0 +1,164 @@
+# La matriz de una transformación lineal
+
+En esta lección aprendes que toda transformación lineal de $\mathbb{R}^n$ en $\mathbb{R}^m$ es multiplicar por una matriz. Esa matriz se arma con lo que la transformación hace con los vectores canónicos.
+
+## La idea
+
+En la lección "Rotar, reflejar y proyectar en el plano" bastaba mirar a dónde iban $\vec{e}_1$ y $\vec{e}_2$ para entender todo lo demás. Hay una razón: todo vector es combinación de los canónicos, $(x, y) = x\vec{e}_1 + y\vec{e}_2$, y una transformación lineal respeta las combinaciones:
+
+$$ T(x, y) = xT(\vec{e}_1) + yT(\vec{e}_2) $$
+
+Eso es una matriz con columnas $T(\vec{e}_1)$ y $T(\vec{e}_2)$ multiplicada por $(x, y)$.
+
+## Cómo se escribe
+
+Si $T: \mathbb{R}^n \to \mathbb{R}^m$ es lineal, su **matriz estándar** es la matriz de $m \times n$ que tiene por columnas las imágenes de los canónicos:
+
+$$ [T] = \Big[\ T(\vec{e}_1) \ \ T(\vec{e}_2) \ \ \cdots \ \ T(\vec{e}_n)\ \Big] $$
+
+y para todo $\vec{x}$ de $\mathbb{R}^n$:
+
+$$ T(\vec{x}) = [T]\,\vec{x} $$
+
+El tamaño se lee al revés de la flecha: $T$ va de $\mathbb{R}^n$ en $\mathbb{R}^m$ y $[T]$ es de $m \times n$, con $m$ filas, una por componente de llegada, y $n$ columnas, una por canónico de salida.
+
+**Si conoces las imágenes de otra base.** Una transformación lineal queda fija en cuanto sabes a dónde manda los vectores de una base. Para armar $[T]$, escribe cada canónico como combinación de esa base y usa que $T$ respeta combinaciones.
+
+:::idea
+La columna $i$ de $[T]$ es $T(\vec{e}_i)$, y $T(\vec{x}) = [T]\vec{x}$. Si $T$ va de $\mathbb{R}^n$ en $\mathbb{R}^m$, $[T]$ es de $m \times n$.
+:::
+
+## Ejemplo guiado
+
+### Ejemplo 1. Desde la fórmula
+
+**Enunciado.** Halla $[T]$ para $T(x, y, z) = (x + 2y - z,\ 3y + z)$ y úsala para calcular $T(1, 1, 1)$.
+
+**Paso 1. Las columnas.** $T(\vec{e}_1) = (1, 0)$, $T(\vec{e}_2) = (2, 3)$ y $T(\vec{e}_3) = (-1, 1)$.
+
+**Paso 2. La matriz.** $T$ va de $\mathbb{R}^3$ en $\mathbb{R}^2$, así que $[T]$ es de $2 \times 3$:
+
+$$ [T] = \begin{bmatrix} 1 & 2 & -1 \\ 0 & 3 & 1 \end{bmatrix} $$
+
+**Paso 3. Usarla.** $[T](1, 1, 1) = (1 + 2 - 1,\ 0 + 3 + 1) = (2, 4)$.
+
+**Comprobación.** Con la fórmula: $T(1, 1, 1) = (1 + 2 - 1,\ 3 + 1) = (2, 4)$.
+
+**Respuesta:** $\boxed{[T] = \begin{bmatrix} 1 & 2 & -1 \\ 0 & 3 & 1 \end{bmatrix},\ T(1, 1, 1) = (2, 4)}$
+
+### Ejemplo 2. La rotación
+
+**Enunciado.** Halla la matriz de la rotación en un ángulo $\theta$.
+
+**Paso 1.** Con la fórmula de la lección anterior: $T(\vec{e}_1) = (\cos\theta, \sin\theta)$ y $T(\vec{e}_2) = (-\sin\theta, \cos\theta)$.
+
+**Paso 2.** Esas son las columnas.
+
+**Comprobación.** Con $\theta = 90°$ sale $\begin{bmatrix} 0 & -1 \\ 1 & 0 \end{bmatrix}$, y $\begin{bmatrix} 0 & -1 \\ 1 & 0 \end{bmatrix}\begin{bmatrix} 1 \\ 2 \end{bmatrix} = \begin{bmatrix} -2 \\ 1 \end{bmatrix}$, como en esa lección.
+
+**Respuesta:** $\boxed{[T] = \begin{bmatrix} \cos\theta & -\sin\theta \\ \sin\theta & \cos\theta \end{bmatrix}}$
+
+### Ejemplo 3. Desde las imágenes de otra base
+
+**Enunciado.** $T: \mathbb{R}^2 \to \mathbb{R}^2$ es lineal, con $T(1, 1) = (3, 1)$ y $T(1, -1) = (1, -1)$. Halla $[T]$.
+
+**Paso 1. Los canónicos en esa base.** $\vec{e}_1 = \frac{1}{2}\big[(1, 1) + (1, -1)\big]$ y $\vec{e}_2 = \frac{1}{2}\big[(1, 1) - (1, -1)\big]$.
+
+**Paso 2. Sus imágenes.** $T(\vec{e}_1) = \frac{1}{2}\big[(3, 1) + (1, -1)\big] = (2, 0)$ y $T(\vec{e}_2) = \frac{1}{2}\big[(3, 1) - (1, -1)\big] = (1, 1)$.
+
+**Paso 3.** $[T] = \begin{bmatrix} 2 & 1 \\ 0 & 1 \end{bmatrix}$.
+
+**Comprobación.** $[T](1, 1) = (2 + 1,\ 0 + 1) = (3, 1)$ y $[T](1, -1) = (2 - 1,\ 0 - 1) = (1, -1)$.
+
+**Respuesta:** $\boxed{[T] = \begin{bmatrix} 2 & 1 \\ 0 & 1 \end{bmatrix}}$
+
+## Errores comunes
+
+:::cuidado
+- **Poner las imágenes en filas.** $T(\vec{e}_i)$ va en la columna $i$.
+- **Equivocar el tamaño.** Para $T: \mathbb{R}^3 \to \mathbb{R}^2$, la matriz es de $2 \times 3$, no de $3 \times 2$.
+- **Usar las imágenes de otra base como si fueran columnas.** En el ejemplo 3, $(3, 1)$ y $(1, -1)$ no son las columnas de $[T]$: hay que pasar primero por los canónicos.
+:::
+
+## En la práctica
+
+:::practica
+En los gráficos por computadora, cada giro o cambio de escala de un objeto se guarda como una matriz, y cada vértice se multiplica por ella. Las tarjetas de video están hechas para hacer millones de esos productos por segundo.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+Halla $[T]$ para $T(x, y) = (2x - y,\ x + 4y)$.
+
+:::solucion
+**Paso 1.** $T(\vec{e}_1) = (2, 1)$ y $T(\vec{e}_2) = (-1, 4)$.
+
+**Comprobación.** $\begin{bmatrix} 2 & -1 \\ 1 & 4 \end{bmatrix}\begin{bmatrix} x \\ y \end{bmatrix} = \begin{bmatrix} 2x - y \\ x + 4y \end{bmatrix}$.
+
+**Respuesta:** $\boxed{[T] = \begin{bmatrix} 2 & -1 \\ 1 & 4 \end{bmatrix}}$
+:::
+
+### Ejercicio 2 (nivel 2)
+
+Halla la matriz de la reflexión en la recta $y = x$ y la de la proyección sobre el eje $x$.
+
+:::solucion
+**Paso 1. Reflexión.** $T(x, y) = (y, x)$: $T(\vec{e}_1) = (0, 1)$ y $T(\vec{e}_2) = (1, 0)$.
+
+**Paso 2. Proyección.** $T(x, y) = (x, 0)$: $T(\vec{e}_1) = (1, 0)$ y $T(\vec{e}_2) = (0, 0)$.
+
+**Comprobación.** $\begin{bmatrix} 0 & 1 \\ 1 & 0 \end{bmatrix}\begin{bmatrix} 3 \\ 1 \end{bmatrix} = \begin{bmatrix} 1 \\ 3 \end{bmatrix}$, como en la lección anterior.
+
+**Respuesta:** $\boxed{\begin{bmatrix} 0 & 1 \\ 1 & 0 \end{bmatrix};\ \begin{bmatrix} 1 & 0 \\ 0 & 0 \end{bmatrix}}$
+:::
+
+### Ejercicio 3 (nivel 2)
+
+Halla $[T]$ para $T(x, y, z) = (z, x, y)$ y calcula $T(1, 2, 3)$ con ella.
+
+:::solucion
+**Paso 1.** $T(\vec{e}_1) = (0, 1, 0)$, $T(\vec{e}_2) = (0, 0, 1)$ y $T(\vec{e}_3) = (1, 0, 0)$.
+
+**Paso 2.** $[T] = \begin{bmatrix} 0 & 0 & 1 \\ 1 & 0 & 0 \\ 0 & 1 & 0 \end{bmatrix}$, y $[T](1, 2, 3) = (3, 1, 2)$.
+
+**Comprobación.** Con la fórmula: $T(1, 2, 3) = (3, 1, 2)$.
+
+**Respuesta:** $\boxed{[T] = \begin{bmatrix} 0 & 0 & 1 \\ 1 & 0 & 0 \\ 0 & 1 & 0 \end{bmatrix},\ T(1, 2, 3) = (3, 1, 2)}$
+:::
+
+### Ejercicio 4 (nivel 2)
+
+Sea $T(\vec{x}) = \begin{bmatrix} 1 & 2 \\ 3 & 4 \\ 0 & 1 \end{bmatrix}\vec{x}$. ¿De dónde a dónde va $T$? Calcula $T(2, -1)$.
+
+:::solucion
+**Paso 1.** La matriz es de $3 \times 2$: recibe vectores de $\mathbb{R}^2$ y entrega vectores de $\mathbb{R}^3$.
+
+**Paso 2.** $T(2, -1) = (2 - 2,\ 6 - 4,\ 0 - 1) = (0, 2, -1)$.
+
+**Comprobación.** Es $2$ por la columna 1 menos la columna 2: $(2, 6, 0) - (2, 4, 1) = (0, 2, -1)$.
+
+**Respuesta:** $\boxed{T: \mathbb{R}^2 \to \mathbb{R}^3,\ T(2, -1) = (0, 2, -1)}$
+:::
+
+### Ejercicio 5 (nivel 3)
+
+$T: \mathbb{R}^2 \to \mathbb{R}^2$ es lineal, con $T(1, 2) = (5, 0)$ y $T(0, 1) = (2, -1)$. Halla $[T]$.
+
+:::solucion
+**Paso 1.** $\vec{e}_2 = (0, 1)$, así que $T(\vec{e}_2) = (2, -1)$.
+
+**Paso 2.** $\vec{e}_1 = (1, 2) - 2(0, 1)$, así que $T(\vec{e}_1) = (5, 0) - 2(2, -1) = (1, 2)$.
+
+**Comprobación.** $\begin{bmatrix} 1 & 2 \\ 2 & -1 \end{bmatrix}\begin{bmatrix} 1 \\ 2 \end{bmatrix} = \begin{bmatrix} 5 \\ 0 \end{bmatrix}$.
+
+**Respuesta:** $\boxed{[T] = \begin{bmatrix} 1 & 2 \\ 2 & -1 \end{bmatrix}}$
+:::
+
+## Resumen
+
+- Toda transformación lineal de $\mathbb{R}^n$ en $\mathbb{R}^m$ es $T(\vec{x}) = [T]\vec{x}$.
+- La columna $i$ de $[T]$ es $T(\vec{e}_i)$, y $[T]$ es de $m \times n$.
+- Una transformación lineal queda fija con las imágenes de una base.
+- Si solo conoces las imágenes de otra base, escribe los canónicos en esa base primero.

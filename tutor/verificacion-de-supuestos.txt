@@ -1,0 +1,168 @@
+# Residuos y verificación de supuestos
+
+La recta siempre se puede calcular: con cualquier nube de puntos, las fórmulas de "Regresión lineal simple por mínimos cuadrados" dan un número. Pero para usarla en pruebas e intervalos, el modelo $Y = \beta_0 + \beta_1 x + \varepsilon$ tiene que cumplir unos supuestos. Los residuos son la herramienta para revisarlos, y además dan la estimación de cuánto varía el error.
+
+## La idea
+
+Los residuos $e_i = y_i - \hat{y}_i$ son lo que la recta no explica. Si el modelo es correcto, deberían parecer ruido puro: sin forma, sin tendencia, del mismo tamaño en todo el rango. Si en los residuos se ve algún dibujo (una curva, un embudo), la recta se está perdiendo algo.
+
+Por eso, después de ajustar, se dibujan los residuos contra los valores ajustados $\hat{y}_i$. Esa gráfica muestra problemas que el diagrama de dispersión original esconde, porque quita la tendencia y amplía lo que queda.
+
+![Dos gráficas de residuos](fig-verificacion-de-supuestos-01.svg)
+
+<!-- FIGURA:
+Tipo: dos diagramas de dispersión lado a lado, ancho 340 en total.
+Elementos: panel izquierdo "a) herramienta": eje horizontal "ŷ (min)" de 25 a 60 con marcas cada 10; eje vertical "residuo (min)" de −4 a 4 con marcas cada 2; línea horizontal discontinua en 0; diez puntos llenos en (57.53, 0.47), (54.32, 0.68), (51.12, −2.12), (47.91, 2.09), (44.70, −1.70), (41.50, −1.50), (38.29, 2.71), (35.08, −1.08), (31.88, 1.12) y (28.67, −0.67). Panel derecho "b) embudo": datos inventados para mostrar el patrón, no salen de ningún ejemplo; eje horizontal "ŷ" de 0 a 60 con marcas cada 10; eje vertical "residuo" de −5 a 5 con marcas en −4, 0 y 4; línea horizontal discontinua en 0; diez puntos llenos en (10, 0.5), (10, −0.4), (20, 1.2), (20, −1.0), (30, 2.1), (30, −1.8), (40, 3.0), (40, −3.2), (50, 4.1) y (50, −3.9).
+Valores: los de los puntos; los del panel a) son los residuos y ajustados de la recta ŷ = 73.5576 − 0.1603x.
+Flechas: ninguna.
+Etiquetas: "sin patrón" debajo del panel a); "la dispersión crece" debajo del panel b).
+-->
+
+:::analogia
+Es como revisar una costura con lupa. Si los puntos están parejos, la costura está bien; si se abren cada vez más hacia un lado, la máquina tiene un problema que de lejos no se veía.
+:::
+
+## Cómo se escribe
+
+**Supuestos del modelo.** Para cada $x$, el error $\varepsilon$:
+
+1. **Linealidad:** tiene media 0, o sea, la relación de verdad es una recta.
+2. **Varianza constante:** tiene la misma varianza $\sigma^2$ para todo $x$.
+3. **Normalidad:** es normal.
+4. **Independencia:** los errores de distintas observaciones no se influyen.
+
+**Cómo se ven en la gráfica de residuos contra $\hat{y}$:**
+
+| Lo que se ve | Qué supuesto falla |
+|---|---|
+| Nube sin forma alrededor de 0, de ancho parejo | ninguno |
+| Curva (residuos positivos en los extremos, negativos en el medio, o al revés) | linealidad |
+| Embudo (la dispersión crece o decrece con $\hat{y}$) | varianza constante |
+| Uno o dos residuos muy lejos de los demás | atípicos; revisar esos datos |
+
+La normalidad se revisa con un histograma de los residuos, y la independencia pensando cómo se tomaron los datos (por ejemplo, mediciones seguidas en el tiempo pueden arrastrarse unas a otras).
+
+**Estimación de $\sigma^2$.** La varianza del error se estima con
+
+$$ s^2 = \frac{SCE}{n - 2} $$
+
+Se divide entre $n - 2$ porque para calcular los residuos ya se estimaron dos números, $\hat{\beta}_0$ y $\hat{\beta}_1$: es la misma idea del $n - 1$ de $s^2$ en una muestra. Ojo con la letra: $e_i$ es el residuo, no la frecuencia esperada de "Prueba ji-cuadrado de bondad de ajuste" ni el número $e$; siempre lleva subíndice.
+
+:::idea
+Grafica los residuos contra $\hat{y}$: deben verse como ruido sin forma. Curva, falla la linealidad; embudo, la varianza constante. La varianza del error se estima con $s^2 = SCE/(n - 2)$.
+:::
+
+## Ejemplo guiado
+
+**Enunciado.** Para la recta de la herramienta ($SCE = 24.8970$, $n = 10$), revisa la gráfica de residuos del panel a) y estima $\sigma^2$ y $\sigma$.
+
+**Paso 1.** Los residuos van de −2.12 a 2.71, alternan de signo sin orden, y su ancho es parecido en todo el rango de $\hat{y}$: ni curva ni embudo.
+
+**Paso 2.** $s^2 = 24.8970/(10 - 2) = 3.1121$ min².
+
+**Paso 3.** $s = \sqrt{3.1121} = 1.7641$ min.
+
+**Comprobación.** Los residuos están casi todos dentro de $\pm 2s = \pm 3.53$ min, como cabe esperar de errores normales. R da `sigma(m)` = 1.764121.
+
+**Respuesta:** $\boxed{s = 1.7641 \text{ min}}$; los residuos no muestran ningún patrón.
+
+## Errores comunes
+
+:::cuidado
+- **Dividir $SCE$ entre $n$ o $n - 1$.** En regresión simple, entre $n - 2$.
+- **Dar por buenos los supuestos porque $R^2$ es alto.** Una curva puede tener $R^2$ alto y residuos con forma de U.
+- **Revisar la normalidad con los datos $y$ en lugar de los residuos.** Lo que debe ser normal es el error.
+- **Borrar un atípico sin investigarlo.** Puede ser un error de medición o lo más interesante del estudio.
+:::
+
+## En la práctica
+
+:::practica
+En R, `resid(m)` da los residuos, `fitted(m)` los ajustados y `sigma(m)` el valor de $s$; `plot(fitted(m), resid(m))` dibuja la gráfica de residuos. En un laboratorio, un embudo es frecuente cuando el error del instrumento es un porcentaje de la lectura: las lecturas grandes tienen errores grandes.
+:::
+
+```r
+x <- c(100, 120, 140, 160, 180, 200, 220, 240, 260, 280)
+y <- c(58, 55, 49, 50, 43, 40, 41, 34, 33, 28)
+m <- lm(y ~ x)
+sum(resid(m)^2)
+sigma(m)
+```
+
+```salida
+[1] 24.89697
+[1] 1.764121
+```
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+En el ensayo de tracción, $SCE = 1.9$ con $n = 5$. Calcula $s^2$ y $s$.
+
+:::solucion
+**Paso 1.** $s^2 = 1.9/(5 - 2) = 0.6333$.
+
+**Paso 2.** $s = \sqrt{0.6333} = 0.7958$ (en 0.01 mm).
+
+**Comprobación.** Los residuos (−0.2, 0.9, −1.0, 0.1, 0.2) son todos menores que $2s = 1.59$ en valor absoluto.
+
+**Respuesta:** $s^2 = 0.6333$, $\boxed{s = 0.7958}$.
+:::
+
+### Ejercicio 2 (nivel 2)
+
+Di qué supuesto falla en cada gráfica de residuos contra $\hat{y}$.
+
+a) Los residuos son negativos para $\hat{y}$ pequeños y grandes, y positivos en el medio.
+
+b) Los residuos están cerca de 0 para $\hat{y}$ pequeños y muy dispersos para $\hat{y}$ grandes.
+
+c) Nube pareja alrededor de 0, salvo un residuo de 15 cuando los demás no pasan de 3.
+
+:::solucion
+**Paso 1.** a) Forma de U invertida: la relación es curva; falla la linealidad.
+
+**Paso 2.** b) Embudo: falla la varianza constante.
+
+**Paso 3.** c) Los supuestos pueden cumplirse, pero hay un atípico: hay que revisar ese dato antes de seguir.
+
+**Comprobación.** Las tres formas están en la tabla de la lección.
+
+**Respuesta:** a) linealidad; b) $\boxed{\text{varianza constante}}$; c) un atípico.
+:::
+
+### Ejercicio 3 (nivel 3)
+
+Para el ensayo de tracción se corrió esto. ¿Por qué la suma de los residuos no da exactamente 0? ¿Hay algún patrón en los residuos?
+
+```r
+x <- c(2, 4, 6, 8, 10)
+y <- c(5, 9, 10, 14, 17)
+m <- lm(y ~ x)
+round(resid(m), 4)
+sum(resid(m))
+```
+
+```salida
+   1    2    3    4    5 
+-0.2  0.9 -1.0  0.1  0.2 
+[1] 5.551115e-17
+```
+
+:::solucion
+**Paso 1.** Los residuos de mínimos cuadrados suman exactamente 0. R da $5.55 \times 10^{-17}$ por el redondeo de los números en la computadora: en la práctica es 0.
+
+**Paso 2.** En orden de $x$: −0.2, 0.9, −1.0, 0.1, 0.2. Cambian de signo sin forma de U ni embudo. Con 5 puntos poco se puede afirmar, pero no hay señal de problema.
+
+**Comprobación.** A mano: $-0.2 + 0.9 - 1.0 + 0.1 + 0.2 = 0$.
+
+**Respuesta:** $\boxed{\text{es 0 salvo el redondeo}}$; sin patrón visible.
+:::
+
+## Resumen
+
+- Supuestos: linealidad, varianza constante, normalidad e independencia del error.
+- Gráfica de residuos contra $\hat{y}$: debe ser ruido sin forma; curva o embudo indican un problema.
+- $s^2 = SCE/(n - 2)$ estima $\sigma^2$; se pierden dos grados de libertad por $\hat{\beta}_0$ y $\hat{\beta}_1$.
+- En R, `resid(m)`, `fitted(m)` y `sigma(m)`.

@@ -1,0 +1,193 @@
+# Distribución de una variable discreta
+
+Saber qué valores puede tomar una variable no basta: también hay que saber qué tan probable es cada uno. Esa lista de probabilidades es la **distribución** de la variable. En esta lección la escribes como una función, la dibujas en barras y la acumulas para responder preguntas como "¿cuál es la probabilidad de que haya como mucho un defectuoso?".
+
+## La idea
+
+Con los tres fusibles de "Variables aleatorias discretas y continuas", $X$ es el número de defectuosos. Si cada fusible sale defectuoso con probabilidad 0.1, de forma independiente, se puede calcular la probabilidad de cada valor: 0, 1, 2 o 3 defectuosos. Esas cuatro probabilidades dicen todo lo que hay que saber de $X$.
+
+Se dibujan como barras, una por valor, con la altura de su probabilidad. Y si a cada valor le sumas todos los anteriores, obtienes la probabilidad de "como mucho tanto": la **distribución acumulada**, que crece en escalones.
+
+:::analogia
+Es como repartir 100 % de una torta entre los valores posibles. Cada valor se lleva su tajada, nadie se lleva una negativa y entre todos se acaban la torta.
+:::
+
+## Cómo se escribe
+
+La **función de probabilidad** (también llamada función de masa) de $X$ es
+
+$$ f(x) = P(X = x) $$
+
+y tiene que cumplir dos condiciones:
+
+1. $f(x) \ge 0$ para todo $x$.
+2. $\displaystyle\sum_{x} f(x) = 1$, sumando sobre todos los valores posibles.
+
+La **distribución acumulada** es
+
+$$ F(x) = P(X \le x) = \sum_{t \le x} f(t) $$
+
+Crece en escalones: salta en cada valor posible, con un salto del tamaño de $f$ en ese valor, y vale 1 desde el último. Con ella, $P(a < X \le b) = F(b) - F(a)$, y $f(x)$ se recupera como el salto de $F$ en $x$.
+
+:::idea
+$f(x) = P(X = x)$, nunca negativa y con suma 1. $F(x) = P(X \le x)$ acumula las $f$ y sube en escalones hasta 1.
+:::
+
+## Ejemplo guiado
+
+**Enunciado.** Cada uno de tres fusibles es defectuoso con probabilidad 0.1, de forma independiente. $X$ es el número de defectuosos. Halla $f(x)$, $F(x)$ y $P(X \le 1)$.
+
+**Paso 1. $f(0)$.** Los tres buenos: $0.9 \cdot 0.9 \cdot 0.9 = 0.729$.
+
+**Paso 2. $f(1)$.** Hay tres resultados con un solo defectuoso (BBD, BDB, DBB), cada uno con $0.1 \cdot 0.9^2 = 0.081$: $f(1) = 3 \cdot 0.081 = 0.243$.
+
+**Paso 3. $f(2)$ y $f(3)$.** Tres resultados con dos defectuosos, cada uno con $0.1^2 \cdot 0.9 = 0.009$: $f(2) = 0.027$. Uno con tres: $f(3) = 0.1^3 = 0.001$.
+
+**Paso 4. $F(x)$.** Se acumula: $F(0) = 0.729$, $F(1) = 0.972$, $F(2) = 0.999$, $F(3) = 1$.
+
+| $x$ | 0 | 1 | 2 | 3 |
+|---|---|---|---|---|
+| $f(x)$ | 0.729 | 0.243 | 0.027 | 0.001 |
+| $F(x)$ | 0.729 | 0.972 | 0.999 | 1 |
+
+**Paso 5.** $P(X \le 1) = F(1) = 0.972$.
+
+![Función de probabilidad del número de fusibles defectuosos](fig-distribucion-de-una-variable-discreta-01.svg)
+
+<!-- FIGURA:
+Tipo: gráfica de función de probabilidad, ancho 340.
+Elementos: eje horizontal "x" con marcas en 0, 1, 2 y 3. Eje vertical "f(x)" de 0 a 0.8 con marcas cada 0.2. En cada x, un segmento vertical de línea continua desde el eje hasta su altura, con un punto lleno arriba.
+Valores: alturas 0.729 en x = 0, 0.243 en x = 1, 0.027 en x = 2 y 0.001 en x = 3.
+Flechas: ninguna.
+Etiquetas: encima de cada punto, su valor: "0.729", "0.243", "0.027", "0.001".
+-->
+
+![Distribución acumulada del número de fusibles defectuosos](fig-distribucion-de-una-variable-discreta-02.svg)
+
+<!-- FIGURA:
+Tipo: gráfica de distribución acumulada en escalones, ancho 340.
+Elementos: eje horizontal "x" de −1 a 4 con marcas en 0, 1, 2 y 3. Eje vertical "F(x)" de 0 a 1 con marcas cada 0.2. Escalones horizontales de línea continua: altura 0 desde −1 hasta 0; 0.729 de 0 a 1; 0.972 de 1 a 2; 0.999 de 2 a 3; 1 de 3 a 4. En el extremo izquierdo de cada escalón, desde x = 0, un punto lleno; en el extremo derecho de cada escalón, hasta x = 3, un punto vacío a la altura de ese escalón.
+Valores: los de Elementos.
+Flechas: ninguna.
+Etiquetas: a la derecha de cada escalón, su altura: "0.729", "0.972", "0.999", "1".
+-->
+
+**Comprobación.** $0.729 + 0.243 + 0.027 + 0.001 = 1$. Y por complemento, $P(X \le 1) = 1 - f(2) - f(3) = 1 - 0.028 = 0.972$.
+
+**Respuesta:** la tabla de arriba y $\boxed{P(X \le 1) = 0.972}$.
+
+## Errores comunes
+
+:::cuidado
+- **Olvidar comprobar que las $f$ suman 1.** Si no suman 1, falta un valor o hay un error.
+- **Confundir $f$ con $F$.** $f(1)$ es "exactamente 1"; $F(1)$ es "como mucho 1".
+- **Restar mal con $F$.** $P(1 \le X \le 2) = F(2) - F(0)$, no $F(2) - F(1)$, porque el 1 tiene que quedar dentro.
+- **Dibujar $F$ como una rampa.** En una discreta, $F$ es plana entre valores y salta en cada uno.
+:::
+
+## En la práctica
+
+:::practica
+En R, una distribución discreta se guarda en dos vectores: los valores y sus probabilidades. `sum(f)` comprueba que suman 1 y `cumsum(f)` da la acumulada, valor por valor.
+:::
+
+```r
+x <- 0:3
+f <- c(0.729, 0.243, 0.027, 0.001)
+sum(f)
+cumsum(f)
+```
+
+```salida
+[1] 1
+[1] 0.729 0.972 0.999 1.000
+```
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+¿Es $f(x) = x/10$, para $x = 1, 2, 3, 4$, una función de probabilidad?
+
+:::solucion
+**Paso 1.** Los cuatro valores son 0.1, 0.2, 0.3 y 0.4, todos mayores o iguales que 0.
+
+**Paso 2.** Suman $0.1 + 0.2 + 0.3 + 0.4 = 1$.
+
+**Comprobación.** Cumple las dos condiciones.
+
+**Respuesta:** $\boxed{\text{sí}}$
+:::
+
+### Ejercicio 2 (nivel 1)
+
+$f(x) = c(x + 1)$, para $x = 0, 1, 2, 3$. ¿Cuánto debe valer $c$?
+
+:::solucion
+**Paso 1.** La suma es $c(1 + 2 + 3 + 4) = 10c$.
+
+**Paso 2.** $10c = 1$, así que $c = 1/10 = 0.1$.
+
+**Comprobación.** Las probabilidades son 0.1, 0.2, 0.3 y 0.4, que suman 1.
+
+**Respuesta:** $\boxed{c = 0.1}$
+:::
+
+### Ejercicio 3 (nivel 2)
+
+El número de llamadas perdidas en un turno tiene $f(0) = 0.2$, $f(1) = 0.4$, $f(2) = 0.3$ y $f(3) = 0.1$. Arma $F(x)$ y calcula $P(1 \le X \le 2)$.
+
+:::solucion
+**Paso 1.** $F(0) = 0.2$, $F(1) = 0.6$, $F(2) = 0.9$, $F(3) = 1$.
+
+**Paso 2.** $P(1 \le X \le 2) = F(2) - F(0) = 0.9 - 0.2 = 0.7$.
+
+**Comprobación.** Directo: $f(1) + f(2) = 0.4 + 0.3 = 0.7$.
+
+**Respuesta:** $\boxed{0.7}$
+:::
+
+### Ejercicio 4 (nivel 2)
+
+Este programa guarda la distribución de una variable. Con la salida, di cuánto vale $F(1)$ y cuánto $P(X = 2)$.
+
+```r
+x <- 0:3
+f <- c(0.1, 0.35, 0.4, 0.15)
+cumsum(f)
+```
+
+```salida
+[1] 0.10 0.45 0.85 1.00
+```
+
+:::solucion
+**Paso 1.** `cumsum` da $F(0), F(1), F(2), F(3)$ en orden: $F(1) = 0.45$.
+
+**Paso 2.** $P(X = 2)$ es el salto de $F$ en 2: $0.85 - 0.45 = 0.4$, que es el tercer número de `f`.
+
+**Comprobación.** $0.1 + 0.35 = 0.45$.
+
+**Respuesta:** $F(1) = 0.45$ y $\boxed{P(X = 2) = 0.4}$.
+:::
+
+### Ejercicio 5 (nivel 3)
+
+De una variable que toma 0, 1, 2 y 3 se conoce su acumulada: $F(0) = 0.1$, $F(1) = 0.45$, $F(2) = 0.85$ y $F(3) = 1$. Halla $f(x)$ y $P(X > 1)$.
+
+:::solucion
+**Paso 1.** Cada $f$ es un salto: $f(0) = 0.1$, $f(1) = 0.45 - 0.1 = 0.35$, $f(2) = 0.85 - 0.45 = 0.4$, $f(3) = 1 - 0.85 = 0.15$.
+
+**Paso 2.** $P(X > 1) = 1 - F(1) = 1 - 0.45 = 0.55$.
+
+**Comprobación.** $f(2) + f(3) = 0.4 + 0.15 = 0.55$, y las cuatro $f$ suman 1.
+
+**Respuesta:** $f$ = 0.1, 0.35, 0.4 y 0.15; $\boxed{P(X > 1) = 0.55}$.
+:::
+
+## Resumen
+
+- $f(x) = P(X = x)$: nunca negativa y con suma 1.
+- $F(x) = P(X \le x)$: suma de las $f$ hasta $x$, en escalones, hasta 1.
+- $P(a < X \le b) = F(b) - F(a)$, y $f(x)$ es el salto de $F$ en $x$.
+- En R, `sum(f)` y `cumsum(f)`.

@@ -1,0 +1,175 @@
+# Estandarizar: cualquier normal con la tabla de Z
+
+Los resistores de un lote tienen resistencias con distribución normal de media 100 Ω y desviación estándar 2 Ω. ¿Qué fracción pasa de 103 Ω? La tabla solo trae la normal estándar, pero no hace falta una tabla por cada $\mu$ y cada $\sigma$: cualquier normal se convierte en $Z$ con una resta y una división. En esta lección aprendes esa conversión, y también a hacerla al revés.
+
+## La idea
+
+Ya conoces el puntaje $z$ de "Cuartiles, percentiles y puntaje z": cuántas desviaciones estándar está un dato por encima o por debajo de la media. Con una normal pasa lo mismo: 103 Ω está a $3/2 = 1.5$ desviaciones por encima de 100 Ω. Y la probabilidad de quedar debajo de 1.5 desviaciones es la misma en cualquier normal, porque todas tienen la misma forma, solo corrida y estirada.
+
+Así, $P(X < 103) = P(Z < 1.5)$, que está en la tabla.
+
+El **problema inverso** va al revés: te dan la probabilidad y piden el valor. Buscas en la tabla el $z$ que deja esa área y lo conviertes de vuelta: $x = \mu + z\sigma$.
+
+:::analogia
+Es como convertir temperaturas a una escala común antes de compararlas. Si cada ciudad mide en su escala, pasas todo a la misma y usas una sola tabla de referencia.
+:::
+
+## Cómo se escribe
+
+Si $X \sim N(\mu, \sigma^2)$, entonces
+
+$$ Z = \frac{X - \mu}{\sigma} $$
+
+es normal estándar, y
+
+$$ P(X \le x) = \Phi\!\left(\frac{x - \mu}{\sigma}\right) $$
+
+**Problema inverso.** Para el valor $x$ con $P(X \le x) = $ un área dada: se busca en el cuerpo de la tabla el $\Phi$ más cercano a esa área, se lee su $z$ y
+
+$$ x = \mu + z\,\sigma $$
+
+Tres valores de $z$ aparecen tanto que conviene tenerlos a mano. Están en la fila ∞ de la tabla de la t, que da los valores críticos de $Z$ (el área que se indica queda a la derecha): $z_{0.05} = 1.645$, $z_{0.025} = 1.960$ y $z_{0.005} = 2.576$.
+
+:::idea
+$z = (x - \mu)/\sigma$ convierte cualquier normal en $Z$, y $P(X \le x) = \Phi(z)$. Al revés, se busca $z$ en la tabla y $x = \mu + z\sigma$.
+:::
+
+## Ejemplo guiado
+
+**Enunciado.** La resistencia de un lote es $N(100, 4)$, en Ω (media 100 Ω y desviación estándar 2 Ω). (a) ¿Qué fracción tiene menos de 103 Ω? (b) ¿Qué fracción está entre 97 Ω y 104 Ω? (c) ¿Debajo de qué valor queda el 95 % de los resistores?
+
+**Paso 1 (a).** $z = \dfrac{103 - 100}{2} = 1.5$. $P(X < 103) = \Phi(1.50) = 0.9332$.
+
+**Paso 2 (b).** $z_1 = \dfrac{97 - 100}{2} = -1.5$ y $z_2 = \dfrac{104 - 100}{2} = 2$. $P = \Phi(2.00) - \Phi(-1.50) = 0.9772 - 0.0668 = 0.9104$.
+
+**Paso 3 (c).** Se pide el $z$ con $\Phi(z) = 0.95$: el área 0.05 queda a la derecha, así que $z = z_{0.05} = 1.645$. Entonces $x = 100 + 1.645 \cdot 2 = 103.29$ Ω.
+
+![Normal estándar con el área 0.05 a la derecha de 1.645](fig-estandarizar-la-normal-01.svg)
+
+<!-- FIGURA:
+Tipo: gráfica, ancho 340.
+Elementos: la curva de la normal estándar, $f(z) = \dfrac{1}{\sqrt{2\pi}} e^{-z^2/2}$, continua y suave, dibujada para $z$ de −3.5 a 3.5. Eje horizontal con punta, rótulo "z" junto a la punta, marcas en −3, −2, −1, 0, 1, 2 y 3. Sin eje vertical: la curva se apoya en el eje horizontal. Escala vertical de 0 a 0.45; la curva llega a su punto más alto, 0.399, sobre z = 0. La región bajo la curva, entre la curva y el eje, desde z = 1.645 hasta z = 3.5, va con rayado diagonal de un solo color, sin relleno.
+Valores: en z = 1.645, una línea vertical discontinua desde el eje hasta la curva (altura 0.103). Debajo del eje, en z = 1.645, el rótulo "1.645" en una segunda línea, debajo de los números de las marcas, para que no choque con el "2".
+Flechas: una flecha corta de línea continua con punta que sale del texto "0.05" y apunta a la región rayada.
+Etiquetas: "0.05" arriba a la derecha de la región rayada, en z = 2.6 y altura 0.12. Debajo del rótulo "1.645", en otra línea: "z" con subíndice "0.05".
+-->
+
+**Comprobación.** (c) De vuelta: $z = (103.29 - 100)/2 = 1.645$, y en la tabla $\Phi(1.64) = 0.9495$ y $\Phi(1.65) = 0.9505$, a los dos lados de 0.95.
+
+**Respuesta:** (a) 0.9332; (b) $\boxed{0.9104}$; (c) $\boxed{103.29 \ \Omega}$.
+
+## Errores comunes
+
+:::cuidado
+- **Dividir entre la varianza.** En $N(100, 4)$, $\sigma = 2$, no 4.
+- **Olvidar el signo de $z$.** Un valor debajo de la media da $z$ negativo.
+- **En el problema inverso, buscar el área en la columna de $z$.** El área se busca en el cuerpo de la tabla y el $z$ se lee en la fila y la columna.
+- **Usar el área de la derecha como $\Phi$.** Si piden el valor que deja 10 % arriba, $\Phi(z) = 0.90$.
+:::
+
+## En la práctica
+
+:::practica
+En R, `pnorm(x, mean = mu, sd = s)` da $P(X \le x)$ sin estandarizar, y `qnorm(p, mean = mu, sd = s)` resuelve el problema inverso. Ojo: R pide la desviación estándar, no la varianza. Se usan para fijar tolerancias: qué límites dejan dentro el 99 % de la producción, o cuánto debe bajar $\sigma$ para cumplirlos.
+:::
+
+```r
+pnorm(103, mean = 100, sd = 2)
+qnorm(0.95, mean = 100, sd = 2)
+```
+
+```salida
+[1] 0.9331928
+[1] 103.2897
+```
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+La vida de una batería es $N(50, 25)$, en horas. ¿Qué fracción dura más de 58 h?
+
+:::solucion
+**Paso 1.** $\sigma = 5$ y $z = \dfrac{58 - 50}{5} = 1.6$.
+
+**Paso 2.** $P(X > 58) = 1 - \Phi(1.60) = 1 - 0.9452 = 0.0548$.
+
+**Comprobación.** Con R, `pnorm(58, mean = 50, sd = 5, lower.tail = FALSE)` da 0.05479929.
+
+**Respuesta:** $\boxed{0.0548}$
+:::
+
+### Ejercicio 2 (nivel 2)
+
+El diámetro de un eje es $N(12, 0.25)$, en mm. ¿Qué fracción está entre 11.5 mm y 12.8 mm?
+
+:::solucion
+**Paso 1.** $\sigma = 0.5$. $z_1 = \dfrac{11.5 - 12}{0.5} = -1$ y $z_2 = \dfrac{12.8 - 12}{0.5} = 1.6$.
+
+**Paso 2.** $\Phi(1.60) - \Phi(-1.00) = 0.9452 - 0.1587 = 0.7865$.
+
+**Comprobación.** El intervalo no es simétrico: deja fuera $0.1587$ abajo y $0.0548$ arriba, y $0.7865 + 0.1587 + 0.0548 = 1$.
+
+**Respuesta:** $\boxed{0.7865}$
+:::
+
+### Ejercicio 3 (nivel 2)
+
+Un tiempo de respuesta es $N(200, 100)$, en ms. ¿Debajo de qué valor queda el 10 % más rápido?
+
+:::solucion
+**Paso 1.** Se busca $\Phi(z) = 0.10$. En la tabla, $\Phi(-1.28) = 0.1003$ y $\Phi(-1.29) = 0.0985$; el más cercano a 0.10 es $z = -1.28$.
+
+**Paso 2.** $x = 200 + (-1.28)(10) = 187.2$ ms.
+
+**Comprobación.** Con R, `qnorm(0.10, mean = 200, sd = 10)` da 187.1845; la diferencia viene de que la tabla no tiene exactamente 0.10.
+
+**Respuesta:** $\boxed{187.2 \text{ ms}}$
+:::
+
+### Ejercicio 4 (nivel 2)
+
+El tiempo de ensamblaje de una pieza es $N(30, 16)$, en minutos. Con la salida, di qué fracción se ensambla en 35 minutos o menos, y qué tiempo solo supera el 10 % de las piezas. Comprueba los dos con la tabla.
+
+```r
+pnorm(35, mean = 30, sd = 4)
+qnorm(0.90, mean = 30, sd = 4)
+```
+
+```salida
+[1] 0.8943502
+[1] 35.12621
+```
+
+:::solucion
+**Paso 1.** La primera línea es $P(X \le 35) \approx 0.8944$.
+
+**Paso 2.** La segunda es el valor con el 90 % debajo y el 10 % arriba: $\approx 35.13$ min.
+
+**Paso 3. Con la tabla.** $z = (35 - 30)/4 = 1.25$ y $\Phi(1.25) = 0.8944$. Para el 90 %, el $\Phi$ más cercano a 0.90 es $\Phi(1.28) = 0.8997$, y $30 + 1.28 \cdot 4 = 35.12$ min.
+
+**Comprobación.** Los dos caminos coinciden salvo en la última cifra, por el redondeo de $z$.
+
+**Respuesta:** $\boxed{0.8944}$ y unos $\boxed{35.12 \text{ min}}$ (R da 35.13).
+:::
+
+### Ejercicio 5 (nivel 3)
+
+Un proceso hace resistores con media 100 Ω. ¿Cuál es la mayor desviación estándar que permite que el 99 % de ellos esté entre 95 Ω y 105 Ω?
+
+:::solucion
+**Paso 1.** El 99 % en el centro deja 0.005 en cada cola. El límite de arriba tiene que estar en $z_{0.005} = 2.576$ (fila ∞ de la tabla de la t).
+
+**Paso 2.** $105 = 100 + 2.576\,\sigma$, así que $\sigma = \dfrac{5}{2.576} \approx 1.94$ Ω.
+
+**Comprobación.** Con $\sigma = 1.94$: $z = 5/1.94 \approx 2.58$, y $\Phi(2.58) - \Phi(-2.58) = 0.9951 - 0.0049 = 0.9902$, apenas por encima del 99 %.
+
+**Respuesta:** $\boxed{\sigma \approx 1.94 \ \Omega}$ como máximo.
+:::
+
+## Resumen
+
+- $z = (x - \mu)/\sigma$ y $P(X \le x) = \Phi(z)$.
+- Inverso: se busca el área en el cuerpo de la tabla, se lee $z$ y $x = \mu + z\sigma$.
+- $z_{0.05} = 1.645$, $z_{0.025} = 1.960$, $z_{0.005} = 2.576$ (fila ∞ de la tabla de la t).
+- En R, `pnorm` y `qnorm`, con `sd`, no con la varianza.

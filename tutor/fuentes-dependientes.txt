@@ -1,0 +1,315 @@
+# Fuentes dependientes
+
+Una fuente de voltaje independiente o una fuente de corriente independiente tiene un valor fijo, que no depende de nada más. En esta lección conoces la otra familia: las fuentes dependientes, cuyo valor lo marca un voltaje o una corriente de otra parte del circuito. Aprendes a leer su símbolo, a calcular su valor y a calcular su potencia.
+
+## La idea
+
+Una fuente dependiente sigue siendo una fuente: fija un voltaje o fija una corriente. La diferencia está en de dónde sale el número.
+
+En una fuente independiente el número viene escrito: 9 V, 2 mA. En una fuente dependiente no hay un número fijo. Hay una regla: "mi valor es tantas veces el voltaje que hay allá", o "mi valor es tantas veces la corriente que pasa por allá". Ese "allá" es otro elemento u otro cable del mismo circuito.
+
+Así que una fuente dependiente tiene dos ingredientes:
+
+- La cantidad de control: el voltaje o la corriente de otra parte del circuito que la fuente toma como referencia.
+- La ganancia: el número por el que multiplica esa cantidad.
+
+Si la cantidad de control sube, el valor de la fuente sube en la misma proporción. Si baja, baja. Si vale cero, la fuente vale cero.
+
+:::analogia
+Piensa en una fotocopiadora con el zoom fijo. Al 300 %, todo lo que pongas sale tres veces más grande. Al 50 %, sale a la mitad. La máquina no decide qué dibujo sale: copia el original, siempre con la misma escala. El original hace el papel de la cantidad de control y la escala hace el papel de la ganancia. Y si pones una hoja en blanco, sale una hoja en blanco.
+:::
+
+![Los símbolos de la fuente de voltaje dependiente y de la fuente de corriente dependiente](fig-fuentes-dependientes-01.svg)
+<!-- FIGURA:
+Tipo: dos diagramas de un solo elemento, uno al lado del otro, cada uno con una etiqueta de dos líneas debajo. Mide 340 unidades de ancho.
+Elementos: Diagrama izquierdo: una fuente de voltaje dependiente vertical, que es un rombo con el signo + dentro, en su mitad superior, y el signo − dentro, en su mitad inferior. Diagrama derecho: una fuente de corriente dependiente vertical, que es un rombo del mismo tamaño con una flecha dentro. En los dos, un tramo de cable sale del vértice superior del rombo hacia arriba y otro sale del vértice inferior hacia abajo, y cada cable termina en un círculo pequeño sin relleno, que es un terminal suelto.
+Valores: a la derecha del rombo del diagrama izquierdo, la expresión "k V_x": la k es la letra de la ganancia, la V es una letra de cantidad y la x es un subíndice. A la derecha del rombo del diagrama derecho, la expresión "k I_x": la k es la letra de la ganancia, la I es una letra de cantidad y la x es un subíndice.
+Flechas: solo la flecha que va dentro del rombo del diagrama derecho. Es vertical y apunta hacia arriba. No hay flechas encima de los cables.
+Etiquetas: todas en horizontal. Debajo del diagrama izquierdo, centrada con él y en dos líneas, "fuente de voltaje" y "dependiente". Debajo del diagrama derecho, centrada con él y en dos líneas, "fuente de corriente" y "dependiente".
+-->
+
+## Cómo se escribe
+
+El valor de una fuente dependiente es su ganancia por su cantidad de control. Para las dos clases que vas a usar en esta lección:
+
+$$ V = k \cdot V_x \qquad I = k \cdot I_x $$
+
+- $V$ es el voltaje de una fuente de voltaje dependiente, en voltios (V).
+- $I$ es la corriente de una fuente de corriente dependiente, en amperios (A).
+- $V_x$ e $I_x$ son las cantidades de control: un voltaje o una corriente de otra parte del circuito.
+- $k$ es la ganancia. Aquí no tiene unidad: es solo un número.
+
+La ganancia puede ser mayor o menor que 1. Con una ganancia de 3, la fuente vale el triple de su cantidad de control. Con una ganancia de 0.5, vale la mitad.
+
+En los diagramas casi nunca verás la letra $k$. Verás el número pegado a la cantidad de control, como $3\,V_x$ o $5\,I_x$.
+
+### Las cuatro clases
+
+Hay dos cosas que una fuente puede fijar y dos cosas que la pueden controlar, así que salen cuatro clases:
+
+| Lo que fija la fuente | Lo que la controla | Ganancia |
+|---|---|---|
+| Un voltaje | Un voltaje | Sin unidad |
+| Una corriente | Una corriente | Sin unidad |
+| Un voltaje | Una corriente | Con unidad |
+| Una corriente | Un voltaje | Con unidad |
+
+La primera es la fuente de voltaje dependiente, controlada por un voltaje. La segunda es la fuente de corriente dependiente, controlada por una corriente. En las dos, la ganancia es un número sin unidad, y son las que usas en esta lección.
+
+En las otras dos la ganancia lleva unidad, porque tiene que convertir una corriente en un voltaje o un voltaje en una corriente. Las vas a usar más adelante, cuando conozcas esas unidades.
+
+### Cómo se dibuja
+
+Una fuente dependiente se dibuja como un rombo, para que no se confunda con el círculo de una fuente independiente. Lo de dentro es igual: los signos + y − si fija un voltaje, o una flecha si fija una corriente. Al lado lleva su expresión, como $3\,V_x$.
+
+La cantidad de control tiene que estar marcada en el mismo diagrama, en el elemento o en el cable donde se mide: con su polaridad si es un voltaje, o con su flecha si es una corriente. Sin esa marca, la expresión de la fuente no dice nada.
+
+En esta lección todavía no vas a calcular la cantidad de control: te la dan como dato. Por eso las figuras muestran solo dos trozos del circuito, el que tiene la cantidad de control y el que tiene la fuente. No están unidos en el dibujo, pero son partes del mismo circuito.
+
+![Un elemento con el voltaje de control marcado y una fuente de voltaje dependiente que vale tres veces ese voltaje](fig-fuentes-dependientes-02.svg)
+<!-- FIGURA:
+Tipo: diagrama con dos partes separadas, una a la izquierda y otra a la derecha, sin ningún cable que las una, y una etiqueta de dos líneas debajo. Mide 340 unidades de ancho.
+Elementos: Parte izquierda: un rectángulo vacío vertical, que representa un elemento cualquiera, con un tramo de cable que sale hacia arriba y otro hacia abajo. Parte derecha: una fuente de voltaje dependiente vertical, que es un rombo con el signo + dentro, en su mitad superior, y el signo − dentro, en su mitad inferior, con un tramo de cable que sale de su vértice superior hacia arriba y otro que sale de su vértice inferior hacia abajo. Los cuatro cables terminan cada uno en un círculo pequeño sin relleno, que es un terminal suelto. Entre las dos partes queda un espacio vacío.
+Valores: a la derecha del rombo, la expresión "3 V_x": el 3 es la ganancia, la V es una letra de cantidad y la x es un subíndice.
+Flechas: ninguna.
+Etiquetas: todas en horizontal. A la izquierda del rectángulo, el signo + junto a su extremo superior y el signo − junto a su extremo inferior, con "V_x" entre ambos: la V es una letra de cantidad y la x es un subíndice. Debajo de las dos partes, centrada en el ancho de la figura y en dos líneas, "las dos partes son" y "del mismo circuito".
+-->
+
+:::idea
+Una fuente dependiente es una fuente cuyo valor lo marca otra cantidad del circuito: una ganancia multiplicada por un voltaje o una corriente de control. Si la cantidad de control cambia, la fuente cambia con ella. Si vale cero, la fuente vale cero.
+:::
+
+### El signo de la cantidad de control
+
+La cantidad de control se sustituye con su signo. Si $V_x$ vale −2 V, una fuente $3\,V_x$ vale −6 V.
+
+Los signos + y − dibujados dentro del rombo no se mueven. Lo que cambia es el número: un valor de −6 V con esa polaridad dice que el terminal de mayor nivel es el marcado con −.
+
+Por eso importa cómo está marcada la cantidad de control. Si la lees con la polaridad al revés, o con la flecha al revés, el valor de la fuente te sale con el signo cambiado.
+
+### Su potencia
+
+La potencia de una fuente dependiente se calcula como la de cualquier elemento, con la convención pasiva de signos. Primero calculas el valor de la fuente y después usas $P = V \cdot I$, o $P = -V \cdot I$ si la corriente entra por el terminal −.
+
+## Ejemplo guiado
+
+### Ejemplo 1. Una fuente de voltaje dependiente
+
+**Enunciado.** Una fuente de voltaje dependiente, controlada por un voltaje, vale $3\,V_x$. En otra parte del circuito se mide $V_x = 2\ \text{V}$. Por la fuente pasa una corriente de 40 mA, que sale por su terminal +. Calcula el voltaje de la fuente y la potencia que absorbe.
+
+**Paso 1. Calcula el valor de la fuente.** Sustituyes la cantidad de control en la expresión:
+
+$$ V = 3 \cdot V_x = 3 \cdot 2\ \text{V} = 6\ \text{V} $$
+
+**Paso 2. Revisa por dónde entra la corriente.** Sale por el terminal +, así que entra por el terminal −. No se cumple la convención pasiva de signos, y la fórmula lleva signo menos.
+
+$$ P = -V \cdot I $$
+
+**Paso 3. Sustituye y calcula.** Voltios por miliamperios da milivatios.
+
+$$ P = -6\ \text{V} \cdot 40\ \text{mA} = -240\ \text{mW} $$
+
+**Paso 4. Lee el signo.** El resultado es negativo: la fuente entrega potencia.
+
+**Comprobación.** Para el voltaje, haz el camino al revés: divide el valor de la fuente entre la ganancia y revisa que salga la cantidad de control.
+
+$$ \frac{6\ \text{V}}{3} = 2\ \text{V} $$
+
+Para la potencia, dibuja la flecha de la corriente al revés. Ahora entra por el terminal +, se cumple la convención, y la misma corriente vale −40 mA:
+
+$$ P = V \cdot I = 6\ \text{V} \cdot (-40\ \text{mA}) = -240\ \text{mW} $$
+
+Las dos coinciden.
+
+**Respuesta:** $\boxed{V = 6\ \text{V}}$ y $\boxed{P = -240\ \text{mW}}$, la fuente entrega 240 mW
+
+### Ejemplo 2. Una fuente de corriente dependiente
+
+**Enunciado.** Una fuente de corriente dependiente, controlada por una corriente, vale $5\,I_x$. En otra parte del circuito se mide $I_x = 4\ \text{mA}$. Entre los terminales de la fuente hay 3 V, con el signo + en el terminal por donde entra la corriente. Calcula la corriente de la fuente y la potencia que absorbe.
+
+**Paso 1. Calcula el valor de la fuente.**
+
+$$ I = 5 \cdot I_x = 5 \cdot 4\ \text{mA} = 20\ \text{mA} $$
+
+**Paso 2. Revisa por dónde entra la corriente.** Entra por el terminal +. Se cumple la convención pasiva de signos.
+
+$$ P = V \cdot I $$
+
+**Paso 3. Sustituye y calcula.**
+
+$$ P = 3\ \text{V} \cdot 20\ \text{mA} = 60\ \text{mW} $$
+
+**Paso 4. Lee el signo.** El resultado es positivo: la fuente absorbe potencia.
+
+**Comprobación.** Para la corriente, divide el valor de la fuente entre la ganancia:
+
+$$ \frac{20\ \text{mA}}{5} = 4\ \text{mA} $$
+
+Para la potencia, marca la polaridad al revés. Con el signo + en el terminal por donde sale la corriente, el voltaje vale −3 V y la fórmula lleva signo menos:
+
+$$ P = -V \cdot I = -(-3\ \text{V}) \cdot 20\ \text{mA} = 60\ \text{mW} $$
+
+Las dos coinciden.
+
+**Respuesta:** $\boxed{I = 20\ \text{mA}}$ y $\boxed{P = 60\ \text{mW}}$, la fuente absorbe 60 mW
+
+## Errores comunes
+
+:::cuidado
+- **Tratarla como una fuente de valor fijo.** $3\,V_x$ no es un número: es una regla. Antes de usar la fuente en una cuenta, hay que saber cuánto vale $V_x$.
+- **Perder el signo de la cantidad de control.** $V_x$ e $I_x$ se leen con la polaridad o la flecha con que están marcadas. Si las lees al revés, el valor de la fuente sale con el signo cambiado.
+- **Creer que la cantidad de control es la de la propia fuente.** $V_x$ no es el voltaje de la fuente, ni $I_x$ es su corriente. Se miden en otra parte del circuito.
+- **Confundir el rombo con el círculo.** El círculo es una fuente independiente, con un valor fijo. El rombo es una fuente dependiente, con una expresión.
+- **Olvidar que una fuente dependiente puede valer cero.** Si la cantidad de control vale cero, la fuente vale cero, tenga la ganancia que tenga.
+- **Pensar que siempre agranda.** Una ganancia menor que 1 da un valor más pequeño que la cantidad de control.
+:::
+
+## En la práctica
+
+:::practica
+Las fuentes dependientes no se compran sueltas, como una pila. Son la forma de describir en un diagrama los componentes que amplifican. En un amplificador, lo que sale depende de lo que entra, multiplicado por una ganancia, y eso es justo lo que hace una fuente dependiente.
+
+Las vas a encontrar sobre todo en las materias de electrónica. En esta materia sirven para practicar: un circuito con una fuente dependiente obliga a llevar la cuenta de qué cantidad controla a cuál.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+Una fuente de voltaje dependiente, controlada por un voltaje, vale $4\,V_x$.
+
+a) ¿Cuánto vale la fuente si $V_x = 1.5\ \text{V}$?
+
+b) ¿Y si $V_x = -1.5\ \text{V}$?
+
+:::solucion
+**Paso 1.** Para el literal a), sustituye la cantidad de control en la expresión de la fuente.
+
+$$ V = 4 \cdot V_x = 4 \cdot 1.5\ \text{V} = 6\ \text{V} $$
+
+**Paso 2.** Para el literal b), haz lo mismo, con el signo de $V_x$.
+
+$$ V = 4 \cdot (-1.5\ \text{V}) = -6\ \text{V} $$
+
+El valor es negativo: con la polaridad dibujada en la fuente, el terminal de mayor nivel es el marcado con −.
+
+**Comprobación.** Divide cada valor entre la ganancia y revisa que salga la cantidad de control:
+
+$$ \frac{6\ \text{V}}{4} = 1.5\ \text{V} \qquad \frac{-6\ \text{V}}{4} = -1.5\ \text{V} $$
+
+Las dos coinciden con los datos.
+
+**Respuesta:** a) $\boxed{V = 6\ \text{V}}$ b) $\boxed{V = -6\ \text{V}}$
+:::
+
+### Ejercicio 2 (nivel 2)
+
+Una fuente de corriente dependiente, controlada por una corriente, vale $2\,I_x$. La corriente de control es $I_x = 150\ \text{mA}$, marcada como muestra la figura. Entre los terminales de la fuente hay 5 V, con el signo + en el terminal por donde sale la corriente. Calcula la corriente de la fuente y la potencia que absorbe.
+
+![Un elemento con la corriente de control marcada y una fuente de corriente dependiente con 5 V entre sus terminales](fig-fuentes-dependientes-e2.svg)
+<!-- FIGURA:
+Tipo: diagrama con dos partes separadas, una a la izquierda y otra a la derecha, sin ningún cable que las una, y una etiqueta de dos líneas debajo. Mide 340 unidades de ancho.
+Elementos: Parte izquierda: un rectángulo vacío vertical, que representa un elemento cualquiera, con un tramo de cable que sale hacia arriba y otro hacia abajo. Parte derecha: una fuente de corriente dependiente vertical, que es un rombo con una flecha dentro, con un tramo de cable que sale de su vértice superior hacia arriba y otro que sale de su vértice inferior hacia abajo. Los cuatro cables terminan cada uno en un círculo pequeño sin relleno, que es un terminal suelto. Entre las dos partes queda un espacio vacío.
+Valores: a la derecha del rombo, la expresión "2 I_x": el 2 es la ganancia, la I es una letra de cantidad y la x es un subíndice. A la izquierda del rombo, "5 V", entre los signos de polaridad.
+Flechas: dos flechas. En la parte izquierda, una flecha encima del cable superior del rectángulo, entre el círculo y el rectángulo, que apunta hacia abajo; lleva a su derecha el rótulo "I_x", donde la I es una letra de cantidad y la x es un subíndice. En la parte derecha, la flecha que va dentro del rombo: es vertical y apunta hacia arriba, así que la corriente sale de la fuente por el terminal de arriba. No hay flecha encima de los cables de la parte derecha.
+Etiquetas: todas en horizontal. A la izquierda del rombo, el signo + junto a su vértice superior y el signo − junto a su vértice inferior. Debajo de las dos partes, centrada en el ancho de la figura y en dos líneas, "las dos partes son" y "del mismo circuito".
+-->
+
+:::solucion
+**Paso 1.** Calcula el valor de la fuente.
+
+$$ I = 2 \cdot I_x = 2 \cdot 150\ \text{mA} = 300\ \text{mA} $$
+
+**Paso 2.** Revisa por dónde entra la corriente. La flecha de la fuente apunta hacia arriba y el signo + está arriba: la corriente sale por el terminal +, así que entra por el terminal −. No se cumple la convención pasiva de signos:
+
+$$ P = -V \cdot I $$
+
+**Paso 3.** Pon las unidades en orden. Pasas la corriente a amperios:
+
+$$ I = 300\ \text{mA} = \frac{300}{1000}\ \text{A} = 0.3\ \text{A} $$
+
+**Paso 4.** Sustituye y calcula.
+
+$$ P = -5\ \text{V} \cdot 0.3\ \text{A} = -1.5\ \text{W} $$
+
+Es negativo: la fuente entrega potencia.
+
+**Comprobación.** Para la corriente, divide el valor de la fuente entre la ganancia:
+
+$$ \frac{300\ \text{mA}}{2} = 150\ \text{mA} $$
+
+Para la potencia, marca la polaridad al revés. Con el signo + en el terminal por donde entra la corriente, el voltaje vale −5 V y se cumple la convención:
+
+$$ P = V \cdot I = (-5\ \text{V}) \cdot 0.3\ \text{A} = -1.5\ \text{W} $$
+
+Las dos coinciden.
+
+**Respuesta:** $\boxed{I = 300\ \text{mA}}$ y $\boxed{P = -1.5\ \text{W}}$, la fuente entrega 1.5 W
+:::
+
+### Ejercicio 3 (nivel 3)
+
+En el elemento A se mide $V_x = 2\ \text{V}$, con la polaridad de la figura. En otra parte del mismo circuito, una fuente de voltaje dependiente, controlada por ese voltaje, vale $6\,V_x$ y está conectada al elemento B por dos cables. Una corriente de 50 mA sale de la fuente por su terminal + y entra a B por arriba.
+
+a) Calcula el voltaje de la fuente.
+
+b) Calcula la potencia que absorbe la fuente y la que absorbe el elemento B.
+
+c) ¿Cuánto valdría la fuente si $V_x$ bajara a 0 V?
+
+![El elemento A con el voltaje de control, y una fuente de voltaje dependiente conectada al elemento B](fig-fuentes-dependientes-e3.svg)
+<!-- FIGURA:
+Tipo: diagrama con dos partes separadas, una a la izquierda y otra a la derecha, sin ningún cable que las una, y una etiqueta de dos líneas debajo. Mide 340 unidades de ancho. La parte derecha es un circuito rectangular con dos elementos.
+Elementos: Parte izquierda: un rectángulo vacío vertical, que es el elemento A, con un tramo de cable que sale hacia arriba y otro hacia abajo; cada cable termina en un círculo pequeño sin relleno, que es un terminal suelto. Parte derecha: en su lado izquierdo, una fuente de voltaje dependiente vertical, que es un rombo con el signo + dentro, en su mitad superior, y el signo − dentro, en su mitad inferior; en su lado derecho, un rectángulo vacío vertical, que es el elemento B. Un cable recto une el vértice superior del rombo con el extremo superior del rectángulo B, y otro cable recto une el vértice inferior del rombo con el extremo inferior del rectángulo B. Entre las dos partes queda un espacio vacío.
+Valores: a la izquierda del rombo, la expresión "6 V_x": el 6 es la ganancia, la V es una letra de cantidad y la x es un subíndice.
+Flechas: una sola flecha, encima del cable superior de la parte derecha y centrada, que apunta hacia la derecha: sale de la fuente por arriba y entra a B por arriba. Lleva el rótulo "50 mA" encima.
+Etiquetas: todas en horizontal. Dentro del rectángulo de la parte izquierda, centrada, la letra "A". Dentro del rectángulo de la parte derecha, centrada, la letra "B". A la izquierda del rectángulo A, el signo + junto a su extremo superior y el signo − junto a su extremo inferior, con "V_x" entre ambos: la V es una letra de cantidad y la x es un subíndice. Debajo de las dos partes, centrada en el ancho de la figura y en dos líneas, "el voltaje de A" y "controla a la fuente". A y B son nombres de elementos.
+-->
+
+:::solucion
+**Paso 1.** Para el literal a), sustituye la cantidad de control en la expresión de la fuente.
+
+$$ V = 6 \cdot V_x = 6 \cdot 2\ \text{V} = 12\ \text{V} $$
+
+**Paso 2.** Para el literal b), anota lo que comparten la fuente y B. Están conectados entre sí por dos cables, así que tienen el mismo voltaje, 12 V con el + arriba, y la misma corriente:
+
+$$ I = 50\ \text{mA} = \frac{50}{1000}\ \text{A} = 0.05\ \text{A} $$
+
+**Paso 3.** Calcula la potencia de la fuente. La corriente sale por su terminal +, así que entra por el terminal −. No se cumple la convención pasiva de signos:
+
+$$ P = -V \cdot I = -12\ \text{V} \cdot 0.05\ \text{A} = -0.6\ \text{W} = -600\ \text{mW} $$
+
+Es negativo: la fuente entrega potencia.
+
+**Paso 4.** Calcula la potencia del elemento B. La corriente entra a B por arriba, que es su terminal +. Se cumple la convención:
+
+$$ P_B = V \cdot I = 12\ \text{V} \cdot 0.05\ \text{A} = 0.6\ \text{W} = 600\ \text{mW} $$
+
+Es positivo: B absorbe potencia.
+
+**Paso 5.** Para el literal c), sustituye el nuevo valor de la cantidad de control.
+
+$$ V = 6 \cdot 0\ \text{V} = 0\ \text{V} $$
+
+Con 0 V entre sus terminales, la fuente ya no entrega potencia, pase la corriente que pase.
+
+**Comprobación.** Para el literal a), divide el valor de la fuente entre la ganancia:
+
+$$ \frac{12\ \text{V}}{6} = 2\ \text{V} $$
+
+Para el literal b), suma las dos potencias. Lo que entrega la fuente tiene que ser lo que absorbe B:
+
+$$ P + P_B = -600\ \text{mW} + 600\ \text{mW} = 0\ \text{mW} $$
+
+Las dos coinciden.
+
+**Respuesta:** a) $\boxed{V = 12\ \text{V}}$ b) $\boxed{P = -600\ \text{mW}}$, la fuente entrega 600 mW, y $\boxed{P_B = 600\ \text{mW}}$, el elemento B absorbe 600 mW c) $\boxed{V = 0\ \text{V}}$
+:::
+
+## Resumen
+
+- Una fuente dependiente es una fuente cuyo valor lo marca otra cantidad del circuito: su ganancia por su cantidad de control.
+- Se dibuja como un rombo, con su expresión al lado, como $3\,V_x$. La cantidad de control va marcada en el mismo diagrama.
+- Hay cuatro clases. En esta lección usas las dos de ganancia sin unidad: voltaje controlado por voltaje y corriente controlada por corriente.
+- La cantidad de control se sustituye con su signo. Si vale cero, la fuente vale cero.
+- Su potencia se calcula como la de cualquier elemento, con la convención pasiva de signos.

@@ -1,0 +1,303 @@
+# Transformación de fuentes
+
+Ya sabes cambiar varios resistores por uno equivalente. En esta lección haces algo parecido con las fuentes: cambias una fuente de voltaje con su resistor por una fuente de corriente con ese mismo resistor, sin que el resto del circuito note la diferencia. Sirve para simplificar circuitos que, tal como vienen, no tienen nada en serie ni en paralelo que combinar.
+
+## La idea
+
+Una fuente de voltaje en serie con un resistor y una fuente de corriente en paralelo con un resistor parecen dos cosas distintas. Pero si eliges bien los valores, desde sus dos terminales se comportan igual: a cualquier cosa que les conectes le dan el mismo voltaje y la misma corriente.
+
+Cuando eso pasa, puedes quitar una y poner la otra. Lo que está conectado a los terminales no cambia en nada.
+
+:::analogia
+Imagina dos cajas cerradas, cada una con dos cables que salen. No puedes abrirlas. Les conectas lo que quieras y mides, y las dos responden siempre igual. Para todo lo que está fuera, son la misma caja, aunque por dentro estén armadas de otra manera. Lo de dentro de cada caja hace el papel de la fuente con su resistor, y los dos cables hacen el papel de los terminales.
+:::
+
+![Arriba, una fuente de voltaje en serie con un resistor; abajo, una fuente de corriente en paralelo con el mismo resistor; las dos con terminales a y b](fig-transformacion-de-fuentes-01.svg)
+<!-- FIGURA:
+Tipo: dos diagramas apilados, uno debajo del otro, con el signo "=" grande entre los dos, como fija el 04 para un circuito y su equivalente. Mide 340 unidades de ancho. Cada diagrama termina a la derecha en dos terminales sueltos. No lleva flechas encima de los cables ni símbolo del nodo de referencia.
+Elementos: diagrama de arriba, la forma en serie: a la izquierda, una fuente de voltaje independiente vertical (círculo con el signo + dentro, en su mitad superior, y el signo − dentro, en su mitad inferior). Del extremo superior de la fuente sube un cable corto, gira a la derecha y llega al extremo izquierdo de un resistor horizontal (zigzag). Del extremo derecho del resistor sale un cable horizontal que termina en un círculo pequeño sin relleno: el terminal a. Del extremo inferior de la fuente baja un cable corto, gira a la derecha y sigue en horizontal hasta otro círculo pequeño sin relleno, en la misma vertical que el terminal a: el terminal b. Entre a y b no hay nada. Diagrama de abajo, la forma en paralelo: a la izquierda, una fuente de corriente independiente vertical (círculo con una flecha dentro). A su derecha, un resistor vertical (zigzag). Un cable superior une el extremo superior de la fuente con el extremo superior del resistor y sigue hacia la derecha hasta un círculo pequeño sin relleno: el terminal a. Un cable inferior une el extremo inferior de la fuente con el extremo inferior del resistor y sigue hacia la derecha hasta otro círculo pequeño sin relleno: el terminal b. Hay un punto negro de unión donde el resistor toca el cable superior y otro donde toca el cable inferior. Los terminales a y b quedan en la misma vertical en los dos diagramas.
+Valores: en el diagrama de arriba, la fuente lleva a su izquierda el rótulo "V_s" y el resistor lleva debajo el rótulo "R". En el diagrama de abajo, la fuente lleva a su izquierda el rótulo "I_s" y el resistor lleva a su derecha el rótulo "R". En "V_s" e "I_s" la primera letra es una letra de cantidad y la s es un subíndice. "R" es una letra de cantidad, sin subíndice. Ningún elemento lleva valor con número.
+Flechas: solo la que va dentro del círculo de la fuente de corriente. Es vertical y apunta hacia arriba, hacia el cable del terminal a, que es el terminal del lado del signo + de la fuente de voltaje de arriba.
+Etiquetas: todas en horizontal. En cada diagrama, la letra "a" a la derecha del terminal de arriba y la letra "b" a la derecha del terminal de abajo. El signo "=" grande va centrado entre los dos diagramas.
+-->
+
+## Cómo se escribe
+
+### Las dos formas
+
+La figura muestra las dos, con sus terminales $a$ y $b$. Arriba, la forma en serie: una fuente de voltaje $V_s$ en serie con un resistor $R$. Abajo, la forma en paralelo: una fuente de corriente $I_s$ en paralelo con el mismo resistor $R$.
+
+Son equivalentes desde sus terminales si se cumple:
+
+$$ V_s = R \cdot I_s $$
+
+- $V_s$ es el valor de la fuente de voltaje, en voltios (V).
+- $I_s$ es el valor de la fuente de corriente, en amperios (A).
+- $R$ es la resistencia, en ohmios (Ω). Es la misma en las dos formas.
+
+Para pasar de la forma en serie a la forma en paralelo, despejas: $I_s = \dfrac{V_s}{R}$.
+
+### El sentido
+
+La flecha de la fuente de corriente apunta hacia el terminal donde la fuente de voltaje tiene el signo +. En la figura, el + está del lado de $a$, y la flecha apunta hacia $a$.
+
+### Por qué son equivalentes
+
+Llama $I$ a la corriente que sale por el terminal $a$ hacia lo que esté conectado, y $V_{ab}$ al voltaje entre los terminales.
+
+En la forma en serie, $I$ pasa por el resistor, y la ley de voltajes de Kirchhoff (LVK) dice que a los terminales llega lo de la fuente menos lo que baja en el resistor:
+
+$$ V_{ab} = V_s - R \cdot I $$
+
+En la forma en paralelo, la ley de corrientes de Kirchhoff (LCK) dice que la corriente de la fuente se reparte entre el resistor, que tiene el voltaje $V_{ab}$, y la salida: $I_s = \dfrac{V_{ab}}{R} + I$. Si despejas $V_{ab}$:
+
+$$ V_{ab} = R \cdot I_s - R \cdot I $$
+
+Las dos relaciones son la misma cuando $V_s = R \cdot I_s$. Y si la relación entre el voltaje y la corriente de los terminales es la misma, lo que conectes no puede distinguirlas.
+
+Lo puedes comprobar en los dos casos extremos. Con los terminales en circuito abierto, $I$ es cero y las dos formas dan $V_s$. Con un cortocircuito entre $a$ y $b$, $V_{ab}$ es cero y por él pasa $\dfrac{V_s}{R}$ en las dos.
+
+:::idea
+Transformación de fuentes: una fuente de voltaje $V_s$ en serie con un resistor $R$ equivale, desde sus terminales, a una fuente de corriente $I_s = \dfrac{V_s}{R}$ en paralelo con el mismo $R$. La flecha apunta hacia el terminal del signo +.
+:::
+
+### Lo que no es equivalente
+
+Lo de dentro. El resistor de una forma no tiene ni el voltaje ni la corriente del resistor de la otra, y las fuentes no entregan la misma potencia. Por eso hay dos reglas de uso:
+
+- El elemento por el que te preguntan no se transforma. Se queda fuera, conectado a los terminales.
+- Si te piden algo de un elemento que ya transformaste, vuelve al circuito original.
+
+### Cuándo se puede
+
+La fuente de voltaje tiene que estar en serie con un resistor, y la de corriente en paralelo con uno. Una fuente sola no se puede transformar. Con las fuentes dependientes también vale, siempre que su cantidad de control siga estando en el circuito.
+
+### Para qué sirve
+
+Después de una transformación suelen quedar resistores en serie o en paralelo que antes no lo estaban, y el circuito se simplifica. También pueden quedar dos fuentes de corriente en paralelo. Esas se juntan en una sola con la LCK en el nodo que comparten: se suman si sus flechas apuntan al mismo nodo y se restan si no.
+
+## Ejemplo guiado
+
+### Ejemplo 1. Una transformación y su comprobación
+
+**Enunciado.** Una fuente de 12 V está en serie con un resistor de 3 kΩ, y entre los terminales $a$ y $b$ hay conectado un resistor de 1 kΩ. Transforma la fuente y comprueba que el resistor de 1 kΩ tiene el mismo voltaje y la misma corriente en los dos circuitos.
+
+![Arriba, una fuente de 12 V en serie con 3 kΩ y un resistor de 1 kΩ entre a y b; abajo, una fuente de 4 mA en paralelo con 3 kΩ y con el mismo resistor de 1 kΩ](fig-transformacion-de-fuentes-02.svg)
+<!-- FIGURA:
+Tipo: dos circuitos apilados, uno debajo del otro, con el signo "=" grande entre los dos. Mide 340 unidades de ancho. No lleva flechas encima de los cables, símbolo del nodo de referencia ni signos de polaridad fuera de la fuente de voltaje.
+Elementos: circuito de arriba, un solo lazo rectangular con tres elementos: en el lado izquierdo, una fuente de voltaje independiente vertical (círculo con el signo + dentro, en su mitad superior, y el signo − dentro, en su mitad inferior); en el lado superior, un resistor horizontal (zigzag); en el lado derecho, un resistor vertical. El lado inferior es un cable recto. El extremo superior de la fuente se une, pasando por la esquina superior izquierda, al extremo izquierdo del resistor horizontal; el extremo derecho de ese resistor se une, pasando por la esquina superior derecha, al extremo superior del resistor vertical; el extremo inferior del resistor vertical vuelve por el cable inferior al extremo inferior de la fuente. Circuito de abajo, un rectángulo con dos ventanas y tres elementos verticales: en el lado izquierdo, una fuente de corriente independiente (círculo con una flecha dentro); en el centro, un resistor vertical que va del lado superior al lado inferior; en el lado derecho, otro resistor vertical. El lado superior y el lado inferior son cables rectos que unen los tres elementos, con un punto negro de unión donde el resistor central toca cada uno. Hay dos puntos negros en total, los dos en el circuito de abajo.
+Valores: circuito de arriba: la fuente lleva a su izquierda el rótulo "12 V"; el resistor horizontal lleva debajo el rótulo "3 kΩ"; el resistor vertical lleva a su derecha el rótulo "1 kΩ". Circuito de abajo: la fuente lleva a su izquierda el rótulo "4 mA"; el resistor central lleva a su derecha el rótulo "3 kΩ"; el resistor del lado derecho lleva a su derecha el rótulo "1 kΩ".
+Flechas: solo la que va dentro del círculo de la fuente de corriente del circuito de abajo. Es vertical y apunta hacia arriba.
+Etiquetas: todas en horizontal. En los dos circuitos, la letra "a" junto a la esquina superior derecha, por fuera del rectángulo, y la letra "b" junto a la esquina inferior derecha, por fuera del rectángulo. El signo "=" grande va centrado entre los dos circuitos.
+-->
+
+**Paso 1. Resuelve el circuito original.** Los dos resistores están en serie con la fuente y forman un divisor de voltaje. Kiloohmios entre kiloohmios no deja unidad.
+
+$$ 12\ \text{V} \cdot \frac{1}{3 + 1} = 3\ \text{V} $$
+
+La corriente del resistor de 1 kΩ es $\dfrac{3\ \text{V}}{1\ \text{k}\Omega} = 3\ \text{mA}$.
+
+**Paso 2. Transforma.** El resistor de 1 kΩ es el que interesa: se queda. La fuente de 12 V con su resistor de 3 kΩ se cambia por una fuente de corriente en paralelo con 3 kΩ. Voltios entre kiloohmios da miliamperios.
+
+$$ I_s = \frac{12\ \text{V}}{3\ \text{k}\Omega} = 4\ \text{mA} $$
+
+El + de la fuente de voltaje está del lado de $a$, así que la flecha apunta hacia $a$.
+
+**Paso 3. Resuelve el circuito transformado.** Los 4 mA se reparten entre los dos resistores, que forman un divisor de corriente. Al de 1 kΩ le toca la resistencia del otro en el numerador:
+
+$$ 4\ \text{mA} \cdot \frac{3}{3 + 1} = 3\ \text{mA} $$
+
+Su voltaje es $1\ \text{k}\Omega \cdot 3\ \text{mA} = 3\ \text{V}$. Lo mismo que en el original.
+
+**Comprobación.** Mira ahora lo de dentro, para ver que ahí no hay equivalencia. En el original, el resistor de 3 kΩ lleva 3 mA y tiene 9 V: disipa $9\ \text{V} \cdot 3\ \text{mA} = 27\ \text{mW}$. En el transformado, el resistor de 3 kΩ tiene 3 V y lleva 1 mA: disipa $3\ \text{V} \cdot 1\ \text{mA} = 3\ \text{mW}$. Son el mismo resistor en el dibujo, pero no hacen lo mismo. El de 1 kΩ, que quedó fuera, disipa $3\ \text{V} \cdot 3\ \text{mA} = 9\ \text{mW}$ en los dos.
+
+**Respuesta:** en los dos circuitos el resistor de 1 kΩ tiene $\boxed{3\ \text{V}}$ y $\boxed{3\ \text{mA}}$
+
+### Ejemplo 2. Simplificar por pasos
+
+**Enunciado.** En el circuito de la figura, $R_1$ es de 6 kΩ, $R_2$ es de 3 kΩ, $R_3$ es de 2 kΩ y $R_4$ es de 4 kΩ. Calcula la corriente que baja por $R_4$ con transformaciones de fuentes.
+
+![Un circuito en escalera con una fuente de voltaje de 24 V y cuatro resistores](fig-transformacion-de-fuentes-03.svg)
+<!-- FIGURA:
+Tipo: circuito rectangular con dos ventanas, en escalera. Mide 340 unidades de ancho. No lleva flechas de corriente, arcos de corriente de malla, letras de nodos, símbolo del nodo de referencia ni signos de polaridad fuera de la fuente.
+Elementos: cinco elementos. En el lado izquierdo del rectángulo, una fuente de voltaje independiente vertical (círculo con el signo + dentro, en su mitad superior, y el signo − dentro, en su mitad inferior). En el lado superior hay dos resistores horizontales (zigzag): R_1 en la mitad izquierda y R_3 en la mitad derecha. En el centro, un resistor vertical, R_2, que va del lado superior al lado inferior y divide el rectángulo en dos ventanas. En el lado derecho del rectángulo, un resistor vertical, R_4. El lado inferior es un cable recto, sin elementos. Uniones: el extremo superior de la fuente se une con un cable, pasando por la esquina superior izquierda, al extremo izquierdo de R_1. El extremo derecho de R_1, el extremo izquierdo de R_3 y el extremo superior de R_2 se unen en un punto negro de unión, situado en el lado superior, en la misma vertical que R_2. El extremo derecho de R_3 se une con un cable, pasando por la esquina superior derecha, al extremo superior de R_4. Los extremos inferiores de la fuente, de R_2 y de R_4 se unen por el cable inferior, que va de la esquina inferior izquierda a la esquina inferior derecha y tiene un punto negro de unión donde llega R_2. Hay dos puntos negros en total, los dos en la misma vertical que R_2.
+Valores: la fuente lleva a su izquierda el rótulo "24 V". "R_1" y "R_3" debajo de sus resistores. "R_2" a la derecha de su resistor, a la altura de la mitad del resistor, y "R_4" a la derecha del suyo, a la misma altura. En los cuatro resistores, el número es un subíndice. Ningún resistor lleva su valor en ohmios en la figura: los valores están en el enunciado.
+Flechas: ninguna.
+Etiquetas: ninguna.
+-->
+
+**Paso 1. Decide qué no se toca.** Preguntan por $R_4$: se queda como está hasta el final.
+
+**Paso 2. Transforma la fuente de 24 V.** Está en serie con $R_1$. Se cambia por una fuente de corriente en paralelo con 6 kΩ, con la flecha hacia arriba, porque el + estaba arriba.
+
+$$ I_s = \frac{24\ \text{V}}{6\ \text{k}\Omega} = 4\ \text{mA} $$
+
+**Paso 3. Combina.** Ahora los 6 kΩ quedan en paralelo con $R_2$. Kiloohmios por kiloohmios entre kiloohmios da kiloohmios.
+
+$$ \frac{6 \cdot 3}{6 + 3}\ \text{k}\Omega = 2\ \text{k}\Omega $$
+
+**Paso 4. Transforma de vuelta.** Queda una fuente de 4 mA en paralelo con 2 kΩ. Se cambia por una fuente de voltaje en serie con 2 kΩ, con el + arriba, que es hacia donde apuntaba la flecha.
+
+$$ V_s = 2\ \text{k}\Omega \cdot 4\ \text{mA} = 8\ \text{V} $$
+
+**Paso 5. Resuelve el lazo que queda.** Es un solo lazo: la fuente de 8 V, el resistor de 2 kΩ, $R_3$ y $R_4$, todos en serie. La corriente es la misma en los cuatro.
+
+$$ \frac{8\ \text{V}}{2\ \text{k}\Omega + 2\ \text{k}\Omega + 4\ \text{k}\Omega} = \frac{8\ \text{V}}{8\ \text{k}\Omega} = 1\ \text{mA} $$
+
+![Los tres pasos de la simplificación del circuito, uno debajo de otro](fig-transformacion-de-fuentes-04.svg)
+<!-- FIGURA:
+Tipo: tres circuitos apilados, de arriba hacia abajo, con un signo "=" grande entre cada dos, como fija el 04 para una simplificación por pasos. Mide 340 unidades de ancho. No llevan flechas encima de los cables, letras de nodos, símbolo del nodo de referencia ni signos de polaridad fuera de la fuente de voltaje. En los tres, los dos últimos elementos de la derecha son los mismos, R_3 y R_4, y quedan en la misma posición.
+Elementos: primer circuito (el de arriba), un rectángulo con tres ventanas y cinco elementos: en el lado izquierdo, una fuente de corriente independiente vertical (círculo con una flecha dentro); entre el primer tercio y el segundo, un resistor vertical (zigzag) que va del lado superior al lado inferior; entre el segundo tercio y el tercero, otro resistor vertical, R_2, que va del lado superior al lado inferior; en el último tercio del lado superior, un resistor horizontal, R_3; en el lado derecho, un resistor vertical, R_4. El resto del lado superior y todo el lado inferior son cables rectos. El cable superior une el extremo superior de la fuente, el del primer resistor vertical, el de R_2 y el extremo izquierdo de R_3, con un punto negro de unión donde llega cada resistor vertical; el extremo derecho de R_3 se une, pasando por la esquina superior derecha, al extremo superior de R_4. El cable inferior une los extremos inferiores de los cuatro elementos verticales, con un punto negro donde llega cada uno de los dos resistores verticales interiores. Segundo circuito (el del medio), un rectángulo con dos ventanas y cuatro elementos: en el lado izquierdo, la misma fuente de corriente; en el centro, un solo resistor vertical que va del lado superior al lado inferior; en la mitad derecha del lado superior, R_3; en el lado derecho, R_4. Cables superior e inferior como en el primero, con un punto negro arriba y otro abajo donde llega el resistor central. Tercer circuito (el de abajo), un solo lazo rectangular con cuatro elementos: en el lado izquierdo, una fuente de voltaje independiente vertical (círculo con el signo + dentro, en su mitad superior, y el signo − dentro, en su mitad inferior); en el lado superior, dos resistores horizontales, uno en la mitad izquierda y R_3 en la mitad derecha; en el lado derecho, R_4. El lado inferior es un cable recto. Todos quedan en serie y no hay puntos negros.
+Valores: primer circuito: la fuente lleva a su izquierda el rótulo "4 mA"; el primer resistor vertical lleva a su derecha el rótulo "6 kΩ"; "R_2" a la derecha del suyo; "R_3" debajo del suyo; "R_4" a la derecha del suyo. Segundo circuito: la fuente lleva a su izquierda "4 mA"; el resistor central lleva a su derecha "2 kΩ"; "R_3" debajo del suyo; "R_4" a la derecha del suyo. Tercer circuito: la fuente lleva a su izquierda "8 V"; el resistor de la mitad izquierda del lado superior lleva debajo "2 kΩ"; "R_3" debajo del suyo; "R_4" a la derecha del suyo. En R_2, R_3 y R_4 el número es un subíndice. Los resistores que salen de una transformación o de una combinación llevan su valor, como fija el 04; los demás llevan su nombre.
+Flechas: solo las que van dentro de los círculos de las fuentes de corriente del primer y del segundo circuito. Las dos son verticales y apuntan hacia arriba.
+Etiquetas: los dos signos "=" grandes, centrados entre el primer circuito y el segundo y entre el segundo y el tercero. Ningún otro texto.
+-->
+
+**Comprobación.** Resuelve desde la fuente, sin transformar. $R_3$ y $R_4$ en serie son 6 kΩ. En paralelo con $R_2$ dan $\dfrac{6 \cdot 3}{6 + 3}\ \text{k}\Omega = 2\ \text{k}\Omega$. El divisor de voltaje con $R_1$ da el voltaje de $R_2$: $24\ \text{V} \cdot \dfrac{2}{6 + 2} = 6\ \text{V}$. Ese voltaje está sobre los 6 kΩ de $R_3$ y $R_4$: $\dfrac{6\ \text{V}}{6\ \text{k}\Omega} = 1\ \text{mA}$. Coincide.
+
+**Respuesta:** $\boxed{1\ \text{mA}}$
+
+## Errores comunes
+
+:::cuidado
+- **Cambiar el valor del resistor.** El resistor es el mismo en las dos formas. Solo cambia de sitio: de estar en serie pasa a estar en paralelo.
+- **Poner la flecha al revés.** Apunta hacia el terminal donde estaba el signo +. Al volver, el + va donde apuntaba la flecha.
+- **Transformar el elemento por el que preguntan.** Después de transformarlo, su voltaje y su corriente ya no son los del original.
+- **Usar un resistor que no está en serie con la fuente.** El resistor que acompaña a la fuente de voltaje es el que lleva su misma corriente, sin nada que se una en medio.
+- **Transformar una fuente sola.** Sin resistor en serie, o en paralelo, no hay con qué calcular el otro valor.
+- **Calcular potencias dentro de lo transformado.** La potencia de la fuente y la de su resistor solo valen en el circuito original.
+:::
+
+## En la práctica
+
+:::practica
+Una pila real no mantiene su voltaje cuando le pides mucha corriente. Una forma habitual de representarla es justamente una fuente de voltaje en serie con un resistor. La transformación dice que también podría representarse con una fuente de corriente en paralelo con ese resistor, y que desde fuera no habría forma de notar la diferencia.
+
+En la lección siguiente verás el teorema de superposición, que resuelve un circuito de varias fuentes mirándolas de una en una.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+a) Una fuente de 10 V está en serie con un resistor de 2 kΩ, con el signo + del lado del terminal $a$. Transfórmala a la forma en paralelo.
+
+b) Una fuente de 3 mA está en paralelo con un resistor de 4 kΩ, con la flecha hacia el terminal $b$. Transfórmala a la forma en serie.
+
+:::solucion
+**Paso 1.** Para el literal a), divide el voltaje entre la resistencia. Voltios entre kiloohmios da miliamperios.
+
+$$ I_s = \frac{10\ \text{V}}{2\ \text{k}\Omega} = 5\ \text{mA} $$
+
+El resistor sigue siendo de 2 kΩ y pasa a estar en paralelo. La flecha apunta hacia $a$, donde estaba el signo +.
+
+**Paso 2.** Para el literal b), multiplica la resistencia por la corriente. Kiloohmios por miliamperios da voltios.
+
+$$ V_s = 4\ \text{k}\Omega \cdot 3\ \text{mA} = 12\ \text{V} $$
+
+El resistor sigue siendo de 4 kΩ y pasa a estar en serie. El signo + va del lado de $b$, hacia donde apuntaba la flecha.
+
+**Comprobación.** Haz el camino al revés en cada una. En a), $2\ \text{k}\Omega \cdot 5\ \text{mA} = 10\ \text{V}$. En b), $\dfrac{12\ \text{V}}{4\ \text{k}\Omega} = 3\ \text{mA}$. Se recuperan los valores originales.
+
+**Respuesta:** a) $\boxed{I_s = 5\ \text{mA}}$ en paralelo con 2 kΩ, con la flecha hacia $a$ b) $\boxed{V_s = 12\ \text{V}}$ en serie con 4 kΩ, con el signo + del lado de $b$
+:::
+
+### Ejercicio 2 (nivel 2)
+
+En el circuito de la figura, la fuente de voltaje es de 12 V, la fuente de corriente es de 1 mA, $R_1$ es de 4 kΩ y $R_2$ es de 4 kΩ. Calcula el voltaje de $R_2$ con una transformación de fuentes.
+
+![Un circuito con una fuente de voltaje de 12 V, dos resistores y una fuente de corriente de 1 mA con la flecha hacia arriba](fig-transformacion-de-fuentes-e2.svg)
+<!-- FIGURA:
+Tipo: circuito rectangular con dos ventanas. Mide 340 unidades de ancho. No lleva flechas encima de los cables, arcos de corriente de malla, letras de nodos, símbolo del nodo de referencia ni signos de polaridad fuera de la fuente de voltaje.
+Elementos: cuatro elementos. En el lado izquierdo del rectángulo, una fuente de voltaje independiente vertical (círculo con el signo + dentro, en su mitad superior, y el signo − dentro, en su mitad inferior). En el lado superior, un solo resistor horizontal (zigzag), R_1, en la mitad izquierda; la mitad derecha del lado superior es cable recto, sin elementos. En el centro, un resistor vertical, R_2, que va del lado superior al lado inferior y divide el rectángulo en dos ventanas. En el lado derecho del rectángulo, una fuente de corriente independiente vertical (círculo con una flecha dentro). El lado inferior es un cable recto, sin elementos. Uniones: el extremo superior de la fuente de voltaje se une con un cable, pasando por la esquina superior izquierda, al extremo izquierdo de R_1. El extremo derecho de R_1 llega a un punto negro de unión, situado en el lado superior, en la misma vertical que R_2. De ese punto negro salen dos tramos de cable: uno hacia abajo, hasta el extremo superior de R_2, y otro hacia la derecha, que sigue por el lado superior, pasa por la esquina superior derecha y baja hasta el extremo superior de la fuente de corriente. Los extremos inferiores de las dos fuentes y de R_2 se unen por el cable inferior, que va de la esquina inferior izquierda a la esquina inferior derecha y tiene un punto negro de unión donde llega R_2. Hay dos puntos negros en total, los dos en la misma vertical que R_2.
+Valores: la fuente de voltaje lleva a su izquierda el rótulo "12 V". La fuente de corriente lleva a su derecha el rótulo "1 mA". "R_1" debajo de su resistor. "R_2" a la derecha de su resistor, a la altura de la mitad del resistor. En los dos resistores, el número es un subíndice. Ningún resistor lleva su valor en ohmios en la figura: los valores están en el enunciado.
+Flechas: solo la que va dentro del círculo de la fuente de corriente. Es vertical y apunta hacia arriba. No hay flechas encima de los cables.
+Etiquetas: ninguna.
+-->
+
+:::solucion
+**Paso 1.** Transforma la fuente de 12 V, que está en serie con $R_1$. Queda una fuente de corriente en paralelo con 4 kΩ, con la flecha hacia arriba, porque el + estaba arriba. Voltios entre kiloohmios da miliamperios.
+
+$$ I_s = \frac{12\ \text{V}}{4\ \text{k}\Omega} = 3\ \text{mA} $$
+
+**Paso 2.** Junta las fuentes de corriente. Ahora todo está entre los mismos dos nodos: la fuente de 3 mA, el resistor de 4 kΩ, $R_2$ y la fuente de 1 mA. Las dos flechas apuntan al nodo de arriba, así que se suman.
+
+$$ 3\ \text{mA} + 1\ \text{mA} = 4\ \text{mA} $$
+
+**Paso 3.** Combina los resistores. El de 4 kΩ y $R_2$ están en paralelo.
+
+$$ \frac{4 \cdot 4}{4 + 4}\ \text{k}\Omega = 2\ \text{k}\Omega $$
+
+**Paso 4.** Calcula el voltaje. Kiloohmios por miliamperios da voltios.
+
+$$ 2\ \text{k}\Omega \cdot 4\ \text{mA} = 8\ \text{V} $$
+
+$R_2$ entró en el paralelo, pero no cambió: sigue entre sus dos nodos, y el voltaje del paralelo es el suyo. El voltaje de $R_2$ es 8 V, con el + arriba.
+
+**Comprobación.** Con el análisis nodal en el circuito original. El nodo de arriba de $R_2$ es la única incógnita, $V$. Llegan $R_1$, que tiene al otro lado los 12 V de la fuente, $R_2$ y la fuente de 1 mA, cuya flecha entra.
+
+$$ \frac{8\ \text{V} - 12\ \text{V}}{4\ \text{k}\Omega} + \frac{8\ \text{V}}{4\ \text{k}\Omega} - 1\ \text{mA} = -1\ \text{mA} + 2\ \text{mA} - 1\ \text{mA} = 0\ \text{mA} $$
+
+Se cumple con 8 V.
+
+**Respuesta:** $\boxed{8\ \text{V}}$
+:::
+
+### Ejercicio 3 (nivel 3)
+
+En el circuito de la figura, la fuente de la izquierda es de 18 V, la fuente de la derecha es de 6 V, $R_1$ es de 3 kΩ, $R_2$ es de 5 kΩ y $R_3$ es de 6 kΩ. Calcula la corriente que baja por $R_2$ con transformaciones de fuentes.
+
+![Un circuito con una fuente de voltaje de 18 V, tres resistores y una fuente de voltaje de 6 V](fig-transformacion-de-fuentes-e3.svg)
+<!-- FIGURA:
+Tipo: circuito rectangular con dos ventanas. Mide 340 unidades de ancho. No lleva flechas de corriente, arcos de corriente de malla, letras de nodos, símbolo del nodo de referencia ni signos de polaridad fuera de las fuentes.
+Elementos: cinco elementos. En el lado izquierdo del rectángulo, una fuente de voltaje independiente vertical (círculo con el signo + dentro, en su mitad superior, y el signo − dentro, en su mitad inferior). En el lado superior hay dos resistores horizontales (zigzag): R_1 en la mitad izquierda y R_3 en la mitad derecha. En el centro, un resistor vertical, R_2, que va del lado superior al lado inferior y divide el rectángulo en dos ventanas. En el lado derecho del rectángulo, otra fuente de voltaje independiente vertical, con la misma polaridad que la primera: el signo + dentro, en su mitad superior, y el signo − dentro, en su mitad inferior. El lado inferior es un cable recto, sin elementos. Uniones: el extremo superior de la fuente de la izquierda se une con un cable, pasando por la esquina superior izquierda, al extremo izquierdo de R_1. El extremo derecho de R_1, el extremo izquierdo de R_3 y el extremo superior de R_2 se unen en un punto negro de unión, situado en el lado superior, en la misma vertical que R_2. El extremo derecho de R_3 se une con un cable, pasando por la esquina superior derecha, al extremo superior de la fuente de la derecha. Los extremos inferiores de las dos fuentes y de R_2 se unen por el cable inferior, que va de la esquina inferior izquierda a la esquina inferior derecha y tiene un punto negro de unión donde llega R_2. Hay dos puntos negros en total, los dos en la misma vertical que R_2.
+Valores: la fuente de la izquierda lleva a su izquierda el rótulo "18 V". La fuente de la derecha lleva a su derecha el rótulo "6 V". "R_1" y "R_3" debajo de sus resistores. "R_2" a la derecha de su resistor, a la altura de la mitad del resistor. En los tres resistores, el número es un subíndice. Ningún resistor lleva su valor en ohmios en la figura: los valores están en el enunciado.
+Flechas: ninguna.
+Etiquetas: ninguna.
+-->
+
+:::solucion
+**Paso 1.** Decide qué no se toca. Preguntan por $R_2$: se queda como está.
+
+**Paso 2.** Transforma la fuente de 18 V, que está en serie con $R_1$. Queda una fuente de corriente en paralelo con 3 kΩ, con la flecha hacia arriba. Voltios entre kiloohmios da miliamperios.
+
+$$ \frac{18\ \text{V}}{3\ \text{k}\Omega} = 6\ \text{mA} $$
+
+**Paso 3.** Transforma la fuente de 6 V, que está en serie con $R_3$. Queda una fuente de corriente en paralelo con 6 kΩ, también con la flecha hacia arriba.
+
+$$ \frac{6\ \text{V}}{6\ \text{k}\Omega} = 1\ \text{mA} $$
+
+**Paso 4.** Junta. Ahora todo está entre los mismos dos nodos. Las dos flechas apuntan al nodo de arriba y las fuentes se suman: $6\ \text{mA} + 1\ \text{mA} = 7\ \text{mA}$. Los resistores de 3 kΩ y de 6 kΩ están en paralelo:
+
+$$ \frac{3 \cdot 6}{3 + 6}\ \text{k}\Omega = 2\ \text{k}\Omega $$
+
+$R_2$ también está entre esos dos nodos, pero no lo combines: es el que interesa.
+
+**Paso 5.** Transforma de vuelta. La fuente de 7 mA en paralelo con 2 kΩ se cambia por una fuente de voltaje en serie con 2 kΩ, con el + arriba. Kiloohmios por miliamperios da voltios.
+
+$$ 2\ \text{k}\Omega \cdot 7\ \text{mA} = 14\ \text{V} $$
+
+**Paso 6.** Resuelve el lazo que queda: la fuente de 14 V, el resistor de 2 kΩ y $R_2$, en serie.
+
+$$ \frac{14\ \text{V}}{2\ \text{k}\Omega + 5\ \text{k}\Omega} = 2\ \text{mA} $$
+
+**Comprobación.** Con el análisis nodal en el circuito original. El nodo de arriba de $R_2$ es la única incógnita, $V$. Llegan $R_1$, que tiene al otro lado 18 V, $R_2$, que va a la referencia, y $R_3$, que tiene al otro lado 6 V.
+
+$$ \frac{V - 18\ \text{V}}{3\ \text{k}\Omega} + \frac{V}{5\ \text{k}\Omega} + \frac{V - 6\ \text{V}}{6\ \text{k}\Omega} = 0\ \text{mA} $$
+
+Solo con los números, con los voltajes en voltios y las resistencias en kiloohmios, cada término sale en miliamperios. Multiplica todo por 30:
+
+$$ 10 \cdot (V - 18) + 6\,V + 5 \cdot (V - 6) = 0 \qquad 21\,V = 210 \qquad V = 10\ \text{V} $$
+
+Por $R_2$ bajan $\dfrac{10\ \text{V}}{5\ \text{k}\Omega} = 2\ \text{mA}$. Coincide.
+
+**Respuesta:** $\boxed{2\ \text{mA}}$
+:::
+
+## Resumen
+
+- Una fuente de voltaje $V_s$ en serie con $R$ equivale, desde sus terminales, a una fuente de corriente $I_s$ en paralelo con el mismo $R$, si $V_s = R \cdot I_s$.
+- La flecha de la fuente de corriente apunta hacia el terminal del signo +.
+- Por dentro no son equivalentes: las potencias de la fuente y de su resistor cambian.
+- El elemento por el que preguntan no se transforma.
+- Sirve para simplificar: después de transformar aparecen resistores que se combinan y fuentes de corriente en paralelo que se suman.

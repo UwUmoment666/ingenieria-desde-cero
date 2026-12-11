@@ -1,0 +1,138 @@
+# Teorema del valor medio (Rolle y Lagrange)
+
+En esta lección aprendes un teorema que une la pendiente media de una función en un intervalo con su pendiente en un punto. Casi no sirve para calcular, pero de él salen resultados que vas a usar todo el tiempo: que una función con derivada positiva sube, y que dos funciones con la misma derivada difieren en una constante.
+
+## La idea
+
+Si en un viaje recorres 120 km en 2 horas, tu velocidad media fue de 60 km/h. Aunque a veces fuiste más rápido y a veces más lento, en algún instante el velocímetro tuvo que marcar exactamente 60 km/h. No pudiste ir siempre por encima ni siempre por debajo.
+
+:::analogia
+Es como una caminata por un cerro que empieza y termina a la misma altura. En algún momento dejaste de subir para empezar a bajar, o al revés, y en ese instante caminabas en plano. Ese es el teorema de Rolle.
+:::
+
+## Cómo se escribe
+
+### Teorema de Rolle
+
+Si $f$ es continua en $[a, b]$, derivable en $(a, b)$ y $f(a) = f(b)$, entonces existe al menos un $c$ en $(a, b)$ con $f'(c) = 0$.
+
+**Por qué.** Por el teorema del valor extremo, $f$ tiene máximo y mínimo en $[a, b]$. Si los dos están en los bordes, valen lo mismo y $f$ es constante: $f' = 0$ en todo punto. Si no, alguno está en un $c$ interior, y por Fermat $f'(c) = 0$.
+
+### Teorema de Lagrange (del valor medio)
+
+Si $f$ es continua en $[a, b]$ y derivable en $(a, b)$, entonces existe al menos un $c$ en $(a, b)$ con
+
+$$ f'(c) = \frac{f(b) - f(a)}{b - a} $$
+
+A la izquierda, la pendiente de la tangente en $c$. A la derecha, la pendiente de la secante entre los extremos. Rolle es el caso en que la secante es horizontal.
+
+**Por qué.** Se resta a $f$ la secante: la función que queda vale lo mismo en $a$ y en $b$, y se le aplica Rolle.
+
+El teorema dice que $c$ existe, no dónde está. Para hallarlo se resuelve la ecuación.
+
+### Consecuencia: derivada cero
+
+Si $f'(x) = 0$ para todo $x$ de un intervalo, $f$ es constante en ese intervalo. Con dos puntos cualesquiera $x_1 < x_2$, Lagrange da $f(x_2) - f(x_1) = f'(c)(x_2 - x_1) = 0$.
+
+De ahí: si $f'(x) = g'(x)$ en un intervalo, entonces $f(x) = g(x) + C$, con $C$ una constante. Esto se usa en la Unidad 3.
+
+:::idea
+Si $f$ es continua en $[a, b]$ y derivable en $(a, b)$, en algún $c$ de $(a, b)$ la tangente es paralela a la secante: $f'(c) = \dfrac{f(b) - f(a)}{b - a}$. Si además $f(a) = f(b)$, es el teorema de Rolle: $f'(c) = 0$.
+:::
+
+## Ejemplo guiado
+
+**Enunciado.** a) Halla el $c$ del teorema de Lagrange para $f(x) = x^2$ en $[1, 3]$. b) Comprueba que $g(x) = x^2 - 4x + 3$ cumple Rolle en $[1, 3]$ y halla $c$.
+
+**Paso 1. a), hipótesis.** $x^2$ es un polinomio: continuo y derivable en todo punto.
+
+**Paso 2. a), pendiente de la secante.** $\dfrac{f(3) - f(1)}{3 - 1} = \dfrac{9 - 1}{2} = 4$.
+
+**Paso 3. a), resolver.** $f'(c) = 2c = 4$, así que $c = 2$, que está en $(1, 3)$.
+
+**Paso 4. b), hipótesis.** Es un polinomio, y $g(1) = 1 - 4 + 3 = 0$, $g(3) = 9 - 12 + 3 = 0$: valen lo mismo.
+
+**Paso 5. b), resolver.** $g'(c) = 2c - 4 = 0$, así que $c = 2$.
+
+![La parábola y = x² con la secante entre x = 1 y x = 3 y la tangente paralela en x = 2](fig-teorema-del-valor-medio-01.svg)
+<!-- FIGURA:
+Tipo: gráfica, ancho 340.
+Elementos: eje x de −0.5 a 3.5 con marcas en 1, 2 y 3. Eje y de −1 a 10 con marcas en 1, 4 y 9. La curva y = x² en línea continua, de x = 0 a x = 3.16 (ahí vale 10, el tope del eje y). La secante y = 4x − 3, de (1, 1) a (3, 9), en línea punteada, como auxiliar de construcción. La tangente y = 4x − 4 en línea discontinua, de x = 1 a x = 3. Puntos marcados en (1, 1), (3, 9) y (2, 4).
+Valores: las marcas de los ejes llevan sus números.
+Flechas: solo las puntas de los ejes.
+Etiquetas: "secante" junto a la mitad de la secante, a su izquierda. "tangente en c = 2" junto al extremo inferior de la tangente, a su derecha. Ejes con su letra junto a la punta.
+-->
+
+**Comprobación.** a) La tangente en $(2, 4)$ es $y = 4x - 4$ y la secante es $y = 4x - 3$: las dos tienen pendiente 4, son paralelas. b) El vértice de la parábola $g$ está en $x = 2$, donde la tangente es horizontal.
+
+**Respuesta:** a) $\boxed{c = 2}$; b) $\boxed{c = 2}$
+
+## Errores comunes
+
+:::cuidado
+- **Aplicarlo sin revisar las hipótesis.** Si $f$ no es derivable en algún punto de $(a, b)$, el $c$ puede no existir (ejercicio 2).
+- **Dar un $c$ fuera de $(a, b)$.** Si la ecuación da varias soluciones, solo sirven las de dentro.
+- **Pensar que $c$ es único.** El teorema dice "al menos uno". Puede haber varios.
+- **Confundir la secante con la tangente.** La secante une $(a, f(a))$ con $(b, f(b))$.
+:::
+
+## En la práctica
+
+:::practica
+Los controles de velocidad por tramo que se usan en algunas carreteras funcionan con este teorema: si la velocidad media entre dos cámaras pasa del límite, el conductor tuvo que superarlo en algún instante. El teorema también es la herramienta para probar que los métodos que calculan raíces o integrales con una computadora tienen un error acotado.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+Halla el $c$ del teorema de Lagrange para $f(x) = x^3$ en $[0, 2]$.
+
+:::solucion
+**Paso 1. Secante.** $\dfrac{8 - 0}{2 - 0} = 4$.
+
+**Paso 2. Resolver.** $f'(c) = 3c^2 = 4$, así que $c^2 = \dfrac{4}{3}$ y $c = \pm\dfrac{2}{\sqrt{3}}$. Solo $c = \dfrac{2}{\sqrt{3}}$ está en $(0, 2)$.
+
+**Comprobación.** $\dfrac{2}{\sqrt{3}} \approx 1.155$, y $3(1.155)^2 \approx 4.00$.
+
+**Respuesta:** $\boxed{c = \dfrac{2}{\sqrt{3}} \approx 1.155}$
+:::
+
+### Ejercicio 2 (nivel 2)
+
+$f(x) = \lvert x \rvert$ cumple $f(-1) = f(1)$. ¿Hay algún $c$ en $(-1, 1)$ con $f'(c) = 0$? ¿Contradice eso el teorema de Rolle?
+
+:::solucion
+**Paso 1. Derivada.** Para $x > 0$, $f'(x) = 1$; para $x < 0$, $f'(x) = -1$; en 0 no existe (es un pico, de "Derivabilidad y continuidad").
+
+**Paso 2.** Ningún $c$ tiene $f'(c) = 0$.
+
+**Paso 3. Hipótesis.** Rolle pide que $f$ sea derivable en todo $(-1, 1)$, y $\lvert x \rvert$ no lo es en 0. El teorema no se aplica, así que no hay contradicción.
+
+**Comprobación.** La gráfica es una V: baja con pendiente $-1$ y sube con pendiente 1, sin ningún tramo plano.
+
+**Respuesta:** $\boxed{\text{No hay tal } c}$, y no contradice a Rolle, porque $\lvert x \rvert$ no es derivable en 0.
+:::
+
+### Ejercicio 3 (nivel 3)
+
+Halla el $c$ del teorema de Lagrange para $f(x) = \sqrt{x}$ en $[0, 4]$. ¿Se cumplen las hipótesis, aunque $\sqrt{x}$ no es derivable en 0?
+
+:::solucion
+**Paso 1. Hipótesis.** $\sqrt{x}$ es continua en $[0, 4]$ y derivable en $(0, 4)$. El teorema no pide derivabilidad en los bordes, así que se cumple.
+
+**Paso 2. Secante.** $\dfrac{2 - 0}{4 - 0} = \dfrac{1}{2}$.
+
+**Paso 3. Resolver.** $f'(c) = \dfrac{1}{2\sqrt{c}} = \dfrac{1}{2}$, así que $\sqrt{c} = 1$ y $c = 1$.
+
+**Comprobación.** $f'(1) = \dfrac{1}{2}$, y 1 está en $(0, 4)$.
+
+**Respuesta:** $\boxed{c = 1}$. Sí se cumplen las hipótesis: solo se pide derivabilidad en $(0, 4)$.
+:::
+
+## Resumen
+
+- Rolle: continua en $[a, b]$, derivable en $(a, b)$ y $f(a) = f(b)$ dan un $c$ con $f'(c) = 0$.
+- Lagrange: continua en $[a, b]$ y derivable en $(a, b)$ dan un $c$ con $f'(c) = \dfrac{f(b) - f(a)}{b - a}$.
+- El teorema asegura que $c$ existe; para hallarlo se resuelve la ecuación.
+- Si $f' = 0$ en un intervalo, $f$ es constante; si $f' = g'$, entonces $f = g + C$.

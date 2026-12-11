@@ -1,0 +1,170 @@
+# Sucesiones y su límite
+
+En esta lección aprendes qué es una sucesión y cómo saber hacia dónde van sus números. Es el primer paso de la materia: antes de sumar infinitos números, que es lo que hace una serie, hay que entender una lista infinita de ellos.
+
+## La idea
+
+Una sucesión es una lista de números que no termina: un primer número, un segundo, un tercero, y así para siempre. Como no puedes escribirlos todos, das una regla que dice cuánto vale el número que está en el lugar $n$.
+
+Con una lista infinita, la pregunta natural es hacia dónde va. Unas sucesiones se acercan cada vez más a un número fijo. Otras crecen sin tope, o saltan de un lado a otro sin quedarse quietas.
+
+:::analogia
+Piensa en un tanque que se llena y en el que anotas el nivel cada minuto. La lista de lecturas es una sucesión. Si el tanque tiene rebose, las lecturas se acercan al nivel del rebose sin pasarlo: ese nivel es el límite.
+:::
+
+![Puntos de una sucesión que se acercan a 2](fig-sucesiones-01.svg)
+<!-- FIGURA:
+Tipo: gráfica, ancho 340. Eje horizontal n de 0 a 8.5, eje vertical de 0 a 2.4, sin unidad. Marcas en n = 1, 2, ..., 8 y en 1 y 2 del eje vertical, con números.
+Elementos: ocho puntos rellenos, sueltos (no unidos por ninguna línea), en (1, 1.5), (2, 1.667), (3, 1.75), (4, 1.8), (5, 1.833), (6, 1.857), (7, 1.875) y (8, 1.889). La recta horizontal y = 2 en línea discontinua, de n = 0 a n = 8.5.
+Valores: ninguno aparte de los puntos.
+Flechas: ninguna.
+Etiquetas: "n" junto al extremo derecho del eje horizontal; "aₙ", con la n como subíndice, encima del extremo superior del eje vertical. "y = 2" encima de la recta discontinua, junto a su extremo derecho.
+-->
+
+En la figura están los primeros ocho términos de $a_n = \dfrac{2n + 1}{n + 1}$. Suben y se pegan a la recta $y = 2$ sin llegar nunca a ella.
+
+## Cómo se escribe
+
+Una **sucesión** se escribe $\{a_n\}$ o con sus primeros términos, $a_1, a_2, a_3, \dots$. El número $a_n$ es el **término general**: la regla que da el término del lugar $n$. Casi siempre es una fórmula, como $a_n = \dfrac{2n + 1}{n + 1}$, y entonces la sucesión es una función $f$ evaluada solo en los enteros: $a_n = f(n)$. Salvo que se diga otra cosa, $n$ empieza en 1.
+
+La sucesión **converge** a $L$ si sus términos se acercan a $L$ tanto como quieras, desde algún $n$ en adelante. Se escribe
+
+$$ \lim_{n \to \infty} a_n = L $$
+
+y $L$ es su **límite**. Si no hay un número así, la sucesión **diverge**: porque crece sin tope, como $a_n = n^2$, o porque salta sin quedarse quieta, como $a_n = (-1)^n$, que vale $-1, 1, -1, 1, \dots$
+
+Para calcular el límite usas lo que ya sabes de funciones:
+
+:::idea
+Si $a_n = f(n)$ y $\lim_{x \to \infty} f(x) = L$, entonces $\lim_{n \to \infty} a_n = L$. Así puedes usar los límites al infinito y la regla de L'Hôpital sobre $f(x)$.
+:::
+
+L'Hôpital se aplica a la función de $x$, nunca a la sucesión directamente: no se deriva respecto de $n$, que solo toma valores enteros. Y el puente va en un solo sentido. La sucesión $a_n = \sin(\pi n)$ vale 0 en todo entero y converge a 0, aunque $\sin(\pi x)$ no tiene límite cuando $x \to \infty$.
+
+## Ejemplo guiado
+
+### Ejemplo 1. Un cociente de polinomios
+
+**Enunciado.** Halla el límite de $a_n = \dfrac{3n^2 - 1}{n^2 + 4}$.
+
+**Paso 1. Divide entre la potencia más alta.** Arriba y abajo entre $n^2$:
+
+$$ a_n = \frac{3 - \dfrac{1}{n^2}}{1 + \dfrac{4}{n^2}} $$
+
+**Paso 2. Toma el límite.** Los términos con $n^2$ abajo van a 0, así que $a_n \to \dfrac{3}{1} = 3$.
+
+**Comprobación.** Con $n = 100$: $a_{100} = \dfrac{29999}{10004} \approx 2.999$, muy cerca de 3.
+
+**Respuesta:** $\boxed{\lim_{n \to \infty} a_n = 3}$
+
+### Ejemplo 2. Con L'Hôpital
+
+**Enunciado.** Halla el límite de $a_n = \dfrac{\ln n}{n}$.
+
+**Paso 1. Pasa a la función.** Toma $f(x) = \dfrac{\ln x}{x}$. Cuando $x \to \infty$ es la forma $\dfrac{\infty}{\infty}$.
+
+**Paso 2. Aplica L'Hôpital.** $\lim_{x \to \infty} \dfrac{\ln x}{x} = \lim_{x \to \infty} \dfrac{1/x}{1} = 0$.
+
+**Paso 3. Vuelve a la sucesión.** Por la idea clave, $a_n \to 0$.
+
+**Comprobación.** $a_{1000} = \dfrac{\ln 1000}{1000} \approx 0.0069$, cerca de 0.
+
+**Respuesta:** $\boxed{\lim_{n \to \infty} \dfrac{\ln n}{n} = 0}$
+
+## Errores comunes
+
+:::cuidado
+- **Derivar respecto de $n$.** L'Hôpital se usa sobre $f(x)$; después se vuelve a la sucesión.
+- **Confundir el término con el límite.** $a_n$ es un número de la lista; $L$ es el valor al que se acercan. La sucesión del ejemplo 1 nunca vale 3.
+- **Creer que si la función no tiene límite, la sucesión tampoco.** El puente va en un solo sentido, como muestra $\sin(\pi n)$.
+- **Decir que $(-1)^n$ converge a 0 porque "se cancela".** Sus términos son $-1$ y $1$; no se acercan a ningún número.
+:::
+
+## En la práctica
+
+:::practica
+Cada vez que un programa calcula algo por pasos, como una raíz cuadrada que se va afinando, produce una sucesión de aproximaciones. Saber si esa sucesión converge, y a qué, es saber si el método funciona. En esta materia, las sucesiones son la base de las series, que vienen en las lecciones siguientes.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+Escribe los cuatro primeros términos de $a_n = \dfrac{(-1)^n}{n}$ y di a qué valor se acercan.
+
+:::solucion
+**Paso 1.** $a_1 = -1$, $a_2 = \dfrac12$, $a_3 = -\dfrac13$, $a_4 = \dfrac14$.
+
+**Paso 2.** El signo cambia, pero el tamaño es $\dfrac1n$, que va a 0. Los términos se pegan a 0 por los dos lados.
+
+**Comprobación.** $\lvert a_{100} \rvert = 0.01$: ya está muy cerca de 0.
+
+**Respuesta:** $\boxed{-1,\ \tfrac12,\ -\tfrac13,\ \tfrac14;\ \text{límite } 0}$
+:::
+
+### Ejercicio 2 (nivel 1)
+
+Halla el límite de $a_n = \dfrac{5n + 2}{2n - 1}$.
+
+:::solucion
+**Paso 1.** Divide arriba y abajo entre $n$: $a_n = \dfrac{5 + 2/n}{2 - 1/n}$.
+
+**Paso 2.** Los términos con $n$ abajo van a 0: $a_n \to \dfrac52$.
+
+**Comprobación.** $a_{100} = \dfrac{502}{199} \approx 2.523$, cerca de 2.5.
+
+**Respuesta:** $\boxed{\dfrac{5}{2}}$
+:::
+
+### Ejercicio 3 (nivel 2)
+
+Halla el límite de $a_n = \dfrac{n}{e^n}$.
+
+:::solucion
+**Paso 1.** Con $f(x) = \dfrac{x}{e^x}$ hay forma $\dfrac{\infty}{\infty}$.
+
+**Paso 2.** L'Hôpital: $\lim_{x \to \infty} \dfrac{1}{e^x} = 0$.
+
+**Comprobación.** $a_{10} = \dfrac{10}{e^{10}} \approx 0.00045$.
+
+**Respuesta:** $\boxed{0}$
+:::
+
+### Ejercicio 4 (nivel 2)
+
+¿Converge $a_n = (-1)^n \dfrac{n}{n + 1}$? Justifica.
+
+:::solucion
+**Paso 1.** El tamaño $\dfrac{n}{n + 1}$ va a 1.
+
+**Paso 2.** En los $n$ pares, $a_n$ se acerca a 1; en los impares, a $-1$. No hay un solo número al que se acerquen todos.
+
+**Comprobación.** $a_{100} = \dfrac{100}{101} \approx 0.990$ y $a_{101} = -\dfrac{101}{102} \approx -0.990$.
+
+**Respuesta:** $\boxed{\text{Diverge}}$
+:::
+
+### Ejercicio 5 (nivel 3)
+
+Halla el límite de $a_n = \left(1 + \dfrac{2}{n}\right)^n$.
+
+:::solucion
+**Paso 1. Toma logaritmo.** Con $f(x) = \left(1 + \dfrac{2}{x}\right)^x$, $\ln f(x) = x \ln\left(1 + \dfrac{2}{x}\right)$, que es la forma $\infty \cdot 0$.
+
+**Paso 2. Escríbelo como cociente.** $x \ln\left(1 + \dfrac2x\right) = \dfrac{\ln(1 + 2/x)}{1/x}$, forma $\dfrac00$.
+
+**Paso 3. L'Hôpital.** La derivada de arriba es $\dfrac{1}{1 + 2/x} \cdot \left(-\dfrac{2}{x^2}\right)$ y la de abajo, $-\dfrac{1}{x^2}$. El cociente es $\dfrac{2}{1 + 2/x} \to 2$.
+
+**Paso 4.** Si $\ln f(x) \to 2$, entonces $f(x) \to e^2$, y la sucesión también.
+
+**Comprobación.** $a_{1000} = 1.002^{1000} \approx 7.374$ y $e^2 \approx 7.389$.
+
+**Respuesta:** $\boxed{e^2}$
+:::
+
+## Resumen
+
+- Una sucesión es una lista infinita $a_1, a_2, \dots$ dada por su término general $a_n$.
+- Converge a $L$ si sus términos se acercan a $L$ tanto como quieras; si no, diverge.
+- Si $a_n = f(n)$ y $f(x) \to L$, entonces $a_n \to L$: los límites al infinito y L'Hôpital se usan sobre $f(x)$.
+- El puente no va al revés, y una sucesión que salta, como $(-1)^n$, diverge.

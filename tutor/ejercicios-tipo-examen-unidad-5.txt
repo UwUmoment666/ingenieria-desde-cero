@@ -1,0 +1,581 @@
+# Ejercicios tipo examen: Unidad 5
+
+En las lecciones de la Unidad 5, cada ejercicio tenía una pareja de inductores acoplados o un transformador, y dos incógnitas como mucho. Un examen los mete dentro de circuitos grandes: los inductores acoplados quedan en ramas que comparten dos mallas, un acoplamiento alimenta a otro, y el transformador ideal aparece con algo que impide reflejar la carga. Aquí tienes cinco problemas así. No son amables, y están hechos para que cueste.
+
+## Cómo usar esta página
+
+- Resuelve cada ejercicio en papel antes de abrir su solución. Si te atascas más de veinte minutos en un literal, abre la solución, lee solo ese paso y sigue por tu cuenta.
+- Los literales están encadenados: casi siempre necesitas el resultado de uno para el siguiente. Si un número te sale raro, revisa el anterior.
+- Aquí no vale el tope de dos incógnitas de las lecciones. El ejercicio 2 lleva a un sistema de cuatro ecuaciones con coeficientes complejos, y el 4, a uno de cinco. Necesitas una calculadora que resuelva sistemas de ecuaciones con números complejos, puesta en grados.
+- Las soluciones escriben cada sistema dos veces: ordenado, ecuación por ecuación, y en forma matricial, que es lo que le escribes a la calculadora. Cada fila es una ecuación y cada columna, una incógnita.
+- Los ejercicios 1, 2 y 3 usan fasores de amplitud, con voltios, miliamperios y kiloohmios, como las lecciones de inductores acoplados. Ahí las potencias llevan el $\dfrac{1}{2}$ y salen en milivatios, mvar y mVA.
+- Los ejercicios 4 y 5 usan fasores eficaces, con voltios, amperios y ohmios, como las lecciones de transformadores. Ahí las potencias van sin el $\dfrac{1}{2}$ y salen en vatios, var y voltamperios.
+- En los ejercicios 2 a 5, los fasores del circuito original salen con partes reales e imaginarias enteras. Si uno te sale con decimales, revisa el planteo. Los literales que cambian algo del circuito sí llevan decimales: se dan con tres cifras.
+- Las corrientes de malla giran en sentido horario. En los ejercicios 2, 3 y 4, $\mathbf{I}_1$, $\mathbf{I}_2$, $\mathbf{I}_3$ e $\mathbf{I}_4$ son corrientes de malla.
+- Antes de escribir un término mutuo, mira por dónde entra cada corriente a su inductor. Si las dos entran por los puntos o las dos salen, el término mutuo lleva el signo del término propio. Si una entra y la otra sale, lleva el contrario.
+- El balance de potencias es tu comprobación. Una pareja de inductores acoplados entra en el balance como un conjunto: entre los dos no absorben potencia activa, aunque uno solo sí pueda hacerlo.
+- En las figuras resueltas, cada flecha conserva el sentido de referencia y lleva el fasor de su corriente.
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 3)
+
+Tienes dos inductores acoplados y no conoces ninguno de sus valores. En todo el ejercicio, la frecuencia angular es de 10 000 rad/s y los fasores llevan amplitudes. Haces tres medidas:
+
+- Conectados en serie de una manera, la pareja mide 800 mH.
+- Al dar vuelta a las conexiones del inductor 2, la pareja mide 200 mH.
+- Con el inductor 2 abierto, una corriente de 5 mA de amplitud por el inductor 1 produce en él un voltaje de 20 V de amplitud.
+
+a) Calcula $M$, $L_1$, $L_2$ y el coeficiente de acoplamiento.
+
+b) En la tercera medida, calcula la amplitud del voltaje inducido en el inductor 2.
+
+c) La pareja se conecta como en la figura, en serie aditiva, con una fuente y un resistor. Calcula $\mathbf{I}$ y el voltaje de cada inductor, $\mathbf{V}_1$ y $\mathbf{V}_2$, con el signo + en el terminal con punto.
+
+d) Calcula la potencia activa que absorbe el resistor y la potencia reactiva que entrega la fuente.
+
+e) ¿Qué pasaría si se da vuelta a las conexiones del inductor 2? Calcula otra vez $\mathbf{I}$, $\mathbf{V}_1$ y $\mathbf{V}_2$, y la potencia activa del resistor. ¿Qué tiene de raro el inductor 2?
+
+f) En el circuito del literal e), se añade un capacitor en serie para que la corriente quede en fase con la fuente. Calcula su capacitancia y la nueva potencia activa del resistor.
+
+![Una fuente de voltaje en serie con un resistor y con dos inductores acoplados, los dos con el punto en su extremo izquierdo](fig-ejercicios-tipo-examen-unidad-5-e1.svg)
+<!-- FIGURA:
+Tipo: circuito rectangular de una sola ventana, en el dominio de la frecuencia, con una pareja de inductores acoplados. Mide 520 unidades de ancho. No lleva arcos de corriente de malla, letras de nodos ni símbolo del nodo de referencia.
+Elementos: cuatro elementos. En el lado izquierdo, una fuente de voltaje independiente vertical (círculo con el signo + dentro, en su mitad superior, y el signo − dentro, en su mitad inferior). En el lado superior, de izquierda a derecha, tres elementos horizontales unidos por cable: un resistor (zigzag), el inductor 1 y el inductor 2 (cada inductor, cuatro semicírculos seguidos, uno al lado del otro y todos hacia arriba). El lado derecho y el lado inferior son cables rectos. No hay puntos negros de unión. Dos puntos de la convención de puntos, círculos pequeños rellenos que no tocan ninguna línea: uno encima del extremo izquierdo del inductor 1 y otro encima del extremo izquierdo del inductor 2. Por encima de los dos inductores, más arriba que los puntos, un arco con una punta de flecha en cada uno de sus dos extremos, que va de encima del inductor 1 a encima del inductor 2.
+Valores: la fuente lleva a su izquierda el rótulo "100∠0° V". El resistor lleva debajo "6 kΩ". El inductor 1 lleva debajo "L_1" y el inductor 2, "L_2", con la L en cursiva y el número como subíndice. Encima del arco de dos puntas, centrado, "M", en cursiva.
+Flechas: una flecha de corriente encima del cable superior, entre la esquina superior izquierda y el resistor, que apunta hacia la derecha, con el rótulo "I" encima, en negrita recta.
+Etiquetas: todas en horizontal. Debajo del inductor 1, por debajo de su rótulo, el signo + bajo su extremo izquierdo y el signo − bajo su extremo derecho, con "V_1" entre los dos. Debajo del inductor 2, igual, con "V_2". La V va en negrita recta y el número es un subíndice.
+-->
+
+:::solucion
+**Paso 1.** Para el literal a), la medida mayor es la serie aditiva y la menor, la sustractiva.
+
+$$ L_1 + L_2 + 2M = 800\ \text{mH} \qquad L_1 + L_2 - 2M = 200\ \text{mH} $$
+
+Resta la segunda de la primera: $4M = 600\ \text{mH}$. Suma las dos: $2 \cdot (L_1 + L_2) = 1000\ \text{mH}$.
+
+$$ M = 150\ \text{mH} \qquad L_1 + L_2 = 500\ \text{mH} $$
+
+**Paso 2.** Con el inductor 2 abierto no hay término mutuo en el inductor 1: su voltaje es solo $\omega L_1$ por la corriente. Voltios entre miliamperios da kiloohmios.
+
+$$ \omega L_1 = \frac{20\ \text{V}}{5\ \text{mA}} = 4\ \text{k}\Omega \qquad L_1 = \frac{4000\ \Omega}{10\,000\ \text{rad/s}} = 0.4\ \text{H} = 400\ \text{mH} $$
+
+$$ L_2 = 500\ \text{mH} - 400\ \text{mH} = 100\ \text{mH} $$
+
+**Paso 3.** El coeficiente de acoplamiento, con las dos inductancias en milihenrios.
+
+$$ k = \frac{M}{\sqrt{L_1 \cdot L_2}} = \frac{150}{\sqrt{400 \cdot 100}} = \frac{150}{200} = 0.75 $$
+
+**Paso 4.** Para el literal b), $\omega M = 10\,000\ \text{rad/s} \cdot 0.15\ \text{H} = 1500\ \Omega = 1.5\ \text{k}\Omega$. Kiloohmios por miliamperios da voltios.
+
+$$ \omega M \cdot 5\ \text{mA} = 1.5\ \text{k}\Omega \cdot 5\ \text{mA} = 7.5\ \text{V} $$
+
+**Paso 5.** Para el literal c), pasa todo a kiloohmios: $j\omega L_1 = j4\ \text{k}\Omega$, $j\omega L_2 = j1\ \text{k}\Omega$ y $j\omega M = j1.5\ \text{k}\Omega$. La corriente entra por los dos puntos: es la serie aditiva, de 800 mH, que son $j8\ \text{k}\Omega$.
+
+$$ \mathbf{I} = \frac{100\ \text{V}}{(6 + j8)\ \text{k}\Omega} = \frac{100 \cdot (6 - j8)}{6^2 + 8^2}\ \text{mA} = (6 - j8)\ \text{mA} $$
+
+**Paso 6.** El voltaje de cada inductor tiene su término propio y el mutuo, los dos con signo +, y por los dos pasa la misma corriente.
+
+$$ \mathbf{V}_1 = (j4 + j1.5) \cdot (6 - j8) = j5.5 \cdot (6 - j8) = (44 + j33)\ \text{V} $$
+
+$$ \mathbf{V}_2 = (j1 + j1.5) \cdot (6 - j8) = j2.5 \cdot (6 - j8) = (20 + j15)\ \text{V} $$
+
+**Paso 7.** Para el literal d), la amplitud de $\mathbf{I}$ al cuadrado es $6^2 + 8^2 = 100$, en miliamperios al cuadrado.
+
+$$ P = \frac{1}{2} \cdot 6 \cdot 100\ \text{mW} = 300\ \text{mW} $$
+
+La fuente entrega $\dfrac{1}{2} \cdot \mathbf{V} \cdot \mathbf{I}^* = \dfrac{1}{2} \cdot 100 \cdot (6 + j8) = (300 + j400)\ \text{mVA}$: 400 mvar de potencia reactiva.
+
+**Paso 8.** Para el literal e), al dar vuelta al inductor 2, su punto pasa al extremo derecho. La corriente entra por el punto del inductor 1 y sale por el del inductor 2: es la serie sustractiva, de 200 mH, que son $j2\ \text{k}\Omega$.
+
+![El circuito del ejercicio 1 con el inductor 2 dado vuelta: su punto está ahora en el extremo derecho](fig-ejercicios-tipo-examen-unidad-5-e1-s1.svg)
+<!-- FIGURA:
+Tipo: circuito rectangular de una sola ventana, en el dominio de la frecuencia. Mismo dibujo que fig-ejercicios-tipo-examen-unidad-5-e1.svg, con los cambios que se indican en los otros campos. Todo lo que no se nombra queda igual. Mide lo mismo de ancho que la figura del enunciado.
+Elementos: los mismos cuatro elementos, con las mismas posiciones y uniones. Único cambio: el punto de la convención de puntos del inductor 2 está encima de su extremo derecho, no del izquierdo. El del inductor 1 sigue encima de su extremo izquierdo.
+Valores: la fuente, "100 V". El resistor, "6 kΩ". El inductor 1 lleva debajo "j4 kΩ" y el inductor 2, "j1 kΩ". Encima del arco de dos puntas, "j1.5 kΩ".
+Flechas: la misma flecha de corriente, con el rótulo "(15 − j5) mA" en lugar de "I".
+Etiquetas: no cambian de sitio: el signo + de cada inductor sigue bajo su extremo izquierdo y el signo −, bajo el derecho. En lugar de "V_1" va "(12.5 + j37.5) V" y en lugar de "V_2", "(−2.5 − j7.5) V". Si no caben entre los signos, van debajo de ellos, centrados con su inductor.
+-->
+
+$$ \mathbf{I} = \frac{100\ \text{V}}{(6 + j2)\ \text{k}\Omega} = \frac{100 \cdot (6 - j2)}{6^2 + 2^2}\ \text{mA} = (15 - j5)\ \text{mA} $$
+
+**Paso 9.** Los signos + de $\mathbf{V}_1$ y $\mathbf{V}_2$ no se mueven: siguen en el extremo izquierdo de cada inductor, por donde entra la corriente. Los términos propios no cambian. Los mutuos pasan a llevar signo −.
+
+$$ \mathbf{V}_1 = (j4 - j1.5) \cdot (15 - j5) = j2.5 \cdot (15 - j5) = (12.5 + j37.5)\ \text{V} $$
+
+$$ \mathbf{V}_2 = (j1 - j1.5) \cdot (15 - j5) = -j0.5 \cdot (15 - j5) = (-2.5 - j7.5)\ \text{V} $$
+
+**Paso 10.** La potencia activa del resistor, con $15^2 + 5^2 = 250$:
+
+$$ P = \frac{1}{2} \cdot 6 \cdot 250\ \text{mW} = 750\ \text{mW} $$
+
+Lo raro: el voltaje del inductor 2 es $-j0.5\ \text{k}\Omega$ por su corriente, como si fuera un capacitor. Pasa porque $M$ es mayor que $L_2$, y el voltaje que le induce el inductor 1 gana al suyo propio. La pareja entera sigue siendo inductiva: $j2\ \text{k}\Omega$.
+
+**Paso 11.** Para el literal f), la corriente queda en fase con la fuente cuando la reactancia total es cero. El capacitor tiene que cancelar los $j2\ \text{k}\Omega$ de la pareja: su impedancia es $-j2\ \text{k}\Omega$.
+
+$$ C = \frac{1}{\omega \cdot 2000\ \Omega} = \frac{1}{10\,000 \cdot 2000}\ \text{F} = 50\ \text{nF} $$
+
+La fuente ve solo los 6 kΩ: la amplitud de la corriente es $\dfrac{100\ \text{V}}{6\ \text{k}\Omega} \approx 16.67\ \text{mA}$, y
+
+$$ P = \frac{1}{2} \cdot 100\ \text{V} \cdot 16.67\ \text{mA} \approx 833\ \text{mW} $$
+
+**Comprobación.** Con la ley de voltajes de Kirchhoff en el circuito del literal c): el resistor tiene $6 \cdot (6 - j8) = (36 - j48)\ \text{V}$, y $(36 - j48) + (44 + j33) + (20 + j15) = 100\ \text{V}$, el voltaje de la fuente. En el del literal e): $6 \cdot (15 - j5) = (90 - j30)\ \text{V}$, y $(90 - j30) + (12.5 + j37.5) + (-2.5 - j7.5) = 100\ \text{V}$. Cumple en los dos.
+
+**Respuesta:** a) $\boxed{M = 150\ \text{mH}}$, $\boxed{L_1 = 400\ \text{mH}}$, $\boxed{L_2 = 100\ \text{mH}}$ y $\boxed{k = 0.75}$ b) $\boxed{7.5\ \text{V}}$ c) $\boxed{\mathbf{I} = (6 - j8)\ \text{mA}}$, $\boxed{\mathbf{V}_1 = (44 + j33)\ \text{V}}$ y $\boxed{\mathbf{V}_2 = (20 + j15)\ \text{V}}$ d) el resistor absorbe $\boxed{300\ \text{mW}}$ y la fuente entrega $\boxed{400\ \text{mvar}}$ e) $\boxed{\mathbf{I} = (15 - j5)\ \text{mA}}$, $\boxed{\mathbf{V}_1 = (12.5 + j37.5)\ \text{V}}$ y $\boxed{\mathbf{V}_2 = (-2.5 - j7.5)\ \text{V}}$; el resistor absorbe $\boxed{750\ \text{mW}}$, y el inductor 2 se comporta como un capacitor f) $\boxed{C = 50\ \text{nF}}$ y unos $\boxed{833\ \text{mW}}$
+:::
+
+### Ejercicio 2 (nivel 3)
+
+El circuito de la figura está en el dominio de la frecuencia, con $\omega = 10\,000\ \text{rad/s}$. Los fasores de este ejercicio llevan amplitudes. Los dos inductores están acoplados. $\mathbf{I}_1$, $\mathbf{I}_2$, $\mathbf{I}_3$ e $\mathbf{I}_4$ son las corrientes de malla de las cuatro ventanas, de izquierda a derecha, en sentido horario.
+
+a) Plantea las ecuaciones de malla, ordena el sistema y calcula las cuatro corrientes de malla.
+
+b) Calcula el voltaje de cada inductor, con el signo + arriba.
+
+c) Calcula $L_1$, $L_2$, $M$ y el coeficiente de acoplamiento.
+
+d) Calcula la potencia compleja que entrega cada fuente y la que absorbe cada elemento, y comprueba el balance.
+
+e) Mira la potencia activa de cada inductor por separado. ¿Cómo puede un inductor absorber potencia activa?
+
+f) ¿Qué pasaría si el punto del inductor 2 estuviera en su extremo inferior? Escribe el sistema nuevo, calcula las corrientes de malla y compara la potencia activa que entrega la fuente de la izquierda.
+
+![Un circuito de cuatro ventanas en fila con dos fuentes de voltaje, cuatro resistores, un capacitor y dos inductores acoplados en las ramas verticales interiores](fig-ejercicios-tipo-examen-unidad-5-e2.svg)
+<!-- FIGURA:
+Tipo: circuito de cuatro ventanas en fila, en el dominio de la frecuencia, con una pareja de inductores acoplados. Mide 520 unidades de ancho. El circuito tiene una línea de arriba, una línea de abajo y cinco verticales repartidas a distancias iguales: columna 1 (el lado izquierdo), columnas 2, 3 y 4, y columna 5 (el lado derecho). La línea de arriba tiene cuatro tramos, uno entre cada dos columnas vecinas, numerados de izquierda a derecha. No lleva arcos de corriente de malla, letras de nodos, símbolo del nodo de referencia ni flechas encima de los cables.
+Elementos: nueve elementos. Columna 1: una fuente de voltaje independiente vertical (círculo con el signo + dentro, en su mitad superior, y el signo − dentro, en su mitad inferior). Columna 2: el inductor 1, vertical (cuatro semicírculos seguidos, uno debajo del otro y todos hacia la derecha). Columna 3: el inductor 2, vertical (cuatro semicírculos seguidos, uno debajo del otro y todos hacia la izquierda), a la misma altura que el inductor 1. Columna 4: un resistor vertical (zigzag). Columna 5: otra fuente de voltaje independiente vertical, igual que la primera, con el signo + en su mitad superior. Línea de arriba: en el primer tramo, un resistor horizontal; en el segundo, un resistor horizontal; en el tercero, un capacitor horizontal (dos líneas rectas paralelas, verticales y del mismo largo, separadas por un espacio pequeño); en el cuarto, un resistor horizontal. La línea de abajo es un cable recto, sin elementos. Uniones: en cada cruce de una vertical con una línea horizontal, los elementos que llegan quedan unidos por cable. Llevan punto negro de unión los cruces de las columnas 2, 3 y 4 con la línea de arriba y con la línea de abajo; cada inductor queda separado de sus dos puntos negros por un tramo de cable, de modo que ningún punto negro toca un inductor. Las cuatro esquinas son codos de cable, sin punto negro. Hay seis puntos negros. Dos puntos de la convención de puntos, círculos pequeños rellenos que no tocan ninguna línea, dentro de la segunda ventana: uno junto al extremo superior del inductor 1, a su derecha, y otro junto al extremo superior del inductor 2, a su izquierda. Dentro de la segunda ventana, a media altura, un arco con una punta de flecha en cada uno de sus dos extremos, que va del inductor 1 al inductor 2 sin tocarlos.
+Valores: la fuente de la columna 1 lleva a su izquierda "50∠0° V". La fuente de la columna 5 lleva a su derecha, por fuera, "30∠90° V". Los resistores del primer, segundo y cuarto tramo llevan debajo "6 kΩ", "3 kΩ" y "3 kΩ". El capacitor del tercer tramo lleva debajo "−j4 kΩ". El inductor 1 lleva a su izquierda, dentro de la primera ventana, "j5 kΩ". El inductor 2 lleva a su derecha, dentro de la tercera ventana, "j2 kΩ". Encima del arco de dos puntas, centrado, "j2 kΩ". El resistor de la columna 4 lleva a su derecha "6 kΩ", a la altura de su mitad.
+Flechas: ninguna.
+Etiquetas: todas en horizontal. Ninguna más.
+-->
+
+:::solucion
+**Paso 1.** Mira qué corriente pasa por cada inductor y por dónde entra. El inductor 1 está entre las mallas 1 y 2: por él baja $\mathbf{I}_1 - \mathbf{I}_2$, que entra por su punto. El inductor 2 está entre las mallas 2 y 3: por él baja $\mathbf{I}_2 - \mathbf{I}_3$, que también entra por su punto. Las dos entran por los puntos: los términos mutuos llevan el signo de los propios.
+
+**Paso 2.** Escribe el voltaje de cada inductor, con el + arriba. Cada uno tiene su término propio y el mutuo, que es $j2\ \text{k}\Omega$ por la corriente del otro inductor.
+
+$$ \mathbf{V}_{L1} = j5 \cdot (\mathbf{I}_1 - \mathbf{I}_2) + j2 \cdot (\mathbf{I}_2 - \mathbf{I}_3) \qquad \mathbf{V}_{L2} = j2 \cdot (\mathbf{I}_2 - \mathbf{I}_3) + j2 \cdot (\mathbf{I}_1 - \mathbf{I}_2) $$
+
+Los subíndices $L1$ y $L2$ dicen de qué inductor es cada voltaje. Ordenados: $\mathbf{V}_{L1} = j5\,\mathbf{I}_1 - j3\,\mathbf{I}_2 - j2\,\mathbf{I}_3$ y $\mathbf{V}_{L2} = j2\,\mathbf{I}_1 - j2\,\mathbf{I}_3$. En el segundo, los dos términos con $\mathbf{I}_2$ se cancelan.
+
+**Paso 3.** Ecuación de la malla 1, en voltios, miliamperios y kiloohmios. El recorrido entra a la fuente por el terminal −, pasa por el resistor de 6 kΩ y baja por el inductor 1.
+
+$$ -50 + 6\,\mathbf{I}_1 + \mathbf{V}_{L1} = 0 \qquad (6 + j5)\,\mathbf{I}_1 - j3\,\mathbf{I}_2 - j2\,\mathbf{I}_3 = 50 $$
+
+**Paso 4.** Malla 2. El recorrido sube por el inductor 1, pasa por el resistor de 3 kΩ y baja por el inductor 2.
+
+$$ -\mathbf{V}_{L1} + 3\,\mathbf{I}_2 + \mathbf{V}_{L2} = 0 \qquad -j3\,\mathbf{I}_1 + (3 + j3)\,\mathbf{I}_2 = 0 $$
+
+**Paso 5.** Malla 3. El recorrido sube por el inductor 2, pasa por el capacitor y baja por el resistor vertical de 6 kΩ.
+
+$$ -\mathbf{V}_{L2} - j4\,\mathbf{I}_3 + 6 \cdot (\mathbf{I}_3 - \mathbf{I}_4) = 0 \qquad -j2\,\mathbf{I}_1 + (6 - j2)\,\mathbf{I}_3 - 6\,\mathbf{I}_4 = 0 $$
+
+**Paso 6.** Malla 4. El recorrido sube por el resistor vertical, pasa por el resistor de 3 kΩ y baja por la fuente de la derecha, entrando por su terminal +. $30\angle 90^\circ\ \text{V}$ es $j30\ \text{V}$.
+
+$$ 6 \cdot (\mathbf{I}_4 - \mathbf{I}_3) + 3\,\mathbf{I}_4 + j30 = 0 \qquad -6\,\mathbf{I}_3 + 9\,\mathbf{I}_4 = -j30 $$
+
+**Paso 7.** En forma matricial, con las incógnitas en el orden $\mathbf{I}_1$, $\mathbf{I}_2$, $\mathbf{I}_3$, $\mathbf{I}_4$:
+
+$$ \begin{bmatrix} 6 + j5 & -j3 & -j2 & 0 \\ -j3 & 3 + j3 & 0 & 0 \\ -j2 & 0 & 6 - j2 & -6 \\ 0 & 0 & -6 & 9 \end{bmatrix} \begin{bmatrix} \mathbf{I}_1 \\ \mathbf{I}_2 \\ \mathbf{I}_3 \\ \mathbf{I}_4 \end{bmatrix} = \begin{bmatrix} 50 \\ 0 \\ 0 \\ -j30 \end{bmatrix} $$
+
+Con la calculadora:
+
+$$ \mathbf{I}_1 = (6 - j2)\ \text{mA} \qquad \mathbf{I}_2 = (4 + j2)\ \text{mA} \qquad \mathbf{I}_3 = (3 - j1)\ \text{mA} \qquad \mathbf{I}_4 = (2 - j4)\ \text{mA} $$
+
+Prueba el resultado en la segunda ecuación: $-j3 \cdot (6 - j2) = -6 - j18$ y $(3 + j3) \cdot (4 + j2) = 6 + j18$. La suma es cero. Cumple.
+
+**Paso 8.** Para el literal b), las corrientes de los inductores: $\mathbf{I}_1 - \mathbf{I}_2 = (2 - j4)\ \text{mA}$ e $\mathbf{I}_2 - \mathbf{I}_3 = (1 + j3)\ \text{mA}$.
+
+$$ \mathbf{V}_{L1} = j5 \cdot (2 - j4) + j2 \cdot (1 + j3) = (20 + j10) + (-6 + j2) = (14 + j12)\ \text{V} $$
+
+$$ \mathbf{V}_{L2} = j2 \cdot (1 + j3) + j2 \cdot (2 - j4) = (-6 + j2) + (8 + j4) = (2 + j6)\ \text{V} $$
+
+![El circuito del ejercicio 2 resuelto, con el fasor de la corriente de cada rama y el voltaje de cada inductor](fig-ejercicios-tipo-examen-unidad-5-e2-s1.svg)
+<!-- FIGURA:
+Tipo: circuito resuelto en el dominio de la frecuencia, con una flecha y su fasor en cada rama. Mismo dibujo que fig-ejercicios-tipo-examen-unidad-5-e2.svg, con los cambios que se indican en los otros campos. Todo lo que no se nombra queda igual: posiciones, símbolos, puntos negros, puntos de la convención y arco de dos puntas. Mide lo mismo de ancho que la figura del enunciado.
+Elementos: los mismos nueve elementos, sin cambios.
+Valores: los mismos, con las fuentes en forma rectangular: "50 V" la de la columna 1 y "j30 V" la de la columna 5.
+Flechas: siete flechas de corriente, cada una con el sentido de referencia que se indica y con su fasor como único rótulo, sin nombre. En la línea de arriba, las cuatro apuntan hacia la derecha, van sobre el cable que queda a la izquierda de su elemento y llevan el rótulo encima: en el primer tramo, "(6 − j2) mA"; en el segundo, "(4 + j2) mA"; en el tercero, "(3 − j1) mA"; en el cuarto, "(2 − j4) mA". En las verticales, las tres apuntan hacia abajo y van sobre el cable que queda entre el punto negro de arriba y el elemento: en la columna 2, con el rótulo "(2 − j4) mA" a su izquierda; en la columna 3, con el rótulo "(1 + j3) mA" a su derecha; en la columna 4, con el rótulo "(1 + j3) mA" a su izquierda; esta flecha va más abajo que las de las columnas 2 y 3, para que los dos rótulos "(1 + j3) mA" no choquen.
+Etiquetas: todas en horizontal. Debajo del circuito, alineado con la columna 2, el rótulo "(14 + j12) V, + arriba", y alineado con la columna 3, el rótulo "(2 + j6) V, + arriba": son los voltajes de los dos inductores. Si los dos rótulos chocan, van en dos renglones, el de la columna 3 debajo.
+-->
+
+**Paso 9.** Para el literal c), cada reactancia entre $\omega$. Ohmios entre radianes por segundo da henrios.
+
+$$ L_1 = \frac{5000}{10\,000}\ \text{H} = 500\ \text{mH} \qquad L_2 = \frac{2000}{10\,000}\ \text{H} = 200\ \text{mH} \qquad M = \frac{2000}{10\,000}\ \text{H} = 200\ \text{mH} $$
+
+$$ k = \frac{200}{\sqrt{500 \cdot 200}} = \frac{200}{316.2} \approx 0.632 $$
+
+**Paso 10.** Para el literal d), las fuentes. Con amplitudes, $\mathbf{S} = \dfrac{1}{2} \cdot \mathbf{V} \cdot \mathbf{I}^*$. $\mathbf{I}_1$ sale por el terminal + de la fuente de la izquierda, que entrega:
+
+$$ \frac{1}{2} \cdot 50 \cdot (6 + j2) = (150 + j50)\ \text{mVA} $$
+
+$\mathbf{I}_4$ baja por la fuente de la derecha y entra por su terminal +: con la convención pasiva de signos, absorbe $\dfrac{1}{2} \cdot j30 \cdot (2 + j4) = (-60 + j30)\ \text{mVA}$. Entrega $(60 - j30)\ \text{mVA}$.
+
+**Paso 11.** Lo que absorbe cada elemento, con la amplitud al cuadrado de su corriente, en miliamperios al cuadrado.
+
+| Elemento | Amplitud al cuadrado | Absorbe |
+|---|---|---|
+| Resistor de 6 kΩ de arriba, con $\mathbf{I}_1$ | $6^2 + 2^2 = 40$ | $\frac{1}{2} \cdot 6 \cdot 40 = 120\ \text{mW}$ |
+| Resistor de 3 kΩ del segundo tramo, con $\mathbf{I}_2$ | $4^2 + 2^2 = 20$ | $\frac{1}{2} \cdot 3 \cdot 20 = 30\ \text{mW}$ |
+| Resistor vertical de 6 kΩ, con $(1 + j3)\ \text{mA}$ | $1^2 + 3^2 = 10$ | $\frac{1}{2} \cdot 6 \cdot 10 = 30\ \text{mW}$ |
+| Resistor de 3 kΩ del cuarto tramo, con $\mathbf{I}_4$ | $2^2 + 4^2 = 20$ | $\frac{1}{2} \cdot 3 \cdot 20 = 30\ \text{mW}$ |
+| Capacitor, con $\mathbf{I}_3$ | $3^2 + 1^2 = 10$ | $\frac{1}{2} \cdot (-4) \cdot 10 = -20\ \text{mvar}$ |
+
+**Paso 12.** Los inductores acoplados no se pueden calcular con su reactancia sola, porque su voltaje tiene el término mutuo. Se usa $\dfrac{1}{2} \cdot \mathbf{V} \cdot \mathbf{I}^*$ con el voltaje del paso 8, que ya cumple la convención pasiva de signos.
+
+$$ \mathbf{S}_{L1} = \frac{1}{2} \cdot (14 + j12) \cdot (2 + j4) = \frac{1}{2} \cdot (-20 + j80) = (-10 + j40)\ \text{mVA} $$
+
+$$ \mathbf{S}_{L2} = \frac{1}{2} \cdot (2 + j6) \cdot (1 - j3) = \frac{1}{2} \cdot (20 + j0) = (10 + j0)\ \text{mVA} $$
+
+La pareja absorbe en total $(0 + j40)\ \text{mVA}$.
+
+**Paso 13.** El balance. Absorben: $120 + 30 + 30 + 30 + 0 = 210\ \text{mW}$ y $-20 + 40 = 20\ \text{mvar}$. Entregan las fuentes:
+
+$$ (150 + j50) + (60 - j30) = (210 + j20)\ \text{mVA} $$
+
+Se cumple en $P$ y en $Q$.
+
+**Paso 14.** Para el literal e), el inductor 1 absorbe $-10\ \text{mW}$, es decir, entrega 10 mW, y el inductor 2 absorbe 10 mW. Ninguno de los dos gasta ni crea energía: son 10 mW que pasan de la rama del inductor 1 a la del inductor 2 por el campo magnético, sin cable. Por eso la pareja se cuenta junta, y junta absorbe cero vatios.
+
+**Paso 15.** Para el literal f), con el punto del inductor 2 abajo, $\mathbf{I}_2 - \mathbf{I}_3$ sale por su punto mientras $\mathbf{I}_1 - \mathbf{I}_2$ entra por el suyo. Los términos mutuos cambian de signo:
+
+$$ \mathbf{V}_{L1} = j5 \cdot (\mathbf{I}_1 - \mathbf{I}_2) - j2 \cdot (\mathbf{I}_2 - \mathbf{I}_3) \qquad \mathbf{V}_{L2} = j2 \cdot (\mathbf{I}_2 - \mathbf{I}_3) - j2 \cdot (\mathbf{I}_1 - \mathbf{I}_2) $$
+
+Las ecuaciones de malla se escriben igual que antes, con estos voltajes. Ya no se cancela nada, y el sistema entero queda así:
+
+$$ \begin{bmatrix} 6 + j5 & -j7 & j2 & 0 \\ -j7 & 3 + j11 & -j4 & 0 \\ j2 & -j4 & 6 - j2 & -6 \\ 0 & 0 & -6 & 9 \end{bmatrix} \begin{bmatrix} \mathbf{I}_1 \\ \mathbf{I}_2 \\ \mathbf{I}_3 \\ \mathbf{I}_4 \end{bmatrix} = \begin{bmatrix} 50 \\ 0 \\ 0 \\ -j30 \end{bmatrix} $$
+
+Con la calculadora:
+
+$$ \mathbf{I}_1 \approx (6.88 - j0.381)\ \text{mA} \qquad \mathbf{I}_2 \approx (5.39 + j0.0375)\ \text{mA} \qquad \mathbf{I}_3 \approx (2.82 - j3.28)\ \text{mA} \qquad \mathbf{I}_4 \approx (1.88 - j5.52)\ \text{mA} $$
+
+La fuente de la izquierda entrega $\dfrac{1}{2} \cdot 50 \cdot 6.88 \approx 172\ \text{mW}$, cuando antes entregaba 150 mW. Mover un punto no cambia ningún elemento, pero cambia todas las corrientes.
+
+**Comprobación.** El balance del paso 13 comprueba el circuito original. Para el literal f), con la cuarta ecuación: $-6 \cdot (2.82 - j3.28) + 9 \cdot (1.88 - j5.52) = (-16.92 + j19.68) + (16.92 - j49.68) = -j30$. Cumple.
+
+**Respuesta:** a) $\boxed{\mathbf{I}_1 = (6 - j2)\ \text{mA}}$, $\boxed{\mathbf{I}_2 = (4 + j2)\ \text{mA}}$, $\boxed{\mathbf{I}_3 = (3 - j1)\ \text{mA}}$ e $\boxed{\mathbf{I}_4 = (2 - j4)\ \text{mA}}$ b) el inductor 1 tiene $\boxed{(14 + j12)\ \text{V}}$ y el inductor 2, $\boxed{(2 + j6)\ \text{V}}$ c) $\boxed{L_1 = 500\ \text{mH}}$, $\boxed{L_2 = 200\ \text{mH}}$, $\boxed{M = 200\ \text{mH}}$ y $\boxed{k \approx 0.632}$ d) la fuente de la izquierda entrega $\boxed{(150 + j50)\ \text{mVA}}$ y la de la derecha, $\boxed{(60 - j30)\ \text{mVA}}$; los resistores absorben 120 mW, 30 mW, 30 mW y 30 mW, el capacitor $-20$ mvar y la pareja de inductores 40 mvar: en total, $\boxed{(210 + j20)\ \text{mVA}}$ e) el inductor 1 entrega 10 mW y el inductor 2 los absorbe: es potencia que pasa de uno a otro por el acoplamiento f) $\boxed{\mathbf{I}_1 \approx (6.88 - j0.381)\ \text{mA}}$, $\boxed{\mathbf{I}_2 \approx (5.39 + j0.0375)\ \text{mA}}$, $\boxed{\mathbf{I}_3 \approx (2.82 - j3.28)\ \text{mA}}$ e $\boxed{\mathbf{I}_4 \approx (1.88 - j5.52)\ \text{mA}}$; la fuente de la izquierda pasa de 150 mW a unos $\boxed{172\ \text{mW}}$
+:::
+
+### Ejercicio 3 (nivel 3)
+
+El circuito de la figura está en el dominio de la frecuencia. Los fasores de este ejercicio llevan amplitudes. Son tres mallas sin ningún cable entre ellas: la malla 1 está acoplada con la malla 2, y la malla 2, con la malla 3. $\mathbf{I}_1$, $\mathbf{I}_2$ e $\mathbf{I}_3$ son las corrientes de malla, en sentido horario.
+
+a) Sin plantear ningún sistema, calcula la impedancia que ve la fuente. Empieza por la malla 3 y refleja dos veces.
+
+b) Calcula $\mathbf{I}_1$, $\mathbf{I}_2$ e $\mathbf{I}_3$.
+
+c) Calcula la potencia activa que absorbe cada resistor y la que entrega la fuente.
+
+d) Calcula el coeficiente de acoplamiento de cada pareja.
+
+e) ¿Qué pasaría si se abre la malla 3? Calcula la impedancia que ve la fuente, $\mathbf{I}_1$ y la potencia activa que entrega la fuente. ¿Sube o baja la amplitud de $\mathbf{I}_1$?
+
+![Tres mallas separadas, unidas solo por dos acoplamientos: la primera con la fuente, la segunda con dos inductores y la tercera con un capacitor y un resistor](fig-ejercicios-tipo-examen-unidad-5-e3.svg)
+<!-- FIGURA:
+Tipo: circuito en el dominio de la frecuencia formado por tres rectángulos de una ventana cada uno, en fila, separados por dos huecos y sin ningún cable que los una. Mide 520 unidades de ancho y queda justa: los huecos son estrechos, lo necesario para los dos puntos. No lleva arcos de corriente de malla, letras de nodos, símbolo del nodo de referencia ni flechas.
+Elementos: ocho elementos. Rectángulo 1 (izquierda): en su lado izquierdo, una fuente de voltaje independiente vertical (círculo con el signo + dentro, en su mitad superior, y el signo − dentro, en su mitad inferior); en su lado superior, un resistor horizontal (zigzag); en su lado derecho, un inductor vertical (cuatro semicírculos seguidos, uno debajo del otro y todos hacia la derecha, hacia el primer hueco); su lado inferior es un cable recto. Rectángulo 2 (centro): en su lado izquierdo, un inductor vertical (cuatro semicírculos, todos hacia la izquierda, hacia el primer hueco); en su lado superior, un resistor horizontal; en su lado derecho, otro inductor vertical (cuatro semicírculos, todos hacia la derecha, hacia el segundo hueco); su lado inferior es un cable recto. Rectángulo 3 (derecha): en su lado izquierdo, un inductor vertical (cuatro semicírculos, todos hacia la izquierda, hacia el segundo hueco); en su lado superior, un capacitor horizontal (dos líneas rectas paralelas, verticales y del mismo largo, separadas por un espacio pequeño); en su lado derecho, un resistor vertical; su lado inferior es un cable recto. Los cuatro inductores están a la misma altura y miden lo mismo. Cada rectángulo es un lazo cerrado y no hay puntos negros de unión. Cuatro puntos de la convención de puntos, círculos pequeños rellenos que no tocan ninguna línea, uno junto al extremo superior de cada inductor, dentro de su hueco. Encima de cada hueco, un arco con una punta de flecha en cada uno de sus dos extremos, que va de encima de un inductor a encima del otro.
+Valores: la fuente lleva a su izquierda "60∠0° V". El resistor del rectángulo 1 lleva debajo "2 kΩ" y su inductor lleva a su izquierda, dentro de la ventana, "j7 kΩ". En el rectángulo 2, el inductor izquierdo lleva a su derecha, dentro de la ventana, "j8 kΩ"; el resistor lleva debajo "4 kΩ"; el inductor derecho lleva a su izquierda, dentro de la ventana, "j4 kΩ", más abajo que el rótulo del otro inductor para que no choquen. En el rectángulo 3, el inductor lleva a su derecha, dentro de la ventana, "j7 kΩ"; el capacitor lleva debajo "−j5 kΩ"; el resistor lleva a su derecha, por fuera, "2 kΩ". Encima de cada uno de los dos arcos de dos puntas, centrado, "j4 kΩ".
+Flechas: ninguna.
+Etiquetas: todas en horizontal. Debajo de cada rectángulo, centrado, su nombre: "malla 1", "malla 2" y "malla 3".
+-->
+
+:::solucion
+**Paso 1.** Mira los puntos. En sentido horario, $\mathbf{I}_1$ baja por su inductor y entra por el punto. $\mathbf{I}_2$ sube por el inductor izquierdo de la malla 2 y sale por el punto, y baja por el derecho y entra por el punto. $\mathbf{I}_3$ sube por su inductor y sale por el punto. En las dos parejas, una corriente entra y la otra sale: los términos mutuos llevan signo −.
+
+**Paso 2.** Para el literal a), empieza por el final. La impedancia de la malla 3, con su inductor, su capacitor y su resistor:
+
+$$ 2 + j7 - j5 = (2 + j2)\ \text{k}\Omega $$
+
+**Paso 3.** Refléjala a la malla 2. El acoplamiento entre las dos es de 4 kΩ, y $4^2 = 16$. Kiloohmios al cuadrado entre kiloohmios da kiloohmios.
+
+$$ \frac{16}{2 + j2} = \frac{16 \cdot (2 - j2)}{2^2 + 2^2} = (4 - j4)\ \text{k}\Omega $$
+
+**Paso 4.** La malla 2 tiene sus dos inductores y su resistor, $4 + j8 + j4 = (4 + j12)\ \text{k}\Omega$, y además lo que le refleja la malla 3:
+
+$$ (4 + j12) + (4 - j4) = (8 + j8)\ \text{k}\Omega $$
+
+![La malla 2 del ejercicio 3 sola, con lo que le refleja la malla 3 puesto en serie](fig-ejercicios-tipo-examen-unidad-5-e3-s1.svg)
+<!-- FIGURA:
+Tipo: circuito de un solo lazo, sin fuente, que resume la malla 2 con la malla 3 ya reflejada. Es un circuito redibujado y se describe completo. Mide 340 unidades de ancho. No lleva flechas, puntos de la convención de puntos ni arcos de dos puntas.
+Elementos: un rectángulo de una ventana con cuatro elementos. En su lado izquierdo, un inductor vertical (cuatro semicírculos seguidos, uno debajo del otro y todos hacia la izquierda). En su lado superior, un resistor horizontal (zigzag). En su lado derecho, un inductor vertical (cuatro semicírculos, todos hacia la derecha). En su lado inferior, una impedancia cualquiera horizontal (un rectángulo pequeño y vacío, de línea continua, más ancho que alto, en línea con el cable). No hay puntos negros.
+Valores: el inductor izquierdo lleva a su izquierda, por fuera, "j8 kΩ". El resistor lleva encima "4 kΩ". El inductor derecho lleva a su derecha, por fuera, "j4 kΩ". El rectángulo lleva debajo "(4 − j4) kΩ".
+Flechas: ninguna.
+Etiquetas: todas en horizontal. Dentro de la ventana, centrado, el rótulo "en total, (8 + j8) kΩ". Debajo del rótulo del rectángulo, "lo que refleja la malla 3".
+-->
+
+**Paso 5.** Refleja todo eso a la malla 1, con el otro acoplamiento, que también es de 4 kΩ.
+
+$$ \frac{16}{8 + j8} = \frac{16 \cdot (8 - j8)}{8^2 + 8^2} = (1 - j1)\ \text{k}\Omega $$
+
+**Paso 6.** La fuente ve su propia malla, $(2 + j7)\ \text{k}\Omega$, más lo reflejado.
+
+$$ (2 + j7) + (1 - j1) = (3 + j6)\ \text{k}\Omega $$
+
+![La malla 1 del ejercicio 3 con todo lo demás resumido en una impedancia reflejada](fig-ejercicios-tipo-examen-unidad-5-e3-s2.svg)
+<!-- FIGURA:
+Tipo: circuito de un solo lazo que resume todo el circuito visto desde la fuente. Es un circuito redibujado y se describe completo. Mide 340 unidades de ancho. No lleva puntos de la convención de puntos ni arcos de dos puntas.
+Elementos: un rectángulo de una ventana con cuatro elementos. En su lado izquierdo, una fuente de voltaje independiente vertical (círculo con el signo + dentro, en su mitad superior, y el signo − dentro, en su mitad inferior). En su lado superior, de izquierda a derecha, un resistor horizontal (zigzag) y un inductor horizontal (cuatro semicírculos seguidos, uno al lado del otro y todos hacia arriba). En su lado derecho, una impedancia cualquiera vertical (un rectángulo pequeño y vacío, de línea continua, más alto que ancho, en línea con el cable). El lado inferior es un cable recto. No hay puntos negros.
+Valores: la fuente lleva a su izquierda "60 V". El resistor lleva debajo "2 kΩ". El inductor lleva debajo "j7 kΩ". El rectángulo lleva a su derecha, por fuera, "(1 − j1) kΩ".
+Flechas: una flecha de corriente encima del cable superior, entre la esquina superior izquierda y el resistor, que apunta hacia la derecha, con el rótulo "(4 − j8) mA" encima.
+Etiquetas: todas en horizontal. Debajo del rótulo "(1 − j1) kΩ", en dos renglones, "lo que reflejan" y "las mallas 2 y 3".
+-->
+
+**Paso 7.** Para el literal b), la corriente de la fuente.
+
+$$ \mathbf{I}_1 = \frac{60\ \text{V}}{(3 + j6)\ \text{k}\Omega} = \frac{60 \cdot (3 - j6)}{3^2 + 6^2}\ \text{mA} = (4 - j8)\ \text{mA} $$
+
+**Paso 8.** La malla 2 no tiene fuente: lo único que la mueve es el voltaje que le induce $\mathbf{I}_1$. Su ecuación, con lo que refleja la malla 3 ya dentro, es $(8 + j8)\,\mathbf{I}_2 - j4\,\mathbf{I}_1 = 0$.
+
+$$ \mathbf{I}_2 = \frac{j4 \cdot (4 - j8)}{8 + j8} = \frac{32 + j16}{8 + j8} = \frac{(32 + j16) \cdot (8 - j8)}{128} = (3 - j1)\ \text{mA} $$
+
+**Paso 9.** Lo mismo con la malla 3: $(2 + j2)\,\mathbf{I}_3 - j4\,\mathbf{I}_2 = 0$.
+
+$$ \mathbf{I}_3 = \frac{j4 \cdot (3 - j1)}{2 + j2} = \frac{4 + j12}{2 + j2} = \frac{(4 + j12) \cdot (2 - j2)}{8} = (4 + j2)\ \text{mA} $$
+
+**Paso 10.** Para el literal c), con la amplitud al cuadrado de cada corriente: $4^2 + 8^2 = 80$, $3^2 + 1^2 = 10$ y $4^2 + 2^2 = 20$.
+
+$$ \frac{1}{2} \cdot 2 \cdot 80 = 80\ \text{mW} \qquad \frac{1}{2} \cdot 4 \cdot 10 = 20\ \text{mW} \qquad \frac{1}{2} \cdot 2 \cdot 20 = 20\ \text{mW} $$
+
+La fuente entrega $\dfrac{1}{2} \cdot 60\ \text{V} \cdot 4\ \text{mA} = 120\ \text{mW}$, con la parte real de $\mathbf{I}_1$. Es la suma de los tres.
+
+**Paso 11.** Para el literal d), con las reactancias, porque $\omega$ se cancela.
+
+$$ k = \frac{4}{\sqrt{7 \cdot 8}} \approx 0.535 \qquad k = \frac{4}{\sqrt{4 \cdot 7}} \approx 0.756 $$
+
+El primero es el de la pareja de las mallas 1 y 2, y el segundo, el de la pareja de las mallas 2 y 3.
+
+**Paso 12.** Para el literal e), con la malla 3 abierta no pasa corriente por ella y no refleja nada. La malla 2 queda en $(4 + j12)\ \text{k}\Omega$.
+
+$$ \frac{16}{4 + j12} = \frac{16 \cdot (4 - j12)}{160} = (0.4 - j1.2)\ \text{k}\Omega \qquad (2 + j7) + (0.4 - j1.2) = (2.4 + j5.8)\ \text{k}\Omega $$
+
+$$ \mathbf{I}_1 = \frac{60}{2.4 + j5.8}\ \text{mA} \approx (3.65 - j8.83)\ \text{mA} $$
+
+La fuente entrega $\dfrac{1}{2} \cdot 60 \cdot 3.65 \approx 110\ \text{mW}$: menos que antes. Pero la amplitud de $\mathbf{I}_1$ es $\sqrt{3.65^2 + 8.83^2} \approx 9.56\ \text{mA}$, y antes era $\sqrt{80} \approx 8.94\ \text{mA}$: sube. Al quitar la carga del final, la fuente da menos potencia con más corriente.
+
+**Comprobación.** Con el sistema de las tres mallas, que la calculadora resuelve directo:
+
+$$ \begin{bmatrix} 2 + j7 & -j4 & 0 \\ -j4 & 4 + j12 & -j4 \\ 0 & -j4 & 2 + j2 \end{bmatrix} \begin{bmatrix} \mathbf{I}_1 \\ \mathbf{I}_2 \\ \mathbf{I}_3 \end{bmatrix} = \begin{bmatrix} 60 \\ 0 \\ 0 \end{bmatrix} $$
+
+Da $\mathbf{I}_1 = (4 - j8)\ \text{mA}$, $\mathbf{I}_2 = (3 - j1)\ \text{mA}$ e $\mathbf{I}_3 = (4 + j2)\ \text{mA}$. Coincide. Otra más: la parte real de lo reflejado a la malla 1 es 1 kΩ, y $\dfrac{1}{2} \cdot 1 \cdot 80 = 40\ \text{mW}$, justo lo que gastan entre las mallas 2 y 3.
+
+**Respuesta:** a) la fuente ve $\boxed{(3 + j6)\ \text{k}\Omega}$ b) $\boxed{\mathbf{I}_1 = (4 - j8)\ \text{mA}}$, $\boxed{\mathbf{I}_2 = (3 - j1)\ \text{mA}}$ e $\boxed{\mathbf{I}_3 = (4 + j2)\ \text{mA}}$ c) los resistores absorben $\boxed{80\ \text{mW}}$, $\boxed{20\ \text{mW}}$ y $\boxed{20\ \text{mW}}$, y la fuente entrega $\boxed{120\ \text{mW}}$ d) $\boxed{k \approx 0.535}$ y $\boxed{k \approx 0.756}$ e) la fuente ve $\boxed{(2.4 + j5.8)\ \text{k}\Omega}$, $\boxed{\mathbf{I}_1 \approx (3.65 - j8.83)\ \text{mA}}$ y entrega unos $\boxed{110\ \text{mW}}$; la amplitud de $\mathbf{I}_1$ sube de 8.94 mA a 9.56 mA
+:::
+
+### Ejercicio 4 (nivel 3)
+
+El circuito de la figura está en el dominio de la frecuencia. Los fasores de este ejercicio llevan valores eficaces. El transformador es ideal, de relación `1 : 2`. Un capacitor une el terminal superior del primario con el terminal superior del secundario, y el cable de abajo es común a los dos lados. $\mathbf{I}_1$ es la corriente de malla de la ventana de la fuente; $\mathbf{I}_2$, la de la ventana de la carga; e $\mathbf{I}_3$, la de la ventana de arriba, que pasa por el capacitor. Las tres giran en sentido horario. $\mathbf{V}_1$ y $\mathbf{V}_2$ son los voltajes del primario y del secundario, con el + en el punto.
+
+a) ¿Se puede reflejar la carga al primario y resolver una sola malla? Di por qué.
+
+b) Plantea el sistema y calcula $\mathbf{I}_1$, $\mathbf{I}_2$, $\mathbf{I}_3$, $\mathbf{V}_1$ y $\mathbf{V}_2$.
+
+c) Calcula la corriente del primario y la del secundario, y la potencia compleja que entra por un lado del transformador y sale por el otro.
+
+d) Calcula la potencia compleja que entrega la fuente y la que absorbe cada elemento, y comprueba el balance.
+
+e) Calcula la impedancia que ve la fuente después del resistor de 5 Ω, es decir, $\dfrac{\mathbf{V}_1}{\mathbf{I}_1}$. Compárala con la que saldría reflejando la carga.
+
+f) ¿Qué pasaría si se quita el capacitor? Calcula $\mathbf{I}_1$ y la potencia activa de la carga, y compárala con la de antes.
+
+![Una fuente con un resistor en serie, un transformador ideal de relación 1 a 2 con una carga de un resistor y un inductor, y un capacitor que pasa por encima del transformador uniendo sus dos lados](fig-ejercicios-tipo-examen-unidad-5-e4.svg)
+<!-- FIGURA:
+Tipo: circuito en el dominio de la frecuencia con un transformador ideal, tres ventanas y dos pares de signos de voltaje. Mide 520 unidades de ancho. No lleva arcos de corriente de malla, flechas, letras de nodos ni símbolo del nodo de referencia.
+Elementos: cinco elementos y el transformador. De izquierda a derecha, sobre una línea de abajo que es un solo cable recto de lado a lado: columna 1, una fuente de voltaje independiente vertical (círculo con el signo + dentro, en su mitad superior, y el signo − dentro, en su mitad inferior); columna 2, el primario del transformador, un inductor vertical (cuatro semicírculos seguidos, uno debajo del otro y todos hacia la derecha); columna 3, el secundario, un inductor vertical a la misma altura y del mismo alto (cuatro semicírculos, todos hacia la izquierda); columna 4, un inductor vertical que no forma parte del transformador (cuatro semicírculos, todos hacia la derecha). Entre las columnas 2 y 3 hay un hueco con dos líneas rectas verticales y paralelas, del mismo alto que los inductores, que no tocan nada. Línea de arriba: entre las columnas 1 y 2, un resistor horizontal (zigzag); entre las columnas 2 y 3 no hay cable, porque ahí está el hueco del transformador; entre las columnas 3 y 4, otro resistor horizontal. Por encima de la línea de arriba, un cable en forma de puente: sale hacia arriba de un punto negro de unión situado sobre la línea de arriba, entre el primer resistor y el extremo superior del primario; dobla hacia la derecha, pasa por un capacitor horizontal (dos líneas rectas paralelas, verticales y del mismo largo, separadas por un espacio pequeño) situado más arriba que el rótulo del transformador y desplazado hacia la derecha, de modo que a su izquierda queda un tramo largo de cable; el hueco del transformador es ancho, de unas 120 unidades; y baja a otro punto negro de unión situado sobre la línea de arriba, entre el extremo superior del secundario y el segundo resistor. Uniones de abajo: los extremos inferiores de la fuente, del primario, del secundario y del inductor de la columna 4 llegan todos al cable de abajo; llevan punto negro los cruces de las columnas 2 y 3 con ese cable. Hay cuatro puntos negros y ninguno toca un inductor: cada uno queda separado por un tramo de cable. Dos puntos de la convención de puntos, círculos pequeños rellenos dentro del hueco, que no tocan ninguna línea: uno junto al extremo superior del primario y otro junto al extremo superior del secundario.
+Valores: la fuente lleva a su izquierda "100∠0° V ef". El primer resistor lleva debajo "5 Ω". Encima de las dos líneas rectas, pegado a ellas y centrado, "1 : 2". El capacitor lleva encima "−j5 Ω". El segundo resistor lleva debajo "5 Ω". El inductor de la columna 4 lleva a su derecha, por fuera, "j5 Ω".
+Flechas: ninguna.
+Etiquetas: todas en horizontal. A la izquierda del primario, dentro de la primera ventana, el signo + junto a su extremo superior y el signo − junto a su extremo inferior, con "V_1" entre los dos. A la derecha del secundario, dentro de la ventana de la carga, el signo + junto a su extremo superior y el signo − junto a su extremo inferior, con "V_2" entre los dos. La V va en negrita recta y el número es un subíndice.
+-->
+
+:::solucion
+**Paso 1.** Para el literal a), no se puede. Reflejar la carga vale cuando lo único que une los dos lados es el transformador. Aquí el capacitor lleva corriente de un lado al otro por fuera de él, y el primario ya no ve solo la carga dividida entre $n^2$. Hay que plantear el circuito entero, con los voltajes del transformador como incógnitas.
+
+**Paso 2.** Mira qué corriente pasa por cada inductor del transformador. $\mathbf{I}_3$ va por el capacitor de izquierda a derecha, baja por el secundario y vuelve subiendo por el primario. Por el primario baja $\mathbf{I}_1 - \mathbf{I}_3$, que entra por su punto. Por el secundario sube $\mathbf{I}_2 - \mathbf{I}_3$, que sale por su punto. Son las referencias de las relaciones del transformador ideal, con $n = 2$:
+
+$$ \mathbf{V}_2 = 2\,\mathbf{V}_1 \qquad \mathbf{I}_2 - \mathbf{I}_3 = \frac{\mathbf{I}_1 - \mathbf{I}_3}{2} $$
+
+**Paso 3.** Para el literal b), las tres ecuaciones de malla, en voltios, amperios y ohmios. En la ventana de la fuente: se entra a la fuente por el terminal −, se pasa por el resistor y se baja por el primario, entrando por su +.
+
+$$ -100 + 5\,\mathbf{I}_1 + \mathbf{V}_1 = 0 $$
+
+En la ventana de la carga: se sube por el secundario, de − a +, y se pasa por el resistor y el inductor.
+
+$$ -\mathbf{V}_2 + (5 + j5)\,\mathbf{I}_2 = 0 $$
+
+En la ventana de arriba: se pasa por el capacitor, se baja por el secundario, de + a −, y se sube por el primario, de − a +.
+
+$$ -j5\,\mathbf{I}_3 + \mathbf{V}_2 - \mathbf{V}_1 = 0 $$
+
+**Paso 4.** Ordena las cinco ecuaciones, con las incógnitas en el orden $\mathbf{I}_1$, $\mathbf{I}_2$, $\mathbf{I}_3$, $\mathbf{V}_1$, $\mathbf{V}_2$. La relación de corrientes, multiplicada por 2, queda $\mathbf{I}_1 - 2\,\mathbf{I}_2 + \mathbf{I}_3 = 0$.
+
+$$ 5\,\mathbf{I}_1 + \mathbf{V}_1 = 100 $$
+
+$$ (5 + j5)\,\mathbf{I}_2 - \mathbf{V}_2 = 0 $$
+
+$$ -j5\,\mathbf{I}_3 - \mathbf{V}_1 + \mathbf{V}_2 = 0 $$
+
+$$ 2\,\mathbf{V}_1 - \mathbf{V}_2 = 0 $$
+
+$$ \mathbf{I}_1 - 2\,\mathbf{I}_2 + \mathbf{I}_3 = 0 $$
+
+En forma matricial:
+
+$$ \begin{bmatrix} 5 & 0 & 0 & 1 & 0 \\ 0 & 5 + j5 & 0 & 0 & -1 \\ 0 & 0 & -j5 & -1 & 1 \\ 0 & 0 & 0 & 2 & -1 \\ 1 & -2 & 1 & 0 & 0 \end{bmatrix} \begin{bmatrix} \mathbf{I}_1 \\ \mathbf{I}_2 \\ \mathbf{I}_3 \\ \mathbf{V}_1 \\ \mathbf{V}_2 \end{bmatrix} = \begin{bmatrix} 100 \\ 0 \\ 0 \\ 0 \\ 0 \end{bmatrix} $$
+
+Con la calculadora:
+
+$$ \mathbf{I}_1 = (14 - j2)\ \text{A} \qquad \mathbf{I}_2 = (8 - j4)\ \text{A} \qquad \mathbf{I}_3 = (2 - j6)\ \text{A} \qquad \mathbf{V}_1 = (30 + j10)\ \text{V} \qquad \mathbf{V}_2 = (60 + j20)\ \text{V} $$
+
+Prueba el resultado en la tercera ecuación: $-j5 \cdot (2 - j6) = -30 - j10$, y $(-30 - j10) - (30 + j10) + (60 + j20) = 0$. Cumple.
+
+**Paso 5.** Para el literal c), las corrientes del transformador.
+
+$$ \mathbf{I}_1 - \mathbf{I}_3 = (12 + j4)\ \text{A} \qquad \mathbf{I}_2 - \mathbf{I}_3 = (6 + j2)\ \text{A} $$
+
+La del secundario es la mitad de la del primario, como tiene que ser. La potencia compleja que entra por el primario y la que sale por el secundario:
+
+$$ (30 + j10) \cdot (12 - j4) = (400 + j0)\ \text{VA} \qquad (60 + j20) \cdot (6 - j2) = (400 + j0)\ \text{VA} $$
+
+Por el transformador pasan 400 W y nada de potencia reactiva.
+
+![El circuito del ejercicio 4 resuelto, con el fasor de la corriente de cada rama y los voltajes del transformador](fig-ejercicios-tipo-examen-unidad-5-e4-s1.svg)
+<!-- FIGURA:
+Tipo: circuito resuelto en el dominio de la frecuencia, con una flecha y su fasor en cada rama. Mismo dibujo que fig-ejercicios-tipo-examen-unidad-5-e4.svg, con los cambios que se indican en los otros campos. Todo lo que no se nombra queda igual. Mide lo mismo de ancho que la figura del enunciado.
+Elementos: los mismos, sin cambios.
+Valores: los mismos, con la fuente en forma rectangular: "100 V".
+Flechas: cinco flechas de corriente, cada una con su fasor como único rótulo, sin nombre. Una encima de la línea de arriba, entre la fuente y el primer resistor, que apunta hacia la derecha, con "(14 − j2) A" encima. Una encima del tramo horizontal del puente, a la izquierda del capacitor, que apunta hacia la derecha, con "(2 − j6) A" encima. Una encima de la línea de arriba, entre el punto negro de la derecha y el segundo resistor, que apunta hacia la derecha, con "(8 − j4) A" encima. Una sobre el cable que une el punto negro de la izquierda con el extremo superior del primario, que apunta hacia abajo, con "(12 + j4) A" a su izquierda. Una sobre el cable que une el extremo superior del secundario con el punto negro de la derecha, que apunta hacia arriba, con "(6 + j2) A" a su derecha.
+Etiquetas: todas en horizontal. Los signos + y − del primario y del secundario siguen en su sitio. En lugar de "V_1" va "(30 + j10) V" y en lugar de "V_2", "(60 + j20) V"; si no caben entre los signos, bajan y quedan debajo del signo −, dentro de su ventana.
+-->
+
+**Paso 6.** Para el literal d), la fuente. $\mathbf{I}_1$ sale por su terminal +.
+
+$$ \mathbf{S} = 100 \cdot (14 + j2) = (1400 + j200)\ \text{VA} $$
+
+**Paso 7.** Lo que absorbe cada elemento, con el valor eficaz al cuadrado de su corriente, en amperios al cuadrado.
+
+| Elemento | $I_{\text{ef}}^2$ | Absorbe |
+|---|---|---|
+| Resistor de 5 Ω de la fuente, con $\mathbf{I}_1$ | $14^2 + 2^2 = 200$ | $5 \cdot 200 = 1000\ \text{W}$ |
+| Resistor de 5 Ω de la carga, con $\mathbf{I}_2$ | $8^2 + 4^2 = 80$ | $5 \cdot 80 = 400\ \text{W}$ |
+| Inductor de $j5\ \Omega$ de la carga, con $\mathbf{I}_2$ | $80$ | $5 \cdot 80 = 400\ \text{var}$ |
+| Capacitor de $-j5\ \Omega$, con $\mathbf{I}_3$ | $2^2 + 6^2 = 40$ | $-5 \cdot 40 = -200\ \text{var}$ |
+
+En total, $1000 + 400 = 1400\ \text{W}$ y $400 - 200 = 200\ \text{var}$: lo que entrega la fuente. El transformador no absorbe nada.
+
+**Paso 8.** Para el literal e):
+
+$$ \frac{\mathbf{V}_1}{\mathbf{I}_1} = \frac{30 + j10}{14 - j2} = \frac{(30 + j10) \cdot (14 + j2)}{14^2 + 2^2} = \frac{400 + j200}{200} = (2 + j1)\ \Omega $$
+
+Reflejando la carga sin mirar saldría $\dfrac{(5 + j5)\ \Omega}{2^2} = (1.25 + j1.25)\ \Omega$, que no es lo que ve la fuente.
+
+**Paso 9.** Para el literal f), sin el capacitor ya nada une los dos lados por fuera del transformador, y ahora sí se refleja. La fuente ve $5 + 1.25 + j1.25 = (6.25 + j1.25)\ \Omega$.
+
+$$ \mathbf{I}_1 = \frac{100}{6.25 + j1.25}\ \text{A} \approx (15.4 - j3.08)\ \text{A} $$
+
+El valor eficaz de $\mathbf{I}_1$ al cuadrado es $\dfrac{100^2}{6.25^2 + 1.25^2} \approx 246.2$, y la carga reflejada absorbe $1.25 \cdot 246.2 \approx 308\ \text{W}$. Con el capacitor, la carga recibía 400 W: el capacitor la ayudaba.
+
+**Comprobación.** El balance del paso 7 comprueba el circuito original, y las dos potencias del paso 5 son iguales. Para el literal f), por el otro lado: $\mathbf{I}_2$ es la mitad de $\mathbf{I}_1$, su valor eficaz al cuadrado es $\dfrac{246.2}{4} \approx 61.54$, y $5 \cdot 61.54 \approx 308\ \text{W}$. Coincide.
+
+**Respuesta:** a) no: el capacitor une los dos lados por fuera del transformador b) $\boxed{\mathbf{I}_1 = (14 - j2)\ \text{A}}$, $\boxed{\mathbf{I}_2 = (8 - j4)\ \text{A}}$, $\boxed{\mathbf{I}_3 = (2 - j6)\ \text{A}}$, $\boxed{\mathbf{V}_1 = (30 + j10)\ \text{V}}$ y $\boxed{\mathbf{V}_2 = (60 + j20)\ \text{V}}$ c) por el primario pasan $\boxed{(12 + j4)\ \text{A}}$ y por el secundario, $\boxed{(6 + j2)\ \text{A}}$; entran y salen $\boxed{(400 + j0)\ \text{VA}}$ d) la fuente entrega $\boxed{(1400 + j200)\ \text{VA}}$; los resistores absorben 1000 W y 400 W, el inductor 400 var y el capacitor $-200$ var e) $\boxed{(2 + j1)\ \Omega}$, y no $(1.25 + j1.25)\ \Omega$ f) $\boxed{\mathbf{I}_1 \approx (15.4 - j3.08)\ \text{A}}$; la carga recibe unos $\boxed{308\ \text{W}}$, menos que los 400 W de antes
+:::
+
+### Ejercicio 5 (nivel 3)
+
+Una fuente alimenta una carga lejana, como en la figura. Los fasores de este ejercicio llevan valores eficaces. Junto a la fuente hay un transformador ideal elevador, de relación `1 : 10`. Después viene la línea, de impedancia $(10 + j30)\ \Omega$. Al final de la línea hay un autotransformador ideal reductor, de 1000 vueltas, con la toma a 100 vueltas de su extremo inferior. La carga, de $(4 + j3)\ \Omega$, está entre la toma y el extremo inferior, y se quiere que tenga $250\angle 0^\circ\ \text{V}$.
+
+a) Calcula la corriente de la carga, su potencia compleja y su factor de potencia.
+
+b) Calcula el voltaje que tiene el autotransformador del lado de la línea, la corriente de la línea y la corriente de cada tramo del autotransformador, con sus valores eficaces.
+
+c) Calcula la potencia compleja que absorbe la línea y el voltaje al principio de la línea.
+
+d) Calcula el voltaje, la corriente y la potencia compleja de la fuente. Comprueba el balance. ¿Qué parte de la potencia activa que entrega la fuente llega a la carga?
+
+e) Calcula la impedancia que ve la fuente, reflejando dos veces, y compruébala con el voltaje y la corriente del literal d).
+
+f) ¿Qué pasaría si no hubiera transformadores y la misma línea alimentara la carga directamente, con los mismos 250 V en la carga? Calcula lo que disipa la línea, el voltaje eficaz que necesita la fuente y qué parte de la potencia activa llega a la carga.
+
+![Una fuente, un transformador ideal elevador de relación 1 a 10, una línea con un resistor y un inductor, un autotransformador reductor y una carga](fig-ejercicios-tipo-examen-unidad-5-e5.svg)
+<!-- FIGURA:
+Tipo: circuito en el dominio de la frecuencia con una fuente, un transformador ideal, dos elementos en serie, un autotransformador y una carga, con un par de signos de voltaje. Mide 520 unidades de ancho y queda justa. No lleva arcos de corriente de malla, letras de nodos ni símbolo del nodo de referencia.
+Elementos: de izquierda a derecha. Lazo de la fuente: en su lado izquierdo, una fuente de voltaje independiente vertical (círculo con el signo + dentro, en su mitad superior, y el signo − dentro, en su mitad inferior); en su lado derecho, el primario del transformador, un inductor vertical (cuatro semicírculos seguidos, uno debajo del otro y todos hacia la derecha); los lados superior e inferior son cables rectos. Después, un hueco con dos líneas rectas verticales y paralelas, del mismo alto que los inductores, que no tocan nada. Lazo de la línea: en su lado izquierdo, el secundario del transformador (cuatro semicírculos, todos hacia la izquierda), a la misma altura que el primario; en su lado superior, dos elementos horizontales, uno después del otro: un resistor (zigzag) y un inductor (cuatro semicírculos seguidos, uno al lado del otro y todos hacia arriba), que no forma parte de ningún transformador; en su lado derecho, el autotransformador, un solo inductor vertical de seis semicírculos seguidos, uno debajo del otro y todos hacia la izquierda, con dos líneas rectas verticales y paralelas a su izquierda, del mismo alto, que no tocan nada; el cable superior pasa por encima de esas dos líneas sin tocarlas, dobla hacia abajo y llega al extremo superior del autotransformador, que empieza unas 34 unidades por debajo del cable superior; el lado inferior es un cable recto que sigue hacia la derecha hasta la carga. La toma es un cable horizontal que sale hacia la derecha del punto del autotransformador que queda entre el quinto y el sexto semicírculo, contados desde arriba, marcado con un punto negro de unión; ese cable sube en ángulo recto hasta la altura del cable superior, sin tocarlo (entre el codo del cable superior y el de este cable queda un hueco visible), y sigue en horizontal hacia la derecha hasta el extremo superior de la carga. La carga es una impedancia cualquiera vertical (un rectángulo pequeño y vacío, de línea continua, más alto que ancho, en línea con el cable), cuyo extremo inferior llega al cable inferior. Hay otro punto negro de unión donde el extremo inferior del autotransformador toca el cable inferior. Dos puntos de la convención de puntos, círculos pequeños rellenos dentro del hueco del transformador, que no tocan ninguna línea: uno junto al extremo superior del primario y otro junto al extremo superior del secundario. El autotransformador no lleva puntos de la convención.
+Valores: la fuente no lleva rótulo: su voltaje es una de las preguntas. Encima de las dos líneas rectas del transformador, pegado a ellas y centrado, "1 : 10". El resistor lleva debajo "10 Ω" y el inductor horizontal, "j30 Ω". A la derecha del autotransformador, junto a los cinco semicírculos de arriba, "900 vueltas"; junto al semicírculo de abajo, por debajo del cable de la toma, "100 vueltas". La carga lleva a su derecha, por fuera, "(4 + j3) Ω".
+Flechas: ninguna.
+Etiquetas: todas en horizontal. A la izquierda de la carga, el signo + junto a su extremo superior y el signo − junto a su extremo inferior, con "250∠0° V ef" entre los dos, en dos renglones: "250∠0°" arriba y "V ef" debajo.
+-->
+
+:::solucion
+**Paso 1.** Este circuito se resuelve de atrás hacia delante, porque el dato es el voltaje de la carga. Para el literal a), la ley de Ohm en la carga. Voltios entre ohmios da amperios.
+
+$$ \mathbf{I}_{\text{carga}} = \frac{250}{4 + j3} = \frac{250 \cdot (4 - j3)}{4^2 + 3^2} = (40 - j30)\ \text{A} $$
+
+**Paso 2.** Su potencia compleja, con el conjugado de la corriente, y su factor de potencia.
+
+$$ \mathbf{S}_{\text{carga}} = 250 \cdot (40 + j30) = (10\,000 + j7500)\ \text{VA} \qquad \text{fp} = \frac{10\,000}{12\,500} = 0.8 $$
+
+Es en atraso, porque $Q$ es positiva.
+
+**Paso 3.** Para el literal b), el autotransformador. Del lado de la línea quedan las 1000 vueltas y del lado de la carga, 100: de la línea hacia la carga, $n = \dfrac{100}{1000} = 0.1$. El voltaje del lado de la línea es el de la carga entre $n$, y la corriente de la línea, la de la carga por $n$.
+
+$$ \frac{250\ \text{V}}{0.1} = 2500\ \text{V} \qquad \mathbf{I}_{\text{línea}} = 0.1 \cdot (40 - j30) = (4 - j3)\ \text{A} $$
+
+**Paso 4.** Por el tramo de arriba, de 900 vueltas, pasa la corriente de la línea: su valor eficaz es $\sqrt{4^2 + 3^2} = 5\ \text{A}$. Por el tramo común, la diferencia, del extremo inferior hacia la toma.
+
+$$ \mathbf{I}_{\text{com}} = (40 - j30) - (4 - j3) = (36 - j27)\ \text{A} \qquad \sqrt{36^2 + 27^2} = 45\ \text{A} $$
+
+**Paso 5.** Para el literal c), la línea lleva $(4 - j3)\ \text{A}$, con valor eficaz al cuadrado de 25.
+
+$$ \mathbf{S}_{\text{línea}} = (10 + j30) \cdot 25 = (250 + j750)\ \text{VA} $$
+
+El voltaje de la línea es $(10 + j30) \cdot (4 - j3) = 40 - j30 + j120 + 90 = (130 + j90)\ \text{V}$, y el voltaje al principio de la línea, el del final más el de la línea:
+
+$$ 2500 + (130 + j90) = (2630 + j90)\ \text{V} $$
+
+**Paso 6.** Para el literal d), el transformador elevador, con $n = 10$. Hacia la fuente, el voltaje se divide entre 10 y la corriente se multiplica por 10.
+
+$$ \mathbf{V}_{\text{fuente}} = \frac{2630 + j90}{10} = (263 + j9)\ \text{V} \qquad \mathbf{I}_{\text{fuente}} = 10 \cdot (4 - j3) = (40 - j30)\ \text{A} $$
+
+El valor eficaz del voltaje de la fuente es $\sqrt{263^2 + 9^2} \approx 263\ \text{V}$.
+
+**Paso 7.** La potencia compleja de la fuente.
+
+$$ \mathbf{S}_{\text{fuente}} = (263 + j9) \cdot (40 + j30) = 10\,520 + j7890 + j360 - 270 = (10\,250 + j8250)\ \text{VA} $$
+
+El balance: $(10\,000 + j7500) + (250 + j750) = (10\,250 + j8250)\ \text{VA}$. Cumple. A la carga llegan $\dfrac{10\,000}{10\,250} \approx 0.976$ de la potencia activa: el 97.6 %.
+
+![El circuito del ejercicio 5 resuelto, con el voltaje y la corriente de cada parte](fig-ejercicios-tipo-examen-unidad-5-e5-s1.svg)
+<!-- FIGURA:
+Tipo: circuito resuelto en el dominio de la frecuencia. Mismo dibujo que fig-ejercicios-tipo-examen-unidad-5-e5.svg, con los cambios que se indican en los otros campos. Todo lo que no se nombra queda igual. Mide lo mismo de ancho que la figura del enunciado.
+Elementos: los mismos, sin cambios.
+Valores: los mismos, menos el rótulo "100 vueltas", que se quita. La fuente pasa a llevar a su izquierda "(263 + j9) V".
+Flechas: cuatro flechas de corriente, cada una con su fasor como único rótulo, sin nombre. Una encima del cable superior del lazo de la fuente, que apunta hacia la derecha, con "(40 − j30) A" encima. Una encima del cable superior del lazo de la línea, entre el secundario y el resistor, que apunta hacia la derecha, con "(4 − j3) A" encima. Una a la derecha del autotransformador, junto a su semicírculo de abajo, que apunta hacia arriba, hacia la toma, con "(36 − j27) A" a su derecha; el rótulo "100 vueltas" se quita. Una encima del tramo horizontal de arriba del cable de la toma, que apunta hacia la derecha, hacia la carga, con "(40 − j30) A" encima.
+Etiquetas: todas en horizontal. Los signos + y − de la carga siguen en su sitio, con "250 V" entre los dos. Debajo del cable inferior del lazo de la línea, dos rótulos: bajo el secundario, "(2630 + j90) V", y bajo el autotransformador, "2500 V": son los voltajes al principio y al final de la línea.
+-->
+
+**Paso 8.** Para el literal e), de atrás hacia delante. La carga, reflejada por el autotransformador:
+
+$$ \frac{(4 + j3)\ \Omega}{0.1^2} = (400 + j300)\ \Omega $$
+
+Con la línea en serie, $(410 + j330)\ \Omega$. Y eso, reflejado por el transformador elevador:
+
+$$ \frac{(410 + j330)\ \Omega}{10^2} = (4.1 + j3.3)\ \Omega $$
+
+Con el voltaje y la corriente de la fuente:
+
+$$ \frac{263 + j9}{40 - j30} = \frac{(263 + j9) \cdot (40 + j30)}{40^2 + 30^2} = \frac{10\,250 + j8250}{2500} = (4.1 + j3.3)\ \Omega $$
+
+Coincide.
+
+**Paso 9.** Para el literal f), sin transformadores la línea lleva la corriente de la carga, $(40 - j30)\ \text{A}$, de 50 A eficaces.
+
+$$ P_{\text{línea}} = 10 \cdot 50^2\ \text{W} = 25\,000\ \text{W} = 25\ \text{kW} $$
+
+Es cien veces más que antes, porque la corriente es diez veces mayor y la potencia va con su cuadrado. El voltaje de la fuente:
+
+$$ 250 + (10 + j30) \cdot (40 - j30) = 250 + (1300 + j900) = (1550 + j900)\ \text{V} \qquad \sqrt{1550^2 + 900^2} \approx 1792\ \text{V} $$
+
+A la carga llegan $\dfrac{10\,000}{10\,000 + 25\,000} \approx 0.286$ de la potencia activa: el 28.6 %. La fuente tendría que dar siete veces más voltaje para perder en el camino más de dos tercios de la potencia.
+
+**Comprobación.** El balance del paso 7 y la impedancia del paso 8, calculada por dos caminos, comprueban el circuito original. Para el literal b), con la potencia: del lado de la línea, el autotransformador recibe $2500 \cdot (4 + j3) = (10\,000 + j7500)\ \text{VA}$, lo mismo que entrega a la carga.
+
+**Respuesta:** a) $\boxed{\mathbf{I}_{\text{carga}} = (40 - j30)\ \text{A}}$, $\boxed{\mathbf{S}_{\text{carga}} = (10\,000 + j7500)\ \text{VA}}$ y factor de potencia $\boxed{0.8}$ en atraso b) $\boxed{2500\ \text{V}}$ del lado de la línea; la línea lleva $\boxed{(4 - j3)\ \text{A}}$, 5 A eficaces, que es también la corriente del tramo de arriba; el tramo común lleva $\boxed{(36 - j27)\ \text{A}}$, 45 A eficaces c) la línea absorbe $\boxed{(250 + j750)\ \text{VA}}$ y al principio tiene $\boxed{(2630 + j90)\ \text{V}}$ d) $\boxed{\mathbf{V}_{\text{fuente}} = (263 + j9)\ \text{V}}$, $\boxed{\mathbf{I}_{\text{fuente}} = (40 - j30)\ \text{A}}$ y $\boxed{\mathbf{S}_{\text{fuente}} = (10\,250 + j8250)\ \text{VA}}$; a la carga llega el 97.6 % e) $\boxed{(4.1 + j3.3)\ \Omega}$ f) la línea disipa $\boxed{25\ \text{kW}}$, la fuente necesita unos $\boxed{1792\ \text{V}}$ y a la carga llega el 28.6 %
+:::

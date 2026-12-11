@@ -1,0 +1,160 @@
+# Complemento ortogonal
+
+En esta lección aprendes a juntar todos los vectores perpendiculares a un subespacio. Forman otro subespacio, su complemento ortogonal, y se halla resolviendo un sistema homogéneo.
+
+## La idea
+
+Piensa en un plano por el origen en el espacio. Los vectores perpendiculares a él son los de una sola recta, la de su vector normal. Y al revés: los perpendiculares a esa recta son los del plano.
+
+Un subespacio y su complemento se reparten el espacio. Lo que uno tiene de dimensión le falta al otro.
+
+## Cómo se escribe
+
+Sea $W$ un subespacio de $\mathbb{R}^n$. Su **complemento ortogonal** es
+
+$$ W^{\perp} = \{\vec{v} \in \mathbb{R}^n \mid \langle \vec{v}, \vec{w} \rangle = 0 \text{ para todo } \vec{w} \in W\} $$
+
+y se lee "$W$ perpendicular". Lo que necesitas saber:
+
+- **Basta con una base.** Si $\vec{v}$ es ortogonal a cada vector de una base de $W$, es ortogonal a todo $W$: cualquier $\vec{w}$ de $W$ es una combinación de la base, y el producto interno reparte la combinación.
+- **Es un subespacio.** Siempre contiene al cero, y sumas y múltiplos de vectores ortogonales a $W$ siguen siéndolo.
+- **Cómo se halla.** Pon los vectores de una base de $W$ como filas de una matriz $A$. Pedir $\langle \vec{v}, \vec{w}_i \rangle = 0$ para cada fila es resolver $A\vec{v} = \vec{0}$. Así que $W^{\perp} = N(A)$.
+- **Dimensiones.** $\dim W + \dim W^{\perp} = n$. Es la fórmula rango más nulidad de "Espacio nulo y nulidad de una matriz", aplicada a $A$: el rango es $\dim W$ y la nulidad es $\dim W^{\perp}$.
+- **Fila y nulo.** Para cualquier matriz, $F(A)^{\perp} = N(A)$: cada vector del espacio nulo es perpendicular a cada fila.
+
+:::idea
+$W^{\perp}$ es el espacio nulo de la matriz que tiene como filas una base de $W$. Sus dimensiones suman $n$.
+:::
+
+## Ejemplo guiado
+
+### Ejemplo 1. De un plano a su recta
+
+**Enunciado.** Halla $W^{\perp}$ para $W = \operatorname{gen}\{(1, 1, 0), (0, 1, 1)\}$.
+
+**Paso 1.** Un vector $(x, y, z)$ de $W^{\perp}$ cumple $x + y = 0$ y $y + z = 0$.
+
+**Paso 2.** Con $y = t$ libre: $x = -t$ y $z = -t$. Las soluciones son $t(-1, 1, -1)$, o, cambiando el signo, múltiplos de $(1, -1, 1)$.
+
+**Comprobación.** Con la lección "Producto cruz": $(1, 1, 0) \times (0, 1, 1) = (1, -1, 1)$, perpendicular a los dos. Y $\dim W + \dim W^{\perp} = 2 + 1 = 3$.
+
+**Respuesta:** $\boxed{W^{\perp} = \operatorname{gen}\{(1, -1, 1)\}}$
+
+### Ejemplo 2. En $\mathbb{R}^4$
+
+**Enunciado.** Halla $W^{\perp}$ para $W = \operatorname{gen}\{(1, 0, 1, 0), (0, 1, 0, 1)\}$.
+
+**Paso 1.** Con $(x_1, x_2, x_3, x_4)$: $x_1 + x_3 = 0$ y $x_2 + x_4 = 0$.
+
+**Paso 2.** Libres $x_3$ y $x_4$: $x_1 = -x_3$ y $x_2 = -x_4$. Con $x_3 = 1$, $x_4 = 0$ sale $(-1, 0, 1, 0)$; con $x_3 = 0$, $x_4 = 1$ sale $(0, -1, 0, 1)$.
+
+**Comprobación.** Los cuatro productos con la base de $W$ dan 0, por ejemplo $(1, 0, 1, 0) \cdot (-1, 0, 1, 0) = -1 + 1 = 0$. Dimensiones: $2 + 2 = 4$.
+
+**Respuesta:** $\boxed{W^{\perp} = \operatorname{gen}\{(-1, 0, 1, 0), (0, -1, 0, 1)\}}$
+
+### Ejemplo 3. El espacio nulo es perpendicular a las filas
+
+**Enunciado.** En el ejemplo 1 de "Espacio fila, espacio columna y rango", la base de $F(A)$ es $\{(1, 2, 0, 1), (0, 0, 1, 2)\}$. Halla $N(A)$ y comprueba que es $F(A)^{\perp}$.
+
+**Paso 1.** $N(A)$ es la solución de $x_1 + 2x_2 + x_4 = 0$, $x_3 + 2x_4 = 0$, con $x_2$ y $x_4$ libres: base $\{(-2, 1, 0, 0), (-1, 0, -2, 1)\}$.
+
+**Paso 2.** Los productos con las filas: $-2 + 2 = 0$, $0$, $-1 + 1 = 0$ y $-2 + 2 = 0$.
+
+**Comprobación.** $\dim F(A) + \dim N(A) = 2 + 2 = 4$, el número de columnas.
+
+**Respuesta:** $\boxed{N(A) = \operatorname{gen}\{(-2, 1, 0, 0), (-1, 0, -2, 1)\} = F(A)^{\perp}}$
+
+## Errores comunes
+
+:::cuidado
+- **Poner la base de $W$ como columnas.** Para hallar $W^{\perp}$ los vectores de $W$ van como filas: cada fila da una ecuación "producto igual a cero".
+- **Dar como respuesta un solo vector cuando hay más.** Si $\dim W^{\perp} = 2$, la base lleva dos vectores. Cuenta con $\dim W + \dim W^{\perp} = n$.
+- **Pensar que $W^{\perp}$ es "lo que queda fuera de $W$".** No es el resto de vectores: $(1, 1, 1)$ no está en el plano del ejemplo 1 ni en su recta perpendicular.
+:::
+
+## En la práctica
+
+:::practica
+La ecuación de un plano por el origen, $ax + by + cz = 0$, como en "Ecuación del plano" de Cálculo vectorial, dice exactamente esto: el plano es el complemento ortogonal de la recta de su vector normal $(a, b, c)$.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+Halla $W^{\perp}$ para $W = \operatorname{gen}\{(1, 2)\}$ en $\mathbb{R}^2$.
+
+:::solucion
+**Paso 1.** $(x, y)$ cumple $x + 2y = 0$, así que $x = -2y$.
+
+**Paso 2.** Con $y = 1$: $(-2, 1)$.
+
+**Comprobación.** $\dim W + \dim W^{\perp} = 1 + 1 = 2$.
+
+**Respuesta:** $\boxed{W^{\perp} = \operatorname{gen}\{(-2, 1)\}}$
+:::
+
+### Ejercicio 2 (nivel 1)
+
+Describe $W^{\perp}$ para $W = \operatorname{gen}\{(1, 1, 1)\}$.
+
+:::solucion
+**Paso 1.** $(x, y, z)$ cumple $x + y + z = 0$.
+
+**Paso 2.** Es un plano por el origen, de dimensión 2.
+
+**Comprobación.** $1 + 2 = 3$. Una base es la de "Proceso de Gram-Schmidt", ejercicio 3: $(1, -1, 0)$ y $(1, 1, -2)$.
+
+**Respuesta:** $\boxed{W^{\perp} \text{ es el plano } x + y + z = 0}$
+:::
+
+### Ejercicio 3 (nivel 2)
+
+Halla $W^{\perp}$ para $W = \operatorname{gen}\{(1, 2, 0), (0, 3, 1)\}$.
+
+:::solucion
+**Paso 1.** $x + 2y = 0$ y $3y + z = 0$.
+
+**Paso 2.** Con $y = t$: $x = -2t$ y $z = -3t$. Las soluciones son $t(-2, 1, -3)$, o múltiplos de $(2, -1, 3)$.
+
+**Comprobación.** $(1, 2, 0) \times (0, 3, 1) = (2, -1, 3)$.
+
+**Respuesta:** $\boxed{W^{\perp} = \operatorname{gen}\{(2, -1, 3)\}}$
+:::
+
+### Ejercicio 4 (nivel 2)
+
+Verdadero o falso. Justifica: si $\vec{w}$ es ortogonal a $\vec{v}_1$ y a $\vec{v}_2$, entonces es ortogonal a todo vector de $\operatorname{gen}\{\vec{v}_1, \vec{v}_2\}$.
+
+:::solucion
+**Paso 1.** Un vector de $\operatorname{gen}\{\vec{v}_1, \vec{v}_2\}$ es $a\vec{v}_1 + b\vec{v}_2$.
+
+**Paso 2.** $\langle \vec{w}, a\vec{v}_1 + b\vec{v}_2 \rangle = a\langle \vec{w}, \vec{v}_1 \rangle + b\langle \vec{w}, \vec{v}_2 \rangle = a \cdot 0 + b \cdot 0 = 0$.
+
+**Comprobación.** Es la razón por la que basta revisar una base de $W$.
+
+**Respuesta:** $\boxed{\text{Verdadero}}$
+:::
+
+### Ejercicio 5 (nivel 3)
+
+En $\mathbb{R}^4$, halla una base de $W^{\perp}$ para $W = \operatorname{gen}\{(1, 0, 1, 0), (1, -1, 0, 1)\}$ y comprueba las dimensiones.
+
+:::solucion
+**Paso 1.** $x_1 + x_3 = 0$ y $x_1 - x_2 + x_4 = 0$.
+
+**Paso 2.** Libres $x_3$ y $x_4$: $x_1 = -x_3$ y $x_2 = x_1 + x_4 = -x_3 + x_4$.
+
+**Paso 3.** Con $x_3 = 1$, $x_4 = 0$: $(-1, -1, 1, 0)$. Con $x_3 = 0$, $x_4 = 1$: $(0, 1, 0, 1)$.
+
+**Comprobación.** $(1, 0, 1, 0) \cdot (-1, -1, 1, 0) = 0$, $(1, -1, 0, 1) \cdot (-1, -1, 1, 0) = 0$, $(1, 0, 1, 0) \cdot (0, 1, 0, 1) = 0$ y $(1, -1, 0, 1) \cdot (0, 1, 0, 1) = 0$. Dimensiones: $2 + 2 = 4$.
+
+**Respuesta:** $\boxed{W^{\perp} = \operatorname{gen}\{(-1, -1, 1, 0), (0, 1, 0, 1)\}}$
+:::
+
+## Resumen
+
+- $W^{\perp}$ son los vectores ortogonales a todo $W$; basta revisar una base de $W$.
+- Se halla como el espacio nulo de la matriz que tiene la base de $W$ como filas.
+- $\dim W + \dim W^{\perp} = n$.
+- Para cualquier matriz, $N(A) = F(A)^{\perp}$.

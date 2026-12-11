@@ -1,0 +1,157 @@
+# Derivación implícita
+
+En esta lección aprendes a derivar cuando la curva viene dada por una ecuación entre $x$ y $y$ que no está despejada, como el círculo $x^2 + y^2 = 25$. No hace falta despejar $y$: se derivan los dos lados tal como están y se despeja la derivada al final.
+
+## La idea
+
+El círculo $x^2 + y^2 = 25$ no es la gráfica de una sola función: para cada $x$ hay dos $y$. Pero cerca de un punto como $(3, 4)$, el trozo de círculo sí es una función, la mitad de arriba. Esa función existe aunque no la escribas, y su derivada se puede calcular igual. Basta tratar $y$ como "una función de $x$ que no conozco" y usar la regla de la cadena cada vez que aparezca.
+
+:::analogia
+Es como seguir a una persona en una multitud sin saber su nombre. No necesitas el nombre para saber hacia dónde camina: te basta con verla. Aquí no necesitas la fórmula de $y$ para saber su pendiente: te basta con la ecuación que cumple.
+:::
+
+## Cómo se escribe
+
+1. **Deriva los dos lados** de la ecuación respecto de $x$.
+2. **Cada vez que derives algo con $y$, multiplica por $\dfrac{dy}{dx}$**, por la regla de la cadena: $\dfrac{d}{dx}[y^2] = 2y\dfrac{dy}{dx}$, $\dfrac{d}{dx}[\sin y] = \cos y\dfrac{dy}{dx}$.
+3. **Los productos con $x$ y $y$ llevan regla del producto:** $\dfrac{d}{dx}[xy] = y + x\dfrac{dy}{dx}$.
+4. **Pasa a un lado los términos con $\dfrac{dy}{dx}$**, saca factor común y despeja.
+
+El resultado suele tener $x$ y $y$. Para la pendiente en un punto, se sustituyen las dos coordenadas, después de comprobar que el punto está en la curva.
+
+:::idea
+Para derivar implícitamente, se derivan los dos lados respecto de $x$, tratando $y$ como función de $x$: cada derivada de algo con $y$ lleva un factor $\dfrac{dy}{dx}$. Después se despeja $\dfrac{dy}{dx}$.
+:::
+
+## Ejemplo guiado
+
+**Enunciado.** Halla $\dfrac{dy}{dx}$ en el círculo $x^2 + y^2 = 25$ y la tangente en $(3, 4)$.
+
+**Paso 1. ¿Está el punto?** $9 + 16 = 25$. Sí.
+
+**Paso 2. Derivar los dos lados.** $2x + 2y\dfrac{dy}{dx} = 0$. La derivada de 25 es 0.
+
+**Paso 3. Despejar.** $\dfrac{dy}{dx} = -\dfrac{2x}{2y} = -\dfrac{x}{y}$.
+
+**Paso 4. En $(3, 4)$.** $-\dfrac{3}{4}$.
+
+**Paso 5. Tangente.** $y - 4 = -\dfrac{3}{4}(x - 3)$, es decir, $y = -\dfrac{3}{4}x + \dfrac{25}{4}$.
+
+![El círculo de radio 5 con su tangente en (3, 4)](fig-derivacion-implicita-01.svg)
+<!-- FIGURA:
+Tipo: gráfica, ancho 340, con la misma escala en los dos ejes.
+Elementos: eje x de −6 a 9 con marcas en −5, 5 y 8. Eje y de −6 a 7 con marcas en −5, 4 y 5. El círculo x² + y² = 25 en línea continua, completo. La tangente y = −3x/4 + 25/4 en línea discontinua, de x = −1 a x = 8.5. Punto marcado en (3, 4). Radio punteado del origen a (3, 4). Comprobación: la tangente corta el eje y en (0, 6.25) y el eje x en (8.33, 0); es perpendicular al radio.
+Valores: las marcas de los ejes llevan sus números.
+Flechas: ninguna, salvo las puntas de los ejes.
+Etiquetas: "(3, 4)" junto al punto, arriba a la derecha. "x² + y² = 25" junto al círculo, abajo a la izquierda, fuera de él. Ejes con su letra junto a la punta.
+-->
+
+**Comprobación.** La mitad de arriba es $y = \sqrt{25 - x^2}$, de derivada $\dfrac{-x}{\sqrt{25 - x^2}} = -\dfrac{x}{y}$. Y la pendiente del radio es $\dfrac{4}{3}$: la tangente es perpendicular, porque $\dfrac{4}{3} \cdot \left(-\dfrac{3}{4}\right) = -1$.
+
+**Respuesta:** $\boxed{\dfrac{dy}{dx} = -\dfrac{x}{y}}$; tangente $\boxed{y = -\dfrac{3}{4}x + \dfrac{25}{4}}$
+
+## Errores comunes
+
+:::cuidado
+- **Olvidar el $\dfrac{dy}{dx}$:** $\dfrac{d}{dx}[y^2] = 2y$ está mal; es $2y\dfrac{dy}{dx}$.
+- **Derivar $xy$ como $\dfrac{dy}{dx}$ solo.** Es un producto: $y + x\dfrac{dy}{dx}$.
+- **Derivar la constante del otro lado como algo distinto de 0.**
+- **Sustituir un punto que no está en la curva.** Revisa primero que cumpla la ecuación.
+:::
+
+## En la práctica
+
+:::practica
+Muchas leyes físicas son ecuaciones entre cantidades, no fórmulas despejadas: la ley de los gases ideales relaciona presión, volumen y temperatura. Derivar implícitamente es la manera de saber cómo cambia una cuando cambia otra. En "Razones de cambio relacionadas" se hace lo mismo, derivando respecto del tiempo.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+Halla $\dfrac{dy}{dx}$ si $xy = 6$.
+
+:::solucion
+**Paso 1. Producto.** $y + x\dfrac{dy}{dx} = 0$.
+
+**Paso 2.** $\dfrac{dy}{dx} = -\dfrac{y}{x}$.
+
+**Comprobación.** Despejando, $y = \dfrac{6}{x}$ y $y' = -\dfrac{6}{x^2} = -\dfrac{y}{x}$.
+
+**Respuesta:** $\boxed{-\dfrac{y}{x}}$
+:::
+
+### Ejercicio 2 (nivel 1)
+
+Halla la pendiente de $x^3 + y^3 = 9$ en $(1, 2)$.
+
+:::solucion
+**Paso 1. ¿Está el punto?** $1 + 8 = 9$. Sí.
+
+**Paso 2.** $3x^2 + 3y^2\dfrac{dy}{dx} = 0$, así que $\dfrac{dy}{dx} = -\dfrac{x^2}{y^2}$.
+
+**Paso 3.** $-\dfrac{1}{4}$.
+
+**Comprobación.** Con $x = 1.01$, $y = \sqrt[3]{9 - 1.030301} \approx 1.99747$: bajó 0.00253 al avanzar 0.01, una pendiente de $-0.253$.
+
+**Respuesta:** $\boxed{-\dfrac{1}{4}}$
+:::
+
+### Ejercicio 3 (nivel 2)
+
+Halla $\dfrac{dy}{dx}$ si $\sin y = x$.
+
+:::solucion
+**Paso 1.** $\cos y\,\dfrac{dy}{dx} = 1$.
+
+**Paso 2.** $\dfrac{dy}{dx} = \dfrac{1}{\cos y}$, donde $\cos y \ne 0$.
+
+**Comprobación.** En $(0, 0)$ da 1. Cerca de 0, $\sin y \approx y$, así que $y \approx x$, de pendiente 1.
+
+**Respuesta:** $\boxed{\dfrac{1}{\cos y}}$
+:::
+
+### Ejercicio 4 (nivel 2)
+
+Halla la pendiente de $x^2y + y^3 = 10$ en $(1, 2)$.
+
+:::solucion
+**Paso 1. ¿Está el punto?** $2 + 8 = 10$. Sí.
+
+**Paso 2. Derivar.** $2xy + x^2\dfrac{dy}{dx} + 3y^2\dfrac{dy}{dx} = 0$.
+
+**Paso 3. Despejar.** $\dfrac{dy}{dx} = -\dfrac{2xy}{x^2 + 3y^2}$.
+
+**Paso 4.** $-\dfrac{4}{1 + 12} = -\dfrac{4}{13}$.
+
+**Comprobación.** $-\dfrac{4}{13} \approx -0.308$. Con $x = 1.01$, la ecuación $1.0201y + y^3 = 10$ da $y \approx 1.99691$: bajó 0.00309.
+
+**Respuesta:** $\boxed{-\dfrac{4}{13}}$
+:::
+
+### Ejercicio 5 (nivel 3)
+
+En el círculo $x^2 + y^2 = 25$, halla $\dfrac{d^2y}{dx^2}$ y escríbela con $y$ sola.
+
+:::solucion
+**Paso 1.** Del ejemplo, $\dfrac{dy}{dx} = -\dfrac{x}{y}$.
+
+**Paso 2. Derivar otra vez, con el cociente** (y $y$ como función de $x$):
+
+$$ \frac{d^2y}{dx^2} = -\frac{1 \cdot y - x\dfrac{dy}{dx}}{y^2} $$
+
+**Paso 3. Sustituir** $\dfrac{dy}{dx} = -\dfrac{x}{y}$: arriba queda $y + \dfrac{x^2}{y} = \dfrac{y^2 + x^2}{y}$.
+
+**Paso 4. Usar la ecuación.** $x^2 + y^2 = 25$: $\dfrac{d^2y}{dx^2} = -\dfrac{25}{y^3}$.
+
+**Comprobación.** En la mitad de arriba ($y > 0$) es negativa: la curva se dobla hacia abajo, como el arco de arriba de un círculo.
+
+**Respuesta:** $\boxed{\dfrac{d^2y}{dx^2} = -\dfrac{25}{y^3}}$
+:::
+
+## Resumen
+
+- Se derivan los dos lados respecto de $x$, con $y$ como función de $x$.
+- Cada derivada de algo con $y$ lleva $\dfrac{dy}{dx}$; los productos $xy$, regla del producto.
+- Se despeja $\dfrac{dy}{dx}$ al final.
+- Antes de sustituir un punto, se comprueba que esté en la curva.

@@ -1,0 +1,156 @@
+# Energía guardada en un inductor
+
+Un capacitor guarda energía en su campo eléctrico, como viste en la lección "Energía guardada en un capacitor". Un inductor hace lo mismo con su campo magnético. Para subir su corriente hay que empujar contra su fem, y ese esfuerzo no se pierde: queda guardado, y el inductor lo devuelve cuando la corriente baja.
+
+## La idea
+
+Mientras la corriente de un inductor sube, el inductor tiene una fem que se opone. La fuente tiene que empujar contra ella, y entrega energía. Esa energía no se va en calor, como en un resistor: queda en el campo magnético del inductor.
+
+Cuando la corriente baja, el inductor empuja a favor de ella y devuelve esa energía al circuito. Por eso, al abrir un interruptor, la energía guardada tiene que salir por algún lado, y a veces sale como una chispa.
+
+:::analogia
+Es como un volante de inercia, una rueda pesada que gira. Para hacerla girar más rápido hay que empujarla, y la energía queda en su giro. Si la dejas, la rueda sigue moviendo lo que tenga enganchado hasta que se frena. El inductor guarda energía en su corriente como el volante en su giro.
+:::
+
+## Cómo se escribe
+
+### La energía
+
+Cuando la corriente es $i$ y cambia a ritmo $\dfrac{di}{dt}$, el voltaje del inductor es $v_L = L\dfrac{di}{dt}$, y la potencia que entra en él es
+
+$$ p = v_L\,i = Li\,\frac{di}{dt} $$
+
+En un tiempo $dt$ entra $p\,dt = Li\,di$. Sumando desde corriente cero hasta $I$:
+
+$$ U = \int_0^I Li\,di = \frac{1}{2}Li^2\Big|_0^I = \frac{1}{2}LI^2 $$
+
+Es el área bajo la recta $Li$ contra $i$, un triángulo de base $I$ y altura $LI$.
+
+![Área bajo la recta Li contra i, que da la energía guardada](fig-energia-en-un-inductor-01.svg)
+<!-- FIGURA:
+Tipo: gráfica, ancho 340.
+Elementos: eje horizontal i y eje vertical Li, sin números. Una recta continua que sale del origen hacia arriba a la derecha y termina en i = I. El triángulo bajo la recta, sin relleno: lo cierran la recta, el eje horizontal y una línea punteada vertical en i = I. Una franja vertical delgada dentro del triángulo, de ancho di, dibujada con línea continua, a la mitad del eje horizontal.
+Valores: marca "I" en el eje horizontal; marca "LI" en el eje vertical, unida con una línea punteada horizontal al final de la recta.
+Flechas: ninguna.
+Etiquetas: "i" al final del eje horizontal, "Li" al final del eje vertical, "di" bajo la franja, "U = ½LI²" dentro del triángulo.
+-->
+
+### Densidad de energía
+
+En un solenoide largo, $L = \dfrac{\mu_0 N^2 A}{\ell}$ y $B = \dfrac{\mu_0 N I}{\ell}$. Juntando las dos:
+
+$$ U = \frac{1}{2}\,\frac{\mu_0 N^2 A}{\ell}\,I^2 = \frac{B^2}{2\mu_0}\,(A\ell) $$
+
+$A\ell$ es el volumen de adentro, donde está el campo. La energía por metro cúbico es
+
+$$ u_B = \frac{B^2}{2\mu_0} $$
+
+Aunque sale del solenoide, vale en cualquier lugar donde haya campo magnético, igual que $u_E = \dfrac{1}{2}\varepsilon_0 E^2$ para el campo eléctrico.
+
+:::idea
+Un inductor con corriente $I$ guarda $U = \dfrac{1}{2}LI^2$ en su campo magnético. Por metro cúbico, el campo guarda $u_B = \dfrac{B^2}{2\mu_0}$.
+:::
+
+## Ejemplo guiado
+
+**Enunciado.** Un inductor de 0.2 H lleva 3 A. ¿Cuánta energía guarda?
+
+**Paso 1.** $U = \dfrac{1}{2}LI^2 = \dfrac{1}{2}(0.2)(3)^2 = \dfrac{1}{2}(0.2)(9) = 0.9$ J.
+
+**Comprobación.** Unidades: H·A² = (V·s/A)·A² = V·A·s = W·s = J.
+
+**Respuesta:** $\boxed{U = 0.9\ \text{J}}$
+
+## Errores comunes
+
+:::cuidado
+- **Olvidar el cuadrado de la corriente.** Con el doble de corriente se guarda cuatro veces más.
+- **Pensar que el inductor gasta energía como un resistor.** La guarda y la devuelve. Lo que se pierde es por la resistencia de su alambre.
+- **Usar $\mu_0$ arriba en $u_B$.** Va abajo: $\dfrac{B^2}{2\mu_0}$. Como $\mu_0$ es pequeño, un tesla guarda mucha energía.
+- **Llamar $V$ al volumen.** $V$ es el potencial; el volumen se escribe con su fórmula, como $A\ell$.
+:::
+
+## En la práctica
+
+:::practica
+Los encendidos de los carros a gasolina guardan energía en un inductor y luego cortan la corriente de golpe: la energía sale en un instante como una fem de miles de voltios, que hace saltar la chispa de la bujía. Las fuentes de los computadores usan inductores para guardar energía un instante y soltarla en el momento justo, muchas veces por segundo.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+¿Cuánta energía guarda un inductor de 50 mH con 2 A?
+
+:::solucion
+**Paso 1.** $U = \dfrac{1}{2}(0.05)(2)^2 = \dfrac{1}{2}(0.05)(4) = 0.1$ J.
+
+**Comprobación.** $(0.05)(4) = 0.2$ y la mitad es 0.1.
+
+**Respuesta:** $\boxed{U = 0.1\ \text{J}}$
+:::
+
+### Ejercicio 2 (nivel 1)
+
+Si duplicas la corriente de un inductor, ¿cuánto cambia la energía guardada?
+
+:::solucion
+**Paso 1.** $U$ es proporcional a $I^2$: con el doble de corriente, $2^2 = 4$ veces.
+
+**Comprobación.** En el ejemplo, con 6 A: $\dfrac{1}{2}(0.2)(36) = 3.6$ J, cuatro veces 0.9 J.
+
+**Respuesta:** $\boxed{\text{se multiplica por 4}}$
+:::
+
+### Ejercicio 3 (nivel 2)
+
+¿Cuánta energía por metro cúbico guarda un campo magnético de 1 T?
+
+:::solucion
+**Paso 1.** $u_B = \dfrac{B^2}{2\mu_0} = \dfrac{1}{2(1.257 \times 10^{-6})} = \dfrac{1}{2.514 \times 10^{-6}} = 3.978 \times 10^{5}$ J/m³.
+
+**Comprobación.** Unidades: T²/(T·m/A) = T·A/m, y T·A·m = N, así que T·A/m = N/m² = J/m³.
+
+**Respuesta:** $\boxed{u_B = 3.98 \times 10^{5}\ \text{J/m}^3}$
+:::
+
+### Ejercicio 4 (nivel 2)
+
+El solenoide de la lección "Autoinductancia" (500 vueltas, 25 cm, 2 cm², $L = 251\ \mu$H) lleva 3 A. Halla la energía guardada con $\dfrac{1}{2}LI^2$ y luego con la densidad de energía.
+
+:::solucion
+**Paso 1. Con $L$.** $U = \dfrac{1}{2}(2.514 \times 10^{-4})(3)^2 = 1.131 \times 10^{-3}$ J.
+
+**Paso 2. Campo.** $B = \mu_0\dfrac{N}{\ell}I = (1.257 \times 10^{-6})(2000)(3) = 7.542 \times 10^{-3}$ T.
+
+**Paso 3. Densidad.** $u_B = \dfrac{(7.542 \times 10^{-3})^2}{2(1.257 \times 10^{-6})} = \dfrac{5.688 \times 10^{-5}}{2.514 \times 10^{-6}} = 22.63$ J/m³.
+
+**Paso 4. Volumen.** $A\ell = (2 \times 10^{-4})(0.25) = 5 \times 10^{-5}$ m³, y $U = (22.63)(5 \times 10^{-5}) = 1.131 \times 10^{-3}$ J.
+
+**Comprobación.** Las dos formas dan lo mismo, como debe en un solenoide largo.
+
+**Respuesta:** $\boxed{U = 1.13\ \text{mJ}}$
+:::
+
+### Ejercicio 5 (nivel 3)
+
+¿Qué campo eléctrico guarda la misma energía por metro cúbico que un campo magnético de 1 T?
+
+:::solucion
+**Paso 1.** Hay que igualar $\dfrac{1}{2}\varepsilon_0 E^2 = 3.978 \times 10^{5}$ J/m³, del ejercicio 3.
+
+**Paso 2.** $E^2 = \dfrac{2(3.978 \times 10^{5})}{8.854 \times 10^{-12}} = \dfrac{7.956 \times 10^{5}}{8.854 \times 10^{-12}} = 8.986 \times 10^{16}$ V²/m².
+
+**Paso 3.** $E = 2.998 \times 10^{8}$ V/m.
+
+**Comprobación.** El aire deja de aislar con unos pocos millones de voltios por metro, cien veces menos. Por eso es mucho más fácil guardar energía en un campo magnético que en uno eléctrico. El número, $3 \times 10^8$, es la rapidez de la luz en m/s: no es casualidad, y se entiende en materias más avanzadas.
+
+**Respuesta:** $\boxed{E = 3.00 \times 10^{8}\ \text{V/m}}$
+:::
+
+## Resumen
+
+- Para subir la corriente de un inductor hay que vencer su fem; ese trabajo queda guardado.
+- Energía guardada: $U = \dfrac{1}{2}LI^2$.
+- Densidad de energía magnética: $u_B = \dfrac{B^2}{2\mu_0}$, en J/m³.
+- El inductor devuelve la energía cuando su corriente baja.
