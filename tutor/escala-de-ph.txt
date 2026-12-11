@@ -1,0 +1,194 @@
+# Autoionización del agua y la escala de pH
+
+La concentración de $\ce{H3O+}$ en una disolución puede ir de 1 mol/L hasta $1 \times 10^{-14}$ mol/L. Comparar potencias de diez todo el tiempo es incómodo y fácil de equivocar. El pH resuelve eso: convierte esa concentración en un número corto, casi siempre entre 0 y 14. Esta lección explica de dónde sale el 7 de "neutro" y cómo pasar de concentraciones a pH y al revés.
+
+## La idea
+
+El agua es anfótera, así que una molécula de agua le puede pasar un protón a otra:
+
+$$
+\ce{2H2O(l) <=> H3O+(aq) + OH-(aq)}
+$$
+
+Esta **autoionización** pasa muy poco, pero pasa siempre. Por eso hasta el agua pura tiene algo de $\ce{H3O+}$ y algo de $\ce{OH-}$, en cantidades iguales.
+
+Si añades un ácido, sube $[\ce{H3O+}]$; el equilibrio de arriba se corre hacia la izquierda y baja $[\ce{OH-}]$. Si añades una base, pasa lo contrario. Las dos concentraciones van siempre como un balancín: cuando una sube, la otra baja, y su producto no cambia.
+
+:::analogia
+Piensa en un balancín de parque con el punto de apoyo fijo. Si un lado sube diez veces, el otro baja diez veces. El agua mantiene fijo el producto de $[\ce{H3O+}]$ y $[\ce{OH-}]$, no su suma.
+:::
+
+## Cómo se escribe
+
+### El producto iónico del agua
+
+La constante de la autoionización (el agua líquida no entra, como todo líquido puro) es
+
+$$
+K_{\text{w}} = [\ce{H3O+}][\ce{OH-}] = 1.0 \times 10^{-14} \quad \text{a } 25\ ^\circ\text{C}
+$$
+
+Este valor viene de la formulación de la IAPWS para la ionización del agua, que da $1.01 \times 10^{-14}$ a 25 °C; todos los libros usan $1.0 \times 10^{-14}$. Como toda constante de equilibrio, $K_{\text{w}}$ cambia con la temperatura, así que todo lo que sigue vale a 25 °C.
+
+En agua pura, $[\ce{H3O+}] = [\ce{OH-}] = 1.0 \times 10^{-7}$ mol/L, porque $(1.0 \times 10^{-7})^2 = 1.0 \times 10^{-14}$.
+
+### pH y pOH
+
+$$
+\text{pH} = -\log_{10}[\ce{H3O+}] \qquad \text{pOH} = -\log_{10}[\ce{OH-}]
+$$
+
+La concentración se pone sin su unidad, en mol/L. Los libros y la tecla de la calculadora escriben solo "log" para el logaritmo en base 10 (lección "Funciones exponenciales y logarítmicas"). Para volver de pH a concentración se usa la inversa: $[\ce{H3O+}] = 10^{-\text{pH}}$.
+
+Tomando $-\log_{10}$ de los dos lados de $K_{\text{w}}$:
+
+$$
+\text{pH} + \text{pOH} = 14.00 \quad \text{a } 25\ ^\circ\text{C}
+$$
+
+### Ácida, neutra o básica
+
+| Disolución | Concentraciones | pH a 25 °C |
+|---|---|---|
+| ácida | $[\ce{H3O+}] > [\ce{OH-}]$ | menor que 7.00 |
+| neutra | $[\ce{H3O+}] = [\ce{OH-}]$ | 7.00 |
+| básica | $[\ce{H3O+}] < [\ce{OH-}]$ | mayor que 7.00 |
+
+El signo menos del logaritmo hace que **más ácido sea pH más bajo**. Y como es un logaritmo, **una unidad de pH es un factor de 10** en $[\ce{H3O+}]$.
+
+![Escala de pH](fig-escala-de-ph-01.svg)
+<!-- FIGURA:
+Tipo: esquema, ancho 340.
+Elementos: una barra horizontal de 0 a 14 con marcas en cada entero. Rayado diagonal que se hace más denso hacia el 0 y hacia el 14, y blanco en el 7 (sin color).
+Valores: números 0, 7 y 14 bajo la barra, más grandes; encima de la barra, en 0, 7 y 14, la concentración de H3O+: "1", "1.0 × 10^-7" y "1.0 × 10^-14" mol/L.
+Flechas: una flecha bajo la barra, de 7 hacia 0, que dice "más ácida", y otra de 7 hacia 14, que dice "más básica".
+Etiquetas: "ácida" sobre el tramo 0 a 7, "neutra" sobre el 7, "básica" sobre el tramo 7 a 14; título del eje "pH".
+-->
+
+### Cifras
+
+Un pH se da con **dos decimales**, porque es un logaritmo: los decimales dicen cuántas cifras tenía la concentración. Una concentración de dos cifras ($2.5 \times 10^{-4}$) da un pH con dos decimales (3.60), y al revés, un pH con dos decimales da una concentración con dos cifras.
+
+:::idea
+El agua se autoioniza: $[\ce{H3O+}][\ce{OH-}] = K_{\text{w}} = 1.0 \times 10^{-14}$ a 25 °C. El pH es $-\log_{10}[\ce{H3O+}]$, y $\text{pH} + \text{pOH} = 14.00$. Menos de 7 es ácida, 7 neutra y más de 7 básica; cada unidad de pH es un factor de 10.
+:::
+
+## Ejemplo guiado
+
+**Enunciado.** Una disolución tiene $[\ce{H3O+}] = 2.5 \times 10^{-4}$ mol/L a 25 °C. Halla su pH, di si es ácida o básica y halla $[\ce{OH-}]$ y el pOH.
+
+**Paso 1. pH.** $\text{pH} = -\log_{10}(2.5 \times 10^{-4}) = 3.6021$, que con dos decimales es 3.60.
+
+**Paso 2. Tipo.** 3.60 es menor que 7.00: ácida.
+
+**Paso 3. $[\ce{OH-}]$.** $[\ce{OH-}] = \dfrac{K_{\text{w}}}{[\ce{H3O+}]} = \dfrac{1.0 \times 10^{-14}}{2.5 \times 10^{-4}} = 4.0 \times 10^{-11}$ mol/L.
+
+**Paso 4. pOH.** $\text{pOH} = 14.00 - 3.60 = 10.40$.
+
+**Comprobación.** $-\log_{10}(4.0 \times 10^{-11}) = 10.3979$, que da 10.40, y $(2.5 \times 10^{-4})(4.0 \times 10^{-11}) = 1.0 \times 10^{-14}$.
+
+**Respuesta:** $\boxed{\text{pH} = 3.60,\ \text{ácida};\ [\ce{OH-}] = 4.0 \times 10^{-11}\ \text{mol/L};\ \text{pOH} = 10.40}$
+
+## Errores comunes
+
+:::cuidado
+- **Olvidar el signo menos.** $\log_{10}(2.5 \times 10^{-4})$ es $-3.60$; el pH es $+3.60$.
+- **Usar $\ln$.** El pH va con logaritmo en base 10.
+- **Pensar que más pH es más ácido.** Es al revés: más $\ce{H3O+}$ da pH más bajo.
+- **Creer que pH 3 es "el doble de ácido" que pH 6.** Son tres unidades: mil veces más $\ce{H3O+}$.
+- **Usar $\text{pH} + \text{pOH} = 14$ a cualquier temperatura.** Vale a 25 °C; $K_{\text{w}}$ cambia con la temperatura.
+:::
+
+## En la práctica
+
+:::practica
+Los medidores de pH de laboratorio y las tiras de papel indicador miden justamente esta escala. Por eso el pH se informa siempre junto con la temperatura: el agua pura a 50 °C no tiene pH 7.00, aunque sigue siendo neutra, porque $[\ce{H3O+}]$ y $[\ce{OH-}]$ siguen siendo iguales.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+Tres disoluciones a 25 °C tienen pH 7.00, 3.00 y 11.00. Di cuál es ácida, cuál neutra y cuál básica.
+
+:::solucion
+**Paso 1.** pH 7.00 es neutra.
+
+**Paso 2.** pH 3.00 es menor que 7: ácida. pH 11.00 es mayor que 7: básica.
+
+**Comprobación.** Con pH 3.00, $[\ce{H3O+}] = 10^{-3}$ mol/L, mayor que el $10^{-7}$ del agua pura.
+
+**Respuesta:** $\boxed{7.00 \text{ neutra};\ 3.00 \text{ ácida};\ 11.00 \text{ básica}}$
+:::
+
+### Ejercicio 2 (nivel 2)
+
+Una disolución tiene $[\ce{OH-}] = 1.0 \times 10^{-3}$ mol/L a 25 °C. Halla $[\ce{H3O+}]$ y el pH.
+
+:::solucion
+**Paso 1.** $[\ce{H3O+}] = \dfrac{1.0 \times 10^{-14}}{1.0 \times 10^{-3}} = 1.0 \times 10^{-11}$ mol/L.
+
+**Paso 2.** $\text{pH} = -\log_{10}(1.0 \times 10^{-11}) = 11.00$.
+
+**Comprobación.** $\text{pOH} = 3.00$ y $3.00 + 11.00 = 14.00$.
+
+**Respuesta:** $\boxed{[\ce{H3O+}] = 1.0 \times 10^{-11}\ \text{mol/L};\ \text{pH} = 11.00}$
+:::
+
+### Ejercicio 3 (nivel 2)
+
+El agua de lluvia de una zona tiene pH 4.50. Halla su $[\ce{H3O+}]$.
+
+:::solucion
+**Paso 1.** $[\ce{H3O+}] = 10^{-4.50} = 3.162 \times 10^{-5}$ mol/L.
+
+**Paso 2.** El pH vino con dos decimales: la concentración va con dos cifras, $3.2 \times 10^{-5}$ mol/L.
+
+**Comprobación.** $-\log_{10}(3.162 \times 10^{-5}) = 4.500$.
+
+**Respuesta:** $\boxed{[\ce{H3O+}] \approx 3.2 \times 10^{-5}\ \text{mol/L}}$
+:::
+
+### Ejercicio 4 (nivel 2)
+
+Una disolución tiene pOH 3.20 a 25 °C. Halla su pH y su $[\ce{OH-}]$.
+
+:::solucion
+**Paso 1.** $\text{pH} = 14.00 - 3.20 = 10.80$.
+
+**Paso 2.** $[\ce{OH-}] = 10^{-3.20} = 6.310 \times 10^{-4}$, con dos cifras $6.3 \times 10^{-4}$ mol/L.
+
+**Comprobación.** $-\log_{10}(6.310 \times 10^{-4}) = 3.200$.
+
+**Respuesta:** $\boxed{\text{pH} = 10.80;\ [\ce{OH-}] \approx 6.3 \times 10^{-4}\ \text{mol/L}}$
+:::
+
+### Ejercicio 5 (nivel 3)
+
+Una disolución tiene $[\ce{H3O+}] = 4.0 \times 10^{-9}$ mol/L a 25 °C.
+
+a) Halla su pH y di si es ácida o básica.
+
+b) Halla $[\ce{OH-}]$ y el pOH.
+
+c) Otra disolución tiene pH 4.40. ¿Cuántas veces más $\ce{H3O+}$ tiene que la primera?
+
+:::solucion
+**Paso 1 (a).** $\text{pH} = -\log_{10}(4.0 \times 10^{-9}) = 8.3979$, que da 8.40: básica.
+
+**Paso 2 (b).** $[\ce{OH-}] = \dfrac{1.0 \times 10^{-14}}{4.0 \times 10^{-9}} = 2.5 \times 10^{-6}$ mol/L; $\text{pOH} = 14.00 - 8.40 = 5.60$.
+
+**Paso 3 (c).** Las dos difieren en $8.40 - 4.40 = 4.00$ unidades de pH: un factor $10^{4.00} = 1.0 \times 10^{4}$.
+
+**Comprobación.** $-\log_{10}(2.5 \times 10^{-6}) = 5.6021$, que da 5.60. Y $10^{-4.40} = 4.0 \times 10^{-5}$, que dividido entre $4.0 \times 10^{-9}$ da $1.0 \times 10^{4}$.
+
+**Respuesta:** $\boxed{\text{a) } 8.40,\ \text{básica};\ \text{b) } 2.5 \times 10^{-6}\ \text{mol/L},\ \text{pOH} = 5.60;\ \text{c) } 1.0 \times 10^{4} \text{ veces}}$
+:::
+
+## Resumen
+
+- El agua se autoioniza: $K_{\text{w}} = [\ce{H3O+}][\ce{OH-}] = 1.0 \times 10^{-14}$ a 25 °C.
+- $\text{pH} = -\log_{10}[\ce{H3O+}]$, $\text{pOH} = -\log_{10}[\ce{OH-}]$ y $\text{pH} + \text{pOH} = 14.00$.
+- Ácida por debajo de 7.00, neutra en 7.00 y básica por encima, a 25 °C.
+- Cada unidad de pH es un factor de 10 en $[\ce{H3O+}]$.
+- pH con dos decimales; la concentración que sale de un pH, con dos cifras.

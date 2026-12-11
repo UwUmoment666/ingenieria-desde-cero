@@ -1,0 +1,182 @@
+# Disoluciones amortiguadoras
+
+La sangre mantiene su pH casi fijo aunque comas cosas ácidas o hagas ejercicio. Lo logra con una mezcla de un ácido débil y su base conjugada que absorbe lo que llega por los dos lados. Esa mezcla se llama amortiguador, y esta lección da la fórmula para saber qué pH fija y cómo preparar uno.
+
+## La idea
+
+Una **disolución amortiguadora** (también "tampón" o "buffer") contiene un ácido débil y su base conjugada, los dos en cantidades parecidas; por ejemplo $\ce{HA}$ y $\ce{NaA}$. También sirve una base débil con su ácido conjugado.
+
+Cada parte se encarga de un lado:
+
+- Si llega un ácido fuerte, el $\ce{A-}$ lo consume: $\ce{H3O+ + A- -> HA + H2O}$.
+- Si llega una base fuerte, el $\ce{HA}$ la consume: $\ce{OH- + HA -> A- + H2O}$.
+
+En los dos casos, lo que llega se convierte en algo que ya estaba en la mezcla, y el pH cambia poco. Sin el amortiguador, ese mismo ácido o base cambiaría el pH varias unidades.
+
+Un ácido solo no sirve: no tiene con qué consumir un ácido. Una sal sola tampoco: no tiene con qué consumir una base. Hacen falta las dos partes.
+
+:::analogia
+Piensa en un tanque con una llave de entrada y un desagüe que se abren solos. Si cae agua de más, el desagüe la saca; si falta, la llave la repone. El nivel se mueve poco porque hay algo listo para responder en cada dirección.
+:::
+
+## Cómo se escribe
+
+### La ecuación de Henderson-Hasselbalch
+
+Se despeja $[\ce{H3O+}]$ de $K_{\text{a}}$ y se toma $-\log_{10}$:
+
+$$
+[\ce{H3O+}] = K_{\text{a}}\, \frac{[\ce{HA}]}{[\ce{A-}]} \quad\Longrightarrow\quad -\log_{10}[\ce{H3O+}] = -\log_{10} K_{\text{a}} - \log_{10} \frac{[\ce{HA}]}{[\ce{A-}]}
+$$
+
+$$
+\text{pH} = \text{p}K_{\text{a}} + \log_{10} \frac{[\ce{A-}]}{[\ce{HA}]}
+$$
+
+Es la **ecuación de Henderson-Hasselbalch**. Las concentraciones que se ponen son las que se prepararon: la del ácido y la de la sal.
+
+**Condición de uso.** Vale cuando las dos concentraciones son mucho mayores que lo que se ioniza ($x$ de la lección "Efecto del ion común" menos del 5 % de cada una) y el cociente $[\ce{A-}]/[\ce{HA}]$ está entre 0.1 y 10. Fuera de eso, se vuelve a la tabla.
+
+### Lo que dice la ecuación
+
+- Si $[\ce{A-}] = [\ce{HA}]$, el logaritmo es 0 y $\text{pH} = \text{p}K_{\text{a}}$.
+- Más base conjugada, pH mayor que p$K_{\text{a}}$; más ácido, pH menor.
+- Lo que importa es el **cociente**: diluir el amortiguador con agua no cambia el pH (dentro de la condición).
+
+Con una base débil $\ce{B}$ y su ácido conjugado $\ce{BH+}$, se usa la misma ecuación con el p$K_{\text{a}}$ de $\ce{BH+}$, que es $14.00 - \text{p}K_{\text{b}}$:
+
+$$
+\text{pH} = \text{p}K_{\text{a}}(\ce{BH+}) + \log_{10} \frac{[\ce{B}]}{[\ce{BH+}]}
+$$
+
+### Preparar un amortiguador
+
+Para un pH dado: se elige un ácido con p$K_{\text{a}}$ cerca de ese pH y se despeja el cociente,
+
+$$
+\frac{[\ce{A-}]}{[\ce{HA}]} = 10^{\,\text{pH} - \text{p}K_{\text{a}}}
+$$
+
+:::idea
+Un amortiguador tiene un ácido débil y su base conjugada: cada uno consume lo que llega de un lado. Su pH es $\text{pH} = \text{p}K_{\text{a}} + \log_{10}([\ce{A-}]/[\ce{HA}])$, válida si las dos concentraciones son grandes y su cociente está entre 0.1 y 10. Con partes iguales, $\text{pH} = \text{p}K_{\text{a}}$.
+:::
+
+## Ejemplo guiado
+
+**Enunciado.** Supón que el ácido $\ce{HA}$ tiene $K_{\text{a}} = 2.00 \times 10^{-5}$. Halla el pH de un amortiguador con $\ce{HA}$ 0.200 mol/L y $\ce{NaA}$ 0.300 mol/L.
+
+**Paso 1. p$K_{\text{a}}$.** $\text{p}K_{\text{a}} = -\log_{10}(2.00 \times 10^{-5}) = 4.6990$.
+
+**Paso 2. Condición.** El cociente es $\dfrac{0.300}{0.200} = 1.500$, entre 0.1 y 10, y las concentraciones son grandes: vale.
+
+**Paso 3. pH.** $\text{pH} = 4.6990 + \log_{10} 1.500 = 4.6990 + 0.1761 = 4.8751$, que da 4.88.
+
+**Comprobación.** Con la tabla de la lección anterior, $[\ce{H3O+}] = 2.00 \times 10^{-5} \cdot \dfrac{0.200}{0.300} = 1.333 \times 10^{-5}$ y $-\log_{10}(1.333 \times 10^{-5}) = 4.8751$. Y $x$ es mucho menor que 0.200 y 0.300.
+
+**Respuesta:** $\boxed{\text{pH} \approx 4.88}$
+
+## Errores comunes
+
+:::cuidado
+- **Invertir el cociente.** Arriba va la base conjugada, $[\ce{A-}]$; abajo, el ácido.
+- **Usar Henderson-Hasselbalch con un ácido solo o una sal sola.** Uno de los dos sería cero, y la ecuación no vale.
+- **Usar $K_{\text{a}}$ en vez de p$K_{\text{a}}$.** La ecuación lleva el logaritmo.
+- **Con una base débil, usar p$K_{\text{b}}$.** Va el p$K_{\text{a}}$ del ácido conjugado, $14.00 - \text{p}K_{\text{b}}$.
+- **Mezclar un ácido fuerte con su sal.** $\ce{HCl}$ con $\ce{NaCl}$ no amortigua: el $\ce{Cl-}$ no consume ácido.
+:::
+
+## En la práctica
+
+:::practica
+Los medidores de pH se calibran con disoluciones amortiguadoras de pH conocido, normalmente tres, una ácida, una cerca de 7 y una básica. Y casi todos los procesos biológicos, desde la sangre hasta los cultivos de bacterias de una planta de tratamiento de agua, trabajan dentro de un amortiguador.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+¿Cuál de estas mezclas es amortiguadora? a) $\ce{HCl}$ con $\ce{NaCl}$; b) $\ce{HA}$ con $\ce{NaA}$, con $\ce{HA}$ débil; c) $\ce{NaA}$ sola.
+
+:::solucion
+**Paso 1.** a) $\ce{HCl}$ es fuerte y $\ce{Cl-}$ no consume ácido: no.
+
+**Paso 2.** b) Ácido débil con su base conjugada: sí.
+
+**Paso 3.** c) Solo la base conjugada: consume ácido pero no base. No.
+
+**Comprobación.** Solo b) tiene una parte para cada lado.
+
+**Respuesta:** $\boxed{\text{b)}}$
+:::
+
+### Ejercicio 2 (nivel 2)
+
+Con el ácido del ejemplo, halla el pH de un amortiguador con $\ce{HA}$ y $\ce{NaA}$ a 0.150 mol/L cada uno.
+
+:::solucion
+**Paso 1.** El cociente es $\dfrac{0.150}{0.150} = 1$ y $\log_{10} 1 = 0$.
+
+**Paso 2.** $\text{pH} = \text{p}K_{\text{a}} = 4.6990$, que da 4.70.
+
+**Comprobación.** Es el mismo pH que el del ejemplo de "Efecto del ion común", con 0.100 de cada uno: solo importa el cociente.
+
+**Respuesta:** $\boxed{\text{pH} \approx 4.70}$
+:::
+
+### Ejercicio 3 (nivel 2)
+
+Supón que un ácido $\ce{HX}$ tiene $K_{\text{a}} = 1.00 \times 10^{-5}$. Un amortiguador tiene $[\ce{X-}]/[\ce{HX}] = 0.250$. Halla su pH.
+
+:::solucion
+**Paso 1.** $\text{p}K_{\text{a}} = -\log_{10}(1.00 \times 10^{-5}) = 5.00$.
+
+**Paso 2.** $\text{pH} = 5.00 + \log_{10} 0.250 = 5.00 - 0.6021 = 4.3979$, que da 4.40.
+
+**Comprobación.** El cociente es menor que 1 (más ácido que base), y el pH queda por debajo del p$K_{\text{a}}$.
+
+**Respuesta:** $\boxed{\text{pH} \approx 4.40}$
+:::
+
+### Ejercicio 4 (nivel 2)
+
+Supón que la base débil $\ce{B}$ tiene $K_{\text{b}} = 6.00 \times 10^{-5}$. Halla el pH de un amortiguador con $\ce{B}$ 0.100 mol/L y $\ce{BHCl}$ 0.200 mol/L.
+
+:::solucion
+**Paso 1.** $\text{p}K_{\text{b}} = -\log_{10}(6.00 \times 10^{-5}) = 4.22185$; el p$K_{\text{a}}$ de $\ce{BH+}$ es $14.00 - 4.22185 = 9.77815$.
+
+**Paso 2.** $\text{pH} = 9.77815 + \log_{10}\dfrac{0.100}{0.200} = 9.77815 - 0.30103 = 9.47712$, que da 9.48.
+
+**Comprobación.** El ejercicio 3 de "Efecto del ion común" llegó a 9.48 con la misma mezcla, por el camino del pOH.
+
+**Respuesta:** $\boxed{\text{pH} \approx 9.48}$
+:::
+
+### Ejercicio 5 (nivel 3)
+
+Se quiere un amortiguador de pH 5.00 con el ácido $\ce{HA}$ ($K_{\text{a}} = 2.00 \times 10^{-5}$). Se tienen 0.100 mol de $\ce{HA}$ en 1.00 L.
+
+a) ¿Qué cociente $[\ce{A-}]/[\ce{HA}]$ hace falta?
+
+b) ¿Cuántos moles de $\ce{NaA}$ hay que disolver?
+
+c) Supón que la masa molar de $\ce{NaA}$ es 100.0 g/mol. ¿Cuántos gramos son?
+
+:::solucion
+**Paso 1 (a).** $\dfrac{[\ce{A-}]}{[\ce{HA}]} = 10^{\,5.00 - 4.6990} = 10^{0.3010} = 2.00$.
+
+**Paso 2 (b).** En el mismo volumen, el cociente de concentraciones es el de moles: $0.100 \cdot 2.00 = 0.200$ mol de $\ce{NaA}$.
+
+**Paso 3 (c).** $0.200 \cdot 100.0 = 20.0$ g.
+
+**Comprobación.** $4.6990 + \log_{10}\dfrac{0.200}{0.100} = 4.6990 + 0.3010 = 5.00$. El cociente 2.00 está entre 0.1 y 10.
+
+**Respuesta:** $\boxed{\text{a) } 2.00;\ \text{b) } 0.200\ \text{mol};\ \text{c) } 20.0\ \text{g}}$
+:::
+
+## Resumen
+
+- Un amortiguador tiene un ácido débil y su base conjugada (o una base débil y su ácido conjugado), en cantidades parecidas.
+- La base conjugada consume el ácido que llega y el ácido consume la base.
+- Henderson-Hasselbalch: $\text{pH} = \text{p}K_{\text{a}} + \log_{10}([\ce{A-}]/[\ce{HA}])$, si las concentraciones son grandes y el cociente está entre 0.1 y 10.
+- Con partes iguales, $\text{pH} = \text{p}K_{\text{a}}$; solo importa el cociente.
+- Para preparar uno: cociente $= 10^{\,\text{pH} - \text{p}K_{\text{a}}}$.

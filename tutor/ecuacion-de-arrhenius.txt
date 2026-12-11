@@ -1,0 +1,178 @@
+# Energía de activación y ecuación de Arrhenius
+
+En la lección "Factores que influyen en la velocidad" viste que al calentar una reacción va más rápido, porque más choques superan la energía de activación. Ahora toca ponerle número: ¿cuánto más rápido va con 10 °C más? La respuesta la da una fórmula que une la constante de velocidad, la temperatura y la energía de activación.
+
+## La idea
+
+La constante de velocidad $k$ no depende de las concentraciones, pero sí de la temperatura. Sube con ella, y sube rápido: en muchas reacciones, 10 °C más casi duplican $k$.
+
+La razón es la energía de activación. A una temperatura dada, solo una fracción pequeña de los choques trae energía suficiente. Esa fracción crece muy rápido al calentar, y crece más rápido cuanto mayor es $E_{\text{a}}$. Por eso una reacción con una loma alta es lenta y, a la vez, muy sensible a la temperatura.
+
+La **ecuación de Arrhenius** junta todo eso. Tiene la misma forma que la ecuación de Clausius-Clapeyron de la presión de vapor (Unidad 2): un logaritmo que es una recta contra $1/T$, y una forma para dos temperaturas.
+
+:::analogia
+Piensa en un grupo de corredores que intenta saltar una valla. Si la valla es baja, casi todos pasan, y que hagan un poco de calentamiento cambia poco. Si es alta, solo los mejores pasan, y un buen calentamiento puede duplicar cuántos lo logran. La valla es la energía de activación; el calentamiento, la temperatura.
+:::
+
+## Cómo se escribe
+
+### Ecuación de Arrhenius
+
+$$ k = A\,e^{-E_{\text{a}}/RT} $$
+
+- $k$: constante de velocidad.
+- $A$: **factor de frecuencia**, con las mismas unidades que $k$. Tiene que ver con cuántos choques hay y con la orientación.
+- $E_{\text{a}}$: energía de activación, en J/mol dentro de la fórmula (se da en kJ/mol y se multiplica por 1000).
+- $R = 8.314$ J/(mol·K).
+- $T$: temperatura en K, con el paso escrito: $25\ ^\circ\text{C} + 273.15 = 298.15\ \text{K}$.
+
+No confundas el factor de frecuencia $A$ con la especie A de la reacción, que va en letra recta: $[\ce{A}]$.
+
+### La recta
+
+Tomando logaritmo natural:
+
+$$ \ln k = -\frac{E_{\text{a}}}{R}\cdot\frac{1}{T} + \ln A $$
+
+Al graficar $\ln k$ contra $1/T$ sale una recta de pendiente $-E_{\text{a}}/R$. Así se mide $E_{\text{a}}$: se mide $k$ a varias temperaturas y $E_{\text{a}} = -R \cdot \text{pendiente}$.
+
+### Forma de dos temperaturas
+
+Con $k_1$ a $T_1$ y $k_2$ a $T_2$:
+
+$$ \ln\frac{k_2}{k_1} = \frac{E_{\text{a}}}{R}\left(\frac{1}{T_1} - \frac{1}{T_2}\right) $$
+
+Es la misma cuenta que Clausius-Clapeyron, con $k$ en lugar de la presión de vapor y $E_{\text{a}}$ en lugar de $\Delta H_{\text{vap}}$.
+
+Un catalizador baja $E_{\text{a}}$; si $A$ no cambia, $k$ sube por el factor $e^{(E_{\text{a,sin}} - E_{\text{a,con}})/RT}$. Muchas reacciones ocurren en varios pasos, el mecanismo de reacción, que este curso no estudia.
+
+![Recta de ln k contra 1/T](fig-ecuacion-de-arrhenius-01.svg)
+<!-- FIGURA:
+Tipo: gráfica de datos, ancho 340.
+Elementos: eje horizontal "1/T (1/K)" de 0.00290 a 0.00350 con marcas cada 0.00010; eje vertical "ln k" de −9.00 a −5.00 con marcas cada 1.00, sin unidad. Tres puntos como círculos pequeños rellenos y una recta continua que baja de izquierda a derecha pasando por ellos. Datos inventados del ejercicio 4.
+Valores: puntos en (0.00300, −6.00), (0.00320, −7.20) y (0.00340, −8.40).
+Flechas: ninguna.
+Etiquetas: "pendiente = −Ea/R" junto a la recta; el valor de cada punto junto a él.
+-->
+
+:::idea
+$k = A\,e^{-E_{\text{a}}/RT}$: la constante de velocidad crece con la temperatura, y más cuanto mayor es $E_{\text{a}}$. La recta de $\ln k$ contra $1/T$ tiene pendiente $-E_{\text{a}}/R$, y la forma de dos temperaturas es $\ln(k_2/k_1) = (E_{\text{a}}/R)(1/T_1 - 1/T_2)$.
+:::
+
+## Ejemplo guiado
+
+**Enunciado.** Supón que una reacción tiene $E_{\text{a}} = 50.0$ kJ/mol y $k = 1.00 \times 10^{-3}$ 1/s a 25 °C. ¿Cuánto vale $k$ a 35 °C?
+
+**Paso 1. Temperaturas.** $T_1 = 298.15$ K y $T_2 = 35 + 273.15 = 308.15$ K.
+
+**Paso 2. Paréntesis.** $\dfrac{1}{298.15} - \dfrac{1}{308.15} = 3.3540 \times 10^{-3} - 3.2452 \times 10^{-3} = 1.0885 \times 10^{-4}$ 1/K.
+
+**Paso 3. Logaritmo.** $\ln\dfrac{k_2}{k_1} = \dfrac{5.00 \times 10^4}{8.314} \cdot 1.0885 \times 10^{-4} = 6014 \cdot 1.0885 \times 10^{-4} = 0.6546$.
+
+**Paso 4. Despejar.** $\dfrac{k_2}{k_1} = e^{0.6546} = 1.924$, así que $k_2 = 1.924 \times 10^{-3}$ 1/s.
+
+**Comprobación.** Con 10 °C más, $k$ casi se duplica, como en muchas reacciones con energías de activación de unos 50 kJ/mol. Y $k_2 > k_1$, como debe ser al calentar.
+
+**Respuesta:** $\boxed{k \approx 1.92 \times 10^{-3}\ \text{1/s}}$
+
+## Errores comunes
+
+:::cuidado
+- **Usar °C.** En Arrhenius la temperatura va siempre en K.
+- **Mezclar kJ y J.** Con $R = 8.314$ J/(mol·K), $E_{\text{a}}$ va en J/mol.
+- **Invertir el orden.** En la forma de dos temperaturas, $k_2$ va con $T_2$; si los cambias, el signo sale al revés.
+- **Restar temperaturas en lugar de inversos.** El paréntesis es $1/T_1 - 1/T_2$, no $T_2 - T_1$.
+- **Confundir $A$ con la especie A.** El factor de frecuencia es una constante de la reacción.
+:::
+
+## En la práctica
+
+:::practica
+La regla de cocina de que "con 10 grados más todo va el doble de rápido" es esta ecuación con una energía de activación típica, y solo es aproximada. Las enzimas de tu cuerpo bajan tanto la energía de activación que reacciones que serían lentísimas a 37 °C ocurren en segundos. Y una fiebre de unos pocos grados acelera de forma notable muchas reacciones del cuerpo, por la misma razón.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+Dos reacciones tienen el mismo factor de frecuencia y están a la misma temperatura, pero una tiene mayor energía de activación. ¿Cuál tiene mayor $k$?
+
+:::solucion
+**Paso 1.** En $k = A\,e^{-E_{\text{a}}/RT}$, una $E_{\text{a}}$ mayor hace más negativo el exponente.
+
+**Paso 2.** La exponencial de un número más negativo es más pequeña: $k$ es menor.
+
+**Comprobación.** Con la teoría de colisiones: con una loma más alta, menos choques la superan y la reacción va más despacio.
+
+**Respuesta:** $\boxed{\text{la de menor } E_{\text{a}}}$
+:::
+
+### Ejercicio 2 (nivel 2)
+
+Supón que una reacción tiene $k = 2.00 \times 10^{-4}$ 1/s a 300 K y $8.00 \times 10^{-4}$ 1/s a 320 K. ¿Cuánto vale $E_{\text{a}}$?
+
+:::solucion
+**Paso 1. Logaritmo.** $\ln\dfrac{8.00 \times 10^{-4}}{2.00 \times 10^{-4}} = \ln 4 = 1.3863$.
+
+**Paso 2. Paréntesis.** $\dfrac{1}{300} - \dfrac{1}{320} = 2.0833 \times 10^{-4}$ 1/K.
+
+**Paso 3. Despejar.** $E_{\text{a}} = \dfrac{R \ln(k_2/k_1)}{1/T_1 - 1/T_2} = \dfrac{8.314 \cdot 1.3863}{2.0833 \times 10^{-4}} = 5.532 \times 10^4$ J/mol.
+
+**Comprobación.** $\dfrac{5.532 \times 10^4}{8.314} \cdot 2.0833 \times 10^{-4} = 1.386$, y $e^{1.386} = 4.00$.
+
+**Respuesta:** $\boxed{E_{\text{a}} \approx 55.3\ \text{kJ/mol}}$
+:::
+
+### Ejercicio 3 (nivel 2)
+
+Con los datos del ejemplo ($E_{\text{a}} = 50.0$ kJ/mol y $k = 1.00 \times 10^{-3}$ 1/s a 25 °C), ¿cuánto vale el factor de frecuencia $A$?
+
+:::solucion
+**Paso 1. Despejar.** $A = k\,e^{E_{\text{a}}/RT}$.
+
+**Paso 2. Exponente.** $\dfrac{E_{\text{a}}}{RT} = \dfrac{5.00 \times 10^4}{8.314 \cdot 298.15} = 20.171$.
+
+**Paso 3.** $A = 1.00 \times 10^{-3} \cdot e^{20.171} = 1.00 \times 10^{-3} \cdot 5.756 \times 10^{8} = 5.756 \times 10^{5}$ 1/s.
+
+**Comprobación.** $A\,e^{-20.171} = 5.756 \times 10^{5} \cdot 1.737 \times 10^{-9} = 1.00 \times 10^{-3}$ 1/s.
+
+**Respuesta:** $\boxed{A \approx 5.76 \times 10^{5}\ \text{1/s}}$
+:::
+
+### Ejercicio 4 (nivel 2)
+
+La figura muestra $\ln k$ contra $1/T$ para una reacción (datos inventados), con los puntos $(0.00300,\ -6.00)$ y $(0.00340,\ -8.40)$. ¿Cuánto vale $E_{\text{a}}$?
+
+:::solucion
+**Paso 1. Pendiente.** $\dfrac{-8.40 - (-6.00)}{0.00340 - 0.00300} = \dfrac{-2.40}{4.0 \times 10^{-4}} = -6000$ K.
+
+**Paso 2.** $E_{\text{a}} = -R \cdot \text{pendiente} = 8.314 \cdot 6000 = 4.988 \times 10^4$ J/mol.
+
+**Comprobación.** El punto del medio, $(0.00320,\ -7.20)$, cae en la misma recta: $-6.00 - 6000 \cdot 0.00020 = -7.20$.
+
+**Respuesta:** $\boxed{E_{\text{a}} \approx 49.9\ \text{kJ/mol}}$
+:::
+
+### Ejercicio 5 (nivel 3)
+
+Supón que un catalizador baja la energía de activación de una reacción de 80.0 a 60.0 kJ/mol a 25 °C, sin cambiar $A$. ¿Por cuánto se multiplica $k$?
+
+:::solucion
+**Paso 1. Cociente.** $\dfrac{k_{\text{con}}}{k_{\text{sin}}} = \dfrac{A\,e^{-6.00 \times 10^4/RT}}{A\,e^{-8.00 \times 10^4/RT}} = e^{(8.00 \times 10^4 - 6.00 \times 10^4)/RT}$.
+
+**Paso 2. Exponente.** $\dfrac{2.00 \times 10^4}{8.314 \cdot 298.15} = 8.0684$.
+
+**Paso 3.** $e^{8.0684} = 3192$.
+
+**Comprobación.** Bajar 20 kJ/mol es bajar $8.0684$ en el exponente; $\ln 3192 = 8.068$.
+
+**Respuesta:** $\boxed{k \text{ se multiplica por unas } 3.19 \times 10^{3}}$
+:::
+
+## Resumen
+
+- $k = A\,e^{-E_{\text{a}}/RT}$, con $T$ en K y $E_{\text{a}}$ en J/mol.
+- $\ln k$ contra $1/T$ es una recta de pendiente $-E_{\text{a}}/R$.
+- Dos temperaturas: $\ln(k_2/k_1) = (E_{\text{a}}/R)(1/T_1 - 1/T_2)$, la forma de Clausius-Clapeyron.
+- Cuanto mayor $E_{\text{a}}$, más lenta la reacción y más sensible a la temperatura.
+- Un catalizador baja $E_{\text{a}}$ y multiplica $k$.

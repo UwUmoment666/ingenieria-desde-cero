@@ -1,0 +1,173 @@
+# Reacciones de segundo orden y de orden cero
+
+En la lección anterior, una reacción de primer orden daba una recta al graficar $\ln[\ce{A}]$ contra el tiempo. Las de segundo orden y las de orden cero también tienen su recta, pero con otra cosa en el eje vertical. Eso da una forma rápida de saber el orden de una reacción a partir de una tabla de datos.
+
+## La idea
+
+Cuando la velocidad depende solo de un reactivo A, hay tres casos comunes:
+
+- **Orden cero**, $v = k$: la velocidad no depende de cuánto A queda. A se gasta siempre al mismo ritmo, como una vela que se consume la misma cantidad cada hora.
+- **Primer orden**, $v = k[\ce{A}]$: se gasta la misma fracción en tiempos iguales (lección anterior).
+- **Segundo orden**, $v = k[\ce{A}]^2$: cuando queda poco A, la velocidad cae mucho, porque va con el cuadrado. La reacción se va haciendo cada vez más lenta, más que una de primer orden.
+
+Cada caso tiene su fórmula de concentración contra tiempo, y en cada uno una gráfica distinta da una recta. Para saber el orden, se prueban las tres gráficas con los datos y se ve cuál es recta.
+
+:::analogia
+Piensa en tres maneras de gastar un sueldo. Con orden cero, gastas la misma cantidad cada día, hasta que no queda nada. Con primer orden, gastas cada día la misma fracción de lo que te queda. Con segundo orden, mientras más tienes más rápido gastas, y cuando queda poco te vuelves muy ahorrativo: el dinero dura mucho más.
+:::
+
+## Cómo se escribe
+
+### Segundo orden
+
+$$ \frac{1}{[\ce{A}]_t} = kt + \frac{1}{[\ce{A}]_0} \qquad t_{1/2} = \frac{1}{k[\ce{A}]_0} $$
+
+$k$ va en L/(mol·s). La gráfica de $1/[\ce{A}]$ contra $t$ es una recta de pendiente $k$. La vida media depende de $[\ce{A}]_0$: cada vida media dura el doble que la anterior.
+
+### Orden cero
+
+$$ [\ce{A}]_t = -kt + [\ce{A}]_0 \qquad t_{1/2} = \frac{[\ce{A}]_0}{2k} $$
+
+$k$ va en mol/(L·s). La gráfica de $[\ce{A}]$ contra $t$ es una recta de pendiente $-k$. La fórmula vale hasta que A se acaba; después $[\ce{A}] = 0$.
+
+### Qué gráfica da recta
+
+- $[\ce{A}]$ contra $t$ recta: orden cero, pendiente $-k$.
+- $\ln[\ce{A}]$ contra $t$ recta: primer orden, pendiente $-k$.
+- $1/[\ce{A}]$ contra $t$ recta: segundo orden, pendiente $k$.
+
+Con una tabla, basta ver en cuál de las tres columnas el cambio es el mismo en intervalos de tiempo iguales.
+
+![Las tres gráficas para una reacción de segundo orden](fig-reacciones-de-segundo-orden-y-de-orden-cero-01.svg)
+<!-- FIGURA:
+Tipo: gráfica de datos, tres paneles lado a lado, ancho 520.
+Elementos: los tres paneles con eje horizontal "t (s)" de 0 a 30 con marcas cada 10. Panel 1: eje vertical "[A] (mol/L)" de 0 a 0.250; cuatro puntos unidos por una curva que baja cada vez más despacio. Panel 2: eje vertical "ln [A]" de −3.200 a −1.400, sin unidad; cuatro puntos unidos por una curva que baja cada vez más despacio. Panel 3: eje vertical "1/[A] (L/mol)" de 0 a 25; cuatro puntos y una recta continua que pasa por ellos. Datos inventados del ejercicio 3.
+Valores: panel 1: (0, 0.200), (10, 0.100), (20, 0.0667), (30, 0.0500). Panel 2: (0, −1.609), (10, −2.303), (20, −2.708), (30, −2.996). Panel 3: (0, 5.00), (10, 10.0), (20, 15.0), (30, 20.0).
+Flechas: ninguna.
+Etiquetas: encima de cada panel, "[A] contra t", "ln [A] contra t" y "1/[A] contra t"; en el panel 3, "recta: segundo orden".
+-->
+
+:::idea
+Segundo orden: $1/[\ce{A}]_t = kt + 1/[\ce{A}]_0$ y $t_{1/2} = 1/(k[\ce{A}]_0)$. Orden cero: $[\ce{A}]_t = -kt + [\ce{A}]_0$ y $t_{1/2} = [\ce{A}]_0/(2k)$. El orden es el de la gráfica que da recta: $[\ce{A}]$, $\ln[\ce{A}]$ o $1/[\ce{A}]$ contra $t$.
+:::
+
+## Ejemplo guiado
+
+**Enunciado.** Supón que una reacción de segundo orden tiene $k = 0.500$ L/(mol·s) y $[\ce{A}]_0 = 0.200$ mol/L. ¿Cuánto A queda a los 30.0 s? ¿Cuál es su primera vida media?
+
+**Paso 1. Inverso inicial.** $\dfrac{1}{0.200} = 5.00$ L/mol.
+
+**Paso 2. Fórmula.** $\dfrac{1}{[\ce{A}]_t} = (0.500)(30.0) + 5.00 = 15.0 + 5.00 = 20.0$ L/mol.
+
+**Paso 3. Despejar.** $[\ce{A}]_t = \dfrac{1}{20.0} = 0.0500$ mol/L.
+
+**Paso 4. Vida media.** $t_{1/2} = \dfrac{1}{(0.500)(0.200)} = 10.0$ s.
+
+**Comprobación.** En 30.0 s, una reacción de primer orden con la misma primera vida media habría pasado tres vidas medias y dejado $0.200/8 = 0.0250$ mol/L. Aquí queda 0.0500, más: el segundo orden se frena más.
+
+**Respuesta:** $\boxed{[\ce{A}] = 0.0500\ \text{mol/L};\ t_{1/2} = 10.0\ \text{s}}$
+
+## Errores comunes
+
+:::cuidado
+- **Usar la vida media de primer orden en otro orden.** Cada orden tiene la suya, y solo la de primer orden no depende de $[\ce{A}]_0$.
+- **Olvidar invertir al final.** La fórmula de segundo orden da $1/[\ce{A}]_t$, no $[\ce{A}]_t$.
+- **Signos.** En segundo orden la pendiente es $+k$ (el inverso crece); en orden cero y en primer orden es $-k$.
+- **Concentraciones negativas.** En orden cero, si $-kt + [\ce{A}]_0$ sale negativo, A ya se acabó: queda 0.
+- **Decidir el orden con dos puntos.** Por dos puntos pasa una recta siempre; hacen falta al menos tres.
+:::
+
+## En la práctica
+
+:::practica
+Las reacciones de orden cero aparecen cuando algo limita la velocidad aparte del reactivo: por ejemplo, una reacción sobre la superficie de un catalizador sólido que ya está completamente ocupada. Por eso el cuerpo elimina el alcohol a un ritmo casi constante, en lugar de la mitad cada cierto tiempo: las enzimas que lo procesan trabajan a su máximo. Para muchas reacciones entre dos moléculas iguales, como la unión de dos moléculas de un gas, la ley es de segundo orden.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+Supón que una reacción de orden cero tiene $k = 2.00 \times 10^{-3}$ mol/(L·s) y $[\ce{A}]_0 = 0.500$ mol/L. ¿Cuánto A queda a los 100 s?
+
+:::solucion
+**Paso 1.** $[\ce{A}]_t = -(2.00 \times 10^{-3})(100) + 0.500 = -0.200 + 0.500 = 0.300$ mol/L.
+
+**Comprobación.** En orden cero se gasta lo mismo cada segundo: $2.00 \times 10^{-3}$ mol/L por segundo durante 100 s son 0.200 mol/L.
+
+**Respuesta:** $\boxed{[\ce{A}] = 0.300\ \text{mol/L}}$
+:::
+
+### Ejercicio 2 (nivel 2)
+
+Con la reacción del ejemplo ($k = 0.500$ L/(mol·s), $[\ce{A}]_0 = 0.200$ mol/L), ¿cuánto tarda $[\ce{A}]$ en bajar de 0.200 a 0.100 mol/L? ¿Y de 0.100 a 0.0500?
+
+:::solucion
+**Paso 1. Primera mitad.** $t_{1/2} = \dfrac{1}{(0.500)(0.200)} = 10.0$ s.
+
+**Paso 2. Segunda mitad.** Ahora la concentración de partida es 0.100: $t_{1/2} = \dfrac{1}{(0.500)(0.100)} = 20.0$ s.
+
+**Comprobación.** Con la fórmula: $\dfrac{1}{0.0500} = 20.0 = 0.500\,t + 5.00$ da $t = 30.0$ s en total, y $10.0 + 20.0 = 30.0$ s.
+
+**Respuesta:** $\boxed{10.0\ \text{s y } 20.0\ \text{s}}$
+:::
+
+### Ejercicio 3 (nivel 2)
+
+La tabla da la concentración de A a varios tiempos (datos inventados). ¿De qué orden es la reacción? ¿Cuánto vale $k$?
+
+| $t$ (s) | $[\ce{A}]$ (mol/L) |
+|---|---|
+| 0 | 0.200 |
+| 10 | 0.100 |
+| 20 | 0.0667 |
+| 30 | 0.0500 |
+
+:::solucion
+**Paso 1. $[\ce{A}]$.** Baja 0.100, 0.0333 y 0.0167 cada 10 s: no es recta, no es orden cero.
+
+**Paso 2. $\ln[\ce{A}]$.** −1.609, −2.303, −2.708 y −2.996: baja 0.694, 0.405 y 0.288. No es recta, no es primer orden.
+
+**Paso 3. $1/[\ce{A}]$.** 5.00, 10.0, 15.0 y 20.0 L/mol ($1/0.0667 = 14.99$, que es 15.0 salvo el redondeo de la tabla): sube 5.0 cada 10 s. Es recta: segundo orden.
+
+**Paso 4. Pendiente.** $k = \dfrac{20.0 - 5.00}{30 - 0} = 0.500$ L/(mol·s).
+
+**Comprobación.** Es la reacción del ejemplo: $k = 0.500$ L/(mol·s) y $[\ce{A}]_0 = 0.200$ mol/L dan 0.0500 mol/L a los 30 s.
+
+**Respuesta:** $\boxed{\text{segundo orden};\ k = 0.500\ \text{L/(mol}\cdot\text{s)}}$
+:::
+
+### Ejercicio 4 (nivel 2)
+
+¿Cuál es la vida media de la reacción del ejercicio 1? ¿A qué tiempo se acaba A?
+
+:::solucion
+**Paso 1. Vida media.** $t_{1/2} = \dfrac{0.500}{2 \cdot 2.00 \times 10^{-3}} = 125$ s.
+
+**Paso 2. Fin.** $[\ce{A}]_t = 0$ cuando $kt = [\ce{A}]_0$: $t = \dfrac{0.500}{2.00 \times 10^{-3}} = 250$ s.
+
+**Comprobación.** En orden cero, gastar la segunda mitad tarda lo mismo que la primera: 125 + 125 = 250 s.
+
+**Respuesta:** $\boxed{t_{1/2} = 125\ \text{s};\ \text{se acaba a los } 250\ \text{s}}$
+:::
+
+### Ejercicio 5 (nivel 3)
+
+Tres reacciones, una de orden cero, una de primer orden y una de segundo orden, empiezan con $[\ce{A}]_0 = 1.00$ mol/L y tienen la misma primera vida media, 50 s. ¿Cuánto A queda en cada una a los 100 s?
+
+:::solucion
+**Paso 1. Orden cero.** $k = \dfrac{[\ce{A}]_0}{2t_{1/2}} = \dfrac{1.00}{100} = 0.0100$ mol/(L·s). $[\ce{A}] = -0.0100 \cdot 100 + 1.00 = 0$: se acabó justo a los 100 s.
+
+**Paso 2. Primer orden.** 100 s son dos vidas medias: queda $\dfrac{1}{4}$, 0.250 mol/L.
+
+**Paso 3. Segundo orden.** $k = \dfrac{1}{t_{1/2}[\ce{A}]_0} = \dfrac{1}{50 \cdot 1.00} = 0.0200$ L/(mol·s). $\dfrac{1}{[\ce{A}]} = 0.0200 \cdot 100 + 1.00 = 3.00$, $[\ce{A}] = 0.333$ mol/L.
+
+**Comprobación.** En segundo orden la segunda vida media dura el doble, 100 s: a los 100 s todavía no llegó a 0.250, y queda 0.333.
+
+**Respuesta:** $\boxed{0;\ 0.250;\ 0.333\ \text{mol/L}}$
+:::
+
+## Resumen
+
+- Segundo orden: $1/[\ce{A}]_t = kt + 1/[\ce{A}]_0$, $t_{1/2} = 1/(k[\ce{A}]_0)$, y cada vida media dura el doble que la anterior.
+- Orden cero: $[\ce{A}]_t = -kt + [\ce{A}]_0$, $t_{1/2} = [\ce{A}]_0/(2k)$, y A se gasta al mismo ritmo hasta acabarse.
+- El orden se decide con la gráfica que da recta: $[\ce{A}]$, $\ln[\ce{A}]$ o $1/[\ce{A}]$ contra $t$.

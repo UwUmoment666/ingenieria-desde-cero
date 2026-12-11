@@ -1,0 +1,181 @@
+# Calcular concentraciones de equilibrio
+
+Saber $K$ sirve de poco si no puedes responder la pregunta práctica: si pongo tanto de esto, ¿cuánto de cada cosa habrá al final? Esta lección da un método fijo para responderla, con una tabla de tres filas, y también el camino contrario: hallar $K$ cuando se mide una sola concentración.
+
+## La idea
+
+Las concentraciones de todas las especies no cambian por separado: están atadas por la ecuación. Si se gastan $x$ mol/L de A en $\ce{A <=> 2B}$, se forman $2x$ mol/L de B. Por eso basta con una sola incógnita, $x$, para escribir todas las concentraciones de equilibrio.
+
+El método ordena eso en una tabla de tres filas:
+
+- **Inicio**: las concentraciones que se pusieron.
+- **Cambio**: lo que cambia cada una, en función de $x$ y con los coeficientes; negativo para lo que se gasta y positivo para lo que se forma.
+- **Equilibrio**: inicio más cambio.
+
+Muchos libros la llaman **tabla ICE**, por las iniciales en inglés. Con las expresiones de la fila de equilibrio se arma la ecuación de $K$ y se despeja $x$.
+
+:::analogia
+Piensa en las cuentas de un negocio que solo intercambia: cada kilo de café que vende entra como dinero en caja a un precio fijo. No necesitas anotar por separado cuánto bajó el café y cuánto subió la caja: con saber cuántos kilos vendiste ($x$) tienes las dos cosas. En la tabla, los coeficientes son el precio fijo que ata todas las columnas a $x$.
+:::
+
+## Cómo se escribe
+
+### La tabla
+
+Para $\ce{A(g) <=> 2B(g)}$, con $[\ce{A}]_0 = 0.200$ mol/L y nada de B:
+
+$$
+\begin{array}{l|cc}
+ & [\ce{A}] & [\ce{B}] \\
+\hline
+\text{inicio} & 0.200 & 0 \\
+\text{cambio} & -x & +2x \\
+\text{equilibrio} & 0.200 - x & 2x
+\end{array}
+$$
+
+### Resolver para $x$
+
+1. Escribe $K$ con la fila de equilibrio.
+2. Si sale una ecuación cuadrática, pasa todo a un lado, igualado a cero, escribe sus tres coeficientes (el de $x^2$, el de $x$ y el número solo) y usa la fórmula general (lección "Factorizar y racionalizar").
+3. De las dos raíces, quédate con la que deja **todas** las concentraciones positivas.
+4. Comprueba sustituyendo en $K$.
+
+### La aproximación de $x$ pequeña
+
+Si $K$ es muy pequeña, casi no reacciona nada y $x$ es mucho menor que la concentración inicial. Entonces $0.100 - x \approx 0.100$ y la ecuación se simplifica. La aproximación se acepta solo si $x$ sale **menor que el 5 %** de la concentración inicial, y esa cuenta se hace siempre. Si no se cumple, se resuelve con la fórmula general.
+
+:::idea
+La tabla de inicio, cambio y equilibrio escribe todas las concentraciones con una sola incógnita $x$, ligada por los coeficientes. Con la fila de equilibrio se arma $K$ y se despeja $x$: con la fórmula general, quedándose con la raíz que deja todo positivo, o con la aproximación de $x$ pequeña si $x$ es menos del 5 % de lo inicial.
+:::
+
+## Ejemplo guiado
+
+**Enunciado.** Supón que para $\ce{A(g) <=> 2B(g)}$, $K_{\text{c}} = 0.360$. Se empieza con $[\ce{A}]_0 = 0.200$ mol/L y nada de B. ¿Cuáles son las concentraciones de equilibrio?
+
+**Paso 1. Tabla.** La de arriba: en el equilibrio, $[\ce{A}] = 0.200 - x$ y $[\ce{B}] = 2x$.
+
+**Paso 2. Ecuación.** $\dfrac{(2x)^2}{0.200 - x} = 0.360$, o sea $4x^2 = 0.0720 - 0.360x$.
+
+**Paso 3. Forma general.** $4x^2 + 0.360x - 0.0720 = 0$: coeficientes 4, 0.360 y −0.0720.
+
+**Paso 4. Fórmula general.** $x = \dfrac{-0.360 \pm \sqrt{0.360^2 + 4 \cdot 4 \cdot 0.0720}}{2 \cdot 4} = \dfrac{-0.360 \pm \sqrt{1.282}}{8} = \dfrac{-0.360 \pm 1.1321}{8}$.
+
+**Paso 5. Raíz con sentido.** Con el signo menos, $x$ sale negativo y $[\ce{B}] = 2x$ también: se descarta. Con el más: $x = 0.09651$.
+
+**Paso 6. Concentraciones.** $[\ce{A}] = 0.200 - 0.09651 = 0.10349$ mol/L; $[\ce{B}] = 2 \cdot 0.09651 = 0.1930$ mol/L.
+
+**Comprobación.** $\dfrac{0.1930^2}{0.1035} = \dfrac{0.03725}{0.1035} = 0.3599 \approx 0.360$.
+
+**Respuesta:** $\boxed{[\ce{A}] \approx 0.103\ \text{mol/L};\ [\ce{B}] \approx 0.193\ \text{mol/L}}$
+
+## Errores comunes
+
+:::cuidado
+- **Olvidar los coeficientes en la fila de cambio.** En $\ce{A <=> 2B}$, B cambia $2x$, no $x$.
+- **Usar concentraciones iniciales en $K$.** Se usa la fila de equilibrio.
+- **Quedarse con cualquier raíz.** La buena deja todas las concentraciones positivas.
+- **Aproximar sin comprobar.** La regla del 5 % se revisa siempre al final.
+- **Trabajar con moles.** La tabla va en mol/L: divide entre el volumen primero.
+:::
+
+## En la práctica
+
+:::practica
+Este es el cálculo central de toda la Unidad 6: el pH de un ácido débil sale de una tabla de inicio, cambio y equilibrio con la aproximación de $x$ pequeña. En los exámenes, la tabla bien armada suele valer buena parte del puntaje aunque después falle la cuenta, así que conviene escribirla siempre.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+Para $\ce{A(g) + B(g) <=> C(g)}$ se ponen 0.200 mol/L de A y de B, y nada de C. En el equilibrio se mide $[\ce{C}] = 0.0800$ mol/L. Halla $K_{\text{c}}$.
+
+:::solucion
+**Paso 1. Tabla.** C cambia $+x$ con $x = 0.0800$; A y B cambian $-0.0800$ cada uno.
+
+**Paso 2. Equilibrio.** $[\ce{A}] = [\ce{B}] = 0.200 - 0.0800 = 0.120$ mol/L; $[\ce{C}] = 0.0800$ mol/L.
+
+**Paso 3.** $K_{\text{c}} = \dfrac{0.0800}{0.120 \cdot 0.120} = \dfrac{0.0800}{0.01440} = 5.556$.
+
+**Comprobación.** $5.556 \cdot 0.01440 = 0.0800$.
+
+**Respuesta:** $\boxed{K_{\text{c}} \approx 5.56}$
+:::
+
+### Ejercicio 2 (nivel 2)
+
+Supón que para $\ce{A(g) <=> B(g)}$, $K_{\text{c}} = 4.00$. Se empieza con $[\ce{A}]_0 = 1.00$ mol/L. Halla las concentraciones de equilibrio.
+
+:::solucion
+**Paso 1. Equilibrio.** $[\ce{A}] = 1.00 - x$ y $[\ce{B}] = x$.
+
+**Paso 2.** $\dfrac{x}{1.00 - x} = 4.00$, así que $x = 4.00 - 4.00x$ y $5.00x = 4.00$.
+
+**Paso 3.** $x = 0.800$: $[\ce{A}] = 0.200$ mol/L y $[\ce{B}] = 0.800$ mol/L.
+
+**Comprobación.** $0.800/0.200 = 4.00$.
+
+**Respuesta:** $\boxed{[\ce{A}] = 0.200;\ [\ce{B}] = 0.800\ \text{mol/L}}$
+:::
+
+### Ejercicio 3 (nivel 2)
+
+Supón que para $\ce{A2(g) + B2(g) <=> 2AB(g)}$, $K_{\text{c}} = 49.0$. Se empieza con 0.100 mol/L de $\ce{A2}$ y de $\ce{B2}$, sin AB. Halla las concentraciones de equilibrio.
+
+:::solucion
+**Paso 1. Equilibrio.** $[\ce{A2}] = [\ce{B2}] = 0.100 - x$ y $[\ce{AB}] = 2x$.
+
+**Paso 2.** $\dfrac{(2x)^2}{(0.100 - x)^2} = 49.0$. Los dos lados son cuadrados: se saca raíz, $\dfrac{2x}{0.100 - x} = 7.00$.
+
+**Paso 3.** $2x = 0.700 - 7.00x$, $9.00x = 0.700$, $x = 0.07778$.
+
+**Paso 4.** $[\ce{AB}] = 0.1556$ mol/L; $[\ce{A2}] = [\ce{B2}] = 0.02222$ mol/L.
+
+**Comprobación.** $\dfrac{0.1556^2}{0.02222^2} = \dfrac{0.02421}{4.937 \times 10^{-4}} = 49.04 \approx 49.0$.
+
+**Respuesta:** $\boxed{[\ce{AB}] \approx 0.156;\ [\ce{A2}] = [\ce{B2}] \approx 0.0222\ \text{mol/L}}$
+:::
+
+### Ejercicio 4 (nivel 2)
+
+Supón que para $\ce{A(g) <=> B(g) + C(g)}$, $K_{\text{c}} = 4.00 \times 10^{-6}$. Se empieza con $[\ce{A}]_0 = 0.100$ mol/L. Halla $[\ce{B}]$ en el equilibrio con la aproximación de $x$ pequeña y compruébala.
+
+:::solucion
+**Paso 1. Equilibrio.** $[\ce{A}] = 0.100 - x$, $[\ce{B}] = [\ce{C}] = x$.
+
+**Paso 2. Aproximación.** $\dfrac{x^2}{0.100 - x} \approx \dfrac{x^2}{0.100} = 4.00 \times 10^{-6}$, así que $x^2 = 4.00 \times 10^{-7}$ y $x = 6.3246 \times 10^{-4}$.
+
+**Paso 3. Regla del 5 %.** $\dfrac{6.3246 \times 10^{-4}}{0.100} = 0.632\ \%$, menos del 5 %: vale.
+
+**Comprobación.** $\dfrac{(6.3246 \times 10^{-4})^2}{0.100 - 6.3246 \times 10^{-4}} = \dfrac{4.000 \times 10^{-7}}{0.09937} = 4.025 \times 10^{-6}$, a menos del 1 % de $K$.
+
+**Respuesta:** $\boxed{[\ce{B}] \approx 6.32 \times 10^{-4}\ \text{mol/L}}$
+:::
+
+### Ejercicio 5 (nivel 3)
+
+Repite el ejercicio 4 con $K_{\text{c}} = 4.00 \times 10^{-3}$. ¿Vale la aproximación? Si no, resuelve con la fórmula general.
+
+:::solucion
+**Paso 1. Aproximación.** $x^2 = 4.00 \times 10^{-3} \cdot 0.100 = 4.00 \times 10^{-4}$, $x = 0.0200$.
+
+**Paso 2. Regla del 5 %.** $\dfrac{0.0200}{0.100} = 20\ \%$: no vale.
+
+**Paso 3. Ecuación completa.** $x^2 = 4.00 \times 10^{-3}(0.100 - x)$, o sea $x^2 + 0.00400x - 4.00 \times 10^{-4} = 0$: coeficientes 1, 0.00400 y $-4.00 \times 10^{-4}$.
+
+**Paso 4. Fórmula general.** $x = \dfrac{-0.00400 + \sqrt{0.00400^2 + 4 \cdot 4.00 \times 10^{-4}}}{2} = \dfrac{-0.00400 + 0.04020}{2} = 0.01810$; la otra raíz es negativa.
+
+**Paso 5.** $[\ce{B}] = [\ce{C}] = 0.0181$ mol/L; $[\ce{A}] = 0.100 - 0.01810 = 0.0819$ mol/L.
+
+**Comprobación.** $\dfrac{0.01810^2}{0.0819} = \dfrac{3.276 \times 10^{-4}}{0.0819} = 4.000 \times 10^{-3}$.
+
+**Respuesta:** $\boxed{[\ce{B}] \approx 0.0181\ \text{mol/L};\ [\ce{A}] \approx 0.0819\ \text{mol/L}}$
+:::
+
+## Resumen
+
+- Tabla de inicio, cambio y equilibrio: todas las concentraciones con una sola $x$ y los coeficientes.
+- $K$ se arma con la fila de equilibrio.
+- Ecuación cuadrática: fórmula general y la raíz que deja todo positivo.
+- Aproximación de $x$ pequeña solo si $x$ es menos del 5 % de lo inicial, comprobado siempre.

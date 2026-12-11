@@ -1,0 +1,195 @@
+# Capacidad amortiguadora
+
+Un amortiguador resiste, pero no es infinito. Si le echas un poco de ácido, el pH apenas se mueve; si le echas mucho, llega un punto en que se rinde y el pH se desploma. Esta lección calcula cuánto cambia el pH en cada caso y dónde está ese límite.
+
+## La idea
+
+Cuando llega un ácido o una base fuerte, el amortiguador no lo "absorbe" de forma misteriosa: reacciona con él, y la reacción va **completa**, porque un ácido fuerte con una base débil (o al revés) reacciona casi del todo:
+
+$$
+\ce{H3O+(aq) + A-(aq) -> HA(aq) + H2O(l)}
+$$
+
+$$
+\ce{OH-(aq) + HA(aq) -> A-(aq) + H2O(l)}
+$$
+
+Cada mol de ácido fuerte que llega convierte un mol de $\ce{A-}$ en $\ce{HA}$. El cociente $[\ce{A-}]/[\ce{HA}]$ cambia un poco, y el pH, que depende de su logaritmo, cambia todavía menos.
+
+El límite llega cuando se acaba una de las dos partes. Si entra más ácido fuerte que todo el $\ce{A-}$ que había, el ácido que sobra ya no tiene con quién reaccionar y el pH cae como en agua pura. La cantidad de ácido o de base que un amortiguador aguanta antes de agotarse es su **capacidad amortiguadora**.
+
+:::analogia
+Un amortiguador es como una esponja. Mientras tiene espacio, el agua que cae no moja la mesa. Una esponja más grande aguanta más agua, igual que un amortiguador más concentrado aguanta más ácido. Pero si cae más agua de la que cabe, la mesa se moja de golpe.
+:::
+
+## Cómo se escribe
+
+### Dos pasos fijos
+
+**Paso A. La reacción, en moles.** Se pasan las concentraciones a moles. Se resta lo que llega de la parte que reacciona y se suma a la otra:
+
+| | $n_{\ce{HA}}$ | $n_{\ce{A-}}$ |
+|---|---|---|
+| llega ácido fuerte ($n$ mol de $\ce{H3O+}$) | sube $n$ | baja $n$ |
+| llega base fuerte ($n$ mol de $\ce{OH-}$) | baja $n$ | sube $n$ |
+
+**Paso B. Henderson-Hasselbalch con lo que quedó.** Las dos partes están en el mismo volumen, así que el cociente de concentraciones es el cociente de moles:
+
+$$
+\text{pH} = \text{p}K_{\text{a}} + \log_{10} \frac{n_{\ce{A-}}}{n_{\ce{HA}}}
+$$
+
+En toda la lección, supón que el volumen no cambia al añadir el ácido o la base (se añade como sólido o en muy poco volumen).
+
+### Cuándo se agota
+
+Si lo que llega supera a la parte que reacciona, esa parte se acaba y sobra ácido o base fuerte. Entonces el pH lo pone lo que sobra, calculado como en la lección "Ácidos y bases fuertes".
+
+### Intervalo útil
+
+Henderson-Hasselbalch pide un cociente entre 0.1 y 10, es decir, $\log_{10}$ entre −1 y +1. Por eso un amortiguador trabaja bien en
+
+$$
+\text{pH} = \text{p}K_{\text{a}} \pm 1
+$$
+
+y para amortiguar un pH dado se elige un ácido con p$K_{\text{a}}$ cerca de él. La capacidad es mayor cuando las dos partes son iguales y cuanto más concentradas están.
+
+:::idea
+Con un amortiguador se calcula en dos pasos: primero la reacción completa del ácido o la base fuerte, en moles; después Henderson-Hasselbalch con los moles que quedan. Si lo que llega supera a la parte que lo consume, el amortiguador se agota y manda lo que sobra. Funciona bien en $\text{p}K_{\text{a}} \pm 1$.
+:::
+
+## Ejemplo guiado
+
+**Enunciado.** Supón que el ácido $\ce{HA}$ tiene $K_{\text{a}} = 2.00 \times 10^{-5}$ ($\text{p}K_{\text{a}} = 4.6990$). Se tiene 1.00 L de amortiguador con $\ce{HA}$ 0.200 mol/L y $\ce{A-}$ 0.300 mol/L, de pH 4.88.
+
+a) Halla el pH después de añadir 0.0500 mol de $\ce{HCl}$.
+
+b) Compáralo con el de 1.00 L de agua pura con los mismos 0.0500 mol de $\ce{HCl}$.
+
+c) Halla el pH si en vez del ácido se añaden 0.0500 mol de $\ce{NaOH}$.
+
+![El mismo ácido en agua y en un amortiguador](fig-capacidad-amortiguadora-01.svg)
+<!-- FIGURA:
+Tipo: esquema, ancho 340.
+Elementos: dos vasos lado a lado, iguales. El de la izquierda dice "agua, 1.00 L"; el de la derecha, "amortiguador, 1.00 L". Sobre cada uno, la misma flecha hacia abajo con el rótulo "+ 0.0500 mol de HCl".
+Valores: bajo cada vaso, el pH antes y después: izquierda "pH 7.00 → 1.30"; derecha "pH 4.88 → 4.70".
+Flechas: las dos de la adición, una sobre cada vaso.
+Etiquetas: bajo el vaso de la derecha, en letra pequeña, "HA 0.200 y A- 0.300 mol/L".
+-->
+
+**Paso 1 (a). Moles.** En 1.00 L: $n_{\ce{HA}} = 0.200$ mol y $n_{\ce{A-}} = 0.300$ mol.
+
+**Paso 2 (a). Reacción.** El $\ce{H3O+}$ consume $\ce{A-}$: $n_{\ce{A-}} = 0.300 - 0.0500 = 0.250$ mol y $n_{\ce{HA}} = 0.200 + 0.0500 = 0.250$ mol.
+
+**Paso 3 (a). pH.** $\text{pH} = 4.6990 + \log_{10}\dfrac{0.250}{0.250} = 4.6990$, que da 4.70: bajó 0.18.
+
+**Paso 4 (b). Agua pura.** El $\ce{HCl}$ es fuerte: $[\ce{H3O+}] = 0.0500$ mol/L y $\text{pH} = -\log_{10}(0.0500) = 1.3010$, que da 1.30. Bajó de 7.00 a 1.30, más de cinco unidades.
+
+**Paso 5 (c). Con la base.** El $\ce{OH-}$ consume $\ce{HA}$: $n_{\ce{HA}} = 0.150$ y $n_{\ce{A-}} = 0.350$ mol; $\text{pH} = 4.6990 + \log_{10}\dfrac{0.350}{0.150} = 4.6990 + 0.3680 = 5.0670$, que da 5.07.
+
+**Comprobación.** Los moles totales de $\ce{HA}$ más $\ce{A-}$ siguen siendo 0.500 en a) y en c): la reacción solo pasa de una forma a la otra.
+
+**Respuesta:** $\boxed{\text{a) pH} = 4.70;\ \text{b) } 1.30 \text{ en agua};\ \text{c) } 5.07}$
+
+## Errores comunes
+
+:::cuidado
+- **Meter el ácido fuerte en la tabla de equilibrio.** Primero va la reacción completa en moles; el equilibrio solo después, con Henderson-Hasselbalch.
+- **Restar del lado equivocado.** El ácido fuerte gasta $\ce{A-}$ y fabrica $\ce{HA}$; la base fuerte, al revés.
+- **Usar Henderson-Hasselbalch con un amortiguador agotado.** Si una parte llegó a cero, manda lo que sobró del ácido o la base fuerte.
+- **Pensar que el pH no cambia nada.** Cambia poco, no cero.
+:::
+
+## En la práctica
+
+:::practica
+Al preparar un amortiguador en el laboratorio se decide primero el pH, que elige el ácido por su p$K_{\text{a}}$, y después la concentración, que da la capacidad. Un amortiguador diluido tiene el mismo pH que uno concentrado, pero se agota con mucho menos ácido o base: por eso las recetas siempre dan las dos cosas.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+¿Por qué un amortiguador de $\ce{HA}$ y $\ce{A-}$ resiste tanto la llegada de un ácido como la de una base?
+
+:::solucion
+**Paso 1.** Si llega ácido, el $\ce{A-}$ lo consume y forma $\ce{HA}$.
+
+**Paso 2.** Si llega base, el $\ce{HA}$ la consume y forma $\ce{A-}$.
+
+**Comprobación.** En los dos casos lo que llega termina convertido en una de las dos partes del amortiguador, y solo cambia un poco el cociente.
+
+**Respuesta:** $\boxed{\text{cada parte consume lo que llega de un lado}}$
+:::
+
+### Ejercicio 2 (nivel 2)
+
+Se tiene 1.00 L de amortiguador con $\ce{HA}$ y $\ce{A-}$ a 0.100 mol/L cada uno ($\text{p}K_{\text{a}} = 4.6990$). Halla el pH después de añadir 0.0100 mol de $\ce{NaOH}$.
+
+:::solucion
+**Paso 1. Reacción.** El $\ce{OH-}$ consume $\ce{HA}$: $n_{\ce{HA}} = 0.100 - 0.0100 = 0.0900$ mol y $n_{\ce{A-}} = 0.100 + 0.0100 = 0.110$ mol.
+
+**Paso 2. pH.** $\text{pH} = 4.69897 + \log_{10}\dfrac{0.110}{0.0900} = 4.69897 + 0.08715 = 4.78612$, que da 4.79.
+
+**Comprobación.** El pH subió 0.09, menos de una décima, aunque en agua pura esa base daría pH 12.00.
+
+**Respuesta:** $\boxed{\text{pH} \approx 4.79}$
+:::
+
+### Ejercicio 3 (nivel 2)
+
+Al mismo amortiguador del ejercicio 2, recién preparado, se le añaden 0.0100 mol de $\ce{HCl}$. Halla el pH.
+
+:::solucion
+**Paso 1. Reacción.** El $\ce{H3O+}$ consume $\ce{A-}$: $n_{\ce{A-}} = 0.0900$ mol y $n_{\ce{HA}} = 0.110$ mol.
+
+**Paso 2. pH.** $\text{pH} = 4.69897 + \log_{10}\dfrac{0.0900}{0.110} = 4.69897 - 0.08715 = 4.61182$, que da 4.61.
+
+**Comprobación.** Es el ejercicio 2 al revés: el pH baja lo mismo que antes subió, 0.09.
+
+**Respuesta:** $\boxed{\text{pH} \approx 4.61}$
+:::
+
+### Ejercicio 4 (nivel 2)
+
+Se necesita un amortiguador de pH 9.0. Hay tres ácidos débiles disponibles, con $K_{\text{a}}$ de $1.00 \times 10^{-3}$, $2.00 \times 10^{-5}$ y $5.00 \times 10^{-10}$. ¿Cuál conviene?
+
+:::solucion
+**Paso 1.** Los p$K_{\text{a}}$ son $-\log_{10}(1.00 \times 10^{-3}) = 3.00$, $-\log_{10}(2.00 \times 10^{-5}) = 4.70$ y $-\log_{10}(5.00 \times 10^{-10}) = 9.30$.
+
+**Paso 2.** El intervalo útil es $\text{p}K_{\text{a}} \pm 1$: solo el tercero, de 8.30 a 10.30, contiene 9.0.
+
+**Comprobación.** Con el tercero, el cociente necesario es $10^{9.0 - 9.30} = 0.50$, entre 0.1 y 10.
+
+**Respuesta:** $\boxed{\text{el de } K_{\text{a}} = 5.00 \times 10^{-10}}$
+:::
+
+### Ejercicio 5 (nivel 3)
+
+Se tienen 0.500 L de amortiguador con 0.0500 mol de $\ce{HA}$ y 0.0500 mol de $\ce{A-}$ ($\text{p}K_{\text{a}} = 4.6990$). Se añaden 0.0600 mol de $\ce{NaOH}$.
+
+a) ¿Alcanza el amortiguador?
+
+b) Halla el pH final.
+
+:::solucion
+**Paso 1 (a).** La base consume $\ce{HA}$, y solo hay 0.0500 mol: se acaba. Sobran $0.0600 - 0.0500 = 0.0100$ mol de $\ce{OH-}$. El amortiguador se agotó.
+
+**Paso 2 (b).** Manda el $\ce{OH-}$ que sobra: $[\ce{OH-}] = \dfrac{0.0100}{0.500} = 0.0200$ mol/L.
+
+**Paso 3 (b).** $\text{pOH} = -\log_{10}(0.0200) = 1.6990$; $\text{pH} = 14.00 - 1.6990 = 12.3010$, que da 12.30.
+
+**Comprobación.** Con 0.0400 mol de $\ce{NaOH}$, todavía dentro de la capacidad, quedarían 0.0100 y 0.0900 mol, cociente 9.0 y pH 5.65: el salto a 12.30 viene de pasar el límite.
+
+**Respuesta:** $\boxed{\text{a) no, se agota};\ \text{b) pH} \approx 12.30}$
+:::
+
+## Resumen
+
+- Un ácido o una base fuerte reacciona completo con el amortiguador: primero esa reacción, en moles.
+- Después, Henderson-Hasselbalch con los moles que quedan.
+- Si lo que llega supera a la parte que lo consume, el amortiguador se agota y manda lo que sobra.
+- Intervalo útil: $\text{pH} = \text{p}K_{\text{a}} \pm 1$; más concentrado, más capacidad.
+
+Con esta lección termina Química general. Empezaste contando átomos y moles, y terminaste prediciendo cuánto resiste una disolución antes de cambiar de pH. En el camino viste de dónde sale la energía de una reacción, por qué las sustancias son sólidas, líquidas o gases, qué tan rápido reaccionan y hasta dónde llegan. Es la química que sostiene a los materiales, las baterías y los procesos con los que trabaja la ingeniería.

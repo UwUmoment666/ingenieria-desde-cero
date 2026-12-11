@@ -1,0 +1,192 @@
+# Ácidos polipróticos
+
+Hasta ahora cada ácido soltaba un solo protón. Algunos tienen dos o tres para soltar, como el ácido carbónico de las bebidas gaseosas o el ácido fosfórico de algunas bebidas de cola. Parece que eso complicaría mucho el cálculo, pero casi nunca es así: el primer protón hace casi todo el trabajo.
+
+## La idea
+
+Un **ácido poliprótico** puede soltar más de un protón. Uno con dos, que se escribe en general $\ce{H2A}$, es **diprótico**; uno con tres, $\ce{H3A}$, es **triprótico**. Los protones no salen todos juntos: salen **uno por paso**, y cada paso tiene su constante:
+
+$$
+\ce{H2A(aq) + H2O(l) <=> H3O+(aq) + HA-(aq)} \qquad K_{\text{a1}}
+$$
+
+$$
+\ce{HA-(aq) + H2O(l) <=> H3O+(aq) + A^2-(aq)} \qquad K_{\text{a2}}
+$$
+
+Cada paso es más difícil que el anterior: sacar un protón positivo de $\ce{HA-}$, que ya tiene carga negativa, cuesta más que sacarlo de $\ce{H2A}$, que es neutro. Por eso $K_{\text{a2}}$ es mucho menor que $K_{\text{a1}}$, a menudo miles de veces o más.
+
+:::analogia
+Piensa en arrancar etiquetas de un frasco. La primera sale fácil. La segunda está más pegada, y con el frasco ya pelado cuesta más agarrarla. Si la segunda casi no sale, el número de etiquetas arrancadas lo decide la primera.
+:::
+
+## Cómo se escribe
+
+### El pH sale del primer paso
+
+Si $K_{\text{a2}}$ es mucho menor que $K_{\text{a1}}$, el segundo paso añade una cantidad de $\ce{H3O+}$ despreciable. El pH se calcula como el de un ácido débil de un solo protón, con $K_{\text{a1}}$:
+
+$$
+[\ce{H3O+}] = [\ce{HA-}] = x \approx \sqrt{K_{\text{a1}}\, c}
+$$
+
+con la regla del 5 %, igual que en la lección "Ácidos débiles y su constante de ionización".
+
+### La concentración de $\ce{A^2-}$
+
+En la expresión del segundo paso,
+
+$$
+K_{\text{a2}} = \frac{[\ce{H3O+}][\ce{A^2-}]}{[\ce{HA-}]}
+$$
+
+$[\ce{H3O+}]$ y $[\ce{HA-}]$ son casi iguales (las dos valen $x$ del primer paso) y se cancelan. Queda:
+
+$$
+[\ce{A^2-}] \approx K_{\text{a2}}
+$$
+
+en mol/L, sin importar la concentración del ácido.
+
+### Cuándo no vale
+
+Si $K_{\text{a2}}$ no es mucho menor, o si el primer paso va completo y el segundo es apreciable, hay que hacer la tabla del segundo paso empezando con lo que dejó el primero. El ejercicio 5 es ese caso.
+
+Ejemplos reales: el ácido carbónico, $\ce{H2CO3}$, es diprótico, y el fosfórico, $\ce{H3PO4}$, triprótico. El sulfúrico, $\ce{H2SO4}$, es fuerte en su primer paso y no en el segundo.
+
+:::idea
+Un ácido poliprótico suelta sus protones de a uno, con $K_{\text{a1}} \gg K_{\text{a2}}$. Por eso el pH sale casi todo del primer paso, calculado como un ácido débil con $K_{\text{a1}}$, y la concentración de la especie del segundo paso, $[\ce{A^2-}]$, es casi igual a $K_{\text{a2}}$.
+:::
+
+## Ejemplo guiado
+
+**Enunciado.** Supón que un ácido diprótico $\ce{H2A}$ tiene $K_{\text{a1}} = 1.00 \times 10^{-4}$ y $K_{\text{a2}} = 1.00 \times 10^{-9}$. Para una disolución 0.100 mol/L, halla el pH y $[\ce{A^2-}]$.
+
+**Paso 1. Primer paso.** $x^2 = 1.00 \times 10^{-4} \cdot 0.100 = 1.00 \times 10^{-5}$, $x = 3.162 \times 10^{-3}$ mol/L.
+
+**Paso 2. Regla del 5 %.** $\dfrac{3.162 \times 10^{-3}}{0.100} = 3.16\ \%$: vale.
+
+**Paso 3. pH.** $\text{pH} = -\log_{10}(3.162 \times 10^{-3}) = 2.5000$, que da 2.50.
+
+**Paso 4. $[\ce{A^2-}]$.** $[\ce{H3O+}] = [\ce{HA-}] = 3.162 \times 10^{-3}$ se cancelan en $K_{\text{a2}}$: $[\ce{A^2-}] = 1.00 \times 10^{-9}$ mol/L.
+
+**Comprobación.** El segundo paso aporta como mucho $1.00 \times 10^{-9}$ mol/L más de $\ce{H3O+}$, nada frente a $3.16 \times 10^{-3}$.
+
+**Respuesta:** $\boxed{\text{pH} = 2.50;\ [\ce{A^2-}] = 1.00 \times 10^{-9}\ \text{mol/L}}$
+
+## Errores comunes
+
+:::cuidado
+- **Multiplicar por 2 la concentración de $\ce{H3O+}$.** Un ácido diprótico débil no suelta dos protones por molécula: el segundo casi no sale.
+- **Sumar las dos constantes.** Cada paso tiene la suya y se usan por separado.
+- **Calcular $[\ce{A^2-}]$ con la concentración inicial.** Sale de $K_{\text{a2}}$, no de $c$.
+- **Aplicar el atajo cuando $K_{\text{a2}}$ no es pequeña.** Si el segundo paso es apreciable, va su propia tabla.
+:::
+
+## En la práctica
+
+:::practica
+El dióxido de carbono que se disuelve en agua forma ácido carbónico, y por eso el agua de lluvia y las bebidas gaseosas son algo ácidas. En los dos casos, el pH lo fija el primer paso del ácido carbónico; el segundo cuenta para otras cosas, como la cantidad de ion carbonato que puede precipitar con el calcio.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+Escribe los dos pasos de ionización de un ácido diprótico $\ce{H2A}$, cada uno con su constante.
+
+:::solucion
+**Paso 1.** $\ce{H2A + H2O <=> H3O+ + HA-}$, con $K_{\text{a1}}$.
+
+**Paso 2.** $\ce{HA- + H2O <=> H3O+ + A^2-}$, con $K_{\text{a2}}$.
+
+**Comprobación.** Sumadas, las dos ecuaciones sueltan dos protones: $\ce{H2A + 2H2O <=> 2H3O+ + A^2-}$.
+
+**Respuesta:** $\boxed{\ce{H2A} \text{ pasa a } \ce{HA-} \text{ con } K_{\text{a1}};\ \ce{HA-} \text{ pasa a } \ce{A^2-} \text{ con } K_{\text{a2}}}$
+:::
+
+### Ejercicio 2 (nivel 2)
+
+Escribe los tres pasos de un ácido triprótico $\ce{H3A}$. ¿Cuál de las tres constantes es la mayor y por qué?
+
+:::solucion
+**Paso 1.** $\ce{H3A + H2O <=> H3O+ + H2A-}$, $K_{\text{a1}}$.
+
+**Paso 2.** $\ce{H2A- + H2O <=> H3O+ + HA^2-}$, $K_{\text{a2}}$.
+
+**Paso 3.** $\ce{HA^2- + H2O <=> H3O+ + A^3-}$, $K_{\text{a3}}$.
+
+**Paso 4.** La mayor es $K_{\text{a1}}$: cada paso le quita un protón positivo a una especie con más carga negativa, y eso cuesta cada vez más.
+
+**Comprobación.** Las cargas bajan de 0 a −1, −2 y −3, una por paso.
+
+**Respuesta:** $\boxed{K_{\text{a1}} > K_{\text{a2}} > K_{\text{a3}}}$
+:::
+
+### Ejercicio 3 (nivel 2)
+
+Supón que un ácido diprótico tiene $K_{\text{a1}} = 4.00 \times 10^{-5}$ y una $K_{\text{a2}}$ mucho menor. Halla el pH de una disolución 0.0400 mol/L.
+
+:::solucion
+**Paso 1.** $x^2 = 4.00 \times 10^{-5} \cdot 0.0400 = 1.60 \times 10^{-6}$, $x = 1.265 \times 10^{-3}$ mol/L.
+
+**Paso 2. Regla del 5 %.** $\dfrac{1.265 \times 10^{-3}}{0.0400} = 3.16\ \%$: vale.
+
+**Paso 3.** $\text{pH} = -\log_{10}(1.265 \times 10^{-3}) = 2.8979$, que da 2.90.
+
+**Comprobación.** $\dfrac{(1.265 \times 10^{-3})^2}{0.0400 - 0.00127} = \dfrac{1.600 \times 10^{-6}}{0.03873} = 4.13 \times 10^{-5}$, a un 3 % de $K_{\text{a1}}$.
+
+**Respuesta:** $\boxed{\text{pH} \approx 2.90}$
+:::
+
+### Ejercicio 4 (nivel 2)
+
+Si el ácido del ejercicio 3 tiene $K_{\text{a2}} = 5.00 \times 10^{-10}$, ¿cuánto vale $[\ce{A^2-}]$? ¿Cuánto $\ce{H3O+}$ añade el segundo paso, comparado con el primero?
+
+:::solucion
+**Paso 1.** $[\ce{A^2-}] \approx K_{\text{a2}} = 5.00 \times 10^{-10}$ mol/L.
+
+**Paso 2.** Cada $\ce{A^2-}$ formado vino con un $\ce{H3O+}$: el segundo paso añade $5.00 \times 10^{-10}$ mol/L.
+
+**Paso 3.** Frente a los $1.265 \times 10^{-3}$ del primero: $\dfrac{5.00 \times 10^{-10}}{1.265 \times 10^{-3}} = 3.95 \times 10^{-7}$, una fracción despreciable. No cambia el pH.
+
+**Comprobación.** Con $1.265 \times 10^{-3} + 5.00 \times 10^{-10} = 1.265 \times 10^{-3}$, el pH sigue en 2.90.
+
+**Respuesta:** $\boxed{[\ce{A^2-}] = 5.00 \times 10^{-10}\ \text{mol/L};\ \text{aporte despreciable}}$
+:::
+
+### Ejercicio 5 (nivel 3)
+
+Supón que un ácido diprótico $\ce{H2A}$ suelta su primer protón por completo y que su segundo paso tiene $K_{\text{a2}} = 1.00 \times 10^{-2}$. Por el primer paso completo se parece al ácido sulfúrico, pero la constante es inventada. Para una disolución 0.0100 mol/L:
+
+a) ¿Qué concentraciones deja el primer paso?
+
+b) Halla el pH contando el segundo paso.
+
+c) ¿Qué pH darías si olvidaras el segundo paso?
+
+:::solucion
+**Paso 1 (a).** El primer paso va completo: $[\ce{H3O+}] = [\ce{HA-}] = 0.0100$ mol/L.
+
+**Paso 2 (b). Tabla del segundo paso.** Empieza con 0.0100 de $\ce{HA-}$, 0.0100 de $\ce{H3O+}$ y nada de $\ce{A^2-}$; en el equilibrio, $0.0100 - x$, $0.0100 + x$ y $x$.
+
+**Paso 3 (b). Ecuación.** $\dfrac{(0.0100 + x)\,x}{0.0100 - x} = 1.00 \times 10^{-2}$. Con $K_{\text{a2}}$ tan grande no hay aproximación: $x^2 + 0.0200x - 1.00 \times 10^{-4} = 0$, con coeficientes 1, 0.0200 y $-1.00 \times 10^{-4}$.
+
+**Paso 4 (b). Fórmula general.** $x = \dfrac{-0.0200 + \sqrt{4.00 \times 10^{-4} + 4.00 \times 10^{-4}}}{2} = \dfrac{-0.0200 + 0.02828}{2} = 4.142 \times 10^{-3}$.
+
+**Paso 5 (b).** $[\ce{H3O+}] = 0.0100 + 0.004142 = 0.01414$ mol/L, y $\text{pH} = -\log_{10}(0.01414) = 1.8495$, que da 1.85.
+
+**Paso 6 (c).** Sin el segundo paso, $[\ce{H3O+}] = 0.0100$ y $\text{pH} = 2.00$: un error de 0.15 unidades.
+
+**Comprobación.** $\dfrac{0.01414 \cdot 0.004142}{0.0100 - 0.004142} = \dfrac{5.857 \times 10^{-5}}{0.005858} = 1.00 \times 10^{-2}$.
+
+**Respuesta:** $\boxed{\text{a) } 0.0100 \text{ de } \ce{H3O+} \text{ y de } \ce{HA-};\ \text{b) pH} \approx 1.85;\ \text{c) } 2.00}$
+:::
+
+## Resumen
+
+- Un ácido poliprótico suelta sus protones de a uno, con una constante por paso.
+- $K_{\text{a1}} \gg K_{\text{a2}}$: cada protón cuesta más que el anterior.
+- El pH sale del primer paso, como un ácido débil con $K_{\text{a1}}$.
+- $[\ce{A^2-}] \approx K_{\text{a2}}$, sin importar la concentración.
+- Si el segundo paso es apreciable, lleva su propia tabla.

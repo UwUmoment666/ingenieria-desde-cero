@@ -1,0 +1,175 @@
+# Reacciones de primer orden y vida media
+
+La ley de velocidad dice qué tan rápido va una reacción en un instante. Pero muchas veces la pregunta es otra: ¿cuánto queda después de una hora? ¿Cuánto tarda en gastarse la mitad? Para una reacción de primer orden, la respuesta es una fórmula sencilla con un logaritmo.
+
+## La idea
+
+En una reacción de primer orden, $v = k[\ce{A}]$: la velocidad es proporcional a lo que queda. Cuando queda mucho A, se gasta rápido; cuando queda poco, despacio. El resultado es que en tiempos iguales siempre se gasta la **misma fracción** de lo que había, no la misma cantidad.
+
+Por eso existe la **vida media**, $t_{1/2}$: el tiempo en que se gasta la mitad del reactivo. En primer orden vale lo mismo empiece con mucho o con poco. Después de una vida media queda la mitad; después de dos, un cuarto; después de tres, un octavo.
+
+:::analogia
+Piensa en una pizza de la que cada minuto te comes la mitad de lo que queda. El primer minuto comes media pizza; el segundo, un cuarto; el tercero, un octavo. Siempre tardas un minuto en comerte la mitad de lo que hay, sea mucho o poco. Esa es la vida media.
+:::
+
+## Cómo se escribe
+
+### Ley de velocidad integrada de primer orden
+
+$$ \ln[\ce{A}]_t = -kt + \ln[\ce{A}]_0 $$
+
+- $[\ce{A}]_0$: concentración inicial, en mol/L.
+- $[\ce{A}]_t$: concentración en el tiempo $t$.
+- $k$: constante de velocidad, en 1/s, 1/min o 1/día; $t$ en la misma unidad de tiempo.
+- $\ln$: logaritmo natural (lección "Funciones exponenciales y logarítmicas").
+
+La fórmula sale de resolver una ecuación diferencial; aquí se da y se usa. Para profundizar, mira "Crecimiento y decaimiento", de Ecuaciones diferenciales.
+
+Para despejar $[\ce{A}]_t$, se calcula primero el lado derecho y luego se aplica la exponencial: $[\ce{A}]_t = e^{\ln[\ce{A}]_t}$.
+
+### La recta
+
+La fórmula es la ecuación de una recta (lección "Rectas y pendiente"): en el eje vertical va $\ln[\ce{A}]$, en el horizontal $t$, la pendiente es $-k$ y el corte con el eje vertical es $\ln[\ce{A}]_0$. Si al graficar $\ln[\ce{A}]$ contra $t$ los puntos caen en una recta, la reacción es de primer orden, y $k$ es la pendiente cambiada de signo.
+
+### Vida media
+
+$$ t_{1/2} = \frac{\ln 2}{k} = \frac{0.6931}{k} $$
+
+No depende de $[\ce{A}]_0$.
+
+![Recta de ln[A] contra t](fig-reacciones-de-primer-orden-01.svg)
+<!-- FIGURA:
+Tipo: gráfica de datos, ancho 340.
+Elementos: eje horizontal "t (s)" de 0 a 300 con marcas cada 100; eje vertical "ln [A]" de −2.000 a −0.800 con marcas cada 0.200, sin unidad. Cuatro puntos como círculos pequeños rellenos y una recta continua que pasa por ellos. Datos inventados del ejercicio 5.
+Valores: puntos en (0, −0.9163), (100, −1.2164), (200, −1.5164) y (300, −1.8165).
+Flechas: ninguna.
+Etiquetas: "pendiente = −k" junto a la recta; el valor de cada punto junto a él.
+-->
+
+:::idea
+En una reacción de primer orden, $\ln[\ce{A}]_t = -kt + \ln[\ce{A}]_0$: la gráfica de $\ln[\ce{A}]$ contra $t$ es una recta de pendiente $-k$. La vida media $t_{1/2} = \ln 2/k$ no depende de cuánto reactivo había.
+:::
+
+## Ejemplo guiado
+
+**Enunciado.** Supón que una reacción de primer orden tiene $k = 3.00 \times 10^{-3}$ 1/s y $[\ce{A}]_0 = 0.500$ mol/L. ¿Cuánto A queda a los 200 s? ¿Cuál es su vida media?
+
+**Paso 1. Logaritmo inicial.** $\ln 0.500 = -0.6931$.
+
+**Paso 2. Fórmula.** $\ln[\ce{A}]_t = -(3.00 \times 10^{-3})(200) + (-0.6931) = -0.6000 - 0.6931 = -1.2931$.
+
+**Paso 3. Despejar.** $[\ce{A}]_t = e^{-1.2931} = 0.2744$ mol/L.
+
+**Paso 4. Vida media.** $t_{1/2} = \dfrac{0.6931}{3.00 \times 10^{-3}} = 231.0$ s.
+
+**Comprobación.** 200 s es algo menos que una vida media, así que debe quedar algo más de la mitad de 0.500: 0.2744 es algo más que 0.250.
+
+**Respuesta:** $\boxed{[\ce{A}] \approx 0.274\ \text{mol/L};\ t_{1/2} \approx 231\ \text{s}}$
+
+## Errores comunes
+
+:::cuidado
+- **Usar $\log$ en lugar de $\ln$.** La fórmula lleva logaritmo natural.
+- **Mezclar unidades de tiempo.** Si $k$ está en 1/min, $t$ va en minutos.
+- **Olvidar deshacer el logaritmo.** La fórmula da $\ln[\ce{A}]_t$; para la concentración falta aplicar la exponencial.
+- **Creer que en dos vidas medias se acaba todo.** Queda un cuarto: cada vida media quita la mitad de lo que queda.
+- **Usar estas fórmulas sin saber el orden.** Valen solo para primer orden.
+:::
+
+## En la práctica
+
+:::practica
+La desintegración de los núcleos radiactivos sigue esta misma ley, y por eso se habla de la "vida media" de un isótopo. En la farmacia, muchos medicamentos se descomponen con una cinética de primer orden, y la fecha de vencimiento se calcula con la fórmula de esta lección: es el tiempo en que la dosis baja a un porcentaje fijado. El cuerpo también elimina muchos fármacos así, y la vida media dice cada cuánto hay que tomar la siguiente dosis.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+Supón que una reacción de primer orden tiene $k = 0.0250$ 1/min. ¿Cuál es su vida media?
+
+:::solucion
+**Paso 1.** $t_{1/2} = \dfrac{0.6931}{0.0250} = 27.73$ min.
+
+**Comprobación.** $k\,t_{1/2} = 0.0250 \cdot 27.73 = 0.6933 \approx \ln 2$.
+
+**Respuesta:** $\boxed{t_{1/2} \approx 27.7\ \text{min}}$
+:::
+
+### Ejercicio 2 (nivel 2)
+
+En una reacción de primer orden, ¿qué porcentaje del reactivo queda después de tres vidas medias?
+
+:::solucion
+**Paso 1.** Cada vida media deja la mitad: $\dfrac{1}{2} \cdot \dfrac{1}{2} \cdot \dfrac{1}{2} = \dfrac{1}{8}$.
+
+**Paso 2.** $\dfrac{1}{8} = 0.125$: el 12.5 %.
+
+**Comprobación.** Con la fórmula: $\ln\dfrac{[\ce{A}]_t}{[\ce{A}]_0} = -k \cdot 3t_{1/2} = -3\ln 2$, y $e^{-3\ln 2} = 2^{-3} = 0.125$.
+
+**Respuesta:** $\boxed{12.5\ \%}$
+:::
+
+### Ejercicio 3 (nivel 2)
+
+Supón que una reacción de primer orden tiene $k = 5.00 \times 10^{-3}$ 1/s. ¿Cuánto tarda $[\ce{A}]$ en bajar de 0.800 a 0.200 mol/L?
+
+:::solucion
+**Paso 1. Reordenar.** $\ln[\ce{A}]_0 - \ln[\ce{A}]_t = kt$, así que $t = \dfrac{\ln([\ce{A}]_0/[\ce{A}]_t)}{k}$.
+
+**Paso 2.** $\dfrac{0.800}{0.200} = 4$ y $\ln 4 = 1.386$.
+
+**Paso 3.** $t = \dfrac{1.386}{5.00 \times 10^{-3}} = 277.3$ s.
+
+**Comprobación.** De 0.800 a 0.200 es quedar un cuarto: dos vidas medias, $2 \cdot \dfrac{0.6931}{5.00 \times 10^{-3}} = 277.2$ s, igual salvo el redondeo.
+
+**Respuesta:** $\boxed{t \approx 277\ \text{s}}$
+:::
+
+### Ejercicio 4 (nivel 2)
+
+En una reacción de primer orden, $[\ce{A}]$ baja de 0.600 a 0.450 mol/L en 50.0 min (datos inventados). Halla $k$ y la vida media.
+
+:::solucion
+**Paso 1.** $\ln\dfrac{0.600}{0.450} = \ln 1.333 = 0.2877$.
+
+**Paso 2.** $k = \dfrac{0.2877}{50.0} = 5.754 \times 10^{-3}$ 1/min.
+
+**Paso 3.** $t_{1/2} = \dfrac{0.6931}{5.754 \times 10^{-3}} = 120.5$ min.
+
+**Comprobación.** En 50.0 min quedó el 75 %, más de la mitad: la vida media tiene que ser mayor que 50 min, y lo es.
+
+**Respuesta:** $\boxed{k \approx 5.75 \times 10^{-3}\ \text{1/min};\ t_{1/2} \approx 120\ \text{min}}$
+:::
+
+### Ejercicio 5 (nivel 3)
+
+La tabla da la concentración de A a varios tiempos (datos inventados). Comprueba que la reacción es de primer orden y halla $k$ y la vida media.
+
+| $t$ (s) | $[\ce{A}]$ (mol/L) |
+|---|---|
+| 0 | 0.400 |
+| 100 | 0.2963 |
+| 200 | 0.2195 |
+| 300 | 0.1626 |
+
+:::solucion
+**Paso 1. Logaritmos.** $\ln[\ce{A}]$: −0.9163, −1.2164, −1.5164 y −1.8165.
+
+**Paso 2. ¿Recta?** Cada 100 s, $\ln[\ce{A}]$ baja 0.3001, 0.3000 y 0.3001: lo mismo en cada tramo. Es una recta, y la reacción es de primer orden.
+
+**Paso 3. Pendiente.** Con el primer y el último punto: $\dfrac{-1.8165 - (-0.9163)}{300 - 0} = \dfrac{-0.9002}{300} = -3.001 \times 10^{-3}$ 1/s. Entonces $k = 3.00 \times 10^{-3}$ 1/s.
+
+**Paso 4. Vida media.** $t_{1/2} = \dfrac{0.6931}{3.00 \times 10^{-3}} = 231.0$ s.
+
+**Comprobación.** Con la fórmula: $\ln[\ce{A}]_{200} = -(3.00 \times 10^{-3})(200) - 0.9163 = -1.5163$, a una diezmilésima del valor de la tabla.
+
+**Respuesta:** $\boxed{\text{primer orden};\ k \approx 3.00 \times 10^{-3}\ \text{1/s};\ t_{1/2} \approx 231\ \text{s}}$
+:::
+
+## Resumen
+
+- En primer orden se gasta la misma fracción en tiempos iguales.
+- $\ln[\ce{A}]_t = -kt + \ln[\ce{A}]_0$: $\ln[\ce{A}]$ contra $t$ es una recta de pendiente $-k$.
+- $t_{1/2} = \ln 2/k = 0.6931/k$, sin importar la concentración inicial.
+- Tras $n$ vidas medias queda $(1/2)^n$ del reactivo.

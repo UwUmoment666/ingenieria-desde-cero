@@ -1,0 +1,193 @@
+# Ácidos débiles y su constante de ionización
+
+Dos disoluciones de ácido con la misma concentración pueden tener pH muy distintos. Si el ácido es fuerte, todo se ionizó; si es débil, solo una pequeña parte, y el resto sigue como moléculas enteras. Para saber cuánto se ionizó hace falta una constante de equilibrio y la tabla de la Unidad 5.
+
+## La idea
+
+Un **ácido débil**, que se escribe en general $\ce{HA}$, le pasa su protón al agua solo en parte y queda en equilibrio:
+
+$$
+\ce{HA(aq) + H2O(l) <=> H3O+(aq) + A-(aq)}
+$$
+
+La mayor parte del ácido sigue como $\ce{HA}$. Cuánto se ioniza lo dice su constante de equilibrio, la **constante de ionización del ácido**, $K_{\text{a}}$ (también "constante de acidez"). Cuanto más pequeña es $K_{\text{a}}$, más débil es el ácido y más alto queda el pH con la misma concentración.
+
+:::analogia
+Piensa en una fila de gente frente a una puerta giratoria que gira en los dos sentidos. Unos pocos pasan al otro lado, otros vuelven, y al rato el número de cada lado ya no cambia. $K_{\text{a}}$ dice cuánta gente termina del otro lado: con un ácido débil, muy poca.
+:::
+
+## Cómo se escribe
+
+### La constante
+
+El agua líquida no entra en la expresión (lección "Equilibrios heterogéneos y manipular K"):
+
+$$
+K_{\text{a}} = \frac{[\ce{H3O+}][\ce{A-}]}{[\ce{HA}]}
+$$
+
+### El pH con la tabla
+
+Si se pone $\ce{HA}$ con concentración inicial $c$ y se ioniza $x$ mol/L:
+
+$$
+\begin{array}{l|ccc}
+ & [\ce{HA}] & [\ce{H3O+}] & [\ce{A-}] \\
+\hline
+\text{inicio} & c & 0 & 0 \\
+\text{cambio} & -x & +x & +x \\
+\text{equilibrio} & c - x & x & x
+\end{array}
+$$
+
+El 0 de $\ce{H3O+}$ deja fuera el $10^{-7}$ del agua, que es despreciable frente a lo que da el ácido. Entonces:
+
+$$
+K_{\text{a}} = \frac{x^2}{c - x} \approx \frac{x^2}{c} \qquad x \approx \sqrt{K_{\text{a}}\, c} \qquad \text{pH} = -\log_{10} x
+$$
+
+La aproximación vale si $x$ es menos del 5 % de $c$, y se comprueba siempre (lección "Calcular concentraciones de equilibrio"). Si no vale, se resuelve la cuadrática.
+
+### Porcentaje de ionización
+
+$$
+\text{ionización} = \frac{x}{c} \times 100\ \%
+$$
+
+Es la misma cuenta que la regla del 5 %. Un ácido débil se ioniza **más** (en porcentaje) cuanto más diluido está.
+
+### $K_{\text{a}}$ desde un pH medido
+
+Si se conoce el pH, se conoce $x = 10^{-\text{pH}}$, y con eso se llena la tabla y se calcula $K_{\text{a}}$. Si el pH vino con dos decimales, $K_{\text{a}}$ sale con dos cifras.
+
+:::idea
+Un ácido débil queda en equilibrio con sus iones, y $K_{\text{a}} = [\ce{H3O+}][\ce{A-}]/[\ce{HA}]$ mide cuánto se ioniza. Con la tabla, $x = [\ce{H3O+}] \approx \sqrt{K_{\text{a}}\,c}$ si $x$ es menos del 5 % de $c$; si no, se resuelve la cuadrática.
+:::
+
+## Ejemplo guiado
+
+**Enunciado.** Supón que un ácido débil $\ce{HA}$ tiene $K_{\text{a}} = 2.00 \times 10^{-5}$. Halla el pH y el porcentaje de ionización de una disolución 0.100 mol/L.
+
+**Paso 1. Tabla.** La de arriba con $c = 0.100$: en el equilibrio, $[\ce{HA}] = 0.100 - x$ y $[\ce{H3O+}] = [\ce{A-}] = x$.
+
+**Paso 2. Ecuación.** $\dfrac{x^2}{0.100 - x} = 2.00 \times 10^{-5}$.
+
+**Paso 3. Aproximación.** $x^2 = 2.00 \times 10^{-5} \cdot 0.100 = 2.00 \times 10^{-6}$, $x = 1.414 \times 10^{-3}$ mol/L.
+
+**Paso 4. Regla del 5 %.** $\dfrac{1.414 \times 10^{-3}}{0.100} \times 100\ \% = 1.41\ \%$: vale. Es también el porcentaje de ionización.
+
+**Paso 5. pH.** $\text{pH} = -\log_{10}(1.414 \times 10^{-3}) = 2.8495$, que da 2.85.
+
+**Comprobación.** $\dfrac{(1.414 \times 10^{-3})^2}{0.100 - 0.001414} = \dfrac{2.000 \times 10^{-6}}{0.09859} = 2.03 \times 10^{-5}$, a menos del 2 % de $K_{\text{a}}$. Un ácido fuerte de la misma concentración daría pH 1.00.
+
+**Respuesta:** $\boxed{\text{pH} \approx 2.85;\ \text{ionización} \approx 1.41\ \%}$
+
+## Errores comunes
+
+:::cuidado
+- **Tratar un ácido débil como fuerte.** $[\ce{H3O+}]$ no es $c$: es $x$, mucho menor.
+- **Olvidar la raíz.** De $x^2 = K_{\text{a}}\,c$ sale $x = \sqrt{K_{\text{a}}\,c}$, no $K_{\text{a}}\,c$.
+- **Aproximar sin comprobar el 5 %.** Con $K_{\text{a}}$ grande o $c$ pequeña, la aproximación falla.
+- **Poner el agua en $K_{\text{a}}$.** Es un líquido puro y no entra.
+- **Dar $K_{\text{a}}$ con tres cifras desde un pH de dos decimales.** La concentración que sale del pH tiene dos cifras, y $K_{\text{a}}$ también.
+:::
+
+## En la práctica
+
+:::practica
+El vinagre es una disolución de ácido acético, un ácido débil: por eso se puede usar en la cocina aunque tenga una concentración de ácido parecida a la de disoluciones de laboratorio que serían peligrosas con un ácido fuerte. Con la misma concentración, el pH de un ácido débil queda casi dos unidades más arriba, como en el ejemplo.
+:::
+
+## Ejercicios
+
+### Ejercicio 1 (nivel 1)
+
+Escribe la ecuación de ionización de un ácido débil $\ce{HA}$ en agua y la expresión de su $K_{\text{a}}$.
+
+:::solucion
+**Paso 1.** $\ce{HA(aq) + H2O(l) <=> H3O+(aq) + A-(aq)}$, con flecha doble porque queda en equilibrio.
+
+**Paso 2.** Productos arriba, reactivos abajo, sin el agua líquida: $K_{\text{a}} = \dfrac{[\ce{H3O+}][\ce{A-}]}{[\ce{HA}]}$.
+
+**Comprobación.** Cada concentración va con exponente 1, el coeficiente de la ecuación.
+
+**Respuesta:** $\boxed{K_{\text{a}} = \dfrac{[\ce{H3O+}][\ce{A-}]}{[\ce{HA}]}}$
+:::
+
+### Ejercicio 2 (nivel 2)
+
+Supón que un ácido débil tiene $K_{\text{a}} = 4.00 \times 10^{-6}$. Halla el pH de una disolución 0.0250 mol/L.
+
+:::solucion
+**Paso 1.** $x^2 = 4.00 \times 10^{-6} \cdot 0.0250 = 1.00 \times 10^{-7}$, $x = 3.162 \times 10^{-4}$ mol/L.
+
+**Paso 2. Regla del 5 %.** $\dfrac{3.162 \times 10^{-4}}{0.0250} = 1.26\ \%$: vale.
+
+**Paso 3.** $\text{pH} = -\log_{10}(3.162 \times 10^{-4}) = 3.5000$, que da 3.50.
+
+**Comprobación.** $\dfrac{(3.162 \times 10^{-4})^2}{0.0250 - 0.000316} = \dfrac{1.000 \times 10^{-7}}{0.02468} = 4.05 \times 10^{-6}$, cerca de $K_{\text{a}}$.
+
+**Respuesta:** $\boxed{\text{pH} \approx 3.50}$
+:::
+
+### Ejercicio 3 (nivel 2)
+
+Con el ácido del ejemplo guiado ($K_{\text{a}} = 2.00 \times 10^{-5}$), halla el porcentaje de ionización de una disolución 0.0100 mol/L y compáralo con el 1.41 % de la disolución 0.100 mol/L.
+
+:::solucion
+**Paso 1.** $x^2 = 2.00 \times 10^{-5} \cdot 0.0100 = 2.00 \times 10^{-7}$, $x = 4.472 \times 10^{-4}$ mol/L.
+
+**Paso 2.** $\dfrac{4.472 \times 10^{-4}}{0.0100} \times 100\ \% = 4.47\ \%$. Es menos del 5 %, así que la aproximación todavía vale.
+
+**Paso 3.** Diez veces más diluido, el ácido se ioniza más en porcentaje: 4.47 % contra 1.41 %.
+
+**Comprobación.** Con la aproximación, el porcentaje es $\sqrt{K_{\text{a}}/c} \times 100\ \%$: al dividir $c$ entre 10, sube $\sqrt{10} = 3.16$ veces, y $1.414 \cdot 3.162 = 4.47$.
+
+**Respuesta:** $\boxed{4.47\ \%,\ \text{mayor que el } 1.41\ \%}$
+:::
+
+### Ejercicio 4 (nivel 2)
+
+Una disolución 0.200 mol/L de un ácido débil $\ce{HA}$ tiene pH 3.00. Halla su $K_{\text{a}}$.
+
+:::solucion
+**Paso 1.** $x = [\ce{H3O+}] = 10^{-3.00} = 1.0 \times 10^{-3}$ mol/L, y $[\ce{A-}]$ es igual.
+
+**Paso 2.** $[\ce{HA}] = 0.200 - 0.0010 = 0.199$ mol/L.
+
+**Paso 3.** $K_{\text{a}} = \dfrac{(1.0 \times 10^{-3})^2}{0.199} = 5.025 \times 10^{-6}$; con dos cifras, $5.0 \times 10^{-6}$.
+
+**Comprobación.** Con esta $K_{\text{a}}$, $\sqrt{5.0 \times 10^{-6} \cdot 0.200} = 1.0 \times 10^{-3}$, que da pH 3.00.
+
+**Respuesta:** $\boxed{K_{\text{a}} \approx 5.0 \times 10^{-6}}$
+:::
+
+### Ejercicio 5 (nivel 3)
+
+Supón que un ácido débil tiene $K_{\text{a}} = 1.00 \times 10^{-3}$ y se prepara a 0.0200 mol/L.
+
+a) Prueba la aproximación de $x$ pequeña. ¿Vale?
+
+b) Halla el pH correcto.
+
+:::solucion
+**Paso 1 (a).** $x^2 = 1.00 \times 10^{-3} \cdot 0.0200 = 2.00 \times 10^{-5}$, $x = 4.472 \times 10^{-3}$. Eso es el 22 % de 0.0200: no vale.
+
+**Paso 2 (b). Ecuación completa.** $x^2 = 1.00 \times 10^{-3}(0.0200 - x)$, o sea $x^2 + 1.00 \times 10^{-3}x - 2.00 \times 10^{-5} = 0$: coeficientes 1, $1.00 \times 10^{-3}$ y $-2.00 \times 10^{-5}$.
+
+**Paso 3 (b). Fórmula general.** $x = \dfrac{-1.00 \times 10^{-3} + \sqrt{1.00 \times 10^{-6} + 8.00 \times 10^{-5}}}{2} = \dfrac{-1.00 \times 10^{-3} + 9.00 \times 10^{-3}}{2} = 4.00 \times 10^{-3}$; la otra raíz es negativa.
+
+**Paso 4 (b).** $\text{pH} = -\log_{10}(4.00 \times 10^{-3}) = 2.3979$, que da 2.40.
+
+**Comprobación.** $\dfrac{(4.00 \times 10^{-3})^2}{0.0200 - 0.00400} = \dfrac{1.60 \times 10^{-5}}{0.0160} = 1.00 \times 10^{-3}$.
+
+**Respuesta:** $\boxed{\text{a) no vale (22 \%)};\ \text{b) pH} \approx 2.40}$
+:::
+
+## Resumen
+
+- Un ácido débil queda en equilibrio: $\ce{HA + H2O <=> H3O+ + A-}$.
+- $K_{\text{a}} = [\ce{H3O+}][\ce{A-}]/[\ce{HA}]$; más pequeña, más débil.
+- Con la tabla: $x = [\ce{H3O+}] \approx \sqrt{K_{\text{a}}\,c}$, comprobando el 5 %; si no vale, cuadrática.
+- Porcentaje de ionización $= x/c \times 100\ \%$; sube al diluir.
+- Desde un pH medido: $x = 10^{-\text{pH}}$, la tabla y $K_{\text{a}}$ con dos cifras.
